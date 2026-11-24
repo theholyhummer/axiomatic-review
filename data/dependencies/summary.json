@@ -1,0 +1,78 @@
+{
+  "address_method": "Source-label resolution. No inference or implicit dependency is certified.",
+  "reference_direction": "dependent -> cited",
+  "evidence_index": "One-based line number in references.jsonl",
+  "source_exclusions": {
+    "compatibility_fallback": 1,
+    "toc": 413,
+    "auxiliary:word/endnotes.xml": 2,
+    "auxiliary:word/footnotes.xml": 6,
+    "auxiliary:word/header1.xml": 5,
+    "auxiliary:word/header2.xml": 5,
+    "auxiliary:word/header3.xml": 1,
+    "auxiliary:word/header4.xml": 1
+  },
+  "node_counts": {
+    "chapter_start": 8,
+    "paragraph": 8293,
+    "step": 12859,
+    "preliminary": 5,
+    "short_proposition": 72,
+    "definition": 147,
+    "theorem": 93,
+    "symbolic_definition": 8,
+    "short_axiom": 851,
+    "short_definition": 1346,
+    "axiom": 4,
+    "proposition": 40,
+    "connection": 47,
+    "corollary": 8,
+    "paradox": 6,
+    "dialectical_argument": 13
+  },
+  "references_total": 31158,
+  "reference_kind_counts": {
+    "preliminary": 607,
+    "theorem": 630,
+    "proposition": 1247,
+    "dialectical_argument": 3,
+    "connection": 1037,
+    "step_range": 994,
+    "step": 8756,
+    "corollary": 13,
+    "short_definition": 9283,
+    "definition": 1014,
+    "short_proposition": 453,
+    "short_axiom": 6902,
+    "axiom": 200,
+    "result": 10,
+    "paradox": 9
+  },
+  "address_status_counts": {
+    "unique_address": 28094,
+    "unresolved": 1268,
+    "ambiguous": 1186,
+    "candidate_target": 610
+  },
+  "role_counts": {
+    "paratext_or_presentation": 140,
+    "main": 22759,
+    "dialectic_or_commentary": 1453,
+    "reply": 2517,
+    "subordinate_discussion": 1176,
+    "numbered_comment": 8,
+    "dialectical_appendix": 3105
+  },
+  "classification_counts": {
+    "textual_mention": 4290,
+    "prospective_note": 56,
+    "parenthetical_label": 2259,
+    "declared_citation": 24553
+  },
+  "cross_scope_edges": 709,
+  "forward_cross_scope_edges": 4,
+  "forward_reference_occurrences": 428,
+  "self_reference_occurrences": 182,
+  "citation_cues_to_check": 604,
+  "candidate_cross_scope_cycles": []
+}

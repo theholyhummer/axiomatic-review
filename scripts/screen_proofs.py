@@ -27,22 +27,19 @@ def is_unit_title(text):
     return UNIT_TITLE.match(DIACRITICS.sub('', text).translate(ALEF))
 
 
-def group_units(paragraphs):
-    units = []
-    current = None
+def group_units(paragraphs, sections):
+    units = {
+        item['id']: {'anchor': item['start'], 'title': item['heading'], 'rows': []}
+        for item in sections
+    }
     for row in paragraphs:
         if row['part'] != 'word/document.xml' or row.get('role') != 'body':
             continue
         text = row['text'].strip()
-        style = row.get('style') or ''
-        if text in {'جدول المحتويات', 'المحتويات', 'الفهرس'} and style in {'TOCHeading', 'Heading1'}:
-            break
-        if style == 'Heading1' or (style.startswith('Heading') and is_unit_title(text)):
-            current = {'anchor': row['id'], 'title': text, 'rows': []}
-            units.append(current)
-        if current is not None and text:
-            current['rows'].append((row['id'], text))
-    return units
+        unit = units.get(row.get('scope'))
+        if unit is not None and text:
+            unit['rows'].append((row['id'], text))
+    return list(units.values())
 
 
 def find_repeated(units):
@@ -99,10 +96,11 @@ def find_repeated(units):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('paragraphs', type=Path)
+    cli.add_argument('sections', type=Path)
     cli.add_argument('output', type=Path)
     args = cli.parse_args()
-    with args.paragraphs.open(encoding='utf-8') as source:
-        units = group_units(json.loads(line) for line in source)
+    with args.paragraphs.open(encoding='utf-8') as source, args.sections.open(encoding='utf-8') as sections:
+        units = group_units((json.loads(line) for line in source), (json.loads(line) for line in sections))
     result = {
         'method': 'Lexical screening. Repetition, proof labels and open-language hits require reading in context.',
         'heading_delimited_units': len(units),

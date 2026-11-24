@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+from copy import copy
 from pathlib import Path
 from xml.parsers import expat
 from xml.sax.saxutils import escape
@@ -118,7 +119,7 @@ def main():
                 output.comment = original.comment
                 for member in original.infolist():
                     data = revised if member.filename == DOCUMENT else original.read(member)
-                    output.writestr(member, data)
+                    output.writestr(copy(member), data)
             with ZipFile(staging_path) as output:
                 if output.testzip() is not None or output.namelist() != original.namelist():
                     raise ValueError('Revised Word package failed integrity checks')

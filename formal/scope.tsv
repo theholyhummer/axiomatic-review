@@ -1,0 +1,31 @@
+Lean	معرفات فقرات وورد	وجه التحقق الدلالي
+PriorMinusOne.witness_exists	5FDD36D8	تحقق المحمول في المورد يعين شاهدا وجوديا بالتقديم الوجودي
+PriorMinusOne.necessity_instantiates and contrary_at_member_impossible	57661B81 033A001B 6322BB63	الدليل الواحد يعطى للمورد الاعتباطي مع عضويته المقررة في الجهة فيثبت المحمول ويلزم المحال من ضم مقابله في عين المورد
+PriorMinusOne.uniform_necessity_leaves_outside_scope_open	57661B81 033A001B 6322BB63	نفس الجهة غير الخالية تجامع محمولين متوافقين فيها ومتخالفين خارجها
+PriorMinusOne.necessity_excludes_failure	57661B81 153B44A1 054D1B88 7A65BE70	من الكلية المقيدة بالعضوية يلزم امتناع شاهد السلب في المجال نفسه
+PriorMinusOne.no_failure_iff_pointwise_double_negation	2C47CBBF 32DA3B3B 1E24DB58	مقدار اللزوم من منع شاهد السلب عند ابقاء المحمول عاما هو نفي نفيه في كل مورد داخل الجهة
+PriorMinusOne.no_failure_yields_necessity_for_stable_predicates	2C47CBBF 32DA3B3B 1E24DB58	الصورة الموجبة مشروطة بثبوت استقرار المحمول تحت النفي المزدوج في مجاله في برهان مستقل
+PriorMinusOne.q2_implies_double_negation_elimination	1E24DB58 48EF22CC 0BFD15C7	تطبيق الدعوى على مجال ذي فرد واحد يعطي رفع النفي المزدوج لكل حكم في مجال الصورنة
+PriorMinusOne.universal_dne_iff_excluded_middle	4B200E00 6F46F312 1E24DB58	تكافو ميتامنطقي شرطي بين رفع النفي المزدوج العام والثالث المرفوع العام
+PriorMinusOne.T3.preservation_transform and erase_t3	41F03316 48EF22CC 0BFD15C7 003577AF 541D4BDF	اشتقاق ت3 المعين يبدأ بالاشتقاق المستقل ويحفظ سياقه ونتيجته ويصح حذف الغلاف في هذه الصناعة الصورية
+PriorMinusOneModels.t4_disjunct_not_selected	033A001B 6322BB63	الحصر بين العضوية ورفعها يجامع انتفاء الطرف الاول
+PriorMinusOneModels.q2_countermodel	2C47CBBF 32DA3B3B 1E24DB58	في نموذج كريبكي ثابت المجال ونقطة لها امتدادان يثبت منع الشاهد السالب عند النقطة ويبقى المحمول غير متحقق عندها
+PriorMinusOneModels.t5_countermodel and t5_split_not_forced_at_root	153B44A1 1DC481AC 16AF6B45	في نموذج كريبكي بمجال من موردين يثبت سلب الكلية عند الجذر ويتعذر فيه تعيين مورد يتحقق سلب محموله وتبطل دعوى تمام الحصر في ذلك النموذج
+PriorTwo.regress_countermodel	0B4C26E2 2BC8E66F 07933935 15894243 6C037D45 7CA6D1D7	تحقق الحقوق وانتقالها محليا يجامعان خلو مسار مرتب ترتيبا صارما من حق مستقل تحت قراءة العلاقات المحلية
+PriorTwo.Q5.strict_dependence_excludes_mutuality	2F835AC1 68DD08D6 32868FAD 6F42BB1C 6E110426 1DD92410	يلزم منع التوقف المتقابل من التعدي وامتناع التقدم على النفس المستعملين صراحة في هذه الخطوة
+PriorTwo.Q5.source_removal_entails_target_removal and intermediary_possession_is_a_third_case	45618F22 67F067FF 3957353D 29F2C22E 61102A3D	تعيين صورة لحصول جهة الاعطاء بالتوسط مع حفظ لزوم ارتفاع المشروط برفع شرطه في النموذج المحلي وتغاير فقد الاستقلال وفقد جهة الاعطاء بالمرة
+PriorTwo.cycle_valuation_countermodel	0B4C26E2 14CA81E0	تقييم يحقق حقوقا متبادلة بعلاقات النقل المحلية لتمييز امكان التقييم من استنباط الحق من العلاقات وحدها
+PriorTwo.edges_alone_do_not_entail_right	5B3F6E22 2B70E74B	قيود النقل المحلية المجردة يحققها التقييم الخالي من الحقوق فتتعذر دعوى اللزوم من مجرد القيود
+PriorTwo.generated_has_basis	15894243 7CA6D1D7	قراءة شرطية صريحة لحق مشتق ببرهان متناه من مبدا تقضي بوجود مبدا فيه وتبقى هذه القراءة قيدا على هذه الصورنة
+PriorTwo.regress_acyclic and regress_has_infinite_predecessor_path	1D3DA5D7 19C20792 1BBCA156	التزام ترتيب صارم يقطع عود المسار الى عضو سابق ويجامع استمرار طلب المقدم بلا حد
+LaterInferences.W28.actual_excludes_necessary_opposite	40CD223B 71F72C1D	مع دخول المورد الفعلي في البدائل يرد الطرف المثبت ضرورة الطرف المقابل
+LaterInferences.W28.possible_opposite_compatible_with_noncontradiction	6487CFFD 270F3BE8 7586A869	مع ثبات جهة المحمول يصدق حمله فعلا ويصدق امكان مقابله مع امتناع اجتماعهما فعلا في كل مورد والنموذج لا يعين معنى اخر لامكان المناط في الكتاب
+LaterInferences.W22W33.continued_succession and continued_succession_does_not_supply_novel_types	2C4B1103 320148D2 7ED18C4F 7AD8F36D 737E61D1 50788D27 01C8FE31 4D667408	تعاقب قابل للاستمرار بين نوعين متميزين لا حصر لامتداد افراده مع حصر انواعه من غير ادعاء اجتماع الافراد بالفعل
+LaterInferences.Q23.existential_bridge and major_does_not_already_assert_conclusion and minor_does_not_already_assert_conclusion	0598C095 4A858B65	شكل القياس من صغرى وجودية وكبرى كلية يعين تغاير صدق الكبرى وحدها وثبوت المطلوب ولم يفترض له تطبيق ميتافيزيقي في هذا الملف
+LaterInferences.Q23.truth_can_exceed_recorded_derivability	3BBDD0EE	تمايز صدق القضية من ثبوتها في صناعة سليمة محدودة حتى يقوم دليل تمام يربط الرتبتين
+AnnexEleven.eval_stable_on_w_free and two_expansions and fresh_atom_not_derivable	04F7767A 1978157D 1B066736 4F9ED271 2396941A 03E40F36 25443BD6 250E39F6	اذا كان رمز المطلوب القضوي مستقلا وكانت المقدمات قابلة للاشباع حفظ تغيير قيمته وحدها صدقها ويقوم الانتقال من الشاهد الدلالي الى امتناع الاشتقاق بصحة الصناعة الاستنباطية
+AnnexEleven.cut and productive_bridge_not_derivable and productive_bridge_refuted_in_w_countermodel	1DA0AF00 3866432E 462C0DAF 2315C17A 14AC2310	امتناع اشتقاق المطلوب يقتضي امتناع اشتقاق الجسر الذي يكفي ضمه للمقدمات لاشتقاق المطلوب وذلك بتركيب الاشتقاقين
+AnnexEleven.w_occurrence_compatible_with_derivability	462C0DAF 2315C17A 14AC2310	دخول رمز المطلوب في صيغة يجامع قابلية تلك الصيغة للاشتقاق
+AnnexEleven.jointly_productive_additions_not_all_derivable	36141490	الشاهد الموافق للمقدمات المكذب للمطلوب يمنع اشتقاق جميع مواد الجسر الجمعي المنتج
+AnnexEleven.add_w_free_norm	269EAD3C 058687BA	نقل البرهان لنطاق المقدمات الموسعة مشروط بقابلية ذلك النطاق للاشباع وبقاء استقلال الرمز
+AnnexEleven.existential_does_not_identify_designated_report	5E8D33AE	صدق القضية الوجودية يجامع انتفاء المحمول عن المورد المعين
