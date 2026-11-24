@@ -61,7 +61,7 @@ def main():
             anchor = unit['start']
             counts = citations[anchor]
             lexical = source_role(paragraphs[anchor]['text'])
-            edit = changes.get(anchor, '')
+            edit = changes.get(anchor, 'none')
             writer.writerow((unit['id'], anchor, scope, unit['step'], lexical, *(counts[key] for key in outputs), edit))
 
     kinds = ('axiom', 'premise', 'definition', 'subproof', 'numbered_step', 'result', 'objection', 'reply')
