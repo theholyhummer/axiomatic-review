@@ -2758,6 +2758,65 @@ theorem necessity_of_refutative_judgments_without_failure
     fun proposed => proposed context supplied opposed
   exact noFailure ⟨resource, member, contrary⟩
 
+/-- Refutations remain stable under conjunction and universal binding, and
+    in the consequent of an implication with an unrestricted antecedent. -/
+inductive RefutationBuilt : Prop → Prop where
+  | refutation (opponent : Prop) : RefutationBuilt (¬ opponent)
+  | conjunction {left right : Prop} :
+      RefutationBuilt left → RefutationBuilt right → RefutationBuilt (left ∧ right)
+  | implication (premise : Prop) {result : Prop} :
+      RefutationBuilt result → RefutationBuilt (premise → result)
+  | universal {Index : Type} {judgment : Index → Prop} :
+      (∀ index, RefutationBuilt (judgment index)) → RefutationBuilt (∀ index, judgment index)
+  | equivalent {preserved judgment : Prop} :
+      RefutationBuilt preserved → (judgment ↔ preserved) → RefutationBuilt judgment
+
+theorem refutation_built_is_stable {judgment : Prop} (form : RefutationBuilt judgment) :
+    ¬ ¬ judgment → judgment := by
+  induction form with
+  | refutation opponent =>
+    intro doubleNegation opposed
+    exact doubleNegation (fun refutesOpponent => refutesOpponent opposed)
+  | conjunction leftForm rightForm leftStable rightStable =>
+    intro doubleNegation
+    exact ⟨leftStable (fun deniesLeft => doubleNegation (fun both => deniesLeft both.1)),
+      rightStable (fun deniesRight => doubleNegation (fun both => deniesRight both.2))⟩
+  | implication premise resultForm resultStable =>
+    intro doubleNegation supplied
+    exact resultStable (fun deniesResult => doubleNegation (fun rule => deniesResult (rule supplied)))
+  | universal instances instanceStable =>
+    intro doubleNegation index
+    exact instanceStable index
+      (fun deniesInstance => doubleNegation (fun general => deniesInstance (general index)))
+  | equivalent preservedForm same preservedStable =>
+    intro doubleNegation
+    exact same.mpr (preservedStable (fun deniesPreserved =>
+      doubleNegation (fun positive => deniesPreserved (same.mp positive))))
+
+theorem necessity_of_refutation_built_judgments_without_failure
+    {Resource : Type} (domain predicate : Resource → Prop)
+    (form : ∀ resource, domain resource → RefutationBuilt (predicate resource))
+    (noFailure : ¬ PriorMinusOne.DecisiveFailure domain predicate) :
+    PriorMinusOne.NecessaryIn domain predicate :=
+  PriorMinusOne.no_failure_yields_necessity_for_stable_predicates domain predicate
+    (fun resource member => refutation_built_is_stable (form resource member)) noFailure
+
+/-- A report of one of the two polarities settles the judgment only when
+    a sound report of that very content is supplied. -/
+theorem sound_completed_polarity_iff_excluded_middle (judgment : Prop) :
+    (∃ polarity : ChapterOneFoundations.Polarity, match polarity with
+      | .affirmation => judgment
+      | .negation => ¬ judgment) ↔ judgment ∨ ¬ judgment := by
+  constructor
+  · rintro ⟨polarity, sound⟩
+    cases polarity with
+    | affirmation => exact Or.inl sound
+    | negation => exact Or.inr sound
+  · intro split
+    cases split with
+    | inl positive => exact ⟨.affirmation, positive⟩
+    | inr negative => exact ⟨.negation, negative⟩
+
 -- Refuting the absence of both disjuncts proves this negative judgment.
 -- A proof of the disjunctive judgment would need a further positive step.
 theorem exhaustive_disjunction_cannot_be_refuted (proposition : Prop) :
@@ -2769,6 +2828,9 @@ theorem exhaustive_disjunction_cannot_be_refuted (proposition : Prop) :
 #print axioms exhaustive_disjunction_cannot_be_refuted
 #print axioms q2_in_every_direction_iff_stability_at_each_resource
 #print axioms necessity_of_refutative_judgments_without_failure
+#print axioms refutation_built_is_stable
+#print axioms necessity_of_refutation_built_judgments_without_failure
+#print axioms sound_completed_polarity_iff_excluded_middle
 
 end WaslFasl.PreliminariesMinusOneAudit
 
