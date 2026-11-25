@@ -3275,10 +3275,10 @@ unit:document:06395:01	document:06395	scope:document:06368	16		1	0	0	0	0	0	none
 unit:document:06396:01	document:06396	scope:document:06368	17		1	0	0	0	0	0	none
 unit:document:06397:01	document:06397	scope:document:06368	18	contradiction_mention	3	0	0	0	0	0	none
 unit:document:06398:01	document:06398	scope:document:06368	19	conclusion_mention	2	0	0	0	0	0	none
-unit:document:06399:01	document:06399	scope:document:06368	20	reductio_hypothesis_mention	0	0	0	0	0	0	none
-unit:document:06400:01	document:06400	scope:document:06368	21		0	1	0	0	0	0	none
-unit:document:06401:01	document:06401	scope:document:06368	22	contradiction_mention	1	1	0	0	0	0	none
-unit:document:06402:01	document:06402	scope:document:06368	23	conclusion_mention	3	0	0	0	0	0	none
+unit:document:06399:01	document:06399	scope:document:06368	20	reductio_hypothesis_mention	0	0	0	0	0	0	proof_repair
+unit:document:06400:01	document:06400	scope:document:06368	21		0	1	0	0	0	0	proof_repair
+unit:document:06401:01	document:06401	scope:document:06368	22	contradiction_mention	1	1	0	0	0	0	proof_repair
+unit:document:06402:01	document:06402	scope:document:06368	23	conclusion_mention	3	0	0	0	0	0	proof_repair
 unit:document:06403:01	document:06403	scope:document:06368	24	conclusion_mention	4	0	0	0	0	0	none
 unit:document:06451:01	document:06451	scope:document:06433	1		0	0	0	0	0	0	none
 unit:document:06452:01	document:06452	scope:document:06433	2		1	0	0	0	0	0	none

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 lean_bin=${LEAN_BIN:-lean}
 
 "$lean_bin" --version
-for module in PriorMinusOne.lean PriorMinusOneModels.lean PriorTwo.lean LaterInferences.lean AnnexEleven.lean RankDependence.lean; do
+for module in PriorMinusOne.lean PriorMinusOneModels.lean PriorTwo.lean LaterInferences.lean AnnexEleven.lean RankDependence.lean NecessaryCondition.lean; do
     printf '%s\n' "$module"
     if ! checks=$("$lean_bin" "$module"); then
         printf '%s\n' "$checks"
