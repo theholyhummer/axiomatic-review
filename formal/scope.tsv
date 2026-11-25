@@ -5,9 +5,9 @@ PriorMinusOne.uniform_necessity_leaves_outside_scope_open	57661B81 033A001B 6322
 PriorMinusOne.necessity_excludes_failure	57661B81 153B44A1 054D1B88 7A65BE70	من الكلية المقيدة بالعضوية يلزم امتناع شاهد السلب في المجال نفسه
 PriorMinusOne.no_failure_iff_pointwise_double_negation	2C47CBBF 32DA3B3B 1E24DB58	مقدار اللزوم من منع شاهد السلب عند ابقاء المحمول عاما هو نفي نفيه في كل مورد داخل الجهة
 PriorMinusOne.no_failure_yields_necessity_for_stable_predicates	2C47CBBF 32DA3B3B 1E24DB58	الصورة الموجبة مشروطة بثبوت استقرار المحمول تحت النفي المزدوج في مجاله في برهان مستقل
-PriorMinusOne.q2_implies_double_negation_elimination	1E24DB58 48EF22CC 0BFD15C7	تطبيق الدعوى على مجال ذي فرد واحد يعطي رفع النفي المزدوج لكل حكم في مجال الصورنة
+PriorMinusOne.q2_implies_double_negation_elimination	1E24DB58 48EF22CC 0BFD15C7 606F792E	تطبيق الدعوى على مجال ذي فرد واحد يعطي رفع النفي المزدوج لكل حكم في مجال الصورنة
 PriorMinusOne.universal_dne_iff_excluded_middle	4B200E00 6F46F312 1E24DB58	تكافو ميتامنطقي شرطي بين رفع النفي المزدوج العام والثالث المرفوع العام
-PriorMinusOne.T3.preservation_transform and erase_t3	41F03316 48EF22CC 0BFD15C7 003577AF 541D4BDF	اشتقاق ت3 المعين يبدأ بالاشتقاق المستقل ويحفظ سياقه ونتيجته ويصح حذف الغلاف في هذه الصناعة الصورية
+PriorMinusOne.T3.transform_ends_in_t3 and erase_t3	41F03316 48EF22CC 0BFD15C7 003577AF 541D4BDF 27C5F90F 1BB81F39 0192A022 7115E455 6FE5829E 26328A9D 14A574E2 2C63694D	حفظ الاشتقاق الموجب في سياق الفرض العارض ورده مع بقاء الدليل الأصلي ثم إمكان حذف هذا الغلاف في الصورة المحددة
 PriorMinusOneModels.t4_disjunct_not_selected	033A001B 6322BB63	الحصر بين العضوية ورفعها يجامع انتفاء الطرف الاول
 PriorMinusOneModels.q2_countermodel	2C47CBBF 32DA3B3B 1E24DB58	في نموذج كريبكي ثابت المجال ونقطة لها امتدادان يثبت منع الشاهد السالب عند النقطة ويبقى المحمول غير متحقق عندها
 PriorMinusOneModels.t5_countermodel and t5_split_not_forced_at_root	153B44A1 1DC481AC 16AF6B45	في نموذج كريبكي بمجال من موردين يثبت سلب الكلية عند الجذر ويتعذر فيه تعيين مورد يتحقق سلب محموله وتبطل دعوى تمام الحصر في ذلك النموذج
@@ -42,7 +42,7 @@ PreliminariesZeroAudit.instance_does_not_prove_universality	706182B1 67DFB88F 0C
 PreliminariesZeroAudit.mutual_entailment_with_independent_proofs	5D971589 04A4FE95 48C75E9D 54B0CFC1 02A2B5AB	الاستلزام المتبادل يجتمع مع اثبات كل طرف بطريق موجب مستقل
 PreliminariesZeroAudit.refutation_introduces_double_negation	48EF22CC 0BFD15C7 14A574E2 2C63694D	استخراج المحال من نقيض المطلوب يعطي نفي النفي وت3 يحفظ موجبًا قائمًا قبله
 PreliminariesZeroAudit.differentiated_admission_without_transfer	1155DA81 6FA7F165 1BBA7EEF 39EA5054 6E199C96 7DCAC906	يتحقق تنظيم المحتوى والوضع المتغير والصلاحية الفردية والمشتركة مع سكوت القانون عن نقل الاستحقاق
-PreliminariesZeroAudit.prohibition_is_a_ruling_and_silence_is_not	39EA5054 35A60E48 3E7EB799 6FFA9BB9	قانون المنع يعطي حكمًا في مورد من جهة الانتقال والسكوت يسلب تعين هذا الحكم
+PreliminariesZeroAudit.prohibition_is_a_ruling_and_silence_is_not	39EA5054 35A60E48 3E7EB799 6FFA9BB9 18B98019 1429172B	قانون المنع يعطي حكمًا في مورد من جهة الانتقال والسكوت يسلب تعين هذا الحكم في النموذج
 PreliminariesZeroAudit.ruling_without_any_positive_transfer	39EA5054 21487845 7C3BBDA3 0564D1B8	وجود قانون مانع لا يقتضي جواز نقل استحقاق موجب في أي مورد
 PreliminariesZeroAudit.positive_transfer_absence_not_sufficient	4F9F1F78 26FDB4CB 5A1AB53A 27069096 0564D1B8	التعيين في حامل المنع الكلي ينقض كفاية غياب النقل الموجب لسلب وجود القانون في الصورة الممثلة
 PreliminariesZeroAudit.a_defined_status_supplies_a_witness	1155DA81 0655E9F1 33C6CC46 6C9758E4 218165B0	يعطي الشاهد من وجود حال ودالة وضع تعطي قيمة لكل حال ولا يثبت تمام تعريف ت2
@@ -59,9 +59,15 @@ PreliminariesTwoAudit.no_gap_between_complementary_statuses and complementary_st
 PreliminariesTwoAudit.pure_links_do_not_entail_any_right and joint_links_do_not_entail_any_right	14CA81E0 15894243 339F5D13	صيغ النقل وحدها تحتمل التقويم الخالي من الحقوق ولو اشترك أكثر من مصدر في كل قاعدة
 PreliminariesTwoAudit.local_transfer_does_not_force_a_basis and matching_lower_material_without_basis	0F15FF4D 7AB1931A 07933935 14CA81E0 15894243 7CA6D1D7	نموذج يجمع تحقق الحق ونفي الإلزام المعاكس وقصور الوصلات معرضة وحدها واعتماد كل حق على أسبق مع انتفاء الأصل في الشبكة
 PreliminariesTwoAudit.presented_warrant_has_reaching_basis and finite_ranked_sources_have_reaching_basis	7CA6D1D7 6F31F755 03640ED5 339F5D13	يثبت أصل متصل بالحق إذا اكتمل بسط الدليل المتفرع أو انتظمت جميع مصادره في رتب مصرح بها، ويختبر هذا المسار في بحث عموم المبرهنة ٨
-PreliminariesTwoAudit.one_direction_of_strict_comparison	0F15FF4D 7AB1931A 2FF9CE22	امتناع انعكاس الرجحان في جهة واحدة بحسب معنى المقارنة الصارمة
+PreliminariesTwoAudit.one_direction_of_strict_comparison	0F15FF4D 7AB1931A 2FF9CE22 0EEC13AF	امتناع انعكاس الرجحان في جهة واحدة بحسب معنى المقارنة الصارمة
 PreliminariesThreeAudit.footprint_covers_use and footprint_least	207023C4 04F83188 055043A8	مجموعة ما استعمله فعل الحكم مستوعبة لأدلته الفعلية وتدخل في كل بنية تحفظ هذه الأدلة
 PreliminariesThreeAudit.changing_rules_are_compatible_with_footprint_closure	044C7C3D 78D12656	إغلاق وصف المستعمل في كل مورد يجامع اختلاف القاعدة المستعملة بين موردين
 PreliminariesThreeAudit.closure_does_not_entail_calibration_or_truth	3180D4F6 01AE4C50	نموذج يحقق استيعاب جهاز الاستعمال دون استيفاء القبول لشرط الصدق الخارجي أو المعايرة
 PreliminariesThreeAudit.no_refutation_that_denies_its_own_condition	04F83188 055043A8 1F46CA74	كل تكذيب ملزم يستعمل عين الوظيفة التي يقتضيها فعله، فيتناقض فرض أنه يكذّب عين تلك الوظيفة من تلك الجهة
 PreliminariesThreeAudit.universal_test_does_not_accept_untestable_instance and demarcation_does_not_require_every_accepted_claim_to_be_testable	13815D7F 604970F9	فصل استيعاب معيار اختبار كل مقبول من استعمال معيار لترسيم صنف مخصوص من القضايا
+PreliminariesOneAudit.eachLawExcludesItsOwnContrary	2BD2DFDA 4873229C 04039E1B 19D526B6	إجراء رد الضد تحت قانون كل حد من مقدماته من غير مقارنة امتداد القوانين
+PreliminariesOneAudit.nonentailmentRulesOutDefinitionAsWitness	22FC5248	رد اتخاذ الحد شاهدًا على المصداق عند ثبوت انتفاء لزوم المصداق من الحد وحده
+PreliminariesOneAudit.absentBreachEvidencePrecludesRefutation	5C8AC216 34070077 0BA9A209	رد التفنيد إذا كان يفتقر إلى دلالة على خرق عين القانون وانتفت تلك الدلالة في جهة الفحص
+PreliminariesOneAudit.eliminateNamePreservesOldClaim	35229A96 08C8512D 32E8FA8E 179FFEFA 1E32FF72	نشر الاسم من فرض الحذف الذي يحفظ الاشتقاق ينتج برهان عين القضية السابقة ويعارض فرض انتفائه
+PreliminariesThreeAudit.appliesDeclaredFoundationToActualBinding	2A3AF1C2 750A203C 3FAE7317 082E761B	ضمّ تحقق الحق في الإلزام إلى المقدمة المعلنة م5 فينتج وجود أصل في شبكة ذلك الحق بشرط عين المقدمة المذكورة
+PreliminariesThreeAudit.blockingAnObjectionDoesNotEntailWarrant	432DA25D 48BA917E 386C6218	إمكان سقوط اعتراض بعد تعديل مع غياب تسويغ مستقل للتعديل يرد لزوم مسوّغ القبول من مجرد أثره في الاختبار

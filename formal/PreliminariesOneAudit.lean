@@ -67,10 +67,43 @@ theorem refutationWithoutCoverageIsInsufficient :
   intro claimedInference
   exact claimedInference True False False True.intro (fun h => h)
 
+/-- Each determination law rejects its own contrary. No comparison of the extensions is used. -/
+theorem eachLawExcludesItsOwnContrary {Law Case : Type}
+    {enters admitted contrary : Law → Case → Prop}
+    (respectsLaw : ∀ law k, admitted law k → enters law k)
+    (contraryExcludesEntry : ∀ law k, contrary law k → ¬ enters law k) :
+    ∀ law k, contrary law k → ¬ admitted law k := by
+  intro law
+  exact sameRuleExcludesContrary (respectsLaw law) (contraryExcludesEntry law)
+
+/-- The alleged witness would give the implication that section I proposition 9 rejects. -/
+theorem nonentailmentRulesOutDefinitionAsWitness {Complete ExternalMatch : Prop}
+    (noEntailment : ¬ (Complete → ExternalMatch))
+    (definitionAsWitness : Complete → ExternalMatch) : False :=
+  noEntailment definitionAsWitness
+
+/-- A putative refutation must demonstrate a violation of the same law. -/
+theorem absentBreachEvidencePrecludesRefutation {Refutes DemonstratesBreach : Prop}
+    (needed : Refutes → DemonstratesBreach) (missing : ¬ DemonstratesBreach) : ¬ Refutes :=
+  fun refutes => missing (needed refutes)
+
+/-- A derivation of an old-language claim survives the elimination of the new name. -/
+theorem eliminateNamePreservesOldClaim {Claim : Type}
+    {oldLanguage before after : Claim → Prop}
+    (eliminate : ∀ c, oldLanguage c → after c → before c)
+    (claim : Claim) (old : oldLanguage claim) (derivation : after claim) :
+    before claim ∧ (¬ before claim → False) := by
+  have retained := eliminate claim old derivation
+  exact ⟨retained, fun denied => denied retained⟩
+
 #print axioms sameRuleExcludesContrary
 #print axioms affirmedAfterExhaustiveDivision
 #print axioms exhaustiveDivisionWithReductio
 #print axioms missingEvidenceDoesNotProduceAnAdmissibleContrary
 #print axioms refutationWithoutCoverageIsInsufficient
+#print axioms eachLawExcludesItsOwnContrary
+#print axioms nonentailmentRulesOutDefinitionAsWitness
+#print axioms absentBreachEvidencePrecludesRefutation
+#print axioms eliminateNamePreservesOldClaim
 
 end PreliminariesOneAudit

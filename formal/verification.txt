@@ -43,6 +43,10 @@ PreliminariesOneAudit.lean
 'PreliminariesOneAudit.exhaustiveDivisionWithReductio' does not depend on any axioms
 'PreliminariesOneAudit.missingEvidenceDoesNotProduceAnAdmissibleContrary' does not depend on any axioms
 'PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient' does not depend on any axioms
+'PreliminariesOneAudit.eachLawExcludesItsOwnContrary' does not depend on any axioms
+'PreliminariesOneAudit.nonentailmentRulesOutDefinitionAsWitness' does not depend on any axioms
+'PreliminariesOneAudit.absentBreachEvidencePrecludesRefutation' does not depend on any axioms
+'PreliminariesOneAudit.eliminateNamePreservesOldClaim' does not depend on any axioms
 PreliminariesThreeAudit.lean
 'PreliminariesThreeAudit.footprint_covers_use' does not depend on any axioms
 'PreliminariesThreeAudit.footprint_least' does not depend on any axioms
@@ -51,6 +55,8 @@ PreliminariesThreeAudit.lean
 'PreliminariesThreeAudit.no_refutation_that_denies_its_own_condition' does not depend on any axioms
 'PreliminariesThreeAudit.universal_test_does_not_accept_untestable_instance' does not depend on any axioms
 'PreliminariesThreeAudit.demarcation_does_not_require_every_accepted_claim_to_be_testable' does not depend on any axioms
+'PreliminariesThreeAudit.appliesDeclaredFoundationToActualBinding' does not depend on any axioms
+'PreliminariesThreeAudit.blockingAnObjectionDoesNotEntailWarrant' does not depend on any axioms
 PreliminariesTwoAudit.lean
 'WaslFasl.PreliminariesTwoAudit.absent_source_precludes_attribution' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.no_gap_between_complementary_statuses' does not depend on any axioms
@@ -112,4 +118,4 @@ RankDependence.lean
 'WaslFasl.RankDependence.prior_irreflexive' does not depend on any axioms
 'WaslFasl.RankDependence.prior_transitive' does not depend on any axioms
 'WaslFasl.RankDependence.joint_support_with_no_order_between_claims' does not depend on any axioms
-232 Lean source declarations audited with no axiom dependencies
+238 Lean source declarations audited with no axiom dependencies

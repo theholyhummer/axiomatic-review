@@ -85,6 +85,19 @@ theorem demarcation_does_not_require_every_accepted_claim_to_be_testable :
     intro impossible
     cases impossible
 
+/-- The declared foundational premise is applied to the very right used in the act. -/
+theorem appliesDeclaredFoundationToActualBinding {Node : Type} {Binding Right : Prop}
+    {originInNetwork : Node → Prop}
+    (bindingHasRight : Binding → Right)
+    (declaredFoundation : Right → ∃ node, originInNetwork node) :
+    Binding → ∃ node, originInNetwork node :=
+  fun binding => declaredFoundation (bindingHasRight binding)
+
+/-- A change can block a test without providing independent support for its acceptance. -/
+theorem blockingAnObjectionDoesNotEntailWarrant :
+    ¬ (∀ blocks hasWarrant : Prop, blocks → hasWarrant) :=
+  fun entailment => entailment True False True.intro
+
 #print axioms footprint_covers_use
 #print axioms footprint_least
 #print axioms changing_rules_are_compatible_with_footprint_closure
@@ -92,5 +105,7 @@ theorem demarcation_does_not_require_every_accepted_claim_to_be_testable :
 #print axioms no_refutation_that_denies_its_own_condition
 #print axioms universal_test_does_not_accept_untestable_instance
 #print axioms demarcation_does_not_require_every_accepted_claim_to_be_testable
+#print axioms appliesDeclaredFoundationToActualBinding
+#print axioms blockingAnObjectionDoesNotEntailWarrant
 
 end PreliminariesThreeAudit
