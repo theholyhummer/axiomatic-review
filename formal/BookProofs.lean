@@ -688,6 +688,40 @@ theorem eliminateNamePreservesOldClaim {Claim : Type}
 #print axioms absentBreachEvidencePrecludesRefutation
 #print axioms eliminateNamePreservesOldClaim
 
+/--
+The determination stays fixed while the external inventory changes. The second
+inventory is nonempty but has no matching member. This tests bare conceptual
+completeness, rather than any definition accompanied by an external premise.
+-/
+theorem same_determination_law_with_and_without_external_match :
+    ∃ law : Bool → Prop, law true ∧ ¬ law false ∧
+      (∀ k, ¬ (law k ∧ ¬ law k)) ∧
+      ∃ first second : Bool → Prop,
+        (∃ k, first k ∧ law k) ∧
+        (∃ k, second k) ∧
+        ¬ (∃ k, second k ∧ law k) := by
+  refine ⟨fun k => k = true, rfl, ?_, ?_, fun _ => True, fun k => k = false,
+    ⟨true, True.intro, rfl⟩, ⟨false, rfl⟩, ?_⟩
+  · intro impossible
+    cases impossible
+  · intro _ both
+    exact both.2 both.1
+  · rintro ⟨_, external, matched⟩
+    cases external.symm.trans matched
+
+/--
+The strict order is the order of a given proof certificate. In particular, a
+presupposed result cannot be an unresolved source of its own proof.
+-/
+theorem no_cycle_in_actual_proof_order {Node : Type}
+    (level : Node → Nat) {earlier later : Node}
+    (presentsResultFirst : level earlier < level later)
+    (dependsOnResultFirst : level later < level earlier) : False :=
+  Nat.lt_asymm presentsResultFirst dependsOnResultFirst
+
+#print axioms same_determination_law_with_and_without_external_match
+#print axioms no_cycle_in_actual_proof_order
+
 end PreliminariesOneAudit
 
 -- قبلي ٢، أصل الحق والنقل
@@ -1644,3 +1678,200 @@ theorem absent_transfer_does_not_entail_prohibition :
 #print axioms absent_transfer_does_not_entail_prohibition
 
 end WaslFasl.ObjectionReview
+
+namespace WaslFasl.PreliminariesMinusOneAudit
+
+-- ق2 2C47CBBF and 32DA3B3B. The full schema recovers and follows from
+-- arbitrary double-negation elimination, with no witness selector supplied.
+theorem q2_for_arbitrary_resources_iff_double_negation_elimination :
+    (∀ (Resource : Type) (domain predicate : Resource → Prop),
+      (¬ ∃ resource, domain resource ∧ ¬ predicate resource) →
+        ∀ resource, domain resource → predicate resource) ↔
+    (∀ proposition : Prop, ¬ ¬ proposition → proposition) := by
+  constructor
+  · intro general proposition doubleNegation
+    apply PriorMinusOne.q2_implies_double_negation_elimination
+      (fun predicate => general Unit (fun _ => True) predicate) proposition doubleNegation
+  · intro eliminate Resource domain predicate noFailure resource member
+    exact eliminate (predicate resource)
+      (PriorMinusOne.no_failure_yields_pointwise_double_negation
+        domain predicate noFailure resource member)
+
+#print axioms q2_for_arbitrary_resources_iff_double_negation_elimination
+
+end WaslFasl.PreliminariesMinusOneAudit
+
+namespace WaslFasl.PriorMinusOneModels
+
+-- القضية صفر 5 080587D7 and ق2 1E24DB58. Noncontradiction is forced
+-- at every world, and the same model distinguishes absent from refuted.
+theorem q2_countermodel_preserves_noncontradiction :
+    (∀ (predicate : World → Prop) (world : World),
+      ForcedNegation (fun point => predicate point ∧ ForcedNegation predicate point) world) ∧
+    ForcedNegation (FailureAt singletonTruth) .root ∧
+    ¬ UniversalAt singletonTruth .root ∧
+    ¬ ForcedNegation (UniversalAt singletonTruth) .root := by
+  refine ⟨?_, q2_countermodel.1, q2_countermodel.2, ?_⟩
+  · intro predicate world point _ conflict
+    exact conflict.2 point (extends_reflexive point) conflict.1
+  · intro refutedUniversal
+    apply refutedUniversal .left (Or.inl rfl)
+    exact fun _ => Or.inl rfl
+
+#print axioms q2_countermodel_preserves_noncontradiction
+
+end WaslFasl.PriorMinusOneModels
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- 01105, 01121, 01155 and 01299. The two interpretations have identical
+content, local status, individual and joint admission, and positive events.
+Even status variation at a fixed content does not decide the existence of a
+ruling about warrant transfer. -/
+theorem identical_epistemic_rules_apart_from_transfer_can_disagree_on_ruling :
+    ∃ silent blocked : Rules,
+      DifferentiatingAdmission silent ∧ DifferentiatingAdmission blocked ∧
+      (∀ state, ∃ first second, silent.status first state ≠ silent.status second state) ∧
+      silent.content = blocked.content ∧ silent.status = blocked.status ∧
+      silent.admission = blocked.admission ∧ silent.jointAdmission = blocked.jointAdmission ∧
+      silent.positiveEvent = blocked.positiveEvent ∧
+      ¬ AssignedRuling silent ∧ AssignedRuling blocked := by
+  have silentAdmission := differentiated_admission_without_transfer
+  have blockedAdmission : DifferentiatingAdmission Blocked := silentAdmission.1
+  refine ⟨Silent, Blocked, silentAdmission.1, blockedAdmission, ?_, rfl, rfl, rfl, rfl, rfl,
+    silentAdmission.2, prohibition_is_a_ruling_and_silence_is_not.1⟩
+  intro state
+  exact ⟨true, false, silentAdmission.1.2.2.1 state⟩
+
+#print axioms identical_epistemic_rules_apart_from_transfer_can_disagree_on_ruling
+
+end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesTwoAudit
+
+-- المبرهنة 8، الخطوات 2–7. Excluding a basis gives the double negation of
+-- finding a source at an actual, reachable right, even if source edges branch.
+theorem basis_absence_gives_double_negated_source {Node : Type} {right : Node → Prop}
+    {link : Node → Node → Prop} {node target : Node}
+    (actual : right node) (reachesTarget : Reaches link node target)
+    (noBasis : ¬ ∃ root, NonTransferredRight link right root ∧ Reaches link root target) :
+    ¬ ¬ (∃ source, link source node) := by
+  intro noSource
+  have hasNoSource : ∀ source, ¬ link source node :=
+    fun source isSource => noSource ⟨source, isSource⟩
+  exact noBasis ⟨node, ⟨actual, hasNoSource⟩, reachesTarget⟩
+
+-- A distinct sufficient route requires the accessibility of actual source
+-- dependence and an exhaustive local witness division. Neither finite lists
+-- nor an integer rank bound are required in this proof.
+theorem accessible_sources_have_reaching_basis {Node : Type} {right : Node → Prop}
+    {link : Node → Node → Prop}
+    (requiresActual : ∀ source target, link source target → right target → right source)
+    (divide : ∀ target, right target → (∀ source, ¬ link source target) ∨
+      (∃ source, link source target)) {node : Node}
+    (accessible : Acc link node) (actual : right node) :
+    ∃ root, NonTransferredRight link right root ∧ Reaches link root node := by
+  induction accessible with
+  | intro target _ priorCases =>
+    rcases divide target actual with noSource | ⟨source, isSource⟩
+    · exact ⟨target, ⟨actual, noSource⟩, .same⟩
+    · obtain ⟨root, independent, path⟩ :=
+        priorCases source isSource (requiresActual source target isSource actual)
+      exact ⟨root, independent, .along path isSource⟩
+
+-- Strict precedence and a known source at every node coexist with a failure
+-- of accessibility, so the second route's premise is substantive.
+theorem regress_sources_are_not_accessible (node : Nat) : ¬ Acc earlierTransfer node := by
+  intro accessible
+  induction accessible with
+  | intro target _ priorCases => exact priorCases (target + 1) rfl
+
+#print axioms basis_absence_gives_double_negated_source
+#print axioms accessible_sources_have_reaching_basis
+#print axioms regress_sources_are_not_accessible
+
+end WaslFasl.PreliminariesTwoAudit
+
+namespace WaslFasl.PreliminariesThreeRevision
+
+-- قبلي 3، القسم الرابع 18–22. A necessary condition can have a source
+-- distinct from the source of the warrant. That condition must still hold.
+theorem independent_warrant_does_not_waive_testability
+    {Warranted Testable IndependentGround : Prop}
+    (requiresTestability : Warranted → Testable)
+    (warrantFromGround : IndependentGround → Warranted)
+    (ground : IndependentGround) : Warranted ∧ Testable := by
+  have warrant := warrantFromGround ground
+  exact ⟨warrant, requiresTestability warrant⟩
+
+-- قبلي 3، القسم الرابع 5–9. Using a function in the refutation does
+-- rule out denying it in that act. A different conjunct needs its own proof.
+theorem denial_of_conjunction_at_a_preserved_conjunct
+    {UsedFunction FurtherClaim : Prop} (actualUse : UsedFunction) :
+    (¬ (UsedFunction ∧ FurtherClaim)) ↔ ¬ FurtherClaim := by
+  constructor
+  · intro denial further
+    exact denial ⟨actualUse, further⟩
+  · intro denial both
+    exact denial both.2
+
+#print axioms independent_warrant_does_not_waive_testability
+#print axioms denial_of_conjunction_at_a_preserved_conjunct
+
+end WaslFasl.PreliminariesThreeRevision
+
+namespace WaslFasl.ChapterOneFoundations
+
+-- T12 and proposition −2, step 17. Withdrawal proves double negation of
+-- the condition at a realized occurrence; the positive link has its own proof.
+theorem withdrawal_at_occurrence {Occurs Condition : Prop}
+    (withdraws : ¬ Condition → ¬ Occurs) (actual : Occurs) : ¬ ¬ Condition :=
+  fun absent => withdraws absent actual
+
+-- A single model preserves the positive link in every case, has a readiness
+-- case without a report, and has a report and readiness in a single state.
+theorem appearance_with_or_without_report :
+    ∃ (appearance report : Bool → Prop),
+      (∀ site, report site → appearance site) ∧
+      (appearance false ∧ ¬ report false) ∧
+      (appearance true ∧ report true) := by
+  exact ⟨fun _ => True, fun site => site = true, fun _ _ => True.intro,
+    ⟨True.intro, fun impossible => nomatch impossible⟩, ⟨True.intro, rfl⟩⟩
+
+-- Definition 12, steps 12 and 13. A conjunct and its whole can begin
+-- at the same time. The whole still loses its first conjunct if it is removed.
+theorem constituent_and_whole_can_begin_together :
+    ∃ (first other compound : Nat → Prop) (onset : Nat),
+      (∀ time, compound time ↔ first time ∧ other time) ∧
+      (first onset ∧ other onset ∧ compound onset) ∧
+      (∀ time, time < onset → ¬ first time ∧ ¬ compound time) := by
+  let first : Nat → Prop := fun time => time = 1
+  let other : Nat → Prop := fun _ => True
+  let compound : Nat → Prop := fun time => first time ∧ other time
+  refine ⟨first, other, compound, 1, fun _ => Iff.rfl,
+    ⟨rfl, True.intro, rfl, True.intro⟩, ?_⟩
+  intro time previous
+  have absent : ¬ first time := fun same => Nat.ne_of_lt previous same
+  exact ⟨absent, fun holds => absent holds.1⟩
+
+-- Proposition −1, steps 20 and 28. The intersection of the two positive
+-- coordinates and the three withdrawal tests all apply to the same report.
+theorem joint_constituents_of_same_report {Case : Type}
+    (occurs subjectTaken matterReported : Case → Prop)
+    (subjectOf : ∀ sameCase, occurs sameCase → subjectTaken sameCase)
+    (matterOf : ∀ sameCase, occurs sameCase → matterReported sameCase) :
+    ∀ sameCase,
+      Requires (occurs sameCase) (subjectTaken sameCase ∧ matterReported sameCase) ∧
+      (¬ (subjectTaken sameCase ∧ matterReported sameCase) → ¬ occurs sameCase) ∧
+      (¬ subjectTaken sameCase → ¬ occurs sameCase) ∧
+      (¬ matterReported sameCase → ¬ occurs sameCase) := by
+  intro sameCase
+  have parts := judgment_requires_subject_and_predicate (subjectOf sameCase) (matterOf sameCase)
+  exact ⟨parts.1, withdrawal_test parts.1, parts.2⟩
+
+#print axioms withdrawal_at_occurrence
+#print axioms appearance_with_or_without_report
+#print axioms constituent_and_whole_can_begin_together
+#print axioms joint_constituents_of_same_report
+
+end WaslFasl.ChapterOneFoundations
