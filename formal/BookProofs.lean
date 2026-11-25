@@ -2809,3 +2809,203 @@ theorem sound_reports_do_not_settle_every_determinate_predicate (state : Nat) :
 #print axioms sound_reports_do_not_settle_every_determinate_predicate
 
 end WaslFasl.PriorMinusOneModels.IncreasingVerification
+
+namespace WaslFasl.PreliminariesMinusOneAudit.Derivability
+
+open WaslFasl.PriorMinusOneModels.IncreasingVerification (Verified NegatedAt FailureAt
+  no_decisive_failure_coexists_with_negated_necessity verification_is_preserved)
+
+inductive Formula where
+  | atom (resource : Nat)
+  | bottom
+  | implies (antecedent consequent : Formula)
+  | both (first second : Formula)
+  | either (first second : Formula)
+  | all (body : Nat → Formula)
+  | exists_ (body : Nat → Formula)
+
+def Formula.negation (formula : Formula) : Formula := .implies formula .bottom
+
+def Forces : Formula → Nat → Prop
+  | .atom resource, state => Verified state resource
+  | .bottom, _ => False
+  | .implies first second, state =>
+    ∀ later, state ≤ later → Forces first later → Forces second later
+  | .both first second, state => Forces first state ∧ Forces second state
+  | .either first second, state => Forces first state ∨ Forces second state
+  | .all body, state => ∀ resource, Forces (body resource) state
+  | .exists_ body, state => ∃ resource, Forces (body resource) state
+
+theorem forces_persist {formula : Formula} {state later : Nat} (extendsState : state ≤ later)
+    (forced : Forces formula state) : Forces formula later := by
+  induction formula generalizing state later with
+  | atom => exact verification_is_preserved extendsState forced
+  | bottom => exact forced
+  | implies _ _ _ _ =>
+    intro future extendsLater antecedent
+    exact forced future (Nat.le_trans extendsState extendsLater) antecedent
+  | both _ _ first second =>
+    exact ⟨first extendsState forced.1, second extendsState forced.2⟩
+  | either _ _ first second =>
+    exact forced.elim (fun holds => Or.inl (first extendsState holds))
+      (fun holds => Or.inr (second extendsState holds))
+  | all _ perResource =>
+    exact fun resource => perResource resource extendsState (forced resource)
+  | exists_ _ perResource =>
+    obtain ⟨resource, holds⟩ := forced
+    exact ⟨resource, perResource resource extendsState holds⟩
+
+-- This fragment admits the book's constructive uses of witness introduction,
+-- universal instantiation, conjunction, explicit divisions, and preserved
+-- reductio (ت3 in the presence of its prior positive derivation).
+inductive Derivation : List Formula → Formula → Prop where
+  | given {assumptions formula} : formula ∈ assumptions → Derivation assumptions formula
+  | weaken {assumptions formula extra} :
+    Derivation assumptions formula → Derivation (extra :: assumptions) formula
+  | cut {assumptions premise formula} :
+    Derivation assumptions premise → Derivation (premise :: assumptions) formula →
+      Derivation assumptions formula
+  | impliesIntro {assumptions first second} :
+    Derivation (first :: assumptions) second → Derivation assumptions (.implies first second)
+  | impliesElim {assumptions first second} :
+    Derivation assumptions (.implies first second) → Derivation assumptions first →
+      Derivation assumptions second
+  | bottomElim {assumptions formula} :
+    Derivation assumptions .bottom → Derivation assumptions formula
+  | bothIntro {assumptions first second} :
+    Derivation assumptions first → Derivation assumptions second →
+      Derivation assumptions (.both first second)
+  | firstOfBoth {assumptions first second} :
+    Derivation assumptions (.both first second) → Derivation assumptions first
+  | secondOfBoth {assumptions first second} :
+    Derivation assumptions (.both first second) → Derivation assumptions second
+  | eitherLeft {assumptions first second} :
+    Derivation assumptions first → Derivation assumptions (.either first second)
+  | eitherRight {assumptions first second} :
+    Derivation assumptions second → Derivation assumptions (.either first second)
+  | eitherElim {assumptions first second formula} :
+    Derivation assumptions (.either first second) → Derivation (first :: assumptions) formula →
+      Derivation (second :: assumptions) formula → Derivation assumptions formula
+  | allIntro {assumptions body} :
+    (∀ resource, Derivation assumptions (body resource)) →
+      Derivation assumptions (.all body)
+  | allElim {assumptions body} (resource : Nat) :
+    Derivation assumptions (.all body) → Derivation assumptions (body resource)
+  | existsIntro {assumptions body} (resource : Nat) :
+    Derivation assumptions (body resource) → Derivation assumptions (.exists_ body)
+  | existsElim {assumptions body formula} :
+    Derivation assumptions (.exists_ body) →
+      (∀ resource, Derivation (body resource :: assumptions) formula) →
+        Derivation assumptions formula
+  | preservedReductio {assumptions formula} :
+    Derivation assumptions formula →
+      Derivation (formula.negation :: assumptions) .bottom → Derivation assumptions formula
+
+-- The sole admitted principle is available for every formula in every context.
+theorem noncontradiction_in_context (assumptions : List Formula) (formula : Formula) :
+    Derivation assumptions (Formula.negation (.both formula formula.negation)) := by
+  apply Derivation.impliesIntro
+  have pair : Derivation (.both formula formula.negation :: assumptions)
+      (.both formula formula.negation) := Derivation.given (List.Mem.head assumptions)
+  exact Derivation.impliesElim (Derivation.secondOfBoth pair) (Derivation.firstOfBoth pair)
+
+private def Satisfied (assumptions : List Formula) (state : Nat) : Prop :=
+  ∀ formula ∈ assumptions, Forces formula state
+
+private theorem satisfy_cons {state : Nat} {formula : Formula} {assumptions : List Formula}
+    (forced : Forces formula state) (satisfied : Satisfied assumptions state) :
+    Satisfied (formula :: assumptions) state := by
+  intro item membership
+  cases membership with
+  | head => exact forced
+  | tail _ priorMembership => exact satisfied item priorMembership
+
+theorem derivation_preserves_forcing {assumptions : List Formula} {formula : Formula}
+    (proof : Derivation assumptions formula) {state : Nat}
+    (satisfied : Satisfied assumptions state) : Forces formula state := by
+  induction proof generalizing state with
+  | given membership => exact satisfied _ membership
+  | weaken _ previous => exact previous (fun item membership =>
+      satisfied item (List.Mem.tail _ membership))
+  | cut _ _ premise rest => exact rest (satisfy_cons (premise satisfied) satisfied)
+  | impliesIntro _ consequent =>
+    intro later extendsState antecedent
+    exact consequent (satisfy_cons antecedent (fun item membership =>
+      forces_persist extendsState (satisfied item membership)))
+  | impliesElim _ _ implication antecedent =>
+    exact implication satisfied state (Nat.le_refl state) (antecedent satisfied)
+  | bottomElim _ contradiction => exact False.elim (contradiction satisfied)
+  | bothIntro _ _ first second => exact ⟨first satisfied, second satisfied⟩
+  | firstOfBoth _ combined => exact (combined satisfied).1
+  | secondOfBoth _ combined => exact (combined satisfied).2
+  | eitherLeft _ first => exact Or.inl (first satisfied)
+  | eitherRight _ second => exact Or.inr (second satisfied)
+  | eitherElim _ _ _ divided first second =>
+    exact (divided satisfied).elim
+      (fun holds => first (satisfy_cons holds satisfied))
+      (fun holds => second (satisfy_cons holds satisfied))
+  | allIntro _ universal => exact fun resource => universal resource satisfied
+  | allElim resource _ universal => exact universal satisfied resource
+  | existsIntro resource _ witness => exact ⟨resource, witness satisfied⟩
+  | existsElim _ _ witnessed perResource =>
+    obtain ⟨resource, witness⟩ := witnessed satisfied
+    exact perResource resource (satisfy_cons witness satisfied)
+  | preservedReductio _ _ original _ => exact original satisfied
+
+-- Later lemma proofs may use any earlier lemma already added to the context.
+-- This records well-ordered addition without an unproved extra premise.
+inductive DerivedContext (base : List Formula) : List Formula → Prop where
+  | start : DerivedContext base base
+  | add {assumptions formula} :
+    DerivedContext base assumptions → Derivation assumptions formula →
+      DerivedContext base (formula :: assumptions)
+
+private theorem intermediate_lemmas_preserve_forcing {base assumptions : List Formula}
+    (extended : DerivedContext base assumptions) {state : Nat}
+    (satisfied : Satisfied base state) : Satisfied assumptions state := by
+  induction extended with
+  | start => exact satisfied
+  | add _ proof prior =>
+    exact satisfy_cons (derivation_preserves_forcing proof prior) prior
+
+def noDecisiveFailure : Formula :=
+  Formula.negation (.exists_ (fun resource => (Formula.atom resource).negation))
+def necessary : Formula := .all Formula.atom
+
+theorem no_decisive_failure_forced (state : Nat) : Forces noDecisiveFailure state := by
+  change NegatedAt FailureAt state
+  exact (no_decisive_failure_coexists_with_negated_necessity state).1
+
+theorem necessity_not_forced (state : Nat) : ¬ Forces necessary state := by
+  intro uniform
+  exact Nat.lt_irrefl state (uniform state)
+
+private def counterexample_state : Satisfied [noDecisiveFailure] 0 :=
+  satisfy_cons (no_decisive_failure_forced 0)
+    (fun _ membership => nomatch membership)
+
+-- The formula is a full-domain instance of Q2, not a subclaim about a
+-- selected class of predicates. Any claimed uniform proof must yield it.
+theorem q2_instance_is_not_derivable :
+    ¬ Derivation [] (.implies noDecisiveFailure necessary) := by
+  intro alleged
+  have forced := derivation_preserves_forcing alleged
+    (state := 0) (fun _ membership => nomatch membership)
+  exact necessity_not_forced 0 (forced 0 (Nat.le_refl 0) (no_decisive_failure_forced 0))
+
+theorem no_number_of_derived_lemmas_repairs_q2 {assumptions : List Formula}
+    (extended : DerivedContext [noDecisiveFailure] assumptions) :
+    ¬ Derivation assumptions necessary := by
+  intro alleged
+  have satisfied := intermediate_lemmas_preserve_forcing extended counterexample_state
+  exact necessity_not_forced 0 (derivation_preserves_forcing alleged satisfied)
+
+#print axioms noncontradiction_in_context
+#print axioms forces_persist
+#print axioms derivation_preserves_forcing
+#print axioms no_decisive_failure_forced
+#print axioms necessity_not_forced
+#print axioms q2_instance_is_not_derivable
+#print axioms no_number_of_derived_lemmas_repairs_q2
+
+end WaslFasl.PreliminariesMinusOneAudit.Derivability

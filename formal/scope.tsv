@@ -187,3 +187,10 @@ WaslFasl.PreliminariesMinusOneAudit.necessity_of_refutative_judgments_without_fa
 WaslFasl.PreliminariesMinusOneAudit.q2_in_every_direction_iff_stability_at_each_resource	2C47CBBF 66E3A76D 32DA3B3B 782E2A97 1E24DB58	ثبوت اتجاه ق٢ لمحمول معيّن على كل جهة يكافئ ثبوت انتقال كل مورد من نفي نفي المحمول إلى ثبوته
 WaslFasl.PreliminariesMinusOneAudit.exhaustive_disjunction_cannot_be_refuted	606F792E 321D7EE1	فرض نفي الفصل بين الإثبات والسلب يرد برد طرفيه، ويثبت منه نفي نفي الفصل
 WaslFasl.PriorMinusOneModels.IncreasingVerification.sound_reports_do_not_settle_every_determinate_predicate	59601801 32DA3B3B 606F792E 419E8036 7B1F6E2E 321D7EE1	يجتمع حصر هيئة التقارير الصحيحة المنجزة مع ثبوت تقرير منع الشاهد ورفع الكلية وغياب تقرير صحيح يثبت المحمول المعيّن أو يسلبه
+WaslFasl.PreliminariesMinusOneAudit.Derivability.noncontradiction_in_context	0098168D 080587D7	اشتقاق امتناع اجتماع كل حكم ورفعه في كل سياق بالقواعد الممثلة
+WaslFasl.PreliminariesMinusOneAudit.Derivability.forces_persist	57661B81 59601801 791F13D5	تحقق المحمول أو الصيغة المركبة محفوظ بالانتقال إلى رتبة لاحقة في النموذج ذي المجال الثابت
+WaslFasl.PreliminariesMinusOneAudit.Derivability.derivation_preserves_forcing	5FDD36D8 080587D7 41F03316 48EF22CC 0BFD15C7 467BABEB 324AA639 47ECB563	سلامة قواعد الاشتقاق المختبرة بما فيها تقديم الشاهد وتعميم المورد وفصل القسمة المثبتة والخلف الحافظ للموجب
+WaslFasl.PreliminariesMinusOneAudit.Derivability.no_decisive_failure_forced	59601801 4097CB62	تحقق فرض امتناع الشاهد في رتبة النموذج ومطابقة صيغته لدلالة شاهد الفشل
+WaslFasl.PreliminariesMinusOneAudit.Derivability.necessity_not_forced	57661B81 5685D25A 1E24DB58	انتفاء الضرورة في الرتبة نفسها بإخفاق الكلية في المورد المقابل للرتبة
+WaslFasl.PreliminariesMinusOneAudit.Derivability.q2_instance_is_not_derivable	2C47CBBF 59601801 32DA3B3B 1E24DB58	امتناع اشتقاق الصيغة ذات المجال التام من ق٢ في القواعد الممثلة، وهي حالة لازمة لصحة العموم
+WaslFasl.PreliminariesMinusOneAudit.Derivability.no_number_of_derived_lemmas_repairs_q2	0BFD15C7 59601801 32DA3B3B 782E2A97	حفظ تحقق السياق على امتداد أي سلسلة من النتائج الوسيطة ذات أدلة في القواعد نفسها
