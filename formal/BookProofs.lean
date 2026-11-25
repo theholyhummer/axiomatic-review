@@ -1875,3 +1875,750 @@ theorem joint_constituents_of_same_report {Case : Type}
 #print axioms joint_constituents_of_same_report
 
 end WaslFasl.ChapterOneFoundations
+
+-- القضية صفر، التقرير في صدق القضية وما يأخذه من موضوعها
+namespace WaslFasl.ChapterOne.PropositionZero
+
+open WaslFasl.ChapterOneFoundations
+
+inductive ExpressionForm where
+  | mentalComposite
+  | verbalComposite
+  | other
+
+structure Claim (Meaning : Type) where
+  meaning : Meaning
+  form : ExpressionForm
+
+inductive Matter where
+  | truth
+  | suspension
+
+abbrev Report (Meaning Respect : Type) := Judgment (Claim Meaning) Matter Respect
+
+-- The two inferential fields are the positive links from propositions −1 and −2.
+-- At each occurrence the respect includes the operative standpoint and occasion.
+structure Grounds (Meaning Respect : Type) where
+  occurs : Report Meaning Respect → Prop
+  taken : Claim Meaning → Respect → Prop
+  present : Claim Meaning → Respect → Prop
+  aptForJudgment : Claim Meaning → Respect → Prop
+  conceivable : Claim Meaning → Respect → Prop
+  takesSubject : ∀ j, occurs j → taken j.subject j.respect
+  disclosesSubject : ∀ q r, taken q r →
+    present q r ∧ aptForJudgment q r ∧ conceivable q r
+
+variable {Meaning Respect : Type}
+
+def TruthJudgment (g : Grounds Meaning Respect) (j : Report Meaning Respect) : Prop :=
+  g.occurs j ∧ j.content = .truth
+
+-- Definition 11 supplies a functional name for the act of reporting.
+def UsesIntellect (g : Grounds Meaning Respect) (j : Report Meaning Respect) : Prop :=
+  ∃ polarity, g.occurs j ∧ j.polarity = polarity
+
+-- The relevant presence is the claim's presence in the very respect of its taking.
+def MentalPresence (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect) : Prop :=
+  g.present q r ∧ g.aptForJudgment q r
+
+def Appears (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect) : Prop :=
+  MentalPresence g q r ∧ g.conceivable q r
+
+def JudgingRelation (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (m : Matter) (r : Respect) : Prop :=
+  ∃ j, g.occurs j ∧ j.subject = q ∧ j.content = m ∧ j.respect = r
+
+def TruthEligible (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect) : Prop :=
+  g.aptForJudgment q r ∧ ∃ j : Report Meaning Respect,
+    j.subject = q ∧ j.respect = r ∧ j.content = .truth
+
+-- M1. Both terms must concern one coordinate and one proposition.
+theorem incompatible_at_same_respect {P : Prop} (affirmed : P) (denied : ¬ P) : False :=
+  denied affirmed
+
+-- M2 and T1. An actual report has precisely a formal polarity, independently
+-- of whether the corresponding proposition is true or already known.
+theorem actual_polarity_partition (j : Report Meaning Respect) :
+    (j.polarity = .affirmation ∨ j.polarity = .negation) ∧
+      ¬ (j.polarity = .affirmation ∧ j.polarity = .negation) := by
+  refine ⟨report_has_either_form j, ?_⟩
+  rintro ⟨affirmed, denied⟩
+  have impossible : Polarity.affirmation = Polarity.negation := affirmed.symm.trans denied
+  exact nomatch impossible
+
+-- T2, proof 2−12. A positive occurrence of either form supplies the required act.
+theorem uses_intellect_via_actual_polarity (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (actual : g.occurs j) : UsesIntellect g j := by
+  cases (actual_polarity_partition j).1 with
+  | inl affirmative => exact ⟨.affirmation, actual, affirmative⟩
+  | inr negative => exact ⟨.negation, actual, negative⟩
+
+theorem no_occurrence_without_intellectual_act (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) : ¬ UsesIntellect g j → ¬ g.occurs j :=
+  withdrawal_test (uses_intellect_via_actual_polarity g j)
+
+-- T5. The prior positive route provides presence of the actual object before
+-- the adverse hypothesis is introduced. It licenses no claim of external truth.
+theorem present_through_own_taking (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect)
+    (taking : g.taken q r) : MentalPresence g q r :=
+  let result := g.disclosesSubject q r taking
+  ⟨result.1, result.2.1⟩
+
+-- T3 and T4, and proof 20−21.
+theorem taking_yields_appearance (g : Grounds Meaning Respect) (q : Claim Meaning)
+    (r : Respect) (taking : g.taken q r) : Appears g q r :=
+  ⟨present_through_own_taking g q r taking, (g.disclosesSubject q r taking).2.2⟩
+
+theorem appearing_is_conceivable (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect)
+    (appears : Appears g q r) : g.conceivable q r :=
+  appears.2
+
+-- M3 and T6. The report's relation has two coordinates from the same occurrence.
+theorem actual_judging_relation (g : Grounds Meaning Respect) (j : Report Meaning Respect)
+    (actual : g.occurs j) :
+    g.taken j.subject j.respect ∧ JudgingRelation g j.subject j.content j.respect :=
+  ⟨g.takesSubject j actual, ⟨j, actual, rfl, rfl, rfl⟩⟩
+
+theorem judging_relation_takes_own_subject (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (m : Matter) (r : Respect) (relation : JudgingRelation g q m r) :
+    g.taken q r := by
+  obtain ⟨j, actual, subject, _matter, respect⟩ := relation
+  have taking := g.takesSubject j actual
+  simpa only [subject, respect] using taking
+
+theorem withdrawing_subject_withdraws_judging_relation (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (m : Matter) (r : Respect) :
+    ¬ g.taken q r → ¬ JudgingRelation g q m r :=
+  withdrawal_test (judging_relation_takes_own_subject g q m r)
+
+-- T7. Form of a claim and ability for a truth report. Actuality warrants
+-- eligibility in the same respect. The reverse implication is separate.
+def InitiallyClassifiedComposition (q : Claim Meaning) : Prop :=
+  q.form = .mentalComposite ∨ q.form = .verbalComposite
+
+theorem claim_form_cases (q : Claim Meaning) (givenComposition : q.form ≠ .other) :
+    InitiallyClassifiedComposition q := by
+  cases form : q.form with
+  | mentalComposite => exact Or.inl form
+  | verbalComposite => exact Or.inr form
+  | other => exact (givenComposition form).elim
+
+theorem actual_truth_report_is_eligible (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (truth : TruthJudgment g j) :
+    TruthEligible g j.subject j.respect :=
+  ⟨(present_through_own_taking g j.subject j.respect (g.takesSubject j truth.1)).2,
+    j, rfl, rfl, truth.2⟩
+
+theorem truth_report_requires_rational_act_and_mental_presence (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (truth : TruthJudgment g j) :
+    UsesIntellect g j ∧ MentalPresence g j.subject j.respect ∧ Appears g j.subject j.respect := by
+  have actual := truth.1
+  have exercise := uses_intellect_via_actual_polarity g j actual
+  have taking := (actual_judging_relation g j actual).1
+  exact ⟨exercise, present_through_own_taking g j.subject j.respect taking,
+    taking_yields_appearance g j.subject j.respect taking⟩
+
+theorem mental_withdrawal_suppresses_relation_and_truth_report (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (absent : ¬ MentalPresence g j.subject j.respect) :
+    ¬ g.taken j.subject j.respect ∧ ¬ JudgingRelation g j.subject j.content j.respect ∧
+      ¬ TruthJudgment g j := by
+  have unseized := withdrawal_test (present_through_own_taking g j.subject j.respect) absent
+  have unrelated := withdrawing_subject_withdraws_judging_relation g j.subject j.content
+    j.respect unseized
+  exact ⟨unseized, unrelated, fun truth => unrelated (actual_judging_relation g j truth.1).2⟩
+
+theorem impossible_truth_report_with_either_requirement_removed (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect)
+    (adverse : ¬ UsesIntellect g j ∨ ¬ MentalPresence g j.subject j.respect) :
+    ¬ TruthJudgment g j := by
+  intro judgment
+  obtain ⟨exercise, present, _⟩ :=
+    truth_report_requires_rational_act_and_mental_presence g j judgment
+  cases adverse with
+  | inl deniesExercise => exact incompatible_at_same_respect exercise deniesExercise
+  | inr deniesPresence => exact incompatible_at_same_respect present deniesPresence
+
+-- Knowledge of truth as actually settling the polarity of this truth attribution.
+-- Knowledge interpreted as a capacity or a disposition needs a separate bridge.
+def SettledTruthStatus (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect) : Prop :=
+  JudgingRelation g q .truth r
+
+theorem settled_truth_contains_actual_attribution (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (r : Respect) (settled : SettledTruthStatus g q r) :
+    ∃ j, TruthJudgment g j ∧ j.subject = q ∧ j.respect = r := by
+  obtain ⟨j, occurs, subject, truth, respect⟩ := settled
+  exact ⟨j, ⟨occurs, truth⟩, subject, respect⟩
+
+theorem no_settled_truth_without_attribution (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (r : Respect)
+    (without : ¬ ∃ j, TruthJudgment g j ∧ j.subject = q ∧ j.respect = r) :
+    ¬ SettledTruthStatus g q r :=
+  withdrawal_test (settled_truth_contains_actual_attribution g q r) without
+
+-- Objections A and Y. Denial supplies the adverse hypothesis for the very
+-- occurrence whose subject and rational exercise are available positively.
+theorem actual_truth_denial_retains_exercise_and_subject (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (negativeReport : TruthJudgment g j)
+    (_polarity : j.polarity = .negation) :
+    UsesIntellect g j ∧ MentalPresence g j.subject j.respect :=
+  let retained := truth_report_requires_rational_act_and_mental_presence g j negativeReport
+  ⟨retained.1, retained.2.1⟩
+
+-- Objection B. The function of a mere sound/inscription is kept distinct
+-- from a truth judgment made by a speaker through that token.
+theorem lexical_token_without_meaning_not_a_truth_report {Token : Type}
+    (g : Grounds Meaning Respect) (expresses : Token → Claim Meaning → Prop)
+    (judgesBy : Token → Report Meaning Respect → Prop)
+    (tiesToContent : ∀ token j, judgesBy token j → expresses token j.subject)
+    (token : Token) (withoutMeaning : ¬ ∃ q, expresses token q) :
+    (¬ ∃ j, judgesBy token j ∧ TruthJudgment g j) :=
+  fun ⟨j, mediated, _⟩ => withoutMeaning ⟨j.subject, tiesToContent token j mediated⟩
+
+theorem meaningful_token_with_actual_truth_report (g : Grounds Meaning Respect)
+    (j : Report Meaning Respect) (actualTruth : TruthJudgment g j) :
+    MentalPresence g j.subject j.respect :=
+  (truth_report_requires_rational_act_and_mental_presence g j actualTruth).2.1
+
+-- Objections D and E. The same positive link continues to operate with an
+-- arbitrary external property or counterpart in the comparison.
+theorem rational_report_compatible_with_external_absence (g : Grounds Meaning Respect)
+    (outside : Claim Meaning → Prop) (j : Report Meaning Respect)
+    (actualTruth : TruthJudgment g j) (exteriorAbsent : ¬ outside j.subject) :
+    MentalPresence g j.subject j.respect ∧ ¬ outside j.subject :=
+  ⟨meaningful_token_with_actual_truth_report g j actualTruth, exteriorAbsent⟩
+
+-- Objection W. Removing presence at a fixed site must remove the same taking.
+theorem taking_cannot_stand_with_mental_absence (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (r : Respect) (taking : g.taken q r)
+    (absent : ¬ MentalPresence g q r) : False :=
+  incompatible_at_same_respect (present_through_own_taking g q r taking) absent
+
+-- Objection H (doubt). The perception of possibilities can retain the subject.
+-- An actual report about suspension has its own matter and rational exercise.
+theorem doubt_as_present_or_reported (g : Grounds Meaning Respect) (q : Claim Meaning) (r : Respect)
+    (specification : Appears g q r ∨ JudgingRelation g q .suspension r) :
+    MentalPresence g q r ∧
+      (JudgingRelation g q .suspension r → ∃ j,
+        j.subject = q ∧ j.respect = r ∧ j.content = .suspension ∧ UsesIntellect g j) := by
+  have present : MentalPresence g q r := by
+    cases specification with
+    | inl perceived => exact perceived.1
+    | inr related =>
+      exact present_through_own_taking g q r
+        (judging_relation_takes_own_subject g q .suspension r related)
+  refine ⟨present, ?_⟩
+  rintro ⟨j, actual, subject, suspension, position⟩
+  exact ⟨j, subject, position, suspension, uses_intellect_via_actual_polarity g j actual⟩
+
+-- Objection T. Inquiry by inference is a separate relation on the act.
+theorem direct_report_uses_intellect_without_inferential_process
+    (g : Grounds Meaning Respect) (requiresInference : Report Meaning Respect → Prop)
+    (j : Report Meaning Respect) (actualTruth : TruthJudgment g j)
+    (direct : ¬ requiresInference j) : UsesIntellect g j ∧ ¬ requiresInference j :=
+  ⟨(truth_report_requires_rational_act_and_mental_presence g j actualTruth).1, direct⟩
+
+-- Objection K. A bare appearance supplies presence, not an actual attribution.
+theorem appearance_preserves_mental_presence (g : Grounds Meaning Respect)
+    (q : Claim Meaning) (r : Respect) (appears : Appears g q r) :
+    MentalPresence g q r :=
+  appears.1
+
+-- A concrete structure tests several equivocations: an appearing claim can
+-- lack an actual truth report, presence can lack an external counterpart or
+-- full comprehension, and a suspensive report is not a report of truth.
+private def fixedClaim : Claim Unit := ⟨(), .mentalComposite⟩
+
+private def fixedReport (matter : Matter) : Report Unit Unit :=
+  ⟨fixedClaim, matter, (), .affirmation⟩
+
+private def quietGrounds : Grounds Unit Unit where
+  occurs j := j.content = .suspension
+  taken _ _ := True
+  present _ _ := True
+  aptForJudgment _ _ := True
+  conceivable _ _ := True
+  takesSubject _ _ := True.intro
+  disclosesSubject _ _ _ := ⟨True.intro, True.intro, True.intro⟩
+
+theorem mere_appearance_eligibility_and_suspension_do_not_settle_truth_status :
+    ∃ (g : Grounds Unit Unit) (q : Claim Unit) (r : Unit),
+      Appears g q r ∧ TruthEligible g q r ∧ JudgingRelation g q .suspension r ∧
+      ¬ ∃ j, TruthJudgment g j ∧ j.subject = q ∧ j.respect = r := by
+  refine ⟨quietGrounds, fixedClaim, (), ⟨⟨True.intro, True.intro⟩, True.intro⟩,
+    ⟨True.intro, fixedReport .truth, rfl, rfl, rfl⟩,
+    ⟨fixedReport .suspension, rfl, rfl, rfl, rfl⟩, ?_⟩
+  rintro ⟨j, ⟨suspended, truth⟩, _, _⟩
+  have differentMatter : Matter.truth = Matter.suspension := truth.symm.trans suspended
+  exact nomatch differentMatter
+
+theorem presence_does_not_entail_external_reference_or_exhaustive_understanding :
+    ∃ (g : Grounds Unit Unit) (q : Claim Unit) (r : Unit)
+      (external exhaustive : Claim Unit → Prop),
+      MentalPresence g q r ∧ ¬ external q ∧ ¬ exhaustive q :=
+  ⟨quietGrounds, fixedClaim, (), fun _ => False, fun _ => False, ⟨True.intro, True.intro⟩, id, id⟩
+
+-- Objection C and the annex. Sensory exhibition may provide presence. The
+-- same proof for an actual attribution applies regardless of its delivery.
+theorem sensory_delivery_of_report_leaves_its_function (g : Grounds Meaning Respect)
+    (deliveredBySense : Report Meaning Respect → Prop) (j : Report Meaning Respect)
+    (sensory : deliveredBySense j) (truth : TruthJudgment g j) :
+    deliveredBySense j ∧ UsesIntellect g j ∧ MentalPresence g j.subject j.respect :=
+  let result := truth_report_requires_rational_act_and_mental_presence g j truth
+  ⟨sensory, result.1, result.2.1⟩
+
+
+-- A token may itself be the taken subject in a judgment with a distinct respect.
+theorem token_as_subject_is_not_its_unexpressed_content {Token : Type}
+    (g : Grounds Meaning Respect) (asClaim : Token → Claim Meaning) (token : Token)
+    (j : Report Meaning Respect) (truth : TruthJudgment g j) (subject : j.subject = asClaim token) :
+    MentalPresence g (asClaim token) j.respect := by
+  exact subject ▸ meaningful_token_with_actual_truth_report g j truth
+
+-- Q0 T7. The form of the actual report leaves intrinsic constitution open.
+private def reportingGrounds : Grounds Unit Unit :=
+  { quietGrounds with
+    occurs := fun _ => True
+    takesSubject := fun _ _ => True.intro }
+
+theorem composition_of_verdict_does_not_entail_composition_of_subject :
+    ∃ (g : Grounds Unit Unit) (j : Report Unit Unit),
+      TruthJudgment g j ∧ TruthEligible g j.subject j.respect ∧
+      JudgingRelation g j.subject j.content j.respect ∧
+      ¬ InitiallyClassifiedComposition j.subject := by
+  let j : Report Unit Unit := ⟨⟨(), .other⟩, .truth, (), .affirmation⟩
+  have truth : TruthJudgment reportingGrounds j := ⟨True.intro, rfl⟩
+  refine ⟨reportingGrounds, j, truth, actual_truth_report_is_eligible reportingGrounds j truth,
+    (actual_judging_relation reportingGrounds j truth.1).2, ?_⟩
+  intro classed
+  cases classed with
+  | inl mental => exact nomatch mental
+  | inr verbal => exact nomatch verbal
+
+-- Evaluating an attributed description does not identify its event with the
+-- event being described. This tests the withdrawn metajudgment argument.
+theorem mental_act_of_reporting_does_not_transfer_to_its_object :
+    ∃ judged usesFaculty : Bool → Prop,
+      judged true ∧ judged false ∧ usesFaculty true ∧ ¬ usesFaculty false :=
+  ⟨fun _ => True, fun site => site = true,
+    True.intro, True.intro, rfl, fun impossible => nomatch impossible⟩
+
+-- Factivity by itself does not turn arbitrary knowledge into an occurring verdict.
+theorem factive_truth_knowledge_does_not_give_an_actual_verdict_by_itself :
+    ∃ knows truth reports presence : Bool → Prop,
+      (∀ site, knows site → truth site) ∧
+      (∀ site, reports site → presence site) ∧
+      reports true ∧ knows false ∧ ¬ reports false :=
+  ⟨fun _ => True, fun _ => True, fun site => site = true, fun site => site = true,
+    fun _ _ => True.intro, fun _ report => report, rfl, True.intro,
+    fun impossible => nomatch impossible⟩
+
+#print axioms incompatible_at_same_respect
+#print axioms actual_polarity_partition
+#print axioms uses_intellect_via_actual_polarity
+#print axioms no_occurrence_without_intellectual_act
+#print axioms present_through_own_taking
+#print axioms taking_yields_appearance
+#print axioms appearing_is_conceivable
+#print axioms actual_judging_relation
+#print axioms judging_relation_takes_own_subject
+#print axioms withdrawing_subject_withdraws_judging_relation
+#print axioms claim_form_cases
+#print axioms actual_truth_report_is_eligible
+#print axioms truth_report_requires_rational_act_and_mental_presence
+#print axioms mental_withdrawal_suppresses_relation_and_truth_report
+#print axioms impossible_truth_report_with_either_requirement_removed
+#print axioms settled_truth_contains_actual_attribution
+#print axioms no_settled_truth_without_attribution
+#print axioms actual_truth_denial_retains_exercise_and_subject
+#print axioms lexical_token_without_meaning_not_a_truth_report
+#print axioms meaningful_token_with_actual_truth_report
+#print axioms rational_report_compatible_with_external_absence
+#print axioms taking_cannot_stand_with_mental_absence
+#print axioms doubt_as_present_or_reported
+#print axioms direct_report_uses_intellect_without_inferential_process
+#print axioms appearance_preserves_mental_presence
+#print axioms mere_appearance_eligibility_and_suspension_do_not_settle_truth_status
+#print axioms presence_does_not_entail_external_reference_or_exhaustive_understanding
+#print axioms sensory_delivery_of_report_leaves_its_function
+#print axioms token_as_subject_is_not_its_unexpressed_content
+#print axioms composition_of_verdict_does_not_entail_composition_of_subject
+#print axioms mental_act_of_reporting_does_not_transfer_to_its_object
+#print axioms factive_truth_knowledge_does_not_give_an_actual_verdict_by_itself
+
+end WaslFasl.ChapterOne.PropositionZero
+
+-- ق٠٫٥، النسبة العقلية في فعل الأخذ المعيّن
+
+namespace WaslFasl.MentalRelation
+
+inductive Role where
+  | whatTo
+  | whatBy
+
+/-- A presentation can register a term without making a connection. A made
+connection has a term for each role. Terms may themselves be complex. -/
+inductive Presentation (Term : Type) where
+  | isolated (term : Term)
+  | connects (whatTo whatBy : Term)
+
+structure Taking (Act Term Respect : Type) where
+  act : Act
+  respect : Respect
+  presentation : Presentation Term
+
+def IsConnection {Act Term Respect : Type} (taking : Taking Act Term Respect) : Prop :=
+  ∃ whatTo whatBy, taking.presentation = .connects whatTo whatBy
+
+/-- Occupation of a role is relative to the presentation made in this act and
+respect. The same term can occupy more than one role. -/
+inductive Occupies {Term : Type} : Presentation Term → Role → Term → Prop where
+  | whatTo (first second : Term) : Occupies (.connects first second) .whatTo first
+  | whatBy (first second : Term) : Occupies (.connects first second) .whatBy second
+
+def Endpoint {Act Term Respect : Type} (taking : Taking Act Term Respect)
+    (role : Role) (term : Term) : Prop :=
+  Occupies taking.presentation role term
+
+def ActualInTaking {Act Term Respect : Type} (taking : Taking Act Term Respect)
+    (term : Term) : Prop :=
+  ∃ role, Endpoint taking role term
+
+def AppearsInTaking {Act Term Respect : Type} (taking : Taking Act Term Respect) (term : Term) :
+    Prop :=
+  taking.presentation = .isolated term ∨ ActualInTaking taking term
+
+def HasBothRoles {Act Term Respect : Type} (taking : Taking Act Term Respect) : Prop :=
+  ∃ first second, Endpoint taking .whatTo first ∧ Endpoint taking .whatBy second
+
+def RoleDistinctness {Act Term Respect : Type} (taking : Taking Act Term Respect) : Prop :=
+  HasBothRoles taking ∧ Role.whatTo ≠ Role.whatBy
+
+-- M1. The negation applies to the same taking and the same predicate.
+theorem same_taking_contradiction {Act Term Respect : Type}
+    (predicate : Taking Act Term Respect → Prop) {taking : Taking Act Term Respect}
+    (affirmed : predicate taking) (denied : ¬ predicate taking) : False :=
+  denied affirmed
+
+-- M2/T3. The exhaustive division available for the form of a completed judgment.
+theorem completed_judgment_form {Subject Matter Respect : Type}
+    (judgment : ChapterOneFoundations.Judgment Subject Matter Respect) :
+    judgment.polarity = .affirmation ∨ judgment.polarity = .negation :=
+  ChapterOneFoundations.report_has_either_form judgment
+
+-- M3/T1 and steps 1–4. The source act of an actual taking is provided by the taking.
+theorem connection_has_constitutive_act {Act Term Respect : Type}
+    (taking : Taking Act Term Respect) (_link : IsConnection taking) :
+    ∃ constituentAct, taking.act = constituentAct :=
+  ⟨taking.act, rfl⟩
+
+-- T5 and steps 2, 18, 31. The two occupants are extracted from the formed connection.
+theorem connection_exhibits_roles {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} (connected : IsConnection taking) :
+    HasBothRoles taking := by
+  rcases connected with ⟨first, second, form⟩
+  refine ⟨first, second, ?_, ?_⟩
+  · unfold Endpoint
+    rw [form]
+    exact Occupies.whatTo first second
+  · unfold Endpoint
+    rw [form]
+    exact Occupies.whatBy first second
+
+-- T6. Role occupation entails that this very taking has a formed connection.
+theorem occupation_exhibits_connection {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (occupied : Endpoint taking role term) : IsConnection taking := by
+  cases taking with
+  | mk act respect presentation =>
+    change Occupies presentation role term at occupied
+    cases occupied <;> exact ⟨_, _, rfl⟩
+
+theorem formed_connection_iff_occupied_roles {Act Term Respect : Type}
+    (taking : Taking Act Term Respect) : IsConnection taking ↔ HasBothRoles taking :=
+  ⟨connection_exhibits_roles, fun ⟨_, _, occupied, _⟩ => occupation_exhibits_connection occupied⟩
+
+-- T7. Realization in this taking is witnessed by the occupying role.
+theorem endpoint_realized_in_same_taking {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (occupied : Endpoint taking role term) : ActualInTaking taking term :=
+  ⟨role, occupied⟩
+
+-- M6/T4. The appearing side of a link is present as the same term in its role.
+theorem endpoint_appears_in_same_taking {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (occupied : Endpoint taking role term) : AppearsInTaking taking term :=
+  Or.inr (endpoint_realized_in_same_taking occupied)
+
+-- M4/T2. The term already occupying a role can be considered separately.
+theorem endpoint_available_for_isolated_consideration {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (_occupied : Endpoint taking role term) :
+    ∃ consideration : Taking Act Term Respect,
+      consideration.respect = taking.respect ∧ AppearsInTaking consideration term :=
+  ⟨⟨taking.act, taking.respect, .isolated term⟩, rfl, Or.inl rfl⟩
+
+-- Steps 5–12 and the first clause of the proposition.
+theorem both_endpoints_realized {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} (connected : IsConnection taking) :
+    ∃ first second, Endpoint taking .whatTo first ∧ Endpoint taking .whatBy second ∧
+      ActualInTaking taking first ∧ ActualInTaking taking second := by
+  rcases connection_exhibits_roles connected with ⟨first, second, atFirst, atSecond⟩
+  exact ⟨first, second, atFirst, atSecond, endpoint_realized_in_same_taking atFirst,
+    endpoint_realized_in_same_taking atSecond⟩
+
+-- Steps 5–10. The suppression test keeps the actual endpoint under consideration.
+theorem withdrawal_of_actuality_removes_endpoint {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (removed : ¬ ActualInTaking taking term) : ¬ Endpoint taking role term :=
+  ChapterOneFoundations.withdrawal_test endpoint_realized_in_same_taking removed
+
+-- T8 and steps 13–20, 28–33. Distinct roles need not have distinct occupants.
+theorem connection_distinguishes_roles {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} (connected : IsConnection taking) :
+    RoleDistinctness taking := by
+  refine ⟨connection_exhibits_roles connected, ?_⟩
+  intro collapsed
+  cases collapsed
+
+theorem collapsing_roles_or_erasing_an_occupied_role_removes_connection
+    {Act Term Respect : Type} {taking : Taking Act Term Respect}
+    (erased : ¬ HasBothRoles taking ∨ Role.whatTo = Role.whatBy) :
+    ¬ IsConnection taking := by
+  intro connected
+  have distinction := connection_distinguishes_roles connected
+  cases erased with
+  | inl noRoles => exact noRoles distinction.1
+  | inr equalRoles => exact distinction.2 equalRoles
+
+-- Steps 41–47. Self-relation preserves the role difference.
+theorem same_term_can_occupy_distinct_roles {Act Term Respect : Type}
+    (act : Act) (respect : Respect) (term : Term) :
+    ∃ taking : Taking Act Term Respect, RoleDistinctness taking ∧
+      Endpoint taking .whatTo term ∧ Endpoint taking .whatBy term :=
+  ⟨⟨act, respect, .connects term term⟩, connection_distinguishes_roles ⟨term, term, rfl⟩,
+    Occupies.whatTo term term, Occupies.whatBy term term⟩
+
+/-- T9. Apprehension of this connection as a connection pairs the actual
+presentation with a presented taking of its two terms in the same respect. -/
+def ApprehendsAsConnection {Act Term Respect : Type}
+    (target apprehension : Taking Act Term Respect) : Prop :=
+  target.respect = apprehension.respect ∧
+    ∃ first second, target.presentation = .connects first second ∧
+      apprehension.presentation = .connects first second
+
+-- Steps 21–27. Relational apprehension makes both role-occupants available
+-- in its own presentation, including under a fixed-respect negation test.
+theorem apprehends_the_endpoint_pair {Act Term Respect : Type}
+    {target apprehension : Taking Act Term Respect}
+    (apprehended : ApprehendsAsConnection target apprehension) :
+    ∃ first second, Endpoint target .whatTo first ∧ Endpoint target .whatBy second ∧
+      Endpoint apprehension .whatTo first ∧ Endpoint apprehension .whatBy second := by
+  rcases apprehended with ⟨_, first, second, targetForm, apprehensionForm⟩
+  refine ⟨first, second, ?_, ?_, ?_, ?_⟩
+  · unfold Endpoint
+    rw [targetForm]
+    exact Occupies.whatTo first second
+  · unfold Endpoint
+    rw [targetForm]
+    exact Occupies.whatBy first second
+  · unfold Endpoint
+    rw [apprehensionForm]
+    exact Occupies.whatTo first second
+  · unfold Endpoint
+    rw [apprehensionForm]
+    exact Occupies.whatBy first second
+
+theorem without_presented_endpoints_no_apprehension_as_connection {Act Term Respect : Type}
+    {target apprehension : Taking Act Term Respect} (missing : ¬ HasBothRoles apprehension) :
+    ¬ ApprehendsAsConnection target apprehension := by
+  intro apprehended
+  obtain ⟨first, second, _, _, atFirst, atSecond⟩ := apprehends_the_endpoint_pair apprehended
+  exact missing ⟨first, second, atFirst, atSecond⟩
+
+-- T10 and steps 34–40. External fulfillment is separately indexed by a term.
+def ExternallyInstantiated {Term Entity : Type} (registry : Term → Entity → Prop) (term : Term) :
+    Prop :=
+  ∃ entity, registry term entity
+
+theorem uninstantiated_title_retains_mental_role {Act Term Respect Entity : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop} (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term) :
+    ActualInTaking taking term ∧ ¬ ExternallyInstantiated registry term :=
+  ⟨endpoint_realized_in_same_taking occupied, absent⟩
+
+-- Steps 48–54. The proof applies to titles declared general without asserting
+-- that their extensions are nonempty or populated with distinct entities.
+theorem relation_between_general_titles_requires_their_actual_occupation
+    {Act Term Respect : Type} {taking : Taking Act Term Respect} {first second : Term}
+    {GeneralTitle : Term → Prop}
+    (formedBetweenTitles : taking.presentation = .connects first second)
+    (firstGeneral : GeneralTitle first) (secondGeneral : GeneralTitle second) :
+    GeneralTitle first ∧ GeneralTitle second ∧
+      Endpoint taking .whatTo first ∧ Endpoint taking .whatBy second ∧
+      ActualInTaking taking first ∧ ActualInTaking taking second := by
+  have firstEndpoint : Endpoint taking .whatTo first := by
+    unfold Endpoint
+    rw [formedBetweenTitles]
+    exact Occupies.whatTo first second
+  have secondEndpoint : Endpoint taking .whatBy second := by
+    unfold Endpoint
+    rw [formedBetweenTitles]
+    exact Occupies.whatBy first second
+  exact ⟨firstGeneral, secondGeneral, firstEndpoint, secondEndpoint,
+    endpoint_realized_in_same_taking firstEndpoint, endpoint_realized_in_same_taking secondEndpoint⟩
+
+-- Step 55. The original conclusion within the model of a constituted mental
+-- connection, preserving the quantifier over acts, terms, and respects.
+theorem constituted_mental_connection {Act Term Respect : Type} (taking : Taking Act Term Respect)
+    (connected : IsConnection taking) :
+    (∃ constituentAct, taking.act = constituentAct) ∧ RoleDistinctness taking ∧
+      (∃ first second, ActualInTaking taking first ∧ ActualInTaking taking second) ∧
+      (∀ apprehension, ApprehendsAsConnection taking apprehension → HasBothRoles apprehension) := by
+  obtain ⟨first, second, _, _, firstActual, secondActual⟩ := both_endpoints_realized connected
+  refine ⟨connection_has_constitutive_act taking connected, connection_distinguishes_roles connected,
+    ⟨first, second, firstActual, secondActual⟩, ?_⟩
+  intro apprehension apprehended
+  obtain ⟨first, second, _, _, atFirst, atSecond⟩ := apprehends_the_endpoint_pair apprehended
+  exact ⟨first, second, atFirst, atSecond⟩
+
+-- Objections B, S, and Ghayn. No external existence follows from an actual title.
+theorem connection_compatible_with_external_absence :
+    ∃ (taking : Taking Unit Unit Unit) (registry : Unit → Unit → Prop),
+      IsConnection taking ∧ ActualInTaking taking () ∧ ¬ ExternallyInstantiated registry () := by
+  refine ⟨⟨(), (), .connects () ()⟩, fun _ _ => False, ⟨(), (), rfl⟩, ?_, ?_⟩
+  · exact ⟨.whatTo, Occupies.whatTo () ()⟩
+  · exact fun ⟨_, absent⟩ => absent
+
+-- Objections Ta and Shin. Subject and what is reported remain available in a
+-- negative judgment. Negativity concerns the reported polarity.
+def judgmentTaking {Act Subject Content Respect : Type} (act : Act)
+    (judgment : ChapterOneFoundations.Judgment Subject Content Respect) :
+    Taking Act (Sum Subject Content) Respect :=
+  ⟨act, judgment.respect, .connects (.inl judgment.subject) (.inr judgment.content)⟩
+
+theorem judgment_even_when_negative_occupies_roles {Act Subject Content Respect : Type} (act : Act)
+    (judgment : ChapterOneFoundations.Judgment Subject Content Respect) :
+    Endpoint (judgmentTaking act judgment) .whatTo (.inl judgment.subject) ∧
+      Endpoint (judgmentTaking act judgment) .whatBy (.inr judgment.content) :=
+  ⟨Occupies.whatTo _ _, Occupies.whatBy _ _⟩
+
+-- Objections Sad, Dha, Fa. A bare presented term has no current role occupants.
+theorem isolated_content_not_a_connection {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {term : Term}
+    (bare : taking.presentation = .isolated term) : ¬ IsConnection taking := by
+  rintro ⟨first, second, connected⟩
+  rw [bare] at connected
+  cases connected
+
+theorem actual_consideration_or_aptitude_does_not_entail_actual_occupation :
+    ∃ (bare connected : Taking Unit Unit Unit),
+      (∃ term, bare.presentation = .isolated term) ∧
+      IsConnection connected ∧ ActualInTaking connected () ∧ ¬ ActualInTaking bare () := by
+  refine ⟨⟨(), (), .isolated ()⟩, ⟨(), (), .connects () ()⟩,
+    ⟨(), rfl⟩, ⟨(), (), rfl⟩, ⟨.whatTo, Occupies.whatTo () ()⟩, ?_⟩
+  intro ⟨_, occupied⟩
+  exact isolated_content_not_a_connection rfl (occupation_exhibits_connection occupied)
+
+-- Objections Ḥa, Dhad, and Tta. Constitutive necessity and simultaneity are compatible.
+theorem no_chronological_priority_from_constitutive_requirement :
+    ∃ (timeOfLink timeOfEndpoints : Nat) (withEndpoints withLink : Nat → Prop),
+      (∀ time, withLink time → withEndpoints time) ∧
+      withLink timeOfLink ∧ withEndpoints timeOfEndpoints ∧ timeOfLink = timeOfEndpoints := by
+  obtain ⟨withEndpoints, withLink, time, requires, endpoints, link⟩ :=
+    ChapterOneFoundations.dependence_allows_simultaneity
+  exact ⟨time, time, withEndpoints, withLink, requires, link, endpoints, rfl⟩
+
+-- Objections Kha and Ayn. Truth of a presented connection and its actual
+-- formation use separate judgments, as does being externally caused.
+theorem no_truth_or_causal_claim_from_the_form_alone :
+    (¬ (∀ (taking : Taking Unit Unit Unit) (Correct : Prop), IsConnection taking → Correct)) ∧
+      ¬ (∀ (taking : Taking Unit Unit Unit) (ExternallyCaused : Prop),
+        IsConnection taking → ExternallyCaused) := by
+  have occupied : IsConnection (⟨(), (), .connects () ()⟩ : Taking Unit Unit Unit) :=
+    ⟨(), (), rfl⟩
+  exact ⟨fun assertedTruth => assertedTruth _ False occupied,
+    fun assertedCause => assertedCause _ False occupied⟩
+
+-- A ternary predicate does not in general factor through its first two positions.
+-- This is an arity check on scope, not a denial of the modeled proposition.
+theorem arbitrary_ternary_relation_need_not_reduce_to_first_two :
+    ∃ ternary : Bool → Bool → Bool → Prop,
+      ¬ ∃ binary : Bool → Bool → Prop, ∀ first second third,
+        ternary first second third ↔ binary first second := by
+  refine ⟨fun _ _ third => third = true, ?_⟩
+  rintro ⟨binary, factor⟩
+  have present : binary false false := (factor false false true).1 rfl
+  have impossible : false = true := (factor false false false).2 present
+  cases impossible
+
+#print axioms same_taking_contradiction
+#print axioms completed_judgment_form
+#print axioms connection_has_constitutive_act
+#print axioms connection_exhibits_roles
+#print axioms occupation_exhibits_connection
+#print axioms formed_connection_iff_occupied_roles
+#print axioms endpoint_realized_in_same_taking
+#print axioms endpoint_appears_in_same_taking
+#print axioms endpoint_available_for_isolated_consideration
+#print axioms both_endpoints_realized
+#print axioms withdrawal_of_actuality_removes_endpoint
+#print axioms connection_distinguishes_roles
+#print axioms collapsing_roles_or_erasing_an_occupied_role_removes_connection
+#print axioms same_term_can_occupy_distinct_roles
+#print axioms apprehends_the_endpoint_pair
+#print axioms without_presented_endpoints_no_apprehension_as_connection
+#print axioms uninstantiated_title_retains_mental_role
+#print axioms relation_between_general_titles_requires_their_actual_occupation
+#print axioms constituted_mental_connection
+#print axioms connection_compatible_with_external_absence
+#print axioms judgment_even_when_negative_occupies_roles
+#print axioms isolated_content_not_a_connection
+#print axioms actual_consideration_or_aptitude_does_not_entail_actual_occupation
+#print axioms no_chronological_priority_from_constitutive_requirement
+#print axioms no_truth_or_causal_claim_from_the_form_alone
+#print axioms arbitrary_ternary_relation_need_not_reduce_to_first_two
+
+end WaslFasl.MentalRelation
+
+namespace WaslFasl.MentalRelation
+
+-- Packing two arguments into the second role keeps both arguments available
+-- and preserves the evaluated relation. It proves the scope of this
+-- representation, while the manuscript still examines when it applies.
+theorem composite_role_preserves_all_three_inputs
+    {First Middle Last Act Respect : Type}
+    (act : Act) (respect : Respect) (r : First → Middle → Last → Prop)
+    (first : First) (middle : Middle) (last : Last) :
+    let t : Taking Act (Sum First (Middle × Last)) Respect :=
+      ⟨act, respect, .connects (.inl first) (.inr (middle, last))⟩
+    let grouped : First → (Middle × Last) → Prop := fun a rest => r a rest.1 rest.2
+    Endpoint t .whatTo (.inl first) ∧
+      Endpoint t .whatBy (.inr (middle, last)) ∧
+      (grouped first (middle, last) ↔ r first middle last) := by
+  exact ⟨.whatTo _ _, .whatBy _ _, Iff.rfl⟩
+
+#print axioms composite_role_preserves_all_three_inputs
+
+end WaslFasl.MentalRelation
+namespace WaslFasl.OpeningDependencyAudit
+
+-- Q0.5 objection ح and its later use. Roles and link can be taken together in
+-- one act. The model retains two roles and the requirement that a realized
+-- link has both. It gives no stage where they obtain without that link.
+theorem endpoint_requirement_compatible_with_joint_determination :
+    ∃ (linkAt : Bool → Prop) (endpointAt : Bool → Bool → Prop),
+      (∀ stage, linkAt stage → endpointAt stage false ∧ endpointAt stage true) ∧
+      (linkAt true ∧ ¬ linkAt false) ∧
+      (∀ role, endpointAt true role ∧ ¬ endpointAt false role) ∧
+      ¬ (∃ stage, (endpointAt stage false ∧ endpointAt stage true) ∧ ¬ linkAt stage) := by
+  refine ⟨(· = true), fun stage _ => stage = true,
+    fun _ realized => ⟨realized, realized⟩,
+    ⟨rfl, fun impossible => nomatch impossible⟩,
+    fun _ => ⟨rfl, fun impossible => nomatch impossible⟩, ?_⟩
+  rintro ⟨_, bothRoles, absent⟩
+  exact absent bothRoles.1
+
+#print axioms endpoint_requirement_compatible_with_joint_determination
+
+end WaslFasl.OpeningDependencyAudit
