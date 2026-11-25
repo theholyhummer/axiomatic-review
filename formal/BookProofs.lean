@@ -2622,3 +2622,101 @@ theorem endpoint_requirement_compatible_with_joint_determination :
 #print axioms endpoint_requirement_compatible_with_joint_determination
 
 end WaslFasl.OpeningDependencyAudit
+
+namespace WaslFasl.PreliminariesMinusOneAudit
+
+/-- Even refuting the outer hypothesis of Q2 requires a separate step.
+    Quantifying the pointwise double negations does not move them outside
+    the quantifier. The exact proposed shortcut is double-negation shift. -/
+theorem no_failure_refutes_nonnecessity_iff_double_negation_shift :
+    (∀ (Resource : Type) (domain predicate : Resource → Prop),
+      (¬ PriorMinusOne.DecisiveFailure domain predicate) →
+        ¬ ¬ PriorMinusOne.NecessaryIn domain predicate) ↔
+    (∀ (Resource : Type) (predicate : Resource → Prop),
+      (∀ resource, ¬ ¬ predicate resource) → ¬ ¬ (∀ resource, predicate resource)) := by
+  constructor
+  · intro general Resource predicate pointwise deniesUniversal
+    have noFailure : ¬ PriorMinusOne.DecisiveFailure (fun _ => True) predicate := by
+      rintro ⟨resource, _, opposite⟩
+      exact pointwise resource opposite
+    exact general Resource (fun _ => True) predicate noFailure
+      (fun necessary => deniesUniversal (fun resource => necessary resource True.intro))
+  · intro shift Resource domain predicate noFailure deniesNecessary
+    have pointwise :=
+      PriorMinusOne.no_failure_yields_pointwise_double_negation domain predicate noFailure
+    have inDomain (resource : Resource) : ¬ ¬ (domain resource → predicate resource) := by
+      intro denies
+      have member : ¬ ¬ domain resource := fun outside =>
+        denies (fun inside => False.elim (outside inside))
+      have opposite : ¬ predicate resource := fun positive =>
+        denies (fun _ => positive)
+      exact member (fun inside => pointwise resource inside opposite)
+    exact shift Resource (fun resource => domain resource → predicate resource)
+      inDomain deniesNecessary
+
+#print axioms no_failure_refutes_nonnecessity_iff_double_negation_shift
+
+end WaslFasl.PreliminariesMinusOneAudit
+
+
+namespace WaslFasl.PriorMinusOneModels.IncreasingVerification
+
+-- The original quantifier domain is constant. New states verify more members.
+def Verified (state resource : Nat) : Prop := resource < state
+
+def NegatedAt (proposition : Nat → Prop) (state : Nat) : Prop :=
+  ∀ later, state ≤ later → ¬ proposition later
+
+def FailureAt (state : Nat) : Prop :=
+  ∃ resource, NegatedAt (fun later => Verified later resource) state
+
+def NecessaryAt (state : Nat) : Prop :=
+  ∀ later, state ≤ later → ∀ resource, Verified later resource
+
+theorem verification_is_preserved {earlier later resource : Nat}
+    (extendsEarlier : earlier ≤ later) (verified : Verified earlier resource) :
+    Verified later resource :=
+  Nat.lt_of_lt_of_le verified extendsEarlier
+
+theorem contradiction_is_excluded
+    (proposition : Nat → Prop) (state : Nat) :
+    ¬ (proposition state ∧ NegatedAt proposition state) := by
+  intro contradictory
+  exact contradictory.2 state (Nat.le_refl state) contradictory.1
+
+-- ق٢, steps 1–7 and 2/11. The no-failure premise and the actual
+-- negation of necessity hold together, even in every later state.
+theorem no_decisive_failure_coexists_with_negated_necessity (state : Nat) :
+    NegatedAt FailureAt state ∧ NegatedAt NecessaryAt state := by
+  constructor
+  · rintro later _ ⟨resource, denied⟩
+    have extendsLater : later ≤ later + resource + 1 :=
+      Nat.le_trans (Nat.le_add_right _ _) (Nat.le_succ _)
+    have verified : Verified (later + resource + 1) resource :=
+      Nat.lt_succ_of_le (Nat.le_add_left _ _)
+    exact denied (later + resource + 1) extendsLater verified
+  · intro later _ necessary
+    exact Nat.lt_irrefl later (necessary later (Nat.le_refl later) later)
+
+-- Every finite list has a common extension witnessing all its members.
+-- The model still never obtains a single state verifying the whole domain.
+theorem each_finite_list_gets_joint_verification (resources : List Nat) (state : Nat) :
+    ∃ later, state ≤ later ∧ ∀ resource ∈ resources, Verified later resource := by
+  induction resources with
+  | nil => exact ⟨state, Nat.le_refl state, fun _ member => nomatch member⟩
+  | cons first tail inductionHypothesis =>
+    obtain ⟨later, extendsState, verifiesTail⟩ := inductionHypothesis
+    have liftState : later ≤ later + first + 1 :=
+      Nat.le_trans (Nat.le_add_right _ _) (Nat.le_succ _)
+    refine ⟨later + first + 1, Nat.le_trans extendsState liftState, ?_⟩
+    intro resource member
+    cases member with
+    | head => exact Nat.lt_succ_of_le (Nat.le_add_left _ _)
+    | tail _ inTail => exact verification_is_preserved liftState (verifiesTail resource inTail)
+
+#print axioms contradiction_is_excluded
+#print axioms verification_is_preserved
+#print axioms no_decisive_failure_coexists_with_negated_necessity
+#print axioms each_finite_list_gets_joint_verification
+
+end WaslFasl.PriorMinusOneModels.IncreasingVerification
