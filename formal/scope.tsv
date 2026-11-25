@@ -31,3 +31,37 @@ AnnexEleven.add_w_free_norm	269EAD3C 058687BA	نقل البرهان لنطاق �
 AnnexEleven.existential_does_not_identify_designated_report	5E8D33AE	صدق القضية الوجودية يجامع انتفاء المحمول عن المورد المعين
 RankDependence.joint_support_with_no_order_between_claims	17ADC665 55395D3C 072FF9D3	اشتراك الطرفين في مستند واحد يجامع انتفاء التقدم من الجهتين في رتبة التوقف
 NecessaryCondition.withdrawal and necessity_does_not_supply_sufficiency and necessity_is_compatible_with_sufficiency	79E9F0C2 1EC63485 34D9977A 1A94EFE6	رفع الشرط يقتضي رفع المشروط واللزوم الشرطي من حيث صورته يجامع كفاية الشرط وعدمها بحسب الموارد
+PreliminariesMinusOneAudit.t5_witness_extraction_implies_excluded_middle and excluded_middle_implies_t5_witness_extraction	153B44A1 1DC481AC 16AF6B45	الصورة العامة لاستخراج شاهد الفشل تكافئ الثالث المرفوع مع تغيير الجهة والمحمول حتى على حامل ثنائي ثابت
+PreliminariesMinusOneAudit.a_witness_does_not_establish_universality	1D3B2888 6F2C4A63 3F6D41FF	الشاهد الواحد لا يثبت الكلية من صحة المحمول في مورده وحدها
+PreliminariesMinusOneAudit.both_or_neither_is_not_exhaustive	536E2A6D 5AC51795	يدخل في تمام الحصر نفي حاصل الاقتران وتظهر صورة مختلطة تتخلف عن الحصر الأصلي
+PreliminariesMinusOneAudit.denying_full_determination_need_not_remove_each_component	4DA46E20 1E9D9A8D	سلب اجتماع التعيين لا يسلب كل قيد بمفرده
+PreliminariesMinusOneAudit.q2_from_completed_judgments	2C47CBBF 66E3A76D 32DA3B3B	إثبات المحمول في المورد تحت قسمة مستقلة مثبتة فعلا بين ثبوته وثبوت رفعه مع منع شاهد الفشل
+PreliminariesMinusOneAudit.double_negated_witness_from_completed_judgments and t5_from_completed_judgments_and_completed_witness_test	153B44A1 16AF6B45	القسمة النقطية تثبت نفي نفي الشاهد من سلب الكلي وتعيين الشاهد يحتاج معه قسمة مثبتة في وجود الشاهد نفسه
+PreliminariesMinusOneAudit.t5_from_finite_completed_domain	153B44A1 16AF6B45 1F7B4489	الاستيعاب المتناهي والتعيين النقطي يثبتان عين استخراج الشاهد عند تحقق الشرطين
+PreliminariesZeroAudit.instance_does_not_prove_universality	706182B1 67DFB88F 0CB83452 653FD9E5	تحقق المحمول في فرد لا يحقق الكلية لجميع افراد المجال
+PreliminariesZeroAudit.mutual_entailment_with_independent_proofs	5D971589 04A4FE95 48C75E9D 54B0CFC1 02A2B5AB	الاستلزام المتبادل يجتمع مع اثبات كل طرف بطريق موجب مستقل
+PreliminariesZeroAudit.refutation_introduces_double_negation	48EF22CC 0BFD15C7 14A574E2 2C63694D	استخراج المحال من نقيض المطلوب يعطي نفي النفي وت3 يحفظ موجبًا قائمًا قبله
+PreliminariesZeroAudit.differentiated_admission_without_transfer	1155DA81 6FA7F165 1BBA7EEF 39EA5054 6E199C96 7DCAC906	يتحقق تنظيم المحتوى والوضع المتغير والصلاحية الفردية والمشتركة مع سكوت القانون عن نقل الاستحقاق
+PreliminariesZeroAudit.prohibition_is_a_ruling_and_silence_is_not	39EA5054 35A60E48 3E7EB799 6FFA9BB9	قانون المنع يعطي حكمًا في مورد من جهة الانتقال والسكوت يسلب تعين هذا الحكم
+PreliminariesZeroAudit.ruling_without_any_positive_transfer	39EA5054 21487845 7C3BBDA3 0564D1B8	وجود قانون مانع لا يقتضي جواز نقل استحقاق موجب في أي مورد
+PreliminariesZeroAudit.positive_transfer_absence_not_sufficient	4F9F1F78 26FDB4CB 5A1AB53A 27069096 0564D1B8	التعيين في حامل المنع الكلي ينقض كفاية غياب النقل الموجب لسلب وجود القانون في الصورة الممثلة
+PreliminariesZeroAudit.a_defined_status_supplies_a_witness	1155DA81 0655E9F1 33C6CC46 6C9758E4 218165B0	يعطي الشاهد من وجود حال ودالة وضع تعطي قيمة لكل حال ولا يثبت تمام تعريف ت2
+PreliminariesZeroAudit.no_admission_eligible_under_total_negative_rule	253B8ACC 1D013F18 0D32C96F 0C1E397A 6A6CE90B	يتعين حكم سلبي عام للأهلية مع انتفاء مورد مقبول في صورة التمثيل
+PreliminariesZeroAudit.assigned_status_can_remain_fixed	1155DA81 5EEA4360 1AB303D7 6601B74A	ثبوت المحتوى المتعين والوضع لا يعطي إمكان تغير الوضع مع حفظ المحتوى
+PreliminariesZeroAudit.one_missing_status_does_not_exclude_every_status	75E757A1 2F1B5F36 48206E63 7C26DC50 79DEDEEC	ارتفاع الوضع عن حال مع بقاء وضع حال أخرى يفرق السلب المفرد عن سلب العموم
+PreliminariesZeroAudit.conjunction_of_sections	179DD595 78575B61 4A599C56 6ACF7212 33580CC8 39E78D34 0320E753 581DB8E5	يتركب المطلوب من الشروط الاربعة وقيدي الحركة والتدرج عند ثبوت كل واحد بمستنده
+PreliminariesOneAudit.sameRuleExcludesContrary	6AEFAC4F 2BD2DFDA 5BE41E56 3A73AEE0	امتناع قبول الضد في عين حكم الدخول لانضمام منافاة الضد للدخول إلى أن القبول المدعى دخول تحت القانون نفسه
+PreliminariesOneAudit.affirmedAfterExhaustiveDivision and exhaustiveDivisionWithReductio	324AA639 74D7A787 24AE25CB 47ECB563	القسمة المستوعبة ورد الشق المضاد يثبتان الدخول لكل مورد من المجال ثم يحفظ الدليل الموجب في صيغة الخلف
+PreliminariesOneAudit.missingEvidenceDoesNotProduceAnAdmissibleContrary	2283FFB8	نموذج يفصل غياب دليل التمام عن إمكان تحقق الضد في جهة الحكم
+PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient	52E4EFF0 0C37A027 3161FB30	رد شق معيّن دون ثبوت شمول القسمة لا ينتج دخول المورد تحت الشق المعطى الباقي
+PreliminariesTwoAudit.absent_source_precludes_attribution	0B4C26E2 07933935 4800AB70	غياب حق المصدر يسلب نسبة حق النتيجة إلى هذا النقل دون تعرّض لطريق آخر
+PreliminariesTwoAudit.no_gap_between_complementary_statuses and complementary_statuses_have_double_negated_disjunction	2FE205C5	الصورتان ن وسلب ن متقابلتان، ونفي نفي القسمة غير تعيين شق بالفعل
+PreliminariesTwoAudit.pure_links_do_not_entail_any_right and joint_links_do_not_entail_any_right	14CA81E0 15894243 339F5D13	صيغ النقل وحدها تحتمل التقويم الخالي من الحقوق ولو اشترك أكثر من مصدر في كل قاعدة
+PreliminariesTwoAudit.local_transfer_does_not_force_a_basis and matching_lower_material_without_basis	0F15FF4D 7AB1931A 07933935 14CA81E0 15894243 7CA6D1D7	نموذج يجمع تحقق الحق ونفي الإلزام المعاكس وقصور الوصلات معرضة وحدها واعتماد كل حق على أسبق مع انتفاء الأصل في الشبكة
+PreliminariesTwoAudit.presented_warrant_has_reaching_basis and finite_ranked_sources_have_reaching_basis	7CA6D1D7 6F31F755 03640ED5 339F5D13	يثبت أصل متصل بالحق إذا اكتمل بسط الدليل المتفرع أو انتظمت جميع مصادره في رتب مصرح بها، ويختبر هذا المسار في بحث عموم المبرهنة ٨
+PreliminariesTwoAudit.one_direction_of_strict_comparison	0F15FF4D 7AB1931A 2FF9CE22	امتناع انعكاس الرجحان في جهة واحدة بحسب معنى المقارنة الصارمة
+PreliminariesThreeAudit.footprint_covers_use and footprint_least	207023C4 04F83188 055043A8	مجموعة ما استعمله فعل الحكم مستوعبة لأدلته الفعلية وتدخل في كل بنية تحفظ هذه الأدلة
+PreliminariesThreeAudit.changing_rules_are_compatible_with_footprint_closure	044C7C3D 78D12656	إغلاق وصف المستعمل في كل مورد يجامع اختلاف القاعدة المستعملة بين موردين
+PreliminariesThreeAudit.closure_does_not_entail_calibration_or_truth	3180D4F6 01AE4C50	نموذج يحقق استيعاب جهاز الاستعمال دون استيفاء القبول لشرط الصدق الخارجي أو المعايرة
+PreliminariesThreeAudit.no_refutation_that_denies_its_own_condition	04F83188 055043A8 1F46CA74	كل تكذيب ملزم يستعمل عين الوظيفة التي يقتضيها فعله، فيتناقض فرض أنه يكذّب عين تلك الوظيفة من تلك الجهة
+PreliminariesThreeAudit.universal_test_does_not_accept_untestable_instance and demarcation_does_not_require_every_accepted_claim_to_be_testable	13815D7F 604970F9	فصل استيعاب معيار اختبار كل مقبول من استعمال معيار لترسيم صنف مخصوص من القضايا

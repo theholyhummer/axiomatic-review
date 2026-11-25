@@ -3,18 +3,42 @@ set -eu
 
 cd "$(dirname "$0")"
 lean_bin=${LEAN_BIN:-lean}
+toolchain=$(cat lean-toolchain)
+expected_version=${toolchain#*:v}
+actual_version=$("$lean_bin" --short-version)
+if [ "$actual_version" != "$expected_version" ]; then
+    printf 'Expected Lean %s, found %s\n' "$expected_version" "$actual_version" >&2
+    exit 1
+fi
+
+compiled_modules=$(mktemp -d)
+trap 'rm -rf "$compiled_modules"' EXIT
 
 "$lean_bin" --version
-for module in PriorMinusOne.lean PriorMinusOneModels.lean PriorTwo.lean LaterInferences.lean AnnexEleven.lean RankDependence.lean NecessaryCondition.lean; do
-    printf '%s\n' "$module"
-    if ! checks=$("$lean_bin" "$module"); then
-        printf '%s\n' "$checks"
+set --
+for source in ./*.lean; do
+    filename=${source##*/}
+    module=${filename%.lean}
+    printf '%s\n' "$filename"
+    if grep -nE \
+        -e '(^|[[:space:]])(skipKernelTC|debug\.skipKernelTC)([[:space:]]|$)' \
+        -e 'set_option[[:space:]]+warningAsError[[:space:]]+false' \
+        -e '^[[:space:]]*((private|protected|noncomputable)[[:space:]]+)*unsafe([[:space:]]|$)' \
+        "$source"; then
+        printf 'Lean verification cannot be disabled in %s\n' "$filename" >&2
         exit 1
     fi
-    printf '%s\n' "$checks"
-    printf '%s\n' "$checks" | awk '
-        /does not depend on any axioms/ { checked++ }
-        /depends on axioms:/ { unverified = 1 }
-        END { exit(!checked || unverified) }
-    '
+    LEAN_PATH="$compiled_modules" "$lean_bin" --trust=0 -DwarningAsError=true \
+        -o "$compiled_modules/$module.olean" "$source"
+    set -- "$@" "$module"
 done
+
+audit_source="$compiled_modules/CheckProofAxioms.lean"
+{
+    for module in "$@"; do
+        printf 'import %s\n' "$module"
+    done
+    cat ../scripts/check_lean_axioms.lean
+} > "$audit_source"
+LEAN_PATH="$compiled_modules" "$lean_bin" --root="$compiled_modules" \
+    --trust=0 -DwarningAsError=true "$audit_source"

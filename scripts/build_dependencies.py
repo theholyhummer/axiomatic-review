@@ -478,8 +478,13 @@ class Graph:
                         ref.section = label(qualifier["label"])
                     if ref.kind in {"theorem", "definition", "axiom"}:
                         current_context = ref
+            tail_end = max((n.end for n in refs if n.series_of is ref), default=ref.end)
+            if ref.kind == "step":
+                section_link = re.match(r"\s+(?:من|في)\s+", text[tail_end:])
+                if section_link and (part := PART_RE.match(text, tail_end + section_link.end())):
+                    ref.section = label(part["label"])
+                    tail_end = part.end()
             if not ref.scope_ref and ref.kind in {"step", "short_axiom", "short_definition", "short_proposition"}:
-                tail_end = max((n.end for n in refs if n.series_of is ref), default=ref.end)
                 following = [n for n in refs if n.start >= ref.end and n.kind in {"definition", "theorem", *MAJOR_RE}]
                 gap_after = text[tail_end:following[0].start] if following else ""
                 if following and re.fullmatch(r"\s*(?:من|في)\s+(?:(?:ال)?برهان(?:\s+(?:الاصلي|الاول))?\s+)?(?:ل)?", gap_after):
@@ -565,7 +570,7 @@ class Graph:
                     target = self.nodes[item]
                     scope = target["scope"]
                     group = line.block if not ref.scope_ref else target["proof_block"]
-                    available = self.steps.get((scope, current), [])
+                    available = self.filter_section(self.steps.get((scope, current), []), ref)
                     if ref.proof_region is not None:
                         available = [hit for hit in available if self.nodes[hit]["proof_region"] == ref.proof_region]
                     elif not ref.scope_ref:

@@ -1,4 +1,82 @@
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+AnnexEleven.lean
+'WaslFasl.AnnexEleven.eval_stable_on_w_free' does not depend on any axioms
+'WaslFasl.AnnexEleven.two_expansions' does not depend on any axioms
+'WaslFasl.AnnexEleven.sound' does not depend on any axioms
+'WaslFasl.AnnexEleven.countermodel_excludes_derivation' does not depend on any axioms
+'WaslFasl.AnnexEleven.fresh_atom_not_derivable' does not depend on any axioms
+'WaslFasl.AnnexEleven.cut' does not depend on any axioms
+'WaslFasl.AnnexEleven.productive_bridge_not_derivable' does not depend on any axioms
+'WaslFasl.AnnexEleven.productive_bridge_refuted_in_w_countermodel' does not depend on any axioms
+'WaslFasl.AnnexEleven.w_occurrence_compatible_with_derivability' does not depend on any axioms
+'WaslFasl.AnnexEleven.jointly_productive_additions_not_all_derivable' does not depend on any axioms
+'WaslFasl.AnnexEleven.add_w_free_norm' does not depend on any axioms
+'WaslFasl.AnnexEleven.existential_does_not_identify_designated_report' does not depend on any axioms
+LaterInferences.lean
+'WaslFasl.LaterInferences.W28.actual_excludes_necessary_opposite' does not depend on any axioms
+'WaslFasl.LaterInferences.W28.possible_opposite_compatible_with_noncontradiction' does not depend on any axioms
+'WaslFasl.LaterInferences.W22W33.continued_succession' does not depend on any axioms
+'WaslFasl.LaterInferences.W22W33.only_two_types' does not depend on any axioms
+'WaslFasl.LaterInferences.W22W33.continued_succession_does_not_supply_novel_types' does not depend on any axioms
+'WaslFasl.LaterInferences.Q23.existential_bridge' does not depend on any axioms
+'WaslFasl.LaterInferences.Q23.major_does_not_already_assert_conclusion' does not depend on any axioms
+'WaslFasl.LaterInferences.Q23.minor_does_not_already_assert_conclusion' does not depend on any axioms
+'WaslFasl.LaterInferences.Q23.observation_sound' does not depend on any axioms
+'WaslFasl.LaterInferences.Q23.truth_can_exceed_recorded_derivability' does not depend on any axioms
+NecessaryCondition.lean
+'WaslFasl.NecessaryCondition.withdrawal' does not depend on any axioms
+'WaslFasl.NecessaryCondition.necessity_does_not_supply_sufficiency' does not depend on any axioms
+'WaslFasl.NecessaryCondition.necessity_is_compatible_with_sufficiency' does not depend on any axioms
+PreliminariesMinusOneAudit.lean
+'WaslFasl.PreliminariesMinusOneAudit.t5_witness_extraction_implies_excluded_middle' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.excluded_middle_implies_t5_witness_extraction' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.a_witness_does_not_establish_universality' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.both_or_neither_is_not_exhaustive' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.denying_full_determination_need_not_remove_each_component' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.q2_from_completed_judgments' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.double_negated_witness_from_completed_judgments' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.t5_from_completed_judgments_and_completed_witness_test' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.t5_from_finite_completed_domain' does not depend on any axioms
+PreliminariesOneAudit.lean
+'PreliminariesOneAudit.sameRuleExcludesContrary' does not depend on any axioms
+'PreliminariesOneAudit.affirmedAfterExhaustiveDivision' does not depend on any axioms
+'PreliminariesOneAudit.exhaustiveDivisionWithReductio' does not depend on any axioms
+'PreliminariesOneAudit.missingEvidenceDoesNotProduceAnAdmissibleContrary' does not depend on any axioms
+'PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient' does not depend on any axioms
+PreliminariesThreeAudit.lean
+'PreliminariesThreeAudit.footprint_covers_use' does not depend on any axioms
+'PreliminariesThreeAudit.footprint_least' does not depend on any axioms
+'PreliminariesThreeAudit.changing_rules_are_compatible_with_footprint_closure' does not depend on any axioms
+'PreliminariesThreeAudit.closure_does_not_entail_calibration_or_truth' does not depend on any axioms
+'PreliminariesThreeAudit.no_refutation_that_denies_its_own_condition' does not depend on any axioms
+'PreliminariesThreeAudit.universal_test_does_not_accept_untestable_instance' does not depend on any axioms
+'PreliminariesThreeAudit.demarcation_does_not_require_every_accepted_claim_to_be_testable' does not depend on any axioms
+PreliminariesTwoAudit.lean
+'WaslFasl.PreliminariesTwoAudit.absent_source_precludes_attribution' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.no_gap_between_complementary_statuses' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.complementary_statuses_have_double_negated_disjunction' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.joint_links_do_not_entail_any_right' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.local_transfer_does_not_force_a_basis' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.presented_warrant_has_reaching_basis' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.finite_ranked_sources_have_reaching_basis' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.one_direction_of_strict_comparison' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.matching_lower_material_without_basis' does not depend on any axioms
+PreliminariesZeroAudit.lean
+'WaslFasl.PreliminariesZeroAudit.instance_does_not_prove_universality' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.mutual_entailment_with_independent_proofs' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.refutation_introduces_double_negation' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.differentiated_admission_without_transfer' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.prohibition_is_a_ruling_and_silence_is_not' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.ruling_without_any_positive_transfer' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.positive_transfer_absence_not_sufficient' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.explicit_actor_target_warrant_ruling_yields_transition' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.determinate_content_with_suspended_assessment' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.a_defined_status_supplies_a_witness' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.no_admission_eligible_under_total_negative_rule' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.assigned_status_can_remain_fixed' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.one_missing_status_does_not_exclude_every_status' does not depend on any axioms
+'WaslFasl.PreliminariesZeroAudit.conjunction_of_sections' does not depend on any axioms
 PriorMinusOne.lean
 'WaslFasl.PriorMinusOne.witness_exists' does not depend on any axioms
 'WaslFasl.PriorMinusOne.necessity_instantiates' does not depend on any axioms
@@ -30,35 +108,8 @@ PriorTwo.lean
 'WaslFasl.PriorTwo.cycle_valuation_countermodel' does not depend on any axioms
 'WaslFasl.PriorTwo.edges_alone_do_not_entail_right' does not depend on any axioms
 'WaslFasl.PriorTwo.generated_has_basis' does not depend on any axioms
-LaterInferences.lean
-'WaslFasl.LaterInferences.W28.actual_excludes_necessary_opposite' does not depend on any axioms
-'WaslFasl.LaterInferences.W28.possible_opposite_compatible_with_noncontradiction' does not depend on any axioms
-'WaslFasl.LaterInferences.W22W33.continued_succession' does not depend on any axioms
-'WaslFasl.LaterInferences.W22W33.only_two_types' does not depend on any axioms
-'WaslFasl.LaterInferences.W22W33.continued_succession_does_not_supply_novel_types' does not depend on any axioms
-'WaslFasl.LaterInferences.Q23.existential_bridge' does not depend on any axioms
-'WaslFasl.LaterInferences.Q23.major_does_not_already_assert_conclusion' does not depend on any axioms
-'WaslFasl.LaterInferences.Q23.minor_does_not_already_assert_conclusion' does not depend on any axioms
-'WaslFasl.LaterInferences.Q23.observation_sound' does not depend on any axioms
-'WaslFasl.LaterInferences.Q23.truth_can_exceed_recorded_derivability' does not depend on any axioms
-AnnexEleven.lean
-'WaslFasl.AnnexEleven.eval_stable_on_w_free' does not depend on any axioms
-'WaslFasl.AnnexEleven.two_expansions' does not depend on any axioms
-'WaslFasl.AnnexEleven.sound' does not depend on any axioms
-'WaslFasl.AnnexEleven.countermodel_excludes_derivation' does not depend on any axioms
-'WaslFasl.AnnexEleven.fresh_atom_not_derivable' does not depend on any axioms
-'WaslFasl.AnnexEleven.cut' does not depend on any axioms
-'WaslFasl.AnnexEleven.productive_bridge_not_derivable' does not depend on any axioms
-'WaslFasl.AnnexEleven.productive_bridge_refuted_in_w_countermodel' does not depend on any axioms
-'WaslFasl.AnnexEleven.w_occurrence_compatible_with_derivability' does not depend on any axioms
-'WaslFasl.AnnexEleven.jointly_productive_additions_not_all_derivable' does not depend on any axioms
-'WaslFasl.AnnexEleven.add_w_free_norm' does not depend on any axioms
-'WaslFasl.AnnexEleven.existential_does_not_identify_designated_report' does not depend on any axioms
 RankDependence.lean
 'WaslFasl.RankDependence.prior_irreflexive' does not depend on any axioms
 'WaslFasl.RankDependence.prior_transitive' does not depend on any axioms
 'WaslFasl.RankDependence.joint_support_with_no_order_between_claims' does not depend on any axioms
-NecessaryCondition.lean
-'WaslFasl.NecessaryCondition.withdrawal' does not depend on any axioms
-'WaslFasl.NecessaryCondition.necessity_does_not_supply_sufficiency' does not depend on any axioms
-'WaslFasl.NecessaryCondition.necessity_is_compatible_with_sufficiency' does not depend on any axioms
+232 Lean source declarations audited with no axiom dependencies
