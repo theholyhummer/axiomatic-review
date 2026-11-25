@@ -2720,3 +2720,92 @@ theorem each_finite_list_gets_joint_verification (resources : List Nat) (state :
 #print axioms each_finite_list_gets_joint_verification
 
 end WaslFasl.PriorMinusOneModels.IncreasingVerification
+
+namespace WaslFasl.PreliminariesMinusOneAudit
+
+/-- The exact Q2 inference for one fixed predicate over every direction is
+    equivalent to stability at each resource. The forward direction tests
+    an equality-defined singleton, without assuming decidable equality. -/
+theorem q2_in_every_direction_iff_stability_at_each_resource
+    {Resource : Type} (predicate : Resource → Prop) :
+    (∀ domain : Resource → Prop, ¬ PriorMinusOne.DecisiveFailure domain predicate →
+      PriorMinusOne.NecessaryIn domain predicate) ↔
+    (∀ resource, ¬ ¬ predicate resource → predicate resource) := by
+  constructor
+  · intro everyDirection resource doubleNegation
+    have noFailure : ¬ PriorMinusOne.DecisiveFailure (fun item => item = resource) predicate := by
+      rintro ⟨item, same, opposite⟩
+      subst item
+      exact doubleNegation opposite
+    exact everyDirection (fun item => item = resource) noFailure resource rfl
+  · intro stability domain noFailure
+    exact PriorMinusOne.no_failure_yields_necessity_for_stable_predicates domain predicate
+      (fun resource _ => stability resource) noFailure
+
+/-- A whole refutative judgment can be recovered from the no-failure
+    premise. The contexts and the direction both retain their quantifiers.
+    This uses the witness construction in Q2 step 5 and not a verdict
+    on either branch of a case division. -/
+theorem necessity_of_refutative_judgments_without_failure
+    {Resource Context : Type} (domain : Resource → Prop)
+    (available objection : Resource → Context → Prop)
+    (noFailure : ¬ PriorMinusOne.DecisiveFailure domain
+      (fun resource => ∀ context, available resource context → ¬ objection resource context)) :
+    PriorMinusOne.NecessaryIn domain
+      (fun resource => ∀ context, available resource context → ¬ objection resource context) := by
+  intro resource member context supplied opposed
+  have contrary : ¬ (∀ current, available resource current → ¬ objection resource current) :=
+    fun proposed => proposed context supplied opposed
+  exact noFailure ⟨resource, member, contrary⟩
+
+-- Refuting the absence of both disjuncts proves this negative judgment.
+-- A proof of the disjunctive judgment would need a further positive step.
+theorem exhaustive_disjunction_cannot_be_refuted (proposition : Prop) :
+    ¬ ¬ (proposition ∨ ¬ proposition) := by
+  intro deniesBoth
+  have opposite : ¬ proposition := fun positive => deniesBoth (Or.inl positive)
+  exact deniesBoth (Or.inr opposite)
+
+#print axioms exhaustive_disjunction_cannot_be_refuted
+#print axioms q2_in_every_direction_iff_stability_at_each_resource
+#print axioms necessity_of_refutative_judgments_without_failure
+
+end WaslFasl.PreliminariesMinusOneAudit
+
+namespace WaslFasl.PriorMinusOneModels.IncreasingVerification
+
+open WaslFasl.ChapterOneFoundations
+
+abbrev SignedReport := Judgment Nat (Nat → Prop) Unit
+
+/-- A completed report has the polarity from Definition 8. Its correctness
+    in this interpretation is measured against the proposition in its state. -/
+def SoundReportAt (state : Nat) (report : SignedReport) : Prop :=
+  match report.polarity with
+  | .affirmation => report.content state
+  | .negation => NegatedAt report.content state
+
+-- The premise and the negated consequent of Q2 can both be soundly
+-- reported. The still-undecided instance has a determinate content and
+-- subject, and assessing their names from the outside does not settle it.
+theorem sound_reports_do_not_settle_every_determinate_predicate (state : Nat) :
+    SoundReportAt state ⟨state, NegatedAt FailureAt, (), .affirmation⟩ ∧
+    SoundReportAt state ⟨state, NecessaryAt, (), .negation⟩ ∧
+    ¬ (∃ polarity, SoundReportAt state
+      ⟨state, fun later => Verified later state, (), polarity⟩) := by
+  obtain ⟨noFailure, noNecessity⟩ := no_decisive_failure_coexists_with_negated_necessity state
+  refine ⟨noFailure, noNecessity, ?_⟩
+  rintro ⟨polarity, sound⟩
+  let target : SignedReport := ⟨state, fun later => Verified later state, (), polarity⟩
+  change SoundReportAt state target at sound
+  rcases report_has_either_form target with affirmed | denied
+  · unfold SoundReportAt at sound
+    rw [affirmed] at sound
+    exact Nat.lt_irrefl state sound
+  · unfold SoundReportAt at sound
+    rw [denied] at sound
+    exact sound (state + 1) (Nat.le_succ state) (Nat.lt_succ_self state)
+
+#print axioms sound_reports_do_not_settle_every_determinate_predicate
+
+end WaslFasl.PriorMinusOneModels.IncreasingVerification
