@@ -1,0 +1,1621 @@
+import Std
+
+set_option warningAsError true
+
+-- قبلي −١، الخلف والضرورة
+
+namespace WaslFasl.PriorMinusOne
+
+variable {Resource : Type} (domain predicate : Resource → Prop)
+
+-- ت4* 57661B81 and ت5* 153B44A1. Domain membership keeps the original جهة.
+def NecessaryIn : Prop := ∀ r, domain r → predicate r
+def DecisiveFailure : Prop := ∃ r, domain r ∧ ¬ predicate r
+
+-- ت4* 57661B81. Membership is given for the resource being instantiated.
+theorem necessity_instantiates {r : Resource} (uniform : NecessaryIn domain predicate)
+    (member : domain r) : predicate r :=
+  uniform r member
+
+theorem contrary_at_member_impossible {r : Resource} (uniform : NecessaryIn domain predicate)
+    (member : domain r) (contrary : ¬ predicate r) : False :=
+  contrary (necessity_instantiates domain predicate uniform member)
+
+def restrictedScope (r : Bool) : Prop := r = true
+
+-- Both predicates agree inside the same nonempty scope but differ outside it.
+theorem uniform_necessity_leaves_outside_scope_open :
+    ∃ positive negative : Bool → Prop,
+      NecessaryIn restrictedScope positive ∧ NecessaryIn restrictedScope negative ∧
+        restrictedScope true ∧ ¬ restrictedScope false ∧ positive false ∧ ¬ negative false := by
+  refine ⟨fun _ => True, restrictedScope, fun _ _ => True.intro, fun _ member => member,
+    rfl, ?_, True.intro, ?_⟩
+  · intro outsideIsInside
+    exact nomatch outsideIsInside
+  · intro negativeHolds
+    exact nomatch negativeHolds
+
+-- تعريف صفر ش 5FDD36D8. A local witness gives existential introduction.
+theorem witness_exists {r : Resource} (present : predicate r) : ∃ x, predicate x :=
+  ⟨r, present⟩
+
+-- ق1 054D1B88 and 7A65BE70. This is negation introduction.
+theorem necessity_excludes_failure
+    (necessary : NecessaryIn domain predicate) : ¬ DecisiveFailure domain predicate := by
+  rintro ⟨r, member, opposite⟩
+  exact opposite (necessary r member)
+
+-- ق2 2C47CBBF and 32DA3B3B. These are the positive deductive resources
+-- supplied by steps 1 and 3–7 when the proposition at each resource is arbitrary.
+theorem no_failure_yields_pointwise_double_negation
+    (noFailure : ¬ DecisiveFailure domain predicate) :
+    ∀ r, domain r → ¬ ¬ predicate r := by
+  intro r member opposite
+  exact noFailure ⟨r, member, opposite⟩
+
+theorem no_failure_iff_pointwise_double_negation :
+    (¬ DecisiveFailure domain predicate) ↔ (∀ r, domain r → ¬ ¬ predicate r) := by
+  constructor
+  · exact no_failure_yields_pointwise_double_negation domain predicate
+  · rintro pointwise ⟨r, member, opposite⟩
+    exact pointwise r member opposite
+
+-- The intended positive result is recoverable where stability has already been proved.
+theorem no_failure_yields_necessity_for_stable_predicates
+    (stability : ∀ r, domain r → ¬ ¬ predicate r → predicate r)
+    (noFailure : ¬ DecisiveFailure domain predicate) : NecessaryIn domain predicate :=
+  fun r member => stability r member
+    (no_failure_yields_pointwise_double_negation domain predicate noFailure r member)
+
+theorem decisively_failing_refutes_necessity
+    (failure : DecisiveFailure domain predicate) : ¬ NecessaryIn domain predicate :=
+  fun necessary => necessity_excludes_failure domain predicate necessary failure
+
+-- For a singleton domain, the exact implication in ق2 1E24DB58 becomes DNE.
+theorem q2_implies_double_negation_elimination
+    (q2 : ∀ p : Unit → Prop,
+      ¬ DecisiveFailure (fun _ => True) p → NecessaryIn (fun _ => True) p)
+    (P : Prop) (doubleNegation : ¬ ¬ P) : P := by
+  apply q2 (fun _ => P) _ () True.intro
+  rintro ⟨_, _, opposite⟩
+  exact doubleNegation opposite
+
+-- This equivalence is proved conditionally without adopting either rule.
+theorem universal_dne_iff_excluded_middle :
+    (∀ P : Prop, ¬ ¬ P → P) ↔ (∀ P : Prop, P ∨ ¬ P) := by
+  constructor
+  · intro dne P
+    apply dne
+    intro impossible
+    have opposite : ¬ P := fun positive => impossible (Or.inl positive)
+    exact impossible (Or.inr opposite)
+  · intro em P doubleNegation
+    cases em P with
+    | inl positive => exact positive
+    | inr opposite => exact False.elim (doubleNegation opposite)
+
+namespace T3
+
+-- This syntax records the expressly represented operations in القضية صفر 7
+-- 41F03316 and ت3* 48EF22CC. It is an isolated fragment of the manuscript.
+inductive Formula where
+  | atom : Nat → Formula
+  | neg : Formula → Formula
+  | bottom : Formula
+
+inductive Derivation : List Formula → Formula → Type where
+  | premise {Γ : List Formula} {P : Formula} : P ∈ Γ → Derivation Γ P
+  | weaken {Γ : List Formula} {P Q : Formula} : Derivation Γ P → Derivation (Q :: Γ) P
+  | contradiction {Γ : List Formula} {P : Formula} :
+      Derivation Γ P → Derivation Γ (.neg P) → Derivation Γ .bottom
+  | t3 {Γ : List Formula} {P : Formula} :
+      Derivation Γ P → Derivation (.neg P :: Γ) .bottom → Derivation Γ P
+
+def Meaning (atoms : Nat → Prop) : Formula → Prop
+  | .atom index => atoms index
+  | .neg formula => ¬ Meaning atoms formula
+  | .bottom => False
+
+theorem derivation_sound (atoms : Nat → Prop) {Γ : List Formula} {P : Formula}
+    (proof : Derivation Γ P) (truth : ∀ Q ∈ Γ, Meaning atoms Q) : Meaning atoms P := by
+  induction proof with
+  | premise member => exact truth _ member
+  | weaken _ previous => exact previous (fun Q member => truth Q (List.mem_cons_of_mem _ member))
+  | contradiction _ _ positive opposite => exact opposite truth (positive truth)
+  | t3 _ _ positive _ => exact positive truth
+
+def extended_contradiction {Γ : List Formula} {P : Formula} (original : Derivation Γ P) :
+    Derivation (.neg P :: Γ) .bottom :=
+  .contradiction (.weaken original) (.premise List.mem_cons_self)
+
+-- قبلي -1 003577AF and 541D4BDF. The result has the same Γ and P by type.
+-- Its last constructor is the actual weak t3 of 48EF22CC and 0BFD15C7.
+def preservation_transform {Γ : List Formula} {P : Formula} (original : Derivation Γ P) :
+    Derivation Γ P :=
+  .t3 original (extended_contradiction original)
+
+theorem transform_ends_in_t3 {Γ : List Formula} {P : Formula} (original : Derivation Γ P) :
+    preservation_transform original = .t3 original (extended_contradiction original) :=
+  rfl
+
+-- A proof tree with t3 cannot yield any new derivable formula in this fragment.
+inductive PlainDerivation : List Formula → Formula → Type where
+  | premise {Γ : List Formula} {P : Formula} : P ∈ Γ → PlainDerivation Γ P
+  | weaken {Γ : List Formula} {P Q : Formula} :
+      PlainDerivation Γ P → PlainDerivation (Q :: Γ) P
+  | contradiction {Γ : List Formula} {P : Formula} :
+      PlainDerivation Γ P → PlainDerivation Γ (.neg P) → PlainDerivation Γ .bottom
+
+def erase_t3 {Γ : List Formula} {P : Formula} : Derivation Γ P → PlainDerivation Γ P
+  | .premise member => .premise member
+  | .weaken proof => .weaken (erase_t3 proof)
+  | .contradiction positive opposite => .contradiction (erase_t3 positive) (erase_t3 opposite)
+  | .t3 positive _ => erase_t3 positive
+
+end T3
+
+#print axioms witness_exists
+#print axioms necessity_instantiates
+#print axioms contrary_at_member_impossible
+#print axioms uniform_necessity_leaves_outside_scope_open
+#print axioms necessity_excludes_failure
+#print axioms no_failure_iff_pointwise_double_negation
+#print axioms no_failure_yields_necessity_for_stable_predicates
+#print axioms q2_implies_double_negation_elimination
+#print axioms universal_dne_iff_excluded_middle
+#print axioms T3.derivation_sound
+#print axioms T3.transform_ends_in_t3
+#print axioms T3.erase_t3
+
+end WaslFasl.PriorMinusOne
+
+-- قبلي −١، نماذج دلالة النفي والحصر
+
+namespace WaslFasl.PriorMinusOneModels
+
+-- A constant-domain Kripke frame with two incompatible terminal extensions.
+inductive World where
+  | root | left | right
+
+def Extends (w v : World) : Prop := w = .root ∨ w = v
+
+theorem extends_reflexive (w : World) : Extends w w := Or.inr rfl
+
+theorem extends_transitive {w v u : World} (first : Extends w v)
+    (second : Extends v u) : Extends w u := by
+  rcases first with root | same
+  · exact Or.inl root
+  · subst v
+    exact second
+
+def ForcedNegation (predicate : World → Prop) (w : World) : Prop :=
+  ∀ v, Extends w v → ¬ predicate v
+
+def UniversalAt {Resource : Type} (predicate : World → Resource → Prop) (w : World) : Prop :=
+  ∀ r, predicate w r
+
+def FailureAt {Resource : Type} (predicate : World → Resource → Prop) (w : World) : Prop :=
+  ∃ r, ForcedNegation (fun v => predicate v r) w
+
+def singletonTruth (w : World) (_ : Unit) : Prop := w = .left ∨ w = .right
+
+theorem singleton_truth_persistent {w v : World} (ext : Extends w v) {p : Unit}
+    (present : singletonTruth w p) : singletonTruth v p := by
+  rcases ext with root | same
+  · subst w
+    cases present with
+    | inl left => exact nomatch left
+    | inr right => exact nomatch right
+  · subst v
+    exact present
+
+-- ق2 1E24DB58. The root forces ¬∃r¬P(r), while it fails to force ∀r P(r).
+-- Reflexivity makes the root itself eligible when evaluating an implication at the root.
+theorem q2_countermodel :
+    ForcedNegation (FailureAt singletonTruth) .root ∧ ¬ UniversalAt singletonTruth .root := by
+  constructor
+  · rintro v _ ⟨resource, negative⟩
+    cases v with
+    | root => exact negative .left (Or.inl rfl) (Or.inl rfl)
+    | left => exact negative .left (extends_reflexive .left) (Or.inl rfl)
+    | right => exact negative .right (extends_reflexive .right) (Or.inr rfl)
+  · intro universal
+    cases universal () with
+    | inl left => exact nomatch left
+    | inr right => exact nomatch right
+
+def splitTruth (w : World) : Bool → Prop
+  | false => w = .right
+  | true => w = .left
+
+theorem split_truth_persistent {w v : World} (ext : Extends w v) {r : Bool}
+    (present : splitTruth w r) : splitTruth v r := by
+  rcases ext with root | same
+  · subst w
+    cases r with
+    | false => exact nomatch present
+    | true => exact nomatch present
+  · subst v
+    exact present
+
+-- ت5* 153B44A1 steps 1–7 and 16AF6B45. The root forces ¬∀r P(r), but fails
+-- to force ∃r ¬P(r). It also fails both disjuncts of the asserted exhaustive split.
+theorem t5_countermodel :
+    ForcedNegation (UniversalAt splitTruth) .root ∧ ¬ FailureAt splitTruth .root := by
+  constructor
+  · intro v _ universal
+    cases v with
+    | root => exact nomatch universal true
+    | left => exact nomatch universal false
+    | right => exact nomatch universal true
+  · rintro ⟨r, negative⟩
+    cases r with
+    | false => exact negative .right (Or.inl rfl) rfl
+    | true => exact negative .left (Or.inl rfl) rfl
+
+theorem t5_split_not_forced_at_root :
+    ¬ (UniversalAt splitTruth .root ∨ FailureAt splitTruth .root) := by
+  intro split
+  cases split with
+  | inl universal => exact t5_countermodel.1 .root (extends_reflexive .root) universal
+  | inr failure => exact t5_countermodel.2 failure
+
+-- ت4* 033A001B and 6322BB63. The disjunction does not identify its first disjunct.
+theorem t4_disjunct_not_selected : ∃ P : Prop, (P ∨ ¬ P) ∧ ¬ P :=
+  ⟨False, Or.inr id, id⟩
+
+#print axioms singleton_truth_persistent
+#print axioms split_truth_persistent
+#print axioms q2_countermodel
+#print axioms t5_countermodel
+#print axioms t5_split_not_forced_at_root
+#print axioms t4_disjunct_not_selected
+
+end WaslFasl.PriorMinusOneModels
+
+-- قبلي −١، مراجعة استخراج الشاهد والموجب
+
+namespace WaslFasl.PreliminariesMinusOneAudit
+
+-- The quantified failure-extraction step in ت5 at document:00554–00562.
+def RefutedUniformImpliesWitness : Prop :=
+  ∀ (domain predicate : Bool → Prop),
+    (¬ ∀ b, domain b → predicate b) → ∃ b, domain b ∧ ¬ predicate b
+
+-- Varying the domain while keeping Bool as the carrier is legitimate in
+-- the universal reading of ت4/ت5. This shows the classical burden exactly.
+theorem t5_witness_extraction_implies_excluded_middle
+    (extract : RefutedUniformImpliesWitness) (p : Prop) : p ∨ ¬ p := by
+  let domain : Bool → Prop := fun b => if b then p else True
+  let predicate : Bool → Prop := fun b => if b then False else p
+  have refusal : ¬ ∀ b, domain b → predicate b := by
+    intro uniform
+    have positive : p := uniform false True.intro
+    exact uniform true positive
+  obtain ⟨resource, member, fails⟩ := extract domain predicate refusal
+  cases resource with
+  | false => exact Or.inr fails
+  | true => exact Or.inl member
+
+theorem excluded_middle_implies_t5_witness_extraction
+    (excludedMiddle : ∀ p : Prop, p ∨ ¬ p) : RefutedUniformImpliesWitness := by
+  intro domain predicate notUniform
+  cases excludedMiddle (∃ b, domain b ∧ ¬ predicate b) with
+  | inl witness => exact witness
+  | inr noWitness =>
+    have uniform : ∀ b, domain b → predicate b := by
+      intro b member
+      cases excludedMiddle (predicate b) with
+      | inl present => exact present
+      | inr absent => exact False.elim (noWitness ⟨b, member, absent⟩)
+    exact False.elim (notUniform uniform)
+
+-- document:00433–00437 and document:00439. A proposition true of the
+-- registered witness does not determine how it fares at every resource.
+theorem a_witness_does_not_establish_universality :
+    ∃ predicate : Bool → Prop,
+      predicate true ∧ ¬ ∀ resource, predicate resource :=
+  ⟨fun resource => resource = true, rfl, fun general => nomatch general false⟩
+
+-- document:00771 joins two independent questions as if both had the same
+-- answer. This checks the classical omission independently of decidability.
+theorem both_or_neither_is_not_exhaustive :
+    ∃ first second : Prop,
+      ¬ ((first ∧ second) ∨ (¬ first ∧ ¬ second)) := by
+  refine ⟨True, False, ?_⟩
+  intro proposedDivision
+  cases proposedDivision with
+  | inl both => exact both.2
+  | inr neither => exact neither.1 True.intro
+
+-- document:00753–00763. Exact complementarity needs the mixed cases:
+-- refuting completeness does not assert that every component is absent.
+theorem denying_full_determination_need_not_remove_each_component :
+    ∃ content target respect : Prop,
+      ¬ (content ∧ target ∧ respect) ∧ ¬ (¬ content ∧ ¬ target ∧ ¬ respect) := by
+  refine ⟨True, True, False, ?_, ?_⟩
+  · exact fun asserted => asserted.2.2
+  · exact fun denied => denied.1 True.intro
+
+-- A completed judgment supplies the disjunction, which is absent from
+-- the arbitrary-member assumption in ق2 at document:00576–00581.
+theorem q2_from_completed_judgments {Resource : Type} {domain predicate : Resource → Prop}
+    (complete : ∀ r, domain r → predicate r ∨ ¬ predicate r)
+    (noFailure : ¬ ∃ r, domain r ∧ ¬ predicate r) :
+    ∀ r, domain r → predicate r := by
+  intro resource member
+  cases complete resource member with
+  | inl present => exact present
+  | inr absent => exact False.elim (noFailure ⟨resource, member, absent⟩)
+
+theorem double_negated_witness_from_completed_judgments {Resource : Type}
+    {domain predicate : Resource → Prop}
+    (complete : ∀ r, domain r → predicate r ∨ ¬ predicate r)
+    (notUniform : ¬ ∀ r, domain r → predicate r) :
+    ¬ ¬ ∃ r, domain r ∧ ¬ predicate r :=
+  fun deniedWitness => notUniform (q2_from_completed_judgments complete deniedWitness)
+
+theorem t5_from_completed_judgments_and_completed_witness_test {Resource : Type}
+    {domain predicate : Resource → Prop}
+    (complete : ∀ r, domain r → predicate r ∨ ¬ predicate r)
+    (completeWitnessTest :
+      (∃ r, domain r ∧ ¬ predicate r) ∨ ¬ ∃ r, domain r ∧ ¬ predicate r)
+    (notUniform : ¬ ∀ r, domain r → predicate r) :
+    ∃ r, domain r ∧ ¬ predicate r := by
+  cases completeWitnessTest with
+  | inl witness => exact witness
+  | inr notAWitness =>
+    exact False.elim (double_negated_witness_from_completed_judgments
+      complete notUniform notAWitness)
+
+private theorem closedListDecision {Resource : Type} {predicate : Resource → Prop}
+    (resources : List Resource) (complete : ∀ r ∈ resources, predicate r ∨ ¬ predicate r) :
+    (∀ r ∈ resources, predicate r) ∨ ∃ r, r ∈ resources ∧ ¬ predicate r := by
+  induction resources with
+  | nil =>
+    exact Or.inl (fun _ member => nomatch member)
+  | cons head tail previous =>
+    have headVerdict := complete head List.mem_cons_self
+    have tailVerdict := previous (fun r member => complete r (List.mem_cons_of_mem head member))
+    rcases headVerdict with headPresent | headAbsent
+    · rcases tailVerdict with allPresent | ⟨r, member, fails⟩
+      · refine Or.inl fun r member => ?_
+        cases member with
+        | head => exact headPresent
+        | tail _ inTail => exact allPresent r inTail
+      · exact Or.inr ⟨r, List.mem_cons_of_mem head member, fails⟩
+    · exact Or.inr ⟨head, List.mem_cons_self, headAbsent⟩
+
+-- This is an alternative way of providing a complete witness test. It
+-- needs actual exhaustive enumeration and verdicts, absent at document:00556.
+theorem t5_from_finite_completed_domain {Resource : Type} {domain predicate : Resource → Prop}
+    (resources : List Resource) (covers : ∀ r, domain r ↔ r ∈ resources)
+    (complete : ∀ r, domain r → predicate r ∨ ¬ predicate r)
+    (notUniform : ¬ ∀ r, domain r → predicate r) :
+    ∃ r, domain r ∧ ¬ predicate r := by
+  rcases closedListDecision resources
+      (fun r member => complete r ((covers r).mpr member)) with uniform | ⟨r, member, fails⟩
+  · exact False.elim (notUniform (fun r inDomain => uniform r ((covers r).mp inDomain)))
+  · exact ⟨r, (covers r).mpr member, fails⟩
+
+#print axioms t5_witness_extraction_implies_excluded_middle
+#print axioms excluded_middle_implies_t5_witness_extraction
+#print axioms a_witness_does_not_establish_universality
+#print axioms both_or_neither_is_not_exhaustive
+#print axioms denying_full_determination_need_not_remove_each_component
+
+#print axioms q2_from_completed_judgments
+#print axioms double_negated_witness_from_completed_judgments
+#print axioms t5_from_completed_judgments_and_completed_witness_test
+#print axioms t5_from_finite_completed_domain
+
+end WaslFasl.PreliminariesMinusOneAudit
+
+-- قبلي ٠، التعيين والاعتماد والانتقال
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- A one-instance observation, as in document:01032, is weaker than universality. -/
+theorem instance_does_not_prove_universality :
+    ∃ property : Bool → Prop, property true ∧ ¬ (∀ resource, property resource) := by
+  exact ⟨fun resource => resource = true, rfl, fun universal => nomatch universal false⟩
+
+/-- The mutual entailments in 01065 and 01067 can hold with independent proofs. -/
+theorem mutual_entailment_with_independent_proofs :
+    ∃ P Q : Prop, (P → Q) ∧ (Q → P) ∧ P ∧ Q :=
+  ⟨True, True ∧ True, fun present => ⟨present, present⟩, And.left,
+    True.intro, True.intro, True.intro⟩
+
+/-- A refutation of the opposite, by itself, supplies exactly this introduction rule. -/
+theorem refutation_introduces_double_negation {P : Prop}
+    (oppositeProducesContradiction : ¬ P → False) : ¬ ¬ P :=
+  oppositeProducesContradiction
+
+inductive Status where
+  | fixed
+  | rejected
+  | suspended
+  deriving DecidableEq
+
+inductive Ruling where
+  | permits
+  | forbids
+  | suspends
+  deriving DecidableEq
+
+structure Rules where
+  content : Bool → Bool
+  status : Bool → Bool → Status
+  admission : Bool → Bool
+  jointAdmission : Bool → Bool → Bool
+  transfer : Bool → Bool → Option Ruling
+  positiveEvent : Bool → Bool → Prop
+
+def AssignedRuling (rules : Rules) : Prop :=
+  ∃ earlier later ruling, rules.transfer earlier later = some ruling
+
+/-- Weak interpretation of تنظّم صلاحيات الاعتماد. Both kinds of admission
+depend on their inputs, and both content and status discriminate states. -/
+def DifferentiatingAdmission (rules : Rules) : Prop :=
+  rules.content true ≠ rules.content false ∧
+  rules.status true true ≠ rules.status true false ∧
+  (∀ state, rules.status true state ≠ rules.status false state) ∧
+  rules.admission true ≠ rules.admission false ∧
+  rules.jointAdmission true true ≠ rules.jointAdmission true false
+
+def Silent : Rules where
+  content state := state
+  status stage state := if stage == state then .fixed else .suspended
+  admission state := state
+  jointAdmission earlier later := earlier && later
+  transfer _ _ := none
+  positiveEvent _ _ := False
+
+/-- 01155 and 01299. The paired admission predicate regulates joint reliance,
+while the Option encodes silence regarding warrant transfer. -/
+theorem differentiated_admission_without_transfer :
+    DifferentiatingAdmission Silent ∧ ¬ AssignedRuling Silent := by
+  constructor
+  · unfold DifferentiatingAdmission
+    refine ⟨by decide, by decide, ?_, by decide, by decide⟩
+    intro state
+    cases state <;> decide
+  · rintro ⟨earlier, later, ruling, supplied⟩
+    exact nomatch supplied
+
+def Blocked : Rules :=
+  { Silent with transfer := fun _ _ => some .forbids }
+
+/-- The optional rules distinguish prohibition from absence of a ruling. -/
+theorem prohibition_is_a_ruling_and_silence_is_not :
+    AssignedRuling Blocked ∧ ¬ AssignedRuling Silent :=
+  ⟨⟨true, false, .forbids, rfl⟩, differentiated_admission_without_transfer.2⟩
+
+/-- Holding a prohibition neither requires a positive transition nor makes the rule empty. -/
+theorem ruling_without_any_positive_transfer :
+    AssignedRuling Blocked ∧ (∀ earlier later, ¬ Blocked.positiveEvent earlier later) :=
+  ⟨prohibition_is_a_ruling_and_silence_is_not.1, fun _ _ impossible => impossible⟩
+
+/-- 01320–01325. Construct the counterinstance to sufficiency positively. -/
+theorem positive_transfer_absence_not_sufficient :
+    ¬ (∀ rules : Rules, DifferentiatingAdmission rules →
+      (∀ earlier later, ¬ rules.positiveEvent earlier later) →
+      ¬ AssignedRuling rules) := by
+  intro sufficiency
+  have organized : DifferentiatingAdmission Blocked :=
+    differentiated_admission_without_transfer.1
+  exact sufficiency Blocked organized ruling_without_any_positive_transfer.2
+    ruling_without_any_positive_transfer.1
+
+/-- 01144 and 01299. The antecedent addresses an epistemic entitlement
+ruling on this actor and target, with that very transfer as its respect. -/
+theorem explicit_actor_target_warrant_ruling_yields_transition {rules : Rules}
+    {actor target : Bool} {ruling : Ruling}
+    (governsTransfer : rules.transfer actor target = some ruling) :
+    AssignedRuling rules :=
+  ⟨actor, target, ruling, governsTransfer⟩
+
+/-- 01364–01369. A definite content token remains under a rule of suspension
+in a model that also has a transfer ruling. Bool tokens identify content here. -/
+theorem determinate_content_with_suspended_assessment :
+    ∃ rules : Rules, DifferentiatingAdmission rules ∧ rules.content false = false ∧
+      rules.status true false = .suspended ∧ AssignedRuling rules :=
+  ⟨Blocked, differentiated_admission_without_transfer.1, rfl, rfl,
+    prohibition_is_a_ruling_and_silence_is_not.1⟩
+
+/-- 01133 and 01280–01283. An inhabited domain with a total status supplies a witness. -/
+theorem a_defined_status_supplies_a_witness {State : Type}
+    (state : State) (status : State → Status) : ∃ target value, status target = value :=
+  ⟨state, status state, rfl⟩
+
+/-- 01124–01129 and 01269–01271. A total negative admission rule is a rule. -/
+theorem no_admission_eligible_under_total_negative_rule :
+    ∃ decision : Bool → Option Bool,
+      (∀ state, decision state = some false) ∧ ¬ (∃ state, decision state = some true) := by
+  refine ⟨fun _ => some false, fun _ => rfl, ?_⟩
+  rintro ⟨_, positive⟩
+  exact nomatch positive
+
+/-- 01085–01097. Determinate and classified contents need not have variable status. -/
+theorem assigned_status_can_remain_fixed :
+    ∃ content : Bool → Bool, ∃ status : Bool → Status,
+      content true ≠ content false ∧
+      (∀ state, status state = .fixed) ∧
+      ¬ (∃ first second : Bool, content first = content second ∧ status first ≠ status second) := by
+  exact ⟨id, fun _ => .fixed, by decide, fun _ => rfl,
+    fun ⟨_, _, _, different⟩ => different rfl⟩
+
+/-- 01139 and 01285. A missing status for one state does not exclude other assignments. -/
+theorem one_missing_status_does_not_exclude_every_status :
+    ∃ status : Bool → Option Status,
+      status true = none ∧ status false = some .fixed :=
+  ⟨fun state => if state then none else some .fixed, rfl, rfl⟩
+
+/-- 01488–01509. The final conjunction is assembled positively from its six components.
+These inputs represent the stated target clauses, and do not certify their source proofs. -/
+theorem conjunction_of_sections {S D I T W M F G C : Prop}
+    (system : S) (semantic : S → D) (admissible : S → I)
+    (status : S → T) (transition : S → W)
+    (movement : S → M → F) (grades : S → G → C) :
+    D ∧ I ∧ T ∧ W ∧ (M → F) ∧ (G → C) :=
+  ⟨semantic system, admissible system, status system, transition system,
+    movement system, grades system⟩
+
+#print axioms instance_does_not_prove_universality
+#print axioms mutual_entailment_with_independent_proofs
+#print axioms refutation_introduces_double_negation
+#print axioms differentiated_admission_without_transfer
+#print axioms prohibition_is_a_ruling_and_silence_is_not
+#print axioms ruling_without_any_positive_transfer
+#print axioms positive_transfer_absence_not_sufficient
+#print axioms explicit_actor_target_warrant_ruling_yields_transition
+#print axioms determinate_content_with_suspended_assessment
+#print axioms a_defined_status_supplies_a_witness
+#print axioms no_admission_eligible_under_total_negative_rule
+#print axioms assigned_status_can_remain_fixed
+#print axioms one_missing_status_does_not_exclude_every_status
+#print axioms conjunction_of_sections
+
+end WaslFasl.PreliminariesZeroAudit
+
+-- قبلي ١، الحصر والحد والانطباق والمحافظة
+
+namespace PreliminariesOneAudit
+
+/--
+The accepted case in Section I, definition 3 is accepted as belonging to the
+extension of the same rule. Merely considering a case does not supply this
+premise. See document:01579, document:01591, and document:01605–01609.
+-/
+theorem sameRuleExcludesContrary
+    {Case : Type} {enters admitted contrary : Case → Prop}
+    (sameRule : ∀ k, admitted k → enters k)
+    (exclusion : ∀ k, contrary k → ¬ enters k) :
+    ∀ k, contrary k → ¬ admitted k := by
+  intro k hContrary hAdmitted
+  exact exclusion k hContrary (sameRule k hAdmitted)
+
+/--
+Section I, proposition 4. The positive assertion uses the encompassing
+division and the refutation stated at document:01671 and document:01672.
+The conclusion ranges only over the domain those premises govern.
+-/
+theorem affirmedAfterExhaustiveDivision
+    {Case : Type} {domain enters contrary : Case → Prop}
+    (division : ∀ k, domain k → enters k ∨ contrary k)
+    (refutation : ∀ k, domain k → ¬ contrary k) :
+    ∀ k, domain k → enters k := by
+  intro k inDomain
+  cases division k inDomain with
+  | inl hEntry => exact hEntry
+  | inr hContrary => exact False.elim (refutation k inDomain hContrary)
+
+/--
+The matching reductio presentation. The positive entry is already available
+from the two source premises, so discharging the negation requires no appeal
+to unrestricted double-negation elimination. See document:01673–01677.
+-/
+theorem exhaustiveDivisionWithReductio
+    {Case : Type} {domain enters contrary : Case → Prop}
+    (division : ∀ k, domain k → enters k ∨ contrary k)
+    (refutation : ∀ k, domain k → ¬ contrary k) :
+    ∀ k, domain k → (enters k ∧ (¬ enters k → False)) := by
+  intro k inDomain
+  have entersByDivision := affirmedAfterExhaustiveDivision division refutation k inDomain
+  exact ⟨entersByDivision, fun deniesEntry => deniesEntry entersByDivision⟩
+
+/--
+The asserted evidence can be absent while the contrary is still impossible.
+The assumptions model only the evidence and completeness distinctions in
+document:01618; no modal frame or claim about the whole book is encoded.
+-/
+theorem missingEvidenceDoesNotProduceAnAdmissibleContrary :
+    ∃ complete proofAvailable contraryAdmissible : Prop,
+      complete ∧
+      (proofAvailable → complete) ∧
+      (complete → ¬ contraryAdmissible) ∧
+      ¬ proofAvailable ∧
+      ¬ contraryAdmissible := by
+  exact ⟨True, False, False, True.intro, fun _ => True.intro,
+    fun _ h => h, fun h => h, fun h => h⟩
+
+/--
+Refuting a named branch cannot substitute for proving the coverage of the
+division. The model isolates the relevant inference in document:01654–01665
+and its use in document:02085–02093.
+-/
+theorem refutationWithoutCoverageIsInsufficient :
+    ¬ (∀ inDomain enters contrary : Prop, inDomain → ¬ contrary → enters) := by
+  intro claimedInference
+  exact claimedInference True False False True.intro (fun h => h)
+
+/-- Each determination law rejects its own contrary. No comparison of the extensions is used. -/
+theorem eachLawExcludesItsOwnContrary {Law Case : Type}
+    {enters admitted contrary : Law → Case → Prop}
+    (respectsLaw : ∀ law k, admitted law k → enters law k)
+    (contraryExcludesEntry : ∀ law k, contrary law k → ¬ enters law k) :
+    ∀ law k, contrary law k → ¬ admitted law k := by
+  intro law
+  exact sameRuleExcludesContrary (respectsLaw law) (contraryExcludesEntry law)
+
+/-- The alleged witness would give the implication that section I proposition 9 rejects. -/
+theorem nonentailmentRulesOutDefinitionAsWitness {Complete ExternalMatch : Prop}
+    (noEntailment : ¬ (Complete → ExternalMatch))
+    (definitionAsWitness : Complete → ExternalMatch) : False :=
+  noEntailment definitionAsWitness
+
+/-- A putative refutation must demonstrate a violation of the same law. -/
+theorem absentBreachEvidencePrecludesRefutation {Refutes DemonstratesBreach : Prop}
+    (needed : Refutes → DemonstratesBreach) (missing : ¬ DemonstratesBreach) : ¬ Refutes :=
+  fun refutes => missing (needed refutes)
+
+/-- A derivation of an old-language claim survives the elimination of the new name. -/
+theorem eliminateNamePreservesOldClaim {Claim : Type}
+    {oldLanguage before after : Claim → Prop}
+    (eliminate : ∀ c, oldLanguage c → after c → before c)
+    (claim : Claim) (old : oldLanguage claim) (derivation : after claim) :
+    before claim ∧ (¬ before claim → False) := by
+  have retained := eliminate claim old derivation
+  exact ⟨retained, fun denied => denied retained⟩
+
+#print axioms sameRuleExcludesContrary
+#print axioms affirmedAfterExhaustiveDivision
+#print axioms exhaustiveDivisionWithReductio
+#print axioms missingEvidenceDoesNotProduceAnAdmissibleContrary
+#print axioms refutationWithoutCoverageIsInsufficient
+#print axioms eachLawExcludesItsOwnContrary
+#print axioms nonentailmentRulesOutDefinitionAsWitness
+#print axioms absentBreachEvidencePrecludesRefutation
+#print axioms eliminateNamePreservesOldClaim
+
+end PreliminariesOneAudit
+
+-- قبلي ٢، أصل الحق والنقل
+
+namespace WaslFasl.PriorTwo
+
+-- ن 0B4C26E2 and المبرهنة 4 07933935. Directed edges go from a source to a recipient.
+def TransferRequiresSource {Node : Type} (right : Node → Prop)
+    (transfer : Node → Node → Prop) : Prop :=
+  ∀ source target, transfer source target → right target → right source
+
+def TransferPropagates {Node : Type} (right : Node → Prop)
+    (transfer : Node → Node → Prop) : Prop :=
+  ∀ source target, transfer source target → right source → right target
+
+-- أ 2BC8E66F. An actual right whose right is not attributed to a transfer edge.
+def NonTransferred {Node : Type} (right : Node → Prop)
+    (transfer : Node → Node → Prop) (target : Node) : Prop :=
+  right target ∧ (∀ source, ¬ transfer source target)
+
+def everyRight {Node : Type} (_ : Node) : Prop := True
+
+def regressEdge (source target : Nat) : Prop := source = target + 1
+
+theorem regress_strictly_earlier (source target : Nat) (transfer : regressEdge source target) :
+    target < source := by
+  change source = target + 1 at transfer
+  rw [transfer]
+  exact Nat.lt_succ_self target
+
+inductive TransferPath {Node : Type} (transfer : Node → Node → Prop) : Node → Node → Prop where
+  | edge {source target} : transfer source target → TransferPath transfer source target
+  | extend {source middle target} : TransferPath transfer source middle → transfer middle target →
+      TransferPath transfer source target
+
+theorem regress_path_strict (source target : Nat) (path : TransferPath regressEdge source target) :
+    target < source := by
+  induction path with
+  | edge edge => exact regress_strictly_earlier _ _ edge
+  | extend _ edge earlier => exact Nat.lt_trans (regress_strictly_earlier _ _ edge) earlier
+
+theorem regress_acyclic (node : Nat) : ¬ TransferPath regressEdge node node :=
+  fun path => Nat.lt_irrefl node (regress_path_strict node node path)
+
+-- الوصل 15 steps 82, 86 and 112 1D3DA5D7 19C20792 1BBCA156. This path
+-- coexists with acyclicity. An independently proved no-regress premise is separate.
+theorem regress_has_infinite_predecessor_path :
+    ∃ path : Nat → Nat, (∀ index, regressEdge (path (index + 1)) (path index)) ∧
+      (∀ a b, path a = path b → a = b) :=
+  ⟨id, fun _ => rfl, fun _ _ same => same⟩
+
+-- المبرهنة 6 15894243 and المبرهنة 8 7CA6D1D7. Local sourcing and propagation
+-- together are compatible with an actually instantiated, strictly ordered regress.
+theorem regress_countermodel :
+    everyRight 0 ∧ TransferRequiresSource everyRight regressEdge ∧
+      TransferPropagates everyRight regressEdge ∧
+      (∀ target, ∃ source, regressEdge source target) ∧
+      ¬ ∃ target, NonTransferred everyRight regressEdge target := by
+  refine ⟨True.intro, fun _ _ _ _ => True.intro, fun _ _ _ _ => True.intro, ?_, ?_⟩
+  · intro target
+    exact ⟨target + 1, rfl⟩
+  · rintro ⟨target, _, independent⟩
+    exact independent (target + 1) rfl
+
+namespace Q5
+
+-- القضية 5, first part steps 4–6. Transitivity and irreflexivity are the
+-- two named premises of this deduction, with no claim to establish them here.
+theorem strict_dependence_excludes_mutuality {Node : Type} (prior : Node → Node → Prop)
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a) (a b : Node) : ¬ (prior a b ∧ prior b a) := by
+  rintro ⟨ab, ba⟩
+  exact irreflexive a (transitive a b a ab ba)
+
+-- القضية 5 ت5 45618F22. A parameter specifies an alternative assignment of
+-- possession, with state zero as the actual one in this local model.
+def possessesAt (state carrier : Nat) : Prop := state ≤ carrier
+
+theorem source_removal_entails_target_removal (state target : Nat)
+    (sourceRemoved : ¬ possessesAt state (target + 1)) : ¬ possessesAt state target :=
+  fun targetPresent => sourceRemoved (Nat.le_succ_of_le targetPresent)
+
+-- ت9 67F067FF and steps 14–17 3957353D 29F2C22E 61102A3D. Actual possession
+-- can be mediated. An asymmetric withdrawal test keeps that case distinct from
+-- independent possession and from outright lack of possession.
+theorem intermediary_possession_is_a_third_case (carrier : Nat) :
+    possessesAt 0 carrier ∧
+      ¬ NonTransferred (possessesAt 0) regressEdge carrier ∧
+      ∃ state, possessesAt state (carrier + 1) ∧ ¬ possessesAt state carrier := by
+  refine ⟨Nat.zero_le carrier, ?_, carrier + 1, Nat.le_refl _, Nat.not_succ_le_self carrier⟩
+  intro independent
+  exact independent.2 (carrier + 1) rfl
+
+end Q5
+
+def cycleEdge (source target : Bool) : Prop := source = !target
+
+theorem cycle_path_at_false : TransferPath cycleEdge false false :=
+  .extend (.edge (show cycleEdge false true from rfl)) rfl
+
+-- المبرهنة 5 14CA81E0. A graph can support a mutually dependent valuation.
+-- This never yields a derivation of an actual right from edges alone.
+theorem cycle_valuation_countermodel :
+    everyRight false ∧ TransferRequiresSource everyRight cycleEdge ∧
+      TransferPropagates everyRight cycleEdge ∧
+      (∀ target, ∃ source, cycleEdge source target) ∧
+      ¬ ∃ target, NonTransferred everyRight cycleEdge target := by
+  refine ⟨True.intro, fun _ _ _ _ => True.intro, fun _ _ _ _ => True.intro, ?_, ?_⟩
+  · intro target
+    exact ⟨!target, rfl⟩
+  · rintro ⟨target, _, independent⟩
+    exact independent (!target) rfl
+
+-- المبرهنة 6 steps 11–12 5B3F6E22 and 2B70E74B. Edges viewed only as local
+-- constraints do not entail that any particular right holds. The empty valuation is closed.
+theorem edges_alone_do_not_entail_right {Node : Type} (transfer : Node → Node → Prop)
+    (target : Node) :
+    ¬ (∀ right, TransferRequiresSource right transfer → TransferPropagates right transfer →
+      right target) := by
+  intro claimsAll
+  exact claimsAll (fun _ => False) (fun _ _ _ impossible => impossible)
+    (fun _ _ _ impossible => impossible)
+
+-- A separate reading of generated warrant uses finite proof objects explicitly.
+-- The manuscript's local transfer conditions do not assert this reading of actual warrant.
+inductive Generated {Node : Type} (basis : Node → Prop) (transfer : Node → Node → Prop) :
+    Node → Prop where
+  | base {node} : basis node → Generated basis transfer node
+  | transfer {source target} : Generated basis transfer source → transfer source target →
+      Generated basis transfer target
+
+theorem generated_has_basis {Node : Type} {basis : Node → Prop} {transfer : Node → Node → Prop}
+    {target : Node} (generated : Generated basis transfer target) :
+    ∃ source, basis source := by
+  induction generated with
+  | base right => exact ⟨_, right⟩
+  | transfer _ _ antecedent => exact antecedent
+
+#print axioms regress_acyclic
+#print axioms regress_has_infinite_predecessor_path
+#print axioms regress_countermodel
+#print axioms Q5.strict_dependence_excludes_mutuality
+#print axioms Q5.source_removal_entails_target_removal
+#print axioms Q5.intermediary_possession_is_a_third_case
+#print axioms cycle_path_at_false
+#print axioms cycle_valuation_countermodel
+#print axioms edges_alone_do_not_entail_right
+#print axioms generated_has_basis
+
+end WaslFasl.PriorTwo
+
+-- قبلي ٢، مراجعة التأسيس والنقل المتفرع
+
+namespace WaslFasl.PreliminariesTwoAudit
+
+-- قبلي 2 ت ن 0B4C26E2، المبرهنة 4 07933935، والمبرهنة 7 #02599.
+-- `attributed` tracks the justificatory source in the stated direction.
+-- It is stronger than a claim that the result has a right by some route.
+theorem absent_source_precludes_attribution {sourceRight attributed : Prop}
+    (requiresSource : attributed → sourceRight) (absent : ¬ sourceRight) : ¬ attributed :=
+  fun transferred => absent (requiresSource transferred)
+
+-- المبرهنة 3 #02539. The complementary meanings of N and A ensure that
+-- there is no judgmental gap of the form ¬N ∧ ¬¬N. They do not supply a choice.
+theorem no_gap_between_complementary_statuses (transferred : Prop) :
+    ¬ (¬ transferred ∧ ¬ ¬ transferred) :=
+  fun absent => absent.2 absent.1
+
+theorem complementary_statuses_have_double_negated_disjunction (transferred : Prop) :
+    ¬ ¬ (transferred ∨ ¬ transferred) := by
+  intro noStatus
+  have notTransferred : ¬ transferred := fun transferredRight => noStatus (Or.inl transferredRight)
+  exact noStatus (Or.inr notTransferred)
+
+-- المبرهنة 5 14CA81E0 and المبرهنة 6 15894243. These two constraints
+-- formalize `إذا ثبت حق المقدمة انتقل إلى النتيجة` and local source dependence.
+def ConditionalTransfers {Node : Type} (link : Node → Node → Prop)
+    (right : Node → Prop) : Prop :=
+  ∀ source target, link source target → (right source ↔ right target)
+
+theorem pure_links_do_not_entail_any_right {Node : Type} (link : Node → Node → Prop)
+    (target : Node) :
+    ¬ (∀ right, ConditionalTransfers link right → right target) := by
+  intro impliesRight
+  have emptyAdmissible : ConditionalTransfers link (fun _ => False) :=
+    fun _ _ _ => Iff.rfl
+  exact impliesRight (fun _ => False) emptyAdmissible
+
+-- الاعتراض أو #02745 envisages genuinely joint dependence, which becomes
+-- conditional on every source of each rule, including at least one source.
+def ConditionalMultipleSources {Node Rule : Type} (source : Rule → Node → Prop)
+    (target : Rule → Node) (right : Node → Prop) : Prop :=
+  ∀ rule, (∀ previous, source rule previous → right previous) ↔ right (target rule)
+
+theorem joint_links_do_not_entail_any_right {Node Rule : Type} (source : Rule → Node → Prop)
+    (target : Rule → Node) (hasSource : ∀ rule, ∃ previous, source rule previous) (node : Node) :
+    ¬ (∀ right, ConditionalMultipleSources source target right → right node) := by
+  intro impliesRight
+  apply impliesRight (fun _ => False)
+  intro rule
+  constructor
+  · intro allSources
+    obtain ⟨previous, isSource⟩ := hasSource rule
+    exact allSources previous isSource
+  · intro impossible
+    exact False.elim impossible
+
+-- مبرهنة 8 7CA6D1D7 requires a stronger bridge than mere local dependence.
+-- The conclusion below records the impossibility of entailing the intended
+-- basis claim from the explicit conditional transfers and an actual right.
+def earlierTransfer (source target : Nat) : Prop := source = target + 1
+
+def NonTransferredRight {Node : Type} (link : Node → Node → Prop) (right : Node → Prop)
+    (target : Node) : Prop := right target ∧ (∀ previous, ¬ link previous target)
+
+theorem local_transfer_does_not_force_a_basis :
+    ¬ (∀ right, ConditionalTransfers earlierTransfer right → right 0 →
+      ∃ node, NonTransferredRight earlierTransfer right node) := by
+  intro genesis
+  have allAdmissible : ConditionalTransfers earlierTransfer (fun _ => True) :=
+    fun _ _ _ => Iff.rfl
+  obtain ⟨node, _, noTransfer⟩ := genesis (fun _ => True) allAdmissible True.intro
+  exact noTransfer (node + 1) rfl
+
+-- d00433–d00437 affirm a direct witness whose warrant has no transfer source
+-- in the stated proof. d02631 and d02745 allow a result with several sources.
+-- `PresentedWarrant` is the scope where full justification is supplied by an
+-- inductive proof object, rather than inferred from the fact of use in a proof.
+inductive PresentedWarrant {Node : Type} (right : Node → Prop) (link : Node → Node → Prop) :
+    Node → Prop where
+  | witnessed {node} : right node → (∀ previous, ¬ link previous node) →
+      PresentedWarrant right link node
+  | transmitted {node} (sources : List Node) :
+      (∃ source, source ∈ sources) →
+      (∀ source, source ∈ sources → link source node) →
+      (∀ source, source ∈ sources → PresentedWarrant right link source) →
+      PresentedWarrant right link node
+
+inductive Reaches {Node : Type} (link : Node → Node → Prop) : Node → Node → Prop where
+  | same {node} : Reaches link node node
+  | along {root middle node} : Reaches link root middle → link middle node → Reaches link root node
+
+theorem presented_warrant_has_reaching_basis {Node : Type} {right : Node → Prop}
+    {link : Node → Node → Prop} {node : Node} (warrant : PresentedWarrant right link node) :
+    ∃ root, NonTransferredRight link right root ∧ Reaches link root node := by
+  induction warrant with
+  | witnessed actual noSource => exact ⟨_, ⟨actual, noSource⟩, .same⟩
+  | transmitted _ nonempty localLink _ previous =>
+    obtain ⟨source, member⟩ := nonempty
+    obtain ⟨root, independent, path⟩ := previous source member
+    exact ⟨root, independent, .along path (localLink source member)⟩
+
+-- The complete explicit source lists supply the division by their two list
+-- constructors. Natural-number ranks encode the antecedent order of this
+-- completed presentation, rather than a general postulate on right-sourcing.
+theorem finite_ranked_sources_have_reaching_basis {Node : Type} (right : Node → Prop)
+    (sources : Node → List Node) (rank : Node → Nat)
+    (earlier : ∀ source target, source ∈ sources target → rank source < rank target)
+    (actualSource : ∀ source target, source ∈ sources target → right target → right source)
+    {node : Node} (actual : right node) :
+    ∃ root, right root ∧ sources root = [] ∧ Reaches (fun s t => s ∈ sources t) root node := by
+  suffices result : ∀ n target, rank target = n → right target →
+      ∃ root, right root ∧ sources root = [] ∧ Reaches (fun s t => s ∈ sources t) root target by
+    exact result (rank node) node rfl actual
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n previous =>
+    intro target rankEq targetRight
+    cases sourceList : sources target with
+    | nil => exact ⟨target, targetRight, sourceList, .same⟩
+    | cons source others =>
+      have member : source ∈ sources target := by
+        rw [sourceList]
+        exact List.mem_cons_self
+      have sourceEarlier : rank source < n := rankEq ▸ earlier source target member
+      obtain ⟨root, rootRight, noSources, path⟩ :=
+        previous (rank source) sourceEarlier source rfl (actualSource source target member targetRight)
+      exact ⟨root, rootRight, noSources, .along path member⟩
+
+-- Definitions ح and ض #02444 #02476. This proof models the comparative as a
+-- strict relation, whose reversal explicitly contains the negation at issue.
+-- It does not assert that an arbitrary normative relation is comparative.
+def StrictlyPrefers {Choice : Type} (allowsAtLeast : Choice → Choice → Prop)
+    (first second : Choice) : Prop := allowsAtLeast first second ∧ ¬ allowsAtLeast second first
+
+theorem one_direction_of_strict_comparison {Choice : Type} (allowsAtLeast : Choice → Choice → Prop)
+    (first second : Choice) :
+    ¬ (StrictlyPrefers allowsAtLeast first second ∧ StrictlyPrefers allowsAtLeast second first) :=
+  fun opposed => opposed.1.2 opposed.2.1
+
+def normalRank (_ : Nat) (first second : Bool) : Prop := first = true ∨ second = false
+
+def actualRight (node : Nat) : Prop := StrictlyPrefers (normalRank node) true false
+
+theorem actual_right_each_rank (node : Nat) : actualRight node := by
+  refine ⟨Or.inl rfl, ?_⟩
+  intro reverse
+  cases reverse with
+  | inl falseIsTrue => exact nomatch falseIsTrue
+  | inr trueIsFalse => exact nomatch trueIsFalse
+
+-- The same network realizes the strictly ranked branch of every actual right,
+-- meets local sourcing and propagation, and still does not entail a particular
+-- right from its rules alone. Thus both the local premises and the weaker claim
+-- of no proof from pure transfer are jointly satisfiable with no basis.
+theorem matching_lower_material_without_basis :
+    actualRight 0 ∧
+      (∀ node, ¬ StrictlyPrefers (normalRank node) false true) ∧
+      (∀ source target, earlierTransfer source target → target < source) ∧
+      (∀ target, actualRight target →
+        (∃ source, earlierTransfer source target ∧ actualRight source) ∨
+        NonTransferredRight earlierTransfer actualRight target) ∧
+      ConditionalTransfers earlierTransfer actualRight ∧
+      (¬ (∀ rights, ConditionalTransfers earlierTransfer rights → rights 0)) ∧
+      ¬ ∃ root, NonTransferredRight earlierTransfer actualRight root := by
+  refine ⟨actual_right_each_rank 0, ?_, ?_, ?_, ?_, pure_links_do_not_entail_any_right earlierTransfer 0, ?_⟩
+  · intro node reverse
+    exact one_direction_of_strict_comparison (normalRank node) true false ⟨actual_right_each_rank node, reverse⟩
+  · intro source target link
+    change source = target + 1 at link
+    rw [link]
+    exact Nat.lt_succ_self target
+  · intro target _
+    exact Or.inl ⟨target + 1, rfl, actual_right_each_rank (target + 1)⟩
+  · intro source target _
+    exact ⟨fun _ => actual_right_each_rank target, fun _ => actual_right_each_rank source⟩
+  · rintro ⟨root, _, notTransferred⟩
+    exact notTransferred (root + 1) rfl
+
+#print axioms absent_source_precludes_attribution
+#print axioms no_gap_between_complementary_statuses
+#print axioms complementary_statuses_have_double_negated_disjunction
+#print axioms pure_links_do_not_entail_any_right
+#print axioms joint_links_do_not_entail_any_right
+#print axioms local_transfer_does_not_force_a_basis
+#print axioms presented_warrant_has_reaching_basis
+#print axioms finite_ranked_sources_have_reaching_basis
+#print axioms one_direction_of_strict_comparison
+#print axioms matching_lower_material_without_basis
+
+end WaslFasl.PreliminariesTwoAudit
+
+-- قبلي ٣، الإغلاق وشروط الإلزام
+
+/- قبلي 3 — حساب نطاق الشروط الفعلية، وفصل الإغلاق عن حق التسويغ والمطابقة.
+   لا يُترجَم استعمال شرطٍ في الاستدلال إلى إثبات صلاحيته المستقلة. -/
+namespace PreliminariesThreeAudit
+
+def CoversUse {Judgment Evidence : Type}
+    (active : Judgment → Prop) (requires : Judgment → Evidence → Prop)
+    (domain : Evidence → Prop) : Prop :=
+  ∀ j e, active j → requires j e → domain e
+
+def ActualFootprint {Judgment Evidence : Type}
+    (active : Judgment → Prop) (requires : Judgment → Evidence → Prop)
+    (e : Evidence) : Prop :=
+  ∃ j, active j ∧ requires j e
+
+/-- document:02791–02792, document:02818–02823, document:02928.
+    Inclusion in the actual footprint uses occurrence, not normative adequacy. -/
+theorem footprint_covers_use {Judgment Evidence : Type}
+    (active : Judgment → Prop) (requires : Judgment → Evidence → Prop) :
+    CoversUse active requires (ActualFootprint active requires) := by
+  intro j e occurring dependency
+  exact ⟨j, occurring, dependency⟩
+
+theorem footprint_least {Judgment Evidence : Type}
+    {active : Judgment → Prop} {requires : Judgment → Evidence → Prop}
+    {domain : Evidence → Prop} (cover : CoversUse active requires domain)
+    {e : Evidence} (used : ActualFootprint active requires e) : domain e := by
+  obtain ⟨j, occurring, dependency⟩ := used
+  exact cover j e occurring dependency
+
+/-- document:02848–02865. Membership checked in its actual state permits revision. -/
+theorem changing_rules_are_compatible_with_footprint_closure :
+    ∃ (required : Bool → Unit → Bool → Prop),
+        CoversUse (fun _ => True) (required false)
+          (ActualFootprint (fun _ => True) (required false)) ∧
+        CoversUse (fun _ => True) (required true)
+          (ActualFootprint (fun _ => True) (required true)) ∧
+        ActualFootprint (fun _ => True) (required true) true ∧
+        ¬ ActualFootprint (fun _ => True) (required false) true := by
+  refine ⟨fun state _ evidence => evidence = state,
+    footprint_covers_use _ _, footprint_covers_use _ _, ⟨(), trivial, rfl⟩, ?_⟩
+  rintro ⟨_, _, impossible⟩
+  cases impossible
+
+/-- document:02922–02924, document:02949. A covered premise need not have
+    evidential calibration, and closure need not make a material conclusion true. -/
+theorem closure_does_not_entail_calibration_or_truth :
+    ∃ (active : Unit → Prop) (requires : Unit → Unit → Prop)
+        (calibrated : Unit → Prop) (matchesWorld : Unit → Prop),
+      CoversUse active requires (ActualFootprint active requires) ∧
+      active () ∧ requires () () ∧ ¬ calibrated () ∧ ¬ matchesWorld () := by
+  refine ⟨fun _ => True, fun _ _ => True, fun _ => False, fun _ => False,
+    footprint_covers_use _ _, trivial, trivial, ?_, ?_⟩
+  · intro impossible
+    exact impossible
+  · intro impossible
+    exact impossible
+
+/-- document:02871–02875. The same function in the same act and respect
+    is required and denied only by the qualified refutation that denies its use. -/
+theorem no_refutation_that_denies_its_own_condition {Refutation Uses : Prop}
+    (use_for_refutation : Refutation → Uses)
+    (denial_in_same_respect : Refutation → ¬ Uses) : ¬ Refutation := by
+  intro refutation
+  exact denial_in_same_respect refutation (use_for_refutation refutation)
+
+/-- document:02888, document:02913. Self-application of the universal testability
+    requirement is warranted only when the premise covers the rule itself. -/
+theorem universal_test_does_not_accept_untestable_instance {Claim : Type}
+    {accepted testable : Claim → Prop}
+    (universal_test : ∀ p, accepted p → testable p) {p : Claim}
+    (untestable : ¬ testable p) : ¬ accepted p := by
+  intro accepted_rule
+  exact untestable (universal_test p accepted_rule)
+
+/-- document:02911–02920. Testability as empirical demarcation is weaker than
+    testability as a universal condition on admissible reasoning. -/
+theorem demarcation_does_not_require_every_accepted_claim_to_be_testable :
+    ∃ (empirical testable accepted : Bool → Prop),
+      (∀ p, empirical p → testable p) ∧
+      (∃ p, accepted p ∧ ¬ testable p) := by
+  refine ⟨fun p => p = true, fun p => p = true, fun _ => True, ?_, ?_⟩
+  · intro _ h
+    exact h
+  · refine ⟨false, trivial, ?_⟩
+    intro impossible
+    cases impossible
+
+/-- The declared foundational premise is applied to the very right used in the act. -/
+theorem appliesDeclaredFoundationToActualBinding {Node : Type} {Binding Right : Prop}
+    {originInNetwork : Node → Prop}
+    (bindingHasRight : Binding → Right)
+    (declaredFoundation : Right → ∃ node, originInNetwork node) :
+    Binding → ∃ node, originInNetwork node :=
+  fun binding => declaredFoundation (bindingHasRight binding)
+
+/-- A change can block a test without providing independent support for its acceptance. -/
+theorem blockingAnObjectionDoesNotEntailWarrant :
+    ¬ (∀ blocks hasWarrant : Prop, blocks → hasWarrant) :=
+  fun entailment => entailment True False True.intro
+
+#print axioms footprint_covers_use
+#print axioms footprint_least
+#print axioms changing_rules_are_compatible_with_footprint_closure
+#print axioms closure_does_not_entail_calibration_or_truth
+#print axioms no_refutation_that_denies_its_own_condition
+#print axioms universal_test_does_not_accept_untestable_instance
+#print axioms demarcation_does_not_require_every_accepted_claim_to_be_testable
+#print axioms appliesDeclaredFoundationToActualBinding
+#print axioms blockingAnObjectionDoesNotEntailWarrant
+
+end PreliminariesThreeAudit
+
+-- صدر الباب الأول، التعريفات والقضيتان ناقص ٢ وناقص ١
+
+namespace WaslFasl.ChapterOneFoundations
+
+inductive Polarity where
+  | affirmation
+  | negation
+
+structure Judgment (Subject Content Respect : Type) where
+  subject : Subject
+  content : Content
+  respect : Respect
+  polarity : Polarity
+
+-- Definition 8. The disjunction concerns the form of a completed judgment.
+theorem report_has_either_form {Subject Content Respect : Type}
+    (judgment : Judgment Subject Content Respect) :
+    judgment.polarity = .affirmation ∨ judgment.polarity = .negation := by
+  cases judgment.polarity with
+  | affirmation => exact Or.inl rfl
+  | negation => exact Or.inr rfl
+
+-- Definition 13. Identity of the taking preserves the coordinates it holds fixed.
+theorem same_taking_preserves_respect {Subject Content Respect : Type}
+    {first second : Judgment Subject Content Respect} (same : first = second) :
+    first.subject = second.subject ∧ first.respect = second.respect := by
+  cases same
+  exact ⟨rfl, rfl⟩
+
+def Requires (dependent condition : Prop) : Prop := dependent → condition
+
+-- Definition 12. Removal is tested with both propositions in their fixed respect.
+theorem withdrawal_test {dependent condition : Prop}
+    (requires : Requires dependent condition) : ¬ condition → ¬ dependent :=
+  fun removed preserved => removed (requires preserved)
+
+-- The reverse direction of the withdrawal test is constructive when
+-- the positive condition already has a proof in each actual case.
+theorem withdrawal_and_given_condition {dependent condition : Prop}
+    (given : dependent → condition) : Requires dependent condition ∧ (¬ condition → ¬ dependent) :=
+  ⟨given, withdrawal_test given⟩
+
+-- Proposition −2. The two links concern the same subject in the same judgment.
+theorem appearance_required_for_judgment {Occurs SubjectTaken Appears : Prop}
+    (takesSubject : Occurs → SubjectTaken)
+    (presenceOfTakenSubject : SubjectTaken → Appears) :
+    Requires Occurs Appears ∧ (¬ Appears → ¬ Occurs) :=
+  withdrawal_and_given_condition (fun occurs => presenceOfTakenSubject (takesSubject occurs))
+
+-- Proposition −1. Predicate means the matter affirmed or negated, including
+-- in a negative judgment. It is not an assumption of an external property.
+theorem judgment_requires_subject_and_predicate {Occurs SubjectTaken MatterReported : Prop}
+    (subjectOfJudgment : Occurs → SubjectTaken)
+    (matterOfJudgment : Occurs → MatterReported) :
+    Requires Occurs (SubjectTaken ∧ MatterReported) ∧
+      (¬ SubjectTaken → ¬ Occurs) ∧ (¬ MatterReported → ¬ Occurs) :=
+  ⟨fun occurs => ⟨subjectOfJudgment occurs, matterOfJudgment occurs⟩,
+    withdrawal_test subjectOfJudgment, withdrawal_test matterOfJudgment⟩
+
+-- Mere readiness for a judgment does not assert that a judgment is made.
+theorem readiness_does_not_entail_report :
+    ¬ (∀ ready reported : Prop, ready → reported) :=
+  fun alleged => alleged True False True.intro
+
+-- A pair may bear the constitutive relation in the same temporal state.
+theorem dependence_allows_simultaneity :
+    ∃ (condition dependent : Nat → Prop) (time : Nat),
+      (∀ t, Requires (dependent t) (condition t)) ∧ condition time ∧ dependent time :=
+  ⟨fun t => t = 0, fun t => t = 0, 0, fun _ present => present, rfl, rfl⟩
+
+#print axioms report_has_either_form
+#print axioms same_taking_preserves_respect
+#print axioms withdrawal_test
+#print axioms withdrawal_and_given_condition
+#print axioms appearance_required_for_judgment
+#print axioms judgment_requires_subject_and_predicate
+#print axioms readiness_does_not_entail_report
+#print axioms dependence_allows_simultaneity
+
+end WaslFasl.ChapterOneFoundations
+
+-- السبق الرتبي والتوقف
+
+namespace WaslFasl.RankDependence
+
+inductive Claim where
+  | commonGround
+  | existence
+  | specification
+
+-- A common ground can support two distinct claims without ordering them.
+def Prior : Claim → Claim → Prop
+  | .commonGround, .existence => True
+  | .commonGround, .specification => True
+  | _, _ => False
+
+theorem prior_irreflexive (a : Claim) : ¬ Prior a a := by
+  cases a <;> intro h <;> exact h
+
+theorem prior_transitive (a b c : Claim) :
+    Prior a b → Prior b c → Prior a c := by
+  intro hab hbc
+  cases a <;> cases b <;> cases c <;>
+    first | exact False.elim hab | exact False.elim hbc
+
+theorem joint_support_with_no_order_between_claims :
+    Prior .commonGround .existence ∧ Prior .commonGround .specification ∧
+    ¬ Prior .existence .specification ∧ ¬ Prior .specification .existence :=
+  ⟨True.intro, True.intro, id, id⟩
+
+#print axioms prior_irreflexive
+#print axioms prior_transitive
+#print axioms joint_support_with_no_order_between_claims
+
+end WaslFasl.RankDependence
+
+-- الشرطية والكفاية في القضية ٢٠
+
+namespace WaslFasl.NecessaryCondition
+
+def Entails {Case : Type} (antecedent consequent : Case → Prop) : Prop :=
+  ∀ c, antecedent c → consequent c
+
+theorem withdrawal {Case : Type} {condition conditioned : Case → Prop}
+    (necessity : Entails conditioned condition) (c : Case) :
+    ¬ condition c → ¬ conditioned c :=
+  fun absent holds => absent (necessity c holds)
+
+theorem necessity_does_not_supply_sufficiency :
+    ∃ condition conditioned : Bool → Prop,
+      Entails conditioned condition ∧ ¬ Entails condition conditioned := by
+  refine ⟨fun _ => True, fun c => c = true, ?_, ?_⟩
+  · intro _ _
+    exact True.intro
+  · intro converse
+    exact Bool.noConfusion (converse false True.intro)
+
+theorem necessity_is_compatible_with_sufficiency :
+    ∃ condition conditioned : Bool → Prop,
+      Entails conditioned condition ∧ Entails condition conditioned := by
+  refine ⟨fun c => c = true, fun c => true = c, ?_, ?_⟩
+  · intro _ holds
+    exact holds.symm
+  · intro _ holds
+    exact holds.symm
+
+#print axioms withdrawal
+#print axioms necessity_does_not_supply_sufficiency
+#print axioms necessity_is_compatible_with_sufficiency
+
+end WaslFasl.NecessaryCondition
+
+-- ملازمات القضايا والوصول اللاحقة
+
+namespace WaslFasl.LaterInferences
+
+namespace W28
+
+def NecessaryAt {Case : Type} (accessible : Case → Case → Prop) (fact : Case → Prop)
+    (current : Case) : Prop :=
+  ∀ other, accessible current other → fact other
+
+def PossibleAt {Case : Type} (accessible : Case → Case → Prop) (fact : Case → Prop)
+    (current : Case) : Prop :=
+  ∃ other, accessible current other ∧ fact other
+
+-- الوصل 28 steps 25–29 40CD223B and 71F72C1D. The positive result supported
+-- after rejecting a necessary contrary in a modality containing the actual case.
+theorem actual_excludes_necessary_opposite {Case : Type} (accessible : Case → Case → Prop)
+    (fact : Case → Prop) {current : Case} (reflexiveHere : accessible current current)
+    (actual : fact current) : ¬ NecessaryAt accessible (fun c => ¬ fact c) current :=
+  fun necessary => necessary current reflexiveHere actual
+
+def alwaysAccessible (_ _ : Bool) : Prop := True
+def presentAt (case : Bool) : Prop := case = true
+
+-- Steps 30 and 36 270F3BE8 and 7586A869. The scope and attribution stay fixed,
+-- while alternatives differ only in whether the given predication obtains.
+theorem possible_opposite_compatible_with_noncontradiction :
+    presentAt true ∧ PossibleAt alwaysAccessible (fun c => ¬ presentAt c) true ∧
+      (∀ c, ¬ (presentAt c ∧ ¬ presentAt c)) ∧
+      (∀ c, presentAt c ∨ ¬ presentAt c) := by
+  refine ⟨rfl, ⟨false, True.intro, ?_⟩, ?_, ?_⟩
+  · intro opposite
+    exact nomatch opposite
+  · rintro _ ⟨positive, negative⟩
+    exact negative positive
+  · intro c
+    cases c with
+    | false => exact Or.inr (fun positive => nomatch positive)
+    | true => exact Or.inl rfl
+
+end W28
+
+namespace W22W33
+
+-- الوصل 22 ت12* 320148D2 and steps 58, 64 and 85. An index names a distinct
+-- occurrence, while its Bool value denotes a type. Indices model extension of
+-- an arbitrary finite prefix, without assuming actual coexistence of all tokens.
+def typeAt : Nat → Bool
+  | 0 => false
+  | n + 1 => !typeAt n
+
+theorem next_has_different_type (n : Nat) : typeAt (n + 1) ≠ typeAt n := by
+  change (!typeAt n) ≠ typeAt n
+  cases typeAt n <;> intro same <;> exact nomatch same
+
+theorem continued_succession : ∀ n, ∃ later, n < later ∧ typeAt later ≠ typeAt n :=
+  fun n => ⟨n + 1, Nat.lt_succ_self n, next_has_different_type n⟩
+
+theorem only_two_types (n : Nat) : typeAt n = typeAt 0 ∨ typeAt n = typeAt 1 := by
+  cases typeAt n with
+  | false => exact Or.inl rfl
+  | true => exact Or.inr rfl
+
+-- الوصل 33 step 93 01C8FE31 and final caveat 4D667408 quantify over distinct types.
+-- Ongoing succession, even with a change at each step, supplies no such width.
+theorem continued_succession_does_not_supply_novel_types :
+    ¬ ∀ n, ∃ later, n < later ∧ (∀ previous, previous ≤ n → typeAt later ≠ typeAt previous) := by
+  intro novelAfterEveryPrefix
+  obtain ⟨later, _, novel⟩ := novelAfterEveryPrefix 1
+  cases only_two_types later with
+  | inl repeatsFalse => exact novel 0 (Nat.zero_le 1) repeatsFalse
+  | inr repeatsTrue => exact novel 1 (Nat.le_refl 1) repeatsTrue
+
+end W22W33
+
+namespace Q23
+
+-- القضية 23 القسم الثاني ت14 0598C095 and step 33 4A858B65. Mention of the
+-- target predicate in a major conditional differs from assuming its existential
+-- instantiation. The implication is a benchmark for the form of the objection.
+theorem existential_bridge {Object : Type} (middle target : Object → Prop)
+    (minor : ∃ x, middle x) (major : ∀ x, middle x → target x) : ∃ x, target x := by
+  obtain ⟨x, differentEvidence⟩ := minor
+  exact ⟨x, major x differentEvidence⟩
+
+theorem major_does_not_already_assert_conclusion :
+    ∃ middle target : Unit → Prop,
+      (∀ x, middle x → target x) ∧ ¬ (∃ x, target x) :=
+  ⟨fun _ => False, fun _ => False, fun _ hypothetical => hypothetical, by
+    rintro ⟨_, actual⟩
+    exact actual⟩
+
+theorem minor_does_not_already_assert_conclusion :
+    ∃ middle target : Unit → Prop, (∃ x, middle x) ∧ ¬ (∃ x, target x) :=
+  ⟨fun _ => True, fun _ => False, ⟨(), True.intro⟩, by
+    rintro ⟨_, actual⟩
+    exact actual⟩
+
+-- اعتراض ك 3BBDD0EE. Soundness does not identify truth with establishment
+-- in a proof system. The finite fragment here challenges that general inference.
+inductive Observation : Bool → Prop where
+  | recorded : Observation true
+
+def Actual (_ : Bool) : Prop := True
+
+theorem observation_sound {item : Bool} (_ : Observation item) : Actual item := True.intro
+
+theorem truth_can_exceed_recorded_derivability :
+    ∃ item, Actual item ∧ ¬ Observation item :=
+  ⟨false, True.intro, fun impossible => nomatch impossible⟩
+
+end Q23
+
+#print axioms W28.actual_excludes_necessary_opposite
+#print axioms W28.possible_opposite_compatible_with_noncontradiction
+#print axioms W22W33.continued_succession
+#print axioms W22W33.only_two_types
+#print axioms W22W33.continued_succession_does_not_supply_novel_types
+#print axioms Q23.existential_bridge
+#print axioms Q23.major_does_not_already_assert_conclusion
+#print axioms Q23.minor_does_not_already_assert_conclusion
+#print axioms Q23.observation_sound
+#print axioms Q23.truth_can_exceed_recorded_derivability
+
+end WaslFasl.LaterInferences
+
+-- الإلزام الحادي عشر
+
+namespace WaslFasl.AnnexEleven
+
+-- إلزام 11 04F7767A treats W as a nullary propositional symbol. Option.none
+-- is reserved for W. Existing symbols are represented by Option.some.
+inductive Formula (Atom : Type) where
+  | atom : Option Atom → Formula Atom
+  | bottom : Formula Atom
+  | conj : Formula Atom → Formula Atom → Formula Atom
+  | disj : Formula Atom → Formula Atom → Formula Atom
+  | implies : Formula Atom → Formula Atom → Formula Atom
+
+variable {Atom : Type}
+
+def revelation : Formula Atom := .atom none
+
+def Eval (valuation : Option Atom → Prop) : Formula Atom → Prop
+  | .atom atom => valuation atom
+  | .bottom => False
+  | .conj P Q => Eval valuation P ∧ Eval valuation Q
+  | .disj P Q => Eval valuation P ∨ Eval valuation Q
+  | .implies P Q => Eval valuation P → Eval valuation Q
+
+def WFree : Formula Atom → Prop
+  | .atom none => False
+  | .atom (some _) => True
+  | .bottom => True
+  | .conj P Q | .disj P Q | .implies P Q => WFree P ∧ WFree Q
+
+def expansion (original : Atom → Prop) (WValue : Prop) : Option Atom → Prop
+  | none => WValue
+  | some atom => original atom
+
+-- 1978157D through 1B066736 and 2396941A through 03E40F36. A W-free
+-- formula has invariant truth under changing only W's interpretation.
+theorem eval_stable_on_w_free (original : Atom → Prop) (first second : Prop)
+    (formula : Formula Atom) (free : WFree formula) :
+    Eval (expansion original first) formula ↔ Eval (expansion original second) formula := by
+  induction formula with
+  | atom symbol =>
+    cases symbol with
+    | none => exact False.elim free
+    | some _ => exact Iff.rfl
+  | bottom => exact Iff.rfl
+  | conj _ _ left right =>
+    exact ⟨fun evidence => ⟨(left free.1).mp evidence.1, (right free.2).mp evidence.2⟩,
+      fun evidence => ⟨(left free.1).mpr evidence.1, (right free.2).mpr evidence.2⟩⟩
+  | disj _ _ left right =>
+    exact ⟨Or.imp (left free.1).mp (right free.2).mp,
+      Or.imp (left free.1).mpr (right free.2).mpr⟩
+  | implies _ _ left right =>
+    exact ⟨fun implication evidence => (right free.2).mp (implication ((left free.1).mpr evidence)),
+      fun implication evidence => (right free.2).mpr (implication ((left free.1).mp evidence))⟩
+
+abbrev Theory (Atom : Type) := Formula Atom → Prop
+
+def Models (valuation : Option Atom → Prop) (Γ : Theory Atom) : Prop :=
+  ∀ formula, Γ formula → Eval valuation formula
+
+def Entails (Γ : Theory Atom) (formula : Formula Atom) : Prop :=
+  ∀ valuation, Models valuation Γ → Eval valuation formula
+
+theorem two_expansions {Γ : Theory Atom} (original : Atom → Prop) (initial : Prop)
+    (satisfies : Models (expansion original initial) Γ) (free : ∀ formula, Γ formula → WFree formula) :
+    Models (expansion original True) Γ ∧ Models (expansion original False) Γ :=
+  ⟨fun formula member => (eval_stable_on_w_free original initial True formula (free formula member)).mp
+      (satisfies formula member),
+    fun formula member => (eval_stable_on_w_free original initial False formula (free formula member)).mp
+      (satisfies formula member)⟩
+
+theorem fresh_atom_not_entailed {Γ : Theory Atom} (original : Atom → Prop) (initial : Prop)
+    (satisfies : Models (expansion original initial) Γ) (free : ∀ formula, Γ formula → WFree formula) :
+    ¬ Entails Γ revelation :=
+  fun entails => entails (expansion original False) (two_expansions original initial satisfies free).2
+
+def Adjunction (Γ : Theory Atom) (extra : Formula Atom) : Theory Atom :=
+  fun formula => formula = extra ∨ Γ formula
+
+-- Implication introduction and elimination suffice for single cut. The
+-- calculus additionally supplies the propositional connectives used above.
+inductive Proves : Theory Atom → Formula Atom → Prop where
+  | premise {Γ : Theory Atom} {P : Formula Atom} : Γ P → Proves Γ P
+  | falsum {Γ : Theory Atom} {P : Formula Atom} : Proves Γ .bottom → Proves Γ P
+  | conj_intro {Γ : Theory Atom} {P Q : Formula Atom} : Proves Γ P → Proves Γ Q → Proves Γ (.conj P Q)
+  | conj_left {Γ : Theory Atom} {P Q : Formula Atom} : Proves Γ (.conj P Q) → Proves Γ P
+  | conj_right {Γ : Theory Atom} {P Q : Formula Atom} : Proves Γ (.conj P Q) → Proves Γ Q
+  | disj_left {Γ : Theory Atom} {P Q : Formula Atom} : Proves Γ P → Proves Γ (.disj P Q)
+  | disj_right {Γ : Theory Atom} {P Q : Formula Atom} : Proves Γ Q → Proves Γ (.disj P Q)
+  | disj_cases {Γ : Theory Atom} {P Q R : Formula Atom} : Proves Γ (.disj P Q) →
+      Proves (Adjunction Γ P) R → Proves (Adjunction Γ Q) R → Proves Γ R
+  | implies_intro {Γ : Theory Atom} {P Q : Formula Atom} :
+      Proves (Adjunction Γ P) Q → Proves Γ (.implies P Q)
+  | implies_elim {Γ : Theory Atom} {P Q : Formula Atom} :
+      Proves Γ (.implies P Q) → Proves Γ P → Proves Γ Q
+
+theorem extend_model {Γ : Theory Atom} {P : Formula Atom} {valuation : Option Atom → Prop}
+    (model : Models valuation Γ) (extra : Eval valuation P) : Models valuation (Adjunction Γ P) := by
+  intro formula present
+  cases present with
+  | inl same => exact same ▸ extra
+  | inr original => exact model formula original
+
+theorem sound {Γ : Theory Atom} {P : Formula Atom} (proof : Proves Γ P) : Entails Γ P := by
+  intro valuation model
+  induction proof with
+  | premise premise => exact model _ premise
+  | falsum _ impossible => exact False.elim (impossible model)
+  | conj_intro _ _ left right => exact ⟨left model, right model⟩
+  | conj_left _ pair => exact (pair model).1
+  | conj_right _ pair => exact (pair model).2
+  | disj_left _ present => exact Or.inl (present model)
+  | disj_right _ present => exact Or.inr (present model)
+  | disj_cases _ _ _ alternative left right =>
+    exact Or.elim (alternative model) (fun lp => left (extend_model model lp))
+      (fun rp => right (extend_model model rp))
+  | implies_intro _ implication =>
+    exact fun input => implication (extend_model model input)
+  | implies_elim _ _ implication input => exact implication model (input model)
+
+-- 25443BD6 to 250E39F6. Semantic countermodels exclude derivation by
+-- soundness, whose direction is derivability to entailment.
+theorem countermodel_excludes_derivation {Γ : Theory Atom} {P : Formula Atom}
+    (valuation : Option Atom → Prop) (model : Models valuation Γ) (denies : ¬ Eval valuation P) :
+    ¬ Proves Γ P :=
+  fun proof => denies (sound proof valuation model)
+
+theorem fresh_atom_not_derivable {Γ : Theory Atom} (original : Atom → Prop) (initial : Prop)
+    (satisfies : Models (expansion original initial) Γ) (free : ∀ formula, Γ formula → WFree formula) :
+    ¬ Proves Γ revelation :=
+  fun proof => fresh_atom_not_entailed original initial satisfies free (sound proof)
+
+theorem cut {Γ : Theory Atom} {C W : Formula Atom} (bridge : Proves Γ C)
+    (usesBridge : Proves (Adjunction Γ C) W) : Proves Γ W :=
+  .implies_elim (.implies_intro usesBridge) bridge
+
+-- 1DA0AF00 3866432E 462C0DAF 2315C17A 14AC2310. The relevant premise is
+-- that the bridge suffices with Γ to derive W. Occurrence of the symbol alone is insufficient.
+theorem productive_bridge_not_derivable {Γ : Theory Atom} {C W : Formula Atom}
+    (notW : ¬ Proves Γ W) (usesBridge : Proves (Adjunction Γ C) W) : ¬ Proves Γ C :=
+  fun proof => notW (cut proof usesBridge)
+
+theorem productive_bridge_refuted_in_w_countermodel {Γ : Theory Atom} {C W : Formula Atom}
+    (valuation : Option Atom → Prop) (model : Models valuation Γ) (deniesW : ¬ Eval valuation W)
+    (usesBridge : Proves (Adjunction Γ C) W) : ¬ Eval valuation C :=
+  fun present => deniesW (sound usesBridge valuation (extend_model model present))
+
+theorem w_occurrence_compatible_with_derivability (Γ : Theory Atom) :
+    Proves Γ (.implies revelation revelation) ∧ ¬ WFree (.implies (revelation : Formula Atom) revelation) :=
+  ⟨.implies_intro (.premise (Or.inl rfl)), fun free => free.1⟩
+
+def TheoryUnion (Γ additional : Theory Atom) : Theory Atom :=
+  fun formula => Γ formula ∨ additional formula
+
+-- اعتراض 3 36141490. Joint production justifies the collective claim, with
+-- no requirement that a particular addition already suffice in isolation.
+theorem jointly_productive_additions_not_all_derivable {Γ additional : Theory Atom} {W : Formula Atom}
+    (valuation : Option Atom → Prop) (model : Models valuation Γ) (deniesW : ¬ Eval valuation W)
+    (usesAdditions : Proves (TheoryUnion Γ additional) W) : ¬ (∀ C, additional C → Proves Γ C) := by
+  intro allAvailable
+  apply deniesW
+  apply sound usesAdditions valuation
+  intro formula member
+  cases member with
+  | inl original => exact model formula original
+  | inr added => exact sound (allAvailable formula added) valuation model
+
+-- المبرهنة 3 269EAD3C. The augmented context itself must admit the model.
+theorem add_w_free_norm {Γ : Theory Atom} {N : Formula Atom} (original : Atom → Prop)
+    (initial : Prop) (satisfies : Models (expansion original initial) (Adjunction Γ N))
+    (freeΓ : ∀ formula, Γ formula → WFree formula) (freeN : WFree N) :
+    ¬ Proves (Adjunction Γ N) revelation := by
+  apply fresh_atom_not_derivable original initial satisfies
+  intro formula member
+  cases member with
+  | inl equal => exact equal ▸ freeN
+  | inr original => exact freeΓ formula original
+
+-- 5E8D33AE. The existence of an instance differs from its fixed designation.
+theorem existential_does_not_identify_designated_report :
+    ∃ claim : Bool → Prop, (∃ report, claim report) ∧ ¬ claim false :=
+  ⟨fun report => report = true, ⟨true, rfl⟩, fun impossible => nomatch impossible⟩
+
+#print axioms eval_stable_on_w_free
+#print axioms two_expansions
+#print axioms sound
+#print axioms countermodel_excludes_derivation
+#print axioms fresh_atom_not_derivable
+#print axioms cut
+#print axioms productive_bridge_not_derivable
+#print axioms productive_bridge_refuted_in_w_countermodel
+#print axioms w_occurrence_compatible_with_derivability
+#print axioms jointly_productive_additions_not_all_derivable
+#print axioms add_w_free_norm
+#print axioms existential_does_not_identify_designated_report
+
+end WaslFasl.AnnexEleven
