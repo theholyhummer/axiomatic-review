@@ -332,20 +332,17 @@
     "locator": "document:06393",
     "para_id": "70BD4FE7",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "redundant_step_removed",
     "evidence": [
-      "document:06313",
-      "document:06396"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "تقييد عنوان التعريف بموضعه حين كان المتن يقرر نفس الحد",
-    "dependent_review": "review/accepted-edits.md",
-    "runs": [
-      {
-        "run": 1,
-        "old": "14 المشروط لا يحفظ ثبوته في ج مع رَفْعِ شرطه في ج (بالاستناد إلى ت6).",
-        "new": "14 المشروط لا يحفظ ثبوته في ج مع رَفْعِ شرطه في ج (بالاستناد إلى القضية 19 ت6)."
-      }
-    ]
+    "inference_effect": "الاستعاضة عن إعادة إثبات امتناع الانفكاك بم3 وتطبيقها في الخطوة 14",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "runs": [],
+    "remove_paragraph_sha256": "09f04e1c10c5c00a6225a0ddec7ab0835c87cf0c967b3e20ee9f08160b084e51"
   },
   {
     "locator": "document:08855",
@@ -1090,21 +1087,20 @@
     "locator": "document:06399",
     "para_id": "79E9F0C2",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_reuse",
     "evidence": [
-      "document:06312",
-      "document:06313",
-      "document:06393",
-      "document:06398",
-      "formal/NecessaryCondition.lean"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "حفظ ملازمة المشروط الى شرطه وتقرير عدم كفاية تلك الملازمة لاشتقاق عكسها",
-    "dependent_review": "review/accepted-edits.md والقضية 20 عند document:06403 و document:06414 والوصلان عند document:18485 و document:18681",
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
     "runs": [
       {
         "run": 1,
         "old": "20 لنفرض عكس ذلك: ثبوت الشرط وحده يوجب ثبوت المشروط (فرض اعتراض خلفي) (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "20 فرض الشرطية يقتضي لزوم ثبوت ش من ثبوت ك في الجهة ج (بالاستناد الى ت5 وت6 من القضية 19 والخطوة 19)."
+        "new": "15 فرض الشرطية يقتضي لزوم ثبوت ش من ثبوت ك في الجهة ج (خطوة، بالاستناد إلى ت5 من القضية 19 وم3 والخطوة 14)"
       }
     ]
   },
@@ -1112,21 +1108,20 @@
     "locator": "document:06400",
     "para_id": "1EC63485",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_reuse",
     "evidence": [
-      "document:06312",
-      "document:06313",
-      "document:06393",
-      "document:06398",
-      "formal/NecessaryCondition.lean"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "حفظ ملازمة المشروط الى شرطه وتقرير عدم كفاية تلك الملازمة لاشتقاق عكسها",
-    "dependent_review": "review/accepted-edits.md والقضية 20 عند document:06403 و document:06414 والوصلان عند document:18485 و document:18681",
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
     "runs": [
       {
         "run": 1,
         "old": "21 الشرط هو ما يتوقف عليه المشروط ولا يفيد بمجرده تمام ما يتوقف عليه المشروط إلا بفرض زائد (بالاستناد إلى ت5).",
-        "new": "21 كفاية ش لتحصيل ك تتعلق بالملازمة من ش الى ك في الجهة نفسها فتحتاج جهة تصحيح لهذا الانتقال."
+        "new": "16 كفاية ش لتحصيل ك تتعلّق بالملازمة من ش إلى ك في الجهة نفسها، فتحتاج جهة تصحيح لهذا الانتقال (خطوة، بالاستناد إلى الخطوة 15 وتعيين جهة الملازمة المطلوبة في الكفاية)"
       }
     ]
   },
@@ -1134,21 +1129,20 @@
     "locator": "document:06401",
     "para_id": "34D9977A",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_reuse",
     "evidence": [
-      "document:06312",
-      "document:06313",
-      "document:06393",
-      "document:06398",
-      "formal/NecessaryCondition.lean"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "حفظ ملازمة المشروط الى شرطه وتقرير عدم كفاية تلك الملازمة لاشتقاق عكسها",
-    "dependent_review": "review/accepted-edits.md والقضية 20 عند document:06403 و document:06414 والوصلان عند document:18485 و document:18681",
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
     "runs": [
       {
         "run": 1,
         "old": "22 إذا جُعِلَ ثبوت ش وحده موجباً لثبوت ك فقد جُعِلَ الشرط علة تامة مع أنه أُخِذَ شرطاً فقط (وهذا ضد ت5) (وهذا يخالف م1).",
-        "new": "22 في صورة الشرطية المجردة يوافق ثبوت ش مع رفع ك الملازمة من ثبوت ك الى ثبوت ش لان مورد رفع ك خارج عن مقدمتها."
+        "new": "17 في صورة الشرطية المقرّرة في الخطوة 15، يوافق ثبوت ش مع رفع ك الملازمة من ثبوت ك إلى ثبوت ش، إذ يكون مورد رفع ك خارجًا عن مقدّمتها (خطوة، بالاستناد إلى الخطوة 15)"
       }
     ]
   },
@@ -1156,21 +1150,20 @@
     "locator": "document:06402",
     "para_id": "1A94EFE6",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_reuse",
     "evidence": [
-      "document:06312",
-      "document:06313",
-      "document:06393",
-      "document:06398",
-      "formal/NecessaryCondition.lean"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "حفظ ملازمة المشروط الى شرطه وتقرير عدم كفاية تلك الملازمة لاشتقاق عكسها",
-    "dependent_review": "review/accepted-edits.md والقضية 20 عند document:06403 و document:06414 والوصلان عند document:18485 و document:18681",
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
     "runs": [
       {
         "run": 1,
         "old": "23 إذن ثبوت الشرط لا يستلزم ثبوت المشروط بمجرده، وإنما يمتنع ثبوت المشروط مع رَفْعِ شرطه (بالاستناد إلى الخطوة 20، الخطوة 21، الخطوة 22).",
-        "new": "23 فيمتنع بقاء ك مع رفع ش وتبقى كفاية ش موقوفة على ثبوت الملازمة من ش الى ك بدليل (بالاستناد الى الخطوات 20 الى 22)."
+        "new": "18 فيمتنع بقاء ك مع رفع ش، وتبقى كفاية ش موقوفة على ثبوت الملازمة من ش إلى ك بدليل (نتيجة، بالاستناد إلى الخطوة 14 والخطوتين 16 و17)"
       }
     ]
   },
@@ -1178,21 +1171,20 @@
     "locator": "document:06412",
     "para_id": "232AEB9C",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_reuse",
     "evidence": [
-      "document:06312",
-      "document:06313",
-      "document:06393",
-      "document:06398",
-      "formal/NecessaryCondition.lean"
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
     ],
-    "inference_effect": "حفظ ملازمة المشروط الى شرطه وتقرير عدم كفاية تلك الملازمة لاشتقاق عكسها",
-    "dependent_review": "review/accepted-edits.md والقضية 20 عند document:06403 و document:06414 والوصلان عند document:18485 و document:18681",
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
     "runs": [
       {
         "run": 1,
         "old": "الجواب: صحيح، لأن الشرط لا يفيد تمام التحصيل بمجرده (بالاستناد إلى ت5، الخطوة 23)، والمثبت هنا امتناع حصول المشروط مع رَفْعِ الشرط لا حصول المشروط بمجرد وجود الشرط (بالاستناد إلى ت5، ت6، الخطوة 23).",
-        "new": "الجواب: يجوز بحسب صورة الشرطية المجردة ان يحصل ش ويرتفع ك وامتناع ذلك في مورد معين يحتاج ثبوت كفاية ش فيه (بالاستناد الى الخطوة 23)."
+        "new": "يجوز بحسب صورة الشرطية المجرّدة أن يحصل ش ويرتفع ك، وامتناع ذلك في مورد معيّن يحتاج ثبوت كفاية ش فيه (جواب الاعتراض د، بالاستناد إلى الخطوة 18)"
       }
     ]
   },
@@ -1222,5 +1214,135 @@
         "new": "نفسها لا في جهات متغايرة، ومَنْ أثبت الملزوم مع رَفْعِ لازمه الذاتي بالفعل جمع بين حفظ الملزوم وعدم حفظه، ومَنْ أثبت المشروط مع رَفْعِ شرطه جمع بين المشروطية وسلبها، ومَنْ استدل على كفاية الشرط بنفس ثبوت شرطيته فقد عكس الملازمة دون دليل."
       }
     ]
+  },
+  {
+    "locator": "document:06373",
+    "para_id": "4EC916F4",
+    "runs": [],
+    "status": "approved",
+    "kind": "proof_reuse",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "إدراج نتيجة مبرهنة في قائمة المسلّمات على نظام الكتاب مع حفظ م2 بلفظها",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "insert_after": {
+      "para_id": "1E20A003",
+      "text": "م3 يمتنع ثبوت المشروط مع رفع شرطه في الجهة نفسها التي ثبت فيها التوقّف (نتيجة مبرهَنة في الخطوتين 2 و5 من برهان التعريف 12، ومقرّرة في م2 من القضية 19)"
+    }
+  },
+  {
+    "locator": "document:06394",
+    "para_id": "29AF388C",
+    "runs": [],
+    "status": "approved",
+    "kind": "redundant_step_removed",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "الاستعاضة عن إعادة إثبات امتناع الانفكاك بم3 وتطبيقها في الخطوة 14",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "remove_paragraph_sha256": "3017cc9acf6154c12e9d8c0547575be4bfb62fe35a2bfae897aa9cf819262784"
+  },
+  {
+    "locator": "document:06395",
+    "para_id": "42190E6D",
+    "runs": [],
+    "status": "approved",
+    "kind": "redundant_step_removed",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "الاستعاضة عن إعادة إثبات امتناع الانفكاك بم3 وتطبيقها في الخطوة 14",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "remove_paragraph_sha256": "8ebd8a04385382abfc3b2b30274e6bb5959106cbb6c71a9443a1aa9d3f2c375e"
+  },
+  {
+    "locator": "document:06396",
+    "para_id": "564B54F2",
+    "runs": [],
+    "status": "approved",
+    "kind": "redundant_step_removed",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "الاستعاضة عن إعادة إثبات امتناع الانفكاك بم3 وتطبيقها في الخطوة 14",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "remove_paragraph_sha256": "1fc62e7255d6ffa13764511f13f4bb302fceb61f6465e66acaf79bfb97da1ae5"
+  },
+  {
+    "locator": "document:06397",
+    "para_id": "2306B097",
+    "runs": [],
+    "status": "approved",
+    "kind": "redundant_step_removed",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "الاستعاضة عن إعادة إثبات امتناع الانفكاك بم3 وتطبيقها في الخطوة 14",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20",
+    "remove_paragraph_sha256": "c90d517072f8aaa4313587622f0b2697a8e27a07121b6524fc25d33afc8b6ec3"
+  },
+  {
+    "locator": "document:06398",
+    "para_id": "52B1612E",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 إذن المشروط لا ينفك عن شرطه (بالاستناد إلى الخطوة 15، الخطوة 18).",
+        "new": "14 فالمشروط ك لا ينفكّ عن شرطه ش في الجهة ج، إذ يمتنع ثبوت ك فيها مع رفع ش (نتيجة، بالاستناد إلى الخطوة 13 وم3 وت4)"
+      }
+    ],
+    "status": "approved",
+    "kind": "proof_reuse",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "تطبيق المادة المثبتة وحفظ نتيجة القضية وترقيم سلسلة الخطوات والإحالات",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20"
+  },
+  {
+    "locator": "document:06403",
+    "para_id": "5EC41675",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 ",
+        "new": "19 "
+      },
+      {
+        "run": 3,
+        "old": " الملزوم لا ينفك عن لازمه الذاتي بالفعل (بالاستناد إلى الخطوة 7)، واللازم بما هو لازمٌ لهذا الملزوم لا يثبت بهذه النسبة مع رَفْعِ ملزومه (بالاستناد إلى الخطوة 12)، والمشروط لا ينفك عن شرطه ولا يلزم عكس الشرط (بالاستناد إلى الخطوة 19، الخطوة 23).",
+        "new": " الملزوم لا ينفك عن لازمه الذاتي بالفعل (بالاستناد إلى الخطوة 7)، واللازم بما هو لازمٌ لهذا الملزوم لا يثبت بهذه النسبة مع رَفْعِ ملزومه (بالاستناد إلى الخطوة 12)، والمشروط لا ينفك عن شرطه ولا يلزم عكس الشرط (بالاستناد إلى الخطوتين 14 و18)"
+      }
+    ],
+    "status": "approved",
+    "kind": "proof_reuse",
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03216",
+      "document:06306"
+    ],
+    "inference_effect": "ترقيم النتيجة الجامعة وتحديث إحالتها إلى الدليل",
+    "dependent_review": "review/accepted-edits.md#تطبيق-الاستناد-إلى-برهان-سابق-في-القضية-20"
   }
 ]

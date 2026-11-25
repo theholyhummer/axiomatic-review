@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply explicitly approved edits to Word text runs by source paragraph ID."""
+"""Apply explicitly approved Word edits by source paragraph ID."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ import os
 import re
 import tempfile
 from copy import copy
+from dataclasses import dataclass, field
 from pathlib import Path
 from xml.parsers import expat
 from xml.sax.saxutils import escape
@@ -19,7 +20,15 @@ WORD = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main '
 PARA_ID = 'http://schemas.microsoft.com/office/word/2010/wordml paraId'
 
 
-def text_runs(xml, selected):
+@dataclass
+class Paragraph:
+    ordinal: int
+    start: int
+    stop: int = 0
+    runs: list[tuple[int, int]] = field(default_factory=list)
+
+
+def source_paragraphs(xml, selected):
     parser = expat.ParserCreate(namespace_separator=' ')
     element_stack = []
     paragraph_stack = []
@@ -37,12 +46,17 @@ def text_runs(xml, selected):
         if native_id in selected:
             if native_id in by_paragraph:
                 raise ValueError(f'Duplicate source paragraph ID {native_id}')
-            by_paragraph[native_id] = (ordinal, [])
+            by_paragraph[native_id] = Paragraph(ordinal, parser.CurrentByteIndex)
 
     def end(tag):
         _, offset = element_stack.pop()
         if tag == WORD + 'p':
-            paragraph_stack.pop()
+            native_id = paragraph_stack.pop()
+            if native_id in selected:
+                closing = parser.CurrentByteIndex
+                if not xml.startswith(b'</w:p>', closing):
+                    raise ValueError(f'Unexpected ending for source paragraph {native_id}')
+                by_paragraph[native_id].stop = closing + len(b'</w:p>')
         if tag != WORD + 't' or not paragraph_stack:
             return
         native_id = paragraph_stack[-1]
@@ -50,7 +64,7 @@ def text_runs(xml, selected):
             return
         values_start = xml.index(b'>', offset) + 1
         values_end = parser.CurrentByteIndex
-        by_paragraph[native_id][1].append((values_start, values_end))
+        by_paragraph[native_id].runs.append((values_start, values_end))
 
     parser.StartElementHandler = start
     parser.EndElementHandler = end
@@ -58,23 +72,56 @@ def text_runs(xml, selected):
     return by_paragraph
 
 
+def inserted_paragraph(xml, template, insertion):
+    native_id = insertion['para_id']
+    if not re.fullmatch('[0-7][0-9A-F]{7}', native_id):
+        raise ValueError(f'Invalid inserted paragraph ID {native_id}')
+    prefix = xml[template.start:template.runs[0][0]]
+    if not re.fullmatch(
+        rb'<w:p\s[^>]+>(<w:pPr>.*?</w:pPr>)?<w:r(?:\s[^>]*)?>'
+        rb'(<w:rPr>.*?</w:rPr>)?<w:t(?:\s[^>]*)?>',
+        prefix, re.DOTALL,
+    ) or b'<w:sectPr' in prefix:
+        raise ValueError('Paragraph insertion requires a plain text formatting template')
+    head = prefix.rsplit(b'<w:t', 1)[0]
+    head = re.sub(rb'w14:paraId="[0-9A-F]{8}"', b'w14:paraId="' + native_id.encode() + b'"', head)
+    head = re.sub(rb'w14:textId="[0-9A-F]{8}"', b'w14:textId="77777777"', head)
+    return head + b'<w:t xml:space="preserve">' + escape(insertion['text']).encode('utf-8') + b'</w:t></w:r></w:p>'
+
+
 def apply_edits(xml, edits):
     native_ids = {edit['para_id'] for edit in edits}
-    source = text_runs(xml, native_ids)
+    inserted_ids = [edit['insert_after']['para_id'] for edit in edits if 'insert_after' in edit]
+    source = source_paragraphs(xml, native_ids | set(inserted_ids))
+    if len(set(inserted_ids)) != len(inserted_ids) or source.keys() & set(inserted_ids):
+        raise ValueError('Inserted paragraph IDs must be unique')
     changes = []
+    removed_ids = set()
     for edit in edits:
         if edit['status'] != 'approved' or not all(edit.get(field) for field in (
             'evidence', 'inference_effect', 'dependent_review', 'locator',
         )):
             raise ValueError('Only evidenced and approved edits may be applied')
-        ordinal, runs = source[edit['para_id']]
-        if edit['locator'] != f'document:{ordinal:05d}':
+        paragraph = source[edit['para_id']]
+        if edit['locator'] != f'document:{paragraph.ordinal:05d}':
             raise ValueError(f"Source anchor does not match {edit['locator']}")
+        if 'remove_paragraph_sha256' in edit:
+            raw = xml[paragraph.start:paragraph.stop]
+            if hashlib.sha256(raw).hexdigest() != edit['remove_paragraph_sha256']:
+                raise ValueError(f"Unexpected paragraph to remove at {edit['locator']}")
+            if edit['runs'] or 'insert_after' in edit:
+                raise ValueError('A removed paragraph cannot also be edited')
+            changes.append((paragraph.start, paragraph.stop, b''))
+            removed_ids.add(edit['para_id'])
+            continue
+        if 'insert_after' in edit:
+            insertion = inserted_paragraph(xml, paragraph, edit['insert_after'])
+            changes.append((paragraph.stop, paragraph.stop, insertion))
         for change in edit['runs']:
             index = change['run']
             if index < 1:
                 raise ValueError('Text run numbers begin at 1')
-            start, end = runs[index - 1]
+            start, end = paragraph.runs[index - 1]
             original = escape(change['old']).encode('utf-8')
             replacement = escape(change['new']).encode('utf-8')
             if start >= end or xml[start:end] != original or original == replacement:
@@ -89,7 +136,9 @@ def apply_edits(xml, edits):
         pieces.extend((xml[end:start], replacement))
         end = stop
     edited = b''.join([*pieces, xml[end:]])
-    text_runs(edited, native_ids)
+    expected = (native_ids - removed_ids) | set(inserted_ids)
+    if source_paragraphs(edited, expected | removed_ids).keys() != expected:
+        raise ValueError('Unexpected edited paragraph IDs')
     return edited
 
 
