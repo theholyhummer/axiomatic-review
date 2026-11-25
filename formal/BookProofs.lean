@@ -1619,3 +1619,28 @@ theorem existential_does_not_identify_designated_report :
 #print axioms existential_does_not_identify_designated_report
 
 end WaslFasl.AnnexEleven
+namespace WaslFasl.ObjectionReview
+
+-- 515BD782 746DDD54. A failed external match leaves the reported structure intact.
+theorem structural_parts_persist_under_external_failure
+    {Occurs SubjectTaken Reported Corresponds : Prop}
+    (takesSubject : Occurs → SubjectTaken) (hasContent : Occurs → Reported)
+    (failedReport : Occurs ∧ ¬ Corresponds) :
+    SubjectTaken ∧ Reported ∧ ¬ Corresponds :=
+  ⟨takesSubject failedReport.1, hasContent failedReport.1, failedReport.2⟩
+
+-- 36E34D42. A prohibition concerns admissibility, independently of occurrence.
+theorem absent_transfer_does_not_entail_prohibition :
+    ¬ (∀ (Occurs Accepted Forbidden : Prop),
+      (Accepted → Occurs) → (Forbidden → ¬ Accepted) → ¬ Occurs → Forbidden) := by
+  intro entailment
+  have acceptedRequiresOccurrence : False → False := fun accepted => accepted
+  have prohibitionExcludesAcceptance : False → ¬ False :=
+    fun forbidden => False.elim forbidden
+  exact entailment False False False acceptedRequiresOccurrence
+    prohibitionExcludesAcceptance (fun absent => absent)
+
+#print axioms structural_parts_persist_under_external_failure
+#print axioms absent_transfer_does_not_entail_prohibition
+
+end WaslFasl.ObjectionReview
