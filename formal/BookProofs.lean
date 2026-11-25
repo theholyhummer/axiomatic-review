@@ -3009,3 +3009,47 @@ theorem no_number_of_derived_lemmas_repairs_q2 {assumptions : List Formula}
 #print axioms no_number_of_derived_lemmas_repairs_q2
 
 end WaslFasl.PreliminariesMinusOneAudit.Derivability
+
+-- Proposed reading with the original second postulate explicitly supplied.
+universe u
+
+namespace WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch
+
+theorem decisive_failure_exclusion_implies_necessity
+    (excludedMiddle : ∀ proposition : Prop, proposition ∨ ¬ proposition)
+    {Resource : Type u} (domain predicate : Resource → Prop)
+    (noFailure : ¬ ∃ resource, domain resource ∧ ¬ predicate resource) :
+    ∀ resource, domain resource → predicate resource := by
+  intro resource member
+  cases excludedMiddle (predicate resource) with
+  | inl established => exact established
+  | inr denied =>
+    exact False.elim (noFailure ⟨resource, member, denied⟩)
+
+-- Truth values obtained by case analysis prove the indicated result in a
+-- two-valued interpretation. Exhaustiveness is a premise of applying that
+-- interpretation to each arbitrary proposition of the original scope.
+theorem two_values_represent_all_propositions_iff_excluded_middle :
+    (∀ proposition : Prop, ∃ value : Bool, proposition ↔ value = true) ↔
+      (∀ proposition : Prop, proposition ∨ ¬ proposition) := by
+  constructor
+  · intro representation proposition
+    obtain ⟨value, represents⟩ := representation proposition
+    cases value with
+    | false =>
+      right
+      intro established
+      exact Bool.noConfusion (represents.mp established)
+    | true => exact Or.inl (represents.mpr rfl)
+  · intro split proposition
+    cases split proposition with
+    | inl established => exact ⟨true, fun _ => rfl, fun _ => established⟩
+    | inr denied =>
+      refine ⟨false, fun established => False.elim (denied established), ?_⟩
+      intro disagreement
+      exact Bool.noConfusion disagreement
+
+#print axioms decisive_failure_exclusion_implies_necessity
+#print axioms two_values_represent_all_propositions_iff_excluded_middle
+
+end WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch
