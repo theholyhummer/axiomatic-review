@@ -244,20 +244,23 @@
     "locator": "document:03421",
     "para_id": "7C490F19",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_repair",
     "evidence": [
       "document:03418",
       "document:03317",
       "document:03318",
-      "document:03319"
+      "document:03319",
+      "document:03143",
+      "document:03147",
+      "document:03338"
     ],
-    "inference_effect": "احالة ارتفاع النقيضين الى المسلمة المقررة له بدل م2 المحلية في منع الاجتماع",
-    "dependent_review": "review/accepted-edits.md",
+    "inference_effect": "رد حصر صورة التقرير إلى سبق الإثبات",
+    "dependent_review": "review/chapter-one-foundations.md",
     "runs": [
       {
         "run": 1,
         "old": "م5 حصر السلب والإيجاب: كل مورد يجري فيه الإثبات والنفي ينحصر بينهما وإثباته بالخلف: لنفرض مورداً يجري فيه الإثبات والنفي بلا حصر، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يثبت المحمول أو ينفى أو يرتفعان معاً، (حصر) فإن ثبت أو نفي حصل الحصر، وإن ارتفعا معاً وقع ارتفاع النقيضين (م2).",
-        "new": "م5 حصر السلب والإيجاب: كل مورد يجري فيه الإثبات والنفي ينحصر بينهما وإثباته بالخلف: لنفرض مورداً يجري فيه الإثبات والنفي بلا حصر، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يثبت المحمول أو ينفى أو يرتفعان معاً، (حصر) فإن ثبت أو نفي حصل الحصر، وإن ارتفعا معاً وقع ارتفاع النقيضين (المسلمة 2)."
+        "new": "م5 حصر السلب والإيجاب في صورة تقرير الحكم المنجَز في الجهة المأخوذة (التعريف 8، الخطوات 3 إلى 7، وم3 من القضية ناقص 2)."
       }
     ]
   },
@@ -6207,5 +6210,4741 @@
     ],
     "inference_effect": "رد المسألة إلى تقابل الترجيحين الملزمين في نفس الجهة بدل الاستدلال من مجرد وجود فرق معياري",
     "dependent_review": "review/preliminaries.md#المراجعة-الختامية"
+  },
+  {
+    "locator": "document:02956",
+    "para_id": "23DCB60B",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "بعض المسلمات: التي في قسم (قبليات) ستتكرر هنا كإمتناع الدور والتسلسل أو التعين إلخ لكن كونها قبليات إضطررنا فصلها عن المتن نفسه أعني الباب الأول والثاني لهذا في حال إضطررنا برهنة بعض ",
+        "new": "تُذكر مادة ما ثبت في القبليات في موضع الاحتجاج بإحالتها إلى برهانها المباشر، ويُقام دليل الانتقال الخاص بالباب في موضعه. ويتعيّن نطاق كل استناد بقدر ما ثبت في مصدره، ومنه تعيّن الحكم في قبلي −1، القضية صفر 1، وفرق فساد النقل المحض من لزوم أصل لكل حقّ في قبلي 2، المبرهنات 5 إلى 8."
+      },
+      {
+        "run": 2,
+        "old": "المسلمات",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " في البرهان سنعيد برهنتها هنا لكن بعدها لن يتم البرهنة عليها لمنع التكرار.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00433",
+      "document:00437",
+      "document:02559",
+      "document:02576",
+      "document:02610"
+    ],
+    "inference_effect": "رفع إعادة البرهنة والقيد الاستنادي على دعوى التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02978",
+    "para_id": "05360B62",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكذلك طريقة الخلف (وهذا ما ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "أثبتناه في قبلية -1",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " في تذييل إشارة الخاص بمسلمة ٣ التي تُبنى على ١ و٢، في أنه طريقٌ صحيحٌ للبرهنة، وأنه الأساس في مباحث المعرفة والوجود)",
+        "new": "صورة الخلف الحافظة للبرهان مقرّرة في قبلي −1، ت3، الخطوات 3 و4، والتحويل المركزي، الخطوات 7 إلى 21. يُرد فرض النقيض بحصول المحال، ويُحفظ إثبات المطلوب من اشتقاقه الموجب المبين في موضعه."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " ولماذا هي الطريقة الصحيحة والوحيدة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00526",
+      "document:00530",
+      "document:00531",
+      "document:00611",
+      "document:00625"
+    ],
+    "inference_effect": "رد الخلف إلى صورته المبرهنة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02980",
+    "para_id": "38CC3938",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "إما أو هي طريقة للتعبير عن الحصر",
+        "new": "«إمّا أو» صيغة عرض القسمة. وثبوت تمامها يتوقف على إقامة شاهد استيعاب مجالها، كما في قبلي 1 القسم الأول المبرهنة 3 الخطوات 3 إلى 7."
+      },
+      {
+        "run": 2,
+        "old": " وأثبتنا الحصر كذلك في قبلية -1",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:01654",
+      "document:01659",
+      "document:01660",
+      "document:01663"
+    ],
+    "inference_effect": "إزالة نسبة كل حصر إلى قبلي ناقص 1",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03017",
+    "para_id": "050ECFB2",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لنفرض تمييزًا بين أ وب، ولا فرق حكمي بينهما في جهة التمييز، على هذا كل ما يصح لأحدهما من تلك ",
+        "new": "1 لنفرض تمييزًا حاصلًا بين أ وب مع سلب كلّ فرق حكمي بينهما في عين جهة التمييز. 2 إدراك الاختلاف المفروض في التمييز يعيّن ما به اختلف مأخذ أ عن مأخذ ب في تلك الجهة (خطوة، التعريف 1، وقبلي −1 القضية صفر 1 الخطوة 2). 3 يثبت بذلك الفرق بين المأخذين، ومع سلبه في الفرض يثبت الفرق ويسلب في عين الجهة (تناقض، 1 و2). 4 فيرد فرض السلب ويبقى الفرق المثبت في 2 (نتيجة، 2 و3)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يصح للآخر، وكل ما يمتنع على أحدهما من تلك ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "يمتنع على الآخر، فلا يبقى في تلك ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "إلا اعتبارٌ واحد. ومع فرض التمييز يلزم ثبوت الاثنينية الاعتبارية ونفيها من ",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "نفسها، وهذا رفعٌ للنقيضين",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:03013",
+      "document:03015"
+    ],
+    "inference_effect": "تعيين الفرق في موضوع الإدراك وحذف الخلط بين جمع النقيضين ورفعهما",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03027",
+    "para_id": "63412634",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "هذا الفرض إما معه تعينٌ ما أو لا تعين معه (حصر) (استناد المسلمة)",
+        "new": "٢ جهة الفحص هي ما يتعيّن في نفس فعل الإدراك، ويؤخذ معها متعلقُه وجهةُ أخذه (خطوة، قبلي −1 القضية صفر 1 الخطوة 2، وبيان الإدراك)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03028",
+    "para_id": "5563829D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٣",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إن لم يكن معه تعينٌ لم يبقَ في جهته إلا اللاتعين (خطوة) (استناد ٢)",
+        "new": "٣ على فرض حصول الإدراك يكون له ما به يقع الأخذ، وهو تعين المأخوذ في جهة الإدراك (خطوة، ٢ وبيان الإدراك)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03029",
+    "para_id": "6596A630",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٤",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عدم هذا التعيين لا يميز علمًا عن لاعلمٍ من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (خطوة) (استناد معنى اللاتعين والمسلمة)",
+        "new": "٤ سلب هذا التعيّن يسلب حصول الأخذ الذي به يكون الإدراك، في نفس الجهة (خطوة، ٣)."
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03030",
+    "para_id": "5F726184",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٥",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم علمٌ لا يتميز عن لاعلمٍ من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (نتيجة خلفية) (استناد ١ و٣ و٤ والمسلمة)",
+        "new": "٥ فيلزم من اجتماع إدراك الشيء وسلب كل تعيّن من جهته ثبوت الأخذ وسلبه (تناقض، ٣ و٤)."
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03031",
+    "para_id": "4213FC3D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٦",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن العلم يستلزم تعينًا ما (نتيجة) (استناد ٢ إلى ٥)",
+        "new": "٦ فالعلم يستلزم تعيّنًا ما، وهو المعين في الخطوة ٣ (نتيجة، ٣ إلى ٥)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03032",
+    "para_id": "13C09099",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٧",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "هذا التعين إما تعين شيءٍ أو تعين لا شيءٍ أو لا تعين شيءٍ ولا تعين لا شيءٍ (حصر) (استناد المسلمة)",
+        "new": "٧ نأخذ متعلق التعيّن في جهة الإدراك؛ فإما أن يكون هو المأخوذ فعلًا فيها أو يُسلب أخذه فيها (فرض القسم المعارض في عين متعلق ٦)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03033",
+    "para_id": "5D77E84A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٨",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تعين لا شيءٍ يلزم منه تعين ما لا تعين له (خطوة) (استناد معنى لا شيء)",
+        "new": "٨ إدراك العدم يتعلّق بعنوانه المأخوذ تصورًا بقدر ما يدل عليه، وسلب التعيّن عن العدم المحض يتعلّق بمصداقه من وجه آخر (خطوة، ٢ و٦)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03034",
+    "para_id": "5C174D40",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٩",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم التعين واللاتعين من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (نتيجة خلفية) (استناد ٨ والمسلمة)",
+        "new": "٩ ما ثبت له تعيّن في الأخذ داخل تحت اسم الشيء بحسب التعريف 5 من جهة إمكان تصوّره (خطوة، ٦ و٨ والتعريف 5)."
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03035",
+    "para_id": "04FB7F73",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٠",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لا تعين شيءٍ ولا تعين لا شيءٍ رفعٌ للنقيضين (نتيجة خلفية) (استناد ٧ والمسلمة)",
+        "new": "١٠ سلب كل متعلق للأخذ يسلب تعيّن المأخوذ الذي ثبت في الخطوة ٦ (تناقض، ٦ و٧)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03036",
+    "para_id": "3F55012B",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١١",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن التعين اللازم للعلم تعين شيءٍ (نتيجة) (استناد ٧ إلى ١٠)",
+        "new": "١١ فمتعلق العلم شيء في جهة تعيّنه، ومنه العنوان المتصوّر للعدم (نتيجة، ٨ إلى ١٠)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03037",
+    "para_id": "3B1AB6C6",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٢",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تعين الشيء في العلم إما من حيث هو ذلك الشيء أو من حيث ليس هو أو لا من حيث هو ولا من حيث ليس هو (حصر) (استناد المسلمة)",
+        "new": "١٢ لنفرض تعلق هذا الإدراك بالمأخوذ المعيّن من جهة لا يقع بها على المأخوذ المفروض (فرض الخلف، ٢ و١١)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03038",
+    "para_id": "0AE28FD7",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٣",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إن تعين من حيث ليس هو كان المتعين غير ما فُرض تعينه (خطوة) (استناد معنى من حيث ليس هو)",
+        "new": "١٣ للعلم بهذا المأخوذ جهة يتعلّق بها الإدراك به كما تعيّن في الخطوة ١١ (خطوة، ٢ و١١)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03039",
+    "para_id": "30B4F0A4",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٤",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم تعين ذلك الشيء وعدم تعينه من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (نتيجة خلفية) (استناد ١١ و١٣ والمسلمة)",
+        "new": "١٤ وسلب ذلك التعلق في عين الجهة يضمّ سلبه إلى ثبوته (تناقض، ١٢ و١٣)."
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03040",
+    "para_id": "28808CA3",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٥",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لا من حيث هو ولا من حيث ليس هو رفعٌ للنقيضين (نتيجة خلفية) (استناد ١٢ والمسلمة)",
+        "new": "١٥ ومغايرة العلاقة أو الوصف المعلوم لذات المأخوذ تجامع تعيّن المأخوذ من جهة تلك العلاقة أو ذلك الوصف (خطوة، ٢ و١٣)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03041",
+    "para_id": "66A00083",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٦",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن تعين الشيء في العلم يكون من حيث هو ذلك الشيء (نتيجة) (استناد ١٢ إلى ١٥)",
+        "new": "١٦ فيرد الفرض ويبقى تعلق الإدراك بالمأخوذ في عين جهة أخذه، وهو المراد من «بما هو شيء» في هذا الحد (نتيجة، ١٣ إلى ١٥)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03013",
+      "document:03022",
+      "document:03024",
+      "document:03031",
+      "document:03036",
+      "document:03041"
+    ],
+    "inference_effect": "فصل تعيّن متعلق العلم من تعين عنوان العدم ومن أخذ متعلق آخر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03044",
+    "para_id": "2047BA19",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(تنبيه مصادرة) هذا من فرض العلم أن نفي التحديد يعود لتحديد، وأن نفي الشيئية يُسقطه في تحديد اللاشيء، وأن نفي بما هو شيء يعود لتعين غير ما فُرض تحديده",
+        "new": "تنبيه في جهة الدليل. تعيّن المخبر عنه في العلم مأخوذ من فعل الإدراك نفسه، وعنوان العدم متعلق للتصور من هذه الجهة، ويبقى البحث عن مصداقه وعن تمام حقيقة المعلوم في رتبتهما."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03024",
+      "document:03033",
+      "document:03041"
+    ],
+    "inference_effect": "مطابقة التنبيه لفصل عنوان العدم عن مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03055",
+    "para_id": "198E74ED",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٥",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "من هنا سنفرض تعين طرفٍ بلا جهةٍ مانعةٍ من اختلاطه بما ليس هو (فرض الخلف) (استناد المطلوب نفيه)",
+        "new": "٥ لنفرض حفظ تعيّن الطرف مع حفظ كل ما به يتعيّن لمبدلٍ عنه في عين الأخذ (فرض الخلف، ٤)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03015",
+      "document:03049",
+      "document:03054"
+    ],
+    "inference_effect": "فصل امتناع الإبدال في نفس الأخذ من الإمكان غير المثبت",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03056",
+    "para_id": "09286EAF",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٦",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ما لا جهة فيه تمنع اختلاطه بغيره يصح فيه أخذه هو وأخذ غيره من ",
+        "new": "٦ تعيّن الطرف يعيّن حدّه أو شخصه في الأخذ، وبه يتميّز عن مبدله المفروض (خطوة، التعريف 3.5 و٤)."
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (خطوة) (استناد المسلمة)",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03015",
+      "document:03049",
+      "document:03054"
+    ],
+    "inference_effect": "فصل امتناع الإبدال في نفس الأخذ من الإمكان غير المثبت",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03057",
+    "para_id": "6F2AE718",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٧",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم بهذا ان يكون محدد هذا مع عدم امتناع كونه غير هذا من ",
+        "new": "٧ ومع حفظ عين التعيّن للمبدل من الجهة نفسها يثبت الفرق المعيّن ويسلب فيها (تناقض، ٥ و٦)."
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (نتيجة خلفية) (استناد ٥ و٦ والمسلمة)",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03015",
+      "document:03049",
+      "document:03054"
+    ],
+    "inference_effect": "فصل امتناع الإبدال في نفس الأخذ من الإمكان غير المثبت",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03058",
+    "para_id": "5BF07469",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٨",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن تحديد او تعيين الطرف يستلزم جهةً تمنع اختلاطه بما ليس هو (نتيجة) (استناد ٥ إلى ٧)",
+        "new": "٨ فيرد الفرض ويبقى للطرف ما به يمنع اختلاطه بغيره في ذلك الأخذ (نتيجة، ٦ و٧)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03015",
+      "document:03049",
+      "document:03054"
+    ],
+    "inference_effect": "فصل امتناع الإبدال في نفس الأخذ من الإمكان غير المثبت",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03060",
+    "para_id": "7535BDCD",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(تنبيه مصادرة) هذا برهان بعدي من اسم هذه ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذا أُخذت كليةً، والتشخص اسمها إذا أُخذت فرديةً",
+        "new": "تنبيه في التسمية. يسمّى محدّد المأخوذ حدًّا عند أخذه كليًّا وتشخّصًا عند أخذه فرديًّا، وموضع الاستدلال حفظ التعيّن في عين الأخذ في الخطوات ٥ إلى ٨."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03049",
+      "document:03055",
+      "document:03058"
+    ],
+    "inference_effect": "ضبط التسمية والإحالة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03079",
+    "para_id": "2EDCB192",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٦ أخذ الطرف في رُتبة التعقل إما يكون دون حال تخصيص أصلاً أو بحال تخصيص أو رفعهما معاً(حصر)(استناد المسلمة)",
+        "new": "١٦ لنفرض اعتبار الطرف في رتبة التعقل مع سلب كل وجه يتعيّن به هذا الاعتبار (فرض الخلف، ٩ و١٥)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03080",
+    "para_id": "6395093A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٧ رفع الحال وعدم الحال باطل(نتيجة)(استناد ١٦ والمسلمة)",
+        "new": "١٧ الأخذ الواقع له وجه به تعلّق بالطرف في رتبة التعقل (خطوة، ٩ و١٥)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03081",
+    "para_id": "678FD215",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٨ بلا حال تخصيص أصلاً لم يتميز هذا الأخذ عن عدم أخذه من جهة التعقل(خطوة)(استناد معنى بلا حال تخصيص)",
+        "new": "١٨ سلب كل وجه يسلب جهة الأخذ المقرّرة في ١٧ (خطوة، ١٦ و١٧)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03082",
+    "para_id": "137B4B92",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١٩ أي اجتماع نقيضين لأنه أخذ الطرف وعدم أخذه من جهة واحدة(نتيجة خلفية)(استناد ٩ و١٨ والمسلمة)",
+        "new": "١٩ فيثبت الأخذ ويسلب من الجهة نفسها (تناقض، ١٧ و١٨)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03083",
+    "para_id": "7C0ECEA4",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٠ بالخلف يلزم حال تخصيص في رُتبة التعقل(نتيجة)(استناد ١٦ إلى ١٩)",
+        "new": "٢٠ فيرد الفرض، ويثبت وجه التخصيص في رتبة التعقل (نتيجة، ١٧ إلى ١٩)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03084",
+    "para_id": "5F1A6908",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢١ حال التخصيص إما يخص الطرف من حيث كيفية أخذه أو من حيث ربطه بطرف آخر أو لا كيفية ولا ربط(حصر)(استناد المسلمة)",
+        "new": "٢١ يتناول الفحص وجه أخذ الطرف من حيث هو معيّن في الاعتبار، وما يقع في ذلك الأخذ من ربطه بطرف آخر (خطوة، ١٥ و٢٠)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03085",
+    "para_id": "133C30B3",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٢ رفع الكيفية والربط يرفع كل صورة تخصيص تعقلي(خطوة)(استناد معنى التخصيص)",
+        "new": "٢٢ قد يجتمع ربط الطرف بغيره مع تخصيص وجه أخذه، وكلٌّ منهما واقع في رتبة التعقّل (خطوة، ٢١)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03086",
+    "para_id": "0724FFDF",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٣ بهذا يكون حال تخصيص ولا تخصيص من ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها(نتيجة خلفية)(استناد ٢٠ و٢٢ والمسلمة)",
+        "new": "٢٣ سلب الوجه وسلب كل ربط يرفع وجه التخصيص الذي ثبت في نفس فعل الاعتبار (تناقض، ٢٠ و٢١)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03087",
+    "para_id": "3178D45F",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٤ إذن حال التخصيص إما كيفية أخذ وإما ربط بطرف آخر(نتيجة)(استناد ٢١ إلى ٢٣)",
+        "new": "٢٤ فوجه الأخذ محفوظ في الاعتبار، ويدخل فيه الربط متى وقع بالفعل (نتيجة، ٢٠ إلى ٢٣)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03088",
+    "para_id": "0378097F",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٥ كيفية الأخذ تسمى جهة والربط بطرف آخر يسمى نسبة(تسمية لاحقة)(استناد ٢٤)",
+        "new": "٢٥ وجه الأخذ يسمى جهة، وربط الطرف بآخر يسمى نسبة (تسمية، ٢١ و٢٤)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03089",
+    "para_id": "2F10FD78",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٦ ثبوت جهة أو نسبة للطرف في رُتبة التعقل إما هو نفس تحديد الإعتبار الذهني أو غيره أو رفعهما معاً(حصر)(استناد المسلمة)",
+        "new": "٢٦ لنفرض أن إضافة الجهة أو النسبة خارجة عن البنية المقصودة بالاعتبار الذهني في هذا الحد (فرض الخلف، ٢٤ و٢٥)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03090",
+    "para_id": "39D89E24",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٧ رفع العينية والغيرية باطل(نتيجة)(استناد ٢٦ والمسلمة)",
+        "new": "٢٧ ثبوت الوجه للطرف في فعل تعقله هو التخصيص المثبت في الخطوة ٢٠، وثبوت الربط فيه هو ما عيّنته الخطوة ٢١ (خطوة، ٢٠ و٢١)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03091",
+    "para_id": "463791BC",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٨ بهذا إن لم يكن غيره لم يكن ما استخرجناه مفسراً للإعتبار الذهني سيكون شيئاً خارجاً عن دلالته وهنا سيكون أو يؤول لفظ الإعتبار الذهني إلى تحديد بلا وظيفة وقد بطل في ٦ إلى ٨(نتيجة خلفية)(استناد ٦ إلى ٨ و٢٥ و٢٦)",
+        "new": "٢٨ وسلب الإضافة في هذا الاعتبار يسلب التخصيص المعيّن الذي به وقع أخذه (تناقض، ٢٦ و٢٧)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03092",
+    "para_id": "5CDEBE26",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢٩ بهذا ثبوت ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أو النسبة للطرف في رُتبة التعقل هو نفس البنية الدلالية للإعتبار الذهني(نتيجة)(استناد ٢٦ إلى ٢٨)",
+        "new": "٢٩ فيرد الفرض، وتبقى جهة الأخذ أو النسبة للطرف ثابتة في نفس رتبة الاعتبار (نتيجة، ٢٥ إلى ٢٨)."
+      }
+    ],
+    "evidence": [
+      "document:03062",
+      "document:03072",
+      "document:03078",
+      "document:03088",
+      "document:03251"
+    ],
+    "inference_effect": "استخراج الجهة والنسبة من جهة فعل الاعتبار ورد سلب التخصيص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03074",
+    "para_id": "136CCDCF",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "١١ الفرع الثالث هو رفع للتعين واللاتعين في رُتبة الأخذ(نتيجة خلفية)(استناد ١٠ والمسلمة)",
+        "new": "١١ سلب التعيّن قبل الأخذ وفيه معًا يسلب طرف الأخذ المعيّن الذي ثبت في الخطوة ٩ (تناقض، ٩ و١٠)."
+      }
+    ],
+    "evidence": [
+      "document:03072",
+      "document:03073"
+    ],
+    "inference_effect": "منع سلب طرف الاعتبار من ثبوته",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03112",
+    "para_id": "28D63A10",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 على هذا ما لا يقبل أدنى هويةٍ لا يثبت له كونه هذا، ولا يثبت له نفي كونه هذا من جهة الأخذ نفسها (خطوة) (استناد المسلمة)",
+        "new": "8 سلب أدنى هوية للمأخوذ يسلب أن يكون هو المأخوذ المعيّن في تلك الجهة (خطوة، ٥ و٧)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03109",
+      "document:03111",
+      "document:03168"
+    ],
+    "inference_effect": "إزالة الاستدلال من عدم إمكان السلب",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03117",
+    "para_id": "4B2B1C15",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 نفي الشيئية عنه مع ثبوت هذا  والهوية له يجعل الشيئية غير صالحةٍ للدلالة على أي محدد أصلًا (خطوة) (استناد معنى الشيء كأعم مورد أخذ)",
+        "new": "13 لفظ الشيء موضوع هنا لأعم مورد يصح أخذه تعقلًا في تلك الجهة، وقد ثبت تحقّق هذا المعنى في المفروض (خطوة، تمهيد معنى الشيء و١٢)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03100",
+      "document:03104",
+      "document:03116"
+    ],
+    "inference_effect": "فصل ثمرة الاسم عن ادعاء فساد كل استعمال",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03130",
+    "para_id": "5AC39A4A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٢",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عدم امتناع صدقه على كثيرين يعني أن صدقه على هذا وصدقه على غير هذا محفوظان من ",
+        "new": "٢ عدم امتناع الصدق على كثيرين معناه إمكان صدق المحمول على متغايرين مع حفظ الجهة، فيبقى الحكم على رتبة الإمكان (خطوة، ١)."
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (خطوة) (استناد معنى عدم الامتناع)",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03127",
+      "document:03129"
+    ],
+    "inference_effect": "عدم قلب الإمكان إلى وقوع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03131",
+    "para_id": "1D02EAF7",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٣",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "حفظ الصدق على كثيرين يقتضي أن جهة المأخوذ لا تختص بهذا دون غيره (خطوة) (استناد معنى الكثيرين)",
+        "new": "٣ اختصاص جهة المأخوذ بهذا الفرد من حيث تشخّصه يمنع حفظ تلك الجهة بعينها لمغايره، وإلا حُفظ في المغاير عين ما به اختص الأول (خطوة، التعريف 3.5 والخطوة ٢)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03049",
+      "document:03058",
+      "document:03127",
+      "document:03130"
+    ],
+    "inference_effect": "ضبط طرف التناقض في جهة التشخص",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03132",
+    "para_id": "13FCD6A8",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٤",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ما لا تختص جهة صدقه بهذا دون غيره لا يكون جزئيًّا ",
+        "new": "٤ يلزم من الفرض إمكان حفظ جهة تشخّص هذا الفرد في مغايره، وقد امتنع ذلك في الخطوة ٣ (تناقض، ١ إلى ٣)."
+      },
+      {
+        "run": 4,
+        "old": "هذا يكون",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " كليًّا من حيث تلك ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "(نتيجة) (استناد معنى الكلي المقابل للجزئي)",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03129",
+      "document:03130",
+      "document:03131"
+    ],
+    "inference_effect": "إبطال إمكان الصدق من جهة التشخص دون استباق تعريف الكلي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03133",
+    "para_id": "65C3A519",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٥",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فهو جزئي وغير جزئيٍّ من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (نتيجة خلفية) (استناد ١ و٤ والمسلمة)",
+        "new": "٥ فيثبت للجزئي امتناع الصدق على كثيرين من الجهة نفسها، ويُرد فرض الإمكان على عينها (نتيجة، ٣ و٤)."
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03131",
+      "document:03132"
+    ],
+    "inference_effect": "إبقاء النتيجة عند اتحاد جهة الصدق",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03141",
+    "para_id": "714F7D0B",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 الحكم إما يقرر ثبوت نسبة أو يقرر رَفْعَ ثبوت نسبة (حصر)(استناد إلى حقيقة النقيضين م1)",
+        "new": "1 لنأخذ الحكم من حيث هو إسناد منجَز في جهة تقرير النسبة (فرض، التعريف 8)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03142",
+    "para_id": "117CF62D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 لنفرض أنه لا يقرر ثبوت نسبة ولا يقرر رفع ثبوت نسبة (خلف)",
+        "new": "2 ولنفرض إسنادًا منجَزًا يخلو من تقرير ثبوت النسبة ومن تقرير رفعها (فرض الخلف، 1)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03143",
+    "para_id": "01FCD479",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 إذا لم يقرر ثبوت نسبة ولا رفع ثبوت نسبة لم يتحقق الإسنادُ، لأن الإسناد تعيين نسبة بين موضوع ومحمول والحكم المفروض خال عن تعيين النسبة ثبوتاً ورفعاً (استناد إلى التعريف الحكم)",
+        "new": "3 في الإسناد المنجَز متعلق ومضمون وجهة، وتقرير المضمون فيه واقع على النسبة في الجهة التي أخذها الحكم (خطوة، قبلي −1 القضية صفر 1 الخطوة 2، و1)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03144",
+    "para_id": "5B6FDB4E",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 مع انتفاء تعيين النسبة ينتفي الفرق بين الحكم وعدم الحكم من تلك ",
+        "new": "4 لا يتحقق التقرير المنجَز على النسبة بسلب كلٍّ من تقريرها وتقرير رفعها، إذ يزول ما به تمّ الإسناد في تلك الجهة (خطوة، 2 و3)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم إسناد ولا إسناد في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (استناد 3 وم1)",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03145",
+    "para_id": "6D3D25C3",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 وهو مَحالٌ (م1)",
+        "new": "5 يثبت التقرير من 1 و3، ويسلب في الجهة نفسها من 4 (تناقض، 1 و3 و4)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03146",
+    "para_id": "5DDEA64B",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 على هذا يمتنع خلو الحكم عن تقرير ثبوت نسبة وعن تقرير رفع ثبوت نسبة معاً (استناد 2 3 4 5)",
+        "new": "6 فيرد فرض خلو الإسناد المنجَز عن التقرير ورفعه معًا (نتيجة، 2 و5)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03147",
+    "para_id": "419E8036",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 فالحكم لا يخلو من أحد القسمين: تقرير ثبوت نسبة أو تقرير رفع ثبوت نسبة (استناد 1 و6)",
+        "new": "7 صورة التقرير المأخوذة في حد الحكم هي تقرير ثبوت النسبة أو تقرير رفعها، ويبقى التعليق في حال النظر متميزًا عن إنجاز الحكم على النسبة (نتيجة، 1 و3 و6، وقبلي 2 تعريف ق)."
+      }
+    ],
+    "evidence": [
+      "document:00430",
+      "document:00434",
+      "document:00451",
+      "document:00461",
+      "document:02434",
+      "document:03139"
+    ],
+    "inference_effect": "استخراج طرف الإسناد وجهة تقريره من الحكم المنجز لا من الثالث المرفوع العام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03159",
+    "para_id": "521E162E",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٥",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لنقل أن الظهور يتضمن حكمًا (فرض الخلف) (استناد نفي قيد دون حكم)",
+        "new": "٥ لنفرض أن الثبوت الأولي الذي سميناه ظهورًا ينجز بذاته إثبات النسبة أو نفيها في عين جهة الثبوت (فرض الخلف، التعريف 9 والخطوة ٤)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03151",
+      "document:03158"
+    ],
+    "inference_effect": "تعيين دعوى التضمن في نفس الجهة دون نفي المعية",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03162",
+    "para_id": "7912857A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٨",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لو كان الظهور متضمنًا للحكم لتوقف الظهور على ثبوت طرفه، وتوقف ثبوت طرفه في رتبة الإدراك على الظهور (نتيجة خلفية) (استناد ٤ و٥ و٧ والمسلمة)",
+        "new": "٨ في الفرض يثبت للطرف التقرير الذي به يتم الحكم، مع أن الثبوت المأخوذ ظهورًا هو تعيّنه صالحًا للتقرير من جهة هذا الثبوت، فتثبت له جهة التقرير المنجَز وتسلب عنه في عين هذا الأخذ (تناقض، ٥ إلى ٧ والتعريف 9)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03151",
+      "document:03160",
+      "document:03161"
+    ],
+    "inference_effect": "رفع الدور المفترض وتعيين الفرق بين الصلاحية والتقرير",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03163",
+    "para_id": "569789A3",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "٩",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن الظهور لا يتضمن حكمًا (نتيجة) (استناد ٥ إلى ٨)",
+        "new": "٩ فيرد فرض كون الظهور من حيث ثبوت الطرف نفس إنجاز التقرير عليه، ويبقى الفرق بين الثبوت الأولي والإسناد (نتيجة، ٥ و٨)."
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03151",
+      "document:03159",
+      "document:03162"
+    ],
+    "inference_effect": "حفظ المعية مع فصل الجهة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03184",
+    "para_id": "3930D1B6",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 جهة تمام الإسناد إما جهةٌ بها يصدق الإسناد إسنادًا، وإما جهةٌ بها يصدر الإسناد وجودًا، وإما رفعهما معًا (حصر) (استناد المسلمة)",
+        "new": "12 جهة تمام الإسناد تستخرج من تقرير النسبة المبيّن في الخطوة ٨، وجهة صدوره من حيث حصوله بحث في مبدأ حصول هذا التقرير (خطوة، ٨ و١٠)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03180",
+      "document:03182",
+      "document:03187"
+    ],
+    "inference_effect": "حذف الحصر بين جهتين تجتمعان",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03185",
+    "para_id": "20E9F847",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 رفع الجهتين يبطل الإسناد المفروض، لأن ما لا جهة له في الصدق ولا جهة له في الصدور لا يبقى له محل بحثٍ من حيث كونه إسنادًا (نتيجة خلفية) (استناد ١ و١٢ والمسلمة)",
+        "new": "13 يثبت التقرير فعلًا في موضع التحليل، فيصح فحص ما به يتم الإسناد من جهة التقرير قبل تقرير شيء في مبدأ صدوره (خطوة، ١ و٨)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03173",
+      "document:03180",
+      "document:03184"
+    ],
+    "inference_effect": "حفظ ترتيب الإثبات",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03189",
+    "para_id": "165743E1",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 لو جُعلت جهة الصدق عين جهة الصدور حينها يلزم أن لا يصدق الإسناد إسنادًا إلا بعد إثبات فاعله الوجودي، مع أن صدق الإسناد أُخذ في ١ قبل بحث الفاعل (نتيجة خلفية) (استناد ١ و١٤ و١٥ والمسلمة)",
+        "new": "17 لنفرض أن إثبات كون هذا القول إسنادًا موقوف على إثبات فاعله الوجودي. قد ثبت وصفه من جهة تقرير النسبة في الخطوة ١٤ من مادة الاشتقاق المعروضة، والفرض يسلب ثبوت ذلك الوصف بهذه المادة نفسها (تناقض، ١٣ إلى ١٦)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03185",
+      "document:03186",
+      "document:03187",
+      "document:03188"
+    ],
+    "inference_effect": "تمييز استقلال مسار الإثبات من دعوى نفي العلة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03203",
+    "para_id": "7511B413",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م1 اجتماع النقيضين في أخذ واحد ",
+        "new": "م1 امتناع اجتماع النقيضين في أخذ واحد (المسلمة الأولى، وقبلي −1، القضية صفر 3 والتعريف 2 في تعيين المتقابلين)."
+      },
+      {
+        "run": 2,
+        "old": "(المسلمة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 1",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ")",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00470",
+      "document:00471",
+      "document:00479",
+      "document:03304"
+    ],
+    "inference_effect": "رد لفظ الامتناع الساقط",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03204",
+    "para_id": "3E759EDC",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 ارتفاع النقيضين في أخذ واحد ممتنع نقصد ارتفاع س وارتفاع لا س معاً، فإن رَفْعَ لا س إثباتٌ لـ س، ورَفْعَ س نفيٌ له، فيلزم ثبوت س وسلبه في نفس الأخذ. هذا ",
+        "new": "م2 الحصر في الموضع المعين يتبع شاهد استيعاب القسمة، ويردّ فرض بقاء المتوقف مع رفع ما يتوقف عليه من جهة نفس التوقف (قبلي 1 القسم الأول المبرهنة 3 الخطوات 3 إلى 7، وقبلي −1 التعريف 1 في حفظ المتعلّق)."
+      },
+      {
+        "run": 2,
+        "old": "(المسلمة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 2",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ")",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00461",
+      "document:01659",
+      "document:01663",
+      "document:03209"
+    ],
+    "inference_effect": "رد الحصر إلى دليل استيعاب المورد وإسقاط رفع النفي المزدوج",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03215",
+    "para_id": "18D83538",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 حال ب عند رَفْعِ أ لا يخلو عن قسمين: إما يبقى ب بما هو ب وإما يرتفع ب بما هو ب (حصر)(م2)",
+        "new": "4 لنضمّ إلى الاختبار فرض حفظ ب بما هو ب مع رفع أ، مع ثبات نوع النظر والمتعلق (فرض تابع، 1 وت0 وت1)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03208",
+      "document:03209",
+      "document:03210",
+      "document:03212",
+      "document:03213",
+      "document:03214"
+    ],
+    "inference_effect": "استخراج الرتبة من التوقف المعيّن دون حصر كلاسيكي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03216",
+    "para_id": "397E5393",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 إن بقي ب بما هو ب عند رَفْعِ أ بطل التوقف، لأن المتوقف بقي مع رَفْعِ ما فرض توقفه عليه، فيلزم توقف ولا توقف في أخذ واحد (1)(2)(4)(ت3)(م1)",
+        "new": "5 التوقف الثابت في الخطوة 1 يرفع ب بما هو ب عند رفع أ، فيلزم مع الخطوة 4 حفظ ب ورفعه في عين الأخذ (تناقض، 2 و4 وم1)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03208",
+      "document:03209",
+      "document:03210",
+      "document:03212",
+      "document:03213",
+      "document:03214"
+    ],
+    "inference_effect": "استخراج الرتبة من التوقف المعيّن دون حصر كلاسيكي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03217",
+    "para_id": "3E590B04",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إن ارتفع ب بما هو ب عند رَفْعِ أ فقد ثبت ملاك التقدم الرتبي، وهو كون رَفْعِ أ رافعاً لـ ب بما هو ب، ثم نفي التقدم الرتبي في (3) فيلزم ثبوت ملاك التقدم الرتبي ونفيه في أخذ واحد (2)(3)(4)(ت12)(م1)",
+        "new": "6 فامتناع حفظ ب مع رفع أ ثابت من جهة التوقف المعطى، وتسمّى نسبة أ إلى ب من هذه الجهة تقدمًا رتبيًا (خطوة، 1 و2 و5 وصدر ت12)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03208",
+      "document:03209",
+      "document:03210",
+      "document:03212",
+      "document:03213",
+      "document:03214"
+    ],
+    "inference_effect": "استخراج الرتبة من التوقف المعيّن دون حصر كلاسيكي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03218",
+    "para_id": "79085F68",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إذن نفي تقدم أ رتبة على ب مع ثبوت توقف ب على أ يفضي إلى التناقض في كل فرض (5)(6)",
+        "new": "7 ومع نفي هذا التقدم في الخطوة 3 يلزم إثبات النسبة المعينة وسلبها في عين الأخذ (تناقض، 3 و6 وم1)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03208",
+      "document:03209",
+      "document:03210",
+      "document:03212",
+      "document:03213",
+      "document:03214"
+    ],
+    "inference_effect": "استخراج الرتبة من التوقف المعيّن دون حصر كلاسيكي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03219",
+    "para_id": "51411982",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إذن كل ما يتوقف عليه غيره في التعقل أو التحقق في أخذ واحد فهو سابق عليه رتبة (1)(3)(7)",
+        "new": "8 فيرد فرض النفي وتثبت النتيجة في كل توقف ثبت من الجهة المأخوذة، على طريق الخطوة 6 (نتيجة، 1 و6 و7)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03208",
+      "document:03209",
+      "document:03210",
+      "document:03212",
+      "document:03213",
+      "document:03214"
+    ],
+    "inference_effect": "استخراج الرتبة من التوقف المعيّن دون حصر كلاسيكي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03222",
+    "para_id": "234E9DBA",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 إما أن تكون القبلية الزمانية داخلة في معنى التوقف الرتبي وإما لا تكون داخلة فيه (حصر)(م2)",
+        "new": "11 لنفرض أن رتبة التوقف لا تتحقق إلا بثبوت قبلية زمنية من نفس دليلها (فرض الخلف، الخطوة 10)."
+      }
+    ],
+    "evidence": [
+      "document:03210",
+      "document:03219",
+      "document:03221"
+    ],
+    "inference_effect": "فصل رتبة الإثبات عن شرط زماني زائد",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03223",
+    "para_id": "1A059C6C",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إن دخلت القبلية الزمانية في معناه لزم أن كل توقف بلا قبلية زمانية فاقد للتقدم الرتبي، مع بقاء ملاك التوقف فيه، فيلزم ثبوت ملاك التقدم الرتبي وسلبه في أخذ واحد (ت3)(ت12)(م1)",
+        "new": "12 ثبتت الرتبة في الخطوة 8 من التوقف في أخذ واحد، وموادّ هذا الاشتقاق هي بقاء المأخذ ورفع المتوقف برفع ما يتوقف عليه (خطوة، 1 و2 و6 و8)."
+      }
+    ],
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03217",
+      "document:03219"
+    ],
+    "inference_effect": "إظهار مادة الدليل المحفوظة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03224",
+    "para_id": "644EA962",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 إن لم تدخل القبلية الزمانية في معناه ثبت أن التقدم الرتبي تابع للتوقف لا للزمان (11)(12)",
+        "new": "13 فيتنافى إثبات الرتبة بتلك المواد مع فرض اشتراط قبلية زمانية في نفس هذا الاشتقاق، ويُرد الفرض من هذه الجهة (نتيجة، 11 و12)."
+      }
+    ],
+    "evidence": [
+      "document:03222",
+      "document:03223"
+    ],
+    "inference_effect": "رد دعوى الاشتراط في دليل الرتبة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03225",
+    "para_id": "38C4FFC0",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 إذن التقدم الرتبي توقف في التعقل أو التحقق ولا يطلب قبلية زمانية (9)(10)(11)(12)(13)",
+        "new": "14 إذن التقدم الرتبي توقف في التعقل أو التحقق ولا يطلب قبلية زمانية (نتيجة، الخطوات 8 و10 إلى 13)."
+      }
+    ],
+    "evidence": [
+      "document:03219",
+      "document:03221",
+      "document:03222",
+      "document:03223",
+      "document:03224"
+    ],
+    "inference_effect": "إصلاح إحالة الخطوة 9 غير الموجودة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03234",
+    "para_id": "6BCA5BAB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "تحصين بالتعريف: قول بما هو ب قيد حفظ الموضوع لا حيلة، فإن بقي ب بعينه عند رَفْعِ أ بطل التوقف، وإن ارتفع ب بعينه ثبت التوقف، ولا قسم ثالث بين البقاء والارتفاع (4)(5)(6)(م2).",
+        "new": "اعتراض التحصين بالتعريف. لفظ «بما هو ب» يعيّن المتعلق الذي يفحص بقاؤه عند رفع أ. فإن ثبت حفظه بعينه مع الرفع بطل التوقف في تلك الجهة، وإن ثبت من دليل المورد رفعه برفع أ ثبت ملاك الرتبة (بالاستناد إلى ت0 وت1 وت3 والخطوات 4 إلى 8)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03207",
+      "document:03209",
+      "document:03215",
+      "document:03219"
+    ],
+    "inference_effect": "تعريف الأثر من دليل المورد دون ادعاء الحصر من اللفظ",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03252",
+    "para_id": "5C75E248",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "1 الحُكْمُ إما أن يقرر ثبوت نسبة أو يقرر رفع ثبوت نسبة (حصر)(استناد إلى حقيقة النقيضين م١)",
+        "new": "1 مادة الإسناد المنجَز مقررة في التعريف 8، الخطوات 3 إلى 7، وفيها تعلق التقرير بالنسبة في جهة أخذه (نتيجة مبرهَنة مستعملة هنا)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03253",
+    "para_id": "3176DBAB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 لنفرض أنه لا يقرر ثبوت نسبة ولا يقرر رفع ثبوت نسبة (خلف)",
+        "new": "2 لنفرض أن الأخذ محفوظ بعينه مع تبديل متعلق الحكم أو نوع النظر الذي جرى فيه التقرير (فرض الخلف، 1)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03254",
+    "para_id": "37D5FE19",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 إذا لم يقرر ثبوت نسبة ولا رفع ثبوت نسبة لم يتحقق الإسناد لأن الإسناد تعيين نسبة بين موضوع ومحمول والحكم المفروض خالٍ عن تعيين النسبة ثبوتاً ورفعاً (استناد إلى التعريف الحكم)",
+        "new": "3 الجهة تحفظ في نفس أخذ الحكم ما به تعيّن متعلقه ونوع النظر فيه، بحسب قبلي −1 القضية صفر 1 الخطوة 2، والتعريف 12 ت0 (خطوة، 1)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03255",
+    "para_id": "2781C9CB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 مع انتفاء تعيين النسبة ينتفي الفرق بين الحكم وعدم الحكم من تلك ",
+        "new": "4 مع تبديل ما جرى فيه التقرير في الخطوة 2 يصير أحد الأخذين متعلقًا بغير ما تعلّق به الآخر من جهة التبديل (خطوة، 2 و3)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فيلزم إسناد ولا إسناد في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (استناد ٣ وم١)",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03256",
+    "para_id": "392739E0",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 وهو محال (م١)",
+        "new": "5 فيلزم حفظ الأخذ بعينه وسلب حفظه من تلك الجهة (تناقض، 2 و4)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03257",
+    "para_id": "30E42B01",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إذن يمتنع خلو الحكم عن تقرير ثبوت نسبة وعن تقرير رفع ثبوت نسبة معاً (استناد ٢ ٣ ٤ ٥)",
+        "new": "6 يُرد الفرض، ويبقى تعيّن الأخذ من الوجه الذي يحصل به التقرير (نتيجة، 3 و5)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03258",
+    "para_id": "3C529D08",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 فالحكم لا يخلو من أحد القسمين: تقرير ثبوت نسبة أو تقرير رفع ثبوت نسبة (استناد ١ و٦)",
+        "new": "7 فهذا الوجه هو ما به يحدد أخذ الحكم، وبه يميَّز أخذ من أخذ في موضع اختلافه (نتيجة، 3 و6)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03259",
+    "para_id": "485F0350",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 تقرير ثبوت النسبة يسمى إثباتاً وتقرير رَفْعِ ثبوت النسبة يسمى نفياً (تسمية اصطلاحية)(استناد ٧)",
+        "new": "8 يسمّى هذا الوجه جهة أو حيثية بحسب اللفظ المستعمل في الموضع (تسمية، 7)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03143",
+      "document:03146",
+      "document:03147",
+      "document:03251",
+      "document:00430",
+      "document:00434",
+      "document:00461",
+      "document:03206"
+    ],
+    "inference_effect": "إحالة المادة المبرهنة واستخراج الجهة بحفظ متعلق الحكم ونوع النظر",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03306",
+    "para_id": "644D46B3",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تنبيه",
+        "new": "تنبيه في صورة الاستدلال بالانفجار. الخطوة 1 معطى في هذا الاستدلال، والخطوة 2 تشهد له بانتخاب مورده. الخطوة 3 فرض الجمع، والخطوة 4 قاعدة الانفجار المفروضة في هذا العرض، ثم يُرد الجمع على هذه المواد في الخطوات 5 إلى 9."
+      }
+    ],
+    "evidence": [
+      "document:03304",
+      "document:03307",
+      "document:03308",
+      "document:03309",
+      "document:03310",
+      "document:03312",
+      "document:03315"
+    ],
+    "inference_effect": "تعيين فروض العرض الرمزي وبرهان الخلف",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03316",
+    "para_id": "29CE1762",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملاحظة هذا يعتمد على ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "EXP",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " (الانفجار). إذا رُفض",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " EXP ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "(كما في المنطق البارا متسق)، لا يلزم",
+        "new": "تنبيه في رتبة الاستناد. امتناع اجتماع النقيضين هو أصل الباب في المسلمة الأولى. قبلي −1، القضية صفر 3 الخطوات 3 إلى 5، يعيّن حكمًا ورفعه القاطع في عين الجهة، والقضية صفر 5 الخطوات 3 إلى 6، تبيّن امتناع حفظهما نتيجةً برهانية واحدة. أما هذا العرض الرمزي فيستعمل الانفجار في الخطوة 4، وقد فُصل حكم الاجتماع من قوة الانتقال منه في جواب اعتراض ث من قبلي −1."
+      },
+      {
+        "run": 6,
+        "old": " NCP ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "كهذا",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": " وهو ما رددنا عليه في ",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "القبليات",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": " في إعتراض ث ",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": "في قبلي",
+        "new": ""
+      },
+      {
+        "run": 12,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 13,
+        "old": "-1.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00470",
+      "document:00475",
+      "document:00477",
+      "document:00493",
+      "document:00498",
+      "document:00501",
+      "document:00694",
+      "document:00714",
+      "document:03310"
+    ],
+    "inference_effect": "فصل منع الجمع عن تحليل القبول وعن الانفجار",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03319",
+    "para_id": "0AF84C29",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وهي التعريف 13، الخطوة رقم 6 والتي نبه فيها أن: يمتنع خلو الحكم عن تقرير ثبوت نسبة وعن تقرير رفع ثبوت نسبة معاً",
+        "new": "المقدار المستند إليه هنا حصر تقرير الإسناد المنجَز بين الإثبات والنفي في جهة أخذه، كما في التعريف 8 الخطوات 3 إلى 7. يضبط التعريف 13 الخطوات 3 إلى 7 جهة هذا التقرير. تعيين النقيض في قبلي −1، ت1، يضبط وحدة المتعلق والجهة، وصورة الثالث المرفوع العامة ممتحنة في ق2 من القبلي نفسه، الخطوة 8."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00461",
+      "document:00581",
+      "document:03143",
+      "document:03147",
+      "document:03254",
+      "document:03258"
+    ],
+    "inference_effect": "تمييز حصر صور التقرير عن التعميم على كل نسبة قبل الحكم",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03322",
+    "para_id": "4225CB97",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وهي البرهنة بالخلف والحصر صحيحة وهو ما برهنا عليه ",
+        "new": "صورة الخلف الحافظة للدليل مقرّرة في قبلي −1، التعريف 3 الخطوات 3 و4، والتحويل المركزي الخطوات 7 إلى 21. وتمام الحصر يستند إلى شاهد الاستيعاب كما في قبلي 1 القسم الأول المبرهنة 3 الخطوات 3 إلى 7، ويستخرج الباقي بعد رد مقابله في المبرهنة 4 من القسم نفسه، الخطوات 3 إلى 9."
+      },
+      {
+        "run": 2,
+        "old": "في قبلي -",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "1",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00530",
+      "document:00531",
+      "document:00611",
+      "document:00625",
+      "document:01659",
+      "document:01663",
+      "document:01671",
+      "document:01677"
+    ],
+    "inference_effect": "تفصيل مصدر كل من التحويل والاستيعاب واستخراج الباقي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03325",
+    "para_id": "5B95A65E",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وحتى للإلزام به نحتاج تثبيت معنى كلامه مدة الإلزام",
+        "new": "يدلّ فعل الحكم الحاضر على تعيّن متعلقه ومضمونه وجهته، كما في قبلي −1 القضية صفر 1 الخطوات 1 إلى 5. ويُحفظ هذا المأخذ عند تعيين النقيض في ت1، الخطوات 1 إلى 4، وعند نقل الدليل في التحويل المركزي، الخطوات 7 إلى 10."
+      }
+    ],
+    "evidence": [
+      "document:00433",
+      "document:00437",
+      "document:00463",
+      "document:00466",
+      "document:00611",
+      "document:00614"
+    ],
+    "inference_effect": "ضبط المستند السابق لشرط تعيين الهوية",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03327",
+    "para_id": "321B3DBB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(على هذا سنقوم بإيضاح الخلف عليها في القضية ١).",
+        "new": "برهان الهوهوية في القضية 1. والمستعمل قبلها في الإحالات الموضعية هو حفظ المتعلق والجهة في إجراء الاستدلال كما تقدّم."
+      }
+    ],
+    "evidence": [
+      "document:03168",
+      "document:03324",
+      "document:03325",
+      "document:03698"
+    ],
+    "inference_effect": "فصل الشرط المستعمل عن البرهان اللاحق",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03336",
+    "para_id": "6CE94BEE",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م1 الهوية: كل مفروض في جهة محفوظ في تلك ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ما دام الفرض قائماً، (وقد ألحقناه في م4 ضمن م1 ",
+        "new": "م1 الهوية في موضع الفرض، وهو محفوظ المأخذ ما دام الفرض قائمًا في الجهة نفسها (المسلمة الرابعة، وقبلي −1 القضية صفر 1 الخطوة 2، والتعريف 13، الخطوات 3 إلى 7)."
+      },
+      {
+        "run": 4,
+        "old": "والتعريف",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 13).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03254",
+      "document:03258",
+      "document:03323",
+      "document:03325"
+    ],
+    "inference_effect": "رفع الإحالة إلى م4 الموضعية",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03337",
+    "para_id": "4D12D5BB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 منع الجمع: لا يثبت الشَّيء وينفى من جهة واحدة، (وقد ثبت من ",
+        "new": "م2 منع الجمع، لا يثبت الشيء وينفى في عين الجهة (المسلمة الأولى)."
+      },
+      {
+        "run": 2,
+        "old": "المسلمة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 1 ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "والمسلمة",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03304"
+    ],
+    "inference_effect": "فصل منع الجمع عن الثالث المرفوع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03338",
+    "para_id": "669E52E7",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 منع الارتفاع عن جهة الحكم: ما أخذ للحكم عليه لا يخلو عن إثبات أو نفي من جهة الحكم، (وقد ثبت ",
+        "new": "م3 تقرير الحكم المنجَز إثبات أو نفي في جهة الحكم (التعريف 8، الخطوات 3 إلى 7)."
+      },
+      {
+        "run": 2,
+        "old": "التعريف",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 13 الخطوة 7. // وهي نفسها ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "ال",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "مسلمة 2 ولن نكرر هذا لاحقاً إلا كمسلمة 2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03143",
+      "document:03147",
+      "document:03319"
+    ],
+    "inference_effect": "حصر صور التقرير من مستنده",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03341",
+    "para_id": "43350089",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت2 الشَّيء هو ما يمكن تصوره (",
+        "new": "ت2 الشيء هو ما يمكن تصوره من حيث يقبل أن يقال هو عليه (التعريف 5)."
+      },
+      {
+        "run": 2,
+        "old": "ال",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تعريف 5).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03100",
+      "document:03139",
+      "document:03147"
+    ],
+    "inference_effect": "استعادة المرجع المفقود ت1 وإكمال المراد بت2",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03342",
+    "para_id": "636271A4",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت3 الظهور هو ثبوت الشَّيء المتصور للعقل (",
+        "new": "ت3 الظهور ثبوت الطرف في رتبة الإدراك ثبوتًا أوليًا صالحًا لورود الحكم عليه، من حيث هذا الثبوت (التعريف 9، الخطوتان ٤ و٩)."
+      },
+      {
+        "run": 2,
+        "old": "ال",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تعريف 9).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03151",
+      "document:03158",
+      "document:03163"
+    ],
+    "inference_effect": "حفظ جهة حد الظهور كاملة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03343",
+    "para_id": "52AE93AB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت4* التعريف غير مثبت سابقاً وسيثبت بالخلف: ما عليه الحكم هو ما عليه الإثبات أو النفي. وإثباته: لنفرض حكماً ح ولا يكون له ما عليه الإثبات أو النفي (هذا هو فرض الخلف لنقيض المطلوب). فـ ح إمّا إثبات أو نفي (حصر). فإن كان إثباتاً بلا ما يثبت عليه صار إثباتاً لا يثبت فيلزم إثبات ولا إثبات (وهذا يخالف م2). وإن كان نفياً بلا ما ينفى عنه صار نفياً لا ينفي (بالاستناد إلى ت4). فيلزم نفي ولا نفي (وهذا يخالف م2).",
+        "new": "ت4 ما عليه الحكم هو متعلق تقريره، كما في قبلي −1 القضية صفر 1 الخطوة 2 والتعريف 8 الخطوة 3. لنفرض تقريرًا منجَزًا بلا متعلق. فقد سُلب عنه متعلق التقرير في عين ما عيّنه له هذان المستندان، فيثبت تعلق التقرير ويسلب من الجهة نفسها (فرض ونتيجة، م2 وت1)."
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03304"
+    ],
+    "inference_effect": "رد الإثبات والنفي إلى أصل المتعلق دون إحالة دائرية",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03344",
+    "para_id": "0E63E0F7",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت5 التعريف ثبوت ما عليه الإثبات أو النفي تصوراً هو ثبوته للعقل بوجه يصح معه أخذه مورداً للإثبات أو النفي. وإثباته: (خطوة 7 من برهان ",
+        "new": "ت5 حضور ما عليه الحكم هو تعيّنه في رتبة الأخذ الإدراكي بمقدار ما تناوله التقرير، وهو حاصل من تعيّن المتعلق في نفس فعل الحكم (قبلي −1 القضية صفر 1 الخطوة 2، والتعريف 8 الخطوة 3، والتعريف 9 الخطوتان ٤ و٧)."
+      },
+      {
+        "run": 2,
+        "old": "ال",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تعريف 9).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03158",
+      "document:03161"
+    ],
+    "inference_effect": "رد الحضور إلى فعل الأخذ المعيّن",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03369",
+    "para_id": "5BD217BD",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 المطلوب ثابت: الظهور سابق رتبة على الحكم (بالاستناد إلى الخطوة 21، م3).",
+        "new": "22 المطلوب ثابت، الظهور سابق رتبة على الحكم، وقد اشتُق في الخطوة 19 من ثبوت التوقف، ورُد فرض سلبه في الخطوة 20 (نتيجة، 17 إلى 21)."
+      }
+    ],
+    "evidence": [
+      "document:03364",
+      "document:03365",
+      "document:03366",
+      "document:03367"
+    ],
+    "inference_effect": "إثبات الموجب من اشتقاقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03373",
+    "para_id": "290F3236",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26 ثبوت الشَّيء المتصور إمّا عين الإثبات والنفي أو غير عينهما (حصر) في ",
+        "new": "26 الثبوت الأولي يعيّن ما يصلح أن يتناوله التقرير، والتقرير المنجَز يعيّن ما أُثبت له أو نُفي عنه (خطوة، 24 و25 والتعريف 9، الخطوة ٩)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (بالاستناد إلى م3).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03151",
+      "document:03163",
+      "document:03370",
+      "document:03371",
+      "document:03372"
+    ],
+    "inference_effect": "رد العينية بمغايرة الوظيفتين في نفس الأخذ",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03374",
+    "para_id": "4705F910",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 إن كان عين الإثبات والنفي صار كل ثبوت تصوري حكماً وكل تصور إثباتاً أو نفياً ويلزم ثبوت الحكم حيث لا إثبات ولا نفي (بالاستناد إلى ت1، ت3)، (وهذا يخالف م2).",
+        "new": "27 إذا جعل الظهور عين الحكم من كل جهة ثبت لهذا الثبوت الأولي نفس التقرير المنجَز من جهة كونه ظهورًا (خطوة، 23 و25)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03151",
+      "document:03163",
+      "document:03370",
+      "document:03371",
+      "document:03372"
+    ],
+    "inference_effect": "رد العينية بمغايرة الوظيفتين في نفس الأخذ",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03375",
+    "para_id": "4B30C489",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إن كان غير عينهما ثبت تغاير الظهور والحكم في ",
+        "new": "28 وبهذا يثبت له التقرير المنجَز من هذه الجهة ويُسلب عنه فيها بحسب الحدّ، مع إمكان المعية في حصولهما (تناقض، 26 و27 وت3)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "المطلوبة (بالاستناد إلى ت1، ت3).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03151",
+      "document:03163",
+      "document:03370",
+      "document:03371",
+      "document:03372"
+    ],
+    "inference_effect": "رد العينية بمغايرة الوظيفتين في نفس الأخذ",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03376",
+    "para_id": "28F0A0ED",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29 إذن فرض عينية الظهور للحكم من كل جهة باطل بالخلف (بالاستناد إلى الخطوة 23، الخطوة 26، الخطوة 27، الخطوة 28).",
+        "new": "29 فيرد فرض العينية من كل جهة، ويحفظ تغاير مرتبة الثبوت الأولي ومرتبة التقرير (نتيجة، 26 إلى 28)."
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03151",
+      "document:03163",
+      "document:03370",
+      "document:03371",
+      "document:03372"
+    ],
+    "inference_effect": "رد العينية بمغايرة الوظيفتين في نفس الأخذ",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03381",
+    "para_id": "724E7D4C",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 إن لم يبق التوقف جاز حكم بلا حضور ما عليه الحكم وقد بطل (بالاستناد إلى الخطوة 17).",
+        "new": "34 وإن سُلب التوقف مع حفظ ح بما هو حكم، سُلب عنه ما ثبت له من التوقف في الخطوة 17 من عين الجهة (تناقض، 17 و31)."
+      }
+    ],
+    "evidence": [
+      "document:03364",
+      "document:03378"
+    ],
+    "inference_effect": "عدم تحويل سلب التوقف بمجرده إلى إمكان العدم",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03388",
+    "para_id": "21410F64",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض د: يقال الظهور هو الحكم. الجواب: لنفرض الظهور هو الحكم من كل جهة (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون مجرد ثبوت الشَّيء المتصور إثباتاً أو نفياً أو لا يكون (حصر)، فإن كان كذلك صار كل تصور حكماً (بالاستناد إلى ت1 و ت3)، وإن لم يكن كذلك ثبت الفرق بين الظهور والحكم فيلزم عينية ولا عينية من ",
+        "new": "اعتراض د في عينية الظهور والحكم. لو اتحدا من كل جهة لثبت للثبوت الأولي تقرير النسبة من جهة كونه ظهورًا، وقد ثبت اختلاف جهة صلاحيته للتقرير عن جهة إنجاز التقرير بعينه، فيلزم إثبات التقرير في عين جهة الظهور وسلبه (بالاستناد إلى الخطوات 26 إلى 29)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03373",
+      "document:03374",
+      "document:03375",
+      "document:03376"
+    ],
+    "inference_effect": "ربط الجواب بالبرهان المعاد",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03393",
+    "para_id": "2623AF65",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ط: يقال الظهور يحتاج إلى حكم سابق. الجواب: لنفرض كل ظهور محتاجاً إلى حكم سابق وكل حكم محتاجاً إلى ظهور سابق (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يثبت حكم الاعتراض أو لا يثبت (حصر)، فإن ثبت احتاج إلى ظهور سابق والظهور إلى حكم سابق بلا حصول أول لما به يقوم الحكم فيرتفع الحكم مع فرضه (بالاستناد إلى ت1 و ت3 و م4)، وإن لم يثبت حكم الاعتراض لم يكن اعتراضاً فيلزم اعتراض ولا اعتراض (وهذا يخالف م2).",
+        "new": "اعتراض ط في احتياج الظهور إلى حكم سابق. لنفرض أن هذا الاحتياج يسلب توقف الحكم المعيّن على ظهور متعلقه. ثبت التوقف لهذا الحكم بعينه في الخطوة 17، والفرض يسلبه في عين الجهة، فيجتمع ثبوته وسلبه (تناقض، 17 وم2). وما يفرضه المعترض من حكم سابق يُفحص من جهة متعلّقه ومدخله، وثبوته يُجامع هذا التوقف ما دامت جهة الأخذ محفوظة."
+      }
+    ],
+    "evidence": [
+      "document:03364",
+      "document:03366",
+      "document:03367",
+      "document:03236"
+    ],
+    "inference_effect": "رد النقض من عين لازم الدليل دون توظيف امتناع مطلق للتسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03398",
+    "para_id": "0E4FA8E9",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ن: يقال يمكن نقضه برفع م4. الجواب: رفع م4 يجيز تحقق المتوقف بلا ما توقف عليه (هذا هو فرض الخلف لنقيض المطلوب) فيصير التوقف توقفا وغير توقف من جهة واحدة (وهذا يخالف م4 و م2).",
+        "new": "اعتراض ن في رفع م4. ثبوت التوقف في الخطوة 17 يُعطي نسبة المتوقف عليه في عين الأخذ، وهي المسمّاة تقدمًا رتبيًا في التعريف 12، الخطوتين 6 و8. فإذا بقي هذا الملاك مع نفي النسبة المعيّنة، ثبتت النسبة وسُلبت في الجهة نفسها (بالاستناد إلى 17 و18 وم2)."
+      }
+    ],
+    "evidence": [
+      "document:03217",
+      "document:03219",
+      "document:03364",
+      "document:03365"
+    ],
+    "inference_effect": "رد اعتراض التقدم إلى نسبة التوقف المثبتة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03417",
+    "para_id": "5479312A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م1 الهوية: كل ما فرض في جهة فهو محفوظ في تلك ",
+        "new": "م1 الهوية، حفظ متعلق الحكم في الجهة ما دام الفرض قائمًا (المسلمة الرابعة، وقبلي −1 القضية صفر 1 الخطوة 2، والتعريف 13 الخطوات 3 إلى 7)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ما دام الفرض قائماً (ثبت في",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " م4 ولفظ ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "يعود إلى التعريف 13",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": ").",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03254",
+      "document:03258",
+      "document:03323",
+      "document:03325"
+    ],
+    "inference_effect": "تصويب المستند",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03425",
+    "para_id": "6A532112",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت2* التعريف غير مثبت سابقاً وسيثبت بالخلف: ما عليه الحكم هو جهة وقوع الإثبات أو النفي. وإثباته: لنفرض إثباتاً حكمياً بلا جهة وقوع، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يقع الإثبات على شيء أو لا يقع، (حصر) فإن وقع فقد ثبت ما عليه الحكم، وإن لم يقع فهو إثبات لا يثبت فيلزم إثبات ولا إثبات (م2). ولنفرض نفياً حكمياً بلا جهة وقوع، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يقع النفي على شيء أو لا يقع، (حصر) فإن وقع فقد ثبت ما عليه الحكم، وإن لم يقع فهو نفي لا ينفي فيلزم نفي ولا نفي (م2).",
+        "new": "ت2 ما عليه الحكم هو متعلق تقريره (نتيجة مبرهَنة، القضية ناقص 2، ت4 والخطوات 3 إلى 6)."
+      }
+    ],
+    "evidence": [
+      "document:03343",
+      "document:03350",
+      "document:03351",
+      "document:03352",
+      "document:03353"
+    ],
+    "inference_effect": "إحلال المستند المباشر محل إعادة البرهنة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03427",
+    "para_id": "3AD46143",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت4* التعريف غير مثبت سابقاً وسيثبت بالخلف: ما به الحكم هو جهة المثبت في الإثبات وجهة المنفي في النفي. وإثباته: لنفرض إثباتاً حكمياً بلا مثبت، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون فيه مثبت أو لا يكون، (حصر) فإن كان فيه مثبت فقد ثبت ما به الحكم، وإن لم يكن فيه مثبت فهو إثبات بلا إثبات فيلزم إثبات ولا إثبات (م2). ولنفرض نفياً حكمياً بلا منفي، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون فيه منفي أو لا يكون، (حصر) فإن كان فيه منفي فقد ثبت ما به الحكم، وإن لم يكن فيه منفي فهو نفي بلا نفي فيلزم نفي ولا نفي (م2).",
+        "new": "ت4 ما به الحكم هو مضمون النسبة التي يقرر الحكم ثبوتها أو رفعها من جهته. وقد عُيّن مضمون الحكم ومتعلَّقه في قبلي −1 القضية صفر 1 الخطوة 2، وتعيَّن تعلق التقرير بالنّسبة في التعريف 8 الخطوة 3. فلو فرض تقرير بلا ما به التقرير، ثبت له مضمون التقرير بمقتضى المستندين وسلب عنه في الجهة نفسها (تناقض مع الفرض، م2)."
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03418"
+    ],
+    "inference_effect": "إثبات الوظيفة بمواد سابقة وتحديد جهة السلب",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03429",
+    "para_id": "30E4F28D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6* التعريف غير مثبت سابقاً وسيثبت بالخلف: التركيبُ الحكمي هو توقف الحكم الواحد بما هو إثبات أو نفي على ما عليه الحكم وما به الحكم من غير دعوى استقلالهما قبله. وإثباته: لنفرض حكماً واحداً له ما عليه وما به ولا تركيب فيه، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يبقى الحكم عند رفع أحدهما أو يرتفع، (حصر) فإن بقي عند رفع ما عليه بطل كون ذلك ما عليه الحكم لأن الإثبات أو النفي بقي بلا جهة وقوع، وإن بقي عند رفع ما به بطل كون ذلك ما به الحكم لأن الإثبات بقي بلا مثبت والنفي بقي بلا منفي وقد ثبت ما عليه وما به (ت2 ت4)، وإن ارتفع الحكم عند رفع أحدهما فقد ثبت التوقف والتوقف هنا هو التركيب الحكمي فرفع التركيب مع ثبوت التوقف جمع بين الإثبات والنفي في جهة واحدة (م2 م4).",
+        "new": "ت6 التركيب الحكمي هو توقف الحكم الواحد بما هو إثبات أو نفي على ما عليه الحكم وما به الحكم؛ وهو اسم لنسبة التوقف التي يثبتها البرهان في الخطوات 10 إلى 20. وتعريف هذه النسبة من التعريف 12 ت3 والخطوة 8."
+      }
+    ],
+    "evidence": [
+      "document:03209",
+      "document:03219",
+      "document:03441",
+      "document:03445",
+      "document:03450",
+      "document:03451"
+    ],
+    "inference_effect": "فصل الاسم عن تحقق مورده",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03430",
+    "para_id": "5A39E057",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت7* التعريف غير مثبت سابقاً وسيثبت بالخلف: السابق الرتبي المقوم هو ما يلزم من رفعه رفع الشيء بما هو هو في جهة البحث. وإثباته: لنفرض س يرفع رفعه ح بما هو ح ولا يكون سابقاً رتبياً عليه، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يبقى ح عند رفع س أو لا يبقى، (حصر) فإن بقي لم يكن رفع س رافعاً ل ح، وإن لم يبق فقد ثبت التقدم الرتبي المقوم فيلزم ثبوت التوقف وسلبه (م2 م4).",
+        "new": "ت7 السابق الرتبي المقوم ما يلزم من رفعه رفع الشيء بما هو هو في جهة البحث (نتيجة مبرهَنة، التعريف 12 ت3 والخطوات 2 إلى 8)."
+      }
+    ],
+    "evidence": [
+      "document:03209",
+      "document:03213",
+      "document:03219"
+    ],
+    "inference_effect": "دفع التكرار بإحالة التقدم إلى برهانه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03457",
+    "para_id": "48DD73D4",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إذن كل حكم إثباتي أو سلبي لا يتحقق إلا بتركيب موضوع ومحمول بهذا الحد الوظيفي (بالاستناد إلى الخطوة 25).",
+        "new": "26 إذن كل حكم إثباتي أو سلبي لا يتحقق إلا بتركيب موضوع ومحمول بهذا الحد الوظيفي (نتيجة، الاشتقاق الموجب في 4 إلى 21 ورد فرض النقيض في 22 إلى 25)."
+      }
+    ],
+    "evidence": [
+      "document:03435",
+      "document:03440",
+      "document:03445",
+      "document:03450",
+      "document:03452",
+      "document:03456"
+    ],
+    "inference_effect": "صيانة طريق الموجب من حمله على رفع النفي المزدوج",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03460",
+    "para_id": "04BE7BD5",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ما يرفعه رفعه يسبق رتبة سبق توقف مقوم (بالاستناد إلى م4، ت7).",
+        "new": "29 جهة التوقف المقوم هي ما ثبت عند رفع الطرف في عين الأخذ، ويلزمها حكم السبق الرتبي (خطوة، م4 وت7)."
+      }
+    ],
+    "evidence": [
+      "document:03420",
+      "document:03430",
+      "document:03445",
+      "document:03450"
+    ],
+    "inference_effect": "تعيين حد النسبة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03468",
+    "para_id": "39CC34C1",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إن لم يستعمله لم يكن نفي الجوهر والعرض رافعاً لما توصلنا إليه لأنَّ ما لم يدخل في القوام لا يرفع برفعه القوام (بالاستناد إلى م4).",
+        "new": "37 يمكن استبقاء خطوات إثبات الموضوع والمحمول في 4 إلى 21 بموادها نفسها مع تعليق الحكم في الجوهر والعرض، لأن موادّ تلك الخطوات هي جهة تعلق التقرير ومادته ونسبة التوقف المستخرجة منهما (خطوة، 4 إلى 21 و35)."
+      }
+    ],
+    "evidence": [
+      "document:03435",
+      "document:03452",
+      "document:03466"
+    ],
+    "inference_effect": "فصل استقلال الدليل عن حكم زائد في الوجود",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03471",
+    "para_id": "6D835378",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " لنفرض أنَّ البرهان دور تكراري لأنَّ الحكم بما هو حكم يتضمن ما عليه وما به (هذا هو فرض الخلف لنقيض المطلوب) والتسلسل محال أيضاً، لأن التسلسل يستلزم توقف الإثبات والنفي على ما لا نهاية فلا يقع إثبات ولا نفي، فيلزم إثبات لا يثبت ونفي لا ينفي، وهذا",
+        "new": "40 لنفرض أن طريق إثبات التركيب الجاري يتوقف على نتيجة التركيب نفسها أو على سلسلة غير منتهية من الإحالات التي لا يعمل البرهان إلا بعد استيفائها (فرض الخلف، الطريق المعروض)."
+      },
+      {
+        "run": 3,
+        "old": "(",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "يخالف ت2، ت4، م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03472",
+    "para_id": "62260C2A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إما أن يكون المراد بالدور توقف إثبات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " على نفسها بلا إلزام أو المراد أنَّ ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " تحليل لازم لمعنى الحكم الإثباتي والسلبي (حصر) (بالاستناد إلى م5).",
+        "new": "41 تُفحص مواد الخطوات 4 إلى 19 بحسب ترتيب الاستناد. مادة الطرف والمضمون في ت2 وت4 مستندة إلى تعيّن المأخوذ في فعل الحكم وإلى تقريره للنسبة (خطوة، ت2 وت4)."
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03473",
+    "para_id": "68ADA4E9",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "42",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إن كان الأول فقد ثبتت (بالاستناد إلى ت2، ت4، ت6) بالخلف من لزوم إثبات لا يثبت ونفي لا ينفي لا من مجرد وضع ",
+        "new": "42 وتستخرج الخطوتان 14 و19 امتناع ثبوت الحكم في عين الجهة مع رفع كل واحد من الطرفين، ثم تسمّي الخطوة 20 هذه النسبة تركيبًا حكميًا (خطوة، 14 و19 و20)."
+      },
+      {
+        "run": 3,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " (بالاستناد إلى ت2، ت4، ت6).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03474",
+    "para_id": "689C6FEF",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "43",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " فيلزم كونه دوراً",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " أو تسلسلاً",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " بلا إلزام وكونه مثبتاً بالزام الخلف في ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "نفسها (بالاستناد إلى الخطوة 40، الخطوة 42، وهذا يخالف م2).",
+        "new": "43 فهذه المواد تبلغ النتيجة باستناد معيّن دون أخذ التركيب مقدمة في الخطوات السابقة على تسميته، ولا تطلب استيفاء سلسلة غير منتهية لإجراء هذه الخطوات (نتيجة، 41 و42)."
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03475",
+    "para_id": "547F163D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "44",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إن كان الثاني فقد ثبت أنَّ القضية تحليل لازم وأنَّ نقيضها محال ",
+        "new": "44 فرض احتياج هذا الاشتقاق بعينه إلى نتيجته أو إلى تلك السلسلة يسلب تمام هذا الطريق من المواد التي ثبت بها تمامه (تناقض، 40 و43)."
+      },
+      {
+        "run": 3,
+        "old": "فيكون",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " تقريراً للزومها (بالاستناد إلى ت2، ت4، م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03476",
+    "para_id": "2A850A03",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "45",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إذن دعوى الدور",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " والتسلسل",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " لا ترفع البرهان (بالاستناد إلى الخطوة 40، الخطوة 41، الخطوة 42، الخطوة 43، الخطوة 44).",
+        "new": "45 إذن دعوى الدور والتسلسل لا ترفع البرهان (نتيجة، 43 و44)."
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:03143",
+      "document:03343",
+      "document:03427",
+      "document:03445",
+      "document:03450",
+      "document:03452"
+    ],
+    "inference_effect": "فحص اتجاه الاعتماد دون الاحتجاج بعموم امتناع التسلسل",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03504",
+    "para_id": "71C7ACF1",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ق: يقال المسلمات: الأولية غير مبرهنة الجواب: لنفرض إنكار (م1 م2) مع قيام الاعتراض (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يبقى فرق بين القول ونقيضه أو لا يبقى (حصر) فإن بقي ثبت منع الجمع والحصر (بالاستناد إلى م2) وإن لم يبق لم يبق فرق بين النقض وعدم النقض فيسقط الاعتراض بما هو اعتراض (وهذا يخالف م2).",
+        "new": "اعتراض ق في المسلمات الأولية. تعيين هيئة التقرير مأخوذ من ت1 والتعريف 8، وامتناع إثبات الحكم وسلبه في عين الجهة مأخوذ من م2 والمسلمة الأولى. يتعيّن وجه الاعتراض بفحص المادة التي ينازع فيها، وتبقى جهتا تعيين المتقابلين ومنع اجتماعهما كما عُيّنتا في قبلي −1، القضية صفر 3 والخطوتين 3 إلى 6 من القضية صفر 5."
+      }
+    ],
+    "evidence": [
+      "document:00470",
+      "document:00498",
+      "document:00501",
+      "document:03139",
+      "document:03304",
+      "document:03418"
+    ],
+    "inference_effect": "فصل تعيين المقابلة عن حكم القبول ومنع الجمع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03513",
+    "para_id": "713FF841",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض غ: يقال التعريف التركيب الحكمي دائر على التوقف الرتبي الجواب: لنفرض الدور مبطلا (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون التوقف الرتبي مثبتاً خارجاً في (م4) أو غير مثبت (حصر) فإن كان مثبتاً فلا دور في استعماله لتعريف التركيب (بالاستناد إلى م4) وإن لم يكن مثبتاً لم ينعقد ال",
+        "new": "اعتراض غ في الدور. ثبت في الخطوتين 14 و19 امتناع حفظ الحكم مع رفع كل طرف من طريق ت2 وت4. تسمية هذين التوقفين تركيبًا تأتي بعدها في الخطوة 20. لو جعلت التسمية مقدمة لطريق الإثبات لزم تقديم الخطوة 20 على مادتها، ومادة الإثبات معيّنة بالفعل قبل التسمية (بالاستناد إلى الخطوات 40 إلى 45)."
+      },
+      {
+        "run": 2,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "مبني على الجمع بين (ت6) و(م4) فيلزم استعمال المثبت وسلب ثبوته من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (وهذا يخالف م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03445",
+      "document:03450",
+      "document:03451",
+      "document:03471",
+      "document:03476"
+    ],
+    "inference_effect": "تعيين جهة التأسيس دون إثبات تقدم من مجرد صحة الخلف",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03236",
+    "para_id": "1F3CBCF9",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "تلازم المطلق: إذا ارتفع أ بارتفاع ب وارتفع ب بارتفاع أ، فإما أن يكون ذلك في نفس ما به القوام وإما باعتبارين (حصر)(ت0)(م2) فإن كان في نفس ما به القوام لزم توقف كل واحد على الآخر في نفس الأخذ، فيلزم تقدم كل واحد وتأخره في نفس الأخذ، وإن كان باعتبارين تعددت النسب وثبت لكل اعتبار حكمه (ت0)(ت12)(م1).",
+        "new": "اعتراض التلازم المطلق. ثبوت رفع أ برفع ب وثبوت رفع ب برفع أ يقتضي فحص جهة كل نسبة وما يثبت فيها من التوقف المقوم. ومع اختلاف المتعلق أو نوع النظر تتعدد النسب، ولا ينتقل حكم إحداها إلى الأخرى بلا حفظ شرط الأخذ (بالاستناد إلى ت0 وت3 وت12 والخطوات 4 إلى 8)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03209",
+      "document:03210",
+      "document:03215",
+      "document:03219"
+    ],
+    "inference_effect": "فصل التلازم عن التوقف المقوم واتحاد الجهة عن قضية منع الدور العامة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03238",
+    "para_id": "0EA1C373",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "مدرسة الدينامية: التفاعل المتبادل إما نسبة واحدة وإما نسب متعددة (حصر)(م2) فإن كان نسبة واحدة جرى عليها حكم واحد، وإن كانت نسباً متعددة وجب تعدد الأحكام، فاستعمالها نقضاً واحداً مع تعدد النسب جمعٌ بين أخذ واحد وأخذان (ت0)(م1).",
+        "new": "اعتراض التفاعل المتبادل. تُفحص جهة الاستناد في كل تأثير على حدة. إن حفظ المعترض متعلق النسبة ونوع النظر تناولها الحكم في تلك الجهة، وإن بدّل أحدهما صار الاحتجاج بنسبة أخرى، ويُرد فرض بقاء عين النسبة مع تبديل أحد مقومي أخذها (بالاستناد إلى ت0 وت12)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03210"
+    ],
+    "inference_effect": "اختبار التفاعل بجهة النسبة لا بتقسيم غير منتج",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03249",
+    "para_id": "4933B5D0",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت12 لا يثبت أن شيئاً معيناً متوقف على شيء معين، ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "هو",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " يضبط الحكم اللازم عند ثبوت التوقف، ولفظ بما هو ب يحفظ الموضوع، ولفظ الأخذ الواحد يحفظ وحدة النظر، والرتبة لا تساوق الزمان ولا المكان ولا اللفظ ولا العلية العينية ولا الاستقلال الذاتي، والتطبيق الخارجي يحتاج برهاناً على مورد التوقف، وإذا بقي ب مع رَفْعِ أ انتفى التوقف، وإذا ارتفع ب عند رَفْعِ أ ثبت ملاك الرتبة، وإذا أُثبِتَ الملاك ونُفِيَ الحكم وقع التناقض.",
+        "new": "يُثبت التعريف 12 حكم الرتبة عند ثبوت التوقف، ويحفظ «بما هو ب» متعلق الحكم. التطبيق الخارجي يتبع دليل التوقف في مورده. بقاء ب بعينه عند رفع أ يبطل التوقف المفروض في الجهة نفسها، وامتناع بقاء ب عند رفع أ يثبت ملاك الرتبة متى ثبت من جهة ما به قوام ب. والرتبة بهذا المدلول تغاير القبلية الزمانية والمكانية واللفظية، ويُبحث وصف العلية العينية والاستقلال الذاتي بدليله في مورده."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03209",
+      "document:03216",
+      "document:03219",
+      "document:03225"
+    ],
+    "inference_effect": "ضبط شرط الاستدلال بالتوقف دون مساواته باتفاق الارتفاع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03136",
+    "para_id": "063675FD",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تعريف 7: الكلي ما يصدق على كثيرين",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(عن طريق ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "خطوة 4 أو عن طريق عكس البرهان السابق",
+        "new": "تعريف 7: الكلي ما يصدق على كثيرين. المراد صلاحية صدقه من جهة واحدة على كثيرين، واتفاق وجود مصداق واحد في الخارج لا يرفع هذه الصلاحية. ووجه التقابل في التعريف 6، الخطوات ٢ إلى ٥، التفريق بين ما يمتنع فيه حفظ الصدق لكثيرين في الجهة نفسها وما تصح فيه هذه المشاركة."
+      },
+      {
+        "run": 5,
+        "old": ")",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03126",
+      "document:03127",
+      "document:03130",
+      "document:03133",
+      "document:01725"
+    ],
+    "inference_effect": "فصل قابلية الحمل من عدد المصاديق الواقع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03271",
+    "para_id": "730A76FD",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(مع أن",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " قبلي 2 في اعترض 2 و",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "قبلي 1 ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "المبرهنة",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 7 والتعريف 1: يردان على فكرة أن لمعنى مجرد اصطلاح أو استعمال ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "عملي",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " بإثبات أن أي استعمال أو اصطلاح لا ينضبط بقانون تعيين قبلي يمنع ضده ينهار ولا يعود صالحاً للاستعمال أساساً.",
+        "new": "تنويه في مادة الاعتراض اللغوي. قبلي 2 اعتراض ط يبحث المنشأ اللغوي للوظيفة، وقبلي 1 القسم الأول التعريف 1 والمبرهنة 7 يبحثان انضباط القانون الذي يُدّعى جريانه في الاستعمال ومدى شمول حدّه. ويؤخذ من ذلك قدر التعيّن في عين جهة الاستعمال المفحوص."
+      }
+    ],
+    "evidence": [
+      "document:01578",
+      "document:01579",
+      "document:01703",
+      "document:02720"
+    ],
+    "inference_effect": "تعيين محل الاستناد في بحث الاستعمال",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03272",
+    "para_id": "1E4C88AB",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكذلك في نفس قبلي 1 في ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "المبرهنة 10 و16: تردان على القول بأن المفاهيم مجرد حوادث لغوية/سياقية بلا ثبات، عبر إثبات أن هذا القول نفسه يستلزم مفهوماً ثابتاً ومتعيناً ليصبح دعوى قابلة للفهم، فيناقض نفسه.",
+        "new": "ويُستند في فحص نفي التعين المفهومي من جهة دلالة الدعوى نفسها إلى قبلي 1 القسم الثاني المبرهنتين 10 و16. يُفحص تعلق القول بالمعنى الذي يتناولُه قبل الاحتجاج بنفي كل تعيّن عنه (استناد إلى المبرهنتين المذكورتين)."
+      },
+      {
+        "run": 3,
+        "old": ")",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:01768",
+      "document:01840"
+    ],
+    "inference_effect": "تقييد الإحالة بالقسم المقصود دون زيادة المحمول",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03273",
+    "para_id": "1F20FA01",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المبرهنة 11 و13 و18: ترد على مبدأ البرغماتية الأساسي (ربط الحقيقة بالنجاح العملي والأثر) عبر الفصل الحاسم بين ",
+        "new": "ويُرجع في الفرق بين مقام التعريف وشاهد المطابقة إلى قبلي 1 القسم الثاني المبرهنات 11 و13 و18. وأثر الاستعمال العملي من حيث كفايته معيارًا خارجيًّا يُبحث عند احتجاج القضية 6 عليه."
+      },
+      {
+        "run": 2,
+        "old": "صحة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الانطباق والأثر الخارجي، وإثبات أن الفهم والتعين سابق منطقياً على أي محاولة لتطبيق المعنى أو قياس أثره.",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "، والقضية 6 اعتراض ط",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "سيرد",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " هذا ولا يبطل براهيننا لكنه نقض من الداخل)",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:01780",
+      "document:01804",
+      "document:01862",
+      "document:04435"
+    ],
+    "inference_effect": "تصويب مادة المبرهنات المحال إليها",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03340",
+    "para_id": "2E31AFE0",
+    "status": "approved",
+    "kind": "citation_repair",
+    "runs": [],
+    "evidence": [
+      "document:03139",
+      "document:03147",
+      "document:03350"
+    ],
+    "inference_effect": "استعادة مرجع ت1 المفقود في موضع التعريفات قبل برهان ناقص 2",
+    "dependent_review": "review/chapter-one-foundations.md",
+    "insert_after": {
+      "para_id": "34F0A001",
+      "text": "ت1 الحكم إسناد منجَز بتقرير ثبوت نسبة أو رفعها (التعريف 8 الخطوة 7)."
+    }
+  },
+  {
+    "locator": "document:02992",
+    "para_id": "443150E9",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "هذا النفي إما له حصول ما من حيث كونه نفياً، أو لا حصول له، أو لفظ بلا معنى",
+        "new": "2 نفي الثبوت المطلق، إذا أُجري بوصفه حكمًا، يتعيّن في فعل النفي مضمونه ومتعلقه وجهة أخذه (خطوة، قبلي −1 القضية صفر 1 الخطوة 2، و1)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:00430",
+      "document:00434",
+      "document:00426",
+      "document:00461"
+    ],
+    "inference_effect": "فصل حصول فعل النفي عن دلالته وعن ثبوت مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02993",
+    "para_id": "32F9D156",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن كان له حصول ما فقد ثبت الثبوت",
+        "new": "3 هذا التعيّن يعطي في نفس فعل النفي مأخذًا يحصل به الفهم أو الإشارة، وهو مورد للثبوت بالمعنى المأخوذ هنا (خطوة، 2 وصدر التعريف 0)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:00430",
+      "document:00434",
+      "document:00426",
+      "document:00461"
+    ],
+    "inference_effect": "فصل حصول فعل النفي عن دلالته وعن ثبوت مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02994",
+    "para_id": "34E0B027",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن لم يكن له حصول فلا نفي حاصل",
+        "new": "4 نفي كل ثبوت يسلب حصول هذا المأخذ في الجهة التي ثبت حصوله فيها (خطوة، 1 و3)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:00430",
+      "document:00434",
+      "document:00426",
+      "document:00461"
+    ],
+    "inference_effect": "فصل حصول فعل النفي عن دلالته وعن ثبوت مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02995",
+    "para_id": "2AD28ED4",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن كان لفظاً بلا معنى فلا حكم",
+        "new": "5 فيجتمع حصول المأخذ وسلبه في عين هذا المورد (تناقض، 3 و4)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:00430",
+      "document:00434",
+      "document:00426",
+      "document:00461"
+    ],
+    "inference_effect": "فصل حصول فعل النفي عن دلالته وعن ثبوت مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02996",
+    "para_id": "6ABE1981",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إذن نفي الثبوت مطلقاً إما يثبت الثبوت أو يسقط نفسه أو يصير لفظاً بلا حكم",
+        "new": "6 فيرد نفي الثبوت المطلق المأخوذ حكمًا مع حفظ الشاهد الذي تحقق في نفس فعل الحكم (نتيجة، 2 إلى 5)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:00430",
+      "document:00434",
+      "document:00426",
+      "document:00461"
+    ],
+    "inference_effect": "فصل حصول فعل النفي عن دلالته وعن ثبوت مصداقه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03000",
+    "para_id": "6A6E80CE",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن لم تصح الإشارة إليه فلا معنى لقولنا ثبوت",
+        "new": "10 إن سُلب كل ما يصح أن يكون مأخذًا للإشارة أو الفهم، سُلب متعلق الثبوت المعيّن في نفس فرض 7 (تناقض، 7 و8، وقبلي −1 القضية صفر 1 الخطوة 2)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00434",
+      "document:02997",
+      "document:02998",
+      "document:02999"
+    ],
+    "inference_effect": "رد فرض سقوط المأخذ دون الخلط بين عدم الإشارة وسلب صلاحية الفهم",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03003",
+    "para_id": "49008B70",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "هذا المأخذ إما داخل في القول بوجه، أو خارج عن كل قول",
+        "new": "13 المأخذ المفروض في هذا الحد هو متعلق حكم أو فهم أو إشارة أو وضع لفظ، والتعلّق في أحد هذه الوجوه هو عين المورد الذي أُقيم عليه شاهد الخطوة 3 (خطوة، 3 و12)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02993",
+      "document:03002",
+      "document:02988"
+    ],
+    "inference_effect": "تعيين موضوع البرهان من مادته المتقدمة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03005",
+    "para_id": "48A6A216",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن خرج عن كل قول فلا يصح جعله مأخذاً في التعريف الثبوت",
+        "new": "15 نفي كل تعلّق في الخطوة 12 يسلب عين جهة الأخذ المعيّنة لهذا المأخذ في الخطوة 13، فيجتمع الأخذ وسلبه من الجهة نفسها (تناقض، 12 إلى 14)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03002",
+      "document:03003",
+      "document:03004"
+    ],
+    "inference_effect": "مقابلة حد المأخذ بسلب جهته دون استنتاج دعوى عدم الثبوت من عدم الكلام",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03235",
+    "para_id": "4D2BAA9A",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "رفع التحليلي: الرفع في ت2 فرض سلب المقوم في التعقل أو التحقق، فإن كان الرفع ممتنعاً فالمورد غير مطبق، وإن أمكن فرضه فإن ب إما يبقى أو يرتفع، فإن بقي بطل التوقف، وإن ارتفع ثبت ملاك الرتبة (ت2)(4)(5)(6).",
+        "new": "اعتراض الرفع التحليلي. يعيّن ت2 موضوع السلب ويثبت ت0 جهة الأخذ. عند ثبوت توقف ب على أ يستحيل حفظ ب بعينه في تلك الجهة مع رفع أ، وهذه الملازمة هي المكتوبة في الخطوتين 2 و5. وصحة التطبيق بعد ذلك تابعة لما ثبت من جهة التوقف في المورد (بالاستناد إلى ت0 وت2 وت3 والخطوات 2 إلى 8)."
+      }
+    ],
+    "evidence": [
+      "document:03206",
+      "document:03208",
+      "document:03209",
+      "document:03213",
+      "document:03216",
+      "document:03219"
+    ],
+    "inference_effect": "اتحاد جهة رفع المتوقف وحفظ الموضوع",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03245",
+    "para_id": "3EB3D5A6",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "معية الزمانية: المعية الزمانية لا ترفع الرتبة، لأن الرتبة ثبتت بالتوقف وقد أُبطِلَ إدخال الزمان في معناها في (9)(14).",
+        "new": "اعتراض المعية الزمانية. المعية الزمانية تجامع التوقف في التعقل أو التحقق ما دام الأخذ محفوظًا. مادة إثبات الرتبة هي عين التوقف، كما في الخطوات 8 و10 إلى 14."
+      }
+    ],
+    "evidence": [
+      "document:03219",
+      "document:03221",
+      "document:03225"
+    ],
+    "inference_effect": "إزالة الإحالة إلى الخطوة 9 المفقودة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03399",
+    "para_id": "210FA2AD",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض س: يقال يمكن نقضه برفع م2. الجواب: رفع م2 يرفع الفرق بين الإثبات والنفي وبين النقض وعدمه (هذا هو فرض الخلف لنقيض المطلوب) وحينئذ لا يبقى الاعتراض مبايناً لعدم الاعتراض ولا الحكم مبايناً للاحكم (وهذا يخالف ت1 و م2).",
+        "new": "اعتراض س في رفع م2. فرق الإثبات من النفي متعيّن بحفظ الموضوع والجهة وتعيين عمل الرفع، كما في قبلي −1 التعريف 1. أما رد اجتماعهما في الجهة نفسها فمستنده المسلمة الأولى. ويجري البرهان من طرفي التناقض اللذين عُيّنا في الخطوة 16 (بالاستناد إلى م2 والتعريف 8)."
+      }
+    ],
+    "evidence": [
+      "document:00461",
+      "document:03139",
+      "document:03304",
+      "document:03363"
+    ],
+    "inference_effect": "فصل تعيين التقابل من منع اجتماع الطرفين",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03401",
+    "para_id": "143CD73F",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ف: يقال الحكم فِعْلٌ عقلي والظهور فِعْلٌ عقلي فلا تقدم بينهما. الجواب: لنفرض اتحاد الفعلين رتبة من كل جهة (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون ثبوت المتصور كافياً للحكم أو يحتاج إلى إثبات أو نفي (حصر)، فإن كان كافياً صار كل ظهور حكماً (بالاستناد إلى ت3)، وإن احتاج إلى إثبات أو نفي ثبت تقدم ما به يحضر الموضوع على الحكم عليه (بالاستناد إلى ت1 و م4).",
+        "new": "اعتراض ف في اشتراك الظهور والحكم في الفعل العقلي. اشتراكهما في ذلك يجامع اختلاف الجهة التي بها يتم كل واحد؛ ففي الظهور يثبت المتعلق في رتبة صلاحيته للحكم، وفي الحكم يتقرر ثبوت النسبة أو رفعها. ولو سُلب هذا الفرق مع حفظ الوظيفتين لزم تقرير النسبة وسلب نفس التقرير عن الظهور بما هو ظهور (بالاستناد إلى الخطوات 26 إلى 29 وت3)."
+      }
+    ],
+    "evidence": [
+      "document:03373",
+      "document:03374",
+      "document:03375",
+      "document:03376"
+    ],
+    "inference_effect": "رد التلازم المدعى من مجرد الاشتراك في العقلية",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03500",
+    "para_id": "27CA771D",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض س: يقال تحويل القيمة الثالثة إلى إثبات إلتباس مرتبة بمرتبة الجواب: لنفرض أنَّ البرهان يحتاج تحويل القيمة الثالثة إلى إثبات (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون قد استعمل هذا التحويل أو لم يستعمله (حصر) فإن استعمله فليعين موضعه وليس في البرهان إلا حصر الحكم الإثباتي والسلبي (بالاستناد إلى ت1ا) وإن لم يستعمله لم يكن النقض وارداً فيلزم احتياجه وعدم احتياجه من ",
+        "new": "اعتراض س في مراتب القيمة. قيمة الإسناد بحث في حال ما تقرّر، وصيغة الإسناد في القضية متعلّقة بجهة فعله، إثباتًا أو نفيًا. تتعلق الخطوات 4 إلى 19 بوجود متعلق ومضمون للحكم المأخوذ بهذه الجهة. والقول بأن قيمة ما ثالثة لا يسلب هذين المأخذين عن نفس التقرير المنجَز (بالاستناد إلى ت1 وت1ا وت2 وت4)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03139",
+      "document:03423",
+      "document:03424",
+      "document:03425",
+      "document:03427",
+      "document:03435",
+      "document:03450"
+    ],
+    "inference_effect": "فصل قيمة التقرير عن هيئة فعله",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03507",
+    "para_id": "71AC6C11",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ت: يقال الهوهوية مثل أ هو أ بلا محمول زائد الجواب: لنفرض حكم الهوهوية بلا ما به (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يقرر ثبوت أ لا أو لا يقرر (حصر) فإن قرر فجهة التقرير هي الهوهوية وهي المحمول بهذا الحد (بالاستناد إلى ت4 و ت5) وإن لم يقرر فلا حكم (بالاستناد إلى ت4).",
+        "new": "اعتراض ت في حمل الهوهوية. لنفرض تقرير هوية أ مع سلب كل مضمون عن التقرير. مضمون التقرير معلوم من نفس عقد الهوهوية المفروض، فيلزم ثبوت مضمون هذا العقد وسلبه في الجهة نفسها. جهة التقرير هنا الهوهوية نفسها، وتسمّى المحمول بالمعنى الوظيفي (بالاستناد إلى ت4 وت5 والتعريف 10)."
+      }
+    ],
+    "evidence": [
+      "document:03168",
+      "document:03427",
+      "document:03428"
+    ],
+    "inference_effect": "تصويب المحمول الساقط وتعيين عين التقرير في الاعتراض",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03228",
+    "para_id": "194D8AA6",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 المصادرة هنا إما إثبات مورد معين من التوقف بلا برهان، وإما تسمية نسبة التوقف بعد ضبط ملاكها (حصر)(م2)",
+        "new": "16 موضع اختبار المصادرة هو استناد النتيجة إلى نفسها. يُقابل الاسم المستخرج في الخطوة 6 بمواد نسبته في الخطوتين 1 و2 (خطوة، 1 و2 و6)."
+      }
+    ],
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03217"
+    ],
+    "inference_effect": "فحص الدور من بنية الدليل دون قسمة غير حاصرة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03229",
+    "para_id": "4ECCC630",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 الأول ممتنع لأن ت12 لا يقرر أن ب متوقف فعلاً على أ، ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إنما",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " يقرر أنه إذا ثبت توقف ب على أ ثبت تقدم أ رتبة على ب (ت12)(8)",
+        "new": "17 مادة التوقف معطاة في الخطوة 1، وإثبات وقوعها في مورد معيّن يستند إلى برهانه، ويتأخر إطلاق اسم التقدم على هذه المادة إلى الخطوة 6 (خطوة، 1 و6 و8)."
+      }
+    ],
+    "evidence": [
+      "document:03212",
+      "document:03217",
+      "document:03219"
+    ],
+    "inference_effect": "تفريق ثبوت الشاهد من تسميته",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03230",
+    "para_id": "20DC0F02",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 الثاني ضبط اصطلاحي لازم، لأن مَنْ أثبت ارتفاع ب عند رَفْعِ أ ثم نفى التقدم الرتبي، نفى الحكم بعد إثبات ملاكه (6)(م1)",
+        "new": "18 فلو فُرض أن إثبات نسبة التوقف في هذه الحجة مستند إلى اسم التقدم نفسه، لزم أن يكون الاسم مقدمة للاشتقاق السابق على وضعه، وهو خارج عن مواد الخطوتين 1 و2 (تناقض، 16 و17)."
+      }
+    ],
+    "evidence": [
+      "document:03212",
+      "document:03213",
+      "document:03228",
+      "document:03229"
+    ],
+    "inference_effect": "رد فرض استعمال نتيجة التسمية مقدمة لإثبات الملازمة",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03346",
+    "para_id": "04DFCC07",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت7* التعريف غير مثبت سابقاً وسيثبت بالخلف: الحكم الإجمالي هو إثبات أو نفي مع أخذ مجمل لما عليه الحكم. وإثباته: لنفرض حكماً إجمالياً بلا أخذ مجمل لما عليه (هذا هو فرض الخلف لنقيض المطلوب). فإمّا أن يبقى إثباتاً أو نفياً أو لا يبقى (حصر). فإن بقي لزم إثبات بلا ما يثبت عليه أو نفي بلا ما ينفى عنه (بالاستناد إلى ت4، م2). وإن لم يبق لم يكن حكماً (بالاستناد إلى ت1، ت4). فيلزم حكم إجمالي ولا حكم (وهذا يخالف م2).",
+        "new": "ت7 الحكم الإجمالي تقرير منجَز بالإثبات أو النفي مع أخذ مجمل لما عليه. فإن فُرضت إجمالية حكم ح في جهة ما عليه مع سلب تعينه فيها من كل وجه، ثبت تعلق التقرير في ت4 وسُلب ذلك التعلق في الجهة نفسها. وأخذ المتعلق من جهة مجملة يجامع تفصيله من جهة أخرى (بالاستناد إلى ت1 وت4 وت5 وم2)."
+      }
+    ],
+    "evidence": [
+      "document:03341",
+      "document:03343",
+      "document:03344",
+      "document:03337"
+    ],
+    "inference_effect": "تمييز الإجمال من خلو متعلق الحكم ومن التفصيل بجهة أخرى",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03464",
+    "para_id": "696A2297",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " لنفرض أنَّ ثبوت الموضوع والمحمول هنا متوقف على الجوهر والعرض (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "33 لنفرض افتقار إثبات الموضوع والمحمول بهذا الحد في هذا البرهان إلى تقرير الجوهر والعرض فيه (فرض الخلف، 26)."
+      }
+    ],
+    "evidence": [
+      "document:03414",
+      "document:03425",
+      "document:03427",
+      "document:03435",
+      "document:03445",
+      "document:03450",
+      "document:03452",
+      "document:03457"
+    ],
+    "inference_effect": "اختبار استقلال الاشتقاق في عين المعنى الوظيفي عن الجوهر والعرض",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03465",
+    "para_id": "27BDE70E",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " البرهان إما استعمل معنى الجوهر والعرض في مقدماته أو لم يستعمله (حصر) (بالاستناد إلى م5).",
+        "new": "34 تُطلب المقدمة المدعاة في الطريق الذي يثبت ما عليه الحكم وما به قبل استنتاج تركيبهما (خطوة، الخطوات 4 إلى 21)."
+      }
+    ],
+    "evidence": [
+      "document:03414",
+      "document:03425",
+      "document:03427",
+      "document:03435",
+      "document:03445",
+      "document:03450",
+      "document:03452",
+      "document:03457"
+    ],
+    "inference_effect": "اختبار استقلال الاشتقاق في عين المعنى الوظيفي عن الجوهر والعرض",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03466",
+    "para_id": "3B55C2A7",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "35",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " إن استعمله فلابد أن يكون في (بالاستناد إلى ت2، ت4، ت6) أو في النتائج التابعة لها وليس فيها إلا جهة وقوع الحكم وجهة المثبت أو المنفي والتوقف الرتبي (بالاستناد إلى ت2، ت4، ت6).",
+        "new": "35 يثبت الموضوع من جهة وقوع التقرير بحسب ت2 وت3، ويثبت المحمول من جهة مضمونه بحسب ت4 وت5، ويثبت التركيب من التوقف بحسب ت6 (خطوة، 4 إلى 21)."
+      }
+    ],
+    "evidence": [
+      "document:03414",
+      "document:03425",
+      "document:03427",
+      "document:03435",
+      "document:03445",
+      "document:03450",
+      "document:03452",
+      "document:03457"
+    ],
+    "inference_effect": "اختبار استقلال الاشتقاق في عين المعنى الوظيفي عن الجوهر والعرض",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03467",
+    "para_id": "64194DD8",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "36",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " فيلزم استعمال الجوهر والعرض وعدم استعمالهما في المقدمات نفسها (بالاستناد إلى الخطوة 33، الخطوة 35، وهذا يخالف م2).",
+        "new": "36 هذه هي المواد المباشرة للطريق المعروض، وتبقى كل واحدة منها مقررة في حدها الوظيفي عند تعليق الحكم في الجوهر والعرض (خطوة، 34 و35)."
+      }
+    ],
+    "evidence": [
+      "document:03414",
+      "document:03425",
+      "document:03427",
+      "document:03435",
+      "document:03445",
+      "document:03450",
+      "document:03452",
+      "document:03457"
+    ],
+    "inference_effect": "اختبار استقلال الاشتقاق في عين المعنى الوظيفي عن الجوهر والعرض",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:03469",
+    "para_id": "6A10AF6B",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": " فيلزم توقف ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " على ما لا تتوقف عليه من ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "نفسها (بالاستناد إلى الخطوة 33، الخطوة 37، وهذا يخالف م2).",
+        "new": "38 فيلزم من الفرض توقف إثباتهما بهذه المواد على تقرير الجوهر والعرض، وقد تمّ هذا الإثبات مع تعليق الحكم فيهما على الطريق نفسه (تناقض، 33 و36 و37)."
+      }
+    ],
+    "evidence": [
+      "document:03464",
+      "document:03467",
+      "document:03468"
+    ],
+    "inference_effect": "عين التناقض في شرط الإثبات لا في الوجود الخارجي",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02998",
+    "para_id": "0E31C1BC",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "الثبوت بلا مأخذ إما أن يصح أن يشار إليه بوجه، أو لا يصح أن يشار إليه بوجه",
+        "new": "8 في مورد الفرض إمّا أن يثبت ما يصح تعلق أحد وجوه الأخذ المذكورة في التعريف 0 به، وإمّا أن يُسلب تعلّقها به جميعًا (تقسيم بين ثبوت هذا المتعلق وفرض سلبه، 7)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:02997"
+    ],
+    "inference_effect": "ضبط فرعي التقسيم على مأخذ الثبوت نفسه",
+    "dependent_review": "review/chapter-one-foundations.md"
+  },
+  {
+    "locator": "document:02999",
+    "para_id": "25E201DF",
+    "status": "approved",
+    "kind": "proof_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 ",
+        "new": ""
+      },
+      {
+        "run": 2,
+        "old": "إن صحت الإشارة إليه فقد ثبت مأخذ الإشارة",
+        "new": "9 إذا صح تعلق الفهم أو الإشارة أو التقرير أو وضع اللفظ بالمفروض، فقد تحقق له مأخذ بحسب وجه الأخذ المثبت (خطوة، 8 وصدر التعريف 0)."
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:02988",
+      "document:02998"
+    ],
+    "inference_effect": "حفظ جميع وجوه المأخذ وعدم استبدالها بالإشارة وحدها",
+    "dependent_review": "review/chapter-one-foundations.md"
   }
 ]
