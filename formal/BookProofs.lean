@@ -2970,15 +2970,43 @@ theorem sound_completed_polarity_iff_excluded_middle (judgment : Prop) :
     | inl positive => exact ⟨.affirmation, positive⟩
     | inr negative => exact ⟨.negation, negative⟩
 
--- Refuting the absence of both disjuncts proves this negative judgment.
--- A proof of the disjunctive judgment would need a further positive step.
+-- Denying this disjunction entails denying each branch, and a denial of
+-- the first branch supplies the second.
 theorem exhaustive_disjunction_cannot_be_refuted (proposition : Prop) :
     ¬ ¬ (proposition ∨ ¬ proposition) := by
   intro deniesBoth
   have opposite : ¬ proposition := fun positive => deniesBoth (Or.inl positive)
   exact deniesBoth (Or.inr opposite)
 
+theorem negating_a_split_iff_negating_both_disjuncts (p q : Prop) :
+    ¬ (p ∨ q) ↔ (¬ p ∧ ¬ q) := by
+  constructor
+  · intro denied
+    exact ⟨fun positive => denied (.inl positive), fun negative => denied (.inr negative)⟩
+  · rintro ⟨denyFirst, denySecond⟩ each
+    exact each.elim denyFirst denySecond
+
+-- The preparatory theorem supplies the double negation of this fixed split.
+-- Evidence of stability of the split itself recovers the split.
+theorem a_split_is_stable_iff_it_is_established (p : Prop) :
+    Stable (p ∨ ¬ p) ↔ (p ∨ ¬ p) :=
+  ⟨fun stable => stable (exhaustive_disjunction_cannot_be_refuted p),
+    fun split _ => split⟩
+
+theorem a_third_condition_cannot_deny_both_opposites {p third : Prop}
+    (deniesAffirmation : third → ¬ p) (deniesDenial : third → ¬ ¬ p) : ¬ third :=
+  fun obtained => deniesDenial obtained (deniesAffirmation obtained)
+
+theorem distinct_respects_can_support_affirmation_and_denial {Respect : Type}
+    {affirmative negative : Respect} (distinct : affirmative ≠ negative) :
+    ∃ predicate : Respect → Prop, predicate affirmative ∧ ¬ predicate negative :=
+  ⟨fun respect => affirmative = respect, rfl, distinct⟩
+
 #print axioms exhaustive_disjunction_cannot_be_refuted
+#print axioms negating_a_split_iff_negating_both_disjuncts
+#print axioms a_split_is_stable_iff_it_is_established
+#print axioms a_third_condition_cannot_deny_both_opposites
+#print axioms distinct_respects_can_support_affirmation_and_denial
 #print axioms q2_in_every_direction_iff_stability_at_each_resource
 #print axioms necessity_of_refutative_judgments_without_failure
 #print axioms refutation_built_is_stable
@@ -3022,9 +3050,89 @@ theorem sound_reports_do_not_settle_every_determinate_predicate (state : Nat) :
     rw [denied] at sound
     exact sound (state + 1) (Nat.le_succ state) (Nat.lt_succ_self state)
 
+def SplitAt (resource state : Nat) : Prop :=
+  Verified state resource ∨ NegatedAt (fun later => Verified later resource) state
+
+theorem split_at_corresponding_state_not_forced (state : Nat) :
+    ¬ SplitAt state state := by
+  intro settled
+  rcases settled with positive | negative
+  · exact Nat.lt_irrefl state positive
+  · exact negative (state + 1) (Nat.le_succ state) (Nat.lt_succ_self state)
+
+-- The quantifier domain is fixed. Each instance becomes verifiable, while
+-- every state leaves its corresponding instance unsettled.
+theorem pointwise_unrefutability_coexists_with_negated_uniform_split (state : Nat) :
+    (∀ resource, NegatedAt (NegatedAt (SplitAt resource)) state) ∧
+      NegatedAt (fun stage => ∀ resource, SplitAt resource stage) state := by
+  constructor
+  · intro resource later _ denySplit
+    obtain ⟨future, extendsState, verified⟩ :=
+      each_finite_list_gets_joint_verification [resource] later
+    exact denySplit future extendsState
+      (.inl (verified resource (List.mem_cons_self)))
+  · intro later _ uniform
+    exact split_at_corresponding_state_not_forced later (uniform later)
+
 #print axioms sound_reports_do_not_settle_every_determinate_predicate
+#print axioms split_at_corresponding_state_not_forced
+#print axioms pointwise_unrefutability_coexists_with_negated_uniform_split
 
 end WaslFasl.PriorMinusOneModels.IncreasingVerification
+
+namespace WaslFasl.PreliminariesMinusOneAudit.SplitSemantics
+
+theorem designated_split_iff_coverage {Value : Type} (designated : Value → Prop)
+    (negate : Value → Value) (join : Value → Value → Value)
+    (designatesJoin : ∀ a b, designated (join a b) ↔ (designated a ∨ designated b)) :
+    (∀ a, designated (join a (negate a))) ↔
+      (∀ a, designated a ∨ designated (negate a)) :=
+  ⟨fun covers a => (designatesJoin a (negate a)).mp (covers a),
+    fun covers a => (designatesJoin a (negate a)).mpr (covers a)⟩
+
+-- Two independent bits record support for truth and falsity. LP leaves out
+-- the gap, and K3 leaves out the glut.
+structure TruthStatus where
+  supportsTruth : Bool
+  supportsFalsity : Bool
+
+def negate (a : TruthStatus) : TruthStatus := ⟨a.supportsFalsity, a.supportsTruth⟩
+
+def join (a b : TruthStatus) : TruthStatus :=
+  ⟨a.supportsTruth || b.supportsTruth, a.supportsFalsity && b.supportsFalsity⟩
+
+def Designated (a : TruthStatus) : Prop := a.supportsTruth = true
+
+theorem join_designated_iff_disjunct_designated (a b : TruthStatus) :
+    Designated (join a b) ↔ (Designated a ∨ Designated b) := by
+  change (a.supportsTruth || b.supportsTruth) = true ↔
+    (a.supportsTruth = true ∨ b.supportsTruth = true)
+  cases a.supportsTruth <;> cases b.supportsTruth <;> decide
+
+theorem lp_keeps_split_and_allows_both_without_explosion :
+    (∀ a, (Designated a ∨ Designated (negate a)) → Designated (join a (negate a))) ∧
+      (∃ a b, Designated a ∧ Designated (negate a) ∧ Designated (negate b) ∧ ¬ Designated b) := by
+  refine ⟨fun a covered => (join_designated_iff_disjunct_designated a (negate a)).mpr covered,
+    ⟨⟨true, true⟩, ⟨false, true⟩, rfl, rfl, rfl, ?_⟩⟩
+  intro impossible
+  exact Bool.noConfusion impossible
+
+theorem lp_can_designate_both_the_split_and_its_negation :
+    ∃ a, Designated (join a (negate a)) ∧ Designated (negate (join a (negate a))) :=
+  ⟨⟨true, true⟩, rfl, rfl⟩
+
+theorem kleene_gap_leaves_split_and_its_negation_undesignated :
+    let gap : TruthStatus := ⟨false, false⟩
+    ¬ Designated (join gap (negate gap)) ∧ ¬ Designated (negate (join gap (negate gap))) := by
+  exact ⟨fun impossible => Bool.noConfusion impossible,
+    fun impossible => Bool.noConfusion impossible⟩
+
+#print axioms designated_split_iff_coverage
+#print axioms lp_keeps_split_and_allows_both_without_explosion
+#print axioms lp_can_designate_both_the_split_and_its_negation
+#print axioms kleene_gap_leaves_split_and_its_negation_undesignated
+
+end WaslFasl.PreliminariesMinusOneAudit.SplitSemantics
 
 namespace WaslFasl.PreliminariesMinusOneAudit.Derivability
 
@@ -3124,6 +3232,21 @@ theorem noncontradiction_in_context (assumptions : List Formula) (formula : Form
   have pair : Derivation (.both formula formula.negation :: assumptions)
       (.both formula formula.negation) := Derivation.given (List.Mem.head assumptions)
   exact Derivation.impliesElim (Derivation.secondOfBoth pair) (Derivation.firstOfBoth pair)
+
+-- Preparatory theorem for Q2, steps 1–4. The fixed split is introduced
+-- twice, once from the temporary affirmation and once from its refutation.
+theorem double_negated_split_is_derivable (assumptions : List Formula) (p : Formula) :
+    Derivation assumptions (Formula.either p p.negation).negation.negation := by
+  let split := Formula.either p p.negation
+  let context := split.negation :: assumptions
+  change Derivation assumptions (split.negation.negation)
+  apply Derivation.impliesIntro
+  have deniesSplit : Derivation context split.negation := .given List.mem_cons_self
+  have deniesFirst : Derivation context p.negation := by
+    apply Derivation.impliesIntro
+    have first : Derivation (p :: context) p := .given List.mem_cons_self
+    exact Derivation.impliesElim (Derivation.weaken deniesSplit) (Derivation.eitherLeft first)
+  exact Derivation.impliesElim deniesSplit (Derivation.eitherRight deniesFirst)
 
 private def Satisfied (assumptions : List Formula) (state : Nat) : Prop :=
   ∀ formula ∈ assumptions, Forces formula state
@@ -3237,6 +3360,7 @@ theorem arbitrary_positive_atom_cannot_be_stabilized (resource : Nat) :
   exact Nat.lt_irrefl resource (forced resource (Nat.le_refl resource) doubleNegation)
 
 #print axioms noncontradiction_in_context
+#print axioms double_negated_split_is_derivable
 #print axioms forces_persist
 #print axioms derivation_preserves_forcing
 #print axioms no_decisive_failure_forced
