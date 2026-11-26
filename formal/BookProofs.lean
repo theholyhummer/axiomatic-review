@@ -2779,7 +2779,21 @@ theorem no_failure_refutes_nonnecessity_iff_double_negation_shift :
     exact shift Resource (fun resource => domain resource → predicate resource)
       inDomain deniesNecessary
 
+theorem recovering_necessity_from_its_double_negation_iff_universal_stability :
+    (∀ (Resource : Type) (domain predicate : Resource → Prop),
+      ¬ ¬ PriorMinusOne.NecessaryIn domain predicate → PriorMinusOne.NecessaryIn domain predicate) ↔
+    (∀ p : Prop, ¬ ¬ p → p) := by
+  constructor
+  · intro recover p doubleNegation
+    have uniformDoubleNegation :
+        ¬ ¬ PriorMinusOne.NecessaryIn (fun _ : Unit => True) (fun _ => p) :=
+      fun deniesUniform => doubleNegation (fun positive => deniesUniform (fun _ _ => positive))
+    exact recover Unit (fun _ => True) (fun _ => p) uniformDoubleNegation () True.intro
+  · intro stable Resource domain predicate
+    exact stable (PriorMinusOne.NecessaryIn (Resource := Resource) domain predicate)
+
 #print axioms no_failure_refutes_nonnecessity_iff_double_negation_shift
+#print axioms recovering_necessity_from_its_double_negation_iff_universal_stability
 
 end WaslFasl.PreliminariesMinusOneAudit
 
@@ -3368,3 +3382,70 @@ theorem q2_from_coherent_selections (coherent : ∀ p, CoherentSelections p)
 #print axioms q2_from_coherent_selections
 
 end WaslFasl.PreliminariesMinusOneAudit.Diaconescu
+
+namespace WaslFasl.PriorMinusOneModels.TerminalVerification
+
+def Extends (current later : Bool) : Prop := current = false ∨ later = true
+
+def NegatedAt (p : Bool → Prop) (state : Bool) : Prop :=
+  ∀ later, Extends state later → ¬ p later
+
+theorem terminal_reachable (state : Bool) : Extends state true := Or.inr rfl
+
+theorem terminal_has_no_further_state {later : Bool} (extension : Extends true later) :
+    later = true := by
+  rcases extension with impossible | same
+  · exact Bool.noConfusion impossible
+  · exact same
+
+/-- With monotone verification and a decided terminal verdict, one can settle
+    whether a proposition is decisively denied or double-negated at any state. -/
+theorem terminal_decision_gives_weak_excluded_middle (p : Bool → Prop)
+    (persists : ∀ current later, Extends current later → p current → p later)
+    (terminalDecision : p true ∨ ¬ p true) (state : Bool) :
+    NegatedAt p state ∨ NegatedAt (NegatedAt p) state := by
+  rcases terminalDecision with established | denied
+  · exact Or.inr (fun later _ negative => negative true (terminal_reachable later) established)
+  · exact Or.inl (fun later _ positive =>
+      denied (persists later true (terminal_reachable later) positive))
+
+theorem terminal_decisions_give_double_negation_shift {Resource : Type}
+    (predicate : Resource → Bool → Prop)
+    (terminalDecisions : ∀ resource, predicate resource true ∨ ¬ predicate resource true)
+    (state : Bool)
+    (pointwise : ∀ resource, NegatedAt (NegatedAt (predicate resource)) state) :
+    NegatedAt (NegatedAt (fun later => ∀ resource, predicate resource later)) state := by
+  have terminalProof (resource : Resource) : predicate resource true := by
+    rcases terminalDecisions resource with established | denied
+    · exact established
+    · have deniedAtTerminal : NegatedAt (predicate resource) true := by
+        intro future extension positive
+        exact denied ((terminal_has_no_further_state extension) ▸ positive)
+      exact False.elim (pointwise resource true (terminal_reachable state) deniedAtTerminal)
+  intro later _ deniedUniversal
+  exact deniedUniversal true (terminal_reachable later) terminalProof
+
+def Verified (state : Bool) : Prop := state = true
+
+def NecessityAt (state : Bool) : Prop :=
+  ∀ later, Extends state later → ∀ _ : Unit, Verified later
+
+theorem terminal_settlement_leaves_a_singleton_q2_instance_unverified :
+    NegatedAt (fun state => ∃ _ : Unit, NegatedAt Verified state) false ∧
+    NegatedAt (NegatedAt NecessityAt) false ∧
+    NecessityAt true ∧ ¬ NecessityAt false := by
+  have terminalNecessity : NecessityAt true :=
+    fun _ extension _ => terminal_has_no_further_state extension
+  refine ⟨?_, ?_, terminalNecessity, ?_⟩
+  · rintro later _ ⟨_, denied⟩
+    exact denied true (terminal_reachable later) rfl
+  · intro later _ denied
+    exact denied true (terminal_reachable later) terminalNecessity
+  · intro necessary
+    exact Bool.noConfusion (necessary false (Or.inl rfl) ())
+
+#print axioms terminal_decision_gives_weak_excluded_middle
+#print axioms terminal_decisions_give_double_negation_shift
+#print axioms terminal_settlement_leaves_a_singleton_q2_instance_unverified
+
+end WaslFasl.PriorMinusOneModels.TerminalVerification
