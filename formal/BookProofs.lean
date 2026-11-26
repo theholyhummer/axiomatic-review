@@ -94,6 +94,50 @@ theorem universal_dne_iff_excluded_middle :
     | inl positive => exact positive
     | inr opposite => exact False.elim (doubleNegation opposite)
 
+-- ق٢، لمّة الرجوع قبل الخطوة ٨
+theorem converse_contraposition_at_iff_stability (q : Prop) :
+    (∀ p : Prop, (¬ q → ¬ p) → p → q) ↔ (¬ ¬ q → q) := by
+  constructor
+  · intro reverse
+    exact reverse (¬ ¬ q) (fun denied doubleNegation => doubleNegation denied)
+  · intro stable p contraposed positive
+    exact stable (fun denied => contraposed denied positive)
+
+theorem full_contraposition_iff_dne :
+    (∀ p q : Prop, (p → q) ↔ (¬ q → ¬ p)) ↔ (∀ q : Prop, ¬ ¬ q → q) := by
+  constructor
+  · intro both q
+    exact (converse_contraposition_at_iff_stability q).mp (fun p => (both p q).mpr)
+  · intro stable p q
+    exact ⟨fun forward denied positive => denied (forward positive),
+      (converse_contraposition_at_iff_stability q).mpr (stable q) p⟩
+
+theorem full_contraposition_iff_excluded_middle :
+    (∀ p q : Prop, (p → q) ↔ (¬ q → ¬ p)) ↔ (∀ q : Prop, q ∨ ¬ q) :=
+  full_contraposition_iff_dne.trans universal_dne_iff_excluded_middle
+
+universe v
+
+theorem full_contraposition_iff_q2 :
+    (∀ p q : Prop, (p → q) ↔ (¬ q → ¬ p)) ↔
+      (∀ (R : Type v) (d pred : R → Prop),
+        (¬ ∃ x, d x ∧ ¬ pred x) → ∀ x, d x → pred x) := by
+  constructor
+  · intro both R d pred noFailure x member
+    exact full_contraposition_iff_dne.mp both (pred x)
+      (fun denied => noFailure ⟨x, member, denied⟩)
+  · intro q2
+    apply full_contraposition_iff_dne.mpr
+    intro q doubleNegation
+    apply q2 PUnit (fun _ => True) (fun _ => q) _ PUnit.unit True.intro
+    rintro ⟨_, _, denied⟩
+    exact doubleNegation denied
+
+#print axioms converse_contraposition_at_iff_stability
+#print axioms full_contraposition_iff_dne
+#print axioms full_contraposition_iff_excluded_middle
+#print axioms full_contraposition_iff_q2
+
 namespace T3
 
 -- This syntax records the expressly represented operations in القضية صفر 7
