@@ -3178,12 +3178,41 @@ theorem uniform_boolean_split_iff_reverse_accessibility {State : Type}
     | false => exact .inr (fun impossible => Bool.noConfusion impossible)
     | true => exact .inl rfl
 
+/-- Allowing arbitrary propositional valuations also requires a separate
+    decision principle. Constant valuations recover that principle at any
+    reflexive state, even a state with no strict extensions. -/
+theorem uniform_propositional_split_iff_decision_and_reverse_accessibility {State : Type}
+    (access : State → State → Prop) (reflexive : ∀ state, access state state)
+    (transitive : ∀ {a b c}, access a b → access b c → access a c)
+    (current : State) :
+    (∀ v : State → Prop, (∀ a b, access a b → v a → v b) →
+      (v current ∨ (∀ later, access current later → ¬ v later))) ↔
+      ((∀ p : Prop, p ∨ ¬ p) ∧ (∀ later, access current later → access later current)) := by
+  constructor
+  · intro uniform
+    constructor
+    · intro p
+      have settled := uniform (fun _ => p) (fun _ _ _ positive => positive)
+      exact ((forced_split_iff_local_decision_and_reflection
+        access (fun _ => p) current (reflexive current)).mp settled).1
+    · intro later reachable
+      have settled := uniform (access later) (fun _ _ extension reached =>
+        transitive reached extension)
+      rcases settled with back | denied
+      · exact back
+      · exact False.elim (denied later reachable (reflexive later))
+  · rintro ⟨decision, reversed⟩ v monotone
+    exact (forced_split_iff_local_decision_and_reflection access v current (reflexive current)).mpr
+      ⟨decision (v current), fun later reachable positive =>
+        monotone later current (reversed later reachable) positive⟩
+
 #print axioms designated_split_iff_coverage
 #print axioms lp_keeps_split_and_allows_both_without_explosion
 #print axioms lp_can_designate_both_the_split_and_its_negation
 #print axioms kleene_gap_leaves_split_and_its_negation_undesignated
 #print axioms forced_split_iff_local_decision_and_reflection
 #print axioms uniform_boolean_split_iff_reverse_accessibility
+#print axioms uniform_propositional_split_iff_decision_and_reverse_accessibility
 
 end WaslFasl.PreliminariesMinusOneAudit.SplitSemantics
 
@@ -3604,6 +3633,22 @@ theorem terminal_decisions_give_double_negation_shift {Resource : Type}
 
 def Verified (state : Bool) : Prop := state = true
 
+theorem decidable_verification_can_fail_to_reflect :
+    (∀ state, Verified state ∨ ¬ Verified state) ∧
+    (∀ earlier later, Extends earlier later → Verified earlier → Verified later) ∧
+    ¬ (∀ later, Extends false later → Verified later → Verified false) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro state
+    cases state
+    · exact .inr (fun impossible => Bool.noConfusion impossible)
+    · exact .inl rfl
+  · intro earlier later path positive
+    rcases path with earlierFalse | laterTrue
+    · exact False.elim (Bool.noConfusion (earlierFalse.symm.trans positive))
+    · exact laterTrue
+  · intro reflect
+    exact Bool.noConfusion (reflect true (terminal_reachable false) rfl)
+
 def NecessityAt (state : Bool) : Prop :=
   ∀ later, Extends state later → ∀ _ : Unit, Verified later
 
@@ -3624,6 +3669,7 @@ theorem terminal_settlement_leaves_a_singleton_q2_instance_unverified :
 #print axioms terminal_decision_gives_weak_excluded_middle
 #print axioms terminal_decisions_give_double_negation_shift
 #print axioms terminal_settlement_leaves_a_singleton_q2_instance_unverified
+#print axioms decidable_verification_can_fail_to_reflect
 
 end WaslFasl.PriorMinusOneModels.TerminalVerification
 
