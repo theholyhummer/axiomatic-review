@@ -224,8 +224,6 @@ BookProofs.lean
 'WaslFasl.PreliminariesMinusOneAudit.Derivability.arbitrary_positive_atom_cannot_be_stabilized' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch.decisive_failure_exclusion_implies_necessity' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch.two_values_represent_all_propositions_iff_excluded_middle' does not depend on any axioms
-'WaslFasl.PreliminariesMinusOne.ClassicalQ2.q2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'WaslFasl.PreliminariesMinusOne.ClassicalQ2.q3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.coherent_selections_iff_excluded_middle' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.uniform_coherence_iff_uniform_stability' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.matching_members_do_not_force_arbitrary_witnesses_to_agree' does not depend on any axioms
@@ -239,4 +237,3 @@ BookProofs.lean
 'WaslFasl.PreliminariesMinusOneAudit.SignedOpposition.reversing_an_object_language_report_is_complete_iff_stability' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.SignedOpposition.reversed_sign_and_exclusion_leave_positive_truth_open' does not depend on any axioms
 506 Lean source declarations audited with no axiom dependencies
-2 Lean source declarations audited for their declared classical dependencies
