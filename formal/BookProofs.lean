@@ -3557,6 +3557,58 @@ abbrev Selection := ∀ s : Bool → Prop, (∃ x, s x) → {x : Bool // s x}
 abbrev PredicateExtensionality :=
   ∀ {s t : Bool → Prop}, (∀ x, s x ↔ t x) → s = t
 
+/-- One selector on all inhabited predicates of the two-element type. -/
+structure ExtensionalBoolSelector where
+  select : Selection
+  agrees : ∀ (s t : Bool → Prop) (hs : ∃ x, s x) (ht : ∃ x, t x),
+    (∀ x, s x ↔ t x) → (select s hs).val = (select t ht).val
+
+def pickBool (s : Bool → Prop) (hs : ∃ x, s x) :
+    Decidable (s false) → {x : Bool // s x}
+  | .isTrue member => ⟨false, member⟩
+  | .isFalse absent => ⟨true, by
+      obtain ⟨x, member⟩ := hs
+      cases x with
+      | false => exact False.elim (absent member)
+      | true => exact member⟩
+
+theorem pickBool_agrees {s t : Bool → Prop} (hs : ∃ x, s x) (ht : ∃ x, t x)
+    (ds : Decidable (s false)) (dt : Decidable (t false)) (same : s false ↔ t false) :
+    (pickBool s hs ds).val = (pickBool t ht dt).val := by
+  cases ds with
+  | isTrue left =>
+    cases dt with
+    | isTrue _ => rfl
+    | isFalse denied => exact False.elim (denied (same.mp left))
+  | isFalse denied =>
+    cases dt with
+    | isTrue right => exact False.elim (denied (same.mpr right))
+    | isFalse _ => rfl
+
+def selectorFromDecisions (decisions : ∀ p : Prop, Decidable p) :
+    ExtensionalBoolSelector where
+  select s hs := pickBool s hs (decisions (s false))
+  agrees s t hs ht same := pickBool_agrees hs ht (decisions (s false)) (decisions (t false)) (same false)
+
+def decisionsFromSelector (selector : ExtensionalBoolSelector) (p : Prop) : Decidable p :=
+  let left := selector.select (Left p) ⟨false, Or.inl rfl⟩
+  let right := selector.select (Right p) ⟨true, Or.inl rfl⟩
+  if equal : left.val = right.val then
+    .isTrue (by
+      have member : Right p left.val := equal.symm ▸ right.property
+      rcases left.property with atFalse | established
+      · rcases member with atTrue | established
+        · exact Bool.noConfusion (atFalse.symm.trans atTrue)
+        · exact established
+      · exact established)
+  else
+    .isFalse (fun established => equal (selector.agrees _ _ _ _
+      (fun _ => ⟨fun _ => Or.inr established, fun _ => Or.inr established⟩)))
+
+#print axioms pickBool_agrees
+#print axioms selectorFromDecisions
+#print axioms decisionsFromSelector
+
 private theorem selected_values_agree (select : Selection) {s t : Bool → Prop}
     (hs : ∃ x, s x) (ht : ∃ x, t x) (equal : s = t) :
     (select s hs).val = (select t ht).val := by
