@@ -12,6 +12,8 @@ BookProofs.lean
 'WaslFasl.PriorMinusOne.T3.derivation_sound' does not depend on any axioms
 'WaslFasl.PriorMinusOne.T3.transform_ends_in_t3' does not depend on any axioms
 'WaslFasl.PriorMinusOne.T3.erase_t3' does not depend on any axioms
+'WaslFasl.PriorMinusOne.T3.t3_does_not_change_derivability' does not depend on any axioms
+'WaslFasl.PriorMinusOne.T3.erasing_the_transform_recovers_original' does not depend on any axioms
 'WaslFasl.PriorMinusOneModels.singleton_truth_persistent' does not depend on any axioms
 'WaslFasl.PriorMinusOneModels.split_truth_persistent' does not depend on any axioms
 'WaslFasl.PriorMinusOneModels.q2_countermodel' does not depend on any axioms
@@ -62,6 +64,9 @@ BookProofs.lean
 'WaslFasl.PriorTwo.cycle_valuation_countermodel' does not depend on any axioms
 'WaslFasl.PriorTwo.edges_alone_do_not_entail_right' does not depend on any axioms
 'WaslFasl.PriorTwo.generated_has_basis' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.joint_consequence_iff_derivation' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.joint_consequence_has_reaching_ground' does not depend on any axioms
+'WaslFasl.PreliminariesTwoAudit.acyclic_joint_network_can_have_actual_right_without_basis' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.absent_source_precludes_attribution' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.no_gap_between_complementary_statuses' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.complementary_statuses_have_double_negated_disjunction' does not depend on any axioms
@@ -72,6 +77,8 @@ BookProofs.lean
 'WaslFasl.PreliminariesTwoAudit.finite_ranked_sources_have_reaching_basis' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.one_direction_of_strict_comparison' does not depend on any axioms
 'WaslFasl.PreliminariesTwoAudit.matching_lower_material_without_basis' does not depend on any axioms
+'PreliminariesThreeAudit.footprint_is_exactly_what_every_cover_retains' does not depend on any axioms
+'PreliminariesThreeAudit.same_actual_use_allows_distinct_formulations' does not depend on any axioms
 'PreliminariesThreeAudit.footprint_covers_use' does not depend on any axioms
 'PreliminariesThreeAudit.footprint_least' does not depend on any axioms
 'PreliminariesThreeAudit.changing_rules_are_compatible_with_footprint_closure' does not depend on any axioms
@@ -81,6 +88,7 @@ BookProofs.lean
 'PreliminariesThreeAudit.demarcation_does_not_require_every_accepted_claim_to_be_testable' does not depend on any axioms
 'PreliminariesThreeAudit.appliesDeclaredFoundationToActualBinding' does not depend on any axioms
 'PreliminariesThreeAudit.blockingAnObjectionDoesNotEntailWarrant' does not depend on any axioms
+'WaslFasl.ChapterOneFoundations.arbitrary_judgment_determines_its_coordinates' does not depend on any axioms
 'WaslFasl.ChapterOneFoundations.report_has_either_form' does not depend on any axioms
 'WaslFasl.ChapterOneFoundations.same_taking_preserves_respect' does not depend on any axioms
 'WaslFasl.ChapterOneFoundations.withdrawal_test' does not depend on any axioms
@@ -201,6 +209,7 @@ BookProofs.lean
 'WaslFasl.PreliminariesMinusOneAudit.necessity_of_refutative_judgments_without_failure' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.refutation_built_is_stable' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.necessity_of_refutation_built_judgments_without_failure' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.necessity_iff_no_failure_for_refutation_built_judgments' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.sound_completed_polarity_iff_excluded_middle' does not depend on any axioms
 'WaslFasl.PriorMinusOneModels.IncreasingVerification.sound_reports_do_not_settle_every_determinate_predicate' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Derivability.noncontradiction_in_context' does not depend on any axioms
@@ -211,9 +220,12 @@ BookProofs.lean
 'WaslFasl.PreliminariesMinusOneAudit.Derivability.q2_instance_is_not_derivable' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Derivability.no_number_of_derived_lemmas_repairs_q2' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Derivability.excluded_middle_for_atom_is_not_derivable' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.Derivability.arbitrary_positive_atom_cannot_be_stabilized' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch.decisive_failure_exclusion_implies_necessity' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch.two_values_represent_all_propositions_iff_excluded_middle' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.coherent_selections_iff_excluded_middle' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.uniform_coherence_iff_uniform_stability' does not depend on any axioms
+'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.matching_members_do_not_force_arbitrary_witnesses_to_agree' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.selection_and_extensionality_supply_coherence' does not depend on any axioms
 'WaslFasl.PreliminariesMinusOneAudit.Diaconescu.q2_from_coherent_selections' does not depend on any axioms
-469 Lean source declarations audited with no axiom dependencies
+490 Lean source declarations audited with no axiom dependencies

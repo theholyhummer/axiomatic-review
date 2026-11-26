@@ -152,6 +152,20 @@ def erase_t3 {Γ : List Formula} {P : Formula} : Derivation Γ P → PlainDeriva
   | .contradiction positive opposite => .contradiction (erase_t3 positive) (erase_t3 opposite)
   | .t3 positive _ => erase_t3 positive
 
+def lift_plain {Γ : List Formula} {P : Formula} : PlainDerivation Γ P → Derivation Γ P
+  | .premise member => .premise member
+  | .weaken proof => .weaken (lift_plain proof)
+  | .contradiction positive opposite => .contradiction (lift_plain positive) (lift_plain opposite)
+
+theorem t3_does_not_change_derivability {Γ : List Formula} {P : Formula} :
+    Nonempty (Derivation Γ P) ↔ Nonempty (PlainDerivation Γ P) :=
+  ⟨fun ⟨proof⟩ => ⟨erase_t3 proof⟩, fun ⟨proof⟩ => ⟨lift_plain proof⟩⟩
+
+theorem erasing_the_transform_recovers_original {Γ : List Formula} {P : Formula}
+    (original : Derivation Γ P) :
+    erase_t3 (preservation_transform original) = erase_t3 original :=
+  rfl
+
 end T3
 
 #print axioms witness_exists
@@ -166,6 +180,8 @@ end T3
 #print axioms T3.derivation_sound
 #print axioms T3.transform_ends_in_t3
 #print axioms T3.erase_t3
+#print axioms T3.t3_does_not_change_derivability
+#print axioms T3.erasing_the_transform_recovers_original
 
 end WaslFasl.PriorMinusOne
 
@@ -929,6 +945,34 @@ theorem joint_links_do_not_entail_any_right {Node Rule : Type} (source : Rule �
   · intro impossible
     exact False.elim impossible
 
+/-- Each rule uses all of its sources jointly. An independent right enters
+    through a ground, and never through a source-free transfer. -/
+inductive JointDerivation {Node Rule : Type} (ground : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) : Node → Prop where
+  | grounded {node} : ground node → JointDerivation ground source target node
+  | transferred (rule : Rule) :
+      (∀ node, source rule node → JointDerivation ground source target node) →
+        JointDerivation ground source target (target rule)
+
+def JointConsequence {Node Rule : Type} (ground : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) (node : Node) : Prop :=
+  ∀ right : Node → Prop,
+    (∀ item, ground item → right item) →
+    (∀ rule, (∀ input, source rule input → right input) → right (target rule)) →
+    right node
+
+theorem joint_consequence_iff_derivation {Node Rule : Type} {ground : Node → Prop}
+    {source : Rule → Node → Prop} {target : Rule → Node} {node : Node} :
+    JointConsequence ground source target node ↔ JointDerivation ground source target node := by
+  constructor
+  · intro consequence
+    exact consequence (JointDerivation ground source target)
+      (fun _ basis => .grounded basis) (fun rule premises => .transferred rule premises)
+  · intro derivation right needGround closed
+    induction derivation with
+    | grounded basis => exact needGround _ basis
+    | transferred rule _ inherited => exact closed rule inherited
+
 -- مبرهنة 8 7CA6D1D7 requires a stronger bridge than mere local dependence.
 -- The conclusion below records the impossibility of entailing the intended
 -- basis claim from the explicit conditional transfers and an actual right.
@@ -963,6 +1007,45 @@ inductive PresentedWarrant {Node : Type} (right : Node → Prop) (link : Node �
 inductive Reaches {Node : Type} (link : Node → Node → Prop) : Node → Node → Prop where
   | same {node} : Reaches link node node
   | along {root middle node} : Reaches link root middle → link middle node → Reaches link root node
+
+def JointLink {Node Rule : Type} (source : Rule → Node → Prop) (target : Rule → Node)
+    (input result : Node) : Prop :=
+  ∃ rule, source rule input ∧ target rule = result
+
+theorem joint_consequence_has_reaching_ground {Node Rule : Type} {ground : Node → Prop}
+    {source : Rule → Node → Prop} {target : Rule → Node} {node : Node}
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (consequence : JointConsequence ground source target node) :
+    ∃ basis, ground basis ∧ Reaches (JointLink source target) basis node := by
+  have derivation := joint_consequence_iff_derivation.mp consequence
+  clear consequence
+  induction derivation with
+  | grounded basis => exact ⟨_, basis, .same⟩
+  | transferred rule _ inherited =>
+    obtain ⟨input, member⟩ := nonemptyTransfer rule
+    obtain ⟨basis, independent, path⟩ := inherited input member
+    exact ⟨basis, independent, .along path ⟨rule, member, rfl⟩⟩
+
+def twoEarlierSources (rule input : Nat) : Prop := input = rule + 1 ∨ input = rule + 2
+
+theorem acyclic_joint_network_can_have_actual_right_without_basis :
+    ∃ right : Nat → Prop,
+      right 0 ∧ ConditionalMultipleSources twoEarlierSources id right ∧
+      (∀ input output, JointLink twoEarlierSources id input output → output < input) ∧
+      ¬ (∃ basis, NonTransferredRight (JointLink twoEarlierSources id) right basis) := by
+  refine ⟨fun _ => True, True.intro, fun _ => ⟨fun _ => True.intro, fun _ _ _ => True.intro⟩, ?_, ?_⟩
+  · rintro input output ⟨rule, member, same⟩
+    change rule = output at same
+    subst output
+    rcases member with first | second
+    · exact first.symm ▸ Nat.lt_succ_self rule
+    · exact second.symm ▸ Nat.lt_succ_of_lt (Nat.lt_succ_self rule)
+  · rintro ⟨basis, _, independent⟩
+    exact independent (basis + 1) ⟨basis, Or.inl rfl, rfl⟩
+
+#print axioms joint_consequence_iff_derivation
+#print axioms joint_consequence_has_reaching_ground
+#print axioms acyclic_joint_network_can_have_actual_right_without_basis
 
 theorem presented_warrant_has_reaching_basis {Node : Type} {right : Node → Prop}
     {link : Node → Node → Prop} {node : Node} (warrant : PresentedWarrant right link node) :
@@ -1095,6 +1178,31 @@ theorem footprint_least {Judgment Evidence : Type}
   obtain ⟨j, occurring, dependency⟩ := used
   exact cover j e occurring dependency
 
+theorem footprint_is_exactly_what_every_cover_retains {Judgment Evidence : Type}
+    (active : Judgment → Prop) (requires : Judgment → Evidence → Prop) (e : Evidence) :
+    ActualFootprint active requires e ↔
+      (∀ domain, CoversUse active requires domain → domain e) := by
+  constructor
+  · intro used _ cover
+    exact footprint_least cover used
+  · intro inEveryCover
+    exact inEveryCover (ActualFootprint active requires) (footprint_covers_use active requires)
+
+theorem same_actual_use_allows_distinct_formulations :
+    ∃ (active : Unit → Prop) (requires : Unit → Bool → Prop) (first second : Bool → Prop),
+      CoversUse active requires first ∧ CoversUse active requires second ∧
+      ActualFootprint active requires false ∧ first true ∧ ¬ second true := by
+  let active : Unit → Prop := fun _ => True
+  let requires : Unit → Bool → Prop := fun _ e => e = false
+  refine ⟨active, requires, fun _ => True, ActualFootprint active requires,
+    fun _ _ _ _ => True.intro, footprint_covers_use active requires,
+    ⟨(), True.intro, rfl⟩, True.intro, ?_⟩
+  rintro ⟨_, _, impossible⟩
+  exact Bool.noConfusion impossible
+
+#print axioms footprint_is_exactly_what_every_cover_retains
+#print axioms same_actual_use_allows_distinct_formulations
+
 /-- document:02848–02865. Membership checked in its actual state permits revision. -/
 theorem changing_rules_are_compatible_with_footprint_closure :
     ∃ (required : Bool → Unit → Bool → Prop),
@@ -1191,6 +1299,23 @@ structure Judgment (Subject Content Respect : Type) where
   content : Content
   respect : Respect
   polarity : Polarity
+
+/-- An arbitrary performed predication supplies its own coordinates. The
+    operation is on the report in its context and not on its expression in
+    isolation. It applies equally to affirmations and denials. -/
+theorem arbitrary_judgment_determines_its_coordinates {Subject Content Respect : Type}
+    (judgment : Judgment Subject Content Respect) :
+    ∃ subject content respect,
+      judgment.subject = subject ∧ judgment.content = content ∧ judgment.respect = respect ∧
+      (∀ otherSubject otherContent otherRespect,
+        judgment.subject = otherSubject → judgment.content = otherContent →
+        judgment.respect = otherRespect →
+        subject = otherSubject ∧ content = otherContent ∧ respect = otherRespect) := by
+  refine ⟨judgment.subject, judgment.content, judgment.respect, rfl, rfl, rfl, ?_⟩
+  intro _ _ _ sameSubject sameContent sameRespect
+  exact ⟨sameSubject, sameContent, sameRespect⟩
+
+#print axioms arbitrary_judgment_determines_its_coordinates
 
 -- Definition 8. The disjunction concerns the form of a completed judgment.
 theorem report_has_either_form {Subject Content Respect : Type}
@@ -2758,10 +2883,14 @@ theorem necessity_of_refutative_judgments_without_failure
     fun proposed => proposed context supplied opposed
   exact noFailure ⟨resource, member, contrary⟩
 
-/-- Refutations remain stable under conjunction and universal binding, and
-    in the consequent of an implication with an unrestricted antecedent. -/
+/-- A proof of stability recovers the judgment from its double negation. -/
+def Stable (judgment : Prop) : Prop := ¬ ¬ judgment → judgment
+
+/-- Stability is assembled from refutations or an established decision,
+    using constructors that preserve the justification. -/
 inductive RefutationBuilt : Prop → Prop where
   | refutation (opponent : Prop) : RefutationBuilt (¬ opponent)
+  | decided {judgment : Prop} : judgment ∨ ¬ judgment → RefutationBuilt judgment
   | conjunction {left right : Prop} :
       RefutationBuilt left → RefutationBuilt right → RefutationBuilt (left ∧ right)
   | implication (premise : Prop) {result : Prop} :
@@ -2772,11 +2901,14 @@ inductive RefutationBuilt : Prop → Prop where
       RefutationBuilt preserved → (judgment ↔ preserved) → RefutationBuilt judgment
 
 theorem refutation_built_is_stable {judgment : Prop} (form : RefutationBuilt judgment) :
-    ¬ ¬ judgment → judgment := by
+    Stable judgment := by
   induction form with
   | refutation opponent =>
     intro doubleNegation opposed
     exact doubleNegation (fun refutesOpponent => refutesOpponent opposed)
+  | decided verdict =>
+    intro doubleNegation
+    exact verdict.elim id (fun denied => False.elim (doubleNegation denied))
   | conjunction leftForm rightForm leftStable rightStable =>
     intro doubleNegation
     exact ⟨leftStable (fun deniesLeft => doubleNegation (fun both => deniesLeft both.1)),
@@ -2800,6 +2932,13 @@ theorem necessity_of_refutation_built_judgments_without_failure
     PriorMinusOne.NecessaryIn domain predicate :=
   PriorMinusOne.no_failure_yields_necessity_for_stable_predicates domain predicate
     (fun resource member => refutation_built_is_stable (form resource member)) noFailure
+
+theorem necessity_iff_no_failure_for_refutation_built_judgments
+    {Resource : Type} (domain predicate : Resource → Prop)
+    (form : ∀ resource, domain resource → RefutationBuilt (predicate resource)) :
+    PriorMinusOne.NecessaryIn domain predicate ↔ ¬ PriorMinusOne.DecisiveFailure domain predicate :=
+  ⟨PriorMinusOne.necessity_excludes_failure domain predicate,
+    necessity_of_refutation_built_judgments_without_failure domain predicate form⟩
 
 /-- A report of one of the two polarities settles the judgment only when
     a sound report of that very content is supplied. -/
@@ -2830,6 +2969,7 @@ theorem exhaustive_disjunction_cannot_be_refuted (proposition : Prop) :
 #print axioms necessity_of_refutative_judgments_without_failure
 #print axioms refutation_built_is_stable
 #print axioms necessity_of_refutation_built_judgments_without_failure
+#print axioms necessity_iff_no_failure_for_refutation_built_judgments
 #print axioms sound_completed_polarity_iff_excluded_middle
 
 end WaslFasl.PreliminariesMinusOneAudit
@@ -3072,6 +3212,16 @@ theorem excluded_middle_for_atom_is_not_derivable (resource : Nat) :
   · exact Nat.lt_irrefl resource positive
   · exact negative (resource + 1) (Nat.le_succ resource) (Nat.lt_succ_self resource)
 
+theorem arbitrary_positive_atom_cannot_be_stabilized (resource : Nat) :
+    ¬ Derivation [] (.implies (Formula.atom resource).negation.negation (.atom resource)) := by
+  intro alleged
+  have forced := derivation_preserves_forcing alleged
+    (state := resource) (fun _ membership => nomatch membership)
+  have doubleNegation : Forces (Formula.atom resource).negation.negation resource := by
+    intro later extendsResource denial
+    exact no_decisive_failure_forced resource later extendsResource ⟨resource, denial⟩
+  exact Nat.lt_irrefl resource (forced resource (Nat.le_refl resource) doubleNegation)
+
 #print axioms noncontradiction_in_context
 #print axioms forces_persist
 #print axioms derivation_preserves_forcing
@@ -3080,6 +3230,7 @@ theorem excluded_middle_for_atom_is_not_derivable (resource : Nat) :
 #print axioms q2_instance_is_not_derivable
 #print axioms no_number_of_derived_lemmas_repairs_q2
 #print axioms excluded_middle_for_atom_is_not_derivable
+#print axioms arbitrary_positive_atom_cannot_be_stabilized
 
 end WaslFasl.PreliminariesMinusOneAudit.Derivability
 
@@ -3163,6 +3314,24 @@ theorem coherent_selections_iff_excluded_middle (p : Prop) :
         · exact equal
         · exact False.elim (denied established)⟩
 
+theorem uniform_coherence_iff_uniform_stability :
+    (∀ p, CoherentSelections p) ↔ (∀ p, Stable p) := by
+  constructor
+  · intro coherent
+    exact PriorMinusOne.universal_dne_iff_excluded_middle.mpr
+      (fun p => (coherent_selections_iff_excluded_middle p).mp (coherent p))
+  · intro stable p
+    exact (coherent_selections_iff_excluded_middle p).mpr
+      (PriorMinusOne.universal_dne_iff_excluded_middle.mp stable p)
+
+theorem matching_members_do_not_force_arbitrary_witnesses_to_agree :
+    ¬ (∀ p first second, Left p first → Right p second →
+      SameMembers p → first = second) := by
+  intro claim
+  have sameMembers : SameMembers True :=
+    fun _ => ⟨fun _ => Or.inr True.intro, fun _ => Or.inr True.intro⟩
+  exact Bool.noConfusion (claim True false true (Or.inl rfl) (Or.inl rfl) sameMembers)
+
 abbrev Selection := ∀ s : Bool → Prop, (∃ x, s x) → {x : Bool // s x}
 
 abbrev PredicateExtensionality :=
@@ -3193,6 +3362,8 @@ theorem q2_from_coherent_selections (coherent : ∀ p, CoherentSelections p)
     domain predicate noFailure
 
 #print axioms coherent_selections_iff_excluded_middle
+#print axioms uniform_coherence_iff_uniform_stability
+#print axioms matching_members_do_not_force_arbitrary_witnesses_to_agree
 #print axioms selection_and_extensionality_supply_coherence
 #print axioms q2_from_coherent_selections
 
