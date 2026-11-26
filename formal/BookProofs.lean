@@ -3127,10 +3127,63 @@ theorem kleene_gap_leaves_split_and_its_negation_undesignated :
   exact ⟨fun impossible => Bool.noConfusion impossible,
     fun impossible => Bool.noConfusion impossible⟩
 
+/-- Kripke negation refutes the proposition at every accessible state.
+    A local decision gives the split precisely when later verification
+    can be reflected back to the current state. -/
+theorem forced_split_iff_local_decision_and_reflection {State : Type}
+    (access : State → State → Prop) (holds : State → Prop) (current : State)
+    (reflexiveHere : access current current) :
+    (holds current ∨ (∀ later, access current later → ¬ holds later)) ↔
+      ((holds current ∨ ¬ holds current) ∧
+        (∀ later, access current later → holds later → holds current)) := by
+  constructor
+  · rintro (positive | denied)
+    · exact ⟨.inl positive, fun _ _ _ => positive⟩
+    · exact ⟨.inr (denied current reflexiveHere),
+        fun later accessible positive => False.elim (denied later accessible positive)⟩
+  · rintro ⟨decision, reflect⟩
+    rcases decision with positive | denied
+    · exact .inl positive
+    · exact .inr (fun later accessible positive => denied (reflect later accessible positive))
+
+/-- For Boolean valuations on a decidable preorder, the split is valid at
+    the given state for every persistent valuation exactly when every
+    accessible state also accesses the initial one. -/
+theorem uniform_boolean_split_iff_reverse_accessibility {State : Type}
+    (access : State → State → Prop) (reflexive : ∀ state, access state state)
+    (transitive : ∀ {a b c}, access a b → access b c → access a c)
+    (decidesAccess : (a b : State) → Decidable (access a b))
+    (current : State) :
+    (∀ v : State → Bool,
+      (∀ a b, access a b → v a = true → v b = true) →
+        (v current = true ∨ (∀ later, access current later → ¬ (v later = true)))) ↔
+      (∀ later, access current later → access later current) := by
+  constructor
+  · intro split later reachable
+    let above (state : State) := @decide (access later state) (decidesAccess later state)
+    have fromTrue (state : State) (value : above state = true) : access later state :=
+      @of_decide_eq_true (access later state) (decidesAccess later state) value
+    have toTrue (state : State) (path : access later state) : above state = true :=
+      @decide_eq_true (access later state) (decidesAccess later state) path
+    have monotone (a b : State) (path : access a b) (value : above a = true) : above b = true :=
+      toTrue b (transitive (fromTrue a value) path)
+    rcases split above monotone with positive | denied
+    · exact fromTrue current positive
+    · exact False.elim (denied later reachable (toTrue later (reflexive later)))
+  · intro reversed v monotone
+    apply (forced_split_iff_local_decision_and_reflection
+      access (fun state => v state = true) current (reflexive current)).mpr
+    refine ⟨?_, fun later reachable positive => monotone later current (reversed later reachable) positive⟩
+    cases v current with
+    | false => exact .inr (fun impossible => Bool.noConfusion impossible)
+    | true => exact .inl rfl
+
 #print axioms designated_split_iff_coverage
 #print axioms lp_keeps_split_and_allows_both_without_explosion
 #print axioms lp_can_designate_both_the_split_and_its_negation
 #print axioms kleene_gap_leaves_split_and_its_negation_undesignated
+#print axioms forced_split_iff_local_decision_and_reflection
+#print axioms uniform_boolean_split_iff_reverse_accessibility
 
 end WaslFasl.PreliminariesMinusOneAudit.SplitSemantics
 
