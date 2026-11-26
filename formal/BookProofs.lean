@@ -3292,6 +3292,27 @@ theorem two_values_represent_all_propositions_iff_excluded_middle :
 
 end WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch
 
+namespace WaslFasl.PreliminariesMinusOne.ClassicalQ2
+
+theorem q2 {Resource : Type u} (domain predicate : Resource → Prop)
+    (noFailure : ¬ ∃ resource, domain resource ∧ ¬ predicate resource) :
+    ∀ resource, domain resource → predicate resource :=
+  PreliminariesMinusOneDraft.Q2FromScratch.decisive_failure_exclusion_implies_necessity
+    Classical.em domain predicate noFailure
+
+theorem q3 {Resource : Type u} (domain predicate : Resource → Prop) :
+    (∀ resource, domain resource → predicate resource) ↔
+      ¬ ∃ resource, domain resource ∧ ¬ predicate resource := by
+  constructor
+  · rintro uniform ⟨resource, inside, denied⟩
+    exact denied (uniform resource inside)
+  · exact q2 domain predicate
+
+#print axioms q2
+#print axioms q3
+
+end WaslFasl.PreliminariesMinusOne.ClassicalQ2
+
 namespace WaslFasl.PreliminariesMinusOneAudit.Diaconescu
 
 def Left (p : Prop) (x : Bool) : Prop := x = false ∨ p
