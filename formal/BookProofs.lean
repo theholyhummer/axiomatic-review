@@ -3062,6 +3062,16 @@ theorem no_number_of_derived_lemmas_repairs_q2 {assumptions : List Formula}
   have satisfied := intermediate_lemmas_preserve_forcing extended counterexample_state
   exact necessity_not_forced 0 (derivation_preserves_forcing alleged satisfied)
 
+theorem excluded_middle_for_atom_is_not_derivable (resource : Nat) :
+    ¬ Derivation [] (.either (.atom resource) (Formula.atom resource).negation) := by
+  intro alleged
+  have forced := derivation_preserves_forcing alleged
+    (state := resource) (fun _ membership => nomatch membership)
+  change Verified resource resource ∨ NegatedAt (fun state => Verified state resource) resource at forced
+  rcases forced with positive | negative
+  · exact Nat.lt_irrefl resource positive
+  · exact negative (resource + 1) (Nat.le_succ resource) (Nat.lt_succ_self resource)
+
 #print axioms noncontradiction_in_context
 #print axioms forces_persist
 #print axioms derivation_preserves_forcing
@@ -3069,6 +3079,7 @@ theorem no_number_of_derived_lemmas_repairs_q2 {assumptions : List Formula}
 #print axioms necessity_not_forced
 #print axioms q2_instance_is_not_derivable
 #print axioms no_number_of_derived_lemmas_repairs_q2
+#print axioms excluded_middle_for_atom_is_not_derivable
 
 end WaslFasl.PreliminariesMinusOneAudit.Derivability
 
@@ -3115,3 +3126,74 @@ theorem two_values_represent_all_propositions_iff_excluded_middle :
 #print axioms two_values_represent_all_propositions_iff_excluded_middle
 
 end WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch
+
+namespace WaslFasl.PreliminariesMinusOneAudit.Diaconescu
+
+def Left (p : Prop) (x : Bool) : Prop := x = false ∨ p
+def Right (p : Prop) (x : Bool) : Prop := x = true ∨ p
+
+def SameMembers (p : Prop) : Prop := ∀ x, Left p x ↔ Right p x
+
+/-- Each predicate has a known inhabitant. Coherence asks for equal selections
+    when the two predicates have the same members. -/
+def CoherentSelections (p : Prop) : Prop :=
+  ∃ first second, Left p first ∧ Right p second ∧ (SameMembers p → first = second)
+
+theorem coherent_selections_iff_excluded_middle (p : Prop) :
+    CoherentSelections p ↔ p ∨ ¬ p := by
+  constructor
+  · rintro ⟨first, second, left, right, coherent⟩
+    by_cases same : first = second
+    · have rightAtFirst : Right p first := same.symm ▸ right
+      apply Or.inl
+      rcases left with firstFalse | established
+      · rcases rightAtFirst with firstTrue | established
+        · exact Bool.noConfusion (firstFalse.symm.trans firstTrue)
+        · exact established
+      · exact established
+    · apply Or.inr
+      intro established
+      exact same (coherent (fun _ =>
+        ⟨fun _ => Or.inr established, fun _ => Or.inr established⟩))
+  · intro split
+    rcases split with established | denied
+    · exact ⟨false, false, Or.inl rfl, Or.inr established, fun _ => rfl⟩
+    · exact ⟨false, true, Or.inl rfl, Or.inl rfl, fun sameMembers => by
+        rcases (sameMembers false).mp (Or.inl rfl) with equal | established
+        · exact equal
+        · exact False.elim (denied established)⟩
+
+abbrev Selection := ∀ s : Bool → Prop, (∃ x, s x) → {x : Bool // s x}
+
+abbrev PredicateExtensionality :=
+  ∀ {s t : Bool → Prop}, (∀ x, s x ↔ t x) → s = t
+
+private theorem selected_values_agree (select : Selection) {s t : Bool → Prop}
+    (hs : ∃ x, s x) (ht : ∃ x, t x) (equal : s = t) :
+    (select s hs).val = (select t ht).val := by
+  cases equal
+  rfl
+
+theorem selection_and_extensionality_supply_coherence
+    (select : Selection) (ext : PredicateExtensionality) (p : Prop) :
+    CoherentSelections p := by
+  let hs : ∃ x, Left p x := ⟨false, Or.inl rfl⟩
+  let ht : ∃ x, Right p x := ⟨true, Or.inl rfl⟩
+  let first := select (Left p) hs
+  let second := select (Right p) ht
+  exact ⟨first.val, second.val, first.property, second.property,
+    fun sameMembers => selected_values_agree select hs ht (ext sameMembers)⟩
+
+theorem q2_from_coherent_selections (coherent : ∀ p, CoherentSelections p)
+    {Resource : Type u} (domain predicate : Resource → Prop)
+    (noFailure : ¬ ∃ x, domain x ∧ ¬ predicate x) :
+    ∀ x, domain x → predicate x :=
+  PreliminariesMinusOneDraft.Q2FromScratch.decisive_failure_exclusion_implies_necessity
+    (fun p => (coherent_selections_iff_excluded_middle p).mp (coherent p))
+    domain predicate noFailure
+
+#print axioms coherent_selections_iff_excluded_middle
+#print axioms selection_and_extensionality_supply_coherence
+#print axioms q2_from_coherent_selections
+
+end WaslFasl.PreliminariesMinusOneAudit.Diaconescu
