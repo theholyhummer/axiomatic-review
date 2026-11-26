@@ -3449,3 +3449,62 @@ theorem terminal_settlement_leaves_a_singleton_q2_instance_unverified :
 #print axioms terminal_settlement_leaves_a_singleton_q2_instance_unverified
 
 end WaslFasl.PriorMinusOneModels.TerminalVerification
+
+namespace WaslFasl.PreliminariesMinusOneAudit.SignedOpposition
+
+def Holds (p : Prop) : Bool → Prop
+  | true => p
+  | false => ¬ p
+
+theorem reversing_the_report_twice_preserves_sign (sign : Bool) :
+    !(!sign) = sign := by
+  cases sign <;> rfl
+
+theorem opposite_truth_excludes_the_truth_of_the_report (p : Prop) (sign : Bool) :
+    Holds p (!sign) → ¬ Holds p sign := by
+  cases sign
+  · exact fun positive negative => negative positive
+  · exact fun negative positive => negative positive
+
+theorem reversing_an_object_language_report_is_complete_iff_stability (p : Prop) :
+    (∀ sign, ¬ Holds p sign → Holds p (!sign)) ↔ Stable p := by
+  constructor
+  · intro complete
+    exact complete false
+  · intro stable sign
+    cases sign
+    · exact stable
+    · exact id
+
+open PriorMinusOneModels.TerminalVerification (Extends NegatedAt Verified terminal_reachable)
+
+def HoldsAt (sign : Bool) (state : Bool) : Prop :=
+  match sign with
+  | true => Verified state
+  | false => NegatedAt Verified state
+
+theorem reversed_sign_and_exclusion_leave_positive_truth_open :
+    (∀ sign : Bool, !(!sign) = sign) ∧
+    (∀ sign state, ¬ (HoldsAt sign state ∧ HoldsAt (!sign) state)) ∧
+    (∀ state, HoldsAt false state ↔ NegatedAt (HoldsAt true) state) ∧
+    NegatedAt (HoldsAt false) false ∧ ¬ HoldsAt true false := by
+  refine ⟨reversing_the_report_twice_preserves_sign, ?_, fun _ => Iff.rfl, ?_, ?_⟩
+  · intro sign state both
+    have reflexive : Extends state state := by
+      cases state
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    cases sign
+    · exact both.1 state reflexive both.2
+    · exact both.2 state reflexive both.1
+  · intro later _ denied
+    exact denied true (terminal_reachable later) rfl
+  · intro positive
+    exact Bool.noConfusion positive
+
+#print axioms reversing_the_report_twice_preserves_sign
+#print axioms opposite_truth_excludes_the_truth_of_the_report
+#print axioms reversing_an_object_language_report_is_complete_iff_stability
+#print axioms reversed_sign_and_exclusion_leave_positive_truth_open
+
+end WaslFasl.PreliminariesMinusOneAudit.SignedOpposition
