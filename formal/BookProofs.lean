@@ -60,6 +60,23 @@ theorem no_failure_iff_pointwise_double_negation :
   · rintro pointwise ⟨r, member, opposite⟩
     exact pointwise r member opposite
 
+/-- A consumer can recover its own stable conclusion without recovering the
+    arbitrary positive predicate used in the pointwise failure test. -/
+theorem stable_consequence_at_member {r : Resource} {result : Prop}
+    (member : domain r) (noFailure : ¬ DecisiveFailure domain predicate)
+    (usePositive : predicate r → result) (stable : ¬ ¬ result → result) : result :=
+  stable (fun denied => no_failure_yields_pointwise_double_negation domain predicate
+    noFailure r member (fun positive => denied (usePositive positive)))
+
+theorem negative_consequence_at_member {r : Resource} {opponent : Prop}
+    (member : domain r) (noFailure : ¬ DecisiveFailure domain predicate)
+    (clash : predicate r → opponent → False) : ¬ opponent :=
+  stable_consequence_at_member domain predicate member noFailure clash
+    (fun double assumed => double (fun denied => denied assumed))
+
+#print axioms stable_consequence_at_member
+#print axioms negative_consequence_at_member
+
 -- The intended positive result is recoverable where stability has already been proved.
 theorem no_failure_yields_necessity_for_stable_predicates
     (stability : ∀ r, domain r → ¬ ¬ predicate r → predicate r)
