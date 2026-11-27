@@ -4224,3 +4224,507 @@ theorem finite_splits_reflect_absurdity (ps : List Prop) (derive : SplitAssumpti
 #print axioms finite_splits_reflect_absurdity
 
 end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+namespace WaslFasl.PriorMinusOne.Completion
+
+open T3
+
+-- ق٥. The input context consists of premises whose origin is left open.
+-- All three certificates are produced with the same context and conclusion.
+theorem q5_transform_without_foundational_judgment {Γ : List Formula} {p : Formula}
+    (proof : Derivation Γ p) :
+    ∃ converted : Derivation Γ p,
+      converted = .t3 proof (extended_contradiction proof) ∧
+      erase_t3 converted = erase_t3 proof :=
+  ⟨preservation_transform proof, rfl, erasing_the_transform_recovers_original proof⟩
+
+theorem denying_conversion_conflicts_with_existing_certificate {Γ : List Formula} {p : Formula}
+    (proof : Derivation Γ p)
+    (denial : ¬ ∃ converted : Derivation Γ p,
+      converted = .t3 proof (extended_contradiction proof) ∧
+      erase_t3 converted = erase_t3 proof) : False :=
+  denial (q5_transform_without_foundational_judgment proof)
+
+theorem completion_of_proof_compatible_with_endless_sources :
+    (∃ proof : Derivation [Formula.atom 0] (Formula.atom 0),
+      ∃ converted : Derivation [Formula.atom 0] (Formula.atom 0),
+        converted = .t3 proof (extended_contradiction proof) ∧
+        erase_t3 converted = erase_t3 proof) ∧
+    (∀ n : Nat, ∃ previous, PriorTwo.regressEdge previous n) :=
+  ⟨⟨.premise List.mem_cons_self, q5_transform_without_foundational_judgment
+      (.premise List.mem_cons_self)⟩, fun n => ⟨n + 1, rfl⟩⟩
+
+section Dependency
+
+variable {Node : Type} (dependency : Node → Node → Prop) (conversion conclusion : Node)
+
+private abbrev Path {Node : Type} (edge : Node → Node → Prop) := PriorTwo.TransferPath edge
+
+private def addedUse (first last : Node) : Prop :=
+  dependency first last ∨ (first = conversion ∧ last = conclusion)
+
+private def reaches (first last : Node) : Prop :=
+  first = last ∨ Path dependency first last
+
+private theorem appendPath {first middle last : Node}
+    (prefixPath : Path dependency first middle) (suffixPath : Path dependency middle last) :
+    Path dependency first last := by
+  induction suffixPath with
+  | edge edge => exact .extend prefixPath edge
+  | extend _ edge ih => exact .extend ih edge
+
+private theorem reachesTrans {first middle last : Node}
+    (firstLeg : reaches dependency first middle) (secondLeg : reaches dependency middle last) :
+    reaches dependency first last := by
+  rcases firstLeg with same | firstLeg
+  · cases same
+    exact secondLeg
+  · rcases secondLeg with same | secondLeg
+    · cases same
+      exact Or.inr firstLeg
+    · exact Or.inr (appendPath dependency firstLeg secondLeg)
+
+private theorem classifyPath {first last : Node}
+    (travel : Path (addedUse dependency conversion conclusion) first last) :
+    Path dependency first last ∨
+      reaches dependency first conversion ∧ reaches dependency conclusion last := by
+  induction travel with
+  | edge step =>
+    rcases step with old | ⟨fromConversion, toConclusion⟩
+    · exact Or.inl (.edge old)
+    · exact Or.inr ⟨Or.inl fromConversion, Or.inl toConclusion.symm⟩
+  | extend _ step ih =>
+    rcases step with old | ⟨fromConversion, toConclusion⟩
+    · rcases ih with oldPath | ⟨approach, departure⟩
+      · exact Or.inl (.extend oldPath old)
+      · exact Or.inr ⟨approach, reachesTrans dependency departure (Or.inr (.edge old))⟩
+    · rcases ih with oldPath | ⟨approach, _⟩
+      · cases fromConversion
+        exact Or.inr ⟨Or.inr oldPath, Or.inl toConclusion.symm⟩
+      · exact Or.inr ⟨approach, Or.inl toConclusion.symm⟩
+
+/-- Any additional cycle uses the added edge and contains a return path through
+    the old dependencies, even if the use is traversed several times. -/
+theorem q6_new_cycle_requires_old_return {node : Node}
+    (loop : Path (addedUse dependency conversion conclusion) node node)
+    (oldNoLoop : ¬ Path dependency node node) :
+    conclusion = conversion ∨ Path dependency conclusion conversion := by
+  rcases classifyPath dependency conversion conclusion loop with old | ⟨approach, departure⟩
+  · exact (oldNoLoop old).elim
+  · exact reachesTrans dependency departure approach
+
+theorem q6_added_use_preserves_acyclicity_iff
+    (oldAcyclic : ∀ node, ¬ Path dependency node node) :
+    (∀ node, ¬ Path (addedUse dependency conversion conclusion) node node) ↔
+      (conversion ≠ conclusion ∧ ¬ Path dependency conclusion conversion) := by
+  constructor
+  · intro newAcyclic
+    have added : addedUse dependency conversion conclusion conversion conclusion :=
+      Or.inr ⟨rfl, rfl⟩
+    refine ⟨?_, ?_⟩
+    · intro same
+      exact newAcyclic conversion (.edge (same ▸ added))
+    · intro back
+      have liftPath {first last : Node} (path : Path dependency first last) :
+          Path (addedUse dependency conversion conclusion) first last := by
+        induction path with
+        | edge edge => exact .edge (.inl edge)
+        | extend _ edge ih => exact .extend ih (.inl edge)
+      exact newAcyclic conclusion (.extend (liftPath back) added)
+  · rintro ⟨distinct, noReturn⟩ node loop
+    exact (q6_new_cycle_requires_old_return dependency conversion conclusion loop
+      (oldAcyclic node)).elim (fun same => distinct same.symm) noReturn
+
+end Dependency
+
+/-- A conversion certificate can be used in an argument with a different
+    conclusion. A dependency through a third node can still produce a cycle. -/
+theorem absence_of_direct_return_does_not_rule_out_cycle :
+    let dependency := fun first last : Nat =>
+      (first = 2 ∧ last = 1) ∨ (first = 1 ∧ last = 0)
+    (∀ node, ¬ Path dependency node node) ∧
+      ¬ dependency 2 0 ∧ Path (addedUse dependency 0 2) 0 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro node loop
+    have decreases {first last : Nat}
+        (path : Path (fun a b : Nat => (a = 2 ∧ b = 1) ∨ (a = 1 ∧ b = 0)) first last) :
+        last < first := by
+      have down {a b : Nat} (edge : (a = 2 ∧ b = 1) ∨ (a = 1 ∧ b = 0)) : b < a := by
+        exact edge.elim
+          (fun ends => ends.1.symm ▸ ends.2.symm ▸ Nat.lt_succ_self 1)
+          (fun ends => ends.1.symm ▸ ends.2.symm ▸ Nat.lt_succ_self 0)
+      induction path with
+      | edge edge => exact down edge
+      | extend _ edge ih => exact Nat.lt_trans (down edge) ih
+    exact Nat.lt_irrefl node (decreases loop)
+  · intro edge
+    exact edge.elim (fun ends => Nat.ne_of_lt (Nat.lt_succ_self 0) ends.2)
+      (fun ends => Nat.ne_of_gt (Nat.lt_succ_self 1) ends.1)
+  · exact .extend (.extend (.edge (.inr ⟨rfl, rfl⟩)) (.inl (.inl ⟨rfl, rfl⟩)))
+      (.inl (.inr ⟨rfl, rfl⟩))
+
+/-- A separately certified rule is added as a source with no incoming
+    premises in the graph of applications. Existing cycles are preserved
+    as existing cycles, and use of this source introduces none. -/
+theorem certified_conversion_introduces_no_new_cycle {Node : Type}
+    (dependency : Node → Node → Prop) (conclusion : Node) :
+    let before : Option Node → Option Node → Prop := fun first last =>
+      match first, last with
+      | some a, some b => dependency a b
+      | _, _ => False
+    ∀ node, Path (addedUse before none (some conclusion)) node node → Path before node node := by
+  intro before node loop
+  rcases classifyPath before none (some conclusion) loop with old | ⟨approach, departure⟩
+  · exact old
+  · have reachesConversion := reachesTrans before departure approach
+    rcases reachesConversion with impossible | back
+    · exact nomatch impossible
+    · have noIncoming (source : Option Node) : ¬ before source none := by
+        cases source <;> exact id
+      cases back with
+      | edge impossible => exact (noIncoming (some conclusion) impossible).elim
+      | extend path impossible =>
+        rename_i middle
+        exact (noIncoming middle impossible).elim
+
+theorem failure_witness_at_given_member {Resource : Type}
+    (domain predicate : Resource → Prop) {r : Resource}
+    (member : domain r) (opposite : ¬ predicate r) :
+    DecisiveFailure domain predicate :=
+  ⟨r, member, opposite⟩
+
+theorem failure_witness_material_is_exact {Resource : Type}
+    (domain predicate : Resource → Prop) :
+    DecisiveFailure domain predicate ↔ ∃ r, domain r ∧ ¬ predicate r := Iff.rfl
+
+theorem defeating_added_hypothesis_does_not_remove_original
+    {Result Hypothesis : Prop} (original : Result) (clash : Result → Hypothesis → False) :
+    ¬ Hypothesis ∧ Result :=
+  ⟨clash original, original⟩
+
+-- Annex أي 119–125. The antecedent is designation of the same contradiction
+-- as the target of the resolution, not numerical identity of all correlates
+-- before and after the resolution.
+theorem identified_resolution_retains_its_referent {Referent : Type}
+    {source designated : Referent} (resolvesSource : designated = source)
+    (deniesRetainedTarget : designated ≠ source) : False :=
+  deniesRetainedTarget resolvesSource
+
+theorem identity_of_target_does_not_fix_stage :
+    ∃ initial resolved : Unit × Bool, initial.1 = resolved.1 ∧ initial.2 ≠ resolved.2 :=
+  ⟨((), false), ((), true), rfl, fun impossible => nomatch impossible⟩
+
+#print axioms q5_transform_without_foundational_judgment
+#print axioms denying_conversion_conflicts_with_existing_certificate
+#print axioms completion_of_proof_compatible_with_endless_sources
+#print axioms q6_new_cycle_requires_old_return
+#print axioms q6_added_use_preserves_acyclicity_iff
+#print axioms absence_of_direct_return_does_not_rule_out_cycle
+#print axioms certified_conversion_introduces_no_new_cycle
+#print axioms failure_witness_at_given_member
+#print axioms failure_witness_material_is_exact
+#print axioms defeating_added_hypothesis_does_not_remove_original
+#print axioms identified_resolution_retains_its_referent
+#print axioms identity_of_target_does_not_fix_stage
+
+end WaslFasl.PriorMinusOne.Completion
+
+namespace WaslFasl.PreliminariesMinusOneAudit.Context
+
+open ChapterOneFoundations
+
+/-- A use can have a given content, subject, and respect through an
+    interpretation that depends on its occasion. -/
+theorem interpreted_use_has_coordinates {Occasion S C R : Type}
+    (meaning : Occasion → Option (Judgment S C R)) {occasion : Occasion}
+    {report : Judgment S C R} (applied : meaning occasion = some report) :
+    ∃ subject content respect,
+      ∃ actual : Judgment S C R, meaning occasion = some actual ∧
+        actual.subject = subject ∧ actual.content = content ∧ actual.respect = respect :=
+  ⟨report.subject, report.content, report.respect, report, applied, rfl, rfl, rfl⟩
+
+/-- Identical verbal form or identical absence of voice under two conventions
+    is compatible with opposition between the determinate readings. -/
+theorem one_surface_form_can_have_two_polarities :
+    ∃ (voice : Bool → Option Unit) (meaning : Bool → Judgment Unit Unit Unit),
+      voice false = voice true ∧
+      (meaning false).subject = (meaning true).subject ∧
+      (meaning false).content = (meaning true).content ∧
+      (meaning false).respect = (meaning true).respect ∧
+      (meaning false).polarity ≠ (meaning true).polarity :=
+  ⟨fun _ => none, fun occasion =>
+    ⟨(), (), (), if occasion then .negation else .affirmation⟩,
+    rfl, rfl, rfl, rfl, fun impossible => nomatch impossible⟩
+
+theorem absent_interpretation_precludes_specific_objection {Occasion S C R : Type}
+    (meaning : Occasion → Option (Judgment S C R)) {occasion : Occasion}
+    (silence : meaning occasion = none) :
+    ¬ ∃ report, meaning occasion = some report ∧ report.polarity = .negation := by
+  rintro ⟨report, occurs, _⟩
+  exact nomatch silence.symm.trans occurs
+
+theorem report_change_does_not_supply_same_respect_opposition {S C R : Type}
+    (first second : Judgment S C R)
+    (changedRespect : first.respect ≠ second.respect) :
+    ¬ (first.subject = second.subject ∧ first.content = second.content ∧
+      first.respect = second.respect ∧ first.polarity ≠ second.polarity) :=
+  fun opposition => changedRespect opposition.2.2.1
+
+#print axioms interpreted_use_has_coordinates
+#print axioms one_surface_form_can_have_two_polarities
+#print axioms absent_interpretation_precludes_specific_objection
+#print axioms report_change_does_not_supply_same_respect_opposition
+
+end WaslFasl.PreliminariesMinusOneAudit.Context
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+inductive Proposition where
+  | atom : Nat → Proposition
+  | bottom : Proposition
+  | both : Proposition → Proposition → Proposition
+  | either : Proposition → Proposition → Proposition
+  | implies : Proposition → Proposition → Proposition
+
+abbrev Proposition.neg (a : Proposition) := Proposition.implies a .bottom
+
+structure Model (World : Type) where
+  accesses : World → World → Prop
+  reflexive : ∀ w, accesses w w
+  transitive : ∀ {first middle last}, accesses first middle → accesses middle last → accesses first last
+  holdsAtom : World → Nat → Prop
+  atomPersists : ∀ {first last n}, accesses first last → holdsAtom first n → holdsAtom last n
+
+def forces {World : Type} (m : Model World) (w : World) : Proposition → Prop
+  | .atom n => m.holdsAtom w n
+  | .bottom => False
+  | .both a b => forces m w a ∧ forces m w b
+  | .either a b => forces m w a ∨ forces m w b
+  | .implies a b => ∀ later, m.accesses w later → forces m later a → forces m later b
+
+theorem persists {World : Type} (m : Model World) {first last : World}
+    (access : m.accesses first last) (p : Proposition) : forces m first p → forces m last p := by
+  induction p with
+  | atom _ => exact m.atomPersists access
+  | bottom => exact id
+  | both _ _ ihA ihB => exact fun pair => ⟨ihA pair.1, ihB pair.2⟩
+  | either _ _ ihA ihB => exact fun split => split.elim (fun a => .inl (ihA a)) (fun b => .inr (ihB b))
+  | implies _ _ _ _ => exact fun rule later follow => rule later (m.transitive access follow)
+
+/-- A shared new root, with the internal accessibility of the two models
+    preserved by disjoint branches. -/
+def fork {L R : Type} (left : Model L) (right : Model R) : Model (Option (Sum L R)) where
+  accesses first last := match first, last with
+    | none, _ => True
+    | some (.inl a), some (.inl b) => left.accesses a b
+    | some (.inr a), some (.inr b) => right.accesses a b
+    | _, _ => False
+  reflexive := by
+    intro world
+    cases world with
+    | none => exact True.intro
+    | some branch => cases branch with
+      | inl a => exact left.reflexive a
+      | inr a => exact right.reflexive a
+  transitive := by
+    intro first middle last fm ml
+    cases first with
+    | none => exact True.intro
+    | some first =>
+      cases middle with
+      | none => cases first <;> exact fm.elim
+      | some middle =>
+        cases last with
+        | none => cases middle <;> exact ml.elim
+        | some last =>
+          cases first <;> cases middle <;> cases last
+          all_goals first | exact fm.elim | exact ml.elim | exact left.transitive fm ml |
+            exact right.transitive fm ml
+  holdsAtom world n := match world with
+    | none => False
+    | some (.inl a) => left.holdsAtom a n
+    | some (.inr b) => right.holdsAtom b n
+  atomPersists := by
+    intro first last n reachable actual
+    cases first with
+    | none => exact actual.elim
+    | some first =>
+      cases last with
+      | none => cases first <;> exact reachable.elim
+      | some last =>
+        cases first <;> cases last
+        all_goals first | exact reachable.elim | exact left.atomPersists reachable actual |
+          exact right.atomPersists reachable actual
+
+/-- Forward accessibility and exact lifting of extensions preserve forcing. -/
+private theorem forces_along {W X : Type} (source : Model W) (target : Model X)
+    (map : W → X)
+    (atoms : ∀ w n, target.holdsAtom (map w) n ↔ source.holdsAtom w n)
+    (forward : ∀ x y, source.accesses x y → target.accesses (map x) (map y))
+    (lift : ∀ x y, target.accesses (map x) y → ∃ z, source.accesses x z ∧ map z = y)
+    (p : Proposition) (world : W) :
+    forces target (map world) p ↔ forces source world p := by
+  induction p generalizing world with
+  | atom n => exact atoms world n
+  | bottom => exact Iff.rfl
+  | both _ _ ihA ihB =>
+    exact ⟨fun pair => ⟨(ihA world).mp pair.1, (ihB world).mp pair.2⟩,
+      fun pair => ⟨(ihA world).mpr pair.1, (ihB world).mpr pair.2⟩⟩
+  | either _ _ ihA ihB =>
+    exact ⟨fun split => split.elim (fun a => .inl ((ihA world).mp a)) (fun b => .inr ((ihB world).mp b)),
+      fun split => split.elim (fun a => .inl ((ihA world).mpr a)) (fun b => .inr ((ihB world).mpr b))⟩
+  | implies _ _ ihA ihB =>
+    constructor
+    · intro atTarget later access a
+      exact (ihB later).mp (atTarget (map later) (forward world later access) ((ihA later).mpr a))
+    · intro atSource later access a
+      obtain ⟨lifted, followed, rfl⟩ := lift world later access
+      exact (ihB lifted).mpr (atSource lifted followed ((ihA lifted).mp a))
+
+theorem forces_at_left {L R : Type} (left : Model L) (right : Model R) (p : Proposition) (world : L) :
+    forces (fork left right) (some (.inl world)) p ↔ forces left world p := by
+  apply forces_along left (fork left right) (fun w => some (.inl w)) (fun _ _ => Iff.rfl)
+    (fun _ _ h => h) _ p world
+  intro _ later access
+  cases later with
+  | none => exact access.elim
+  | some branch => cases branch with
+    | inl later => exact ⟨later, access, rfl⟩
+    | inr later => exact access.elim
+
+theorem forces_at_right {L R : Type} (left : Model L) (right : Model R) (p : Proposition) (world : R) :
+    forces (fork left right) (some (.inr world)) p ↔ forces right world p := by
+  apply forces_along right (fork left right) (fun w => some (.inr w)) (fun _ _ => Iff.rfl)
+    (fun _ _ h => h) _ p world
+  intro _ later access
+  cases later with
+  | none => exact access.elim
+  | some branch => cases branch with
+    | inl later => exact access.elim
+    | inr later => exact ⟨later, access, rfl⟩
+
+/-- Restrict the branch models to extensions of the counterexample worlds
+    before amalgamation. Every world of a restricted branch inherits ¬A. -/
+def over {W : Type} (m : Model W) (root : W) : Model {w // m.accesses root w} where
+  accesses first last := m.accesses first.val last.val
+  reflexive w := m.reflexive w.val
+  transitive fm ml := m.transitive fm ml
+  holdsAtom world n := m.holdsAtom world.val n
+  atomPersists access truth := m.atomPersists access truth
+
+theorem forces_over {W : Type} (m : Model W) (root : W) (p : Proposition)
+    (w : {w // m.accesses root w}) : forces (over m root) w p ↔ forces m w.val p := by
+  exact (forces_along (over m root) m (fun x => x.val) (fun _ _ => Iff.rfl)
+    (fun _ _ h => h)
+    (fun first last access => ⟨⟨last, m.transitive first.property access⟩, access, rfl⟩)
+    p w).symm
+
+theorem harrop_countermodels_amalgamate {L R : Type} (left : Model L) (right : Model R)
+    (l : L) (r : R) {a b c : Proposition}
+    (leftNotA : forces left l a.neg) (rightNotA : forces right r a.neg)
+    (leftFails : ¬ forces left l b) (rightFails : ¬ forces right r c) :
+    ¬ forces (fork (over left l) (over right r)) none (.implies a.neg (.either b c)) := by
+  let leftAbove := over left l
+  let rightAbove := over right r
+  let merged := fork leftAbove rightAbove
+  let leftStart : {w // left.accesses l w} := ⟨l, left.reflexive l⟩
+  let rightStart : {w // right.accesses r w} := ⟨r, right.reflexive r⟩
+  have notAAtLeft (world : {w // left.accesses l w}) :
+      forces merged (some (.inl world)) a → False :=
+    fun actual => leftNotA world.val world.property
+      ((forces_over left l a world).mp ((forces_at_left leftAbove rightAbove a world).mp actual))
+  have negAtRoot : forces merged none a.neg := by
+    intro world _ actual
+    cases world with
+    | none =>
+      exact notAAtLeft leftStart
+        (persists merged (first := none) (last := some (.inl leftStart)) True.intro a actual)
+    | some branch => cases branch with
+      | inl world => exact notAAtLeft world actual
+      | inr world =>
+        exact rightNotA world.val world.property
+          ((forces_over right r a world).mp ((forces_at_right leftAbove rightAbove a world).mp actual))
+  intro premiseAtRoot
+  rcases premiseAtRoot none True.intro negAtRoot with found | found
+  · exact leftFails ((forces_over left l b leftStart).mp
+      ((forces_at_left leftAbove rightAbove b leftStart).mp
+        (persists merged (first := none) (last := some (.inl leftStart)) True.intro b found)))
+  · exact rightFails ((forces_over right r c rightStart).mp
+      ((forces_at_right leftAbove rightAbove c rightStart).mp
+        (persists merged (first := none) (last := some (.inr rightStart)) True.intro c found)))
+
+#print axioms harrop_countermodels_amalgamate
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+namespace WaslFasl.PriorMinusOne.Completion
+
+open T3
+
+/-- The context and conclusion of the converted proof are fixed in its
+    type. The final rule must close a branch under the negative hypothesis. -/
+def IsReductio {Γ : List Formula} {result : Formula}
+    (candidate : Derivation Γ result) : Prop :=
+  ∃ retained : Derivation Γ result,
+    ∃ branch : Derivation (.neg result :: Γ) .bottom, candidate = .t3 retained branch
+
+theorem converted_proof_meets_t6 {Γ : List Formula} {result : Formula}
+    (original : Derivation Γ result) : IsReductio (preservation_transform original) :=
+  ⟨original, extended_contradiction original, rfl⟩
+
+theorem denying_t6_after_construction_is_impossible {Γ : List Formula} {result : Formula}
+    (original : Derivation Γ result) (denial : ¬ ∃ copy : Derivation Γ result, IsReductio copy) : False :=
+  denial ⟨preservation_transform original, converted_proof_meets_t6 original⟩
+
+theorem keeping_the_sequent_does_not_supply_t6 {Γ : List Formula} {result : Formula}
+    (member : result ∈ Γ) : ¬ IsReductio (Derivation.premise member) := by
+  rintro ⟨_, _, incompatible⟩
+  exact nomatch incompatible
+
+#print axioms converted_proof_meets_t6
+#print axioms denying_t6_after_construction_is_impossible
+#print axioms keeping_the_sequent_does_not_supply_t6
+
+end WaslFasl.PriorMinusOne.Completion
+
+namespace WaslFasl.PriorMinusOne.Completion
+
+open PriorTwo (TransferPath)
+
+/-- A ranking of the displayed dependencies orders every step along an
+    actual chain of citations. It does not supply their semantic validity. -/
+theorem displayed_rank_orders_every_dependency {Item : Type} (before : Item → Item → Prop)
+    (rank : Item → Nat) (decreases : ∀ a b, before a b → rank a < rank b)
+    {a b : Item} (path : TransferPath before a b) : rank a < rank b := by
+  induction path with
+  | edge edge => exact decreases _ _ edge
+  | extend _ edge earlier => exact Nat.lt_trans earlier (decreases _ _ edge)
+
+theorem displayed_rank_precludes_unending_descent {Item : Type} (rank : Item → Nat)
+    (chain : Nat → Item) (descends : ∀ n, rank (chain (n + 1)) < rank (chain n)) : False := by
+  have bounded (n : Nat) : rank (chain n) + n ≤ rank (chain 0) := by
+    induction n with
+    | zero => exact Nat.le_refl _
+    | succ next prior =>
+      have bound := Nat.add_le_add_right (descends next) next
+      exact Nat.le_trans (by simpa only [Nat.succ_add, Nat.add_succ] using bound) prior
+  have tooLong := bounded (rank (chain 0) + 1)
+  exact Nat.not_succ_le_self _ (Nat.le_trans (Nat.le_add_left _ _) tooLong)
+
+theorem withdrawing_the_added_premise_restores_the_context {Proposition : Type}
+    (added : Proposition) (context : List Proposition) : (added :: context).tail = context :=
+  rfl
+
+/-- A paired report and its refutation in one respect are jointly asserted
+    before the clause interpreting an actual refutation gives absurdity. -/
+theorem application_of_refutation_requires_opposite_in_same_case
+    {Case : Type} (holds : Case → Prop) {case : Case}
+    (both : holds case ∧ ¬ holds case) : False :=
+  both.2 both.1
+
+#print axioms displayed_rank_orders_every_dependency
+#print axioms displayed_rank_precludes_unending_descent
+#print axioms withdrawing_the_added_premise_restores_the_context
+#print axioms application_of_refutation_requires_opposite_in_same_case
+
+end WaslFasl.PriorMinusOne.Completion
