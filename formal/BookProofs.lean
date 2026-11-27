@@ -3827,3 +3827,97 @@ theorem reversed_sign_and_exclusion_leave_positive_truth_open :
 #print axioms reversed_sign_and_exclusion_leave_positive_truth_open
 
 end WaslFasl.PreliminariesMinusOneAudit.SignedOpposition
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+/-- The LK fragment used in the closing note. The right side is a list. -/
+inductive Sequent (neg : F → F) (disj : F → F → F) : List F → List F → Prop where
+  | identity (p) : Sequent neg disj [p] [p]
+  | negRight : Sequent neg disj (p :: g) d → Sequent neg disj g (neg p :: d)
+  | exchange : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (q :: p :: d)
+  | orRight : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (disj p q :: d)
+
+theorem lk_split (neg : F → F) (disj : F → F → F) (p : F) :
+    Sequent neg disj [] [disj p (neg p)] :=
+  .orRight (.exchange (.negRight (.identity p)))
+
+theorem bilateral_double_negation (assertion rejection : F → Prop) (neg : F → F)
+    (assertNeg : ∀ p, assertion (neg p) ↔ rejection p)
+    (rejectNeg : ∀ p, rejection (neg p) ↔ assertion p) (p : F) :
+    assertion (neg (neg p)) ↔ assertion p :=
+  (assertNeg (neg p)).trans (rejectNeg p)
+
+theorem eliminate_decided_disjunct {p q : Prop} (split : p ∨ q) (deny : ¬ p) : q :=
+  split.elim (fun h => (deny h).elim) id
+
+/-- A root with three terminal extensions, forcing A, B and C respectively. -/
+inductive ForkWorld where
+  | root | a | b | c
+
+private abbrev ForkImp (p q : ForkWorld → Prop) (w : ForkWorld) :=
+  ∀ v, (w = .root ∨ w = v) → p v → q v
+
+private abbrev ForkNotA := ForkImp (· = .a) (fun _ => False)
+
+theorem harrop_internalization_fails_at_root :
+    ForkImp ForkNotA (fun w => w = .b ∨ w = .c) .root ∧
+    ¬ (ForkImp ForkNotA (· = .b) .root ∨ ForkImp ForkNotA (· = .c) .root) := by
+  constructor
+  · intro w _ denied
+    cases w with
+    | root => exact (denied .a (.inl rfl) rfl).elim
+    | a => exact (denied .a (.inr rfl) rfl).elim
+    | b => exact .inl rfl
+    | c => exact .inr rfl
+  · have atLeaf {w : ForkWorld} (terminal : w ≠ .root) (other : w ≠ .a) :
+        ForkNotA w := by
+      intro v reached atA
+      exact reached.elim terminal (fun same => other (same.trans atA))
+    intro split
+    rcases split with left | right
+    · have bad := left .c (.inl rfl) (atLeaf (by intro h; cases h) (by intro h; cases h))
+      cases bad
+    · have bad := right .b (.inl rfl) (atLeaf (by intro h; cases h) (by intro h; cases h))
+      cases bad
+
+/-- Instantiate admissibility with the substitution of truth constants. -/
+theorem admissible_rule_preserves_boolean_truth {F Subst Val : Type}
+    (provable : F → Prop) (subst : Subst → F → F) (truth : Val → F → Prop)
+    (constants : Val → Subst)
+    (ground : ∀ v f, provable (subst (constants v) f) ↔ truth v f)
+    (premises : List F) (conclusion : F)
+    (admissible : ∀ s, (∀ f ∈ premises, provable (subst s f)) → provable (subst s conclusion))
+    (v : Val) (truePremises : ∀ f ∈ premises, truth v f) : truth v conclusion :=
+  (ground v conclusion).mp
+    (admissible (constants v) (fun f member => (ground v f).mpr (truePremises f member)))
+
+/-- Finite uses of excluded middle, regarded as extra assumptions. -/
+def SplitAssumptions : List Prop → Prop
+  | [] => True
+  | p :: rest => (p ∨ ¬ p) ∧ SplitAssumptions rest
+
+theorem finite_splits_yield_double_negation (ps : List Prop) (p : Prop)
+    (derive : SplitAssumptions ps → p) : ¬ ¬ p := by
+  have dense : ¬ ¬ SplitAssumptions ps := by
+    clear derive
+    induction ps with
+    | nil => exact fun denied => denied True.intro
+    | cons a rest ih =>
+      intro denied
+      apply ih
+      intro tail
+      exact exhaustive_disjunction_cannot_be_refuted a (fun split => denied ⟨split, tail⟩)
+  exact fun denied => dense (fun assumptions => denied (derive assumptions))
+
+theorem finite_splits_reflect_absurdity (ps : List Prop) (derive : SplitAssumptions ps → False) :
+    False := finite_splits_yield_double_negation ps False derive id
+
+#print axioms harrop_internalization_fails_at_root
+#print axioms admissible_rule_preserves_boolean_truth
+#print axioms lk_split
+#print axioms bilateral_double_negation
+#print axioms eliminate_decided_disjunct
+#print axioms finite_splits_yield_double_negation
+#print axioms finite_splits_reflect_absurdity
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes

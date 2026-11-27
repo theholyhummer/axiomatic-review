@@ -89,9 +89,14 @@ def inserted_paragraph(xml, template, insertion):
     return head + b'<w:t xml:space="preserve">' + escape(insertion['text']).encode('utf-8') + b'</w:t></w:r></w:p>'
 
 
+def paragraph_insertions(edit):
+    insertion = edit.get('insert_after', [])
+    return insertion if isinstance(insertion, list) else [insertion]
+
+
 def apply_edits(xml, edits):
     native_ids = {edit['para_id'] for edit in edits}
-    inserted_ids = [edit['insert_after']['para_id'] for edit in edits if 'insert_after' in edit]
+    inserted_ids = [p['para_id'] for edit in edits for p in paragraph_insertions(edit)]
     source = source_paragraphs(xml, native_ids | set(inserted_ids))
     if len(set(inserted_ids)) != len(inserted_ids) or source.keys() & set(inserted_ids):
         raise ValueError('Inserted paragraph IDs must be unique')
@@ -115,7 +120,7 @@ def apply_edits(xml, edits):
             removed_ids.add(edit['para_id'])
             continue
         if 'insert_after' in edit:
-            insertion = inserted_paragraph(xml, paragraph, edit['insert_after'])
+            insertion = b''.join(inserted_paragraph(xml, paragraph, p) for p in paragraph_insertions(edit))
             changes.append((paragraph.stop, paragraph.stop, insertion))
         for change in edit['runs']:
             index = change['run']

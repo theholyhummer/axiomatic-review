@@ -226,7 +226,7 @@ WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.designated_split_iff_coverage
 WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.lp_keeps_split_and_allows_both_without_explosion and lp_can_designate_both_the_split_and_its_negation	2553176F 7FB6C10E	في دلالة LP يصح الفصل مع امتناع الانفجار، ويجتمع قبول الفصل ونفيه في بعض التقويمات بحسب أثر النفي فيها
 WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.kleene_gap_leaves_split_and_its_negation_undesignated	21193E15 73260FE3	الفجوة في دلالة كليني القوية مع اعتماد الصدق التام تفصل إخفاق اعتماد الفصل عن اعتماد نفيه
 WaslFasl.PreliminariesMinusOneAudit.a_third_condition_cannot_deny_both_opposites and distinct_respects_can_support_affirmation_and_denial	473A8E63 74ABE34D 68BEDE81 19D6D107 1096EED1 392CD4E5	الثالث يكون رافضًا للفصل إذا استلزم نفي طرفيه في عين الجهة فيردّ بالمبرهنة، ويجامع اختلاف الجهة ثبوت الحمل ونفيه في الجهتين
-WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.forced_split_iff_local_decision_and_reflection	599AE319 392CD4E5 73260FE3 606F792E 32DA3B3B	فصل الإثبات والنفي القاطع في رتبة التقويم يكافئ حسم الإثبات فيها ورجوع تحققه من كل امتداد
+WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.forced_split_iff_local_decision_and_reflection	599AE319 392CD4E5 73260FE3 606F792E 32DA3B3B 28B1000A	فصل الإثبات والنفي القاطع في رتبة التقويم يكافئ حسم الإثبات فيها ورجوع تحققه من كل امتداد
 WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.uniform_boolean_split_iff_reverse_accessibility	73260FE3 606F792E 782E2A97	على ترتيب انعكاسي متعد قابل للفصل، ثبوت الفصل في كل تقويم ثنائي حافظ للإثبات يكافئ إمكان الرجوع من كل رتبة متاحة
 WaslFasl.PreliminariesMinusOneAudit.SplitSemantics.uniform_propositional_split_iff_decision_and_reverse_accessibility	606F792E 32DA3B3B 782E2A97 7001088A 419E8036	في التقويم القضوي الاعتباطي يكافئ الفصل العام الحسم العام مع شرط الرجوع، ويعطي التقويم الثابت الحسم نفسه في الرتبة
 WaslFasl.PriorMinusOneModels.TerminalVerification.decidable_verification_can_fail_to_reflect	606F792E 32DA3B3B 43358B4F	كل إثبات في النموذج محسوم من جهة وقوعه الموضعي ومحفوظ عند الامتداد، ولكن بعض امتداداته تحقق من المحمول ما لا يرجع إلى الرتبة الأولى
@@ -234,4 +234,10 @@ WaslFasl.PreliminariesMinusOneAudit.Diaconescu.pickBool_agrees and selectorFromD
 WaslFasl.PriorMinusOne.converse_contraposition_at_iff_stability	6AB39C17 32DA3B3B	الخطوتان ٢ و٣ في تكافؤ الرجوع لكل مقدم مع استقرار التالي نفسه
 WaslFasl.PriorMinusOne.full_contraposition_iff_dne	6AB39C17 782E2A97	الاتجاه المباشر في ١ وتعميم الاتجاهين في ٤
 WaslFasl.PriorMinusOne.full_contraposition_iff_excluded_middle	6AB39C17 599AE319	التكافؤ مع الفصل العام في ٤
-WaslFasl.PriorMinusOne.full_contraposition_iff_q2	6AB39C17 452EE37E 782E2A97 1E24DB58	ربط الرجوع بكامل صيغة ق٢ في الاتجاهين في ٥
+WaslFasl.PriorMinusOne.full_contraposition_iff_q2	6AB39C17 452EE37E 782E2A97 1E24DB58 28B10003 28B10006	ربط الرجوع بكامل صيغة ق٢ في الاتجاهين في ٥
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.lk_split	28B10005	اشتقاق الفصل في قطعة حساب المتتاليات الكلاسيكية
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.bilateral_double_negation	28B10007	استخراج حذف النفي المزدوج من قاعدتي الإثبات والرفض
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.eliminate_decided_disjunct	28B10002	استخراج الشق الباقي من القسمة المثبتة
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.harrop_internalization_fails_at_root	28B10009	النموذج الرباعي المضاد للاستلزام الجامع لقاعدة هاروب
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.admissible_rule_preserves_boolean_truth	28B10009	انتقال المقبولية إلى حفظ الصدق الثنائي بتعويض الثوابت عند مطابقة القضايا المغلقة لقيمها
+WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.finite_splits_yield_double_negation and finite_splits_reflect_absurdity	28B1000B	حذف فروض الفصل المتناهية عند إثبات نفي النفي أو المحال
