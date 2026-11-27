@@ -3836,10 +3836,296 @@ inductive Sequent (neg : F → F) (disj : F → F → F) : List F → List F →
   | negRight : Sequent neg disj (p :: g) d → Sequent neg disj g (neg p :: d)
   | exchange : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (q :: p :: d)
   | orRight : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (disj p q :: d)
+  | negLeft : Sequent neg disj g (p :: d) → Sequent neg disj (neg p :: g) d
+  | cut : Sequent neg disj g (p :: d) → Sequent neg disj (p :: h) e →
+      Sequent neg disj (g ++ h) (d ++ e)
 
 theorem lk_split (neg : F → F) (disj : F → F → F) (p : F) :
     Sequent neg disj [] [disj p (neg p)] :=
   .orRight (.exchange (.negRight (.identity p)))
+
+/-- Reconstruct the implication by two ordinary cuts, keeping the surviving
+    occurrence of the consequent on the right of the final cut. -/
+theorem lk_converse {neg : F → F} {disj : F → F → F} {a b : F}
+    (contraposed : Sequent neg disj [neg b] [neg a]) : Sequent neg disj [a] [b] := by
+  have clash : Sequent neg disj [neg b, a] [] :=
+    Sequent.cut contraposed (.negLeft (.identity a))
+  exact Sequent.cut (.negRight (.identity b)) clash
+
+theorem lk_step_eight (neg : F → F) (disj : F → F → F) (p : F) :
+    Sequent neg disj [neg (neg p)] [p] := by
+  have contraposed : Sequent neg disj [neg p] [neg (neg (neg p))] :=
+    .negRight (.negLeft (.identity (neg p)))
+  exact lk_converse contraposed
+
+/-- An actual denial of recovery at the resource contradicts step 7. -/
+theorem step_seven_refutes_denial_of_recovery {p : Prop} (seventh : ¬ ¬ p)
+    (denial : ¬ (¬ ¬ p → p)) : False :=
+  seventh (fun positive => denial (fun _ => positive))
+
+private theorem onCons {F : Type} {test : F → Prop} {l : List F} {a : F}
+    (head : test a) (tail : ∀ x ∈ l, test x) : ∀ x ∈ a :: l, test x := by
+  intro x member
+  cases member with
+  | head => exact head
+  | tail _ rest => exact tail x rest
+
+private theorem onNil {test : Prop → Prop} : ∀ x ∈ ([] : List Prop), test x :=
+  fun _ impossible => nomatch impossible
+
+private theorem deniedSingleton {p : Prop} (denied : ¬ p) : ∀ q ∈ [p], ¬ q :=
+  onCons denied onNil
+
+private theorem holdsAppend {g h : List Prop}
+    (left : ∀ a ∈ g, a) (right : ∀ a ∈ h, a) : ∀ a ∈ g ++ h, a := by
+  induction g with
+  | nil => exact right
+  | cons a rest ih =>
+    exact onCons (left a (.head _)) (ih (fun b member => left b (.tail _ member)))
+
+/-- All the propositional moves exclude a simultaneous counterassignment.
+    This interpretation itself needs no elimination of double negation. -/
+theorem sequent_excludes_counterassignment {g d : List Prop} (tree : Sequent Not Or g d) :
+    (∀ p ∈ g, p) → (∀ p ∈ d, ¬ p) → False := by
+  induction tree with
+  | identity p =>
+    intro given denied
+    exact denied p (.head _) (given p (.head _))
+  | negRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp =>
+      ih (onCons hp given) (fun x hx => denied x (.tail _ hx)))
+  | exchange _ ih =>
+    intro given denied
+    exact ih given (onCons (denied _ (.tail _ (.head _)))
+      (onCons (denied _ (.head _)) (fun x hx => denied x (.tail _ (.tail _ hx)))))
+  | orRight _ ih =>
+    intro given denied
+    have neither := denied _ (.head _)
+    exact ih given (onCons (fun hp => neither (.inl hp))
+      (onCons (fun hq => neither (.inr hq)) (fun x hx => denied x (.tail _ hx))))
+  | negLeft _ ih =>
+    intro given denied
+    exact ih (fun x hx => given x (.tail _ hx)) (onCons (given _ (.head _)) denied)
+  | cut _ _ left right =>
+    intro given denied
+    have denyCut := fun positive => right
+      (onCons positive (fun x hx => given x (List.mem_append_right _ hx)))
+      (fun x hx => denied x (List.mem_append_right _ hx))
+    exact left (fun x hx => given x (List.mem_append_left _ hx))
+      (onCons denyCut (fun x hx => denied x (List.mem_append_left _ hx)))
+
+universe r
+
+/-- Predicate rules used in Q1–Q3. The antecedents of forallRight are fixed
+    outside the binder; existsRight takes an actual resource as witness.
+    A derivation is distinct from a proof of its conclusion in Lean's Prop. -/
+inductive PredicateSequent : List Prop → List Prop → Prop where
+  | propositional : Sequent Not Or g d → PredicateSequent g d
+  | assumption : p ∈ g → PredicateSequent g [p]
+  | andRight : PredicateSequent g [p] → PredicateSequent g [q] → PredicateSequent g [p ∧ q]
+  | existsRight {I : Type r} {body : I → Prop} (witness : I) :
+      PredicateSequent g [body witness] → PredicateSequent g [∃ x, body x]
+  | negLeft : PredicateSequent g [p] → PredicateSequent (g ++ [¬ p]) []
+  | negRight : PredicateSequent (p :: g) [] → PredicateSequent g [¬ p]
+  | cut : PredicateSequent g [p] → PredicateSequent [p] [q] → PredicateSequent g [q]
+  | impRight : PredicateSequent (p :: g) [q] → PredicateSequent g [p → q]
+  | forallRight {I : Type r} {body : I → Prop} :
+      (∀ x, PredicateSequent g [body x]) → PredicateSequent g [∀ x, body x]
+  | andLeft : PredicateSequent (p :: q :: g) d → PredicateSequent ((p ∧ q) :: g) d
+  | existsLeft {I : Type r} {body : I → Prop} :
+      (∀ x, PredicateSequent (body x :: g) d) → PredicateSequent ((∃ x, body x) :: g) d
+  | forallLeft {I : Type r} {body : I → Prop} (x : I) :
+      PredicateSequent (g ++ [body x]) d → PredicateSequent (g ++ [∀ y, body y]) d
+  | impLeft : PredicateSequent g [p] → PredicateSequent (h ++ [q]) d →
+      PredicateSequent ((g ++ h) ++ [p → q]) d
+  | iffRight : PredicateSequent (p :: g) [q] → PredicateSequent (q :: g) [p] →
+      PredicateSequent g [p ↔ q]
+
+theorem lk_necessity_from_no_failure {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [¬ ∃ x, d x ∧ ¬ p x] [∀ x, d x → p x] := by
+  apply PredicateSequent.forallRight
+  intro x
+  apply PredicateSequent.impRight
+  have witness : PredicateSequent.{r} [¬ p x, d x] [∃ y, d y ∧ ¬ p y] :=
+    .existsRight x (.andRight (.assumption (.tail _ (.head _))) (.assumption (.head _)))
+  have seventh : PredicateSequent.{r} [d x, ¬ ∃ y, d y ∧ ¬ p y] [¬ ¬ p x] :=
+    .negRight (.negLeft witness)
+  exact .cut seventh (.propositional (lk_step_eight Not Or (p x)))
+
+theorem lk_q2 {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(¬ ∃ x, d x ∧ ¬ p x) → ∀ x, d x → p x] :=
+  .impRight (lk_necessity_from_no_failure d p)
+
+/-- Q1 instantiates the universal at the counterexample supplied on the left. -/
+theorem lk_no_failure_from_necessity {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [∀ x, d x → p x] [¬ ∃ x, d x ∧ ¬ p x] := by
+  apply PredicateSequent.negRight
+  apply PredicateSequent.existsLeft
+  intro x
+  apply PredicateSequent.andLeft
+  apply PredicateSequent.forallLeft (g := [d x, ¬ p x]) x
+  apply PredicateSequent.impLeft (g := [d x]) (h := [¬ p x])
+  · exact .assumption (.head _)
+  · exact .propositional (.negLeft (.identity (p x)))
+
+/-- Both directions are object derivations and the final sequent has no antecedent. -/
+theorem lk_q3 {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(∀ x, d x → p x) ↔ ¬ ∃ x, d x ∧ ¬ p x] :=
+  .iffRight (lk_no_failure_from_necessity d p) (lk_necessity_from_no_failure d p)
+
+theorem lk_q2_refutes_step_two {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [¬ ∃ x, d x ∧ ¬ p x, ¬ (∀ x, d x → p x)] [] :=
+  .negLeft (lk_necessity_from_no_failure d p)
+
+/-- A separate derivation with only the denial of the universal still open.
+    The earlier no-failure assumption is discharged before recovering the
+    existential conclusion. Nothing here supplies a choice function. -/
+theorem lk_counterexample_from_denied_universal {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(¬ (∀ x, d x → p x)) → ∃ x, d x ∧ ¬ p x] := by
+  have doubleNegation : PredicateSequent.{r}
+      [¬ (∀ x, d x → p x)] [¬ ¬ (∃ x, d x ∧ ¬ p x)] :=
+    .negRight (lk_q2_refutes_step_two d p)
+  exact .impRight (.cut doubleNegation (.propositional (lk_step_eight Not Or _)))
+
+/-- Semantic audit in a classical reading. The decision principle occurs
+    in this interpreter, not among the premises of the Q2 proof tree. -/
+theorem predicate_sequent_classical_sound (split : ∀ p : Prop, p ∨ ¬ p)
+    {g d : List Prop} (tree : PredicateSequent.{r} g d) :
+    (∀ p ∈ g, p) → (∀ p ∈ d, ¬ p) → False := by
+  have recover {p : Prop} (h : (∀ q ∈ [p], ¬ q) → False) : p :=
+    PriorMinusOne.universal_dne_iff_excluded_middle.mpr split p (fun np => h (deniedSingleton np))
+  induction tree with
+  | propositional tree => exact sequent_excludes_counterassignment tree
+  | assumption member =>
+    intro given denied
+    exact denied _ (.head _) (given _ member)
+  | andRight _ _ left right =>
+    intro given denied
+    exact denied _ (.head _) ⟨recover (left given), recover (right given)⟩
+  | existsRight x _ ih =>
+    intro given denied
+    exact denied _ (.head _) ⟨x, recover (ih given)⟩
+  | negLeft _ ih =>
+    intro given _
+    exact ih (fun x hx => given x (List.mem_append_left _ hx))
+      (deniedSingleton (given _ (List.mem_append_right _ (.head _))))
+  | negRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp => ih (onCons hp given) onNil)
+  | cut _ _ left right =>
+    intro given denied
+    exact right (onCons (recover (left given)) onNil) denied
+  | impRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp => recover (ih (onCons hp given)))
+  | forallRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun x => recover (ih x given))
+  | andLeft _ ih =>
+    intro given denied
+    have pair := given _ (.head _)
+    exact ih (onCons pair.1 (onCons pair.2 (fun x hx => given x (.tail _ hx)))) denied
+  | existsLeft _ ih =>
+    intro given denied
+    obtain ⟨x, witness⟩ := given _ (.head _)
+    exact ih x (onCons witness (fun a ha => given a (.tail _ ha))) denied
+  | forallLeft x _ ih =>
+    intro given denied
+    have universal := given _ (List.mem_append_right _ (.head _))
+    exact ih (holdsAppend (fun a ha => given a (List.mem_append_left _ ha))
+      (onCons (universal x) onNil)) denied
+  | impLeft _ _ first second =>
+    intro given denied
+    have fromLeft := fun a ha => given a (List.mem_append_left _ (List.mem_append_left _ ha))
+    have fromRight := fun a ha => given a (List.mem_append_left _ (List.mem_append_right _ ha))
+    have follows := given _ (List.mem_append_right _ (.head _))
+    exact second (holdsAppend fromRight (onCons (follows (recover (first fromLeft))) onNil)) denied
+  | iffRight _ _ forward backward =>
+    intro given denied
+    exact denied _ (.head _) ⟨fun hp => recover (forward (onCons hp given)),
+      fun hq => recover (backward (onCons hq given))⟩
+
+/-- Reading every singleton predicate sequent as a positive implication in
+    the ambient logic has exactly the strength of double-negation elimination. -/
+theorem singleton_reading_iff_dne :
+    (∀ a b : Prop, PredicateSequent.{r} [a] [b] → a → b) ↔
+      (∀ b : Prop, ¬ ¬ b → b) := by
+  constructor
+  · intro read b
+    exact read (¬ ¬ b) b (.propositional (lk_step_eight Not Or b))
+  · intro dne a b tree given
+    apply dne b
+    intro denied
+    exact predicate_sequent_classical_sound
+      (PriorMinusOne.universal_dne_iff_excluded_middle.mp dne) tree
+      (onCons given onNil) (deniedSingleton denied)
+
+#print axioms lk_converse
+#print axioms lk_step_eight
+#print axioms step_seven_refutes_denial_of_recovery
+#print axioms sequent_excludes_counterassignment
+#print axioms lk_necessity_from_no_failure
+#print axioms lk_q2
+#print axioms lk_no_failure_from_necessity
+#print axioms lk_q3
+#print axioms lk_q2_refutes_step_two
+#print axioms lk_counterexample_from_denied_universal
+#print axioms predicate_sequent_classical_sound
+#print axioms singleton_reading_iff_dne
+
+namespace ThreeValue
+
+inductive Value where
+  | bottom | middle | top
+
+open Value
+
+def rank : Value → Nat
+  | bottom => 0
+  | middle => 1
+  | top => 2
+
+def meet (a b : Value) : Value := if rank a ≤ rank b then a else b
+def join (a b : Value) : Value := if rank a ≤ rank b then b else a
+
+def implies (antecedent consequent : Value) : Value :=
+  if rank antecedent ≤ rank consequent then top else consequent
+
+def neg (value : Value) : Value := implies value bottom
+
+theorem meet_distributes_over_join (a b c : Value) :
+    meet a (join b c) = join (meet a b) (meet a c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- The implication is the relative pseudocomplement for this meet. -/
+theorem implication_residuates (a b c : Value) :
+    rank (meet a b) ≤ rank c ↔ rank b ≤ rank (implies a c) := by
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem noncontradiction (a : Value) :
+    meet a (neg a) = bottom ∧ neg (meet a (neg a)) = top := by
+  cases a <;> exact ⟨rfl, rfl⟩
+
+theorem middle_bounds : neg middle = bottom ∧ neg bottom = top ∧
+    join middle (neg middle) = middle ∧ middle ≠ top :=
+  ⟨rfl, rfl, rfl, fun h => nomatch h⟩
+
+/-- On one fully admitted resource both quantifiers reduce to their one instance. -/
+theorem singleton_q2_fails :
+    let noFailure := neg (meet top (neg middle))
+    let necessary := implies top middle
+    noFailure = top ∧ necessary = middle ∧
+      implies noFailure necessary = middle ∧ implies noFailure necessary ≠ top :=
+  ⟨rfl, rfl, rfl, fun h => nomatch h⟩
+
+#print axioms meet_distributes_over_join
+#print axioms implication_residuates
+#print axioms noncontradiction
+#print axioms middle_bounds
+#print axioms singleton_q2_fails
+
+end ThreeValue
 
 theorem bilateral_double_negation (assertion rejection : F → Prop) (neg : F → F)
     (assertNeg : ∀ p, assertion (neg p) ↔ rejection p)

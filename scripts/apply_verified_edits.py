@@ -86,7 +86,35 @@ def inserted_paragraph(xml, template, insertion):
     head = prefix.rsplit(b'<w:t', 1)[0]
     head = re.sub(rb'w14:paraId="[0-9A-F]{8}"', b'w14:paraId="' + native_id.encode() + b'"', head)
     head = re.sub(rb'w14:textId="[0-9A-F]{8}"', b'w14:textId="77777777"', head)
-    return head + b'<w:t xml:space="preserve">' + escape(insertion['text']).encode('utf-8') + b'</w:t></w:r></w:p>'
+    run_start = re.search(rb'<w:r(?=[\s>])', head).start()
+    paragraph = [head[:run_start]]
+    if ('text' in insertion) == ('parts' in insertion):
+        raise ValueError('An insertion needs either text or a sequence of text and math parts')
+    if 'text' in insertion:
+        if not isinstance(insertion['text'], str):
+            raise ValueError(f'Expected text in inserted paragraph {native_id}')
+        parts = [insertion['text']]
+    else:
+        parts = insertion['parts']
+        if not isinstance(parts, list) or not parts:
+            raise ValueError(f'Expected inline content in inserted paragraph {native_id}')
+    for part in parts:
+        if isinstance(part, str):
+            paragraph.extend((head[run_start:], b'<w:t xml:space="preserve">',
+                              escape(part).encode('utf-8'), b'</w:t></w:r>'))
+        elif (isinstance(part, dict) and set(part) == {'math'}
+              and isinstance(part['math'], str) and part['math'].strip()):
+            paragraph.extend((
+                b'<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">'
+                b'<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr>'
+                b'<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>'
+                b'<w:rtl w:val="0"/></w:rPr><m:t xml:space="preserve">',
+                escape(part['math']).encode('utf-8'), b'</m:t></m:r></m:oMath>',
+            ))
+        else:
+            raise ValueError(f'Invalid inline content in inserted paragraph {native_id}')
+    paragraph.append(b'</w:p>')
+    return b''.join(paragraph)
 
 
 def paragraph_insertions(edit):
