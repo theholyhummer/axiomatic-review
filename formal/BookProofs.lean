@@ -4997,3 +4997,925 @@ theorem a_closed_proof_requires_no_contextual_fact
 #print axioms a_closed_proof_requires_no_contextual_fact
 
 end WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+inductive Deduces : List Proposition → Proposition → Prop where
+  | given {Γ a} : a ∈ Γ → Deduces Γ a
+  | absurd {Γ a} : Deduces Γ .bottom → Deduces Γ a
+  | impliesIntro {Γ a b} : Deduces (a :: Γ) b → Deduces Γ (.implies a b)
+  | impliesElim {Γ a b} : Deduces Γ (.implies a b) → Deduces Γ a → Deduces Γ b
+  | bothIntro {Γ a b} : Deduces Γ a → Deduces Γ b → Deduces Γ (.both a b)
+  | bothLeft {Γ a b} : Deduces Γ (.both a b) → Deduces Γ a
+  | bothRight {Γ a b} : Deduces Γ (.both a b) → Deduces Γ b
+  | eitherLeft {Γ a b} : Deduces Γ a → Deduces Γ (.either a b)
+  | eitherRight {Γ a b} : Deduces Γ b → Deduces Γ (.either a b)
+  | eitherElim {Γ a b c} : Deduces Γ (.either a b) → Deduces (a :: Γ) c →
+      Deduces (b :: Γ) c → Deduces Γ c
+
+private theorem below_head {A : Type _} {holds : A → Prop} {a : A} {Γ : List A}
+    (head : holds a) (tail : ∀ p ∈ Γ, holds p) : ∀ p ∈ (a :: Γ), holds p := by
+  intro p member
+  cases member with
+  | head => exact head
+  | tail _ earlier => exact tail p earlier
+
+theorem weakening {Γ Δ : List Proposition} {a : Proposition}
+    (derivation : Deduces Γ a) (included : ∀ p ∈ Γ, p ∈ Δ) : Deduces Δ a := by
+  induction derivation generalizing Δ with
+  | given member => exact .given (included _ member)
+  | absurd _ ih => exact .absurd (ih included)
+  | impliesIntro _ ih =>
+    exact .impliesIntro (ih (below_head (.head _) (fun p mem => .tail _ (included p mem))))
+  | impliesElim _ _ major minor => exact .impliesElim (major included) (minor included)
+  | bothIntro _ _ left right => exact .bothIntro (left included) (right included)
+  | bothLeft _ ih => exact .bothLeft (ih included)
+  | bothRight _ ih => exact .bothRight (ih included)
+  | eitherLeft _ ih => exact .eitherLeft (ih included)
+  | eitherRight _ ih => exact .eitherRight (ih included)
+  | eitherElim _ _ _ divided left right =>
+    exact .eitherElim (divided included)
+      (left (below_head (.head _) (fun p mem => .tail _ (included p mem))))
+      (right (below_head (.head _) (fun p mem => .tail _ (included p mem))))
+
+theorem substitution_of_proofs {Γ Δ : List Proposition} {a : Proposition}
+    (derivation : Deduces Γ a) (provided : ∀ p ∈ Γ, Deduces Δ p) : Deduces Δ a := by
+  induction derivation generalizing Δ with
+  | given member => exact provided _ member
+  | absurd _ ih => exact .absurd (ih provided)
+  | impliesIntro _ ih =>
+    exact .impliesIntro (ih (below_head (.given (.head _))
+      (fun p mem => weakening (provided p mem) (fun _ included => .tail _ included))))
+  | impliesElim _ _ major minor => exact .impliesElim (major provided) (minor provided)
+  | bothIntro _ _ left right => exact .bothIntro (left provided) (right provided)
+  | bothLeft _ ih => exact .bothLeft (ih provided)
+  | bothRight _ ih => exact .bothRight (ih provided)
+  | eitherLeft _ ih => exact .eitherLeft (ih provided)
+  | eitherRight _ ih => exact .eitherRight (ih provided)
+  | eitherElim _ _ _ divided left right =>
+    exact .eitherElim (divided provided)
+      (left (below_head (.given (.head _))
+        (fun p mem => weakening (provided p mem) (fun _ included => .tail _ included))))
+      (right (below_head (.given (.head _))
+        (fun p mem => weakening (provided p mem) (fun _ included => .tail _ included))))
+
+theorem propositional_soundness {Γ : List Proposition} {a : Proposition}
+    (proof : Deduces Γ a) {W : Type} (model : Model W) (world : W)
+    (inputs : ∀ p ∈ Γ, forces model world p) : forces model world a := by
+  induction proof generalizing world with
+  | given member => exact inputs _ member
+  | absurd _ ih => exact (ih world inputs).elim
+  | impliesIntro _ ih =>
+    intro later accessible first
+    exact ih later (below_head first (fun p mem => persists model accessible p (inputs p mem)))
+  | impliesElim _ _ major minor =>
+    exact major world inputs world (model.reflexive world) (minor world inputs)
+  | bothIntro _ _ left right => exact ⟨left world inputs, right world inputs⟩
+  | bothLeft _ ih => exact (ih world inputs).1
+  | bothRight _ ih => exact (ih world inputs).2
+  | eitherLeft _ ih => exact .inl (ih world inputs)
+  | eitherRight _ ih => exact .inr (ih world inputs)
+  | eitherElim _ _ _ divided left right =>
+    exact (divided world inputs).elim
+      (fun first => left world (below_head first inputs))
+      (fun second => right world (below_head second inputs))
+
+private def extendsContext (Γ Δ : List Proposition) : Prop :=
+  ∀ p ∈ Γ, Deduces Δ p
+
+private theorem preserved_when_head_is_added {Γ Δ : List Proposition} (b : Proposition)
+    (included : extendsContext Γ Δ) : extendsContext (b :: Γ) (b :: Δ) :=
+  below_head (.given (.head _))
+    (fun p mem => weakening (included p mem) (fun _ old => .tail _ old))
+
+/-- A finite maximal extension relative to a forbidden conclusion. Each
+    formula on the list is either derivable or would cause the conclusion
+    to become derivable if it were added as a premise. -/
+theorem extend_avoiding
+    (split : ∀ p : Prop, p ∨ ¬ p) (support Γ : List Proposition) (avoid : Proposition)
+    (failure : ¬ Deduces Γ avoid) :
+    ∃ Δ, extendsContext Γ Δ ∧ ¬ Deduces Δ avoid ∧
+      (∀ p ∈ support, Deduces Δ p ∨ Deduces (p :: Δ) avoid) := by
+  induction support generalizing Γ with
+  | nil =>
+    exact ⟨Γ, fun _ h => .given h, failure, fun _ h => nomatch h⟩
+  | cons a rest ih =>
+    cases split (Deduces (a :: Γ) avoid) with
+    | inl blocked =>
+      obtain ⟨Δ, included, safe, maximal⟩ := ih Γ failure
+      exact ⟨Δ, included, safe, below_head
+        (.inr (substitution_of_proofs blocked (preserved_when_head_is_added a included))) maximal⟩
+    | inr safeToAdd =>
+      obtain ⟨Δ, included, safe, maximal⟩ := ih (a :: Γ) safeToAdd
+      exact ⟨Δ, fun p mem => included p (.tail _ mem), safe,
+        below_head (.inl (included a (.head _))) maximal⟩
+
+structure CanonicalWorld (support : List Proposition) where
+  context : List Proposition
+  consistent : ¬ Deduces context .bottom
+  prime : ∀ a b, a ∈ support → b ∈ support → Deduces context (.either a b) →
+    Deduces context a ∨ Deduces context b
+
+def canonicalModel (support : List Proposition) : Model (CanonicalWorld support) where
+  accesses first last := extendsContext first.context last.context
+  reflexive _ _ membership := .given membership
+  transitive firstToMiddle middleToLast _ membership :=
+    substitution_of_proofs (firstToMiddle _ membership) middleToLast
+  holdsAtom world n := Deduces world.context (.atom n)
+  atomPersists access forced := substitution_of_proofs forced access
+
+theorem canonical_extension (split : ∀ p : Prop, p ∨ ¬ p)
+    (support Γ : List Proposition) (avoid : Proposition) (failure : ¬ Deduces Γ avoid) :
+    ∃ w : CanonicalWorld support, extendsContext Γ w.context ∧ ¬ Deduces w.context avoid := by
+  obtain ⟨context, includes, safe, maximal⟩ := extend_avoiding split support Γ avoid failure
+  have consistent : ¬ Deduces context .bottom := fun bottom => safe (.absurd bottom)
+  have prime : ∀ a b, a ∈ support → b ∈ support →
+      Deduces context (.either a b) → Deduces context a ∨ Deduces context b := by
+    intro a b aMem bMem division
+    cases maximal a aMem with
+    | inl first => exact .inl first
+    | inr firstBranch =>
+      cases maximal b bMem with
+      | inl second => exact .inr second
+      | inr secondBranch => exact (safe (.eitherElim division firstBranch secondBranch)).elim
+  exact ⟨⟨context, consistent, prime⟩, includes, safe⟩
+
+def subformulas : Proposition → List Proposition
+  | .atom n => [.atom n]
+  | .bottom => [.bottom]
+  | .both a b => .both a b :: subformulas a ++ subformulas b
+  | .either a b => .either a b :: subformulas a ++ subformulas b
+  | .implies a b => .implies a b :: subformulas a ++ subformulas b
+
+theorem self_in_subformulas (a : Proposition) : a ∈ subformulas a := by
+  cases a <;> exact .head _
+
+theorem truth_lemma (split : ∀ p : Prop, p ∨ ¬ p) (support : List Proposition)
+    (a : Proposition) (covered : ∀ item ∈ subformulas a, item ∈ support)
+    (world : CanonicalWorld support) :
+    forces (canonicalModel support) world a ↔ Deduces world.context a := by
+  induction a generalizing world with
+  | atom => exact Iff.rfl
+  | bottom => exact ⟨False.elim, world.consistent⟩
+  | both a b left right =>
+    have ha := left (fun p mem => covered p (.tail _ (List.mem_append_left _ mem))) world
+    have hb := right (fun p mem => covered p (.tail _ (List.mem_append_right _ mem))) world
+    exact ⟨fun pair => .bothIntro (ha.mp pair.1) (hb.mp pair.2),
+      fun proof => ⟨ha.mpr (.bothLeft proof), hb.mpr (.bothRight proof)⟩⟩
+  | either a b left right =>
+    have coversA := fun p mem => covered p (.tail _ (List.mem_append_left _ mem))
+    have coversB := fun p mem => covered p (.tail _ (List.mem_append_right _ mem))
+    have ha := left coversA world
+    have hb := right coversB world
+    exact ⟨fun disj => disj.elim (fun first => .eitherLeft (ha.mp first)) (fun second => .eitherRight (hb.mp second)),
+      fun proof => (world.prime a b (coversA a (self_in_subformulas a))
+        (coversB b (self_in_subformulas b)) proof).elim
+          (fun first => .inl (ha.mpr first)) (fun second => .inr (hb.mpr second))⟩
+  | implies a b left right =>
+    have ha := left (fun p mem => covered p (.tail _ (List.mem_append_left _ mem)))
+    have hb := right (fun p mem => covered p (.tail _ (List.mem_append_right _ mem)))
+    constructor
+    · intro forced
+      cases split (Deduces world.context (.implies a b)) with
+      | inl proof => exact proof
+      | inr denied =>
+        obtain ⟨extension, includes, refutes⟩ := canonical_extension split support
+          (a :: world.context) b (fun proof => denied (.impliesIntro proof))
+        have accessible : (canonicalModel support).accesses world extension :=
+          fun p mem => includes p (.tail _ mem)
+        have atExtension : Deduces extension.context a := includes a (.head _)
+        exact (refutes ((hb extension).mp
+          (forced extension accessible ((ha extension).mpr atExtension)))).elim
+    · intro proof later access first
+      exact (hb later).mpr (.impliesElim (substitution_of_proofs proof access) ((ha later).mp first))
+
+private theorem flatMap_contains {A B : Type _} (f : A → List B)
+    {items : List A} {a : A} {b : B} (inItems : a ∈ items) (inEntry : b ∈ f a) :
+    b ∈ items.flatMap f := by
+  induction inItems with
+  | head => exact List.mem_append_left _ inEntry
+  | tail a _ ih => exact List.mem_append_right (f a) ih
+
+theorem countermodel_of_unprovable (split : ∀ p : Prop, p ∨ ¬ p)
+    (Γ : List Proposition) (a : Proposition) (failure : ¬ Deduces Γ a) :
+    ∃ (W : Type) (model : Model W) (world : W),
+      (∀ p ∈ Γ, forces model world p) ∧ ¬ forces model world a := by
+  let support := subformulas a ++ Γ.flatMap subformulas
+  obtain ⟨world, includes, avoids⟩ := canonical_extension split support Γ a failure
+  refine ⟨CanonicalWorld support, canonicalModel support, world, ?_, ?_⟩
+  · intro p member
+    apply (truth_lemma split support p ?_ world).mpr (includes p member)
+    intro item sub
+    exact List.mem_append_right _
+      (flatMap_contains subformulas member sub)
+  · intro forced
+    exact avoids ((truth_lemma split support a
+      (fun p mem => List.mem_append_left _ mem) world).mp forced)
+
+theorem propositional_kripke_completeness (split : ∀ p : Prop, p ∨ ¬ p)
+    {Γ : List Proposition} {a : Proposition}
+    (valid : ∀ (W : Type) (model : Model W) (world : W),
+      (∀ p ∈ Γ, forces model world p) → forces model world a) :
+    Deduces Γ a := by
+  cases split (Deduces Γ a) with
+  | inl proof => exact proof
+  | inr failure =>
+    obtain ⟨_, model, world, inputs, fails⟩ := countermodel_of_unprovable split Γ a failure
+    exact (fails (valid _ model world inputs)).elim
+
+theorem harrop_rule_is_admissible (split : ∀ p : Prop, p ∨ ¬ p) {a b c : Proposition}
+    (premise : Deduces [] (.implies a.neg (.either b c))) :
+    Deduces [] (.either (.implies a.neg b) (.implies a.neg c)) := by
+  cases split (Deduces [] (.implies a.neg b)) with
+  | inl first => exact .eitherLeft first
+  | inr firstNot =>
+    cases split (Deduces [] (.implies a.neg c)) with
+    | inl second => exact .eitherRight second
+    | inr secondNot =>
+      obtain ⟨_, left, l, leftHolds, leftFails⟩ := countermodel_of_unprovable split
+        [a.neg] b (fun proof => firstNot (.impliesIntro proof))
+      obtain ⟨_, right, r, rightHolds, rightFails⟩ := countermodel_of_unprovable split
+        [a.neg] c (fun proof => secondNot (.impliesIntro proof))
+      have fails := harrop_countermodels_amalgamate left right l r
+        (leftHolds a.neg (.head _)) (rightHolds a.neg (.head _)) leftFails rightFails
+      exact (fails (propositional_soundness premise _ none (fun _ member => nomatch member))).elim
+
+#print axioms extend_avoiding
+#print axioms truth_lemma
+#print axioms propositional_kripke_completeness
+#print axioms harrop_rule_is_admissible
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.NegativeTranslation
+
+universe symbolUniverse predicateUniverse variableUniverse
+
+private def assign {V : Type variableUniverse} {A : Type _} (head : A) (tail : V → A) :
+    Option V → A
+  | none => head
+  | some index => tail index
+
+inductive Term (Functions : Nat → Type symbolUniverse) (n : Type variableUniverse) where
+  | variable : n → Term Functions n
+  | call {arity : Nat} : Functions arity → (Fin arity → Term Functions n) → Term Functions n
+
+def Term.substitute {Functions : Nat → Type symbolUniverse} {n m : Type variableUniverse}
+    (mapping : n → Term Functions m) : Term Functions n → Term Functions m
+  | .variable index => mapping index
+  | .call name args => .call name (fun index => (args index).substitute mapping)
+
+inductive Formula (Functions : Nat → Type symbolUniverse) (Predicates : Nat → Type predicateUniverse) : Type variableUniverse → Type (max symbolUniverse predicateUniverse (variableUniverse+1)) where
+  | atom {n : Type variableUniverse} {arity : Nat} :
+      Predicates arity → (Fin arity → Term Functions n) → Formula Functions Predicates n
+  | identity {n : Type variableUniverse} : Term Functions n → Term Functions n → Formula Functions Predicates n
+  | bottom {n : Type variableUniverse} : Formula Functions Predicates n
+  | implies {n : Type variableUniverse} : Formula Functions Predicates n → Formula Functions Predicates n →
+      Formula Functions Predicates n
+  | both {n : Type variableUniverse} : Formula Functions Predicates n → Formula Functions Predicates n →
+      Formula Functions Predicates n
+  | either {n : Type variableUniverse} : Formula Functions Predicates n → Formula Functions Predicates n →
+      Formula Functions Predicates n
+  | all {n : Type variableUniverse} : Formula Functions Predicates (Option n) → Formula Functions Predicates n
+  | exists_ {n : Type variableUniverse} : Formula Functions Predicates (Option n) → Formula Functions Predicates n
+
+variable {F : Nat → Type symbolUniverse} {P : Nat → Type predicateUniverse}
+
+abbrev Formula.neg {n : Type variableUniverse} (a : Formula F P n) := Formula.implies a .bottom
+
+def Formula.substitute {n m : Type variableUniverse} (mapping : n → Term F m) :
+    Formula F P n → Formula F P m
+  | .atom name args => .atom name (fun index => (args index).substitute mapping)
+  | .identity a b => .identity (a.substitute mapping) (b.substitute mapping)
+  | .bottom => .bottom
+  | .implies a b => .implies (a.substitute mapping) (b.substitute mapping)
+  | .both a b => .both (a.substitute mapping) (b.substitute mapping)
+  | .either a b => .either (a.substitute mapping) (b.substitute mapping)
+  | .all body => .all (body.substitute (assign (.variable none)
+        (fun i => (mapping i).substitute (fun j => .variable (some j)))))
+  | .exists_ body => .exists_ (body.substitute (assign (.variable none)
+        (fun i => (mapping i).substitute (fun j => .variable (some j)))))
+
+abbrev Formula.lift {n : Type variableUniverse} (a : Formula F P n) := a.substitute (fun i => .variable (some i))
+
+abbrev Formula.instantiate {n : Type variableUniverse} (body : Formula F P (Option n)) (term : Term F n) :=
+  body.substitute (assign term .variable)
+
+abbrev liftContext {n : Type variableUniverse} (Γ : List (Formula F P n)) := Γ.map Formula.lift
+
+/-- Natural deduction with the eigenvariable conditions enforced by the
+    indices: an introduced variable is absent from the lifted context. -/
+inductive Derives (classical : Bool) : {n : Type variableUniverse} → List (Formula F P n) → Formula F P n → Prop where
+  | given {n Γ} {a : Formula F P n} : a ∈ Γ → Derives classical Γ a
+  | structural {n Γ Δ} {a : Formula F P n} :
+      (∀ q ∈ Γ, q ∈ Δ) → Derives classical Γ a → Derives classical Δ a
+  | impliesIntro {n Γ} {a b : Formula F P n} :
+      Derives classical (a :: Γ) b → Derives classical Γ (.implies a b)
+  | impliesElim {n Γ} {a b : Formula F P n} :
+      Derives classical Γ (.implies a b) → Derives classical Γ a → Derives classical Γ b
+  | absurd {n Γ} {a : Formula F P n} : Derives classical Γ (.bottom : Formula F P n) → Derives classical Γ a
+  | bothIntro {n Γ} {a b : Formula F P n} :
+      Derives classical Γ a → Derives classical Γ b → Derives classical Γ (.both a b)
+  | bothLeft {n Γ} {a b : Formula F P n} : Derives classical Γ (.both a b) → Derives classical Γ a
+  | bothRight {n Γ} {a b : Formula F P n} : Derives classical Γ (.both a b) → Derives classical Γ b
+  | eitherLeft {n Γ} {a b : Formula F P n} : Derives classical Γ a → Derives classical Γ (.either a b)
+  | eitherRight {n Γ} {a b : Formula F P n} : Derives classical Γ b → Derives classical Γ (.either a b)
+  | eitherElim {n Γ} {a b c : Formula F P n} :
+      Derives classical Γ (.either a b) → Derives classical (a :: Γ) c →
+      Derives classical (b :: Γ) c → Derives classical Γ c
+  | allIntro {n Γ} {body : Formula F P (Option n)} :
+      Derives classical (liftContext Γ) body → Derives classical (n := n) Γ (.all body)
+  | allElim {n Γ} {body : Formula F P (Option n)} (term : Term F n) :
+      Derives classical Γ (.all body) → Derives classical Γ (body.instantiate term)
+  | existsIntro {n Γ} {body : Formula F P (Option n)} (term : Term F n) :
+      Derives classical Γ (body.instantiate term) → Derives classical Γ (.exists_ body)
+  | existsElim {n Γ} {body : Formula F P (Option n)} {a : Formula F P n} :
+      Derives classical Γ (.exists_ body) → Derives classical (body :: liftContext Γ) a.lift →
+      Derives classical Γ a
+  | parameterExtension {n Γ} {a : Formula F P n} :
+      Derives classical Γ a → Derives classical (liftContext Γ) a.lift
+  | allElimAtFresh {n Γ} {body : Formula F P (Option n)} :
+      Derives classical Γ (Formula.all body).lift → Derives classical Γ body
+  | identityIntro {n Γ} (term : Term F n) : Derives classical Γ ((Formula.identity term term : Formula F P n))
+  | identityElim {n Γ} {left right : Term F n} {body : Formula F P (Option n)} :
+      Derives classical Γ (.identity left right) → Derives classical Γ (body.instantiate left) →
+      Derives classical Γ (body.instantiate right)
+  | doubleNegation {n Γ} {a : Formula F P n} : classical = true →
+      Derives classical Γ a.neg.neg → Derives classical Γ a
+
+def translate {n : Type variableUniverse} : Formula F P n → Formula F P n
+  | .atom predicate arguments => (Formula.atom predicate arguments).neg.neg
+  | .identity a b => (Formula.identity a b).neg.neg
+  | .bottom => .bottom
+  | .implies a b => .implies (translate a) (translate b)
+  | .both a b => .both (translate a) (translate b)
+  | .either a b => (Formula.either (translate a) (translate b)).neg.neg
+  | .all body => .all (translate body)
+  | .exists_ body => (Formula.exists_ (translate body)).neg.neg
+
+private theorem congrTwo {A B C : Type _} (f : A → B → C)
+    {a a' : A} {b b' : B} (first : a = a') (second : b = b') : f a b = f a' b' :=
+  first ▸ second ▸ rfl
+
+theorem translation_commutes_with_substitution {n : Type variableUniverse} (a : Formula F P n)
+    {m : Type variableUniverse} (mapping : n → Term F m) :
+    translate (a.substitute mapping) = (translate a).substitute mapping := by
+  induction a generalizing m with
+  | atom => rfl
+  | identity => rfl
+  | bottom => rfl
+  | implies _ _ ha hb => exact congrTwo Formula.implies (ha mapping) (hb mapping)
+  | both _ _ ha hb => exact congrTwo Formula.both (ha mapping) (hb mapping)
+  | either _ _ ha hb =>
+    exact congrArg (fun (p : Formula F P _) => p.neg.neg) (congrTwo Formula.either (ha mapping) (hb mapping))
+  | all _ h => exact congrArg Formula.all (h _)
+  | exists_ _ h => exact congrArg (fun p => (Formula.exists_ p).neg.neg) (h _)
+
+private theorem map_membership {A B : Type _} (f : A → B) {a : A} {xs : List A}
+    (h : a ∈ xs) : f a ∈ xs.map f := by
+  induction h with
+  | head => exact .head _
+  | tail _ _ ih => exact .tail _ ih
+
+private theorem translated_context_lifts {n : Type variableUniverse} (Γ : List (Formula F P n)) :
+    (liftContext Γ).map translate = liftContext (Γ.map translate) := by
+  induction Γ with
+  | nil => rfl
+  | cons a rest ih =>
+    exact congrTwo List.cons (translation_commutes_with_substitution a _) ih
+
+private abbrev Proof {n : Type variableUniverse} (Γ : List (Formula F P n)) (a : Formula F P n) :=
+  Derives false Γ a
+
+private theorem weaken {n Γ} {a b : Formula F P n} (proof : Proof Γ a) : Proof (b :: Γ) a :=
+  .structural (fun _ member => .tail _ member) proof
+
+private theorem weaken_below_head {n Γ} {a b c : Formula F P n} (proof : Proof (b :: Γ) a) :
+    Proof (b :: c :: Γ) a :=
+  .structural (fun _ member => by
+    cases member with
+    | head => exact .head _
+    | tail _ tail => exact .tail _ (.tail _ tail)) proof
+
+private theorem assume {n Γ} (a : Formula F P n) : Proof (a :: Γ) a := .given List.mem_cons_self
+
+private theorem introduce_double {n Γ} {a : Formula F P n} (proof : Proof Γ a) : Proof Γ a.neg.neg :=
+  .impliesIntro (.impliesElim (assume a.neg) (weaken proof))
+
+private theorem apply_under_double {n Γ} {a b : Formula F P n}
+    (double : Proof Γ a.neg.neg) (continuation : Proof (a :: Γ) b) : Proof Γ b.neg.neg := by
+  apply Derives.impliesIntro
+  apply Derives.impliesElim (weaken double)
+  apply Derives.impliesIntro
+  exact .impliesElim (.given (.tail _ (.head _))) (weaken_below_head continuation)
+
+private theorem stable_double {n Γ} {a : Formula F P n} :
+    Proof Γ a.neg.neg.neg.neg → Proof Γ a.neg.neg := by
+  intro proof
+  apply Derives.impliesIntro
+  exact .impliesElim (weaken proof)
+    (.impliesIntro (.impliesElim (assume a.neg.neg) (.given (.tail _ (.head _)))))
+
+private theorem stable_bottom {n : Type variableUniverse} {Γ : List (Formula F P n)} :
+    Proof Γ ((Formula.bottom : Formula F P n).neg.neg) → Proof Γ (.bottom : Formula F P n) :=
+  fun proof => .impliesElim proof (.impliesIntro (assume _))
+
+private theorem stable_conjunction {n Γ} {a b : Formula F P n}
+    (left : Proof Γ a.neg.neg → Proof Γ a) (right : Proof Γ b.neg.neg → Proof Γ b)
+    (double : Proof Γ (Formula.both a b).neg.neg) : Proof Γ (.both a b) :=
+  .bothIntro (left (apply_under_double double (.bothLeft (assume _))))
+    (right (apply_under_double double (.bothRight (assume _))))
+
+private theorem stable_implication {n Γ} {a b : Formula F P n}
+    (stable : Proof (a :: Γ) b.neg.neg → Proof (a :: Γ) b)
+    (double : Proof Γ (Formula.implies a b).neg.neg) : Proof Γ (.implies a b) :=
+  .impliesIntro (stable (apply_under_double (weaken double)
+    (.impliesElim (assume _) (.given (.tail _ (.head _))))))
+
+private theorem stable_universal {n Γ} {body : Formula F P (Option n)}
+    (stable : Proof (liftContext Γ) body.neg.neg → Proof (liftContext Γ) body)
+    (double : Proof Γ (Formula.all body).neg.neg) :
+    Proof Γ (.all body) :=
+  .allIntro (stable (apply_under_double (.parameterExtension double)
+    (.allElimAtFresh (assume _))))
+
+theorem translated_formulas_are_stable {n : Type variableUniverse} (a : Formula F P n)
+    (Γ : List (Formula F P n)) :
+    Proof Γ (translate a).neg.neg → Proof Γ (translate a) := by
+  induction a with
+  | atom => exact stable_double
+  | identity => exact stable_double
+  | bottom => exact stable_bottom
+  | implies _ _ _ stableConsequent => exact stable_implication (stableConsequent _)
+  | both _ _ stableLeft stableRight =>
+    exact stable_conjunction (stableLeft _) (stableRight _)
+  | either => exact stable_double
+  | all _ stableBody => exact stable_universal (stableBody _)
+  | exists_ => exact stable_double
+
+private theorem mapped_membership_elim {A B : Type _} (f : A → B) {q : B} {xs : List A}
+    (h : q ∈ xs.map f) : ∃ a, a ∈ xs ∧ f a = q := by
+  induction xs with
+  | nil => exact nomatch h
+  | cons a xs ih =>
+    cases h with
+    | head => exact ⟨a, .head _, rfl⟩
+    | tail _ h =>
+      obtain ⟨entry, mem, same⟩ := ih h
+      exact ⟨entry, .tail _ mem, same⟩
+
+theorem classical_derivation_translates {n Γ} {a : Formula F P n}
+    (derivation : Derives true Γ a) : Proof (Γ.map translate) (translate a) := by
+  induction derivation with
+  | given mem => exact .given (map_membership translate mem)
+  | structural includes _ ih =>
+    apply Derives.structural _ ih
+    intro q mem
+    obtain ⟨entry, original, rfl⟩ := mapped_membership_elim translate mem
+    exact map_membership translate (includes entry original)
+  | impliesIntro _ ih => exact .impliesIntro ih
+  | impliesElim _ _ first second => exact .impliesElim first second
+  | absurd _ ih => exact .absurd ih
+  | bothIntro _ _ left right => exact .bothIntro left right
+  | bothLeft _ ih => exact .bothLeft ih
+  | bothRight _ ih => exact .bothRight ih
+  | eitherLeft _ ih => exact introduce_double (.eitherLeft ih)
+  | eitherRight _ ih => exact introduce_double (.eitherRight ih)
+  | eitherElim _ _ _ ih left right =>
+    exact translated_formulas_are_stable _ _ (apply_under_double ih
+      (.eitherElim (assume _) (weaken_below_head left) (weaken_below_head right)))
+  | allIntro _ ih =>
+    exact .allIntro (translated_context_lifts _ ▸ ih)
+  | allElim term _ ih =>
+    exact (translation_commutes_with_substitution _ _).symm ▸ Derives.allElim term ih
+  | @existsIntro _ _ body term _ ih =>
+    have instanceProof : Proof _ ((translate body).instantiate term) :=
+      (translation_commutes_with_substitution body (assign term Term.variable)) ▸ ih
+    exact introduce_double (.existsIntro term instanceProof)
+  | @existsElim _ context body result _ _ ih branch =>
+    have convContext := congrArg (List.cons (translate body)) (translated_context_lifts context)
+    have convResult := translation_commutes_with_substitution result (fun i => .variable (some i))
+    have branch' : Proof (translate body :: liftContext (context.map translate)) (translate result).lift :=
+      Eq.mp (congrTwo (fun Γ conclusion => Proof Γ conclusion) convContext convResult) branch
+    exact translated_formulas_are_stable _ _ (apply_under_double ih
+      (.existsElim (assume _) (weaken_below_head branch')))
+  | parameterExtension _ ih =>
+    exact (translated_context_lifts _).symm ▸ (translation_commutes_with_substitution _ _).symm ▸
+      Derives.parameterExtension ih
+  | @allElimAtFresh _ _ body _ ih =>
+    have lifted : Proof _ (Formula.all (translate body)).lift :=
+      (translation_commutes_with_substitution (Formula.all body) (fun i => .variable (some i))) ▸ ih
+    exact .allElimAtFresh lifted
+  | identityIntro term => exact introduce_double (.identityIntro term)
+  | @identityElim _ context left right body _ _ eqProof leftProof =>
+    have substitutedLeft : Proof _ ((translate body).instantiate left) :=
+      translation_commutes_with_substitution body (assign left .variable) ▸ leftProof
+    have translatedRight := translated_formulas_are_stable (body.instantiate right) (context.map translate)
+    have raw := apply_under_double eqProof
+      (Derives.identityElim (body := translate body) (assume _) (weaken substitutedLeft))
+    exact translatedRight
+      (Eq.mp (congrArg (fun p => Proof _ p.neg.neg)
+        (translation_commutes_with_substitution body (assign right .variable)).symm) raw)
+  | doubleNegation _ _ ih => exact translated_formulas_are_stable _ _ ih
+
+theorem predicate_translation_preserves_absurdity {n : Type variableUniverse}
+    (proof : Derives true [] (.bottom : Formula F P n)) :
+    Derives false [] (.bottom : Formula F P n) :=
+  classical_derivation_translates proof
+
+theorem admit_classical_rule {n Γ} {a : Formula F P n}
+    (proof : Derives false Γ a) : Derives true Γ a := by
+  induction proof with
+  | given mem => exact .given mem
+  | structural included _ ih => exact .structural included ih
+  | impliesIntro _ ih => exact .impliesIntro ih
+  | impliesElim _ _ major minor => exact .impliesElim major minor
+  | absurd _ ih => exact .absurd ih
+  | bothIntro _ _ first second => exact .bothIntro first second
+  | bothLeft _ ih => exact .bothLeft ih
+  | bothRight _ ih => exact .bothRight ih
+  | eitherLeft _ ih => exact .eitherLeft ih
+  | eitherRight _ ih => exact .eitherRight ih
+  | eitherElim _ _ _ split first second => exact .eitherElim split first second
+  | allIntro _ ih => exact .allIntro ih
+  | allElim term _ ih => exact .allElim term ih
+  | existsIntro term _ ih => exact .existsIntro term ih
+  | existsElim _ _ existence instanceCase => exact .existsElim existence instanceCase
+  | parameterExtension _ ih => exact .parameterExtension ih
+  | allElimAtFresh _ ih => exact .allElimAtFresh ih
+  | identityIntro term => exact .identityIntro term
+  | identityElim _ _ identical fromLeft => exact .identityElim identical fromLeft
+  | doubleNegation impossible _ _ => exact nomatch impossible
+
+theorem predicate_calculi_have_equivalent_consistency {n : Type variableUniverse} :
+    (¬ Derives true [] (.bottom : Formula F P n)) ↔
+      ¬ Derives false [] (.bottom : Formula F P n) :=
+  ⟨fun classicalConsistent intuitionistic => classicalConsistent (admit_classical_rule intuitionistic),
+    fun intuitionisticConsistent classical =>
+      intuitionisticConsistent (predicate_translation_preserves_absurdity classical)⟩
+
+#print axioms translation_commutes_with_substitution
+#print axioms translated_formulas_are_stable
+#print axioms classical_derivation_translates
+#print axioms predicate_translation_preserves_absurdity
+#print axioms predicate_calculi_have_equivalent_consistency
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.NegativeTranslation
+
+namespace WaslFasl.PriorMinusTwo
+
+open PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+/-- The logical form of noncontradiction follows from conjunction
+    projections and application of the negative hypothesis. -/
+theorem noncontradiction_before_any_subject_matter (a : Proposition) :
+    Deduces [] (Proposition.both a a.neg).neg :=
+  .impliesIntro (.impliesElim (.bothRight (.given List.mem_cons_self))
+    (.bothLeft (.given List.mem_cons_self)))
+
+/-- A presentation justifying the result carries the evidence to which
+    its purported decisive refutation would have to apply. -/
+theorem a_ground_survives_no_decisive_refutation {Judgment : Type u}
+    (warrant : Judgment → Prop) {judgment : Judgment} {Presentation : Type v}
+    (delivers : Presentation → warrant judgment) (presented : Presentation) :
+    ¬ (warrant judgment → False) :=
+  fun refute => refute (delivers presented)
+
+/-- Evidence from whichever foundation a presentation uses is subject to
+    the same constraint. The deduction uses neither existence, uniqueness
+    nor the well-foundedness of any system of foundations. -/
+theorem prior_to_each_foundation {Foundation Presentation Judgment : Type _}
+    (warrant : Judgment → Prop) (delivers : Foundation → Presentation → Judgment → Prop)
+    (sound : ∀ origin presentation claim, delivers origin presentation claim → warrant claim) :
+    ∀ origin presentation claim,
+      ¬ (delivers origin presentation claim ∧ (warrant claim → False)) := by
+  rintro origin presentation claim ⟨established, refute⟩
+  exact refute (sound origin presentation claim established)
+
+open PreliminariesMinusOneAudit.SplitSemantics in
+theorem joint_designation_remains_possible_in_lp :
+    ¬ ∀ a : TruthStatus, Designated a → ¬ Designated (negate a) :=
+  fun universal => universal ⟨true, true⟩ rfl rfl
+
+/-- Noncontradiction's proof does not validate the positive converse from
+    refuting the opposite. The latter fails already at a singleton. -/
+theorem the_prior_law_does_not_validate_q2_in_every_intuitionistic_state :
+    (∀ p : PreliminariesMinusOneAudit.Derivability.Formula,
+      PreliminariesMinusOneAudit.Derivability.Derivation []
+        (PreliminariesMinusOneAudit.Derivability.Formula.both p p.negation).negation) ∧
+      ¬ PreliminariesMinusOneAudit.Derivability.Derivation []
+        (.implies PreliminariesMinusOneAudit.Derivability.noDecisiveFailure
+          PreliminariesMinusOneAudit.Derivability.necessary) :=
+  ⟨PreliminariesMinusOneAudit.Derivability.noncontradiction_in_context [],
+    PreliminariesMinusOneAudit.Derivability.q2_instance_is_not_derivable⟩
+
+#print axioms noncontradiction_before_any_subject_matter
+#print axioms a_ground_survives_no_decisive_refutation
+#print axioms prior_to_each_foundation
+#print axioms joint_designation_remains_possible_in_lp
+#print axioms the_prior_law_does_not_validate_q2_in_every_intuitionistic_state
+
+end WaslFasl.PriorMinusTwo
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+def threeBranchModel : Model ForkWorld where
+  accesses first last := first = .root ∨ first = last
+  reflexive _ := .inr rfl
+  transitive first middle := first.elim Or.inl (fun same =>
+    middle.elim (fun root => .inl (same.trans root)) (fun last => .inr (same.trans last)))
+  holdsAtom world index := match world with
+    | .root => False
+    | .a => index = 0
+    | .b => index = 1
+    | .c => index = 2
+  atomPersists := by
+    intro first last index reachable actual
+    rcases reachable with root | same
+    · cases root
+      exact actual.elim
+    · cases same
+      exact actual
+
+theorem harrop_internal_implication_is_not_derivable :
+    let a := Proposition.atom 0
+    let b := Proposition.atom 1
+    let c := Proposition.atom 2
+    ¬ Deduces [] (.implies (.implies a.neg (.either b c))
+      (.either (.implies a.neg b) (.implies a.neg c))) := by
+  intro a b c proof
+  have atLeaf {w : ForkWorld} (notRoot : w ≠ .root)
+      (untrue : ¬ forces threeBranchModel w a) :
+      forces threeBranchModel w a.neg := by
+    intro later access atomHolds
+    rcases access with root | same
+    · exact notRoot root
+    · exact untrue (same.symm ▸ atomHolds)
+  have premise : forces threeBranchModel .root (.implies a.neg (.either b c)) := by
+    intro later _ negA
+    cases later with
+    | root => exact (negA .a (.inl rfl) rfl).elim
+    | a => exact (negA .a (.inr rfl) rfl).elim
+    | b => exact .inl rfl
+    | c => exact .inr rfl
+  have outcome := propositional_soundness proof threeBranchModel .root
+    (fun _ empty => nomatch empty) .root (.inr rfl) premise
+  cases outcome with
+  | inl first =>
+    have refuted := first .c (.inl rfl)
+      (atLeaf (fun impossible => nomatch impossible) (fun bad => nomatch bad))
+    exact Nat.ne_of_lt (Nat.lt_succ_self 1) refuted
+  | inr second =>
+    have refuted := second .b (.inl rfl)
+      (atLeaf (fun impossible => nomatch impossible) (fun bad => nomatch bad))
+    exact Nat.ne_of_gt (Nat.lt_succ_self 1) refuted
+
+#print axioms harrop_internal_implication_is_not_derivable
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+def evaluates (val : Nat → Bool) : Proposition → Bool
+  | .atom index => val index
+  | .bottom => false
+  | .implies a b => !(evaluates val a) || evaluates val b
+  | .both a b => evaluates val a && evaluates val b
+  | .either a b => evaluates val a || evaluates val b
+
+def substituteAtoms (newAtom : Nat → Proposition) : Proposition → Proposition
+  | .atom index => newAtom index
+  | .bottom => .bottom
+  | .implies a b => .implies (substituteAtoms newAtom a) (substituteAtoms newAtom b)
+  | .both a b => .both (substituteAtoms newAtom a) (substituteAtoms newAtom b)
+  | .either a b => .either (substituteAtoms newAtom a) (substituteAtoms newAtom b)
+
+abbrev substituteConstants (val : Nat → Bool) :=
+  substituteAtoms (fun index => if val index then .implies .bottom .bottom else .bottom)
+
+private theorem and_bool {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;> decide
+
+private theorem or_bool {a b : Bool} : (a || b) = true ↔ a = true ∨ b = true := by
+  cases a <;> cases b <;> decide
+
+private theorem implication_bool {a b : Bool} : (!a || b) = true ↔ (a = true → b = true) := by
+  cases a <;> cases b <;> decide
+
+theorem constant_substitution_has_same_value {World : Type} (model : Model World)
+    (world : World) (val : Nat → Bool) (formula : Proposition) :
+    forces model world (substituteConstants val formula) ↔ evaluates val formula = true := by
+  induction formula generalizing world with
+  | atom index =>
+    change forces model world (if val index then .implies .bottom .bottom else .bottom) ↔
+      val index = true
+    cases verdict : val index with
+    | false =>
+      exact ⟨False.elim, fun impossible => nomatch impossible⟩
+    | true =>
+      exact ⟨fun _ => rfl, fun _ _ _ bottom => bottom⟩
+  | bottom => exact ⟨False.elim, fun impossible => nomatch impossible⟩
+  | implies a b left right =>
+    exact ⟨fun code => implication_bool.mpr (fun ea =>
+      (right world).mp (code world (model.reflexive world) ((left world).mpr ea))),
+      fun verdict later _ input => (right later).mpr (implication_bool.mp verdict ((left later).mp input))⟩
+  | both a b left right =>
+    exact ⟨fun pair => and_bool.mpr ⟨(left world).mp pair.1, (right world).mp pair.2⟩,
+      fun verdict => ⟨(left world).mpr (and_bool.mp verdict).1, (right world).mpr (and_bool.mp verdict).2⟩⟩
+  | either a b left right =>
+    exact ⟨fun regions => or_bool.mpr (regions.elim
+      (fun first => .inl ((left world).mp first)) (fun second => .inr ((right world).mp second))),
+      fun verdict => (or_bool.mp verdict).elim
+        (fun first => .inl ((left world).mpr first)) (fun second => .inr ((right world).mpr second))⟩
+
+private def oneWorld : Model Unit where
+  accesses _ _ := True
+  reflexive _ := True.intro
+  transitive _ _ := True.intro
+  holdsAtom _ _ := False
+  atomPersists _ v := v
+
+theorem closed_substitution_is_derivable_iff_true (split : ∀ p : Prop, p ∨ ¬ p)
+    (val : Nat → Bool) (formula : Proposition) :
+    Deduces [] (substituteConstants val formula) ↔ evaluates val formula = true := by
+  constructor
+  · intro derivation
+    exact (constant_substitution_has_same_value oneWorld () val formula).mp
+      (propositional_soundness derivation oneWorld () (fun _ inEmpty => nomatch inEmpty))
+  · intro verdict
+    exact propositional_kripke_completeness split
+      (fun _ model world _ => (constant_substitution_has_same_value model world val formula).mpr verdict)
+
+def variableIndices : Proposition → List Nat
+  | .atom index => [index]
+  | .bottom => []
+  | .implies a b | .both a b | .either a b => variableIndices a ++ variableIndices b
+
+def excludedAtom (index : Nat) : Proposition :=
+  .either (.atom index) ((.atom index : Proposition).neg)
+
+/-- Agreement at the root about the relevant atoms forces each extension to
+    compute the same Boolean truth values for all subformulas. -/
+theorem decided_atoms_give_boolean_forcing {World : Type} (model : Model World)
+    (root : World) (val : Nat → Bool) (formula : Proposition)
+    (atomic : ∀ i ∈ variableIndices formula, ∀ w, model.accesses root w →
+      (forces model w (.atom i) ↔ val i = true)) :
+    ∀ w, model.accesses root w → (forces model w formula ↔ evaluates val formula = true) := by
+  induction formula with
+  | atom index => exact atomic index (.head _)
+  | bottom => exact fun _ _ => ⟨False.elim, fun impossible => nomatch impossible⟩
+  | both _ _ ihA ihB =>
+    intro w accessible
+    have left := ihA (fun i mem => atomic i (List.mem_append_left _ mem)) w accessible
+    have right := ihB (fun i mem => atomic i (List.mem_append_right _ mem)) w accessible
+    exact ⟨fun both => and_bool.mpr ⟨left.mp both.1, right.mp both.2⟩,
+      fun truth => ⟨left.mpr (and_bool.mp truth).1, right.mpr (and_bool.mp truth).2⟩⟩
+  | either _ _ ihA ihB =>
+    intro w accessible
+    have left := ihA (fun i mem => atomic i (List.mem_append_left _ mem)) w accessible
+    have right := ihB (fun i mem => atomic i (List.mem_append_right _ mem)) w accessible
+    exact ⟨fun divided => or_bool.mpr (divided.elim
+      (fun hit => .inl (left.mp hit)) (fun hit => .inr (right.mp hit))),
+      fun truth => (or_bool.mp truth).elim (fun hit => .inl (left.mpr hit))
+        (fun hit => .inr (right.mpr hit))⟩
+  | implies _ _ ihA ihB =>
+    intro w accessible
+    have left := ihA (fun i mem => atomic i (List.mem_append_left _ mem))
+    have right := ihB (fun i mem => atomic i (List.mem_append_right _ mem))
+    exact ⟨fun descent => implication_bool.mpr (fun a =>
+      (right w accessible).mp (descent w (model.reflexive w) ((left w accessible).mpr a))),
+      fun verdict later laterAccess premise =>
+        let fromRoot := model.transitive accessible laterAccess
+        (right later fromRoot).mpr (implication_bool.mp verdict ((left later fromRoot).mp premise))⟩
+
+theorem boolean_validity_derives_with_finite_classical_inputs
+    (decideMeta : ∀ p : Prop, Decidable p) (formula : Proposition)
+    (valid : ∀ val, evaluates val formula = true) :
+    Deduces ((variableIndices formula).map excludedAtom) formula := by
+  have split : ∀ p : Prop, p ∨ ¬ p := fun p =>
+    match decideMeta p with
+    | .isTrue pos => .inl pos
+    | .isFalse denied => .inr denied
+  apply propositional_kripke_completeness split
+  intro World model root premises
+  let val : Nat → Bool := fun index =>
+    match decideMeta (forces model root (.atom index)) with
+    | .isTrue _ => true
+    | .isFalse _ => false
+  have mem_map {i : Nat} {xs : List Nat} (mem : i ∈ xs) : excludedAtom i ∈ xs.map excludedAtom := by
+    induction mem with
+    | head => exact .head _
+    | tail _ _ ih => exact .tail _ ih
+  have atomic : ∀ i ∈ variableIndices formula, ∀ w, model.accesses root w →
+      (forces model w (.atom i) ↔ val i = true) := by
+    intro i member w access
+    have casesAtRoot := premises (excludedAtom i) (mem_map member)
+    unfold val
+    cases decideMeta (forces model root (.atom i)) with
+    | isTrue forced =>
+      exact ⟨fun _ => rfl, fun _ => model.atomPersists access forced⟩
+    | isFalse fails =>
+      exact ⟨fun atW => casesAtRoot.elim (fun yes => (fails yes).elim)
+        (fun no => (no w access atW).elim), fun impossible => nomatch impossible⟩
+  exact (decided_atoms_give_boolean_forcing model root val formula atomic root (model.reflexive root)).mpr
+    (valid val)
+
+def curried : List Proposition → Proposition → Proposition
+  | [], result => result
+  | first :: rest, result => .implies first (curried rest result)
+
+theorem curried_boolean (val : Nat → Bool) (premises : List Proposition) (result : Proposition) :
+    evaluates val (curried premises result) = true ↔
+      ((∀ premise ∈ premises, evaluates val premise = true) → evaluates val result = true) := by
+  induction premises with
+  | nil => exact ⟨fun h _ => h, fun h => h (fun _ member => nomatch member)⟩
+  | cons first rest ih =>
+    exact ⟨fun h all => ih.mp (implication_bool.mp h (all _ (.head _)))
+        (fun p mem => all p (.tail _ mem)),
+      fun use => implication_bool.mpr (fun given => ih.mpr
+        (fun others => use (below_head given others)))⟩
+
+/-- A finite intuitionistically admissible rule is a classical consequence.
+    The only extra premises are the finitely many atomic instances of excluded
+    middle occurring in the curried implication. -/
+theorem admissible_intuitionistic_rule_is_classically_derivable
+    (decideMeta : ∀ p : Prop, Decidable p) (premises : List Proposition) (result : Proposition)
+    (admissible : ∀ substitution : Nat → Proposition,
+      (∀ p ∈ premises, Deduces [] (substituteAtoms substitution p)) →
+      Deduces [] (substituteAtoms substitution result)) :
+    Deduces ((variableIndices (curried premises result)).map excludedAtom)
+      (curried premises result) := by
+  have split : ∀ p : Prop, p ∨ ¬ p := fun p =>
+    match decideMeta p with
+    | .isTrue pos => .inl pos
+    | .isFalse denied => .inr denied
+  apply boolean_validity_derives_with_finite_classical_inputs decideMeta
+  intro val
+  apply (curried_boolean val premises result).mpr
+  intro inputs
+  exact (closed_substitution_is_derivable_iff_true split val result).mp
+    (admissible _ (fun p mem =>
+      (closed_substitution_is_derivable_iff_true split val p).mpr (inputs p mem)))
+
+def ClassicallyProvable (formula : Proposition) : Prop :=
+  Deduces ((variableIndices formula).map excludedAtom) formula
+
+private theorem classical_proof_has_boolean_value (formula : Proposition)
+    (proof : ClassicallyProvable formula) (val : Nat → Bool) :
+    evaluates val formula = true := by
+  let model : Model Unit := { oneWorld with
+    holdsAtom := fun _ i => val i = true
+    atomPersists := fun _ verdict => verdict }
+  have atomic : ∀ i ∈ variableIndices formula, ∀ w, model.accesses () w →
+      (forces model w (.atom i) ↔ val i = true) := fun _ _ _ _ => Iff.rfl
+  have premises : ∀ f ∈ (variableIndices formula).map excludedAtom, forces model () f := by
+    intro f inContext
+    have split : ∀ i, forces model () (excludedAtom i) := by
+      intro i
+      cases verdict : val i with
+      | true => exact .inl verdict
+      | false => exact .inr (fun _ _ forced => Bool.noConfusion (verdict.symm.trans forced))
+    suffices ∀ {indices : List Nat}, f ∈ indices.map excludedAtom → forces model () f from
+      this inContext
+    intro indices present
+    induction indices with
+    | nil => exact nomatch present
+    | cons i tail ih =>
+      cases present with
+      | head => exact split i
+      | tail _ mem => exact ih mem
+  exact (decided_atoms_give_boolean_forcing model () val formula atomic () True.intro).mp
+    (propositional_soundness proof model () premises)
+
+theorem classical_propositional_structural_completeness
+    (decideMeta : ∀ q : Prop, Decidable q) (premises : List Proposition) (result : Proposition)
+    (admissible : ∀ substitution : Nat → Proposition,
+      (∀ p ∈ premises, ClassicallyProvable (substituteAtoms substitution p)) →
+      ClassicallyProvable (substituteAtoms substitution result)) :
+    ClassicallyProvable (curried premises result) := by
+  have split : ∀ q : Prop, q ∨ ¬ q := fun q =>
+    match decideMeta q with
+    | .isTrue pos => .inl pos
+    | .isFalse denied => .inr denied
+  apply boolean_validity_derives_with_finite_classical_inputs decideMeta
+  intro val
+  apply (curried_boolean val premises result).mpr
+  intro values
+  have derivation : ClassicallyProvable (substituteConstants val result) :=
+    admissible _ (fun p mem => weakening
+      ((closed_substitution_is_derivable_iff_true split val p).mpr (values p mem))
+      (fun _ empty => nomatch empty))
+  exact (constant_substitution_has_same_value oneWorld () val result).mp
+    (have boolValue := classical_proof_has_boolean_value _ derivation (fun _ => false)
+     have evaluationForEmpty : ∀ f, forces oneWorld () f ↔ evaluates (fun _ => false) f = true :=
+       fun f => decided_atoms_give_boolean_forcing oneWorld () (fun _ => false) f
+         (fun _ _ _ _ => ⟨False.elim, fun no => Bool.noConfusion no⟩) () True.intro
+     (evaluationForEmpty _).mpr boolValue)
+
+#print axioms constant_substitution_has_same_value
+#print axioms closed_substitution_is_derivable_iff_true
+#print axioms boolean_validity_derives_with_finite_classical_inputs
+#print axioms admissible_intuitionistic_rule_is_classically_derivable
+#print axioms classical_propositional_structural_completeness
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
