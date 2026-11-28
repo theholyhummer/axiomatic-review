@@ -2415,15 +2415,22 @@
     "evidence": [
       "document:00770",
       "document:00776",
-      "document:00778"
+      "document:00778",
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00771",
+      "document:00773",
+      "formal/BookProofs.lean#changed_reading_identifies_both_reports",
+      "formal/BookProofs.lean#contextual_change_consistent_with_determination"
     ],
-    "inference_effect": "يرد ثبوت تغيّر معين في عين الجهة إلى تعيّن متعلق المقابلة في طرفيها",
-    "dependent_review": "review/preliminaries-minus-one.md",
+    "inference_effect": "إثبات التعيين في مورد تغير القراءة مع إمكان اختلاف القراءتين",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل",
     "runs": [
       {
         "run": 1,
         "old": "35 فلا يتعيّن ما الذي تغيّر من المقام الأول إلى المقام الثاني. (بالاستناد إلى القضية صفر 1، الخطوة 34).",
-        "new": "35 جهة التغيّر المدّعى هي جهة المقابلة بين ما نُسب إلى المقام الأول وما نُسب إلى الثاني، فانتفاء تمام تعيُّن الطرفين في هذه الجهة يمنع تعيين ما تغيّر بينهما فيها (بالاستناد إلى الخطوتين 28 و34)."
+        "new": "35 نسبة تغيّر المعنى بين المقامين تحتاج دليلًا على تعيين ما قورن في المقام الأول وما قورن في الثاني. ففرض فقد تعيين أحدهما في جهة المقابلة يرفع مادة هذه النسبة بعينها. وإذا ثبت المتعيّنان واختلفا، ثبت تغيّر القراءة من جهة اختلافهما (خطوة، ٢٩ و٣١ والقضية صفر ١ الخطوات ٣ إلى ٥)."
       }
     ]
   },
@@ -12170,7 +12177,7 @@
       {
         "run": 1,
         "old": "اعتراض و: لا توجد مسلمات سابقة، ومع ذلك تستعمل ت1 وت2 وت3. الجواب: ت1 وت2 وت3 تعريفات مثبتة الاستعمال في الكتاب، ولا تحمل قضية موضوعية عن ضرورة ق ولا عن التأسيسية. ولنفرض أن كل تعريف هو مسلمة قضوية (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون التعريف دعوى وجود أو صدق، أو تعيينا للفظ (حصر). هذه الحدود من النوع الثاني.",
-        "new": "اعتراض و: لا توجد مسلمات سابقة، ومع ذلك تستعمل ت1 وت2 وت3. الجواب. ١ ت1 يعيّن النقيض بوصفه رفعًا قاطعًا لعين الحكم في الجهة نفسها، وت2 يعيّن المحال الواقع من اجتماع الطرفين (القضيتان صفر 2 وصفر 3). ٢ ت3 يستعمل الاشتقاق الموجب المحفوظ عند رد فرض النقيض، كما في قضيتي صفر 6 وصفر 7. ٣ لو جُعلت هذه الحدود مثبتة لمصدر د أو لضرورته بمجرد أسمائها، لكان ذلك استعمالًا لقضية لم تدخل في مواد التحويل، وهي المواد المعينة في الخطوات 5 إلى 10."
+        "new": "اعتراض و في بدء الاستدلال. ١ تعيين الحكم وموضوعه وجهته يثبت من الحكم المعطى في القضية صفر ١. وقلب قطبيته مع حفظ هذه البيانات يعيّن طرف ت١، ومع ثبوت الطرفين وإعمال النفي القاطع في الموجب يحصل المحال في الجهة نفسها (القضية صفر ٢، الخطوات ٣ إلى ٥ وت١ الخطوتان ١ و٢ والقضية صفر ٣ الخطوتان ٣ و٤). ٢ وأخذ المحال لإسقاط فرض مضاف مع حفظ الاشتقاق الموجب هو ت٣ بعد إتمام مادتها في القضيتين صفر ٦ وصفر ٧ (ت٣ الخطوات ١ إلى ٥). ٣ أما استرداد موجب لم يكن له اشتقاق محفوظ، فيقوم في ق٢ بالقطع المبين في الخطوة ٨/٣. ويُطلب دليل الحكم العام بامتناع اجتماع النقيضين في قبلي ناقص ٢ (نتيجة، ق٢ ٨/٣ و٨/٥ ومسلمة م)."
       }
     ],
     "evidence": [
@@ -12182,10 +12189,32 @@
       "document:00515",
       "document:00531",
       "document:00609",
-      "document:00614"
+      "document:00614",
+      "document:00435",
+      "document:00436",
+      "document:00457",
+      "document:00458",
+      "document:00463",
+      "document:00464",
+      "document:00475",
+      "document:00476",
+      "document:00510",
+      "document:00511",
+      "document:00521",
+      "document:00522",
+      "document:00523",
+      "document:00528",
+      "document:00529",
+      "document:00530",
+      "document:00532",
+      "document:00581",
+      "formal/BookProofs.lean#reversal_gives_opposition",
+      "formal/BookProofs.lean#opposed_warrants_do_not_survive_together",
+      "formal/BookProofs.lean#defeating_added_hypothesis_does_not_remove_original",
+      "formal/BookProofs.lean#lk_step_eight"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تعليل ترتيب الاستناد من جهة النفي والاشتقاق الموجب وتمييز حكم امتناع الاجتماع العام",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
   },
   {
     "locator": "document:00705",
@@ -25135,5 +25164,756 @@
     ],
     "inference_effect": "حصر نتيجة حذف الفرض في رد الزيادة وفي الطريق المعين",
     "dependent_review": "review/preliminaries-minus-one.md#مقابلة-التحويل-والتأسيسية-والدور"
+  },
+  {
+    "locator": "document:00398",
+    "para_id": "1392DBD5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الشرط او اللزوم",
+        "new": "الشرط داخل القضية، وهو إثبات التالي على فرض المقدّم."
+      }
+    ],
+    "evidence": [
+      "document:00399",
+      "document:00408",
+      "formal/BookProofs.lean#implication_internalizes_a_discharged_premise"
+    ],
+    "inference_effect": "تعيين وجه الشرط داخل القضية",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00400",
+    "para_id": "4873AEDB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الاستلزام",
+        "new": "الانتقال من المقدّم إلى التالي في الاستدلال، مع بيان قاعدة الانتقال في موضعه."
+      }
+    ],
+    "evidence": [
+      "document:00397",
+      "document:00398",
+      "document:00407",
+      "document:00410",
+      "formal/BookProofs.lean#implication_internalizes_a_discharged_premise"
+    ],
+    "inference_effect": "تعيين رمز الاستلزام في وصف الانتقال ورده الى دليله",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00410",
+    "para_id": "429C2177",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اللزوم الدلالي",
+        "new": "اللزوم الدلالي، وهو ثبوت التالي في كل تقويم يحقق جميع ما في السياق بحسب الدلالة المعينة."
+      }
+    ],
+    "evidence": [
+      "document:00407",
+      "document:00408",
+      "document:00409",
+      "document:00412",
+      "formal/BookProofs.lean#SemanticallyEntails",
+      "formal/BookProofs.lean#syntactic_derivation_entails_in_the_model"
+    ],
+    "inference_effect": "بيان دلالة اللزوم ومغايرته لقابلية الاشتقاق",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00450",
+    "para_id": "56CAE37A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تعريف الشاهد هنا تعريف ضمني كاشف لمعنى اللفظ بعد ثبوت القضية صفر 1، وليس أصلا برهانيا مستقلا، ولا مقدمة قضوية، ولا جزءا من سلسلة الاستناد. ولن يستند إليه لاحقا في إثبات أي نتيجة. ووظيفته محصورة في ضبط المقصود بلفظ الشاهد، بحيث يكون استعماله اللاحق مفهوما من غير أن يضيف مادة جديدة إلى البرهان. فإذا ورد شاهد في مبرهنة لاحقة، وجب أن يستند إثبات تحققه إلى القضية أو الخطوة التي تثبت المورد والمحمول نفسه، لا إلى هذا التعريف الضمني. وبذلك يبقى التعريف شارحا للاستعمال فقط، وتبقى القوة البرهانية كلها في المواد المثبتة استقلالا عنه.",
+        "new": "تسمية المورد المعيّن شاهدًا ترجع إلى تحقق المحمول فيه. وكل إحالة لاحقة إلى هذا الحد تعيّن معنى الشاهد، وأما ثبوت الشهادة فيحتاج إلى دليل على المحمول في المورد نفسه، ثم يدخل الوجود بذلك المورد (نتيجة، الخطوات ٢ إلى ٥ من إثبات انضباط الحد)."
+      }
+    ],
+    "evidence": [
+      "document:00439",
+      "document:00442",
+      "document:00443",
+      "document:00444",
+      "document:00445",
+      "formal/BookProofs.lean#witness_exists"
+    ],
+    "inference_effect": "تمييز الاستناد إلى حد الشاهد من استدعاء دليل ثبوته",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00489",
+    "para_id": "4D4DF060",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 استعماله مقدمة في انتقال لاحق يقتضي إبقاءه عاملا في تلك الجهة (بالاستناد إلى الخطوة 1).",
+        "new": "2 إذا كان الحكم مقدّمة في انتقال، نزّل الاشتقاق تلك المقدّمة بقيدها الذي ثبت به الحكم. وتطبيقها على موضوع أو جهة مغايرة يحتاج إلى ما يثبت جواز التعدية (خطوة، ١ والقضية صفر ٢ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00457",
+      "document:00458",
+      "document:00488",
+      "formal/BookProofs.lean#accepted_premise_acts_in_its_reported_respect"
+    ],
+    "inference_effect": "تقييد استبقاء المقدمة بالجهة التي ثبتت فيها",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00491",
+    "para_id": "4B98972D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 فثبتت القضية صفر 4 (بالاستناد إلى القضية صفر 1).",
+        "new": "4 فثبت أن قبول الحكم في الانتقال هو بقاؤه مقدّمة عاملة بقيد الجهة التي أُخذ فيها (نتيجة، ١ إلى ٣)."
+      }
+    ],
+    "evidence": [
+      "document:00488",
+      "document:00489",
+      "document:00490",
+      "formal/BookProofs.lean#accepted_premise_acts_in_its_reported_respect"
+    ],
+    "inference_effect": "ربط نتيجة تعريف القبول بثبوت عمل المقدمة في انتقال الاستدلال",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00752",
+    "para_id": "6F767508",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 إما أن يدخل ذلك في تعيين المضمون أو الجهة، أو يسلب أصل التعيّن عن الحكم. (حصر).",
+        "new": "10 إذا دخل المقام أو القصد أو غيرهما في التحديد، نختبر حاصل التعيين في الاعتراض القائم: هل ثبت المضمون والمتعلق والجهة جميعًا بالمقدار الذي يصح به وصف الاعتراض، أو سُلب هذا الاجتماع؟ وقد يبقى بعض هذه البيانات مع سلب اجتماعها (تحرير محل الاختبار، ٩ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00751",
+      "document:00754",
+      "document:00759",
+      "formal/BookProofs.lean#denying_full_determination_need_not_remove_each_component",
+      "formal/BookProofs.lean#interpreted_use_has_coordinates"
+    ],
+    "inference_effect": "استيعاب التعيين الجزئي في اختبار اجتماع الشروط",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00807",
+    "para_id": "6F6B384C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 إما أن يكون السكوت مجرد غياب للفعل التعبيري، أو يكون في مقام مخصوص دالا على رفض، أو وقف، أو امتناع، أو موافقة. (حصر).",
+        "new": "2 نأخذ في السكوت قدر غياب التلفظ، ونفحص ما تتيحه قراءة المقام من تعيين الفعل المسكوت به ومتعلقه. فمن أثبت للسكوت اعتمادًا أو رفضًا أو وقفًا أو امتناعًا في مقام، كان عليه أن يعيّن من أين ثبت هذا الوصف في ذلك المقام (تحرير محل الاعتراض، ١ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00805",
+      "document:00806",
+      "formal/BookProofs.lean#expressed_response_supplies_coordinates",
+      "formal/BookProofs.lean#one_silence_can_express_distinct_roles"
+    ],
+    "inference_effect": "تعيين الفرق بين غياب التلفظ ودور السكوت المتعين",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00811",
+    "para_id": "0DCC72DC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إما أن يتعيّن من نفس السكوت أي واحد من هذه الأوصاف هو المقصود، أو لا يتعيّن. (حصر).",
+        "new": "6 محل اختبار دلالة غياب التلفظ بنفسه أن نحفظ الغياب في مقامين يمكن أن يختلف حكم السكوت فيهما، ثم نفحص هل يثبت من هذا القدر المشترك فعل بعينه (خطوة، ٣ إلى ٥ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00808",
+      "document:00809",
+      "document:00810",
+      "document:00814",
+      "formal/BookProofs.lean#one_silence_can_express_distinct_roles"
+    ],
+    "inference_effect": "إقامة اختبار اختلاف التعليق والرفض مع حفظ نفس الغياب",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00832",
+    "para_id": "74CF1B38",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 فيثبت أن دلالة السكوت التداولية متوقفة على تعيّنها من المقام. (بالاستناد إلى الخطوات 17 إلى 26).",
+        "new": "27 ثبت أن استعمال السكوت دليلًا على اعتراض معين يتوقف على تعيين محل الاعتراض وطريق دلالته في المقام. فإذا ثبت في مقام تعليق الحكم عُرف متعلَّق التعليق من ذلك المقام، ويحتاج إسناد الرفع القاطع إليه إلى قيام دليل الرفع من عين الجهة (نتيجة، ١٧ إلى ٢٦ وت١ الخطوتان ١ و٢)."
+      }
+    ],
+    "evidence": [
+      "document:00463",
+      "document:00464",
+      "document:00822",
+      "document:00823",
+      "document:00824",
+      "document:00825",
+      "document:00826",
+      "document:00827",
+      "document:00828",
+      "document:00829",
+      "document:00830",
+      "document:00831",
+      "formal/BookProofs.lean#expressed_response_supplies_coordinates",
+      "formal/BookProofs.lean#blank_response_supplies_no_targeted_role",
+      "formal/BookProofs.lean#one_silence_can_express_distinct_roles"
+    ],
+    "inference_effect": "فصل تعيين متعلق تعليق الحكم من إثبات نفيه القاطع",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00910",
+    "para_id": "4369A8CE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 وإلا لزم من كل إضافة جديدة إلى المعيّن سلب جميع ما ثبت له قبلها. (بالاستناد إلى الخطوة 29).",
+        "new": "30 وإذا زعم أن كل تعدد في جهات التعيين يرفع هوية صاحبها من جهة انتسابها إليه، لزم منه ذلك في نفس الإضافة التي تعيّن بها هذا التعدد، فيكون الفحص في حفظ متعلق هذه الإضافة بعينه (خطوة، ٢٨ و٢٩ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00908",
+      "document:00909",
+      "formal/BookProofs.lean#difference_in_respect_keeps_same_judgment_subject"
+    ],
+    "inference_effect": "رفع الانتقال إلى سلب كل الصفات وتعيين ما يختبر في محل الهوية",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00917",
+    "para_id": "79C14373",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 فيلزم من فرض أن كل اختلاف يرفع الهوية أن الاختلاف نفسه يحتاج الهوية التي قيل إنه يرفعها. (بالاستناد إلى الخطوات 31 إلى 36).",
+        "new": "37 إذا عُيّنت الإضافة اختلافًا لهذا المعيّن، أثبتت نسبتها إليه بعينه من جهة تعلقها به. والملازمة المفروضة في ٣٠ و٣١ تسلب حفظه على أنه طرف نفس تلك النسبة، فيجتمع إثبات الحفظ ورفعه في نفس الجهة (خطوة، ٣٠ و٣١ و٣٥ و٣٦ والقضية صفر ٢ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00456",
+      "document:00457",
+      "document:00458",
+      "document:00910",
+      "document:00911",
+      "document:00915",
+      "document:00916",
+      "formal/BookProofs.lean#same_subject_carries_both_states",
+      "formal/BookProofs.lean#opposed_warrants_do_not_survive_together"
+    ],
+    "inference_effect": "حصر حد التناقض في حفظ المتعلق عند نسبة الاختلاف",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00926",
+    "para_id": "6EDBA971",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "46 فيلزم أن تكون الهوية رفعا قاطعا للاختلاف، وأن يكون الاختلاف رفعا قاطعا للهوية. (بالاستناد إلى ت1، الخطوتين 44، 45).",
+        "new": "46 تنزيل الشمول المفروض في ٤٤ على التغاير المذكور في ٤٥ يقتضي جعله رفعًا لتعيّن مدلول الهوية الذي وقع عليه الحكم بالتغاير. فيُطلب في هذا التنزيل دليل أن ذلك التغاير يرفع عين التعيين في نفس الجهة (خطوة، ٤٤ و٤٥ وت١ الخطوتان ١ و٢)."
+      }
+    ],
+    "evidence": [
+      "document:00463",
+      "document:00464",
+      "document:00924",
+      "document:00925",
+      "formal/BookProofs.lean#opposition_presupposes_matching_coordinates",
+      "formal/BookProofs.lean#coordinates_mismatch_precludes_opposition"
+    ],
+    "inference_effect": "تعيين اقوى شق في فرض التغاير واختبار اتحاد متعلق الرفع",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00928",
+    "para_id": "2FADC167",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "48 فيثبت حفظ تعيّن الطرفين في نفس الحكم الذي يراد منه إبطال أصل حفظ التعيّن. (بالاستناد إلى الخطوة 47).",
+        "new": "48 وفي نفس هذا التنزيل ثبت تعيّن مورد الرفع بالقدر الذي أمكن به إسناده إلى مدلول الهوية بعينه، فلو سُلب أصل ذلك التعيّن من جهة النسبة نفسها لسُلب شرط وقوع التنزيل المأخوذ في ٤٦ (خطوة، ٤٦ و٤٧ والقضية صفر ٢ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00456",
+      "document:00457",
+      "document:00458",
+      "document:00926",
+      "document:00927",
+      "formal/BookProofs.lean#opposition_presupposes_matching_coordinates"
+    ],
+    "inference_effect": "تعيين شرط صدق انتساب الرفع للمورد المحفوظ",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00929",
+    "para_id": "37E14FC8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "49 فيجتمع استعمال الهوية شرطا لتعيّن الرفع مع رفع كل هوية بالتغاير، وهو محال. (بالاستناد إلى ت2، الخطوتين 44، 48).",
+        "new": "49 إذا حُمل عموم ٤٤ على إسقاط أصل تعيّن المورد في كل تغاير، سلب في ٤٨ عين التعيّن العامل في نسبة الرفع. وفي الاقتصار على تغاير جهتين يبقى المورد معيّنًا مع اختلاف جهتيه، فيبطل جعل هذا التغاير نقيضًا له من جهة نسبته إلى نفسه (نتيجة، ٣٦ إلى ٤٠ و٤٤ و٤٨ وت١ وت٢)."
+      }
+    ],
+    "evidence": [
+      "document:00916",
+      "document:00917",
+      "document:00918",
+      "document:00919",
+      "document:00920",
+      "document:00924",
+      "document:00928",
+      "formal/BookProofs.lean#difference_in_respect_keeps_same_judgment_subject",
+      "formal/BookProofs.lean#coordinates_mismatch_precludes_opposition"
+    ],
+    "inference_effect": "إبطال عموم حمل كل تغاير على رفع التعيين مع حفظ مورد الاختلاف",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00956",
+    "para_id": "095FED2F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "76 هذا التقرير نفسه يصرح ببقاء الهوية داخل الاختلاف، وقد قرر هيغل أن الهوية عند دخولها في الاختلاف تحفظ نفسها فيه. (بالاستناد إلى الخطوة 75).",
+        "new": "76 يؤخذ تقرير الخطوة ٧٥ على الوجه المفروض فيه، وهو إثبات اشتمال الهوية على الاختلاف مع بقاء ما يُنسب إليه هذا الاشتمال. وتُفحص دلالة هذا التقرير بعينه في الخطوات الآتية (فرض مادة الاعتراض، ٧٥ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00955",
+      "formal/BookProofs.lean#same_retained_reference_does_not_decide_every_determination"
+    ],
+    "inference_effect": "تعليق فحص مضمون الهوية والاختلاف على تقريره المدعى في الاعتراض",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00991",
+    "para_id": "76C77DAF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "111 ثم إما أن يكون الوجود واللاوجود ثابتين من الجهة نفسها على المعيّن نفسه، أو تكون جهة كل منهما مختلفة. (حصر).",
+        "new": "111 موضع التناقض المقصود هو اجتماع الوجود ورفعه على الموضوع نفسه وفي المكان والزمان والجهة أنفسها من حيث أخذت في القضية. فليثبت المدّعي هذا الاجتماع بتمام بياناته، وإلا جرى فحص القيد الذي اختلّ في نسبة الحكمين (تحرير محل الاختبار، ١٠٥ و١٠٩ وت١ والقضية صفر ٢ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00456",
+      "document:00457",
+      "document:00458",
+      "document:00985",
+      "document:00989",
+      "formal/BookProofs.lean#opposition_presupposes_matching_coordinates",
+      "formal/BookProofs.lean#unity_of_motion_coordinates_requires_time_match"
+    ],
+    "inference_effect": "تعيين جميع احداثيات التناقض في دعوى الحركة",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00992",
+    "para_id": "5E2DA77F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "112 لنفترض أن جهة كل منهما مختلفة. (بالاستناد إلى الخطوة 111).",
+        "new": "112 افرض أن أحد قيدي الموضوع والمحل، أو أحد قيدي الزمان والجهة، مغاير في الحكمين (فرض اختلال بعض اتحاد البيانات، ١١١)."
+      }
+    ],
+    "evidence": [
+      "document:00991",
+      "formal/BookProofs.lean#coordinates_mismatch_precludes_opposition"
+    ],
+    "inference_effect": "تعيين الشق الذي ينتفي فيه اتحاد محل الحمل",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00993",
+    "para_id": "187F95F8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "113 فلا يوجد نقض لت1، لأن شرط وحدة الجهة غير متحقق. (بالاستناد إلى ت1، الخطوة 112).",
+        "new": "113 فاختلف قيد معتبر في نسبة الرفع إلى عين الموجب، فلا يثبت من هذين التقريرين التناقض المعيّن في ت١ (نتيجة، ١١١ و١١٢ وت١ الخطوتان ١ و٢)."
+      }
+    ],
+    "evidence": [
+      "document:00463",
+      "document:00464",
+      "document:00991",
+      "document:00992",
+      "formal/BookProofs.lean#coordinates_mismatch_precludes_opposition"
+    ],
+    "inference_effect": "رد دعوى التناقض مع تغير احد القيود المعتبرة",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00994",
+    "para_id": "71A914F8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "114 ولنفرض أنهما ثابتان من الجهة نفسها على المعيّن نفسه. (بالاستناد إلى الخطوة 111).",
+        "new": "114 افرض اتحاد الموضوع والمكان والزمان والجهة جميعًا، ووقوع الوجود ورفعه القاطع في ذلك المورد المعيّن (فرض تحقق مادة التناقض، ١١١ وت١ الخطوتان ١ و٢)."
+      }
+    ],
+    "evidence": [
+      "document:00463",
+      "document:00464",
+      "document:00991",
+      "formal/BookProofs.lean#opposition_presupposes_matching_coordinates"
+    ],
+    "inference_effect": "صورتا الاجتماع والرفع على كامل الاحداثيات",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:01011",
+    "para_id": "58FE60B4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "131 فقد ثبت تميّز الحدين وثبات نسبة كل واحد منهما بما يسمح بالحكم بالتلازم. (بالاستناد إلى القضية صفر 1، الخطوة 130).",
+        "new": "131 فقد عُيّن كل موضع من موضعي النسبة، وعرف ما أحيل إليه عند الحكم بالتلازم. ويثبت التمايز بين متعلّقيهما حيث دل مضمون التقرير عليه، لأن تعدد موضعي الإحالة واقع حتى حين تتعلق النسبة بالشيء ونفسه (خطوة، ١٣٠ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:01010",
+      "formal/BookProofs.lean#a_relation_can_hold_between_a_referent_and_itself"
+    ],
+    "inference_effect": "تمييز اختلاف طرفي النسبة وظيفة من اختلاف المصداقين",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:01012",
+    "para_id": "31D0B913",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "132 والتلازم بين متعيّنين يقتضي هوية كل طرف بمقدار يميّزه من الآخر. (بالاستناد إلى الخطوة 131).",
+        "new": "132 الحكم بالتلازم يحفظ تعيّن ما تعلقت به كل إحالة في نفس التقرير. وفي الفرض ١٢٦ تعلقت الإحالتان بمدلولي الهوية والاختلاف، فيبقى تعيينهما من جهة ما وقع به الحكم بالتلازم (نتيجة، ١٢٦ و١٣١ والقضية صفر ١ الخطوات ٣ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:01006",
+      "document:01011",
+      "formal/BookProofs.lean#a_relation_can_hold_between_a_referent_and_itself"
+    ],
+    "inference_effect": "حفظ مرجع كل موضع للحكم بدل افتراض اختلاف المتعلقين في كل نسبة",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00377",
+    "para_id": "1FB886B9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تنويه ما ثبت قبل هذا الباب: لم يثبت في هذا الباب شيء سابق، فلا تستعمل فيه قضية سابقة عن الضرورة، ولا قضية سابقة عن التأسيسية، ولا حكم سابق بأن كل تبرير ينتهي إلى أصل",
+        "new": "تنويه في ابتداء الباب. يبدأ البرهان من نفس الحكم المعطى في القضية صفر ١، وتستعمل في التحويل مقدمات د من حيث ثبت اشتقاقه بها. ويُعيَّن مستند كل قاعدة استدلالية عند تطبيقها. أما التأسيسية ومنشأ تسويغ مقدمات د فموضع البحث فيهما عند الاستعمال اللاحق، كما تفصل ق٥ وق٦ (تنويه الاستناد، القضية صفر ١ الخطوات ١ إلى ٥ والبرهان المركزي ٥ إلى ١٠ وق٥ ٣ و٤)."
+      },
+      {
+        "run": 2,
+        "old": "،",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "فما ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "يذكر قبل المبرهنات من حدود هو من التعريفات المثبت استعمالها في الكتاب نفسه، ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "بالتالي لا",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " ي",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "جب أن ت",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "عامل بوصفه مقدمة قضوية مستخرجة منها النتيجة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00433",
+      "document:00434",
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "document:00609",
+      "document:00611",
+      "document:00612",
+      "document:00613",
+      "document:00614",
+      "document:00665",
+      "document:00666",
+      "formal/BookProofs.lean#q5_transform_without_foundational_judgment",
+      "formal/BookProofs.lean#omitted_subject_matter_is_not_its_refutation"
+    ],
+    "inference_effect": "ضبط بدء الاشتقاق والمواد المعطاة وقاعدة الاستناد",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00384",
+    "para_id": "442F5061",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وهذا لن يمنع أنه من الصفر.",
+        "new": "قوة الانتقال من اشتقاقه، ويعيّن الرمز صورة السياق والنتيجة التي يجري عليها الفحص."
+      }
+    ],
+    "evidence": [
+      "document:00381",
+      "document:00408",
+      "document:00410",
+      "document:00625",
+      "formal/BookProofs.lean#syntactic_derivation_entails_in_the_model",
+      "formal/BookProofs.lean#a_closed_proof_requires_no_contextual_fact"
+    ],
+    "inference_effect": "ضبط وظيفة الصياغة في الفحص ومرتبة اعتمادها",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00429",
+    "para_id": "2D13EE4E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا توجد مسلمات موضوعية سابقة.",
+        "new": "ما يُستعمل ابتداءً في القضية صفر ١ هو الحكم الحاضر، وفي كل برهان لاحق تعيَّن مقدمته وقاعدته بحسب موضعه (تنبيه الاستناد، القضية صفر ١ الخطوات ١ إلى ٥)."
+      }
+    ],
+    "evidence": [
+      "document:00433",
+      "document:00434",
+      "document:00435",
+      "document:00436",
+      "document:00437",
+      "formal/BookProofs.lean#arbitrary_judgment_determines_its_coordinates"
+    ],
+    "inference_effect": "حفظ دعوى الابتداء من واقعة الحكم وتعيين مآخذ المواد اللاحقة",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00544",
+    "para_id": "615B2B77",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا توجد مسلمات موضوعية سابقة في هذا الباب",
+        "new": "تؤخذ القواعد والمقدمات في هذا الباب بحسب جهات الاستناد المبينة قبل ت٣، ويستعمل التحويل د من حيث تحقق اشتقاقه. ويعود فحص دعوى الدور في ذلك إلى بيان الرتبة في التنويه السابق (تنبيه الاستناد، القضية صفر ٧ الخطوات ٥ إلى ٧ وت٣ الخطوات ١ إلى ٧)."
+      },
+      {
+        "run": 2,
+        "old": " ولاحظ التنويه الذي رددنا فيه مشكلة الدور والتسلسل على هذا.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00380",
+      "document:00521",
+      "document:00522",
+      "document:00523",
+      "document:00528",
+      "document:00529",
+      "document:00530",
+      "document:00531",
+      "document:00532",
+      "document:00533",
+      "document:00534",
+      "formal/BookProofs.lean#displayed_rank_orders_every_dependency",
+      "formal/BookProofs.lean#converted_proof_meets_t6"
+    ],
+    "inference_effect": "رد التنويه الى مادة ترتيب الاشتقاق من غير استيراد دعوى عن كل مسار تبريري",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00727",
+    "para_id": "306CEC33",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أحـ:",
+        "new": "اعتراض أحـ في وظيفة الرموز. يضبط الجدول اصطلاحها، ويستعملها المتن لتعيين السياق والجهة وصورة النتيجة في مواضع الفحص. ويُستخرج الحكم من خطوات البرهان المذكورة في كل موضع (جواب، جدول الرموز والبرهان المركزي ٢٠ و٢١)."
+      },
+      {
+        "run": 2,
+        "old": " ما زالت الرموز كثيرة. الجواب: الرموز في النص محصورة بالمكافئ المنطقي الواقع بعد الصياغة العربية، ولا تقوم مقام البرهان العربي.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00387",
+      "document:00408",
+      "document:00410",
+      "document:00624",
+      "document:00625",
+      "formal/BookProofs.lean#implication_internalizes_a_discharged_premise"
+    ],
+    "inference_effect": "تعيين دور الاصطلاح والصيغة في البرهان",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00694",
+    "para_id": "37EC4E60",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ث: المنطق البارا متسق يسمح بـ ق ونقيض ق، ولذلك لا يلزم من اجتماعهما المحال. الجواب: نفرض أن البارا اتساق ينفي كون ق ورفع ق القاطع نقيضين (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون سبب هذا النفي أن رفع ق لا يرفع ثبوت ق من الموضوع والجهة نفسيهما، أو يكون رفعا قاطعا له مع القول بأن اجتماعهما مقبول في النسق (حصر). فإن كان الأول، فقد خرج العامل عن حد النقيض في ت1، لأن محل البرهان هو الرفع القاطع نفسه، أي ليس كل عامل يسمى نفيا (بالاستناد إلى ت1). وإن كان الثاني، فقد ثبت حد ت1 بعينه، لأن ق ثابت، ورفع ق يتناول ثبوته نفسه من الموضوع والجهة نفسيهما (بالاستناد إلى ت1). فكون النسق يسمح ببقائهما معا لا يرفع علاقة النقيضية بينهما، بل يغير الحكم على أثر اجتماعهما (بالاستناد إلى التمييز بين حد النقيض وحكم اجتماعه). والبارا اتساق، بحسب فرضه، يتعلق بمنع لوازم مخصوصة من التناقض أو بمنع الانفجار، ولا يستلزم أن الحكم ورفعه القاطع ليسا نقيضين. فإما أن ينكر الرفع القاطع، فيغير الطرف الداخل في البرهان، وإما أن يثبته، فيثبت النقيضية، ثم ينتقل النزاع إلى ت2 وصفر 5 وت3 (بالاستناد إلى الحصر السابق). ولا يبقى طريق ثالث ينفي به نفس كون الطرفين نقيضين مع حفظ معنى الرفع القاطع ووحدة الموضوع والجهة (بالاستناد إلى الحصر). وهذا يخالف فرض أن البارا اتساق ينفي نفس النقيضية مع حفظ الرفع القاطع ووحدة الموضوع والجهة (تناقض مع الفرض الأول). فثبت أن البارا اتساق من حيث هو بارا اتساق لا ينقض ت1، ولا ينفي النقيضية المحددة فيه، وإنما يكون اعتراضه، إن اتجه، متعلقا بحكم اجتماع النقيضين، لا بكونهما نقيضين (بالاستناد إلى ت1 والحصر السابق)",
+        "new": "اعتراض ث في المنطق البارامتسق. نثبت صورة التقابل بتحقيق اتحاد الموضوع والمضمون والجهة، وقلب القطبية في هذا الموضع (خطوة، القضية صفر ٢ الخطوات ٣ إلى ٥ وت١ الخطوتان ١ و٢). وإذا أُخذ رفع الحكم نفيًا قاطعًا يرد ثبوت متعلقه إلى المحال، عمل الرفع على عين الموجب عند اجتماعهما (نتيجة، القضية صفر ٣ الخطوتان ٣ و٤ وصفر ٥ الخطوات ٣ إلى ٥). وقد تستعمل دلالة بارامتسقة عامل نفي يجيز اعتماد الطرفين معًا ويقيد ما يتبع اعتمادهما، كما يبين جواب ث اللاحق. فاختبار البرهان عندئذ في دلالة العامل وحكم الاجتماع في ذلك النسق (خطوة، ت٢ وصفر ٥ وجواب ث في المنطق البارامتسق)."
+      }
+    ],
+    "evidence": [
+      "document:00456",
+      "document:00457",
+      "document:00458",
+      "document:00463",
+      "document:00464",
+      "document:00475",
+      "document:00476",
+      "document:00498",
+      "document:00499",
+      "document:00500",
+      "document:00714",
+      "formal/BookProofs.lean#reversal_gives_opposition",
+      "formal/BookProofs.lean#opposed_warrants_do_not_survive_together",
+      "formal/BookProofs.lean#lp_keeps_split_and_allows_both_without_explosion"
+    ],
+    "inference_effect": "تمييز التقابل من الحكم على حفظ الشهادتين ودلالة النفي في ال بي",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
+  },
+  {
+    "locator": "document:00697",
+    "para_id": "41C3D006",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وفي نفس الوقت لم أجعل معنى الرفع القاطع متضمنا سلفا امتناع اجتماعه مع الحكم، وكافي كون الرفع القاطع متعلقا بالفعل نفسه، وهو رفع ثبوت ق في المحل والجهة نفسيهما، ثم أثبت حكم عدم الحفظ أو المحال لاحقا في صفر 5 وت2 (بالاستناد إلى ت1 وت2 وصفر 5). بهذا الترتيب لا تكون النقيضية مفروضة من امتناع الاجتماع، ولا امتناع الاجتماع مفروضا في تعريف النقيضية، فيبقى اعتراض البارا متسق منحصرا في مرحلة حكم الاجتماع، لا في أصل كون الطرفين نقيضين",
+        "new": "تعيين طرفي التقابل في ت١ يعتمد على نفس التقرير ومتعلق رفعه. فإذا حمل النفي على إبطال الموجب عمل عليه عند ثبوته، وهذا اختبار أثر النفي في صفر ٥. وتبقى دعوى جواز اعتماد الطرفين في نسق آخر متعلقة بدلالة عامله وكيفية حمل الاعتماد فيه (نتيجة، القضية صفر ٣ الخطوة ٤ وصفر ٥ الخطوات ٣ إلى ٥)."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00463",
+      "document:00464",
+      "document:00476",
+      "document:00498",
+      "document:00499",
+      "document:00500",
+      "formal/BookProofs.lean#opposition_presupposes_matching_coordinates",
+      "formal/BookProofs.lean#opposed_warrants_do_not_survive_together"
+    ],
+    "inference_effect": "تعيين رتبة اثر النفي وجواز اعتماد الطرفين في الدلالة البديلة",
+    "dependent_review": "review/preliminaries-minus-one.md#تعيين-المحل-وحدود-التقابل"
   }
 ]

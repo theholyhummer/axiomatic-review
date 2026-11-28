@@ -4728,3 +4728,272 @@ theorem application_of_refutation_requires_opposite_in_same_case
 #print axioms application_of_refutation_requires_opposite_in_same_case
 
 end WaslFasl.PriorMinusOne.Completion
+
+namespace WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+open ChapterOneFoundations
+
+def reverseReport {S C R : Type} (report : Judgment S C R) : Judgment S C R :=
+  { report with polarity := match report.polarity with
+      | .affirmation => .negation
+      | .negation => .affirmation }
+
+theorem reversal_preserves_coordinates {S C R : Type} (report : Judgment S C R) :
+    (reverseReport report).subject = report.subject ∧
+    (reverseReport report).content = report.content ∧
+    (reverseReport report).respect = report.respect :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem reversal_is_involutive {S C R : Type} (report : Judgment S C R) :
+    reverseReport (reverseReport report) = report := by
+  cases report with
+  | mk subject content respect polarity => cases polarity <;> rfl
+
+def SameCoordinates {S C R : Type} (first second : Judgment S C R) : Prop :=
+  first.subject = second.subject ∧ first.content = second.content ∧ first.respect = second.respect
+
+def Opposes {S C R : Type} (first second : Judgment S C R) : Prop :=
+  SameCoordinates first second ∧ first.polarity ≠ second.polarity
+
+theorem reversal_gives_opposition {S C R : Type} (report : Judgment S C R) :
+    Opposes report (reverseReport report) := by
+  refine ⟨⟨rfl, rfl, rfl⟩, ?_⟩
+  cases report with
+  | mk subject content respect polarity =>
+    cases polarity <;> exact fun different => nomatch different
+
+theorem coordinates_mismatch_precludes_opposition {S C R : Type}
+    (first second : Judgment S C R) (doesNotMatch : ¬ SameCoordinates first second) :
+    ¬ Opposes first second :=
+  fun opposed => doesNotMatch opposed.1
+
+theorem opposition_presupposes_matching_coordinates {S C R : Type}
+    (first second : Judgment S C R) :
+    Opposes first second → SameCoordinates first second := And.left
+
+def Sustained {S C R : Type} (warrant : S → C → R → Prop) (report : Judgment S C R) : Prop :=
+  match report.polarity with
+  | .affirmation => warrant report.subject report.content report.respect
+  | .negation => ¬ warrant report.subject report.content report.respect
+
+/-- Acceptance of two opposed reports cannot be transported as a joint
+    warrant at the shared coordinates when negation is refutation. -/
+theorem opposed_warrants_do_not_survive_together {S C R : Type}
+    (warrant : S → C → R → Prop) {first second : Judgment S C R}
+    (opposed : Opposes first second) (left : Sustained warrant first)
+    (right : Sustained warrant second) : False := by
+  cases first with
+  | mk firstSubject firstContent firstRespect firstSign =>
+    cases second with
+    | mk secondSubject secondContent secondRespect secondSign =>
+      obtain ⟨⟨sameSubject, sameContent, sameRespect⟩, differentSign⟩ := opposed
+      cases sameSubject
+      cases sameContent
+      cases sameRespect
+      cases firstSign <;> cases secondSign
+      · exact differentSign rfl
+      · exact right left
+      · exact left right
+      · exact differentSign rfl
+
+theorem accepted_premise_acts_in_its_reported_respect {S C R : Type}
+    (warrant : S → C → R → Prop) (context : List (Judgment S C R))
+    {report : Judgment S C R} (inContext : report ∈ context)
+    (acceptsContext : ∀ p ∈ context, Sustained warrant p) :
+    Sustained warrant report :=
+  acceptsContext report inContext
+
+theorem positivity_at_included_member_survives_refutation_attempt {Case : Type}
+    (domain predicate : Case → Prop)
+    (proof : ∀ case, domain case → predicate case) {case : Case} (member : domain case) :
+    predicate case ∧ (¬ predicate case → False) :=
+  ⟨proof case member, fun denied => denied (proof case member)⟩
+
+end WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+namespace WaslFasl.PreliminariesMinusOneAudit.Annex
+open ChapterOneFoundations
+open BookStatements
+
+/-- A comparison names readings in both contexts. Consequently a reported
+    change has two determinate readings, even when context supplies them. -/
+def ChangesReading {Occasion S C R : Type} (read : Occasion → Option (Judgment S C R))
+    (first second : Occasion) : Prop :=
+  ∃ a b, read first = some a ∧ read second = some b ∧ ¬ SameCoordinates a b
+
+theorem changed_reading_identifies_both_reports {O S C R : Type}
+    (read : O → Option (Judgment S C R)) {first second : O}
+    (change : ChangesReading read first second) :
+    (∃ a, read first = some a) ∧ ∃ b, read second = some b := by
+  obtain ⟨a, b, firstReading, secondReading, _⟩ := change
+  exact ⟨⟨a, firstReading⟩, ⟨b, secondReading⟩⟩
+
+theorem contextual_change_consistent_with_determination :
+    ∃ read : Bool → Option (Judgment Unit Bool Unit), ChangesReading read false true :=
+  ⟨fun occasion => some ⟨(), occasion, (), .affirmation⟩,
+    ⟨(), false, (), .affirmation⟩, ⟨(), true, (), .affirmation⟩,
+    rfl, rfl, fun same => nomatch same.2.1⟩
+
+/-- Suspension can have a definite object without asserting or directly
+    refuting its content. Its role is a separate piece of the interpretation. -/
+inductive ResponseKind where
+  | assent
+  | refutation
+  | abstention
+  | suspension
+
+structure Response (Target Matter Respect : Type) where
+  target : Target
+  matter : Matter
+  respect : Respect
+  kind : ResponseKind
+
+def expresses {Occasion T M R : Type} (read : Occasion → Option (Response T M R))
+    (occasion : Occasion) (target : T) (kind : ResponseKind) : Prop :=
+  ∃ response, read occasion = some response ∧ response.target = target ∧ response.kind = kind
+
+theorem expressed_response_supplies_coordinates {O T M R : Type}
+    (read : O → Option (Response T M R)) {occasion : O} {target : T} {kind : ResponseKind}
+    (actual : expresses read occasion target kind) :
+    ∃ matter respect, read occasion = some ⟨target, matter, respect, kind⟩ := by
+  obtain ⟨⟨what, matter, respect, how⟩, reading, sameTarget, sameKind⟩ := actual
+  cases sameTarget
+  cases sameKind
+  exact ⟨matter, respect, reading⟩
+
+theorem blank_response_supplies_no_targeted_role {O T M R : Type}
+    (read : O → Option (Response T M R)) {occasion : O}
+    (undetermined : read occasion = none) (target : T) (kind : ResponseKind) :
+    ¬ expresses read occasion target kind := by
+  rintro ⟨response, determined, _⟩
+  exact nomatch undetermined.symm.trans determined
+
+theorem one_silence_can_express_distinct_roles :
+    ∃ (spoken : Bool → Prop) (read : Bool → Option (Response Unit Unit Unit)),
+      (∀ occasion, ¬ spoken occasion) ∧
+      expresses read false () .suspension ∧ expresses read true () .refutation :=
+  ⟨fun _ => False,
+    fun occasion => some ⟨(), (), (), if occasion then .refutation else .suspension⟩,
+    fun _ => id, ⟨⟨(), (), (), .suspension⟩, rfl, rfl, rfl⟩,
+    ⟨⟨(), (), (), .refutation⟩, rfl, rfl, rfl⟩⟩
+
+/-- A universally eliminating account of differences contradicts even one
+    relation witnessed on the same referent with different determinations. -/
+theorem difference_in_respect_keeps_same_judgment_subject :
+    ∃ first second : Judgment Unit Unit Bool,
+      first.subject = second.subject ∧ first.respect ≠ second.respect ∧
+        first.polarity ≠ second.polarity ∧ ¬ Opposes first second := by
+  let first : Judgment Unit Unit Bool := ⟨(), (), false, .affirmation⟩
+  let second : Judgment Unit Unit Bool := ⟨(), (), true, .negation⟩
+  have changed : first.respect ≠ second.respect := fun noChange => nomatch noChange
+  exact ⟨first, second, rfl, changed,
+    (fun samePolarity => nomatch samePolarity),
+    coordinates_mismatch_precludes_opposition first second (fun same => changed same.2.2)⟩
+
+theorem same_retained_reference_does_not_decide_every_determination :
+    ¬ ∀ before after : Unit × Bool, before.1 = after.1 → before.2 = after.2 := by
+  intro fixesAll
+  obtain ⟨before, after, saved, changed⟩ := PriorMinusOne.Completion.identity_of_target_does_not_fix_stage
+  exact changed (fixesAll before after saved)
+
+theorem same_subject_carries_both_states
+    {Referent State : Type} (taking : Referent → State → Prop)
+    {prior later : Referent} {first last : State}
+    (belongs : taking prior first ∧ taking later last)
+    (sameSubject : prior = later) :
+    taking prior first ∧ taking prior last :=
+  ⟨belongs.1, sameSubject.symm ▸ belongs.2⟩
+
+theorem unity_of_motion_coordinates_requires_time_match {S C Place Time R : Type}
+    {first second : Judgment S C (Place × Time × R)}
+    (opposed : Opposes first second) :
+    first.respect.2.1 = second.respect.2.1 :=
+  congrArg (fun measurement => measurement.2.1) opposed.1.2.2
+
+/-- Occurrence in two argument positions does not make their referents
+    unequal. Replacing a referent with itself retains either occurrence. -/
+theorem a_relation_can_hold_between_a_referent_and_itself :
+    ∃ (linked : Unit → Unit → Prop) (left right : Unit), linked left right ∧ left = right :=
+  ⟨Eq, (), (), rfl, rfl⟩
+
+theorem separate_respects_can_sustain_opposite_signs :
+    ∃ (affirmative negative : Judgment Unit Unit Bool) (warrant : Unit → Unit → Bool → Prop),
+      affirmative.subject = negative.subject ∧ affirmative.respect ≠ negative.respect ∧
+      Sustained warrant affirmative ∧ Sustained warrant negative ∧ ¬ Opposes affirmative negative := by
+  let affirmative : Judgment Unit Unit Bool := ⟨(), (), true, .affirmation⟩
+  let negative : Judgment Unit Unit Bool := ⟨(), (), false, .negation⟩
+  have different : affirmative.respect ≠ negative.respect := fun same => nomatch same
+  exact ⟨affirmative, negative, (fun _ _ respect => respect = true),
+    rfl, different, rfl, (fun same => nomatch same),
+    coordinates_mismatch_precludes_opposition affirmative negative
+      (fun same => different same.2.2)⟩
+
+end WaslFasl.PreliminariesMinusOneAudit.Annex
+
+namespace WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+open Derivability (Formula Forces Derivation)
+
+def SemanticallyEntails (context : List Formula) (result : Formula) : Prop :=
+  ∀ state, (∀ item ∈ context, Forces item state) → Forces result state
+
+theorem syntactic_derivation_entails_in_the_model {context : List Formula} {result : Formula}
+    (proof : Derivation context result) : SemanticallyEntails context result :=
+  fun _ hypothesis => Derivability.derivation_preserves_forcing proof hypothesis
+
+theorem implication_internalizes_a_discharged_premise
+    (context : List Formula) (first last : Formula) :
+    Derivation context (.implies first last) ↔ Derivation (first :: context) last :=
+  ⟨fun implication => .impliesElim (.weaken implication) (.given List.mem_cons_self), .impliesIntro⟩
+
+/-- Adding a criterion for inputs restricts applications of the universal
+    conversion. The criterion is not needed by the conversion itself. -/
+theorem a_later_criterion_preserves_earlier_conversion
+    {Criterion : Prop} {context : List PriorMinusOne.T3.Formula}
+    {result : PriorMinusOne.T3.Formula} :
+    ∀ original : PriorMinusOne.T3.Derivation context result,
+      Criterion →
+      ∃ converted : PriorMinusOne.T3.Derivation context result,
+        PriorMinusOne.Completion.IsReductio converted ∧
+        PriorMinusOne.T3.erase_t3 converted = PriorMinusOne.T3.erase_t3 original :=
+  fun original _ => ⟨PriorMinusOne.T3.preservation_transform original,
+    PriorMinusOne.Completion.converted_proof_meets_t6 original,
+    PriorMinusOne.T3.erasing_the_transform_recovers_original original⟩
+
+#print axioms syntactic_derivation_entails_in_the_model
+#print axioms implication_internalizes_a_discharged_premise
+#print axioms reversal_preserves_coordinates
+#print axioms reversal_gives_opposition
+#print axioms opposed_warrants_do_not_survive_together
+#print axioms a_later_criterion_preserves_earlier_conversion
+
+end WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+namespace WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+/-- Both readings of a subject-matter hypothesis are compatible with the
+    same proof certificate for a result whose premises omit that hypothesis. -/
+theorem omitted_subject_matter_hypothesis_remains_open :
+    ∃ (hypothesis : Bool → Prop) (result : Derivability.Formula),
+      Derivability.Derivation [] result ∧ hypothesis true ∧ ¬ hypothesis false :=
+  ⟨(· = true), .implies .bottom .bottom,
+    .impliesIntro (.given List.mem_cons_self), rfl, fun no => nomatch no⟩
+
+theorem omitted_subject_matter_is_not_its_refutation
+    {H Claim : Prop} (certificate : Claim) :
+    (H → Claim) ∧ (¬ H → Claim) :=
+  ⟨fun _ => certificate, fun _ => certificate⟩
+
+/-- Logical transport from a closed judgment uses the inference rule and
+    the previously checked tree. Printing the sequent is not an extra premise. -/
+theorem a_closed_proof_requires_no_contextual_fact
+    {result : Derivability.Formula} (proof : Derivability.Derivation [] result) :
+    ∀ state, Derivability.Forces result state := by
+  intro state
+  exact syntactic_derivation_entails_in_the_model proof state (fun _ member => nomatch member)
+
+#print axioms omitted_subject_matter_hypothesis_remains_open
+#print axioms omitted_subject_matter_is_not_its_refutation
+#print axioms a_closed_proof_requires_no_contextual_fact
+
+end WaslFasl.PreliminariesMinusOneAudit.BookStatements

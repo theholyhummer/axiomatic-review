@@ -35,9 +35,9 @@ unit:document:00482:01	document:00482	scope:document:00374	2		0	0	0	0	0	0	none
 unit:document:00483:01	document:00483	scope:document:00374	3		2	0	0	0	0	0	none
 unit:document:00484:01	document:00484	scope:document:00374	4	conclusion_mention	3	0	0	0	0	0	none
 unit:document:00488:01	document:00488	scope:document:00374	1		1	0	0	0	0	0	none
-unit:document:00489:01	document:00489	scope:document:00374	2		1	0	0	0	0	0	none
+unit:document:00489:01	document:00489	scope:document:00374	2		1	0	0	0	0	0	proof_revision
 unit:document:00490:01	document:00490	scope:document:00374	3		1	0	0	0	0	0	none
-unit:document:00491:01	document:00491	scope:document:00374	4	conclusion_mention	1	0	0	0	0	0	none
+unit:document:00491:01	document:00491	scope:document:00374	4	conclusion_mention	1	0	0	0	0	0	proof_revision
 unit:document:00496:01	document:00496	scope:document:00374	1		1	0	0	0	0	0	none
 unit:document:00497:01	document:00497	scope:document:00374	2		2	0	0	0	0	0	none
 unit:document:00498:01	document:00498	scope:document:00374	3		2	0	0	0	0	0	none
@@ -195,7 +195,7 @@ unit:document:00748:01	document:00748	scope:document:00374	6		1	0	0	0	0	0	none
 unit:document:00749:01	document:00749	scope:document:00374	7		1	0	0	0	0	0	none
 unit:document:00750:01	document:00750	scope:document:00374	8		2	0	0	0	0	0	none
 unit:document:00751:01	document:00751	scope:document:00374	9		0	0	0	0	0	0	none
-unit:document:00752:01	document:00752	scope:document:00374	10	partition_mention	0	0	0	0	0	0	none
+unit:document:00752:01	document:00752	scope:document:00374	10	partition_mention	0	0	0	0	0	0	proof_revision
 unit:document:00753:01	document:00753	scope:document:00374	11	reductio_hypothesis_mention	0	0	0	0	0	0	none
 unit:document:00754:01	document:00754	scope:document:00374	12	partition_mention	0	0	0	0	0	0	proof_repair
 unit:document:00755:01	document:00755	scope:document:00374	13		1	0	0	0	0	0	none
@@ -248,11 +248,11 @@ unit:document:00801:01	document:00801	scope:document:00374	59		0	0	0	0	0	0	none
 unit:document:00802:01	document:00802	scope:document:00374	60		1	0	0	0	0	0	none
 unit:document:00803:01	document:00803	scope:document:00374	61	conclusion_mention	4	0	1	0	0	0	none
 unit:document:00806:01	document:00806	scope:document:00374	1	reductio_hypothesis_mention	0	0	0	0	0	0	none
-unit:document:00807:01	document:00807	scope:document:00374	2	partition_mention	0	0	0	0	0	0	none
+unit:document:00807:01	document:00807	scope:document:00374	2	partition_mention	0	0	0	0	0	0	proof_revision
 unit:document:00808:01	document:00808	scope:document:00374	3		1	0	0	0	0	0	none
 unit:document:00809:01	document:00809	scope:document:00374	4	partition_mention	0	0	0	0	0	0	none
 unit:document:00810:01	document:00810	scope:document:00374	5	reductio_hypothesis_mention	0	0	0	0	0	0	none
-unit:document:00811:01	document:00811	scope:document:00374	6	partition_mention	0	0	0	0	0	0	none
+unit:document:00811:01	document:00811	scope:document:00374	6	partition_mention	0	0	0	0	0	0	proof_revision
 unit:document:00812:01	document:00812	scope:document:00374	7		1	0	0	0	0	0	none
 unit:document:00813:01	document:00813	scope:document:00374	8		1	0	0	0	0	0	none
 unit:document:00814:01	document:00814	scope:document:00374	9		1	0	0	0	0	0	proof_revision
@@ -273,7 +273,7 @@ unit:document:00828:01	document:00828	scope:document:00374	23		1	0	0	0	0	0	none
 unit:document:00829:01	document:00829	scope:document:00374	24		1	0	0	0	0	0	none
 unit:document:00830:01	document:00830	scope:document:00374	25		1	0	0	0	0	0	none
 unit:document:00831:01	document:00831	scope:document:00374	26		1	0	0	0	0	0	none
-unit:document:00832:01	document:00832	scope:document:00374	27		2	0	0	0	0	0	none
+unit:document:00832:01	document:00832	scope:document:00374	27		2	0	0	0	0	0	proof_revision
 unit:document:00833:01	document:00833	scope:document:00374	28	reductio_hypothesis_mention	0	0	0	0	0	0	none
 unit:document:00834:01	document:00834	scope:document:00374	29	partition_mention	0	0	0	0	0	0	none
 unit:document:00835:01	document:00835	scope:document:00374	30		1	0	0	0	0	0	none
@@ -350,14 +350,14 @@ unit:document:00906:01	document:00906	scope:document:00374	26	partition_mention	
 unit:document:00907:01	document:00907	scope:document:00374	27		1	0	0	0	0	0	none
 unit:document:00908:01	document:00908	scope:document:00374	28		1	0	0	0	0	0	none
 unit:document:00909:01	document:00909	scope:document:00374	29		2	0	1	0	0	0	none
-unit:document:00910:01	document:00910	scope:document:00374	30		1	0	0	0	0	0	none
+unit:document:00910:01	document:00910	scope:document:00374	30		1	0	0	0	0	0	proof_revision
 unit:document:00911:01	document:00911	scope:document:00374	31	reductio_hypothesis_mention	0	0	0	0	0	0	none
 unit:document:00912:01	document:00912	scope:document:00374	32	partition_mention	0	0	0	0	0	0	none
 unit:document:00913:01	document:00913	scope:document:00374	33		1	0	0	0	0	0	none
 unit:document:00914:01	document:00914	scope:document:00374	34		1	0	0	0	0	0	none
 unit:document:00915:01	document:00915	scope:document:00374	35		1	0	0	0	0	0	none
 unit:document:00916:01	document:00916	scope:document:00374	36		1	0	1	0	0	0	none
-unit:document:00917:01	document:00917	scope:document:00374	37		2	0	0	0	0	0	none
+unit:document:00917:01	document:00917	scope:document:00374	37		2	0	0	0	0	0	proof_revision
 unit:document:00918:01	document:00918	scope:document:00374	38		2	0	0	0	0	0	none
 unit:document:00919:01	document:00919	scope:document:00374	39		1	0	0	0	0	0	none
 unit:document:00920:01	document:00920	scope:document:00374	40		2	0	0	0	0	0	none
@@ -366,10 +366,10 @@ unit:document:00922:01	document:00922	scope:document:00374	42		3	0	0	0	0	0	none
 unit:document:00923:01	document:00923	scope:document:00374	43	partition_mention	0	0	0	0	0	0	none
 unit:document:00924:01	document:00924	scope:document:00374	44	reductio_hypothesis_mention	0	0	0	0	0	0	none
 unit:document:00925:01	document:00925	scope:document:00374	45		1	0	0	0	0	0	none
-unit:document:00926:01	document:00926	scope:document:00374	46		3	0	0	0	0	0	none
+unit:document:00926:01	document:00926	scope:document:00374	46		3	0	0	0	0	0	proof_revision
 unit:document:00927:01	document:00927	scope:document:00374	47		2	0	1	0	0	0	none
-unit:document:00928:01	document:00928	scope:document:00374	48		1	0	0	0	0	0	none
-unit:document:00929:01	document:00929	scope:document:00374	49		3	0	0	0	0	0	none
+unit:document:00928:01	document:00928	scope:document:00374	48		1	0	0	0	0	0	proof_revision
+unit:document:00929:01	document:00929	scope:document:00374	49		3	0	0	0	0	0	proof_revision
 unit:document:00930:01	document:00930	scope:document:00374	50		1	0	0	0	0	0	none
 unit:document:00931:01	document:00931	scope:document:00374	51		2	0	0	0	0	0	none
 unit:document:00932:01	document:00932	scope:document:00374	52		1	0	0	0	0	0	none
@@ -396,7 +396,7 @@ unit:document:00952:01	document:00952	scope:document:00374	72	contradiction_ment
 unit:document:00953:01	document:00953	scope:document:00374	73		1	0	0	0	0	0	none
 unit:document:00954:01	document:00954	scope:document:00374	74	contradiction_mention	3	0	0	0	0	0	none
 unit:document:00955:01	document:00955	scope:document:00374	75		0	0	0	0	0	0	none
-unit:document:00956:01	document:00956	scope:document:00374	76		1	0	0	0	0	0	none
+unit:document:00956:01	document:00956	scope:document:00374	76		1	0	0	0	0	0	proof_revision
 unit:document:00957:01	document:00957	scope:document:00374	77	partition_mention	0	0	0	0	0	0	proof_repair
 unit:document:00958:01	document:00958	scope:document:00374	78	reductio_hypothesis_mention	0	0	0	0	0	0	proof_repair
 unit:document:00959:01	document:00959	scope:document:00374	79		2	0	0	0	0	0	proof_repair
@@ -431,10 +431,10 @@ unit:document:00987:01	document:00987	scope:document:00374	107	contradiction_men
 unit:document:00988:01	document:00988	scope:document:00374	108		1	0	0	0	0	0	none
 unit:document:00989:01	document:00989	scope:document:00374	109		3	0	0	0	0	0	none
 unit:document:00990:01	document:00990	scope:document:00374	110		1	0	0	0	0	0	none
-unit:document:00991:01	document:00991	scope:document:00374	111	partition_mention	0	0	0	0	0	0	none
-unit:document:00992:01	document:00992	scope:document:00374	112		1	0	0	0	0	0	none
-unit:document:00993:01	document:00993	scope:document:00374	113		2	0	0	0	0	0	none
-unit:document:00994:01	document:00994	scope:document:00374	114		1	0	0	0	0	0	none
+unit:document:00991:01	document:00991	scope:document:00374	111	partition_mention	0	0	0	0	0	0	proof_revision
+unit:document:00992:01	document:00992	scope:document:00374	112		1	0	0	0	0	0	proof_revision
+unit:document:00993:01	document:00993	scope:document:00374	113		2	0	0	0	0	0	proof_revision
+unit:document:00994:01	document:00994	scope:document:00374	114		1	0	0	0	0	0	proof_revision
 unit:document:00995:01	document:00995	scope:document:00374	115	contradiction_mention	3	0	0	0	0	0	none
 unit:document:00996:01	document:00996	scope:document:00374	116	contradiction_mention	5	0	0	0	0	0	none
 unit:document:00997:01	document:00997	scope:document:00374	117	contradiction_mention	1	0	0	0	0	0	none
@@ -451,8 +451,8 @@ unit:document:01007:01	document:01007	scope:document:00374	127	partition_mention
 unit:document:01008:01	document:01008	scope:document:00374	128		1	0	0	0	0	0	none
 unit:document:01009:01	document:01009	scope:document:00374	129		1	0	0	0	0	0	none
 unit:document:01010:01	document:01010	scope:document:00374	130		1	0	0	0	0	0	none
-unit:document:01011:01	document:01011	scope:document:00374	131	conclusion_mention	2	0	0	0	0	0	none
-unit:document:01012:01	document:01012	scope:document:00374	132		1	0	0	0	0	0	none
+unit:document:01011:01	document:01011	scope:document:00374	131	conclusion_mention	2	0	0	0	0	0	proof_revision
+unit:document:01012:01	document:01012	scope:document:00374	132		1	0	0	0	0	0	proof_revision
 unit:document:01013:01	document:01013	scope:document:00374	133	contradiction_mention	4	0	0	0	0	0	none
 unit:document:01014:01	document:01014	scope:document:00374	134		10	0	0	0	0	0	closing_note
 unit:document:01029:01	document:01029	scope:document:01016	1		7	1	0	0	0	0	none
