@@ -6496,3 +6496,110 @@ theorem constraint_profile_has_three_forms (requiresPresence requiresAbsence : B
 #print axioms suspension_is_distinct_from_an_unconditioned_use
 
 end WaslFasl.ChapterOneEarlyPropositions
+
+namespace WaslFasl.ChapterOneEarlyPropositions
+
+/-- Content read from an input and a new act that receives it can coincide
+in content while remaining distinct in occurrence. -/
+theorem preexisting_content_can_be_received_by_a_new_act :
+    ∃ (input report : Bool → Option Bool) (content : Bool),
+      input false = some content ∧ report false = none ∧ report true = some content :=
+  ⟨fun _ => some true, fun later => if later then some true else none, true, rfl, rfl, rfl⟩
+
+/-- Proofs of grounding build an actual chain to a base. Each application
+supplies its own immediate subject and a grounding proof for that subject. -/
+inductive Grounded {Object : Type} (basis : Object → Prop) (supports : Object → Object → Prop) :
+    Object → Prop where
+  | base {item} : basis item → Grounded basis supports item
+  | step {item subject} : supports item subject → Grounded basis supports subject →
+      Grounded basis supports item
+
+theorem grounded_item_is_a_basis_or_reaches_one {Object : Type}
+    {basis : Object → Prop} {supports : Object → Object → Prop} {item : Object}
+    (derivation : Grounded basis supports item) :
+    basis item ∨ ∃ bearer, basis bearer ∧ SupportPath supports item bearer := by
+  induction derivation with
+  | base independent => exact Or.inl independent
+  | step direct _ preceding =>
+    rcases preceding with immediate | ⟨bearer, independent, path⟩
+    · exact Or.inr ⟨_, immediate, .direct direct⟩
+    · exact Or.inr ⟨bearer, independent, .extend direct path⟩
+
+theorem grounded_attribute_has_immediate_and_final_bearer {Object : Type}
+    {basis : Object → Prop} {supports : Object → Object → Prop} {item : Object}
+    (notIndependent : ¬ basis item) (derivation : Grounded basis supports item) :
+    ∃ subject bearer, supports item subject ∧ basis bearer ∧ SupportPath supports item bearer := by
+  cases derivation with
+  | base independent => exact False.elim (notIndependent independent)
+  | step direct preceding =>
+    rcases grounded_item_is_a_basis_or_reaches_one preceding with immediate |
+      ⟨bearer, independent, path⟩
+    · exact ⟨_, _, direct, immediate, .direct direct⟩
+    · exact ⟨_, bearer, direct, independent, .extend direct path⟩
+
+def ascendingSupport (item subject : Nat) : Prop := subject = item + 1
+
+/-- The same local law admits two assignments. In the all-actual assignment
+every giver inherits the relevant state from a distinct earlier source,
+and the graph has no terminal subject. -/
+theorem strictly_ordered_support_admits_actuality_without_basis :
+    ∃ (actual absent : Nat → Prop),
+      actual 0 ∧ ¬ absent 0 ∧
+      (∀ item subject, ascendingSupport item subject →
+        (actual item ↔ actual subject) ∧ (absent item ↔ absent subject)) ∧
+      (∀ {item subject}, SupportPath ascendingSupport item subject → item < subject) ∧
+      (∀ item, ¬ ∀ subject, ¬ ascendingSupport item subject) := by
+  refine ⟨fun _ => True, fun _ => False, True.intro, id, fun _ _ _ => ⟨Iff.rfl, Iff.rfl⟩,
+    ?_, fun item noSubject => noSubject (item + 1) rfl⟩
+  intro item subject path
+  induction path with
+  | direct edge => exact edge ▸ Nat.lt_succ_self _
+  | extend edge _ later => exact Nat.lt_trans (edge ▸ Nat.lt_succ_self _) later
+
+/-- Keeping the report and the appearance fixed leaves room for different
+external assignments, even if the internal constraints give one verdict. -/
+theorem the_same_internal_profile_can_leave_external_truth_open :
+    ∃ (report appearance internal exteriorYes exteriorNo : Bool → Bool),
+      (∀ input, report input = true ∧ appearance input = true) ∧
+      internal true = true ∧ internal false = false ∧
+      exteriorYes true = true ∧ exteriorNo true = false :=
+  ⟨fun _ => true, fun _ => true, id, id, fun _ => false,
+    fun _ => ⟨rfl, rfl⟩, rfl, rfl, rfl, rfl⟩
+
+theorem calibrated_actual_application_exhibits_external_condition
+    {Object : Type} {independent verified applies : Object → Prop} {object : Object}
+    (witness : verified object) (calibration : ∀ candidate, verified candidate →
+      independent candidate ∧ applies candidate) :
+    ∃ candidate, independent candidate ∧ applies candidate :=
+  ⟨object, calibration object witness⟩
+
+/-- A numerically single relational item can be shared by distinct
+subjects without becoming two numerically distinct copies of itself. -/
+theorem one_relational_term_can_be_shared_by_distinct_subjects :
+    ∃ (participates : Bool → Unit → Prop),
+      true ≠ false ∧ participates true () ∧ participates false () ∧
+      ¬ (∃ first second : Unit, first ≠ second) :=
+  ⟨fun _ _ => True, by decide, True.intro, True.intro,
+    fun ⟨first, second, different⟩ => different (Subsingleton.elim first second)⟩
+
+/-- Externally represented modal grounds are not excluded by the existence
+of actual but nonnecessary states in the stipulated modal range. -/
+theorem actual_contingency_can_have_a_distinct_external_ground :
+    ∃ (externalCondition holds : Bool → Prop),
+      (∀ state, holds state ↔ externalCondition state) ∧
+      externalCondition true ∧ ¬ externalCondition false ∧
+      holds true ∧ (¬ ∀ state, holds state) ∧ (¬ ∀ state, ¬ holds state) :=
+  ⟨fun state => state = true, fun state => state = true, fun _ => Iff.rfl,
+    rfl, by decide, rfl, fun necessary => Bool.noConfusion (necessary false),
+    fun impossible => impossible true rfl⟩
+
+#print axioms preexisting_content_can_be_received_by_a_new_act
+#print axioms grounded_item_is_a_basis_or_reaches_one
+#print axioms grounded_attribute_has_immediate_and_final_bearer
+#print axioms strictly_ordered_support_admits_actuality_without_basis
+#print axioms the_same_internal_profile_can_leave_external_truth_open
+#print axioms calibrated_actual_application_exhibits_external_condition
+#print axioms one_relational_term_can_be_shared_by_distinct_subjects
+#print axioms actual_contingency_can_have_a_distinct_external_ground
+
+end WaslFasl.ChapterOneEarlyPropositions
