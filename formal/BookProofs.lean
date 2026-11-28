@@ -6152,3 +6152,76 @@ theorem strict_rejection_excludes_same_admission {Judgment : Type}
 #print axioms strict_rejection_excludes_same_admission
 
 end WaslFasl.PreliminariesMinusOneAudit.StartingPoint
+
+namespace WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+/-- The context filter is supplied by evidence about the occasion.
+The claim tested against it concerns the attributed effect. -/
+def Warranted {Reading : Type} (eligible effect : Reading → Prop) : Prop :=
+  (∃ reading, eligible reading) ∧ ∀ reading, eligible reading → effect reading
+
+theorem warranted_composes_without_resolving_the_reading {Reading : Type}
+    {eligible first second : Reading → Prop} (warrant : Warranted eligible first)
+    (transfer : ∀ reading, eligible reading → first reading → second reading) :
+    Warranted eligible second :=
+  ⟨warrant.1, fun reading admitted => transfer reading admitted (warrant.2 reading admitted)⟩
+
+theorem one_eligible_defeater_blocks_the_specific_attribution {Reading : Type}
+    {eligible effect : Reading → Prop} {reading : Reading}
+    (admitted : eligible reading) (defeater : ¬ effect reading) :
+    ¬ Warranted eligible effect :=
+  fun warrant => defeater (warrant.2 reading admitted)
+
+theorem no_eligible_reading_precludes_warrant {Reading : Type}
+    {eligible effect : Reading → Prop} (absent : ¬ ∃ reading, eligible reading) :
+    ¬ Warranted eligible effect :=
+  fun warrant => absent warrant.1
+
+/-- A warranted attribution survives restriction of its live readings
+as long as at least one reading remains. -/
+theorem warranted_survives_nonempty_restriction {Reading : Type}
+    {earlier later effect : Reading → Prop} (warrant : Warranted earlier effect)
+    (retained : ∃ reading, later reading)
+    (restriction : ∀ reading, later reading → earlier reading) :
+    Warranted later effect :=
+  ⟨retained, fun reading admitted => warrant.2 reading (restriction reading admitted)⟩
+
+inductive Force where
+  | rejects
+  | suspends
+  deriving DecidableEq
+
+structure SilenceReading where
+  voiced : Bool
+  target : Unit
+  force : Force
+  updatesProcedure : Bool
+
+def readings (choice : Bool) : SilenceReading :=
+  ⟨false, (), if choice then .rejects else .suspends, true⟩
+
+/-- A shared procedural effect survives ambiguity about uptake.
+Each competing positive attribution of force has a live defeater. -/
+theorem silence_can_warrant_an_effect_without_warranting_a_force :
+    (∀ choice, (readings choice).voiced = false ∧ (readings choice).target = ()) ∧
+    Warranted (fun _ : Bool => True) (fun choice => (readings choice).updatesProcedure = true) ∧
+    (∀ choice, (readings choice).force = .rejects ∨ (readings choice).force = .suspends) ∧
+    (¬ Warranted (fun _ : Bool => True) (fun choice => (readings choice).force = .rejects)) ∧
+    (¬ Warranted (fun _ : Bool => True) (fun choice => (readings choice).force = .suspends)) := by
+  refine ⟨fun _ => ⟨rfl, rfl⟩, ⟨⟨false, True.intro⟩, fun _ _ => rfl⟩, ?_, ?_, ?_⟩
+  · intro choice
+    cases choice
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  · exact one_eligible_defeater_blocks_the_specific_attribution (reading := false)
+      True.intro (by decide)
+  · exact one_eligible_defeater_blocks_the_specific_attribution (reading := true)
+      True.intro (by decide)
+
+#print axioms warranted_composes_without_resolving_the_reading
+#print axioms one_eligible_defeater_blocks_the_specific_attribution
+#print axioms no_eligible_reading_precludes_warrant
+#print axioms warranted_survives_nonempty_restriction
+#print axioms silence_can_warrant_an_effect_without_warranting_a_force
+
+end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
