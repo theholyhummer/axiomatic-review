@@ -653,6 +653,183 @@ theorem conjunction_of_sections {S D I T W M F G C : Prop}
 #print axioms one_missing_status_does_not_exclude_every_status
 #print axioms conjunction_of_sections
 
+inductive Case where
+  | source
+  | target
+  | alternative
+  | excluded
+  deriving DecidableEq
+
+inductive Stage where
+  | initial
+  | later
+
+/-- Each field records what the system actually fixes in that respect.
+An unassigned judgment differs from a judgment to refuse. -/
+structure System where
+  content : Case → Bool
+  status : Stage → Case → Status
+  ownAdmission : Case → Option Bool
+  jointAdmission : List Case → Option Bool
+  transfer : List Case → Case → Option Ruling
+
+def DeterminateContent (s : System) : Prop :=
+  s.content .source ≠ s.content .target
+
+def DeterminateStatus (s : System) : Prop :=
+  ∃ stage subject value, s.status stage subject = value
+
+def DeterminateAdmission (s : System) : Prop :=
+  (∃ subject decision, s.ownAdmission subject = some decision) ∨
+  (∃ premises decision, s.jointAdmission premises = some decision)
+
+def DeterminateTransfer (s : System) : Prop :=
+  ∃ premises later ruling, s.transfer premises later = some ruling
+
+def DifferentiatingStatus (s : System) : Prop :=
+  s.status .initial .source ≠ s.status .later .source
+
+def JointReliance (s : System) : Prop :=
+  s.ownAdmission .source = some true ∧
+  s.ownAdmission .target = some true ∧
+  s.ownAdmission .alternative = some true ∧
+  s.ownAdmission .excluded = some false ∧
+  s.jointAdmission [.source, .target] = some true ∧
+  s.jointAdmission [.source, .alternative] = some false ∧
+  s.jointAdmission [.source, .excluded] = some false
+
+def LocalOnly : System where
+  content subject := subject == .source
+  status stage subject :=
+    match stage, subject with
+    | .initial, .source => .suspended
+    | _, .excluded => .rejected
+    | _, _ => .fixed
+  ownAdmission _ := none
+  jointAdmission _ := none
+  transfer _ _ := none
+
+def JointOnly : System where
+  content := LocalOnly.content
+  status := LocalOnly.status
+  ownAdmission subject := some (subject != .excluded)
+  jointAdmission premises :=
+    some (premises.all (· != .excluded) &&
+      !(premises.contains .source && premises.contains .alternative))
+  transfer := LocalOnly.transfer
+
+/-- 01099, 01105, 01268–01274. Content and status alone under the
+disjunctive reading of T3 admit a model with no judgment of admission. -/
+theorem content_and_status_without_admission :
+    DeterminateContent LocalOnly ∧ DifferentiatingStatus LocalOnly ∧
+    DeterminateStatus LocalOnly ∧ ¬ DeterminateAdmission LocalOnly := by
+  refine ⟨by unfold DeterminateContent; decide, by unfold DifferentiatingStatus; decide, ⟨.initial, .source, .suspended, rfl⟩, ?_⟩
+  intro admission
+  rcases admission with ⟨subject, decision, assigned⟩ | ⟨premises, decision, assigned⟩
+  · exact nomatch assigned
+  · exact nomatch assigned
+
+/-- Where the wording of T3 supplies a rule determining joint eligibility,
+positive or negative, that rule by itself already witnesses T5. -/
+theorem joint_eligibility_witnesses_admission {s : System}
+    {premises : List Case} {decision : Bool} (judgment : s.jointAdmission premises = some decision) :
+    DeterminateAdmission s :=
+  Or.inr ⟨premises, decision, judgment⟩
+
+/-- 01155 and 01299. Independently admissible cases may qualify together
+or conflict under a genuinely joint rule, while no transfer is governed. -/
+theorem strong_local_determinations_without_transfer :
+    DeterminateContent JointOnly ∧ DifferentiatingStatus JointOnly ∧ DeterminateStatus JointOnly ∧
+    JointReliance JointOnly ∧ DeterminateAdmission JointOnly ∧ ¬ DeterminateTransfer JointOnly := by
+  have joint : JointReliance JointOnly := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  have witness := joint_eligibility_witnesses_admission (s := JointOnly)
+    (premises := [.source, .target]) (decision := true) rfl
+  refine ⟨by unfold DeterminateContent; decide, by unfold DifferentiatingStatus; decide,
+    ⟨.initial, .source, .suspended, rfl⟩, joint, witness, ?_⟩
+  rintro ⟨premises, later, ruling, assigned⟩
+  exact nomatch assigned
+
+/-- The judgment distinguishing prohibition from silence can change while
+the entire content, status and admission structure stays identical. -/
+theorem local_judgments_do_not_determine_transfer :
+    ∃ s : System,
+      s.content = JointOnly.content ∧ s.status = JointOnly.status ∧
+      s.ownAdmission = JointOnly.ownAdmission ∧ s.jointAdmission = JointOnly.jointAdmission ∧
+      DeterminateTransfer s ∧ ¬ DeterminateTransfer JointOnly := by
+  exact ⟨{ JointOnly with transfer := fun _ _ => some .forbids },
+    rfl, rfl, rfl, rfl, ⟨[.source], .target, .forbids, rfl⟩,
+    strong_local_determinations_without_transfer.2.2.2.2.2⟩
+
+/-- 01293–01301. An actual derived entitlement is tracked separately
+from the local status of its premises and conclusion. -/
+inductive Entitlement (s : System) (direct : Case → Prop) : Case → Prop where
+  | original {subject} : direct subject → Entitlement s direct subject
+  | transferred {earlier remaining later} : Entitlement s direct earlier →
+      (∀ premise, premise ∈ remaining → Entitlement s direct premise) →
+      s.transfer (earlier :: remaining) later = some .permits → Entitlement s direct later
+
+/-- If an entitlement is established for a conclusion with no original grounds,
+its last step supplies the nonempty list of premises and the rule authorizing transfer. -/
+theorem entitlement_without_direct_ground_exposes_transfer {s : System}
+    {direct : Case → Prop} {later : Case}
+    (acquired : Entitlement s direct later) (nonOriginal : ¬ direct later) :
+    ∃ earlier remaining, Entitlement s direct earlier ∧
+      (∀ premise, premise ∈ remaining → Entitlement s direct premise) ∧
+      s.transfer (earlier :: remaining) later = some .permits := by
+  cases acquired with
+  | original ground => exact False.elim (nonOriginal ground)
+  | transferred firstGround remainingGrounds authority =>
+    exact ⟨_, _, firstGround, remainingGrounds, authority⟩
+
+/-- Direct grounds can already entitle both eligible cases in the
+silent system. Thus acquiring their entitlements does not force a transfer. -/
+theorem direct_entitlements_can_coexist_with_joint_reliance_and_silence :
+    ∃ direct : Case → Prop,
+      JointReliance JointOnly ∧ Entitlement JointOnly direct .source ∧
+      Entitlement JointOnly direct .target ∧ ¬ DeterminateTransfer JointOnly :=
+  ⟨fun subject => JointOnly.status .later subject = .fixed ∧
+      JointOnly.ownAdmission subject = some true,
+    strong_local_determinations_without_transfer.2.2.2.1,
+    .original ⟨rfl, rfl⟩, .original ⟨rfl, rfl⟩,
+    strong_local_determinations_without_transfer.2.2.2.2.2⟩
+
+/-- The six-part conclusion of 01485 fails in the strong local model even
+if the two conditional clauses concerning change and grades are provided. -/
+theorem local_model_refutes_full_conjunction {Movement Indexing Grades Comparison : Prop}
+    (_ : Movement → Indexing) (_ : Grades → Comparison) :
+    ¬ (DeterminateContent JointOnly ∧ DeterminateAdmission JointOnly ∧
+      DeterminateStatus JointOnly ∧ DeterminateTransfer JointOnly ∧
+      (Movement → Indexing) ∧ (Grades → Comparison)) := by
+  rintro ⟨_, _, _, transfer, _, _⟩
+  exact strong_local_determinations_without_transfer.2.2.2.2.2 transfer
+
+/-- A claim of an implication for every system fails on the structure
+that satisfies each of the local judgments, including joint eligibility. -/
+theorem all_local_determinations_do_not_force_transfer :
+    ¬ (∀ s : System, DeterminateContent s → DifferentiatingStatus s →
+      DeterminateStatus s → JointReliance s → DeterminateAdmission s → DeterminateTransfer s) := by
+  intro claimed
+  obtain ⟨content, alteration, status, joint, admission, silent⟩ :=
+    strong_local_determinations_without_transfer
+  exact silent (claimed JointOnly content alteration status joint admission)
+
+/-- A difference of status can preserve the entire represented content,
+even for distinct cases at one stage. -/
+theorem a_difference_of_status_can_preserve_content :
+    ∃ first second : Case, first ≠ second ∧ JointOnly.content first = JointOnly.content second ∧
+      JointOnly.status .later first ≠ JointOnly.status .later second :=
+  ⟨.target, .excluded, by decide, rfl, by decide⟩
+
+#print axioms content_and_status_without_admission
+#print axioms joint_eligibility_witnesses_admission
+#print axioms strong_local_determinations_without_transfer
+#print axioms local_judgments_do_not_determine_transfer
+#print axioms entitlement_without_direct_ground_exposes_transfer
+#print axioms direct_entitlements_can_coexist_with_joint_reliance_and_silence
+#print axioms local_model_refutes_full_conjunction
+#print axioms all_local_determinations_do_not_force_transfer
+#print axioms a_difference_of_status_can_preserve_content
+
 end WaslFasl.PreliminariesZeroAudit
 
 -- قبلي ١، الحصر والحد والانطباق والمحافظة
