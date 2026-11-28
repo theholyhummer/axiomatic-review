@@ -6900,3 +6900,193 @@ theorem restriction_of_a_relation_requires_its_bound_term {linked term : Prop}
 #print axioms restriction_of_a_relation_requires_its_bound_term
 
 end WaslFasl.ChapterOneLaterPropositions
+
+namespace WaslFasl.ChapterOneClosing
+
+-- إعادة مقابلة التعريف ١٢ وق١٩ وق٢٠
+theorem impossibility_of_separation_yields_double_negated_condition
+    {condition conditioned : Prop}
+    (noSeparation : ¬ (conditioned ∧ ¬ condition)) (occurs : conditioned) :
+    ¬ ¬ condition :=
+  fun removed => noSeparation ⟨occurs, removed⟩
+
+theorem known_stability_recovers_condition_from_impossibility
+    {condition conditioned : Prop}
+    (stable : ¬ ¬ condition → condition)
+    (noSeparation : ¬ (conditioned ∧ ¬ condition)) (occurs : conditioned) :
+    condition :=
+  stable (impossibility_of_separation_yields_double_negated_condition noSeparation occurs)
+
+-- ق٢١
+def MerelyPotential (ready actual : Prop) : Prop := ready ∧ ¬ actual
+
+theorem actual_excludes_merely_potential_in_same_respect {ready actual : Prop}
+    (occurs : actual) (onlyPotential : MerelyPotential ready actual) : False :=
+  onlyPotential.2 occurs
+
+theorem actual_agent_can_retain_capacity_for_a_distinct_act :
+    ∃ ready actual : Bool → Prop,
+      (∀ action, ready action) ∧ actual true ∧ MerelyPotential (ready false) (actual false) := by
+  exact ⟨fun _ => True, fun act => act = true, fun _ => True.intro,
+    rfl, True.intro, Bool.noConfusion⟩
+
+theorem missing_necessary_part_excludes_total_occurrence {event part : Prop}
+    (necessary : event → part) (missing : ¬ part) : ¬ event :=
+  fun occurs => missing (necessary occurs)
+
+-- ق٢٢ والقسم الأول من ق٢٣
+theorem present_actuality_excludes_its_own_denial
+    {World : Type} (actual : World → Prop) (world : World)
+    (holds : actual world) (denied : ¬ actual world) : False :=
+  denied holds
+
+theorem reference_and_truth_of_negation_coexist_without_actuality :
+    ∃ (represented actual : Bool → Prop),
+      (∀ world, represented world) ∧ actual true ∧ ¬ actual false :=
+  ⟨fun _ => True, fun world => world = true, fun _ => True.intro, rfl, Bool.noConfusion⟩
+
+theorem reflexive_exclusion_does_not_entail_a_necessary_witness :
+    ∃ (actual : Bool → Unit → Prop),
+      (∀ w x, actual w x → ¬ (¬ actual w x)) ∧
+      (∃ x, actual true x) ∧
+      ¬ (∃ x, ∀ w, actual w x) := by
+  refine ⟨fun w _ => w = true, fun _ _ truth denial => denial truth, ⟨(), rfl⟩, ?_⟩
+  intro ⟨x, necessary⟩
+  exact Bool.noConfusion (necessary false)
+
+-- ق٢٣، القسم الثاني
+theorem compose_a_rule_with_an_independently_obtained_subject {Subject : Type}
+    {basis result : Subject → Prop}
+    (witness : ∃ s, basis s) (bridge : ∀ s, basis s → result s) : ∃ s, result s := by
+  obtain ⟨s, derived⟩ := witness
+  exact ⟨s, bridge s derived⟩
+
+theorem strictly_earlier_link_transmits_a_universal_fact
+    {World Subject : Type} {available : World → Subject → Prop}
+    {source : Subject → Subject → Prop}
+    (transmits : ∀ w a b, source a b → available w a → available w b)
+    (covers : ∃ a, (∀ w, available w a) ∧ ∃ b, source a b) :
+    ∃ b, ∀ w, available w b := by
+  obtain ⟨a, admitted, b, link⟩ := covers
+  exact ⟨b, fun w => transmits w a b link (admitted w)⟩
+
+-- ق٢٣، الأقسام الثالث إلى الخامس
+inductive Subject where
+  | foundation
+  | dependent
+
+def ExistsAt (world : Bool) : Subject → Prop
+  | .foundation => True
+  | .dependent => world = true
+
+inductive StrictGround : Subject → Subject → Prop where
+  | foundation_for_dependent : StrictGround .foundation .dependent
+
+def ConcreteAct (item : Subject) : Subject := item
+
+def HoldsByItself (item : Subject) : Prop :=
+  (∀ world, ExistsAt world item) ∧ ¬ (∃ cause, StrictGround cause item)
+
+theorem distinct_descriptions_can_denote_one_subject :
+    ∃ (denotes : Bool → Subject), false ≠ true ∧ denotes false = denotes true :=
+  ⟨fun _ => .foundation, Bool.noConfusion, rfl⟩
+
+theorem a_single_world_cannot_establish_necessity_or_grounding :
+    ExistsAt true .dependent ∧ ¬ HoldsByItself .dependent := by
+  constructor
+  · rfl
+  · intro intrinsic
+    exact Bool.noConfusion (intrinsic.1 false)
+
+theorem ranked_model_has_an_intrinsic_subject_and_concrete_identity :
+    HoldsByItself .foundation ∧
+    ConcreteAct .foundation = .foundation ∧
+    StrictGround .foundation .dependent ∧
+    (∀ a b, StrictGround a b → ¬ StrictGround b a) := by
+  refine ⟨⟨fun _ => True.intro, ?_⟩, rfl, .foundation_for_dependent, ?_⟩
+  · intro ⟨source, isSource⟩
+    cases isSource
+  · intro a b grounding reverse
+    cases grounding
+    cases reverse
+
+private theorem strict_ground_has_designated_source {a b : Subject}
+    (edge : StrictGround a b) : a = .foundation := by
+  cases edge
+  rfl
+
+private theorem strict_ground_has_designated_target {a b : Subject}
+    (edge : StrictGround a b) : b = .dependent := by
+  cases edge
+  rfl
+
+theorem ranked_model_admits_no_infinite_chain_from_any_subject :
+    ¬ (∃ chain : Nat → Subject, ∀ n, StrictGround (chain (n+1)) (chain n)) := by
+  intro ⟨chain, each⟩
+  have first : chain 1 = Subject.foundation := strict_ground_has_designated_source (each 0)
+  have second : chain 1 = Subject.dependent := strict_ground_has_designated_target (each 1)
+  exact Subject.noConfusion (first.symm.trans second)
+
+theorem external_constitutive_dependence_refutes_intrinsic_status
+    {item source : Subject} (intrinsic : HoldsByItself item)
+    (external : StrictGround source item) : False :=
+  intrinsic.2 ⟨source, external⟩
+
+-- ق٢٤، برهان العنوان
+theorem stable_conception_allows_variation_in_realization :
+    ∃ (content : Bool → Unit) (instantiates : Bool → Prop),
+      content false = content true ∧ instantiates true ∧ ¬ instantiates false :=
+  ⟨fun _ => (), fun world => world = true, rfl, rfl, Bool.noConfusion⟩
+
+theorem invariant_truth_follows_from_verdict_invariant_in_the_data
+    {World Data : Type} (data : World → Data) (actual : World → Prop)
+    (condition : ∀ w v, data w = data v → (actual w ↔ actual v))
+    {w v : World} (equallyTaken : data w = data v) (holds : actual w) : actual v :=
+  (condition w v equallyTaken).mp holds
+
+theorem rigid_conception_and_constant_existence_are_compatible :
+    ∃ (content : Bool → Unit) (actual : Bool → Prop),
+      content false = content true ∧ (∀ world, actual world) :=
+  ⟨fun _ => (), fun _ => True, rfl, fun _ => True.intro⟩
+
+-- ق٢٤، الملحق
+theorem reciprocal_constitution_violates_a_strict_rank
+    {Subject : Type} (rank : Subject → Nat) {condition exercise : Subject}
+    (exercisesCondition : rank condition < rank exercise)
+    (makesCondition : rank exercise < rank condition) : False :=
+  (Nat.lt_asymm exercisesCondition) makesCondition
+
+theorem dependence_of_a_verdict_on_exercise_need_not_cycle :
+    ∃ condition exercise verdict : Nat,
+      condition < exercise ∧ exercise < verdict ∧ ¬ exercise < condition :=
+  ⟨0, 1, 2, Nat.zero_lt_succ 0, Nat.succ_lt_succ (Nat.zero_lt_succ 0),
+    Nat.not_lt_zero 1⟩
+
+theorem mutual_evidence_is_compatible_with_different_constitutive_ranks :
+    ∃ (evidence : Bool → Bool → Prop) (rank : Bool → Nat),
+      evidence true false ∧ evidence false true ∧ rank false < rank true :=
+  ⟨fun _ _ => True, fun bit => if bit then 1 else 0, True.intro, True.intro, Nat.zero_lt_succ 0⟩
+
+#print axioms impossibility_of_separation_yields_double_negated_condition
+#print axioms known_stability_recovers_condition_from_impossibility
+#print axioms actual_excludes_merely_potential_in_same_respect
+#print axioms actual_agent_can_retain_capacity_for_a_distinct_act
+#print axioms missing_necessary_part_excludes_total_occurrence
+#print axioms present_actuality_excludes_its_own_denial
+#print axioms reference_and_truth_of_negation_coexist_without_actuality
+#print axioms reflexive_exclusion_does_not_entail_a_necessary_witness
+#print axioms compose_a_rule_with_an_independently_obtained_subject
+#print axioms strictly_earlier_link_transmits_a_universal_fact
+#print axioms distinct_descriptions_can_denote_one_subject
+#print axioms a_single_world_cannot_establish_necessity_or_grounding
+#print axioms ranked_model_has_an_intrinsic_subject_and_concrete_identity
+#print axioms ranked_model_admits_no_infinite_chain_from_any_subject
+#print axioms external_constitutive_dependence_refutes_intrinsic_status
+#print axioms stable_conception_allows_variation_in_realization
+#print axioms invariant_truth_follows_from_verdict_invariant_in_the_data
+#print axioms rigid_conception_and_constant_existence_are_compatible
+#print axioms reciprocal_constitution_violates_a_strict_rank
+#print axioms dependence_of_a_verdict_on_exercise_need_not_cycle
+#print axioms mutual_evidence_is_compatible_with_different_constitutive_ranks
+
+end WaslFasl.ChapterOneClosing
