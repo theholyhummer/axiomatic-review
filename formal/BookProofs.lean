@@ -6326,3 +6326,173 @@ theorem agreement_in_first_context_with_defeater_in_second :
 #print axioms agreement_in_first_context_with_defeater_in_second
 
 end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+namespace WaslFasl.ChapterOneEarlyPropositions
+
+-- ق١–ق٢: equality of the fixed designation and discrimination by evidence.
+theorem same_designation_excludes_mismatch {Subject Designation : Type}
+    (denote : Subject → Designation) (subject : Subject) :
+    ¬ (denote subject ≠ denote subject) :=
+  fun mismatch => mismatch rfl
+
+theorem discriminating_test_exhibits_respect {Subject : Type}
+    (test : Subject → Prop) {first second : Subject}
+    (present : test first) (absent : ¬ test second) :
+    first ≠ second ∧ ∃ respect : Subject → Prop, respect first ∧ ¬ respect second :=
+  ⟨fun equality => absent (equality ▸ present), ⟨test, present, absent⟩⟩
+
+-- ق٢٫٥: prior content of an object and the later production of a report
+-- concern two typed events, even when they concern the very same item.
+theorem prior_data_can_precede_a_distinct_act :
+    ∃ (given learned : Bool → Prop),
+      given false ∧ ¬ learned false ∧ learned true :=
+  ⟨fun _ => True, fun stage => stage = true, True.intro, by decide, rfl⟩
+
+-- ق٣: an identified intentional object need not have an external token.
+theorem determinate_target_does_not_imply_external_instance :
+    ∃ (designate : Unit → Prop) (external : Unit → Prop),
+      designate () ∧ ¬ (∃ object, external object ∧ designate object) :=
+  ⟨fun _ => True, fun _ => False, True.intro, fun ⟨_, falsehood, _⟩ => falsehood⟩
+
+-- ق٤: a predicate common to the subject and its comparator cannot, by
+-- itself, be the predicate that distinguishes them in the same comparison.
+theorem genus_and_difference_are_separated {Subject : Type}
+    {genus difference : Subject → Prop} {species comparator : Subject}
+    (shared : genus comparator) (distinguished : ¬ difference comparator)
+    (complete : genus species ∧ difference species) :
+    genus species ∧ difference species ∧ genus ≠ difference := by
+  refine ⟨complete.1, complete.2, ?_⟩
+  intro equality
+  exact distinguished (equality ▸ shared)
+
+-- ق٦–ق٧٫٤: changing truth without changing the report refutes sufficiency
+-- of the bare act. An internal criterion can have that same discriminatory
+-- power, so the test by itself does not establish ontological exteriority.
+theorem fixed_report_can_have_internal_truth_determinant :
+    ∃ (report value : Bool → Prop), (∀ situation, report situation) ∧
+      value true ∧ ¬ value false ∧ ¬ (∀ situation, report situation → value situation) :=
+  ⟨fun _ => True, fun situation => situation = true, fun _ => True.intro, rfl, by decide,
+    fun derives => Bool.noConfusion (derives false True.intro)⟩
+
+theorem criterion_partly_depends_on_judgment_without_being_fixed_by_it :
+    ∃ holds : Bool → Bool → Prop, holds true true ∧ ¬ holds true false ∧ ¬ holds false true :=
+  ⟨fun judgment independent => judgment = true ∧ independent = true,
+    ⟨rfl, rfl⟩, fun impossible => Bool.noConfusion impossible.2,
+    fun impossible => Bool.noConfusion impossible.1⟩
+
+theorem actual_application_exhibits_external_instance {Subject : Type}
+    {external predicate : Subject → Prop} {subject : Subject}
+    (actual : external subject) (correct : predicate subject) :
+    ∃ object, external object ∧ predicate object :=
+  ⟨subject, actual, correct⟩
+
+-- ق٧٫٥–ق٧٫٦: the bearer reached by a chain is not necessarily its
+-- first item. A shown derivation retains each role separately.
+inductive SupportPath {Object : Type} (supports : Object → Object → Prop) :
+    Object → Object → Prop where
+  | direct {item bearer} : supports item bearer → SupportPath supports item bearer
+  | extend {item next bearer} :
+      supports item next → SupportPath supports next bearer → SupportPath supports item bearer
+
+theorem terminal_bearer_does_not_replace_direct_subject {Object : Type}
+    {supports : Object → Object → Prop} {quality subject bearer : Object}
+    (direct : supports quality subject) (later : SupportPath supports subject bearer) :
+    supports quality subject ∧ SupportPath supports quality bearer :=
+  ⟨direct, .extend direct later⟩
+
+-- ق٨: mental presence and truthful negative bearing need not supply
+-- an external instance of the concept that is negated.
+theorem true_external_denial_without_positive_instance :
+    ∃ (present : Prop) (external predicates : Bool → Prop),
+      present ∧ (∃ object, external object) ∧
+      (∀ object, external object → ¬ predicates object) ∧
+      ¬ ∃ object, external object ∧ predicates object :=
+  ⟨True, fun _ => True, fun _ => False, True.intro, ⟨true, True.intro⟩,
+    fun _ _ impossible => impossible, fun ⟨_, _, impossible⟩ => impossible⟩
+
+-- ق٨٫٥–ق٨٫٨: form of predication, application, and warrant.
+theorem common_instance_does_not_identify_predicates :
+    ∃ (first second : Bool → Prop), (first true ↔ second true) ∧ first false ∧ ¬ second false :=
+  ⟨fun _ => True, fun value => value = true, ⟨fun _ => rfl, fun _ => True.intro⟩,
+    True.intro, by decide⟩
+
+theorem application_uses_a_predicate_without_replacing_it_by_its_instance {Subject : Type}
+    (predicate : Subject → Prop) (subject : Subject) (applies : predicate subject) :
+    ∃ instanceOfPredicate, instanceOfPredicate = subject ∧ predicate instanceOfPredicate :=
+  ⟨subject, rfl, applies⟩
+
+theorem constitutive_identity_is_compatible_with_distinct_evidence :
+    ∃ (content : Bool) (grounds : Bool → Prop), content = content ∧
+      grounds true ∧ ¬ grounds false :=
+  ⟨true, fun reason => reason = true, rfl, rfl, by decide⟩
+
+theorem conceptual_content_can_be_fixed_with_or_without_application :
+    ∃ (content : Bool → Unit) (applies : Bool → Prop),
+      content true = content false ∧ applies true ∧ ¬ applies false :=
+  ⟨fun _ => (), fun condition => condition = true, rfl, rfl, by decide⟩
+
+-- ق٩: actuality excludes impossibility. The separate negation of
+-- necessity then yields the precise double exclusion used in the text.
+theorem actuality_and_nonnecessity_yield_possibility {State : Type} {holds : State → Prop}
+    {actual : State} (obtains : holds actual) (notNecessary : ¬ ∀ state, holds state) :
+    (¬ ∀ state, holds state) ∧ (¬ ∀ state, ¬ holds state) :=
+  ⟨notNecessary, fun impossible => impossible actual obtains⟩
+
+theorem an_omitted_condition_can_still_hold_in_every_state :
+    ∃ (occursInDefinition : Prop) (holds : Bool → Prop),
+      ¬ occursInDefinition ∧ ∀ state, holds state :=
+  ⟨False, fun _ => True, id, fun _ => True.intro⟩
+
+-- ق١٠: the three operative uses of a single constraint and the
+-- separate deliberative suspension of any decision about its use.
+inductive ConstraintUse where
+  | unconditioned
+  | withConstraint
+  | withoutConstraint
+  deriving DecidableEq
+
+theorem operative_considerations_are_exhaustive (choice : ConstraintUse) :
+    choice = .unconditioned ∨ choice = .withConstraint ∨ choice = .withoutConstraint := by
+  cases choice
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inr rfl)
+
+theorem suspension_is_distinct_from_an_unconditioned_use :
+    (none : Option ConstraintUse) ≠ some .unconditioned :=
+  fun impossible => nomatch impossible
+
+/-- Once the two operative conditions have been specified and their
+joint imposition is excluded, their profile has exactly the three forms. -/
+theorem constraint_profile_has_three_forms (requiresPresence requiresAbsence : Bool)
+    (consistent : ¬ (requiresPresence = true ∧ requiresAbsence = true)) :
+    (requiresPresence = false ∧ requiresAbsence = false) ∨
+    (requiresPresence = true ∧ requiresAbsence = false) ∨
+    (requiresPresence = false ∧ requiresAbsence = true) := by
+  cases requiresPresence <;> cases requiresAbsence
+  · exact Or.inl ⟨rfl, rfl⟩
+  · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+  · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
+  · exact False.elim (consistent ⟨rfl, rfl⟩)
+
+#print axioms same_designation_excludes_mismatch
+#print axioms discriminating_test_exhibits_respect
+#print axioms prior_data_can_precede_a_distinct_act
+#print axioms determinate_target_does_not_imply_external_instance
+#print axioms genus_and_difference_are_separated
+#print axioms fixed_report_can_have_internal_truth_determinant
+#print axioms criterion_partly_depends_on_judgment_without_being_fixed_by_it
+#print axioms actual_application_exhibits_external_instance
+#print axioms terminal_bearer_does_not_replace_direct_subject
+#print axioms true_external_denial_without_positive_instance
+#print axioms common_instance_does_not_identify_predicates
+#print axioms application_uses_a_predicate_without_replacing_it_by_its_instance
+#print axioms constitutive_identity_is_compatible_with_distinct_evidence
+#print axioms conceptual_content_can_be_fixed_with_or_without_application
+#print axioms actuality_and_nonnecessity_yield_possibility
+#print axioms an_omitted_condition_can_still_hold_in_every_state
+#print axioms operative_considerations_are_exhaustive
+#print axioms constraint_profile_has_three_forms
+#print axioms suspension_is_distinct_from_an_unconditioned_use
+
+end WaslFasl.ChapterOneEarlyPropositions
