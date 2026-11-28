@@ -6603,3 +6603,136 @@ theorem actual_contingency_can_have_a_distinct_external_ground :
 #print axioms actual_contingency_can_have_a_distinct_external_ground
 
 end WaslFasl.ChapterOneEarlyPropositions
+
+namespace WaslFasl.ChapterOneEarlyPropositions
+
+private def removeVisited {Object : Type} [DecidableEq Object] (visited : Object) :
+    List Object → List Object
+  | [] => []
+  | first :: rest => if first = visited then rest else first :: removeVisited visited rest
+
+private theorem removeVisited_has_fewer_candidates {Object : Type} [DecidableEq Object]
+    {visited : Object} {pool : List Object} (present : visited ∈ pool) :
+    (removeVisited visited pool).length < pool.length := by
+  induction pool with
+  | nil => cases present
+  | cons first rest previous =>
+    by_cases equal : first = visited
+    · rw [removeVisited, if_pos equal]
+      exact Nat.lt_succ_self _
+    · rw [removeVisited, if_neg equal]
+      cases present with
+      | head => exact False.elim (equal rfl)
+      | tail _ tail => exact Nat.succ_lt_succ (previous tail)
+
+private theorem removeVisited_keeps_other_candidates {Object : Type} [DecidableEq Object]
+    {visited subject : Object} {pool : List Object} (different : subject ≠ visited)
+    (present : subject ∈ pool) : subject ∈ removeVisited visited pool := by
+  induction pool with
+  | nil => cases present
+  | cons first rest previous =>
+    by_cases equal : first = visited
+    · rw [removeVisited, if_pos equal]
+      cases present with
+      | head => exact False.elim (different equal)
+      | tail _ tail => exact tail
+    · rw [removeVisited, if_neg equal]
+      cases present with
+      | head => exact List.Mem.head _
+      | tail _ tail => exact List.Mem.tail _ (previous tail)
+
+/-- Exhausting a finite list of reachable subjects supplies an actual basis
+without assuming a rank on the graph. Erasure decreases the search size. -/
+theorem finite_acyclic_actual_support_reaches_basis {Object : Type} [DecidableEq Object]
+    (sources : Object → List Object) (actual : Object → Prop)
+    (acyclic : ∀ object, ¬ SupportPath (fun item subject => subject ∈ sources item) object object)
+    (sourceActual : ∀ item subject, subject ∈ sources item → actual item → actual subject)
+    (pool : List Object) {item : Object}
+    (coverage : ∀ subject, (item = subject ∨
+      SupportPath (fun first later => later ∈ sources first) item subject) → subject ∈ pool)
+    (existsNow : actual item) :
+    ∃ basis, actual basis ∧ sources basis = [] ∧
+      (item = basis ∨ SupportPath (fun first later => later ∈ sources first) item basis) := by
+  suffices finite : ∀ budget (remaining : List Object) (current : Object),
+      remaining.length = budget →
+      (∀ subject, (current = subject ∨
+        SupportPath (fun first later => later ∈ sources first) current subject) →
+        subject ∈ remaining) →
+      actual current →
+      ∃ basis, actual basis ∧ sources basis = [] ∧
+        (current = basis ∨ SupportPath (fun first later => later ∈ sources first) current basis) by
+    exact finite pool.length pool item rfl coverage existsNow
+  intro budget
+  induction budget using Nat.strongRecOn with
+  | ind budget smaller =>
+    intro remaining current size includes actualCurrent
+    cases listing : sources current with
+    | nil => exact ⟨current, actualCurrent, listing, Or.inl rfl⟩
+    | cons first rest =>
+      have edge : first ∈ sources current := by
+        rw [listing]
+        exact List.mem_cons_self
+      have currentPresent := includes current (Or.inl rfl)
+      have shorter : (removeVisited current remaining).length < budget := by
+        exact size ▸ removeVisited_has_fewer_candidates currentPresent
+      have preserves : ∀ subject, (first = subject ∨
+          SupportPath (fun first later => later ∈ sources first) first subject) →
+          subject ∈ removeVisited current remaining := by
+        intro subject reachable
+        have path : SupportPath (fun first later => later ∈ sources first) current subject := by
+          rcases reachable with same | through
+          · subst subject
+            exact .direct edge
+          · exact .extend edge through
+        have different : subject ≠ current := by
+          intro same
+          subst subject
+          exact acyclic current path
+        exact removeVisited_keeps_other_candidates different (includes subject (Or.inr path))
+      obtain ⟨basis, actualBasis, firstSources, reaches⟩ :=
+        smaller _ shorter _ first rfl preserves (sourceActual current first edge actualCurrent)
+      refine ⟨basis, actualBasis, firstSources, Or.inr ?_⟩
+      rcases reaches with same | through
+      · subst basis
+        exact .direct edge
+      · exact .extend edge through
+
+/-- An external attribution can be recovered from the chosen reading data
+exactly when its truth is invariant under changes that preserve those data. -/
+theorem recoverable_from_data_iff_invariant {State Data : Type}
+    (observe : State → Data) (holds : State → Prop) :
+    (∃ verdict : Data → Prop, ∀ state, verdict (observe state) ↔ holds state) ↔
+      (∀ first second, observe first = observe second → (holds first ↔ holds second)) := by
+  constructor
+  · rintro ⟨verdict, fit⟩ first second same
+    exact (fit first).symm.trans ((same ▸ Iff.rfl :
+      verdict (observe first) ↔ verdict (observe second)).trans (fit second))
+  · intro invariant
+    refine ⟨fun data => ∃ state, observe state = data ∧ holds state, fun state => ⟨?_, ?_⟩⟩
+    · rintro ⟨other, same, truth⟩
+      exact (invariant other state same).mp truth
+    · intro truth
+      exact ⟨state, rfl, truth⟩
+
+-- ق١١
+theorem existence_excluded_when_the_chosen_constraint_is_existence {actual constraint : Prop}
+    (sameRespect : actual → constraint) (excluding : ¬ constraint) :
+    ¬ actual :=
+  fun obtains => excluding (sameRespect obtains)
+
+theorem excluding_another_constraint_can_preserve_actual_existence :
+    ∃ (actual constraint : Prop), actual ∧ ¬ constraint :=
+  ⟨True, False, True.intro, id⟩
+
+theorem act_of_abstraction_does_not_decide_external_existence :
+    ∃ (considered : Bool → Prop) (existsExternally : Bool → Prop),
+      (∀ state, considered state) ∧ existsExternally true ∧ ¬ existsExternally false :=
+  ⟨fun _ => True, fun state => state = true, fun _ => True.intro, rfl, by decide⟩
+
+#print axioms finite_acyclic_actual_support_reaches_basis
+#print axioms recoverable_from_data_iff_invariant
+#print axioms existence_excluded_when_the_chosen_constraint_is_existence
+#print axioms excluding_another_constraint_can_preserve_actual_existence
+#print axioms act_of_abstraction_does_not_decide_external_existence
+
+end WaslFasl.ChapterOneEarlyPropositions
