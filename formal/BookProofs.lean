@@ -7090,3 +7090,128 @@ theorem mutual_evidence_is_compatible_with_different_constitutive_ranks :
 #print axioms mutual_evidence_is_compatible_with_different_constitutive_ranks
 
 end WaslFasl.ChapterOneClosing
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Sufficiency is tested at each admissible world for the very same effect. -/
+theorem contingent_effect_refutes_invariant_unqualified_sufficiency
+    {World : Type} {cause effect : World → Prop} {missingWorld : World}
+    (causeNecessary : ∀ world, cause world)
+    (effectAbsent : ¬ effect missingWorld)
+    (sameSufficiency : ∀ world, cause world → effect world) : False :=
+  effectAbsent (sameSufficiency missingWorld (causeNecessary missingWorld))
+
+/-- The failed effect identifies the loss of completeness of the given cause
+    at that world, even when the cause's existence is preserved there. -/
+theorem absent_effect_excludes_completeness_at_that_world
+    {cause complete effect : Prop} (causePresent : cause)
+    (requiresEffect : cause → complete → effect) (effectAbsent : ¬ effect) :
+    ¬ complete :=
+  fun completed => effectAbsent (requiresEffect causePresent completed)
+
+open ChapterOneClosing in
+theorem conditional_activation_preserves_intrinsic_foundation_and_contingent_effect :
+    let ready : Bool → Prop := fun world => world = true
+    HoldsByItself Subject.foundation ∧
+      (∀ world, ExistsAt world Subject.dependent ↔
+        ExistsAt world Subject.foundation ∧ ready world) ∧
+      ExistsAt true Subject.dependent ∧ ¬ ExistsAt false Subject.dependent := by
+  refine ⟨ranked_model_has_an_intrinsic_subject_and_concrete_identity.1, ?_, rfl,
+    Bool.noConfusion⟩
+  exact fun _ => ⟨fun h => ⟨True.intro, h⟩, And.right⟩
+
+open ChapterOneClosing in
+theorem contingent_effect_coexists_with_invariant_subject :
+    (∀ world, ∃ item, ExistsAt world item) ∧
+    (∃ item, HoldsByItself item ∧
+      ∃ effect, StrictGround item effect ∧ ExistsAt true effect ∧ ¬ ExistsAt false effect) :=
+  ⟨fun _ => ⟨.foundation, True.intro⟩, .foundation,
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1,
+    .dependent, .foundation_for_dependent, rfl, Bool.noConfusion⟩
+
+/-- Actuality in the designated world, even with global nonemptiness, does
+    not force a constant bearer across those worlds. -/
+theorem worldwise_nonemptiness_allows_no_necessary_individual :
+    ∃ present : Bool → Bool → Prop,
+      (∀ world, ∃ item, present world item) ∧
+      (∀ item, ∃ world, ¬ present world item) := by
+  refine ⟨Eq, fun world => ⟨world, rfl⟩, ?_⟩
+  intro item
+  cases item with
+  | false => exact ⟨true, Bool.noConfusion⟩
+  | true => exact ⟨false, Bool.noConfusion⟩
+
+open ChapterOneClosing in
+theorem truthmaker_of_a_fact_can_precede_recognition_of_that_fact :
+    let recognizes : Bool → Prop := fun state => state = true
+    (∀ state, recognizes state → HoldsByItself Subject.foundation) ∧
+    (∃ state, HoldsByItself Subject.foundation ∧ ¬ recognizes state) := by
+  let intrinsic := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact ⟨fun _ _ => intrinsic, false, intrinsic, Bool.noConfusion⟩
+
+open PreliminariesTwoAudit in
+theorem joint_effect_derivation_from_invariant_grounds_yields_invariant_effect
+    {World Node Rule : Type} {actual : World → Node → Prop} {ground : Node → Prop}
+    {source : Rule → Node → Prop} {target : Rule → Node} {effect : Node}
+    (produced : JointDerivation ground source target effect)
+    (invariantGround : ∀ node, ground node → ∀ world, actual world node)
+    (sufficesAtEachWorld : ∀ world rule,
+      (∀ input, source rule input → actual world input) → actual world (target rule)) :
+    ∀ world, actual world effect := by
+  intro world
+  induction produced with
+  | grounded basis => exact invariantGround _ basis world
+  | transferred rule _ incoming => exact sufficesAtEachWorld world rule incoming
+
+#print axioms contingent_effect_refutes_invariant_unqualified_sufficiency
+#print axioms absent_effect_excludes_completeness_at_that_world
+#print axioms conditional_activation_preserves_intrinsic_foundation_and_contingent_effect
+#print axioms contingent_effect_coexists_with_invariant_subject
+#print axioms worldwise_nonemptiness_allows_no_necessary_individual
+#print axioms truthmaker_of_a_fact_can_precede_recognition_of_that_fact
+#print axioms joint_effect_derivation_from_invariant_grounds_yields_invariant_effect
+
+end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PreliminariesTwoAudit
+
+/-- An induction over all relevant transfers reconstructs the complete joint
+    derivation, including every input of a rule selected at a given node. -/
+theorem well_founded_transfer_reconstructs_joint_derivation
+    {Node Rule : Type} {right ground : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} (ranked : WellFounded (JointLink source target))
+    (explained : ∀ node, right node →
+      ground node ∨ ∃ rule, target rule = node ∧ (∀ input, source rule input → right input))
+    (node : Node) (actual : right node) : JointDerivation ground source target node := by
+  induction node using ranked.induction with
+  | h node earlier =>
+    rcases explained node actual with basis | ⟨rule, arrives, allInputs⟩
+    · exact .grounded basis
+    · subst node
+      exact .transferred rule (fun input supports =>
+        earlier input ⟨rule, supports, rfl⟩ (allInputs input supports))
+
+theorem well_founded_actual_right_has_reaching_nontransferred_right
+    {Node Rule : Type} {right : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} (ranked : WellFounded (JointLink source target))
+    (explained : ∀ node, right node →
+      (∀ input, ¬ JointLink source target input node) ∨
+        ∃ rule, target rule = node ∧ (∀ input, source rule input → right input))
+    (nonemptyRule : ∀ rule, ∃ input, source rule input)
+    (node : Node) (actual : right node) :
+    ∃ basis, NonTransferredRight (JointLink source target) right basis ∧
+      Reaches (JointLink source target) basis node := by
+  have proof : JointDerivation (NonTransferredRight (JointLink source target) right)
+      source target node := by
+    apply well_founded_transfer_reconstructs_joint_derivation ranked _ node actual
+    intro item holds
+    rcases explained item holds with independent | via
+    · exact Or.inl ⟨holds, independent⟩
+    · exact Or.inr via
+  exact joint_consequence_has_reaching_ground nonemptyRule
+    (joint_consequence_iff_derivation.mpr proof)
+
+#print axioms well_founded_transfer_reconstructs_joint_derivation
+#print axioms well_founded_actual_right_has_reaching_nontransferred_right
+
+end WaslFasl.PreliminariesTwoAudit
