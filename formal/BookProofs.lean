@@ -6225,3 +6225,60 @@ theorem silence_can_warrant_an_effect_without_warranting_a_force :
 #print axioms silence_can_warrant_an_effect_without_warranting_a_force
 
 end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+namespace WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+/-- Rival analyses can agree on every verdict in the observed context
+and disagree once an extra context is included. -/
+theorem local_agreement_does_not_license_context_transfer :
+    ∃ fixed enriched : Bool → Bool,
+      fixed false = enriched false ∧ fixed true ≠ enriched true ∧
+      Warranted (fun context => context = false) (fun context => enriched context = true) ∧
+      ¬ Warranted (fun _ : Bool => True) (fun context => enriched context = true) := by
+  refine ⟨fun _ => true, fun context => !context, rfl, by decide, ?_, ?_⟩
+  · exact ⟨⟨false, rfl⟩, fun _ equal => equal ▸ rfl⟩
+  · exact one_eligible_defeater_blocks_the_specific_attribution (reading := true)
+      True.intro (by decide)
+
+/-- An institutional rule can constitute a change of procedure on silence.
+The participant's actual assent can vary while the rule and its input stay fixed. -/
+theorem procedural_default_does_not_establish_assent :
+    ∃ (silence assent : Bool → Bool) (procedure : Bool → Bool),
+      (∀ report, silence report = true) ∧
+      (∀ report, procedure (silence report) = true) ∧
+      assent false ≠ assent true ∧
+      ¬ Warranted (fun _ : Bool => True) (fun report => assent report = true) :=
+  ⟨fun _ => true, id, id, fun _ => rfl, fun _ => rfl, by decide,
+    one_eligible_defeater_blocks_the_specific_attribution (reading := false)
+      True.intro (by decide)⟩
+
+/-- Joint warrant requires each admissible whole reading to support both
+claims. Separate reports on nonempty filters need not have a shared reading. -/
+theorem jointly_warranted_on_compatible_readings {Reading : Type}
+    {firstContext secondContext first second : Reading → Prop}
+    (firstWarrant : Warranted firstContext first)
+    (secondWarrant : Warranted secondContext second)
+    (overlap : ∃ reading, firstContext reading ∧ secondContext reading) :
+    Warranted (fun reading => firstContext reading ∧ secondContext reading)
+              (fun reading => first reading ∧ second reading) :=
+  ⟨overlap, fun reading ⟨left, right⟩ =>
+    ⟨firstWarrant.2 reading left, secondWarrant.2 reading right⟩⟩
+
+/-- Independent warrant can be based on mutually exclusive contextual
+presuppositions. In that case neither conjunction nor opposition is licensed
+by simply retaining both reports' distinct presuppositions. -/
+theorem separate_warrants_can_lack_a_joint_reading :
+    Warranted (fun reading : Bool => reading = true) (fun reading => reading = true) ∧
+    Warranted (fun reading : Bool => reading = false) (fun reading => reading = false) ∧
+    ¬ (∃ reading : Bool, reading = true ∧ reading = false) := by
+  refine ⟨⟨⟨true, rfl⟩, fun _ source => source⟩,
+    ⟨⟨false, rfl⟩, fun _ source => source⟩, ?_⟩
+  rintro ⟨_, affirmed, denied⟩
+  exact Bool.noConfusion (affirmed.symm.trans denied)
+
+#print axioms local_agreement_does_not_license_context_transfer
+#print axioms procedural_default_does_not_establish_assent
+#print axioms jointly_warranted_on_compatible_readings
+#print axioms separate_warrants_can_lack_a_joint_reading
+
+end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
