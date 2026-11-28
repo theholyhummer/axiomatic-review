@@ -6096,3 +6096,59 @@ theorem classical_propositional_structural_completeness
 #print axioms classical_propositional_structural_completeness
 
 end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop
+
+namespace WaslFasl.PreliminariesMinusOneAudit.StartingPoint
+
+/-- A test of uptake responsive to a judgment's force factors through the
+    distinction relevant to that test, regardless of how it was produced. -/
+theorem different_assessment_distinguishes_use {Reading Use Result : Type}
+    (use : Reading → Use) (assess : Use → Result) {first second : Reading}
+    (difference : assess (use first) ≠ assess (use second)) :
+    use first ≠ use second :=
+  fun same => difference (congrArg assess same)
+
+/-- An unresolved reading can still support any consequence common to
+    its eligible resolutions. No canonical resolution is selected. -/
+theorem common_consequence_of_eligible_readings {Reading : Type}
+    (eligible : Reading → Prop) {consequence : Prop} {reading : Reading}
+    (admitted : eligible reading) (supported : ∀ candidate, eligible candidate → consequence) :
+    consequence :=
+  supported reading admitted
+
+/-- Even a nonconstant profile of assessment does not determine a unique
+    split of the readings into subject, content, and respect. -/
+theorem discriminating_assessment_allows_different_decompositions :
+    ∃ (first second : Bool → Bool × Bool × Bool) (assess : Bool × Bool × Bool → Bool),
+      (∀ input, assess (first input) = assess (second input)) ∧
+      assess (first true) ≠ assess (first false) ∧
+      (first true).1 ≠ (second true).1 ∧
+      (first true).2.1 ≠ (second true).2.1 ∧
+      (first true).2.2 ≠ (second true).2.2 :=
+  ⟨fun value => (value, false, false), fun value => (false, value, true),
+    fun coordinates => coordinates.1 || coordinates.2.1,
+    fun value => by cases value <;> rfl, by decide, by decide, by decide, by decide⟩
+
+open WaslFasl.PreliminariesMinusOneAudit.SplitSemantics
+
+/-- With both support bits independent, an assessment can be completely
+    specified while exclusion and coverage each fail in the same semantics. -/
+theorem determinate_pairs_allow_gaps_and_overlap :
+    (∃ gap : TruthStatus, ¬ Designated (join gap (negate gap))) ∧
+    (∃ overlap : TruthStatus, Designated overlap ∧ Designated (negate overlap)) := by
+  exact ⟨⟨⟨false, false⟩, kleene_gap_leaves_split_and_its_negation_undesignated.1⟩,
+    ⟨⟨true, true⟩, rfl, rfl⟩⟩
+
+/-- A strict rejection excludes the target from the same trial. The
+    exclusion is entirely local and grants no rule about other judgments. -/
+theorem strict_rejection_excludes_same_admission {Judgment : Type}
+    (admits : Judgment → Prop) {target : Judgment}
+    (rejectsTarget : admits target → False) : ¬ admits target :=
+  rejectsTarget
+
+#print axioms different_assessment_distinguishes_use
+#print axioms common_consequence_of_eligible_readings
+#print axioms discriminating_assessment_allows_different_decompositions
+#print axioms determinate_pairs_allow_gaps_and_overlap
+#print axioms strict_rejection_excludes_same_admission
+
+end WaslFasl.PreliminariesMinusOneAudit.StartingPoint
