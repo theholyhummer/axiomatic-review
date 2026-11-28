@@ -6736,3 +6736,167 @@ theorem act_of_abstraction_does_not_decide_external_existence :
 #print axioms act_of_abstraction_does_not_decide_external_existence
 
 end WaslFasl.ChapterOneEarlyPropositions
+namespace WaslFasl.ChapterOneLaterPropositions
+
+-- ق١٢
+theorem actual_qualified_subject_has_a_respect {Subject Respect : Type}
+    (qualifies manifests : Subject → Respect → Prop) (subject : Subject)
+    (actualWithQualification : ∃ respect, qualifies subject respect ∧ manifests subject respect)
+    (denial : ∀ respect, qualifies subject respect → ¬ manifests subject respect) : False := by
+  obtain ⟨respect, qualification, actual⟩ := actualWithQualification
+  exact denial respect qualification actual
+
+theorem obtaining_of_a_relation_does_not_make_its_source_dependent_on_its_term :
+    ∃ source term obtains : Bool → Prop,
+      (∀ state, obtains state ↔ source state ∧ term state) ∧
+      (∀ state, term state → source state) ∧
+      (∃ state, source state ∧ ¬ term state) := by
+  refine ⟨fun _ => True, fun state => state = true, fun state => state = true, ?_, ?_, ?_⟩
+  · exact fun _ => ⟨fun term => ⟨True.intro, term⟩, And.right⟩
+  · exact fun _ _ => True.intro
+  · exact ⟨false, True.intro, Bool.noConfusion⟩
+
+-- ق١٣
+theorem conception_can_depend_on_content_while_truth_is_invariant :
+    ∃ content formed actual : Bool → Prop,
+      (∀ state, formed state → content state) ∧
+      (∀ state, actual state) ∧ formed true ∧ ¬ content false := by
+  exact ⟨fun b => b = true, fun b => b = true, fun _ => True,
+    fun _ => id, fun _ => True.intro, rfl, Bool.noConfusion⟩
+
+-- ق١٤
+theorem absolute_absence_has_neither_a_bearer_nor_a_power
+    {Respect : Type} {holds : Respect → Prop} {bearer power : Prop}
+    (absolute : ∀ respect, ¬ holds respect)
+    (bearerNeeds : bearer → ∃ respect, holds respect)
+    (powerNeeds : power → ∃ respect, holds respect) : ¬ bearer ∧ ¬ power := by
+  constructor
+  · intro b
+    obtain ⟨r, h⟩ := bearerNeeds b
+    exact absolute r h
+  · intro p
+    obtain ⟨r, h⟩ := powerNeeds p
+    exact absolute r h
+
+theorem privation_and_a_positive_feature_can_hold_of_the_same_subject :
+    ∃ (subject : Bool) (absentFeature presentFeature : Bool → Prop),
+      ¬ absentFeature subject ∧ presentFeature subject :=
+  ⟨true, fun _ => False, fun _ => True, id, True.intro⟩
+
+-- ق١٥
+theorem inherence_supplies_its_own_bearer {Subject : Type}
+    {inheres : Subject → Prop} (asAccident : ∃ subject, inheres subject)
+    (withoutBearer : ∀ subject, ¬ inheres subject) : False := by
+  obtain ⟨subject, actual⟩ := asAccident
+  exact withoutBearer subject actual
+
+theorem truth_of_predication_does_not_entail_inherence :
+    ∃ (holds inheres : Unit → Prop), holds () ∧ ¬ (∃ subject, inheres subject) :=
+  ⟨fun _ => True, fun _ => False, True.intro, fun ⟨_, impossible⟩ => impossible⟩
+
+-- ق١٦
+theorem appearance_for_another_presupposes_a_link
+    {Appearance Manifestation Link : Type} (relates : Link → Appearance → Manifestation → Prop)
+    {appearance : Appearance} {manifestation : Manifestation}
+    (directed : ∃ link, relates link appearance manifestation)
+    (noRelation : ∀ link, ¬ relates link appearance manifestation) : False := by
+  obtain ⟨link, obtains⟩ := directed
+  exact noRelation link obtains
+
+theorem a_setting_can_connect_disjoint_kinds :
+    ∃ link sharedKind : Bool → Bool → Prop,
+      link false true ∧ ¬ sharedKind false true :=
+  ⟨fun first second => first = false ∧ second = true, Eq, ⟨rfl, rfl⟩, Bool.noConfusion⟩
+
+-- ق١٧
+theorem a_contradictory_pair_has_the_same_content
+    {Content : Type} (positive negative : Content → Prop)
+    (pair : ∃ content, positive content ∧ negative content)
+    (noCommonContent : ∀ content, positive content → ¬ negative content) : False := by
+  obtain ⟨content, affirmed, denied⟩ := pair
+  exact noCommonContent content affirmed denied
+
+theorem fixed_content_alone_provides_neither_exclusivity_nor_exhaustivity :
+    (∃ positive negative : Bool → Prop, positive true ∧ negative true) ∧
+    (∃ positive negative : Bool → Prop, ¬ positive true ∧ ¬ negative true) :=
+  ⟨⟨fun _ => True, fun _ => True, True.intro, True.intro⟩,
+   ⟨fun _ => False, fun _ => False, id, id⟩⟩
+
+-- ق١٨
+theorem denial_of_both_poles_is_impossible {p : Prop} : ¬ ((¬ p) ∧ (¬ ¬ p)) :=
+  fun ⟨negative, deniesNegative⟩ => deniesNegative negative
+
+theorem repeal_of_the_negative_recovers_the_positive {p : Prop}
+    (exhaustive : p ∨ ¬ p) (deniesNegative : ¬ ¬ p) : p :=
+  exhaustive.elim id (fun negative => False.elim (deniesNegative negative))
+
+theorem general_recovery_iff_general_exhaustivity :
+    (∀ p : Prop, ¬ ¬ p → p) ↔ (∀ p : Prop, p ∨ ¬ p) := by
+  constructor
+  · intro recovery p
+    exact recovery (p ∨ ¬ p) (fun excludes => excludes (Or.inr (fun p => excludes (Or.inl p))))
+  · exact fun exhaustive p => repeal_of_the_negative_recovers_the_positive (exhaustive p)
+
+open WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.ThreeValue in
+theorem same_content_and_noncontradiction_do_not_validate_recovery :
+    let p := Value.middle
+    (∀ value, meet value (neg value) = Value.bottom) ∧
+      neg (neg p) = Value.top ∧
+      join p (neg p) ≠ Value.top ∧
+      implies (neg (neg p)) p ≠ Value.top :=
+  by
+    refine And.intro (fun value => (noncontradiction value).1) ?_
+    refine And.intro rfl ?_
+    exact And.intro (fun equality => nomatch equality) (fun equality => nomatch equality)
+
+theorem lack_of_a_negative_proof_is_not_double_negation :
+    ∃ negativeProof p : Prop, (negativeProof → ¬ p) ∧ ¬ negativeProof ∧ ¬ (¬ ¬ p) :=
+  ⟨False, False, False.elim, id, fun deletes => deletes id⟩
+
+-- ق١٩
+theorem applies_condition_and_excludes_its_removal {condition conditioned : Prop}
+    (dependence : conditioned → condition) (obtains : conditioned)
+    (removed : ¬ condition) : False :=
+  removed (dependence obtains)
+
+theorem priority_by_dependence_allows_simultaneity :
+    ∃ (condition conditioned : Nat → Prop) (instant : Nat),
+      (∀ t, conditioned t → condition t) ∧
+      conditioned instant ∧ condition instant ∧
+      ¬ (∃ earlier, earlier < instant ∧ condition earlier) :=
+  ⟨fun t => t = 0, fun t => t = 0, 0, fun _ => id, rfl, rfl,
+    fun ⟨_, earlier, _⟩ => Nat.not_lt_zero _ earlier⟩
+
+-- ق٢٠
+theorem necessity_allows_both_strictness_and_equivalence :
+    (∃ p q : Prop, (q → p) ∧ ¬ (p → q)) ∧
+    (∃ p q : Prop, (q → p) ∧ (p → q) ∧ p) :=
+  ⟨⟨True, False, False.elim, fun reverse => reverse True.intro⟩,
+   ⟨True, True, id, id, True.intro⟩⟩
+
+theorem restriction_of_a_relation_requires_its_bound_term {linked term : Prop}
+    (linkRequiresTerm : linked → term) (removed : ¬ term) : ¬ linked :=
+  fun linked => removed (linkRequiresTerm linked)
+
+#print axioms actual_qualified_subject_has_a_respect
+#print axioms obtaining_of_a_relation_does_not_make_its_source_dependent_on_its_term
+#print axioms conception_can_depend_on_content_while_truth_is_invariant
+#print axioms absolute_absence_has_neither_a_bearer_nor_a_power
+#print axioms privation_and_a_positive_feature_can_hold_of_the_same_subject
+#print axioms inherence_supplies_its_own_bearer
+#print axioms truth_of_predication_does_not_entail_inherence
+#print axioms appearance_for_another_presupposes_a_link
+#print axioms a_setting_can_connect_disjoint_kinds
+#print axioms a_contradictory_pair_has_the_same_content
+#print axioms fixed_content_alone_provides_neither_exclusivity_nor_exhaustivity
+#print axioms denial_of_both_poles_is_impossible
+#print axioms repeal_of_the_negative_recovers_the_positive
+#print axioms general_recovery_iff_general_exhaustivity
+#print axioms same_content_and_noncontradiction_do_not_validate_recovery
+#print axioms lack_of_a_negative_proof_is_not_double_negation
+#print axioms applies_condition_and_excludes_its_removal
+#print axioms priority_by_dependence_allows_simultaneity
+#print axioms necessity_allows_both_strictness_and_equivalence
+#print axioms restriction_of_a_relation_requires_its_bound_term
+
+end WaslFasl.ChapterOneLaterPropositions
