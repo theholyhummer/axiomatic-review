@@ -6282,3 +6282,47 @@ theorem separate_warrants_can_lack_a_joint_reading :
 #print axioms separate_warrants_can_lack_a_joint_reading
 
 end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+namespace WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
+
+/-- Uniform transfer on the relevant features is exactly containment of the
+destination's feature image in the source's nonempty image. The reverse
+direction tests the predicate of being in the source image itself. -/
+theorem uniform_context_transfer_iff_coverage {First Second Feature : Type}
+    (source : First → Feature) (target : Second → Feature)
+    (sourcePresent : Nonempty First) :
+    (∀ effect : Feature → Prop,
+        Warranted (fun _ : First => True) (fun reading => effect (source reading)) →
+        Warranted (fun _ : Second => True) (fun reading => effect (target reading))) ↔
+      (Nonempty Second ∧ ∀ reading, ∃ original, source original = target reading) := by
+  constructor
+  · intro transfer
+    obtain ⟨original⟩ := sourcePresent
+    have inImage := transfer (fun value => ∃ reading, source reading = value)
+      ⟨⟨original, True.intro⟩, fun reading _ => ⟨reading, rfl⟩⟩
+    obtain ⟨reading, _⟩ := inImage.1
+    exact ⟨⟨reading⟩, fun reading => inImage.2 reading True.intro⟩
+  · rintro ⟨⟨reading⟩, coverage⟩ effect proved
+    refine ⟨⟨reading, True.intro⟩, ?_⟩
+    intro targetReading _
+    obtain ⟨sourceReading, same⟩ := coverage targetReading
+    rw [← same]
+    exact proved.2 sourceReading True.intro
+
+/-- Both analyses affirm in the first context. In the second, the
+context-sensitive analysis supplies a live negative witness. -/
+theorem agreement_in_first_context_with_defeater_in_second :
+    let verdict := fun (secondContext contextualAnalysis : Bool) =>
+      !(secondContext && contextualAnalysis)
+    Warranted (fun _ : Bool => True) (fun analysis => verdict false analysis = true) ∧
+    verdict true false = true ∧ verdict true true = false ∧
+    ¬ Warranted (fun _ : Bool => True) (fun analysis => verdict true analysis = true) := by
+  refine ⟨⟨⟨false, True.intro⟩, fun analysis _ => ?_⟩, rfl, rfl, ?_⟩
+  · cases analysis <;> rfl
+  · exact one_eligible_defeater_blocks_the_specific_attribution
+      (reading := true) True.intro (by decide)
+
+#print axioms uniform_context_transfer_iff_coverage
+#print axioms agreement_in_first_context_with_defeater_in_second
+
+end WaslFasl.PreliminariesMinusOneAudit.PragmaticUse
