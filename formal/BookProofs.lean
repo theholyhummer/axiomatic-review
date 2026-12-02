@@ -7163,6 +7163,34 @@ theorem joint_effect_derivation_from_invariant_grounds_yields_invariant_effect
   | grounded basis => exact invariantGround _ basis world
   | transferred rule _ incoming => exact sufficesAtEachWorld world rule incoming
 
+/-- A well-founded explanation by actual, jointly sufficient inputs
+    cannot cover every difference between two worlds while allowing a difference. -/
+theorem a_difference_refutes_exhaustive_well_founded_sufficient_explanation
+    {Fact : Type} {earlier : Fact → Fact → Prop} (wellFounded : WellFounded earlier)
+    {actual alternate : Fact → Prop} {effect : Fact}
+    (decideAlternate : DecidablePred alternate)
+    (actualEffect : actual effect) (absentEffect : ¬ alternate effect) :
+    ¬ (∀ fact, actual fact → ¬ alternate fact →
+      ∃ input : Fact → Prop,
+        (∀ premise, input premise → earlier premise fact ∧ actual premise) ∧
+        ((∀ premise, input premise → alternate premise) → alternate fact)) := by
+  intro explains
+  have noDifference : ∀ fact, actual fact → ¬ alternate fact → False := by
+    intro fact
+    induction fact using wellFounded.induction with
+    | h fact earlierNoDifference =>
+      intro present absent
+      obtain ⟨input, earlierPresent, sufficient⟩ := explains fact present absent
+      apply absent
+      apply sufficient
+      intro premise belongs
+      obtain ⟨precedes, real⟩ := earlierPresent premise belongs
+      cases decideAlternate premise with
+      | isTrue holds => exact holds
+      | isFalse missing => exact False.elim (earlierNoDifference premise precedes real missing)
+  exact noDifference effect actualEffect absentEffect
+
+#print axioms a_difference_refutes_exhaustive_well_founded_sufficient_explanation
 #print axioms contingent_effect_refutes_invariant_unqualified_sufficiency
 #print axioms absent_effect_excludes_completeness_at_that_world
 #print axioms conditional_activation_preserves_intrinsic_foundation_and_contingent_effect
