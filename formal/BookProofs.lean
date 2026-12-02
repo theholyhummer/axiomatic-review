@@ -8041,3 +8041,36 @@ theorem independence_in_grounding_does_not_require_invariant_presence :
 #print axioms independence_in_grounding_does_not_require_invariant_presence
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- The ground of an established constitutive determination lies before the
+    bearer in the same order of existence, so it is a distinct ground. -/
+theorem constitutive_determination_yields_a_distinct_ground
+    {Subject : Type} {prior : Subject → Subject → Prop}
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a)
+    {item determination : Subject} (constitutes : prior determination item)
+    (hasSpecifier : ∃ cause, prior cause determination) :
+    ∃ cause, cause ≠ item ∧ prior cause item := by
+  obtain ⟨cause, specifies⟩ := hasSpecifier
+  refine ⟨cause, ?_, transitive cause determination item specifies constitutes⟩
+  intro same
+  cases same
+  exact WaslFasl.PriorTwo.Q5.strict_dependence_excludes_mutuality prior transitive irreflexive
+    item determination ⟨specifies, constitutes⟩
+
+open ChapterOneClosing in
+/-- Numerical identity of the concrete act can single out the invariant root
+    even though the root has no distinct constitutive ground. -/
+theorem unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root :
+    HoldsByItself .foundation ∧
+      (∀ item, ConcreteAct item = ConcreteAct .foundation → item = .foundation) ∧
+      ¬ StrictGround (ConcreteAct .foundation) .foundation := by
+  have root := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact ⟨root, fun _ same => same, fun ground => root.2 ⟨_, ground⟩⟩
+
+#print axioms constitutive_determination_yields_a_distinct_ground
+#print axioms unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root
+
+end WaslFasl.PropositionTwentyThreeRepair
