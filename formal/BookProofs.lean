@@ -7731,3 +7731,31 @@ theorem full_variable_only_theory_does_not_force_external_admissibility :
 #print axioms full_variable_only_theory_does_not_force_external_admissibility
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+theorem matching_external_witnesses_exclude_necessity
+    {World Subject : Type} {present positive negative : World → Subject → Prop}
+    (affirmationSound : ∀ world item, positive world item → present world item)
+    (denialSound : ∀ world item, negative world item → ¬ present world item)
+    {first second : World} {item : Subject}
+    (positiveWitness : positive first item) (negativeWitness : negative second item) :
+    ¬ (∀ world, ¬ present world item) ∧ ¬ (∀ world, present world item) :=
+  ⟨fun impossible => impossible first (affirmationSound first item positiveWitness),
+    fun necessary => denialSound second item negativeWitness (necessary second)⟩
+
+open ChapterOneClosing in
+theorem sound_external_witnesses_for_an_effect_leave_its_source_intrinsic :
+    ∃ positive negative : Bool → Subject → Prop,
+      (∀ world item, positive world item → ExistsAt world item) ∧
+      (∀ world item, negative world item → ¬ ExistsAt world item) ∧
+      positive true .dependent ∧ negative false .dependent ∧
+      StrictGround .foundation .dependent ∧ HoldsByItself .foundation := by
+  refine ⟨ExistsAt, fun world item => ¬ ExistsAt world item,
+    fun _ _ h => h, fun _ _ h => h, rfl, Bool.noConfusion, .foundation_for_dependent, ?_⟩
+  exact ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+
+#print axioms matching_external_witnesses_exclude_necessity
+#print axioms sound_external_witnesses_for_an_effect_leave_its_source_intrinsic
+
+end WaslFasl.PropositionTwentyThreeRepair
