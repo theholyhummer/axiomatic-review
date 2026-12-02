@@ -7224,6 +7224,38 @@ theorem sufficient_exercise_must_vary_when_its_effect_varies
 #print axioms varying_exercise_needs_no_third_subject_of_grounding
 #print axioms sufficient_exercise_must_vary_when_its_effect_varies
 #print axioms a_difference_refutes_exhaustive_well_founded_sufficient_explanation
+/-- A single omission and closure under swapping individual realizers
+    suffice to omit each individual in some admissible world. -/
+theorem transposition_closure_propagates_one_omission
+    {World Subject : Type} {present : World → Subject → Prop}
+    (omission : ∃ world item, ¬ present world item)
+    (canTranspose : ∀ world a b, ∃ swapped,
+      (present swapped a ↔ present world b) ∧
+      (present swapped b ↔ present world a)) :
+    ∀ item, ∃ world, ¬ present world item := by
+  obtain ⟨base, missing, absent⟩ := omission
+  intro item
+  obtain ⟨swapped, first, _⟩ := canTranspose base item missing
+  exact ⟨swapped, fun occurs => absent (first.mp occurs)⟩
+
+/-- Nonempty worlds and an omitted individual can coexist with a fixed bearer.
+    In this model a transposition would have to omit the fixed bearer. -/
+theorem nonemptiness_and_omission_do_not_force_transposition_closure :
+    ∃ present : Bool → Bool → Prop,
+      (∀ world, ∃ item, present world item) ∧
+      (∃ world item, ¬ present world item) ∧
+      (∃ item, ∀ world, present world item) ∧
+      ¬ (∀ world a b, ∃ swapped,
+        (present swapped a ↔ present world b) ∧
+        (present swapped b ↔ present world a)) := by
+  refine ⟨fun _ item => item = true, fun _ => ⟨true, rfl⟩,
+    ⟨true, false, Bool.noConfusion⟩, ⟨true, fun _ => rfl⟩, ?_⟩
+  intro closed
+  obtain ⟨_, swapped, _⟩ := closed true true false
+  exact Bool.noConfusion (swapped.mp rfl)
+
+#print axioms transposition_closure_propagates_one_omission
+#print axioms nonemptiness_and_omission_do_not_force_transposition_closure
 #print axioms contingent_effect_refutes_invariant_unqualified_sufficiency
 #print axioms absent_effect_excludes_completeness_at_that_world
 #print axioms conditional_activation_preserves_intrinsic_foundation_and_contingent_effect
