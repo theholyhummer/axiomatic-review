@@ -7803,3 +7803,100 @@ theorem a_missing_effect_can_leave_all_established_source_requirements_satisfied
 #print axioms a_missing_effect_can_leave_all_established_source_requirements_satisfied
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- When the tests are decided, keeping both tests negative is a third branch. -/
+theorem decided_tests_give_three_branches {requirementFails externalGround : Prop}
+    (decideFailure : Decidable requirementFails) (decideGround : Decidable externalGround) :
+    requirementFails ∨ (¬ requirementFails ∧ externalGround) ∨
+      (¬ requirementFails ∧ ¬ externalGround) := by
+  cases decideFailure with
+  | isTrue failure => exact Or.inl failure
+  | isFalse noFailure =>
+    cases decideGround with
+    | isTrue ground => exact Or.inr (Or.inl ⟨noFailure, ground⟩)
+    | isFalse noGround => exact Or.inr (Or.inr ⟨noFailure, noGround⟩)
+
+/-- Including an exact actuality requirement makes the two-branch claim
+    equivalent to the desired exclusion when the relevant judgments are decided. -/
+theorem two_branch_claim_iff_exclusion_with_an_actuality_requirement
+    {World Subject Requirement : Type} {source : Subject} {present : World → Prop}
+    {satisfied : World → Requirement → Prop} {grounds : Subject → Subject → Prop}
+    (constitutive : ∀ world requirement, present world → satisfied world requirement)
+    (actuality : ∀ world, (∀ requirement, satisfied world requirement) → present world)
+    (decidePresence : DecidablePred present)
+    (decideFailure : Decidable (∃ world, ¬ ∀ requirement, satisfied world requirement))
+    (decideGround : Decidable (∃ other, other ≠ source ∧ grounds other source)) :
+    ((∃ world, ¬ ∀ requirement, satisfied world requirement) ∨
+      (∃ other, other ≠ source ∧ grounds other source)) ↔
+    ¬ ((∀ world, present world) ∧ ¬ (∃ other, other ≠ source ∧ grounds other source)) := by
+  constructor
+  · exact intrinsic_necessity_excludes_two_constitutive_defeaters constitutive
+  · intro excluded
+    rcases decided_tests_give_three_branches decideFailure decideGround with
+      failure | ⟨_, ground⟩ | ⟨noFailure, noGround⟩
+    · exact Or.inl failure
+    · exact Or.inr ground
+    · have presentEverywhere : ∀ world, present world := by
+        intro world
+        cases decidePresence world with
+        | isTrue occurs => exact occurs
+        | isFalse absent =>
+          exact False.elim (noFailure ⟨world, fun all => absent (actuality world all)⟩)
+      exact False.elim (excluded ⟨presentEverywhere, noGround⟩)
+
+open ChapterOneClosing in
+/-- Every requirement independently established for each existing subject
+    is retained by the model's foundation, which has no distinct ground. -/
+theorem the_ranked_model_refutes_coverage_by_the_two_tests
+    {Requirement : Type} {satisfied : Bool → Subject → Requirement → Prop}
+    (constitutive : ∀ world item requirement,
+      ExistsAt world item → satisfied world item requirement) :
+    ¬ (∀ item, ExistsAt true item →
+      (∃ world, ¬ ∀ requirement, satisfied world item requirement) ∨
+      (∃ other, other ≠ item ∧ StrictGround other item)) := by
+  intro covers
+  have intrinsic := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  rcases covers .foundation True.intro with ⟨world, failure⟩ | ⟨other, _, ground⟩
+  · exact failure (fun requirement => constitutive world .foundation requirement (intrinsic.1 world))
+  · exact intrinsic.2 ⟨other, ground⟩
+
+theorem assumed_necessity_exclusion_iff_target
+    {necessary requirementFails externalGround : Prop}
+    (incompatibility : necessary → ¬ (requirementFails ∨ externalGround)) :
+    (necessary → (¬ requirementFails ∧ ¬ externalGround) → ¬ necessary) ↔ ¬ necessary := by
+  constructor
+  · intro excludes assumed
+    have neither := incompatibility assumed
+    exact excludes assumed ⟨fun failure => neither (Or.inl failure),
+      fun ground => neither (Or.inr ground)⟩ assumed
+  · exact fun excluded _ _ => excluded
+
+open ChapterOneClosing in
+/-- Interpreting the hypothesis of necessity as the very judgment under test,
+    postulating exclusion of the remaining branch rules out this model. -/
+theorem excluding_the_third_branch_would_contradict_the_ranked_model
+    {Requirement : Type} {satisfied : Bool → Subject → Requirement → Prop}
+    (constitutive : ∀ world item requirement,
+      ExistsAt world item → satisfied world item requirement) :
+    ¬ (∀ item, HoldsByItself item →
+      ((¬ ∃ world, ¬ ∀ requirement, satisfied world item requirement) ∧
+        ¬ (∃ other, other ≠ item ∧ StrictGround other item)) →
+      ¬ HoldsByItself item) := by
+  intro excludes
+  have intrinsic := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  have noFailure : ¬ (∃ world, ¬ ∀ requirement, satisfied world .foundation requirement) :=
+    fun ⟨world, failure⟩ => failure (fun requirement =>
+      constitutive world .foundation requirement (intrinsic.1 world))
+  have noOutside : ¬ (∃ other, other ≠ .foundation ∧ StrictGround other .foundation) :=
+    fun ⟨other, _, ground⟩ => intrinsic.2 ⟨other, ground⟩
+  exact excludes .foundation intrinsic ⟨noFailure, noOutside⟩ intrinsic
+
+#print axioms assumed_necessity_exclusion_iff_target
+#print axioms excluding_the_third_branch_would_contradict_the_ranked_model
+#print axioms decided_tests_give_three_branches
+#print axioms two_branch_claim_iff_exclusion_with_an_actuality_requirement
+#print axioms the_ranked_model_refutes_coverage_by_the_two_tests
+
+end WaslFasl.PropositionTwentyThreeRepair
