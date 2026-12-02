@@ -8105,3 +8105,42 @@ theorem multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root
 #print axioms multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Coextension leaves intact an independently established direction of
+    grounding. Reversing that direction in the same order gives a cycle. -/
+theorem a_constitutive_determination_excludes_reverse_priority
+    {Subject : Type} {prior : Subject → Subject → Prop}
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a)
+    {item determination : Subject} (constitutes : prior determination item) :
+    ¬ prior item determination :=
+  fun reverse => WaslFasl.PriorTwo.Q5.strict_dependence_excludes_mutuality
+    prior transitive irreflexive determination item ⟨constitutes, reverse⟩
+
+open ChapterOneClosing in
+/-- Two expressions can agree at every resource while their common
+    referent has no strict ground in the ranked model. -/
+theorem coextension_of_concrete_act_and_subject_can_lack_grounding :
+    (∀ world, ExistsAt world (ConcreteAct .foundation) ↔ ExistsAt world .foundation) ∧
+      HoldsByItself .foundation ∧ ¬ StrictGround (ConcreteAct .foundation) .foundation := by
+  have root := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact ⟨fun _ => Iff.rfl, root, fun ground => root.2 ⟨_, ground⟩⟩
+
+open ChapterOneClosing in
+/-- The same truth conditions in two resources can also coexist with a
+    strict direction of grounding between distinct subjects. -/
+theorem coextension_can_preserve_a_strict_direction_of_grounding :
+    ∃ occurs : Bool → Subject → Prop,
+      (∀ world, occurs world .foundation ↔ occurs world .dependent) ∧
+      StrictGround .foundation .dependent ∧
+      occurs true .dependent ∧ ¬ occurs false .foundation :=
+  ⟨fun world _ => world = true, fun _ => Iff.rfl,
+    .foundation_for_dependent, rfl, Bool.noConfusion⟩
+
+#print axioms coextension_can_preserve_a_strict_direction_of_grounding
+#print axioms a_constitutive_determination_excludes_reverse_priority
+#print axioms coextension_of_concrete_act_and_subject_can_lack_grounding
+
+end WaslFasl.PropositionTwentyThreeRepair
