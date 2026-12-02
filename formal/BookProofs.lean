@@ -8074,3 +8074,34 @@ theorem unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root
 #print axioms unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- A common determination cannot make every bearer numerically identical
+    to the designated individual when there is a distinct bearer. -/
+theorem multiple_realizations_exclude_a_uniform_personal_identity
+    {Subject : Type} {realizes : Subject → Prop} {item : Subject}
+    (otherRealization : ∃ other, realizes other ∧ other ≠ item) :
+    ¬ (∀ bearer, realizes bearer → bearer = item) := by
+  intro uniform
+  obtain ⟨other, hasNature, distinct⟩ := otherRealization
+  exact distinct (uniform other hasNature)
+
+open ChapterOneClosing in
+/-- A common predicate realized by distinct individuals does not supply a
+    prior ground for the invariant individual that realizes it. -/
+theorem multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root :
+    ∃ realizes : Subject → Prop,
+      (∀ item, realizes item) ∧
+      (∃ other, ExistsAt true other ∧ realizes other ∧ other ≠ .foundation) ∧
+      HoldsByItself .foundation := by
+  refine ⟨fun _ => True, fun _ => True.intro,
+    ⟨.dependent, rfl, True.intro, ?_⟩,
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1⟩
+  intro same
+  cases same
+
+#print axioms multiple_realizations_exclude_a_uniform_personal_identity
+#print axioms multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root
+
+end WaslFasl.PropositionTwentyThreeRepair
