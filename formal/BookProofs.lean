@@ -6984,6 +6984,9 @@ inductive StrictGround : Subject → Subject → Prop where
 
 def ConcreteAct (item : Subject) : Subject := item
 
+/-- Necessity over the fixed Bool resource domain together with absence of
+    a represented constitutive ground. Relating this domain and relation to
+    the full book semantics is a separate model-adequacy obligation. -/
 def HoldsByItself (item : Subject) : Prop :=
   (∀ world, ExistsAt world item) ∧ ¬ (∃ cause, StrictGround cause item)
 
@@ -8364,3 +8367,34 @@ theorem a_causal_role_can_require_its_effect_while_its_source_is_invariant :
 #print axioms a_causal_role_can_require_its_effect_while_its_source_is_invariant
 
 end WaslFasl.PropositionTwelveAudit
+
+namespace WaslFasl.ModelAdequacyAudit
+
+open ChapterOneClosing in
+/-- A correspondence that covers every admissible resource and preserves
+    both presence and grounding transfers the root's represented modal
+    and independence properties to that external domain. This theorem
+    does not supply the correspondence or its coverage. -/
+theorem complete_representation_transfers_the_roots_necessity_and_independence
+    {World : Type} (admissible : World → Prop)
+    (present : World → Subject → Prop)
+    (grounds : Subject → Subject → Prop)
+    (represents : Bool → World)
+    (covers : ∀ world, admissible world → ∃ resource, represents resource = world)
+    (preservesPresence : ∀ resource item,
+      ExistsAt resource item ↔ present (represents resource) item)
+    (preservesGrounds : ∀ cause item, grounds cause item ↔ StrictGround cause item) :
+    (∀ world, admissible world → present world .foundation) ∧
+      ¬ (∃ cause, grounds cause .foundation) := by
+  have root := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  constructor
+  · intro world allowed
+    obtain ⟨resource, sameWorld⟩ := covers world allowed
+    cases sameWorld
+    exact (preservesPresence resource .foundation).mp (root.1 resource)
+  · rintro ⟨cause, grounding⟩
+    exact root.2 ⟨cause, (preservesGrounds cause .foundation).mp grounding⟩
+
+#print axioms complete_representation_transfers_the_roots_necessity_and_independence
+
+end WaslFasl.ModelAdequacyAudit
