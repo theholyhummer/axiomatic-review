@@ -3053,3 +3053,143 @@ theorem two_values_represent_all_propositions_iff_excluded_middle :
 #print axioms two_values_represent_all_propositions_iff_excluded_middle
 
 end WaslFasl.PreliminariesMinusOneDraft.Q2FromScratch
+
+namespace WaslFasl.Q23Revision
+
+-- Section I, steps 3 and 9–17: the retained actuality is the antecedent
+-- of the judgment being tested, rather than existential import of a subject
+def PreservesActuality {Object : Type} (actual : Object → Prop) : Prop :=
+  ∀ object, actual object → actual object
+
+theorem actuality_is_preserved {Object : Type} (actual : Object → Prop) :
+    PreservesActuality actual := fun _ given => given
+
+theorem negation_of_retained_actuality_is_refuted {Object : Type}
+    {actual : Object → Prop} {object : Object} (retained : actual object) :
+    ¬ (¬ actual object) := fun withdrawn => withdrawn retained
+
+theorem subject_reference_does_not_supply_actuality :
+    ∃ actual : Unit → Prop, PreservesActuality actual ∧ ¬ ∃ object, actual object := by
+  refine ⟨fun _ => False, actuality_is_preserved _, ?_⟩
+  rintro ⟨_, given⟩
+  exact given
+
+-- Every state is included, with a fixed nonempty object domain
+def ExistsThroughout {State Object : Type} (actual : State → Object → Prop) : Prop :=
+  ∃ object, ∀ state, actual state object
+
+theorem analytic_rule_does_not_entail_necessary_object :
+    ∃ actual : Bool → Unit → Prop,
+      (∀ state, PreservesActuality (actual state)) ∧
+      actual true () ∧ ¬ ExistsThroughout actual := by
+  refine ⟨fun state _ => state = true, fun _ => actuality_is_preserved _, rfl, ?_⟩
+  rintro ⟨_, throughout⟩
+  exact Bool.noConfusion (throughout false)
+
+theorem same_analytic_rule_is_compatible_with_necessary_object :
+    ∃ actual : Bool → Unit → Prop,
+      (∀ state, PreservesActuality (actual state)) ∧ ExistsThroughout actual :=
+  ⟨fun _ _ => True, fun _ => actuality_is_preserved _, ⟨(), fun _ => True.intro⟩⟩
+
+theorem necessity_excludes_negation_at_each_state {State Object : Type}
+    {actual : State → Object → Prop} {object : Object}
+    (necessary : ∀ state, actual state object) (state : State) :
+    ¬ ¬ actual state object := fun denied => denied (necessary state)
+
+-- Section II: a positive derivation with independent premises already
+-- occurs in the existing Q23 existential bridge
+theorem independent_major_minor_yield_target {Object : Type}
+    {middle target : Object → Prop}
+    (minor : ∃ object, middle object)
+    (major : ∀ object, middle object → target object) : ∃ object, target object :=
+  WaslFasl.LaterInferences.Q23.existential_bridge middle target minor major
+
+theorem major_can_hold_without_its_existential_conclusion :
+    ∃ middle target : Unit → Prop,
+      (∀ object, middle object → target object) ∧ ¬ ∃ object, target object :=
+  WaslFasl.LaterInferences.Q23.major_does_not_already_assert_conclusion
+
+theorem minor_can_hold_without_its_existential_conclusion :
+    ∃ middle target : Unit → Prop,
+      (∃ object, middle object) ∧ ¬ ∃ object, target object :=
+  WaslFasl.LaterInferences.Q23.minor_does_not_already_assert_conclusion
+
+theorem negative_middle_can_yield_positive_target {Object : Type}
+    {absent target : Object → Prop}
+    (minor : ∃ object, ¬ absent object)
+    (major : ∀ object, ¬ absent object → target object) : ∃ object, target object :=
+  independent_major_minor_yield_target minor major
+
+theorem staged_independent_majors_yield_target {Object : Type}
+    {first second target : Object → Prop}
+    (minor : ∃ object, first object)
+    (firstMajor : ∀ object, first object → second object)
+    (secondMajor : ∀ object, second object → target object) : ∃ object, target object :=
+  independent_major_minor_yield_target
+    (independent_major_minor_yield_target minor firstMajor) secondMajor
+
+theorem actual_truth_can_exceed_sound_observation :
+    ∃ object, WaslFasl.LaterInferences.Q23.Actual object ∧
+      ¬ WaslFasl.LaterInferences.Q23.Observation object :=
+  WaslFasl.LaterInferences.Q23.truth_can_exceed_recorded_derivability
+
+-- Section III: distinct roles and a common referent are compatible
+-- This audits the inference at step 29, not an identification of an entity
+-- with a separately defined universal concept of existence
+theorem distinct_roles_can_share_the_same_referent :
+    ∃ reference : Bool → Unit,
+      (false ≠ true) ∧ reference false = reference true :=
+  ⟨fun _ => (), Bool.false_ne_true, rfl⟩
+
+theorem distinct_predicate_names_can_share_a_realization :
+    ∃ realizes : Bool → Unit → Prop,
+      (false ≠ true) ∧ realizes false () ∧ realizes true () :=
+  ⟨fun _ _ => True, Bool.false_ne_true, True.intro, True.intro⟩
+
+-- Sections IV and V: defining a support relation does not provide its
+-- existential instances, even when actuality is already witnessed
+def HasSupport {Object : Type} (support : Object → Object → Prop) (object : Object) : Prop :=
+  ∃ basis, support basis object
+
+theorem actuality_without_a_constitutive_support :
+    ∃ actual : Unit → Prop, ∃ support : Unit → Unit → Prop,
+      actual () ∧ ¬ HasSupport support () := by
+  refine ⟨fun _ => True, fun _ _ => False, True.intro, ?_⟩
+  rintro ⟨_, supports⟩
+  exact supports
+
+theorem support_identity_does_not_identify_another_aspect :
+    ∃ support aspect : Bool → Bool,
+      support false = false ∧ aspect false ≠ false := by
+  exact ⟨fun object => object, fun _ => true, rfl, fun impossible => Bool.noConfusion impossible⟩
+
+theorem separately_proved_aspect_identity_transfers {Object : Type}
+    {support aspect object : Object}
+    (sameSupport : support = object) (sameAspect : aspect = support) :
+    aspect = object := sameAspect.trans sameSupport
+
+-- Conditional compositions retain their premises explicitly
+theorem outside_support_conflicts_with_intrinsic_independence
+    {Object : Type} {support : Object → Object → Prop}
+    {object basis : Object}
+    (independent : ∀ other, support other object → other = object)
+    (supported : support basis object) (different : basis ≠ object) : False :=
+  different (independent basis supported)
+
+theorem two_proved_links_refute_a_necessary_object {Object : Type}
+    {necessary identity : Object → Prop}
+    (necessityToIdentity : ∀ object, necessary object → identity object)
+    (identityRefuted : ∀ object, ¬ identity object) : ¬ ∃ object, necessary object := by
+  rintro ⟨object, necessaryHere⟩
+  exact identityRefuted object (necessityToIdentity object necessaryHere)
+
+theorem existential_refutation_iff_each_instance_refuted {Object : Type}
+    (target : Object → Prop) :
+    (¬ ∃ object, target object) ↔ ∀ object, ¬ target object := by
+  constructor
+  · intro noWitness object given
+    exact noWitness ⟨object, given⟩
+  · rintro each ⟨object, given⟩
+    exact each object given
+
+end WaslFasl.Q23Revision
