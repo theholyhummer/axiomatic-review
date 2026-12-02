@@ -8264,3 +8264,54 @@ theorem a_first_difference_lacks_a_sufficient_prior_basis
 #print axioms a_first_difference_lacks_a_sufficient_prior_basis
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionNineAudit
+
+open AnnexEleven ChapterOneClosing in
+/-- The concept omits the existence atom and survives a conceptual valuation
+    that denies it. The fixed referent is nevertheless present in every
+    ontic resource of this model and has no prior ground. The conceptual
+    valuation is not asserted to belong to the ontic resource domain. -/
+theorem conceptual_omission_can_coexist_with_an_invariant_ungrounded_referent :
+    ∃ description : Formula Unit,
+      WFree description ∧
+      (∀ world, Eval (expansion (fun _ : Unit => True)
+        (ExistsAt world .foundation)) description) ∧
+      Eval (expansion (fun _ : Unit => True) False) description ∧
+      (¬ Eval (expansion (fun _ : Unit => True) False) revelation) ∧
+      HoldsByItself .foundation := by
+  refine ⟨.atom (some ()), True.intro, fun _ => True.intro,
+    True.intro, ?_, ranked_model_has_an_intrinsic_subject_and_concrete_identity.1⟩
+  exact fun impossible => impossible
+
+/-- This is the constitutive branch of the proposed argument. Both the
+    strict explanatory bridge and identity of the two referents are
+    explicit premises. Their application yields self-priority. -/
+theorem constitutive_self_explanation_excludes_necessity
+    {World Subject : Type} {present : World → Subject → Prop}
+    {prior : Subject → Subject → Prop} {essence individual : Subject}
+    (irreflexive : ∀ item, ¬ prior item item)
+    (sameReferent : essence = individual)
+    (explanatoryBridge : (∀ world, present world individual) → prior essence individual) :
+    ¬ (∀ world, present world individual) := by
+  intro necessary
+  have selfPriority := explanatoryBridge necessary
+  cases sameReferent
+  exact irreflexive essence selfPriority
+
+open ChapterOneClosing in
+/-- Applying the proposed universal bridge to the invariant root produces
+    a ground where the root has none. The model is an explicit test of
+    deriving that bridge from the represented premises alone. -/
+theorem an_invariant_root_refutes_necessity_to_constitutive_self_explanation :
+    ¬ (∀ item, (∀ world, ExistsAt world item) →
+      StrictGround (ConcreteAct item) item) := by
+  intro explanatoryBridge
+  have root := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact root.2 ⟨ConcreteAct .foundation, explanatoryBridge .foundation root.1⟩
+
+#print axioms conceptual_omission_can_coexist_with_an_invariant_ungrounded_referent
+#print axioms constitutive_self_explanation_excludes_necessity
+#print axioms an_invariant_root_refutes_necessity_to_constitutive_self_explanation
+
+end WaslFasl.PropositionNineAudit
