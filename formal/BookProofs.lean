@@ -7215,3 +7215,51 @@ theorem well_founded_actual_right_has_reaching_nontransferred_right
 #print axioms well_founded_actual_right_has_reaching_nontransferred_right
 
 end WaslFasl.PreliminariesTwoAudit
+
+namespace WaslFasl.LocalProofClosure
+
+theorem a_refuted_branch_leaves_the_other {p q : Prop}
+    (split : p ∨ q) (excluded : ¬ q) : p :=
+  split.elim id (fun other => False.elim (excluded other))
+
+theorem denying_any_declared_effect_does_not_supply_all_effects :
+    ∃ factual legal transfer : Prop,
+      ¬ (¬ factual ∧ ¬ legal ∧ ¬ transfer) ∧ ¬ (factual ∧ legal ∧ transfer) :=
+  ⟨True, False, False, fun none => none.1 True.intro, fun all => all.2.1⟩
+
+theorem a_named_instance_does_not_force_a_rule :
+    ∃ p : Bool → Prop, p true ∧ ¬ (∀ item, p item) :=
+  ⟨fun item => item = true, rfl, fun all => Bool.noConfusion (all false)⟩
+
+theorem negated_sufficiency_is_certified_by_a_witness {State : Type}
+    {basis result : State → Prop} {state : State}
+    (basisHolds : basis state) (resultFails : ¬ result state) :
+    ¬ (∀ test, basis test → result test) :=
+  fun bridge => resultFails (bridge state basisHolds)
+
+theorem retaining_part_of_an_input_can_lose_the_value :
+    ∃ f : Bool × Bool → Bool,
+      (true, true).1 = (true, false).1 ∧ f (true, true) ≠ f (true, false) :=
+  ⟨Prod.snd, rfl, Bool.noConfusion⟩
+
+theorem different_predicate_constraints_can_have_different_truth_values :
+    ∃ base added : Bool → Prop,
+      base true ∧ ¬ (base true ∧ added true) :=
+  ⟨fun _ => True, fun _ => False, True.intro, fun stronger => stronger.2⟩
+
+theorem absence_of_composition_and_external_ground_does_not_force_necessity :
+    ∃ actual composed grounded : Bool → Prop,
+      actual true ∧ (∀ world, ¬ composed world ∧ ¬ grounded world) ∧
+      ¬ (∀ world, actual world) :=
+  ⟨fun world => world = true, fun _ => False, fun _ => False,
+    rfl, fun _ => ⟨id, id⟩, fun all => Bool.noConfusion (all false)⟩
+
+#print axioms a_refuted_branch_leaves_the_other
+#print axioms denying_any_declared_effect_does_not_supply_all_effects
+#print axioms a_named_instance_does_not_force_a_rule
+#print axioms negated_sufficiency_is_certified_by_a_witness
+#print axioms retaining_part_of_an_input_can_lose_the_value
+#print axioms different_predicate_constraints_can_have_different_truth_values
+#print axioms absence_of_composition_and_external_ground_does_not_force_necessity
+
+end WaslFasl.LocalProofClosure
