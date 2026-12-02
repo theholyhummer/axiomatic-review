@@ -3193,3 +3193,49 @@ theorem existential_refutation_iff_each_instance_refuted {Object : Type}
     exact each object given
 
 end WaslFasl.Q23Revision
+
+namespace WaslFasl.Q23Independence
+
+-- A bounded interpretation of the tested route: actuality in every state
+-- and absence of external constitutive dependence
+-- No equivalence with every philosophical account of intrinsic necessity
+-- is asserted by this definition
+structure Frame where
+  actual : Bool → Unit → Prop
+  depends : Unit → Unit → Prop
+  dependenceFounded : WellFounded depends
+
+def IntrinsicallyActual (frame : Frame) (object : Unit) : Prop :=
+  (∀ state, frame.actual state object) ∧
+    (∀ source, ¬ frame.depends source object)
+
+def independentFrame : Frame where
+  actual := fun _ _ => True
+  depends := fun _ _ => False
+  dependenceFounded := ⟨fun object => Acc.intro object (fun _ impossible => False.elim impossible)⟩
+
+theorem independent_actuality_is_realized :
+    ∃ object, IntrinsicallyActual independentFrame object :=
+  ⟨(), (fun _ => True.intro), (fun _ impossible => impossible)⟩
+
+theorem self_causation_is_absent :
+    ∀ object, ¬ independentFrame.depends object object :=
+  fun _ impossible => impossible
+
+theorem infinite_dependence_is_absent :
+    ¬ ∃ chain : Nat → Unit, ∀ index,
+      independentFrame.depends (chain (index + 1)) (chain index) := by
+  rintro ⟨_, links⟩
+  exact links 0
+
+theorem preserved_actuality_and_its_denial_conflict
+    (state : Bool) (object : Unit) :
+    ¬ (independentFrame.actual state object ∧ ¬ independentFrame.actual state object) :=
+  fun pair => pair.2 pair.1
+
+theorem general_denial_does_not_follow_from_the_tested_frame_laws :
+    ¬ (∀ frame : Frame, ¬ ∃ object, IntrinsicallyActual frame object) := by
+  intro denial
+  exact denial independentFrame independent_actuality_is_realized
+
+end WaslFasl.Q23Independence
