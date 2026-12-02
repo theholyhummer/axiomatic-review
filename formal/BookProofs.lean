@@ -7818,6 +7818,20 @@ theorem decided_tests_give_three_branches {requirementFails externalGround : Pro
     | isTrue ground => exact Or.inr (Or.inl ⟨noFailure, ground⟩)
     | isFalse noGround => exact Or.inr (Or.inr ⟨noFailure, noGround⟩)
 
+/-- The first two cases use their established incompatibility with necessity.
+    The remaining case uses the explicitly supplied implication. -/
+theorem neg_necessary_from_three_branches
+    {necessary requirementFails externalGround : Prop}
+    (branches : requirementFails ∨ (¬ requirementFails ∧ externalGround) ∨
+      (¬ requirementFails ∧ ¬ externalGround))
+    (incompatibility : necessary → ¬ (requirementFails ∨ externalGround))
+    (excludeThird : (¬ requirementFails ∧ ¬ externalGround) → ¬ necessary) :
+    ¬ necessary := by
+  rcases branches with failure | ⟨_, ground⟩ | third
+  · exact fun assumed => incompatibility assumed (Or.inl failure)
+  · exact fun assumed => incompatibility assumed (Or.inr ground)
+  · exact excludeThird third
+
 /-- Including an exact actuality requirement makes the two-branch claim
     equivalent to the desired exclusion when the relevant judgments are decided. -/
 theorem two_branch_claim_iff_exclusion_with_an_actuality_requirement
@@ -7896,6 +7910,7 @@ theorem excluding_the_third_branch_would_contradict_the_ranked_model
 #print axioms assumed_necessity_exclusion_iff_target
 #print axioms excluding_the_third_branch_would_contradict_the_ranked_model
 #print axioms decided_tests_give_three_branches
+#print axioms neg_necessary_from_three_branches
 #print axioms two_branch_claim_iff_exclusion_with_an_actuality_requirement
 #print axioms the_ranked_model_refutes_coverage_by_the_two_tests
 
