@@ -43005,29 +43005,6 @@
     "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
   },
   {
-    "locator": "document:07356",
-    "para_id": "4B9DF2C9",
-    "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "188 إذن يمتنع تحقق واجب الوجود بالذات (بالاستناد إلى الخطوات 182 إلى 187).",
-        "new": "١٨٨ حصيلة المسار: يبطل الجمع بين الوجوب الذاتي والافتقار إلى مغاير من عين الجهة. وأمّا نفي الوجوب العيني بكلّ صوره استنادًا إلى هذا التقسيم، فيردّ تقويم ١٣٥–١٤٠ لزومه (نتيجة، ١٢٩ و١٣٥–١٤٠ و١٨٤–١٨٧)."
-      }
-    ],
-    "evidence": [
-      "document:07292",
-      "document:07303",
-      "document:07308",
-      "document:07352",
-      "document:07355",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
-    ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
-  },
-  {
     "locator": "document:07418",
     "para_id": "69BDEAFB",
     "status": "approved",
@@ -43882,60 +43859,6 @@
     ],
     "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
     "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
-  },
-  {
-    "locator": "document:07697",
-    "para_id": "51094424",
-    "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "النتيجة: يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14، ويمتنع جعل المفهوم المنتزع بما هو مفهوم فاعلا عينيا، ويمتنع جعل الحمل الشائع منشئا للمصداق الذي يتوقف عليه، ويمتنع جعل نسبة الصدور العلي نفسها عين مطابق الموجودية من غير تبديل في المحمول والجهة، وتعود صيغ نفس الوجود والوجود المحض والوجود المطلق ومجهول الكنه وسلب الماهية والوجود الخاص والاقتضاء والتقرر والفاعلية جميعا إلى فروع الحصر السابقة (بالاستناد إلى الخطوات 1 إلى 191).",
-        "new": "النتيجة. يُبدأ في مسلك النفي بواقعة ثبت وقوعها ورفعها في موردين معتبرين. وتردّ ٢١٤ كفاية ثبوت المصدر لإيجاب الواقعة في مورد رفعها، وتستخرج ٢١٥ فرقًا معيّنًا لا تكفي له مقدّماته الفعليّة الأسبق في مورد الرفع. ويختبر ٢١٦ عموم الردّ على أصل المصدر بتقويم يثبت فيه المصدر وتختلف مباشرته لأثره. وفي جهة أصل التحقّق، يردّ فرض الوجوبَ شاهدُ رفع لازم الشخص أو ثبوتُ قوامه بمغاير وفق ١٣٢ و١٣٤، ويكفي فيه نفس التعيّن إذا ثبت مقوِّمًا سابقًا على نحو ٢٠٩. وتردّ ٢١٣ نفي الثبوت المطّرد إلى شواهد رفع أعيان الأصول في رتبة القوام الحسنة التأسيس، مع حفظ وجود أصل في كلّ مورد مأهول كما في ٢١٢. ويبقى أصل ١٩٤ خارج دلالة النفي ما دام تقويمه يحفظ ثبوته واستقلاله (١٣٠–١٣٦ و١٨٤–٢١٦)."
-      }
-    ],
-    "evidence": [
-      "document:07444",
-      "document:07473",
-      "document:07612",
-      "document:07619",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
-      "document:07558",
-      "document:07564",
-      "formal/BookProofs.lean#contingent_effect_refutes_invariant_unqualified_sufficiency",
-      "formal/BookProofs.lean#conditional_activation_preserves_intrinsic_foundation_and_contingent_effect",
-      "document:07559",
-      "document:07560",
-      "document:07562",
-      "formal/BookProofs.lean#decided_tests_give_three_branches",
-      "formal/BookProofs.lean#two_branch_claim_iff_exclusion_with_an_actuality_requirement",
-      "formal/BookProofs.lean#the_ranked_model_refutes_coverage_by_the_two_tests",
-      "document:07435",
-      "document:07563",
-      "document:07615",
-      "formal/BookProofs.lean#assumed_necessity_exclusion_iff_target",
-      "formal/BookProofs.lean#excluding_the_third_branch_would_contradict_the_ranked_model",
-      "formal/BookProofs.lean#an_invariant_subject_yields_an_invariant_root",
-      "formal/BookProofs.lean#a_missing_root_excludes_invariant_presence",
-      "formal/BookProofs.lean#independence_in_grounding_does_not_require_invariant_presence",
-      "formal/BookProofs.lean#constitutive_determination_yields_a_distinct_ground",
-      "formal/BookProofs.lean#unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root",
-      "formal/BookProofs.lean#multiple_realizations_exclude_a_uniform_personal_identity",
-      "formal/BookProofs.lean#multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root",
-      "formal/BookProofs.lean#a_constitutive_determination_excludes_reverse_priority",
-      "formal/BookProofs.lean#coextension_of_concrete_act_and_subject_can_lack_grounding",
-      "formal/BookProofs.lean#coextension_can_preserve_a_strict_direction_of_grounding",
-      "formal/BookProofs.lean#strict_constitutive_priority_excludes_independence",
-      "formal/BookProofs.lean#not_every_actual_subject_has_a_prior_ontic_determination",
-      "formal/BookProofs.lean#an_inhabited_world_has_an_actual_root",
-      "formal/BookProofs.lean#invariant_subject_exists_iff_invariant_root_exists",
-      "formal/BookProofs.lean#a_first_difference_lacks_a_sufficient_prior_basis",
-      "formal/BookProofs.lean#joint_effect_derivation_from_invariant_grounds_yields_invariant_effect",
-      "formal/BookProofs.lean#varying_exercise_needs_no_third_subject_of_grounding"
-    ],
-    "inference_effect": "مطابقة النتيجة لاختبار الطرق الثلاث وتعيين موضع تطبيق كل وجه من وجهي النقض",
-    "dependent_review": "review/chapter-one-foundations.md#اختبار-طرق-رد-الفرع-الثالث"
   },
   {
     "locator": "document:07736",
