@@ -8315,3 +8315,52 @@ theorem an_invariant_root_refutes_necessity_to_constitutive_self_explanation :
 #print axioms an_invariant_root_refutes_necessity_to_constitutive_self_explanation
 
 end WaslFasl.PropositionNineAudit
+
+namespace WaslFasl.PropositionTwelveAudit
+
+/-- When the actual causal role requires both relata, making the source's
+    own presence require that role is exactly making the source sufficient
+    for the effect. The role's dependence on its term is already in roleLaw. -/
+theorem source_requires_its_actual_role_iff_source_suffices_for_effect
+    {World : Type} {source effect actualRole : World → Prop}
+    (roleLaw : ∀ world, actualRole world ↔ source world ∧ effect world) :
+    (∀ world, source world → actualRole world) ↔
+      (∀ world, source world → effect world) := by
+  constructor
+  · intro requiresRole world present
+    exact ((roleLaw world).mp (requiresRole world present)).2
+  · intro sourceSufficient world present
+    exact (roleLaw world).mpr ⟨present, sourceSufficient world present⟩
+
+open ChapterOneClosing in
+/-- The ranked model simultaneously realizes the actual causal relation,
+    its dependence on the effect, and an invariant ungrounded source.
+    Replacing the actual relation by its source changes the implication. -/
+theorem a_causal_role_can_require_its_effect_while_its_source_is_invariant :
+    ∃ actualRole : Bool → Prop,
+      HoldsByItself .foundation ∧
+      StrictGround .foundation .dependent ∧
+      (∀ world, actualRole world ↔
+        ExistsAt world .foundation ∧ ExistsAt world .dependent) ∧
+      (∀ world, ExistsAt world .dependent → actualRole world) ∧
+      (∀ world, actualRole world → ExistsAt world .dependent) ∧
+      actualRole true ∧ ExistsAt false .foundation ∧
+      ¬ ExistsAt false .dependent ∧ ¬ actualRole false ∧
+      ¬ (∀ world, ExistsAt world .foundation → actualRole world) := by
+  let actualRole : Bool → Prop := fun world => ExistsAt world .dependent
+  have roleLaw : ∀ world, actualRole world ↔
+      ExistsAt world .foundation ∧ ExistsAt world .dependent :=
+    fun _ => ⟨fun effect => ⟨True.intro, effect⟩, And.right⟩
+  refine ⟨actualRole,
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1,
+    .foundation_for_dependent, roleLaw, fun _ effect => effect,
+    fun _ role => role, rfl, True.intro, Bool.noConfusion, Bool.noConfusion, ?_⟩
+  intro requiresRole
+  have sourceSufficient :=
+    (source_requires_its_actual_role_iff_source_suffices_for_effect roleLaw).mp requiresRole
+  exact Bool.noConfusion (sourceSufficient false True.intro)
+
+#print axioms source_requires_its_actual_role_iff_source_suffices_for_effect
+#print axioms a_causal_role_can_require_its_effect_while_its_source_is_invariant
+
+end WaslFasl.PropositionTwelveAudit
