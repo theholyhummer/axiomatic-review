@@ -7679,3 +7679,55 @@ theorem a_nameless_grounding_theory_has_no_invariant_individual
 #print axioms a_nameless_grounding_theory_has_no_invariant_individual
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Any admissibility criterion given entirely by the represented judgments
+    is invariant under a simultaneous transport of the grounding relations. -/
+theorem expressible_admissibility_is_closed_under_transport
+    {Subject : Type} {admissible : GroundingProfile Subject → Prop}
+    {theory : GroundingFormula → Prop}
+    (characterizes : ∀ profile, admissible profile ↔ profile.models theory)
+    {base : GroundingProfile Subject} (admitted : admissible base)
+    {swap : Subject → Subject} (involution : ∀ item, swap (swap item) = item) :
+    admissible (base.transport swap) :=
+  (characterizes _).mpr
+    (GroundingProfile.transport_models ((characterizes _).mp admitted) involution)
+
+private def designatedProfile : GroundingProfile Bool :=
+  ⟨fun item => item = true, fun _ _ => False⟩
+
+private def designatedProfileTheory (formula : GroundingFormula) : Prop :=
+  ∀ assignment, formula.holds designatedProfile assignment
+
+/-- Even agreement on all variable-only judgments allows an admissibility
+    criterion to fix the very individual who occupies the existential role. -/
+theorem full_variable_only_theory_does_not_force_external_admissibility :
+    ∃ theory : GroundingFormula → Prop, ∃ admissible : GroundingProfile Bool → Prop,
+      (∃ profile, admissible profile) ∧
+      (∀ profile, admissible profile → profile.models theory ∧ profile.present true) ∧
+      (∃ profile : GroundingProfile Bool, profile.models theory ∧ ¬ profile.present true) ∧
+      ¬ (∃ otherTheory : GroundingFormula → Prop,
+        ∀ profile, admissible profile ↔ profile.models otherTheory) := by
+  have baseModel : designatedProfile.models designatedProfileTheory :=
+    fun _ valid => valid
+  have flipTwice : ∀ item : Bool, Bool.not (Bool.not item) = item := by
+    intro item
+    cases item <;> rfl
+  let opposite := designatedProfile.transport Bool.not
+  have noDesignated : ¬ opposite.present true := Bool.noConfusion
+  let admitted := fun profile : GroundingProfile Bool =>
+    profile.models designatedProfileTheory ∧ profile.present true
+  refine ⟨designatedProfileTheory, admitted, ⟨designatedProfile, baseModel, rfl⟩,
+    fun _ valid => valid, ⟨opposite,
+      GroundingProfile.transport_models baseModel flipTwice, noDesignated⟩, ?_⟩
+  intro ⟨otherTheory, characterizes⟩
+  have preserved : admitted opposite :=
+    expressible_admissibility_is_closed_under_transport characterizes
+      (show admitted designatedProfile from ⟨baseModel, rfl⟩) flipTwice
+  exact noDesignated preserved.2
+
+#print axioms expressible_admissibility_is_closed_under_transport
+#print axioms full_variable_only_theory_does_not_force_external_admissibility
+
+end WaslFasl.PropositionTwentyThreeRepair
