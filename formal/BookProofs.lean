@@ -7759,3 +7759,47 @@ theorem sound_external_witnesses_for_an_effect_leave_its_source_intrinsic :
 #print axioms sound_external_witnesses_for_an_effect_leave_its_source_intrinsic
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Requirements established for the existence of the source apply in the
+    very world under test. A failure of the collection needs no named effect. -/
+theorem failure_of_established_requirements_excludes_the_source
+    {World Requirement : Type} {present : World → Prop}
+    {satisfied : World → Requirement → Prop}
+    (constitutive : ∀ world requirement, present world → satisfied world requirement)
+    {world : World} (failure : ¬ ∀ requirement, satisfied world requirement) :
+    ¬ present world :=
+  fun occurrence => ChapterOneLaterPropositions.applies_condition_and_excludes_its_removal
+    (fun holds requirement => constitutive world requirement holds) occurrence failure
+
+/-- Intrinsic necessity excludes both failure of a constitutive requirement
+    and a numerically distinct ground of the source itself. -/
+theorem intrinsic_necessity_excludes_two_constitutive_defeaters
+    {World Subject Requirement : Type} {source : Subject} {present : World → Prop}
+    {satisfied : World → Requirement → Prop} {grounds : Subject → Subject → Prop}
+    (constitutive : ∀ world requirement, present world → satisfied world requirement)
+    (defeater : (∃ world, ¬ ∀ requirement, satisfied world requirement) ∨
+      (∃ other, other ≠ source ∧ grounds other source)) :
+    ¬ ((∀ world, present world) ∧ ¬ (∃ other, other ≠ source ∧ grounds other source)) := by
+  intro intrinsic
+  rcases defeater with ⟨world, failure⟩ | external
+  · exact failure_of_established_requirements_excludes_the_source
+      constitutive failure (intrinsic.1 world)
+  · exact intrinsic.2 external
+
+open ChapterOneClosing in
+theorem a_missing_effect_can_leave_all_established_source_requirements_satisfied :
+    ∃ satisfied : Bool → Unit → Prop,
+      (∀ world requirement, ExistsAt world .foundation → satisfied world requirement) ∧
+      (∀ world requirement, satisfied world requirement) ∧
+      HoldsByItself .foundation ∧ ¬ ExistsAt false .dependent := by
+  have intrinsic := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact ⟨fun _ _ => ¬ (∃ other, StrictGround other .foundation),
+    fun _ _ _ => intrinsic.2, fun _ _ => intrinsic.2, intrinsic, Bool.noConfusion⟩
+
+#print axioms failure_of_established_requirements_excludes_the_source
+#print axioms intrinsic_necessity_excludes_two_constitutive_defeaters
+#print axioms a_missing_effect_can_leave_all_established_source_requirements_satisfied
+
+end WaslFasl.PropositionTwentyThreeRepair
