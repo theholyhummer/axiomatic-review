@@ -7996,3 +7996,48 @@ theorem an_invariant_subject_yields_an_invariant_root
 #print axioms an_invariant_subject_yields_an_invariant_root
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- An absence of the root excludes invariant presence of every subject
+    whose existence requires that same root in each compared world. -/
+theorem a_missing_root_excludes_invariant_presence
+    {World Subject : Type} {present : World → Subject → Prop}
+    {root item : Subject} {world : World}
+    (requiresRoot : ∀ w, present w item → present w root)
+    (rootAbsent : ¬ present world root) :
+    ¬ (∀ w, present w item) :=
+  fun invariant => rootAbsent (requiresRoot world (invariant world))
+
+/-- Each world has a root and its dependent. The root in the first world
+    is independent in the order of grounds and absent in the second. -/
+theorem independence_in_grounding_does_not_require_invariant_presence :
+    ∃ (present : Bool → (Bool × Bool) → Prop)
+      (grounds : (Bool × Bool) → (Bool × Bool) → Prop),
+      (∀ w, ∃ root, present w root ∧ ¬ ∃ other, grounds other root) ∧
+      (∀ w ground item, grounds ground item → present w item → present w ground) ∧
+      present true (true, false) ∧ present true (true, true) ∧
+      grounds (true, false) (true, true) ∧
+      (¬ ∃ other, grounds other (true, false)) ∧
+      (¬ ∀ w, present w (true, false)) ∧
+      (¬ ∀ w, present w (true, true)) := by
+  let present (w : Bool) (item : Bool × Bool) : Prop := item.1 = w
+  let grounds (ground item : Bool × Bool) : Prop :=
+    ground.1 = item.1 ∧ ground.2 = false ∧ item.2 = true
+  have rootUngrounded (w : Bool) : ¬ ∃ other, grounds other (w, false) :=
+    fun ⟨_, _, _, effect⟩ => Bool.noConfusion effect
+  have supply (w : Bool) (ground item : Bool × Bool)
+      (link : grounds ground item) (active : present w item) : present w ground :=
+    link.1.trans active
+  have link : grounds (true, false) (true, true) := ⟨rfl, rfl, rfl⟩
+  have absence : ¬ present false (true, false) := Bool.noConfusion
+  exact ⟨present, grounds, fun w => ⟨(w, false), rfl, rootUngrounded w⟩, supply,
+    rfl, rfl, link, rootUngrounded true,
+    a_missing_root_excludes_invariant_presence (fun _ h => h) absence,
+    a_missing_root_excludes_invariant_presence
+      (fun w => supply w (true, false) (true, true) link) absence⟩
+
+#print axioms a_missing_root_excludes_invariant_presence
+#print axioms independence_in_grounding_does_not_require_invariant_presence
+
+end WaslFasl.PropositionTwentyThreeRepair
