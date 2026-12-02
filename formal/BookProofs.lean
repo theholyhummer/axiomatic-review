@@ -7915,3 +7915,60 @@ theorem excluding_the_third_branch_would_contradict_the_ranked_model
 #print axioms the_ranked_model_refutes_coverage_by_the_two_tests
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Keeping track of the reference as well as the relations preserves the
+    very subject whose presence was established in the initial profile. -/
+theorem transport_preserves_presence_at_the_transported_reference
+    {Subject : Type} (profile : GroundingProfile Subject)
+    {swap : Subject → Subject} {item : Subject}
+    (involution : ∀ subject, swap (swap subject) = subject)
+    (occurs : profile.present item) :
+    (profile.transport swap).present (swap item) := by
+  change profile.present (swap (swap item))
+  rw [involution item]
+  exact occurs
+
+/-- Requiring a prior actual ground for every actual subject, including
+    the initial witness, is inconsistent with well-founded grounding. -/
+theorem universal_actual_grounding_conflicts_with_well_foundedness
+    {Subject : Type} {grounds : Subject → Subject → Prop} {present : Subject → Prop}
+    (ranked : WellFounded grounds) (witness : ∃ item, present item)
+    (alwaysGrounded : ∀ item, present item → ∃ other, present other ∧ grounds other item) :
+    False := by
+  have noActual : ∀ item, present item → False := by
+    intro item
+    induction item using ranked.induction with
+    | h item earlier =>
+      intro actual
+      obtain ⟨other, actualOther, prior⟩ := alwaysGrounded item actual
+      exact earlier other prior actualOther
+  obtain ⟨item, actual⟩ := witness
+  exact noActual item actual
+
+open ChapterOneClosing in
+/-- The stage of the source's exercise is allowed to change within each
+    world. Its existence and independence are retained across the worlds. -/
+theorem one_foundation_survives_variation_in_effect_and_exercise :
+    ∃ occursAt : Bool → Bool → Prop,
+      HoldsByItself .foundation ∧ ConcreteAct .foundation = .foundation ∧
+      (∀ world, ¬ occursAt world false ∧ occursAt world true) ∧
+      (∀ world, ExistsAt world .dependent ↔ world = true ∧ occursAt world true) ∧
+      (∀ world item, ExistsAt world item → item ≠ .foundation →
+        StrictGround .foundation item) := by
+  refine ⟨fun _ stage => stage = true,
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1, rfl,
+    fun _ => ⟨Bool.noConfusion, rfl⟩, ?_, ?_⟩
+  · intro world
+    exact ⟨fun effect => ⟨effect, rfl⟩, And.left⟩
+  · intro _ item _ different
+    cases item with
+    | foundation => exact False.elim (different rfl)
+    | dependent => exact .foundation_for_dependent
+
+#print axioms transport_preserves_presence_at_the_transported_reference
+#print axioms universal_actual_grounding_conflicts_with_well_foundedness
+#print axioms one_foundation_survives_variation_in_effect_and_exercise
+
+end WaslFasl.PropositionTwentyThreeRepair
