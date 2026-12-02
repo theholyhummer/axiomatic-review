@@ -8398,3 +8398,39 @@ theorem complete_representation_transfers_the_roots_necessity_and_independence
 #print axioms complete_representation_transfers_the_roots_necessity_and_independence
 
 end WaslFasl.ModelAdequacyAudit
+
+namespace WaslFasl.ConstitutiveConditionAudit
+
+/-- Once a condition is established as strictly constitutive and both
+    descriptions have the same referent, strict self-priority follows.
+    Necessity and sufficiency of presence are not premises of this step. -/
+theorem a_strict_constitutive_condition_cannot_have_the_same_referent
+    {Subject : Type} {prior : Subject → Subject → Prop}
+    {condition conditioned : Subject}
+    (irreflexive : ∀ item, ¬ prior item item)
+    (constitutive : prior condition conditioned)
+    (sameReferent : condition = conditioned) : False := by
+  cases sameReferent
+  exact irreflexive condition constitutive
+
+/-- Even when both relata actually occur, mutual entailment of their
+    presence cannot universally be promoted to a strict causal order.
+    Applying that promotion to the actual subject itself refutes it. -/
+theorem promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
+    {World Subject : Type} {present : World → Subject → Prop}
+    {prior : Subject → Subject → Prop}
+    (irreflexive : ∀ item, ¬ prior item item)
+    (actual : World) (individual : Subject) (occurs : present actual individual)
+    (promotes : ∀ condition conditioned,
+      present actual condition → present actual conditioned →
+      (∀ world, present world conditioned → present world condition) →
+      (∀ world, present world condition → present world conditioned) →
+      prior condition conditioned) : False := by
+  have selfPriority := promotes individual individual occurs occurs
+    (fun _ holds => holds) (fun _ holds => holds)
+  exact irreflexive individual selfPriority
+
+#print axioms a_strict_constitutive_condition_cannot_have_the_same_referent
+#print axioms promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
+
+end WaslFasl.ConstitutiveConditionAudit
