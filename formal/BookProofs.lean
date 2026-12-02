@@ -8264,3 +8264,30 @@ theorem a_first_difference_lacks_a_sufficient_prior_basis
 #print axioms a_first_difference_lacks_a_sufficient_prior_basis
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- The global denial can be tested on roots present at the designated
+    actual resource. Roots absent there are already excluded. -/
+theorem testing_actual_roots_is_equivalent_to_denial_of_invariance
+    {World Subject : Type} {present : World → Subject → Prop}
+    {grounds : Subject → Subject → Prop}
+    (ranked : WellFounded grounds)
+    (supply : ∀ world ground item, grounds ground item → present world item → present world ground)
+    (decideGround : ∀ item, Decidable (∃ other, grounds other item))
+    (actual : World) :
+    (¬ ∃ item, ∀ world, present world item) ↔
+      (∀ root, present actual root → (¬ ∃ other, grounds other root) →
+        ¬ (∀ world, present world root)) := by
+  constructor
+  · intro denial root _ _ invariant
+    exact denial ⟨root, invariant⟩
+  · intro excludes
+    rintro ⟨_, invariant⟩
+    obtain ⟨root, invariantRoot, noGround⟩ :=
+      an_invariant_subject_yields_an_invariant_root ranked supply decideGround invariant
+    exact excludes root (invariantRoot actual) noGround invariantRoot
+
+#print axioms testing_actual_roots_is_equivalent_to_denial_of_invariance
+
+end WaslFasl.PropositionTwentyThreeRepair
