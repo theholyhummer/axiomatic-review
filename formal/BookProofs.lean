@@ -7532,3 +7532,150 @@ theorem an_infinite_collection_does_not_supply_a_given_successor_relation :
 #print axioms an_infinite_collection_does_not_supply_a_given_successor_relation
 
 end WaslFasl.EarlyConnections
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+inductive GroundingFormula where
+  | present : Nat → GroundingFormula
+  | grounds : Nat → Nat → GroundingFormula
+  | same : Nat → Nat → GroundingFormula
+  | neg : GroundingFormula → GroundingFormula
+  | conj : GroundingFormula → GroundingFormula → GroundingFormula
+  | impl : GroundingFormula → GroundingFormula → GroundingFormula
+  | every : GroundingFormula → GroundingFormula
+  | some : GroundingFormula → GroundingFormula
+
+structure GroundingProfile (Subject : Type) where
+  present : Subject → Prop
+  grounds : Subject → Subject → Prop
+
+private def extendAssignment {Subject : Type}
+    (item : Subject) (assignment : Nat → Subject) : Nat → Subject
+  | 0 => item
+  | n + 1 => assignment n
+
+def GroundingFormula.holds {Subject : Type} (profile : GroundingProfile Subject)
+    (assignment : Nat → Subject) : GroundingFormula → Prop
+  | .present i => profile.present (assignment i)
+  | .grounds i j => profile.grounds (assignment i) (assignment j)
+  | .same i j => assignment i = assignment j
+  | .neg premise => ¬ premise.holds profile assignment
+  | .conj a b => a.holds profile assignment ∧ b.holds profile assignment
+  | .impl a b => a.holds profile assignment → b.holds profile assignment
+  | .every body => ∀ item, body.holds profile (extendAssignment item assignment)
+  | .some body => ∃ item, body.holds profile (extendAssignment item assignment)
+
+def GroundingProfile.transport {Subject : Type} (profile : GroundingProfile Subject)
+    (swap : Subject → Subject) : GroundingProfile Subject :=
+  ⟨fun item => profile.present (swap item), fun a b => profile.grounds (swap a) (swap b)⟩
+
+private theorem extendedAssignmentsMatch {Subject : Type} {swap : Subject → Subject}
+    {before after : Nat → Subject} (corresponds : ∀ i, before i = swap (after i))
+    {former latter : Subject} (itemsMatch : former = swap latter) :
+    ∀ i, extendAssignment former before i = swap (extendAssignment latter after i) := by
+  intro i
+  cases i with
+  | zero => exact itemsMatch
+  | succ i => exact corresponds i
+
+/-- A permutation transports all relations and preserves every variable-only judgment. -/
+theorem GroundingFormula.transport_preserves_truth {Subject : Type}
+    (formula : GroundingFormula) (profile : GroundingProfile Subject)
+    {swap : Subject → Subject} (involution : ∀ item, swap (swap item) = item)
+    {before after : Nat → Subject} (corresponds : ∀ i, before i = swap (after i)) :
+    formula.holds profile before ↔ formula.holds (profile.transport swap) after := by
+  induction formula generalizing before after with
+  | present i =>
+    change profile.present (before i) ↔ profile.present (swap (after i))
+    rw [corresponds i]
+  | grounds i j =>
+    change profile.grounds (before i) (before j) ↔ profile.grounds (swap (after i)) (swap (after j))
+    rw [corresponds i, corresponds j]
+  | same i j =>
+    change before i = before j ↔ after i = after j
+    rw [corresponds i, corresponds j]
+    exact ⟨fun equal => (involution _).symm.trans ((congrArg swap equal).trans (involution _)),
+      congrArg swap⟩
+  | neg _ preserved =>
+    exact ⟨fun no result => no ((preserved corresponds).mpr result),
+      fun no result => no ((preserved corresponds).mp result)⟩
+  | conj _ _ left right =>
+    exact ⟨fun h => ⟨(left corresponds).mp h.1, (right corresponds).mp h.2⟩,
+      fun h => ⟨(left corresponds).mpr h.1, (right corresponds).mpr h.2⟩⟩
+  | impl _ _ premise result =>
+    exact ⟨fun rule h => (result corresponds).mp (rule ((premise corresponds).mpr h)),
+      fun rule h => (result corresponds).mpr (rule ((premise corresponds).mp h))⟩
+  | every _ preserved =>
+    constructor
+    · intro all item
+      exact (preserved (extendedAssignmentsMatch corresponds rfl)).mp (all (swap item))
+    · intro all item
+      exact (preserved (extendedAssignmentsMatch corresponds (involution item).symm)).mpr
+        (all (swap item))
+  | some _ preserved =>
+    constructor
+    · intro ⟨item, holds⟩
+      exact ⟨swap item, (preserved (extendedAssignmentsMatch corresponds (involution item).symm)).mp holds⟩
+    · intro ⟨item, holds⟩
+      exact ⟨swap item, (preserved (extendedAssignmentsMatch corresponds rfl)).mpr holds⟩
+
+def GroundingProfile.models {Subject : Type} (profile : GroundingProfile Subject)
+    (theory : GroundingFormula → Prop) : Prop :=
+  ∀ formula, theory formula → ∀ assignment, formula.holds profile assignment
+
+theorem GroundingProfile.transport_models {Subject : Type}
+    {profile : GroundingProfile Subject} {theory : GroundingFormula → Prop}
+    (model : profile.models theory) {swap : Subject → Subject}
+    (involution : ∀ item, swap (swap item) = item) :
+    (profile.transport swap).models theory := by
+  intro formula member assignment
+  exact (formula.transport_preserves_truth profile involution (fun _ => rfl)).mp
+    (model formula member (fun i => swap (assignment i)))
+
+private def transpose {Subject : Type} [DecidableEq Subject]
+    (a b item : Subject) : Subject :=
+  if item = a then b else if item = b then a else item
+
+private theorem transpose_first {Subject : Type} [DecidableEq Subject] (a b : Subject) :
+    transpose a b a = b := if_pos rfl
+
+private theorem transpose_second {Subject : Type} [DecidableEq Subject] (a b : Subject) :
+    transpose a b b = a := by
+  by_cases equal : b = a
+  · unfold transpose
+    rw [if_pos equal, equal]
+  · unfold transpose
+    rw [if_neg equal, if_pos rfl]
+
+private theorem transpose_twice {Subject : Type} [DecidableEq Subject]
+    (a b item : Subject) : transpose a b (transpose a b item) = item := by
+  by_cases atA : item = a
+  · subst item
+    rw [transpose_first, transpose_second]
+  · by_cases atB : item = b
+    · subst item
+      rw [transpose_second, transpose_first]
+    · have fixed : transpose a b item = item := by
+        unfold transpose
+        rw [if_neg atA, if_neg atB]
+      rw [fixed, fixed]
+
+/-- Admissibility here ranges over all profiles satisfying the given theory. -/
+theorem a_nameless_grounding_theory_has_no_invariant_individual
+    {Subject : Type} [DecidableEq Subject] {theory : GroundingFormula → Prop}
+    {base : GroundingProfile Subject} (admitted : base.models theory)
+    {missing : Subject} (absent : ¬ base.present missing) :
+    ∀ item, ∃ profile : GroundingProfile Subject,
+      profile.models theory ∧ ¬ profile.present item := by
+  intro item
+  refine ⟨base.transport (transpose item missing),
+    GroundingProfile.transport_models admitted (transpose_twice item missing), ?_⟩
+  change ¬ base.present (transpose item missing item)
+  rw [transpose_first]
+  exact absent
+
+#print axioms GroundingFormula.transport_preserves_truth
+#print axioms GroundingProfile.transport_models
+#print axioms a_nameless_grounding_theory_has_no_invariant_individual
+
+end WaslFasl.PropositionTwentyThreeRepair
