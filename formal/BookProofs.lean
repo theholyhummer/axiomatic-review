@@ -7190,6 +7190,39 @@ theorem a_difference_refutes_exhaustive_well_founded_sufficient_explanation
       | isFalse missing => exact False.elim (earlierNoDifference premise precedes real missing)
   exact noDifference effect actualEffect absentEffect
 
+open ChapterOneClosing in
+theorem varying_exercise_needs_no_third_subject_of_grounding :
+    ∃ exercises : Bool → Subject → Prop,
+      HoldsByItself .foundation ∧
+      (∀ world item, exercises world item → item = .foundation ∧ ExistsAt world item) ∧
+      (∀ world, ExistsAt world .dependent ↔ exercises world .foundation) ∧
+      (∀ world item, ExistsAt world item → item ≠ .foundation →
+        StrictGround .foundation item) ∧
+      exercises true .foundation ∧ ¬ exercises false .foundation := by
+  refine ⟨fun world item => world = true ∧ item = .foundation,
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1, ?_, ?_, ?_,
+    ⟨rfl, rfl⟩, fun inactive => Bool.noConfusion inactive.1⟩
+  · intro world item h
+    refine ⟨h.2, ?_⟩
+    rw [h.2]
+    exact True.intro
+  · intro world
+    exact ⟨fun occurs => ⟨occurs, rfl⟩, And.left⟩
+  · intro world item _ other
+    cases item with
+    | foundation => exact False.elim (other rfl)
+    | dependent => exact .foundation_for_dependent
+
+theorem sufficient_exercise_must_vary_when_its_effect_varies
+    {World : Type} {existsAsSource exercise effect : World → Prop}
+    {first second : World} (sourceSecond : existsAsSource second)
+    (law : ∀ world, effect world ↔ existsAsSource world ∧ exercise world)
+    (occurs : effect first) (absent : ¬ effect second) :
+    exercise first ∧ ¬ exercise second :=
+  ⟨((law first).mp occurs).2, fun active => absent ((law second).mpr ⟨sourceSecond, active⟩)⟩
+
+#print axioms varying_exercise_needs_no_third_subject_of_grounding
+#print axioms sufficient_exercise_must_vary_when_its_effect_varies
 #print axioms a_difference_refutes_exhaustive_well_founded_sufficient_explanation
 #print axioms contingent_effect_refutes_invariant_unqualified_sufficiency
 #print axioms absent_effect_excludes_completeness_at_that_world
