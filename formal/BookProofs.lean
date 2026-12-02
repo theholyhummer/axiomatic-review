@@ -8144,3 +8144,33 @@ theorem coextension_can_preserve_a_strict_direction_of_grounding :
 #print axioms coextension_of_concrete_act_and_subject_can_lack_grounding
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- An extrinsic specifier of the determination is unnecessary when the
+    determination itself is an ontic ground in the order under test. -/
+theorem strict_constitutive_priority_excludes_independence
+    {Subject : Type} {grounds : Subject → Subject → Prop}
+    (irreflexive : ∀ item, ¬ grounds item item)
+    {item determination : Subject} (constitutes : grounds determination item) :
+    ¬ (¬ ∃ other, other ≠ item ∧ grounds other item) := by
+  intro independent
+  apply independent
+  refine ⟨determination, ?_, constitutes⟩
+  intro same
+  cases same
+  exact irreflexive item constitutes
+
+open ChapterOneClosing in
+/-- The model from step 194 refutes even the assertion that every actual
+    individual has some prior constitutive determination in this order. -/
+theorem not_every_actual_subject_has_a_prior_ontic_determination :
+    ¬ (∀ item, ExistsAt true item → ∃ determination, StrictGround determination item) := by
+  intro universal
+  have root := ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  exact root.2 (universal .foundation True.intro)
+
+#print axioms strict_constitutive_priority_excludes_independence
+#print axioms not_every_actual_subject_has_a_prior_ontic_determination
+
+end WaslFasl.PropositionTwentyThreeRepair
