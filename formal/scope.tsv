@@ -449,3 +449,24 @@ LocalProofClosure.negated_sufficiency_is_certified_by_a_witness	52449CC2 70E2849
 LocalProofClosure.retaining_part_of_an_input_can_lose_the_value	54C28BCD 1B305B23	حفظ المدخل الأول مع تبدل الثاني وتبع حكم العلاقة للثاني
 LocalProofClosure.different_predicate_constraints_can_have_different_truth_values	1104AD4C 435A4F83	صدق المحمول ورفع القيد في عين التقويم يرد لزوم المحمول المقيد
 LocalProofClosure.absence_of_composition_and_external_ground_does_not_force_necessity	4722C864	سلب التركيب والافتقار في التقويمين مع تحقق موضوعهما في أحدهما
+WaslFasl.EarlyConnections.actual_exercise_can_condition_the_judgment_without_conditioning_its_rule	5028F181 34040DFB 1A991E0B 610669D3 4EB9C4A2	ترتيب صلاحية القاعدة وممارستها وحكم المورد يحقق توقف الحكم على الممارسة من غير عكس القوام
+WaslFasl.EarlyConnections.a_fixed_intuition_does_not_settle_an_extra_geometric_law	44DC577C 14A1BE67 52F3F74D 7463184A 12B2F3E5	اتفاق تقويمين في شرط المكان المصرح به مع اختلاف قيمة قانون الموازي
+WaslFasl.EarlyConnections.a_common_geometric_law_can_yield_a_fact_about_a_construction	4534C621 796E991B 18A7CE7D 78A951C5 4E823605	انطباق القانون المعطى على إنشاء يستوفي شرطه بعد تعيينه
+WaslFasl.EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one	00584357 551C1581 3171D8D9 7798BCAB	نقل الكم من معيّن لكل مورد إلى معيّن واحد لجميع الموارد يبطل بتقويم موردين مختلفين
+WaslFasl.EarlyConnections.an_exercised_determination_refutes_denial_of_every_determining_condition	7E487AAF 7A41080A 2BDE5B53 0C624404 30D7FE28 693E20EA 146AA5E2 4AC5CFF4	عين جهة التعيين التي تعمل في التقرير شاهد يرد نفي كل تعيين
+WaslFasl.EarlyConnections.a_rule_and_its_exercise_can_be_jointly_present_with_distinct_roles	0C651632 510820D1 3FDFCA7E 51D9FE27 70539AFB 7A18308E	نموذج لاتحاد وقت الشرط والممارسة مع اختلاف رتبتيهما
+WaslFasl.EarlyConnections.changing_determinations_can_preserve_a_transition_rule	4ED57FA5 051E052D 3A968703	تقويم يغير الحالين مع حفظ القاعدة التي تربط بينهما
+WaslFasl.EarlyConnections.identity_transports_the_very_constitutive_property	31B810D0 7D69B926 6CF728D6 60E6961F 4811FD75 753552FC 19BD7374	تعويض المتطابقين ينقل نفس محمول القيام إلى الطرف الآخر فيتناول العينية في تلك الجهة
+WaslFasl.EarlyConnections.a_predicate_that_distinguishes_two_items_rules_out_identity	0DE01DCE 69E40D5F 0BDF6C04 7D56E0E6 5EB730A7	المحمول الذي يثبت لطرف ويسلب عن الآخر يمنع الهوية في جهة امتحان التمييز
+WaslFasl.EarlyConnections.same_referent_can_be_taken_in_two_distinct_aspects	25595F36 091A112F 397E8454 24909E2E	يختلف وجها الأخذ مع اتحاد المرجع
+WaslFasl.EarlyConnections.a_reflexive_relation_does_not_supply_strict_constitutive_priority	48B9308E 142FA544 7B368334 3FEA5DF1	علاقة إدراك منعكسة في تقويم ذي طرف واحد لا تصلح شاهدًا على تقدم رتبي صارم
+WaslFasl.EarlyConnections.a_true_judgment_can_take_its_criterion_from_a_nonexternal_object	424DE413 7BA71916 15A1010D 512266BE	يتبدل صدق التقرير بحسب معياره مع انتفاء خارج عيني في التقويمين
+WaslFasl.EarlyConnections.presentation_can_be_constant_while_external_attribution_varies	35E90FF4 512266BE 0E5D31AE 58640311 577C29A4 2BFBD8C7	ثبات العرض في التقويمين يقترن باختلاف تحقق المرجع الخارجي
+WaslFasl.EarlyConnections.witnessed_stages_establish_ordered_change	694611F2 5D8F3D76 5B35BCF2 379E6B07 537CC096 65DBDC0C	استيفاء طرفي التغير في مرحلتين مرتبتين من حصول الحكم نفسه
+WaslFasl.EarlyConnections.a_negative_judgment_does_not_imply_its_own_change	73F51A8C 22760FFC	نموذج يحفظ تحقق حكم سالب عبر كل مرحلة
+WaslFasl.EarlyConnections.a_judgment_can_change_while_its_referent_stays_the_same	537CC096 2C4895B9 09D2F024	تبدل تحقق الحكم في جهة العقد مع ثبات عين المتعلّق
+WaslFasl.EarlyConnections.ordered_stages_refute_a_universal_denial_of_change	69CAD7D4 5D8F3D76 537CC096 1D0867D2 5AEF6ABD	تنزيل النفي الكلي على عين التغير الذي تحقق في مرحلتي هذا الفعل
+WaslFasl.EarlyConnections.continuation_at_every_stage_excludes_each_last_stage	2A5CD78E 46C61AEF 3064CB34 25D45A4A 5E989EE6 2014CB7A 5DEBF482	إبطال آخريّة الحد المعين بإعمال شاهد تاليه في نفي التال
+WaslFasl.EarlyConnections.negating_universal_lastness_allows_a_last_stage	46C61AEF 58CECCB4 7DFEAEE9 57B58D75 487CFD88	تعاقب ذو طرفين يحقق نفي آخريّة الجميع ويثبت حدًّا أخيرًا
+WaslFasl.EarlyConnections.every_finite_stage_can_extend	108FF6E0 426AD4F9 1856D2D1	يتحقق لكل مرحلة عددية متناهية خلفها المأذون بزيادة واحد
+WaslFasl.EarlyConnections.an_infinite_collection_does_not_supply_a_given_successor_relation	17AED082 187B4E56 6E69058F 1C742321 0E0D120E	تقويم يحتوي مجموعة غير متناهية وعلاقة انتقال خالية في نفس المجال

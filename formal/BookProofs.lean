@@ -7263,3 +7263,179 @@ theorem absence_of_composition_and_external_ground_does_not_force_necessity :
 #print axioms absence_of_composition_and_external_ground_does_not_force_necessity
 
 end WaslFasl.LocalProofClosure
+
+namespace WaslFasl.EarlyConnections
+
+-- The applicability of a condition and the license obtained on one occasion
+-- may occupy different positions in the same order of dependence.
+theorem actual_exercise_can_condition_the_judgment_without_conditioning_its_rule :
+    ∃ rule exercise judgment : Nat,
+      rule < exercise ∧ exercise < judgment ∧ ¬ exercise < rule :=
+  ChapterOneClosing.dependence_of_a_verdict_on_exercise_need_not_cycle
+
+theorem a_fixed_intuition_does_not_settle_an_extra_geometric_law :
+    ∃ pureSpace parallelLaw : Bool → Prop,
+      (∀ model, pureSpace model) ∧ parallelLaw true ∧ ¬ parallelLaw false :=
+  ⟨fun _ => True, fun model => model = true, fun _ => True.intro, rfl, Bool.noConfusion⟩
+
+theorem a_common_geometric_law_can_yield_a_fact_about_a_construction
+    {Configuration : Type} {permitted property : Configuration → Prop}
+    (law : ∀ construction, permitted construction → property construction)
+    (specimen : ∃ construction, permitted construction) :
+    ∃ construction, property construction := by
+  obtain ⟨construction, legal⟩ := specimen
+  exact ⟨construction, law construction legal⟩
+
+-- A common role supplies individual determinations, with no requirement
+-- that one token perform the role in every domain.
+theorem each_domain_can_have_a_determinate_condition_without_sharing_one :
+    ∃ determines : Bool → Bool → Prop,
+      (∀ domain, ∃ condition, determines domain condition) ∧
+      ¬ (∃ condition, ∀ domain, determines domain condition) := by
+  refine ⟨Eq, fun domain => ⟨domain, rfl⟩, ?_⟩
+  intro ⟨condition, universal⟩
+  exact Bool.noConfusion ((universal false).trans (universal true).symm)
+
+theorem an_exercised_determination_refutes_denial_of_every_determining_condition
+    {Report Condition : Type} {determines : Report → Condition → Prop}
+    {report : Report} (used : ∃ condition, determines report condition)
+    (denial : ∀ (other : Report) (condition : Condition), ¬ determines other condition) :
+    False := by
+  obtain ⟨condition, works⟩ := used
+  exact denial report condition works
+
+theorem a_rule_and_its_exercise_can_be_jointly_present_with_distinct_roles :
+    ∃ rank time : Bool → Nat,
+      rank false < rank true ∧ time false = time true :=
+  ⟨fun exercise => if exercise then 1 else 0, fun _ => 0, Nat.zero_lt_succ 0, rfl⟩
+
+theorem changing_determinations_can_preserve_a_transition_rule :
+    ∃ stage : Bool → Bool,
+      stage false ≠ stage true ∧ stage true = !(stage false) :=
+  ⟨id, Bool.noConfusion, rfl⟩
+
+-- Occurrence of a cognitional act is distinguished from identity of its referent.
+theorem identity_transports_the_very_constitutive_property
+    {Subject : Type} {constituted : Subject → Prop} {content exterior : Subject}
+    (cognitive : constituted content) (external : ¬ constituted exterior) :
+    content ≠ exterior :=
+  fun identical => external (identical ▸ cognitive)
+
+theorem a_predicate_that_distinguishes_two_items_rules_out_identity
+    {Appearance : Type} {first second : Appearance}
+    (distinction : ∃ aspect : Appearance → Prop, aspect first ∧ ¬ aspect second) :
+    first ≠ second := by
+  obtain ⟨aspect, holds, fails⟩ := distinction
+  exact fun equal => fails (equal ▸ holds)
+
+theorem same_referent_can_be_taken_in_two_distinct_aspects :
+    ∃ referent : Bool → Unit, false ≠ true ∧ referent false = referent true :=
+  ⟨fun _ => (), Bool.noConfusion, rfl⟩
+
+theorem a_reflexive_relation_does_not_supply_strict_constitutive_priority :
+    ∃ knows : Unit → Unit → Prop,
+      knows () () ∧ ¬ (∀ a b, knows a b → ¬ knows b a) :=
+  ⟨fun _ _ => True, True.intro, fun strict => strict () () True.intro True.intro⟩
+
+theorem a_true_judgment_can_take_its_criterion_from_a_nonexternal_object :
+    ∃ basis external truth : Bool → Prop,
+      (∀ world, truth world ↔ basis world) ∧ truth true ∧
+      ¬ truth false ∧ (∀ world, ¬ external world) :=
+  ⟨fun world => world = true, fun _ => False, fun world => world = true,
+    fun _ => ⟨id, id⟩, rfl, Bool.noConfusion, fun _ => id⟩
+
+theorem presentation_can_be_constant_while_external_attribution_varies :
+    ∃ appears existsExternally : Bool → Prop,
+      (∀ world, appears world) ∧ existsExternally true ∧ ¬ existsExternally false :=
+  ChapterOneEarlyPropositions.act_of_abstraction_does_not_decide_external_existence
+
+-- Stages of one act are specified as distinct observations, not inferred
+-- from the propositional content of the act.
+def OrderedChange {Stage : Type} (earlier : Stage → Stage → Prop)
+    (holds : Stage → Prop) : Prop :=
+  ∃ before after, earlier before after ∧ ¬ holds before ∧ holds after
+
+theorem witnessed_stages_establish_ordered_change
+    {Stage : Type} {earlier : Stage → Stage → Prop} {holds : Stage → Prop}
+    {before after : Stage} (order : earlier before after)
+    (absent : ¬ holds before) (present : holds after) :
+    OrderedChange earlier holds :=
+  ⟨before, after, order, absent, present⟩
+
+theorem a_negative_judgment_does_not_imply_its_own_change :
+    ∃ saysNo : Nat → Prop, (∀ stage, saysNo stage) ∧ ¬ OrderedChange Nat.lt saysNo := by
+  refine ⟨fun _ => True, fun _ => True.intro, ?_⟩
+  intro ⟨_, _, _, absent, _⟩
+  exact absent True.intro
+
+theorem a_judgment_can_change_while_its_referent_stays_the_same :
+    ∃ judgment exterior : Nat → Prop,
+      OrderedChange Nat.lt judgment ∧ (∀ stage, exterior stage) :=
+  ⟨fun stage => stage = 1, fun _ => True,
+    ⟨0, 1, Nat.zero_lt_succ 0, Nat.noConfusion, rfl⟩, fun _ => True.intro⟩
+
+theorem ordered_stages_refute_a_universal_denial_of_change
+    {Stage : Type} {earlier : Stage → Stage → Prop} {holds : Stage → Prop}
+    {before after : Stage} (order : earlier before after)
+    (absent : ¬ holds before) (present : holds after)
+    (noChange : ∀ state : Stage → Prop, ¬ OrderedChange earlier state) : False :=
+  noChange holds (witnessed_stages_establish_ordered_change order absent present)
+
+-- Lastness applies to one attained stage and quantifies over all successors.
+def LastIn {Stage : Type} (next : Stage → Stage → Prop) (stage : Stage) : Prop :=
+  ∀ later, ¬ next stage later
+
+theorem continuation_at_every_stage_excludes_each_last_stage
+    {Stage : Type} {next : Stage → Stage → Prop}
+    (continues : ∀ stage, ∃ later, next stage later) :
+    ∀ stage, ¬ LastIn next stage := by
+  intro stage last
+  obtain ⟨later, step⟩ := continues stage
+  exact last later step
+
+theorem negating_universal_lastness_allows_a_last_stage :
+    ∃ next : Bool → Bool → Prop, (¬ ∀ stage, LastIn next stage) ∧
+      ∃ stage, LastIn next stage := by
+  refine ⟨fun earlier later => earlier = false ∧ later = true, ?_, ?_⟩
+  · intro allLast
+    exact allLast false true ⟨rfl, rfl⟩
+  · exact ⟨true, fun _ step => Bool.noConfusion step.1⟩
+
+theorem every_finite_stage_can_extend :
+    ∀ stage : Nat, ∃ later, stage < later :=
+  fun stage => ⟨stage + 1, Nat.lt_succ_self stage⟩
+
+theorem an_infinite_collection_does_not_supply_a_given_successor_relation :
+    ∃ next : Nat → Nat → Prop,
+      (∀ a b : Nat, Nat.succ a = Nat.succ b → a = b) ∧
+      ¬ (∀ a : Nat, ∃ b : Nat, Nat.succ b = a) ∧
+      (∀ stage, LastIn next stage) := by
+  refine ⟨fun _ _ => False, ?_, ?_, fun _ _ => id⟩
+  · exact fun _ _ h => Nat.succ.inj h
+  · intro onto
+    obtain ⟨_, atZero⟩ := onto 0
+    exact Nat.noConfusion atZero
+
+#print axioms actual_exercise_can_condition_the_judgment_without_conditioning_its_rule
+#print axioms a_fixed_intuition_does_not_settle_an_extra_geometric_law
+#print axioms a_common_geometric_law_can_yield_a_fact_about_a_construction
+#print axioms each_domain_can_have_a_determinate_condition_without_sharing_one
+#print axioms an_exercised_determination_refutes_denial_of_every_determining_condition
+#print axioms a_rule_and_its_exercise_can_be_jointly_present_with_distinct_roles
+#print axioms changing_determinations_can_preserve_a_transition_rule
+#print axioms identity_transports_the_very_constitutive_property
+#print axioms a_predicate_that_distinguishes_two_items_rules_out_identity
+#print axioms same_referent_can_be_taken_in_two_distinct_aspects
+#print axioms a_reflexive_relation_does_not_supply_strict_constitutive_priority
+#print axioms a_true_judgment_can_take_its_criterion_from_a_nonexternal_object
+#print axioms presentation_can_be_constant_while_external_attribution_varies
+#print axioms witnessed_stages_establish_ordered_change
+#print axioms a_negative_judgment_does_not_imply_its_own_change
+#print axioms a_judgment_can_change_while_its_referent_stays_the_same
+#print axioms ordered_stages_refute_a_universal_denial_of_change
+#print axioms continuation_at_every_stage_excludes_each_last_stage
+#print axioms negating_universal_lastness_allows_a_last_stage
+#print axioms every_finite_stage_can_extend
+#print axioms an_infinite_collection_does_not_supply_a_given_successor_relation
+
+end WaslFasl.EarlyConnections
