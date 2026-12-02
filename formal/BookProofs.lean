@@ -8216,3 +8216,51 @@ theorem invariant_subject_exists_iff_invariant_root_exists
 #print axioms invariant_subject_exists_iff_invariant_root_exists
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- A difference between two resources has a first difference in a
+    well-founded order, provided the relevant existence tests are decidable.
+    Even the whole pool of its actual predecessors survives in the second
+    resource, so it cannot be jointly sufficient there for that difference. -/
+theorem a_first_difference_lacks_a_sufficient_prior_basis
+    {Fact : Type} {earlier : Fact → Fact → Prop} {first second : Fact → Prop}
+    (ranked : WellFounded earlier)
+    (decideEarlier : ∀ fact, Decidable (∃ prior, earlier prior fact ∧ first prior ∧ ¬ second prior))
+    (decideSecond : DecidablePred second)
+    (difference : ∃ fact, first fact ∧ ¬ second fact) :
+    ∃ fact, first fact ∧ ¬ second fact ∧
+      (∀ prior, earlier prior fact → first prior → second prior) ∧
+      ¬ ∃ basis : Fact → Prop,
+        (∀ premise, basis premise → earlier premise fact ∧ first premise) ∧
+        ((∀ premise, basis premise → second premise) → second fact) := by
+  have findFirst : ∀ fact, first fact → ¬ second fact →
+      ∃ earliest, first earliest ∧ ¬ second earliest ∧
+        ∀ prior, earlier prior earliest → first prior → second prior := by
+    intro fact
+    induction fact using ranked.induction with
+    | h fact descend =>
+      intro occurs absent
+      cases decideEarlier fact with
+      | isTrue previous =>
+        obtain ⟨prior, edge, occurred, missing⟩ := previous
+        exact descend prior edge occurred missing
+      | isFalse noPrevious =>
+        refine ⟨fact, occurs, absent, ?_⟩
+        intro prior edge occurred
+        cases decideSecond prior with
+        | isTrue remains => exact remains
+        | isFalse missing => exact False.elim (noPrevious ⟨prior, edge, occurred, missing⟩)
+  obtain ⟨fact, occurs, absent⟩ := difference
+  obtain ⟨earliest, earliestOccurs, earliestAbsent, preserved⟩ := findFirst fact occurs absent
+  refine ⟨earliest, earliestOccurs, earliestAbsent, preserved, ?_⟩
+  rintro ⟨basis, actualPrior, sufficient⟩
+  apply earliestAbsent
+  apply sufficient
+  intro premise belongs
+  obtain ⟨edge, actual⟩ := actualPrior premise belongs
+  exact preserved premise edge actual
+
+#print axioms a_first_difference_lacks_a_sufficient_prior_basis
+
+end WaslFasl.PropositionTwentyThreeRepair
