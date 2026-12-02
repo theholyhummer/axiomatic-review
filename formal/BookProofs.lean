@@ -8174,3 +8174,45 @@ theorem not_every_actual_subject_has_a_prior_ontic_determination :
 #print axioms not_every_actual_subject_has_a_prior_ontic_determination
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- Descent in the grounds takes place inside the given world. An actual
+    witness supplies an actual root there regardless of other worlds. -/
+theorem an_inhabited_world_has_an_actual_root
+    {World Subject : Type} {present : World → Subject → Prop}
+    {grounds : Subject → Subject → Prop}
+    (ranked : WellFounded grounds)
+    (supply : ∀ world ground item, grounds ground item → present world item → present world ground)
+    (decideGround : ∀ item, Decidable (∃ other, grounds other item))
+    (world : World) (inhabited : ∃ item, present world item) :
+    ∃ root, present world root ∧ ¬ (∃ other, grounds other root) := by
+  obtain ⟨item, actual⟩ := inhabited
+  induction item using ranked.induction with
+  | h item earlier =>
+    cases decideGround item with
+    | isFalse root => exact ⟨item, actual, root⟩
+    | isTrue derives =>
+      obtain ⟨ground, edge⟩ := derives
+      exact earlier ground edge (supply world ground item edge actual)
+
+/-- The existence of some invariant subject is equivalent to the existence
+    of a single invariant root under the same grounding hypotheses. -/
+theorem invariant_subject_exists_iff_invariant_root_exists
+    {World Subject : Type} {present : World → Subject → Prop}
+    {grounds : Subject → Subject → Prop}
+    (ranked : WellFounded grounds)
+    (supply : ∀ world ground item, grounds ground item → present world item → present world ground)
+    (decideGround : ∀ item, Decidable (∃ other, grounds other item)) :
+    (∃ item, ∀ world, present world item) ↔
+      (∃ root, (∀ world, present world root) ∧ ¬ (∃ other, grounds other root)) := by
+  constructor
+  · intro ⟨_, invariant⟩
+    exact an_invariant_subject_yields_an_invariant_root ranked supply decideGround invariant
+  · intro ⟨root, invariant, _⟩
+    exact ⟨root, invariant⟩
+
+#print axioms an_inhabited_world_has_an_actual_root
+#print axioms invariant_subject_exists_iff_invariant_root_exists
+
+end WaslFasl.PropositionTwentyThreeRepair
