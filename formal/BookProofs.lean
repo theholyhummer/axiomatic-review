@@ -8434,31 +8434,3 @@ theorem promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
 #print axioms promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
 
 end WaslFasl.ConstitutiveConditionAudit
-
-namespace WaslFasl.TranspositionRoute
-
-open PropositionTwentyThreeRepair in
-/-- This composes the independent transport route to the original
-    predicate of essential necessity. Acceptance of every model of the
-    represented theory is a named premise, not inferred from preservation
-    of formulas. The individual stays fixed throughout the proof. -/
-theorem complete_admissibility_and_an_omission_exclude_essential_necessity
-    {Subject : Type} [DecidableEq Subject]
-    {theory : GroundingFormula → Prop}
-    {admissible : GroundingProfile Subject → Prop}
-    {NecessaryByEssence : Subject → Prop}
-    {base : GroundingProfile Subject} {missing : Subject}
-    (baseModels : base.models theory) (omitted : ¬ base.present missing)
-    (acceptsEveryModel : ∀ profile, profile.models theory → admissible profile)
-    (necessityPreservesPresence : ∀ individual, NecessaryByEssence individual →
-      ∀ profile, admissible profile → profile.present individual) :
-    ∀ individual, ¬ NecessaryByEssence individual := by
-  intro individual assumedNecessary
-  obtain ⟨profile, satisfies, absent⟩ :=
-    a_nameless_grounding_theory_has_no_invariant_individual baseModels omitted individual
-  have allowed := acceptsEveryModel profile satisfies
-  exact absent (necessityPreservesPresence individual assumedNecessary profile allowed)
-
-#print axioms complete_admissibility_and_an_omission_exclude_essential_necessity
-
-end WaslFasl.TranspositionRoute
