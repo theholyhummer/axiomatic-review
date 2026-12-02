@@ -7972,3 +7972,27 @@ theorem one_foundation_survives_variation_in_effect_and_exercise :
 #print axioms one_foundation_survives_variation_in_effect_and_exercise
 
 end WaslFasl.PropositionTwentyThreeRepair
+
+namespace WaslFasl.PropositionTwentyThreeRepair
+
+/-- If each grounding link is preserved across the compared worlds,
+    an invariant subject traces to an invariant subject with no prior ground. -/
+theorem an_invariant_subject_yields_an_invariant_root
+    {World Subject : Type} {present : World → Subject → Prop}
+    {grounds : Subject → Subject → Prop}
+    (ranked : WellFounded grounds)
+    (supply : ∀ world ground item, grounds ground item → present world item → present world ground)
+    (decideGround : ∀ item, Decidable (∃ other, grounds other item))
+    {item : Subject} (invariant : ∀ world, present world item) :
+    ∃ root, (∀ world, present world root) ∧ ¬ (∃ other, grounds other root) := by
+  induction item using ranked.induction with
+  | h item earlier =>
+    cases decideGround item with
+    | isFalse root => exact ⟨item, invariant, root⟩
+    | isTrue derives =>
+      obtain ⟨other, edge⟩ := derives
+      exact earlier other edge (fun world => supply world other item edge (invariant world))
+
+#print axioms an_invariant_subject_yields_an_invariant_root
+
+end WaslFasl.PropositionTwentyThreeRepair
