@@ -10434,3 +10434,89 @@ theorem no_actuality_without_source_actuality_for_strict_ground
   exact missing (efficacy a b edge effect)
 
 end WaslFasl.ConnectionFourteenAudit
+
+namespace WaslFasl.SelectedOriginAudit
+
+open WaslFasl.FoundationCutReconstruction
+
+def Without {Node : Type} (origin : Node → Prop) (target : Node) : Node → Prop :=
+  fun n => origin n ∧ n ≠ target
+
+-- Delete only the selected independent base; retain every other base and rule.
+-- The cut proof admits even rules with arbitrary simultaneous premises.
+theorem selected_origin_removal {Node Rule : Type}
+    (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (actual : Node → Prop) (target : Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (boundary : ∀ r, result r = target → premise r target) :
+    ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without origin target) premise result alternate n) ∧
+      (∀ n, origin n → n ≠ target → alternate n) ∧
+      (∀ n, alternate n → actual n) ∧ ¬ alternate target := by
+  let reduced := Without origin target
+  have preserves : Closed reduced premise result actual := by
+    intro n step
+    apply (exactActual n).mpr
+    rcases step with basis | ⟨r, same, all⟩
+    · exact Or.inl basis.1
+    · exact Or.inr ⟨r, same, all⟩
+  have noBasis : ∀ n, n = target → ¬ reduced n := by
+    intro n same basis
+    exact basis.2 same
+  have blocked : ∀ r, result r = target → ∃ p, premise r p ∧ p = target := by
+    intro r same
+    exact ⟨target, boundary r same, rfl⟩
+  have complement := cut_complement_is_closed reduced premise result
+    (fun n => n = target) noBasis blocked
+  refine ⟨Least reduced premise result, least_is_exact_solution reduced premise result,
+    ?_, ?_, ?_⟩
+  · intro n basis different
+    exact least_closed reduced premise result n (Or.inl ⟨basis, different⟩)
+  · intro n member
+    exact member actual preserves
+  · intro member
+    exact member (fun n => n ≠ target) complement rfl
+
+theorem selected_origin_has_both_solution_witnesses {Node Rule : Type}
+    (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (actual : Node → Prop) (target : Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (basis : origin target)
+    (boundary : ∀ r, result r = target → premise r target) :
+    actual target ∧ ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without origin target) premise result alternate n) ∧
+      (∀ n, origin n → n ≠ target → alternate n) ∧
+      (∀ n, alternate n → actual n) ∧ ¬ alternate target := by
+  exact ⟨(exactActual target).mpr (Or.inl basis),
+    selected_origin_removal origin premise result actual target exactActual boundary⟩
+
+-- In a family of actual exact solutions, a root with no incoming rule
+-- is present in every resource exactly when it is in every resource's base.
+theorem independent_root_presence_iff_basis {World Node Rule : Type}
+    (origin actual : World → Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node)
+    (exactActual : ∀ w n, actual w n ↔ Step (origin w) premise result (actual w) n)
+    (noIncoming : ∀ r, result r ≠ target) :
+    ∀ w, actual w target ↔ origin w target := by
+  intro w
+  constructor
+  · intro present
+    rcases (exactActual w target).mp present with basis | ⟨r, same, _⟩
+    · exact basis
+    · exact False.elim (noIncoming r same)
+  · intro basis
+    exact (exactActual w target).mpr (Or.inl basis)
+
+theorem independent_root_necessity_iff_common_basis {World Node Rule : Type}
+    (origin actual : World → Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node)
+    (exactActual : ∀ w n, actual w n ↔ Step (origin w) premise result (actual w) n)
+    (noIncoming : ∀ r, result r ≠ target) :
+    (∀ w, actual w target) ↔ (∀ w, origin w target) := by
+  constructor
+  · intro all w
+    exact (independent_root_presence_iff_basis origin actual premise result target exactActual noIncoming w).mp (all w)
+  · intro all w
+    exact (independent_root_presence_iff_basis origin actual premise result target exactActual noIncoming w).mpr (all w)
+
+end WaslFasl.SelectedOriginAudit
