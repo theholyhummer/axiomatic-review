@@ -1,0 +1,211 @@
+
+namespace WaslFasl.FirstTenAudit
+
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.PreliminariesTwoAudit
+
+-- Arbitrarily indexed, heterogeneously typed inputs, without finiteness.
+theorem two_roles_recover_each_input {I : Type} {A : I → Type}
+    (first : I) (a b : ∀ i, A i)
+    (split : ∀ i : I, i = first ∨ i ≠ first)
+    (head : a first = b first)
+    (rest : ∀ i, i ≠ first → a i = b i) :
+    ∀ i, a i = b i := by
+  intro i
+  cases split i with
+  | inl same => cases same; exact head
+  | inr different => exact rest i different
+
+theorem indexed_relation_preserves_two_roles {I : Type} {A : I → Type}
+    (first : I) (a b : ∀ i, A i) (relation : (∀ i, A i) → Prop)
+    (split : ∀ i : I, i = first ∨ i ≠ first)
+    (head : a first = b first)
+    (rest : ∀ i, i ≠ first → a i = b i)
+    (congruent : ∀ x y, (∀ i, x i = y i) → (relation x ↔ relation y)) :
+    relation a ↔ relation b :=
+  congruent a b (two_roles_recover_each_input first a b split head rest)
+
+theorem all_indexed_inputs_iff_two_roles {I : Type}
+    (first : I) (holds : I → Prop)
+    (split : ∀ i : I, i = first ∨ i ≠ first) :
+    (∀ i, holds i) ↔ (holds first ∧ ∀ i, i ≠ first → holds i) := by
+  constructor
+  · intro all
+    exact ⟨all first, fun i _ => all i⟩
+  · intro h i
+    cases split i with
+    | inl same => exact same.symm ▸ h.1
+    | inr different => exact h.2 i different
+
+theorem some_indexed_input_iff_two_roles {I : Type}
+    (first : I) (holds : I → Prop)
+    (split : ∀ i : I, i = first ∨ i ≠ first) :
+    (∃ i, holds i) ↔ (holds first ∨ ∃ i, i ≠ first ∧ holds i) := by
+  constructor
+  · rintro ⟨i, hi⟩
+    cases split i with
+    | inl same => exact Or.inl (same ▸ hi)
+    | inr different => exact Or.inr ⟨i, different, hi⟩
+  · intro h
+    cases h with
+    | inl hf => exact ⟨first, hf⟩
+    | inr hr =>
+      obtain ⟨i, _, hi⟩ := hr
+      exact ⟨i, hi⟩
+
+-- Preservation of content cannot alone constitute a complete acquired form.
+theorem prior_content_cannot_suffice_for_complete_acquisition
+    {Resource : Type} (content acquisition complete : Resource → Prop)
+    (before : Resource)
+    (formRequiresAct : ∀ r, complete r → acquisition r)
+    (priorContent : content before) (noPriorAcquisition : ¬ acquisition before) :
+    ¬ (∀ r, content r → complete r) := by
+  intro sufficient
+  exact noPriorAcquisition (formRequiresAct before (sufficient before priorContent))
+
+-- A relative barrier only tests rules whose premises are all actual.
+-- This handles arbitrary collections of actual facts and arbitrary rule arity.
+def RelativeBarrier {Node Rule : Type}
+    (origin actual cut : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) : Prop :=
+  (∀ n, cut n → actual n ∧ ¬ origin n) ∧
+  (∀ r, cut (result r) → (∀ p, premise r p → actual p) →
+    ∃ p, premise r p ∧ cut p)
+
+theorem relative_barrier_complement_closed {Node Rule : Type}
+    (origin actual cut : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (barrier : RelativeBarrier origin actual cut premise result) :
+    Closed origin premise result (fun n => actual n ∧ ¬ cut n) := by
+  intro n step
+  rcases step with basis | ⟨r, same, all⟩
+  · exact ⟨(exactActual n).mpr (Or.inl basis),
+      fun inside => (barrier.1 n inside).2 basis⟩
+  · have allActual : ∀ p, premise r p → actual p :=
+      fun p hp => (all p hp).1
+    refine ⟨(exactActual n).mpr (Or.inr ⟨r, same, allActual⟩), ?_⟩
+    intro inside
+    obtain ⟨q, member, insideQ⟩ := barrier.2 r (same.symm ▸ inside) allActual
+    exact (all q member).2 insideQ
+
+theorem relative_barrier_excludes_generated_fact {Node Rule : Type}
+    (origin actual cut : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (barrier : RelativeBarrier origin actual cut premise result)
+    {target : Node} (inside : cut target) :
+    ¬ Least origin premise result target := by
+  intro generated
+  exact (generated _ (relative_barrier_complement_closed origin actual cut premise result exactActual barrier)).2 inside
+
+theorem nongenerated_actual_facts_form_relative_barrier {Node Rule : Type}
+    (origin actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    RelativeBarrier origin actual (fun n => actual n ∧ ¬ Least origin premise result n) premise result := by
+  constructor
+  · intro n inside
+    refine ⟨inside.1, ?_⟩
+    intro basis
+    exact inside.2 (least_closed origin premise result n (Or.inl basis))
+  · intro r inside allActual
+    cases split (∃ p, premise r p ∧ (actual p ∧ ¬ Least origin premise result p)) with
+    | inl witness => exact witness
+    | inr denied =>
+      exfalso
+      apply inside.2
+      apply least_closed origin premise result
+      refine Or.inr ⟨r, rfl, ?_⟩
+      intro q hq
+      cases split (Least origin premise result q) with
+      | inl generated => exact generated
+      | inr missing => exact False.elim (denied ⟨q, hq, allActual q hq, missing⟩)
+
+theorem generated_fact_iff_no_relative_barrier {Node Rule : Type}
+    (origin actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    {target : Node} (present : actual target) :
+    Least origin premise result target ↔
+      (∀ cut : Node → Prop, RelativeBarrier origin actual cut premise result → ¬ cut target) := by
+  constructor
+  · intro generated cut barrier inside
+    exact relative_barrier_excludes_generated_fact origin actual cut premise result exactActual barrier inside generated
+  · intro excludes
+    cases split (Least origin premise result target) with
+    | inl generated => exact generated
+    | inr missing =>
+      exact False.elim (excludes _
+        (nongenerated_actual_facts_form_relative_barrier origin actual premise result split)
+        ⟨present, missing⟩)
+
+theorem no_relative_barrier_yields_reaching_origin {Node Rule : Type}
+    (origin actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    (nonempty : ∀ r, ∃ p, premise r p)
+    {target : Node} (present : actual target)
+    (excludes : ∀ cut : Node → Prop, RelativeBarrier origin actual cut premise result → ¬ cut target) :
+    ∃ basis, origin basis ∧ Reaches (JointLink premise result) basis target := by
+  have least := (generated_fact_iff_no_relative_barrier origin actual premise result exactActual split present).mpr excludes
+  exact joint_consequence_has_reaching_ground nonempty
+    (joint_consequence_iff_derivation.mpr
+      ((least_iff_joint_derivation origin premise result target).mp least))
+
+theorem relative_barrier_yields_exact_opposite_witnesses {Node Rule : Type}
+    (origin actual cut : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (barrier : RelativeBarrier origin actual cut premise result)
+    {target : Node} (inside : cut target) :
+    actual target ∧ ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step origin premise result alternate n) ∧
+      (∀ n, alternate n → actual n) ∧ ¬ alternate target := by
+  refine ⟨(barrier.1 target inside).1, Least origin premise result,
+    least_is_exact_solution origin premise result, ?_, ?_⟩
+  · intro n generated
+    exact generated actual (fun x step => (exactActual x).mpr step)
+  · exact relative_barrier_excludes_generated_fact origin actual cut premise result exactActual barrier inside
+
+-- A verdict is wholly determined by the recorded material iff every pair
+-- of resources with the same material has the same truth value.
+theorem criterion_factorization_iff_invariance {Resource Material : Type}
+    (material : Resource → Material) (verdict : Resource → Prop) :
+    (∃ test : Material → Prop, ∀ r, verdict r ↔ test (material r)) ↔
+    (∀ r s, material r = material s → (verdict r ↔ verdict s)) := by
+  constructor
+  · rintro ⟨test, exactTest⟩ r s same
+    constructor
+    · intro yes
+      exact (exactTest s).mpr (same ▸ (exactTest r).mp yes)
+    · intro yes
+      exact (exactTest r).mpr (same.symm ▸ (exactTest s).mp yes)
+  · intro invariant
+    refine ⟨fun m => ∃ r, material r = m ∧ verdict r, ?_⟩
+    intro r
+    constructor
+    · intro yes
+      exact ⟨r, rfl, yes⟩
+    · rintro ⟨s, same, yes⟩
+      exact (invariant s r same).mp yes
+
+theorem collective_material_disagreement_refutes_factorization
+    {Resource Material : Type} (material : Resource → Material)
+    (verdict : Resource → Prop) (first second : Resource)
+    (same : material first = material second)
+    (yes : verdict first) (no : ¬ verdict second) :
+    ¬ (∃ test : Material → Prop, ∀ r, verdict r ↔ test (material r)) := by
+  intro factors
+  exact no (((criterion_factorization_iff_invariance material verdict).mp factors first second same).mp yes)
+
+theorem distinct_bearers_require_distinct_bearer_indexed_instances
+    {Bearer Instance : Type} (owner : Instance → Bearer)
+    (a b : Bearer) (i j : Instance) (different : a ≠ b)
+    (ownsI : owner i = a) (ownsJ : owner j = b) : i ≠ j := by
+  intro same
+  exact different (ownsI.symm.trans ((congrArg owner same).trans ownsJ))
+
+end WaslFasl.FirstTenAudit
