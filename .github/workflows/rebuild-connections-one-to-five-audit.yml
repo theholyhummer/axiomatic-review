@@ -30,22 +30,25 @@ jobs:
           mkdir -p "$install_dir"
           tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
           echo "$install_dir/bin" >> "$GITHUB_PATH"
-      - name: Stage proof candidates in the unified proof file
-        run: |
-          cat review/connections-one-to-five-audit-lean.txt >> formal/BookProofs.lean
-          cat review/connections-one-to-five-audit-scope.tsv >> formal/scope.tsv
-      - name: Full kernel and axiom check
+      - name: Verify and rebuild against latest main with safe retry
         shell: bash
         run: |
           set -euo pipefail
-          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
-          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
-      - name: Rebuild anchored recovery proof revisions
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/apply_connections_one_to_five_audit.py | tee review/connections-one-to-five-audit-verification.txt
-          python3 - <<'PY'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if grep -q '^namespace WaslFasl.ConnectionsOneToFiveAudit$' formal/BookProofs.lean; then
+              test -f review/connections-one-to-five-audit-verification.txt
+              exit 0
+            fi
+            cat review/connections-one-to-five-audit-lean.txt >> formal/BookProofs.lean
+            cat review/connections-one-to-five-audit-scope.tsv >> formal/scope.tsv
+            sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            python3 scripts/apply_connections_one_to_five_audit.py | tee review/connections-one-to-five-audit-verification.txt
+            python3 - <<'PY'
           from pathlib import Path
           import re
           report = Path("review/connections-one-to-five-audit-verification.txt").read_text()
@@ -57,21 +60,26 @@ jobs:
           assert old in s
           p.write_text(s.replace(old, f"حالة تحقيق الوصول ١–٥: نجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ الصيغ وأجزاء الحزمة. لم تفحص الصفحات بصريًا."))
           p = Path("review/open-issues.md")
-          p.write_text(Path("review/connections-one-to-five-audit-open-issues.md").read_text())
+          s = p.read_text()
+          reference = Path("review/connections-one-to-five-audit-open-issues.md").read_text()
+          for label in ("١", "٣", "٤", "٥"):
+              prefix = f"| الوصل {label} |"
+              if not any(line.startswith(prefix) for line in s.splitlines()):
+                  row = next(line for line in reference.splitlines() if line.startswith(prefix))
+                  anchor = "| الوصل ٢ |" if label == "١" else "| الوصل 10 |"
+                  assert anchor in s
+                  s = s.replace(anchor, row + "\n" + anchor, 1)
+          p.write_text(s)
           p = Path("review/accepted-edits.md")
           p.write_text(p.read_text() + f"\n## تحقيق الوصول ١–٥\n\nأُعيد تحرير {count} فقرة وحُفظت المراسي. نجح فحص {proofs} تصريحًا. [التقرير](connections-one-to-five-audit.md).\n")
           p = Path("review/connections-one-to-five-audit.md")
           p.write_text(p.read_text() + f"\nنجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد.\n")
           PY
-      - name: Save verified Word and ledger on main
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git branch --show-current)" = main
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- formal/BookProofs.lean formal/scope.tsv edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/connections-one-to-five-audit.md review/connections-one-to-five-audit-verification.txt
-          git commit -m "Apply verified connections one to five audit"
-          git push origin HEAD:refs/heads/main
-
-# Retry after renaming a reserved Lean token.
+            git add -- formal/BookProofs.lean formal/scope.tsv edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/connections-one-to-five-audit.md review/connections-one-to-five-audit-verification.txt
+            git commit -m "Apply verified connections one to five audit"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "main advanced; rechecking entire proof and Word revision on the new head"
+          done
+          exit 1
