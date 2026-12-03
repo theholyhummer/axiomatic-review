@@ -16,9 +16,9 @@ W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14 = '{http://schemas.microsoft.com/office/word/2010/wordml}'
 DOC = 'word/document.xml'
 ANCHOR = '68CE48BF'
-TITLES = [('I.', 'القبليات'), ('II.', 'الأسس والمبادئ'), ('III.', 'المبرهنات'),
-          ('IV.', 'التناقضات الناشئة عن فرض العلة'),
-          ('V.', 'الملحق الجدلي في الإلزامات ومباحث النبوة'), ('VI.', 'الأخلاق')]
+TITLES = [('I.', 'القبليات (الباب 0)'), ('II.', 'الأسس والمبادئ (الباب 1)'), ('III.', 'المبرهنات (الباب 2)'),
+          ('IV.', 'التناقضات الناشئة عن فرض العلة (الباب 2.5)'),
+          ('V.', 'الملحق الجدلي في الإلزامات ومباحث النبوة'), ('VI.', 'الأخلاق (الباب 3)')]
 
 def enabled(node):
     return node is not None and node.get(W+'val', '1') not in ('0','false','off')
@@ -49,7 +49,7 @@ def para(text, font, size, alignment='center', rtl=True, after=0, before=0, new_
     return (f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
             f'<w:keepLines/>{page}{bidi}<w:spacing w:before="{before}" w:after="{after}" w:line="252" w:lineRule="auto"/>'
             f'<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="{alignment}"/><w:outlineLvl w:val="9"/></w:pPr>'
-            f'<w:r><w:rPr><w:rFonts{fonts}/><w:b/><w:bCs/><w:color w:val="000000"/>'
+            f'<w:r><w:rPr><w:rFonts{fonts}/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/>'
             f'<w:sz w:val="{size*2}"/><w:szCs w:val="{size*2}"/>{direction}</w:rPr>'
             f'<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>')
 
@@ -62,7 +62,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
     if w1 < 4100:
         raise ValueError('Page too narrow for the designed inner title')
     title_size = min(46, max(36, round(46*available_width/9000)))
-    body_size = 19 if w1 >= 6000 else 17
+    body_size = 17 if w1 >= 6000 else 15
     # A real blank paragraph reserves the upper white space, even when Word
     # suppresses paragraph-before spacing after a page break.
     spacer_height = min(2720, max(1200, int(available_height*.195)))
@@ -70,15 +70,15 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
          + ('<w:pageBreakBefore/>' if start_new_page else '')
          + f'<w:spacing w:before="0" w:after="0" w:line="{spacer_height}" w:lineRule="exact"/>'
          '<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>')
-    p += para('الوصل والفصل','Qahiri',title_size).replace('<w:b/><w:bCs/>', '<w:b w:val="0"/><w:bCs w:val="0"/>')
-    p += para('المنظومة في المعرفة والوجود والأخلاق','Amiri',21,after=260)
+    p += para('الوصل والفصل','Qahiri',title_size)
+    p += para('المنظومة في المعرفة والوجود والأخلاق','Noto Naskh Arabic',21,after=260)
     borders = ''.join(f'<w:{k} w:val="nil"/>' for k in ('top','left','bottom','right','insideH','insideV'))
     margins = ''.join(f'<w:{k} w:w="{v}" w:type="dxa"/>' for k,v in [('top',0),('bottom',0),('left',30),('right',30)])
     p += (f'<w:tbl><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="{w1+w2}" w:type="dxa"/>'
           f'<w:jc w:val="center"/><w:tblBorders>{borders}</w:tblBorders><w:tblLayout w:type="fixed"/>'
           f'<w:tblCellMar>{margins}</w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="{w1}"/><w:gridCol w:w="{w2}"/></w:tblGrid>')
     for roman,label in TITLES:
-        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right'))+cell(w2,para(roman,'Liberation Serif',17,'right',False))+'</w:tr>'
+        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Noto Naskh Arabic',body_size,'right'))+cell(w2,para(roman,'Liberation Serif',17,'right',False))+'</w:tr>'
     p += '</w:tbl>'
     if end_new_page:
         p += ('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
