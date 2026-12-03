@@ -38,14 +38,15 @@ def word_paragraphs(path):
     for p in root.iter(W + "p"):
         pid = p.attrib.get(W14 + "paraId")
         if pid:
-            require(pid not in out, "Duplicate Word paragraph anchor")
-            out[pid] = "".join(t.text or "" for t in p.iter(W + "t"))
+            out.setdefault(pid, []).append("".join(t.text or "" for t in p.iter(W + "t")))
     return out
 
 def anchor(item, paragraphs):
     pid, text = item["para_id"], item["text"]
     require(isinstance(text, str) and bool(text.strip()), "Empty anchored text")
-    require(paragraphs.get(pid) == text, "Word text mismatch: " + str(pid))
+    candidates = paragraphs.get(pid, [])
+    require(len(candidates) == 1, "Missing or ambiguous certificate anchor: " + str(pid))
+    require(candidates[0] == text, "Word text mismatch: " + str(pid))
     return pid
 
 def scope_map(source):
