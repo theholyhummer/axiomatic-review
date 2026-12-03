@@ -10011,3 +10011,120 @@ theorem stability_of_all_actual_facts_iff_stability_of_actual_origins
         exact earlier p precedes occurs
 
 end WaslFasl.MultipleRootReconstruction
+
+namespace WaslFasl.ArityAndErasureAudit
+
+-- Arbitrarily long finite lists of argument types, with the actual
+-- arguments retained in their order and in their own types.
+def Slots : List Type → Type
+  | [] => Unit
+  | A :: tail => A × Slots tail
+
+def BinaryReading (A : Type) (tail : List Type)
+    (relation : Slots (A :: tail) → Prop) : A → Slots tail → Prop :=
+  fun a rest => relation (a, rest)
+
+theorem binary_reading_preserves_each_application
+    (A : Type) (tail : List Type) (relation : Slots (A :: tail) → Prop)
+    (args : Slots (A :: tail)) :
+    BinaryReading A tail relation args.1 args.2 ↔ relation args := by
+  cases args
+  exact Iff.rfl
+
+theorem binary_reading_preserves_universal_application
+    (A : Type) (tail : List Type) (relation : Slots (A :: tail) → Prop) :
+    (∀ args, relation args) ↔
+      (∀ a rest, BinaryReading A tail relation a rest) := by
+  constructor
+  · intro all a rest
+    exact all (a, rest)
+  · intro all args
+    exact (binary_reading_preserves_each_application A tail relation args).mp
+      (all args.1 args.2)
+
+theorem binary_reading_preserves_existential_application
+    (A : Type) (tail : List Type) (relation : Slots (A :: tail) → Prop) :
+    (∃ args, relation args) ↔
+      (∃ a rest, BinaryReading A tail relation a rest) := by
+  constructor
+  · rintro ⟨args, h⟩
+    exact ⟨args.1, args.2, (binary_reading_preserves_each_application A tail relation args).mpr h⟩
+  · rintro ⟨a, rest, h⟩
+    exact ⟨(a, rest), h⟩
+
+-- A presentation with no argument cannot furnish an argument position.
+-- Every other finite presentation admits the lossless binary reading.
+theorem no_third_arity_shape (shape : List Type) :
+    shape = [] ∨ ∃ (A : Type) (tail : List Type), shape = A :: tail := by
+  cases shape with
+  | nil => exact Or.inl rfl
+  | cons A tail => exact Or.inr ⟨A, tail, rfl⟩
+
+-- A proof calculus extended with names for already established materials.
+-- Names never add a rule; erasure recovers the original proof object.
+inductive PriorProof {Claim Rule : Type}
+    (base : Claim → Prop) (premise : Rule → Claim → Prop)
+    (result : Rule → Claim) : Claim → Prop where
+  | given {c} : base c → PriorProof base premise result c
+  | inferred (r : Rule) :
+      (∀ c, premise r c → PriorProof base premise result c) →
+      PriorProof base premise result (result r)
+
+inductive NamedProof {Claim Rule Name : Type}
+    (base : Claim → Prop) (premise : Rule → Claim → Prop)
+    (result : Rule → Claim) (material : Name → Claim) : Claim → Prop where
+  | given {c} : base c → NamedProof base premise result material c
+  | inferred (r : Rule) :
+      (∀ c, premise r c → NamedProof base premise result material c) →
+      NamedProof base premise result material (result r)
+  | named (n : Name) : NamedProof base premise result material (material n)
+
+theorem erase_established_names {Claim Rule Name : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {material : Name → Claim}
+    (established : ∀ n, PriorProof base premise result (material n))
+    {c : Claim} (proof : NamedProof base premise result material c) :
+    PriorProof base premise result c := by
+  induction proof with
+  | given h => exact .given h
+  | inferred r _ inherited => exact .inferred r inherited
+  | named n => exact established n
+
+theorem old_proof_survives_introduction_of_names {Claim Rule Name : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} (material : Name → Claim)
+    {c : Claim} (proof : PriorProof base premise result c) :
+    NamedProof base premise result material c := by
+  induction proof with
+  | given h => exact .given h
+  | inferred r _ inherited => exact .inferred r inherited
+
+theorem established_names_are_conservative {Claim Rule Name : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {material : Name → Claim}
+    (established : ∀ n, PriorProof base premise result (material n))
+    (c : Claim) :
+    NamedProof base premise result material c ↔ PriorProof base premise result c :=
+  ⟨erase_established_names established, old_proof_survives_introduction_of_names material⟩
+
+-- Splitting the two roles independently covers every removal of a role,
+-- including preservation of neither, without supposing distinct individuals.
+theorem two_roles_have_no_third_status {p q : Prop}
+    (splitP : p ∨ ¬ p) (splitQ : q ∨ ¬ q) :
+    ((p ∧ q) ∨ (p ∧ ¬ q)) ∨ ((¬ p ∧ q) ∨ (¬ p ∧ ¬ q)) :=
+  WaslFasl.ExplicitDivisionAudit.four_leaves splitP splitQ
+
+theorem removal_of_any_role_refutes_same_relation {R p q : Prop}
+    (left : R → p) (right : R → q)
+    (splitP : p ∨ ¬ p) (splitQ : q ∨ ¬ q) (holds : R) :
+    (p ∧ q) ∧ ¬ (p ∧ ¬ q) ∧ ¬ (¬ p ∧ q) ∧ ¬ (¬ p ∧ ¬ q) := by
+  have hp := left holds
+  have hq := right holds
+  refine ⟨?_, fun h => h.2 hq, fun h => h.1 hp, fun h => h.1 hp⟩
+  rcases two_roles_have_no_third_status splitP splitQ with (a | b) | (c | d)
+  · exact a
+  · exact False.elim (b.2 hq)
+  · exact False.elim (c.1 hp)
+  · exact False.elim (d.1 hp)
+
+end WaslFasl.ArityAndErasureAudit
