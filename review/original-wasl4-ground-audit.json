@@ -1,0 +1,47 @@
+{
+  "base": "d86755a268f8efa873e75006a2addaa96e53325a",
+  "domain": [
+    0,
+    1,
+    2
+  ],
+  "actual": [
+    0,
+    1,
+    2
+  ],
+  "mental": [
+    1,
+    2
+  ],
+  "prior": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "img": 2,
+  "intentionalTarget": 1,
+  "conditions": {
+    "mentalNeedsGround": true,
+    "strict": true,
+    "transitive": true,
+    "wellFounded": true,
+    "imgMental": true,
+    "nonMentalPrior": [
+      0
+    ],
+    "targetMental": true,
+    "groundEqualsTarget": false,
+    "nonMentalTarget": false
+  },
+  "scope": "Test of the supplied argument, not a model of the entire book"
+}
