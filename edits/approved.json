@@ -41068,7 +41068,7 @@
       {
         "run": 1,
         "old": "36 إذن كل انتقال أخير يثبت وجود الله إمّا يصادر على الموضوع أو يصادر على المحمول أو يبدل الموضوع أو يبدل ",
-        "new": "٣٦ المطلوب في الانتقال الأخير: حصر كلّ إثبات لوجود الله في المصادرة على الموضوع أو المحمول، أو تبديل الموضوع أو الجهة، أو إنتاج ضرورة بشرط الموضوع، أو إثبات مفهوم بلا مصداق. (موضع التحقيق، ٣١–٣٥)."
+        "new": "٣٦ المطلوب في الانتقال الأخير: حصر كلّ إثبات لوجود الله في المصادرة على الموضوع أو المحمول، أو تبديل الموضوع أو الجهة، أو إنتاج ضرورة بشرط الموضوع، أو إثبات مفهوم بلا مصداق."
       },
       {
         "run": 2,
@@ -41086,10 +41086,12 @@
       "document:06737",
       "document:06739",
       "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:06740",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:06741",
@@ -41190,7 +41192,7 @@
       {
         "run": 1,
         "old": "40 تقرير نفي الله برهانياً: الله المقصود في الدعوى الإلهية هو موضوع عيني تام واجب الوجود بذاته (بالاستناد إلى ت3 وت14)، وثبوت هذا الموضوع لا يحصل إلا بحكم مثبت أو ببداهة حكمية أو بحضور بلا حكم (حصر بالاستناد إلى ت4 وت12)، فإن كان بحكم مثبت فقد بطل بعموم 37، وإن كان ببداهة حكمية فهي حكم فتدخل تحت ت8 ثم تحت 31 إلى 36، وإن كان بحضور بلا حكم لم يثبت قضية الله موجود (بالاستناد إلى ت4)، فثبوت الله البرهاني والبدهي ممتنع، فيلزم أن قضية الله موجود لا تثبت لا بدليله ولا ببداهته (بالاستناد إلى 37 و38 و39)، ومن جعل غير الثابت ثابتاً جمع بين ثبوت ولا ثبوت في جهة واحدة وهذا مخالف لم1.",
-        "new": "٤٠ المطلوب: امتناع ثبوت الله برهانيًّا وبدهيًّا. والمقصود بالله الموضوع العينيّ التامّ واجب الوجود بذاته، وتُفحص مادّة إثباته في الحكم والبداهة الحكميّة والحضور. (موضع التحقيق، ت٣ وت٤ وت١٢ وت١٤ و٣١–٣٩)."
+        "new": "٤٠ المطلوب: امتناع ثبوت الله برهانيًّا وبدهيًّا. والمقصود بالله الموضوع العينيّ التامّ واجب الوجود بذاته، وتُفحص مادّة إثباته في الحكم والبداهة الحكميّة والحضور."
       }
     ],
     "evidence": [
@@ -41201,10 +41203,12 @@
       "document:07303",
       "document:07308",
       "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:06744",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:06746",
@@ -42928,7 +42932,7 @@
       {
         "run": 1,
         "old": "140 فيلزم ذات عينية تكون عين وجودها ويستحيل أن تكون عين وجودها من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوتين 135، 139)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٤٠ المطلوب: استحالة تحقّق ذات عينيّة تكون عين وجودها، باستيعاب وجهي الهوية والمغايرة في أصل القوام. (موضع التحقيق، ١٣٢–١٣٩ وم١)."
+        "new": "١٤٠ المطلوب: استحالة تحقّق ذات عينيّة تكون عين وجودها، باستيعاب وجهي الهوية والمغايرة في أصل القوام."
       }
     ],
     "evidence": [
@@ -42937,10 +42941,12 @@
       "document:06739",
       "document:06744",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:07308",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:07312",
@@ -43309,7 +43315,7 @@
       {
         "run": 1,
         "old": "16 إذن ما به تحقق س عين س (بالاستناد إلى الخطوات 10 إلى 15).",
-        "new": "١٦ المطلوب: ما به تحقّق س عين س في فرض الوجوب الذاتيّ. ويُردّ فرض افتقار أصل تحقّقه إلى مغاير بإعمال نفي الافتقار في العلاقة المفروضة. (موضع التحقيق، ١٠–١٥)."
+        "new": "١٦ المطلوب: ما به تحقّق س عين س في فرض الوجوب الذاتيّ. ويُردّ فرض افتقار أصل تحقّقه إلى مغاير بإعمال نفي الافتقار في العلاقة المفروضة."
       }
     ],
     "evidence": [
@@ -43317,10 +43323,12 @@
       "document:07440",
       "document:07443",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:07444",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:07445",
@@ -43418,7 +43426,7 @@
       {
         "run": 1,
         "old": "21 إذن يمتنع تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوات 2 إلى 20).",
-        "new": "٢١ المطلوب: يمتنع تحقّق موضوع عينيّ واجب الوجود بالذات. (موضع التحقيق، ٢–٢٠)."
+        "new": "٢١ المطلوب: يمتنع تحقّق موضوع عينيّ واجب الوجود بالذات."
       }
     ],
     "evidence": [
@@ -43426,10 +43434,12 @@
       "document:07440",
       "document:07448",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:07449",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:07594",
@@ -43462,7 +43472,7 @@
       {
         "run": 1,
         "old": "169 المصداق العيني الواجب بطل في 2 إلى 21 (بالاستناد إلى الخطوات 2 إلى 21).",
-        "new": "١٦٩ المطلوب في ٢–٢١ إبطال المصداق العينيّ الواجب بالذات، باستيعاب وجوه القوام والهوية. (موضع التحقيق)."
+        "new": "١٦٩ المطلوب في ٢–٢١ إبطال المصداق العينيّ الواجب بالذات، باستيعاب وجوه القوام والهوية."
       }
     ],
     "evidence": [
@@ -43470,10 +43480,12 @@
       "document:07440",
       "document:07449",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:07597",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:07610",
@@ -43698,7 +43710,7 @@
       {
         "run": 1,
         "old": "191 إذن يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14 (بالاستناد إلى الخطوات 1 إلى 190).",
-        "new": "١٩١ المطلوب: يمتنع تحقّق واجب الوجود بالذات عينا بكلّ صورة تحفظ معنى ت٣ وت١٤. (موضع التحقيق، ١–١٩٠؛ تتمّة فحص الفروع محفوظة في سجلّ المراجعة)."
+        "new": "١٩١ المطلوب: يمتنع تحقّق واجب الوجود بالذات عينا بكلّ صورة تحفظ معنى ت٣ وت١٤."
       }
     ],
     "evidence": [
@@ -43773,10 +43785,12 @@
       "formal/BookProofs.lean#a_first_difference_lacks_a_sufficient_prior_basis",
       "formal/BookProofs.lean#joint_effect_derivation_from_invariant_grounds_yields_invariant_effect",
       "formal/BookProofs.lean#varying_exercise_needs_no_third_subject_of_grounding",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:07619",
+      "review/q23-author-text.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "فصل حالة التحقيق عن متن المؤلف مع حفظ مطلوب القضية",
+    "dependent_review": "review/q23-author-text.md"
   },
   {
     "locator": "document:07682",
