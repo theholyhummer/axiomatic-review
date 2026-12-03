@@ -1,0 +1,90 @@
+
+namespace WaslFasl.LayeredDuplicationAudit
+
+def Layer {O : Type} (R : O → O → Prop) (a b : O × Bool) : Prop :=
+  R a.1 b.1 ∧ a.2 = b.2
+
+theorem layer_preserves_right_uniqueness {O : Type}
+    (R : O → O → Prop)
+    (unique : ∀ a b c, R a b → R a c → b = c)
+    (a b c : O × Bool) (ab : Layer R a b) (ac : Layer R a c) :
+    b = c := by
+  exact Prod.ext (unique a.1 b.1 c.1 ab.1 ac.1) (ab.2.symm.trans ac.2)
+
+theorem layer_preserves_left_uniqueness {O : Type}
+    (R : O → O → Prop)
+    (unique : ∀ a b c, R b a → R c a → b = c)
+    (a b c : O × Bool) (ba : Layer R b a) (ca : Layer R c a) :
+    b = c := by
+  exact Prod.ext (unique a.1 b.1 c.1 ba.1 ca.1) (ba.2.trans ca.2.symm)
+
+theorem layer_preserves_endpoints {O : Type}
+    (R : O → O → Prop) (actual : O → Prop)
+    (endpoints : ∀ a b, R a b → actual a ∧ actual b ∧ a ≠ b)
+    (a b : O × Bool) (edge : Layer R a b) :
+    actual a.1 ∧ actual b.1 ∧ a ≠ b :=
+  WaslFasl.OntologicalDuplicationAudit.lifted_relation_preserves_endpoint_requirements
+    R actual endpoints a b edge.1
+
+theorem layer_preserves_irreflexivity {O : Type} (R : O → O → Prop)
+    (strict : ∀ a, ¬ R a a) (a : O × Bool) : ¬ Layer R a a :=
+  fun h => strict a.1 h.1
+
+theorem layer_preserves_transitivity {O : Type} (R : O → O → Prop)
+    (trans : ∀ a b c, R a b → R b c → R a c)
+    (a b c : O × Bool) (ab : Layer R a b) (bc : Layer R b c) :
+    Layer R a c :=
+  ⟨trans a.1 b.1 c.1 ab.1 bc.1, ab.2.trans bc.2⟩
+
+theorem layer_accessibility {O : Type} (R : O → O → Prop)
+    (o : O) (acc : Acc R o) : ∀ bit : Bool, Acc (Layer R) (o, bit) := by
+  induction acc with
+  | intro a _ ih =>
+    intro bit
+    apply Acc.intro
+    intro y edge
+    exact ih y.1 edge.1 y.2
+
+theorem layer_preserves_well_foundedness {O : Type} (R : O → O → Prop)
+    (wf : WellFounded R) : WellFounded (Layer R) := by
+  apply WellFounded.intro
+  intro a
+  exact layer_accessibility R a.1 (wf.apply a.1) a.2
+
+theorem layer_preserves_outgoing_existence {O : Type}
+    (R : O → O → Prop) (a : O × Bool) :
+    (∃ b, Layer R a b) ↔ ∃ b, R a.1 b := by
+  constructor
+  · rintro ⟨b, edge⟩
+    exact ⟨b.1, edge.1⟩
+  · rintro ⟨b, edge⟩
+    exact ⟨(b, a.2), edge, rfl⟩
+
+-- Arbitrarily many separately specified endpoint-unique relations can
+-- coexist with two realizations of every realized joint unary profile.
+theorem joint_profile_twice_with_all_right_unique_relations
+    {O I J : Type} (R : I → O → O → Prop)
+    (P : J → O → Prop) (actual : O → Prop)
+    (endpoints : ∀ i a b, R i a b → actual a ∧ actual b ∧ a ≠ b)
+    (unique : ∀ i a b c, R i a b → R i a c → b = c)
+    (o : O) (realized : actual o ∧ ∀ j, P j o) :
+    (∀ i a b, Layer (R i) a b → actual a.1 ∧ actual b.1 ∧ a ≠ b) ∧
+    (∀ i a b c, Layer (R i) a b → Layer (R i) a c → b = c) ∧
+    ¬ (∀ a b : O × Bool, actual a.1 → actual b.1 →
+      (∀ j, P j a.1) → (∀ j, P j b.1) → a = b) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro i a b edge
+    exact layer_preserves_endpoints (R i) actual (endpoints i) a b edge
+  · intro i a b c ab ac
+    exact layer_preserves_right_uniqueness (R i) (unique i) a b c ab ac
+  · intro identifies
+    exact WaslFasl.DescriptiveDuplicationAudit.duplicated_points_are_distinct o
+      (identifies (o, false) (o, true) realized.1 realized.1 realized.2 realized.2)
+
+-- The disjoint copy construction is not a preservation theorem for
+-- unrestricted cross-layer global formulas, such as a unique global element.
+theorem layer_does_not_preserve_unique_global_element :
+    (∀ a b : Unit, a = b) ∧ ¬ (∀ a b : Unit × Bool, a = b) :=
+  WaslFasl.DescriptiveDuplicationAudit.native_identity_constraint_not_preserved_by_duplication
+
+end WaslFasl.LayeredDuplicationAudit
