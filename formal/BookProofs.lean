@@ -9586,3 +9586,37 @@ theorem same_content_can_be_preserved_without_prior_complete_form :
   exact Bool.noConfusion prior.2
 
 end WaslFasl.Q25Acquisition
+
+namespace WaslFasl.ConclusiveRevisionAudit
+
+theorem prior_criterion_excludes_reverse_grounding
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ x, ¬ prior x x)
+    (trans : ∀ x y z, prior x y → prior y z → prior x z)
+    {criterion correctness : A} (basis : prior criterion correctness) :
+    ¬ prior correctness criterion := by
+  intro reverse
+  exact irrefl criterion (trans criterion correctness criterion basis reverse)
+
+theorem surviving_criterion_refutes_constitution
+    {W A : Type} (present : W → A → Prop)
+    {criterion totality : A} {w : W}
+    (holds : present w criterion) (absent : ¬ present w totality) :
+    ¬ (∀ v, present v criterion → present v totality) := by
+  intro depends
+  exact absent (depends w holds)
+
+theorem actual_discrimination_refutes_identity
+    {A : Type} (predicate : A → Prop) {first second : A}
+    (affirm : predicate first) (deny : ¬ predicate second) :
+    ¬ first = second := by
+  intro same
+  exact deny (same ▸ affirm)
+
+theorem exhausted_negative_branch_yields_positive
+    {P : Prop} (split : P ∨ ¬ P) (refutation : ¬ ¬ P) : P := by
+  cases split with
+  | inl positive => exact positive
+  | inr negative => exact False.elim (refutation negative)
+
+end WaslFasl.ConclusiveRevisionAudit
