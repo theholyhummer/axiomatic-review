@@ -326,3 +326,13 @@
 ## استكمال الملازمات الكمية والرتبية
 
 أُعيد تحرير 7 فقرة وحُفظت المراسي. نجح فحص 1477 تصريحًا. [التقرير](obligations-second-pass.md).
+
+## استيفاء جهات الحد في الوصل ٢
+
+أُعيد تحرير 16 فقرة وحُفظت المراسي. نجح فحص 1511 تصريحًا. [التقرير](all-limit-directions.md).
+
+## اعتماد شهادات الحصر والخلف
+
+- استيفاء البند: connection-two-all-limit-directions — WaslFasl.AllLimitDirections.proof — [all-limit-directions.md](all-limit-directions.md).
+
+1522 Lean source declarations audited with no axiom dependencies

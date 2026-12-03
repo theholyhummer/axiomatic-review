@@ -11629,3 +11629,128 @@ theorem bundle_preserves_positive {W O I : Type}
   exact denies first all holds
 
 end WaslFasl.ObligationsSecondPass
+
+namespace WaslFasl.AllLimitDirections
+
+-- One arbitrary subject/respect, with all candidate limits of that respect.
+-- Neither the type of limits nor the stopping predicate has any order or
+-- numerical restriction. Intrinsic limits are a subclass of those candidates.
+structure Context where
+  Bound : Type
+  Stage : Type
+  stops : Bound → Prop
+  intrinsic : Bound → Prop
+  attained : Stage → Prop
+  stageFinite : Stage → Prop
+  next : Stage → Stage → Prop
+  split : ∀ p : Prop, p ∨ ¬ p
+
+def FiniteExtent (x : Context) : Prop := ∃ b, x.stops b
+def Unrestricted (x : Context) : Prop := ∀ b, x.intrinsic b → ¬ x.stops b
+def Potential (x : Context) : Prop :=
+  (∃ s, x.attained s) ∧
+  (∀ s, x.attained s → x.stageFinite s ∧ ∃ t, x.next s t)
+def Resumption (x : Context) : Prop :=
+  (∀ s, x.attained s → x.stageFinite s) ∧
+  (∀ s, x.attained s → ∃ t, x.next s t) ∧
+  ¬ (∃ s, x.attained s ∧ ¬ ∃ t, x.next s t)
+
+inductive Polarity where
+  | affirmative
+  | negative
+
+def infinityForm : Polarity := .negative
+def holds (x : Context) : Polarity → Prop
+  | .affirmative => FiniteExtent x
+  | .negative => ¬ FiniteExtent x
+
+theorem negative_form (x : Context) :
+    infinityForm = Polarity.negative ∧
+    (holds x infinityForm ↔ ¬ FiniteExtent x) := ⟨rfl, Iff.rfl⟩
+
+theorem resumption_of_potential (x : Context) : Potential x → Resumption x := by
+  intro h
+  refine ⟨?_, ?_, ?_⟩
+  · intro s hs
+    exact (h.2 s hs).1
+  · intro s hs
+    exact (h.2 s hs).2
+  · intro last
+    obtain ⟨s, hs, absent⟩ := last
+    exact absent ((h.2 s hs).2)
+
+theorem unlimited_of_no_final_limit (x : Context) :
+    ¬ FiniteExtent x → Unrestricted x := by
+  intro nonfinite b _ stops
+  exact nonfinite ⟨b, stops⟩
+
+theorem no_final_limit_iff_each_candidate_fails (x : Context) :
+    (¬ FiniteExtent x) ↔ (∀ b, ¬ x.stops b) := by
+  constructor
+  · intro h b stop
+    exact h ⟨b, stop⟩
+  · intro h finite
+    obtain ⟨b, stop⟩ := finite
+    exact h b stop
+
+theorem intrinsic_stop_refutes_infinity (x : Context) (b : x.Bound)
+    (_ : x.intrinsic b) (stop : x.stops b) :
+    ¬ holds x infinityForm := by
+  intro h
+  exact h ⟨b, stop⟩
+
+def goal (x : Context) : Prop :=
+  (infinityForm = Polarity.negative ∧
+    (holds x infinityForm ↔ ¬ FiniteExtent x)) ∧
+  ((¬ FiniteExtent x → Unrestricted x) ∧ (Potential x → Resumption x))
+
+def test (x : Context) : Prop := FiniteExtent x
+
+theorem split (x : Context) : (¬ goal x) → (test x ∨ ¬ test x) :=
+  fun _ => x.split (test x)
+
+theorem coverage (x : Context) (h : ¬ goal x) :
+    (¬ goal x ∧ test x) ∨ (¬ goal x ∧ ¬ test x) := by
+  cases split x h with
+  | inl yes => exact Or.inl ⟨h, yes⟩
+  | inr no => exact Or.inr ⟨h, no⟩
+
+theorem no_outside (x : Context) (h : ¬ goal x) :
+    ¬ ¬ ((¬ goal x ∧ test x) ∨ (¬ goal x ∧ ¬ test x)) :=
+  fun outside => outside (coverage x h)
+
+theorem refute_yes (x : Context) : ((¬ goal x) ∧ test x) → False := by
+  intro h
+  apply h.1
+  refine ⟨negative_form x, ?_, resumption_of_potential x⟩
+  intro n
+  exact False.elim (n h.2)
+
+theorem refute_no (x : Context) : ((¬ goal x) ∧ ¬ test x) → False := by
+  intro h
+  apply h.1
+  refine ⟨negative_form x, ?_, resumption_of_potential x⟩
+  intro _ b _ stop
+  exact h.2 ⟨b, stop⟩
+
+theorem recovery (x : Context) : (¬ ¬ goal x) → goal x := by
+  intro h
+  cases x.split (goal x) with
+  | inl yes => exact yes
+  | inr no => exact False.elim (h no)
+
+theorem proof (x : Context) : goal x := by
+  apply recovery x
+  intro h
+  cases coverage x h with
+  | inl yes => exact refute_yes x yes
+  | inr no => exact refute_no x no
+
+-- A stop in a different respect never supplies this respect's stop predicate.
+theorem transfer_requires_same_respect {Respect Bound : Type}
+    (stops : Respect → Bound → Prop) (first second : Respect) (b : Bound)
+    (n : ¬ stops first b) (h : stops second b) : first ≠ second := by
+  intro same
+  exact n (same.symm ▸ h)
+
+end WaslFasl.AllLimitDirections
