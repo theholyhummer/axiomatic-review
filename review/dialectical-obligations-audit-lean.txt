@@ -1,0 +1,105 @@
+
+namespace WaslFasl.DialecticalObligationAudit
+
+theorem identity_of_reference {R : Type} (D : R → R → Prop)
+    (w : ∃ a b, D a b ∧ a ≠ b) : ¬ ∀ a b, D a b → a = b := by
+  intro h
+  obtain ⟨a,b,d,n⟩ := w
+  exact n (h a b d)
+
+theorem complete_cause {W : Type} (B E : W → Prop)
+    (h : ∀ w, B w → E w) : ¬ ∃ w, B w ∧ ¬ E w := by
+  intro c
+  obtain ⟨w,b,n⟩ := c
+  exact n (h w b)
+
+theorem consistent_basis {W : Type} (B M : W → Prop)
+    (w : ∃ x, B x) (h : ∀ x, B x → M x) :
+    ¬ ∀ x, B x → ¬ M x := by
+  intro n
+  obtain ⟨x,b⟩ := w
+  exact n x b (h x b)
+
+theorem cut_basis {W : Type} (B T M : W → Prop)
+    (i : ∀ x, B x → T x) (h : ∀ x, B x → M x)
+    (n : ∀ x, B x → T x → ¬ M x) : ¬ ∃ x, B x := by
+  intro w
+  obtain ⟨x,b⟩ := w
+  exact n x b (i x b) (h x b)
+
+theorem no_consistent_reply {W : Type} (B T M : W → Prop)
+    (h : ∀ x, B x → M x) (n : ∀ x, B x → T x → ¬ M x) :
+    ¬ ∃ x, B x ∧ T x := by
+  intro w
+  obtain ⟨x,b,t⟩ := w
+  exact n x b t (h x b)
+
+theorem effect_deficiency {W : Type} (E L D : W → Prop)
+    (h : ∀ x, E x → L x) (k : ∀ x, L x → D x) :
+    ∀ x, E x → D x := by
+  intro x e
+  exact k x (h x e)
+
+theorem common_identity {R : Type} (s t a : R)
+    (n : s ≠ t) : ¬ (s = a ∧ t = a) := by
+  intro h
+  exact n (h.1.trans h.2.symm)
+
+theorem strict_no_cycle {N : Type} (before : N → N → Prop)
+    (i : ∀ n, ¬ before n n)
+    (t : ∀ a b c, before a b → before b c → before a c) :
+    ∀ a b, before a b → ¬ before b a := by
+  intro a b ab ba
+  exact i a (t a b a ab ba)
+
+theorem strict_order_unbounded :
+    (∀ n : Nat, ∃ m : Nat, n < m) ∧
+    (∀ n : Nat, ¬ n < n) ∧
+    (∀ a b c : Nat, a < b → b < c → a < c) := by
+  exact ⟨fun n => ⟨n+1, Nat.lt_succ_self n⟩, Nat.lt_irrefl, fun _ _ _ h k => Nat.lt_trans h k⟩
+
+theorem fixed_basis {W : Type} (B E : W → Prop)
+    (h : ∀ w, B w → E w) (b : ∀ w, B w) :
+    ¬ ∃ w, ¬ E w := by
+  intro c
+  obtain ⟨w,n⟩ := c
+  exact n (h w (b w))
+
+theorem distinct_encoding {R C : Type} (encode : R → C) (decode : C → R)
+    (h : ∀ a, decode (encode a) = a) {a b : R} (n : a ≠ b) :
+    encode a ≠ encode b := by
+  intro e
+  exact n ((h a).symm.trans ((congrArg decode e).trans (h b)))
+
+theorem identity_division {R : Type} (a b : R)
+    (s : (a = b) ∨ ¬ (a = b)) :
+    ¬ (¬ (a = b) ∧ ¬ (¬ (a = b))) := by
+  intro n
+  cases s with
+  | inl h => exact n.1 h
+  | inr h => exact n.2 h
+
+theorem shared_observation {W : Type} (O A : W → Prop) (w : W)
+    (o : O w) (n : ¬ A w) : ¬ ∀ v, O v → A v := by
+  intro h
+  exact n (h w o)
+
+theorem soundness {W : Type} (P C : W → Prop) (D : Prop)
+    (s : D → ∀ w, P w → C w) (c : ∃ w, P w ∧ ¬ C w) : ¬ D := by
+  intro d
+  obtain ⟨w,p,n⟩ := c
+  exact n (s d w p)
+
+theorem complete_order {W : Type} (B E : W → Prop) (h : ∀ w, B w → E w)
+    (w : W) (n : ¬ E w) : ¬ B w := by
+  intro b
+  exact n (h w b)
+
+theorem report_multiplicity {R : Type} (reports : R → Prop)
+    (O : Bool → R → Prop) (same : ∀ r, O false r ↔ reports r) :
+    ¬ ∀ w : Bool, (∀ r, O w r ↔ reports r) → w = true := by
+  intro h
+  have impossible : false = true := h false same
+  cases impossible
+
+end WaslFasl.DialecticalObligationAudit
