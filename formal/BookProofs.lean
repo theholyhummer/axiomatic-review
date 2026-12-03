@@ -13866,3 +13866,51 @@ theorem possible_shareability_compatible_with_actual_unique_match :
     exact (onlyFalse a ha).trans (onlyFalse b hb).symm
 
 end WaslFasl.AuthorRootPremiseAudit
+
+namespace WaslFasl.CausalStepAudit
+
+theorem ilzam_causal_sufficiency_step {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (missing : ∀ x, occurs x → ¬ necessary x →
+      ∃ y, completes y x ∧ occurs y ∧ ¬ necessary y) :
+    ∀ x, occurs x →
+      (∀ y, completes y x → occurs y → necessary y) → necessary x := by
+  intro x hx all
+  cases split (necessary x) with
+  | inl yes => exact yes
+  | inr no =>
+    obtain ⟨y,hy,oy,ny⟩ := missing x hx no
+    exact False.elim (ny (all y hy oy))
+
+theorem missing_complement_iff_step {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (split : ∀ P : Prop, P ∨ ¬ P) :
+    (∀ x, occurs x → ¬ necessary x →
+      ∃ y, completes y x ∧ occurs y ∧ ¬ necessary y) ↔
+    (∀ x, occurs x →
+      (∀ y, completes y x → occurs y → necessary y) → necessary x) := by
+  constructor
+  · exact ilzam_causal_sufficiency_step occurs necessary completes split
+  · intro step x hx nx
+    cases split (∃ y, completes y x ∧ occurs y ∧ ¬ necessary y) with
+    | inl found => exact found
+    | inr none =>
+      exfalso
+      apply nx
+      apply step x hx
+      intro y hy oy
+      cases split (necessary y) with
+      | inl yes => exact yes
+      | inr no => exact False.elim (none ⟨y,hy,oy,no⟩)
+
+theorem missing_complement_iff_determinism {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (wf : WellFounded completes) (split : ∀ P : Prop, P ∨ ¬ P) :
+    (∀ x, occurs x → ¬ necessary x →
+      ∃ y, completes y x ∧ occurs y ∧ ¬ necessary y) ↔
+    (∀ x, occurs x → necessary x) := by
+  exact (missing_complement_iff_step occurs necessary completes split).trans
+    (WaslFasl.RankPropagation.propagation_step_equivalent occurs necessary completes wf)
+
+end WaslFasl.CausalStepAudit
