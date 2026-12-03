@@ -1,0 +1,67 @@
+
+namespace WaslFasl.CompletionDeficit
+
+def Fixed {W A : Type} (history : W → Prop) (actual : W → A → Prop)
+    (x : A) : Prop := ∀ w, history w → actual w x
+
+-- Deficit is indexed by the event whose total cause is disputed.
+theorem local_deficit_descends {W A : Type}
+    (history : W → Prop) (actual : W → A → Prop)
+    (prior : A → A → Prop) (basis : A → Prop) (x : A)
+    (rank : ∀ y, basis y → prior y x)
+    (transfer : ∀ w, history w →
+      (∀ y, basis y → actual w y) → actual w x)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (deficit : ¬ Fixed history actual x) :
+    ∃ y, prior y x ∧ basis y ∧ ¬ Fixed history actual y := by
+  cases split (∃ y, prior y x ∧ basis y ∧ ¬ Fixed history actual y) with
+  | inl witness => exact witness
+  | inr none =>
+    exfalso
+    apply deficit
+    intro w hw
+    apply transfer w hw
+    intro y bys
+    cases split (Fixed history actual y) with
+    | inl fixed => exact fixed w hw
+    | inr missing => exact False.elim (none ⟨y,rank y bys,bys,missing⟩)
+
+-- The proposed global descent premise is equivalent to its conclusion
+-- when the order is well-founded. It does not derive the bridge.
+theorem global_descent_equivalent {A : Type}
+    (occurs : A → Prop) (sufficient : Prop) (prior : A → A → Prop)
+    (wf : WellFounded prior) (split : sufficient ∨ ¬ sufficient) :
+    (¬ sufficient → ∀ x, occurs x → ∃ y, prior y x ∧ occurs y) ↔
+      ((∃ x, occurs x) → sufficient) := by
+  constructor
+  · intro descent witness
+    cases split with
+    | inl yes => exact yes
+    | inr no =>
+      have impossible : ∀ x, occurs x → False := by
+        intro x
+        induction x using wf.induction with
+        | h x ih =>
+          intro hx
+          obtain ⟨y,hy,oy⟩ := descent no x hx
+          exact ih y hy oy
+      obtain ⟨x,hx⟩ := witness
+      exact False.elim (impossible x hx)
+  · intro conclusion no x hx
+    exact False.elim (no (conclusion ⟨x,hx⟩))
+
+open WaslFasl.ConcurrentSpecification
+
+theorem effect_deficit_does_not_entail_root_deficit :
+    (∀ w, actual w false) ∧ actual true true ∧ ¬ actual false true ∧
+      ¬ (∀ x, actual true x → ∃ y, specifies y x ∧ actual true y) := by
+  refine ⟨fun _ => Or.inl rfl,Or.inr rfl,?_,?_⟩
+  · intro h
+    cases h with
+    | inl e => exact Bool.noConfusion e
+    | inr e => exact Bool.noConfusion e
+  · intro descent
+    obtain ⟨y,hy,_⟩ := descent false (Or.inl rfl)
+    exact Bool.noConfusion hy.2
+
+end WaslFasl.CompletionDeficit
