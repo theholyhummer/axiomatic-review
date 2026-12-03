@@ -9370,3 +9370,143 @@ theorem independent_and_necessary_excludes_both_defeaters
     exact independent a hg
 
 end WaslFasl.Q9Q23Joint
+
+namespace WaslFasl.Q9QuantifiedReconstruction
+
+-- Fixed-domain quantified conceptual material; the fresh proposition is
+-- independent of the values of all original atomic descriptions.
+inductive Formula (Atom Individual : Type) where
+  | atom : Atom → Formula Atom Individual
+  | realization : Formula Atom Individual
+  | bottom : Formula Atom Individual
+  | conj : Formula Atom Individual → Formula Atom Individual → Formula Atom Individual
+  | disj : Formula Atom Individual → Formula Atom Individual → Formula Atom Individual
+  | imp : Formula Atom Individual → Formula Atom Individual → Formula Atom Individual
+  | universal : (Individual → Formula Atom Individual) → Formula Atom Individual
+  | existential : (Individual → Formula Atom Individual) → Formula Atom Individual
+
+variable {Atom Individual : Type}
+
+def Eval (values : Atom → Prop) (realization : Prop) : Formula Atom Individual → Prop
+  | .atom a => values a
+  | .realization => realization
+  | .bottom => False
+  | .conj p q => Eval values realization p ∧ Eval values realization q
+  | .disj p q => Eval values realization p ∨ Eval values realization q
+  | .imp p q => Eval values realization p → Eval values realization q
+  | .universal p => ∀ i, Eval values realization (p i)
+  | .existential p => ∃ i, Eval values realization (p i)
+
+def Pure : Formula Atom Individual → Prop
+  | .atom _ => True
+  | .realization => False
+  | .bottom => True
+  | .conj p q | .disj p q | .imp p q => Pure p ∧ Pure q
+  | .universal p | .existential p => ∀ i, Pure (p i)
+
+theorem preserve_pure_formula (values : Atom → Prop) (x y : Prop)
+    (p : Formula Atom Individual) (pure : Pure p) :
+    Eval values x p ↔ Eval values y p := by
+  induction p with
+  | atom _ => exact Iff.rfl
+  | realization => exact False.elim pure
+  | bottom => exact Iff.rfl
+  | conj _ _ left right =>
+    exact ⟨fun h => ⟨(left pure.1).mp h.1, (right pure.2).mp h.2⟩,
+      fun h => ⟨(left pure.1).mpr h.1, (right pure.2).mpr h.2⟩⟩
+  | disj _ _ left right =>
+    exact ⟨Or.imp (left pure.1).mp (right pure.2).mp,
+      Or.imp (left pure.1).mpr (right pure.2).mpr⟩
+  | imp _ _ left right =>
+    exact ⟨fun h hy => (right pure.2).mp (h ((left pure.1).mpr hy)),
+      fun h hx => (right pure.2).mpr (h ((left pure.1).mp hx))⟩
+  | universal _ ih =>
+    exact ⟨fun h i => (ih i (pure i)).mp (h i),
+      fun h i => (ih i (pure i)).mpr (h i)⟩
+  | existential _ ih =>
+    constructor
+    · rintro ⟨i, h⟩
+      exact ⟨i, (ih i (pure i)).mp h⟩
+    · rintro ⟨i, h⟩
+      exact ⟨i, (ih i (pure i)).mpr h⟩
+
+def Models (values : Atom → Prop) (realization : Prop)
+    (theory : Formula Atom Individual → Prop) : Prop :=
+  ∀ p, theory p → Eval values realization p
+
+theorem both_poles_preserve_quantified_theory
+    {theory : Formula Atom Individual → Prop}
+    (values : Atom → Prop) (initial : Prop)
+    (model : Models values initial theory)
+    (pure : ∀ p, theory p → Pure p) :
+    Models values True theory ∧ Models values False theory := by
+  exact ⟨fun p h => (preserve_pure_formula values initial True p (pure p h)).mp (model p h),
+    fun p h => (preserve_pure_formula values initial False p (pure p h)).mp (model p h)⟩
+
+theorem quantified_theory_excludes_both_entailments
+    {theory : Formula Atom Individual → Prop}
+    (values : Atom → Prop) (initial : Prop)
+    (model : Models values initial theory)
+    (pure : ∀ p, theory p → Pure p) :
+    ¬ (∀ v r, Models v r theory → r) ∧
+      ¬ (∀ v r, Models v r theory → ¬ r) := by
+  have both := both_poles_preserve_quantified_theory values initial model pure
+  exact ⟨fun entails => entails values False both.2,
+    fun entails => entails values True both.1 True.intro⟩
+
+theorem mutual_strict_conceptual_priority_impossible {A : Type}
+    (prior : A → A → Prop)
+    (irreflexive : ∀ x, ¬ prior x x)
+    (transitive : ∀ x y z, prior x y → prior y z → prior x z)
+    {x y : A} (xy : prior x y) (yx : prior y x) : False :=
+  irreflexive x (transitive x y x xy yx)
+
+theorem truth_of_refutation_does_not_realize_the_refuted_content
+    {content : Prop} (refutation : content → False) :
+    ¬ (content ∧ (content → False)) :=
+  fun h => refutation h.1
+
+end WaslFasl.Q9QuantifiedReconstruction
+
+namespace WaslFasl.Q23TotalExplanation
+
+-- A necessary single root and an exhaustive sufficient ranked account
+-- would make every actually derived fact invariant, including varying effects.
+theorem exhaustive_single_root_explanation_preserves_every_actual_fact
+    {World Fact : Type} {actual : World → Fact → Prop}
+    {prior : Fact → Fact → Prop} (ranked : WellFounded prior)
+    (root : Fact) (necessary : ∀ w, actual w root)
+    (exhaustive : ∀ w fact, actual w fact →
+      fact = root ∨ ∃ inputs : Fact → Prop,
+        (∀ p, inputs p → prior p fact ∧ actual w p) ∧
+        (∀ v, (∀ p, inputs p → actual v p) → actual v fact)) :
+    ∀ w v fact, actual w fact → actual v fact := by
+  intro w v fact
+  induction fact using ranked.induction with
+  | h fact earlier =>
+    intro occurs
+    cases exhaustive w fact occurs with
+    | inl equal =>
+      exact equal.symm ▸ necessary v
+    | inr basis =>
+      obtain ⟨inputs, precedes, sufficient⟩ := basis
+      apply sufficient v
+      intro p member
+      obtain ⟨edge, present⟩ := precedes p member
+      exact earlier p edge present
+
+theorem contingent_effect_refutes_exhaustive_single_necessary_root
+    {World Fact : Type} {actual : World → Fact → Prop}
+    {prior : Fact → Fact → Prop} (ranked : WellFounded prior)
+    (root : Fact) (necessary : ∀ w, actual w root)
+    {w v : World} {effect : Fact}
+    (occurs : actual w effect) (absent : ¬ actual v effect) :
+    ¬ (∀ u fact, actual u fact →
+      fact = root ∨ ∃ inputs : Fact → Prop,
+        (∀ p, inputs p → prior p fact ∧ actual u p) ∧
+        (∀ t, (∀ p, inputs p → actual t p) → actual t fact)) := by
+  intro exhaustive
+  exact absent (exhaustive_single_root_explanation_preserves_every_actual_fact
+    ranked root necessary exhaustive w v effect occurs)
+
+end WaslFasl.Q23TotalExplanation
