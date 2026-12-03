@@ -28,7 +28,7 @@ theorem path_carriers_agree {Stage Bearer : Type}
     {a b : Stage} (h : Path edge a b) :
     owner a = owner b := by
   induction h with
-  | refl _ => rfl
+  | refl => rfl
   | step _ link ih =>
     exact ih.trans (adjacent_carriers_agree edge carries owner actualOwner unique joint link)
 
