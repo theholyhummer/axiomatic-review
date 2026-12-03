@@ -12997,3 +12997,264 @@ theorem direct_relation_with_empty_middle :
     exact ⟨Or.inl h.1, Or.inr h.2⟩
 
 end WaslFasl.NumericalRestoration
+
+namespace WaslFasl.PrimitiveIdentitySymmetry
+
+theorem exclusive_identity {A : Type} (s p q : A)
+    (different : p ≠ q) (assigned : p = s) : q ≠ s := by
+  intro other
+  exact different (assigned.trans other.symm)
+
+-- A test index may stand for any already specified unary, relational,
+-- or quantified condition of the candidate occurrence.
+inductive EvidenceFormula (I : Type) where
+  | atom : I → EvidenceFormula I
+  | bottom : EvidenceFormula I
+  | both : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+  | either : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+  | implies : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+
+def eval {A I : Type} (test : I → A → Prop) (x : A) : EvidenceFormula I → Prop
+  | .atom i => test i x
+  | .bottom => False
+  | .both f g => eval test x f ∧ eval test x g
+  | .either f g => eval test x f ∨ eval test x g
+  | .implies f g => eval test x f → eval test x g
+
+theorem formula_invariance {A I : Type} (test : I → A → Prop) (p q : A)
+    (symmetry : ∀ i, test i p ↔ test i q) (f : EvidenceFormula I) :
+    eval test p f ↔ eval test q f := by
+  induction f with
+  | atom i => exact symmetry i
+  | bottom => exact Iff.rfl
+  | both f g hf hg =>
+    exact ⟨fun h => ⟨hf.mp h.1, hg.mp h.2⟩,
+      fun h => ⟨hf.mpr h.1, hg.mpr h.2⟩⟩
+  | either f g hf hg =>
+    exact ⟨Or.imp hf.mp hg.mp, Or.imp hf.mpr hg.mpr⟩
+  | implies f g hf hg =>
+    exact ⟨fun h a => hg.mp (h (hf.mpr a)),
+      fun h a => hg.mpr (h (hf.mp a))⟩
+
+-- Equality concerns numerical references, not occurrence labels.
+-- The no-arbitrary-split premise is derived for every defined test.
+theorem symmetric_definition_impossible {A R I : Type}
+    (test : I → A → Prop) (referent : A → R) (s : R) (p q : A)
+    (different : referent p ≠ referent q)
+    (symmetry : ∀ i, test i p ↔ test i q)
+    (assigned : referent p = s) :
+    ¬ ∃ f : EvidenceFormula I, ∀ x, eval test x f ↔ referent x = s := by
+  intro h
+  obtain ⟨f, defines⟩ := h
+  have hp : eval test p f := (defines p).mpr assigned
+  have hq : eval test q f := (formula_invariance test p q symmetry f).mp hp
+  exact different (assigned.trans ((defines q).mp hq).symm)
+
+theorem separating_evidence {A R I : Type}
+    (test : I → A → Prop) (referent : A → R) (s : R) (p q : A)
+    (different : referent p ≠ referent q) (assigned : referent p = s)
+    (f : EvidenceFormula I) (defines : ∀ x, eval test x f ↔ referent x = s)
+    (split : ∀ x : Prop, x ∨ ¬ x) :
+    ∃ i, ¬ (test i p ↔ test i q) := by
+  cases split (∃ i, ¬ (test i p ↔ test i q)) with
+  | inl yes => exact yes
+  | inr no =>
+    exfalso
+    have sym : ∀ i, test i p ↔ test i q := by
+      intro i
+      cases split (test i p ↔ test i q) with
+      | inl yes => exact yes
+      | inr neq => exact False.elim (no ⟨i,neq⟩)
+    exact symmetric_definition_impossible test referent s p q different sym assigned ⟨f,defines⟩
+
+-- Audit only: none is the first occurrence; some false and some true
+-- are two simultaneous later occurrences. Their numerical references
+-- are not their occurrence labels.
+def stage : Option Bool → Nat
+  | none => 0
+  | some _ => 2
+
+def swapOccurrence : Option Bool → Option Bool
+  | none => none
+  | some b => some (!b)
+
+def numericalRef : Option Bool → Bool
+  | none => false
+  | some b => b
+
+theorem swap_involutive : ∀ x, swapOccurrence (swapOccurrence x) = x := by
+  intro x
+  cases x with
+  | none => rfl
+  | some b => cases b <;> rfl
+
+theorem swap_preserves_stage : ∀ x, stage (swapOccurrence x) = stage x := by
+  intro x
+  cases x <;> rfl
+
+theorem swap_preserves_occurrence_equality (x y : Option Bool) :
+    swapOccurrence x = swapOccurrence y ↔ x = y := by
+  constructor
+  · intro h
+    exact (swap_involutive x).symm.trans
+      ((congrArg swapOccurrence h).trans (swap_involutive y))
+  · intro h
+    exact congrArg swapOccurrence h
+
+theorem no_middle_occurrence : ∀ x, stage x ≠ 1 := by
+  intro x
+  cases x with
+  | none => decide
+  | some b => change (2 : Nat) ≠ 1; decide
+
+theorem primitive_reference_breaks_base_symmetry :
+    swapOccurrence none = none ∧
+    swapOccurrence (some false) = some true ∧
+    (∀ x, stage (swapOccurrence x) = stage x) ∧
+    (∀ x, stage x ≠ 1) ∧
+    numericalRef (some false) = numericalRef none ∧
+    numericalRef (some true) ≠ numericalRef none ∧
+    numericalRef (some false) ≠ numericalRef (some true) := by
+  exact ⟨rfl,rfl,swap_preserves_stage,no_middle_occurrence,rfl,by decide,by decide⟩
+
+end WaslFasl.PrimitiveIdentitySymmetry
+
+namespace WaslFasl.LocalIdentityDifference
+
+-- The designation rule is tested only on later candidates, and genuine
+-- identity is equality of references. An arbitrary family of conditions
+-- includes any proposed local differentiator.
+theorem repeated_local_material_cannot_designate
+    {A R I : Type} (material : I → A → Prop)
+    (candidate : A → Prop) (refers : A → R)
+    (s : R) (p q : A)
+    (hp : candidate p) (hq : candidate q)
+    (distinct : refers p ≠ refers q)
+    (same : ∀ i, material i p ↔ material i q)
+    (identity : refers p = s) :
+    ¬ ∃ required : I → Prop,
+      ∀ x, candidate x → ((∀ i, required i → material i x) ↔ refers x = s) := by
+  intro claim
+  obtain ⟨required, defines⟩ := claim
+  have allp := (defines p hp).mpr identity
+  have allq : ∀ i, required i → material i q := by
+    intro i r
+    exact (same i).mp (allp i r)
+  exact distinct (identity.trans ((defines q hq).mp allq).symm)
+
+-- A condition first acquired after the original occurrence cannot be a
+-- necessary condition for the original occurrence in its original respect.
+theorem new_condition_not_original_requirement {T : Type}
+    (original condition : T → Prop) (first : T)
+    (actual : original first) (absent : ¬ condition first) :
+    ¬ (∀ t, original t → condition t) := by
+  intro necessary
+  exact absent (necessary first actual)
+
+-- Merely taking a local marker as unique does not determine whether its
+-- bearer has the earlier reference. Two interpretations have the same
+-- local marker and occurrence stages, but differ in the reference map.
+open WaslFasl.PrimitiveIdentitySymmetry
+
+def localMarker (x : Option Bool) : Prop := x = some false
+
+def alternativeRef (x : Option Bool) : Bool := numericalRef (swapOccurrence x)
+
+theorem marker_unique_at_later_stage :
+    stage (some false) = 2 ∧ localMarker (some false) ∧
+    (∀ x, localMarker x → x = some false) ∧ ¬ localMarker none := by
+  exact ⟨rfl,rfl,fun _ h => h,by unfold localMarker; decide⟩
+
+theorem same_unique_local_marker_allows_opposite_assignments :
+    (∀ x, stage x ≠ 1) ∧
+    numericalRef none = alternativeRef none ∧
+    numericalRef (some false) = numericalRef none ∧
+    alternativeRef (some false) ≠ alternativeRef none ∧
+    numericalRef (some false) ≠ numericalRef (some true) ∧
+    alternativeRef (some false) ≠ alternativeRef (some true) := by
+  exact ⟨no_middle_occurrence,rfl,rfl,by decide,by decide,by decide⟩
+
+-- Two different predicates can be extensionally equivalent at the
+-- selected candidates without a derivation of one from the other.
+theorem identity_predicate_alias_not_independent {A R : Type}
+    (refers : A → R) (s : R) (alias : A → Prop)
+    (equiv : ∀ x, alias x ↔ refers x = s)
+    (p : A)
+    (noIdentity : ¬ refers p = s) :
+    ¬ alias p := by
+  intro a
+  exact noIdentity ((equiv p).mp a)
+
+end WaslFasl.LocalIdentityDifference
+
+namespace WaslFasl.DetachableIdentitySign
+
+-- The candidate whose reference is the original must be specified;
+-- mere existence of two signless candidates does not specify it.
+theorem signless_symmetric_candidates_refute_uniform_designation
+    {A R I : Type} (material : I → A → Prop)
+    (sign : A → Prop) (refers : A → R) (s : R) (p q : A)
+    (distinct : refers p ≠ refers q)
+    (absentP : ¬ sign p) (absentQ : ¬ sign q)
+    (same : ∀ i, material i p ↔ material i q)
+    (restored : refers p = s) :
+    ¬ (∀ x y, (∀ i, material i x ↔ material i y) →
+      ¬ sign x → ¬ sign y → (refers x = s ↔ refers y = s)) := by
+  intro invariant
+  exact distinct (restored.trans ((invariant p q same absentP absentQ).mp restored).symm)
+
+-- Detaching a sign can show that the sign is not necessary for identity.
+-- This is distinct from detaching all materials of individuation.
+theorem detachable_sign_not_necessary {A R : Type}
+    (sign : A → Prop) (refers : A → R) (s : R)
+    (witness : ∃ x, refers x = s ∧ ¬ sign x) :
+    ¬ (∀ x, refers x = s → sign x) := by
+  intro necessary
+  obtain ⟨x,identical,absent⟩ := witness
+  exact absent (necessary x identical)
+
+-- Audit: a local sign may be absent from both later candidates while
+-- their numerical references remain different and one is the old reference.
+def ref (x : Option Bool) : Bool := x.getD false
+
+def sign (w : Bool) (x : Option Bool) : Prop :=
+  w = true ∧ x = some false
+
+def stage (x : Option Bool) : Nat :=
+  match x with
+  | none => 0
+  | some _ => 2
+
+theorem detachable_sign_with_primitive_identity :
+    (∀ x, stage x ≠ 1) ∧
+    sign true (some false) ∧
+    (∀ x, sign true x → x = some false) ∧
+    ¬ sign false (some false) ∧
+    ¬ sign false (some true) ∧
+    ref (some false) = ref none ∧
+    ref (some true) ≠ ref none ∧
+    ref (some false) ≠ ref (some true) := by
+  refine ⟨?_,⟨rfl,rfl⟩,fun _ h => h.2,?_,?_,rfl,?_,?_⟩
+  · intro x
+    cases x with
+    | none => change (0 : Nat) ≠ 1; decide
+    | some b => change (2 : Nat) ≠ 1; decide
+  · intro h
+    exact Bool.noConfusion h.1
+  · intro h
+    exact Bool.noConfusion h.1
+  · change true ≠ false
+    decide
+  · change false ≠ true
+    decide
+
+-- Two independent modal questions: necessity and constitutive priority.
+-- Necessity by itself cannot determine a separately specified priority.
+theorem necessary_predicate_with_no_priority :
+    ∃ (identity sign : Bool → Prop) (constitutive : Bool → Bool → Prop),
+      (∀ x, identity x → sign x) ∧ identity true ∧
+      ¬ constitutive true true := by
+  exact ⟨fun x => x = true,fun x => x = true,fun _ _ => False,
+    fun _ h => h,rfl,fun h => h⟩
+
+end WaslFasl.DetachableIdentitySign
