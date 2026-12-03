@@ -255,3 +255,7 @@
 - استيفاء بعض فروع البند: W28-correct-report-exclusion — WaslFasl.JudgmentStructureAudit.correct_reports_agree — [judgment-structure.md](judgment-structure.md).
 
 1353 Lean source declarations audited with no axiom dependencies
+
+## تحقيق الحصر العددي
+
+أُعيد تحرير 7 فقرة وحُفظت المراسي. نجح فحص 1344 تصريحًا. [التقرير](numerical-extent.md).
