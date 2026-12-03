@@ -1,0 +1,75 @@
+
+namespace WaslFasl.Q23PriorRepair
+
+open WaslFasl.FoundationCutReconstruction
+
+-- Irreflexivity makes the denial of a distinct strict predecessor exactly
+-- the denial of any strict predecessor, without positing a self-ground.
+theorem no_distinct_prior_iff_no_prior {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a) (s : A)
+    (split : ∀ a, a = s ∨ a ≠ s) :
+    (¬ ∃ a, a ≠ s ∧ prior a s) ↔ (¬ ∃ a, prior a s) := by
+  constructor
+  · intro independent
+    rintro ⟨a, earlier⟩
+    cases split a with
+    | inl same =>
+      exact irrefl s (same ▸ earlier)
+    | inr distinct => exact independent ⟨a, distinct, earlier⟩
+  · intro noPrior
+    rintro ⟨a, _, earlier⟩
+    exact noPrior ⟨a, earlier⟩
+
+-- The actual domain with just the selected subject removed is closed
+-- under every rule, provided no rule can reach it from the retained facts.
+theorem complement_in_actual_is_closed {Node Rule : Type}
+    (material actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (s : Node)
+    (contained : ∀ n, material n → actual n)
+    (omits : ¬ material s)
+    (preserves : ∀ r, (∀ p, premise r p → actual p) → actual (result r))
+    (blocked : ∀ r, result r = s → ¬ (∀ p, premise r p → actual p ∧ p ≠ s)) :
+    Closed material premise result (fun n => actual n ∧ n ≠ s) := by
+  intro n step
+  rcases step with basis | ⟨r, eq, all⟩
+  · refine ⟨contained n basis, ?_⟩
+    intro same
+    exact omits (same ▸ basis)
+  · refine ⟨eq ▸ preserves r (fun p hp => (all p hp).1), ?_⟩
+    intro same
+    exact blocked r (eq.trans same) all
+
+theorem no_derivation_from_other_actual_material {Node Rule : Type}
+    (material actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (s : Node)
+    (contained : ∀ n, material n → actual n)
+    (omits : ¬ material s)
+    (preserves : ∀ r, (∀ p, premise r p → actual p) → actual (result r))
+    (blocked : ∀ r, result r = s → ¬ (∀ p, premise r p → actual p ∧ p ≠ s)) :
+    ¬ Least material premise result s := by
+  intro derives
+  have retained := derives _ (complement_in_actual_is_closed material actual premise result
+    s contained omits preserves blocked)
+  exact retained.2 rfl
+
+-- Exact characterization, for every subset of the actual facts, of what
+-- the rules can entail about a subject with no active incoming rule.
+theorem isolated_subject_derivable_iff_explicit_material {Node Rule : Type}
+    (material actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (s : Node)
+    (contained : ∀ n, material n → actual n)
+    (preserves : ∀ r, (∀ p, premise r p → actual p) → actual (result r))
+    (blocked : ∀ r, result r = s → ¬ (∀ p, premise r p → actual p ∧ p ≠ s))
+    (split : material s ∨ ¬ material s) :
+    Least material premise result s ↔ material s := by
+  constructor
+  · intro derived
+    cases split with
+    | inl given => exact given
+    | inr omitted => exact False.elim
+        (no_derivation_from_other_actual_material material actual premise result s
+          contained omitted preserves blocked derived)
+  · intro given
+    exact least_closed material premise result s (Or.inl given)
+
+end WaslFasl.Q23PriorRepair
