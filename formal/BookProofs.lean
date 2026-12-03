@@ -14298,3 +14298,54 @@ theorem layer_does_not_preserve_unique_global_element :
   WaslFasl.DescriptiveDuplicationAudit.native_identity_constraint_not_preserved_by_duplication
 
 end WaslFasl.LayeredDuplicationAudit
+
+namespace WaslFasl.IntentionalQuaInherence
+
+-- Q2.5, 36-43 and 17-29: the target's prior determination,
+-- the relation of taking, and the completed image in one strict respect.
+theorem same_acquisition_cannot_constitute_its_prior_target
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target taking image : A) (before : prior target taking)
+    (completion : prior taking image) :
+    ¬ prior image target :=
+  WaslFasl.CarrierAndCriterionReconstruction.criterion_excludes_every_dependent_collection
+    prior irrefl trans target taking before image completion
+
+theorem every_target_in_same_material_fiber_has_distinct_witness
+    {R M C : Type} (material : R → M) (content : R → C)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (a b r : R) (shared : material a = material b)
+    (different : content a ≠ content b) (same : material r = material a) :
+    ∃ s, material r = material s ∧ content r ≠ content s := by
+  cases split (content r = content a) with
+  | inl eq =>
+    exact ⟨b, same.trans shared, fun rb => different (eq.symm.trans rb)⟩
+  | inr ne =>
+    exact ⟨a, same, ne⟩
+
+theorem no_pointwise_identification_by_that_material_fiber
+    {R M C : Type} (material : R → M) (content : R → C)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (a b r : R) (shared : material a = material b)
+    (different : content a ≠ content b) (same : material r = material a) :
+    ¬ (∀ s, material r = material s → content r = content s) := by
+  intro identifies
+  obtain ⟨s, hs, distinct⟩ :=
+    every_target_in_same_material_fiber_has_distinct_witness
+      material content split a b r shared different same
+  exact distinct (identifies s hs)
+
+-- If one retains merely the fact of occurrence, all actual occurrences
+-- share that profile. Distinct contents then invalidate pointwise
+-- determination by occurrence alone throughout the actual domain.
+theorem bare_occurrence_cannot_identify_any_actual_content
+    {R C : Type} (occurs : R → Prop) (content : R → C)
+    (a b : R) (ha : occurs a) (hb : occurs b)
+    (different : content a ≠ content b) (r : R) (_hr : occurs r) :
+    ¬ (∀ s, occurs s → content r = content s) := by
+  intro identifies
+  exact different ((identifies a ha).symm.trans (identifies b hb))
+
+end WaslFasl.IntentionalQuaInherence
