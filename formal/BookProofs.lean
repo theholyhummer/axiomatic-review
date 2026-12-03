@@ -10520,3 +10520,112 @@ theorem independent_root_necessity_iff_common_basis {World Node Rule : Type}
     exact (independent_root_presence_iff_basis origin actual premise result target exactActual noIncoming w).mpr (all w)
 
 end WaslFasl.SelectedOriginAudit
+
+
+namespace WaslFasl.NineTwentyThreeDivision
+
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.SelectedOriginAudit
+
+def PositiveNecessity {W : Type} (holds : W → Prop) : Prop := ∀ w, holds w
+def NegativeNecessity {W : Type} (holds : W → Prop) : Prop := ∀ w, ¬ holds w
+
+theorem no_outside_modal_division {W : Type} (holds : W → Prop)
+    (first : PositiveNecessity holds ∨ ¬ PositiveNecessity holds)
+    (second : NegativeNecessity holds ∨ ¬ NegativeNecessity holds) :
+    ¬ (¬ (PositiveNecessity holds ∧ NegativeNecessity holds) ∧
+       ¬ (PositiveNecessity holds ∧ ¬ NegativeNecessity holds) ∧
+       ¬ (¬ PositiveNecessity holds ∧ NegativeNecessity holds) ∧
+       ¬ (¬ PositiveNecessity holds ∧ ¬ NegativeNecessity holds)) :=
+  WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves first second
+
+theorem both_modal_necessities_impossible {W : Type} (holds : W → Prop)
+    (w : W) : ¬ (PositiveNecessity holds ∧ NegativeNecessity holds) :=
+  fun h => h.2 w (h.1 w)
+
+theorem witnesses_refute_three_modal_leaves {W : Type} (holds : W → Prop)
+    (first : PositiveNecessity holds ∨ ¬ PositiveNecessity holds)
+    (second : NegativeNecessity holds ∨ ¬ NegativeNecessity holds)
+    {a b : W} (positive : holds a) (negative : ¬ holds b) :
+    ¬ PositiveNecessity holds ∧ ¬ NegativeNecessity holds := by
+  rcases WaslFasl.ExplicitDivisionAudit.four_leaves first second with (ab | an) | (nb | nn)
+  · exact False.elim (ab.2 a positive)
+  · exact False.elim (negative (an.1 b))
+  · exact False.elim (nb.2 a positive)
+  · exact nn
+
+theorem witnesses_transfer_through_same_subject {W R : Type}
+    (holds : W → Prop) (represented : R → Prop)
+    (realize : ∀ r, ∃ w, holds w ↔ represented r)
+    {a b : R} (positive : represented a) (negative : ¬ represented b) :
+    (∃ w, holds w) ∧ (∃ w, ¬ holds w) := by
+  obtain ⟨w, eqw⟩ := realize a
+  obtain ⟨v, eqv⟩ := realize b
+  exact ⟨⟨w, eqw.mpr positive⟩, ⟨v, fun h => negative (eqv.mp h)⟩⟩
+
+theorem realized_poles_exclude_necessities {W R : Type}
+    (holds : W → Prop) (represented : R → Prop)
+    (realize : ∀ r, ∃ w, holds w ↔ represented r)
+    {a b : R} (positive : represented a) (negative : ¬ represented b) :
+    ¬ PositiveNecessity holds ∧ ¬ NegativeNecessity holds := by
+  obtain ⟨⟨w, hw⟩, ⟨v, hv⟩⟩ :=
+    witnesses_transfer_through_same_subject holds represented realize positive negative
+  exact ⟨fun h => hv (h v), fun h => h w hw⟩
+
+-- A rule need not mention the selected origin if some other premise
+-- already fails in the actual solution. Only active rules matter.
+theorem active_boundary_removal {Node Rule : Type}
+    (origin actual : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (blocked : ∀ r, result r = target →
+      ¬ (∀ p, premise r p → actual p ∧ p ≠ target)) :
+    ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without origin target) premise result alternate n) ∧
+      (∀ n, origin n → n ≠ target → alternate n) ∧
+      (∀ n, alternate n → actual n) ∧ ¬ alternate target := by
+  let reduced := Without origin target
+  have closed : Closed reduced premise result (fun n => actual n ∧ n ≠ target) := by
+    intro n step
+    rcases step with basis | ⟨r, same, all⟩
+    · exact ⟨(exactActual n).mpr (Or.inl basis.1), basis.2⟩
+    · refine ⟨(exactActual n).mpr (Or.inr ⟨r, same, fun p hp => (all p hp).1⟩), ?_⟩
+      intro equal
+      exact blocked r (same.trans equal) all
+  refine ⟨Least reduced premise result, least_is_exact_solution reduced premise result,
+    ?_, ?_, ?_⟩
+  · intro n basis different
+    exact least_closed reduced premise result n (Or.inl ⟨basis, different⟩)
+  · intro n member
+    exact (member _ closed).1
+  · intro member
+    exact (member _ closed).2 rfl
+
+-- Converse in the exact reduced solution itself, without finite rules.
+theorem reduced_root_absence_iff_no_supported_rule {Node Rule : Type}
+    (origin alternate : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node)
+    (equations : ∀ n, alternate n ↔ Step (Without origin target) premise result alternate n) :
+    ¬ alternate target ↔
+      ¬ ∃ r, result r = target ∧ ∀ p, premise r p → alternate p := by
+  constructor
+  · intro missing supports
+    exact missing ((equations target).mpr (Or.inr supports))
+  · intro noRule present
+    rcases (equations target).mp present with basis | supports
+    · exact basis.2 rfl
+    · exact noRule supports
+
+theorem no_outside_basis_and_support {Node Rule : Type}
+    (origin accepted : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node)
+    (first : origin target ∨ ¬ origin target)
+    (second : (∃ r, result r = target ∧ ∀ p, premise r p → accepted p) ∨
+      ¬ (∃ r, result r = target ∧ ∀ p, premise r p → accepted p)) :
+    ¬ (¬ (origin target ∧ (∃ r, result r = target ∧ ∀ p, premise r p → accepted p)) ∧
+       ¬ (origin target ∧ ¬ (∃ r, result r = target ∧ ∀ p, premise r p → accepted p)) ∧
+       ¬ (¬ origin target ∧ (∃ r, result r = target ∧ ∀ p, premise r p → accepted p)) ∧
+       ¬ (¬ origin target ∧ ¬ (∃ r, result r = target ∧ ∀ p, premise r p → accepted p))) :=
+  WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves first second
+
+end WaslFasl.NineTwentyThreeDivision
