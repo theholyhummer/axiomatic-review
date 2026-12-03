@@ -1,0 +1,79 @@
+
+namespace WaslFasl.PredicationBridgeAudit
+
+-- Real privation, rather than mere absence of an individual, presupposes
+-- a subject actual in the respect of the privation (Q14). True positive
+-- existential predication presupposes a subject actual in its own respect (Q8.5).
+theorem same_subject_of_actual_privation_and_acquisition
+    {Stage Subject Form : Type}
+    (actual : Stage → Subject → Prop)
+    (privation acquisition : Stage → Subject → Form → Prop)
+    (privSubject : ∀ t s f, privation t s f → actual t s)
+    (acqSubject : ∀ t s f, acquisition t s f → actual t s)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (first second : Stage) (s : Subject) (f : Form)
+    (lost : privation first s f) (gained : acquisition second s f) :
+    actual first s ∧ actual second s := by
+  cases split (actual first s) with
+  | inl yes =>
+    cases split (actual second s) with
+    | inl later => exact ⟨yes, later⟩
+    | inr no => exact False.elim (no (acqSubject second s f gained))
+  | inr no => exact False.elim (no (privSubject first s f lost))
+
+theorem bearerless_acquisition_conflicts_with_actual_privation_of_same_subject
+    {Stage Subject Form : Type}
+    (actual : Stage → Subject → Prop)
+    (privation acquisition : Stage → Subject → Form → Prop)
+    (privSubject : ∀ t s f, privation t s f → actual t s)
+    (acqSubject : ∀ t s f, acquisition t s f → actual t s)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (first second : Stage) (s : Subject) (f : Form)
+    (lost : privation first s f) (gained : acquisition second s f) :
+    ¬ (∀ x, ¬ (actual first x ∧ actual second x)) := by
+  intro none
+  exact none s (same_subject_of_actual_privation_and_acquisition
+    actual privation acquisition privSubject acqSubject split first second s f lost gained)
+
+-- The external origin of a mental activity and its intentional target are
+-- different roles. A common external source, a determinate shared content,
+-- distinct acts, and correct as well as incorrect predications can coexist
+-- with a mental-only target.
+theorem common_external_source_does_not_make_shared_content_external :
+    ∃ (external : Bool → Prop) (source target : Bool → Bool)
+      (criterion : Bool → Prop),
+      (∀ a, external (source a)) ∧
+      (∀ a, ¬ external (target a)) ∧
+      (∀ a, source a ≠ target a) ∧
+      target false = target true ∧ false ≠ true ∧
+      criterion (target false) ∧ ¬ criterion (source false) := by
+  refine ⟨fun x => x = false, fun _ => false, fun _ => true,
+    fun x => x = true, ?_, ?_, ?_, rfl, by decide, rfl, by decide⟩
+  · intro _
+    rfl
+  · intro _
+    decide
+  · intro _
+    decide
+
+-- In the same model one common actual cause may persist, without being
+-- the bearer of either stage's form. Causal community does not establish
+-- inherence in that cause.
+theorem one_preserved_cause_does_not_entail_one_preserved_bearer :
+    ∃ (actual : Bool → Bool → Prop) (bearer : Bool → Bool → Prop)
+      (cause : Bool → Bool),
+      (∀ stage, actual stage (cause stage)) ∧
+      cause false = cause true ∧
+      (∀ stage, ∃ s, actual stage s ∧ bearer stage s) ∧
+      (∀ stage s, bearer stage s → actual stage s) ∧
+      ¬ (∃ s, bearer false s ∧ bearer true s) := by
+  refine ⟨fun _ _ => True, fun stage s => s = stage, fun _ => false,
+    fun _ => True.intro, rfl, ?_, ?_, ?_⟩
+  · intro stage
+    exact ⟨stage, True.intro, rfl⟩
+  · intro _ _ _
+    exact True.intro
+  · rintro ⟨s, first, second⟩
+    exact Bool.noConfusion (first.symm.trans second)
+
+end WaslFasl.PredicationBridgeAudit
