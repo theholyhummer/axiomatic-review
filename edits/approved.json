@@ -29921,17 +29921,19 @@
       {
         "run": 1,
         "old": "20 إن كان التحديد الإدراكي التام حاصلاً في ج قبل تمام فعل الإدراك فقد حصل أثر الفعل قبل تمام ما به يحصل؛ لأن التحديد الإدراكي تمام جَعْلِ المتعلق هذا لا ذاك في جهة الإدراك فيلزم تقدم الأثر على تمام ما به يحصل وتأخره عنه رتبة (بالاستناد إلى ت11) (وهذا يخالف م1).",
-        "new": "٢٠ يثبت التناقض حين تُؤخذ الصورة التامّة على أنّها الأثر المتحصّل من فعل الإدراك الجاري نفسه، ويُفرض حصول ذلك الأثر قبل تمام ما به يتحصّل في هذه الرتبة. أمّا سبق تعيّن المعطى من جهة المتعلَّق، فيجامع تأخّر حصول التقرير الإدراكيّ عنه، لأنّ كلًّا منهما ينصبّ على أمر مغاير (اختبار اتحاد الأثر، ١٧–١٩، ت١١ وت١٢)."
+        "new": "٢٠ لنفرض بقاء تمام الصورة عند الآخذ مع رفع حصول إدراكه في الجهة نفسها. يثبت من تمام الصورة حصول التعيّن عنده بمقتضى ١٧ و١٨، ويُسلب من رفع حصول إدراكه. ويجري الخلف مع حفظ تمام تعيّن الشيء المعطى، فإن ثبوت تعيّنه في نفسه يثبت طرف النسبة، وتمام الصورة يثبت حصول التعيّن عند المدرك (١٧–١٩، م١)."
       }
     ],
     "evidence": [
       "document:03965",
       "document:03966",
       "document:03967",
-      "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act"
+      "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
+      "document:03968",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:03970",
@@ -29942,7 +29944,7 @@
       {
         "run": 1,
         "old": "22 إذن المعطى ليس علماً بالفعل ولا صورة إدراكية تامة (بالاستناد إلى الخطوة 15، الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21) بالخلف.",
-        "new": "٢٢ المطلوب: امتناع كون المعطى علمًا بالفعل أو صورة إدراكيّة تامّة. ومن موادّ الخلف أنّ فرض هوية المعطى وعين العلم الناتج عن هذا الفعل يجمع حصول العلم قبل تمام فعله وافتقاره إليه في عين الرتبة. (١٥–٢١؛ موضع التحقيق)."
+        "new": "٢٢ ثبت امتناع كون المعطى بما هو معطى علمًا بالفعل أو صورة إدراكيّة تامّة، إذ يتقوّم تمام الصورة بحصول التعيّن عند المدرك، ويستحيل ثبوت هذا التمام مع رفع عين حصول الإدراك (نتيجة، ١٥–٢١)."
       }
     ],
     "evidence": [
@@ -29954,10 +29956,12 @@
       "document:03966",
       "document:03967",
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:03970",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:03975",
@@ -29968,7 +29972,7 @@
       {
         "run": 1,
         "old": "26 إن كانت متميزة في جهة الإدراك قبل تمام الأخذ فقد حصلت صورة س إدراكياً قبل الأخذ ومع فرض أنها تحصل بالأخذ يلزم حصولها قبل الأخذ وحصولها بالأخذ في ",
-        "new": "٢٦ لنفرض تمام الصورة المأخوذة في جهة الإدراك قبل تمام فعل الأخذ. إن كانت عين الصورة الحاصلة بهذا الفعل لزم حصولها عند انتفاء ما به حصولها؛ وإن كانت مغايرةً لها وجب تعيين وجه الأخذ ونسبة مضمونها إلى الصورة الحاصلة، كما يقتضيه ت١٤. (فرض وفرز جهتي الهوية، ٢٠ و٢٤ و٢٥)."
+        "new": "٢٦ في الشق الأول ينتج تمام الصورة عند الآخذ قبل حصول فعل أخذها ثبوت تمام النسبة الإدراكية له في رتبة رفعها؛ فيلزم ثبوتها وسلبها (١٧ و٢٠، م١)."
       },
       {
         "run": 2,
@@ -29988,10 +29992,13 @@
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
       "document:03969",
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:03975",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:03978",
@@ -30002,7 +30009,7 @@
       {
         "run": 1,
         "old": "29 إذن الصورة الإدراكية لا تؤخذ من المعطى بما هي صورة تامة ",
-        "new": "٢٩ المطلوب: الصورة الإدراكيّة تحصل في جهة الإدراك على جهة معطى مهيّئ، ويمتنع أخذها من المعطى بما هي صورة تامّة. (موضع التحقيق، ٢٣–٢٨)."
+        "new": "٢٩ ثبت امتناع أخذ الصورة الإدراكيّة من المعطى بما هي صورة تامّة؛ ويحصل تمام تعيّن المتعلّق عند الآخذ بفعل الإدراك المتعلّق بالمعطى المهيّئ (نتيجة، ٢٣–٢٨)."
       },
       {
         "run": 2,
@@ -30022,10 +30029,13 @@
       "document:03977",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:03978",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:04043",
@@ -30036,7 +30046,7 @@
       {
         "run": 1,
         "old": "83 الأقسام الممكنة للمعطى بحسب السلب والإيجاب: إمّا عدم محض وإمّا خال من كل تعين وإمّا علم بالفعل أو صورة إدراكية تامة وإمّا صورة مأخوذة منه تامة وإمّا مسقط بالكلية وإمّا طرفية منشأها الربط وحده وإمّا صورة بالمقايسة الطبيعية وإمّا صورة باتحاد الطبيعي والإدراكي وإمّا وعي بلا طرف وإمّا استجابة بلا ثبوت ذهني وإمّا مناسبة تهيئة ذات تعين إعدادي (حصر).",
-        "new": "٨٣ الحصر في وظيفة المعطى بحسب سؤالين: هل يهيئ التعلّق؟ وهل يمد الفعل بمضمونه؟ فإما (أ) التهيئة والإمداد، وإما (ب) التهيئة وسلب الإمداد، وإما (ج) سلب التهيئة والإمداد، وإما (د) سلبهما. الحصر باستيفاء سلب كل جهة وإيجابها مع كل طرف من الجهة الأخرى (م١ وم٢، ٨ و١٣ و٢٠ و٢٦)."
+        "new": "٨٣ الحصر في وظيفة المعطى بحسب جهتين مستقلتين في القسمة: ثبوت صلاحية التعلّق، وثبوت تمام الصورة الإدراكيّة عند الآخذ من المعطى قبل حصول فعل الإدراك. فإمّا (أ) ثبوتهما، وإمّا (ب) ثبوت الصلاحية وسلب تمام الصورة، وإمّا (ج) سلب الصلاحية وثبوت تمام الصورة، وإمّا (د) سلبهما. والحصر مستوعب باستيفاء السلب والإيجاب في كل جهة مع طرفي الجهة الأخرى (م١ وم٢، ١٤ و١٧ و٢٤)."
       }
     ],
     "evidence": [
@@ -30047,10 +30057,12 @@
       "document:04033",
       "document:04043",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.transmitted_content_does_not_identify_its_acts",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:04044",
@@ -30061,7 +30073,7 @@
       {
         "run": 1,
         "old": "84 كونه عدماً محضاً باطل (بالاستناد إلى الخطوة 13)، وكونه خالياً من كل تعين باطل (بالاستناد إلى الخطوة 8)، وكونه علماً أو صورة تامة باطل (بالاستناد إلى الخطوة 22)، وكون الصورة الإدراكية مأخوذة منه بما هي تامة باطل (بالاستناد إلى الخطوة 29)، وإسقاطه بالكلية باطل (بالاستناد إلى الخطوة 35)، وكون الربط ينشئ طرفيه بلا تميز سابق باطل (بالاستناد إلى الخطوة 43)، وكون الطبيعي صورة إدراكية بذاته باطل (بالاستناد إلى الخطوة 53)، وكون الوعي بلا طرف ناقضاً باطل (بالاستناد إلى الخطوة 59)، وكون الاستجابة حكماً بلا ثبوت ذهني باطل (بالاستناد إلى الخطوة 69)، وكون المقايسة أو الانطباع أو التفعيل صورة تامة باطل (بالاستناد إلى الخطوة 82).",
-        "new": "٨٤ ينتقض ج ود بثبوت القدر الإعدادي في ٨ و١٣. وفي أ وب ينفصل تحقق المعطى عن حصول فعل الأخذ: لو كان المعطى عين الفعل الحادث لثبت ذلك الفعل قبل حدوثه بثبوت المعطى ولزم ثبوته وسلبه في المورد السابق، مع جواز اتحاد المحتوى. وتثبت بهذا مغايرة فعل الإدراك للمعطى من جهة تحققه العددي (م١، ٢٠ و٢٦–٢٩)."
+        "new": "٨٤ في (ج) و(د) ينتفي ما به صلاحية المعطى لطرفية التعلّق، وتثبت الصلاحية من كونه معطى لهذا التعلّق بحسب ٨ و١٤ و٣٥؛ فيجتمع ثبوتها وسلبها. وفي (أ) تثبت تمام الصورة عند الآخذ قبل حصول تعيّنه الإدراكي، فينتج ثبوت عين التعيّن عنده من تمام الصورة بحسب ١٧، وسلبه من فرض سبق المعطى على حصول الإدراك في ١٩؛ وهذا خلف ٢٠ و٢٦ و٢٧. فيتعين (ب) بحسب الحصر في ٨٣ (م١ وم٢)."
       }
     ],
     "evidence": [
@@ -30074,10 +30086,12 @@
       "review/scope-diagnostics-relocated.md",
       "document:04044",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.transmitted_content_does_not_identify_its_acts",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:04045",
@@ -30088,7 +30102,7 @@
       {
         "run": 1,
         "old": "85 إذن المعطى مناسبة تهيئة ذات تعين إعدادي تثبت صلاحية التعلق وترفع المانعية، والصورة الإدراكية من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك، وهذا لازم عن الحصر والخلف المركب (بالاستناد إلى الخطوة 83، الخطوة 84، ت13، ت11).",
-        "new": "٨٥ المطلوب: المعطى مناسبة تهيئة ذات تعيّن إعداديّ تثبت صلاحية التعلّق وترفع المانعيّة، والصورة الإدراكيّة من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك. (موضع التحقيق، ٨٣ و٨٤ وت١٣ وت١١)."
+        "new": "٨٥ إذن المعطى مناسبة تهيئة ذات تعيّن إعدادي تثبت صلاحية التعلّق وترفع المانعيّة، وتمام الصورة الإدراكيّة يحصل من فعل الإدراك من حيث تحقّق تعيّن المتعلَّق عند المدرك. ويمتنع ثبوت تمام الصورة في المعطى بما هو معطى، بمقتضى استيعاب الحصر وإبطال شقوقه المخالفة (نتيجة، ١٤ و٢٢ و٢٩ و٣٥ و٨٣ و٨٤)."
       }
     ],
     "evidence": [
@@ -30098,10 +30112,13 @@
       "document:04044",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:04045",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:04133",
@@ -31951,7 +31968,7 @@
       {
         "run": 1,
         "old": "79 إن كان ثابتاً في جهة الإدراك قبل فعل الإدراك فقد حصلت الصورة الإدراكية قبل فعلها فيلزم حصول الأثر قبل ما به يحصل (بالاستناد إلى ت11) (وهذا يخالف م1).",
-        "new": "٧٩ إن ثبت هذا التحديد قبل الفعل، فالعبرة بهويّة ما ثبت. فإن كان عين الأثر المفروض حصوله بهذا الفعل وحده، عاد الجمع بين سبق الأثر وتوقّفه. وإن كان تعيّنًا سابقًا كشف عنه الفعل، أمكن ثبوته قبل الكشف كما في ٢٠ و٢٦ (فحص مورد التعيين، ٧٧ و٧٨)."
+        "new": "٧٩ إن كانت الصورة تامّة عند الآخذ قبل حصول التفعيل الذي به تحصل له، اجتمع حصول تمام التعيّن عند الآخذ وسلب حصوله بحسب ٢٠. وإن ثبت تعيّن سابق يصلح لأن يتعلق به الآخذ، ففرض مساواته لتمام الصورة من جهة حصولها عند الآخذ يرد بالخلف في ٢٧ (٧٧ و٧٨، م١)."
       }
     ],
     "evidence": [
@@ -31959,10 +31976,13 @@
       "document:03975",
       "document:04034",
       "document:04035",
-      "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act"
+      "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
+      "document:04036",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   },
   {
     "locator": "document:04318",
@@ -58063,5 +58083,409 @@
     ],
     "inference_effect": "ضبط صيغ الاستناد والتنسيق دون تغيير مادة البرهان",
     "dependent_review": "review/word-format.md"
+  },
+  {
+    "locator": "document:03964",
+    "para_id": "7F1813ED",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 العلم إدراك الشيء والإدراك فعل إدراكي والتعلق يحتاج طرفاً والطرف في النسبة الإدراكية يحتاج تحققاً وتميزاً لحاظياً (بالاستناد إلى ت2، ت9، ت10، م7).",
+        "new": "١٦ العلم حصول تعيّن الشيء عند من له العلم بحسب التعريف ٢، ١٧–١٨؛ فتمام العلم يتقوّم بتعيّن المتعلَّق في جهة إدراك الآخذ. والمعطى طرف صالح للتعلّق بمقتضى ١٤، فتثبت له جهة التعيّن التي يصحّ بها التعلّق (ت٦ وت٧ وم٤، ١٤)."
+      }
+    ],
+    "evidence": [
+      "document:03964",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03965",
+    "para_id": "59C15EB6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 الصورة الإدراكية تحديد حاصل في جهة الإدراك به يصير المتعلق هذا لا ذاك (بالاستناد إلى ت11).",
+        "new": "١٧ الصورة الإدراكيّة التامّة تعيّن المتعلَّق عند مدركه بتمام فعل الإدراك. وتدخل في هذا التمام جهة النسبة إلى المدرك بالفعل؛ إذ لو ارتفعت تلك النسبة مع حفظ تمام الإدراك لثبت حصول التعيّن عنده وسُلب حصوله عنده في عين الجهة (التعريف ٢، ١٧–١٨؛ ت٥ وت٦ وت٧ وم٤)."
+      }
+    ],
+    "evidence": [
+      "document:03965",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03966",
+    "para_id": "6A5B5072",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 إذن جَعْلُ ج علماً بالفعل أو صورة إدراكية تامة يثبت فيه تحديد المتعلق وتمييزه في جهة الإدراك (بالاستناد إلى الخطوة 16، الخطوة 17، ت3).",
+        "new": "١٨ لنفرض ثبوت تمام الصورة الإدراكيّة للآخذ من المعطى نفسه في رتبة سابقة على حصول إدراك الآخذ. فيثبت تعيّن المتعلَّق عند الآخذ بالفعل من فرض تمام الصورة في ١٧ (١٥–١٧)."
+      }
+    ],
+    "evidence": [
+      "document:03966",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03967",
+    "para_id": "4C2A0792",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 المعطى سابق رتبة على تمام الفعل الإدراكي من حيث صلاحية التعلق (بالاستناد إلى ت12).",
+        "new": "١٩ يُعيَّن السبق في أصل صلاحية التعلّق؛ فالمعطى صالح لطرفية فعل الإدراك في رتبة استيفاء شروط حصوله، وأما حصول تمام هذا الفعل للآخذ فمأخذه نفس النسبة الإدراكية المتحققة (٨ و١٤، م٤، التعريف ٢، ١٧–١٨)."
+      }
+    ],
+    "evidence": [
+      "document:03967",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03969",
+    "para_id": "2B47DDC6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 إن لم يكن التحديد الإدراكي التام حاصلاً في ج فلا يكون ج علماً بالفعل ولا صورة إدراكية تامة فيلزم كونه علماً تاماً وغير علم تام أو صورة تامة وغير صورة تامة (بالاستناد إلى ت2، ت11) (وهذا يخالف م1).",
+        "new": "٢١ إذا ارتفع تعيّن المتعلَّق عند الآخذ ارتفع تمام الصورة الإدراكية بمقتضى ١٧. ففرض كون المعطى بما هو معطى عين تمام علم الآخذ قبل حصوله ينتج ثبوت تمام العلم وسلبه في تلك الجهة (١٥ و٢٠، م١)."
+      }
+    ],
+    "evidence": [
+      "document:03969",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03973",
+    "para_id": "021BD67C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 الأخذ المعرفي تحصيل صورة إدراكية في جهة الإدراك من جهة معطى مهيئ (بالاستناد إلى ت14).",
+        "new": "٢٤ الأخذ هو حصول تعيّن المتعلّق عند الآخذ من جهة التعلّق بالمعطى. ويُحفظ فيه تعيّن المتعلّق ومرجعه، ويُميَّز حصول النسبة الإدراكية للآخذ من تعيّن طرفها (التعريف ١، والتعريف ٢، ١٧–١٨؛ م٤، ١٧)."
+      }
+    ],
+    "evidence": [
+      "document:03973",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03974",
+    "para_id": "00FFFAFD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 س قبل تمام الأخذ إمّا متميزة في جهة الإدراك وإمّا متميزة في جهة طبيعية فقط وإمّا غير متميزة في أي جهة صالحة للتعلق (حصر) (بالاستناد إلى ت15).",
+        "new": "٢٥ س قبل تمام الأخذ إمّا أن تكون عين الصورة الإدراكية التامة عند الآخذ، وإمّا أن تكون تعيّنًا سابقًا مغايرًا لها في جهة حصولها عند الآخذ، وإمّا أن يرتفع كل تعيّن صالح للتعلق (حصر من ١٤ و١٧ و٢٤)."
+      }
+    ],
+    "evidence": [
+      "document:03974",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03976",
+    "para_id": "4948FDEB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 إن كانت متميزة في جهة طبيعية فقط فاختلاف جهة الحكم يمنع كونها صورة إدراكية بما هي إدراكية فتكون تعيناً طبيعياً مهيئاً لا صورة إدراكية تامة فيلزم كونها صورة إدراكية تامة وغير صورة إدراكية تامة (بالاستناد إلى ت16، ت13) (وهذا يخالف م1).",
+        "new": "٢٧ في الشق الثاني، لنفرض أن تعيّن المتعلّق السابق هو عين تمام الصورة المنتزعة عند الآخذ. تعيّن المتعلَّق محفوظ قبل الأخذ وبعده، وحصول النسبة عند الآخذ متقوّم بتحقق الأخذ بحسب ٢٤. فإذا اتحدت الصورتان في تمام هذه الجهة انتقل حكم حصول النسبة إلى المتعلّق من حيث سبقه، فثبتت النسبة عند الآخذ في رتبة رفعها. فيمتنع اتحاد تمام الصورة مع تعيّن المعطى في تلك الجهة (١٧ و٢٤، م١)."
+      }
+    ],
+    "evidence": [
+      "document:03976",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:03977",
+    "para_id": "10420BE5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إن كانت غير متميزة في أي جهة صالحة للتعلق فلا أخذ لـ س بعينها ",
+        "new": "٢٨ وفي الشق الثالث يرتفع كل تعيّن للمتعلَّق، فيمتنع اختصاص الأخذ بالصورة المعينة، ويلزم أخذ س بعينها وسلب اختصاص الأخذ بس (٨ و١٤ و٢٤، م١)."
+      },
+      {
+        "run": 2,
+        "old": "إنما",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " توجه بلا مخصص لهذه الصورة دون غيرها فيلزم أخذ س وعدم أخذ س (بالاستناد إلى ت3، ت14) (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03977",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04039",
+    "para_id": "3F40B191",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "82 إذن المقايسة والانطباع والتفعيل يثبتون مناسبة تهيئة ولا يثبتون صورة إدراكية تامة (بالاستناد إلى الخطوة 77، الخطوة 78، الخطوة 79، الخطوة 80، الخطوة 81) بالخلف.",
+        "new": "٨٢ ثبت في المقايسة والانطباع والتفعيل أن جهة صلاحية التعلّق تتحقق بتعيّن المعطى، وأن تمام الصورة يتحقق بحصول النسبة الإدراكيّة للآخذ؛ فيمتنع جعل تمام الصورة منتقلًا إليه في رتبة رفع حصولها له (نتيجة، ٧٧–٨١ و٢٩)."
+      }
+    ],
+    "evidence": [
+      "document:04039",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04050",
+    "para_id": "210B207F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: العلم إدراك شيء معين والصورة الإدراكية تحديد في جهة الإدراك، فإثبات علم حسي تام قبل فعل التحديد يثبت الصورة الإدراكية التامة قبل تمام الفعل الإدراكي فيلزم تقدم أثر الفعل على ما به يحصل (بالاستناد إلى ت2، ت11، الخطوة 20).",
+        "new": "الجواب: لنفرض حصول العلم التام للآخذ مع رفع حصول تعيّن المتعلَّق عنده. يثبت حصول التعيّن من تمام العلم بمقتضى التعريف ٢ و١٧، ويُسلب من فرض الرفع. فيمتنع جعل المعطى بما هو معطى تمام علم الآخذ، ولو قارن الإعداد حصول العلم زمانًا (٢٠–٢٢، ٦٠–٦٤، م١)."
+      }
+    ],
+    "evidence": [
+      "document:04050",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04052",
+    "para_id": "2F85A036",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن كانت الصورة متميزة إدراكياً قبل الأخذ فقد حصلت قبل الأخذ، وإن كانت متميزة طبيعياً فقط فهي معطى مهيئ، وإن خلا التمييز فلا أخذ لصورة معينة (بالاستناد إلى الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28).",
+        "new": "الجواب: تعيّن الخارج يثبت طرف التعلّق. وفرض انتقال تمام الصورة الإدراكيّة قبل حصول تعيّن المتعلّق عند الآخذ ينتج ثبوت ذلك التعيّن وسلبه، كما في ٢٦ و٢٧. ورفع كل تعيّن يرفع اختصاص الأخذ بمأخذه، كما في ٢٨ (٢٣–٢٩)."
+      }
+    ],
+    "evidence": [
+      "document:04052",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04062",
+    "para_id": "3BE2C5A0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الحصر أبطل العدم واللاتعين والعلم والصورة المأخوذة والإسقاط والربط المنشئ لطرفيه والمقايسة الطبيعية واتحاد الطبيعي والإدراكي والوعي بلا طرف والاستجابة بلا ثبوت ذهني، فبقي شرط يثبت صلاحية التعلق دون تمام الصورة وهذا هو المناسبة التهيئة (بالاستناد إلى الخطوة 83، الخطوة 84، ت13).",
+        "new": "الجواب: استوفى ٨٣ جهتي صلاحية التعلّق وتمام الصورة الإدراكيّة عند الآخذ. وبطل شقا سلب الصلاحية وشق ثبوت تمام الصورة في رتبة رفع حصولها عند الآخذ بمقتضى ٨٤، فتعين ثبوت الصلاحية وسلب تمام الصورة في تلك الرتبة. وهذه هي جهة التهيئة المقصودة في ٨٥ (٨٣–٨٥)."
+      }
+    ],
+    "evidence": [
+      "document:04062",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04076",
+    "para_id": "0038EB50",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التحديد الجزئي إن كان جهة صلاحية لا تجعل المتعلق هذا لا ذاك في جهة الإدراك بتمام الصورة فهو مناسبة تهيئة، وإن كان صورة إدراكية تامة فقد دخل في 22 (بالاستناد إلى ت11، ت13، الخطوة 22).",
+        "new": "الجواب: تعيّن المعطى من جهة المضمون يثبت ما يصح التعلّق به، وتمام الصورة الإدراكيّة يتقوّم بحصول ذلك التعيّن عند المدرك. ففرض تمام الصورة مع رفع حصولها عند المدرك يرد بالخلف في ٢٠. وتبقى جهة تعيّن المتعلّق محفوظة عند حصول الإدراك به (١٤ و١٧ و٢٧)."
+      }
+    ],
+    "evidence": [
+      "document:04076",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04080",
+    "para_id": "4EAFEC30",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التفعيل إمّا لصورة حاصلة إدراكياً قبل التفعيل فيلزم حصولها قبل التفعيل، وإمّا لقابلية مهيأة فيكون الحاصل صورة إدراكية على شرط مهيئ، وإمّا لغير معين فلا تفعيل لصورة معينة (حصر) (بالاستناد إلى ت11، ت13، ت14، الخطوة 82).",
+        "new": "الجواب: إن كان التفعيل يُحدث حصول التعيّن عند الآخذ ثبت تمام الصورة بالفعل المتحقّق. وإن فرض تمامها عنده قبل حصوله اجتمع حصول التعيّن عنده وسلبه. وإن خلا المعطى عن كل تعيّن امتنع اختصاص التفعيل بمأخذه (٢٦–٢٩، ٧٩–٨٢)."
+      }
+    ],
+    "evidence": [
+      "document:04080",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04084",
+    "para_id": "6817AB73",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الوعي بالتحديد إمّا يعي تحديداً إدراكياً حاصلاً فيلزم ثبوته في جهة الإدراك، وإمّا يعي تحديداً طبيعياً فقط فلا يكون صورة إدراكية تامة، وإمّا لا يعي تحديداً معيناً فلا وعي بهذا التحديد (حصر) (بالاستناد إلى ت11، ت16) (وهذا يخالف م1).",
+        "new": "الجواب: الوعي بالتحديد حصول تعيّن المتعلّق عند الواعي، بحسب التعريف ٢، ١٧–١٨. فلو ثبت تمام الصورة للواعي قبل تحقق هذا الحصول لثبت عين الحصول وسلبه. وتعيّن الطرف السابق محفوظ من حيث صلاحية التعلّق به (١٧ و٢٠ و٢٧، م١)."
+      }
+    ],
+    "evidence": [
+      "document:04084",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04104",
+    "para_id": "45E67E00",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المراد بالمعطى شرط رتبي مهيئ لصلاحية التعلق، والمراد بالتَعَيُّن فيه تعين إعدادي لا صورة إدراكية تامة، والمراد بالصورة ما به هذا لا ذاك في جهة الإدراك، والمراد بجهة الحكم ما به يصح حمل الحكم لا مكاناً ولا مادة، والمراد بسبق المعطى سبق رتبي؛ لأن رَفْعَ صلاحية التعلق يرفع الفعل الإدراكي المتعلق، والمراد بفعل الإدراك جهة حصول الصورة لا أمر نفسي مطلق.",
+        "new": "المعطى شرط رتبي مهيّئ لصلاحية التعلّق. والتعيّن الإعدادي تعيّن طرفه الذي يصحّ به اختصاص التعلّق. وتمام الصورة الإدراكية حصول تعيّن المتعلَّق عند المدرك، بحسب التعريف ٢، ١٧–١٨. ويُحفظ تعيّن المتعلَّق في تمام هذه النسبة؛ فإن اتحد محتوى المعطى ومحتوى المدرك، ثبت اتحاد المحتوى، وتعيّن حصول النسبة عند المدرك بفعل الإدراك (١٤ و١٧ و٢٤ و٢٧ و٨٥)."
+      }
+    ],
+    "evidence": [
+      "document:04104",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04105",
+    "para_id": "367CA0D0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ومن جعل المعطى عدماً رفع الطرف، ومن جعله خالياً من كل تعين رفع ",
+        "new": "رفع كل تعيّن يرفع صلاحية طرف التعلّق، ورفع حصول الإدراك عند الآخذ يرفع تمام الصورة عنده. والسبق الرتبي محفوظ في جهة صلاحية التعلّق وإن قارن حصول الطرف حصول الفعل زمانًا. ومن فرض انتقال تمام الصورة في رتبة رفع حصولها عند الآخذ أوجب ثبوت عين النسبة وسلبها، كما تقرر في ٢٠ و٢٦ و٢٧ و٨٤."
+      },
+      {
+        "run": 2,
+        "old": "صلاحية",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الطرف، ومن جعله علماً تاماً قدم أثر الفعل على تمام ما به يحصل، ومن جعله صورة مأخوذة جعل الأخذ متوقفاً على ما يطلبه الأخذ، ومن أسقطه جعل الفعل بلا متعلق صالح، ومن جعل الربط منشئاً لطرفيه بلا تميز سابق رفع شرط النسبة مع إثبات النسبة، ومن جعل الطبيعي إدراكياً بذاته إلتباس جهة الطبيعة بجهة الإدراك، ومن جعل الوعي بلا طرف علماً بشيء جعل العلم علماً ولا علماً.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04105",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
+  },
+  {
+    "locator": "document:04106",
+    "para_id": "2DAC2843",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "والنتيجة اللازمة أن الحس والطبيعة والتغير الطبيعي يثبتون مناسبة تهيئة ذات تعين إعدادي، وأن الصورة الإدراكية والتحديد والحكم تحصل رتبة من جهة فعل الإدراك.",
+        "new": "والنتيجة أن المعطى مناسبة تهيئة ذات تعيّن إعدادي، وأن تمام الصورة الإدراكيّة والتحديد والحكم يحصل رتبة من جهة فعل الإدراك، على مقتضى تعريف العلم والتعيّن والحصر والخلف (١٤ و٢٢ و٢٩ و٨٥)."
+      }
+    ],
+    "evidence": [
+      "document:04106",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.same_content_can_be_preserved_without_prior_complete_form"
+    ],
+    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
+    "dependent_review": "review/q25-acquisition.md"
   }
 ]
