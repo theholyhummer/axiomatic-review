@@ -172,6 +172,9 @@ def apply_edits(xml, edits):
     expected = (native_ids - removed_ids) | set(inserted_ids)
     if source_paragraphs(edited, expected | removed_ids).keys() != expected:
         raise ValueError('Unexpected edited paragraph IDs')
+    if any(edit.get('formatting_policy') == 'regular-proof-prose-v1' for edit in edits):
+        from normalize_proof_prose import normalize_proof_prose
+        edited = normalize_proof_prose(edited)
     return edited
 
 
