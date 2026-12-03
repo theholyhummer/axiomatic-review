@@ -1,0 +1,76 @@
+name: Rebuild foundational review on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-foundations.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Full kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Verify and regenerate exact Word paragraphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_foundation_reconstruction.py | tee review/foundation-reconstruction-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          report=Path("review/foundation-reconstruction-verification.txt").read_text()
+          count=re.search(r"Verified changed paragraphs: (\d+)",report).group(1)
+          proofs=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          s=s.replace("أضيف تحقيق رتبة القواعد في قبلي ناقص ١ ومراسيه، وتُفحص هذه الزيادة ومرشحات وورد في الدفعة التالية من التحقق. لا يعد ذلك إغلاقًا للمطالب العامة المفتوحة.",f"أُضيف تحقيق رتبة القواعد في قبلي ناقص ١ ومراسيه. نجح الفحص الكامل على {proofs} تصريحًا بلا اعتماد على مسلمات صورية، وأُعيد توليد وورد بحصر التعديلات في {count} فقرة وحفظ ترتيب الفقرات والصيغ الرياضية وأجزاء الحزمة. لم تُفحص الصفحات بصريًا، وتبقى المطالب العامة المفتوحة في سجلها.")
+          p.write_text(s)
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+f"\n## الدفعة التأسيسية على main\n\nأعيد تحرير {count} فقرة في القبليات والقضايا ٢٫٥ و٥ و٦ و٧٫٤ و٧٫٥ و١٨ و١٩ و٢٣، مع حفظ أصل وورد وترتيب الفقرات والصيغ الرياضية. نجح الفحص الكامل على {proofs} تصريحًا بلا اعتماد على مسلمات صورية. [التحقيق](foundational-reconstruction-q75.md) و[مراسي التعديل](foundation-reconstruction-candidates.json) و[خرج المطابقة](foundation-reconstruction-verification.txt). لا يُعد تحرير المواضع إغلاقًا للمطالب العامة التي لم تستوف برهانها.\n")
+          PY
+      - name: Commit verified manuscript to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/foundation-reconstruction-verification.txt
+          git commit -m "Regenerate and structurally verify foundational manuscript revisions"
+          git push origin HEAD:refs/heads/main
+      - name: Remove the merged review branch requested by the owner
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/review/foundational-reconstruction-q75
+          actual="$(git ls-remote --heads origin "$ref" | cut -f1)"
+          if [ -n "$actual" ]; then
+            test "$actual" = ee84c869c00bc83cca26ea0d60ba67d3a31bd052
+            git merge-base --is-ancestor "$actual" HEAD
+            git push origin --delete review/foundational-reconstruction-q75
+          fi
