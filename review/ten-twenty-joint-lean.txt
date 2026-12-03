@@ -1,0 +1,122 @@
+
+namespace WaslFasl.TenTwentyJointAudit
+
+theorem three_modes_exhaustive (p q : Prop)
+    (dp : p ∨ ¬ p) (dq : q ∨ ¬ q) (incompatible : ¬ (p ∧ q)) :
+    (p ∧ ¬ q) ∨ (¬ p ∧ q) ∨ (¬ p ∧ ¬ q) := by
+  cases dp with
+  | inl hp =>
+    cases dq with
+    | inl hq => exact False.elim (incompatible ⟨hp, hq⟩)
+    | inr hq => exact Or.inl ⟨hp, hq⟩
+  | inr hp =>
+    cases dq with
+    | inl hq => exact Or.inr (Or.inl ⟨hp, hq⟩)
+    | inr hq => exact Or.inr (Or.inr ⟨hp, hq⟩)
+
+theorem no_fourth_mode (p q : Prop)
+    (dp : p ∨ ¬ p) (dq : q ∨ ¬ q) (incompatible : ¬ (p ∧ q))
+    (outside : ¬ (p ∧ ¬ q) ∧ ¬ (¬ p ∧ q) ∧ ¬ (¬ p ∧ ¬ q)) : False := by
+  rcases three_modes_exhaustive p q dp dq incompatible with a | b | c
+  · exact outside.1 a
+  · exact outside.2.1 b
+  · exact outside.2.2 c
+
+theorem same_respect_withdrawal_refutes_predication {R : Type}
+    (actual predicated : R → Prop)
+    (sound : ∀ r, predicated r → actual r)
+    (r : R) (withdrawn : ¬ actual r) : ¬ predicated r := by
+  intro h
+  exact withdrawn (sound r h)
+
+theorem actual_relation_requires_effect {R : Type}
+    (source effect relation : R → Prop)
+    (right : ∀ r, relation r → effect r)
+    (r : R) (hs : source r) (he : ¬ effect r) :
+    source r ∧ ¬ relation r ∧ ¬ (∀ w, source w → effect w) := by
+  exact ⟨hs, fun hr => he (right r hr), fun h => he (h r hs)⟩
+
+theorem conditional_impossibility_iff {R : Type} (guard fact : R → Prop)
+    (split : ∀ r, fact r ∨ ¬ fact r) :
+    (∀ r, guard r → fact r) ↔ (∀ r, ¬ (guard r ∧ ¬ fact r)) := by
+  constructor
+  · intro h r pair
+    exact pair.2 (h r pair.1)
+  · intro h r hg
+    cases split r with
+    | inl yes => exact yes
+    | inr no => exact False.elim (h r ⟨hg, no⟩)
+
+theorem conditional_impossibility_does_not_force_unconditional {R : Type}
+    (guard fact : R → Prop) (r : R)
+    (conditional : ∀ w, guard w → fact w) (absent : ¬ fact r) :
+    ¬ guard r ∧ ¬ (∀ w, fact w) :=
+  ⟨fun g => absent (conditional r g), fun all => absent (all r)⟩
+
+theorem no_positive_attribute_of_pure_absence {A : Type} (has : A → Prop)
+    (pure : ∀ a, ¬ has a) : ¬ ∃ a, has a := by
+  rintro ⟨a, ha⟩
+  exact pure a ha
+
+theorem occurrence_with_bearer_excludes_bearerless_occurrence {A : Type}
+    (occurs : Prop) (bears : A → Prop)
+    (condition : occurs → ∃ a, bears a)
+    (actual : occurs) : ¬ (∀ a, ¬ bears a) := by
+  intro no
+  obtain ⟨a, h⟩ := condition actual
+  exact no a h
+
+theorem specified_relation_excludes_withdrawal_of_all_grounds {A : Type}
+    (relation : Prop) (grounds : A → Prop)
+    (specified : relation → ∃ a, grounds a)
+    (h : relation) : ¬ (∀ a, ¬ grounds a) :=
+  occurrence_with_bearer_excludes_bearerless_occurrence relation grounds specified h
+
+theorem contradictory_pair_cannot_change_content {A : Type}
+    (content : A → A) (affirm denial : A)
+    (same : content affirm = content denial) :
+    ¬ (content affirm ≠ content denial) := by
+  intro different
+  exact different same
+
+theorem universal_recovery_gives_division
+    (recover : ∀ p : Prop, ¬ ¬ p → p) (p : Prop) : p ∨ ¬ p := by
+  apply recover
+  intro no
+  have np : ¬ p := fun hp => no (Or.inl hp)
+  exact no (Or.inr np)
+
+theorem division_gives_recovery
+    (divide : ∀ p : Prop, p ∨ ¬ p) (p : Prop) (h : ¬ ¬ p) : p := by
+  cases divide p with
+  | inl yes => exact yes
+  | inr no => exact False.elim (h no)
+
+theorem condition_and_sufficiency_distinguished {R : Type}
+    (condition effect : R → Prop)
+    (necessary : ∀ r, effect r → condition r)
+    (r : R) (hc : condition r) (he : ¬ effect r) :
+    (∀ w, effect w → condition w) ∧ ¬ (∀ w, condition w → effect w) :=
+  ⟨necessary, fun sufficient => he (sufficient r hc)⟩
+
+theorem strict_mutual_priority_impossible {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (a b : A) (ab : prior a b) : ¬ prior b a :=
+  fun ba => irrefl a (trans a b a ab ba)
+
+theorem conjunctive_condition_cannot_lose_member {R I : Type}
+    (effect : R → Prop) (member : R → I → Prop)
+    (necessary : ∀ r, effect r → ∀ i, member r i)
+    (r : R) (i : I) (missing : ¬ member r i) : ¬ effect r :=
+  fun h => missing (necessary r h i)
+
+theorem alternative_condition_cannot_lose_all_members {R I : Type}
+    (effect : R → Prop) (member : R → I → Prop)
+    (necessary : ∀ r, effect r → ∃ i, member r i)
+    (r : R) (missing : ∀ i, ¬ member r i) : ¬ effect r := by
+  intro h
+  obtain ⟨i, hi⟩ := necessary r h
+  exact missing i hi
+
+end WaslFasl.TenTwentyJointAudit
