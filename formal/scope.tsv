@@ -519,3 +519,34 @@ WaslFasl.PriorTwo.Q5.strict_dependence_excludes_mutuality	617630E8 68DD08D6 6F42
 WaslFasl.ModelAdequacyAudit.complete_representation_transfers_the_roots_necessity_and_independence	25D501E2 078D93EF 5413B146 23350194	نقل الثبوت في كل مورد وانتفاء المقوم الى مجال خارجي بشرط استيعاب تمثيله وحفظ التحقق والقوام
 WaslFasl.ConstitutiveConditionAudit.a_strict_constitutive_condition_cannot_have_the_same_referent	2A624346 0535A145 68DD08D6	رد الشرطية القوامية الصارمة بين مرجعين متحدين قبل ضم الكفاية او الضرورة
 WaslFasl.ConstitutiveConditionAudit.promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent	2A624346 1EC63485 34D9977A 68DD08D6	نقض قاعدة تحويل ملازمتي الثبوت الى سبق صارم بتطبيقها على عين متحقق مفروض
+WaslFasl.CrossFoundationAudit.criterion_independent_of_judgment	06E490F1 0999224E 52C5B904	استقلال المعيار عن تغير فعل الحكم الجزئي في التقويم
+WaslFasl.CrossFoundationAudit.criterion_requires_total_consciousness	0657AE84 11D77E61	تقوم المعيار بالوعي الكلي في التقويم نفسه
+WaslFasl.CrossFoundationAudit.individual_independence_does_not_entail_total_independence	4FB063AF 3CED1DE5 6FA0B48D 13181599	فصل استقلال الفعل الجزئي عن استقلال الوعي الكلي
+WaslFasl.CrossFoundationAudit.idealist_correction_with_no_external_ontology	14624487 18EB9F13 34890601 415468D4	تقويم معياري داخلي يحفظ إمكان التصحيح مع فرض انتفاء الخارج
+WaslFasl.CrossFoundationAudit.independent_criterion_refutes_total_dependence	7C3FDCF0 13181599	رد التقوم عند شاهد رفع الوعي الكلي مع بقاء المعيار
+WaslFasl.CrossFoundationAudit.local_chain_without_origin	7CA6D1D7 4215AE0A 5350433C 43BE1B81 61102A3D	تحقق النقل المحلي وغياب الأصل في سلسلة متزايدة
+WaslFasl.CrossFoundationAudit.finite_evidence_refutes_absence_of_all_bases	7CA6D1D7 49303707 59BBE667 1882D59C	رد خلو الاشتقاق المنتهي من قاعدة ابتدائية
+WaslFasl.CrossFoundationAudit.closure_does_not_supply_starting_evidence	082E761B 080C6B62	صدق قاعدة الإغلاق مع خلو امتداد القبول
+WaslFasl.CrossFoundationAudit.definitional_equivalence_without_instance	6AEFAC4F 2A624346 16BBAF78 1C5697D4	صدق التكافؤ التعريفي مع انتفاء المصداق
+WaslFasl.CrossFoundationAudit.strict_priority_excludes_identity	0535A145 1C5697D4	رد اتحاد طرفي السبق الصارم بامتناع سبق النفس
+WaslFasl.CrossFoundationAudit.all_four_preparation_content_cases	12B906CB 5F465D2E 779505C8	استيفاء قسمة الوظيفتين المستقلتين
+WaslFasl.CrossFoundationAudit.preparation_does_not_exclude_content	12B906CB 5F465D2E 779505C8	نقض سلب الإمداد من إثبات التهيئة وحدها
+WaslFasl.CrossFoundationAudit.double_negation_elimination_implies_exhaustion	2D83BC38 31D88923 1E24DB58	استخراج الفصل من قاعدة الاسترداد العامة
+WaslFasl.CrossFoundationAudit.exhaustion_implies_double_negation_elimination	2D83BC38 31D88923 1E24DB58	رد السلب في شق الفصل بفرض النفي المزدوج
+WaslFasl.CrossFoundationAudit.negative_reductio_without_exhaustion	1E24DB58	رد النفي الثلاثي بلا فصل عام
+WaslFasl.CrossFoundationAudit.invariant_source_with_contingent_action	23350194 23350215 51094424	اجتماع ثبات المصدر وتغير أثره ونفي كفاية المصدر المجرد
+WaslFasl.CrossFoundationAudit.refute_necessity_by_same_resource	4B9DF2C9 51094424	رد الوجوب عند ثبوت شاهد رفع عين الفرد في المجال
+WaslFasl.CrossFoundationAudit.received_content_is_not_the_new_act	5F465D2E 779505C8	امتناع اتحاد الفعلين عدديًا مع اختلاف تحققهما وحفظ المضمون
+WaslFasl.CrossFoundationAudit.necessary_condition_can_hold_in_both_directions	2A624346 0535A145	ملازمتا الحضور المتبادل مع تغاير الطرفين
+WaslFasl.CrossFoundationClosure.generated_is_closed	7CA6D1D7 1882D59C 082E761B	إغلاق الحق المولد باستيفاء مقدمتين في قاعدة النقل
+WaslFasl.CrossFoundationClosure.generated_is_least	7CA6D1D7 1882D59C 082E761B	انتماء الحق المشتق إلى كل امتداد مغلق حافظ للأصول
+WaslFasl.CrossFoundationClosure.derivation_iff_all_closed_accept	7CA6D1D7 1882D59C 082E761B	تكافؤ الاشتقاق التوليدي والقبول في جميع الامتدادات المغلقة
+WaslFasl.CrossFoundationClosure.every_generated_right_has_origin	7CA6D1D7 43BE1B81	استخراج أصل من كل اشتقاق متعدد المقدمات
+WaslFasl.CrossFoundationClosure.no_origin_refutes_universal_closed_acceptance	7CA6D1D7 43BE1B81	رد اجتماع عموم القبول في الامتدادات المغلقة وغياب جميع الأصول
+WaslFasl.CrossFoundationClosure.strict_condition_irreflexive	2A624346 0535A145	امتناع سبق النفس في علاقة اللزوم الأحادي الصارم
+WaslFasl.CrossFoundationClosure.strict_condition_asymmetric	2A624346 0535A145	رد انعكاس اللزوم الأحادي الصارم بشاهد الانفكاك
+WaslFasl.CrossFoundationClosure.strict_condition_transitive	2A624346 0535A145	تركيب اللزوم الأحادي الصارم مع حفظ شاهد عدم العكس
+WaslFasl.CrossFoundationClosure.invariance_does_not_refute_necessary_codependence	033B87AD 11D77E61 13181599	اجتماع الثبات في كل الموارد وملازمة الوعي للمعيار في التقويم
+WaslFasl.CrossFoundationClosure.contrary_judgments_cannot_both_be_correct	60674022 74144ECF	امتناع صدق الحكمين المتقابلين بحسب محتوى واحد
+WaslFasl.CrossFoundationClosure.positive_and_negative_are_decided_for_a_fixed_content	60674022 74144ECF	تحقق الفصل الفعلي في المحتوى المحسوم
+WaslFasl.CrossFoundationClosure.distinct_acts_same_received_content	5F465D2E 779505C8	تغاير الفعلين مع وحدة المضمون
