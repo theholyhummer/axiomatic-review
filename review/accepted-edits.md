@@ -245,3 +245,13 @@
 ## استيفاء الحصر في الطرفية ونشر الأسماء
 
 أُعيد تحرير 9 فقرة وحُفظت المراسي. نجح فحص 1308 تصريحًا. [التقرير](arity-erasure.md).
+
+## تحقيق الشرطية البنيوية
+
+أُعيد تحرير 24 فقرة وحُفظت المراسي. نجح فحص 1332 تصريحًا. [التقرير](judgment-structure.md).
+
+## اعتماد شهادات الحصر والخلف
+
+- استيفاء بعض فروع البند: W28-correct-report-exclusion — WaslFasl.JudgmentStructureAudit.correct_reports_agree — [judgment-structure.md](judgment-structure.md).
+
+1353 Lean source declarations audited with no axiom dependencies
