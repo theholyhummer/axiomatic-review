@@ -11213,3 +11213,68 @@ theorem report_multiplicity {R : Type} (reports : R → Prop)
   cases impossible
 
 end WaslFasl.DialecticalObligationAudit
+
+namespace WaslFasl.FirstTenObjections
+
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.FirstTenAudit
+
+theorem mutual_implication_with_strict_reverse_is_not_enough_for_cycle
+    {A : Type} (prior : A → A → Prop) (a b : A)
+    (irrefl : ∀ x, ¬ prior x x)
+    (trans : ∀ x y z, prior x y → prior y z → prior x z)
+    (forward : prior a b) : ¬ prior b a := by
+  intro reverse
+  exact irrefl a (trans a b a forward reverse)
+
+theorem generated_actual_fact_cannot_lie_in_relative_barrier
+    {Node Rule : Type} (origin actual : Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (equations : ∀ n, actual n ↔ Step origin premise result actual n)
+    {target : Node} (generated : Least origin premise result target) :
+    ¬ ∃ cut, RelativeBarrier origin actual cut premise result ∧ cut target := by
+  rintro ⟨cut, barrier, inside⟩
+  exact relative_barrier_excludes_generated_fact origin actual cut premise result
+    equations barrier inside generated
+
+theorem absence_from_every_origin_free_barrier_forces_generation
+    {Node Rule : Type} (origin actual : Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (equations : ∀ n, actual n ↔ Step origin premise result actual n)
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    {target : Node} (present : actual target)
+    (noBarrier : ¬ ∃ cut, RelativeBarrier origin actual cut premise result ∧ cut target) :
+    Least origin premise result target := by
+  apply (generated_fact_iff_no_relative_barrier origin actual premise result equations split present).mpr
+  intro cut barrier inside
+  exact noBarrier ⟨cut, barrier, inside⟩
+
+theorem same_material_disagreement_excludes_all_transformed_tests
+    {Resource Material View : Type}
+    (material : Resource → Material) (transform : Material → View)
+    (test : View → Prop) (verdict : Resource → Prop)
+    (a b : Resource) (same : material a = material b)
+    (yes : verdict a) (no : ¬ verdict b) :
+    ¬ (∀ r, verdict r ↔ test (transform (material r))) := by
+  intro exactTest
+  exact collective_material_disagreement_refutes_factorization material verdict a b same yes no
+    ⟨fun m => test (transform m), exactTest⟩
+
+theorem paired_inputs_preserve_determined_verdict
+    {R A B : Type} (first : R → A) (second : R → B)
+    (verdict : R → Prop) (test : A → B → Prop)
+    (exactTest : ∀ r, verdict r ↔ test (first r) (second r))
+    (a b : R) (sameFirst : first a = first b)
+    (sameSecond : second a = second b) :
+    verdict a ↔ verdict b := by
+  constructor
+  · intro yes
+    apply (exactTest b).mpr
+    rw [← sameFirst, ← sameSecond]
+    exact (exactTest a).mp yes
+  · intro yes
+    apply (exactTest a).mpr
+    rw [sameFirst, sameSecond]
+    exact (exactTest b).mp yes
+
+end WaslFasl.FirstTenObjections
