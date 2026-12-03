@@ -14084,3 +14084,81 @@ theorem shared_unqualified_kind_does_not_identify_qualified_subjects :
   ⟨((), false), ((), true), rfl, by decide⟩
 
 end WaslFasl.DescriptiveDuplicationAudit
+
+namespace WaslFasl.OntologicalDuplicationAudit
+
+def Pull {O : Type} (R : O → O → Prop) (a b : O × Bool) : Prop :=
+  R a.1 b.1
+
+-- Q0.5: actual determinate endpoints, distinct at least in the represented respect.
+theorem lifted_relation_preserves_endpoint_requirements {O : Type}
+    (R : O → O → Prop) (actual : O → Prop)
+    (endpoints : ∀ a b, R a b → actual a ∧ actual b ∧ a ≠ b)
+    (a b : O × Bool) (edge : Pull R a b) :
+    actual a.1 ∧ actual b.1 ∧ a ≠ b := by
+  obtain ⟨ha, hb, diff⟩ := endpoints a.1 b.1 edge
+  exact ⟨ha, hb, fun eq => diff (congrArg Prod.fst eq)⟩
+
+-- Q5: strict priority and the prohibition of circularity.
+theorem lifted_priority_irreflexive {O : Type} (R : O → O → Prop)
+    (strict : ∀ a, ¬ R a a) : ∀ a, ¬ Pull R a a :=
+  fun a => strict a.1
+
+theorem lifted_priority_transitive {O : Type} (R : O → O → Prop)
+    (trans : ∀ a b c, R a b → R b c → R a c) :
+    ∀ a b c, Pull R a b → Pull R b c → Pull R a c :=
+  fun a b c => trans a.1 b.1 c.1
+
+theorem lift_accessibility {O : Type} (R : O → O → Prop)
+    (o : O) (accessible : Acc R o) : ∀ bit : Bool, Acc (Pull R) (o, bit) := by
+  induction accessible with
+  | intro a _ ih =>
+    intro bit
+    apply Acc.intro
+    intro y edge
+    exact ih y.1 edge y.2
+
+theorem lifted_priority_well_founded {O : Type} (R : O → O → Prop)
+    (wf : WellFounded R) : WellFounded (Pull R) := by
+  apply WellFounded.intro
+  intro x
+  exact lift_accessibility R x.1 (wf.apply x.1) x.2
+
+-- Q15 t6: subject-specific incidence is preserved by identity, but
+-- duplicating a relation does not preserve native uniqueness of its endpoint.
+theorem duplication_breaks_unique_endpoint {O : Type} (R : O → O → Prop)
+    (a b : O) (edge : R a b) :
+    ¬ (∀ x y : O × Bool, Pull R (a, false) x →
+      Pull R (a, false) y → x = y) := by
+  intro unique
+  exact WaslFasl.DescriptiveDuplicationAudit.duplicated_points_are_distinct b
+    (unique (b, false) (b, true) edge edge)
+
+-- W1 t2/t4 fixes the object as taken in judgment. Its actual incarnation
+-- need not be identical across ranks, even with unique actual incarnations.
+theorem fixed_judgment_subject_with_distinct_actual_carriers :
+    ∃ (subject : Bool → Unit) (obtains : Bool → Prop)
+      (actual : Bool → Bool → Prop) (incarnates : Bool → Unit → Bool → Prop),
+      subject false = subject true ∧
+      ¬ obtains false ∧ obtains true ∧
+      (∀ t, ∃ b, actual t b ∧ incarnates t (subject t) b) ∧
+      (∀ t b c, incarnates t (subject t) b → incarnates t (subject t) c → b = c) ∧
+      ¬ (∃ b, actual false b ∧ actual true b) := by
+  refine ⟨fun _ => (), fun t => t = true, fun t b => b = t,
+    fun t _ b => b = t, rfl, by decide, rfl, ?_, ?_, ?_⟩
+  · intro t
+    exact ⟨t, rfl, rfl⟩
+  · intro _ _ _ h k
+    exact h.trans k.symm
+  · rintro ⟨b, hb, hc⟩
+    exact Bool.noConfusion (hb.symm.trans hc)
+
+-- A duplicated mental-only model remains mental-only; a distinct
+-- numerical identity is not a witness of nonmental existence.
+theorem lifted_mental_only_model_stays_mental_only {O : Type}
+    (mental : O → Prop) (allMental : ∀ x, mental x) :
+    ¬ ∃ x : O × Bool, ¬ mental x.1 := by
+  rintro ⟨x, nonmental⟩
+  exact nonmental (allMental x.1)
+
+end WaslFasl.OntologicalDuplicationAudit
