@@ -129,8 +129,8 @@ theorem difference_requires_unsupported_material {A M W : Type}
                 | inr ny =>
                   cases split (rank y z) with
                   | inl ry => exact ih y ry a b
-                  | inr nr => exact False.elim
-                      (none ⟨z,a,b,m,az,nb,actual m hm,nm,y,hy,ny,nr⟩)
+                  | inr nr =>
+                    exact False.elim (none ⟨z,a,b,m,az,nb,actual m hm,nm,y,hy,ny,nr⟩)
           exact ⟨transfer u t,transfer t u⟩
     exact False.elim (nx ((all x w v).mp hx))
 
