@@ -16896,7 +16896,7 @@
       {
         "run": 1,
         "old": "23 فثبتت الدعوى: كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الدلالي والإدراجي والثبوتي والانتقالي، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرج (بالاستناد إلى ت8، ت9، المبرهنة 1، المبرهنة 2، المبرهنة 3، المبرهنة 4).",
-        "new": "23 يبقى المطلوب العام على منطوقه في صدر المبرهنة 20. ثبت طريق تركيبه من الأدلة الموجبة في الخطوتين 20 و21. وعند اعتماد ت3 بمقدار ما أثبته تعليله، تقوم صورة نقض في 22، وتبقى عند قراءة لفظه قراءة جامعة أيضا ما دامت صلاحية الاعتداد منفصلة عن حكم نقل الاستحقاق (نتيجة، 20–22، المبرهنتان 2 و4)."
+        "new": "٢٣ المطلوب: كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الدلالي والإدراجي والثبوتي والانتقالي، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرّج. (موضع التحقيق، ت٨ وت٩ والمبرهنات ١–٤)."
       }
     ],
     "evidence": [
@@ -16906,10 +16906,11 @@
       "document:01508",
       "document:01264",
       "document:01289",
-      "formal/BookProofs.lean#local_model_refutes_full_conjunction"
+      "formal/BookProofs.lean#local_model_refutes_full_conjunction",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:01593",
@@ -19197,7 +19198,7 @@
       {
         "run": 1,
         "old": "8 فثبتت المبرهنة 13 (بالاستناد إلى المبرهنة 9، المبرهنة 10، المبرهنة 11، المبرهنة 12).",
-        "new": "8 خاتمة المطلوب بتمامها في صدر المبرهنة. الثابت من هذا المسلك افتقار إثبات كل وظيفة إلى مادة تصلح للعمل بها بحسب المبرهنات 9 إلى 12. وتمام إثبات أن قضية صلاحيتها غير منقولة من كل وجه موقوف على اختبار مصدر حقها بتمامه في الجهة التي عيّنها حد أ. (بيان رتبة الاستدلال، 6، 7، تعريف أ)."
+        "new": "٨ المطلوب تمام المبرهنة ١٣ على عمومها الوارد في صدرها. (موضع التحقيق، المبرهنات ٩–١٢، وحدّ أ)."
       }
     ],
     "evidence": [
@@ -19208,10 +19209,11 @@
       "document:02678",
       "document:02680",
       "document:02686",
-      "document:02687"
+      "document:02687",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:02690",
@@ -19288,7 +19290,7 @@
       {
         "run": 1,
         "old": "النتيجة المركزية لقبلي 2 هي: كل إلزام عقلي فعلي يملك حق قبول، وكل حق قبول إمّا منقول أو غير منقول، والنقل لا يولّد حق قبول من غير حق سابق، والدور المحض لا ينشئ الحق الذي يدور فيه، والتسلسل النقلي المحض لا ينشئ حقاً من مجرد تأجيل المصدر، والوقف بلا حق قبول لا يلزم، فيلزم وجود أصل غير منقول في كل شبكة تسويغ فعلي.",
-        "new": "النتيجة المركزية المطلوبة لقبلي 2 هي لزوم أصل غير منقول في كل شبكة تسويغ فعلي. قد ثبت أن كل إلزام عقلي فعلي يملك حق قبول، وأن النقل لا يولّد حق قبول من غير حق سابق، وأن الدور المحض لا ينشئ الحق الذي يدور فيه، وأن التسلسل النقلي المحض لا ينشئ حقًّا من مجرد تأجيل المصدر، وأن الوقف بلا حق قبول لا يلزم. واستيعاب القسمة في مقام تعيين المصدر وثبوت الأصل في تمام المجال يُفحصان في المبرهنة 8، الخطوات 5 إلى 7 و12 إلى 17."
+        "new": "المطلوب المركزي لقبلي ٢: وجود أصل غير منقول في كلّ شبكة تسويغ فعليّ. وموادّ البرهان حقّ القبول، وقسمة المنقول وغير المنقول، وامتناع توليد الحقّ بالنقل المحض، وامتناع تأسيسه بالدور المحض أو التسلسل النقليّ المحض، وفساد الوقف بلا حقّ. (المبرهنات ١–٨؛ تحقيق الاستيعاب في المبرهنة ٨)."
       }
     ],
     "evidence": [
@@ -19301,10 +19303,11 @@
       "document:02615",
       "document:02617",
       "document:02622",
-      "document:02627"
+      "document:02627",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:02732",
@@ -26817,7 +26820,7 @@
       {
         "run": 1,
         "old": "10 فثبت لزوم ت2 (بالاستناد إلى الخطوات 1 إلى 9).",
-        "new": "10 ثبت تعيّن المحتوى والوضع في محل الحكم المُعطى، وثبتت جهة اختبار إمكان تغيّر الوضع. يظل تعميم هذا الإمكان على كلّ نظام متوقّفًا على إثبات مورده في كلّ نظام (نتيجة، 4–9، ت2)."
+        "new": "١٠ المطلوب إثبات لزوم ت٢ لكل نظام معرفي. تعيّن المحتوى والوضع في محل الحكم حاصل في ٤–٩. (موضع التحقيق، ت٢)."
       }
     ],
     "evidence": [
@@ -26825,10 +26828,11 @@
       "document:01091",
       "document:01092",
       "document:01093",
-      "document:01096"
+      "document:01096",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:01101",
@@ -29910,7 +29914,7 @@
       {
         "run": 1,
         "old": "22 إذن المعطى ليس علماً بالفعل ولا صورة إدراكية تامة (بالاستناد إلى الخطوة 15، الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21) بالخلف.",
-        "new": "٢٢ يُرَدّ جعل المعطى عين العلم المتحصِّل بالفعل الجاري؛ إذ يتوقّف وجود هذا العلم من حيث حصوله على تمام فعله في ٢٠. ويجوز أن يكون مضمون العلم قد تعيّن في المعطى، وأن يكون قد وقع به إدراكٌ في فعل سابق، ثمّ يدركه الآخذ بهذا الفعل. وجود المضمون قبل الفعل مع انتفاء إدراك الآخذ له حتى يتمّ أخذه شاهدٌ على الفرق (نتيجة وبناء شاهد، ١٧–٢١)."
+        "new": "٢٢ المطلوب: امتناع كون المعطى علمًا بالفعل أو صورة إدراكيّة تامّة. ومن موادّ الخلف أنّ فرض هوية المعطى وعين العلم الناتج عن هذا الفعل يجمع حصول العلم قبل تمام فعله وافتقاره إليه في عين الرتبة. (١٥–٢١؛ موضع التحقيق)."
       }
     ],
     "evidence": [
@@ -29921,10 +29925,11 @@
       "document:03965",
       "document:03966",
       "document:03967",
-      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act"
+      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:03975",
@@ -29935,7 +29940,7 @@
       {
         "run": 1,
         "old": "26 إن كانت متميزة في جهة الإدراك قبل تمام الأخذ فقد حصلت صورة س إدراكياً قبل الأخذ ومع فرض أنها تحصل بالأخذ يلزم حصولها قبل الأخذ وحصولها بالأخذ في ",
-        "new": "٢٦ ثبّت مضمونًا بعينه في المعطى قبل الأخذ، وسلّم أنّ الآخذ لم يدركه بعد. فإذا أتمّ أخذه ثبت له ذلك المضمون نفسه. فبقي المضمون من جهة المحتوى، وحصل الإدراك من جهة كونه فعل هذا الآخذ. وأمّا إذا أُخذت الصورة السابقة على أنّها نفس الأثر الحاصل الآن من هذا الفعل، عاد التناقض الذي عيّنته ٢٠ (بناء الشاهد وفرز الجهة، ٢٠ و٢٤ و٢٥)."
+        "new": "٢٦ لنفرض تمام الصورة المأخوذة في جهة الإدراك قبل تمام فعل الأخذ. إن كانت عين الصورة الحاصلة بهذا الفعل لزم حصولها عند انتفاء ما به حصولها؛ وإن كانت مغايرةً لها وجب تعيين وجه الأخذ ونسبة مضمونها إلى الصورة الحاصلة، كما يقتضيه ت١٤. (فرض وفرز جهتي الهوية، ٢٠ و٢٤ و٢٥)."
       },
       {
         "run": 2,
@@ -29954,10 +29959,11 @@
       "document:03974",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
       "document:03969",
-      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act"
+      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:03978",
@@ -29968,7 +29974,7 @@
       {
         "run": 1,
         "old": "29 إذن الصورة الإدراكية لا تؤخذ من المعطى بما هي صورة تامة ",
-        "new": "٢٩ اشتقاق ٢٦ يثبت إمكان أخذ محتوى تامّ التعيّن مع حصول فعل إدراكيّ جديد. ويردّ فرض ٢٣ إذا جعل الفعلُ عينَ حدوث ذلك المحتوى في نفس الرتبة التي فُرض فيها تامًّا قبله. فيسري الردّ بحسب هوية الفعل الناتج وما تناله دعوى الأخذ (نتيجة، ٢٣–٢٨)."
+        "new": "٢٩ المطلوب: الصورة الإدراكيّة تحصل في جهة الإدراك على جهة معطى مهيّئ، ويمتنع أخذها من المعطى بما هي صورة تامّة. (موضع التحقيق، ٢٣–٢٨)."
       },
       {
         "run": 2,
@@ -29987,10 +29993,11 @@
       "document:03976",
       "document:03977",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
-      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act"
+      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04043",
@@ -30023,7 +30030,7 @@
       {
         "run": 1,
         "old": "84 كونه عدماً محضاً باطل (بالاستناد إلى الخطوة 13)، وكونه خالياً من كل تعين باطل (بالاستناد إلى الخطوة 8)، وكونه علماً أو صورة تامة باطل (بالاستناد إلى الخطوة 22)، وكون الصورة الإدراكية مأخوذة منه بما هي تامة باطل (بالاستناد إلى الخطوة 29)، وإسقاطه بالكلية باطل (بالاستناد إلى الخطوة 35)، وكون الربط ينشئ طرفيه بلا تميز سابق باطل (بالاستناد إلى الخطوة 43)، وكون الطبيعي صورة إدراكية بذاته باطل (بالاستناد إلى الخطوة 53)، وكون الوعي بلا طرف ناقضاً باطل (بالاستناد إلى الخطوة 59)، وكون الاستجابة حكماً بلا ثبوت ذهني باطل (بالاستناد إلى الخطوة 69)، وكون المقايسة أو الانطباع أو التفعيل صورة تامة باطل (بالاستناد إلى الخطوة 82).",
-        "new": "٨٤ انتفاء كلّ تعيّن يسلب جهة اختصاص التعلّق، فثبت للمعطى القدر الإعداديّ بحسب ٨ و١٣. واختبار ٢٦ يُقيم بناءً يجتمع فيه إعداد التعلّق بتعيين مورد الإدراك مع إمداده بعين المحتوى، فيحفظ مناط الإعداد ويسقط التنافي بين الإعداد والإمداد (تركيب النتيجة وشاهدها، ٨ و١٣ و٢٠ و٢٦)."
+        "new": "٨٤ انتفاء كلّ تعيّن يسلب جهة اختصاص التعلّق، فثبت القدر الإعداديّ بحسب ٨ و١٣. وتُفحص في ٢٦ هوية الصورة الحاصلة ومأخذ تعيّنها في جهة الإدراك. (٨ و١٣ و٢٠ و٢٦)."
       }
     ],
     "evidence": [
@@ -30032,10 +30039,11 @@
       "document:03968",
       "document:03975",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
-      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act"
+      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04045",
@@ -30046,7 +30054,7 @@
       {
         "run": 1,
         "old": "85 إذن المعطى مناسبة تهيئة ذات تعين إعدادي تثبت صلاحية التعلق وترفع المانعية، والصورة الإدراكية من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك، وهذا لازم عن الحصر والخلف المركب (بالاستناد إلى الخطوة 83، الخطوة 84، ت13، ت11).",
-        "new": "٨٥ ثبت أنّ ما يقوم به طرف الإدراك له تعيّنٌ إعداديّ، إذ يرتفع التعلّق برفع ما يخصّص طرفه. وثبت افتراق تمام فعل الإدراك، من جهة وقوعه الآن، عن المضمون الذي قد يسبق فعله. وبهذا يظهر موضع نقض الحصر: موادّ الأقسام في ٨٣ و٨٤ تجتمع في بناء ٢٦ مع إمداد المعطى الإدراكَ بمضمونه. فلا يثبت من هذا التقسيم أنّ الإعداد يستوعب كلّ وظيفة للمعطى (نتيجة وفحص الحصر، ٢٦ و٢٩ و٨٣ و٨٤)."
+        "new": "٨٥ المطلوب: المعطى مناسبة تهيئة ذات تعيّن إعداديّ تثبت صلاحية التعلّق وترفع المانعيّة، والصورة الإدراكيّة من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك. (موضع التحقيق، ٨٣ و٨٤ وت١٣ وت١١)."
       }
     ],
     "evidence": [
@@ -30055,10 +30063,11 @@
       "document:04043",
       "document:04044",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
-      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act"
+      "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04133",
@@ -30418,7 +30427,7 @@
       {
         "run": 1,
         "old": "27 إذن جميع أقسام تحقق م0 مع فرض التسلسل بلا أصل باطلة (بالاستناد إلى الخطوة 12، الخطوة 13، الخطوة 17، الخطوة 25، الخطوة 26).",
-        "new": "٢٧ تردّ الأفرع التي تفترض تحقّق المشروط بلا شرط أو إعطاء ما خلا عن جهة الإعطاء مطلقًا، وينقض فرض انعدام الأصل بوجوده في فرع د. أمّا الوسيط الذي يملك جهة الإعطاء من سابق، فيبقى فرعه قائمًا ما دام استناد كلّ مصدر إلى غيره ممكنًا، كما في امتحان ١٧ (نتيجة، ١٣ و١٧ و٢٥ و٢٦)."
+        "new": "٢٧ المطلوب إبطال جميع أقسام تحقّق م٠ مع فرض التسلسل بلا أصل. وموادّ الردّ امتناع تحقّق المشروط بلا شرط، وامتناع الإعطاء مع انتفاء جهته، وثبوت الأصل في فرع د. (موضع التحقيق، ١٣ و١٧ و٢٥ و٢٦)."
       }
     ],
     "evidence": [
@@ -30426,10 +30435,11 @@
       "document:04382",
       "document:04390",
       "document:04391",
-      "formal/BookProofs.lean#regress_countermodel"
+      "formal/BookProofs.lean#regress_countermodel",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04395",
@@ -30440,7 +30450,7 @@
       {
         "run": 1,
         "old": "30 إذن التسلسل القبلي القوامي بلا أصل غير موقوف محال بالخلف (بالاستناد إلى الخطوة 8، الخطوة 29).",
-        "new": "٣٠ يردّ الدورَ القواميَّ سبقُ الشيء لنفسه في رتبة صارمة، ويثبت الأصل في فرع القائمة المستوعبة بمنع الدورة ونقص عدد المرشّحين في ٢٤، وفي فرع الاشتقاق المستوفي بتتبّع أدلّة القيام نفسها. واختبار الإطلاق في ١٧ يحقّق الزيادة في كلّ رجوع وثبوت شروط الوصلات مع انتفاء الأصل، لأنّ الوصول فيه غير محصور بقائمة منتهية ولا يقوم فيه اشتقاق ينتهي إلى مادّة مستقلة (نتيجة، ٤ و١٧ و٢٤–٢٩)."
+        "new": "٣٠ المطلوب: التسلسل القبليّ القواميّ بلا أصل غير موقوف محال. ومدار الخلف على أصل جهة الإعطاء في كلّ فرع من القسمة، مع امتناع الدور القواميّ واستيفاء ما به قيام المشروط. (موضع التحقيق، ٨ و١٧ و٢٤–٢٩)."
       }
     ],
     "evidence": [
@@ -30455,10 +30465,11 @@
       "document:04390",
       "formal/BookProofs.lean#grounded_item_is_a_basis_or_reaches_one",
       "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
-      "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis"
+      "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "إقامة البرهان على مادته المعينة مع توثيق مآخذه ومقدار ما يتعدى مورده",
-    "dependent_review": "review/chapter-one-foundations.md#مآخذ-البرهان-والقضية-١١"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04388",
@@ -30520,7 +30531,7 @@
       {
         "run": 1,
         "old": "25 إذن لا يتحقق م0 من مجموع الوسائط بما هي وسائط بلا أصل (بالاستناد إلى الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24).",
-        "new": "٢٥ إن ثبتت للمجموع جهة الإعطاء من غير سابق، ثبت الأصل من هذا الفرع. وإن استند إلى وسائط، ثبت الأصل مما انتهى إليه اشتقاق فعليّ كما في ٢٤. وأمّا الشاهد ١٧، فتثبت فيه كلّ جهة محلّيّة مع غياب أصل يصل إليه البرهان، إذ يُرجع من كلّ واسطة إلى سابقة أخرى بذات القاعدة ولا توجد فيه مادّة توقف (نتيجة واختبار الحدّ، ١٧ و٢١–٢٤)."
+        "new": "٢٥ المطلوب امتناع تحقّق م٠ من مجموع الوسائط بما هي وسائط بلا أصل. فإن ثبتت للمجموع جهة الإعطاء من غير سابق تحقق الأصل في هذا الفرع، ويُبحث افتقار المجموع في جهة الإعطاء نفسها وفق ١٧ و٢١–٢٤. (موضع التحقيق)."
       }
     ],
     "evidence": [
@@ -30532,10 +30543,11 @@
       "document:04382",
       "document:04387",
       "formal/BookProofs.lean#grounded_item_is_a_basis_or_reaches_one",
-      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis"
+      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04493",
@@ -30608,7 +30620,7 @@
       {
         "run": 1,
         "old": "39 إذن كل حكم صادق يحتاج خارجاً برهانياً (بالاستناد إلى الخطوة 33، الخطوة 34، الخطوة 35، الخطوة 36، الخطوة 37، الخطوة 38).",
-        "new": "٣٩ ثبت في الاختبار أنّ جهة التصحيح أزيد من وقوع فعل الحكم وحده، وكلّ جهة ثبت أنّها لا تتقوّم بصدق عين الدعوى تكون خارجًا برهانيًّا بمعنى ت١١. ويُعرف هذا الوصف في موضعه من جهة المعيار القائم (نتيجة، ٣٤–٣٨، ت١١)."
+        "new": "٣٩ المطلوب: كلّ حكم صادق يحتاج خارجًا برهانيًّا. ومادّة الخلف هي امتناع جعل وقوع الحكم وحده تمام معيار صدقه عند اختلاف جهة التصحيح، وتعيين الخارج البرهانيّ بحسب ت١١. (موضع التحقيق، ٣٤–٣٨)."
       }
     ],
     "evidence": [
@@ -30617,10 +30629,11 @@
       "document:04494",
       "document:04496",
       "document:04497",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04499",
@@ -30689,7 +30702,7 @@
       {
         "run": 1,
         "old": "43 إذن الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهاني (بالاستناد إلى الخطوة 40، الخطوة 41، الخطوة 42).",
-        "new": "٤٣ بذلك ثبت طريق الكشف العينيّ في مورد الشاهد المستوفي في ٤٢، إذ يثبت فيه المتعلَّق وانطباق الحكم عليه. وأمّا تعميم استخراج الخارج من تعيّن التقرير واستعصاء التصحيح على فعله وحده، فنقضه محفوظ في ٤٠ و٤١، حيث تحفظ هذه الجهات في تقويم ينتفي فيه المتعلَّق (نتيجة، ٣٥ و٣٩–٤٢، ت١٢)."
+        "new": "٤٣ المطلوب: الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهانيّ. ويُستخرج في ٤٢ المرجع العينيّ وصحّة الحمل عليه من الشاهد الذي استوفى دلالته. (موضع التحقيق، ٤٠–٤٢ وت١٢)."
       }
     ],
     "evidence": [
@@ -30703,10 +30716,11 @@
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "formal/BookProofs.lean#actual_application_exhibits_external_instance",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
-      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition"
+      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04688",
@@ -30840,7 +30854,7 @@
       {
         "run": 1,
         "old": "34 إذن المنشأ العيني جهات متعددة بالعدد متحدة بالسنخ الانتزاعي لا جزئيات صرفة ولا كلي واحد بالعدد (بالاستناد إلى الخطوة 31، الخطوة 32، الخطوة 33، ت15).",
-        "new": "٣٤ من صدق الحمل على خ العينيّ يُستخرج شاهدُ جهة الصدق في خ. وكلّيّة المفهوم هي قابليّته للحمل على الكثير من جهة الاستعمال في الذهن. ومن تحقق محمول في أفرادٍ عينيّة تُؤخذ موارد انطباقه، ويبقى وجود أصل عينيّ مشترك بين تلك الموارد جائزًا بحسب بناء ٢٩، إذ لا يلزم من ثبوته أن تكون نفس القابليّة للحمل موضوعًا خارجيًّا (نتيجة وفحص وجه المشاركة، ١٦–٢٠ و٢٨–٣٣)."
+        "new": "٣٤ المطلوب: المنشأ العينيّ جهات متعددة بالعدد متحدة بالسنخ الانتزاعيّ، وتُفحص وحدة المنشأ وكثرته بحسب حقيقة الحمل والانتزاع. (موضع التحقيق، ٣١–٣٣ وت١٥)."
       }
     ],
     "evidence": [
@@ -30856,10 +30870,11 @@
       "formal/BookProofs.lean#actual_application_exhibits_external_instance",
       "formal/BookProofs.lean#common_instance_does_not_identify_predicates",
       "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
-      "formal/BookProofs.lean#one_relational_term_can_be_shared_by_distinct_subjects"
+      "formal/BookProofs.lean#one_relational_term_can_be_shared_by_distinct_subjects",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04814",
@@ -30901,16 +30916,17 @@
       {
         "run": 1,
         "old": "10 إذن معيار الفصل غير متقوم بفعل الوعي الحاكم (بالاستناد إلى الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9).",
-        "new": "١٠ يثبت عدم كفاية فعل الحكم وحده في معيار الفصل. ويُعرف مقدار استقلال المعيار من ثباته عند تغيّر الحكم المعروض في الجهة نفسها، ومن هذا الاختبار تُعرف حدود إطلاق عدم التقوّم (نتيجة، ٨ و٩)."
+        "new": "١٠ المطلوب: معيار الفصل غير متقوّم بفعل الوعي الحاكم. ومادّة الخلف في ٨ و٩ اختلاف التصحيح مع وقوع فعل الحكم. (موضع التحقيق، ٦–٩)."
       }
     ],
     "evidence": [
       "document:04813",
       "document:04814",
-      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it"
+      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04818",
@@ -31039,7 +31055,7 @@
       {
         "run": 1,
         "old": "37 إذن معيار الصدق في أحكام التحقق يستلزم ضرورة موجوداً أنطولوجياً خارج الوعي الكلي (بالاستناد إلى الخطوة 28، الخطوة 33، الخطوة 36، م2).",
-        "new": "٣٧ يتحقّق المرجع الأنطولوجيّ من شاهد عين الاستقلال في ٢٨، وتظهر مادّة الاستدلال بتطبيق دلالته على مورده. أمّا الاستعصاء على الحكم المفرد، فقد ثبت في ٣٤ مع انتفاء المرجع في أحد التقويمين. فحدّ الحكم هنا أن استقلال التصحيح عن مجرّد فعل الحكم ثابت في الاختبار، وانتزاع الاستقلال عن الوعي كلّه من هذا الاختبار مردود بشاهده (نتيجة، ٢٨ و٣٣–٣٦)."
+        "new": "٣٧ المطلوب: معيار الصدق في أحكام التحقّق يستلزم بالضرورة موجودًا أنطولوجيًّا خارج الوعي الكلّيّ. (موضع التحقيق، ٢٨ و٣٣–٣٦ وم٢)."
       }
     ],
     "evidence": [
@@ -31054,10 +31070,11 @@
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "document:04833",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
-      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition"
+      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04932",
@@ -31120,7 +31137,7 @@
       {
         "run": 1,
         "old": "32 إذن على كل تقدير يوجد جوهر (بالاستناد إلى الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24، الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28، الخطوة 29، الخطوة 30، الخطوة 31).",
-        "new": "٣٢ ثبت الجوهر من الموجود القائم بنفسه في ٢٣. وفي فرع العرض استُخرج الحامل الأخير من اشتقاق قيامه في ٢٩–٣١. واختبار العموم له شاهدان: ٢١ يخرج ادّعاء المرجع من معيار داخليّ وحده، والقضية ٥، ١٧، تعطي قيامًا متتابعًا بلا حامل أخير إذا أُخذت شروط القيام المحلّيّة وحدها. ففي الأولى يخفق وجود مورد القسمة، وفي الثانية يخفق استخراج حامل من الفرع القائم بغيره (تركيب النتائج واختبار العموم، ٢١–٣١، والقضية ٥، ١٧)."
+        "new": "٣٢ المطلوب: على كلّ تقدير يوجد جوهر. ومادّة الحصر قيام الموجود بنفسه أو بغيره، وفي فرع العرض يُستخرج حامله من جهة قوامه. (موضع التحقيق، ٢١–٣١ وق٥)."
       }
     ],
     "evidence": [
@@ -31134,10 +31151,11 @@
       "document:04382",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
       "formal/BookProofs.lean#grounded_item_is_a_basis_or_reaches_one",
-      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis"
+      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:05012",
@@ -31200,7 +31218,7 @@
       {
         "run": 1,
         "old": "19 إذن قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير (بالاستناد إلى الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18).",
-        "new": "١٩ الموضوع المباشر هو الطرف الذي أعطته أوّل علاقة للعرض في ٥. والحامل الأخير هو ما ثبت انتهاء البرهان إليه في ١٨، وقد يجتمع الوصفان إذا كان الموضوع قائمًا بنفسه. ويختبر العموم بترتيب القضية ٥، ١٧، إذ لكلّ موضوع فيه تالٍ في جهة القيام، فتثبت المباشرة في كلّ علاقة وتنتفي مرتبة الحامل الأخير (نتيجة واختبار العموم، ٥ و١٥–١٨، والقضية ٥، ١٧)."
+        "new": "١٩ المطلوب: قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير. ويُعيَّن الموضوع المباشر من نسبة القيام، والحامل الأخير من جهة انتهاء ما به القوام. (موضع التحقيق، ١٤–١٨ وق٥)."
       }
     ],
     "evidence": [
@@ -31214,10 +31232,11 @@
       "formal/BookProofs.lean#regress_countermodel",
       "document:04382",
       "formal/BookProofs.lean#grounded_attribute_has_immediate_and_final_bearer",
-      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis"
+      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:05131",
@@ -32068,7 +32087,7 @@
       {
         "run": 1,
         "old": "28 إذن معيار الصدق يستلزم تحققاً أنطولوجياً خارج الوعي (بالاستناد إلى الخطوة 26، الخطوة 27).",
-        "new": "٢٨ إذا كانت صحّة الشاهد تقتضي ثبوت قيدٍ مستقلّ عن الوعي في المورد، عمل الدليل على عين ذلك المورد: من تحقق الشاهد يُستخرج منه القيد المستقلّ، ومن أثره يُستخرج تطبيق الحكم عليه. وأمّا القيد الذي يثبت بالقاعدة في ١٣ فيستوفي الاستعصاء على الحكم المفرد مع بقائه جزءًا من نظام التصحيح. فلكلّ فرعٍ مادّته ونتيجته (استخراج وجه الدليل، ١٣ و٢٦ و٢٧، والقضية ٦، ٤٢)."
+        "new": "٢٨ المطلوب: معيار الصدق يستلزم تحقّقًا أنطولوجيًّا خارج الوعي. ويُعيَّن في هذا الانتقال مناط الفصل من حيث أصل تحقّقه وعلاقته بالوعي الكلّيّ. (موضع التحقيق، ٢٦ و٢٧ وق٦، ٤٢)."
       }
     ],
     "evidence": [
@@ -32079,10 +32098,11 @@
       "formal/BookProofs.lean#actual_application_exhibits_external_instance",
       "document:04501",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
-      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition"
+      "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04836",
@@ -32161,17 +32181,18 @@
       {
         "run": 1,
         "old": "35 كلا المحالين باطلان بـ م1 وم3 (بالاستناد إلى م1، م3).",
-        "new": "٣٥ إذا فُرض أن وقوع الحكم وحده يستوعب معيار الفصل ردّه اختلاف النتيجة مع وقوعه في ٣٤. وأمّا فرض نظام للمعيار تتقوّم قواعده بإطار أوسع من الحكم المفرد، فلا يبطله ذلك الردّ (نتيجة، ١٠ و٣٤)."
+        "new": "٣٥ محلّ الخلف هو فرض تقوّم المعيار بالوعي الكلّيّ، ويُسبر فيه مناط الفصل من جهة وقوع الحكم ومن جهة أصل القاعدة التي يصحّ بها الحكم. (موضع التحقيق، ١٠ و٣٤)."
       }
     ],
     "evidence": [
       "document:04815",
       "document:04839",
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
-      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it"
+      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04841",
@@ -32182,16 +32203,17 @@
       {
         "run": 1,
         "old": "36 إذن فرض الخلف باطل (بالاستناد إلى الخطوة 11، الخطوة 34، الخطوة 35).",
-        "new": "٣٦ فالثابت بهذا الطريق ردّ استيعاب فعل الحكم المفرد للمعيار، ويعيّن الشاهد في ٣٤ الفرق بين هذا الردّ وردّ التقوّم بالوعي الكلّيّ (نتيجة، ٣٤ و٣٥)."
+        "new": "٣٦ يُعيَّن في الحصر مناط تحقّق معيار الفصل بالنسبة إلى الوعي الحاكم والوعي الكلّيّ، ويُختبر أصل التقوّم المفروض في كلّ شقّ. (موضع التحقيق، ٣٤ و٣٥)."
       }
     ],
     "evidence": [
       "document:04839",
       "document:04840",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:04883",
@@ -37488,7 +37510,7 @@
       {
         "run": 1,
         "old": "الجواب: إن كان التوقف من ",
-        "new": "الجواب: إذا ثبت توقّف كلّ طرف على الآخر في نفس جهة القوام، ثبت مسار مغلق من رابطتي التوقّف. والدور المنقوض في ق٥ هو طريق التأسيس الذي يعود إلى ما طُلب تأسيسه. وأمّا مجرد اقتضاء ثبوت كلّ طرف ثبوت الآخر في التقويم فلا يثبت دورًا في تأسيسهما؛ فالملازمتان تجتمعان في ١٧ (٧–٩ و١٧ وق٥، برهان الدور)."
+        "new": "الجواب: إن ثبت توقّف كلّ طرف على الآخر في عين جهة القوام الصارم لزم من تركيب السبقين سبق الشيء نفسه، فيردّ ببرهان الدور في ق٥. وأمّا اجتماع ملازمتي الثبوت فليكن حضورهما في مورد واحد وارتفاعهما في مورد آخر؛ فتصدق الملازمتان، ويُفرض في القوام اتجاه واحد، فيبطل استنتاج اتجاهين قواميّين من ملازمتي الثبوت وحدهما. وهذا الشاهد مغاير لشاهد ١٧ الذي يثبت الشرطيّة مع انتفاء عكس الملازمة. (٧–١٣ وق٥ وق٢٠)."
       },
       {
         "run": 2,
@@ -37525,10 +37547,11 @@
       "document:06321",
       "document:06323",
       "document:06331",
-      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity"
+      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اشتقاق الرتبة من جهة التوقف واختبارها مع المعية",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١١-إلى-٢٠"
+    "inference_effect": "إصلاح الإحالة إلى شاهد التلازم بعد تبديل الخطوة ١٧",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:06357",
@@ -40746,17 +40769,18 @@
       {
         "run": 1,
         "old": "27 المطلوب: كل دليل مطلقاً إذا قصد إثبات وجود الله وقع في قفل القضية 23 فلا ينتج إلا أحد أمور أربعة: مفهوم بلا عين، أو ثبوت موجود بلا ألوهية، أو صفة نسبية بلا وجوب ذاتي، أو وجوب مأخوذ في الوسط أو النتيجة (بالاستناد إلى 17 و20 و21 و22 و23 و24 و25 و26 وت12 وت13 وت14 وت15).",
-        "new": "٢٧ المطلوب اختبار دعوى أن جميع الأدلة على ت١٤ تستعمل ١٧ و٢٤ أو تتوقف على افتراض نفس النتيجة (تعيين الدعوى، ١٧ و٢٤ وت١٤)."
+        "new": "٢٧ المطلوب: كلّ دليل مطلقًا إذا قصد إثبات وجود الله وقع في قفل القضية ٢٣، فلا ينتج إلّا مفهومًا بلا عين، أو ثبوت موجود بلا ألوهيّة، أو صفة نسبية بلا وجوب ذاتيّ، أو وجوبًا مأخوذًا في الوسط أو النتيجة. (ت١٢–ت١٥ و١٧ و٢٠–٢٦)."
       }
     ],
     "evidence": [
       "document:06681",
       "document:06689",
       "document:06729",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:06732",
@@ -40954,7 +40978,7 @@
       {
         "run": 1,
         "old": "36 إذن كل انتقال أخير يثبت وجود الله إمّا يصادر على الموضوع أو يصادر على المحمول أو يبدل الموضوع أو يبدل ",
-        "new": "٣٦ نختبر استقلال مادّتَي ٣٥. الأولى تصدق في تقويم ٢١ مع غياب الوجوب، والكبرى تصدق عند خلوّ المحمول الأوّل في ٣٣. يثبت بذلك إمكان افتقار النتيجة إلى اجتماع المادتين؛ وكون المحمول الثاني واقعًا في تالي الكبرى لا يثبت أنّ وجود فردٍ له مفروض في دليل الكبرى (نتيجة، ٣٢ و٣٣ و٣٥)."
+        "new": "٣٦ المطلوب في الانتقال الأخير: حصر كلّ إثبات لوجود الله في المصادرة على الموضوع أو المحمول، أو تبديل الموضوع أو الجهة، أو إنتاج ضرورة بشرط الموضوع، أو إثبات مفهوم بلا مصداق. (موضع التحقيق، ٣١–٣٥)."
       },
       {
         "run": 2,
@@ -40971,10 +40995,11 @@
       "document:06736",
       "document:06737",
       "document:06739",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:06741",
@@ -41072,7 +41097,7 @@
       {
         "run": 1,
         "old": "40 تقرير نفي الله برهانياً: الله المقصود في الدعوى الإلهية هو موضوع عيني تام واجب الوجود بذاته (بالاستناد إلى ت3 وت14)، وثبوت هذا الموضوع لا يحصل إلا بحكم مثبت أو ببداهة حكمية أو بحضور بلا حكم (حصر بالاستناد إلى ت4 وت12)، فإن كان بحكم مثبت فقد بطل بعموم 37، وإن كان ببداهة حكمية فهي حكم فتدخل تحت ت8 ثم تحت 31 إلى 36، وإن كان بحضور بلا حكم لم يثبت قضية الله موجود (بالاستناد إلى ت4)، فثبوت الله البرهاني والبدهي ممتنع، فيلزم أن قضية الله موجود لا تثبت لا بدليله ولا ببداهته (بالاستناد إلى 37 و38 و39)، ومن جعل غير الثابت ثابتاً جمع بين ثبوت ولا ثبوت في جهة واحدة وهذا مخالف لم1.",
-        "new": "٤٠ نفي الملازمة التي فحصتها ٢٤ يسقط الاستدلال من عين تلك المادّة. أمّا صدق نفي موضوع واجبٍ بالذات فيُختبر في التقويمات التي تحفظ المقدمات: التقويم ٢١ يحقّق عدمه، وتقويم القسم الرابع، ١٣٥–١٤٠، يحقّق ثبوته بحسب الفروض المدروسة. فانتفاء هذا الطريق بعينه يتفق مع اختلاف الحكم الوجودي بين التقويمين (نتيجة، ٢١–٢٤ و٣٧–٣٩، والقسم الرابع، ١٣٥–١٤٠)."
+        "new": "٤٠ المطلوب: امتناع ثبوت الله برهانيًّا وبدهيًّا. والمقصود بالله الموضوع العينيّ التامّ واجب الوجود بذاته، وتُفحص مادّة إثباته في الحكم والبداهة الحكميّة والحضور. (موضع التحقيق، ت٣ وت٤ وت١٢ وت١٤ و٣١–٣٩)."
       }
     ],
     "evidence": [
@@ -41082,10 +41107,11 @@
       "document:06743",
       "document:07303",
       "document:07308",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:06746",
@@ -42801,7 +42827,7 @@
       {
         "run": 1,
         "old": "140 فيلزم ذات عينية تكون عين وجودها ويستحيل أن تكون عين وجودها من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوتين 135، 139)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٤٠ فدعوى النفي العام تنقطع من مادّة هذا البرهان. وحاصل التقويم تحقيق اتساق الجهة الموداليّة وجهة القوام والهوية في تفسيرٍ معيّن. والحكم بثبوت موضوع معيّن خارج هذا التفسير يُبحث بحسب دليله على الواقع، كما تقرّر في القسم الثاني، ٣٥–٤٠ (نتيجة، ١٣٤–١٣٩ والقسم الثاني، ٣٥–٤٠)."
+        "new": "١٤٠ المطلوب: استحالة تحقّق ذات عينيّة تكون عين وجودها، باستيعاب وجهي الهوية والمغايرة في أصل القوام. (موضع التحقيق، ١٣٢–١٣٩ وم١)."
       }
     ],
     "evidence": [
@@ -42809,10 +42835,11 @@
       "document:07307",
       "document:06739",
       "document:06744",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:07312",
@@ -43178,17 +43205,18 @@
       {
         "run": 1,
         "old": "16 إذن ما به تحقق س عين س (بالاستناد إلى الخطوات 10 إلى 15).",
-        "new": "١٦ فالمردود في ١٢–١٥ اجتماع الوجوب الذاتي مع الافتقار المثبت إلى مغاير. وبقي تقويم ٧ محققًا للشعبة التي تخلو من هذا الافتقار (نتيجة، ٧ و١٢–١٥)."
+        "new": "١٦ المطلوب: ما به تحقّق س عين س في فرض الوجوب الذاتيّ. ويُردّ فرض افتقار أصل تحقّقه إلى مغاير بإعمال نفي الافتقار في العلاقة المفروضة. (موضع التحقيق، ١٠–١٥)."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07440",
       "document:07443",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:07445",
@@ -43286,17 +43314,18 @@
       {
         "run": 1,
         "old": "21 إذن يمتنع تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوات 2 إلى 20).",
-        "new": "٢١ فُصل بين إبطال وجه الافتقار العيني إلى مغاير وبين تعميم إبطال المصداق الذي يُفرض قيامه بذاته. والتقويم في ٧ و١٧–٢٠ يردّ استنتاج الثاني من الأول (نتيجة، ٧ و١٢–٢٠)."
+        "new": "٢١ المطلوب: يمتنع تحقّق موضوع عينيّ واجب الوجود بالذات. (موضع التحقيق، ٢–٢٠)."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07440",
       "document:07448",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:07594",
@@ -43329,17 +43358,18 @@
       {
         "run": 1,
         "old": "169 المصداق العيني الواجب بطل في 2 إلى 21 (بالاستناد إلى الخطوات 2 إلى 21).",
-        "new": "١٦٩ في ٢–٢١ بطل اجتماع الوجوب الذاتي والافتقار إلى مغاير في جهة أصل التحقّق، وأُثبت مورد الاختلاف بين هذه الصورة وبين قيام الموضوع بلا مغاير مقوّم (نتيجة، ٧ و١٢–٢١)."
+        "new": "١٦٩ المطلوب في ٢–٢١ إبطال المصداق العينيّ الواجب بالذات، باستيعاب وجوه القوام والهوية. (موضع التحقيق)."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07440",
       "document:07449",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:07610",
@@ -43560,7 +43590,7 @@
       {
         "run": 1,
         "old": "191 إذن يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14 (بالاستناد إلى الخطوات 1 إلى 190).",
-        "new": "١٩١ يُنزّل بناء القسم الثاني، ٥٠، على الوجوب العيني إذا ضبطت أحكام التحقّق والقوام والهوية المصوغة بالمتغيّرات جميع التقويمات المعتبرة. فإن كانت هي المعيار، صحّ التقويم المنقول بحفظ صدق كلّ حكم منها على طريق ٥٠، وغاب فيه الفرد المختار. ونختبر استيعاب المعيار بأصلٍ يثبت فيه أحد فردين ويغيب الآخر. يُنقل التحقّق والقوام بينهما، فيصدق في التقويم المنقول كلّ حكم صادق في الأصل أُخذ بمتغيّراته على العموم. ثم نأخذ مجال التقويم المعتبر مع حفظ ثبوت الفرد الأول بعينه، فتدخل الصورة الأصلية ويخرج المنقول مع اتفاقهما في جميع تلك الأحكام. فلو استوعبت هذه الأحكام وحدها معيار التقويم العينيّ في هذه الصورة لدخل المنقول وخرج في الجهة نفسها. وإمكان ق٩، ت٧، حكمٌ على نسبة المفهوم إلى الوجود والعدم، واستكشافه من التحقّق في ت١٠ ينطلق من عدم الامتناع مع ضمّ نفي الوجوب؛ فلا تُستخرج منه كفاية موافقة التقويم المنقول لإثبات نفي الوجوب العيني. ويُختبر أصل الوجوب مباشرةً باللازم الذي ثبت في ١٣١ وبشاهد رفعه على طريق ١٣٢، أو بثبوت التقوّم بالمغاير في ١٣٤. وفي الخامس، ١٣٥ و١٨٤–١٨٧، يبقى ثبوت المصدر في موردَيْ الاختبار، فيبقى عموم النفي غير لازم من المآخذ المجموعة هنا (خطوة ونتيجة، ق٩، ت٧ وت١٠؛ وق٢٣، الثاني، ٥٠؛ والخامس، ١٣٥ و١٨٤–١٩٠)."
+        "new": "١٩١ المطلوب: يمتنع تحقّق واجب الوجود بالذات عينا بكلّ صورة تحفظ معنى ت٣ وت١٤. (موضع التحقيق، ١–١٩٠؛ تتمّة فحص الفروع محفوظة في سجلّ المراجعة)."
       }
     ],
     "evidence": [
@@ -43613,7 +43643,6 @@
       "formal/BookProofs.lean#an_invariant_subject_yields_an_invariant_root",
       "document:06583",
       "document:06586",
-      "document:06755",
       "formal/BookProofs.lean#a_missing_root_excludes_invariant_presence",
       "formal/BookProofs.lean#independence_in_grounding_does_not_require_invariant_presence",
       "document:04363",
@@ -43625,128 +43654,21 @@
       "formal/BookProofs.lean#unique_concrete_identity_is_compatible_with_an_ungrounded_invariant_root",
       "formal/BookProofs.lean#multiple_realizations_exclude_a_uniform_personal_identity",
       "formal/BookProofs.lean#multiplicity_of_a_common_predicate_is_compatible_with_an_ungrounded_root",
-      "document:06398",
-      "document:06399",
       "formal/BookProofs.lean#a_constitutive_determination_excludes_reverse_priority",
       "formal/BookProofs.lean#coextension_of_concrete_act_and_subject_can_lack_grounding",
       "formal/BookProofs.lean#coextension_can_preserve_a_strict_direction_of_grounding",
-      "document:04363",
-      "document:07288",
-      "document:07292",
       "formal/BookProofs.lean#strict_constitutive_priority_excludes_independence",
       "formal/BookProofs.lean#not_every_actual_subject_has_a_prior_ontic_determination",
       "formal/BookProofs.lean#an_inhabited_world_has_an_actual_root",
       "formal/BookProofs.lean#invariant_subject_exists_iff_invariant_root_exists",
       "document:07617",
-      "document:07618",
       "formal/BookProofs.lean#a_first_difference_lacks_a_sufficient_prior_basis",
       "formal/BookProofs.lean#joint_effect_derivation_from_invariant_grounds_yields_invariant_effect",
-      "formal/BookProofs.lean#varying_exercise_needs_no_third_subject_of_grounding"
+      "formal/BookProofs.lean#varying_exercise_needs_no_third_subject_of_grounding",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "اختبار النقل مع تعيين المرجع وعموم التقوم بالمغاير ودعوى لزوم النفي من تجدد المباشرة وفحص الترجيح والتخصيص في جهة أصل التحقّق وإعادة بناء مسلك النفي من الاختلاف العيني وفحص كفاية مقدماته الثابتة",
-    "dependent_review": "review/chapter-one-foundations.md#رد-عموم-النفي-الى-اصول-القوام",
-    "insert_after": [
-      {
-        "para_id": "23350192",
-        "text": "١٩٢ خذ س عينيًّا اعتباطيًّا لاختبار فرض الوجوب بالذات في ١٣٠. نبحث رفع شيء من جملة لوازم أصل تحقّقه في تقويم معتبر، ونبحث ثبوت مقوِّم مغاير لأصل تحقّقه. في المجال الذي يُحسم فيه كلّ اختبار، يبدأ التقسيم بثبوت الرفع أو انتفائه. وفي شقّ انتفاء الرفع يُبحث ثبوت التقوّم بالمغاير أو انتفاؤه. فتنتظم الفروع في ثلاثة: ثبوت الرفع، أو انتفاؤه مع ثبوت التقوّم بالمغاير، أو انتفاء الأمرين معًا. في الأول يُعمل ١٣٢، وفي الثاني يُعمل ١٣٤، فيُردّ فرض ١٣٠ في كلٍّ منهما (فرض وخطوة، ١٣٠–١٣٢ و١٣٤ و١٣٦)."
-      },
-      {
-        "para_id": "23350193",
-        "text": "١٩٣ في الفرع الثالث ينتفي شاهد رفع جملة اللوازم، وينتفي التقوّم بالمغاير. وقد دخلت فعليّة س في جملة ١٣١ بمعنى حصوله في التقويم المعنيّ، فلو ثبت ارتفاعه في تقويم معتبر لارتفعت فعليّته فيه، وصار ذلك شاهدَ رفع تحت الفرع الأول. فإذا حُسم ثبوت س أو رفعه في كلّ تقويم معتبر، ثبت س فيها كلّها بطرد هذا الخلف في كلّ واحد. ومع انتفاء التقوّم بالمغاير تتمّ مادّة الوجوب بالذات التي أخذها ١٣٠. ولذلك ففي مجال هذا الحسم، إثبات كون كلّ عينيّ واقعًا في أحد الفرعين الأولين يتضمّن ردّ ثبوت الواجب على عين العموم المطلوب (خطوة ونتيجة، ١٣٠–١٣٢ و١٩٢)."
-      },
-      {
-        "para_id": "23350194",
-        "text": "١٩٤ نختبر ردّ الفرع الثالث بتقويم ٧ و١٨٤–١٨٧. الموضوع الأول فيه متحقّق في كلّ تقويم، فتحفظ له بمقتضى ١٣١ كلّ جهة ثبت أنّها لازمة لأصل تحقّقه؛ وتخلو جهة قوامه من مقوِّم مغاير كما في ١٨٤. فهو يحقّق الفرع الثالث مع غياب أثره في أحد التقويمين وفق ١٣٥. ولو شمل الحصر في الأولين كلّ موضوع من هذه المادّة، لوجب رفع لازم للموضوع الأول أو ثبوت مغاير يقوم به، وقد انتفيا فيه. فالحصر في الأولين مردود من هذه المآخذ، ويبقى النفي نافذًا في صور ثبوت أحد وجهي ١٣٢ و١٣٤ (ردّ فرض ونتيجة، ٧ و١٣١–١٣٦ و١٨٤–١٨٧ و١٩٢ و١٩٣)."
-      },
-      {
-        "para_id": "23350195",
-        "text": "١٩٥ نختبر الملازمة القائلة إنّ فرض وجوب س بالذات مع تحقّق الفرع الثالث يستلزم نفي وجوبه. ثبوت الوجوب في ١٣٠ يمنع ثبوت الشقّ الأول بردّ رفع اللازم في ١٣٢، ويمنع ثبوت الشقّ الثاني بردّ التقوّم بالمغاير في ١٣٤. فمن فرض الوجوب تحصل مادّة الفرع الثالث، فتطبيق الملازمة المذكورة يعطي نفي نفس الوجوب المفروض. وإذا ثبت نفي الوجوب ابتداءً، صحّت الملازمة بحمل هذا النفي نفسه على ما فُرض فيها. فالملازمة المذكورة تكافئ نفي الوجوب عن عين س، وتعميمها على الفرد الاعتباطيّ يكافئ تعميم النفي. ويقع خلف افتراضها في التقويم الذي حقّق مادّة الفرع الثالث والوجوب في ١٩٣ و١٩٤ (خطوة ونتيجة، ١٣٠–١٣٢ و١٣٤ و١٩٢–١٩٤). ويُجمع النفيُ في مبرهنة شرطيّة: تعمل ١٣٢ و١٣٤ في الفرعين الأولين، ويُعمل في الثالث دليلٌ يعطي نفي الوجوب من مادّة ذلك الفرع إذا أُعطي. ويظلّ هذا الدليل مدخلًا مصرحًا به في الاشتقاق (نتيجة شرطيّة، ١٣٢ و١٣٤ و١٩٢–١٩٥)."
-      },
-      {
-        "para_id": "23350196",
-        "text": "١٩٦ نختبر طريق رفع عين س باستعمال نقل ٥٠. إذا نُقل توزيع التحقّق والقوام ونُقل معه تعيين المرجع، ثبت للفرد المنقول إليه ما ثبت لمرجعه في التقويم الأول؛ لأنّ إعادة التبديل تردّ المنقول إلى أصل المرجع. وعند تبديل س بفرد غائب في ٥٠، فإنّ الوقوف عند الموضع الذي كان س يشغله في التقويم الأول فيُظهر غياب شاغله في الصيغة المنقولة. وتطبيق ١٣٢ على عين س يقتضي أن يكون هذا الغياب للمرجع نفسه في تقويم معتبر، وهو عين ما يفحصه ١٩١. ففي تقويم ١٩٤ يصدق سلب الأثر وتُحفظ فعليّة س في الموردين، فيعمل شاهد ق٩ على الأثر المتعيّن ويظلّ س ثابتًا فيهما (اختبار، القسم الثاني، ٥٠؛ وهذا القسم، ١٣٢ و١٣٥ و١٩٠ و١٩١ و١٩٤؛ وق٩، ٦٦ و٦٩)."
-      },
-      {
-        "para_id": "23350197",
-        "text": "١٩٧ نختبر تعميم التقوّم بالمغاير من ١٣٤. لنفرض أنّ لكلّ متحقّق في المورد مقوِّمًا عينيًّا مغايرًا متحقّقًا قبله في رتبة قوام حسنة التأسيس. يُجرى الاستقراء على هذه الرتبة: إذا امتنع تحقّق كلّ ما يسبق موضوعًا معيّنًا، امتنع تحقّقه أيضًا، لأنّ فرض تحقّقه يعطي مقوِّمًا سابقًا متحقّقًا بمقتضى التعميم، وقد امتنع ذلك بحكم الاستقراء. فينتفي بهذا جميع المتحقّقات ويخالفه ثبوت الشاهد في المورد. ففي تقويم ١٩٤ يقوم الأثر بالمصدر وتنتهي جهة هذا القوام إليه. ويثبت نفي وجوب ذات بعينها في ١٣٤ عندما يثبت تقوّم أصلها بمغاير، ويبقى أصل التقويم خارج ذلك الوصف (فرض وردّ فرض، ق٥، ٢٤؛ وصورة الاستقراء في قبلي ٢، المبرهنة ٨، ١٣؛ وهذا القسم، ١٣٤ و١٩٤)."
-      },
-      {
-        "para_id": "23350198",
-        "text": "١٩٨ نختبر التناقض المباشر من دعوى أنّ تجدد الفعل ينافي ضرورة أصل المصدر. خذ تقويمَي ١٩٤، وميّز في كلّ منهما مرحلتين تصدق فيهما مباشرتُه عند الثانية وتُسلب في الأولى، مع ثبوت س في المرحلتين وحفظ عينيّة مرجع الذات والفعليّة كما في الرابع، ١٣٨. وأضف شرطًا لوقوع الأثر مع المباشرة، يثبت في أحد التقويمين، فيقع الأثر فيه ويغيب في الآخر. فيتحقّق تغيّر المباشرة في كلّ تقويم، ويحفظ ثبوت المصدر نفسه واستقلاله في كليهما. لو استلزم هذا التجدّد رفع أصل س لامتنع بقاؤه ثابتًا في جميع تقويمات هذا النموذج، وقد حُفظ فيها. فيعمل التناقض في دعوى اجتماع الثبوت والتغيّر في عين الجهة، وأمّا الفعل المتغيّر مع أصلٍ محفوظ فتتحقّق جهتا الحكم فيه كما في اختبار الوصل ١٤، ٦ و٧. وبذلك تظلّ المادّة المثبتة في ١٣٢ و١٣٤ معيارَ الردّ، ويحقّق تقويم ١٩٤ الفرع الذي ترتفع عنه مادّتاهما (تقويم ونتيجة، ١٣٢–١٣٥ و١٩٤؛ والرابع، ١٣٨؛ والوصل ١٤، ٦ و٧ في موضع الاختبار)."
-      },
-      {
-        "para_id": "23350199",
-        "text": "١٩٩ نختبر الاقتصار في برهان النفي على أصول القوام. لنفرض ترتيب قوام حسن التأسيس، مع حسم وجود المقوِّم المغاير في كلّ مرتبة، وثبوت أنّ حصول المشروط يستلزم حصول مقوِّمه الثابت له في كلّ تقويم معتبر. خذ موضوعًا ثابتًا في جميع التقويمات. إن خلا من المقوِّم المغاير فهو أصل ثابت فيها. وإن ثبت له مقوِّم مغاير، أعطت الملازمة ثبوت ذلك المقوِّم في جميع التقويمات، وهو أسبق من المشروط في الرتبة. فيُعمَل حكم الاستقراء في المقوِّم، وينتهي الدليل إلى أصل ثابت في جميع التقويمات. فإذا قام لكلّ أصل شاهدُ رفع في تقويم معتبر، امتنع ثبوت موضوع بعينه في الجميع بطرد الخلف في الأصل المستخرج. وتحقّق مادّة ١٩٤ هذه الشروط وفيها أصل ثابت، فيقع عمل الدليل على أصول القوام وتُختبر شواهد الرفع فيها على طريق ١٣٢ (فرض وخطوة ونتيجة، ق٥، ٢٤؛ وق٢٠، ٢ و٥ و١٤ و١٥؛ وهذا القسم، ١٣٢ و١٩٤)."
-      },
-      {
-        "para_id": "23350200",
-        "text": "٢٠٠ نُقيم برهان نفي الوجوب عن أصلٍ متحقّق بلا مقوِّم مغاير في تقويم ذي موردين. لكلّ مورد أصلٌ وأثرٌ قائم به يثبتان فيه، ونعيّن س تعيينًا واحدًا بوصفه أصل المورد الأوّل، وت بوصفه أثره. في التقويم المقابل يتحقّق أصلٌ مغاير، ويغيب س مع بقاء المرجع معيّنًا (بناء التقويم، ق٢٢، ٣٦–٣٩؛ وق٢٣، الثاني، ٥٠). لو كان س واجبًا بالذات لثبت في المورد المقابل، فيجتمع ثبوته ورفعه في المورد والجهة والمرجع أنفسها، فينتفي وجوبه، مع ثبوت استقلاله في رتبة القوام (فرض وردّ فرض، ق٩، ٦٦ و٦٩؛ وهذا القسم، ١٣١ و١٣٢). ولو كان ت ثابتًا في كلّ مورد لثبت في المورد المقابل، ولثبت معه س، لأنّ حصول المشروط يستلزم حصول شرط قوامه المعيّن؛ فيعود التناقض نفسه، فينتفي وجوب ت أيضًا (فرض ونتيجة، ق٢٠، ١٤ و١٥؛ وهذا القسم، ١٩٩)."
-      },
-      {
-        "para_id": "23350201",
-        "text": "٢٠١ يُختبر مسلك الترجيح في أصل وجود س. إذا ثبت جواز وجود س وعدمه في عين الجهة، استُعمل شاهد جواز العدم في ردّ فرض الثبوت المطّرد، إذ يلزم من الفرض ثبوت س في عين مورد رفعه. وإذا كان مناط طلب المرجِّح تساوي نسبة الذات إلى الطرفين، فتطبيقه على س يفترض ثبوت هذا التساوي. ويحفظ تقويم ١٩٤ ثبوت س بعينه في الموردين مع تغيّر أثره، فيمتنع إلحاق إمكان عدم الأثر بإمكان عدم س في هذا التقويم (فرض وخلف واختبار، ق٩، ٦٦ و٦٩؛ وهذا القسم، ١٣٢ و١٩٤)."
-      },
-      {
-        "para_id": "23350202",
-        "text": "٢٠٢ خذ س، وافرض ثبوتَ تعيّنٍ ش لعين تحقّقه الشخصي، بحيث يتقوّم به س ويتأخّر عنه في القوام. وافرض ثبوتَ مخصِّصٍ عينيٍّ م للتعيّن ش، يسبق ش في الرتبة نفسها. فإن كان م عين س، سبق س ش من جهة التخصيص وسبق ش س من جهة التقوّم، فيلزم سبق س نفسه بالتعدّي، وهو المحال. فيكون م مغايرًا لس؛ وبتعدّي السبق يكون م ممّا يتوقّف عليه أصل تحقّق س. فإذا فُرض س واجبًا بذاته اجتمع في أصل تحقّقه افتقاره إلى م واستغناؤه عن المغاير، فينتفي وجوبه بالذات (فرض وخطوة وخلف، ق٥، المسألة ٢ و٤–٧؛ وق٢٣، الرابع، ١٢٥–١٢٩؛ والخامس، ١٣٤)."
-      },
-      {
-        "para_id": "23350203",
-        "text": "٢٠٣ يُختبر تعميم مادّة ٢٠٢ على كلّ شخص عينيّ. في تقويم ١٩٤ تدلّ فعليّة الأصل على عين الأصل؛ فكلّ ما طابقه في عين هذه الفعليّة كان هو الأصل نفسه. ويثبت الأصل في الموردين، وتخلو رتبة قوامه من مقوِّم مغاير، ويسبق الأصل أثره في القوام. ولو كان انفراد الأصل بهويّته يوجب ثبوت مادّة ٢٠٢ له، لثبت له مغاير سابق في أصل قوامه بنتيجتها، فيخالف وصف التقويم. وعلى فرض تعميم هذه المادّة على جميع المتحقّقات في رتبة حسنة التأسيس مع ثبوت فعليّة مخصِّص كلّ متحقّق، ينتج من ٢٠٢ أن لكلّ متحقّق سابقًا فعليًّا في قوامه، وهو التعميم المردود في ١٩٧. فالمادّة المنتجة في ٢٠٢ هي قيام التعيّن بمخصِّص سابق وثبوت تقوّم أصل الشخص بذلك التعيّن (اختبار ونتيجة، الرابع، ١٣١ و١٣٥–١٤٠؛ وهذا القسم، ١٩٤ و١٩٧ و٢٠٢)."
-      },
-      {
-        "para_id": "23350204",
-        "text": "٢٠٤ يلزم عن التعيّن العيني أن يكون المتحقّق هو هذا الفرد بعينه، فيمتنع أن يكون المغاير عينَه. ومادّة الحكم بالاختصاص هنا تحقّقُ الفرد على نحو مخصوص؛ فسلب الهوهويّة عن المغاير حكمٌ مترتّب على تعيّن الطرفين، والحكم الحاكي عن التعيّن يتعلّق بالمصداق المتعيّن. فهذا هو المعنى الثبوتي للتخصيص في هذا الموضع. وقد يتحقّق هذا التخصيص بعين فعليّة الفرد في تقويم ١٩٤، فثبوت الاختصاص فيه يُبحث في جهة الهويّة، ويُبحث تقدّم المقوِّم على الشخص في جهة القوام المعيّنة في ٢٠٢ (خطوة واختبار، الثالث، ٣١–٣٦؛ والرابع، ١٣١؛ والخامس، ١٩٤ و٢٠٢ و٢٠٣)."
-      },
-      {
-        "para_id": "23350205",
-        "text": "٢٠٥ خذ فردًا س، وافرض ثبوتَ إمكان تحقّق حقيقته المشتركة في فردٍ مغايرٍ ص. لو اقتضت تلك الحقيقة من حيث هي مشتركة أن يكون كلُّ ما تتحقّق فيه عين س، لكان ص عين س مع ثبوت مغايرته، وهو المحال. فيرتفع بهذا الخلف اقتضاءُ الحقيقة المشتركة عينَ هذا الشخص في كلّ تحقّق لها. ولإعمال ٢٠٢ في س تُعيَّن مادّتها في رتبة القوام: إذا ثبت أنّ تعيّنه مقوِّم سابق عليه، وأنّ تعيّنه بهذا المعنى مستند إلى مخصِّص سابق في الرتبة نفسها، امتنع أن يكون مخصِّصه عينَه، وثبت افتقار س في أصل تحقّقه إلى المغاير. ويحقّق تقويم ١٩٤ محمولًا مشتركًا يصدق على الأصل والأثر، ويجتمع فيه تحقّقهما في مورد واحد مع استقلال الأصل؛ فيشهد التقويم لاجتماع الاشتراك في المحمول مع استقلال الأصل. ويُرجَع في إثبات السبق القوامي إلى مادّة ٢٠٢ (فرض وخلف ونتيجة واختبار، ١٣٤ و١٩٤ و٢٠٢–٢٠٤)."
-      },
-      {
-        "para_id": "23350206",
-        "text": "٢٠٦ خذ فردًا س وتعيّنَه ش. إذا ثبت أنّ ش ما به يتقوّم تحقّق عين س، ففرض بقاء س مع رفع ش يجمع بين تحقّق س وانتفاء ما ثبت توقّف تحقّقه عليه في عين الجهة. فيرتفع س عند رفع ش. والتقدّم هنا قواميّ؛ لأنّ وقوع ش في جهة ما به يحصل س هو مناط التقدّم بالطبع. فلو كان ش حاصلًا في رتبة القوام بعد حصول س، لكان حصول س في الرتبة الأسبق مستغنيًا عن ش فيها، مع فرض تقوّمه به في عين الجهة (فرض وخلف، ق٥، ٣–٧؛ وق٢٠، ١٤ و١٥؛ وق٢٣، الرابع، ت٢٢ وت٢٣؛ والخامس، ٢٠٢)."
-      },
-      {
-        "para_id": "23350207",
-        "text": "٢٠٧ يُفرّق بين المساوقة في الثبوت والتوقّف المتبادل في القوام. قد يصدق تحقّق ش كلّما صدق تحقّق س، ويصدق تحقّق س كلّما صدق تحقّق ش؛ فهذا تكافؤ في الثبوت. فإن زِيد عليه أنّ ش يستمدّ قوامه من س في الجهة نفسها التي يستمدّ فيها س قوامه من ش، اجتمع سبقان في اتجاهين متقابلين، وبالتعدّي يسبق ش نفسه، وهو المحال. فيستقرّ اتّجاه القوام من ش إلى س عند ثبوت مادّة ٢٠٦، ويصحّ مع ذلك افتراض مساوقتهما في الثبوت (فرض وردّ فرض، ق٥، ٣–٧؛ وهذا القسم، ٢٠٦)."
-      },
-      {
-        "para_id": "23350208",
-        "text": "٢٠٨ يُختبر الانتقال من التعيّن الثبوتي في ٢٠٤ إلى التقدّم القوامي في ٢٠٦. في ١٩٤ تتّحد فعليّة الأصل ومرجع ذاته، فيتساوق ثبوتهما في كلّ مورد، مع خلوّ الأصل من علاقة قوام إلى نفسه. فلو أعطى التكافؤ في الثبوت بمفرده سبق الفعليّة على ذات الأصل في القوام، للزم سبق عين الأصل على نفسه. لذلك يعمل ردّ الوجوب في ٢٠٢ بعد ثبوت كون التعيّن مقوِّمًا سابقًا وكون مخصِّصه سابقًا عليه في نفس الرتبة؛ وفي هذا الموضع يمتنع جعل المساوقة في الثبوت دليلًا على أيٍّ من السبقين (اختبار ونتيجة، الرابع، ١٣١؛ والخامس، ١٩٤ و٢٠٢ و٢٠٤ و٢٠٦ و٢٠٧)."
-      },
-      {
-        "para_id": "23350209",
-        "text": "٢٠٩ خذ أيّ شخص عينيّ س، وليكن تعيّنه ش مقوِّمًا عينيًّا يسبقه في أصل تحقّقه. لو كان ش عين س لكان س سابقًا على نفسه، وهو محال في رتبة القوام. فش مغاير لس، وهو بحكم الفرض مقوِّمه في عين جهة أصل التحقّق. ولو كان س واجبًا بالذات لانتفى افتقاره إلى هذا المغاير، مع ثبوته في أصل تحقّقه، فيرتفع فرض الوجوب. ويكفي في هذا الخلف نفس المغايرة والتقوّم بش؛ ووجود مخصِّص آخر لش هو المادّة الزائدة في مسلك ٢٠٢ (فرض وخطوة وردّ فرض، ق٥، المسألة ٤؛ وق٢٣، الرابع، ت٢٢ وت٢٣ و١٢٥–١٢٩؛ والخامس، ١٣٤ و٢٠٢ و٢٠٦)."
-      },
-      {
-        "para_id": "23350210",
-        "text": "٢١٠ نختبر دعوى أنّ لكلّ شخص عينيّ تعيّنًا يسبقه دائمًا في أصل قوامه. لتطبيقها على أصل ١٩٤ وجهان: إن كان التعيّن عين فعليّة الأصل في ذلك التقويم، صار فرض السبق فرضَ تقدّم عين الأصل على نفسه، فيبطل. وإن كان تعيّنًا آخر سابقًا في أصل قوامه، ثبت المقوِّم المغاير بنتيجة ٢٠٩، مع خلوّ الأصل منه في بناء ١٩٤. فتطبيق دعوى السبق الكلّية يستبعد هذا التقويم، بينما يبقى تقويم ١٩٤ مستوفيًا للتعيّن الثبوتي المبيّن في ٢٠٤. فالدعوى الكلّية تضيف إلى ثبوت التعيّن في ٢٠٤ أنّه يسبق الشخص في رتبة أصل القوام المبيّنة في ٢٠٦، وهذا هو الحكم الذي ينافي بناء التقويم (اختبار وردّ فرض، ١٩٤ و٢٠٤ و٢٠٦ و٢٠٨ و٢٠٩)."
-      },
-      {
-        "para_id": "23350211",
-        "text": "٢١١ كلُّ فردٍ عينيٍّ متعيّنٌ في نفس الأمر؛ لأنّ رفع اختصاصه بتحقّقه الشخصي يرفع عينه من حيث هي هذا الفرد (خطوة، ٢٠٤). فإذا ثبت أنّ منشأ اختصاصه مبدأٌ عينيٌّ به تتحصّل هويّته الشخصيّة، امتنع تحقّقها في رتبة القوام قبل ذلك المبدأ، لأنّ فرض حصولها قبله يثبت حصولها مع انتفاء ما ثبت تقوّمها به (فرض وردّ فرض، ٢٠٦). ولو استمدّ ذلك المبدأ أصل تحقّقه من عين الهويّة التي تتقوّم به، لزم التوقّف في الاتجاهين في عين الرتبة، وسبَقَ الشيءُ نفسَه بالتعدّي (فرض وردّ فرض، ق٥، ٣–٧؛ وهذا القسم، ٢٠٧). فالمبدأ العينيّ الذي ثبت به أصل قوام الشخص متقدّم عليه بالذات، وإن قارنه في الوجود؛ وبثبوت هذا التقوّم في أيّ فردٍ يعمل ردّ الوجوب في ٢٠٩. وأصل التقويم في ١٩٤ متعيّنٌ بمادّة ٢٠٤، ويُختبر فيه ثبوت هذا التقوّم على طريق ٢١٠ (نتيجة، ٢٠٧–٢١٠)."
-      },
-      {
-        "para_id": "23350212",
-        "text": "٢١٢ خذ موردًا معتبرًا فيه متحقّق عينيّ. تُستعمل رتبة القوام الحسنة التأسيس وملازمة حصول المشروط لحصول مقوِّمه في المورد نفسه، مع حسم وجود مقوِّم لكلّ موضوع يُفحص. فإن خلا المتحقّق من مقوِّم سابق فهو أصل متحقّق في المورد. وإن ثبت له مقوِّم سابق، لزم حصول ذلك المقوِّم في عين المورد، فيُعمل فيه حكم الاستقراء حتى يُستخرج أصل متحقّق في هذا المورد. وفرض أنّ لكلّ متحقّق فيه مقوِّمًا سابقًا يناقض خلوّ هذا الأصل من المقوِّم؛ لذلك ينتهي السبر القوامي في كلّ مورد مأهول إلى أصل فعليّ، ويُحفظ الأصل طرفًا في البرهان (خطوة وردّ فرض، ق٥، ٢٤؛ وق٢٠، ١٤ و١٥؛ والخامس، ١٩٧ و١٩٩)."
-      },
-      {
-        "para_id": "23350213",
-        "text": "٢١٣ يُعاد بناء النفي على تمييز رتبتين في العموم. في ٢١٢ يُختار المورد أوّلًا ويُستخرج أصلٌ فيه. وفي ١٩٩ يُفرض موضوع معيّن ثابتًا في جميع الموارد، فيُستخرج أصل بعينه ثابتٌ فيها جميعًا؛ وعكس هذا الحكم حاصل بأخذ الأصل نفسه موضوعًا. فعلى شروط ١٩٩، يكافئ وجودُ موضوع مطّرد الثبوت وجودَ أصلٍ واحد مطّرد الثبوت. وبذلك يكون طريق النفي أن يقوم لكلّ أصل شاهد رفعه في مورد معتبر، فيردّ ذلك الشاهد فرض ثبوت الأصل في جميع الموارد. ويُراعى تعيين عين الأصل عند تطبيق الرفع، ويجوز اختلاف مورد الرفع من أصل إلى آخر مع وجود أصل فعليّ في كلّ مورد، كما في بناء ٢٠٠. وفي ١٩٤ يحفظ التقويم عين الأصل في الموردين، فيبقى اعتبار شاهد رفعه هو ما يعالجه هذا الطريق (نتيجة وردّ فرض، ق٩، ٦٦ و٦٩؛ والخامس، ١٣٢ و١٩٤ و١٩٩ و٢٠٠ و٢١٢)."
-      },
-      {
-        "para_id": "23350214",
-        "text": "٢١٤ نبدأ بواقعة عينيّة م ثبت وقوعها في مورد معتبر ورفعها في مورد معتبر آخر، مع حفظ عين الجهة والمرجع. افرض أنّ س ثابتٌ في الموردين، وأنّ نفس ثبوته يكفي لوقوع م فيهما. يلزم من ثبوت س في مورد الرفع وقوع م فيه، فيجتمع وقوعها ورفعها. ويجري الخلف كذلك إن استُخرجت م بسلسلة اشتقاق من لوازم ثابتة للمصدر في الموردين، وكانت كلّ واسطة تكفي لنتيجتها في كليهما؛ إذ يُحفظ الثبوت عند كلّ انتقال إلى أن يثبت الأثر. فيبطل اجتماع فرض الثبوت المطّرد مع هذه الكفاية في جهة الواقعة المتغيّرة (فرض وردّ فرض، ق٩، ٦٦ و٦٩؛ وق٢٠، ١٤ و١٥؛ والخامس، ١٣٣ و١٨٩ و١٩٠)."
-      },
-      {
-        "para_id": "23350215",
-        "text": "٢١٥ يُستخرج موضع انقطاع الكفاية بالاستقراء على رتبة التفسير الحسنة التأسيس. نقارن الموردين، ونفحص لكلّ واقعة وجود واقعة أسبق منها تثبت في الأوّل وترتفع في الثاني، مع حسم ثبوت كلّ واقعة في الثاني. فإن وُجد فرق أسبق من الفرق المفحوص، أُعمل فيه حكم الاستقراء. وإن لم يوجد، كانت كلّ واقعة أسبق ثابتة في المورد الأول ثابتة في الثاني. فنبلغ فرقًا ثابتًا في الأوّل مرتفعًا في الثاني، تبقى فيه جميع مقدّماته الفعليّة الأسبق متحقّقةً في الثاني. فإذا فُرض أنّ جملة من تلك المقدّمات تكفي لإثباته في الثاني، ثبتت الواقعة في مورد رفعها، وهو الخلف. فهذا موضع معيّن يمتنع فيه تفسير الفرق بجملة من مقدّماته الفعليّة الأسبق تكفي له في الموردين (خطوة وردّ فرض، ق٥، ٢٤؛ والخامس، ١٨٩ و٢١٤)."
-      },
-      {
-        "para_id": "23350216",
-        "text": "٢١٦ نختبر هل يكفي فرض وجوب س وحده لإثبات كفاية ٢١٤. في تقويم ١٩٤ يثبت س في الموردين، وتتحقّق مباشرته للأثر في أحدهما وترتفع في الآخر كما في ١٣٥ و١٩٠. وحصول الأثر يستند إلى المصدر مع تحقق المباشرة؛ فيقع في الأول ويرتفع في الثاني مع بقاء المصدر. ففي هذه الصورة تكون المباشرة من جهة الفعل هي مادّة اختلاف الأثر، ويصدق الوجوب المفروض من جهة أصل المصدر في بناء التقويم. ومن ثم يتناول الخلف في ٢١٤ و٢١٥ دعوى كفاية الثابت للمتغيّر بهذه الشروط، ويُعمل ردّ وجوب نفس المصدر إذا ثبت ارتفاع لازم أصل تحقّقه في ١٣٢، أو تقوّمه بمغاير في ١٣٤ (اختبار ونتيجة، ١٣٢–١٣٥ و١٩٤ و١٩٨ و٢١٤ و٢١٥)."
-      }
-    ]
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:07682",
@@ -44361,7 +44283,7 @@
       {
         "run": 1,
         "old": "38 إذن الله الخاص بالتيمية ممتنع مطلقا بمعنى استحالة الجمع بين صفات حقيقية متغايرة قائمة بالذات لا بنفسها وبين نفي الكثرة القوامية وعدم الاستقلال القوامي ودعوى واجب قائم بنفسه من جهة تمام مسماه وهذا كله بلا اعتماد على أجزاء ولا جنس ولا فصل ولا كليات خارجية ولا قياس عرض بجسم (بالاستناد إلى الخطوة 37).",
-        "new": "٣٨ يمتنع الجمع في عين جهة القوام بين استقلال الموضوع في أصل تحقّقه وتوقّف ذلك الأصل على صفات يثبت قيامها به. وأمّا ثبوت الصفات للذات أو قيام الصفات بها في جهة الإسناد، فلا يثبت من نفسه توقّف أصل الذات عليها. تُختبر جهة التوقّف في ٣٦ و٣٧، ويُعمَل التفريق بين قيام الإضافة وقوام الطرف في ق١٢، ١٠–١٧ (نتيجة، ٣٦ و٣٧ وق١٢، ١٠–١٧ وق٢٣، القسم الرابع، ١٢١–١٤٠)."
+        "new": "٣٨ المطلوب: امتناع الله الخاصّ بالتيميّة مطلقًا، بحسب الجمع بين الصفات الحقيقيّة المتغايرة القائمة بالذات ونفي الكثرة القواميّة وعدم الاستقلال القواميّ ودعوى واجب قائم بنفسه من جهة تمام مسمّاه، بلا اعتماد على أجزاء ولا جنس ولا فصل ولا كليّات خارجيّة ولا قياس عرض بجسم. (موضع التحقيق، ٣٦ و٣٧)."
       }
     ],
     "evidence": [
@@ -44371,10 +44293,11 @@
       "document:05757",
       "document:07284",
       "document:07308",
-      "formal/BookProofs.lean#obtaining_of_a_relation_does_not_make_its_source_dependent_on_its_term"
+      "formal/BookProofs.lean#obtaining_of_a_relation_does_not_make_its_source_dependent_on_its_term",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "ضبط نتيجة تطبيق الدور في الصفات على عين رتبة قوام الذات",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:18486",
@@ -45111,7 +45034,7 @@
       {
         "run": 1,
         "old": "134 إذن عنوان واجب الوجود بالذات لا يحصل له مناط صدق.",
-        "new": "١٣٤ عدم استخراج مناط الوجوب من الهوية المفهوميّة أو من وقوع التصديق لا يُنتج نفي كلّ مناط من جهة التحقّق. والصورتان في ١٢٢ و١٢٥ تُفرّقان في هذا التخريج بين سقوط طريق الاستدلال ونفي المصداق (حصيلة، ١٢٢ و١٢٥ و١٣١–١٣٣)."
+        "new": "١٣٤ المطلوب: عنوان واجب الوجود بالذات لا يحصل له مناط صدق. (موضع التحقيق، ١٢٢ و١٢٥ و١٣١–١٣٣)."
       }
     ],
     "evidence": [
@@ -45119,10 +45042,11 @@
       "document:18072",
       "document:18078",
       "document:18080",
-      "formal/BookProofs.lean#truthmaker_of_a_fact_can_precede_recognition_of_that_fact"
+      "formal/BookProofs.lean#truthmaker_of_a_fact_can_precede_recognition_of_that_fact",
+      "review/scope-diagnostics-relocated.md"
     ],
-    "inference_effect": "تصحيح الدور المزعوم بتعيين اتجاه استقلال جهة الصدق عن فعل التصديق",
-    "dependent_review": "review/chapter-one-foundations.md#إصلاح-الانتقال-إلى-نفي-الواجب"
+    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
+    "dependent_review": "review/scope-diagnostics-relocated.md"
   },
   {
     "locator": "document:18249",
