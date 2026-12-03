@@ -17,17 +17,16 @@ theorem no_reply_erases_rank_deficit {W A : Type}
   obtain ⟨w,b,t⟩ := contrary
   exact rank_deficit (absolute w) a (unique w b) other different (erases w b t)
 
-def shift (n : Nat) : {m : Nat // m ≠ 0} :=
-  ⟨n.succ, Nat.succ_ne_zero n⟩
+def shift (n : Nat) : Nat := Nat.succ n
 
-theorem shift_injective : ∀ a b, shift a = shift b → a = b := by
-  intro a b h
-  exact Nat.succ.inj (congrArg Subtype.val h)
+theorem shift_injective : ∀ a b, shift a = shift b → a = b :=
+  fun _ _ h => Nat.succ.inj h
 
-theorem shift_surjective : ∀ m : Nat, m ≠ 0 → ∃ a : Nat, (shift a).val = m :=
-  Nat.rec (motive := fun m => m ≠ 0 → ∃ a : Nat, (shift a).val = m)
-    (fun nonzero => False.elim (nonzero rfl))
-    (fun n _ _ => Exists.intro n rfl)
+theorem shift_surjective : ∀ m : Nat, m ≠ 0 → ∃ a : Nat, shift a = m := by
+  intro m
+  exact Nat.casesOn (motive := fun k => k ≠ 0 → ∃ a : Nat, shift a = k) m
+    (fun no => False.elim (no rfl))
+    (fun n _ => ⟨n, rfl⟩)
 
 open WaslFasl.FoundationCutReconstruction
 

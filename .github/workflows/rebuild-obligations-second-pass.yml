@@ -56,9 +56,8 @@ jobs:
           old = "حالة استكمال الملازمات الكمية والرتبية: مرشحات قبل فحص النواة وتوليد وورد."
           assert old in s
           p.write_text(s.replace(old, f"حالة استكمال الملازمات الكمية والرتبية: نجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ الصيغ وأجزاء الحزمة. لم تفحص الصفحات بصريًا."))
-          p = Path("review/open-issues.md")
-          s = p.read_text()
-          p.write_text(s + "\nاستُكملت ملازمات محددة في الإلزامات ٣ و٦ و١١ و١٣ في [دفتر الاستكمال](obligations-second-pass.md). لا تُعاد الملازمات المثبتة، وتبقى بقية الجهات والاعتراضات في دفتر التحقيق.\n")
+          p = Path("review/obligations-author-closure.md")
+          p.write_text(p.read_text() + f"\nنجح فحص الدفعة الثانية على {proofs} تصريحًا واعتمدت {count} فقرة؛ حالة الإغلاق الإداري محفوظة.\n")
           p = Path("review/accepted-edits.md")
           p.write_text(p.read_text() + f"\n## استكمال الملازمات الكمية والرتبية\n\nأُعيد تحرير {count} فقرة وحُفظت المراسي. نجح فحص {proofs} تصريحًا. [التقرير](obligations-second-pass.md).\n")
           p = Path("review/obligations-second-pass.md")
@@ -71,7 +70,7 @@ jobs:
           test "$(git branch --show-current)" = main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- formal/BookProofs.lean formal/scope.tsv edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/obligations-second-pass.md review/obligations-second-pass-verification.txt
+          git add -- formal/BookProofs.lean formal/scope.tsv edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/obligations-author-closure.md review/obligations-second-pass.md review/obligations-second-pass-verification.txt
           git commit -m "Apply verified obligations second pass"
           git push origin HEAD:refs/heads/main
 
@@ -80,3 +79,5 @@ jobs:
 # Recheck value-level surjectivity without propositional extensionality.
 
 # Direct recursor proof of surjectivity; no equation compiler.
+
+# Direct value-level successor proof; preserve author closure of review scope.
