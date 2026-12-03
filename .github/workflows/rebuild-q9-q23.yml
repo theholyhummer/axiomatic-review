@@ -1,4 +1,5 @@
 name: Rebuild verified Q9 and Q23 manuscript on main
+# Retry after correcting the identity substitution in the kernel proof.
 on:
   push:
     branches: [main]

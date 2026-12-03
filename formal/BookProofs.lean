@@ -9335,7 +9335,7 @@ theorem strict_prior_of_intrinsic_subject_is_impossible {A : Type}
   cases split a with
   | inl same =>
     cases same
-    exact irreflexive a earlier
+    exact irreflexive _ earlier
   | inr distinct => exact independent a distinct earlier
 
 -- Section V: simultaneous necessary conditions, not only individual witnesses.
