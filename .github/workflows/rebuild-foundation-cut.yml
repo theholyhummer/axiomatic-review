@@ -69,3 +69,5 @@ jobs:
           git add -- edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/foundation-cut-reconstruction.md review/foundation-cut-verification.txt
           git commit -m "Apply verified foundation cut reconstruction"
           git push origin HEAD:refs/heads/main
+
+# Retry after renaming a reserved Lean token.

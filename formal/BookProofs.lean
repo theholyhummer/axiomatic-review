@@ -9755,8 +9755,8 @@ theorem represented_subject_has_absence_witness
   have both := pure_witness_representation_preserves_both_poles
     values (theory s) (fun r => ∃ w, present w s ↔ r) (pure s)
     (representation s) ⟨present world s, world, Iff.rfl⟩
-  obtain ⟨w, matches⟩ := both.2
-  exact ⟨w, matches.mp⟩
+  obtain ⟨w, agreement⟩ := both.2
+  exact ⟨w, agreement.mp⟩
 
 end WaslFasl.RealizationWitnessReconstruction
 
