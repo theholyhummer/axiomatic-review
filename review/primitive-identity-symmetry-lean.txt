@@ -1,0 +1,119 @@
+
+namespace WaslFasl.PrimitiveIdentitySymmetry
+
+theorem exclusive_identity {A : Type} (s p q : A)
+    (different : p ≠ q) (assigned : p = s) : q ≠ s := by
+  intro other
+  exact different (assigned.trans other.symm)
+
+-- A test index may stand for any already specified unary, relational,
+-- or quantified condition of the candidate occurrence.
+inductive EvidenceFormula (I : Type) where
+  | atom : I → EvidenceFormula I
+  | bottom : EvidenceFormula I
+  | both : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+  | either : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+  | implies : EvidenceFormula I → EvidenceFormula I → EvidenceFormula I
+
+def eval {A I : Type} (test : I → A → Prop) (x : A) : EvidenceFormula I → Prop
+  | .atom i => test i x
+  | .bottom => False
+  | .both f g => eval test x f ∧ eval test x g
+  | .either f g => eval test x f ∨ eval test x g
+  | .implies f g => eval test x f → eval test x g
+
+theorem formula_invariance {A I : Type} (test : I → A → Prop) (p q : A)
+    (symmetry : ∀ i, test i p ↔ test i q) (f : EvidenceFormula I) :
+    eval test p f ↔ eval test q f := by
+  induction f with
+  | atom i => exact symmetry i
+  | bottom => exact Iff.rfl
+  | both f g hf hg =>
+    exact ⟨fun h => ⟨hf.mp h.1, hg.mp h.2⟩,
+      fun h => ⟨hf.mpr h.1, hg.mpr h.2⟩⟩
+  | either f g hf hg =>
+    exact ⟨Or.imp hf.mp hg.mp, Or.imp hf.mpr hg.mpr⟩
+  | implies f g hf hg =>
+    exact ⟨fun h a => hg.mp (h (hf.mpr a)),
+      fun h a => hg.mpr (h (hf.mp a))⟩
+
+-- Equality concerns numerical references, not occurrence labels.
+-- The no-arbitrary-split premise is derived for every defined test.
+theorem symmetric_definition_impossible {A R I : Type}
+    (test : I → A → Prop) (referent : A → R) (s : R) (p q : A)
+    (different : referent p ≠ referent q)
+    (symmetry : ∀ i, test i p ↔ test i q)
+    (assigned : referent p = s) :
+    ¬ ∃ f : EvidenceFormula I, ∀ x, eval test x f ↔ referent x = s := by
+  intro h
+  obtain ⟨f, defines⟩ := h
+  have hp : eval test p f := (defines p).mpr assigned
+  have hq : eval test q f := (formula_invariance test p q symmetry f).mp hp
+  exact different (assigned.trans ((defines q).mp hq).symm)
+
+theorem separating_evidence {A R I : Type}
+    (test : I → A → Prop) (referent : A → R) (s : R) (p q : A)
+    (different : referent p ≠ referent q) (assigned : referent p = s)
+    (f : EvidenceFormula I) (defines : ∀ x, eval test x f ↔ referent x = s)
+    (split : ∀ x : Prop, x ∨ ¬ x) :
+    ∃ i, ¬ (test i p ↔ test i q) := by
+  cases split (∃ i, ¬ (test i p ↔ test i q)) with
+  | inl yes => exact yes
+  | inr no =>
+    exfalso
+    apply symmetric_definition_impossible test referent s p q different _ assigned
+    · intro i
+      cases split (test i p ↔ test i q) with
+      | inl yes => exact yes
+      | inr neq => exact False.elim (no ⟨i,neq⟩)
+    · exact ⟨f,defines⟩
+
+-- Audit only: none is the first occurrence; some false and some true
+-- are two simultaneous later occurrences. Their numerical references
+-- are not their occurrence labels.
+def stage : Option Bool → Nat
+  | none => 0
+  | some _ => 2
+
+def swapOccurrence : Option Bool → Option Bool
+  | none => none
+  | some b => some (!b)
+
+def numericalRef : Option Bool → Bool
+  | none => false
+  | some b => b
+
+theorem swap_involutive : ∀ x, swapOccurrence (swapOccurrence x) = x := by
+  intro x
+  cases x with
+  | none => rfl
+  | some b => cases b <;> rfl
+
+theorem swap_preserves_stage : ∀ x, stage (swapOccurrence x) = stage x := by
+  intro x
+  cases x <;> rfl
+
+theorem swap_preserves_occurrence_equality (x y : Option Bool) :
+    swapOccurrence x = swapOccurrence y ↔ x = y := by
+  constructor
+  · intro h
+    exact (swap_involutive x).symm.trans
+      ((congrArg swapOccurrence h).trans (swap_involutive y))
+  · intro h
+    exact congrArg swapOccurrence h
+
+theorem no_middle_occurrence : ∀ x, stage x ≠ 1 := by
+  intro x
+  cases x <;> decide
+
+theorem primitive_reference_breaks_base_symmetry :
+    swapOccurrence none = none ∧
+    swapOccurrence (some false) = some true ∧
+    (∀ x, stage (swapOccurrence x) = stage x) ∧
+    (∀ x, stage x ≠ 1) ∧
+    numericalRef (some false) = numericalRef none ∧
+    numericalRef (some true) ≠ numericalRef none ∧
+    numericalRef (some false) ≠ numericalRef (some true) := by
+  exact ⟨rfl,rfl,swap_preserves_stage,no_middle_occurrence,rfl,by decide,by decide⟩
+
+end WaslFasl.PrimitiveIdentitySymmetry
