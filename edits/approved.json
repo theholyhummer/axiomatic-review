@@ -5426,15 +5426,18 @@
       "document:02812",
       "document:02813",
       "document:02814",
-      "document:02815"
+      "document:02815",
+      "document:02816",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md",
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md",
     "runs": [
       {
         "run": 1,
         "old": "10 بقي الانتهاء الى ا (بالاستناد الى الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9).",
-        "new": "10 الإلزام بق يثبت حقّ قبولها الفعلي من عرض الخطوة 1 وحاصل المبرهنة 1، ووجود أ في شبكة ذلك الحق هو نتيجة تطبيق م5 عليه. تنبيه المصادرة. الخطوات 7 إلى 9 ترد جهات كفاية الوصلات والوقف، ومأخذ وجود أ م5، فيتبع تمامه في موضعه (خطوة، 1 و3 و6 إلى 9 وم5)."
+        "new": "١٠ في فرض خلو شبكة ق من أصل غير منقول، أنشئ المجال الذي يبلغ أعضاؤه أصلًا كما في قبلي ٢، المبرهنة ٨، ١٥. المجال مغلق تحت كل نقلة غير خالية المصادر وحافظ لأصول الشبكة. فإذا لزم ق من جميع مواد إلزامه في كل مجال حافظ لها، لزم ثبوت ق في هذا المجال مع انتفائه فيه بفرض خلو مساره من أصل، وهو محال. وتُفحص جهة هذا اللزوم بحسب عين الحق المستعمل في الإلزام. (قبلي ٢، المبرهنة ٨، ١٥–١٨، م٥)."
       }
     ]
   },
@@ -15009,7 +15012,7 @@
       {
         "run": 1,
         "old": "5 فيتعين اتجاه الاعتماد الواحد (بالاستناد إلى الخطوتين 2 و4).",
-        "new": "5 فإذا استعملت صلاحية التحويل المثبتة في ٣ في دليل لاحق، كان إدخالها على هذا الوجه بريئًا من إحداث الدور في جهة الاستناد المعينة. تنبيه المصادرة. يفحص استعمال د بخصوصه بتتبع تسويغ مقدماته، فقد يوجد طريق عكسي عبر مقدمة متوسطة وإن خلا الموضع من إحالة مباشرة إلى التأسيسية (نتيجة، ٢ إلى ٤ وق٥ ٣ و٤)."
+        "new": "٥ إذا ثبتت صلاحية التحويل من د ومواد ت٣ كما في ٣، ثم استعملت في دليل التأسيسية، ففرض الدور في عين هذا الاستعمال يستلزم أن تقع نتيجة التأسيسية في مادة التحويل السابق ولو بواسطة. مادة التحويل مبنية من د وعمليات حفظه ورد الفرض، فيقابل فرض المسار العكسي بمادة الاشتقاق المحفوظة. وعند استعمال د بعينه يُتتبّع تسويغ مقدماته كي لا تدخل نتيجة التأسيسية فيها (٢–٤ وق٥، ٣ و٤، وتنويه الدور قبل ت٤)."
       }
     ],
     "evidence": [
@@ -15019,10 +15022,14 @@
       "document:00672",
       "document:00673",
       "formal/BookProofs.lean#q6_added_use_preserves_acyclicity_iff",
-      "formal/BookProofs.lean#absence_of_direct_return_does_not_rule_out_cycle"
+      "formal/BookProofs.lean#absence_of_direct_return_does_not_rule_out_cycle",
+      "document:00675",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop.propositional_soundness",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.Completion.q5_transform_without_foundational_judgment"
     ],
-    "inference_effect": "ضبط شرط عدم الدور في التطبيق وتعيين الطريق غير المباشر",
-    "dependent_review": "review/preliminaries-minus-one.md#مقابلة-التحويل-والتأسيسية-والدور"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:00676",
@@ -18494,7 +18501,7 @@
       {
         "run": 1,
         "old": "15 فيثبت ح0 ويسلب ح0 من جهة كونه حق قبول مؤسساً في الشبكة نفسها (بالاستناد إلى الخطوتين 1 و14).",
-        "new": "15 أ. ويمكن اختبار مجموع جهات النقل بأن تُعيَّن الحقوق المستقلة المحققة وكل قاعدة يثبت بها حق من اجتماع مصادرها، ثم يمتحن لزوم حق ح0 من هذه المواد في كل تقدير يحفظها. فخذ تقديرًا يثبت الحق فيه إذا ابتدأ بحق مستقل محقق أو تكوَّن بتطبيق قاعدة على جميع مصادرها المبرهنة في التقدير نفسه. يحمل هذا التقدير المواد المفروضة، وكل ثبوت فيه يعيّن أصلًا بطريق الاستقراء على تكوّنه. فالابتداء يعيّن الأصل، وفي النقل يُؤخذ مصدر من المواد التي أثبتتها القاعدة، ويمد المسار من الأصل الذي عيّنه اشتقاق المصدر إلى الحق المنقول (نتيجة وسيطة، تعريف أ، المبرهنة 4، و12 إلى 14). ب. تنبيه المصادرة. توقف هذا الطريق على ثبوت استيعاب المواد لجهات حق ح0 وعلى أن حقه يستتبع تحققه في كل تقدير يحفظها، وعلى أن كل قاعدة نقل لها مصدر. مجرد وقوع الحق في تقدير وافٍ بالوصلات يجامع أن يكون لكل عضو مصدران أسبق منه وأن تخلو الشبكة الفعلية من أصل، ولو لم تعد أي وصلة إلى عضو سابق (فحص المأخذ، 1 و9 و10 و12، تعريف ن)."
+        "new": "١٥ لنفرض استلزام حق ح٠ من جميع الأصول ومواد النقل المثبتة، مع سلب كل أصل يمكن بلوغه من ح٠ في شبكة استناده (فرض خلف). نعين مجالًا لكل حق يتصل بأصل غير منقول إما بنفسه وإما بعلاقات النقل. كل أصل داخل هذا المجال ابتداءً. وكل نقلة ذات مقدمات غير خالية، إذا حصلت جميع مقدماتها في المجال، حصلت نتيجتها فيه: يؤخذ مصدر من مقدماتها ويضم طريق أصله إلى وصلة النقل. يصح هذا مهما بلغ عدد المقدمات، لأن فرض حصول جميعها يستوعب المصدر المختار. فيكون المجال حافظًا للأصول مغلقًا تحت كل قواعد النقل المفروضة، وينتفي ح٠ منه بفرض الخلف. فيلزم ثبوت ح٠ في كل مجال حافظ للمواد وانتفاؤه في هذا المجال بعينه (تناقض، تعريف أ وتعريف ن، المبرهنة ٤، ٨–١٤)."
       }
     ],
     "evidence": [
@@ -18506,10 +18513,13 @@
       "document:02551",
       "document:02623",
       "document:02624",
-      "document:02745"
+      "document:02745",
+      "document:02625",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "طريق شرطي يستخرج الأصل من اللزوم الشبكي الكلي ويفحص النقل المشترك من مصادر متعددة",
-    "dependent_review": "review/five-proof-repairs.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:02626",
@@ -18520,7 +18530,7 @@
       {
         "run": 1,
         "old": "16 وهذا محال (بالاستناد إلى قبلي -1 ت1، قبلي -1 ت2).",
-        "new": "16 واستعمال حكم متعيّن ووجه لزوم ومعيار في البرهان يعيّن الوظائف العاملة في ذلك الفعل. ولكي يثبت به أ يلزم تعيين قضية لها حق فعلي في شبكة تسويغ ح0، وإثبات سلب استمداد حقها بواسطة ن في تلك الشبكة. وكون الوظيفة مستعملة في الحكم عينه لا يقوم مقام هذين الشاهدين. (خطوة في فحص مسلك الوظائف، 1، 3، قبلي صفر المبرهنة صفر الخطوات 7 إلى 11)."
+        "new": "١٦ في التسويغ بالمجموع، إما أن يكون للمجموع حق مستقل عن النقل بين أعضائه فيكون مصدرًا غير منقول في عين الجهة، وإما أن تكون جهته قاعدة نقل عاملة بمقدمات. فإن خلت مقدماتها كانت مادتها المثبتة أصلًا في الاستناد، وإن لم تخل دخلت في حكم ١٥ ولو كثرت. وأما تحقق جميع الحقوق محليًّا في شبكة بلا أصل فلا يحقق استلزامها من موادها، لأن مجال ١٥ يحقق المواد ويسلب الحق الذي لا يبلغ أصلًا (حصر بحسب مادّة المصدر، ١٥، تعريف أ ون)."
       }
     ],
     "evidence": [
@@ -18531,10 +18541,13 @@
       "document:01049",
       "document:02507",
       "document:02611",
-      "document:02613"
+      "document:02613",
+      "document:02626",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:02627",
@@ -18545,7 +18558,7 @@
       {
         "run": 1,
         "old": "17 فيسقط فرض خلو الشبكة من أ (بالاستناد إلى قبلي -1 ت3).",
-        "new": "١٧ إذا ثبت الأصل في ١٤، أو لزم الحق من مجموع المواد المستوفاة في ١٥ أ، دخل الأصل تحت نفي الخطوة ٢ في عين الشبكة والجهة فيردّه. وتحقيق حسن تأسيس الاستناد أو لزوم الحق من تمام مواده لكل مورد هو موضع عموم البرهان. وشاهد ١٥ ب يحقّق فعليّة الحق مع جميع الوصلات المحليّة وغياب الأصل، فيمتنع استخراج عموم حسن التأسيس من هذه الوصلات وحدها (نتيجة، ٢ و١٢–١٥)."
+        "new": "١٧ إذا كان ح٠ مستلزمًا من مجموع الأصول ومواد النقل الداخلة في إلزامه، بطل فرض خلو شبكة استناده من أصل متصل به، بتطبيق ١٥ و١٦ دون افتراض تناهي الشبكة أو حسن تأسيس ترتيبها. ويُعرف حق الإلزام من جهة استلزامه، ويُعرف وقوع القبول من جهة حصوله؛ فلا يُجعل حصول الثاني شاهدًا على تمام مادة الأول (نتيجة، ٢ و١٥ و١٦)."
       }
     ],
     "evidence": [
@@ -18555,10 +18568,13 @@
       "document:02625",
       "document:02626",
       "document:02622",
-      "formal/BookProofs.lean#well_founded_actual_right_has_reaching_nontransferred_right"
+      "formal/BookProofs.lean#well_founded_actual_right_has_reaching_nontransferred_right",
+      "document:02627",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "إبراز موضع الشرط الباقي للعموم بعد استيفاء البرهان في مورده",
-    "dependent_review": "review/preliminaries-two.md#بسط-حق-النقل-بجميع-مقدماته"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:02628",
@@ -18569,7 +18585,7 @@
       {
         "run": 1,
         "old": "18 فيثبت وجود أ واحد على الأقل في كل شبكة تسويغ تؤسس حق قبول فعلياً (بالاستناد إلى الخطوات 1 إلى 17).",
-        "new": "١٨ اختبار المطلوب العام. في ١٤ يثبت الأصل من الترتيب المستوفي، وفي ١٥ ب تتحقّق الوصلات المحليّة وحقّ ح٠ مع غياب الأصل في شبكة لادوريّة. لو أُخرج الأصل من هذه المواد المحليّة لكل شبكة، خرج في نفس تقويم ١٥ ب الذي خلا منه. فالحكم المستفاد في ١٤ يتبع مادة حسن التأسيس المعمول بها في ١٢ و١٣ (نتيجة، ١ و١٢–١٥ و١٧)."
+        "new": "١٨ يعمّ برهان ١٥ القواعد ذات المقدمات المتناهية وغير المتناهية، ويعم القواعد التي تتضمن النقل المشترك بين جميع مقدماتها. فلو جُعل عدم وجود نهاية لبعض المسارات مسقطًا لحكم ١٧، لزم أن لا يكون المجال المنشأ في ١٥ مغلقًا تحت نقلةٍ من هذه القواعد؛ وكل نقلة تعمل بجميع مقدماتها الداخلة فيه تحفظ الانتماء إليه كما ثبت في ١٥. فيثبت الإغلاق ويسلب في عين المجال (١٥–١٧). وأما شبكة تحقق الحقوق فيها محليًا مع غياب الأصل فيصحّ فيها التمييز بين تحقق الإغلاق ولزوم حق ح٠ من مجموع مادته."
       }
     ],
     "evidence": [
@@ -18580,10 +18596,13 @@
       "document:02623",
       "document:02624",
       "document:02625",
-      "formal/BookProofs.lean#local_transfer_does_not_force_a_basis"
+      "formal/BookProofs.lean#local_transfer_does_not_force_a_basis",
+      "document:02628",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:02629",
@@ -18594,7 +18613,7 @@
       {
         "run": 1,
         "old": "19 فثبتت التأسيسية في محل هذا الباب (بالاستناد إلى المبرهنة 3، المبرهنة 5، المبرهنة 6، المبرهنة 7).",
-        "new": "19 إثبات التأسيسية في محل هذا الباب تابع لتمام الخاتمة العامة. الثابت من المبرهنات 5 و6 و7 هو رد كفاية الوصلات الدائرة والممتدة والوقف بلا حق في إنشاء الحق، والثابت من الخطوة 14 تعيين أصل في مورد المسلك المثبت فيها. (بيان رتبة الاستدلال، 14، 17، المبرهنات 5 و6 و7)."
+        "new": "١٩ المطلوب: كل حق قبول فعلي مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلًا غير منقول واحدًا على الأقل. ثبت استخراج الأصل من لزوم الحق في جميع المجالات الحافظة لأصوله ومواد نقله في ١٥–١٨، دون افتراض تناهي مصادر القواعد أو حسن تأسيس الشبكة كلها. (نتيجة المسلك، المبرهنات ٤–٧ و١٥–١٨)."
       }
     ],
     "evidence": [
@@ -18603,10 +18622,13 @@
       "document:02599",
       "document:02624",
       "document:02627",
-      "document:02628"
+      "document:02628",
+      "document:02629",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:02701",
@@ -25567,7 +25589,7 @@
       {
         "run": 1,
         "old": " فهذا يرد على دعوى الدور والتسلسل داخل شبكة القضايا، بأن علاقة الاستناد مرتبة، ",
-        "new": "الجهة التي يتناولها جواب الدور هنا هي ترتيب الاستناد المبين في الدليل. في إثبات ت٣ تؤخذ مادة النقيض من ت١ ومادة المحال من ت٢، ويؤخذ الحذف واستبقاء د من القضيتين صفر ٦ وصفر ٧. فإذا كانت كل حافة في هذا الاشتقاق من مستند سابق الرتبة إلى مستفيد لاحق الرتبة، حفظ التعدي سبق المستند على امتداد الطريق، وامتنع عوده إلى مرتبته الأولى. والرجوع إلى مستندات أسبق رتبة في تقديم مرقّم بأعداد طبيعية ينقطع، إذ تنقص الرتبة في كل رجوع. وينتهي إثبات وقوع الشاهد المكتوب إلى نفس الحكم في صفر ١، بينما يستند عموم القضية إلى تحليل الحكم الاعتباطي فيها (خطوة، القضية صفر ١ الخطوات ١ إلى ٥ وت٣ الخطوات ١ إلى ٧)."
+        "new": "التعريفات: ت* مادة الاستناد هي القضية الداخلة في اشتقاق النتيجة بما لها من حقّ في ذلك السياق، وعمل الاستناد هو تطبيق الانتقال على تلك المادة. لنفرض اتحادهما في الوظيفة: فالمادة، من حيث هي قضية، إما متحقّقة قبل التطبيق في رتبة الاستعمال أو لا. إن انتفت المادة انتفى التطبيق المعين عليها، وإن ثبتت جاز أخذها مدخلًا للتطبيق مع تمييز المدخل عن حاصل التطبيق. فلا يتعيّن من إدخال المادة مجردًا ما حصل من تركيبها؛ وتتعيّن وظيفة كل منهما بحسب عين ما يؤدّيه. (تعيين محلّ الفرق بين القضية والعملية، من غير فرض صحة جميع العمليات)."
       },
       {
         "run": 2,
@@ -25614,10 +25636,14 @@
       "document:00533",
       "document:00534",
       "formal/BookProofs.lean#displayed_rank_orders_every_dependency",
-      "formal/BookProofs.lean#displayed_rank_precludes_unending_descent"
+      "formal/BookProofs.lean#displayed_rank_precludes_unending_descent",
+      "document:00380",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop.propositional_soundness",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.Completion.q5_transform_without_foundational_judgment"
     ],
-    "inference_effect": "تعيين سبب انتفاء الدور والتسلسل في الاشتقاق المرتب وتمييز شاهد الوقوع من عموم الحكم",
-    "dependent_review": "review/preliminaries-minus-one.md#مقابلة-التحويل-والتأسيسية-والدور"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:00392",
@@ -30008,7 +30034,7 @@
       {
         "run": 1,
         "old": "83 الأقسام الممكنة للمعطى بحسب السلب والإيجاب: إمّا عدم محض وإمّا خال من كل تعين وإمّا علم بالفعل أو صورة إدراكية تامة وإمّا صورة مأخوذة منه تامة وإمّا مسقط بالكلية وإمّا طرفية منشأها الربط وحده وإمّا صورة بالمقايسة الطبيعية وإمّا صورة باتحاد الطبيعي والإدراكي وإمّا وعي بلا طرف وإمّا استجابة بلا ثبوت ذهني وإمّا مناسبة تهيئة ذات تعين إعدادي (حصر).",
-        "new": "٨٣ الأوجه المفحوصة فيما سبق تتعلّق بأصل وجود المعطى، وتعيّنه في جهة التعلّق، وجهة حصول الصورة، ووظيفة المعطى في إعداد الإدراك. وقد تجتمع جهات من هذه الأوجه في تفسير واحد، فيُختبر كلّ وجه بحسب عين المحمول الذي يُدّعى له (مقابلة موادّ التقسيم، الأقسام الأوّل إلى الحادي عشر)."
+        "new": "٨٣ الحصر في وظيفة المعطى بحسب سؤالين: هل يهيئ التعلّق؟ وهل يمد الفعل بمضمونه؟ فإما (أ) التهيئة والإمداد، وإما (ب) التهيئة وسلب الإمداد، وإما (ج) سلب التهيئة والإمداد، وإما (د) سلبهما. الحصر باستيفاء سلب كل جهة وإيجابها مع كل طرف من الجهة الأخرى (م١ وم٢، ٨ و١٣ و٢٠ و٢٦)."
       }
     ],
     "evidence": [
@@ -30016,10 +30042,13 @@
       "document:03962",
       "document:03971",
       "document:04006",
-      "document:04033"
+      "document:04033",
+      "document:04043",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.transmitted_content_does_not_identify_its_acts",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04044",
@@ -30030,7 +30059,7 @@
       {
         "run": 1,
         "old": "84 كونه عدماً محضاً باطل (بالاستناد إلى الخطوة 13)، وكونه خالياً من كل تعين باطل (بالاستناد إلى الخطوة 8)، وكونه علماً أو صورة تامة باطل (بالاستناد إلى الخطوة 22)، وكون الصورة الإدراكية مأخوذة منه بما هي تامة باطل (بالاستناد إلى الخطوة 29)، وإسقاطه بالكلية باطل (بالاستناد إلى الخطوة 35)، وكون الربط ينشئ طرفيه بلا تميز سابق باطل (بالاستناد إلى الخطوة 43)، وكون الطبيعي صورة إدراكية بذاته باطل (بالاستناد إلى الخطوة 53)، وكون الوعي بلا طرف ناقضاً باطل (بالاستناد إلى الخطوة 59)، وكون الاستجابة حكماً بلا ثبوت ذهني باطل (بالاستناد إلى الخطوة 69)، وكون المقايسة أو الانطباع أو التفعيل صورة تامة باطل (بالاستناد إلى الخطوة 82).",
-        "new": "٨٤ انتفاء كلّ تعيّن يسلب جهة اختصاص التعلّق، فثبت القدر الإعداديّ بحسب ٨ و١٣. وتُفحص في ٢٦ هوية الصورة الحاصلة ومأخذ تعيّنها في جهة الإدراك. (٨ و١٣ و٢٠ و٢٦)."
+        "new": "٨٤ ينتقض ج ود بثبوت القدر الإعدادي في ٨ و١٣. وفي أ وب ينفصل تحقق المعطى عن حصول فعل الأخذ: لو كان المعطى عين الفعل الحادث لثبت ذلك الفعل قبل حدوثه بثبوت المعطى ولزم ثبوته وسلبه في المورد السابق، مع جواز اتحاد المحتوى. وتثبت بهذا مغايرة فعل الإدراك للمعطى من جهة تحققه العددي (م١، ٢٠ و٢٦–٢٩)."
       }
     ],
     "evidence": [
@@ -30040,10 +30069,13 @@
       "document:03975",
       "formal/BookProofs.lean#prior_data_can_precede_a_distinct_act",
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:04044",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.transmitted_content_does_not_identify_its_acts",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04045",
@@ -30531,7 +30563,7 @@
       {
         "run": 1,
         "old": "25 إذن لا يتحقق م0 من مجموع الوسائط بما هي وسائط بلا أصل (بالاستناد إلى الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24).",
-        "new": "٢٥ المطلوب امتناع تحقّق م٠ من مجموع الوسائط بما هي وسائط بلا أصل. فإن ثبتت للمجموع جهة الإعطاء من غير سابق تحقق الأصل في هذا الفرع، ويُبحث افتقار المجموع في جهة الإعطاء نفسها وفق ١٧ و٢١–٢٤. (موضع التحقيق)."
+        "new": "٢٥ لنفرض أن جملة الأصول ومواد الإعطاء تستلزم تحقق م٠ في كل تقويم حافظ لها، مع سلب كل أصل في مسار قيامه. المجال المؤلف مما يبلغ أصلًا بطريق الإعطاء يحفظ الأصول ويغلق تحت قواعد الإعطاء ذات المقدمات غير الخالية: إذا دخلت جميع مقدمات نقلة، دخلت نتيجتها بإلحاق طريق إحدى مقدماتها بهذه النقلة، كما في قبلي ٢، المبرهنة ٨، ١٥. ولزم من فرض الاستلزام دخول م٠ في المجال، ومن فرض سلب الأصل خروجه عنه (م١). وإذا كانت هيئة المجموع نفسها ذات جهة إعطاء مستقلة، كانت أصلًا في هذه الجهة (٢١). يتعلق هذا التطبيق بكفاية مجموع مواد الإعطاء في عين الجهة، ويُفصل عن مجرد تحقق الروابط المحلية في ١٧."
       }
     ],
     "evidence": [
@@ -30544,10 +30576,13 @@
       "document:04387",
       "formal/BookProofs.lean#grounded_item_is_a_basis_or_reaches_one",
       "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:04390",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04493",
@@ -30669,7 +30704,7 @@
       {
         "run": 1,
         "old": "41 إن أنشأ مرجعيته من نفس الحكم لزم الدور المذكور في معيار الصدق (بالاستناد إلى الخطوة 37)، والتسلسل محال أيضاً لعدم وجود بداية، فالدور والتسلسل ",
-        "new": "٤١ يمكن استنتاج المطابقة العينيّة من هذه البيانات بالضبط إذا اتّحد حكم المطابقة في كلّ تقويمين اتّحدا في تلك البيانات. فلو قام معيار على هذه البيانات وحدها، لزم تساوي حكمه في التقويمين المتّفقين فيها. وفي العكس، اجعل المعيار ثبوت المطابقة في تقويم يُعطي عين البيانات، فينتقل ثبوتها إلى المورد بمقتضى حفظ النتيجة، ويكون نفس المورد شاهدًا حين تطابق دعواه الخارج. وتقويما ٤٠ ينقضان هذا الحفظ في مادة التقرير والظهور والقاعدة وحدها، فيُردّ استخراج المطابقة من تلك المادة (برهان الاتجاهين وتطبيق النقض، ٣٥ و٤٠، ت١١)."
+        "new": "٤١ إذا كان صدق الحكم متوقفًا على نفس صحته، وكانت صحة تلك النسبة متوقفة على نفس الصدق في جهة قوام صارم، لزم بالتعدي سبق الشيء لنفسه (ق٥، القسم الأول، ٣–٥). وأما اجتماع وقوع الحكم مع شرط آخر يعيّن تصحيحه، فيتحقق معه التغاير بين وقوعه وصدقه كما في ٣٥ و٣٧. فالممتنع عين الدور القوامي، ويُفحص استقلال الجهة من عين شرطها لا من مجرد تغايرها عن الفعل."
       },
       {
         "run": 2,
@@ -30688,10 +30723,14 @@
       "document:04499",
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
-      "formal/BookProofs.lean#recoverable_from_data_iff_invariant"
+      "formal/BookProofs.lean#recoverable_from_data_iff_invariant",
+      "document:04500",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
     ],
-    "inference_effect": "إقامة البرهان على مادته المعينة مع توثيق مآخذه ومقدار ما يتعدى مورده",
-    "dependent_review": "review/chapter-one-foundations.md#مآخذ-البرهان-والقضية-١١"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04502",
@@ -30885,7 +30924,7 @@
       {
         "run": 1,
         "old": "9 إن لم يكف فعل الحكم في الصدق لم يكن المعيار متقوماً بفعل الوعي فيلزم تقوم ولا تقوم في ",
-        "new": "٩ إذا لم يكف فعل الحكم وحده، ثبت أنّ معه جهة أخرى مؤثّرة. وقد تكون له مع تلك الجهة مدخليّة في النتيجة: يحصل التصحيح باجتماعهما، وينتفي بانتفاء أيّ منهما. فيردّ هذا البناء الانتقال من عدم الكفاية إلى عدم كلّ مدخليّة (اختبار الكفاية واللزوم، ٦–٨)."
+        "new": "٩ إن لم يكف فعل الحكم في الصدق، انتفت كفايته وحده. فإن كان فعل الحكم شرطًا في النسبة مع شرط مغاير، صحّ إخفاق الحكم عند رفع الشرط المغاير مع حفظ فعل الحكم. وإن لم يكن شرطًا ثبت انفكاك جهة التصحيح عنه. ملاك رد الكفاية ثبوت الإخفاق، وملاك رد الشرطية حفظ المقوَّم عند رفع شرطه (حصر، ت٥ و٨)."
       },
       {
         "run": 2,
@@ -30902,10 +30941,14 @@
       "document:04811",
       "document:04812",
       "document:04813",
-      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it"
+      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it",
+      "document:04814",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04815",
@@ -30961,7 +31004,7 @@
       {
         "run": 1,
         "old": "15 فيلزم في المعيار الواحد أنه متقوم بفعل الوعي وغير متقوم به من ",
-        "new": "١٥ لا يتولّد التناقض من الجمع بين مقاومة الحكم المفرد وتبعيّة المعيار لقاعدة أوسع منه. فإن ادّعى الخصم استقلال المعيار عن تلك القاعدة أيضًا، انتقل الاختبار إلى تغيّرها مع حفظ بقية الشروط (فحص طرفَي الردّ، ١٣ و١٤)."
+        "new": "١٥ لنفرض تقوّم جهة المعيار بالوعي الكلي. فإن ثبتت عين الجهة عند رفعه، لزم سلبها بالتقوّم وثبوتها بالشاهد (ت٥ وم١). وإن لم يثبت شاهد الرفع، فإن استقلال المعيار عن التقرير المفرد يبقى مجتمعًا مع تقوّمه بالكلي كما في ١٣. وتتعلق الشرطية في كل فرع بعين المقوّم المفروض (حصر، ١٣ و١٤ وت٥)."
       },
       {
         "run": 2,
@@ -30978,10 +31021,14 @@
       "document:04818",
       "document:04819",
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
-      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it"
+      "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it",
+      "document:04820",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04821",
@@ -32224,17 +32271,21 @@
       {
         "run": 1,
         "old": "الجواب: لنفرض صدور المعيار عنه، (هذا هو فرض الخلف لنقيض المطلوب). فصدوره إما كفعل حكم متبدل أو كجهة ثابتة غير فعل الحكم، (حصر). فإن كان كفعل حكم رجع إلى تقوم المعيار بالحكم وبطل 15 (بالاستناد إلى الخطوة 15)، وإن كان كجهة ثابتة غير فعل الحكم ثبت تحقق أنطولوجي لا يتقوم بفعل الوعي الحاكم (بالاستناد إلى ت12).",
-        "new": "الجواب: بناء الخطوة ١٣ يختبر قيام المعيار بقاعدة في الوعي الكلّيّ مع إخفاق الحكم المفرد. فيصحّ منه إثبات استقلال الفصل عن مجرّد الحكم المفرد، وأمّا وصف القاعدة بأنّها من صنع الوعي كلّه أو قائمة خارجه، فيُفحَص في عين هذه الجهة بحسب الخطوتين ٣٤ و٣٧ (جواب، ١٣ و٣٤ و٣٧)."
+        "new": "الجواب: إن كان الوعي الكلي علة المعيار في أصل تحققه، فالعلاقة المدعاة تقتضي ارتفاع المعيار عند رفع علته القوامية، لا مجرد تغيره عند تغير التقرير المفرد. لنفرض تحقق المعيار مع رفع الكلي في عين الجهة؛ لزم ثبوته وانتفاؤه (ت٥، ١٥ و٢٥). أما فرض القانون الثابت في الكلي فيُختبر من جهة قوامه، لا بمجرد ثباته (١٣)."
       }
     ],
     "evidence": [
       "document:04818",
       "document:04839",
       "document:04842",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "document:04883",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:04885",
@@ -32245,7 +32296,7 @@
       {
         "run": 1,
         "old": "المقصود بالوعي في البرهان فعل الإدراك والحكم من حيث هو فعل كشف وإسناد، والمقصود بالخارج رتبة اللاتقوم بهذا الفعل لا المكان ولا الامتداد الحسي ولا فرض ماهية مفصلة. ",
-        "new": "الوعي الحاكم في اختبار ٩ هو فعل الحكم المفرد، والوعي الكلّيّ في اختبار ١٣ هو الإطار الذي قد تنتظم فيه قواعد التصحيح. ولفظ الخارج البرهانيّ يعيّن ما يتجاوز نفس فعل الحكم في جهة التصحيح. والخارج العينيّ يُطلب له ما يثبته في عين المتعلَّق، بحسب فحص الخطوتين ٢٨ و٣٧ (تنبيه على رتبة الأسماء، ٩ و١٣ و٢٨ و٣٧)."
+        "new": "تنبيه: الوعي الحاكم هو فعل الحكم المفرد، والوعي الكلي هو مجموع المجال الذي تُفرض فيه قواعد التصحيح. يختلف استقلال جهة التصحيح عن مجرد صدور الحكم، واستقلالها عن الوعي الفردي، واستقلال أصل تحققها عن الكلي. لا ينقل اختبار كفاية الفعل إلى سلب شرطيته؛ ولا ينقل رفع الفرد إلى رفع الكلي. ولا يُثبت مصداق ت١٢ وت١٣ بتعيين اسمه. وثبوت الموضوع من جهة معينة لا يقتضي العلم بتمام ماهيته، كما لا يساوي ثبات القانون انتفاء قوامه بغيره. مدار المطلوب العام في ٢٨ و٣٧ استقلال أصل التحقق عن الوعي الكلي، ويجب أن يقع الخلف على عين المقوّم المفروض وعين الثابت في المورد ذاته. (٨–١٧ و٢٤–٢٨ و٣٧)."
       },
       {
         "run": 2,
@@ -32273,10 +32324,14 @@
       "document:04818",
       "document:04833",
       "document:04842",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "document:04885",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:05353",
@@ -37058,7 +37113,7 @@
       {
         "run": 1,
         "old": "الجواب: نفي النفي الحدسي إذا تعلق بطريق البرهان أو نفي الاستحالة فهو حكمٌ آخر (بالاستناد إلى الخطوة 43، الخطوة 44، الخطوة 45)، وإذا تعلق برَفْعِ السلب التام عن نفس المحل والمحمول و",
-        "new": "الجواب: حتى حين يتعلّق النفي الحدسي بالقضيّة نفسها يجتمع سلب السلب مع عدم تحقق الموجب على القيمة العليا في ٤٠–٤١. فمأخذ اللزوم في المتن هو الفصل المبرهَن في م٢. وصورة غياب دليل نفي حاضر مفحوصة على حدتها في ٤٤ (م٢ و١٤ و٤٠–٤٧)."
+        "new": "الجواب: في كل مورد ثبت فيه فصل الموجب ونفيه، يرد فرض السلب بتطبيق نفي النفي عليه، فيثبت الموجب بإزالة الفصل. وإذا لم يُعط الفصل أو استقرار القضية، بقي نفي النفي حكمًا محفوظًا، ويعيّن جبر ٤٠–٤١ الفرق بينه وبين الموجب في تلك المادة (م١ وم٢، ٤٠–٤٢ و٤٦–٤٧)."
       },
       {
         "run": 2,
@@ -37076,10 +37131,12 @@
       "document:06198",
       "document:06230",
       "document:06237",
-      "formal/BookProofs.lean#general_recovery_iff_general_exhaustivity"
+      "formal/BookProofs.lean#general_recovery_iff_general_exhaustivity",
+      "document:06280",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.refutation_of_negation_with_explicit_split"
     ],
-    "inference_effect": "إثبات وجه استخراج الموجب وفحص قوة الحصر في ق١٨",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١١-إلى-٢٠"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:06282",
@@ -42977,7 +43034,7 @@
       {
         "run": 1,
         "old": "187 فيلزم من فرض الواجب بالذات ثبوت العينية واستحالة العينية في عين الموضوع وعين المحمول وعين الجهة (بالاستناد إلى الخطوات 182 إلى 186)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٨٧ من افترض بطلان هذه الشعبة لمجرد حصر الهوية والمغايرة رفع عين الهوية التي حقّقها التقويم من غير أن يُظهر تناقضًا في مادّته (نتيجة، ١٨٣ و١٨٥ و١٨٦ وم١)."
+        "new": "١٨٧ من فرض الوجوب يلزم حفظ أصل تحقّق الموضوع في جميع موارد الجهة. فإذا فُرض أن نفس وجوده كافٍ لوجود أثر معيّن في كل مورد، وثبت مورد يحفظ المصدر ويسلب ذلك الأثر، لزم ثبوت الأثر بالكفاية وسلبه في المورد عينه. وإذا كان الأثر مشروطًا باجتماع المصدر وشرطه، جاز ثبوت المصدر مع اختلاف الشرط والأثر بحسب التقويم، فينصبّ الخلف على فرض الكفاية وحده. ويُعمل حكم ١٨٤ عند ثبوت التقوّم بالمغاير في أصل التحقق. (١٨٣–١٨٦، م١)."
       }
     ],
     "evidence": [
@@ -42985,10 +43042,13 @@
       "document:07353",
       "document:07354",
       "document:07149",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07355",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.contingent_exercise_refutes_unconditional_sufficiency",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.invariant_source_with_contingent_joint_effect"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   },
   {
     "locator": "document:07418",
@@ -52423,5 +52483,1183 @@
     ],
     "inference_effect": "تصحيح إبدال شاهد نفي الوجوب بخروج الوجود عن الحدّ في ت١٠، مع حفظ منطوق ق٩",
     "dependent_review": "review/chapter-one-foundations.md#القوام-المفهومي-واللزوم-في-ق٩"
+  },
+  {
+    "locator": "document:00379",
+    "para_id": "655A7DD2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "قد يعترض على كلامي هنا",
+        "new": "المسلّمات: م١ امتناع اجتماع الحكم ورفعه القاطع في عين الجهة، من جهة إعمال النفي في متعلّقه المتحقّق (قبلي ناقص ٢، المتقدّم رتبةً). لا مقدّمة موضوعيّة في هذا البرهان عن التأسيسيّة أو عن وجوب انتهاء كلّ تسويغ. محلّ البحث: هل استعمال قاعدة الانتقال في بيان حجّيّتها يستلزم أخذ عين الحكم بحجّيّتها مقدّمةً في إثباته؟"
+      },
+      {
+        "run": 2,
+        "old": "، ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "قولي",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ": لا توجد مسلمات موضوعية سابقة، لا يكفي وحده لبيان كيف ابتدأ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "البرهان؛ لأن كل انتقال من قضية إلى قضية يحتاج إما قاعدة استدلال سابقة، أو أصلا سابقا يجيز الانتقال، وإلا صار كل تبرير معتمدا على تبرير داخل الشبكة نفسها. فيسأل المعترض: ما الذي يمنح أول انتقال قوته البرهانية، وما الذي يمنح عبارات مثل بالاستناد إلى حجيتها قبل إثبات نظام الاستناد نفسه؟ والرد الموجود في النص يقع أساسا في تنويه الدور والتسلسل، عند ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "قولك",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": ": الدور المحلي في تأسيس ت3 منتف؛ لأن ت3 لا يقع في شبكة مقدماته، والتسلسل المحلي منتف؛ لأن سلسلة الاعتماد المعروضة تنتهي فعليا عند القضية صفر 1، التي تحققها نفس واقعة الحكم المكتوب، ولا تحيل إلى قضية أسبق.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00379",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop.propositional_soundness",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.Completion.q5_transform_without_foundational_judgment"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:00381",
+    "para_id": "33FEA969",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لكن هذا كله يرد على الدور القضوي داخل شبكة الاستناد، ولا يرد كاملا على الاعتراض الأقوى، وهو: من أين جاءت صلاح قواعد الانتقال نفسها؟ لأن ",
+        "new": "البرهان في رتبة القواعد وامتناع المصادرة المحليّة: ١. لنفرض أن كل استعمال لعملية استدلالية في بيان انضباطها يوجب أخذ الحكم بانضباطها مقدّمةً في عين الاشتقاق (فرض الخلف). ٢. يُسبر موضع الحكم بانضباط العملية: إما (أ) أن يكون في مواد الدليل نفسها، أو (ب) أن يكون حاصلًا من عمل العملية على مواد متحقّقة، مع عدم إدراجه في مواد الدليل (حصر بحسب العضوية في المواد، ت*). ٣. في أ يكون الحكم المطلوب مفروضًا، فيمتنع جعل هذا الفرع طريقًا إلى إثباته من مواد مستقلة (٢). ٤. في ب، خذ مادّة متحقّقة أ، وعلاقةً تعطي من تحقق أ حاصلًا ب، وأجرِ التطبيق على نفس أ المتحقّقة. يحصل ب بتطبيق العلاقة، فإذا فُرض نفي ب القاطع مع حفظ المادة والتطبيق، أُعمل النفي في ب الحاصل فينتج المحال (م١، ت*). ٥. مواد هذا التطبيق هي أ وعين العلاقة العاملة فيها، وحكم انضباط كل استعمال لها قضية كليّة أخرى. فلو لزم من نفس التطبيق إدراج تلك الكليّة في مواد الدليل، لزم وجودها في عين قائمة المواد التي عُيّنت من دونها، فيثبت إدراجها فيها وسلب إدراجها (٢ و٤، م١). ٦. ويتعيّن من هذا أن إثبات سلامة عملية معيّنة يمكن أن يُعرض من جهة عملها الحافظ للمواد، وأنّ فرض وجود حكمها الكلي في مقدماتها من مجرد استعمالها لا يلزم. وأما دعوى الدور بواسطة نتيجة متأخرة فمحلها حواف الاستناد: إذا رجع الطريق من المستفيد إلى مستنده مع سبق المستند عليه في كل حافة، لزم سبق الرتبة على نفسها (تعيين جهة الدور، ٢–٥). ٧. وعند إثبات ت٣ يطبق هذا الفرق على مواد ت١ وت٢ والقضيتين صفر ٦ وصفر ٧ بعد تحصيلها. وعند استخراج موجب اعتباطي من نفي نفيه يُفحص عمل قاعدة الاسترداد بعينها؛ إذ ردّ السلب القاطع على موجب متحقّق لا يتضمن وحده استرداد كل موجب غير متحقّق في الدليل. (نتيجة، ٤–٦؛ ويأتي تطبيقها في موضع ت٣ وق٢)."
+      },
+      {
+        "run": 2,
+        "old": "قول البرهان",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ": بالاستناد إلى الخطوة 1، يفترض أن مضمون الخطوة 1 يجيز الخطوة 2 وفق علاقة لزوم معينة. وكذلك قولك",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "قول",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " فثبت، أو فيتعين، أو يحذف، أو يعمم، كلها أعمال استدلالية تحتاج معيار صحة سابقا على نتائج البرهان. ولذلك لا يلزم الدور من مجرد الاستناد إلى ما داخل البرهان؛ لأن الدور لا يحصل إلا إذا كانت القضية أ متوقفة تبريريا على ب، وكانت ب متوقفة تبريريا على أ. أما التسلسل الخطي أ ثم ب ثم ج فلا دور فيه، ما دام اتجاه الاعتماد غير عائد. ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "لهذا ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "يبقى سؤال آخر مستقل، وهو تأسيس قواعد الانتقال التي تجعل أ مبررة لب. وهذا النص لا يؤسسها من الصفر، ",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "و",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "يستعمل قدرا ميتامنطقيا سابقا من فهم اللزوم، والإحالة، وصحة الانتقال. ولذلك ",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": "ما يقوله البرهان",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 12,
+        "old": "هو أن نفي المسلمات هنا نفي للمسلمات الموضوعية القضوية، لا نفي لكل القواعد الميتامنطقية الملازمة لمفهوم البرهان نفسه؛ وإلا صار لفظ برهان، واستناد، وفثبت، خاليا من معيار استعماله. وبهذا يزول اعتراض الدور المحلي، ويبقى وجوب التصريح بأن قبلي ناقص 1 صفر من المقدمات الموضوعية السابقة",
+        "new": ""
+      },
+      {
+        "run": 13,
+        "old": " وأما كون خالي من التأسيس فهو خاطئ وهذا محل قبلي 2 في هذا الكتاب وسنبين هناك أيضا أن قبلي 2 لا يلزم دور من إستناده لقبلي -1 أو أنه يفترض التأسيسية.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00381",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop.propositional_soundness",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.Completion.q5_transform_without_foundational_judgment"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:00540",
+    "para_id": "717A843D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا توجد هنا مسلمة في امتناع الدور أو التسلسل ولا يضاف شيء من ذلك من خارج النص والدور المحلي في تأسيس ت3 منتف لأن ت3 لا يقع في شبكة مقدماته والتسلسل المحلي منتف لأن سلسلة الاعتماد المعروضة تنتهي فعليا عند القضية صفر 1 التي تحققها نفس واقعة الحكم المكتوب ولا تحيل إلى قضية أسبق.",
+        "new": "تنويه في الدور والتسلسل. مادة ت٣ هي ت١ وت٢ والقضيتان صفر ٦ وصفر ٧ (ت٣، ١–٤). لنفرض مسار استناد من حكم صحة ت٣ إلى إحدى هذه المواد في عين اشتقاقه. لكل حافة في البناء المعيّن مستند سابق على مستفيده، فيلزم من الطريقين رجوع الرتبة إلى نفسها مع سبقها، وهو محال (صدر الباب، أصل ترتيب القواعد، ٦). وأما العملية التي يستعملها البناء فتعرض مادّتها بالفعل: تضاف فرضية الرفع إلى د وتعمل في نتيجته المتحققة، ثم يُحذف الفرض ويُحفظ د. فلو توقّف بقاء د على صحة ت٣ بوصفها حكمًا كليًا مضافًا إلى مقدماته، لارتفع د بحذف تلك الإضافة؛ وقد بقي د بعين مواده ونتيجته (صفر ٦ وصفر ٧). وينتهي هذا العرض المعيّن إلى الشاهد في صفر ١، ولا يستدل بتناهيه على تأسيس جميع الحقوق المعرفية. وعند المنازعة في قاعدة الاسترداد الكلية يثبت محلّها في ق٢."
+      }
+    ],
+    "evidence": [
+      "document:00540",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes.Harrop.propositional_soundness",
+      "formal/BookProofs.lean#WaslFasl.PriorMinusOne.Completion.q5_transform_without_foundational_judgment"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04803",
+    "para_id": "14624487",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت12",
+        "new": "ت١٢* التحقق الخارج عن فعل الحكم: ثبوت جهة لا يتقوّم ثبوتها المعياري بعين ذلك الفعل. والتحقق الأنطولوجي الخارج عن الوعي الكلي: ثبوت جهة في نفس الأمر لا يتقوّم أصل تحققها بالوعي الكلي. يثبت اللاتقوّم في كل من الجهتين عند تحقق الثابت في مورد معتبر مع رفع المقوّم المفروض؛ إذ يلزم على فرض التقوّم ارتفاع الثابت بت٥ مع حفظ ثبوته في المورد (م١ وت٥). ويختلف محل الرفع في الحدّين."
+      },
+      {
+        "run": 2,
+        "old": "*",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " التعريف غير مثبت سابقاً وسيثبت بالخلف: التحقق الأنطولوجي الخارج عن الوعي هو ثبوت جهة معيارية لا تتقوم بفعل الوعي الحاكم. وإثباته: لنفرض جهة معيارية لا تتقوم بفعل الوعي ولا تكون تحققاً خارجاً عنه، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون ثبوتها بفعل الوعي أو لا يكون، (حصر). فإن كان بفعل الوعي لزم تقومها به وقد فرض عدم تقومها به، وإن لم يكن بفعل الوعي فقد ثبت المقصود بالتسمية في رتبة البحث وهو المطلوب فيلزم ثبوت التحقق الخارج وسلبه (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04803",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04804",
+    "para_id": "18EB9F13",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت13",
+        "new": "ت١٣* الموجود الأنطولوجي الخارج عن الوعي الكلي: ما تحقّق في نفس الأمر واستقلّ أصل تحقّقه عن الوعي الكلي بحسب ت١٢. وتعيين الحدّ يضبط المحمول، وتحقّق المصداق يثبت من عين مادّة تطبيقه: فرض التقوّم مع حفظ الثبوت عند رفع الكلي يوجب ثبوت الموضوع وسلبه في عين الجهة (ت٥ وت١٢ وم١)."
+      },
+      {
+        "run": 2,
+        "old": "*",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " التعريف غير مثبت سابقاً وسيثبت بالخلف: الموجود الأنطولوجي في هذا البحث هو ما له ثبوت لا يتقوم بفعل الوعي الحاكم. وإثباته: لنفرض ثابتاً لا يتقوم بفعل الوعي ولا يصح حمل الوجود الأنطولوجي عليه، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون له ثبوت أو لا ثبوت له، (حصر). فإن كان له ثبوت غير متقوم بفعل الوعي فقد ثبت معنى الموجود وهو المطلوب، وإن لم يكن له ثبوت لزم ثبوت ولا ثبوت (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04804",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04819",
+    "para_id": "3CED1DE5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 وقد ثبت أنَّ معيار الصدق غير متقوم بفعل الوعي الحاكم (بالاستناد إلى الخطوة 10).",
+        "new": "١٤ ثبت رد كفاية فعل الحكم وحده حيث تحقق إخفاقه، بامتناع اجتماع صدق الحكم المخفق وسلب صدقه (٨ و٩)."
+      }
+    ],
+    "evidence": [
+      "document:04819",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04830",
+    "para_id": "11D77E61",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 إن كان متقوماً بفعل الوعي الكلي عاد المعيار قابلاً للتبدل به لأنَّ المتقوم بالفعل يتبع جهة قوامه (بالاستناد إلى ت5)، فيلزم قبوله التبدل وقد ثبت عدم قبوله (بالاستناد إلى الخطوة 16)، (وهذا يخالف م1).",
+        "new": "٢٥ التقوّم بالوعي الكلي يستلزم ارتفاع المتقوّم بارتفاعه في عين جهة القوام. ولو حُفظ المعيار في مورد رفع الكلي لثبت المعيار وسُلب فيه بعينه. وأما ثبات المعيار مع تبدل التقرير المفرد في ١٣ فموضوعه التقرير، ويظل الفرق بين الموردين محفوظًا (ت٥، ١٥ و١٦، م١)."
+      }
+    ],
+    "evidence": [
+      "document:04830",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04845",
+    "para_id": "055B4EF1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض قانوناً قبلياً كافياً للصدق، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن تكون كفايته بفعل الوعي الحاكم أو بجهة لا تتقوم بفعله، (حصر). فإن كانت بفعل الوعي رجع إلى 7 و8 و9 فلزم تقوم ولا تقوم (بالاستناد إلى الخطوة 7، الخطوة 8، الخطوة 9)، وإن كانت بجهة لا تتقوم بفعله ثبت التحقق الأنطولوجي الخارج عن فعل الوعي (بالاستناد إلى ت12).",
+        "new": "الجواب: لنفرض كفاية القانون القبلي. إن كفى مجرد وقوع الحكم لكل صدق، ثبت صدق التقرير المخفق مع إخفاقه (٨ وم١). وإن كان القانون مغايرًا للتقرير، أمكن حفظه مع سلب التقرير. وتتجه قسمة التقوّم حينئذ إلى أصل القانون: لو ثبت القانون مع رفع الوعي الكلي لزم سلبه وثبوته عند فرض تقوّمه بالكلي (ت٥، ١٥ و٢٥)."
+      }
+    ],
+    "evidence": [
+      "document:04845",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04847",
+    "para_id": "09B44D9E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض الوعي الكلي ثابت البنية، (هذا هو فرض الخلف لنقيض المطلوب). فثبات البنية إما متقوم بفعل الوعي أو غير متقوم به، (حصر). فإن كان متقوماً به كان الثبات تابعاً للفعل والمتقوم بالفعل يقبل الارتفاع بارتفاع جهة القوام فيرجع إلى 25 (بالاستناد إلى الخطوة 25)، وإن كان غير متقوّم به ثبتت جهة معيارية غير متقومة بفعل الوعي وهو المطلوب (بالاستناد إلى ت12).",
+        "new": "الجواب: لنفرض أن الوعي الكلي ثابت البنية. الثبات يعيّن عدم التبدل في المورد؛ والتقوّم يعيّن امتناع حفظ المتقوّم عند رفع المقوّم. فإن ثبتت البنية مع رفع الكلي ردّ التقوّم بالمحال في ٢٥. وإن كانت ثابتة بقيامها بالكلي فلا يلزم من ثباتها انفكاكها عنه، كما في ١٣. (ت٥ و١٥ و٢٥)."
+      }
+    ],
+    "evidence": [
+      "document:04847",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04849",
+    "para_id": "09FDCFD9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرضه داخلاً في الوعي الكلي، (هذا هو فرض الخلف لنقيض المطلوب). فدخوله إما بمعنى تقومه بفعل الوعي أو بمعنى ثبوته للوعي بلا تقوم بفعل الحكم، (حصر). فإن كان الأول رجع إلى 15 (بالاستناد إلى الخطوة 15)، وإن كان الثاني ثبت ثبوت أنطولوجي غير متقوم بفعل الوعي والتسمية بالداخل لا ترفع ",
+        "new": "الجواب: دخول المعيار في الوعي الكلي إما دخول من جهة وجود المعيار أو من جهة علم الوعي به. إن ثبت الثاني مع استقلال أصل المعيار، لم يرفع العلم به استقلاله؛ وإن فرض الأول، كان محل الخلف رفع الكلي مع حفظ المعيار. فرض التقوّم مع حفظ المتقوّم عند الرفع يعطي ثبوت المعيار وسلبه (ت٥ وت١٢، ١٥ و٢٥)."
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لأنَّ الخارج هنا حد رتبته اللاتقوم بالفعل (بالاستناد إلى ت12).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04849",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04851",
+    "para_id": "5A8657AA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرضهما ظاهرتين داخل الإدراك، (هذا هو فرض الخلف لنقيض المطلوب). فتمييز النجاح من الإخفاق إما بنفس ظهورهما أو بمعيار زائد، (حصر). فإن كان بنفس الظهور صار كل ظهور مصححاً لنفسه فارتفع الفصل بين النجاح والإخفاق (بالاستناد إلى م4)، (وهذا يخالف م1)، وإن كان بمعيار زائد فالمعيار إما متقوم بالظهور فيرجع إلى التناقض وإما غير متقوم به فيثبت المطلوب.",
+        "new": "الجواب: إذا كان مجرد الظهور كافيًا للصدق، فكل ظهور مفروض مخفق يصدق بظهوره وينتفي صدقه بإخفاقه (م١). وإن اشترطت جهة تصحيح مغايرة، انتفت كفاية الظهور وحده. ويُختبر تقوّم الجهة بالوعي الكلي على حدة بمقتضى ١٥ و٢٥، ولا يُنقل ردّ كفاية الظهور إلى سلب كل تقوّم بالكلي."
+      }
+    ],
+    "evidence": [
+      "document:04851",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04853",
+    "para_id": "56199298",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض الاتساق كافياً، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون كل نسق متسق صادقاً في جهة التحقق أو يحتاج الاتساق إلى معيار تطبيق على مورد التحقق، (حصر). فإن كان كل نسق متسق صادقاً لزم صدق حكمين متقابلين إذا اتسقا في نسقين مختلفين في ",
+        "new": "الجواب: لنفرض أن مجرد الاتساق داخل أي نسق يكفي لصدق حكم التحقق في جهة واحدة. إذا حفظ نسقان متسقان حكمين متقابلين في تلك الجهة، لزم صدقهما معًا بتلك الكفاية (م١). فإن اختص الاتساق بصدق داخلي أو انضم إليه معيار التطبيق، عُيّن المحمول وجهة معيار صدقه، ويجري اختبار أصل التقوّم في ١٥ و٢٥ على ذلك المعيار."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف م1)، وإن احتاج إلى معيار تطبيق عاد المطلوب من 5 إلى 28 (بالاستناد إلى الخطوة 5، الخطوة 28).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04853",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04855",
+    "para_id": "2AEF22AC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض التوافق كافياً، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون صدق الحكم تابعاً لوقوع التوافق فقط أو لجهة تصحح التوافق، (حصر). فإن كان تابعاً لوقوع التوافق صار اختلاف التوافقات منشئاً لصدق المتقابلات في ",
+        "new": "الجواب: التوافق إما كافٍ وحده أو يتوقف صدق المتوافقين على جهة تصحيح. في الأول يردّ فرض الكفاية بحصول توافقين على متقابلين في عين الجهة إن ثبتا؛ إذ يلزم صدقهما (م١). وفي الثاني تثبت جهة زائدة على مجرد وقوع التوافق، ويُختبر افتقارها إلى مجموع الوعي بت٥ و١٥ و٢٥."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف م1)، وإن كان لجهة تصحح التوافق فتلك ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "معيار غير متقوم بمجرد فعل الأذهان (بالاستناد إلى ت12).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04855",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04857",
+    "para_id": "52AEDFFB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض المنفعة العملية كافية، (هذا هو فرض الخلف لنقيض المطلوب). فالنافع إما يتميز عن غير النافع بمعيار أو بلا معيار، (حصر). فإن كان بلا معيار ارتفع الفصل بين النجاح والإخفاق (بالاستناد إلى ق7)، وإن كان بمعيار فذلك المعيار إما تابع لفعل الوعي فيرجع إلى 15 (بالاستناد إلى الخطوة 15) وإما غير تابع له فيثبت المطلوب.",
+        "new": "الجواب: إذا جعلت المنفعة معيارًا للصدق، سُبر الفرق بين تحقق المنفعة وثبوت المحمول في متعلقه. لو تحققت الأولى مع انتفاء الثاني ردّ فرض الكفاية بالمحال (م١). وإذا ثبت لزوم التطبيق العيني منها استخرج المتعلّق بعينه بحسب ق٦، ٤٢. ويرجع اختبار تقوّم الجهة المثبتة للكلي إلى ١٥ و٢٥."
+      }
+    ],
+    "evidence": [
+      "document:04857",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04863",
+    "para_id": "7B67D484",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض أنَّ الجهل بالماهية ينفي أصل الثبوت، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون الجهل علماً بالعدم أو لا يكون، (حصر). فإن كان علماً بالعدم لزم كون عدم العلم علماً (وهذا يخالف م1)، وإن لم يكن علماً بالعدم بقي أصل الثبوت الذي اقتضاه المعيار من غير دعوى إحاطة بالماهية.",
+        "new": "الجواب: لنفرض أن عدم العلم بتمام ماهية الموضوع يوجب عدم الموضوع. إذا ثبت الموضوع في عين مورد الجهل بتمام ماهيته لزم ثبوته بالشاهد وانتفاؤه بالفرض (م١). ويُعرف أصل تحقق الموضوع من شاهد تحقق متعلقه في ق٦، ٤٢، مع تمييز أصل الثبوت من تمام الحدّ."
+      }
+    ],
+    "evidence": [
+      "document:04863",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04865",
+    "para_id": "08E92C8F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض المطابقة مفهوماً ذهنياً فقط، (هذا هو فرض الخلف لنقيض المطلوب). فصدق الحكم بها إما بمجرد تصور المطابقة أو بثبوت جهة يطابقها الحكم، (حصر). فإن كان بمجرد التصور صدق كل حكم يتصور له مطابق ذهني فارتفع البطلان (بالاستناد إلى ق7)، وإن كان بثبوت جهة يطابقها ثبت المطلوب (بالاستناد إلى ت12).",
+        "new": "الجواب: تصور المطابقة ووقوع المطابقة جهتان. لو كفى مجرد تصورها، لصدق كل حكم تصوّر حاكمه مطابقًا له، حتى التقرير المخفق في ٨ (م١). وإن ثبتت جهة يطابقها الحكم، فمحلّ تطبيق ت١٢ هو أصل تحقق تلك الجهة وعلاقته بالوعي الكلي، كما في ١٥ و٢٥."
+      }
+    ],
+    "evidence": [
+      "document:04865",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04867",
+    "para_id": "008B49AE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض الموضوع كله ظهوراً، (هذا هو فرض الخلف لنقيض المطلوب). فصدق الظهور إما بنفس كونه ظهوراً أو بمعيار يفصل الظهور الصادق عن الباطل، (حصر). فإن كان بنفسه صار كل ظهور صادقاً وارتفع الإخفاق (بالاستناد إلى ق7)، وإن كان بمعيار فالمعيار إما ظهور آخر فيلزم تسلسل بلا فصل والتسلسل محال لأنه لا يقف عند معيار يحسم الصدق فيبطل إمكان الحكم (بالاستناد إلى م6) أو جهة غير متقومة بالظهور فتثبت ",
+        "new": "الجواب: إن كفى الظهور في تصحيح نفسه، عاد المحال في ٨ عند الإخفاق. وإن انضم معيار آخر، عُيّنت مادّته، سواء أكان قانونًا أم حكمًا أم علاقةً بمتعلّق. تُرد دعوى الدور عند تحقق التوقف القوامي المتبادل، ويُفحص انتهاء المسار بحسب ق٥، ٢٤، ولا يساوي تعدد مراتب الظهور بذاته انتفاء مرجع التصحيح (١٥ و٢٥ وق٥)."
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04867",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04869",
+    "para_id": "7013D0F0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض التبدل محالاً، (هذا هو فرض الخلف لنقيض المطلوب). فامتناعه إما بلا جهة ثبوتية أو بجهة ثبوتية، (حصر). فإن كان بلا جهة ثبوتية لزم امتناع قوامي بلا قوام (بالاستناد إلى م3)، وإن كان بجهة ثبوتية فإما متقومة بفعل الوعي أو غير متقومة به، (حصر). فإن كانت متقومة به لزم قبول التبدل من جهة القوام، وإن كانت غير متقومة به ثبت المطلوب.",
+        "new": "الجواب: فرض امتناع تبدل الوعي الكلي يعيّن ثباته، ولا يعيّن هل يقوم المعيار به. إن ثبت ارتفاع المعيار عند رفع الكلي فهو شرط قوامي في الجهة المفروضة، وإن ثبت حفظه عند الرفع رُدّ فرض الشرطية بثبوت المعيار وسلبه (ت٥، ١٥ و٢٥). وتختلف جهة فرض الرفع عن تبدل فعل الحكم في ١٣."
+      }
+    ],
+    "evidence": [
+      "document:04869",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04871",
+    "para_id": "11828F82",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرضه صورياً محضاً، (هذا هو فرض الخلف لنقيض المطلوب). فصوريتُه إما تفصل الصدق عن البطلان في حكم التحقق أو لا تفصل، (حصر). فإن لم تفصل خرجت عن كونها معيار صدق، وإن فصلت فالفصل إما متقوم بالفعل الصوري للوعي فيرجع إلى 15 (بالاستناد إلى الخطوة 15) وإما غير متقوم به فيثبت التحقق الأنطولوجي.",
+        "new": "الجواب: الصورية إما كافية لصدق الحكم في متعلقه أو لا. إن بقيت الصورة نفسها مع اختلاف المطابقة العينية كما في ق٦، ٤٠، انتفت الكفاية. وإذا ثبت ما يدل على تحقق المتعلق نفسه استخرج المصداق في ق٦، ٤٢. وينصب اختبار اللاتقوّم بالكلي على تلك الجهة، لا على مجرد صورية القاعدة (١٥ و٢٥ وت١٢)."
+      }
+    ],
+    "evidence": [
+      "document:04871",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04875",
+    "para_id": "1875EB08",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض النسبة إلى الإطار كافية، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يصدق كل حكم داخل إطاره أو يحتاج الإطار إلى معيار يميز الصحيح داخله، (حصر). فإن صدق كل حكم داخله ارتفع البطلان داخله (بالاستناد إلى ق7)، وإن احتاج إلى معيار فالمعيار إما تابع للإطار بمجرد وضعه فيرجع إلى 15 (بالاستناد إلى الخطوة 15) وإما ملزم للإطار فيثبت المطلوب.",
+        "new": "الجواب: إن كفى الانتساب للإطار لصدق كل حكم، لزم صدق المتقابلين عند قبولهما فيه من الجهة نفسها (م١). وإن كان التصحيح بحسب شروط متعيّنة داخل الإطار، انتفت كفاية مجرد الانتساب، ويُفحص ثبوت الشروط في أصلها وعلاقتها بالوعي الكلي وفق ١٥ و٢٥."
+      }
+    ],
+    "evidence": [
+      "document:04875",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04877",
+    "para_id": "18DEE113",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض عدم المعنى، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يفهم منه نفي اللاتقوم بفعل الوعي أو لا يفهم، (حصر). فإن فُهِمَ فقد تُصُوِّرَ معنى اللاتقوم، وإن نفاه عاد إلى حصر 24 (بالاستناد إلى الخطوة 24)، وإن لم يفهم لم يكن اعتراضاً معرفياً لأنَّ الحكم بالسلب يحتاج تصوراً لمورده (بالاستناد إلى ت1، ت2).",
+        "new": "الجواب: إذا نُفي كل معنى للخارج عن الوعي، فالسلب إما متوجه إلى مدلول معيّن أو لا. في الأول يتعيّن محل السلب من جهة اللاتقوّم في ت١٢، وفي الثاني لا يتعيّن حكم على المحمول الذي يطلب البرهان ثبوته. وتعيين مدلول الخارج غير إثبات مصداقه (ت١٢ وت١٣)."
+      }
+    ],
+    "evidence": [
+      "document:04877",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04879",
+    "para_id": "34AFB15B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض حذف اللفظ، (هذا هو فرض الخلف لنقيض المطلوب). فالباقي ثبوت غير متقوم بفعل الوعي، فإن نُفِيَ الاسم بقي المعنى، وإن نُفِيَ المعنى عاد إلى العدم ذي الأثر وقد بطل (بالاستناد إلى م3).",
+        "new": "الجواب: يُحفظ في حدّ الموجود الأنطولوجي ت١٣ ثبوت الموضوع واستقلال أصل تحققه عن الوعي الكلي. وحذف الاسم لا يرفع المدلول المعيّن، كما أن إثباته بالتسمية لا يعيّن مصداقه. يتعلق البرهان بعين مدلول الاستقلال كما في ١٥ و٢٥ و٢٨."
+      }
+    ],
+    "evidence": [
+      "document:04879",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04881",
+    "para_id": "00E73B7F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض المصادرة ثابتة، (هذا هو فرض الخلف لنقيض المطلوب). فلابد أن يكون الخارج مقدمة مستعملة قبل ",
+        "new": "الجواب: يُفحص فرض المصادرة بتعيين ما يثبت كل انتقال. لا يُستعمل ت١٢ لإيجاب مصداقه، ويستخرج أثر الفصل من ٨ و١٤، ثم يختبر أصل التقوّم بالكلي ب٢٥. ومحل عموم الواقعية هو عين الملازمة إلى التحقق خارج الكلي في ٢٨ و٣٧؛ فيبقى المطلوب على لفظه، وتُفصل مادّة الحصر عن حد الاسم."
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، والبرهان لم يستعمل إلا الحكم والصدق والبطلان والمعيار والتقوم والحصر وفاقد القوام، فإن ثبت الخارج منها فهو نتيجة، وإن لم يثبت لزم أحد المحالين المذكورين في 34 (بالاستناد إلى الخطوة 34).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04881",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04910",
+    "para_id": "712B688F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت14 التعريف غير مثبت سابقاً وسيثبت بالخلف: التسلسل والدور محال (القضية 5)، والتسلسل القيامي الباطل هو توقف قيام موجود فعلي على موضوع ثم توقف ذلك الموضوع من جهة تمام القيام على موضوع آخر بلا نهاية وإثبات بطلانه: لنفرض عرضاً قائماً بالفعل ولا تمام لما به قيامه، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون قيامه تاماً الآن أو غير تام، (حصر). فإن كان تاماً فقد حصل منتهى ما به القيام، وإن لم يكن تاماً لم يكن قائماً بالفعل (بالاستناد إلى ت12، ت13) فيلزم قائم بالفعل ولا قائم بالفعل (وهذا يخالف م1).",
+        "new": "ت١٤* التسلسل القيامي: امتداد قيام كل موضوع بموضوع قبله في عين جهة القوام بلا حامل أخير (القضية ٥، ت١٠). إذا ثبت اشتقاق القيام من حامل قائم بنفسه أو ثبت استيعاب موضوعاته في قائمة فعلية مع انتفاء الدور، امتنع فرض خلو المسار من حامل أخير ببرهان القضية ٥، ٢٤. وتُحفظ دعوى امتناع التسلسل القوامي بعمومها في القضية ٥، ٣٠."
+      }
+    ],
+    "evidence": [
+      "document:04910",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04921",
+    "para_id": "7BF7C4EF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 إن كان نفس فعل الوعي لزم أن يصدق الكشف بما يتقوم بنفس الكشف فيتقدم الشيء على نفسه (وهذا يخالف ت10، م4).",
+        "new": "١٠ إن كان مجرد فعل الوعي تمام معيار الصدق، فقد لزم صدق كل تقرير عند وقوعه، ومنه التقرير المخفق في ق٧٫٤، ٨، فيثبت صدقه وينتفي (م١). وإذا ادُّعي أن أصل صحته يتوقف على نفس صحته في جهة قوام صارمة، عاد سبق النفس المردود في ق٥، القسم الأول. ويُفصل وقوع الفعل عن صحة النسبة (ق٦، ٣٥–٣٧)."
+      }
+    ],
+    "evidence": [
+      "document:04921",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04922",
+    "para_id": "6B4AF5F7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 إن كان غير نفس فعل الوعي فقد ثبت ما عنه غير متقوم بالوعي من جهة المعيارية (بالاستناد إلى ت10).",
+        "new": "١١ إن كان غير نفس فعل الوعي، ثبت تغاير المعيار وفعل الحكم. فإن حُفظ المعيار عند رفع عين الفعل من جهة القوام امتنع تقوّمه به، لثبوت المعيار وسلبه في المورد عينه على فرض التقوّم (ت١٠، القضية ٧٫٤، ١٥ و٢٥)."
+      }
+    ],
+    "evidence": [
+      "document:04922",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04923",
+    "para_id": "35CAE95C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن حصر ما عنه في فعل الوعي باطل (بالاستناد إلى الخطوة 8، الخطوة 9، الخطوة 10، الخطوة 11، فرض الخلف لنقيض المطلوب).",
+        "new": "١٢ ثبت ردّ حصر معيار الصدق في مجرد وقوع فعل الوعي حيث يتحقق الإخفاق مع الوقوع (٨–١١). والمطلوب العام ردّ تقوّم أصل المرجع بالوعي الكلي، فيعمل فيه اختبار المقوّم بعينه من ق٧٫٤، ١٥ و٢٥."
+      }
+    ],
+    "evidence": [
+      "document:04923",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04924",
+    "para_id": "4467462A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 لنفرض أن الوعي ينشئ ما عنه الكشف ثم يكشفه من ",
+        "new": "١٣ لنفرض أن الوعي ينشئ ما عنه الكشف ثم يحكم عليه، ويجعل إنشاءه كافيًا لصحة كل تقرير عنه (فرض الخلف في جهة كفاية الإنشاء)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04924",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04925",
+    "para_id": "48FB87A2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 فعل الوعي هنا إما كشف حاكٍ أو إنشاء لما يتقوم به (حصر) (بالاستناد إلى م2).",
+        "new": "١٤ إنشاء المتعلق وصدق التقرير عنه إما أن يكون الأول كافيًا للثاني أو لا (حصر)."
+      }
+    ],
+    "evidence": [
+      "document:04925",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04926",
+    "para_id": "748F2B8A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 إن كان كشفاً حاكياً احتاج ما عنه غير متقوم بالفعل من حيث المعيارية (بالاستناد إلى ت8، ت10).",
+        "new": "١٥ إن كان كافيًا لزم صدق كل تقرير محفوظ فيه الإنشاء نفسه، ومنه تقرير ينافي جهة المتعلّق المعينة، فيثبت صدقه ويسلب صدقه في الجهة نفسها متى تحقق هذا الإخفاق (١٤، ق٧٫٤، ٨، م١)."
+      }
+    ],
+    "evidence": [
+      "document:04926",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04927",
+    "para_id": "3386373B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 إن كان إنشاء لما يتقوم به لم يكن كشفاً حاكياً من تلك ",
+        "new": "١٦ وإن لم يكن الإنشاء كافيًا، ثبت اعتبار جهة التصحيح وراء مجرد حدوث الإنشاء. ويمكن من جهة وقوع الأفعال أن يجتمع إنشاء الموضوع مع صدق بعض الأحكام عنه، ولا يتعيّن من اجتماع الفعلين وحده افتقار صدق الحكم إلى صحته نفسها (١٤)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لأن المرجع صار حاصلاً بنفس الفعل الموزون به (بالاستناد إلى ت8، ت10).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04927",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04928",
+    "para_id": "3F01B411",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 فيلزم كون الفعل كشفاً حاكياً ولا كشفاً حاكياً في ",
+        "new": "١٧ إذا فُرض أن جهة تصحيح الحكم تقوم بنفس صحته قيامًا صارمًا، وأن صحته تقوم بتلك الجهة، لزم توقف كل منهما على الآخر، ثم سبق النفس بالتعدّي (ق٥، القسم الأول، ٣–٥، م١). فيبطل هذا الفرع بعينه من فرض الدور."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف الخطوة 13، الخطوة 14، الخطوة 15، الخطوة 16، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04928",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04929",
+    "para_id": "3F65BDA7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 إذن ما عنه الكشف ليس منشأ بالوعي من حيث كونه معياراً للكشف (بالاستناد إلى الخطوة 13، الخطوة 17، فرض الخلف لنقيض المطلوب).",
+        "new": "١٨ ينتفي فرض كفاية مجرد الإنشاء حيث ثبت الإخفاق، وينتفي فرض الدور القوامي في ١٧. ويُفحص فرض تقوّم المعيار بالوعي الكلي في عين جهة قيامه وفق ق٧٫٤، ١٥ و٢٥ (١٣–١٧)."
+      }
+    ],
+    "evidence": [
+      "document:04929",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04930",
+    "para_id": "3D298277",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 ثبت أن في كل كشف صدقي ما عنه كشفاً غير متقوم بفعل الوعي من جهة المعيارية وما به الكشف قائم في الذهن (بالاستناد إلى الخطوة 7، الخطوة 12، الخطوة 18).",
+        "new": "١٩ المطلوب: في كل كشف صدقي ما عنه كشف غير متقوّم بفعل الوعي من حيث المعيارية، وما به الكشف قائم في الذهن. ثبتت المغايرة الوظيفية بين ما به الكشف وما عنه في ٢–٧، وردّ كفاية فعل الحكم والإنشاء في ١٠ و١٥، وردّ الدور القوامي في ١٧. (٢–١٨، ت٨–ت١٠)."
+      }
+    ],
+    "evidence": [
+      "document:04930",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04946",
+    "para_id": "22A0670D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "35 منشأ الانطباق العيني إما نفس خ بما هو قائم بنفسه أو جهة قائمة بـ خ (حصر) (بالاستناد إلى م2).",
+        "new": "٣٥ منشأ الانطباق العيني إما أن يثبت فيه موجود قائم بخ من حيث أصل وجوده أو لا يثبت فيه ذلك (حصر). والفرع الثاني يجامع حمل وصف غير ماهوي على نفس خ، أو انطباق وصف إضافي بحسب علاقة طرفيه؛ فتُفحص جهة القيام في نفس المصداق (٣٣ و٣٤، ت٣ وت١٢)."
+      }
+    ],
+    "evidence": [
+      "document:04946",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04947",
+    "para_id": "7E9E11CB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "36 إن كان نفس خ بما هو قائم بنفسه صار المحمول غير الماهوي عين الموضوع من حيث قيامه بنفسه، فيلزم كونه غير ماهوي وماهوياً من ",
+        "new": "٣٦ لنفرض أن تغاير المحمول غير الماهوي والحد الماهوي يستلزم تغاير منشأيهما في الوجود. إما أن يكون التغاير بين مفهومين أو بين عينين (حصر). إذا كان بين مفهومين، فالحكمان المتغايران في المحتوى قد يصدقان على موضوع واحد، إذ لا تناقض بين إثبات محمول وإثبات محمول آخر ما لم يكن أحدهما سلب الآخر في عين الجهة. فلا ينتج من مجرد تغاير المحمولين قيام موجود بموضوع. وإن ثبت التغاير العيني، يُفحص هل هو تغاير موجودين مستقلين أو تغاير ما يقوم بموضوع وموضوعه (ت٣ وت١٢، م١)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف ت3، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04947",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04948",
+    "para_id": "111DA22B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 إذن هو جهة قائمة بـ خ (بالاستناد إلى الخطوة 35، الخطوة 36، فرض الخلف لنقيض المطلوب).",
+        "new": "٣٧ في فرع تحقق جهة قائمة بخ من حيث وجودها، لنفرض انتفاء كل موضوع تقوم به. تقوم بخ من الفرض وتسلب النسبة إلى كل موضوع، ومنه خ، فيلزم قيامها بخ وسلب قيامها به من الجهة عينها (٣٦ وت١٢ وت١٣ وم١)."
+      }
+    ],
+    "evidence": [
+      "document:04948",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04949",
+    "para_id": "38E30431",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 ",
+        "new": "٣٨ ثبت للموجود القائم بموضوع حكم العرض بت١٢، وثبت موضوعه في ٣٧ من عين علاقة القيام. وملاك التطبيق قيام الموجود بغيره من جهة وجوده (ت١٢ وت١٣، ٣٧)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "القائمة بموضوع عرض (بالاستناد إلى ت12، ت13).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04949",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04950",
+    "para_id": "7824AAF5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 إذن كل حمل غير ماهوي صادق على خارج عيني يثبت عرضاً قائماً بموضوع (بالاستناد إلى الخطوة 33، الخطوة 34، الخطوة 35، الخطوة 36، الخطوة 37، الخطوة 38).",
+        "new": "٣٩ المطلوب: كل حمل غير ماهوي صادق على خارج عيني يثبت عرضًا قائمًا بموضوع. وثبوت العرض في فرع القيام المقولي حاصل في ٣٧ و٣٨، وتبقى القسمة في ٣٥ على عين موضوع الدعوى (٣٣–٣٨)."
+      }
+    ],
+    "evidence": [
+      "document:04950",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04951",
+    "para_id": "31BF6D12",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 وموضوع العرض إما جوهر أو ينتهي إلى جوهر (بالاستناد إلى الخطوة 25، الخطوة 32).",
+        "new": "٤٠ المطلوب: موضوع العرض إما جوهر أو ينتهي إلى جوهر. يثبت موضوعه المباشر من ٢٥ و٣٧، ويثبت الحامل الأخير في المسار المستوفي الذي أُقيم دليله في ٢٩–٣١، مع حفظ عموم ٣٢ (ق٥، ٢٤ و٣٠)."
+      }
+    ],
+    "evidence": [
+      "document:04951",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04952",
+    "para_id": "17C80CF4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 إذن الكاشفية الصدقية تثبت ما عنه كشفاً غير متقوم بالوعي من حيث المعيارية وهذا يكفي لإبطال حصر الوجود في فعل الوعي، وثبوت ما عنه الكشف يوجب ثبوت الجوهر على كل تقدير وثبوت الحمل غير الماهوي الصادق على الخارج يوجب ثبوت العرض (بالاستناد إلى الخطوة 19، الخطوة 32، الخطوة 39، الخطوة 40).",
+        "new": "٤١ المطلوب: الكاشفية الصدقية تثبت ما عنه كشفًا غير متقوّم بالوعي من حيث المعيارية وهذا يكفي لإبطال حصر الوجود في فعل الوعي، وثبوت ما عنه الكشف يوجب ثبوت الجوهر على كل تقدير وثبوت الحمل غير الماهوي الصادق على الخارج يوجب ثبوت العرض (١٩ و٣٢ و٣٩ و٤٠)."
+      }
+    ],
+    "evidence": [
+      "document:04952",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04963",
+    "para_id": "418035BD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: هذا تم رده بالتمييز بين تسلسل عددي صوري وبين تسلسل في تمام ما به قيام موجود فعلي؛ التسلسل والدور في التوقف القيامي محال (القضية 5)، فقيام العرض الآن إن توقف على ما لا يتم أبداً لم يكن قائماً الآن (وهذا يخالف ت14، م1).",
+        "new": "الجواب: إن كان المسار ذو اشتقاق قيام مستوفٍ، ينتج آخر تطبيق موضوعًا ودليل قيامه الأقصر، حتى يبلغ الأصل بحسب ٢٩؛ وفرض انتفاء الحامل الأخير ينفي عين الحاصل من هذا الاشتقاق (م١). وإن كان الاستدلال من الروابط المحلية وحدها، فشاهد القضية ٥، ١٧، يحققها جميعًا مع غياب الحامل، وتبقى عينية تسلسل القيام محل المطلوب في القضية ٥، ٣٠."
+      }
+    ],
+    "evidence": [
+      "document:04963",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04969",
+    "para_id": "7A7791D4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن كان الصنع من حيث الثبوت الذهني فهو ما به الكشف، وإن كان من حيث معيار الصدق فقد جعل المعيار تابعاً لفعل الحكم فيلزم الدور والتسلسل، وذلك لأن توقف المرجع المعياري على الحكم وتوقف الحكم على المرجع يقتضي تسلسلاً لا نهائياً من المرجعيات التي لا تستقر أبداً لاستحالة استناد المعيار إلى نفس الفعل، فيلزم منه استحالة التسلسل أيضاً (بالاستناد إلى م5)؛ والدور والتسلسل في هذا التوقف محال (القضية 5) (وهذا يخالف ت8، ت10، م4).",
+        "new": "الجواب: إن كان إيجاد الوعي للموضوع والصفة عين مناط التصحيح، فالحكم بهما إما يتوقف على عين الفعل الذي يتوقف في صحته عليه، فيلزم سبق النفس في جهة واحدة، وإما يتوقف على شرط مغاير للفعل المفرد. وإذا جُعل الشرط متقوّمًا بالوعي الكلي، انصبّ اختبار التقوّم على الكلي نفسه كما في القضية ٧٫٤، ١٥ و٢٥ (ت٨ وت١٠ وم٤ وق٥، القسم الأول)."
+      }
+    ],
+    "evidence": [
+      "document:04969",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04981",
+    "para_id": "7EE3397B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن انتهى إلى قائم بنفسه ثبت الجوهر وإن لم ينتهِ لم يتم قيام العرض المفروض؛ والتسلسل في هذا القيام محال (القضية 5) (بالاستناد إلى الخطوة 26، الخطوة 30).",
+        "new": "الجواب: ينتهي المسار المستوفي في ٢٩ إلى حامل قائم بنفسه، فيبطل فرض غيابه في هذا المسار. أما ثبوت موضوع مباشر لكل عرض فلا يعيّن وحده آخر المسار؛ وشاهد ق٥، ١٧، يختبر تلك الملازمة مع انتفاء الدورة. المطلوب العام محفوظ في ٣٢ والقضية ٥، ٣٠."
+      }
+    ],
+    "evidence": [
+      "document:04981",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:04983",
+    "para_id": "09BE3990",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "محل البرهان الكاشفية الصدقية ",
+        "new": "تنبيه: الكاشفية الصدقية نسبة لها جهة حكاية وجهة تصحيح. لا يُنقل حكم مجرد وقوع التقرير إلى جميع شروط الصدق، ولا يُنقل رفع الحكم المفرد إلى رفع الوعي الكلي. والجوهر اسم للقائم بنفسه من جهة القيام المقولي، فلا يستخرج وجوده من مجرد صحة الاسم. والعرض موجود قائم بموضوع من جهة وجوده، وموضوعه المباشر يثبت من عين علاقة القيام. ويختلف ذلك عن ثبوت الحامل الأخير. كما أن تغاير المحمول والماهية من حيث المفهوم لا يثبت بذاته تغاير منشأيهما العينيين؛ ويُختبر في كل حمل غير ماهوي مناط الانطباق من جهة قيامه المقولي لا من مجرد تغاير المفهوم. يُحفظ المطلوب العام في ١٩ و٣٢ و٣٩ و٤١، وتُعمل فيه هذه التعيينات بحسب مواد البرهان (ت٨–ت١٤، ١٠–١٨ و٢١–٤١)."
+      },
+      {
+        "run": 2,
+        "old": "أعني أنه ليس فقط ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الظهور، وما به الكشف ذهني من حيث الحضور، وما عنه الكشف غير متقوم بالوعي من حيث المعيارية والفرق رتبي لا مكاني، والجوهر ثابت كقائم بنفسه لا كمحسوس عارٍ عن الأعراض، والعرض ثابت كقائم بموضوع لا كموجود مستقل، والتسلسل الممنوع تسلسل قيامي في تمام ما به قيام الموجود بالفعل لا تسلسل عددي أو زماني، والدور والتسلسل في توقف القيام محال (القضية 5)، والاعتراضات الهيومية والكانطية والبنيوية واللغوية إن عادت إلى الصيغ المعروفة فقد تم ردها في جهات القيام والمعيارية ومعيار الفصل ولا تعاد إلا بتقرير جديد، ومن رفع الجوهر مع إثبات صفات قائمة جعل القائم بلا ما يقوم به، ومن رفع ما عنه الكشف مع إثبات كشف صدقي جعل الصدق بلا ما يميزه عن البطلان، ومن جعل الوعي منشئاً للمعيار من جهة المعيارية جعل الكشف إنشاء وجعل الحكم يصدق بنفس ما يتوقف عليه.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04983",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:06332",
+    "para_id": "09985888",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 لو كان السبق الرتبي زمانياً لزم من المعية الزمانية رَفْعُ السبق الرتبي (بالاستناد إلى الخطوة 14، الخطوة 15).",
+        "new": "١٨ لو استلزمت الشرطية السبق الزماني، لثبت قبل أول حصول م في المورد الأول حصول ش. وقد تحقق أنهما يثبتان في اللحظة الأولى نفسها؛ فيلزم وجود لحظة تسبق أول لحظة في هذا المورد وسلبها. ويُعرف امتناع عكس الشرطية من المورد الثاني الذي يثبت فيه ش وينتفي م، إذ يردّ ثبوت ش فيه فرض استلزامه لم (١٧، ت١ وت٣ وت٤)."
+      }
+    ],
+    "evidence": [
+      "document:06332",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_asymmetric_condition_refutes_reverse",
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.empty_application_satisfies_definition"
+    ],
+    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
+    "dependent_review": "review/foundational-reconstruction-q75.md"
   }
 ]
