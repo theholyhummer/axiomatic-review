@@ -10249,3 +10249,92 @@ theorem correctness_at_each_resource_preserves_exclusion
   fun r => noncontradiction_is_constitutive_of_correct_reports (truth r) (reports r) (accurate r)
 
 end WaslFasl.JudgmentStructureAudit
+
+namespace WaslFasl.NumericalExtentAudit
+
+open WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+def FiniteCover (A : Type) : Prop :=
+  ∃ xs : List A, ∀ a : A, a ∈ xs
+
+def FreshBeyond (A : Type) : Prop :=
+  ∀ xs : List A, ∃ a : A, ¬ a ∈ xs
+
+def Distinct {A : Type} : List A → Prop
+  | [] => True
+  | a :: xs => (¬ a ∈ xs) ∧ Distinct xs
+
+def Continuation {A : Type} (next : A → A → Prop) : Prop :=
+  ∀ a, ∃ b, next a b
+
+theorem fresh_refutes_finite_cover {A : Type} (fresh : FreshBeyond A) :
+    ¬ FiniteCover A := by
+  intro bound
+  obtain ⟨xs, covers⟩ := bound
+  obtain ⟨a, outside⟩ := fresh xs
+  exact outside (covers a)
+
+theorem no_cover_refutes_each_complete_list {A : Type} (unbounded : ¬ FiniteCover A)
+    (xs : List A) : ¬ (∀ a : A, True → a ∈ xs) := by
+  intro covers
+  exact unbounded ⟨xs, fun a => covers a True.intro⟩
+
+-- The witness step is a closed derivation in the book's established calculus.
+theorem missing_member_in_book_calculus {A : Type} (xs : List A) :
+    PredicateSequent.{0} [] [(¬ (∀ a : A, True → a ∈ xs)) →
+      ∃ a : A, True ∧ ¬ a ∈ xs] :=
+  lk_counterexample_from_denied_universal (fun _ => True) (fun a => a ∈ xs)
+
+-- The semantic reading makes the previously established propositional
+-- split explicit; no global classical axiom is introduced.
+theorem unbounded_iff_fresh {A : Type} (split : ∀ p : Prop, p ∨ ¬ p) :
+    (¬ FiniteCover A) ↔ FreshBeyond A := by
+  constructor
+  · intro unbounded xs
+    cases split (∃ a : A, ¬ a ∈ xs) with
+    | inl witness => exact witness
+    | inr denied =>
+      exfalso
+      apply unbounded
+      refine ⟨xs, ?_⟩
+      intro a
+      cases split (a ∈ xs) with
+      | inl member => exact member
+      | inr outside => exact False.elim (denied ⟨a, outside⟩)
+  · exact fresh_refutes_finite_cover
+
+-- Arbitrarily many distinct actual members can be selected finitely.
+-- This induction uses no chosen temporal or causal successor relation.
+theorem every_finite_number_of_distinct_members {A : Type}
+    (fresh : FreshBeyond A) :
+    ∀ n : Nat, ∃ xs : List A, Distinct xs ∧ xs.length = n := by
+  intro n
+  induction n with
+  | zero => exact ⟨[], True.intro, rfl⟩
+  | succ n ih =>
+    obtain ⟨xs, distinct, len⟩ := ih
+    obtain ⟨a, outside⟩ := fresh xs
+    refine ⟨a :: xs, ⟨outside, distinct⟩, ?_⟩
+    exact congrArg Nat.succ len
+
+theorem cardinal_extent_unaffected_by_transition {A : Type}
+    (_first _second : A → A → Prop) (unbounded : ¬ FiniteCover A) :
+    ¬ FiniteCover A := unbounded
+
+theorem no_outside_cardinality_and_continuation {A : Type}
+    (next : A → A → Prop)
+    (numberSplit : FiniteCover A ∨ ¬ FiniteCover A)
+    (orderSplit : Continuation next ∨ ¬ Continuation next) :
+    ¬ (¬ (FiniteCover A ∧ Continuation next) ∧
+       ¬ (FiniteCover A ∧ ¬ Continuation next) ∧
+       ¬ (¬ FiniteCover A ∧ Continuation next) ∧
+       ¬ (¬ FiniteCover A ∧ ¬ Continuation next)) :=
+  WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves numberSplit orderSplit
+
+theorem nonsequential_unbounded_domain_has_no_finite_cover {A : Type}
+    (next : A → A → Prop) (unbounded : ¬ FiniteCover A)
+    (noContinuation : ¬ Continuation next) :
+    (¬ FiniteCover A) ∧ (¬ Continuation next) := by
+  exact ⟨unbounded, noContinuation⟩
+
+end WaslFasl.NumericalExtentAudit

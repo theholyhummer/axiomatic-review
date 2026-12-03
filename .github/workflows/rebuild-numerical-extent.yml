@@ -1,0 +1,73 @@
+name: Verify numerical extent reconstruction on main
+# Verify the anchored prose and preserve the universal thesis.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-numerical-extent.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Full kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Rebuild anchored numerical extent revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_numerical_extent.py | tee review/numerical-extent-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          report = Path("review/numerical-extent-verification.txt").read_text()
+          count = re.search(r"Verified changed paragraphs: (\d+)", report).group(1)
+          proofs = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text()).group(1)
+          p = Path("review/CONTINUATION.md")
+          s = p.read_text()
+          old = "حالة تحقيق الحصر العددي: بانتظار فحص النواة وتوليد وورد."
+          assert old in s
+          p.write_text(s.replace(old, f"حالة تحقيق الحصر العددي: نجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ الصيغ وأجزاء الحزمة. لم تفحص الصفحات بصريًا."))
+          p = Path("review/open-issues.md")
+          p.write_text(Path("review/numerical-extent-open-issues.md").read_text())
+          p = Path("review/accepted-edits.md")
+          p.write_text(p.read_text() + f"\n## تحقيق الحصر العددي\n\nأُعيد تحرير {count} فقرة وحُفظت المراسي. نجح فحص {proofs} تصريحًا. [التقرير](numerical-extent.md).\n")
+          p = Path("review/numerical-extent.md")
+          p.write_text(p.read_text() + f"\nنجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد.\n")
+          PY
+      - name: Save verified Word and ledger on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/numerical-extent.md review/numerical-extent-verification.txt
+          git commit -m "Apply verified numerical extent reconstruction"
+          git push origin HEAD:refs/heads/main
+
+# Retry after renaming a reserved Lean token.
