@@ -51,10 +51,10 @@ theorem common_external_source_does_not_make_shared_content_external :
     fun x => x = true, ?_, ?_, ?_, rfl, by decide, rfl, by decide⟩
   · intro _
     rfl
-  · intro _
-    decide
-  · intro _
-    decide
+  · intro _ h
+    exact Bool.noConfusion h
+  · intro _ h
+    exact Bool.noConfusion h
 
 -- In the same model one common actual cause may persist, without being
 -- the bearer of either stage's form. Causal community does not establish
