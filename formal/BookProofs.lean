@@ -10629,3 +10629,100 @@ theorem no_outside_basis_and_support {Node Rule : Type}
   WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves first second
 
 end WaslFasl.NineTwentyThreeDivision
+
+
+namespace WaslFasl.OnticWitnessAudit
+
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.SelectedOriginAudit
+
+inductive Node where
+  | base
+  | gate
+  | effect
+
+def basis (w : Bool) : Node → Prop
+  | .base => True
+  | .gate => w = true
+  | .effect => False
+
+def occurs (w : Bool) : Node → Prop
+  | .base => True
+  | .gate => w = true
+  | .effect => w = true
+
+def inputs (_ : Unit) : Node → Prop
+  | .base => True
+  | .gate => True
+  | .effect => False
+
+def output (_ : Unit) : Node := .effect
+
+theorem all_ontic_resources_satisfy_exact_equations (w : Bool) (n : Node) :
+    occurs w n ↔ Step (basis w) inputs output (occurs w) n := by
+  cases n with
+  | base =>
+    exact ⟨fun _ => Or.inl True.intro, fun _ => True.intro⟩
+  | gate =>
+    constructor
+    · intro holds
+      exact Or.inl holds
+    · intro step
+      rcases step with holds | ⟨r, same, _⟩
+      · exact holds
+      · exact False.elim (Node.noConfusion same)
+  | effect =>
+    constructor
+    · intro holds
+      apply Or.inr
+      refine ⟨(), rfl, ?_⟩
+      intro p member
+      cases p with
+      | base => exact True.intro
+      | gate => exact holds
+      | effect => exact False.elim member
+    · intro step
+      rcases step with impossible | ⟨r, _, all⟩
+      · exact False.elim impossible
+      · exact all .gate True.intro
+
+theorem fixed_origin_and_variable_joint_effect :
+    (∀ w, occurs w .base) ∧ occurs true .effect ∧ ¬ occurs false .effect ∧
+      (∀ r, output r ≠ .base) := by
+  exact ⟨fun _ => True.intro, rfl, Bool.noConfusion,
+    fun _ same => Node.noConfusion same⟩
+
+theorem exact_reduced_solution_preserves_other_origins_but_not_base :
+    ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without (basis true) .base) inputs output alternate n) ∧
+      (∀ n, basis true n → n ≠ .base → alternate n) ∧
+      (∀ n, alternate n → occurs true n) ∧ ¬ alternate .base := by
+  apply WaslFasl.NineTwentyThreeDivision.active_boundary_removal
+    (basis true) (occurs true) inputs output .base
+    (all_ontic_resources_satisfy_exact_equations true)
+  intro r same _
+  exact Node.noConfusion same
+
+theorem exact_reduced_witness_does_not_force_ontic_correspondence :
+    ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without (basis true) .base) inputs output alternate n) ∧
+      (∀ n, basis true n → n ≠ .base → alternate n) ∧
+      (∀ n, alternate n → occurs true n) ∧ ¬ alternate .base ∧
+      ¬ (∃ w : Bool, ∀ n, occurs w n ↔ alternate n) := by
+  obtain ⟨alternate, equations, preserves, subset, missing⟩ :=
+    exact_reduced_solution_preserves_other_origins_but_not_base
+  refine ⟨alternate, equations, preserves, subset, missing, ?_⟩
+  intro ⟨w, agrees⟩
+  exact missing ((agrees .base).mp True.intro)
+
+-- A reduced witness of this kind cannot prove the universal transport rule.
+theorem transport_rule_refuted_in_joint_equation_model :
+    ¬ (∀ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step (Without (basis true) .base) inputs output alternate n) →
+      (∃ w : Bool, ∀ n, occurs w n ↔ alternate n)) := by
+  intro transport
+  obtain ⟨alternate, eqs, _, _, _, excluded⟩ :=
+    exact_reduced_witness_does_not_force_ontic_correspondence
+  exact excluded (transport alternate eqs)
+
+end WaslFasl.OnticWitnessAudit

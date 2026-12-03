@@ -648,3 +648,7 @@ WaslFasl.NineTwentyThreeDivision.witnesses_transfer_through_same_subject and Was
 WaslFasl.NineTwentyThreeDivision.active_boundary_removal	407BEABE 3922CFAA	رفع الأصل المعين مع تعطيل النقلات غير المستوفاة وحفظ الأصول المغايرة
 WaslFasl.NineTwentyThreeDivision.reduced_root_absence_iff_no_supported_rule	3922CFAA	تكافؤ رفع الأصل في الحل التام وسلب كل نقلة مستوفاة إليه
 WaslFasl.NineTwentyThreeDivision.no_outside_basis_and_support	3922CFAA	حصر الأصل والنقل المستوفى ونفي الخارج
+WaslFasl.OnticWitnessAudit.all_ontic_resources_satisfy_exact_equations	407BEABE 3922CFAA	فحص معادلات النقل التامة في جميع موارد نموذج ذي أصلين وأثر مشترك
+WaslFasl.OnticWitnessAudit.fixed_origin_and_variable_joint_effect	3922CFAA 4BAEDC78	اجتماع ثبات الأصل وتغير الأثر مع انعدام النقل إلى الأصل
+WaslFasl.OnticWitnessAudit.exact_reduced_solution_preserves_other_origins_but_not_base	407BEABE 3922CFAA	إنشاء حل تام معدل يحفظ الأصول المغايرة ويغيب عنه الأصل المعين
+WaslFasl.OnticWitnessAudit.exact_reduced_witness_does_not_force_ontic_correspondence and WaslFasl.OnticWitnessAudit.transport_rule_refuted_in_joint_equation_model	407BEABE 3922CFAA	نقض انتقال شاهد الحل المعدل إلى مجال الموارد المفروض
