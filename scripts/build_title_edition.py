@@ -63,7 +63,7 @@ def rtl_list_marker(roman):
     # Unicode isolate controls, which can display as boxes and wrap the cell.
     return '.' + roman[:-1]
 
-def title_page(start_new_page, end_new_page, available_width, available_height, *, old_markers=False, isolated_markers=False):
+def title_page(start_new_page, end_new_page, available_width, available_height, *, old_markers=False, isolated_markers=False, epigraph=True):
     w2 = 749
     w1 = min(6264, available_width-w2-120)
     if w1 < 4100:
@@ -91,6 +91,10 @@ def title_page(start_new_page, end_new_page, available_width, available_height, 
             marker = '\u2066' + rtl_list_marker(roman) + '\u2069'
         p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right',after=60))+cell(w2,para(marker,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
     p += '</w:tbl>'
+    if epigraph:
+        p += para("„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis allererst zur Wissenschaft, d. i. aus einem bloßen Aggregat derselben ein System macht, …“",'EB Garamond',13,rtl=False,before=520,after=140,italic=True)
+        p += para("«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»",'Amiri',14,after=120)
+        p += para("Immanuel Kant — Kritik der reinen Vernunft, A 832 / B 860",'EB Garamond',11,rtl=False)
     if end_new_page:
         p += ('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
               '<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>'
@@ -104,7 +108,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height, 
         return '<w:p w14:paraId="%08X" w14:textId="77777777">' % (0x700B5000+count)
     return re.sub(r'<w:p>',addid,p).encode('utf-8'), count
 
-def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_markers=False):
+def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_markers=False, epigraph=True):
     """Insert exactly one title page; source proof text and identifiers are untouched."""
     from apply_verified_edits import source_paragraphs
     # The dimensions and breaks were verified on the preserved manuscript in
@@ -122,7 +126,7 @@ def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_marker
     # The cover already occupies page 1 and leaves page 2 available in Word.
     # Starting another page here leaves page 2 empty. Retain only the trailing
     # break so the original first heading begins on the following page.
-    addition,count = title_page(legacy,True,10466,15398,old_markers=old_markers,isolated_markers=isolated_markers)
+    addition,count = title_page(legacy,True,10466,15398,old_markers=old_markers,isolated_markers=isolated_markers,epigraph=epigraph)
     ids={f'{0x700B5000+i:08X}' for i in range(1,count+1)}
     assert not source_paragraphs(raw,ids)
     offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
@@ -149,7 +153,8 @@ def main():
         previous = add_title_to_review(prior, old_markers=True)
         previous_legacy = add_title_to_review(prior, legacy=True, old_markers=True)
         isolated_previous = add_title_to_review(prior, isolated_markers=True)
-        assert old in (prior,legacy,previous,previous_legacy,isolated_previous,revised), 'Prior review differs from approved ledger'
+        before_epigraph = add_title_to_review(prior, epigraph=False)
+        assert old in (prior,legacy,previous,previous_legacy,isolated_previous,before_epigraph,revised), 'Prior review differs from approved ledger'
         # Verify that the six title markers are the only changes from the
         # immediately preceding publication. Never replace text in the body.
         previous_page,_ = title_page(False,True,10466,15398,old_markers=True)
@@ -172,6 +177,20 @@ def main():
             cleaned = cleaned.replace(bad,rtl_list_marker(roman).encode('ascii'),1)
         assert cleaned == current_page
         assert revised == isolated_previous.replace(isolated_page,current_page,1)
+        # Verify that the epigraph is the only content addition, and that
+        # the prior page-break paragraph alone receives its new ordinal ID.
+        before_page,_ = title_page(False,True,10466,15398,epigraph=False)
+        epigraph_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+current_page+b'</root>')
+        previous_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+before_page+b'</root>')
+        added = list(epigraph_root)[-4:-1]
+        assert len(added)==3
+        expected = ["„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis allererst zur Wissenschaft, d. i. aus einem bloßen Aggregat derselben ein System macht, …“","«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»","Immanuel Kant — Kritik der reinen Vernunft, A 832 / B 860"]
+        assert [''.join(t.text or '' for t in p.iter(W+'t')) for p in added] == expected
+        for p in added: epigraph_root.remove(p)
+        list(epigraph_root)[-1].set(W14+'paraId',list(previous_root)[-1].get(W14+'paraId'))
+        assert ET.tostring(epigraph_root)==ET.tostring(previous_root)
+        assert before_epigraph.count(before_page)==1
+        assert revised==before_epigraph.replace(before_page,current_page,1)
         for control in range(0x2066,0x206A):
             assert chr(control).encode('utf-8') not in current_page
         title_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+current_page+b'</root>')
@@ -204,6 +223,7 @@ def main():
         print('Preserved original review paragraphs:',sum(1 for x in old_root.iter(W+'p')))
         print('Removed redundant leading title page break; preserved trailing page break.')
         print('Verified six plain ASCII Roman numerals with left-side separators and explicit LTR; removed all isolate controls from title.')
+        print('Verified German Kant epigraph, Arabic translation using manuscript term سيستم, and reference; only title page changed.')
         print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
         print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
     staging.replace(SOURCE)
