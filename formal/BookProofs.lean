@@ -13914,3 +13914,53 @@ theorem missing_complement_iff_determinism {A : Type}
     (WaslFasl.RankPropagation.propagation_step_equivalent occurs necessary completes wf)
 
 end WaslFasl.CausalStepAudit
+
+namespace WaslFasl.PriorWorldInvariance
+
+def CanFailDespiteSamePrior {W A : Type}
+    (same : W → W → A → Prop) (actual : W → A → Prop)
+    (w : W) (x : A) : Prop :=
+  ∃ v, same w v x ∧ actual w x ∧ ¬ actual v x
+
+theorem ilzam_causal_necessitation_from_world_indifference {W A : Type}
+    (same : W → W → A → Prop) (actual : W → A → Prop)
+    (invariant : ∀ w v x, same w v x → (actual w x ↔ actual v x))
+    (w : W) (x : A) :
+    ¬ CanFailDespiteSamePrior same actual w x := by
+  rintro ⟨v,hs,ha,hn⟩
+  exact hn ((invariant w v x hs).mp ha)
+
+theorem no_failure_iff_prior_invariance {W A : Type}
+    (same : W → W → A → Prop) (actual : W → A → Prop)
+    (symm : ∀ w v x, same w v x → same v w x)
+    (split : ∀ P : Prop, P ∨ ¬ P) :
+    (∀ w x, ¬ CanFailDespiteSamePrior same actual w x) ↔
+    (∀ w v x, same w v x → (actual w x ↔ actual v x)) := by
+  constructor
+  · intro noFail w v x hs
+    constructor
+    · intro ha
+      cases split (actual v x) with
+      | inl yes => exact yes
+      | inr no => exact False.elim (noFail w x ⟨v,hs,ha,no⟩)
+    · intro ha
+      cases split (actual w x) with
+      | inl yes => exact yes
+      | inr no => exact False.elim (noFail v x ⟨w,symm w v x hs,ha,no⟩)
+  · intro inv w x
+    exact ilzam_causal_necessitation_from_world_indifference same actual inv w x
+
+-- Every actual effect has a necessary condition, but the condition
+-- need not be sufficient across histories.
+def condition (_ : Bool) : Prop := True
+def effect (w : Bool) : Prop := w = true
+
+theorem shared_condition_and_distinct_effect :
+    (∀ w, effect w → condition w) ∧
+    (∀ w v : Bool, condition w ↔ condition v) ∧
+    CanFailDespiteSamePrior (fun _ _ : Bool => fun _ : Unit => True)
+      (fun w _ => effect w) true () := by
+  exact ⟨fun _ _ => True.intro,fun _ _ => ⟨fun _ => True.intro,fun _ => True.intro⟩,
+    ⟨false,True.intro,rfl,fun h => Bool.noConfusion h⟩⟩
+
+end WaslFasl.PriorWorldInvariance
