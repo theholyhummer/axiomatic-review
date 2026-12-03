@@ -1,0 +1,78 @@
+{
+  "base": "def435533697e6f9e0dc4744f6d9dd10ccd17987",
+  "scope": "Finite tests of specified bridge inferences, not models of the whole book",
+  "W3": [
+    {
+      "carrier": [
+        "r",
+        "r"
+      ],
+      "actualOwners": true,
+      "uniqueOwners": true,
+      "rootPreserved": true,
+      "formsExclusive": true,
+      "orderedChange": true,
+      "common": [
+        "r"
+      ]
+    },
+    {
+      "carrier": [
+        "r",
+        "b"
+      ],
+      "actualOwners": true,
+      "uniqueOwners": true,
+      "rootPreserved": true,
+      "formsExclusive": true,
+      "orderedChange": true,
+      "common": []
+    },
+    {
+      "carrier": [
+        "a",
+        "r"
+      ],
+      "actualOwners": true,
+      "uniqueOwners": true,
+      "rootPreserved": true,
+      "formsExclusive": true,
+      "orderedChange": true,
+      "common": []
+    },
+    {
+      "carrier": [
+        "a",
+        "b"
+      ],
+      "actualOwners": true,
+      "uniqueOwners": true,
+      "rootPreserved": true,
+      "formsExclusive": true,
+      "orderedChange": true,
+      "common": []
+    }
+  ],
+  "W4": [
+    {
+      "target": "m",
+      "strict": true,
+      "transitive": true,
+      "criterionPrior": true,
+      "externalOrigin": true,
+      "independentOfAct": true,
+      "twoPredications": true,
+      "nonmentalTarget": false
+    },
+    {
+      "target": "r",
+      "strict": true,
+      "transitive": true,
+      "criterionPrior": true,
+      "externalOrigin": true,
+      "independentOfAct": true,
+      "twoPredications": true,
+      "nonmentalTarget": true
+    }
+  ]
+}
