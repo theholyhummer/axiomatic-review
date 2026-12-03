@@ -42,9 +42,8 @@ theorem no_pointwise_identification_by_that_material_fiber
 -- determination by occurrence alone throughout the actual domain.
 theorem bare_occurrence_cannot_identify_any_actual_content
     {R C : Type} (occurs : R → Prop) (content : R → C)
-    (split : ∀ p : Prop, p ∨ ¬ p)
     (a b : R) (ha : occurs a) (hb : occurs b)
-    (different : content a ≠ content b) (r : R) (hr : occurs r) :
+    (different : content a ≠ content b) (r : R) (_hr : occurs r) :
     ¬ (∀ s, occurs s → content r = content s) := by
   intro identifies
   exact different ((identifies a ha).symm.trans (identifies b hb))
