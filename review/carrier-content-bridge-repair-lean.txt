@@ -1,0 +1,114 @@
+
+namespace WaslFasl.CarrierContentBridgeRepair
+
+def Common {S : Type} (first later : S → Prop) : Prop :=
+  ∃ s, first s ∧ later s
+
+-- The actual attribution to two uniquely specified carriers supplies
+-- the criterion for common inherence, not just a shared relation or cause.
+theorem common_iff_identity_of_unique_carriers {S : Type}
+    (first later : S → Prop) (a b : S)
+    (fa : first a) (lb : later b)
+    (uf : ∀ x, first x → x = a)
+    (ul : ∀ x, later x → x = b) :
+    Common first later ↔ a = b := by
+  constructor
+  · rintro ⟨s, fs, ls⟩
+    exact (uf s fs).symm.trans (ul s ls)
+  · intro same
+    exact ⟨a, fa, same.symm ▸ lb⟩
+
+theorem no_common_iff_distinct_unique_carriers {S : Type}
+    (first later : S → Prop) (a b : S)
+    (fa : first a) (lb : later b)
+    (uf : ∀ x, first x → x = a)
+    (ul : ∀ x, later x → x = b) :
+    (¬ Common first later) ↔ a ≠ b := by
+  have equiv := common_iff_identity_of_unique_carriers first later a b fa lb uf ul
+  constructor
+  · intro none eq
+    exact none (equiv.mpr eq)
+  · intro different common
+    exact different (equiv.mp common)
+
+theorem common_carrier_exact_division {S : Type}
+    (first later : S → Prop) (a b : S)
+    (fa : first a) (lb : later b)
+    (uf : ∀ x, first x → x = a)
+    (ul : ∀ x, later x → x = b)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    (Common first later ∧ a = b) ∨ (¬ Common first later ∧ a ≠ b) := by
+  cases split (Common first later) with
+  | inl yes =>
+    exact Or.inl ⟨yes, (common_iff_identity_of_unique_carriers first later a b fa lb uf ul).mp yes⟩
+  | inr no =>
+    exact Or.inr ⟨no, (no_common_iff_distinct_unique_carriers first later a b fa lb uf ul).mp no⟩
+
+theorem no_outside_carrier_division {S : Type}
+    (first later : S → Prop) (a b : S)
+    (fa : first a) (lb : later b)
+    (uf : ∀ x, first x → x = a)
+    (ul : ∀ x, later x → x = b)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ¬ ¬ ((Common first later ∧ a = b) ∨ (¬ Common first later ∧ a ≠ b)) :=
+  fun outside => outside (common_carrier_exact_division first later a b fa lb uf ul split)
+
+-- A material profile fixes content iff its content is invariant on all
+-- fibers; a right factor can be specified by its unique graph without choice.
+theorem content_material_graph_iff_invariance {R M C : Type}
+    (material : R → M) (content : R → C) :
+    (∀ r s, material r = material s → content r = content s) ↔
+      (∀ m c d, (∃ r, material r = m ∧ content r = c) →
+        (∃ s, material s = m ∧ content s = d) → c = d) := by
+  constructor
+  · intro invariant m c d hc hd
+    obtain ⟨r, rm, rc⟩ := hc
+    obtain ⟨s, sm, sd⟩ := hd
+    exact rc.symm.trans ((invariant r s (rm.trans sm.symm)).trans sd)
+  · intro unique r s same
+    exact unique (material r) (content r) (content s)
+      ⟨r, rfl, rfl⟩ ⟨s, same.symm, rfl⟩
+
+theorem distinct_contents_refute_determination_by_same_material
+    {R M C : Type} (material : R → M) (content : R → C)
+    (r s : R) (same : material r = material s)
+    (different : content r ≠ content s) :
+    ¬ (∀ x y, material x = material y → content x = content y) :=
+  fun determines => different (determines r s same)
+
+theorem content_discriminant_refutes_material_determination
+    {R M C : Type} (material : R → M) (content : R → C)
+    (fact : C → Prop) (r s : R)
+    (same : material r = material s)
+    (yes : fact (content r)) (no : ¬ fact (content s)) :
+    ¬ (∀ x y, material x = material y → content x = content y) := by
+  intro determines
+  exact no (determines r s same ▸ yes)
+
+theorem content_discriminant_refutes_material_verdict
+    {R M C : Type} (material : R → M) (content : R → C)
+    (fact : C → Prop) (r s : R)
+    (same : material r = material s)
+    (yes : fact (content r)) (no : ¬ fact (content s)) :
+    ¬ (∃ test : M → Prop, ∀ x, fact (content x) ↔ test (material x)) := by
+  intro factor
+  obtain ⟨test, exactTest⟩ := factor
+  exact no ((exactTest s).mpr (same ▸ (exactTest r).mp yes))
+
+theorem material_verdict_iff_invariant_content_predication
+    {R M C : Type} (material : R → M) (content : R → C)
+    (fact : C → Prop) :
+    (∃ test : M → Prop, ∀ r, fact (content r) ↔ test (material r)) ↔
+    (∀ r s, material r = material s → (fact (content r) ↔ fact (content s))) :=
+  WaslFasl.FirstTenAudit.criterion_factorization_iff_invariance material
+    (fun r => fact (content r))
+
+theorem calibrated_witness_refutes_denial_of_external_source
+    {W S : Type} (valid : W → Prop) (source : W → S)
+    (external applies : S → Prop)
+    (calibration : ∀ w, valid w → external (source w) ∧ applies (source w))
+    (w : W) (verified : valid w) :
+    ¬ (∀ s, ¬ (external s ∧ applies s)) :=
+  fun denied => denied (source w) (calibration w verified)
+
+end WaslFasl.CarrierContentBridgeRepair
