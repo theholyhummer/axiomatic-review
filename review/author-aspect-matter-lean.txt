@@ -37,19 +37,19 @@ theorem same_aspect_with_distinct_bearers_when_not_functional :
   exact ⟨fun _ _ => True, (), false, true, True.intro, True.intro, by decide⟩
 
 def UniqueMatch {Matter Object : Type}
-    (matches : Matter → Object → Prop) (k : Matter) : Prop :=
-  ∀ o1 o2, matches k o1 → matches k o2 → o1 = o2
+    (Matches : Matter → Object → Prop) (k : Matter) : Prop :=
+  ∀ o1 o2, Matches k o1 → Matches k o2 → o1 = o2
 
 def TwoMatches {Matter Object : Type}
-    (matches : Matter → Object → Prop) (k : Matter) : Prop :=
-  ∃ o1 o2, matches k o1 ∧ matches k o2 ∧ o1 ≠ o2
+    (Matches : Matter → Object → Prop) (k : Matter) : Prop :=
+  ∃ o1 o2, Matches k o1 ∧ Matches k o2 ∧ o1 ≠ o2
 
 theorem wasl4_insufficiency_of_complete_matter
-    {Matter Object : Type} (matches : Matter → Object → Prop)
+    {Matter Object : Type} (Matches : Matter → Object → Prop)
     (k : Matter) (split : ∀ p : Prop, p ∨ ¬ p)
-    (h_not_sufficient : ¬ UniqueMatch matches k) :
-    ∃ k1 k2 o1 o2, k1 = k2 ∧ matches k1 o1 ∧ matches k2 o2 ∧ o1 ≠ o2 := by
-  cases split (TwoMatches matches k) with
+    (h_not_sufficient : ¬ UniqueMatch Matches k) :
+    ∃ k1 k2 o1 o2, k1 = k2 ∧ Matches k1 o1 ∧ Matches k2 o2 ∧ o1 ≠ o2 := by
+  cases split (TwoMatches Matches k) with
   | inl yes =>
     obtain ⟨o1, o2, hm1, hm2, different⟩ := yes
     exact ⟨k, k, o1, o2, rfl, hm1, hm2, different⟩
@@ -62,12 +62,12 @@ theorem wasl4_insufficiency_of_complete_matter
     | inr different => exact False.elim (no ⟨o1, o2, hm1, hm2, different⟩)
 
 theorem nonunique_iff_two_matches
-    {Matter Object : Type} (matches : Matter → Object → Prop)
+    {Matter Object : Type} (Matches : Matter → Object → Prop)
     (k : Matter) (split : ∀ p : Prop, p ∨ ¬ p) :
-    (¬ UniqueMatch matches k) ↔ TwoMatches matches k := by
+    (¬ UniqueMatch Matches k) ↔ TwoMatches Matches k := by
   constructor
   · intro notUnique
-    cases split (TwoMatches matches k) with
+    cases split (TwoMatches Matches k) with
     | inl yes => exact yes
     | inr no =>
       exfalso
@@ -81,8 +81,8 @@ theorem nonunique_iff_two_matches
 
 -- Failure of existence is different from failure of at-most-one.
 theorem empty_match_is_unique_but_has_no_target :
-    ∃ matches : Unit → Unit → Prop,
-      UniqueMatch matches () ∧ ¬ (∃ o, matches () o) := by
+    ∃ Matches : Unit → Unit → Prop,
+      UniqueMatch Matches () ∧ ¬ (∃ o, Matches () o) := by
   refine ⟨fun _ _ => False, ?_, ?_⟩
   · intro a b ha _
     exact False.elim ha
@@ -91,9 +91,9 @@ theorem empty_match_is_unique_but_has_no_target :
 
 -- Nonuniqueness alone does not select an external object.
 theorem nonunique_matches_can_all_be_mental :
-    ∃ (matches : Unit → Bool → Prop) (mental : Bool → Prop),
-      (¬ UniqueMatch matches ()) ∧ TwoMatches matches () ∧
-      (∀ o, matches () o → mental o) := by
+    ∃ (Matches : Unit → Bool → Prop) (mental : Bool → Prop),
+      (¬ UniqueMatch Matches ()) ∧ TwoMatches Matches () ∧
+      (∀ o, Matches () o → mental o) := by
   refine ⟨fun _ _ => True, fun _ => True, ?_, ?_, ?_⟩
   · intro unique
     exact Bool.noConfusion (unique false true True.intro True.intro)
