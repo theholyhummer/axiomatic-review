@@ -492,29 +492,6 @@
   },
   {
     "status": "approved",
-    "locator": "document:16863",
-    "para_id": "6385BC71",
-    "evidence": "يقيد العنوان بنتيجة البرهان الصوري في شرط الفصل ولا يحول نفي الاشتقاق إلى نفي وقوع الموصوف من كل جهة",
-    "inference_effect": "proof_statement",
-    "dependent_review": "العنوان يبقى وصفا للمتن من دون تغير في المبرهنات 1 و2 و3 ويطابق جواب الاعتراض 5 في حصر محل التطبيق وقد فحصت شبكة الاحالات الواصلة من خارج الالزام ولم يظهر مستعمل لموضع من متنه",
-    "source_anchors": [
-      "document:16873",
-      "document:16882",
-      "document:16891",
-      "document:16893",
-      "document:16922"
-    ],
-    "runs": [
-      {
-        "run": 1,
-        "old": "برهان لنَفي الوحي مُطلقا حتى مع تسليم بحصول حدث",
-        "new": "برهان في امتناع اشتقاق نسبة الوحي من المقدمات المفصولة حتى مع التسليم بحصول الحدث"
-      }
-    ],
-    "kind": "proof_repair"
-  },
-  {
-    "status": "approved",
     "locator": "document:16886",
     "para_id": "62BC6EC1",
     "evidence": "يحذف التكرار النصي المنسوخ عن الصيغ ويستبقي صيغتي اسم التوسعة وتحقق المطلوب في التوسعة في الرسم الرمزي الأصلي",
@@ -37425,17 +37402,18 @@
       {
         "run": 1,
         "old": "17 قد يحفظ التوقف مع المعية الزمانية لأن حفظ م في ج يمتنع مع رَفْعِ ش في ج، وإن لم يكن ش حادثاً قبل م زماناً (بالاستناد إلى ت1، ت3، ت4).",
-        "new": "١٧ لنضبط تقويمًا زمانيًّا يجتمع فيه ثبوت ش وم عند اللحظة الأولى، ويرتفعان في كلّ لحظة أخرى. يقتضي م ثبوت ش في كلّ لحظة بالتطابق في هذا التقويم، ولا تسبق اللحظة الأولى نفسَها، فالتوقّف محفوظ عند المعية (خطوة، ١٥ و١٦ وت١)."
+        "new": "١٧ نأخذ موردين: في الأوّل يتحقّق ش وم معًا في اللحظة الأولى وحدها، وفي الثاني يتحقّق ش في اللحظة الأولى دون م. وفي جميع الموردين يمتنع ثبوت م مع رفع ش، ويصح ثبوت ش مع رفع م في المورد الثاني؛ فملازمة ثبوت م لثبوت ش ثابتة، وعكسها منتفٍ، ولا توجد في المورد الأوّل لحظة تسبق لحظة حصول م يتحقّق فيها ش (خطوة، ١٥ و١٦ وت١)."
       }
     ],
     "evidence": [
       "document:06329",
       "document:06330",
       "document:06308",
-      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity"
+      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.condition_rank_does_not_require_temporal_priority"
     ],
-    "inference_effect": "اشتقاق الرتبة من جهة التوقف واختبارها مع المعية",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١١-إلى-٢٠"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06333",
@@ -37446,7 +37424,7 @@
       {
         "run": 1,
         "old": "19 لكن التوقف محفوظ بحسب 17 (بالاستناد إلى الخطوة 17) فيلزم حفظ السبق الرتبي ورَفْعُهُ في ",
-        "new": "١٩ لو استلزم حاصل ٥ سبق الحدوث في تقويم ١٧، ثبتت لحظة أسبق لثبوت الشرط، ومادة التقويم تحصر حصوله في اللحظة الأولى مع المشروط (خطوة، ٥ و١٧ و١٨)."
+        "new": "١٩ لنفرض أن التقدّم الرتبي يستلزم السبق الزماني في جميع موارده. ففي ١٧ ثبت التوقّف مع انتفاء عكس ملازمة الثبوت، فيثبت تقدّم ش رتبةً بم٢ وت٣ و١٣، ويلزم من الفرض ثبوت ش قبل اللحظة الأولى التي حصل فيها م، وقد انتفى ذلك في المورد نفسه؛ فيلزم سبق زمانيّ وسلبه (خلف، ١٤ و١٧ و١٨ وم١)."
       },
       {
         "run": 2,
@@ -37463,10 +37441,11 @@
       "document:06319",
       "document:06331",
       "document:06332",
-      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity"
+      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.condition_rank_does_not_require_temporal_priority"
     ],
-    "inference_effect": "اشتقاق الرتبة من جهة التوقف واختبارها مع المعية",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١١-إلى-٢٠"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06351",
@@ -40371,17 +40350,18 @@
       {
         "run": 1,
         "old": "21 موضوع (17) هو الوجود بما هو جهة الفعلية والتحصل من حيث التحليل الشائع (بالاستناد إلى ت0، ت7، ت11، الخطوة 17) لا ماهية مخصوصة ولا فرد خارجي ولا علة مفيدة.",
-        "new": "٢١ موضوع ١٧ جهة الفعليّة من حيث حصولها. ويُعاد اختبار ق٢٢، ٣٦، بتقويمين يشتركان في تعيّن الموضوع وفي قاعدة امتناع السلب حال تحقّقه، ويختلفان في تحقق الموضوع الوحيد (خطوة، ١٧ وت٠ وق٢٢، ٣٦)."
+        "new": "٢١ موضوع ١٧ جهة الفعليّة من حيث حصولها. ولنفرض فردين متمايزين وموردين، يثبت في كلّ مورد واحد من الفردين دون الآخر، مع حفظ هويّة كلّ فرد بين الموردين. ففي كلّ مورد يوجد فرد متحقّق، وكلّ ما تحقّق فيه امتنع الجمع بين تحقّقه وسلبه في عينه، فتثبت مادّة ١٧ في كلّ مورد، ويثبت معها وجود فرد ما في كلّ مورد (خطوة، ١٧ وت٠ وق٢٢، ٣٦)."
       }
     ],
     "evidence": [
       "document:06681",
       "document:06652",
       "document:06583",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.necessary_general_actuality_does_not_entail_a_necessary_individual"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06687",
@@ -40392,17 +40372,18 @@
       {
         "run": 1,
         "old": "22 إن كان موضوع (17) هو عين الموضوع التام في (20) لزم أن طرف الحمل التحليلي صار فرداً خارجياً بغير برهان، فيلزم اتحاد جهة المفهوم وجهة العين في حكم واحد مع اختلاف مناط الحملين، وقد ثبت اختلاف مناط الحمل الأول والشائع (بالاستناد إلى ت5، ت6) وثبت أن الوجود لا يدخل في حد الماهية بالحمل الأول ويصح محمولاً بالحمل الشائع (بالاستناد إلى ت7)، فيلزم اجتماع الجهتين المختلفتين في حكم واحد (وهذا يخالف م1).",
-        "new": "٢٢ في التقويم الأوّل يتحقّق الموضوع وتُردّ محاولة سلب تحقّقه فيه، وفي التقويم الثاني يُحفظ تصوّره ويصدق سلب تحقّقه. فالحكم في ١٧ مطّرد بحسب جهة إثباته، والوجوب العيني يشترط ثبوت المصداق في كلّ تقويم معتبر (خطوة، ٢٠ و٢١ وت٣)."
+        "new": "٢٢ لنفرض في تقويم ٢١ فردًا واجب الوجود بالذات. إمّا أن يكون الفرد الأوّل أو الثاني (حصر أفراد التقويم). فإن كان الأوّل ثبت في المورد الثاني بفرض الوجوب وسُلب فيه بتعيين ٢١، وإن كان الثاني ثبت في المورد الأوّل بفرض الوجوب وسُلب فيه بتعيين ٢١؛ فيلزم في الشقّين اجتماع الثبوت والسلب لعين الفرد في عين المورد (خلف، ٢٠ و٢١ وت٣ وم١)."
       }
     ],
     "evidence": [
       "document:06685",
       "document:06686",
       "document:06655",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.necessary_general_actuality_does_not_entail_a_necessary_individual"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06688",
@@ -40413,17 +40394,18 @@
       {
         "run": 1,
         "old": "23 وإن لم يكن موضوع (17) عين الموضوع التام في (20) بطل الاستلزام، لأن الحكم ينتقل من موضوع إلى موضوع آخر فيلزم حكم واحد على غير موضوعه (بالاستناد إلى ت8، ت9، وهذا يخالف م1).",
-        "new": "٢٣ لو لزم من ١٧ وجود موضوع واجب بالذات لثبت في التقويم الثاني مع اطراد ١٧ فيه، وقد غاب فيه الموضوع الوحيد في ٢٢. فشاهد ٢١ يعيّن طرفي الإخفاق في الاستلزام (خطوة، ١٩ و٢١ و٢٢)."
+        "new": "٢٣ لنفرض أنّ امتناع العدم الثابت في ١٧ يستلزم واجبًا بالذات. مادّة ١٧ ثابتة في التقويم المعيّن في ٢١ في جميع موارده، ويثبت فيها أيضًا تحقّق موجودٍ ما في كلّ مورد. وفرض الاستلزام يثبت فردًا واجبًا فيه، وقد رُدّ وجود هذا الفرد من نفس مادّة التقويم في ٢٢، فيلزم إثبات الواجب ونفيه في التقويم نفسه (خلف، ١٩ و٢١ و٢٢)."
       }
     ],
     "evidence": [
       "document:06684",
       "document:06686",
       "document:06687",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.necessary_general_actuality_does_not_entail_a_necessary_individual"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06689",
@@ -40434,17 +40416,18 @@
       {
         "run": 1,
         "old": "24 إذن امتناع العدم الثابت في (17) لا يستلزم وجوب الوجود التام (بالاستناد إلى الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23).",
-        "new": "٢٤ فالامتناع المثبت في ١٧ لا يستلزم وجود موضوع عينيّ واجب بالذات، كما في ٢١–٢٣، سواء اقتُصر على الثبوت الذهني أم أضيف تحقّق بالفعل في تقويم واحد (نتيجة، ١٧ و٢١–٢٣)."
+        "new": "٢٤ إذن امتناع العدم الثابت في ١٧ لا يستلزم وجوب الوجود بالذات؛ ويبقى هذا النفي للاستلزام محفوظًا مع ضمّ تحقّق موجودٍ ما في كلّ مورد، لأنّ تمام هذه المادّة ثابت في ٢١ مع انتفاء كلّ فرد واجب في ٢٢ (نتيجة، ١٧ و٢١–٢٣)."
       }
     ],
     "evidence": [
       "document:06681",
       "document:06686",
       "document:06688",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.necessary_general_actuality_does_not_entail_a_necessary_individual"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06691",
@@ -40455,7 +40438,7 @@
       {
         "run": 1,
         "old": "26 العكس في هذا البرهان باطل، لأن الثابت امتناع سلب جهة التحقق عن نفسها (بالاستناد إلى الخطوة 17) لا ضرورة قيام موضوع عيني بذاته أو بغيره (بالاستناد إلى الخطوة 20، الخطوة 24).",
-        "new": "٢٦ يبقى اتجاه ٢٥ محفوظًا. وعكسه في هذه الدعوى يقتضي وجود موضوع واجب عند تمام مادة ١٧، وقد تمّت في شاهد ٢١ مع انتفاء الوجوب بالذات في ٢٢–٢٣ (نتيجة، ٢١–٢٥)."
+        "new": "٢٦ العكس في هذا البرهان باطل؛ إذ لو استلزم الامتناع الثابت في ١٧ وجوب فرد معيّن بالذات، لثبت ذلك الفرد في جميع موارد ٢١، فيناقض حاصل ٢٢. فثبت منطوق هذه القضية في نفي استلزام امتناع العدم بالذهن وجوب الوجود بالذات، مع حفظ امتناع السلب في جهة الفعليّة (نتيجة، ١٧ و٢١–٢٥)."
       }
     ],
     "evidence": [
@@ -40463,10 +40446,11 @@
       "document:06688",
       "document:06689",
       "document:06690",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "formal/BookProofs.lean#WaslFasl.OriginalClaimScopeRepair.necessary_general_actuality_does_not_entail_a_necessary_individual"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "استرداد عموم نتيجة الموضع بإضافة شاهد يجمع جميع المواد المحققة دون تقييد منطوق القضية",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06708",
