@@ -8434,3 +8434,166 @@ theorem promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
 #print axioms promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent
 
 end WaslFasl.ConstitutiveConditionAudit
+
+
+namespace WaslFasl.CrossFoundationAudit
+
+-- Q7.4: distinguish a judgment, the total consciousness, and its criterion.
+-- Invariance under the first coordinate does not entail invariance under the second.
+def criterion (total : Bool) (_judgment : Bool) : Prop := total = true
+
+theorem criterion_independent_of_judgment (total j k : Bool) :
+    criterion total j ↔ criterion total k := by
+  constructor <;> intro h <;> exact h
+
+theorem criterion_requires_total_consciousness (total j : Bool) :
+    criterion total j → total = true := by
+  intro h
+  exact h
+
+theorem individual_independence_does_not_entail_total_independence :
+    (∀ total j k : Bool, criterion total j ↔ criterion total k) ∧
+    criterion true false ∧ ¬ criterion false false := by
+  refine ⟨criterion_independent_of_judgment, rfl, ?_⟩
+  intro h
+  cases h
+
+-- A criterion can reject an affirmative judgment and validate another,
+-- even when the criterion belongs entirely to the total consciousness.
+def correct (total fact judgment : Bool) : Prop :=
+  total = true ∧ fact = judgment
+
+theorem idealist_correction_with_no_external_ontology :
+    ∃ external : Prop, ¬ external ∧
+      correct true true true ∧ ¬ correct true false true ∧
+      (∀ f j : Bool, correct true f j → correct true f j) ∧
+      (∀ f j : Bool, ¬ correct false f j) := by
+  refine ⟨False, fun h => h, ⟨rfl, rfl⟩, ?_, ?_, ?_⟩
+  · intro h
+    cases h.2
+  · intro _ _ h
+    exact h
+  · intro _ _ h
+    cases h.1
+
+-- If absence of consciousness is a real admissible case of the same criterion,
+-- its alleged dependence on consciousness yields a contradiction.
+theorem independent_criterion_refutes_total_dependence
+    {Resource : Type} (conscious criterionHolds : Resource → Prop)
+    (w : Resource) (absent : ¬ conscious w) (holds : criterionHolds w) :
+    ¬ (∀ r, criterionHolds r → conscious r) := by
+  intro dependent
+  exact absent (dependent w holds)
+
+-- Prior 2 and Q5: local transfer is compatible with actual rights and no source.
+def upstream (p q : Nat) : Prop := p = q + 1
+
+theorem local_chain_without_origin :
+    (∀ n : Nat, ∃ p, upstream p n) ∧
+    (∀ n : Nat, ¬ upstream n n) ∧
+    (∀ p q : Nat, upstream p q → True → True) ∧
+    ¬ (∃ n : Nat, ∀ p, ¬ upstream p n) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro n
+    exact ⟨n + 1, rfl⟩
+  · intro n h
+    unfold upstream at h
+    omega
+  · intro _ _ _ h
+    exact h
+  · rintro ⟨n, h⟩
+    exact h (n + 1) rfl
+
+-- An actual, finite justification tree cannot have only transfer nodes.
+inductive EvidenceTree (base : Nat → Prop) (transfer : Nat → Nat → Prop) : Nat → Prop
+  | root {n : Nat} : base n → EvidenceTree base transfer n
+  | step {p n : Nat} : transfer p n → EvidenceTree base transfer p →
+      EvidenceTree base transfer n
+
+theorem finite_evidence_refutes_absence_of_all_bases
+    {base : Nat → Prop} {transfer : Nat → Nat → Prop} {n : Nat}
+    (ev : EvidenceTree base transfer n) : ¬ (∀ p, ¬ base p) := by
+  intro noBase
+  induction ev with
+  | root h => exact noBase _ h
+  | step _ _ ih => exact ih
+
+-- Prior 3: closure under a rule does not entail possession of all its premises.
+theorem closure_does_not_supply_starting_evidence :
+    ∃ admitted : Nat → Prop,
+      (∀ n, admitted (n + 1) → admitted n) ∧ ¬ admitted 0 := by
+  exact ⟨fun _ => False, fun _ h => h, fun h => h⟩
+
+-- Prior 1 and Q19: a definitional equation is valid even when its extension is empty.
+theorem definitional_equivalence_without_instance :
+    ∃ condition priority : Bool → Bool → Prop,
+      (∀ x y, condition x y ↔ priority x y) ∧
+      ¬ (∃ x y, priority x y) := by
+  refine ⟨fun _ _ => False, fun _ _ => False, ?_, ?_⟩
+  · intro _ _
+    exact ⟨fun h => h, fun h => h⟩
+  · rintro ⟨_, _, h⟩
+    exact h
+
+theorem strict_priority_excludes_identity {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ x, ¬ prior x x) {x y : A} (h : prior x y) : ¬ x = y := by
+  intro same
+  cases same
+  exact irrefl _ h
+
+-- Q2.5: preparation and content donation are two independent coordinates.
+def prepared (mode : Bool × Bool) : Prop := mode.1 = true
+def supplied (mode : Bool × Bool) : Prop := mode.2 = true
+
+theorem all_four_preparation_content_cases :
+    (prepared (true, true) ∧ supplied (true, true)) ∧
+    (prepared (true, false) ∧ ¬ supplied (true, false)) ∧
+    (¬ prepared (false, true) ∧ supplied (false, true)) ∧
+    (¬ prepared (false, false) ∧ ¬ supplied (false, false)) := by
+  refine ⟨⟨rfl, rfl⟩, ⟨rfl, ?_⟩, ⟨?_, rfl⟩, ⟨?_, ?_⟩⟩
+  all_goals intro h <;> cases h
+
+theorem preparation_does_not_exclude_content :
+    ¬ (∀ mode, prepared mode → ¬ supplied mode) := by
+  intro h
+  exact h (true, true) rfl rfl
+
+-- Prior -1 and Q18: reductio's positive conclusion requires stability.
+theorem double_negation_elimination_implies_exhaustion
+    (recover : ∀ P : Prop, ¬ ¬ P → P) (P : Prop) : P ∨ ¬ P := by
+  apply recover
+  intro deny
+  exact deny (Or.inr (fun h => deny (Or.inl h)))
+
+theorem exhaustion_implies_double_negation_elimination
+    (exhaust : ∀ P : Prop, P ∨ ¬ P) (P : Prop) (h : ¬ ¬ P) : P := by
+  cases exhaust P with
+  | inl yes => exact yes
+  | inr no => exact False.elim (h no)
+
+theorem negative_reductio_without_exhaustion (P : Prop) (h : ¬ ¬ ¬ P) : ¬ P := by
+  intro positive
+  exact h (fun no => no positive)
+
+-- Q9/Q23: a concept that omits existence and a real invariant can coexist.
+-- Source and action are different predicates of the same two resources.
+def sourceExists (_world : Bool) : Prop := True
+def actionOccurs (world : Bool) : Prop := world = true
+
+theorem invariant_source_with_contingent_action :
+    (∀ w, sourceExists w) ∧ actionOccurs true ∧ ¬ actionOccurs false ∧
+    ¬ (∀ w, sourceExists w → actionOccurs w) := by
+  refine ⟨fun _ => True.intro, rfl, ?_, ?_⟩
+  · intro h
+    cases h
+  · intro suffices
+    have h := suffices false True.intro
+    cases h
+
+theorem refute_necessity_by_same_resource
+    {Resource : Type} (present : Resource → Prop) (w : Resource)
+    (absent : ¬ present w) : ¬ (∀ r, present r) := by
+  intro necessity
+  exact absent (necessity w)
+
+end WaslFasl.CrossFoundationAudit
