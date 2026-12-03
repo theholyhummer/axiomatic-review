@@ -94,7 +94,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
         return '<w:p w14:paraId="%08X" w14:textId="77777777">' % (0x700B5000+count)
     return re.sub(r'<w:p>',addid,p).encode('utf-8'), count
 
-def add_title_to_review(raw):
+def add_title_to_review(raw, *, legacy=False):
     """Insert exactly one title page; source proof text and identifiers are untouched."""
     from apply_verified_edits import source_paragraphs
     # The dimensions and breaks were verified on the preserved manuscript in
@@ -109,7 +109,10 @@ def add_title_to_review(raw):
     assert children[0].get(W14+'paraId')=='525B613A'
     assert children[1].get(W14+'paraId')=='22DA8C88'
     assert ''.join(t.text or '' for t in children[ix].iter(W+'t')).startswith('توضيح المصطلحات')
-    addition,count = title_page(True,True,10466,15398)
+    # The cover already occupies page 1 and leaves page 2 available in Word.
+    # Starting another page here leaves page 2 empty. Retain only the trailing
+    # break so the original first heading begins on the following page.
+    addition,count = title_page(legacy,True,10466,15398)
     ids={f'{0x700B5000+i:08X}' for i in range(1,count+1)}
     assert not source_paragraphs(raw,ids)
     offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
@@ -133,7 +136,11 @@ def main():
         prior=apply_edits(raw,edits,include_title=False)
         revised=apply_edits(raw,edits)
         old=existing.read(DOC)
-        assert old in (prior,revised), 'Prior review differs from approved ledger'
+        legacy = add_title_to_review(prior, legacy=True)
+        assert old in (prior,legacy,revised), 'Prior review differs from approved ledger'
+        # The pagination migration removes exactly the extra leading break.
+        # No other text, formatting, or source anchor may change.
+        assert revised == legacy.replace(b'<w:keepNext w:val="0"/><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="2720"', b'<w:keepNext w:val="0"/><w:spacing w:before="0" w:after="0" w:line="2720"', 1), 'Unexpected title migration difference'
         assert revised==add_title_to_review(prior)
         assert normalize_proof_prose(revised)==revised, 'Proof prose normalization changed the title edition'
         assert existing.namelist()==original.namelist()
@@ -153,6 +160,7 @@ def main():
         m='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
         assert [ET.tostring(x) for x in old_root.iter(m+'oMath')]==[ET.tostring(x) for x in new_root.iter(m+'oMath')]
         print('Preserved original review paragraphs:',sum(1 for x in old_root.iter(W+'p')))
+        print('Removed redundant leading title page break; preserved trailing page break.')
         print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
         print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
     staging.replace(SOURCE)
