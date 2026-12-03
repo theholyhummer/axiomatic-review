@@ -12799,3 +12799,62 @@ theorem calibrated_witness_refutes_denial_of_external_source
   fun denied => denied (source w) (calibration w verified)
 
 end WaslFasl.CarrierContentBridgeRepair
+
+namespace WaslFasl.CarrierContentFollowup
+
+-- A verified instance is a witness for exactly its calibrated source.
+-- The binary division explicitly refutes both branches of the denial.
+theorem calibrated_source_split {W S : Type}
+    (source : W → S) (external applies : S → Prop)
+    (split : ∀ q : Prop, q ∨ ¬ q) (w : W) :
+    (external (source w) ∧ applies (source w)) ∨
+    ¬ (external (source w) ∧ applies (source w)) :=
+  split _
+
+theorem calibrated_source_no_outside {W S : Type}
+    (source : W → S) (external applies : S → Prop)
+    (split : ∀ q : Prop, q ∨ ¬ q) (w : W) :
+    ¬ ¬ ((external (source w) ∧ applies (source w)) ∨
+    ¬ (external (source w) ∧ applies (source w))) :=
+  fun outside => outside (calibrated_source_split source external applies split w)
+
+theorem calibrated_source_present_branch {S : Type} (external applies : S → Prop)
+    (s : S) (denied : ¬ ∃ x, external x ∧ applies x)
+    (positive : external s ∧ applies s) : False :=
+  denied ⟨s, positive⟩
+
+theorem calibrated_source_absent_branch {W S : Type} (valid : W → Prop)
+    (source : W → S) (external applies : S → Prop)
+    (calibration : ∀ w, valid w → external (source w) ∧ applies (source w))
+    (w : W) (verified : valid w)
+    (negative : ¬ (external (source w) ∧ applies (source w))) : False :=
+  negative (calibration w verified)
+
+theorem calibrated_source_by_reductio {W S : Type} (valid : W → Prop)
+    (source : W → S) (external applies : S → Prop)
+    (calibration : ∀ w, valid w → external (source w) ∧ applies (source w))
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    (w : W) (verified : valid w) :
+    ∃ s, external s ∧ applies s := by
+  cases split (∃ s, external s ∧ applies s) with
+  | inl yes => exact yes
+  | inr denied =>
+    exfalso
+    cases calibrated_source_split source external applies split w with
+    | inl yes => exact calibrated_source_present_branch external applies (source w) denied yes
+    | inr no => exact calibrated_source_absent_branch valid source external applies calibration w verified no
+
+-- The identity of underlying objects does not identify their role-indexed
+-- predications. The contradiction is on the full role-indexed subject.
+theorem role_indexed_identity_conflicts_with_distinction {S R : Type}
+    (s t : S) (a b : R) (different : a ≠ b) :
+    (s, a) ≠ (t, b) := by
+  intro eq
+  exact different (congrArg Prod.snd eq)
+
+theorem role_distinction_compatible_with_same_subject {S : Type} (s : S) :
+    ∃ a b : S × Bool, a.1 = b.1 ∧ a ≠ b := by
+  exact ⟨(s, false), (s, true), rfl,
+    role_indexed_identity_conflicts_with_distinction s s false true (by decide)⟩
+
+end WaslFasl.CarrierContentFollowup
