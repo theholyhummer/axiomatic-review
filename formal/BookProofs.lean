@@ -8888,3 +8888,60 @@ theorem necessary_existence_in_general_without_necessary_individual :
       cases h
 
 end WaslFasl.CrossFoundationDetermination
+
+
+namespace WaslFasl.OriginalClaimScopeRepair
+
+-- Q19: simultaneous actuality, one-way necessary condition and
+-- a genuine separation witness in another resource, all in one model.
+def condition (_resource : Bool) (time : Nat) : Prop := time = 0
+def conditioned (resource : Bool) (time : Nat) : Prop :=
+  resource = true ∧ time = 0
+
+theorem condition_rank_does_not_require_temporal_priority :
+    (∀ w t, conditioned w t → condition w t) ∧
+    condition true 0 ∧ conditioned true 0 ∧
+    (∃ w t, condition w t ∧ ¬ conditioned w t) ∧
+    ¬ (∃ t : Nat, t < 0 ∧ condition true t) := by
+  refine ⟨fun _ _ h => h.2, rfl, ⟨rfl, rfl⟩, ?_, ?_⟩
+  · refine ⟨false, 0, rfl, ?_⟩
+    intro h
+    cases h.1
+  · rintro ⟨t, ht, _⟩
+    exact Nat.not_lt_zero t ht
+
+-- Q23, section one: even adding necessary existence in general,
+-- pointwise noncontradiction of actuality does not give an invariant individual.
+def present (world individual : Bool) : Prop := individual = world
+
+theorem necessary_general_actuality_does_not_entail_a_necessary_individual :
+    (∀ world individual, present world individual →
+      ¬ ¬ present world individual) ∧
+    (∀ world, ∃ individual, present world individual) ∧
+    ¬ (∃ individual, ∀ world, present world individual) := by
+  refine ⟨fun _ _ h denied => denied h, fun w => ⟨w, rfl⟩, ?_⟩
+  rintro ⟨individual, all⟩
+  cases individual with
+  | false =>
+    have h := all true
+    cases h
+  | true =>
+    have h := all false
+    cases h
+
+-- The two claims in the prophetic-report passage have different strength:
+-- two extensions establish underdetermination, not absolute negation.
+theorem report_underdetermination_excludes_both_universal_verdicts
+    (evidence : Bool → Prop)
+    (positive : evidence true) (negative : evidence false) :
+    (¬ (∀ w, evidence w → w = true)) ∧
+    (¬ (∀ w, evidence w → w = false)) := by
+  constructor
+  · intro all
+    have h := all false negative
+    cases h
+  · intro all
+    have h := all true positive
+    cases h
+
+end WaslFasl.OriginalClaimScopeRepair
