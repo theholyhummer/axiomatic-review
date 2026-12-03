@@ -9510,3 +9510,79 @@ theorem contingent_effect_refutes_exhaustive_single_necessary_root
     ranked root necessary exhaustive w v effect occurs)
 
 end WaslFasl.Q23TotalExplanation
+
+namespace WaslFasl.Q25Acquisition
+
+-- The determination of the object and its actuality for the perceiver
+-- occupy distinct roles in the complete cognitive form.
+def CompleteForm (determined actualForPerceiver : Prop) : Prop :=
+  determined ∧ actualForPerceiver
+
+theorem complete_form_requires_actual_determination
+    {determined actualForPerceiver : Prop}
+    (image : CompleteForm determined actualForPerceiver) :
+    actualForPerceiver := image.2
+
+theorem complete_form_cannot_precede_its_actuality
+    {determined actualForPerceiver : Prop}
+    (notActual : ¬ actualForPerceiver) :
+    ¬ CompleteForm determined actualForPerceiver :=
+  fun image => notActual image.2
+
+theorem preserving_object_determination_cannot_supply_an_absent_form
+    {determined actualForPerceiver : Prop}
+    (objectDetermined : determined) (notActual : ¬ actualForPerceiver) :
+    determined ∧ ¬ CompleteForm determined actualForPerceiver :=
+  ⟨objectDetermined, complete_form_cannot_precede_its_actuality notActual⟩
+
+theorem identity_preserves_actuality_for_the_perceiver
+    {Token : Type} {available acquired : Token}
+    (actualForPerceiver : Token → Prop)
+    (prior : ¬ actualForPerceiver available)
+    (complete : actualForPerceiver acquired) :
+    available ≠ acquired := by
+  intro same
+  exact prior (same.symm ▸ complete)
+
+theorem fourfold_exhaustion {Preparation Complete : Prop}
+    (p : Preparation ∨ ¬ Preparation) (c : Complete ∨ ¬ Complete) :
+    (Preparation ∧ Complete) ∨ (Preparation ∧ ¬ Complete) ∨
+    (¬ Preparation ∧ Complete) ∨ (¬ Preparation ∧ ¬ Complete) := by
+  cases p with
+  | inl hp =>
+    cases c with
+    | inl hc => exact Or.inl ⟨hp, hc⟩
+    | inr hc => exact Or.inr (Or.inl ⟨hp, hc⟩)
+  | inr hp =>
+    cases c with
+    | inl hc => exact Or.inr (Or.inr (Or.inl ⟨hp, hc⟩))
+    | inr hc => exact Or.inr (Or.inr (Or.inr ⟨hp, hc⟩))
+
+theorem exhaustive_reductio_selects_preparation
+    {Preparation Determined Actual : Prop}
+    (p : Preparation ∨ ¬ Preparation)
+    (c : CompleteForm Determined Actual ∨ ¬ CompleteForm Determined Actual)
+    (preparation : Preparation) (notActual : ¬ Actual) :
+    Preparation ∧ ¬ CompleteForm Determined Actual := by
+  cases fourfold_exhaustion p c with
+  | inl both => exact False.elim (notActual both.2.2)
+  | inr rest =>
+    cases rest with
+    | inl selected => exact selected
+    | inr other =>
+      cases other with
+      | inl supplied => exact False.elim (supplied.1 preparation)
+      | inr neither => exact False.elim (neither.1 preparation)
+
+-- Retaining the very same content is consistent with the new form's
+-- actuality arising only at the new acquisition.
+theorem same_content_can_be_preserved_without_prior_complete_form :
+    ∃ (content : Bool → Unit) (actual : Bool → Prop),
+      content false = content true ∧
+      ¬ CompleteForm True (actual false) ∧
+      CompleteForm True (actual true) := by
+  refine ⟨fun _ => (), fun b => b = true, rfl, ?_, ⟨True.intro, rfl⟩⟩
+  intro prior
+  exact Bool.noConfusion prior.2
+
+end WaslFasl.Q25Acquisition
