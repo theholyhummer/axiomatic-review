@@ -1,0 +1,55 @@
+name: Verify four-constraint deletion construction
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-q9-deletion-validity.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          version="${toolchain#*:v}"
+          curl --fail --location --retry 3 "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Check and record candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if grep -Fq 'namespace WaslFasl.Q9DeletionValidity' formal/BookProofs.lean; then exit 0; fi
+            cat review/q9-deletion-validity-lean.txt >> formal/BookProofs.lean
+            sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            cat review/q9-deletion-validity-scope.tsv >> formal/scope.tsv
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          count = re.search(r'(\d+) Lean source declarations audited', Path('formal/verification.txt').read_text()).group(1)
+          p = Path('review/CONTINUATION.md')
+          s = p.read_text()
+          p.write_text(s.replace('حالة صورنة شروط الحذف: مرشحات قبل فحص النواة.', f'حالة صورنة شروط الحذف: نجح فحص {count} تصريحًا. لم يعدل وورد.'))
+          p = Path('review/q9-deletion-validity.md')
+          p.write_text(p.read_text() + f'\n\nنجح فحص {count} تصريحًا.\n')
+          PY
+            git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/CONTINUATION.md review/q9-deletion-validity.md
+            git commit -m "Verify four-constraint deletion construction"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1

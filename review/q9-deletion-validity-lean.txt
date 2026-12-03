@@ -1,0 +1,126 @@
+
+namespace WaslFasl.Q9DeletionValidity
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.SelectedOriginAudit
+
+-- Local configurations encode arbitrary tuples by their support.
+-- Their local truth value is fixed independently of the domain.
+structure Constraints (Node : Type) where
+  Local : Type
+  Obligation : Type
+  Witness : Type
+  Conflict : Type
+  localSupport : Local → Node → Prop
+  localOK : Local → Prop
+  witnessSupport : Obligation → Witness → Node → Prop
+  witnessOK : Obligation → Witness → Prop
+  conflictSupport : Conflict → Node → Prop
+
+def LocalValid {N : Type} (C : Constraints N) (A : N → Prop) : Prop :=
+  ∀ i, (∀ n, C.localSupport i n → A n) → C.localOK i
+
+def WitnessValid {N : Type} (C : Constraints N) (A : N → Prop) : Prop :=
+  ∀ i, ∃ j, C.witnessOK i j ∧ (∀ n, C.witnessSupport i j n → A n)
+
+def ConflictFree {N : Type} (C : Constraints N) (A : N → Prop) : Prop :=
+  ∀ i, ¬ (∀ n, C.conflictSupport i n → A n)
+
+def Valid {N R : Type} (C : Constraints N) (B : N → Prop)
+    (premise : R → N → Prop) (result : R → N) (A : N → Prop) : Prop :=
+  (∀ n, A n ↔ Step B premise result A n) ∧
+    LocalValid C A ∧ WitnessValid C A ∧ ConflictFree C A
+
+structure Resource {N R : Type} (C : Constraints N)
+    (premise : R → N → Prop) (result : R → N) where
+  basis : N → Prop
+  actual : N → Prop
+  nonempty : ∃ n, actual n
+  valid : Valid C basis premise result actual
+
+theorem local_restriction {N : Type} (C : Constraints N)
+    {A L : N → Prop} (sub : ∀ n, L n → A n)
+    (h : LocalValid C A) : LocalValid C L := by
+  intro i all
+  exact h i (fun n hn => sub n (all n hn))
+
+theorem conflict_restriction {N : Type} (C : Constraints N)
+    {A L : N → Prop} (sub : ∀ n, L n → A n)
+    (h : ConflictFree C A) : ConflictFree C L := by
+  intro i all
+  exact h i (fun n hn => sub n (all n hn))
+
+theorem reduced_solution_subset {N R : Type}
+    (B A : N → Prop) (premise : R → N → Prop) (result : R → N)
+    (s : N) (exactA : ∀ n, A n ↔ Step B premise result A n) :
+    ∀ n, Least (Without B s) premise result n → A n := by
+  intro n member
+  apply member A
+  intro x hx
+  apply (exactA x).mpr
+  rcases hx with b | r
+  · exact Or.inl b.1
+  · exact Or.inr r
+
+theorem reduced_solution_valid_iff_witnesses {N R : Type}
+    (C : Constraints N) (B A : N → Prop)
+    (premise : R → N → Prop) (result : R → N) (s : N)
+    (h : Valid C B premise result A) :
+    Valid C (Without B s) premise result
+      (Least (Without B s) premise result) ↔
+    WitnessValid C (Least (Without B s) premise result) := by
+  constructor
+  · intro v
+    exact v.2.2.1
+  · intro witnesses
+    have sub := reduced_solution_subset B A premise result s h.1
+    exact ⟨least_is_exact_solution _ _ _,
+      local_restriction C sub h.2.1, witnesses,
+      conflict_restriction C sub h.2.2.2⟩
+
+theorem witnesses_from_retained_origins {N R : Type}
+    (C : Constraints N) (B : N → Prop)
+    (premise : R → N → Prop) (result : R → N) (s : N)
+    (h : WitnessValid C (Without B s)) :
+    WitnessValid C (Least (Without B s) premise result) := by
+  intro i
+  obtain ⟨j, good, support⟩ := h i
+  exact ⟨j, good, fun n hn =>
+    least_closed _ _ _ n (Or.inl (support n hn))⟩
+
+theorem deleted_resource {N R : Type} (C : Constraints N)
+    (premise : R → N → Prop) (result : R → N)
+    (w : Resource C premise result) (s : N)
+    (other : ∃ u, w.basis u ∧ u ≠ s)
+    (blocked : ∀ r, result r = s →
+      ¬ (∀ p, premise r p → w.actual p ∧ p ≠ s))
+    (witnesses : WitnessValid C (Least (Without w.basis s) premise result)) :
+    ∃ v : Resource C premise result,
+      (∀ n, v.actual n ↔ Least (Without w.basis s) premise result n) ∧
+      ¬ v.actual s := by
+  obtain ⟨u, hu, hne⟩ := other
+  have valid := (reduced_solution_valid_iff_witnesses C w.basis w.actual
+    premise result s w.valid).mpr witnesses
+  have present : Least (Without w.basis s) premise result u :=
+    least_closed _ _ _ u (Or.inl ⟨hu, hne⟩)
+  have closed := WaslFasl.Q23PriorRepair.complement_in_actual_is_closed
+    (Without w.basis s) w.actual premise result s
+    (fun n b => (w.valid.1 n).mpr (Or.inl b.1))
+    (fun b => b.2 rfl)
+    (fun r all => (w.valid.1 (result r)).mpr (Or.inr ⟨r, rfl, all⟩))
+    blocked
+  refine ⟨⟨Without w.basis s, Least (Without w.basis s) premise result,
+    ⟨u, present⟩, valid⟩, fun _ => Iff.rfl, ?_⟩
+  intro member
+  exact (member _ closed).2 rfl
+
+-- A nonempty retained domain does not by itself retain a designated witness.
+theorem mere_nonempty_does_not_preserve_witness :
+    ∃ (P A L : Bool → Prop),
+      (∀ n, L n → A n) ∧ (∃ n, L n) ∧
+      (∃ n, A n ∧ P n) ∧ ¬ (∃ n, L n ∧ P n) := by
+  refine ⟨fun n => n = true, fun _ => True, fun n => n = false,
+    fun _ _ => True.intro, ⟨false, rfl⟩, ⟨true, True.intro, rfl⟩, ?_⟩
+  rintro ⟨n, hn, hp⟩
+  exact Bool.noConfusion (hn.symm.trans hp)
+
+end WaslFasl.Q9DeletionValidity
