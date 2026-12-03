@@ -13618,3 +13618,107 @@ theorem effect_deficit_does_not_entail_root_deficit :
     exact Bool.noConfusion hy.2
 
 end WaslFasl.CompletionDeficit
+
+namespace WaslFasl.AuthorAspectAndMatter
+
+-- The author's functional assignment, expressed without added axioms.
+theorem wasl3_unity_of_aspect_implies_unity_of_bearer
+    {Bearer Aspect : Type} (bearerOf : Aspect → Bearer)
+    (a b : Bearer) (asp1 asp2 : Aspect)
+    (h_b1 : bearerOf asp1 = a) (h_b2 : bearerOf asp2 = b)
+    (h_same_aspect : asp1 = asp2) : a = b := by
+  exact h_b1.symm.trans ((congrArg bearerOf h_same_aspect).trans h_b2)
+
+-- An actual carrying relation has the asserted property exactly when
+-- each aspect has at most one bearer. This makes the semantic premise visible.
+theorem aspect_identity_entails_carrier_identity_iff_functional
+    {Aspect Bearer : Type} (carries : Aspect → Bearer → Prop) :
+    (∀ x y a b, carries x a → carries y b → x = y → a = b) ↔
+    (∀ x a b, carries x a → carries x b → a = b) := by
+  constructor
+  · intro preserves x a b ha hb
+    exact preserves x x a b ha hb rfl
+  · intro functional x y a b ha hb same
+    exact functional y a b (same ▸ ha) hb
+
+theorem functional_aspect_reductio
+    {Aspect Bearer : Type} (carries : Aspect → Bearer → Prop)
+    (functional : ∀ x a b, carries x a → carries x b → a = b)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (x y : Aspect) (a b : Bearer)
+    (ha : carries x a) (hb : carries y b) (same : x = y) : a = b := by
+  cases split (a = b) with
+  | inl yes => exact yes
+  | inr no => exact False.elim (no (functional y a b (same ▸ ha) hb))
+
+theorem same_aspect_with_distinct_bearers_when_not_functional :
+    ∃ (carries : Unit → Bool → Prop) (x : Unit) (a b : Bool),
+      carries x a ∧ carries x b ∧ a ≠ b := by
+  exact ⟨fun _ _ => True, (), false, true, True.intro, True.intro, by decide⟩
+
+def UniqueMatch {Matter Object : Type}
+    (Matches : Matter → Object → Prop) (k : Matter) : Prop :=
+  ∀ o1 o2, Matches k o1 → Matches k o2 → o1 = o2
+
+def TwoMatches {Matter Object : Type}
+    (Matches : Matter → Object → Prop) (k : Matter) : Prop :=
+  ∃ o1 o2, Matches k o1 ∧ Matches k o2 ∧ o1 ≠ o2
+
+theorem wasl4_insufficiency_of_complete_matter
+    {Matter Object : Type} (Matches : Matter → Object → Prop)
+    (k : Matter) (split : ∀ p : Prop, p ∨ ¬ p)
+    (h_not_sufficient : ¬ UniqueMatch Matches k) :
+    ∃ k1 k2 o1 o2, k1 = k2 ∧ Matches k1 o1 ∧ Matches k2 o2 ∧ o1 ≠ o2 := by
+  cases split (TwoMatches Matches k) with
+  | inl yes =>
+    obtain ⟨o1, o2, hm1, hm2, different⟩ := yes
+    exact ⟨k, k, o1, o2, rfl, hm1, hm2, different⟩
+  | inr no =>
+    exfalso
+    apply h_not_sufficient
+    intro o1 o2 hm1 hm2
+    cases split (o1 = o2) with
+    | inl equal => exact equal
+    | inr different => exact False.elim (no ⟨o1, o2, hm1, hm2, different⟩)
+
+theorem nonunique_iff_two_matches
+    {Matter Object : Type} (Matches : Matter → Object → Prop)
+    (k : Matter) (split : ∀ p : Prop, p ∨ ¬ p) :
+    (¬ UniqueMatch Matches k) ↔ TwoMatches Matches k := by
+  constructor
+  · intro notUnique
+    cases split (TwoMatches Matches k) with
+    | inl yes => exact yes
+    | inr no =>
+      exfalso
+      apply notUnique
+      intro a b ha hb
+      cases split (a = b) with
+      | inl equal => exact equal
+      | inr different => exact False.elim (no ⟨a, b, ha, hb, different⟩)
+  · rintro ⟨a, b, ha, hb, different⟩ unique
+    exact different (unique a b ha hb)
+
+-- Failure of existence is different from failure of at-most-one.
+theorem empty_match_is_unique_but_has_no_target :
+    ∃ Matches : Unit → Unit → Prop,
+      UniqueMatch Matches () ∧ ¬ (∃ o, Matches () o) := by
+  refine ⟨fun _ _ => False, ?_, ?_⟩
+  · intro a b ha _
+    exact False.elim ha
+  · rintro ⟨_, impossible⟩
+    exact impossible
+
+-- Nonuniqueness alone does not select an external object.
+theorem nonunique_matches_can_all_be_mental :
+    ∃ (Matches : Unit → Bool → Prop) (mental : Bool → Prop),
+      (¬ UniqueMatch Matches ()) ∧ TwoMatches Matches () ∧
+      (∀ o, Matches () o → mental o) := by
+  refine ⟨fun _ _ => True, fun _ => True, ?_, ?_, ?_⟩
+  · intro unique
+    exact Bool.noConfusion (unique false true True.intro True.intro)
+  · exact ⟨false, true, True.intro, True.intro, by decide⟩
+  · intro _ _
+    exact True.intro
+
+end WaslFasl.AuthorAspectAndMatter
