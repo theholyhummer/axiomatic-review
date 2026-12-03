@@ -35,3 +35,5 @@ jobs:
         run: bash scripts/rebuild_numerical_restoration_repair.sh
 
 # Retry after renaming the reserved Lean identifier.
+
+# Remove unused hypotheses and align induction binders with the indexed family.

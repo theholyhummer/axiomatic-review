@@ -13,11 +13,8 @@ theorem profile_restoration_refuted {A P : Type} (profile : A → P)
   exact different ((restoration p pLater pMatches).trans
     (restoration q qLater qMatches).symm)
 
-theorem designated_profile_not_unique {A P : Type} (profile : A → P)
-    (later : A → Prop) (s p q : A)
-    (pLater : later p) (qLater : later q)
-    (different : p ≠ q)
-    (pMatches : profile p = profile s) (qMatches : profile q = profile s) :
+theorem designated_profile_not_unique {A : Type} (s p q : A)
+    (different : p ≠ q) :
     ¬ (p = s ∧ q = s) := by
   intro both
   exact different (both.1.trans both.2.symm)
@@ -41,10 +38,10 @@ theorem transport_chain_crosses_cut {A : Type} (edge : A → A → Prop)
     before a → ¬ before b →
       ∃ x y, edge x y ∧ before x ∧ ¬ before y := by
   induction path with
-  | stay x =>
+  | stay =>
     intro yes no
     exact False.elim (no yes)
-  | @extend a b c path link ih =>
+  | @extend b c path link ih =>
     intro yes no
     cases split b with
     | inl prior => exact ⟨b,c,link,prior,no⟩
@@ -70,8 +67,8 @@ theorem identity_with_empty_middle :
   refine ⟨fun n _ => n = 0 ∨ n = 2, Or.inl rfl, ?_, Or.inr rfl, rfl⟩
   intro x h
   cases h with
-  | inl e => exact Nat.noConfusion e
-  | inr e => exact Nat.noConfusion e
+  | inl e => exact (by decide : (1 : Nat) ≠ 0) e
+  | inr e => exact (by decide : (1 : Nat) ≠ 2) e
 
 -- The mere absence of middle relata does not entail that every
 -- two-place relation between earlier and later relata is absent.
@@ -83,8 +80,8 @@ theorem direct_relation_with_empty_middle :
     Or.inl rfl, ?_, Or.inr rfl, ⟨rfl,rfl⟩, ?_⟩
   · intro h
     cases h with
-    | inl e => exact Nat.noConfusion e
-    | inr e => exact Nat.noConfusion e
+    | inl e => exact (by decide : (1 : Nat) ≠ 0) e
+    | inr e => exact (by decide : (1 : Nat) ≠ 2) e
   · intro x y h
     exact ⟨Or.inl h.1, Or.inr h.2⟩
 
