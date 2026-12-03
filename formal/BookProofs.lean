@@ -8618,3 +8618,128 @@ theorem necessary_condition_can_hold_in_both_directions :
   exact ⟨fun w _ => w = true, fun _ h => h, fun _ h => h, rfl, fun h => nomatch h⟩
 
 end WaslFasl.CrossFoundationAudit
+
+
+namespace WaslFasl.CrossFoundationClosure
+
+-- A justification relation with genuinely joint premises.
+inductive Derivation {A : Type} (base : A → Prop)
+    (rule : A → A → A → Prop) : A → Prop
+  | basic {x : A} : base x → Derivation base rule x
+  | joint {x y z : A} : rule x y z → Derivation base rule x →
+      Derivation base rule y → Derivation base rule z
+
+def Closed {A : Type} (base : A → Prop) (rule : A → A → A → Prop)
+    (accepted : A → Prop) : Prop :=
+  (∀ x, base x → accepted x) ∧
+  (∀ x y z, rule x y z → accepted x → accepted y → accepted z)
+
+theorem generated_is_closed {A : Type} (base : A → Prop)
+    (rule : A → A → A → Prop) : Closed base rule (Derivation base rule) := by
+  constructor
+  · intro _ h
+    exact Derivation.basic h
+  · intro _ _ _ h hx hy
+    exact Derivation.joint h hx hy
+
+theorem generated_is_least {A : Type} {base : A → Prop}
+    {rule : A → A → A → Prop} {accepted : A → Prop}
+    (closed : Closed base rule accepted) {x : A}
+    (proof : Derivation base rule x) : accepted x := by
+  induction proof with
+  | basic h => exact closed.1 _ h
+  | joint h _ _ ihx ihy => exact closed.2 _ _ _ h ihx ihy
+
+theorem derivation_iff_all_closed_accept {A : Type} {base : A → Prop}
+    {rule : A → A → A → Prop} {x : A} :
+    Derivation base rule x ↔
+      (∀ accepted : A → Prop, Closed base rule accepted → accepted x) := by
+  constructor
+  · intro proof accepted closed
+    exact generated_is_least closed proof
+  · intro all
+    exact all (Derivation base rule) (generated_is_closed base rule)
+
+theorem every_generated_right_has_origin {A : Type} {base : A → Prop}
+    {rule : A → A → A → Prop} {x : A} (proof : Derivation base rule x) :
+    ∃ origin, base origin := by
+  induction proof with
+  | basic h => exact ⟨_, h⟩
+  | joint _ _ _ ihx _ => exact ihx
+
+theorem no_origin_refutes_universal_closed_acceptance {A : Type}
+    {base : A → Prop} {rule : A → A → A → Prop} (x : A)
+    (absent : ∀ origin, ¬ base origin) :
+    ¬ (∀ accepted : A → Prop, Closed base rule accepted → accepted x) := by
+  intro all
+  have proof : Derivation base rule x :=
+    (derivation_iff_all_closed_accept).2 all
+  obtain ⟨origin, h⟩ := every_generated_right_has_origin proof
+  exact absent origin h
+
+-- Irreversible entailment gives a strict order, without identifying it with
+-- ontological causation or assuming that temporal order is involved.
+def StrictCondition {W A : Type} (present : W → A → Prop) (x y : A) : Prop :=
+  (∀ w, present w y → present w x) ∧
+    (∃ w, present w x ∧ ¬ present w y)
+
+theorem strict_condition_irreflexive {W A : Type}
+    (present : W → A → Prop) (x : A) : ¬ StrictCondition present x x := by
+  rintro ⟨_, w, h, hn⟩
+  exact hn h
+
+theorem strict_condition_asymmetric {W A : Type}
+    {present : W → A → Prop} {x y : A} (h : StrictCondition present x y) :
+    ¬ StrictCondition present y x := by
+  intro reverse
+  obtain ⟨w, hx, hny⟩ := h.2
+  exact hny (reverse.1 w hx)
+
+theorem strict_condition_transitive {W A : Type}
+    {present : W → A → Prop} {x y z : A}
+    (xy : StrictCondition present x y) (yz : StrictCondition present y z) :
+    StrictCondition present x z := by
+  constructor
+  · intro w hz
+    exact xy.1 w (yz.1 w hz)
+  · obtain ⟨w, hy, hnz⟩ := yz.2
+    exact ⟨w, xy.1 w hy, hnz⟩
+
+-- A fixed criterion can be invariant in every admitted state and still
+-- satisfy dependence on the total consciousness in all such states.
+theorem invariance_does_not_refute_necessary_codependence :
+    ∃ consciousness criterion : Bool → Prop,
+      (∀ w, criterion w) ∧
+      (∀ w, criterion w → consciousness w) ∧
+      (∀ w, consciousness w → criterion w) := by
+  exact ⟨fun _ => True, fun _ => True, fun _ => True.intro,
+    fun _ _ => True.intro, fun _ _ => True.intro⟩
+
+-- A non-vacuous truth criterion corrects contrary judgments in the very
+-- same collective state and need not give existential external reference.
+inductive Polarity where
+  | positive
+  | negative
+
+def CorrectIn (fact : Prop) : Polarity → Prop
+  | .positive => fact
+  | .negative => ¬ fact
+
+theorem contrary_judgments_cannot_both_be_correct (fact : Prop) :
+    ¬ (CorrectIn fact .positive ∧ CorrectIn fact .negative) := by
+  intro both
+  exact both.2 both.1
+
+theorem positive_and_negative_are_decided_for_a_fixed_content :
+    CorrectIn True .positive ∧ ¬ CorrectIn True .negative ∧
+      CorrectIn False .negative ∧ ¬ CorrectIn False .positive := by
+  exact ⟨True.intro, fun h => h True.intro, fun h => h, fun h => h⟩
+
+-- Q2.5: the identity of a received content is consistent with a new act,
+-- independently of whether the content originates in the giver.
+theorem distinct_acts_same_received_content :
+    ∃ content : Bool → Bool, content false = content true ∧
+      false ≠ true := by
+  exact ⟨fun _ => true, rfl, fun h => nomatch h⟩
+
+end WaslFasl.CrossFoundationClosure
