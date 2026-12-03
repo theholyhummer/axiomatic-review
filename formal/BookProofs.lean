@@ -8497,8 +8497,7 @@ theorem local_chain_without_origin :
   · intro n
     exact ⟨n + 1, rfl⟩
   · intro n h
-    unfold upstream at h
-    omega
+    exact (Nat.ne_of_lt (Nat.lt_succ_self n)) h
   · intro _ _ _ h
     exact h
   · rintro ⟨n, h⟩
@@ -8616,6 +8615,6 @@ theorem necessary_condition_can_hold_in_both_directions :
       (∀ w, occurs w false → occurs w true) ∧
       (∀ w, occurs w true → occurs w false) ∧
       occurs true false ∧ false ≠ true := by
-  exact ⟨fun w _ => w = true, fun _ h => h, fun _ h => h, rfl, by decide⟩
+  exact ⟨fun w _ => w = true, fun _ h => h, fun _ h => h, rfl, fun h => nomatch h⟩
 
 end WaslFasl.CrossFoundationAudit
