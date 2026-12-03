@@ -8466,13 +8466,13 @@ def correct (total fact judgment : Bool) : Prop :=
 theorem idealist_correction_with_no_external_ontology :
     ∃ external : Prop, ¬ external ∧
       correct true true true ∧ ¬ correct true false true ∧
-      (∀ f j : Bool, correct true f j → correct true f j) ∧
+      (∀ f j : Bool, correct true f j ↔ f = j) ∧
       (∀ f j : Bool, ¬ correct false f j) := by
   refine ⟨False, fun h => h, ⟨rfl, rfl⟩, ?_, ?_, ?_⟩
   · intro h
     cases h.2
-  · intro _ _ h
-    exact h
+  · intro f j
+    exact ⟨fun h => h.2, fun h => ⟨rfl, h⟩⟩
   · intro _ _ h
     cases h.1
 
@@ -8586,8 +8586,8 @@ theorem invariant_source_with_contingent_action :
   refine ⟨fun _ => True.intro, rfl, ?_, ?_⟩
   · intro h
     cases h
-  · intro suffices
-    have h := suffices false True.intro
+  · intro sufficient
+    have h := sufficient false True.intro
     cases h
 
 theorem refute_necessity_by_same_resource
@@ -8595,5 +8595,27 @@ theorem refute_necessity_by_same_resource
     (absent : ¬ present w) : ¬ (∀ r, present r) := by
   intro necessity
   exact absent (necessity w)
+
+end WaslFasl.CrossFoundationAudit
+
+namespace WaslFasl.CrossFoundationAudit
+
+-- Q2.5: receiving an identical content does not make the act numerically identical.
+theorem received_content_is_not_the_new_act
+    {Act Content : Type} (hasAct : Act → Bool → Prop)
+    (content : Act → Content) (old new : Act)
+    (oldPresent : hasAct old false) (newAbsent : ¬ hasAct new false)
+    (_sharedContent : content old = content new) : ¬ old = new := by
+  intro same
+  cases same
+  exact newAbsent oldPresent
+
+-- Q19: strict rank is independent of merely necessary co-presence.
+theorem necessary_condition_can_hold_in_both_directions :
+    ∃ occurs : Bool → Bool → Prop,
+      (∀ w, occurs w false → occurs w true) ∧
+      (∀ w, occurs w true → occurs w false) ∧
+      occurs true false ∧ false ≠ true := by
+  exact ⟨fun w _ => w = true, fun _ h => h, fun _ h => h, rfl, by decide⟩
 
 end WaslFasl.CrossFoundationAudit
