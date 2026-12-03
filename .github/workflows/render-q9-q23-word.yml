@@ -1,0 +1,57 @@
+name: Render verified Word for visual inspection
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-q9-q23-word.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bbf682fe27b29b9fa41986d789b119985407515e
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core fonts-dejavu-core poppler-utils
+      - name: Render exact reviewed manuscript
+        run: |
+          mkdir -p rendered
+          libreoffice -env:UserInstallation=file:///tmp/lo-review --headless --convert-to pdf --outdir rendered edits/r2-reviewed.docx
+          test -s rendered/r2-reviewed.pdf
+          pdfinfo rendered/r2-reviewed.pdf
+          pdftotext -layout rendered/r2-reviewed.pdf rendered/pages.txt
+          python3 - <<'PY'
+          import re, unicodedata, pathlib, subprocess
+          def normalize(s):
+              s=unicodedata.normalize('NFKC',s)
+              return ''.join(c for c in s if unicodedata.category(c).startswith('L'))
+          pages=pathlib.Path('rendered/pages.txt').read_text().split('\f')
+          phrases=['يُستخرج شاهد السلب في معادلات القوام التامة','وحُفظ انتفاء التناقض المعيّن','فيتكافأ استيفاء الحل المعدّل','ويُستخرج مورد السلب من الحل المعدّل','يتكافأ ثبات جميع الوقائع الفعلية']
+          found=set()
+          for n,p in enumerate(pages,1):
+              a=normalize(p)
+              for phrase in phrases:
+                  b=normalize(phrase)
+                  if b in a or b[::-1] in a:
+                      print(n,phrase)
+                      found.add(n)
+          if found:
+              for n in sorted({k for n in found for k in (n-1,n,n+1) if 1<=k<=len(pages)}):
+                  subprocess.run(['pdftoppm','-f',str(n),'-l',str(n),'-r','130','-png','-singlefile','rendered/r2-reviewed.pdf',f'rendered/page-{n}'],check=True)
+          else:
+              print('No exact page match; retain full PDF for manual location.')
+          pathlib.Path('rendered/page-matches.txt').write_text(str(sorted(found)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-word-visual-inspection
+          path: |
+            rendered/*.png
+            rendered/page-matches.txt
+            rendered/r2-reviewed.pdf
+          if-no-files-found: error
