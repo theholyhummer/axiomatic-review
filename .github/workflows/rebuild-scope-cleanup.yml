@@ -1,0 +1,66 @@
+name: Rebuild manuscript after scope cleanup
+
+on:
+  push:
+    branches: [repair-internal-consistency]
+    paths:
+      - '.github/workflows/rebuild-scope-cleanup.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/repair-internal-consistency'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repair branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Rebuild and validate precise paragraph changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_verified_edits.py source/r2.docx edits/approved.json "$RUNNER_TEMP/r2-reviewed.docx" --sha256 326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          import os, shutil
+          old = Path("edits/r2-reviewed.docx")
+          new = Path(os.environ["RUNNER_TEMP"]) / "r2-reviewed.docx"
+          document = "word/document.xml"
+          w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+          w14 = "{http://schemas.microsoft.com/office/word/2010/wordml}"
+          m = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+          expected = set("05B2B66C 581DB8E5 688736A7 1A855631 7F13C660 774C6844 50CF1CC4 5F465D2E 779505C8 37AAD9B7 3160EB7F 6D40DFB0 0F0A7A63 071D1274 5C6E4A89 52C5B904 34890601 74EE97D5 0043BA72 415468D4 0D1AB480 76CFA376 03DA81B9 2DB8473A 435F4D62 5F55AC32 6329DA55 2CB8E6FE 5C5A6E94 3356082A 078576CA 7A627784 7FF10A4C".split())
+          removed = {f"23350{i}" for i in range(192, 217)}
+          with ZipFile(old) as a, ZipFile(new) as b:
+              assert a.namelist() == b.namelist(), "Package members changed"
+              assert b.testzip() is None, "Invalid ZIP"
+              assert all(a.read(n) == b.read(n) for n in a.namelist() if n != document), "Non-document part changed"
+              oa, ob = (ET.fromstring(z.read(document)) for z in (a,b))
+              def paragraphs(root):
+                  return [(p.attrib[w14+"paraId"], ET.tostring(p, encoding="utf-8")) for p in root.iter(w+"p") if w14+"paraId" in p.attrib]
+              pa, pb = paragraphs(oa), paragraphs(ob)
+              assert set(i for i,_ in pa)-set(i for i,_ in pb) == removed, "Unexpected removed IDs"
+              retained = [(i,x) for i,x in pa if i not in removed]
+              assert [i for i,_ in retained] == [i for i,_ in pb], "Paragraph IDs/order changed beyond audit relocation"
+              changed = {i for (i,x),(j,y) in zip(retained,pb) if x != y}
+              assert changed == expected, f"Unexpected paragraph differences: {sorted(changed ^ expected)}"
+              assert [ET.tostring(p) for p in oa.iter(m+"oMath")] == [ET.tostring(p) for p in ob.iter(m+"oMath")], "Math changed"
+              print("Verified changed paragraphs:", len(changed))
+              print("Verified relocated paragraphs:", len(removed))
+              print("Retained paragraphs:", len(pb), "preserved math objects:", sum(1 for _ in ob.iter(m+"oMath")))
+          shutil.copyfile(new, old)
+          PY
+      - name: Commit regenerated manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- edits/r2-reviewed.docx
+          test "$(git diff --cached --name-only)" = "edits/r2-reviewed.docx"
+          git commit -m "Regenerate manuscript with unrestricted original claim wording"
+          git push origin HEAD:refs/heads/repair-internal-consistency
