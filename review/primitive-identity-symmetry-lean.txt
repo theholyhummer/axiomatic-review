@@ -164,7 +164,7 @@ def alternativeRef (x : Option Bool) : Bool := numericalRef (swapOccurrence x)
 theorem marker_unique_at_later_stage :
     stage (some false) = 2 ∧ localMarker (some false) ∧
     (∀ x, localMarker x → x = some false) ∧ ¬ localMarker none := by
-  exact ⟨rfl,rfl,fun _ h => h,by decide⟩
+  exact ⟨rfl,rfl,fun _ h => h,by unfold localMarker; decide⟩
 
 theorem same_unique_local_marker_allows_opposite_assignments :
     (∀ x, stage x ≠ 1) ∧
@@ -187,3 +187,75 @@ theorem identity_predicate_alias_not_independent {A R : Type}
   exact noIdentity ((equiv p).mp a)
 
 end WaslFasl.LocalIdentityDifference
+
+namespace WaslFasl.DetachableIdentitySign
+
+-- The candidate whose reference is the original must be specified;
+-- mere existence of two signless candidates does not specify it.
+theorem signless_symmetric_candidates_refute_uniform_designation
+    {A R I : Type} (material : I → A → Prop)
+    (sign : A → Prop) (refers : A → R) (s : R) (p q : A)
+    (distinct : refers p ≠ refers q)
+    (absentP : ¬ sign p) (absentQ : ¬ sign q)
+    (same : ∀ i, material i p ↔ material i q)
+    (restored : refers p = s) :
+    ¬ (∀ x y, (∀ i, material i x ↔ material i y) →
+      ¬ sign x → ¬ sign y → (refers x = s ↔ refers y = s)) := by
+  intro invariant
+  exact distinct (restored.trans ((invariant p q same absentP absentQ).mp restored).symm)
+
+-- Detaching a sign can show that the sign is not necessary for identity.
+-- This is distinct from detaching all materials of individuation.
+theorem detachable_sign_not_necessary {A R : Type}
+    (sign : A → Prop) (refers : A → R) (s : R)
+    (witness : ∃ x, refers x = s ∧ ¬ sign x) :
+    ¬ (∀ x, refers x = s → sign x) := by
+  intro necessary
+  obtain ⟨x,identical,absent⟩ := witness
+  exact absent (necessary x identical)
+
+-- Audit: a local sign may be absent from both later candidates while
+-- their numerical references remain different and one is the old reference.
+def ref (x : Option Bool) : Bool := x.getD false
+
+def sign (w : Bool) (x : Option Bool) : Prop :=
+  w = true ∧ x = some false
+
+def stage (x : Option Bool) : Nat :=
+  match x with
+  | none => 0
+  | some _ => 2
+
+theorem detachable_sign_with_primitive_identity :
+    (∀ x, stage x ≠ 1) ∧
+    sign true (some false) ∧
+    (∀ x, sign true x → x = some false) ∧
+    ¬ sign false (some false) ∧
+    ¬ sign false (some true) ∧
+    ref (some false) = ref none ∧
+    ref (some true) ≠ ref none ∧
+    ref (some false) ≠ ref (some true) := by
+  refine ⟨?_,⟨rfl,rfl⟩,fun _ h => h.2,?_,?_,rfl,?_,?_⟩
+  · intro x
+    cases x with
+    | none => change (0 : Nat) ≠ 1; decide
+    | some b => change (2 : Nat) ≠ 1; decide
+  · intro h
+    exact Bool.noConfusion h.1
+  · intro h
+    exact Bool.noConfusion h.1
+  · change true ≠ false
+    decide
+  · change false ≠ true
+    decide
+
+-- Two independent modal questions: necessity and constitutive priority.
+-- Necessity by itself cannot determine a separately specified priority.
+theorem necessary_predicate_with_no_priority :
+    ∃ (identity sign : Bool → Prop) (constitutive : Bool → Bool → Prop),
+      (∀ x, identity x → sign x) ∧ identity true ∧
+      ¬ constitutive true true := by
+  exact ⟨fun x => x = true,fun x => x = true,fun _ _ => False,
+    fun _ h => h,rfl,fun h => h⟩
+
+end WaslFasl.DetachableIdentitySign
