@@ -43634,7 +43634,7 @@
       {
         "run": 1,
         "old": "189 وإن قيل إن الخارج عن الحصر لا هو مفهوم ولا مصداق ولا صالح للحكم ولا غير صالح للحكم لزم رفع طرفي التقابلات الحاصرة من عين الجهة (بالاستناد إلى ت8، ت16، ت27)، وهذا يخالف م2.",
-        "new": "١٨٩ نفرض استيعاب التفسير في موردي ١٣٥: لكلّ واقعة ثابتة في الأول مرتفعة في الثاني مقدّماتٌ حاصلة في الأول، تسبقها في ترتيبٍ حسن التأسيس، ويكفي اجتماعها لإثبات الواقعة في الثاني. نُجري الاستقراء على هذه الرتبة. خذ واقعة مفروضة ثابتة في الأول مرتفعة في الثاني؛ كلّ مقدّمة من مقدّماتها ثابتة في الأول بالفرض، ولو ارتفعت في الثاني لكانت واقعة متغيّرة أسبق، وقد امتنع ذلك بحكم الاستقراء. وفي التقويم المعيّن تُفحص كلّ مقدّمة بحسب ثبوتها أو ارتفاعها، فتجتمع المقدّمات في الثاني، وتثبت الواقعة فيه بكفاية مجموعها، وهو خلف. ويُنزّل هذا الحكم على وقوع الأثر في الأول وغيابه في الثاني، فيبطل فرض الاستيعاب بهذه الشروط (فرض وخطوة، ١٣٥ وق٥، ٢٤؛ وصورة الاستقراء في قبلي ٢، المبرهنة ٨، ١٣)."
+        "new": "١٨٩ لنفرض أن س واجب بالذات، وأن كل واقعة متحققة من أصل أو شرط أو أثر تُستمد في رتبة تحققها من س وحده، بطريق قوام حسن التأسيس تكون كل نقلة فيه كافية لنتيجتها في جميع الموارد المعتبرة. خذ موردًا يثبت فيه الأثر م وموردًا يرتفع فيه. نُجري الاستقراء على رتبة القوام: الأصل س ثابت في الموردين من فرض وجوبه، وكل واقعة تتقوم بمقدمات أسبق ثابتة في المورد الأول تكون مقدماتها ثابتة في الثاني بحكم الاستقراء، فتثبت فيه الواقعة بكفاية اجتماعها. فيثبت م في مورد ارتفاعه، وهو خلف (١٣٠–١٣٤، ق٥، ق٢٠، م١)."
       }
     ],
     "evidence": [
@@ -43646,10 +43646,12 @@
       "document:07563",
       "document:04389",
       "document:02623",
-      "formal/BookProofs.lean#a_difference_refutes_exhaustive_well_founded_sufficient_explanation"
+      "formal/BookProofs.lean#a_difference_refutes_exhaustive_well_founded_sufficient_explanation",
+      "document:07617",
+      "formal/BookProofs.lean#WaslFasl.Q23TotalExplanation.contingent_effect_refutes_exhaustive_single_necessary_root"
     ],
-    "inference_effect": "اختبار فرض استيعاب تفسير جميع الفروق باستقراء الاستناد حسن التأسيس",
-    "dependent_review": "review/chapter-one-foundations.md#اختبار-استيعاب-تفسير-الفروق"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
   },
   {
     "locator": "document:07618",
@@ -43660,7 +43662,7 @@
       {
         "run": 1,
         "old": "190 إذن فرض 183 باطل (بالاستناد إلى الخطوات 183 إلى 189).",
-        "new": "١٩٠ يثبت الأثر م في المورد الأول من ١٣٥، ويغيب في الثاني مع ارتفاع مباشرته، فيُعمل على الموردين ما ثبت في ق٧ وق٨ وق٩. ففي الأول يعطي الحمل الصادق شاهد الانطباق في عين م بمقتضى ق٧، ٣٤، وق٨، ١٣. وفي الثاني يعمل السلب الصادق في عين ذلك الأثر، ومادّته غياب ما به وقوعه وفق ١٣٥ وق٨، ١٧. ويجتمع من الشاهدين نفي امتناع م ونفي وجوبه في الجهة المحفوظة، كما في ق٩، ٦٦ و٦٩. ومدار النتيجة وحدة الطرف الذي ثبت تارة وسُلِب أخرى؛ ففي ١٣٥ الأثر م غير المصدر س في جهة الحكم، ويصدق ثبوت س في الموردين مع اختلاف تحقق م. فلو جُعل غياب م في المورد الثاني شاهدًا على سلب س فيه، لاجتمع ثبوت س وسلبه في نفس المورد. ويعمل خلف استيعاب تفسير الفروق في ١٨٩ عند فرض كفاية المقدمات الأسبق لكل فرق، ويبقى وضع المصدر في ١٨٤–١٨٧ محفوظًا (نتيجة، ١٣٥ و١٨٤–١٨٩؛ وق٧، ٣٤؛ وق٨، ١٣ و١٧؛ وق٩، ٦٦ و٦٩)."
+        "new": "١٩٠ يرد ١٨٩ فرض اجتماع ضرورة س واستمداد كل واقعة متغيرة منه وحده بطريق كاف مطرد. ويُرد كل فرض من فروع ١٦٦ عند ثبوت تناقض مادته، ويُحفظ في جميعها تعيين عين المرجع الذي يثبت له المحمول أو يُسلب عنه. فامتناع غياب الأصل في الجهة المفروضة لا يمكن جمعه مع صدور فرق عيني عنه وحده بطريق الاستمداد التام في ١٨٩ (ق٩، ٥١–٥٦؛ وق٢٠، ١٥–١٨)."
       }
     ],
     "evidence": [
@@ -43680,10 +43682,12 @@
       "document:05513",
       "document:05517",
       "formal/BookProofs.lean#matching_external_witnesses_exclude_necessity",
-      "formal/BookProofs.lean#sound_external_witnesses_for_an_effect_leave_its_source_intrinsic"
+      "formal/BookProofs.lean#sound_external_witnesses_for_an_effect_leave_its_source_intrinsic",
+      "document:07618",
+      "formal/BookProofs.lean#WaslFasl.Q23TotalExplanation.contingent_effect_refutes_exhaustive_single_necessary_root"
     ],
-    "inference_effect": "تركيب شاهد الحمل والسلب مع نفي الوجوب والامتناع في عين الأثر واختبار تعميم النتيجة إلى المصدر",
-    "dependent_review": "review/chapter-one-foundations.md#تطبيق-القضايا-٧-و٨-و٩"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
   },
   {
     "locator": "document:07619",
@@ -56980,16 +56984,20 @@
       {
         "run": 1,
         "old": "4 اللازم المقوم إذا ثبت في هذا الاعتبار دخل في الحد (بالاستناد إلى ت6).",
-        "new": "٤ نضبط مادة الحد في لغة تحفظ جميع القضايا الداخلة فيه، ونميّز فيها رمز التحقق من الرموز المعيِّنة للماهية. فإن خلت جميع مواد الحد من رمز التحقق بعد إظهار تعريفاتها، حُفظت قيمها عند تبديل قيمة ذلك الرمز (٢، ت٥)."
+        "new": "٤ تُحلَّل مادة الحد إلى الصيغ التي تعيّنها بعد إظهار التعريفات المستعملة، وتُميَّز رموزها الأصلية عن رمز التحقق. وصيغ المادة إما ذرية أو مركبة بالعطف والفصل والشرط والنفي أو التكميم الكلي والجزئي. فإذا خلت المادة من رمز التحقق، بقيت عين قيم رموزها عند تبديل قيمة ذلك الرمز (ت٥، ٢)."
       }
     ],
     "evidence": [
       "document:05451",
       "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
-      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
     "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
-    "dependent_review": "review/q9-q23-joint.md"
+    "dependent_review": "review/q9-q23-quantified.md"
   },
   {
     "locator": "document:05452",
@@ -57000,16 +57008,20 @@
       {
         "run": 1,
         "old": "5 دخول الوجود في حد م يجعل لحاظ الوجود داخلاً في حيثية من حيث هي (بالاستناد إلى الخطوة 3، الخطوة 4).",
-        "new": "٥ إثبات الحفظ بالخلف والاستقراء على التركيب: الذرة الداخلة في مادة الحد تحفظ قيمتها، والمحال يحفظ حكمه، والعطف والفصل يحفظان حكمهما بحفظ الطرفين، والشرط يحفظ حكمه بحفظ المقدّم والتالي. والنفي شرط تاليه المحال. فلو تبدلت قيمة صيغة من المادة المحفوظة بلا تبدل ذرة منها لزم تبدلها مع حفظ جميع أجزاء تركيبها، وهو محال (م١، ٤)."
+        "new": "٥ يُبرهن حفظ المادة بالاستقراء على تركيب الصيغ: الذرة الأصلية تحفظ قيمتها، والمحال حكمه ثابت، والعطف والفصل والشرط تحفظ أحكامها بحفظ طرفيها، والنفي شرط تاليه المحال. وأما الكلي والجزئي فيحفظان حكمهما بحفظ حكم الصيغة في كل فرد من عين المجال. ففرض تبدل حكم صيغة مع حفظ هذه المواد ينتج تبدل ما ثبت حفظه في تركيبها (٤، م١)."
       }
     ],
     "evidence": [
       "document:05452",
       "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
-      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
     "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
-    "dependent_review": "review/q9-q23-joint.md"
+    "dependent_review": "review/q9-q23-quantified.md"
   },
   {
     "locator": "document:05453",
@@ -57304,5 +57316,491 @@
     ],
     "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
     "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05442",
+    "para_id": "549068A5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6 التعريف غير مثبت سابقاً وسيثبت بالخلف: اللازم الالمقوم هو ما يدخل في حد الشيء بحيث يتبدل المحدود بتبدله، وإثباته: لنفرض لازماً مقوماً لا يتبدل المحدود بتبدله، فإما أن يكون داخلاً في الحد أو لا يكون، (حصر). فإن كان داخلاً فتبدله تبدلٌ للحد، وإن لم يكن داخلاً لم يكن مقوماً من فرض العكس، فيلزم مقومٌ ولا مقومٌ (وهذا يخالف ت1 وم1).",
+        "new": "ت٦* اللازم المقوِّم هو ما يدخل في الحد بحيث ينتفي بانتفائه حفظ عين المحدود في جهة الحد. لنفرض مقوِّمًا مع حفظ عين الحد عند رفعه؛ فيلزم بقاء تمام مادة الحد من فرض حفظها، وسلب جزء منها من فرض رفع المقوِّم (ت١، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05442",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05474",
+    "para_id": "4EB0EE2F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 لنفرض أن تصور الإمكان متوقف على تصور الماهية بما هي ممكنة، وأن تصور الماهية بما هي ممكنة متوقف على تصور الإمكان (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "٢٧ لنفرض أن تعقّل الإمكان يتوقف قوامًا على تعقّل الماهية بوصفها ممكنة، وأن تعقّلها بوصفها ممكنة يتوقف قوامًا على تمام تعقّل الإمكان. يتعين التوقف المفروض في عين الرتبة التي يُنشأ فيها الحكم الجهوي (ت٧، ت٨)."
+      }
+    ],
+    "evidence": [
+      "document:05474",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05475",
+    "para_id": "74AE6C72",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 هذا توقف في ما به القوام، لأن الممكنية هي نفس ",
+        "new": "٢٨ إذا توقف قوام الحكم الأول على الحكم الثاني توقفًا صارمًا ثبت تقدم الثاني عليه رتبة. وإذا توقف قوام الثاني على الأول توقفًا صارمًا ثبت تقدم الأول عليه في جهة القوام نفسها (التعريف ١٢، ق٥، م٣)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "التي يثبت بها الإمكان للمفهوم (بالاستناد إلى ت7).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05475",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05476",
+    "para_id": "6283366A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29 الدور في ما به القوام محال هو والتسلسل (بالاستناد إلى م3).",
+        "new": "٢٩ يجتمع من ٢٨ السبقان المتعاكسان، فينتج من تعدّي السبق القوامي تقدم أحد الحكمين على نفسه، وقد ثبت امتناع ذلك في ق٥ (م٣)."
+      }
+    ],
+    "evidence": [
+      "document:05476",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05477",
+    "para_id": "5ECB7B04",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 فيلزم توقف الشيء على نفسه في قوامه (وهذا يخالف الخطوة 27، الخطوة 28، الخطوة 29، م1).",
+        "new": "٣٠ فرض التوقف القوامي المتبادل في ٢٧ يستلزم الدور المردود في ٢٩. ويُحفظ مفهوم الموضوع في رتبة الطرفية قبل تمام الحكم الجهوي عليه، بمقتضى التعريف ٨ وت٧."
+      }
+    ],
+    "evidence": [
+      "document:05477",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05478",
+    "para_id": "3F3B219E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 إذن لا يصح جعل الماهية الممكنة شرطاً أولياً لانتزاع الإمكان، ",
+        "new": "٣١ يتعقل الموضوع من جهة تعينه، ثم يقارن بطرفي الوجود والعدم، ومن هذه المقارنة ينتزع حكم الإمكان. وفرض كون تمام هذا الحكم مقوِّمًا سابقًا لنفس تحصيله يرد بالخلف المتقدم (٢٧–٣٠، ت٧، ت٨)."
+      },
+      {
+        "run": 2,
+        "old": "إنما",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الشرط الأول هو مفهوم ملحوظ ثم تعرض له مقايسته إلى الوجود والعدم (بالاستناد إلى الخطوة 27، الخطوة 30، فرض الخلف لنقيض المطلوب).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05478",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05522",
+    "para_id": "1909E05C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: المقوم يدخل في الحد، ودخول الإمكان يدخل الوجود والعدم في حيثية أخذت بلا لحاظهما، فيتبدل الحد ويقع الدور والتسلسل في ما به القوام، وذلك لأن توقف الماهية على لازمها وتوقف اللازم عليها يقتضي تسلسلاً لا نهائياً من التوقفات التي لا تستقر أبداً، فيلزم منه استحالة التسلسل أيضاً (بالاستناد إلى م5) (وهذا يخالف ت5، ت6، ت7، م3).",
+        "new": "الجواب: لنفرض الإمكان مقوِّمًا للماهية المحضة؛ فإن بقي حدّ الماهية بعد رفع لحاظ الوجود والعدم بقي معه ما به قوامه، مع ارتفاع أحد مقومات الإمكان المفروض دخوله في الحد. فيلزم حفظ جزء من الحد وسلبه في عين الجهة (ت٥، ت٦، ت٧، ٢١–٢٦، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05522",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05530",
+    "para_id": "233135D7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: البحث في طريق العلم والانتزاع لا في تقوم الإمكان بالوجود الخارجي، فوجود الشيء طريق إلى عدم امتناعه ثم يضم إليه نفي ",
+        "new": "الجواب: يتعين موضع الانتزاع في ترتيب الاستدلال. ففرض امتناع الموضوع مع تحقق عينه يعطي سلب التحقق وثبوته، فينتج نفي الامتناع. وبضم نفي الوجوب ينتج الإمكان؛ فثبت طريق معرفي يمر بحكم التحقق (٥٠–٥٦، ت١٠)."
+      },
+      {
+        "run": 2,
+        "old": "الوجوب بالذات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى الخطوة 50، الخطوة 56).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05530",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05532",
+    "para_id": "2717166C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الذهن ينتزع الإمكان ولا يصنع صدقه بلا مفهوم ولا منشأ، لأن الحكم الجهوي يحتاج موضوعاً ونسبة، وصدق الانتزاع يحتاج منشأ انتزاع (بالاستناد إلى م4).",
+        "new": "الجواب: لنفرض صحة حكم الإمكان مع انتفاء الموضوع أو مادة صدق النسبة إليه. بانتفاء الموضوع يسقط طرف الحكم، وبانتفاء مادة التصحيح تسقط جهة صدقه بمقتضى ق٦ وق٨٫٥. وفرض بقاء الحكم الصحيح مع ارتفاع ما به قوامه يجمع الحكم الصحيح وسلبه (م٤، ت٧، ت٨)."
+      }
+    ],
+    "evidence": [
+      "document:05532",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05534",
+    "para_id": "67A4145A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الخارجي هو منشأ الانتزاع أو الموجود الممكن، وأما الإمكان بما هو نسبة جهوية إلى الوجود والعدم فهو معقول ثانٍ منتزع (بالاستناد إلى ت7، ت8، الخطوة 63، الخطوة 68).",
+        "new": "الجواب: لنفرض قيام عين حكم الإمكان باستقلال عن موضوعه وطرفي نسبته؛ فيلزم بقاء الحكم مع إمكان رفع أحد ما يتقوم به. وبرفع ذلك الطرف ينتفي تمام مضمون الحكم، فيلزم بقاؤه وانتفاؤه (٦٣–٦٨، ت٧، م٤). ومنشأ صدق هذا الحكم يُعيَّن بحسب جهة التصحيح في ق٨٫٥."
+      }
+    ],
+    "evidence": [
+      "document:05534",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05536",
+    "para_id": "4E3EA6B6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: ثبوت المفهوم في الذهن أعم من الإمكان الخارجي أو الذاتي، فالممتنع حاضر ذهناً ومحكوم عليه بالامتناع، وثبوته لا يعطي قابلية انطباقه (بالاستناد إلى ت7).",
+        "new": "الجواب: لنفرض أن ثبوت المفهوم ذهنًا يكفي في إثبات إمكان محكيه. خذ مفهوم اجتماع النقيضين في عين الجهة؛ فهو مأخوذ في الحكم بردّ هذا الاجتماع، ومحكيه ممتنع بم١. فينتج الإمكان من الفرض، والامتناع من م١، فيجتمع نفي الامتناع وثبوته (ت٧، م١، ق٨٫٥)."
+      }
+    ],
+    "evidence": [
+      "document:05536",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05538",
+    "para_id": "79E041DC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: المفهوم من جهة ثبوته الذهني شيء ذهني، وأما محكيه فقد يستلزم الخلف فيكون ممتنعاً في محكيه لا في ثبوته الذهني (وهذا يخالف م1).",
+        "new": "الجواب: الحكم بامتناع اجتماع النقيضين يتناول مدلول الاجتماع، وتعين ذلك المدلول شرط وقوع الحكم عليه (التعريف ٨، ق٠). فلو أوجب تعينه في الحكم صدق وقوع الاجتماع في الجهة التي ثبت امتناعه فيها، لزم ثبوت اجتماع النقيضين مع امتناعه (م١، ٣٢–٣٦)."
+      }
+    ],
+    "evidence": [
+      "document:05538",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05540",
+    "para_id": "0B20DB58",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التساوي مقايسة بين طرفين، والماهية من حيث هي لا تشتمل على لحاظ الطرفين، فالتساوي ينتزع بعد المقايسة لا من الذات المحضة (بالاستناد إلى ت5، ت7).",
+        "new": "الجواب: لنفرض انتزاع تساوي النسبتين مع رفع لحاظ طرفيهما جميعًا. إن تحقق حكم التساوي فقد تعيّن طرفاه بمقتضى معنى النسبة، وإن ارتفع الطرفان ارتفع عين الحكم المتعلق بهما. فالجمع بين حفظه ورفع لحاظ الطرفين خلف (ت٥، ت٧، ١٥–٢٠)."
+      }
+    ],
+    "evidence": [
+      "document:05540",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05542",
+    "para_id": "300861B3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: العدم لا يتقوم بذاته في التعقل ",
+        "new": "الجواب: العدم في هذه المقايسة سلب التحقق المعين. وفرض سلب التحقق بلا متعلق يرفعه السلب يرفع تعيّن السلب نفسه، فيثبت السلب ويُرفع ما به تعيّنه في عين الحكم (التعريف ٨، ت٧، م٤). ويتقدم تعيين المتعلق رتبة على إعمال سلبه."
+      },
+      {
+        "run": 2,
+        "old": "ولكنه",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " يفهم بسلب الوجود، فالمقايسة إلى العدم تمر بسلب الوجود، فلا يتعقل التساوي إلا بعد تصور الوجود بما يصلح للسلب والإثبات (بالاستناد إلى ت7، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05542",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05544",
+    "para_id": "1CBECFF5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: البرهان ذهني جهوي في مقام الانتزاع، فحتى من يجعل الأصل للماهية يحتاج في حكم الإمكان إلى لحاظ نسبتها إلى الوجود والعدم، والعدم لا يفهم إلا بسلب الوجود (بالاستناد إلى ت5، ت7).",
+        "new": "الجواب: مادة الخلف هي قوام حكم الإمكان بطرفي نسبته إلى الوجود والعدم. فلو أمكن الحكم مع رفع أحد طرفيه لثبت تمام النسبة مع رفع جزء مما به قوامها، وهو خلف. ويجري هذا الانتقال على عين الحكم في مباحث أصالة الوجود وأصالة الماهية (ت٧، ٦٤–٦٨)."
+      }
+    ],
+    "evidence": [
+      "document:05544",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05546",
+    "para_id": "3785BA69",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الواسطة تكشف حال المفهوم ولا تلغي كونه موضوع الانتزاع، لأن الحكم بالإمكان يبقى حكماً على مفهوم من حيث نسبته إلى الوجود والعدم (بالاستناد إلى ت9، م4).",
+        "new": "الجواب: لنفرض أن توسط حكم نفي الامتناع يرفع موضوع حكم الإمكان. فينتفي الموضوع من فرض رفعه، ويثبت من تطبيق نفي الامتناع ونفي الوجوب على عينه؛ فيجتمع تعينه وسلب تعينه في الحكم المنجَز (ت٩، م٤، ٤٤–٤٩)."
+      }
+    ],
+    "evidence": [
+      "document:05546",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05550",
+    "para_id": "79BAF2E9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: ثبوت الإمكان في نفسه غير طريق علمنا به، فقد يعلم العقل الإمكان قبل الوجود بتحليل المفهوم، وقد يعلمه بعد الوجود من تحقق عدم الامتناع مع ضم نفي ",
+        "new": "الجواب: تُرتب مادة الانتزاع بحسب جهة العلم. فقد يحصل الحكم من فحص طرفي النسبة ابتداءً، ويُستخرج كذلك نفي الامتناع من تحقق الموضوع ثم يضم إليه نفي الوجوب. وفرض امتناع الطريق الثاني مع ثبوت مادته يرد في ٥١–٥٥ (ت٧، ت١٠)."
+      },
+      {
+        "run": 2,
+        "old": "الوجوب بالذات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى الخطوة 42، الخطوة 56).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05550",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
+  },
+  {
+    "locator": "document:05552",
+    "para_id": "4FC3169D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الماهية من حيث هي تعني لحاظ ما به الشيء هو هو بلا تحقق، والإمكان يعني جهة إلى الوجود والعدم، فجمعهما في حد واحد من ",
+        "new": "تنبيه في وحدة الجهة: التحقق الذهني للمفهوم، وصدق حمل التحقق على محكيه، وصحة النسبة الجهوية، مقامات تتعين بحسب الموضوع والمحمول. ويُختبر استلزام مادة الحد بعد إظهار التعريفات وحفظ المجال وقيم الرموز الأصلية؛ وتُستخرج جهة اللزوم العيني من مادة دليلها. وتنبيه في رتبة القوام: يرد الدور عند ثبوت سبق قوامي صارم متبادل، ويُرد حفظ الحكم الجهوي مع رفع ما يتقوم به من موضوع وطرفي نسبة. وتنبيه في الواسطة: تحقق الموضوع يرد امتناعه؛ وضم نفي الوجوب يعيّن تمام حكم الإمكان (٣–١٣، ٢٧–٣١، ٤٣–٦٨)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها يوقع الخلف، والإمكان معقول ثانٍ فلسفي لا ماهية ولا جزء ماهية ولا عرض خارجي مستقل، وانتزاعه من مفهوم لا يعني اختراعه بلا منشأ، وانتزاعه من الوجود لا يعني تقومه بالوجود ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "لكنه",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " يعني أن الوجود طريق إلى عدم الامتناع والتمام يحصل بضم نفي الوجوب الذاتي، والواسطة قد تكون تحليلاً للحد أو تحقق فرد أو نفي خلف أو قياساً إلى طرفي الوجود والعدم، والعدم لا يعطي المقايسة بذاته ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "فهو",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " يفهم بسلب الوجود، فكل مقايسة بين الوجود والعدم تتضمن تصور الوجود أولاً، ومن جعل الإمكان من ذات الماهية من حيث هي أدخل ما سلبه الاعتبار، ومن جعله خارجياً مستقلاً جعل النسبة العقلية شيئاً قائماً بنفسه، ومن جعله مصنوعاً بلا مفهوم جعل الحكم الجهوي بلا موضوع، ومن جعله من الوجود وحده جعل الواجب ممكناً من ",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "نفسها.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05552",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
+      "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-quantified.md"
   }
 ]
