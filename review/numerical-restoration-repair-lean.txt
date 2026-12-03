@@ -1,0 +1,91 @@
+
+namespace WaslFasl.NumericalRestoration
+
+-- The opponent's rule concerns restoration of a designated earlier
+-- individual, not global injectivity of all descriptions.
+theorem profile_restoration_refuted {A P : Type} (profile : A → P)
+    (later : A → Prop) (s p q : A)
+    (pLater : later p) (qLater : later q)
+    (different : p ≠ q)
+    (pMatches : profile p = profile s) (qMatches : profile q = profile s) :
+    ¬ (∀ x, later x → profile x = profile s → x = s) := by
+  intro restoration
+  exact different ((restoration p pLater pMatches).trans
+    (restoration q qLater qMatches).symm)
+
+theorem designated_profile_not_unique {A P : Type} (profile : A → P)
+    (later : A → Prop) (s p q : A)
+    (pLater : later p) (qLater : later q)
+    (different : p ≠ q)
+    (pMatches : profile p = profile s) (qMatches : profile q = profile s) :
+    ¬ (p = s ∧ q = s) := by
+  intro both
+  exact different (both.1.trans both.2.symm)
+
+theorem designation_needs_additional_fact {A P : Type} (profile : A → P)
+    (selected : A → Prop) (p q : A)
+    (same : profile p = profile q) (yes : selected p) (no : ¬ selected q) :
+    ¬ (∀ x y, profile x = profile y → selected x → selected y) := by
+  intro invariant
+  exact no (invariant p q same yes)
+
+-- Finite chains with arbitrary intermediate nodes and arbitrary edge relation.
+inductive Transport {A : Type} (edge : A → A → Prop) : A → A → Prop where
+  | stay (a : A) : Transport edge a a
+  | extend {a b c : A} : Transport edge a b → edge b c → Transport edge a c
+
+-- Every chain leaving the earlier side contains a crossing edge.
+theorem transport_chain_crosses_cut {A : Type} (edge : A → A → Prop)
+    (before : A → Prop) (split : ∀ x, before x ∨ ¬ before x)
+    {a b : A} (path : Transport edge a b) :
+    before a → ¬ before b →
+      ∃ x y, edge x y ∧ before x ∧ ¬ before y := by
+  induction path with
+  | stay x =>
+    intro yes no
+    exact False.elim (no yes)
+  | @extend a b c path link ih =>
+    intro yes no
+    cases split b with
+    | inl prior => exact ⟨b,c,link,prior,no⟩
+    | inr after => exact ih yes after
+
+theorem no_connected_restoration_without_crossing {A C : Type}
+    (edge : A → A → Prop) (before : A → Prop) (middle : C → Prop)
+    (split : ∀ x, before x ∨ ¬ before x)
+    (carries : ∀ x y, edge x y → before x → ¬ before y → ∃ k, middle k)
+    (absent : ∀ k, ¬ middle k)
+    {a b : A} (early : before a) (late : ¬ before b) :
+    ¬ Transport edge a b := by
+  intro path
+  obtain ⟨x,y,e,p,n⟩ := transport_chain_crosses_cut edge before split path early late
+  obtain ⟨k,h⟩ := carries x y e p n
+  exact absent k h
+
+-- Audit: ordinary equality permits a gap in time-indexed existence, even
+-- when no entity is present in the middle. Equality itself is not a path.
+theorem identity_with_empty_middle :
+    ∃ present : Nat → Unit → Prop,
+      present 0 () ∧ (∀ x, ¬ present 1 x) ∧ present 2 () ∧ (() : Unit) = () := by
+  refine ⟨fun n _ => n = 0 ∨ n = 2, Or.inl rfl, ?_, Or.inr rfl, rfl⟩
+  intro x h
+  cases h with
+  | inl e => exact Nat.noConfusion e
+  | inr e => exact Nat.noConfusion e
+
+-- The mere absence of middle relata does not entail that every
+-- two-place relation between earlier and later relata is absent.
+theorem direct_relation_with_empty_middle :
+    ∃ (present : Nat → Prop) (rel : Nat → Nat → Prop),
+      present 0 ∧ ¬ present 1 ∧ present 2 ∧ rel 0 2 ∧
+      (∀ x y, rel x y → present x ∧ present y) := by
+  refine ⟨fun n => n = 0 ∨ n = 2, fun x y => x = 0 ∧ y = 2,
+    Or.inl rfl, ?_, Or.inr rfl, ⟨rfl,rfl⟩, ?_⟩
+  · intro h
+    cases h with
+    | inl e => exact Nat.noConfusion e
+    | inr e => exact Nat.noConfusion e
+  · intro x y h
+    exact ⟨Or.inl h.1, Or.inr h.2⟩
+
+end WaslFasl.NumericalRestoration
