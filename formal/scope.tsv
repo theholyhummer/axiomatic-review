@@ -654,3 +654,12 @@ WaslFasl.OnticWitnessAudit.exact_reduced_solution_preserves_other_origins_but_no
 WaslFasl.OnticWitnessAudit.exact_reduced_witness_does_not_force_ontic_correspondence and WaslFasl.OnticWitnessAudit.transport_rule_refuted_in_joint_equation_model	407BEABE 3922CFAA	نقض انتقال شاهد الحل المعدل إلى مجال الموارد المفروض
 WaslFasl.EverySufficientBasisAudit.no_sufficient_basis_wholly_present and WaslFasl.EverySufficientBasisAudit.every_sufficient_basis_has_missing_origin	34F86AB7	استلزام كل مادة أصلية كافية للأثر المختلف أصلًا مرتفعًا من حفظ النقل في المورد الثاني
 WaslFasl.EverySufficientBasisAudit.every_sufficient_basis_has_distinct_variable_origin and WaslFasl.EverySufficientBasisAudit.stable_origins_cannot_derive_variable_effect	34F86AB7 3922CFAA	استخراج أصل متغير مغاير للأصل الثابت من كل مادة كافية ورد الاستلزام من مجموع الأصول الثابتة
+WaslFasl.FirstTenAudit.two_roles_recover_each_input and WaslFasl.FirstTenAudit.indexed_relation_preserves_two_roles	6C677CB7	استرجاع جميع المدخلات المفهرسة عند فصل مدخل معين والباقي وحفظ الحكم المعين بها
+WaslFasl.FirstTenAudit.all_indexed_inputs_iff_two_roles and WaslFasl.FirstTenAudit.some_indexed_input_iff_two_roles	6C677CB7	حفظ الحكم الكلي والجزئي على المدخلات الاعتباطية العدد
+WaslFasl.FirstTenAudit.prior_content_cannot_suffice_for_complete_acquisition	4948FDEB	رد كفاية المضمون السابق وحده لتمام الصورة عند رفع فعل الأخذ
+WaslFasl.FirstTenAudit.RelativeBarrier and WaslFasl.FirstTenAudit.relative_barrier_complement_closed and WaslFasl.FirstTenAudit.relative_barrier_excludes_generated_fact	3D20C084	حد القطع النسبي وإغلاق مجال الفعلي المرفوع منه ورد التعيّن فيه
+WaslFasl.FirstTenAudit.nongenerated_actual_facts_form_relative_barrier and WaslFasl.FirstTenAudit.generated_fact_iff_no_relative_barrier	6D40DFB0	تكافؤ التعيّن من جميع المواد مع انتفاء القطع النسبي في عين الواقعة
+WaslFasl.FirstTenAudit.no_relative_barrier_yields_reaching_origin	6038ECDF 097F6197	استخراج أصل واصل عند انتفاء القطع النسبي في مواد القيام
+WaslFasl.FirstTenAudit.relative_barrier_yields_exact_opposite_witnesses	407BEABE	استخراج شاهدين تامين من نفس مواد النقل والأصول عند تحقق القطع النسبي
+WaslFasl.FirstTenAudit.criterion_factorization_iff_invariance and WaslFasl.FirstTenAudit.collective_material_disagreement_refutes_factorization	1A4AA08A 34890601	تكافؤ التعيّن بالمادة مع حفظ الصدق في موارد اتحاد المادة ورد الكفاية في مورد اختلافه
+WaslFasl.FirstTenAudit.distinct_bearers_require_distinct_bearer_indexed_instances	74B0D254	تغاير تحققي الحمل المتعيني الحامل بتغاير حامليهما
