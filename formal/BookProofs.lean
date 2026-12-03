@@ -13722,3 +13722,55 @@ theorem nonunique_matches_can_all_be_mental :
     exact True.intro
 
 end WaslFasl.AuthorAspectAndMatter
+
+namespace WaslFasl.RankPropagation
+
+theorem ilzam_propagation_across_all_ranks {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (wf : WellFounded completes)
+    (step : ∀ x, occurs x →
+      (∀ y, completes y x → occurs y → necessary y) → necessary x) :
+    ∀ x, occurs x → necessary x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro hx
+    exact step x hx (fun y hy oy => ih y hy oy)
+
+theorem propagation_step_equivalent {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (wf : WellFounded completes) :
+    (∀ x, occurs x →
+      (∀ y, completes y x → occurs y → necessary y) → necessary x) ↔
+    (∀ x, occurs x → necessary x) := by
+  constructor
+  · exact ilzam_propagation_across_all_ranks occurs necessary completes wf
+  · intro conclusion x hx _
+    exact conclusion x hx
+
+theorem base_follows_from_step {A : Type}
+    (occurs necessary : A → Prop) (completes : A → A → Prop)
+    (step : ∀ x, occurs x →
+      (∀ y, completes y x → occurs y → necessary y) → necessary x)
+    (x : A) (hx : occurs x) (minimal : ∀ y, ¬ completes y x) :
+    necessary x := by
+  exact step x hx (fun y hy _ => False.elim (minimal y hy))
+
+open WaslFasl.ConcurrentSpecification
+
+theorem necessary_roots_do_not_imply_propagation :
+    WellFounded specifies ∧
+    (∀ x, actual true x → (∀ y, ¬ specifies y x) → ∀ w, actual w x) ∧
+    ¬ (∀ x, actual true x → ∀ w, actual w x) := by
+  refine ⟨specifies_wf,?_,?_⟩
+  · intro x _ minimal w
+    cases x with
+    | false => exact Or.inl rfl
+    | true => exact False.elim (minimal false ⟨rfl,rfl⟩)
+  · intro allFixed
+    have absent := allFixed true (Or.inr rfl) false
+    cases absent with
+    | inl e => exact Bool.noConfusion e
+    | inr e => exact Bool.noConfusion e
+
+end WaslFasl.RankPropagation
