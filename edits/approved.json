@@ -42879,16 +42879,18 @@
       {
         "run": 1,
         "old": "132 ثبت في القسم الأول أن كل واجب عيني بالذات يلزم أن يكون وجوده عين ذاته (بالاستناد إلى الخطوة 131).",
-        "new": "١٣٢ السابق يردّ موضوعًا يثبت له الوجوب الذاتي ويثبت في أصل تحقّقه افتقاره إلى متقوّم مغاير. ويُختبر النفي المطلق مع عين مادة هذا الردّ في تقويم ١٣٥ (خطوة، ١٢١–١٣١)."
+        "new": "١٣٢ يمتنع اجتماع الوجوب الذاتي والافتقار إلى مقوم مغاير في أصل تحقق الموضوع بمقتضى ١٢١–١٣١. فنفصل في ثبوت هذا الافتقار وسلبه في عين الموضوع والجهة، ويعود الخارج عن الفصل إلى اجتماع أحد النقيضين مع سلبه (م١، قبلي ناقص ١، ق٣)."
       }
     ],
     "evidence": [
       "document:07284",
       "document:07294",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07300",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07301",
@@ -42899,17 +42901,19 @@
       {
         "run": 1,
         "old": "133 وثبت في القسم الثالث استحالة كون ذات عينية وجودها عين ذاتها في الخطوة 50، واستحالة كون الذات نفس الوجود في الخطوة 64، واستحالة كونها الوجود المحض في الخطوة 73، واستحالة كونها الوجود المطلق في الخطوة 82.",
-        "new": "١٣٣ حاصل القسم الثالث، ٥٠، فصل الهوية بالمرجع من الاتحاد مع مفهوم الوجود المأخوذ مفهومًا. ويجوز في تقويم ٣١–٣٣ اتحاد فرد فعلي ووصف فعليّته في المرجع مع تغاير الوصفين (خطوة، القسم الثالث، ٣١–٣٦ و٥٠)."
+        "new": "١٣٣ نفصل في الهوية بعد تعيين المرجعين العينيين بحسب القسم الثالث، ٣١–٣٦ و٥٠؛ فإما أن يتحد المرجعان أو يتغايرا. وتغاير جهتي الوصف محفوظ بحسب متعلق كل منهما."
       }
     ],
     "evidence": [
       "document:06875",
       "document:06880",
       "document:06894",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07301",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07302",
@@ -42920,7 +42924,7 @@
       {
         "run": 1,
         "old": "134 المطلوب يستحيل تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوتين 132، 133).",
-        "new": "١٣٤ اعتراض على الاستدلال من القوام والهوية إلى نفي الوجوب الذاتي: يفرض المعترض تقويمًا يجمع بين مادّة ١٣٢ ومادّة ١٣٣ وثبوت أصل مستقل في جميع موارده."
+        "new": "١٣٤ إذا ثبت افتقار أصل تحقق س إلى مغاير مع فرض وجوبه بالذات ثبت الافتقار وسلبه في عين الجهة، وهو خلف (١٣٢ وت٢٥). وتتناول ١٣٥–١٣٩ مادة الشعبة المقابلة."
       }
     ],
     "evidence": [
@@ -42928,10 +42932,11 @@
       "document:07301",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07302",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07303",
@@ -42942,7 +42947,7 @@
       {
         "run": 1,
         "old": "135 لنفرض س موضوعا عينيا واجب الوجود بالذات (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "١٣٥ تقرير الاعتراض: يعيّن المعترض تقويمين وموضوعين؛ يتحقّق الأوّل في كليهما، ويختصّ الثاني بأحدهما. ويجعل الأوّل مصدرًا للثاني عند حصوله، ويخلي جهة قوام الأوّل من مصدر مغاير (ت٢٢ وت٢٥)."
+        "new": "١٣٥ لنفرض س موضوعا متحققا. نفصل في وجود مقوم مغاير لأصل تحققه وسلب وجوده. وفي كل شعبة نفصل في ثبوت س في جميع موارد الجهة المعتبرة وسلب ذلك الثبوت (ت٣ وت٢٥، قبلي ناقص ١، ق٣)."
       }
     ],
     "evidence": [
@@ -42951,10 +42956,11 @@
       "document:07157",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07303",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07304",
@@ -42965,16 +42971,18 @@
       {
         "run": 1,
         "old": "136 س إما وجوده عين ذاته أو وجوده ليس عين ذاته (حصر) (بالاستناد إلى ت16، ت24).",
-        "new": "١٣٦ في هذا التقويم يصدق افتقار الثاني إلى الأول عند تحقّقه، ويمتنع عكس الافتقار في العلاقة نفسها إذ حُصر القوام فيها في هذا الاتجاه. والرجوع من الثاني يبلغ الأول في خطوة واحدة، والرجوع من الأول ينتهي عنده، فتحفظ مادّة امتناع الدور والتسلسل (خطوة، ١٣٥ وق٥، ٢٤)."
+        "new": "١٣٦ ينتج من الفصلين أربعة فروع: ثبوت المقوم والثبوت في جميع الموارد، وثبوت المقوم وسلب الثبوت في جميع الموارد، وانتفاء المقوم والثبوت في جميع الموارد، وانتفاء المقوم وسلب الثبوت في جميع الموارد. ولو فرض خارج عن الحصر ثبت أحد نقيضي كل فصل فيلزم اندراجه في اقترانهما مع سلب الاندراج، وهو خلف (١٣٥ وم١)."
       }
     ],
     "evidence": [
       "document:07303",
       "document:04389",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07304",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07305",
@@ -42985,7 +42993,7 @@
       {
         "run": 1,
         "old": "137 إن كان وجوده ليس عين ذاته خالف 131 (بالاستناد إلى الخطوة 131).",
-        "new": "١٣٧ يصدق حصول الأوّل في التقويمين من تعريف التقويم في ١٣٥، ولا يوجد فيه طرف مغاير إليه تتوجّه علاقة القوام من جهة تحقّقه؛ فمادّة الوجوب التي تُفحص هنا تجمع ثبوت الموضوع في كل تقويم مع انتفاء افتقاره للقوام بالمغاير (خطوة، ١٣٥ و١٣٦ وت٣ وت٢٥)."
+        "new": "١٣٧ يرد الفرعان الأول والثاني في فرض الوجوب الذاتي بثبوت المقوم المغاير ونفيه بمقتضى ١٣٢ و١٣٤. ويرد الفرع الرابع بثبوت ضرورة التحقق وسلبها في عين الموضوع (ت٣)."
       }
     ],
     "evidence": [
@@ -42993,10 +43001,12 @@
       "document:07304",
       "document:06655",
       "document:07157",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07305",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07306",
@@ -43007,7 +43017,7 @@
       {
         "run": 1,
         "old": "138 فيلزم واجب بالذات وغير واجب بالذات من عين جهة منشأ الضرورة (بالاستناد إلى الخطوات 131، 135، 137)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٣٨ يُوصف الأوّل في التقويم من جهة شخصه ومن جهة حصوله بالفعل، ويُضبط مدلولا الوصفين بالفرد نفسه. فإذا أُعيدت الهوية على هذا المرجع لم تُنشئ علاقة قوام بين طرفين. وبذلك تتحقّق مادة اختبار القسم الثالث، ٣١–٣٦، مع ثبوت القوام الموجّه إلى الثاني (خطوة، ١٣٥–١٣٧ والقسم الثالث، ٣١–٣٦)."
+        "new": "١٣٨ في تعيين مدلولي وصف الذات ووصف الفعلية يعمل فصل الهوية والمغايرة في ١٣٣. وإذا فرضت الهوية بين المرجعين ثم فرضت عينها نسبة تقدم قوامي صارم لزم تقدم المرجع على نفسه، وهو خلف بمقتضى امتناع سبق الذات لذاتها (ق٥، القسم الثالث، ٣١–٣٦)."
       }
     ],
     "evidence": [
@@ -43015,10 +43025,12 @@
       "document:07305",
       "document:06875",
       "document:06880",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07306",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07307",
@@ -43029,7 +43041,7 @@
       {
         "run": 1,
         "old": "139 إن كان وجوده عين ذاته خالف نتيجة القسم الثالث في الخطوة 50 (بالاستناد إلى القضية 23 القسم الثالث، الخطوة 50).",
-        "new": "١٣٩ حاصل الاعتراض: يستوفي التقويم المادتين ١٣٢ و١٣٣؛ إذ يختصّ الافتقار إلى المصدر المغاير بالثاني، وتتحدّ الهوية بين وصفين لمرجع الأوّل. ويدّعي المعترض نقض استلزام المادتين للنفي الكلّي من هذا التقويم (١٣٥–١٣٨)."
+        "new": "١٣٩ محل البحث في الفرع الثالث من ١٣٦ هو أصل التحقق عند انتفاء المقوم المغاير. فإذا ثبتت له جهة افتقار أعيد إلى ١٣٤، وإذا ثبت شاهد سلبه في مورد معتبر أعيد إلى ت٣. وتبقى مادة إثبات أحد هذين الأمرين هي محل تحقيق هذا الفرع في القسم الخامس، ١٨٣–١٩٠."
       }
     ],
     "evidence": [
@@ -43039,10 +43051,11 @@
       "document:07306",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07307",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07308",
@@ -43053,7 +43066,7 @@
       {
         "run": 1,
         "old": "140 فيلزم ذات عينية تكون عين وجودها ويستحيل أن تكون عين وجودها من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوتين 135، 139)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٤٠ قضية استحالة الهوية الوجودية: يستحيل تحقّق ذات عينيّة تكون عين وجودها. والجواب عن دعوى الوجوب العيني من التقويم: ثبوت الفرد في تقويمين يثبت ثبوته فيهما، والوجوب الذاتي محمول على أصل تحقّقه في كلّ مورد معتبر. فلو استلزم ثبوته في الموردين ثبوته في كلّ مورد من مجرّد هذا الثبوت، لثبت أيضًا في مورد يرفع فيه مع حفظ ثبوته فيهما، وهو خلف. إنما يتعدّى حكم التقويم إلى تمام الجهة باستيعابها وحفظ دلالة القوام والتحقّق (ت٣ وت٢٥ و١٣٥–١٣٩)."
+        "new": "١٤٠ المطلوب: قضية استحالة الهوية الوجودية؛ يستحيل تحقق ذات عينية تكون عين وجودها. ويتعين استيفاء مادة الفرع الثالث من ١٣٦ في أصل التحقق مع حفظ الفرق بين اتحاد المرجعين والتقدم القوامي (١٣٧–١٣٩ والقسم الثالث)."
       }
     ],
     "evidence": [
@@ -43065,10 +43078,11 @@
       "review/scope-diagnostics-relocated.md",
       "document:07308",
       "review/q23-author-text.md",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07312",
@@ -43079,7 +43093,7 @@
       {
         "run": 1,
         "old": "144 لنفرض س حقيقة عينية مجهولة الكنه ووجودها عينها (هذا هو فرض الخلف لنقيض المطلوب) (يشمل الصيغ الكلامية والأثرية والتيمية التي تحفظ مجهول الكنه ثم تقبل عينية الوجود). جهل الكنه لا يغير الهوية (بالاستناد إلى ت20)، فتدخل تحت استحالة العينية في القسم الثالث (بالاستناد إلى القضية 23 القسم الثالث، الخطوة 50، ومبحث مجهول الكنه اللاحق لها).",
-        "new": "١٤٤ يفيد فرض جهل كنه المرجع مع تعيينه للسؤال أن يُطلب حكم هويته من تعيّن المرجعين. في تقويم ١٣٨ تبقى الهوية نفسها مع اختلاف جهة المعرفة؛ فتظل جهة الجهل حكمًا على معرفة المرجع (تطبيق، ت٢٠ و١٣٨، والقسم الثالث، ٣١–٣٦)."
+        "new": "١٤٤ جهل كنه المرجع مع تعيينه للسؤال حكم على جهة المعرفة، ويطلب حكم الهوية من تعيين المرجعين بحسب ١٣٣ و١٣٨ والقسم الثالث، ٣١–٣٦ (ت٢٠)."
       }
     ],
     "evidence": [
@@ -43087,10 +43101,12 @@
       "document:07306",
       "document:06875",
       "document:06880",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07312",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07349",
@@ -43166,17 +43182,19 @@
       {
         "run": 1,
         "old": "185 عين ذاته مستحيل (بالاستناد إلى القضية 23 القسم الثالث، الخطوة 50).",
-        "new": "١٨٥ واتحاد المرجعين العينيّين متحقّق في تقويم ١٣٨، ويظل الوصفان متغايرين من جهة أخذهما كما في القسم الثالث، ٣١–٣٣ (خطوة، ١٣٨، والقسم الثالث، ٣١–٣٣)."
+        "new": "١٨٥ عند تعيين مرجعي الوصفين يجري فصل الهوية والمغايرة في ١٣٣؛ وتغاير الوصفين من جهة الأخذ محفوظ بحسب القسم الثالث، ٣١–٣٣."
       }
     ],
     "evidence": [
       "document:07306",
       "document:06875",
       "document:06877",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07353",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07354",
@@ -43187,16 +43205,18 @@
       {
         "run": 1,
         "old": "186 لا ثالث (بالاستناد إلى ت24، م2).",
-        "new": "١٨٦ في تقويم ١٣٥ تحقّقت شعبة وحدة المرجع للموضوع الأول مع خلوّ قوامه من مصدرٍ مغاير (خطوة، ١٣٥–١٣٨)."
+        "new": "١٨٦ لنفرض اتحاد المرجعين؛ فإن ادعي في عين هذه الهوية تقدم قوامي صارم عاد خلف ١٣٨. وإن سلب ذلك التقدم جرى تحقيق أصل التحقق في ١٣٩."
       }
     ],
     "evidence": [
       "document:07303",
       "document:07306",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07354",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07355",
@@ -43207,7 +43227,7 @@
       {
         "run": 1,
         "old": "187 فيلزم من فرض الواجب بالذات ثبوت العينية واستحالة العينية في عين الموضوع وعين المحمول وعين الجهة (بالاستناد إلى الخطوات 182 إلى 186)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٨٧ من فرض الوجوب يلزم حفظ أصل تحقّق الموضوع في جميع موارد الجهة. فإذا فُرض أن نفس وجوده كافٍ لوجود أثر معيّن في كل مورد، وثبت مورد يحفظ المصدر ويسلب ذلك الأثر، لزم ثبوت الأثر بالكفاية وسلبه في المورد عينه. وإذا كان الأثر مشروطًا باجتماع المصدر وشرطه، جاز ثبوت المصدر مع اختلاف الشرط والأثر بحسب التقويم، فينصبّ الخلف على فرض الكفاية وحده. ويُعمل حكم ١٨٤ عند ثبوت التقوّم بالمغاير في أصل التحقق. (١٨٣–١٨٦، م١)."
+        "new": "١٨٧ من فرض الوجوب يلزم حفظ أصل تحقق الموضوع في جميع موارد الجهة. فإذا فرض أن نفس وجوده كاف لوجود أثر معين في كل مورد وثبت مورد يحفظ المصدر ويسلب الأثر لزم ثبوت الأثر وسلبه في عينه. وتفصل كفاية نفس المصدر عن كفاية مجموع شروط الأثر بحسب ق٢٠، ويعمل خلف ١٨٤ عند ثبوت التقوم بالمغاير في أصل التحقق (١٨٣–١٨٦ وم١)."
       }
     ],
     "evidence": [
@@ -43218,10 +43238,11 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07355",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.contingent_exercise_refutes_unconditional_sufficiency",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.invariant_source_with_contingent_joint_effect"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.invariant_source_with_contingent_joint_effect",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07418",
@@ -43295,17 +43316,19 @@
       {
         "run": 1,
         "old": "4 تحقق س إما له ما به تحقق أو لا ما به تحقق له (حصر).",
-        "new": "٤ بعد ثبوت س عينا يُختبر ما إذا ثبت له مقوّم مغاير، أو فُرض حصوله مع خلوّ جهة قوامه منه. ويختلف هذا عن تقسيم الهوية والمغايرة الذي يتلو تعيين مرجعين (تمييز مادة الاختبار، ت٢٥ وت٢٧ و٣)."
+        "new": "٤ بعد ثبوت س عينا نفصل في وجود مقوم مغاير لأصل تحققه وسلبه. ولو فرض خارج عن الشقين ثبت أحد طرفي الفصل مع سلبه، وهو خلف (ت٢٥ وت٢٧ و٣، قبلي ناقص ١، ق٣)."
       }
     ],
     "evidence": [
       "document:07418",
       "document:07420",
       "document:07431",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07432",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07433",
@@ -43336,16 +43359,18 @@
       {
         "run": 1,
         "old": "6 إما أن يصدق س متحقق مع ارتفاع كل ما يتوقف عليه صدق تحققه أو لا يصدق (حصر).",
-        "new": "٦ حصول س في هذا الفرض يحقق محكّ صدق «س متحقّق» في جهة الحمل، وخلوّ القوام من مصدر مغاير يُفحص في تقويم مستقلّ الجهة عنه (خطوة، ٥ وت٢٥)."
+        "new": "٦ ثبوت س في فرض ٥ هو مادة صدق حصوله في جهة الحمل؛ وسلب المقوم المغاير هو مادة الشعبة الثانية من ٤. فيحفظ كل حكم في عين جهته (ت٢٥)."
       }
     ],
     "evidence": [
       "document:07433",
       "document:07418",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07434",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07435",
@@ -43356,7 +43381,7 @@
       {
         "run": 1,
         "old": "7 إن صدق ثبت تحقق مع سلب ما به التحقق المفروض لازما لصدق التحقق (بالاستناد إلى ت25)، فيلزم ما به تحقق ولا ما به تحقق من عين الجهة (وهذا يخالف م1).",
-        "new": "٧ نعيد تقويم القسم الرابع، ١٣٥–١٣٧: الأوّل ثابت في التقويمين بلا مغاير مقوّم، والثاني يفتقر إلى الأوّل حيث ثبت. فصدق التحقّق للأوّل محفوظ، ولا يدخل في العلاقة الموجّهة إلى الثاني بوصفه مفتقرًا (خطوة، ٤–٦، والقسم الرابع، ١٣٥–١٣٧)."
+        "new": "٧ في شعبة سلب المقوم المغاير يطلب ثبوت س من جهة أصل التحقق. ويفصل في ثبوت سابق قوامي صارم له وسلبه؛ والخارج عن الفصل يجمع سلب النقيضين مع ثبوت أحدهما (٤–٦، م١، قبلي ناقص ١، ق٣)."
       }
     ],
     "evidence": [
@@ -43364,10 +43389,12 @@
       "document:07434",
       "document:07303",
       "document:07305",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07435",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07436",
@@ -43378,17 +43405,19 @@
       {
         "run": 1,
         "old": "8 وإن لم يصدق بطل كونه موضوعا عينيا متحققا (وهذا ضد الخطوتين 2 و3).",
-        "new": "٨ لو نفى ٤ حصول الأوّل لمجرد عدم وجود مصدر مغاير له، لزم نفي عين ما ثبَت لهذا الموضوع في كلا التقويمين في ٧. واختلاف الجهتين في ٦ يمنع الملازمة المدّعاة (خطوة، ٤ و٦ و٧)."
+        "new": "٨ إن ثبت السابق القوامي الصارم لس عاد إلى فصل الهوية والمغايرة في ١٦. وإن انتفى السابق بقي تحقيق الشاهد على أصل التحقق بحسب ١٨٣–١٩٠ (٧)."
       }
     ],
     "evidence": [
       "document:07432",
       "document:07434",
       "document:07435",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07436",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07437",
@@ -43399,16 +43428,18 @@
       {
         "run": 1,
         "old": "9 إذن لس ما به تحقق (بالاستناد إلى الخطوات 4 إلى 8، ت25).",
-        "new": "٩ فثبوت محكّ الصدق لا يعيّن مصدرًا مغايرًا في القوام، وتحفظ شعبة ٥ حصول الموضوع في ٧ مع انتفاء تلك النسبة (نتيجة، ٥–٨)."
+        "new": "٩ يثبت المقوم المغاير في الشعبة الأولى من ٤. وتبقى شعبة سلبه في ٥–٨ محل اختبار جهة أصل التحقق (٤–٨)."
       }
     ],
     "evidence": [
       "document:07433",
       "document:07436",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07437",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07438",
@@ -43419,16 +43450,18 @@
       {
         "run": 1,
         "old": "10 ما به تحقق س إما عين س أو مغاير له عينا (حصر) (بالاستناد إلى ت27).",
-        "new": "١٠ إن أُريد بالهوية اتحاد مرجعي الذات وفعليّتها، ثبت تمييز هذا البحث من أصل القوام في ٩. وإن عُيّن مصدر في نسبة القوام فكونه مغايرًا أو عائدًا إلى المرجع نفسه يُبحث في شروط تلك النسبة (تمييز، ت٢٧ و٩)."
+        "new": "١٠ عند تعيين مصدر في نسبة القوام نفصل في كونه عين المرجع أو مغايرا له. ويختلف هذا الفصل عن فصل وجود المصدر وسلب وجوده في ٧ (ت٢٧ و٩)."
       }
     ],
     "evidence": [
       "document:07420",
       "document:07437",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07438",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07444",
@@ -43464,16 +43497,18 @@
       {
         "run": 1,
         "old": "17 ما به تحقق الموضوع من حيث الفعلية والتحصل هو جهة الوجود المحددة في ت0 (بالاستناد إلى ت0، ت25، الخطوة 3).",
-        "new": "١٧ وفعليّة الموضوع الأول يصدق وصفها في نفس مرجع الذات بمقتضى تعيين المرجع في القسم الرابع، ١٣٨، مع تغاير الوصفين من جهة التعقّل (خطوة، ٧، والقسم الرابع، ١٣٨)."
+        "new": "١٧ عند تعيين مرجع الذات ومرجع وصف الفعلية يثبت فصل الهوية والمغايرة بحسب القسم الرابع، ١٣٣، والقسم الثالث، ٣١–٣٦."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07306",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07445",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07446",
@@ -43484,17 +43519,19 @@
       {
         "run": 1,
         "old": "18 إذن جهة وجود س التي بها تحققه عين س بالمعنى المحدد في ت16 (بالاستناد إلى ت16، الخطوتين 16 و17).",
-        "new": "١٨ يثبت في هذا التقويم حكم الهوية في مرجع الوصفين، وتبقى علاقة القوام متجهة من الأوّل إلى الثاني، فيختلف محلّ الهوية من محلّ الاعتماد (خطوة، ٧ و١٧ وت١٦)."
+        "new": "١٨ إذا فرض اتحاد المرجعين وفرض أن الاتحاد نفسه تقدم قوامي صارم لزم تقدم المرجع على نفسه، وهو خلف (١٦–١٧، القسم الرابع، ١٣٨)."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07445",
       "document:06834",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07446",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07447",
@@ -43505,7 +43542,7 @@
       {
         "run": 1,
         "old": "19 وقد ثبت استحالة تحقق ذات عينية يكون وجودها عين ذاتها (بالاستناد إلى القضية 23 القسم الثالث الخطوات 21 إلى 50).",
-        "new": "١٩ القسم الثالث، ٣١–٣٦ و٥٠، يردّ انتقال التغاير من الوصفين إلى مرجعيهما، ويظلّ تقويم ١٧ و١٨ موافقًا لهذا الردّ (خطوة، ١٧ و١٨، والقسم الثالث، ٣١–٣٦ و٥٠)."
+        "new": "١٩ إذا ثبت تغاير المرجعين وافتقار أصل تحقق س إلى المغاير جرى خلف ١٢–١٥. ويحفظ الفرق بين تغاير الوصفين وتغاير المرجعين بحسب القسم الثالث، ٣١–٣٦ و٥٠ (١٧–١٨)."
       }
     ],
     "evidence": [
@@ -43514,10 +43551,12 @@
       "document:06875",
       "document:06880",
       "document:06894",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07447",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07448",
@@ -43528,7 +43567,7 @@
       {
         "run": 1,
         "old": "20 فيلزم من فرض س موضوعا عينيا واجبا ثبوت عينية وجوده لذاته واستحالة عينية وجوده لذاته من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوات 2 و18 و19)، وهذا يخالف م1.",
-        "new": "٢٠ فرع الهوية بين الوصفين منتظم في هذا التقويم مع ثبوت حصول الموضوع الأوّل في كل تقويم، وانتفاء المرجع المغاير في قوامه. وفيه يتحقق مفاد ت٢٥ وت٢٨ معًا (خطوة، ٧ و١٦–١٩ وت٢٥ وت٢٨)."
+        "new": "٢٠ في فرض انتفاء السابق القوامي الصارم لا يثبت الخلف ١٦ من الهوية وحدها. وتحقيق هذه الشعبة في أصل التحقق هو مادة ١٨٣–١٩٠ (٧–٨ و١٦–١٩)."
       }
     ],
     "evidence": [
@@ -43537,10 +43576,12 @@
       "document:07447",
       "document:07418",
       "document:07421",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07448",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07449",
@@ -43551,7 +43592,7 @@
       {
         "run": 1,
         "old": "21 إذن يمتنع تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوات 2 إلى 20).",
-        "new": "٢١ قضية نفي الوجوب الذاتي: يمتنع تحقّق موضوع عينيّ واجب الوجود بالذات."
+        "new": "٢١ المطلوب الجامع: قضية نفي الوجوب الذاتي؛ يمتنع تحقق موضوع عيني واجب الوجود بالذات."
       }
     ],
     "evidence": [
@@ -43562,10 +43603,11 @@
       "review/scope-diagnostics-relocated.md",
       "document:07449",
       "review/q23-author-text.md",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07594",
@@ -43623,17 +43665,19 @@
       {
         "run": 1,
         "old": "182 إذن جميع فروع الحصر المتعلقة بثبوت واجب الوجود بالذات عينا باطلة (بالاستناد إلى الخطوات 166 إلى 181).",
-        "new": "١٨٢ يتناول الردّ في الفروع ١٦٧–١٨١ عين الاستدلال في كل منها. ودعوى أن هذه الفروع تنفي كلّ وجود واجب بالذات تُختبر في ١٨٣–١٩٠ بإبقاء الأصل في تقويم ٧ (نتيجة، ٧ و١٦٦–١٨١)."
+        "new": "١٨٢ تتعين مادة الرد في الفروع ١٦٧–١٨١ بحسب فرض كل فرع. ويبحث أصل التحقق عند سلب المقوم المغاير في ١٨٣–١٩٠ (٤–٨ و١٦٦–١٨١)."
       }
     ],
     "evidence": [
       "document:07435",
       "document:07594",
       "document:07609",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07610",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07611",
@@ -43644,17 +43688,18 @@
       {
         "run": 1,
         "old": "183 لنفرض مع ذلك واجب الوجود بالذات متحققا عينا (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "١٨٣ اعتراض الأصل المستقل: يفرض المعترض ثبوت الأصل في جميع موارد تقويم ٧، وانتفاء المقوِّم المغاير، مع تحقق ما استُعمل في الفروع السابقة من مواد القوام والحمل (٧ و١٦٦–١٨٢)."
+        "new": "١٨٣ لنفرض س موضوعا واجبا بالذات؛ فإما أن يقوم أصل تحققه بمغاير أو ينتفي ذلك. الأول يرد بخلف ١٣٤، والثاني هو محل النظر الآتي. وفرض الخارج عن الفصل يقتضي ثبوت أحد النقيضين وسلبه (م١، قبلي ناقص ١، ق٣)."
       }
     ],
     "evidence": [
       "document:07610",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07611",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07612",
@@ -43665,7 +43710,7 @@
       {
         "run": 1,
         "old": "184 بحسب الخطوة 166 لا يخلو من فرع من فروع الحصر (بالاستناد إلى الخطوة 166).",
-        "new": "١٨٤ في ٧ لا يقوم أصل تحقّق الموضوع الأول بمغاير، وفي ١٧ و١٨ لا تُنشئ الهوية علاقة قوام إلى النفس. فيحقق التقويم امتناع التوقّف على مغاير في جهة الوجوب وامتناع الدور في جهة القوام (خطوة، ٧ و١٧ و١٨، والقسم الرابع، ١٣٥–١٣٨)."
+        "new": "١٨٤ في شعبة انتفاء المقوم المغاير نفصل في كون الهوية المفروضة تقدمًا قواميًا صارمًا أو سلب ذلك. في الأول يلزم تقدم الذات على نفسها بمقتضى ١٨؛ وفي الثاني يتعين تحقيق أصل التحقق بحسب ٧–٨ (١٦–١٩)."
       }
     ],
     "evidence": [
@@ -43674,10 +43719,12 @@
       "document:07446",
       "document:07303",
       "document:07306",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07612",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07613",
@@ -43688,7 +43735,7 @@
       {
         "run": 1,
         "old": "185 وبحسب الخطوات 167 إلى 181 كل فرع من فروع الحصر مردود إلى تناقض سابق (بالاستناد إلى الخطوات 167 إلى 181).",
-        "new": "١٨٥ وفي التقويم نفسه ينتمي المحمول المنتزع إلى جهة المفهوم والحكم ويدلّ على مرجع في جهة الانطباق، ويُسند حصول الثاني إلى عين الأوّل في جهة القوام. فدعوى أن نفس المنتزع منشأ الفعل ليست من مادة هذا التقويم (خطوة، ١٨٤ وت٢٩ وت٣٠ وت٣٢ و٤٥)."
+        "new": "١٨٥ المحمول المنتزع ينتمي إلى جهة المفهوم والحكم، ويطلب دليل انطباقه بحسب تعيين مرجعه. وأما صدور الأثر فمحله جهة القوام وشروط النقل بحسب ت٢٩ وت٣٠ وت٣٢ و٤٥."
       }
     ],
     "evidence": [
@@ -43697,10 +43744,12 @@
       "document:07423",
       "document:07425",
       "document:07473",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07613",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07614",
@@ -43711,7 +43760,7 @@
       {
         "run": 1,
         "old": "186 الواجب المفروض إما يقع في فرع من الحصر أو يقع خارجه (حصر).",
-        "new": "١٨٦ خطّة القوام في ٧ تنتهي من الثاني إلى الأول في خطوة واحدة. وتغذية الاستدلال من جهة الحكم بسبق تحقق المصداق محفوظة بتمييز التحقّق من الانطباق في ١٨٥ (خطوة، ٧ و١٨٤ و١٨٥، وق٥، ٢٤)."
+        "new": "١٨٦ في القوام الحسن التأسيس ينتهي الاستدلال على كل واقعة ذات مواد أسبق إلى مواد أصلية بحسب ق٥. ويثبت حكم كل نقلة بحسب تمام مقدماتها (ق٥، ق٢٠)."
       }
     ],
     "evidence": [
@@ -43719,10 +43768,12 @@
       "document:07612",
       "document:07613",
       "document:04389",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07614",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07615",
@@ -43733,7 +43784,7 @@
       {
         "run": 1,
         "old": "187 إن وقع فيه ثبت الفرع وثبت بطلانه من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوتين 184 و185)، وهذا يخالف م1.",
-        "new": "١٨٧ حاصل اعتراض ١٨٣–١٨٦: يثبت المعترض موضوعًا أول في جميع موارد تقويمه وينفي المقوّم المغاير له. ومادة الحكم على عموم الوجوب هي استيعاب جهة التحقّق، ومادة القوام تعيّن في عين علاقة الافتقار (٧ و١٨٣ و١٨٤، القسم الرابع، ١٤٠)."
+        "new": "١٨٧ نفصل في ثبات جميع الأصول الفعلية في مورد ثان وسلب ثباتها جميعا. ويقع رد الأول عند ثبوت اختلاف أثر مع تمام شروط نقله، ويستخرج في الثاني أصل مختلف من سلب الكلي بحسب قبلي ناقص ١، ق٢ (١٨٦ و١٨٩)."
       }
     ],
     "evidence": [
@@ -43742,10 +43793,11 @@
       "document:07612",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07615",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07616",
@@ -43756,7 +43808,7 @@
       {
         "run": 1,
         "old": "188 وإن وقع خارجه فقد ثبت فرع خارج الحصر مع استنفاد المفهوم والمصداق والهوية والمغايرة وصلاحية الحكم وسقوطها (بالاستناد إلى الخطوة 166)، فيلزم حصر ولا حصر من عين الجهة (وهذا يخالف م1).",
-        "new": "١٨٨ حاصل الاعتراض: يتمسّك المعترض بشعبة الهوية العينيّة في تقويم ١٨٤، مع التسليم بحصر الهوية والمغايرة في ١٦٦، فيوجّه اعتراضه إلى دعوى إبطال هذه الشعبة (١٦٦ و١٨٤ و١٨٧)."
+        "new": "١٨٨ ويعين الأصل س في خصوص فرض ثباته، ثم يفصل في وجود نقلة مستوفاة إليه وسلب وجودها. وتبحث مادة رفعه في الحل المعدل بحسب ١٩٠ وق٩، ٥٤، مع تحقيق دلالة المورد العيني في عين الجهة."
       }
     ],
     "evidence": [
@@ -43765,10 +43817,11 @@
       "document:07615",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07616",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07617",
@@ -44677,7 +44730,7 @@
       {
         "run": 1,
         "old": "القسم الثاني في ضم لزوم العينية إلى استحالة العينية ونفي الواجب بالذات.",
-        "new": "القسم الثاني في اختبار الاستدلال من الهوية والقوام إلى نفي الواجب بالذات."
+        "new": "القسم الثاني في الاستدلال من الهوية والقوام إلى نفي الواجب بالذات."
       }
     ],
     "evidence": [
@@ -44685,10 +44738,12 @@
       "document:07294",
       "document:07303",
       "document:07308",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07299",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "مطابقة العنوان الداخلي لمحل فحص النفي العام",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:06773",
@@ -44874,7 +44929,7 @@
       {
         "run": 1,
         "old": "135 وإن لم يكن واجبا لم تثبت النتيجة المعرفة في ت14 (بالاستناد إلى ت14).",
-        "new": "١٣٥ اعتراض شرط الصدور: يفرض المعترض تقويمين يثبت فيهما س وتثبت مباشرته للصدور في الأوّل دون الثاني. يقع م عند اجتماع ثبوت س ومباشرته؛ فحصول م في الأوّل يثبت المباشرة فيه، وغيابه في الثاني مع ثبوت س يردّ اجتماع الثبوت والمباشرة فيه. ولو كانت المباشرة من لوازم أصل تحقّق س لثبتت في الثاني، مع ارتفاعها فيه. فيعيّن الاعتراض جهة دعوى اللزوم بين أصل التحقّق والمباشرة (١٣١–١٣٤؛ القسم الرابع، ١٣٥–١٣٨)."
+        "new": "١٣٥ نفصل في دخول شرط الصدور في لوازم أصل تحقق س وسلب دخوله. ولو فرض خارج عن الشقين لزم ثبوت أحدهما وسلبه (م١، قبلي ناقص ١، ق٣). فإذا ثبت دخوله وثبت شاهد غيابه في مورد معتبر عاد خلف ١٣٢. وإذا سلب دخوله اختبرت كفاية مجموع مواد الصدور بحسب ق٢٠ و١٣٣."
       }
     ],
     "evidence": [
@@ -44889,10 +44944,11 @@
       "document:07561",
       "formal/BookProofs.lean#a_missing_effect_can_leave_all_established_source_requirements_satisfied",
       "document:07563",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07564",
@@ -44934,7 +44990,7 @@
       {
         "run": 1,
         "old": "175 عناوين العلة والجعل والإفاضة والتدبير لم تخرج من الحصر في 130 إلى 136 (بالاستناد إلى الخطوات 130 إلى 136).",
-        "new": "١٧٥ يُردّ فرض الوجوب بالذات في ١٣٢ عند رفع لازم ثبت لأصل التحقّق، وفي ١٣٤ عند ثبوت التقوّم بمغاير. ويُردّ في ١٣٣ فرضُ كفاية نفس ثبوت الواجب لأثر جائز العدم، ويحفظ تقويم ١٣٥ المصدر عند غياب الأثر وتخلّف شرط صدوره (نتيجة، ١٣١–١٣٦)."
+        "new": "١٧٥ يرد فرض الوجوب بالذات في ١٣٢ عند رفع لازم ثبت لأصل التحقق، وفي ١٣٤ عند ثبوت التقوم بمغاير. ويرد في ١٣٣ فرض كفاية نفس ثبوت الواجب لأثر جائز العدم عند ثبوت شاهد غياب الأثر (١٣١–١٣٦)."
       }
     ],
     "evidence": [
@@ -44945,10 +45001,12 @@
       "formal/BookProofs.lean#contingent_effect_refutes_invariant_unqualified_sufficiency",
       "document:07559",
       "document:07560",
-      "document:07562"
+      "document:07562",
+      "document:07603",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "مطابقة حاصل الخطوات والإحالة إلى مسلك لازم التحقق وفرع كفاية العلة بحسب مقام الاستعمال",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07672",
@@ -44959,7 +45017,7 @@
       {
         "run": 1,
         "old": "اعتراض اخ: يقال الواجب سبب وجود الممكنات ومفهوم الواجب ينتزع من تلك السببية. لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب). السببية إما حكم على مصداق عيني سابق أو منشئة للمصداق (حصر). إن كانت حكما على مصداق سابق عاد المصداق إذا كان واجبا إلى 2 إلى 21. وإن كانت منشئة للمصداق عاد التصحيح إلى الدور أو التسلسل بحسب ت32. وانتزاع المفهوم من السببية لا يجعل المفهوم نفسه علة بحسب ت31 وت33 (بالاستناد إلى ت31، ت32، ت33، الخطوات 2 إلى 21).",
-        "new": "اعتراض اخ: يقال الواجب سبب الممكنات، ومفهومه منتزع من سببيّته. الجواب: الانتزاع يعيّن وجه تعقّل المفهوم، ونسبة الفعل العيني تتجه إلى مصداقه. ويدخل سؤال تمام السببية في ١٣٠–١٣٦: إن لزم الأثر من نفس ثبوت المصدر في كلّ تقويم عاد الخلف في ١٣٣، وإن صحّ الإسناد عند حفظ شرط الأثر تحقّقت جهة الفعل في تقويم ١٣٥. ويختبر جعل نفس المفهوم فاعلًا في ٣٢–٤٥ (ت٢٩–ت٣٣ و٣٢–٤٥ و١٣٠–١٣٦)."
+        "new": "اعتراض اخ: يقال الواجب سبب الممكنات ومفهومه منتزع من سببيته. الجواب: الانتزاع يعين وجه تعقل المفهوم ونسبة الفعل العيني تتجه إلى مصداقه. ويبحث تمام السببية في ١٣٠–١٣٦ ويفصل بين كفاية نفس ثبوت المصدر وكفاية مجموع شروط الأثر بحسب ق٢٠. ويختبر جعل نفس المفهوم فاعلا في ٣٢–٤٥ (ت٢٩–ت٣٣)."
       }
     ],
     "evidence": [
@@ -44972,10 +45030,12 @@
       "document:07558",
       "document:07561",
       "document:07563",
-      "formal/BookProofs.lean#conditional_activation_preserves_intrinsic_foundation_and_contingent_effect"
+      "formal/BookProofs.lean#conditional_activation_preserves_intrinsic_foundation_and_contingent_effect",
+      "document:07672",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إجابة دعوى مصدرية الواجب على حسب تمام العلية أو توقفها على شرط",
-    "dependent_review": "review/chapter-one-foundations.md#إصلاح-الانتقال-إلى-نفي-الواجب"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:12165",
@@ -46665,7 +46725,7 @@
       {
         "run": 1,
         "old": "تنبيهات: أسماء الصدرائية والمشائية والأشاعرة والماتريدية والمعتزلة والأثرية والتيمية المذكورة هنا تشير إلى الصيغ التي تدخل تحت كل فرع بحسب مضمون الدعوى لا إلى دعوى اتحاد التفاصيل التاريخية لكل رجال المذهب. والبرهان متعلق بصورة القول متى تحققت لا باسم صاحبه (بالاستناد إلى الخطوات 173 إلى 181). والفرع أ يجمع كل تقرير يجعل ما به تحقق الواجب مغايرا له عينا (بالاستناد إلى الخطوات 1 إلى 25). والفرع ب يجمع كل تقرير يجعل الوجود منتزعا أو اعتباريا بعد تحقق الذات (بالاستناد إلى الخطوات 26 إلى 49). والفرع ج يجمع كل تقرير يستعمل مجهول الكنه أو سلب الحد أو سلب الماهية للخروج من ثنائي الهوية والمغايرة (بالاستناد إلى الخطوات 50 إلى 84). والفرع د يجمع الصدرائية في التشكيك والوجود الصرف ويجمع كل تقرير كلامي أو أثري أو تيمي أو فلسفي يجعل للواجب وجودا خاصا بحيث يحاول إخراجه عن معنى ت0 (بالاستناد إلى الخطوات 85 إلى 120). والقسم الأول يجمع هذه الفروع في الحصر النهائي (بالاستناد إلى الخطوات 121 إلى 131). والقسم الثاني يجمع الجميع من جهة واحدة لأن كل واجب عيني مفروض إما عين ما به تحققه أو غيره (حصر) (بالاستناد إلى الخطوات 132 إلى 140، 182 إلى 188). وقد بطل غيره بالقسم الأول (بالاستناد إلى الخطوات 121 إلى 131)، وبطل عينه بالقضية 23 القسم الثالث في الخطوة 50، وبطلت صيغة نفس الوجود في الخطوة 64، وصيغة الوجود المحض في الخطوة 73، وصيغة الوجود المطلق في الخطوة 82. وكل محاولة لإقامة دليل جديد على موضوع إلهي عيني واجب بالذات ترجع كذلك إلى المسلمة م4، لأنها النتيجة المثبتة في القضية 23 القسم الثاني في الخطوات 27 إلى 37، وخصوصا حصر الانتقال الأخير في الخطوات 31 إلى 36 والنتيجة في الخطوة 37. ولا يتغير هذا الحصر باختلاف اسم المذهب أو اصطلاحه (بالاستناد إلى الخطوات 173 إلى 181).",
-        "new": "تنبيهات. تسمية المدارس في الفروع تعيّن صور الدعوى من جهة الافتقار أو الانتزاع أو الهوية، ويثبت حكم كل صورة من مادتها. تردّ ١٢١–١٢٩ اجتماع الوجوب الذاتي والافتقار إلى مغاير. وتردّ ١٣٥–١٤٠ استنتاج امتناع كل مصداق من هذا الرد ومن تغاير الوصفين، إذ تحفظ مرجعًا واحدًا فعليًّا مع خلوّ قوامه من مغاير في التقويم. وفي القسم الثاني، ٣٥–٤٠، يعمل الشاهد والكبرى في حدود ما ثبت لكل منهما، وتبطل دعوى المصادرة الصورية من نفس تطبيق الكبرى على الشاهد (١٢١–١٤٠ والقسم الثاني، ٣٥–٤٠)."
+        "new": "تنبيهات. تعين تسمية المدارس صور الدعوى من جهة الافتقار أو الانتزاع أو الهوية. يثبت حكم كل صورة من مادتها بحسب الحصر في ١٣٥–١٣٧. ويحفظ محل الهوية من محل التقدم القوامي بحسب ١٣٨. وفي القسم الثاني، ٣٥–٤٠، يعمل الشاهد والكبرى بحسب مادة كل منهما."
       }
     ],
     "evidence": [
@@ -46675,10 +46735,12 @@
       "document:07308",
       "document:06739",
       "document:06744",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07378",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إتمام الجواب مباشرة وإزالة الإحالة المفتوحة",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:00719",
@@ -46979,7 +47041,7 @@
       {
         "run": 1,
         "old": "146 لنفرض وجود الواجب صفة زائدة قائمة به (هذا هو فرض الخلف لنقيض المطلوب) (يشمل صورا كلامية في تقرير الصفات والوجود). فهذا داخل الفرع أ (بالاستناد إلى الخطوات 1 إلى 25).",
-        "new": "١٤٦ لنفرض صفةً مغايرة ثابتة للواجب. فإنّ دخلت في أصل تحقّقه، اختُبِر هذا الافتقار في ١٢١–١٢٩، فيعمل نفي الافتقار في نفس العلاقة المثبّتة. وإنّ كانت وصفًا ثابتًا من جهة أخرى، حَفِظ تقويمُ ١٣٥–١٣٨ قيام الأوّل وخلوّ قوامه من مغاير مع ثبوت علاقة أخرى له، فلا تثبت الملازمة من ثبوت الصفة وحدّه (تطبيق، ١٢١–١٢٩ و١٣٥–١٣٨)."
+        "new": "١٤٦ لنفرض صفة مغايرة ثابتة للواجب؛ فإن دخلت في أصل تحققه عاد خلف ١٢١–١٢٩. وإن فرض ثبوتها في جهة أخرى فمحل البحث دخولها في أصل القوام أو سلبه بحسب الفصل ١٣٥ (ت٢٥)."
       }
     ],
     "evidence": [
@@ -46987,10 +47049,12 @@
       "document:07292",
       "document:07303",
       "document:07306",
-      "formal/BookProofs.lean#external_constitutive_dependence_refutes_intrinsic_status"
+      "formal/BookProofs.lean#external_constitutive_dependence_refutes_intrinsic_status",
+      "document:07314",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07326",
@@ -47001,17 +47065,19 @@
       {
         "run": 1,
         "old": "158 لنفرض الواجب مقتض لوجوده اقتضاء ذاتيا (هذا هو فرض الخلف لنقيض المطلوب) (يشمل بعض صيغ تفسير الوجوب الذاتي). فإن كان الاقتضاء عين التحقق ثبتت العينية (بالاستناد إلى ت16، ت24). وإن كان نسبة مغايرة وكانت ما به التحقق دخل الفرع أ (بالاستناد إلى ت23، الخطوات 1 إلى 25). وإن كانت تابعة بقي ما به التحقق تحت ت24 (بالاستناد إلى ت24).",
-        "new": "١٥٨ إنّ أُريد بالاقتضاء جهة صدق الوصف على نفس مرجعه، ثبت في تقويم ١٣٨ اتّحادُ المرجع من غير إنشاء علاقة إلى الذات. وإذا أُريد أنّ أصل التحقّق يتوقّف على صفة مغايرة، عاد إعمال نفي الافتقار في عين العلاقة في ١٢٩. واختلاف الموردين محفوظ باختبار ثبوت المغاير في جهة القوام في ت٢٢ (تطبيق، ت٢٢ و١٢٩ و١٣٨)."
+        "new": "١٥٨ إن أريد بالاقتضاء صدق الوصف على مرجعه عمل حكم الهوية في ١٣٨. وإن أريد توقف أصل التحقق على صفة مغايرة عاد خلف ١٢٩. وتتحدد جهة التوقف بحسب ت٢٢."
       }
     ],
     "evidence": [
       "document:07154",
       "document:07292",
       "document:07306",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07326",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07624",
@@ -47022,7 +47088,7 @@
       {
         "run": 1,
         "old": "اعتراض د: يقال الماتريدي يميز أحكام الوجود والصفات. لنفرض أي تمييز محفوظا (هذا هو فرض الخلف لنقيض المطلوب). ما به تحقق الموضوع إما عين الموضوع أو مغايره (حصر) (بالاستناد إلى ت27). فإن كان عينه عاد 18 إلى 21 (بالاستناد إلى الخطوات 18 إلى 21). وإن كان مغايره عاد 11 إلى 15 (بالاستناد إلى الخطوات 11 إلى 15).",
-        "new": "اعتراض د: يُقال «يمكن تمييز الصفات وجودًا أو حكمًا». الجواب: إذا ثبت افتقار أصل الموضوع إلى مغاير، رُدّ اجتماع هذا الافتقار مع الوجوب بالذات من الخطوة ١٦. وإذا حُفظ المرجع واختلفت أوصافه، جاز صدقها في تقويم ١٧ و١٨ دون قيام الموضوع بمغاير. وتبقى جهة صدور الأثر وفق اختبار التمام والشرط في ١٣٠–١٣٦ (١٦–٢١ و١٣٠–١٣٦)."
+        "new": "اعتراض د: يقال يمكن تمييز الصفات وجودا أو حكما. الجواب: إذا ثبت افتقار أصل الموضوع إلى مغاير عاد خلف ١٦. وإذا كان التمييز في الوصف عمل فصل المرجعين في ١٧–١٩. وتبحث جهة صدور الأثر بحسب ١٣٠–١٣٦."
       }
     ],
     "evidence": [
@@ -47031,10 +47097,12 @@
       "document:07446",
       "document:07558",
       "document:07564",
-      "formal/BookProofs.lean#conditional_activation_preserves_intrinsic_foundation_and_contingent_effect"
+      "formal/BookProofs.lean#conditional_activation_preserves_intrinsic_foundation_and_contingent_effect",
+      "document:07624",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:07654",
@@ -47045,7 +47113,7 @@
       {
         "run": 1,
         "old": "اعتراض او: يقال الواجب غير محدود وغير متعين بحد ماهوي ولذلك لا يدخل الحصر. لنفرض سلب الحد والتعين الماهوي (هذا هو فرض الخلف لنقيض المطلوب). إما أن يبقى موضوع عيني مخصوص يصح الحكم عليه أو لا (حصر). إن بقي عاد ما به تحققه إلى 9 و10. وإن لم يبق سقط محل قضية واجب الوجود بحسب ت8 وت14 (بالاستناد إلى ت8، ت14، الخطوتين 9 و10).",
-        "new": "اعتراض أو: يُقال «عدم الحدّ الماهويّ يُبطِل الحصر». الجواب: في ١٧ و١٨، يثبت اتّحاد المرجع العينيّ بين وصفين، ولا يُؤخذ في التقويم جنس ولا فصل لتعيين ذلك المرجع. ولو أُسقط تعيين المرجع نفسه، لما أمكن إعمال الهوية على طرفيها. فحفظ المرجع يتحقّق في تقويم ١٧ و١٨ مع خلوّ الدليل من تركيبٍ حدّي (ت٨ وت١٤ و١٧–٢١)."
+        "new": "اعتراض أو: يقال عدم الحد الماهوي يبطل الحصر. الجواب: فصل الهوية والمغايرة في ١٧–١٨ متعلق بتعيين المرجعين. ولو أسقط تعيينهما امتنع إعمال الهوية على طرفيها. وتغاير جهة التعيين عن الحد الماهوي محفوظ بحسب ت٨ وت١٤."
       }
     ],
     "evidence": [
@@ -47053,10 +47121,12 @@
       "document:07446",
       "document:07449",
       "document:06729",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:07654",
+      "review/q23-model-relocation.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
+    "dependent_review": "review/q23-model-relocation.md"
   },
   {
     "locator": "document:22327",
