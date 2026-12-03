@@ -8743,3 +8743,148 @@ theorem distinct_acts_same_received_content :
   exact ⟨fun _ => true, rfl, fun h => nomatch h⟩
 
 end WaslFasl.CrossFoundationClosure
+
+
+namespace WaslFasl.CrossFoundationDetermination
+
+-- A pure transfer has no right to transmit unless an input actually has it.
+-- Fixed solutions may contain cycles, infinite chains and joint premises.
+def TransferSolution {A : Type} (rule : List A → A → Prop)
+    (right : A → Prop) : Prop :=
+  ∀ x, right x ↔ ∃ premises, rule premises x ∧ ∀ p, p ∈ premises → right p
+
+theorem empty_solution_of_pure_transfer {A : Type}
+    (rule : List A → A → Prop)
+    (nonempty : ∀ ps x, rule ps x → ∃ p, p ∈ ps) :
+    TransferSolution rule (fun _ => False) := by
+  intro x
+  constructor
+  · intro h
+    exact False.elim h
+  · rintro ⟨ps, r, all⟩
+    obtain ⟨p, mem⟩ := nonempty ps x r
+    exact all p mem
+
+theorem pure_transfer_cannot_determine_positive_right {A : Type}
+    (rule : List A → A → Prop)
+    (nonempty : ∀ ps x, rule ps x → ∃ p, p ∈ ps)
+    (x : A) :
+    ¬ (∀ right : A → Prop, TransferSolution rule right → right x) := by
+  intro determined
+  exact determined (fun _ => False) (empty_solution_of_pure_transfer rule nonempty)
+
+theorem a_positive_solution_is_not_unique_on_its_right {A : Type}
+    (rule : List A → A → Prop)
+    (nonempty : ∀ ps x, rule ps x → ∃ p, p ∈ ps)
+    (right : A → Prop) (solution : TransferSolution rule right)
+    (x : A) (hx : right x) :
+    ∃ r s : A → Prop, TransferSolution rule r ∧ TransferSolution rule s ∧
+      r x ∧ ¬ s x := by
+  exact ⟨right, fun _ => False, solution,
+    empty_solution_of_pure_transfer rule nonempty, hx, fun h => h⟩
+
+-- Q7.4: actual contradictory reports refute their occurrence as sufficient
+-- truth criterion, without converting independence from reports into ontology.
+theorem contradictory_reports_refute_voluntarism (P : Prop)
+    (positive negative : Prop) (hp : positive) (hn : negative)
+    (truthByOccurrence : (positive → P) ∧ (negative → ¬ P)) : False := by
+  exact truthByOccurrence.2 hn (truthByOccurrence.1 hp)
+
+-- If every member of a proposed totality strictly precedes another in the
+-- totality, a genuinely well-founded order refutes that proposal.
+theorem well_founded_nonempty_totality_has_nonpreceded_member
+    {A : Type} (prior : A → A → Prop) (wf : WellFounded prior)
+    (belongs : A → Prop) (x : A) (hx : belongs x)
+    (split : ∀ p : Prop, p ∨ ¬ p) :
+    ∃ y, belongs y ∧ ∀ z, belongs z → ¬ prior z y := by
+  have step : ∀ y, belongs y →
+      ∃ a, belongs a ∧ ∀ z, belongs z → ¬ prior z a := by
+    intro y
+    induction y using wf.induction with
+    | h y ih =>
+      intro hy
+      cases split (∃ z, belongs z ∧ prior z y) with
+      | inl existsPrior =>
+        obtain ⟨z, hz, hzy⟩ := existsPrior
+        exact ih z hzy hz
+      | inr none =>
+        refine ⟨y, hy, ?_⟩
+        intro z hz hzy
+        exact none ⟨z, hz, hzy⟩
+  exact step x hx
+
+-- Q2.5: observation of all sampled particulars cannot alone establish
+-- unrestricted universal predication if an unsampled individual exists.
+theorem sampled_agreement_leaves_universal_open
+    {A : Type} (observed : A → Prop) (outside : A)
+    (notObserved : ¬ observed outside) :
+    ∃ p q : A → Prop,
+      (∀ a, observed a → (p a ↔ q a)) ∧
+      (∀ a, p a) ∧ ¬ (∀ a, q a) := by
+  refine ⟨fun _ => True, observed, ?_, fun _ => True.intro, ?_⟩
+  · intro a ha
+    exact ⟨fun _ => ha, fun _ => True.intro⟩
+  · intro all
+    exact notObserved (all outside)
+
+theorem observation_only_universal_rule_is_not_sound
+    {A : Type} (observed : A → Prop) (outside : A)
+    (notObserved : ¬ observed outside) :
+    ¬ (∀ p : A → Prop, (∀ a, observed a → p a) → ∀ a, p a) := by
+  intro rule
+  exact notObserved (rule observed (fun _ h => h) outside)
+
+-- Distinguish a sensory datum from the act it determines, while realizing
+-- a nonconstant channel transmitting content into the latter.
+inductive Token where
+  | datum : Bool → Token
+  | act : Bool → Token
+
+def content : Token → Bool
+  | .datum b => b
+  | .act b => b
+
+def receive : Bool → Token := Token.act
+
+theorem received_content_is_preserved_but_act_is_distinct (b : Bool) :
+    content (Token.datum b) = content (receive b) ∧
+    Token.datum b ≠ receive b := by
+  exact ⟨rfl, fun h => nomatch h⟩
+
+theorem receiving_channel_is_nonconstant :
+    content (receive true) ≠ content (receive false) := by
+  intro h
+  cases h
+
+-- Q23: impossibility of denying actuality while it is given is compatible
+-- with a contingent individual. This proves the title's non-entailment.
+theorem actuality_noncontradiction_does_not_entail_necessity :
+    ∃ present : Bool → Prop,
+      present true ∧
+      (∀ w, ¬ (present w ∧ ¬ present w)) ∧
+      ¬ (∀ w, present w) := by
+  refine ⟨fun w => w = true, rfl, ?_, ?_⟩
+  · intro _ h
+    exact h.2 h.1
+  · intro all
+    have h := all false
+    cases h
+
+-- Q23: necessity of some existent does not entail a single necessarily
+-- existing individual; quantifier order is essential.
+theorem necessary_existence_in_general_without_necessary_individual :
+    (∀ w : Bool, ∃ x : Bool, x = w) ∧
+      (∀ x : Bool, ¬ (∀ w : Bool, x = w)) := by
+  constructor
+  · intro w
+    exact ⟨w, rfl⟩
+  · intro x all
+    cases x with
+    | false =>
+      have h := all true
+      cases h
+    | true =>
+      have h := all false
+      cases h
+
+end WaslFasl.CrossFoundationDetermination
