@@ -12963,24 +12963,29 @@
     "locator": "document:02745",
     "para_id": "339F5D13",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:02497",
+      "document:02507",
+      "document:02547",
+      "document:02567",
+      "document:02588",
+      "document:02611",
+      "document:02612",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.empty_valuation_is_closed_under_pure_joint_transfer",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.joint_transfer_alone_does_not_force_any_right",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.complete_semantic_certificate_yields_reaching_basis",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة مسلك موجب بشهادة بسط دلالي شاملة وفصلها عن مجرد الفعلية مع استيعاب النقل متعدد المصادر بلا فرض تناه او حسن تأسيس عام",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-three.md و review/open-issues.md",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أو: يمكن للتبرير أن يكون هولستياً، فلا يوجد خط اعتماد واحد. الجواب: المبرهنة 8 لا تشترط خطاً واحداً. الشبكة قد تكون متفرعة. إمّا أن تحتوي حقاً غير منقول، فيثبت أ، أو تكون جميع حقوقها مستمدة داخلياً فقط. وفي الحالة الثانية كل دورة داخلية ترد إلى المبرهنة 5، وكل فرع نقلي ممتد بلا أصل يرد إلى المبرهنة 6، وكل نهاية بلا حق ترد إلى المبرهنة 7.",
-        "new": "اعتراض أو: يمكن للتبرير أن يكون هولستياً، فلا يوجد خط اعتماد واحد. الجواب. جواب اعتراض أهـ يعيّن محل شروط النقل في البنية الكلية. إذا اشتركت مقدمات متعددة في النقل، فنفحص حق المصادر التي تعمل في هذا النقل بمقتضى المبرهنة 4. وجود فرع دائري أو ممتد يثبت وصف الفرع، وقصور الفرع وحده بحسب المبرهنتين 5 و6 لا يحكم بالمحوضة على كل الشبكة. فإن أريد انتفاء أصل عن مجموع الشبكة مع تحقق الحقوق فعلًا، بقي هذا عين محل فحص المبرهنة 8 كما في اعتراض ص."
+        "new": "اعتراض او يمكن للتبرير ان يكون هولستيا فلا يوجد خط اعتماد واحد الجواب 1 نمثل كل نقل بالمقدمات التي تعمل مجتمعة في جهته فتحفظ كلها شروطا في تلك القاعدة بحسب ن والمبرهنة 4 2 اذا اشتملت كل قاعدة ناقلة على مصدر حق واحد على الاقل صح اعتبار تسلب فيه حقوق جميع المصادر والنتايج مع حفظ جميع القواعد لان فرض تحقق حقوق مصادر اي قاعدة يعطي حق احد مصادرها المسلوب في ذلك الاعتبار فيرد هذا الفرض ويحفظ الشرط 3 فمهما تعددت المصادر او تعالقت لم يلزم من مجرد قواعدها حق معين واما بسط مستند حق فعلي فيعمل فيه مسلك المبرهنة 8 الخطوات 12 الى 14 بمحمول الوصول من اصل على جميع القواعد لا على مسار منفرد (رد تعريف ن والمبرهنة 4 والمبرهنة 5 الخطوة 8 والمبرهنة 8 الخطوات 12 الى 14)"
       }
-    ],
-    "evidence": [
-      "document:02547",
-      "document:02559",
-      "document:02576",
-      "document:02610",
-      "document:02729",
-      "document:02744"
-    ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    ]
   },
   {
     "locator": "document:02746",
@@ -17812,86 +17817,105 @@
     "para_id": "49303707",
     "status": "approved",
     "kind": "proof_revision",
+    "evidence": [
+      "document:02497",
+      "document:02507",
+      "document:02547",
+      "document:02567",
+      "document:02588",
+      "document:02611",
+      "document:02612",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.complete_semantic_certificate_yields_reaching_basis",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة مسلك موجب بشهادة بسط دلالي شاملة وفصلها عن مجرد الفعلية مع استيعاب النقل متعدد المصادر بلا فرض تناه او حسن تأسيس عام",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-three.md و review/open-issues.md",
     "runs": [
       {
         "run": 1,
         "old": "12 الوقف بلا حق قبول لا يؤسس الإلزام (وهذا يخالف المبرهنة 7).",
-        "new": "12 إذا ثبت في مورد ترتيب لمصادر النقل يسمح بإجراء الحكم على حق بعد إجرائه على كل مصدر من مصادره، وثبت حصر المصدر المبين في الخطوة 6 لكل حق في هذا الترتيب، أمكن اختبار الأصل في ذلك المورد. ويناط هذا المسلك بتمام بيان المصادر وبترتيب الاستناد، ولا يكفي ترتيب تدوين البرهان في إثباتهما. (فرض في مسلك الإثبات، 6، 8، قبلي -1 ق5 الخطوتان 3 و4)."
+        "new": "12 يضبط بسط مستند الحق بشهادة تعمل على كل محمول يحفظ الاصول المستقلة ويغلق تحت قواعد النقل المعينة في الشبكة ومضمون الشهادة ان ثبوت هذين الوصفين للمحمول يلزم عنه ثبوته لح0 وهذه الشهادة تفصل عن مجرد فعلية حق ح0 وعن ترتيب تدوين الدليل ولا يفرض في هذا الطريق حصر متناه لمصادر النقل ولا رتبة عددية لها (فرض في مسلك الاثبات تعريف ن وتعريف ا والخطوتان 6 و8)"
       }
-    ],
-    "evidence": [
-      "document:00665",
-      "document:00666",
-      "document:00690",
-      "document:00691",
-      "document:02616",
-      "document:02618"
-    ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    ]
   },
   {
     "locator": "document:02623",
     "para_id": "59BBE667",
     "status": "approved",
     "kind": "proof_revision",
+    "evidence": [
+      "document:02497",
+      "document:02507",
+      "document:02547",
+      "document:02567",
+      "document:02588",
+      "document:02611",
+      "document:02612",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.reaching_basis_contains_independent_rights",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.reaching_basis_is_closed_under_joint_transfers",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة مسلك موجب بشهادة بسط دلالي شاملة وفصلها عن مجرد الفعلية مع استيعاب النقل متعدد المصادر بلا فرض تناه او حسن تأسيس عام",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-three.md و review/open-issues.md",
     "runs": [
       {
         "run": 1,
         "old": "13 والتسلسل النقلي المحض بلا أ لا يؤسس حق قبول فعلياً (وهذا يخالف المبرهنة 6).",
-        "new": "13 فإن ثبت سلب كل مصدر ناقل لحق في المورد، كان هذا الحق أصلًا في الشبكة، واتصاله بنفسه متحقق. وإن ثبت له مصدر، ثبت حق المصدر من الجهة نفسها، وجاء الحكم السابق في الرتبة على ذلك المصدر فأثبت أصلًا يصل إليه. ويُتمّ وصلُ المصدر بالحق الحاضر مسارَ الاتصال من ذلك الأصل إليه. (خطوة، 3، 7، 12، تعريف أ)."
+        "new": "13 نعين المحمول بقولنا يوجد اصل فعلي غير منقول يصل الى الحق المفحوص فكل اصل يحقق هذا المحمول باتصاله بنفسه واذا حققت جميع مصادر قاعدة نقل هذا المحمول وكانت للقاعدة مادة نقل فعلية من مصدر واحد على الاقل اخذ اصل يصل الى ذلك المصدر ووصلت به وصلة القاعدة فثبت وصول الاصل الى نتيجتها ويجري ذلك لكل قاعدة مع حفظ جميع مصادرها ولو تعددت بغير حد متناه (خطوة تعريف ا والخطوة 12 والمبرهنة 4)"
       }
-    ],
-    "evidence": [
-      "document:02507",
-      "document:02613",
-      "document:02617",
-      "document:02622"
-    ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    ]
   },
   {
     "locator": "document:02624",
     "para_id": "1882D59C",
     "status": "approved",
     "kind": "proof_revision",
+    "evidence": [
+      "document:02497",
+      "document:02507",
+      "document:02547",
+      "document:02567",
+      "document:02588",
+      "document:02611",
+      "document:02612",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.complete_semantic_certificate_yields_reaching_basis",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة مسلك موجب بشهادة بسط دلالي شاملة وفصلها عن مجرد الفعلية مع استيعاب النقل متعدد المصادر بلا فرض تناه او حسن تأسيس عام",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-three.md و review/open-issues.md",
     "runs": [
       {
         "run": 1,
         "old": "14 فجميع صور استمرار فرض الخطوة 2 تسلب ح0 الذي فرض فعلياً في الخطوة 1 (بالاستناد إلى الخطوات 9 إلى 13).",
-        "new": "14 فبإجراء الحكم على الترتيب المعين في الخطوة 12 يثبت لح0 أصل فعليّ غير منقول في الشبكة يتصل به، سواء انتهت جهة النقل إليه مباشرة أو بواسطة حق ثبت اتصاله به بحسب الخطوة 13. وحينئذ يظهر الشاهد الذي يسقط فرض الخطوة 2 في هذا المسلك. (نتيجة، 1، 12، 13)."
+        "new": "14 تحقق للمحمول المعين في 13 حفظ الاصول والانغلاق تحت قواعد النقل المعينة فاذا استوفيت شهادة بسط المستند في 12 اعطت ثبوت هذا المحمول لح0 ومعناه وجود اصل فعلي غير منقول يصل اليه وهذا الشاهد يناقض سلب جميع اصول شبكته في فرض 2 (نتيجة 2 و12 و13)"
       }
-    ],
-    "evidence": [
-      "document:02611",
-      "document:02612",
-      "document:02622",
-      "document:02623"
-    ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    ]
   },
   {
     "locator": "document:02625",
     "para_id": "6E49937E",
     "status": "approved",
     "kind": "proof_revision",
+    "evidence": [
+      "document:02497",
+      "document:02507",
+      "document:02547",
+      "document:02567",
+      "document:02588",
+      "document:02611",
+      "document:02612",
+      "formal/BookProofs.lean#WaslFasl.FoundationCompletionAudit.actual_local_inference_does_not_supply_complete_global_certificate",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة مسلك موجب بشهادة بسط دلالي شاملة وفصلها عن مجرد الفعلية مع استيعاب النقل متعدد المصادر بلا فرض تناه او حسن تأسيس عام",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-three.md و review/open-issues.md",
     "runs": [
       {
         "run": 1,
         "old": "15 فيثبت ح0 ويسلب ح0 من جهة كونه حق قبول مؤسساً في الشبكة نفسها (بالاستناد إلى الخطوتين 1 و14).",
-        "new": "15 تنبيه المصادرة. سبقُ المصدر على المتلقي في كل وصلة يعطي ترتيبًا محليًّا، ويجامع امتدادَ طريق من المصادر كل واحد فيه فعلي وله مصدر أسبق. ومنع عود الطريق إلى عضو منه لا يقتضي وجود عضو بلا مصدر. فلا يدخل شرط الخطوة 12 في إطلاق معنى السبق في حد ن. (خطوة في فحص المسلك، 9، 10، 12، تعريف ن)."
+        "new": "15 حفظ شهادة بسط المستند يقتضي مطابقة كل مقدمة مستعملة ومصدر نقل فعلي مع موضعه في الشبكة ويتميز حكم الشهادة في كل محمول مغلق عن مجرد صدق محمول الحق وعن عرض انتقال مفرد في تقرير متناه فوجود حق فعلي ووجود وصلاته المحلية لا يساويان ثبوت هذه الشهادة (فحص جهة الاستناد 1 و8 و12 والمبرهنة 6 الخطوات 9 الى 16)"
       }
-    ],
-    "evidence": [
-      "document:02497",
-      "document:02619",
-      "document:02620",
-      "document:02622"
-    ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    ]
   },
   {
     "locator": "document:02626",
@@ -26118,5 +26142,2964 @@
     "dependent_review": "review/q23-dependencies.tsv و review/proposition-23.md",
     "runs": [],
     "remove_paragraph_sha256": "90bef9231a1612f9467a28ecb7b3b7fca873c2bbd7244a7825cbea66036e863f"
+  },
+  {
+    "locator": "document:04455",
+    "para_id": "379D0D23",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04444",
+      "document:04453",
+      "document:04454",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "رد استناد اثبات المتعين الاجمالي الى مادة القصد والمتعلق بدلا من الاستناد الى نفس التعريف المطلوب",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت9* التعريف غير مثبت سابقاً وسيثبت بالخلف: المتعين الإجمالي هو متعلق له قدر تعيين يصح به الطلب والبحث والإنشاء مع بقاء التفصيل غير حاصل. وإثباته: لنفرض قصداً إبداعياً بلا تعين إجمالي، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون قصداً لهذا الأفق أو لا يكون، (حصر). فإن كان لهذا الأفق فقد ثبت قدر تعيينه (بالاستناد إلى ت9)، وإن لم يكن لهذا الأفق لم يكن قصداً إبداعياً لهذا الأفق، فيلزم قصده وعدم قصده (وهذا يخالف م1 وت8).",
+        "new": "ت9* التعريف غير مثبت سابقاً وسيثبت بالخلف: المتعين الإجمالي هو متعلق له قدر تعيين يصح به الطلب والبحث والإنشاء مع بقاء التفصيل غير حاصل. وإثباته: لنفرض قصداً إبداعياً بلا تعين إجمالي، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون قصداً لهذا الأفق أو لا يكون، (حصر). فإن كان لهذا الأفق فقد ثبت قدر تعيينه (بالاستناد إلى ت8 وم3 وت7)، وإن لم يكن لهذا الأفق لم يكن قصداً إبداعياً لهذا الأفق، فيلزم قصده وعدم قصده (وهذا يخالف م1 وت8)."
+      }
+    ]
+  },
+  {
+    "locator": "document:04688",
+    "para_id": "348EAB14",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04445",
+      "document:04493",
+      "document:04494",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف الاحالة الى م3 نفسها وتعيين المستند المباشر مع حفظ لفظ مضمونها",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 كل حمل صادق يحتاج معيار فصل هذا تم إثباته في (م3). كذلك في (",
+        "new": "م3 كل حمل صادق يحتاج معيار فصل ومستنده في القضية 6 الخطوتان 34 و35 عند تنزيل مادة الحكم الصادق على الحمل المعين (نتيجة مستعملة القضية 6 م4 والخطوتان 34 و35)"
+      },
+      {
+        "run": 2,
+        "old": "ال",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "قضية 6) سابقاً لكن هنا أخص لأنه عن الحمل، ذلك إثباته بالخلف: لنفرض حملاً صادقاً بلا معيار فصل، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يتميز صدقه عن بطلانه أو لا يتميز، (حصر). فإن تميز فله معيار فصل، وإن لم يتميز لزم صدق ولا صدق في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04720",
+    "para_id": "4E454A44",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04689",
+      "document:04714",
+      "document:04719",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "رد فرض التقوم بالمقدمة الصريحة التي ترفعه دون جعل لزوم الحكم للمعيار كفاية في صدقه",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 إن كان متقوماً بنفس فعل الحمل لزم صدق الحمل بمجرد فعله فيصدق كل حمل على خ بمجرد فعله (بالاستناد إلى م4)، فيرتفع الفرق بين الصادق والكاذب (وهذا يخالف م1).",
+        "new": "14 ان فرض تقوم معيار الحمل بنفس فعل الحمل تحقق عين ما ينفيه م4 في هذا الحمل الصادق فيرد الفرض باعمال نفي هذا التقوم على شاهده المعين وتتحد الجهة في الطرفين من جهة تصحيح عين الحمل (خطوة م4 و8 و13)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04723",
+    "para_id": "74B0D254",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04689",
+      "document:04714",
+      "document:04718",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين ان مستند جهة المورد هو م4 المصرح بها وعدم ابطال تركيب قاعدة مشتركة مع بيانات مورد معين",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 إن كان قيداً لا يخص خ لم يكن الحمل صادقاً على خ بما هو خ ",
+        "new": "17 م4 يثبت جهة تصحح الحمل على نفس خ بعد فرض صدق الحمل عليه في 8 فتطبق مادته على هذا المورد بعينه ويحفظ في التطبيق ما يختص بالمورد وما يشترك فيه مع غيره من قواعد الصدق (خطوة م4 و8 و12)"
+      },
+      {
+        "run": 2,
+        "old": "لكنه يكون",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " على غير معين أو على قاعدة ذهنية عامة فقط (بالاستناد إلى ت10)، فيلزم حمل على خ ولا حمل على خ (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04797",
+    "para_id": "390BE437",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04797",
+      "document:03171",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف تكرار رمز التعريف دون تغيير مضمونه",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6 ت6 فعل الوعي الحاكم هو الاستعمال الفعلي للعقل في إيقاع الحكم (بالاستناد الصريح إلى التعريف 11).",
+        "new": "ت6 فعل الوعي الحاكم هو الاستعمال الفعلي للعقل في إيقاع الحكم (بالاستناد الصريح إلى التعريف 11)."
+      }
+    ]
+  },
+  {
+    "locator": "document:04812",
+    "para_id": "4520658C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04789",
+      "document:04796",
+      "document:04797",
+      "document:04806",
+      "document:04810",
+      "document:04811",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين فرض التقوم المراد رده دون قسمة فاسدة بين التقوم والكفاية",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إن كان متقوماً بفعل الوعي الحاكم فإما أن يكفي فعل الحكم في الصدق أو لا يكفي، (حصر) (بالاستناد إلى م2).",
+        "new": "7 لنفرض التقوم في الفرع الاول من 6 ونحفظ عين معيار ح وعين فعل الحكم الذي يوزن به ح ومعنى التقوم من ت5 (فرض معين 1 و5 و6 وت5 وت6)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04813",
+    "para_id": "06E490F1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04789",
+      "document:04812",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تطبيق عين م5 المباشرة على فرض التقوم مع حفظ الموضوع والجهة",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إن كفى فعل الحكم في الصدق لزم صدق كل حكم بمجرد فعله فيرتفع فصل الصدق عن البطلان (بالاستناد إلى م4)، (وهذا يخالف م1).",
+        "new": "8 م5 يثبت عدم تقوم معيار هذا الحكم بنفس فعل الحكم في الجهة نفسها و7 يفترض التقوم نفسه لنفس المعيار والفعل فيتحقق شاهد لما يرفعه م5 (خطوة م5 و7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04814",
+    "para_id": "0999224E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04789",
+      "document:04812",
+      "document:04813",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تصحيح استنتاج عدم التقوم ورد الضروري على نحو يستقل عن دعوى ان كل ما لا يكفي لا يتوقف عليه غيره",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 إن لم يكف فعل الحكم في الصدق لم يكن المعيار متقوماً بفعل الوعي فيلزم تقوم ولا تقوم في ",
+        "new": "9 نعمل نفي التقوم المثبت في م5 على التقوم المفروض في 7 فيلزم المحال من عين النفي وشاهده فيثبت رد هذا الفرع دون تسوية التوقف بالكفاية (نتيجة م5 و7 و8)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (بالاستناد إلى ت5)، (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04845",
+    "para_id": "055B4EF1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04788",
+      "document:04789",
+      "document:04803",
+      "document:04810",
+      "document:04812",
+      "document:04813",
+      "document:04814",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اقامة الجواب الموضعي من عموم المقدمتين المصرح بهما دون تحويل وصف القانون بالقبلي الى استقلال عن كل وعي",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرض قانوناً قبلياً كافياً للصدق، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن تكون كفايته بفعل الوعي الحاكم أو بجهة لا تتقوم بفعله، (حصر). فإن كانت بفعل الوعي رجع إلى 7 و8 و9 فلزم تقوم ولا تقوم (بالاستناد إلى الخطوة 7، الخطوة 8، الخطوة 9)، وإن كانت بجهة لا تتقوم بفعله ثبت التحقق الأنطولوجي الخارج عن فعل الوعي (بالاستناد إلى ت12).",
+        "new": "الجواب القانون القبلي المفروض معيارا لحكم ح داخل في عموم م4 وم5 من جهة فصله صدق نفس الحكم عن بطلانه فيثبت له عدم التقوم بفعل ح ويصدق عليه حد الخارج في ت12 من عين هذه الجهة ورتبة القانون في الوعي تعين بحسب جهة تقويمه المحفوظة في هذا التطبيق (رد م4 وم5 وت12 والخطوات 5 و7 الى 10)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04849",
+    "para_id": "09FDCFD9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04789",
+      "document:04796",
+      "document:04803",
+      "document:04812",
+      "document:04813",
+      "document:04814",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "فصل الوعاء عن التقوم بالفعل واقامة المقدار الذي ينتجه حد الخارج المعتمد دون تبديل لفظ المطلوب العام",
+    "dependent_review": "review/realism-repair.md و review/criterion-and-externality.md و مواضع ق8 التي تستعمل مناط الصدق",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرضه داخلاً في الوعي الكلي، (هذا هو فرض الخلف لنقيض المطلوب). فدخوله إما بمعنى تقومه بفعل الوعي أو بمعنى ثبوته للوعي بلا تقوم بفعل الحكم، (حصر). فإن كان الأول رجع إلى 15 (بالاستناد إلى الخطوة 15)، وإن كان الثاني ثبت ثبوت أنطولوجي غير متقوم بفعل الوعي والتسمية بالداخل لا ترفع ",
+        "new": "الجواب كون المعيار داخلا في الوعي تعيين لوعاء ثبوته وعدم تقومه بفعل الحكم تعيين لجهة استقلاله المستفادة من م5 ويجتمع تعيين الوعاء مع هذه الجهة فيطبق ت12 على عدم التقوم المحفوظ ويستعمل لفظ الخارج بحسب عين ذلك الحد (رد م5 وت5 وت12 والخطوات 7 الى 10)"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لأنَّ الخارج هنا حد رتبته اللاتقوم بالفعل (بالاستناد إلى ت12).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:03949",
+    "para_id": "537BE869",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ج بما هو صالح للتعلق طرف للتعلق (بالاستناد إلى الخطوة 1، ت10).",
+        "new": "2 صلاحية ج للطرفية تبين جهة تعلق ممكن به واذا وقع التعلق بالفعل ثبت ج طرفا في عين ذلك التعلق وتفصل الصلاحية عن وقوع الفعل (خطوة 1 وم4 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03951",
+    "para_id": "5520B1BB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 إن كان غير متحقق في جهة التعلق لزم تعلق بلا طرف متحقق ونسبة إدراكية بلا تحقق طرفي وهذا يوجب كون ج طرفاً وغير طرف (بالاستناد إلى م7، ت10) (وهذا يخالف م1).",
+        "new": "4 اذا فرض تعلق فعلي بج مع نفي تحقق ج في جهة ذلك التعلق ثبتت نسبة مع سلب طرفها فترد هذه الصورة بعين شرط الطرفية في م4 (رد فرع 3 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03953",
+    "para_id": "12A93747",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إن ثبت له امتياز أدنى فقد ثبتت جهة امتياز ومن جهة الامتياز يثبت تحديد أدنى فيلزم تعينه وسلب تعينه (بالاستناد إلى م8، ت3) (وهذا يخالف م1).",
+        "new": "6 اذا ثبت لج امتياز ادنى في جهة التعلق ثبت له تعين في تلك الجهة لان حيثية الامتياز هي التي يعين بها هذا الطرف في النسبة فيرد الجمع بين هذا التعين وسلب عينه (رد فرع 5 وت7 وت8 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03954",
+    "para_id": "00BA545F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إن لم يثبت له امتياز أصلاً انتفت صلاحيته للطرفية؛ لأن النسبة لا تقوم إلا بين متمايزين ولو لحاظاً فيلزم كونه طرفاً وغير طرف (بالاستناد إلى م7، ت10) (وهذا يخالف م1).",
+        "new": "7 اذا وقع التعلق فعلا مع نفي كل تمايز لطرفيه خالف شرط م4 وتعيين محل الرد هو اجتماع النسبة الفعلية مع سلب شرطها في عينها (رد فرع 5 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03957",
+    "para_id": "514E9020",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 العدم المحض إمّا شيء يمكن تصوره وإمّا لا شيء (حصر) (بالاستناد إلى ت5).",
+        "new": "10 العدم المحض من حيث سلب كل متعلق غير مفهوم العدم الذي يتعين عنوانا في الحكم فالاخبار عن العدم يحفظ عنوانه في جهة التصور ولا يثبت له تحقق مصداق عيني (تمييز محل الفرض 9 وت2 وت5 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03958",
+    "para_id": "4DFC0679",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 إن كان شيئاً يمكن تصوره فقد خرج عن العدم المحض فيلزم كونه عدماً محضاً وغير عدم محض (بالاستناد إلى ت5) (وهذا يخالف م1).",
+        "new": "11 اذا تصور عنوان العدم ثبتت حيثية ادراك ذلك العنوان بحسب م5 ولا ينتقل هذا الثبوت الذهني الى اثبات مصداق لما يسلب عنه التحقق العيني (خطوة 10 وم5 وت6 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03959",
+    "para_id": "58912A8B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إن كان لا شيء امتنع كونه طرفاً للتعلق؛ لأن التعلق توجه إلى طرف فيلزم تعلق بلا طرف وتعلق بطرف (بالاستناد إلى ت10) (وهذا يخالف م1).",
+        "new": "12 واذا سلب كل متعلق في جهة الفعل الادراكي نفسه ارتفع طرف الفعل المفروض في 9 فيرد الجمع بين فعل متعلق وسلب كل متعلقه (رد فرع 9 وم4 وت6)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03964",
+    "para_id": "7F1813ED",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 العلم إدراك الشيء والإدراك فعل إدراكي والتعلق يحتاج طرفاً والطرف في النسبة الإدراكية يحتاج تحققاً وتميزاً لحاظياً (بالاستناد إلى ت2، ت9، ت10، م7).",
+        "new": "16 العلم ادراك الشي بما هو شي وثبوت هذا الادراك بالفعل يستلزم تعين مدركه بم5 واذا اخذ في نسبة تعلق ثبت له طرف في جهة تلك النسبة بم4 (خطوة ت6 وم4 وم5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03965",
+    "para_id": "59C15EB6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 الصورة الإدراكية تحديد حاصل في جهة الإدراك به يصير المتعلق هذا لا ذاك (بالاستناد إلى ت11).",
+        "new": "17 الصورة الادراكية المنجزة في هذا الفعل هي حصول تعين المتعلق في جهة ادراكه وتعيين هذا المعنى يفرق بين تعين المضمون في مادة معطاة وبين انجازه مدركا في الفعل الجاري (ضبط محل الفرض 15 وت6 وم5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03967",
+    "para_id": "4C2A0792",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 المعطى سابق رتبة على تمام الفعل الإدراكي من حيث صلاحية التعلق (بالاستناد إلى ت12).",
+        "new": "19 صلاحية المادة للتعلق وتمام ادراكها وظيفتان متعينتان فاذا توقف تمام الادراك على تحقق تلك الصلاحية كان رفعها رافعا لتمامه من نفس جهة التوقف وتعيين مورد هذا التوقف هو جهة الاستناد في الفرض (خطوة 15 و16 و17 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03968",
+    "para_id": "037143EF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 إن كان التحديد الإدراكي التام حاصلاً في ج قبل تمام فعل الإدراك فقد حصل أثر الفعل قبل تمام ما به يحصل؛ لأن التحديد الإدراكي تمام جَعْلِ المتعلق هذا لا ذاك في جهة الإدراك فيلزم تقدم الأثر على تمام ما به يحصل وتأخره عنه رتبة (بالاستناد إلى ت11) (وهذا يخالف م1).",
+        "new": "20 اذا فرض انجاز صورة بعينها بنفس الفعل الجاري وفرض انجاز عينها بذلك الفعل قبل تمام ما ينجزها فقد جمع بين تمام ذلك الانجاز وسلب تمامه واما سبق مضمون متعين في المادة على ادراكه فيعين مادة ما يدركه الفعل ولا يساوي سبق انجاز الادراك نفسه (رد صورة معينة من 15 و17 و19)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03973",
+    "para_id": "021BD67C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 الأخذ المعرفي تحصيل صورة إدراكية في جهة الإدراك من جهة معطى مهيئ (بالاستناد إلى ت14).",
+        "new": "24 الاخذ المعرفي هنا انتقال الى ادراك مضمون معين في الفعل الاخذ فتتميز جهة انجاز ادراكه في هذا الفعل من جهة ثبوت ما يعين المضمون في المادة التي يستند اليها (ضبط محل الفرض 23 وت6 وت7 و17)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03974",
+    "para_id": "00FFFAFD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 س قبل تمام الأخذ إمّا متميزة في جهة الإدراك وإمّا متميزة في جهة طبيعية فقط وإمّا غير متميزة في أي جهة صالحة للتعلق (حصر) (بالاستناد إلى ت15).",
+        "new": "25 الصورة المقصودة اما منجزة ادراكيا في الفعل الجاري او غير منجزة فيه وعند عدم انجازها يبقى فحص تعين مضمونها في المادة او سلب كل تعين لتلك المادة فتمييز جهة الانجاز عن جهة تعين المضمون محفوظ في شقي النظر (سبر محل الفرض 23 و24 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03975",
+    "para_id": "774C6844",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26 إن كانت متميزة في جهة الإدراك قبل تمام الأخذ فقد حصلت صورة س إدراكياً قبل الأخذ ومع فرض أنها تحصل بالأخذ يلزم حصولها قبل الأخذ وحصولها بالأخذ في ",
+        "new": "26 اذا كانت الصورة منجزة بادراك سابق كان ذلك ادراكا متقدما فلا يثبت بمجرده تناقض مع ادراك لاحق لنفس المضمون واذا نسبت الى نفس الفعل الجاري قبل انجازها فيه عاد جمع الانجاز وسلبه المبين في 20 (فحص فرع 25 و17 و20 و24)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الرتبية الواحدة (بالاستناد إلى ت11، ت14) (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:03976",
+    "para_id": "4948FDEB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 إن كانت متميزة في جهة طبيعية فقط فاختلاف جهة الحكم يمنع كونها صورة إدراكية بما هي إدراكية فتكون تعيناً طبيعياً مهيئاً لا صورة إدراكية تامة فيلزم كونها صورة إدراكية تامة وغير صورة إدراكية تامة (بالاستناد إلى ت16، ت13) (وهذا يخالف م1).",
+        "new": "27 اذا كان المضمون متعينا في المادة الطبيعية قبل الادراك جاز ان يستند تعين ما يدركه الفعل الى تلك المادة وانجاز ادراكه يحصل في جهة الفعل فتثبت للمادة جهة اعداد وجهة تعيين مضمون مع اختلاف الوظيفتين (فحص فرع 25 و17 و24 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03977",
+    "para_id": "10420BE5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إن كانت غير متميزة في أي جهة صالحة للتعلق فلا أخذ لـ س بعينها ",
+        "new": "28 اذا سلب كل تعين عن المادة وعن الفعل في جهة تعيين هذا المضمون انتفت مادة تعيين هذه الصورة دون غيرها فيرد اثبات صورة بعينها مع سلب كل ما تتعين به في نفس الفرض (رد فرع 25 وم5 وت7 و24)"
+      },
+      {
+        "run": 2,
+        "old": "إنما",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " توجه بلا مخصص لهذه الصورة دون غيرها فيلزم أخذ س وعدم أخذ س (بالاستناد إلى ت3، ت14) (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:03981",
+    "para_id": "7FE3D9DD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 الفعل الإدراكي تعلق بمتعلق (بالاستناد إلى ت9، ت10).",
+        "new": "31 الفعل الماخوذ ادراكا لشي يحفظ له متعلقا في نفس جهة ادراكه فاذا اخذ علاقة تحقق طرفه في جهة هذه العلاقة (خطوة 30 وت6 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03983",
+    "para_id": "5AC25BEA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 إن كان له ما يثبت صلاحية التعلق فقد ثبت المعطى من حيث المعنى الرتبي للمعطى فيلزم ثبوت المعطى وسلبه (بالاستناد إلى ت12) (وهذا يخالف م1).",
+        "new": "33 اذا ثبت ما يهيي صلاحية التعلق ثبت مورد لاعداد ذلك الفعل في الجهة المعينة واذا ثبت ما يعين مضمونه عين مصدر هذا المضمون ويمكن ضم الوظيفتين من غير اسقاط اي منهما (فحص فرع 32 و19 و24 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03984",
+    "para_id": "6D4D1172",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 إن لم يكن له ما يثبت صلاحية التعلق صار التعلق بلا طرف صالح في جهة التعلق فيلزم تعلق ولا تعلق (بالاستناد إلى ت10، م7) (وهذا يخالف م1).",
+        "new": "34 اذا فرض تعلق فعلي مع سلب كل طرف صالح في جهته جمع بين النسبة وسلب طرفها فترد هذه الصورة من نفس شرط م4 (رد فرع 32 وم4 و31)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03988",
+    "para_id": "6A8202FB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 ر نسبة عقلية والنسبة العقلية لا تقوم إلا بين متحققين متمايزين ولو لحاظاً (بالاستناد إلى م7).",
+        "new": "37 ر نسبة عقلية والنسبة العقلية لا تقوم الا بين متحققين متمايزين ولو لحاظا (بالاستناد الى م4)."
+      }
+    ]
+  },
+  {
+    "locator": "document:03989",
+    "para_id": "18B942A2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 ر إمّا سابق رتبة على طرفيه أو لاحق رتبة لهما أو مقارن لتمامهما (حصر).",
+        "new": "38 قيام النسبة بالفعل يستبقي طرفيها في جهة قيامها وتفحص جهة توقف النسبة عليهما مستقلة عن زمان حصولهما وعن مساهمة الربط في تعيينهما فالمعية الزمنية تحفظها شروط النسبة متى تحقق الطرفان معها (ضبط محل الفرض 36 و37 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03990",
+    "para_id": "163E0676",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 إن كان سابقاً على طرفيه لزم نسبة بلا طرفين فيلزم ثبوت النسبة وسلبها (بالاستناد إلى م7) (وهذا يخالف م1).",
+        "new": "39 ان كان سابقا على طرفيه لزم نسبة بلا طرفين فيلزم ثبوت النسبة وسلبها (بالاستناد الى م4) (وهذا يخالف م1)."
+      }
+    ]
+  },
+  {
+    "locator": "document:03992",
+    "para_id": "3717805E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 إن كان مقارناً لتمامهما فقيام ر بهما مشروط بثبوتهما كطرفين في جهة النسبة وإلا صارت النسبة بلا طرفين فالتمايز الطرفي ثابت رتبة وإن قارن تمام الربط حضوراً (بالاستناد إلى م7).",
+        "new": "41 اذا قارن تحقق الربط تحقق طرفيه حصلت نسبة بطرفين معا وثبوت شرط الطرفية في النسبة محفوظ في هذا الفرض فلا يستخرج من الشرط وحده سبق زماني او استقلال تعين الطرفين عن فعل الربط (فحص المعية 36 و37 و38 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03998",
+    "para_id": "562D8853",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "46 إن كفى بذاته للعلم بالفعل لزم علم فعلي بلا ظهور متعلق متميز؛ لأن عنوان التغير الطبيعي من حيث هو تغير لا يتضمن إدراك هذا لا ذاك فيلزم علم وغير علم (بالاستناد إلى ت2، ت7، ت11) (وهذا يخالف م1).",
+        "new": "46 عنوان التغير الطبيعي العام لا يعين وحده ادراك متعلق مخصوص لان جهة ذلك الادراك تشمل ظهور المتعلق وتعينه بم5 وتفحص دعوى كفاية تغير طبيعي مخصوص بحسب ما يثبت لتلك الخصوصية (فحص فرع 45 وت5 وت6 وت7 وم5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:03999",
+    "para_id": "2BD3CCBE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "47 إن لم يكف بذاته للعلم بالفعل فقد ثبت فَرْقٌ بين التغير الطبيعي من حيث هو تغير وبين الإدراك من حيث هو علم بشيء وهذا فرق جهة الحكم فيلزم اتحاد الجهتين وسلب اتحادهما (بالاستناد إلى ت15، ت16) (وهذا يخالف م1).",
+        "new": "47 اذا ثبت عدم كفاية التغير الطبيعي بمجرد عنوانه العام ثبت افتراق جهة ذلك العنوان عن جهة العلم المعين ولا يستخرج منه نفي انطباق الجهتين على مورد واحد او نفي اسهام تعين طبيعي مخصوص في مضمون الادراك (فحص فرع 45 و46 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04003",
+    "para_id": "61D7E789",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "51 إن صح حمل العلم عليه من حيث هو طبيعي لزم علم فعلي حيث لا ظهور إدراكي ولا تعلق إدراكي فيلزم ثبوت العلم وسلب شرطه (بالاستناد إلى ت2، ت7، ت9، ت10) (وهذا يخالف م1).",
+        "new": "51 اثبات العلم بالفعل يثبت له مدركا متعينا بم5 واثباته مع سلب كل ظهور للمتعلق في نفس جهة الادراك يرد باعمال معنى العلم على الفرض المعين (رد صورة فرع 50 وت5 وت6 وم5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04004",
+    "para_id": "32DA6689",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "52 إن لم يصح حمل العلم عليه من حيث هو طبيعي فقد ثبت أنه تعين إعدادي لا صورة إدراكية تامة فيلزم كونه صورة إدراكية وغير صورة إدراكية (بالاستناد إلى ت11، ت13، ت16) (وهذا يخالف م1).",
+        "new": "52 اذا لم يثبت من مجرد التحديد الطبيعي انجاز الصورة في الفعل الادراكي بقي ثبوت مضمونه في المادة متميزا من انجاز ادراك ذلك المضمون ويستبقي هذا الفرق ما ثبت لكل من الوظيفتين في 24 و27 (فحص فرع 50 و17 و24 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04016",
+    "para_id": "51F52F33",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "62 إن ثبتت الطرفية فقد ثبت ما يتوقف عليه التعلق رتبة وإن قارن الحدوث أو الحضور (بالاستناد إلى م7، ت10).",
+        "new": "62 اذا ثبت التعلق بالفعل استبقى طرفه في عين جهته بحسب م4 وثبوت هذا الشرط في التعلق الجاري محفوظ عند معية وقوع الفعل وظهور طرفه فلا تستخرج من لزوم الشرط وحده مفارقة زمنية (خطوة 60 و61 وم4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04022",
+    "para_id": "649FDA18",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "67 إن لم تحمل صدقاً ولا عدم صدق فهي ليست حكماً في محل القضية ",
+        "new": "67 اذا خلت الاستجابة من اسناد صدق او سلبه لم تحمل في هذه الجهة حكم الصادقية المفروض في 65 والتمييز هنا بين وقوع استجابة وبين اسناد حكمي معين (رد فرع 66 وت4)"
+      },
+      {
+        "run": 2,
+        "old": "إنما",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " حركة أو لفظ بلا إسناد حكمي (بالاستناد إلى ت6، م4).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04023",
+    "para_id": "637EC680",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "68 إن حملت صدقاً أو عدم صدق فهي حكم والحكم يحتاج موضوعاً ومحمولاً ونسبة وموضوع الحكم ثابت بقدر يصح الحكم عليه وإلا صار الحكم على غير معين (بالاستناد إلى م4، م5، ت6).",
+        "new": "68 اذا اسند في الاستجابة صدق او سلبه ثبت حكم معين بحسب ت4 واستبقى هذا الحكم طرفيه في جهته بحسب م4 وثبت ما يدرك من متعلقه بم5 فلا يستخرج من وجود الطرفين وحده نظرية معينة في المصدر العيني للمضمون (خطوة 66 وت4 وم4 وم5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04035",
+    "para_id": "2F634C3D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "78 التحديد المذكور إمّا ثابت في جهة الإدراك قبل فعل الإدراك وإمّا ثابت في جهة الطبيعة فقط وإمّا غير ثابت (حصر) (بالاستناد إلى ت15).",
+        "new": "78 يفحص التحديد من جهة انجاز ادراكه في الفعل الجاري ومن جهة تعين مضمونه في المادة الطبيعية وقد تتعين المادة بالمضمون قبل انجاز ادراكه فتحفظ في الفحص جهة الانجاز وجهة المصدر لكل دعوى (ضبط محل الفرض 77 و17 و24 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04036",
+    "para_id": "0F708F96",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "79 إن كان ثابتاً في جهة الإدراك قبل فعل الإدراك فقد حصلت الصورة الإدراكية قبل فعلها فيلزم حصول الأثر قبل ما به يحصل (بالاستناد إلى ت11) (وهذا يخالف م1).",
+        "new": "79 انجاز الصورة بالفعل الجاري قبل تمام انجازها به يرد بعين الجمع المبين في 20 ووجود تعين طبيعي سابق للصورة لا يساوي انجاز ادراكها بذلك الفعل قبل وقوعه (فحص الصورة المعينة 17 و20 و78)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04037",
+    "para_id": "6C4135A5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "80 إن كان ثابتاً في جهة الطبيعة فقط فهو تعين إعدادي يصلح للتهيئة ولا يكون صورة إدراكية إلا بعد ثبوته في جهة الإدراك فيلزم كونها صورة إدراكية وغير صورة إدراكية (بالاستناد إلى ت13، ت16) (وهذا يخالف م1).",
+        "new": "80 ثبوت تحديد للمادة في جهة الطبيعة يحفظ لها ما يعين مضمونها وانجاز ادراك ذلك التحديد يتحقق في جهة الفعل الادراكي فاستناد المضمون الى المادة وانجاز صورته في الفعل قضيتان يجري اجتماعهما مع اعداد المادة له (خطوة 24 و27 و78)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04038",
+    "para_id": "1CB3F813",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "81 إن كان غير ثابت فلا تفعيل لصورة معينة ولا وعي بتحديد معين فيلزم تفعيل ما لا تعين له ووعي ما لا تعين له (بالاستناد إلى ت3، ت11) (وهذا يخالف م1).",
+        "new": "81 اذا نفي كل تعين للمضمون في المادة والفعل معا امتنع تعيين تفعيل لهذه الصورة بعينها مع حفظ ذاك النفي واما تعين المضمون في المادة فيستبقي مورد الفرع المبين في 80 (رد صورة الفرع 78 وم5 وت7 و28 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04043",
+    "para_id": "12B906CB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "83 الأقسام الممكنة للمعطى بحسب السلب والإيجاب: إمّا عدم محض وإمّا خال من كل تعين وإمّا علم بالفعل أو صورة إدراكية تامة وإمّا صورة مأخوذة منه تامة وإمّا مسقط بالكلية وإمّا طرفية منشأها الربط وحده وإمّا صورة بالمقايسة الطبيعية وإمّا صورة باتحاد الطبيعي والإدراكي وإمّا وعي بلا طرف وإمّا استجابة بلا ثبوت ذهني وإمّا مناسبة تهيئة ذات تعين إعدادي (حصر).",
+        "new": "83 يستوفى النظر بتعيين تحقق المعطى او سلب كل تحققه ثم تعينه في جهة التعلق او سلب كل تعينه ثم انجاز صورته في فعل الادراك او عدم انجازها فيه وتثبت في كل شق جهة ما يسنده المعطى من اعداد وتعيين مضمون فاجتماع الوظيفتين محفوظ داخل الفرع الذي تتعين مادته قبل انجاز ادراكها (حصر جهات الفحص م2 و14 و17 و24 و27 و78 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04048",
+    "para_id": "513E7AD4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الخام إن صلح للتعلق فقد ثبت له أدنى تميز في جهة التعلق، وإن خلا عن كل تميز انتفت طرفيته الإدراكية فيلزم كونه متعلقاً وغير متعلق (بالاستناد إلى ت10، م7) (وهذا يخالف م1).",
+        "new": "الجواب الخام اذا ادرك بالفعل ثبت من متعلقه القدر الذي يتعين به هذا الادراك بم5 واذا اخذ طرفا لعلاقة فعلية استبقته العلاقة في جهتها بم4 فموضع الرد هو الجمع بين الادراك المعين وسلب كل تعين لعين متعلقه (رد الاعتراض ا م4 وم5 وت6 وت7 و3 الى7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04050",
+    "para_id": "210B207F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: العلم إدراك شيء معين والصورة الإدراكية تحديد في جهة الإدراك، فإثبات علم حسي تام قبل فعل التحديد يثبت الصورة الإدراكية التامة قبل تمام الفعل الإدراكي فيلزم تقدم أثر الفعل على ما به يحصل (بالاستناد إلى ت2، ت11، الخطوة 20).",
+        "new": "الجواب العلم الماخوذ في الفعل الجاري ادراك منجز لمتعلق معين ومعطي الحس قد يعين المضمون الذي ينجز ادراكه الفعل وحصول مضمون حسي قبل هذا الانجاز يحفظ مصدره فالجمع المردود في 20 هو انجاز الادراك بهذا الفعل مع سلب انجاز عينه به (رد الاعتراض ب ت6 وم5 و17 و20 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04052",
+    "para_id": "2F85A036",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن كانت الصورة متميزة إدراكياً قبل الأخذ فقد حصلت قبل الأخذ، وإن كانت متميزة طبيعياً فقط فهي معطى مهيئ، وإن خلا التمييز فلا أخذ لصورة معينة (بالاستناد إلى الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28).",
+        "new": "الجواب سبق المضمون في الخارج يبين جهة تعينه قبل اخذه وانجاز ادراكه يثبت في الفعل الاخذ فيحفظ الاخذ هاتين الجهتين وترد دعوى سبق انجاز الصورة بنفس هذا الفعل على انجازها به من جهة 20 (رد الاعتراض ج 20 و24 و25 و26 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04054",
+    "para_id": "589DD749",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الفعل الإدراكي تعلق والتعلق يحتاج طرفاً صالحاً في جهة التعلق، ورَفْعُ كل معطى يرفع صلاحية الطرف فيلزم تعلق بلا متعلق (بالاستناد إلى ت9، ت10، م7).",
+        "new": "الجواب الفعل الادراكي الماخوذ تعلقا بمتعلق يستبقي طرفه في نفس جهة هذا التعلق فاذا فرض سلب كل طرف صالح مع اثبات النسبة الفعلية عاد المحال المبين في 34 (رد الاعتراض د ت6 وم4 و31 الى34)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04056",
+    "para_id": "42B29325",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الربط نسبة والنسبة تحتاج طرفين متحققين متمايزين ولو لحاظاً، فإن سبق الطرفين بطلت النسبة، وإن لحقهما ثبت سبقهما، وإن قارن تمامهما بقي مشروطاً بطرفيتهما رتبة (بالاستناد إلى م7، الخطوة 38، الخطوة 39، الخطوة 40، الخطوة 41).",
+        "new": "الجواب ثبوت النسبة يستبقي طرفيها في جهة قيامها اذا سبقاها او قارناها وتعيين مساهمة الربط في تعينهما يفصل عن اصل تحقق الشرط في العلاقة الفعلية فالمعية لا تسقط لزوم الطرفين ولا يثبت من اللزوم وحده انفراد الطرفين بتعين سابق (رد الاعتراض ه م4 و37 و38 و41)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04060",
+    "para_id": "4AB45213",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: أدنى التعين صلاحية طرفية في جهة التهيئة، والصورة التامة تحديد إدراكي يجعل المتعلق هذا لا ذاك في جهة الإدراك، فثبوت الأول يثبت شرط التعلق وثبوت الثاني يثبت تمام الصورة (بالاستناد إلى ت11، ت13).",
+        "new": "الجواب التعين في المادة هو ما يثبت بها مصدر هذا المضمون والتعين الادراكي المنجز هو ادراكه في الفعل وقد تودي المادة وظيفة الاعداد وتعيين المضمون معا مع انجاز ادراكه في جهة الفعل فيثبت لكل جهة حاصلها من غير نقل احداهما الى عين الاخرى (رد الاعتراض ز 17 و24 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04066",
+    "para_id": "28B374FD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الخارج من حيث حضوره كمعطى يثبت صلاحية التعلق، والتحديد الذي يجعل المتعلق هذا لا ذاك في جهة الإدراك هو الصورة الإدراكية، وهذا التحديد لا يثبت بمجرد كونه خارجياً (بالاستناد إلى ت11، ت16، الخطوة 53).",
+        "new": "الجواب التحقق الخارجي للمادة وتعين مضمونها قضيتان يثبت كل منهما بمستنده وانجاز ادراك ذلك المضمون في الفعل هو جهة الصورة المبحوثة في 17 فاستناد المضمون الى المادة يحفظ انجاز ادراكه في جهة الفعل (رد الاعتراض ي 17 و24 و27 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04068",
+    "para_id": "00F17B21",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: مادة الإدراك طرف صالح للتعلق، والطرف في النسبة يحتاج تحققاً وتميزاً ولو لحاظاً فاللاتعين المطلق يرفع الطرفية (بالاستناد إلى م7، ت10).",
+        "new": "الجواب مادة الادراك متى اخذت طرفا في علاقة ادراكية فعلية استبقي لها التحقق النسبي بم4 ومتى ادركت بالفعل استبقي لها ادنى التعين بم5 فلا يجتمع وقوع الادراك المعين مع سلب كل تعين لمتعلقه في عينه (رد الاعتراض ك م4 وم5 وت6 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04076",
+    "para_id": "0038EB50",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التحديد الجزئي إن كان جهة صلاحية لا تجعل المتعلق هذا لا ذاك في جهة الإدراك بتمام الصورة فهو مناسبة تهيئة، وإن كان صورة إدراكية تامة فقد دخل في 22 (بالاستناد إلى ت11، ت13، الخطوة 22).",
+        "new": "الجواب امداد المعطى بمضمون جزيي او معين يثبت ما يستند اليه تعين المدرك في جهته وانجاز ادراكه في الصورة يثبت جهة الفعل فضم الوظيفتين يستبقي اعداد المعطى ولا يجعل الصورة الادراكية منجزة بذلك الفعل قبل انجازها فيه (رد الاعتراض س 17 و20 و24 و27 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04078",
+    "para_id": "23497FBE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التميز بالمقايسة إمّا في جهة الطبيعة فهو مناسبة تهيئة، وإمّا في جهة الإدراك فهو صورة إدراكية حاصلة في جهة الإدراك، وإمّا بلا جهة حكم معينة فهو لا تمييز (حصر)، فيلزم ثبوت الصورة وسلبها (بالاستناد إلى ت15، ت16، الخطوة 78، الخطوة 79، الخطوة 80، الخطوة 81).",
+        "new": "الجواب المقايسة الطبيعية قد تعين مضمون المادة وتبقى جهة انجاز ادراكه في الفعل محفوظة بحسب 17 فتثبت المقايسة على قدر ما تعينه من مصدر المضمون وثبوت ذلك المصدر لا يسلب انجاز ادراكه في الجهة المعينة (رد الاعتراض ع 17 و24 و27 و78 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04080",
+    "para_id": "4EAFEC30",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: التفعيل إمّا لصورة حاصلة إدراكياً قبل التفعيل فيلزم حصولها قبل التفعيل، وإمّا لقابلية مهيأة فيكون الحاصل صورة إدراكية على شرط مهيئ، وإمّا لغير معين فلا تفعيل لصورة معينة (حصر) (بالاستناد إلى ت11، ت13، ت14، الخطوة 82).",
+        "new": "الجواب التفعيل المعرفي ينجز ادراك مضمون متعين في المادة وقد سبق تعين المضمون على هذا الانجاز فاثبات الفعل من جهة انجازه الصورة يحفظ المضمون الذي يستند اليه ولا يوجب ان يكون نفس الفعل منشيا لكل ما يميز مصدره (رد الاعتراض ف 17 و24 و27 و78 الى81)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04082",
+    "para_id": "2971B40D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الانعكاس ثبوت طبيعي في جهة الطبيعة ولا يصير علماً ولا صورة إدراكية إلا بثبوت تحديده في جهة الإدراك، فقياس الإدراك على الانعكاس يثبت التهيئة ولا يثبت العلم بالفعل (بالاستناد إلى ت11، ت15، ت16).",
+        "new": "الجواب الانعكاس الطبيعي يثبت تعينا للمادة بحسب ما يحققه وانجاز ادراك ذلك التعين يثبت في جهة الفعل فاذا ثبت للمادة اعداد وتعيين مضمون استبقيا معا وميز اثر كل منهما من انجاز ادراك المضمون في الصورة (رد الاعتراض ص 17 و24 و27 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04084",
+    "para_id": "6817AB73",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الوعي بالتحديد إمّا يعي تحديداً إدراكياً حاصلاً فيلزم ثبوته في جهة الإدراك، وإمّا يعي تحديداً طبيعياً فقط فلا يكون صورة إدراكية تامة، وإمّا لا يعي تحديداً معيناً فلا وعي بهذا التحديد (حصر) (بالاستناد إلى ت11، ت16) (وهذا يخالف م1).",
+        "new": "الجواب الوعي بالتحديد يثبت ادراك ذلك التحديد في جهته وتعينه في المادة يبين ما يتعلق به هذا الادراك فالحكم على تحقق الصورة الادراكية من جهة الفعل لا يستخرج منه نفي كل تعين سابق للمضمون في المادة (رد الاعتراض ق ت6 وم5 و17 و24 و27)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04086",
+    "para_id": "39BBACC1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الجزئية في مورد الثبوت لا توحد جهة الحكم، فالطبيعي من حيث هو طبيعي غير الإدراكي من حيث هو إدراك، ومن جعل كل تغير طبيعي علماً بالفعل لزمه علم بلا ظهور متعلق، ومن جعله لا يكفي للعلم ثبت الفرق الجهوي (بالاستناد إلى ت15، ت16، الخطوة 44، الخطوة 45، الخطوة 46، الخطوة 47).",
+        "new": "الجواب وقوع التغير الطبيعي والادراك في مورد واحد يحفظ اختلاف جهتي وصفه وتثبت هوية ذلك المورد او مغايرته بمستندها المخصوص فاختلاف جهة العنوان العام عن العلم المعين لا يحكم وحده على جميع محمولات المورد العيني (رد الاعتراض ر ت7 و46 و47 و48)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04088",
+    "para_id": "623A0796",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن أثبتت شرطاً طبيعياً للإعداد فقد ثبتت المناسبة التهيئة، وإن أثبتت صورة إدراكية تامة بمجرد التغير الطبيعي لزم تحويل كل تغير مماثل من جهة الطبيعة إلى علم بالفعل، وإن قيل لا يكفي إلا مع حضور وتمييز فقد ثبتت جهة الإدراك في الحكم (بالاستناد إلى ت13، ت15، ت16).",
+        "new": "الجواب التغير الطبيعي المخصوص يفحص بحسب ما يثبت له من شروط واثار ومجرد اشتراك عنوان التغير لا يعين ان جميع افراده ادراكات فاذا ثبتت للمورد جهة ادراك ومصدر طبيعي لمضمونه حفظت القضيتان في جهتيهما (رد الاعتراض ش ت7 و24 و27 و46 و47)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04092",
+    "para_id": "185B1A4B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الخصائص إمّا تثبت في جهة الطبيعة فهي إعداد، وإمّا تثبت في جهة الإدراك فهي صورة إدراكية حاصلة في جهة الإدراك، وإمّا يقال بالانتقال بلا جهة إدراكية فيلزم صورة إدراكية بلا ثبوت إدراكي (حصر) (بالاستناد إلى ت11، ت15، ت16).",
+        "new": "الجواب الخصايص المتعينة في المادة قد تعين ما يدركه الفعل منها وانجاز ادراكها يثبت في الجهة الادراكية فتثبت جهة امداد المضمون مع جهة انجاز صورته من غير افتراض ان الادراك كان منجزا بهذا الفعل قبل وقوعه (رد الاعتراض ث 17 و20 و24 و27 و80)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04096",
+    "para_id": "1CF863FB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الإبهام عنوان متعين بقدر الإشارة إلى هذا الألم أو هذه الحال، فإن رُفع كل تعين لم يبق ألم مدرك ",
+        "new": "الجواب ادراك الابهام في هذه الحال يثبت القدر الذي تعين من متعلقه بم5 وتثبت جهات تفصيله بحسب ما يدرك منها ولا يساوي الجهل بالتفصيل سلب كل ما تعين من متعلق الادراك (رد الاعتراض ذ م5 وت6 وت7 وت12)"
+      },
+      {
+        "run": 2,
+        "old": "بهذا",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " انتفى الطرف (بالاستناد إلى ت3، ت5، ت10).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04098",
+    "para_id": "731933AB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: قبل الانقسام لا صورة هذا لا ذاك، وبعد الانقسام تثبت جهة التمييز فالفيض الواحد يصلح تهيئة أو ظهوراً مجملاً ولا يثبت صورة إدراكية تامة بلا تمييز (بالاستناد إلى ت1، ت3، م8).",
+        "new": "الجواب الادراك الاجمالي للحال يثبت من مضمونها القدر المتعين فيه وتقسيم ما ادرك منها لاحقا ينجز فروقا تفصيلية فتعيين رتبة كل ادراك يفصل ما ثبت في الاجمال عما ثبت في التفصيل من غير سلب ما ثبت في اي منهما (رد الاعتراض ض م5 وت6 وت7 وت12 و17)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04100",
+    "para_id": "383DB323",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03930",
+      "document:03931",
+      "document:03936",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "document:03973",
+      "document:03976",
+      "document:04037",
+      "formal/BookProofs.lean#WaslFasl.SensoryRevision",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يثبت حاصل كل جهة من جهتي تعين المضمون وانجاز ادراكه ويصحح مستند الطرفية والادراك دون تغيير منطوق المطالب",
+    "dependent_review": "review/opening.md#القضية-25 و مراجعة استعمال مناسبة التهيئة مع امداد المضمون",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الاستجابة إن لم تحمل صدقاً ولا عدم صدق فهي خارج الحكم، وإن حملتهما فهي حكم يحتاج موضوعاً ومحمولاً ونسبة وثبوتاً ذهنياً للمحكوم عليه بالقدر المصحح للحكم (بالاستناد إلى الخطوة 65، الخطوة 66، الخطوة 67، الخطوة 68، الخطوة 69).",
+        "new": "الجواب الاستجابة اذا خلت من اسناد حكمي لم تتحقق بها تلك النسبة واذا تضمنت اسناد الصدق او سلبه استبقى الحكم طرفيه في جهته وثبت من مدركه ما يتعين به هذا الاسناد من غير استخراج نظرية في المصدر من مجرد وقوعه (رد الاعتراض ظ ت4 وم4 وم5 و65 الى69)"
+      }
+    ]
+  },
+  {
+    "locator": "document:23077",
+    "para_id": "3AB087F3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03931",
+      "document:03938",
+      "document:03939",
+      "document:03965",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "يرد تعريف الصورة في الوصل32 الى ضبطه المباشر في الخطوة17 بدلا من59 و5 اللتين لا تثبتان عين المنقول",
+    "dependent_review": "الوصل32 ت13 واستعماله في تحديد الصورة جهة الادراك",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت13 الصورة الإدراكية تحديد في جهة الإدراك به يصير المتعلق هذا لا ذاك (بالاستناد إلى القضية 2.5، الخطوة رقم 59 والتي ثبت فيها أن: الظاهرة المعينة لها جهة تعيين في الإدراك، والخطوة رقم 5 والتي ثبت فيها أن: ما لا جهة تعيين له لا يتميز عما ليس هو لزوماً لصيرورته هذا لا ذاك).",
+        "new": "ت13 الصورة الإدراكية تحديد في جهة الإدراك به يصير المتعلق هذا لا ذاك (بالاستناد الى القضية 2.5 الخطوة 17 وم5 وت6 وت7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:01932",
+    "para_id": "6AAEA204",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00526",
+      "document:00531",
+      "document:00604",
+      "document:00625",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تصحيح جهة الاستناد الى ت3 مع حفظ مطالب قبلي1 ومنع توسعة الخلف الحافظ الى رفع النفي المزدوج العام",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ثبت في قبلي -1 معنى النقيض القاطع (بالاستناد إلى قبلي -1 ت1)، ومعنى المحال الناشئ من اجتماع الحكم ورفعه القاطع من الموضوع والجهة نفسيهما (بالاستناد إلى قبلي -1 ت2)، وصورة برهان الخلف: فرض نقيض المطلوب، ثم استخراج المحال، ثم رد الفرض، ثم ثبوت المطلوب (بالاستناد إلى قبلي -1 ت3)، ومعنى رجوع الإثبات إلى الخلف بوصفه تحويلاً برهانياً يحفظ المقدمات والنتيجة (بالاستناد إلى قبلي -1 ت6)، واستقلال قبلي -1 عن مذهب التأسيسية (بالاستناد إلى قبلي -1 ق5)، وانتفاء الدور المذهبي عن استعماله لاحقاً في مبحث التأسيسية (بالاستناد إلى قبلي -1 ق6).",
+        "new": "ثبت في قبلي ناقص 1 تعيين الرفع ومتعلقه في ت1 وتعيين مادة المحال في ت2 والخلف الحافظ للموجب في ت3 الذي تبقى فيه مادة الاثبات مستقلة عن الفرض المرفوع والتحويل المركزي في ت6 يحفظ المقدمات والنتيجة وتعين جهة استقلال هذا التحويل عن بحث التاسيسية في ق5 وق6 ولا يستخرج من حفظ الاشتقاق موجب لم يثبت في مادته قبل رد الفرض"
+      }
+    ]
+  },
+  {
+    "locator": "document:06186",
+    "para_id": "7B1F6E2E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06185",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين المستند المباشر للحصر الذي يعمل به البرهان دون نسبته الى مجرد تعين الموضوع",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 في جهة الحكم على م بح في ج إما يثبت ح لـ م وإما يسلب ح عن م ولا ثالث مع أخذ المحل للحكم (حصر).",
+        "new": "2 في جهة الحكم على م بح في ج يثبت الحصر بين ثبوت ح وسلبه بحسب م2 ومادة هذا الحصر هي استيعاب طرفي الحكم في الجهة المعينة (حصر م2 والخطوة1)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06189",
+    "para_id": "67F0FF87",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06182",
+      "document:06185",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين فرض نفي السلب في الجهة نفسها",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 لنفرض سلب السلب التام عن م بح في ج (فرض).",
+        "new": "5 لنفرض سلب السلب التام عن م بح في ج ونحفظ عين الموضوع والمحمول والجهة في طرفي الحكم (فرض ت5 والخطوة1)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06190",
+    "para_id": "2387C299",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06182",
+      "document:06189",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "استخراج نفي السلب المعين من فرضه الصريح",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 سلب السلب التام يرفع سلب ح عن م في ج (بالاستناد إلى ت5).",
+        "new": "6 من الخطوة5 يمتنع بقا سلب ح عن م في ج لان الفرض نفسه يرفع هذا السلب المعين (خطوة5 وت5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06191",
+    "para_id": "2A413848",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06186",
+      "document:06189",
+      "document:06190",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "استبدال خلف اضافي بتفريع مباشر على الحصر المثبت",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 لنفرض نقيض المطلوب: سلب السلب التام لا يثبت ح لـ م في ج (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "7 نجري قسمة الخطوة2 على مادة الخطوة5 فنفحص شق ثبوت ح وشق سلبه مع حفظ الرفع المعطى في6 (خطوة2 و5 و6)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06192",
+    "para_id": "2318EDB0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06181",
+      "document:06191",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حفظ الفرع الموجب المعطى مباشرة دون تحويل غياب الاثبات الى سلب",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 عدم ثبوت ح لـ م في ج مع أخذ م وح وج للحكم هو سلب ح عن م في ج (بالاستناد إلى الخطوة 2، ت3).",
+        "new": "8 في شق ثبوت ح للمحل يتحقق المطلوب الموجب بعينه في الجهة المحفوظة (خطوة7 وت4)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06193",
+    "para_id": "0E633003",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06179",
+      "document:06190",
+      "document:06191",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "استخراج مادة الفرع السالب من نفس القسمة",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 من 7 و8 يبقى السلب التام ثابتاً (بالاستناد إلى الخطوة 7، الخطوة 8).",
+        "new": "9 وفي شق سلب ح للمحل ثبت السلب التام بحسب ت3 في عين الجهة التي رفعته الخطوة6 (خطوة7 وت3 و6)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06194",
+    "para_id": "0E35A9FA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06190",
+      "document:06193",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين اجراء النفي على شاهده مباشرة",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 ومن 5 و6 السلب التام مرفوع (بالاستناد إلى الخطوة 5، الخطوة 6).",
+        "new": "10 نعمل رفع السلب المعطى في6 على السلب المتحقق في9 فيلزم المحال من هاتين المادتين في عين الموضوع والمحمول والجهة (خطوة6 و9 وت5)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06195",
+    "para_id": "3BC688DA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06186",
+      "document:06192",
+      "document:06194",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حفظ قوة الدليل الموجبة من الحصر ورد الفرع دون افتراض DNE اخر",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 فيلزم ثبوت السلب التام وسلبه في ",
+        "new": "11 امتنع شق السلب من القسمة المحفوظة في2 بنفس رد10 وبقي شق الثبوت المثبت في8 (نتيجة2 و8 و10)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (بالاستناد إلى الخطوة 9، الخطوة 10) (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06196",
+    "para_id": "4A7CF367",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06186",
+      "document:06192",
+      "document:06194",
+      "document:06195",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات عين المطلوب من الحصر المعطى",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن فرض 7 باطل وسلب السلب التام يثبت ح لـ م في ج (بالاستناد إلى الخطوة 7، الخطوة 11).",
+        "new": "12 فثبت ح للمحل م في ج من فرع الثبوت في8 ورد فرع السلب في10 مع استيعاب قسمة2 (نتيجة2 و8 و10 و11)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06230",
+    "para_id": "25076FD8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06186",
+      "document:06189",
+      "document:06190",
+      "document:06192",
+      "document:06194",
+      "document:06196",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تمييز قوة الحصر من منع اجتماع النقيضين مع حفظ النتيجة الكلية كما وردت",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 الموجب لما توصلنا إليه هو م1 وم2 بعد فرض رَفْعِ السلب التاملا التعريف وحده (بالاستناد إلى الخطوة 5، الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9، الخطوة 10، الخطوة 11، الخطوة 12، الخطوة 13، الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18، الخطوة 19).",
+        "new": "40 مادة انتاج الايجاب هي قسمة2 المستندة الى م2 مع رفع السلب في5 و6 فتثبت النتيجة في فرع الثبوت8 ويرد فرع السلب10 فيستخرج الموجب في12 ولا يستخرج استيعاب القسمة من مجرد منع الاجتماع (خطوة2 و5 الى12)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06232",
+    "para_id": "107434D3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06186",
+      "document:06191",
+      "document:06192",
+      "document:06194",
+      "document:06196",
+      "document:06228",
+      "document:06231",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف الاحالة الى م5 غير الموجودة وتعيين ترتيب الاستناد الفعلي",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "42 إذن دعوى الدور والتسلسل باطلة، لأن ",
+        "new": "42 اذن دعوى الدور والتسلسل باطلة في هذا الاشتقاق لان النتيجة ليست مقدمة في حد ت3 اوت4 وتقوم قسمة2 بم2 قبل تطبيقها في7 ثم يستخرج الايجاب من8 و10 في12 من غير استعمال نفس القضية18 مقدمة لنفسها (نتيجة38 الى41 و2 و7 الى12)"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ليست جزءاً من الحد لكن لازمة من الحصر والمسلمتين (بالاستناد إلى الخطوة 38، الخطوة 39، الخطوة 40، الخطوة 41)، ويلزم التسلسل أيضاً إذا توقف إثبات النتيجة على لازمة سابقة بلا انتهاء، فيتعذر تمام الاستدلال، والتسلسل محال (بالاستناد إلى م5).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06237",
+    "para_id": "1A77C2E6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06186",
+      "document:06191",
+      "document:06196",
+      "document:06233",
+      "document:06236",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تصحيح تصوير الاعتراض الحدسي على نفس النفي وعدم مساواته بمجرد غياب دليل",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "47 إذن النقض الحدسي يغير موضوع القضية أو يرجع إلى نتيجتها (بالاستناد إلى الخطوة 43، الخطوة 44، الخطوة 45، الخطوة 46).",
+        "new": "47 الاعتراض الحدسي على رفع نفي نفس المحمول يتوجه الى قوة الحصر في م2 وتعيين المحمول وحده لا يثبت هذا الحصر وفي القضية الحالية يستند استخراج الايجاب الى م2 والخطوات2 و7 الى12 ويتميز هذا الموضع من نفي قيام دليل على السلب في43 الى45 (جهة استناد م2 وت5 و2 و7 الى12 و43 الى46)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06240",
+    "para_id": "0DAB9AB4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06178",
+      "document:06186",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "فصل تعين قيمة الحكم عن ثبوت الثنائية في كل دلالة منطقية",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "50 إن كانت مضبوطة فالحُكْمُ يرجع إلى إثبات درجة معينة أو سلبها في جهة معينة (بالاستناد إلى ت2)، فيعود م1 داخل رتبة الدرجة (بالاستناد إلى م1).",
+        "new": "50 ضبط الدرجة يعين محمولا للحكم على تلك الدرجة ومادة ثنايية الحكم عليه هي م2 في الجهة المعينة وضبط الدلالة وحده لا يستخرج قانون الحصر للقضية الاصلية او لكل رتبة تقويم (خطوة ت2 وم2 و2)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06242",
+    "para_id": "2CC19104",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06186",
+      "document:06189",
+      "document:06196",
+      "document:06240",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "منع تعميم القواعد الكلاسيكية بواسطة تعين الدرجات مع صيانة منطوق القضية",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "52 إذن المنطق المتدرج لا ينقض القضية إلا بتغيير معنى ",
+        "new": "52 محل تطبيق البرهان في النسق المتدرج هو عين القضية التي ثبت لها الحصر م2 ورفع سلبها في5 ومن هذا المقدار تنتج الخطوة12 ولا ينقل حكمه الى تقويم اخر بمجرد وصف قيمته بالتعين (نتيجة2 و5 و12 و48 الى51)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أو برَفْعِ تعين الحكم (بالاستناد إلى الخطوة 48، الخطوة 49، الخطوة 50، الخطوة 51).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06245",
+    "para_id": "5174B8E6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06173",
+      "document:06174",
+      "document:06189",
+      "document:06191",
+      "document:06196",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تصحيح الاكتفاء بم1 وحدها مع بيان مادة الانتاج الفعلية",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "55 فإن قَبِلَ م1 عاد البرهان (بالاستناد إلى م1، الخطوة 53، الخطوة 54)، وإن رَفَعَها تبدل معنى السلب المقابل للإيجاب في هذا النسق (بالاستناد إلى الخطوة 53، الخطوة 54) (حصر).",
+        "new": "55 اذا حفظ الاعتراض م1 وم2 في عين القضية وقام فرض5 استخرج الايجاب بطريق7 الى12 واذا نازع في احدى المادتين تعين محل المنازعة في تلك المقدمة واستقلال معناها عن مقدمات ساير الانساق (خطوة م1 وم2 و5 و7 الى12)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06280",
+    "para_id": "4405CC84",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06182",
+      "document:06186",
+      "document:06189",
+      "document:06194",
+      "document:06196",
+      "document:06237",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين محل الاعتراض الحدسي الحقيقي وحفظ قوة الجواب في مبناه المثبت",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: نفي النفي الحدسي إذا تعلق بطريق البرهان أو نفي الاستحالة فهو حكمٌ آخر (بالاستناد إلى الخطوة 43، الخطوة 44، الخطوة 45)، وإذا تعلق برَفْعِ السلب التام عن نفس المحل والمحمول و",
+        "new": "الجواب رفع نفس السلب المعين في ت5 هو محل النزاع الحدسي ايضا والمستند المنتج للايجاب في هذا البرهان قسمة2 من م2 مع الفرض5 ورد الفرع السالب في10 فيتعين الاعتراض في عموم قبول م2 وتبقى صورة الانتاج من تلك المادة متحققة في12 (رد م2 وت5 و2 و5 و7 الى12 و43 الى47)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عاد إلى البرهان (بالاستناد إلى الخطوة 43، الخطوة 46، الخطوة 47) (حصر).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06282",
+    "para_id": "31D88923",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06186",
+      "document:06191",
+      "document:06196",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "فصل خلاف قانون الحصر عن مجرد تغيير الالفاظ",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: القضية مشروطة بقبول م2 في جهة الحكم المتعينة (بالاستناد إلى م2)، ومَنْ رَفَعَ م2 غَيَّرَ معنى الحكم التام في هذا النسق (بالاستناد إلى م2).",
+        "new": "الجواب القضية في هذا النسق تستعمل م2 كما صرحت قسمة2 ونقض قبول م2 يتوجه الى ذلك المستند نفسه ولا يثبت حصر كل منطق بمجرد ضبط موضوعه ومحموله وجهته (رد م2 و2 و7 الى12)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06284",
+    "para_id": "5314F44E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06174",
+      "document:06186",
+      "document:06196",
+      "document:06240",
+      "document:06242",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "مطابقة جواب المنطق المتدرج لتحرير اصله في الخطوات",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الدرجة إن ضُبِطَتْ صارت محلاً لحكم معين (بالاستناد إلى الخطوة 48، الخطوة 49، الخطوة 50)، وإن لم تُضْبَطْ لم يبقَ حكمٌ تامٌ بسلب السلب (بالاستناد إلى الخطوة 48، الخطوة 49، الخطوة 51، الخطوة 52) (حصر).",
+        "new": "الجواب تعيين الدرجة يثبت جهة الموضوع الذي يفحص فيها الحكم وثنايية تقويم ذلك الحكم تتبع م2 في الموضع الذي تقرر فيه وعند ثبوتها يجري انتاج12 من نفس مادته كما بينت50 و52 (رد م2 و2 و12 و50 و52)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06286",
+    "para_id": "5A4A40E7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06173",
+      "document:06174",
+      "document:06189",
+      "document:06191",
+      "document:06196",
+      "document:06245",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين شروط انطباق الرد على اعتراض منطق اجتماع النقيضين",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: هذا يرفع م1 التي بها معنى التقابل في هذه القضية (وهذا يخالف م1)، فيكون تبديل نسق لا نقضاً داخلياً (بالاستناد إلى الخطوة 53، الخطوة 54، الخطوة 55، الخطوة 56).",
+        "new": "الجواب اجتماع الاثبات والسلب في عين الجهة ينازع م1 ومادة برهاننا قسمة م2 مع رد السلب المعين بموجب5 فلا يستخرج الالزام لمن ينازع تلك المواد من مجرد اختلاف اسم منطقه (رد م1 وم2 و5 و7 الى12 و53 الى55)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06312",
+    "para_id": "2A624346",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06306",
+      "document:06308",
+      "document:03209",
+      "document:03216",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف الاحالة الذاتية الى ت5 من برهانها ورد المادة الى التوقف المثبت",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت5* التعريف غير مثبت سابقاً وسيثبت بالخلف: الشرط هو ما يتوقف عليه ثبوت المشروط في جهة معينة، وإثباته: لنفرض شرطاً لا يتوقف عليه المشروط في تلك ",
+        "new": "ت5 الشرط هو ما يتوقف عليه ثبوت المشروط في جهة معينة ومادة التوقف هي م2 وت1 فاذا فرض ش شرطا لم مع حفظ م بعد رفع ش اجتمع نفس التوقف المفروض مع ما يبطله في الجهة نفسها وتسمى النسبة المثبتة شرطية ويعمل اسمها بعد تعيين هذه المادة (تعريف لازم م2 وت1)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، فإما أن يتوقف عليه أو لا يتوقف، (حصر). فإن توقف عليه ثبت الحد (بالاستناد إلى ت5)، وإن لم يتوقف عليه لم يكن شرطاً له، فيلزم شرطٌ ولا شرطٌ (وهذا يخالف ت1 وم1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06313",
+    "para_id": "16BBAF78",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06306",
+      "document:06308",
+      "document:06312",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف الاحالة الذاتية الى ت6 مع حفظ تعريفها واستنادها المباشر",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6* التعريف غير مثبت سابقاً وسيثبت بالخلف: المشروط هو ما لا يحفظ ثبوته في جهة معينة مع رَفْعِ شرطه في تلك ",
+        "new": "ت6 المشروط هو ما لا يحفظ ثبوته في جهة معينة مع رفع شرطه في تلك الجهة وقد تعينت نسبة التوقف في م2 وت1 ففرض حفظ ثبوته مع الرفع يحقق مادة رد التوقف نفسه ويعمل اسم المشروط في صاحب هذه النسبة (تعريف لازم م2 وت1 وت5)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، وإثباته: لنفرض مشروطاً يحفظ ثبوته مع رَفْعِ شرطه في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها، فإما أن يحفظ ثبوته أو لا يحفظ، (حصر). فإن حفظ بلا شرطه لم يكن مشروطاً به، وإن لم يحفظ ثبت الحد (بالاستناد إلى ت6)، فيلزم مشروطٌ ولا مشروطٌ (وهذا يخالف ت5 وم1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06321",
+    "para_id": "6EB38AB9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06320",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "الاستغناء عن حصر يخلط الزمان بالرتبة",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 نفي السبق الرتبي مع حفظ الشرطية لا يخلو من ثلاثة أقسام: أ أن يحفظ م مع رَفْعِ ش، ب أن يحصل م قبل ش، ج أن يحصل م مع ش بلا توقف (حصر).",
+        "new": "7 نحفظ من فرض6 نفس شرطية ش لم في ج ونفصل عنها نفي التقدم الرتبي الذي ضم اليها في ذلك الفرض (تحليل الفرض6)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06322",
+    "para_id": "78DDC275",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06316",
+      "document:06317",
+      "document:06321",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حفظ الموجب من فرض الشرطية دون استحداث قسمة",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 في القسم أ يبطل كون م متوقفاً على ش لأن م حفظ بلا ش (بالاستناد إلى ت1) (وهذا يخالف م1).",
+        "new": "8 من الشرطية المحفوظة في7 ثبت توقف م على ش في ج بالخطوة2 وامتنع حفظ م مع رفع ش بحسب3 (خطوة2 و3 و7)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06323",
+    "para_id": "6E79E807",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06318",
+      "document:06322",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات عين الرتبة من مادة التوقف المستقلة عن اسمها",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 في القسم ب يبطل كون م متوقفاً على ش لأن المتوقف حصل قبل ما به توقفه (بالاستناد إلى ت1) (وهذا يخالف م1).",
+        "new": "9 نسبة ش الى م من جهة التوقف المثبت في8 هي نفس النسبة المسماة تقدما رتبيا في4 فثبت هذا التقدم من مادته (خطوة4 و8)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06324",
+    "para_id": "55C7598A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06320",
+      "document:06323",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين وحدة الموضوع والجهة في طرفي المحال",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 في القسم ج يبطل كون ش شرطاً لأن المعية فرضت بلا توقف (بالاستناد إلى ت5) (وهذا يخالف م1).",
+        "new": "10 ونفي التقدم الرتبي في6 يرفع نفس النسبة المثبتة في9 مع حفظ ش وم وج (خطوة6 و9)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06325",
+    "para_id": "5BC2ECDB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06320",
+      "document:06323",
+      "document:06324",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اجراء النفي على شاهده دون دعوى حصر زماني",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 إذن نفي السبق الرتبي مع حفظ الشرطية ينتج شرطاً ولا شرطاً أو توقفاً ولا توقفاً في ",
+        "new": "11 فيعمل نفي النسبة المعطى في6 على تحققها المثبت في9 فيلزم المحال من نفس مادة الشرطية ونفي رتبتها (خطوة6 و9 و10)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (بالاستناد إلى الخطوة 7، الخطوة 8، الخطوة 9، الخطوة 10).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06326",
+    "para_id": "600572B6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06319",
+      "document:06323",
+      "document:06325",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حفظ الدليل الموجب عند رد الفرض وعدم تحويل الرد الى مولد للموجب",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 فرض 6 باطل (بالاستناد إلى الخطوة 11) (وهذا يخالف م1).",
+        "new": "12 فيرد فرض6 بهذا المحال ويبقى موجب التقدم ثابتا بطريق5 و9 قبل رد ذلك الفرض (نتيجة5 و9 و11)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06331",
+    "para_id": "1BF10D4F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:03223",
+      "document:03224",
+      "document:06308",
+      "document:06310",
+      "document:06311",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اسناد امكان المعية الى شاهد سابق مثبت عوض الاكتفاء باختلاف التعريفين",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 قد يحفظ التوقف مع المعية الزمانية لأن حفظ م في ج يمتنع مع رَفْعِ ش في ج، وإن لم يكن ش حادثاً قبل م زماناً (بالاستناد إلى ت1، ت3، ت4).",
+        "new": "17 قد يحفظ التوقف مع المعية الزمانية وقد ثبت شاهد ذلك في لازمة عدم الزمانية من التعريف12 الخطوة12 حيث يحفظ القيد مع مقيده في ابتدا واحد وتثبت نسبة التوقف من جهة عدم بقا المقيد مع رفع قيده (خطوة ت1 وت3 وت4 والتعريف12 اللازمة12 و13)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06336",
+    "para_id": "4DDA0599",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06312",
+      "document:06313",
+      "document:06335",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات ملاك شرطية الجزء مباشرة مع حفظ جهة التركيب",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 الجزء المأخوذ شرطاً إما يحفظ المشروط مع رَفْعِهِ أو لا يحفظ (حصر).",
+        "new": "22 الجز الماخوذ شرطا يحفظ نسبة توقف المشروط عليه في جهة الجزيية المفروضة لان حذف الجز المقوم يرفع المجموع بما هو هذا المجموع (خطوة ت5 وت6 و21)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06337",
+    "para_id": "4015AE00",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06308",
+      "document:06336",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تعيين مادة الرد في الجزء المفروض شرطا",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 إن حفظ المشروط مع رَفْعِهِ لم يكن شرطاً (بالاستناد إلى ت5).",
+        "new": "23 لو حفظ المشروط بعينه بعد رفع هذا الجز المقوم لوقع ما يرفعه توقف22 في الجهة نفسها فيرد هذا الفرض باعمال النفي على شاهده (خطوة22 وت1)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06338",
+    "para_id": "1AC113AA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06318",
+      "document:06336",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات رتبة الجزء من نفس موجب التوقف دون تردد في الحصر",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 إن لم يحفظ المشروط مع رَفْعِهِ ثبت تقدمه الرتبي من جهة عدم الاستغناء عنه (بالاستناد إلى ت3).",
+        "new": "24 وثبوت توقف22 هو مادة التقدم الرتبي في4 فيثبت تقدم الجز من تلك الجهة مع بقا عدم استغنا المشروط عنه (خطوة4 و22 وت3)"
+      }
+    ]
+  },
+  {
+    "locator": "document:06351",
+    "para_id": "2BB2DD5B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06308",
+      "document:06311",
+      "document:06312",
+      "document:06319",
+      "document:06322",
+      "document:06323",
+      "document:06326",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "تصحيح الرد على تاخر الشرط دون خلط جهة الرتبة بترتيب الازمنة",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن تأخر في ",
+        "new": "الجواب التاخر الزماني يفحص من جهة الحدوث والرتبة المثبتة هنا من جهة التوقف فاذا حفظ التوقف في عين الجهة جرى موجب5 و9 واذا حفظ المشروط بعينه مع رفع ش ردت شرطية ش بت1 وت5 (رد ت1 وت4 وت5 والخطوات5 و8 الى12)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "التي بها فرض شرطاً لزم حصول المشروط قبل ما يتوقف عليه فبَطَلَ التوقف (بالاستناد إلى الخطوة 7، الخطوة 9)، وإن كان في جهة أخرى خرج عن محل البرهان (بالاستناد إلى الخطوة 7، الخطوة 9) (حصر).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06355",
+    "para_id": "03DA81B9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06308",
+      "document:06309",
+      "document:03209",
+      "document:03236",
+      "document:04330",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف استلزام التسلسل من التوقف المتبادل وحده مع تعيين جهة الارجاع الى ق5",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: إن كان التوقف من ",
+        "new": "الجواب يفصل في التوقف المتبادل بين جهة لزوم كل طرف لثبوت الاخر وبين جهة التقوم الممنوعة بالدور في ق5 فتلازم الرفع وحده يحفظ نسبتي توقف ولا يستخرج اللاتناظر الصارم من مجرد ذلك التلازم ويستعمل حكم ق5 في نفس العلاقة القوامية التي يثبت عليها مستنده (رد ت1 وت2 والتعريف12 ت3 واعتراض التلازم المطلق فيه)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها فهو دور وتسلسل في ما به القوام وقد بَطَلَ في القضية ٥، ويلزم التسلسل أيضاً لأن توقف كل واحد على سابق بلا انتهاء يمنع ثبوت ما به القوام، والتسلسل محال (بالاستناد إلى ق5)، وإن اختلفت ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "فلا دور ولا تسلسل ولا نقض لأن البرهان مقيد ب",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "(بالاستناد إلى ق5) (حصر).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:06360",
+    "para_id": "3E6A2505",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:06308",
+      "document:06310",
+      "document:06312",
+      "document:06359",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "حذف التعارض المصطنع بين العلامية والشرطية مع حفظ فرق جهة الدليل والقوام",
+    "dependent_review": "review/definitions-and-classical-logic.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الشرط في هذا البرهان فهو ما يتوقف عليه المشروط، فإذا صار علامة فقد خرج عن الحد (بالاستناد إلى ت5).",
+        "new": "الشرطية هي نسبة التوقف المعينة في ت5 والعلامية وظيفة دلالية فيفحص ثبوت التوقف في جهة العلامة نفسها وقد يثبت لها ملاك الشرط في تلك الجهة على ما بينه الجواب السابق من غير استخراج علية عينية من مجرد الدلالة (رد ت1 وت3 وت5 والجواب السابق)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04361",
+    "para_id": "2F835AC1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04360",
+      "document:04350",
+      "document:04351",
+      "document:03213",
+      "document:03217",
+      "WaslFasl.Q5ClassicalAudit.withdrawal_transitive",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 التوقف القوامي متعد، وإثباته بالخلف: لنفرض م موقوفا على ش، وش موقوفا على ع، ثم لا يكون م موقوفا على ع، (هذا هو فرض الخلف لنقيض المطلوب). فرفع ع يرفع ش بما هو ش، ورفع ش يرفع م بما هو م، فرفع ع يرفع ما به قوام م. فإن بقي م عند رفع ع لزم بقاء م وارتفاع م من ",
+        "new": "2 التوقف القوامي متعد فان توقف م على ش وتوقف ش على ع اخذ رفع ع في عين الباب والجهة فرفع ش بمقتضى التوقف الثاني ثم رفع م بمقتضى التوقف الاول فيثبت ان رفع ع يرفع م وهذا عين ملاك توقف م على ع وتسميته تقدما رتبيا تتبع ثبوت هذا الملاك (نتيجة المسالة 1 وت3 وت5 والتعريف 12 الخطوتان 2 و6)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها (بالاستناد إلى المسألة 1)، (وهذا يخالف م1). وإن قيل لا يبقى ولا يرتفع لزم ارتفاع النقيضين (وهذا يخالف م2). وإن ارتفع ثبت توقف م على ع وثبت تقدم ع على م بحسب التقدم الرتبي، ومع نفيه يلزم ثبوت التقدم وسلبه من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "عينها (بالاستناد إلى ت3)، (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04362",
+    "para_id": "5D3D6691",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04356",
+      "document:04351",
+      "WaslFasl.Q5ClassicalAudit.gift_and_absent_actual_capacity_conflict",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 المعطي القوامي لا يعطي من حيث هو فاقد لجهة الإعطاء، وإثباته بالخلف: لنفرض ش يعطي م جهة تحقق لا تثبت لش من ذاته ولا من أصل سابق ولا من هيئة قوامية حاصلة له، (هذا هو فرض الخلف لنقيض المطلوب). فش إما واجدا لجهة الإعطاء أو فاقد لها، (حصر) (بالاستناد إلى م3). فإن كان واجدا فقد ثبتت له ",
+        "new": "3 المعطي القوامي لا يعطي من حيث هو فاقد لجهة الاعطاء لنفرض ثبوت الافادة القوامية مع نفي جهة الاعطاء الفعلية عن المفيد فمن الافادة المثبتة يثبت له ما به تحصل تلك الافادة بحسب ت9 ومع الفقد المفروض يرفع عين ذلك الثبوت فيعمل الرفع على متعلقه المثبت فيلزم المحال وتثبت جهة الاعطاء على المقدار الذي تحققت به الافادة (نتيجة ت9 وت5)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ". وإن كان فاقدا مع كونه معطيا لزم كون الفاقد واجدا من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "عينها (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04379",
+    "para_id": "3957353D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04345",
+      "document:04355",
+      "document:04356",
+      "document:04362",
+      "WaslFasl.Q5ClassicalAudit.actual_capacity_partition",
+      "WaslFasl.Q5ClassicalAudit.absence_of_independence_preserves_received_capacity",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 ب لنفرض تحقق م0 من فرد وسيط من، فمن إما واجد لجهة الإعطاء من ذاته في هذه ",
+        "new": "14 ب لنفرض تحقق م0 من فرد وسيط من فتفحص جهة الاعطاء الفعلية فيه فان انتفت امتنع ان يعطي بمقتضى المسالة 3 وان ثبتت فثبوتها اما من ذاته او بتوسط سابق او هيئة قوامية بحسب ت9 فحصول الجهة بالفعل محفوظ في الفرعين وتميز جهة حصولها من عين ثبوتها له (حصر م2 وت8 وت9 والمسالة 3)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أو فاقد لها، (حصر) (بالاستناد إلى م3).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04381",
+    "para_id": "29F2C22E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04351",
+      "document:04356",
+      "document:04362",
+      "document:04379",
+      "WaslFasl.Q5ClassicalAudit.gift_and_absent_actual_capacity_conflict",
+      "WaslFasl.Q5ClassicalAudit.mediated_capacity_has_a_distinct_withdrawal_test",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 إن كان فاقدا لها وأعطى م0 فقد أعطى الفاقد من حيث هو فاقد، فيلزم فاقد وواجد لجهة الإعطاء من ",
+        "new": "16 ان كان فاقدا لجهة الاعطاء بالفعل واعطى م0 ثبتت جهة الاعطاء من نفس الافادة ثم رفعت بفرض الفقد فيلزم المحال بالمسالة 3 واذا كانت الجهة حاصلة له بواسطة سابقة فقد ثبت له ما به يعطي ويجري اثر رفع مصدره عند رفع ذلك المصدر في عين الجهة فحصول القدرة بالتوسط يحفظ ثبوتها بالفعل (خطوة ت5 وت9 والمسالة 3 والخطوة 14)"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها (بالاستناد إلى المسألة 3)، (وهذا يخالف م1).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04406",
+    "para_id": "4A5CCAFB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04355",
+      "document:04356",
+      "document:04358",
+      "document:04362",
+      "document:04383",
+      "document:04385",
+      "WaslFasl.Q5ClassicalAudit.actual_capacity_partition",
+      "WaslFasl.Q5ClassicalAudit.absence_of_independence_preserves_received_capacity",
+      "WaslFasl.Q5ClassicalAudit.gift_and_absent_actual_capacity_conflict",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ط: المجموع اللامتناهي: لنفرض أن المجموع اللامتناهي يعطي ما لا يعطيه الفرد، فالمجموع إما واجد لجهة الإعطاء أو فاقد، (حصر) (بالاستناد إلى م3). فإن كان واجدا فجهته إما من غير سابق فيكون أصلا، وإما من سابق فيعود إلى فرد أو خارج، (حصر). وإن كان فاقدا لزم إعطاء الفاقد (بالاستناد إلى برهان امتناع التسلسل الخطوة 18، الخطوة 25).",
+        "new": "اعتراض ط المجموع اللامتناهي يختبر ما ثبت له من جهة الاعطاء فان ثبتت من غير توقف على سابق كان اصلا في بابه بحسب ت8 وان ثبتت بواسطة سابقة كان واجدا لها بالتوسط في عين جهة الافادة وان انتفت بالفعل امتنع الاعطاء بالمسالة 3 وثبوت جهة للمجموع يستند الى عين ما يثبت هيئته وافادته في ت11 (رد ت8 وت9 وت11 والمسالة 3 والخطوتان 18 و20)"
+      }
+    ]
+  },
+  {
+    "locator": "document:04410",
+    "para_id": "2027EA66",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04355",
+      "document:04356",
+      "document:04362",
+      "document:04379",
+      "document:04381",
+      "WaslFasl.Q5ClassicalAudit.absence_of_independence_preserves_received_capacity",
+      "WaslFasl.Q5ClassicalAudit.gift_and_absent_actual_capacity_conflict",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض م: البرهان غير المتناهي: لنفرض نتيجة لا تثبت إلا بدليل، وكل دليل لا يثبت إلا بدليل بلا أصل، فثبوت ",
+        "new": "اعتراض م البرهان غير المتناهي يفحص ثبوت جهة الاثبات لكل واسطة من عين مستندها فاذا ثبتت القضية من مقدمة مبرهنة كان مستندها حاصلا بالواسطة واذا فقدت المقدمة كل ثبوت في تلك الصناعة امتنع جعل فقدها نفس جهة الاثبات للمطلوب فالواسطة المثبتة بغيرها تحفظ جهة الاثبات الثابتة لها وتتميز من المقدمة التي لم يثبت لها ما به تستعمل (رد ت8 وت9 والمسالة 3 والخطوتان 14 و16)"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " إما بلا مثبت أو بوسيط فاقد الثبوت أو بأصل برهاني، (حصر) (بالاستناد إلى م3). فالأول مشروط بلا شرط (بالاستناد إلى ت4). والثاني معط فاقد (بالاستناد إلى ت9، المسألة 3). والثالث يقطع التسلسل (بالاستناد إلى برهان امتناع التسلسل الخطوة 30).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:04415",
+    "para_id": "1E713DBE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:04345",
+      "document:04344",
+      "document:03204",
+      "WaslFasl.Q5ClassicalAudit.simultaneous_denial_and_denial_of_denial_conflict",
+      "review/foundational-review.md"
+    ],
+    "inference_effect": "اثبات الانتقال المباشر وحفظ الفرق بين جهة الاعطاء الحاصلة بالواسطة وبين فقدها بالفعل مع حفظ المطالب العامة",
+    "dependent_review": "review/preliminaries-two.md و review/preliminaries-dependencies.md و القضية 19 بحسب موضع الاستناد",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ص: إنكار م2: لنفرض ارتفاع النقيضين، (هذا هو فرض الخلف لنقيض المطلوب). فإن رفع س ورفع لا س يجمع سلب س وإثبات س في المورد عينه، فيرجع إلى اجتماع النقيضين (بالاستناد إلى م1، م2).",
+        "new": "اعتراض ص ارتفاع النقيضين اذا قصد به في المورد المعين سلب ق وسلب عين هذا السلب اجتمع نفي ق مع نفي نفيها فيعمل الثاني على الاول فيلزم المحال من عين النفيين واما اثبات احد طرفي ق ونفيها بعمومه فجهة استناده م2 ولا يستخرج من مجرد رد اجتماعهما (رد م2 وم1 والتعريف 12 م2)"
+      }
+    ]
   }
 ]

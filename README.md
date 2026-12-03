@@ -8,6 +8,8 @@
 | `review/REVISION-PLAN.md` | خطة إصلاح جميع نطاقات الكتاب وترتيب التحقّق منها |
 | `review/preliminaries.md` | مراجعة باب القبليات من المدخل إلى قبلي ٣ وسجلّ براهينه وتبعياته |
 | `review/proposition-23.md` | تحرير اقسام القضية 23 ومقادير التحقق وسجل المطالب العامة |
+| `review/foundational-review.md` | تحرير المواضع التاسيسية والواقعية والرتبة والحس والمنطق مع دفاترها التفصيلية |
+| `review/foundational-edits.tsv` و`review/foundational-dependencies.tsv` و`review/foundational-verification.json` | مراسي التحرير وتبعياته ومطابقة المطالب ونسخة وورد |
 | `review/q23-coverage.tsv` و`review/q23-dependencies.tsv` و`review/q23-verification.json` | جرد نطاق القضية وتبعياتها وفحوص نسخة وورد |
 | `source/r2.docx` | الاصل المحفوظ في Git عند الوسم `original` مع بصمة في `source/SHA256SUMS` |
 | `edits/r2-reviewed.docx` | نسخة وورد بتعديلات هذه المرحلة |
