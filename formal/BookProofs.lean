@@ -10338,3 +10338,99 @@ theorem nonsequential_unbounded_domain_has_no_finite_cover {A : Type}
   exact ⟨unbounded, noContinuation⟩
 
 end WaslFasl.NumericalExtentAudit
+
+namespace WaslFasl.ConnectionFourteenAudit
+
+def Invariant {Stage State : Type} (state : Stage → State) : Prop :=
+  ∀ a b, state a = state b
+
+def VariableState {Stage State : Type} (state : Stage → State) : Prop :=
+  ∃ a b, state a ≠ state b
+
+theorem variability_refutes_invariance {Stage State : Type} (state : Stage → State)
+    (varies : VariableState state) : ¬ Invariant state := by
+  intro fixed
+  obtain ⟨a, b, different⟩ := varies
+  exact different (fixed a b)
+
+theorem denied_variability_implies_invariance {Stage State : Type}
+    (state : Stage → State) (split : ∀ a b, state a = state b ∨ state a ≠ state b)
+    (noVariation : ¬ VariableState state) : Invariant state := by
+  intro a b
+  cases split a b with
+  | inl same => exact same
+  | inr different => exact False.elim (noVariation ⟨a, b, different⟩)
+
+theorem no_outside_intrinsic_and_relational_variation
+    {Stage State RelationState : Type} (state : Stage → State)
+    (relationState : Stage → RelationState)
+    (first : VariableState state ∨ ¬ VariableState state)
+    (second : VariableState relationState ∨ ¬ VariableState relationState) :
+    ¬ (¬ (VariableState state ∧ VariableState relationState) ∧
+       ¬ (VariableState state ∧ ¬ VariableState relationState) ∧
+       ¬ (¬ VariableState state ∧ VariableState relationState) ∧
+       ¬ (¬ VariableState state ∧ ¬ VariableState relationState)) :=
+  WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves first second
+
+theorem actual_source_may_be_invariant_with_variable_relation :
+    ∃ (actual : Bool → Prop) (intrinsic relationState : Bool → Bool),
+      (∀ s, actual s) ∧ Invariant intrinsic ∧ VariableState relationState := by
+  refine ⟨fun _ => True, fun _ => false, fun s => s, ?_, ?_, ?_⟩
+  · intro s
+    exact True.intro
+  · intro a b
+    rfl
+  · exact ⟨false, true, Bool.noConfusion⟩
+
+theorem actual_source_cannot_strictly_ground_all_actuality
+    {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a) :
+    ¬ ∃ source, actual source ∧ (∀ item, actual item → prior source item) := by
+  intro total
+  obtain ⟨source, present, universal⟩ := total
+  exact irrefl source (universal source present)
+
+theorem effective_universal_source_impossible
+    {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (efficacy : ∀ source item, prior source item → actual item → actual source)
+    (inhabited : ∃ item, actual item) :
+    ¬ ∃ source, ∀ item, actual item → prior source item := by
+  intro total
+  obtain ⟨source, universal⟩ := total
+  obtain ⟨item, present⟩ := inhabited
+  have sourcePresent := efficacy source item (universal item present) present
+  exact irrefl source (universal source sourcePresent)
+
+theorem a_distinct_actual_ground_need_not_precede_itself :
+    ∃ (actual : Bool → Prop) (prior : Bool → Bool → Prop),
+      (∀ a, actual a) ∧ (∀ a, ¬ prior a a) ∧
+      (∀ a b c, prior a b → prior b c → prior a c) ∧ prior false true := by
+  refine ⟨fun _ => True, fun a b => a = false ∧ b = true, ?_, ?_, ?_, ⟨rfl, rfl⟩⟩
+  · intro a
+    exact True.intro
+  · intro a both
+    exact Bool.noConfusion (both.1.symm.trans both.2)
+  · intro a b c ab bc
+    exact False.elim (Bool.noConfusion (ab.2.symm.trans bc.1))
+
+theorem no_outside_actual_and_total_source {A : Type}
+    (actual : A → Prop) (prior : A → A → Prop) (source : A)
+    (first : actual source ∨ ¬ actual source)
+    (second : (∀ item, actual item → prior source item) ∨
+      ¬ (∀ item, actual item → prior source item)) :
+    ¬ (¬ (actual source ∧ (∀ item, actual item → prior source item)) ∧
+       ¬ (actual source ∧ ¬ (∀ item, actual item → prior source item)) ∧
+       ¬ (¬ actual source ∧ (∀ item, actual item → prior source item)) ∧
+       ¬ (¬ actual source ∧ ¬ (∀ item, actual item → prior source item))) :=
+  WaslFasl.ExplicitDivisionAudit.no_outside_four_leaves first second
+
+theorem no_actuality_without_source_actuality_for_strict_ground
+    {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (efficacy : ∀ a b, prior a b → actual b → actual a)
+    {a b : A} (missing : ¬ actual a) (effect : actual b) :
+    ¬ prior a b := by
+  intro edge
+  exact missing (efficacy a b edge effect)
+
+end WaslFasl.ConnectionFourteenAudit
