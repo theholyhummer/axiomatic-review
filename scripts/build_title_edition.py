@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an editable inner title page in a publication copy without moving source anchors."""
+"""Generate the editable inner title page in the reviewed manuscript without moving source anchors."""
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
@@ -10,7 +10,6 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'edits/r2-reviewed.docx'
-OUT = ROOT / 'edits/r2-with-title-page.docx'
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14 = '{http://schemas.microsoft.com/office/word/2010/wordml}'
 DOC = 'word/document.xml'
@@ -137,7 +136,6 @@ def main():
     """One-time migration, and reproducible refreshes from the original ledger."""
     from apply_verified_edits import apply_edits
     import json
-    import shutil
     from normalize_proof_prose import normalize_proof_prose
     source = ROOT/'source/r2.docx'
     assert hashlib.sha256(source.read_bytes()).hexdigest() == '326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
@@ -209,9 +207,7 @@ def main():
         print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
         print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
     staging.replace(SOURCE)
-    shutil.copyfile(SOURCE,OUT)
-    assert SOURCE.read_bytes()==OUT.read_bytes()
-    print('Integrated title into edits/r2-reviewed.docx; legacy publication copy is identical.')
+    print('Integrated title into edits/r2-reviewed.docx; sole reviewed Word output.')
     print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())
 
 if __name__=='__main__':
