@@ -11476,3 +11476,156 @@ theorem alternative_condition_cannot_lose_all_members {R I : Type}
   exact missing i hi
 
 end WaslFasl.TenTwentyJointAudit
+
+namespace WaslFasl.ObligationsSecondPass
+
+theorem rank_deficit {A : Type} (absolute : A → Prop) (a : A)
+    (unique : ∀ x, absolute x → x = a) :
+    ∀ x, x ≠ a → ¬ absolute x := by
+  intro x different abs
+  exact different (unique x abs)
+
+theorem no_reply_erases_rank_deficit {W A : Type}
+    (absolute : W → A → Prop) (base reply : W → Prop) (a : A)
+    (unique : ∀ w, base w → ∀ x, absolute w x → x = a)
+    (other : A) (different : other ≠ a)
+    (erases : ∀ w, base w → reply w → absolute w other) :
+    ¬ ∃ w, base w ∧ reply w := by
+  intro contrary
+  obtain ⟨w,b,t⟩ := contrary
+  exact rank_deficit (absolute w) a (unique w b) other different (erases w b t)
+
+def shift (n : Nat) : Nat := Nat.succ n
+
+theorem shift_injective : ∀ a b, shift a = shift b → a = b :=
+  fun _ _ h => Nat.succ.inj h
+
+theorem shift_surjective : ∀ m : Nat, m ≠ 0 → ∃ a : Nat, shift a = m := by
+  intro m
+  exact Nat.casesOn (motive := fun k => k ≠ 0 → ∃ a : Nat, shift a = k) m
+    (fun no => False.elim (no rfl))
+    (fun n _ => ⟨n, rfl⟩)
+
+open WaslFasl.FoundationCutReconstruction
+
+theorem originless_exact_equations :
+    (∀ n : Nat, (True : Prop) ↔
+      Step (fun _ : Nat => False) (fun r p : Nat => p = r.succ) id (fun _ => True) n) ∧
+    (∀ n : Nat, (False : Prop) ↔
+      Step (fun _ : Nat => False) (fun r p : Nat => p = r.succ) id (fun _ => False) n) := by
+  constructor
+  · intro n
+    constructor
+    · intro _
+      exact Or.inr ⟨n, rfl, fun _ _ => True.intro⟩
+    · intro _
+      exact True.intro
+  · intro n
+    constructor
+    · intro impossible
+      exact False.elim impossible
+    · intro step
+      rcases step with impossible | ⟨r, _, all⟩
+      · exact impossible
+      · exact all r.succ rfl
+
+-- Semantic first-order expressions. Old atoms include equality and arbitrary
+-- old relation interpretations applied to terms; target atoms use the new
+-- unary predicate. Quantifier semantics reassigns the bound variable.
+inductive ScopedFormula (D : Type) where
+  | old : ((Nat → D) → Prop) → ScopedFormula D
+  | target : ((Nat → D) → D) → ScopedFormula D
+  | bottom : ScopedFormula D
+  | both : ScopedFormula D → ScopedFormula D → ScopedFormula D
+  | either : ScopedFormula D → ScopedFormula D → ScopedFormula D
+  | implies : ScopedFormula D → ScopedFormula D → ScopedFormula D
+  | all : ScopedFormula D → ScopedFormula D
+  | exists_ : ScopedFormula D → ScopedFormula D
+
+def push {D : Type} (d : D) (e : Nat → D) : Nat → D
+  | 0 => d
+  | n+1 => e n
+
+def truth {D : Type} (P : D → Prop) (e : Nat → D) : ScopedFormula D → Prop
+  | .old a => a e
+  | .target t => P (t e)
+  | .bottom => False
+  | .both a b => truth P e a ∧ truth P e b
+  | .either a b => truth P e a ∨ truth P e b
+  | .implies a b => truth P e a → truth P e b
+  | .all a => ∀ d, truth P (push d e) a
+  | .exists_ a => ∃ d, truth P (push d e) a
+
+def OldOnly {D : Type} : ScopedFormula D → Prop
+  | .old _ => True
+  | .target _ => False
+  | .bottom => True
+  | .both a b | .either a b | .implies a b => OldOnly a ∧ OldOnly b
+  | .all a | .exists_ a => OldOnly a
+
+theorem quantified_invariance {D : Type} (f : ScopedFormula D) (h : OldOnly f)
+    (P Q : D → Prop) (e : Nat → D) : truth P e f ↔ truth Q e f := by
+  induction f generalizing e with
+  | old _ => exact Iff.rfl
+  | target _ => exact False.elim h
+  | bottom => exact Iff.rfl
+  | both _ _ left right =>
+    exact ⟨fun v => ⟨(left h.1 e).mp v.1, (right h.2 e).mp v.2⟩,
+      fun v => ⟨(left h.1 e).mpr v.1, (right h.2 e).mpr v.2⟩⟩
+  | either _ _ left right =>
+    exact ⟨Or.imp (left h.1 e).mp (right h.2 e).mp,
+      Or.imp (left h.1 e).mpr (right h.2 e).mpr⟩
+  | implies _ _ left right =>
+    exact ⟨fun v a => (right h.2 e).mp (v ((left h.1 e).mpr a)),
+      fun v a => (right h.2 e).mpr (v ((left h.1 e).mp a))⟩
+  | all _ inner =>
+    exact ⟨fun v d => (inner h (push d e)).mp (v d),
+      fun v d => (inner h (push d e)).mpr (v d)⟩
+  | exists_ _ inner =>
+    constructor
+    · intro v
+      obtain ⟨d, a⟩ := v
+      exact ⟨d, (inner h (push d e)).mp a⟩
+    · intro v
+      obtain ⟨d, a⟩ := v
+      exact ⟨d, (inner h (push d e)).mpr a⟩
+
+def Satisfies {D : Type} (Γ : ScopedFormula D → Prop) (P : D → Prop)
+    (e : Nat → D) : Prop := ∀ f, Γ f → truth P e f
+
+theorem arbitrary_expansions {D : Type} (Γ : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D) (base : Satisfies Γ P e)
+    (free : ∀ f, Γ f → OldOnly f) :
+    ∀ Q : D → Prop, Satisfies Γ Q e := by
+  intro Q f member
+  exact (quantified_invariance f (free f member) P Q e).mp (base f member)
+
+theorem existence_does_not_designate {D : Type} (Γ : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D) (base : Satisfies Γ P e)
+    (free : ∀ f, Γ f → OldOnly f) (designated other : D)
+    (different : designated ≠ other) :
+    ∃ Q : D → Prop, Satisfies Γ Q e ∧ (∃ d, Q d) ∧ ¬ Q designated := by
+  refine ⟨fun d => d = other, arbitrary_expansions Γ P e base free _, ⟨other,rfl⟩, ?_⟩
+  exact different
+
+-- Arbitrarily many predicates of the full observation bundle preserve
+-- both worlds if the bundle itself is identical. No finiteness assumption.
+theorem bundle_preserves_negative {W O I : Type}
+    (observe : W → O) (extra : I → O → Prop) (target : W → Prop)
+    (first second : W) (same : observe first = observe second)
+    (all : ∀ i, extra i (observe first)) (absent : ¬ target second) :
+    (∀ i, extra i (observe second)) ∧
+      ¬ (∀ w, (∀ i, extra i (observe w)) → target w) := by
+  have preserved : ∀ i, extra i (observe second) := by
+    intro i
+    exact same ▸ all i
+  exact ⟨preserved, fun entails => absent (entails second preserved)⟩
+
+theorem bundle_preserves_positive {W O I : Type}
+    (observe : W → O) (extra : I → O → Prop) (target : W → Prop)
+    (first : W) (all : ∀ i, extra i (observe first)) (holds : target first) :
+    ¬ (∀ w, (∀ i, extra i (observe w)) → ¬ target w) := by
+  intro denies
+  exact denies first all holds
+
+end WaslFasl.ObligationsSecondPass
