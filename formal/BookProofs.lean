@@ -9063,9 +9063,9 @@ theorem distinct_intensions_can_apply_to_same_ungrounded_subject :
     True.intro, rfl, ⟨false, True.intro, fun h => Bool.noConfusion h⟩, fun _ h => h⟩
 
 theorem actual_inherence_excludes_bearerless_accident
-    {Object : Type} {support : Object → Object → Prop} {attribute : Object}
-    (inherence : ∃ bearer, support attribute bearer) :
-    ¬ (∀ bearer, ¬ support attribute bearer) := by
+    {Object : Type} {support : Object → Object → Prop} {item : Object}
+    (inherence : ∃ bearer, support item bearer) :
+    ¬ (∀ bearer, ¬ support item bearer) := by
   intro noBearer
   obtain ⟨bearer, relation⟩ := inherence
   exact noBearer bearer relation
