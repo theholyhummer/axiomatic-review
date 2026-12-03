@@ -1,0 +1,119 @@
+
+namespace WaslFasl.ConcurrentSpecification
+
+theorem self_specification_impossible {A : Type}
+    (specifies : A → A → Prop) (wf : WellFounded specifies)
+    (x : A) : ¬ specifies x x := by
+  induction x using wf.induction with
+  | h x ih =>
+    intro loop
+    exact ih x loop loop
+
+theorem concurrent_root {A : Type} (occurs priorSufficient : A → Prop)
+    (specifies : A → A → Prop) (wf : WellFounded specifies)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (dependent : ∀ x, occurs x → ¬ priorSufficient x →
+      ∃ y, specifies y x ∧ occurs y) :
+    ∀ x, occurs x → ∃ r, occurs r ∧ priorSufficient r := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro hx
+    cases split (priorSufficient x) with
+    | inl enough => exact ⟨x,hx,enough⟩
+    | inr notEnough =>
+      obtain ⟨y,hy,oy⟩ := dependent x hx notEnough
+      exact ih y hy oy
+
+-- A jointly sufficient collection is used, not a single predecessor.
+theorem all_fixed_from_complete_transfer {A W : Type}
+    (actual : W → A → Prop) (history : W → Prop) (observed : A → Prop)
+    (prior : A → A → Prop) (wf : WellFounded prior)
+    (explanation : ∀ x, observed x →
+      ∃ basis : A → Prop,
+        (∀ y, basis y → prior y x ∧ observed y) ∧
+        (∀ w, history w → (∀ y, basis y → actual w y) → actual w x)) :
+    ∀ x, observed x → ∀ w, history w → actual w x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro hx w hw
+    obtain ⟨basis,rank,transfer⟩ := explanation x hx
+    apply transfer w hw
+    intro y hy
+    exact ih y (rank y hy).1 (rank y hy).2 w hw
+
+theorem first_unfixed_requires_missing_transfer {A : Type}
+    (actual alternate : A → Prop) (prior : A → A → Prop)
+    (wf : WellFounded prior) (split : ∀ P : Prop, P ∨ ¬ P)
+    (x : A) (hx : actual x) (nx : ¬ alternate x) :
+    ∃ z, actual z ∧ ¬ alternate z ∧
+      ¬ ∃ basis : A → Prop,
+        (∀ y, basis y → prior y z ∧ actual y) ∧
+        ((∀ y, basis y → alternate y) → alternate z) := by
+  have find : ∀ x, actual x → ¬ alternate x →
+      ∃ z, actual z ∧ ¬ alternate z ∧
+        (∀ y, prior y z → actual y → alternate y) := by
+    intro c
+    induction c using wf.induction with
+    | h c ih =>
+      intro hc nc
+      cases split (∃ y, prior y c ∧ actual y ∧ ¬ alternate y) with
+      | inl prev =>
+        obtain ⟨y,hy,ay,ny⟩ := prev
+        exact ih y hy ay ny
+      | inr none =>
+        refine ⟨c,hc,nc,?_⟩
+        intro y hy ay
+        cases split (alternate y) with
+        | inl yes => exact yes
+        | inr no => exact False.elim (none ⟨y,hy,ay,no⟩)
+  obtain ⟨z,hz,nz,preserved⟩ := find x hx nx
+  refine ⟨z,hz,nz,?_⟩
+  intro sufficient
+  obtain ⟨basis,rank,transfer⟩ := sufficient
+  apply nz
+  apply transfer
+  intro y hy
+  exact preserved y (rank y hy).1 (rank y hy).2
+
+-- Audit: co-occurrence at one time need not be reflexive rank.
+-- A fixed root can precede a varying concurrent event in rank.
+def sameTime (_ : Bool) : Nat := 0
+def specifies (x y : Bool) : Prop := x = false ∧ y = true
+def actual (w x : Bool) : Prop := x = false ∨ w = true
+
+theorem specifies_wf : WellFounded specifies := by
+  have bottom : Acc specifies false := by
+    constructor
+    intro y hy
+    exact False.elim (Bool.noConfusion hy.2)
+  constructor
+  intro x
+  cases x with
+  | false => exact bottom
+  | true =>
+    constructor
+    intro y hy
+    have eq := hy.1
+    subst y
+    exact bottom
+
+theorem concurrent_root_does_not_fix_effect :
+    WellFounded specifies ∧
+    sameTime false = sameTime true ∧
+    specifies false true ∧
+    (∀ w, actual w false) ∧ actual true true ∧ ¬ actual false true ∧
+    (∀ x, actual true x →
+      (∀ w, actual w x) ∨ ∃ y, specifies y x ∧ actual true y) := by
+  refine ⟨specifies_wf,rfl,⟨rfl,rfl⟩,fun _ => Or.inl rfl,Or.inr rfl,?_,?_⟩
+  · intro h
+    cases h with
+    | inl e => exact Bool.noConfusion e
+    | inr e => exact Bool.noConfusion e
+  · intro x _
+    cases x with
+    | false => exact Or.inl (fun _ => Or.inl rfl)
+    | true => exact Or.inr ⟨false,⟨rfl,rfl⟩,Or.inl rfl⟩
+
+end WaslFasl.ConcurrentSpecification
