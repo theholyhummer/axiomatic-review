@@ -73,3 +73,5 @@ jobs:
           git push origin HEAD:refs/heads/main
 
 # Retry after renaming a reserved Lean token.
+
+# Retry after correcting Lean tactic indentation against the current main.

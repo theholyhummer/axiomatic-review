@@ -66,9 +66,10 @@ theorem isolated_subject_derivable_iff_explicit_material {Node Rule : Type}
   · intro derived
     cases split with
     | inl given => exact given
-    | inr omitted => exact False.elim
-        (no_derivation_from_other_actual_material material actual premise result s
-          contained omitted preserves blocked derived)
+    | inr omitted =>
+      exfalso
+      exact no_derivation_from_other_actual_material material actual premise result s
+        contained omitted preserves blocked derived
   · intro given
     exact least_closed material premise result s (Or.inl given)
 
