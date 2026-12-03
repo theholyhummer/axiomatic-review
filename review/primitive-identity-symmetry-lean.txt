@@ -61,12 +61,12 @@ theorem separating_evidence {A R I : Type}
   | inl yes => exact yes
   | inr no =>
     exfalso
-    apply symmetric_definition_impossible test referent s p q different _ assigned
-    · intro i
+    have sym : ∀ i, test i p ↔ test i q := by
+      intro i
       cases split (test i p ↔ test i q) with
       | inl yes => exact yes
       | inr neq => exact False.elim (no ⟨i,neq⟩)
-    · exact ⟨f,defines⟩
+    exact symmetric_definition_impossible test referent s p q different sym assigned ⟨f,defines⟩
 
 -- Audit only: none is the first occurrence; some false and some true
 -- are two simultaneous later occurrences. Their numerical references
@@ -104,7 +104,9 @@ theorem swap_preserves_occurrence_equality (x y : Option Bool) :
 
 theorem no_middle_occurrence : ∀ x, stage x ≠ 1 := by
   intro x
-  cases x <;> decide
+  cases x with
+  | none => decide
+  | some b => change (2 : Nat) ≠ 1; decide
 
 theorem primitive_reference_breaks_base_symmetry :
     swapOccurrence none = none ∧
@@ -117,3 +119,71 @@ theorem primitive_reference_breaks_base_symmetry :
   exact ⟨rfl,rfl,swap_preserves_stage,no_middle_occurrence,rfl,by decide,by decide⟩
 
 end WaslFasl.PrimitiveIdentitySymmetry
+
+namespace WaslFasl.LocalIdentityDifference
+
+-- The designation rule is tested only on later candidates, and genuine
+-- identity is equality of references. An arbitrary family of conditions
+-- includes any proposed local differentiator.
+theorem repeated_local_material_cannot_designate
+    {A R I : Type} (material : I → A → Prop)
+    (candidate : A → Prop) (refers : A → R)
+    (s : R) (p q : A)
+    (hp : candidate p) (hq : candidate q)
+    (distinct : refers p ≠ refers q)
+    (same : ∀ i, material i p ↔ material i q)
+    (identity : refers p = s) :
+    ¬ ∃ required : I → Prop,
+      ∀ x, candidate x → ((∀ i, required i → material i x) ↔ refers x = s) := by
+  intro claim
+  obtain ⟨required, defines⟩ := claim
+  have allp := (defines p hp).mpr identity
+  have allq : ∀ i, required i → material i q := by
+    intro i r
+    exact (same i).mp (allp i r)
+  exact distinct (identity.trans ((defines q hq).mp allq).symm)
+
+-- A condition first acquired after the original occurrence cannot be a
+-- necessary condition for the original occurrence in its original respect.
+theorem new_condition_not_original_requirement {T : Type}
+    (original condition : T → Prop) (first : T)
+    (actual : original first) (absent : ¬ condition first) :
+    ¬ (∀ t, original t → condition t) := by
+  intro necessary
+  exact absent (necessary first actual)
+
+-- Merely taking a local marker as unique does not determine whether its
+-- bearer has the earlier reference. Two interpretations have the same
+-- local marker and occurrence stages, but differ in the reference map.
+open WaslFasl.PrimitiveIdentitySymmetry
+
+def localMarker (x : Option Bool) : Prop := x = some false
+
+def alternativeRef (x : Option Bool) : Bool := numericalRef (swapOccurrence x)
+
+theorem marker_unique_at_later_stage :
+    stage (some false) = 2 ∧ localMarker (some false) ∧
+    (∀ x, localMarker x → x = some false) ∧ ¬ localMarker none := by
+  exact ⟨rfl,rfl,fun _ h => h,by decide⟩
+
+theorem same_unique_local_marker_allows_opposite_assignments :
+    (∀ x, stage x ≠ 1) ∧
+    numericalRef none = alternativeRef none ∧
+    numericalRef (some false) = numericalRef none ∧
+    alternativeRef (some false) ≠ alternativeRef none ∧
+    numericalRef (some false) ≠ numericalRef (some true) ∧
+    alternativeRef (some false) ≠ alternativeRef (some true) := by
+  exact ⟨no_middle_occurrence,rfl,rfl,by decide,by decide,by decide⟩
+
+-- Two different predicates can be extensionally equivalent at the
+-- selected candidates without a derivation of one from the other.
+theorem identity_predicate_alias_not_independent {A R : Type}
+    (refers : A → R) (s : R) (alias : A → Prop)
+    (equiv : ∀ x, alias x ↔ refers x = s)
+    (p : A)
+    (noIdentity : ¬ refers p = s) :
+    ¬ alias p := by
+  intro a
+  exact noIdentity ((equiv p).mp a)
+
+end WaslFasl.LocalIdentityDifference
