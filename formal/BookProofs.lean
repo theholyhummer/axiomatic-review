@@ -12239,3 +12239,129 @@ theorem shared_mental_content_with_strict_priority :
     exact external True.intro
 
 end WaslFasl.CarrierAndCriterionReconstruction
+
+namespace WaslFasl.ObligationsFifthPass
+
+theorem joint_description_not_unique {A I : Type}
+    (description : I → A → Prop) (s l r : A)
+    (left : ∀ i, description i l) (right : ∀ i, description i r)
+    (distinct : l ≠ r) :
+    ¬ (∀ a, (∀ i, description i a) → a = s) := by
+  intro unique
+  exact distinct ((unique l left).trans (unique r right).symm)
+
+open WaslFasl.FoundationCutReconstruction
+
+theorem originless_all_and_none {N R : Type} (premise : R → N → Prop)
+    (result : R → N) (incoming : ∀ n, ∃ r, result r = n)
+    (nonempty : ∀ r, ∃ n, premise r n) :
+    (∀ n, True ↔ Step (fun _ : N => False) premise result (fun _ => True) n) ∧
+    (∀ n, False ↔ Step (fun _ : N => False) premise result (fun _ => False) n) := by
+  constructor
+  · intro n
+    constructor
+    · intro _
+      obtain ⟨r, hr⟩ := incoming n
+      exact Or.inr ⟨r, hr, fun _ _ => True.intro⟩
+    · intro _
+      exact True.intro
+  · intro n
+    constructor
+    · intro no
+      exact False.elim no
+    · intro st
+      cases st with
+      | inl no => exact no
+      | inr h =>
+        obtain ⟨r, _, all⟩ := h
+        obtain ⟨a, ha⟩ := nonempty r
+        exact all a ha
+
+theorem originless_least_empty {N R : Type} (premise : R → N → Prop)
+    (result : R → N) (nonempty : ∀ r, ∃ n, premise r n) :
+    ∀ n, ¬ Least (fun _ : N => False) premise result n := by
+  intro n holds
+  apply holds (fun _ => False)
+  intro x st
+  cases st with
+  | inl no => exact no
+  | inr h =>
+    obtain ⟨r, _, all⟩ := h
+    obtain ⟨a, ha⟩ := nonempty r
+    exact all a ha
+
+theorem pairwise_discrimination_forces_distinct_content {R C : Type}
+    (content : R → C)
+    (separation : ∀ a b, a ≠ b → ∃ test : C → Prop, test (content a) ∧ ¬ test (content b))
+    {a b : R} (different : a ≠ b) :
+    content a ≠ content b := by
+  intro equal
+  obtain ⟨test, yes, no⟩ := separation a b different
+  exact no (equal ▸ yes)
+
+theorem pairwise_discrimination_refutes_uniformity {R C : Type}
+    (content : R → C)
+    (separation : ∀ a b, a ≠ b → ∃ test : C → Prop, test (content a) ∧ ¬ test (content b))
+    (distinct : ∃ a b : R, a ≠ b) :
+    ¬ (∀ a b, content a = content b) := by
+  intro uniform
+  obtain ⟨a,b,different⟩ := distinct
+  exact pairwise_discrimination_forces_distinct_content content separation different (uniform a b)
+
+open WaslFasl.ObligationsSecondPass
+open WaslFasl.ObligationsThirdPass
+
+theorem free_joint_theory_no_target {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop)
+    (sound : Sound derive) (G H : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D)
+    (base : Satisfies (Joint G H) P e)
+    (freeG : ∀ f, G f → OldOnly f)
+    (freeH : ∀ f, H f → OldOnly f) (t : (Nat → D) → D) :
+    ¬ derive (Joint G H) (.target t) := by
+  apply old_theory_no_designated_derivation derive sound (Joint G H) P e base
+  intro f member
+  cases member with
+  | inl g => exact freeG f g
+  | inr h => exact freeH f h
+
+theorem productive_joint_theory_division {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop)
+    (sound : Sound derive) (G H : ScopedFormula D → Prop)
+    (freeG : ∀ f, G f → OldOnly f)
+    (t : (Nat → D) → D) (produces : derive (Joint G H) (.target t))
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    (¬ ∃ (P : D → Prop) (e : Nat → D), Satisfies (Joint G H) P e) ∨
+    (∃ f, H f ∧ ¬ OldOnly f) := by
+  cases split (∃ (P : D → Prop) (e : Nat → D), Satisfies (Joint G H) P e) with
+  | inr no => exact Or.inl no
+  | inl yes =>
+    obtain ⟨P,e,base⟩ := yes
+    apply Or.inr
+    cases split (∃ f, H f ∧ ¬ OldOnly f) with
+    | inl w => exact w
+    | inr no =>
+      exfalso
+      apply free_joint_theory_no_target derive sound G H P e base freeG _ t produces
+      intro f h
+      cases split (OldOnly f) with
+      | inl yes => exact yes
+      | inr neg => exact False.elim (no ⟨f,h,neg⟩)
+
+-- Arbitrary independent source indices preserve all report-only conditions.
+-- The external truth of their shared content is not one of those conditions.
+theorem arbitrary_reports_allow_denial {I : Type}
+    (reports : I → Prop) (independent : I → I → Prop)
+    (conditions : (I → Prop) → (I → I → Prop) → Prop)
+    (holds : conditions reports independent) :
+    ∃ actual : Prop, conditions reports independent ∧ ¬ actual :=
+  ⟨False, holds, fun f => f⟩
+
+theorem arbitrary_reports_allow_affirmation {I : Type}
+    (reports : I → Prop) (independent : I → I → Prop)
+    (conditions : (I → Prop) → (I → I → Prop) → Prop)
+    (holds : conditions reports independent) :
+    ∃ actual : Prop, conditions reports independent ∧ actual :=
+  ⟨True, holds, True.intro⟩
+
+end WaslFasl.ObligationsFifthPass
