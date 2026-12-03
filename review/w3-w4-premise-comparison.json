@@ -1,0 +1,98 @@
+{
+  "base": "d1569e4f428ac1605e9e0baf78f5d2a724d87bc0",
+  "scope": "Finite tests of the two bridge inferences, not a complete model of the book",
+  "W3": {
+    "stages": [
+      0,
+      1
+    ],
+    "subjects": [
+      "s",
+      "a",
+      "b"
+    ],
+    "actual": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "s",
+        "b"
+      ]
+    ],
+    "predications": [
+      [
+        [
+          "s",
+          0
+        ]
+      ],
+      [
+        [
+          "s",
+          1
+        ]
+      ]
+    ],
+    "inherence": [
+      [
+        [
+          "a",
+          0
+        ]
+      ],
+      [
+        [
+          "b",
+          1
+        ]
+      ]
+    ],
+    "checks": {
+      "sameSubjectActual": true,
+      "relativeAbsenceAndAcquisition": true,
+      "oldAndNewPredication": true,
+      "allInherencesActual": true,
+      "allPredicationsActual": true,
+      "noSameRankOpposite": true,
+      "oneDirectBearerEach": true,
+      "commonDirectBearer": false
+    }
+  },
+  "W4": {
+    "nodes": [
+      "r",
+      "m",
+      "n",
+      "a",
+      "b",
+      "c"
+    ],
+    "rank": {
+      "r": 0,
+      "m": 1,
+      "n": 1,
+      "a": 2,
+      "b": 2,
+      "c": 2
+    },
+    "targets": {
+      "a": "m",
+      "b": "m",
+      "c": "n"
+    },
+    "checks": {
+      "allTargetsMental": true,
+      "targetsActualAndDistinctFromActs": true,
+      "sharedTarget": true,
+      "criterionPrior": true,
+      "nonmentalSourcePrior": true,
+      "strictTransitive": true,
+      "occurrenceInsufficient": true,
+      "coarseInsufficient": true,
+      "fineSufficient": true,
+      "nonmentalTarget": false
+    }
+  }
+}
