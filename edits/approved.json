@@ -30854,7 +30854,7 @@
       {
         "run": 1,
         "old": "34 إذن المنشأ العيني جهات متعددة بالعدد متحدة بالسنخ الانتزاعي لا جزئيات صرفة ولا كلي واحد بالعدد (بالاستناد إلى الخطوة 31، الخطوة 32، الخطوة 33، ت15).",
-        "new": "٣٤ المطلوب: المنشأ العينيّ جهات متعددة بالعدد متحدة بالسنخ الانتزاعيّ، وتُفحص وحدة المنشأ وكثرته بحسب حقيقة الحمل والانتزاع. (موضع التحقيق، ٣١–٣٣ وت١٥)."
+        "new": "٣٤ المطلوب: المنشأ العينيّ جهات متعددة بالعدد متحدة بالسنخ الانتزاعيّ، لا جزئيّات صرفة ولا كلّيّ واحد بالعدد. (موضع التحقيق، ٣١–٣٣ وت١٥)."
       }
     ],
     "evidence": [
@@ -37548,7 +37548,8 @@
       "document:06323",
       "document:06331",
       "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "formal/BookProofs.lean#WaslFasl.ScopeConsistencyRepair.mutual_presence_with_one_way_grounding"
     ],
     "inference_effect": "إصلاح الإحالة إلى شاهد التلازم بعد تبديل الخطوة ١٧",
     "dependent_review": "review/scope-diagnostics-relocated.md"
