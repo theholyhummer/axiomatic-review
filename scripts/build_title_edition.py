@@ -61,7 +61,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
     w1 = min(6264, available_width-w2-120)
     if w1 < 4100:
         raise ValueError('Page too narrow for the designed inner title')
-    title_size = min(40, max(32, round(40*available_width/9000)))
+    title_size = min(46, max(36, round(46*available_width/9000)))
     body_size = 19 if w1 >= 6000 else 17
     # A real blank paragraph reserves the upper white space, even when Word
     # suppresses paragraph-before spacing after a page break.
@@ -70,7 +70,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
          + ('<w:pageBreakBefore/>' if start_new_page else '')
          + f'<w:spacing w:before="0" w:after="0" w:line="{spacer_height}" w:lineRule="exact"/>'
          '<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>')
-    p += para('الوصل والفصل','Noto Kufi Arabic',title_size)
+    p += para('الوصل والفصل','Qahiri',title_size).replace('<w:b/><w:bCs/>', '<w:b w:val="0"/><w:bCs w:val="0"/>')
     p += para('المنظومة في المعرفة والوجود والأخلاق','Amiri',21,after=260)
     borders = ''.join(f'<w:{k} w:val="nil"/>' for k in ('top','left','bottom','right','insideH','insideV'))
     margins = ''.join(f'<w:{k} w:w="{v}" w:type="dxa"/>' for k,v in [('top',0),('bottom',0),('left',30),('right',30)])
