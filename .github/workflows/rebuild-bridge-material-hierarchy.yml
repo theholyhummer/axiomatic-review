@@ -1,0 +1,75 @@
+name: Verify bridge material hierarchy on main
+# Verify the anchored prose and preserve the universal thesis.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-bridge-material-hierarchy.yml'
+      - 'review/bridge-material-hierarchy-lean.txt'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify and rebuild against latest main with safe retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if grep -q '^namespace WaslFasl.BridgeMaterialHierarchy$' formal/BookProofs.lean; then
+              test -f review/bridge-material-hierarchy-verification.txt
+              exit 0
+            fi
+            cat review/bridge-material-hierarchy-lean.txt >> formal/BookProofs.lean
+            cat review/bridge-material-hierarchy-scope.tsv >> formal/scope.tsv
+            sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            python3 scripts/apply_bridge_material_hierarchy.py | tee review/bridge-material-hierarchy-verification.txt
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          report = Path("review/bridge-material-hierarchy-verification.txt").read_text()
+          count = re.search(r"Verified changed paragraphs: (\d+)", report).group(1)
+          proofs = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text()).group(1)
+          p = Path("review/CONTINUATION.md")
+          s = p.read_text()
+          old = "حالة تحقيق مراتب مادة التعيين والحمل: مرشحات قبل فحص النواة وتوليد وورد."
+          assert old in s
+          p.write_text(s.replace(old, f"حالة تحقيق مراتب مادة التعيين والحمل: نجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ الصيغ وأجزاء الحزمة."))
+          p = Path("review/accepted-edits.md")
+          p.write_text(p.read_text() + f"\n## تحقيق مراتب مادة التعيين والحمل\n\nأُعيد تحرير {count} فقرة وحُفظت المراسي. نجح فحص {proofs} تصريحًا. [التقرير](bridge-material-hierarchy.md).\n")
+          p = Path("review/bridge-material-hierarchy.md")
+          p.write_text(p.read_text() + f"\nنجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد.\n")
+          PY
+            git add -- formal/BookProofs.lean formal/scope.tsv edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/bridge-material-hierarchy.md review/bridge-material-hierarchy-verification.txt
+            git commit -m "Apply verified bridge material hierarchy"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "main advanced; rechecking entire proof and Word revision on the new head"
+          done
+          exit 1
