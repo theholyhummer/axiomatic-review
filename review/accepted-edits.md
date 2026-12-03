@@ -336,3 +336,7 @@
 - استيفاء البند: connection-two-all-limit-directions — WaslFasl.AllLimitDirections.proof — [all-limit-directions.md](all-limit-directions.md).
 
 1522 Lean source declarations audited with no axiom dependencies
+
+## تحقيق حصر الجسور والصفات والمحتويات
+
+أُعيد تحرير 7 فقرة وحُفظت المراسي. نجح فحص 1521 تصريحًا. [التقرير](obligations-third-pass.md).

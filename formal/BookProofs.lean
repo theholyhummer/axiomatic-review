@@ -11754,3 +11754,127 @@ theorem transfer_requires_same_respect {Respect Bound : Type}
   exact n (same.symm ▸ h)
 
 end WaslFasl.AllLimitDirections
+
+namespace WaslFasl.ObligationsThirdPass
+open WaslFasl.ObligationsSecondPass
+
+def Joint {D : Type} (G H : ScopedFormula D → Prop) : ScopedFormula D → Prop :=
+  fun f => G f ∨ H f
+
+def Sound {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop) : Prop :=
+  ∀ G f, derive G f → ∀ P e, Satisfies G P e → truth P e f
+
+theorem old_theory_no_designated_derivation {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop)
+    (sound : Sound derive) (G : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D) (base : Satisfies G P e)
+    (free : ∀ f, G f → OldOnly f) (t : (Nat → D) → D) :
+    ¬ derive G (.target t) := by
+  intro h
+  exact sound G (.target t) h (fun _ => False) e
+    (arbitrary_expansions G P e base free _)
+
+theorem joint_bridge_cut {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop)
+    (sound : Sound derive) (G H : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D) (base : Satisfies G P e)
+    (free : ∀ f, G f → OldOnly f) (t : (Nat → D) → D)
+    (produces : derive (Joint G H) (.target t)) :
+    ¬ (∀ f, H f → derive G f) := by
+  intro all
+  have zero : Satisfies G (fun _ => False) e :=
+    arbitrary_expansions G P e base free _
+  apply sound (Joint G H) (.target t) produces (fun _ => False) e
+  intro f member
+  cases member with
+  | inl g => exact zero f g
+  | inr h => exact sound G f (all f h) (fun _ => False) e zero
+
+theorem joint_bridge_missing {D : Type}
+    (derive : (ScopedFormula D → Prop) → ScopedFormula D → Prop)
+    (sound : Sound derive) (G H : ScopedFormula D → Prop)
+    (P : D → Prop) (e : Nat → D) (base : Satisfies G P e)
+    (free : ∀ f, G f → OldOnly f) (t : (Nat → D) → D)
+    (produces : derive (Joint G H) (.target t))
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ∃ f, H f ∧ ¬ derive G f := by
+  cases split (∃ f, H f ∧ ¬ derive G f) with
+  | inl h => exact h
+  | inr no =>
+    exfalso
+    apply joint_bridge_cut derive sound G H P e base free t produces
+    intro f h
+    cases split (derive G f) with
+    | inl d => exact d
+    | inr nd => exact False.elim (no ⟨f,h,nd⟩)
+
+theorem existential_bridge_not_entailed {D : Type}
+    (G : ScopedFormula D → Prop) (P : D → Prop) (e : Nat → D)
+    (base : Satisfies G P e) (free : ∀ f, G f → OldOnly f)
+    (N : ScopedFormula D) (norm : G N) :
+    ¬ (∀ Q : D → Prop, Satisfies G Q e → truth Q e N → ∃ d, Q d) := by
+  intro bridge
+  have zero : Satisfies G (fun _ => False) e :=
+    arbitrary_expansions G P e base free _
+  obtain ⟨_, impossible⟩ := bridge (fun _ => False) zero (zero N norm)
+  exact impossible
+
+theorem attribute_partition {A : Type} (inside condition : A → Prop)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ∀ s, inside s ∨ (¬ inside s ∧ condition s) ∨ (¬ inside s ∧ ¬ condition s) := by
+  intro s
+  cases split (inside s) with
+  | inl i => exact Or.inl i
+  | inr ni =>
+    cases split (condition s) with
+    | inl c => exact Or.inr (Or.inl ⟨ni,c⟩)
+    | inr nc => exact Or.inr (Or.inr ⟨ni,nc⟩)
+
+theorem no_constitutive_distinct_attribute {A : Type} (w : A)
+    (inside condition dependent : A → Prop)
+    (independent : ∀ s, s ≠ w → ¬ dependent s)
+    (inner : ∀ s, inside s → dependent s)
+    (perfection : ∀ s, condition s → dependent s)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ¬ ∃ s, s ≠ w ∧ (inside s ∨ condition s) := by
+  intro contrary
+  obtain ⟨s, distinct, required⟩ := contrary
+  have no := independent s distinct
+  cases attribute_partition inside condition split s with
+  | inl i => exact no (inner s i)
+  | inr rest =>
+    cases rest with
+    | inl pair => exact no (perfection s pair.2)
+    | inr pair =>
+      cases required with
+      | inl i => exact pair.1 i
+      | inr c => exact pair.2 c
+
+theorem detailed_family_not_simple {R C : Type}
+    (encode : R → C) (decode : C → R)
+    (recover : ∀ r, decode (encode r) = r)
+    (distinct : ∃ a b : R, a ≠ b) :
+    ¬ (∀ a b, encode a = encode b) := by
+  intro simple
+  obtain ⟨a,b,ne⟩ := distinct
+  exact ne ((recover a).symm.trans ((congrArg decode (simple a b)).trans (recover b)))
+
+theorem report_bundle_productive_bridge {W I : Type}
+    (base target : W → Prop) (addition : I → W → Prop)
+    (w : W) (observed : base w) (absent : ¬ target w)
+    (produces : ∀ v, base v → (∀ i, addition i v) → target v)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ∃ i, ¬ (∀ v, base v → addition i v) := by
+  cases split (∃ i, ¬ (∀ v, base v → addition i v)) with
+  | inl h => exact h
+  | inr no =>
+    exfalso
+    apply absent
+    apply produces w observed
+    intro i
+    cases split (∀ v, base v → addition i v) with
+    | inl h => exact h w observed
+    | inr nh => exact False.elim (no ⟨i,nh⟩)
+
+end WaslFasl.ObligationsThirdPass
