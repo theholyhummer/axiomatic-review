@@ -13964,3 +13964,123 @@ theorem shared_condition_and_distinct_effect :
     ⟨false,True.intro,rfl,fun h => Bool.noConfusion h⟩⟩
 
 end WaslFasl.PriorWorldInvariance
+
+namespace WaslFasl.DescriptiveDuplicationAudit
+
+-- Equality-free relational language. Atomic interpretations may depend on
+-- the entire variable environment, including relations of arbitrary arity.
+inductive Formula (I : Type) where
+  | atom : I → Formula I
+  | bottom : Formula I
+  | both : Formula I → Formula I → Formula I
+  | either : Formula I → Formula I → Formula I
+  | implies : Formula I → Formula I → Formula I
+  | all : Formula I → Formula I
+  | some : Formula I → Formula I
+
+def evaluate {I O : Type} (R : I → List O → Prop) :
+    Formula I → List O → Prop
+  | .atom i, env => R i env
+  | .bottom, _ => False
+  | .both f g, env => evaluate R f env ∧ evaluate R g env
+  | .either f g, env => evaluate R f env ∨ evaluate R g env
+  | .implies f g, env => evaluate R f env → evaluate R g env
+  | .all f, env => ∀ x : O, evaluate R f (x :: env)
+  | .some f, env => ∃ x : O, evaluate R f (x :: env)
+
+def liftRelations {I O : Type} (R : I → List O → Prop)
+    (i : I) (env : List (O × Bool)) : Prop :=
+  R i (env.map Prod.fst)
+
+-- Preservation of all equality-free formulas under a surjective pullback,
+-- including formulas with arbitrarily nested quantifiers.
+theorem duplication_preserves_formula {I O : Type}
+    (R : I → List O → Prop) (f : Formula I) (env : List (O × Bool)) :
+    evaluate (liftRelations R) f env ↔ evaluate R f (env.map Prod.fst) := by
+  induction f generalizing env with
+  | atom _ => exact Iff.rfl
+  | bottom => exact Iff.rfl
+  | both f g ihf ihg =>
+    exact ⟨fun h => ⟨(ihf env).mp h.1, (ihg env).mp h.2⟩,
+      fun h => ⟨(ihf env).mpr h.1, (ihg env).mpr h.2⟩⟩
+  | either f g ihf ihg =>
+    exact ⟨Or.imp (ihf env).mp (ihg env).mp,
+      Or.imp (ihf env).mpr (ihg env).mpr⟩
+  | implies f g ihf ihg =>
+    exact ⟨fun h a => (ihg env).mp (h ((ihf env).mpr a)),
+      fun h a => (ihg env).mpr (h ((ihf env).mp a))⟩
+  | all f ih =>
+    constructor
+    · intro h a
+      exact (ih ((a, false) :: env)).mp (h (a, false))
+    · intro h a
+      exact (ih (a :: env)).mpr (h a.1)
+  | some f ih =>
+    constructor
+    · intro h
+      obtain ⟨a, ha⟩ := h
+      exact ⟨a.1, (ih (a :: env)).mp ha⟩
+    · intro h
+      obtain ⟨a, ha⟩ := h
+      exact ⟨(a, false), (ih ((a, false) :: env)).mpr ha⟩
+
+theorem duplication_preserves_all_global_constraints {I O J : Type}
+    (R : I → List O → Prop) (constraints : J → Formula I) :
+    (∀ j, evaluate (liftRelations R) (constraints j) []) ↔
+    (∀ j, evaluate R (constraints j) []) := by
+  constructor
+  · intro h j
+    exact (duplication_preserves_formula R (constraints j) []).mp (h j)
+  · intro h j
+    exact (duplication_preserves_formula R (constraints j) []).mpr (h j)
+
+theorem duplicated_points_are_distinct {O : Type} (o : O) :
+    (o, false) ≠ (o, true) := by
+  intro same
+  exact Bool.noConfusion (congrArg Prod.snd same)
+
+theorem duplication_realizes_joint_description_twice {I O J : Type}
+    (R : I → List O → Prop) (description : J → Formula I)
+    (o : O) (realized : ∀ j, evaluate R (description j) [o]) :
+    ∃ a b : O × Bool,
+      (∀ j, evaluate (liftRelations R) (description j) [a]) ∧
+      (∀ j, evaluate (liftRelations R) (description j) [b]) ∧ a ≠ b := by
+  refine ⟨(o, false), (o, true), ?_, ?_, duplicated_points_are_distinct o⟩
+  · intro j
+    exact (duplication_preserves_formula R (description j) [(o, false)]).mpr (realized j)
+  · intro j
+    exact (duplication_preserves_formula R (description j) [(o, true)]).mpr (realized j)
+
+-- No uniqueness theorem is valid in all models of a satisfied purely
+-- relational theory in this language. The duplicate is constructed,
+-- not hypothesized. A separate admissibility claim about metaphysical
+-- worlds would require preservation of their additional constraints.
+theorem descriptive_theory_does_not_force_numerical_uniqueness
+    {I O J K : Type} (R : I → List O → Prop)
+    (theory : K → Formula I) (description : J → Formula I)
+    (o : O) (model : ∀ k, evaluate R (theory k) [])
+    (realized : ∀ j, evaluate R (description j) [o]) :
+    (∀ k, evaluate (liftRelations R) (theory k) []) ∧
+    ¬ (∀ a b : O × Bool,
+      (∀ j, evaluate (liftRelations R) (description j) [a]) →
+      (∀ j, evaluate (liftRelations R) (description j) [b]) → a = b) := by
+  refine ⟨(duplication_preserves_all_global_constraints R theory).mpr model, ?_⟩
+  intro unique
+  obtain ⟨a, b, ha, hb, diff⟩ := duplication_realizes_joint_description_twice R description o realized
+  exact diff (unique a b ha hb)
+
+-- Audit only: actual numerical equality is not pulled back as a
+-- native equality relation. Even an unnamed global uniqueness constraint
+-- distinguishes the two domains.
+theorem native_identity_constraint_not_preserved_by_duplication :
+    (∀ a b : Unit, a = b) ∧ ¬ (∀ a b : Unit × Bool, a = b) :=
+  ⟨fun a b => Subsingleton.elim a b,
+    fun unique => duplicated_points_are_distinct () (unique ((), false) ((), true))⟩
+
+-- The author-supplied qualified-change lemma was already proved.
+-- Distinct endpoint subjects may still share their unqualified content.
+theorem shared_unqualified_kind_does_not_identify_qualified_subjects :
+    ∃ a b : Unit × Bool, a.1 = b.1 ∧ a.2 ≠ b.2 :=
+  ⟨((), false), ((), true), rfl, by decide⟩
+
+end WaslFasl.DescriptiveDuplicationAudit
