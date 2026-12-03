@@ -1,0 +1,89 @@
+{
+  "base": "daf45bb715d7df8d5a0b762ceb1da0c3c19eb079",
+  "scope": "Finite counterinterpretations of the proposed transitions only, not models of all propositions in the book.",
+  "tests": [
+    {
+      "owner": [
+        0,
+        0
+      ],
+      "sameTime": true,
+      "samePlace": true,
+      "sameProfile": true,
+      "numericallyDistinct": true,
+      "localUnique": false,
+      "allMental": true,
+      "sameMind": true,
+      "relativeExternality": false,
+      "identityDiscriminant": [
+        true,
+        false
+      ],
+      "anyAbsolutelyNonmental": false
+    },
+    {
+      "owner": [
+        0,
+        1
+      ],
+      "sameTime": true,
+      "samePlace": true,
+      "sameProfile": true,
+      "numericallyDistinct": true,
+      "localUnique": true,
+      "allMental": true,
+      "sameMind": false,
+      "relativeExternality": true,
+      "identityDiscriminant": [
+        true,
+        false
+      ],
+      "anyAbsolutelyNonmental": false
+    },
+    {
+      "owner": [
+        1,
+        0
+      ],
+      "sameTime": true,
+      "samePlace": true,
+      "sameProfile": true,
+      "numericallyDistinct": true,
+      "localUnique": true,
+      "allMental": true,
+      "sameMind": false,
+      "relativeExternality": false,
+      "identityDiscriminant": [
+        true,
+        false
+      ],
+      "anyAbsolutelyNonmental": false
+    },
+    {
+      "owner": [
+        1,
+        1
+      ],
+      "sameTime": true,
+      "samePlace": true,
+      "sameProfile": true,
+      "numericallyDistinct": true,
+      "localUnique": false,
+      "allMental": true,
+      "sameMind": false,
+      "relativeExternality": true,
+      "identityDiscriminant": [
+        true,
+        false
+      ],
+      "anyAbsolutelyNonmental": false
+    }
+  ],
+  "modal": {
+    "actualWorld": 0,
+    "possibleTwinWorld": 1,
+    "actualHasTwin": false,
+    "admittedHasTwin": true,
+    "actualHasNonmental": false
+  }
+}
