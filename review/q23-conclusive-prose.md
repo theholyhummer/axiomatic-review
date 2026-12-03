@@ -7,3 +7,5 @@
 المراسي: document:06716، document:06717، document:06718، document:06731، document:06740، document:06744، document:07302، document:07303، document:07307، document:07308، document:07349، document:07444، document:07449، document:07563، document:07597، document:07611، document:07616، document:07618، document:07619.
 
 تُطبّق التعديلات بعد فحص Lean الكامل ومقابلة النص السابق والمصدر وحفظ الهوية والترتيب والصيغ وحزمة وورد. لم تُفحص الصفحات بصريًا.
+
+نجح فحص 1257 تصريحًا وتحققت مطابقة 19 فقرة معدلة في وورد.
