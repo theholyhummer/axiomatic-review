@@ -40482,7 +40482,7 @@
       {
         "run": 1,
         "old": "حتى بعد التسليم ببرهان الإمكان على سبيل المثال أو أي برهان سواء حدوث أو غيره فمحال إثبات واجب وجود بالذات كما بينا في قضية 23 (بالطبع هو يعتمد على البرهان بشكل كامل)",
-        "new": "تُختبر إضافة أي برهان على الحركة أو الإمكان أو غيرهما بمقدّماته نفسها؛ فإن كان انتقاله إلى الوجوب لا يستعمل إلا امتناع العدم في ١٧، كفى شاهد ٢١–٢٣ لرده (١٧ و٢١–٢٤)."
+        "new": "المطلوب في هذه الإشارة: استحالة إثبات واجب الوجود بالذات على الإطلاق، حتى مع التسليم ببرهان الإمكان أو الحدوث أو أيّ برهان آخر. (منطوق الدعوى الأصليّ بعمومه)."
       }
     ],
     "evidence": [
@@ -40490,10 +40490,11 @@
       "document:06686",
       "document:06688",
       "document:06689",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "review/original-claim-scope-repair.md"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "إعادة التصريح بالمطلوب الأصلي بعمومه وتمييزه من حاصل الدليل المتحقق",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06717",
@@ -40504,7 +40505,7 @@
       {
         "run": 1,
         "old": "وهنا كما الملحوظة السابقة ",
-        "new": "إذا أضاف دليلٌ موضوعًا محقّقًا في مورد، بقي الفرق بين تحقق الموضوع فيه وضرورة تحقّقه في كل مورد، كما يشهد ٢١ و٢٢. ويُفحص في القسم الثاني الانتقال من مادّة أخرى تثبت الوجوب نفسه (٢١–٢٤)."
+        "new": "يُفحص المطلوب العامّ بإعمال التمييز في ٢١–٢٤ بين امتناع سلب الفعليّة في موردها وبين ضرورة وجود فرد بعينه. ثبوت هذا الفرق يردّ الاستلزام المعيّن في القسم الأوّل؛ ولا يُجعل نفي ذلك الاستلزام حكمًا بنفي جميع الأدلّة على الواجب. تبقى الدعوى العامّة المذكورة في الإشارة هي المطلوب في استكمال القضية."
       },
       {
         "run": 2,
@@ -40551,10 +40552,11 @@
       "document:06686",
       "document:06687",
       "document:06689",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "review/original-claim-scope-repair.md"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "إعادة التصريح بالمطلوب الأصلي بعمومه وتمييزه من حاصل الدليل المتحقق",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06718",
@@ -40565,7 +40567,7 @@
       {
         "run": 1,
         "old": "هو قفل برهاني على مسار الانتقال؛ بمعنى سواء ضُم برهان الإمكان أو غيره لا يرفع القفل، وإنما يعطي موجوداً ممكناً مفتقراً إلى علة، ثم إذا ألصقته بـ17 لم تحصل إلا ضرورة الوجود حال الثبوت أو عند تمام العلة، أما وجوب الذات فيطلب أن تكون ذات ذلك الموجود نفس جهة الضرورة، وهذا عين ما تمنعه 21 إلى 24، فالمبرهنة تقبل كل إثبات خارجي من حيث هو إثبات موجود، ثم تمنع توظيف نتيجة 17 في جعله واجباً بالذات؛ لأن ",
-        "new": "ثبوت شرط في تقويم بعينه لا يرفع الاختلاف بين التقويمين في ٢١. والانتقال إلى الوجوب بالذات يسبر من جهة وجود حكم يضبط التحقّق في كل تقويم ويفصل جهة القوام عن ثبوت المصداق في تقويم مخصوص (٢٠–٢٤)."
+        "new": "كلّ دعوى بإثبات الواجب بالذات تُعرض بحسب مجموع موادّها مع حفظ عين المطلوب. فإذا كان المدلول ضرورة فرد بعينه، فالمحكّ في ٢١–٢٤ هو ثبوته في جميع الموارد، لا مجرّد ثبوت موجود في كلّ مورد. وعند ادّعاء ضرورة ذاتيّة بعينها يُفحص دليلها في الأقسام اللاحقة من هذه القضية."
       },
       {
         "run": 2,
@@ -40592,10 +40594,11 @@
       "document:06685",
       "document:06686",
       "document:06689",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "review/original-claim-scope-repair.md"
     ],
-    "inference_effect": "إثبات منطوق ق٢٣ الأول بنموذج يحقق الامتناع المحلي ويسلب الوجوب",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "إعادة التصريح بالمطلوب الأصلي بعمومه وتمييزه من حاصل الدليل المتحقق",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:06728",
@@ -41449,35 +41452,6 @@
       "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
     ],
     "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
-  },
-  {
-    "locator": "document:06785",
-    "para_id": "0262C219",
-    "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "هنا يجب التفريق بين ",
-        "new": "دلالة التحقّق المحمول في ق٨٫٨ تعيّن مناط الصدق. ودعوى الهوية بين مرجعين عينيّين تُفحص بعد تعيين مرجع كلّ منهما. وخطوات ٢٧–٣٦ تختبر اتفاق المرجعين مع اختلاف جهتي الوصف، ثم تُطبّق النتيجة في ٤٨–٥٤ (ق٨٫٨، ٥ و١٦، وت٦م وت١٦)."
-      },
-      {
-        "run": 2,
-        "old": "اتحاد الذات بالوجود (وهو سنبين هنا انه محال) وبين لزوم الوجود الرتبي لكي يصح الحكم (وهو ضروري).",
-        "new": ""
-      }
-    ],
-    "evidence": [
-      "document:05405",
-      "document:05416",
-      "document:06831",
-      "document:06834",
-      "document:06871",
-      "document:06880",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
-    ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
     "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
   },
   {
@@ -45964,16 +45938,17 @@
       {
         "run": 1,
         "old": "برهنا أن هناك خارج ومرجع للكشف لكن أريد أن أعرض وجهة المثالية الأناوية ولكن بالشكلين أي سواء التي سنعرضها بالبرهان (وهي أن لا وجود للخارج) أو على النسخة الأقل وهي أنه فقط لا يمكن إثبات",
-        "new": "تُختبر هنا صيغتان: نفي كلّ مصداق خارجي، وتعليق إثبات المصداق عند الاقتصار على وقوع التقرير. ويحقق تقويم ق٦، ٤٠، نفس التقرير في موردين يختلف فيهما الخارج، فتبقى الصيغتان مختلفتي النتيجة (ق٦، ٤٠ و٤١)."
+        "new": "المطلوب إثبات الخارج ومرجع الكشف العينيّ، ثمّ ردّ المثاليّة الأناويّة في وجهيها: نفي الخارج مطلقًا، ونفي إمكان إثباته. ويُحفظ في كلا الوجهين الفرق بين ثبوت المصداق في نفسه وثبوت الحكم به (القضية ٦، ٤٠ و٤١)."
       }
     ],
     "evidence": [
       "document:04499",
       "document:04500",
-      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness"
+      "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
+      "review/original-claim-scope-repair.md"
     ],
-    "inference_effect": "بيان الاشتقاق او شاهد الانقطاع في الموضع",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "إعادة التصريح بالمطلوب الأصلي بعمومه وتمييزه من حاصل الدليل المتحقق",
+    "dependent_review": "review/original-claim-scope-repair.md"
   },
   {
     "locator": "document:04539",
@@ -46654,58 +46629,6 @@
       "document:05674",
       "document:05677",
       "formal/BookProofs.lean#reference_and_truth_of_negation_coexist_without_actuality"
-    ],
-    "inference_effect": "تطبيق جهة الجواب في موضع الاعتراض",
-    "dependent_review": "review/local-proof-closure.md"
-  },
-  {
-    "locator": "document:06792",
-    "para_id": "5FAB7BBA",
-    "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "هناك تناقض في المنظومة ",
-        "new": "محلّ الاعتراض اختلاف جهة «موجود» عند الحمل وجهة المرجع في دعوى الهوية. وفي تقويم ٣١–٣٣ تختلف جهة وصفين ويكون مدلولهما العيني فردًا واحدًا. فصدق حمل الوجود على المتحقّق يثبت وقوع المحمول في عين مصداقه، ولا يجعل المفهوم نفسه فردًا قائمًا. وتردّ الوحدة في ذلك التقويم استنتاج المغايرة العينية من فرق الوصف وحده (٣١–٣٦ وت٦م وت١٦)."
-      },
-      {
-        "run": 2,
-        "old": "مع قول الوجود ليس بالخارج ومع التقارير اللاحقة",
-        "new": ""
-      },
-      {
-        "run": 3,
-        "old": " التي تقول بالحركة الأعم عينية ",
-        "new": ""
-      },
-      {
-        "run": 4,
-        "old": "والوجودات",
-        "new": ""
-      },
-      {
-        "run": 5,
-        "old": "/ متحققات(سنوضح معنى وجودات والإلتباس اللفظي)",
-        "new": ""
-      },
-      {
-        "run": 6,
-        "old": " الخارجة المتمايزة في وصل 14 و17 و19",
-        "new": ""
-      },
-      {
-        "run": 7,
-        "old": " وقولنا في أصالة الوجود التحصلي لاحقاً.",
-        "new": ""
-      }
-    ],
-    "evidence": [
-      "document:06831",
-      "document:06834",
-      "document:06875",
-      "document:06880",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
     ],
     "inference_effect": "تطبيق جهة الجواب في موضع الاعتراض",
     "dependent_review": "review/local-proof-closure.md"
