@@ -9620,3 +9620,183 @@ theorem exhausted_negative_branch_yields_positive
   | inr negative => exact False.elim (refutation negative)
 
 end WaslFasl.ConclusiveRevisionAudit
+
+namespace WaslFasl.FoundationCutReconstruction
+
+variable {Node Rule : Type}
+
+def Step (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (accepted : Node → Prop) (node : Node) : Prop :=
+  origin node ∨ ∃ rule, result rule = node ∧
+    (∀ p, premise rule p → accepted p)
+
+def Closed (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (accepted : Node → Prop) : Prop :=
+  ∀ node, Step origin premise result accepted node → accepted node
+
+def Least (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (node : Node) : Prop :=
+  ∀ accepted, Closed origin premise result accepted → accepted node
+
+theorem least_closed (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) : Closed origin premise result (Least origin premise result) := by
+  intro node step accepted closed
+  cases step with
+  | inl basis => exact closed node (Or.inl basis)
+  | inr transferred =>
+    obtain ⟨rule, same, all⟩ := transferred
+    exact closed node (Or.inr ⟨rule, same, fun p member => all p member accepted closed⟩)
+
+-- The least closure satisfies the local equations in both directions,
+-- including arbitrary (not necessarily finite) simultaneous premises.
+theorem least_is_exact_solution (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (node : Node) :
+    Least origin premise result node ↔
+      Step origin premise result (Least origin premise result) node := by
+  constructor
+  · intro entailed
+    apply entailed
+    intro item step
+    cases step with
+    | inl basis => exact Or.inl basis
+    | inr transferred =>
+      obtain ⟨rule, same, all⟩ := transferred
+      exact Or.inr ⟨rule, same, fun p member => least_closed origin premise result p (all p member)⟩
+  · exact least_closed origin premise result node
+
+-- A cut blocks every rule entering it and contains no independent origin.
+-- Its complement preserves all the stated material.
+theorem cut_complement_is_closed
+    (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (cut : Node → Prop)
+    (noOrigin : ∀ n, cut n → ¬ origin n)
+    (boundary : ∀ r, cut (result r) → ∃ p, premise r p ∧ cut p) :
+    Closed origin premise result (fun n => ¬ cut n) := by
+  intro n step inside
+  cases step with
+  | inl basis => exact noOrigin n inside basis
+  | inr transferred =>
+    obtain ⟨r, same, all⟩ := transferred
+    obtain ⟨p, member, insideP⟩ := boundary r (same.symm ▸ inside)
+    exact all p member insideP
+
+-- Stronger than mere closure: even exact local equations admit a smaller
+-- solution with all independently generated rights retained.
+theorem origin_free_cut_refutes_unique_actual_solution
+    (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (actual cut : Node → Prop)
+    (exactActual : ∀ n, actual n ↔ Step origin premise result actual n)
+    (noOrigin : ∀ n, cut n → ¬ origin n)
+    (boundary : ∀ r, cut (result r) → ∃ p, premise r p ∧ cut p)
+    {target : Node} (holds : actual target) (inside : cut target) :
+    ∃ alternate : Node → Prop,
+      (∀ n, alternate n ↔ Step origin premise result alternate n) ∧
+      (∀ n, alternate n → actual n) ∧ actual target ∧ ¬ alternate target := by
+  refine ⟨Least origin premise result, least_is_exact_solution origin premise result, ?_, holds, ?_⟩
+  · intro n member
+    exact member actual (fun x hx => (exactActual x).mpr hx)
+  · intro member
+    exact member (fun n => ¬ cut n)
+      (cut_complement_is_closed origin premise result cut noOrigin boundary) inside
+
+end WaslFasl.FoundationCutReconstruction
+
+namespace WaslFasl.CollectiveCriterionReconstruction
+
+-- The collective idealist hypothesis is tested with its own constitutive
+-- hierarchy, not merely the independence of a particular report.
+theorem collective_priority_cycle_refutes_grounding
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ x, ¬ prior x x)
+    (trans : ∀ x y z, prior x y → prior y z → prior x z)
+    {criterion verdict totality : A}
+    (criterionPrior : prior criterion verdict)
+    (verdictConstitutes : prior verdict totality) :
+    ¬ prior totality criterion := by
+  intro grounded
+  exact irrefl criterion
+    (trans criterion totality criterion
+      (trans criterion verdict totality criterionPrior verdictConstitutes) grounded)
+
+end WaslFasl.CollectiveCriterionReconstruction
+
+namespace WaslFasl.RealizationWitnessReconstruction
+
+open WaslFasl.Q9QuantifiedReconstruction
+
+-- Arbitrary auxiliary witnesses and different conceptual interpretations
+-- do not change the bipolar result when the whole representation is pure.
+theorem pure_witness_representation_preserves_both_poles
+    {Atom Individual Witness : Type}
+    (values : Witness → Atom → Prop)
+    (theory : Witness → Formula Atom Individual → Prop)
+    (admissible : Prop → Prop)
+    (pure : ∀ i f, theory i f → Pure f)
+    (representation : ∀ r, admissible r ↔ ∃ i, Models (values i) r (theory i))
+    (inhabited : ∃ r, admissible r) :
+    admissible True ∧ admissible False := by
+  obtain ⟨r, admitted⟩ := inhabited
+  obtain ⟨i, model⟩ := (representation r).mp admitted
+  have both := both_poles_preserve_quantified_theory (values i) r model (pure i)
+  exact ⟨(representation True).mpr ⟨i, both.1⟩,
+    (representation False).mpr ⟨i, both.2⟩⟩
+
+theorem represented_subject_has_absence_witness
+    {Atom Individual Witness World Subject : Type}
+    (values : Witness → Atom → Prop)
+    (theory : Subject → Witness → Formula Atom Individual → Prop)
+    (present : World → Subject → Prop)
+    (pure : ∀ s i f, theory s i f → Pure f)
+    (representation : ∀ s r,
+      (∃ w, present w s ↔ r) ↔ ∃ i, Models (values i) r (theory s i))
+    (world : World) :
+    ∀ s, ∃ w, ¬ present w s := by
+  intro s
+  have both := pure_witness_representation_preserves_both_poles
+    values (theory s) (fun r => ∃ w, present w s ↔ r) (pure s)
+    (representation s) ⟨present world s, world, Iff.rfl⟩
+  obtain ⟨w, matches⟩ := both.2
+  exact ⟨w, matches.mp⟩
+
+end WaslFasl.RealizationWitnessReconstruction
+
+namespace WaslFasl.MultipleRootReconstruction
+
+-- A variable effect forces a variable origin in any complete well-founded
+-- sufficient account, even when there are multiple roots and joint premises.
+theorem variation_reaches_variable_origin
+    {World Fact : Type} (actual : World → Fact → Prop)
+    (prior : Fact → Fact → Prop) (ranked : WellFounded prior)
+    (origin : Fact → Prop) (first second : World)
+    (decideSecond : DecidablePred (actual second))
+    (decideGap : ∀ inputs : Fact → Prop,
+      Decidable (∃ p, inputs p ∧ ¬ actual second p))
+    (exhaustive : ∀ fact, actual first fact →
+      origin fact ∨ ∃ inputs : Fact → Prop,
+        (∀ p, inputs p → prior p fact ∧ actual first p) ∧
+        ((∀ p, inputs p → actual second p) → actual second fact)) :
+    ∀ fact, actual first fact → ¬ actual second fact →
+      ∃ root, origin root ∧ actual first root ∧ ¬ actual second root := by
+  intro fact
+  induction fact using ranked.induction with
+  | h fact earlier =>
+    intro holds absent
+    cases exhaustive fact holds with
+    | inl basis => exact ⟨fact, basis, holds, absent⟩
+    | inr derived =>
+      obtain ⟨inputs, previous, sufficient⟩ := derived
+      cases decideGap inputs with
+      | isTrue gap =>
+        obtain ⟨p, member, missing⟩ := gap
+        obtain ⟨precedes, occurs⟩ := previous p member
+        exact earlier p precedes occurs missing
+      | isFalse noGap =>
+        exfalso
+        apply absent
+        apply sufficient
+        intro p member
+        cases decideSecond p with
+        | isTrue occurs => exact occurs
+        | isFalse missing => exact False.elim (noGap ⟨p, member, missing⟩)
+
+end WaslFasl.MultipleRootReconstruction
