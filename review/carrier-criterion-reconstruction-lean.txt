@@ -1,0 +1,132 @@
+
+namespace WaslFasl.CarrierAndCriterionReconstruction
+
+-- Local actual common carriers propagate along any finite path, even in
+-- a branching graph. No global bearer is assumed.
+inductive Path {Stage : Type} (edge : Stage → Stage → Prop) : Stage → Stage → Prop
+  | refl (s : Stage) : Path edge s s
+  | step {a b c : Stage} : Path edge a b → edge b c → Path edge a c
+
+theorem adjacent_carriers_agree {Stage Bearer : Type}
+    (edge : Stage → Stage → Prop) (carries : Stage → Bearer → Prop)
+    (owner : Stage → Bearer)
+    (actualOwner : ∀ s, carries s (owner s))
+    (unique : ∀ s a b, carries s a → carries s b → a = b)
+    (joint : ∀ a b, edge a b → ∃ x, carries a x ∧ carries b x)
+    {a b : Stage} (h : edge a b) :
+    owner a = owner b := by
+  obtain ⟨x, ha, hb⟩ := joint a b h
+  exact (unique a _ _ (actualOwner a) ha).trans
+    (unique b _ _ hb (actualOwner b))
+
+theorem path_carriers_agree {Stage Bearer : Type}
+    (edge : Stage → Stage → Prop) (carries : Stage → Bearer → Prop)
+    (owner : Stage → Bearer)
+    (actualOwner : ∀ s, carries s (owner s))
+    (unique : ∀ s a b, carries s a → carries s b → a = b)
+    (joint : ∀ a b, edge a b → ∃ x, carries a x ∧ carries b x)
+    {a b : Stage} (h : Path edge a b) :
+    owner a = owner b := by
+  induction h with
+  | refl _ => rfl
+  | step _ link ih =>
+    exact ih.trans (adjacent_carriers_agree edge carries owner actualOwner unique joint link)
+
+theorem one_carrier_for_every_reachable_stage {Stage Bearer : Type}
+    (edge : Stage → Stage → Prop) (carries : Stage → Bearer → Prop)
+    (owner : Stage → Bearer)
+    (actualOwner : ∀ s, carries s (owner s))
+    (unique : ∀ s a b, carries s a → carries s b → a = b)
+    (joint : ∀ a b, edge a b → ∃ x, carries a x ∧ carries b x)
+    (root : Stage) :
+    ∃ x, ∀ s, Path edge root s → carries s x := by
+  refine ⟨owner root, ?_⟩
+  intro s h
+  have eq := path_carriers_agree edge carries owner actualOwner unique joint h
+  exact eq.symm ▸ actualOwner s
+
+theorem unique_common_carrier_for_reachable_stages {Stage Bearer : Type}
+    (edge : Stage → Stage → Prop) (carries : Stage → Bearer → Prop)
+    (unique : ∀ s a b, carries s a → carries s b → a = b)
+    (root : Stage) {x y : Bearer}
+    (hx : ∀ s, Path edge root s → carries s x)
+    (hy : ∀ s, Path edge root s → carries s y) : x = y :=
+  unique root x y (hx root (.refl root)) (hy root (.refl root))
+
+-- A change in an actual binary relation has these exhaustive alternatives:
+-- both endpoints were present already, or at least one endpoint was absent.
+theorem actual_relation_endpoint_division {Stage Obj : Type}
+    (present : Stage → Obj → Prop) (rel : Stage → Obj → Obj → Prop)
+    (requires : ∀ s a b, rel s a b → present s a ∧ present s b)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (first second : Stage) (a b : Obj)
+    (absent : ¬ rel first a b) (later : rel second a b) :
+    (present first a ∧ present first b ∧ present second a ∧ present second b ∧
+      ¬ rel first a b ∧ rel second a b) ∨
+    ((¬ present first a ∨ ¬ present first b) ∧ present second a ∧ present second b) := by
+  obtain ⟨ha, hb⟩ := requires second a b later
+  cases split (present first a) with
+  | inl pa =>
+    cases split (present first b) with
+    | inl pb => exact Or.inl ⟨pa, pb, ha, hb, absent, later⟩
+    | inr nb => exact Or.inr ⟨Or.inr nb, ha, hb⟩
+  | inr na => exact Or.inr ⟨Or.inl na, ha, hb⟩
+
+-- A criterion strictly prior to an act cannot be constituted by any
+-- collection that itself strictly requires that act.
+theorem criterion_excludes_every_dependent_collection {A : Type}
+    (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (criterion act : A) (necessary : prior criterion act) :
+    ∀ total, prior act total → ¬ prior total criterion := by
+  intro total depends reverse
+  exact irrefl criterion
+    (trans criterion total criterion (trans criterion act total necessary depends) reverse)
+
+theorem criterion_excludes_all_such_joint_materials {A : Type}
+    (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (criterion : A) (acts : A → Prop)
+    (necessary : ∀ act, acts act → prior criterion act) :
+    ∀ total, (∃ act, acts act ∧ prior act total) → ¬ prior total criterion := by
+  intro total h
+  obtain ⟨act, member, depends⟩ := h
+  exact criterion_excludes_every_dependent_collection prior irrefl trans criterion act
+    (necessary act member) total depends
+
+theorem criterion_collective_split {A : Type}
+    (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (criterion act total : A) (necessary : prior criterion act)
+    (depends : prior act total) :
+    (prior total criterion ∨ ¬ prior total criterion) ∧
+    ¬ (prior total criterion) := by
+  refine ⟨split (prior total criterion), ?_⟩
+  exact criterion_excludes_every_dependent_collection prior irrefl trans criterion act
+    necessary total depends
+
+-- Mental-only common content remains compatible with distinct acts and
+-- strict priority of the common content over each act.
+def mentalRank : Option Bool → Nat
+  | none => 0
+  | some _ => 1
+
+theorem shared_mental_content_with_strict_priority :
+    ∃ (mental : Option Bool → Prop) (content : Bool → Option Bool),
+      (∀ a, mental a) ∧
+      content false = content true ∧
+      false ≠ true ∧
+      (∀ a, mentalRank (content a) < mentalRank (some a)) ∧
+      (∀ a, ¬ ∃ x, ¬ mental x ∧ mentalRank x < mentalRank (some a)) := by
+  refine ⟨fun _ => True, fun _ => none, fun _ => True.intro, rfl, by decide, ?_, ?_⟩
+  · intro a
+    exact Nat.zero_lt_succ 0
+  · intro _ h
+    obtain ⟨_, external, _⟩ := h
+    exact external True.intro
+
+end WaslFasl.CarrierAndCriterionReconstruction
