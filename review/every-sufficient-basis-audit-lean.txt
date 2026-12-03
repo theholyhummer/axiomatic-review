@@ -1,0 +1,79 @@
+
+namespace WaslFasl.EverySufficientBasisAudit
+
+open WaslFasl.FoundationCutReconstruction
+
+-- Every resource that retains a sufficient basis and the very same rules
+-- retains its consequence, whether or not the whole rule graph is ranked.
+theorem no_sufficient_basis_wholly_present
+    {Node Rule : Type} (support : Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (later : Node → Prop)
+    (preservesRules : ∀ r, (∀ p, premise r p → later p) → later (result r))
+    {effect : Node} (derived : Least support premise result effect)
+    (absent : ¬ later effect) :
+    ¬ (∀ n, support n → later n) := by
+  intro all
+  apply absent
+  apply derived later
+  intro n step
+  rcases step with basis | ⟨r, same, premises⟩
+  · exact all n basis
+  · exact same ▸ preservesRules r premises
+
+theorem every_sufficient_basis_has_missing_origin
+    {Node Rule : Type} (support : Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (later : Node → Prop)
+    (preservesRules : ∀ r, (∀ p, premise r p → later p) → later (result r))
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    {effect : Node} (derived : Least support premise result effect)
+    (absent : ¬ later effect) :
+    ∃ n, support n ∧ ¬ later n := by
+  cases split (∃ n, support n ∧ ¬ later n) with
+  | inl witness => exact witness
+  | inr denied =>
+    exfalso
+    apply no_sufficient_basis_wholly_present support premise result later
+      preservesRules derived absent
+    intro n basis
+    cases split (later n) with
+    | inl holds => exact holds
+    | inr missing => exact False.elim (denied ⟨n, basis, missing⟩)
+
+-- The quantifier ranges over every sufficient collection of actual roots,
+-- not merely one selected chain; the missing root is distinct from a fixed root.
+theorem every_sufficient_basis_has_distinct_variable_origin
+    {World Node Rule : Type}
+    (origin : Node → Prop) (actual : World → Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (first second : World) (fixed effect : Node)
+    (preservesRules : ∀ r, (∀ p, premise r p → actual second p) → actual second (result r))
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    (stable : ∀ w, actual w fixed) (absent : ¬ actual second effect) :
+    ∀ support : Node → Prop,
+      (∀ n, support n → origin n ∧ actual first n) →
+      Least support premise result effect →
+      ∃ n, support n ∧ origin n ∧ actual first n ∧ ¬ actual second n ∧ n ≠ fixed := by
+  intro support included derived
+  obtain ⟨n, member, missing⟩ :=
+    every_sufficient_basis_has_missing_origin support premise result (actual second)
+      preservesRules split derived absent
+  obtain ⟨basis, present⟩ := included n member
+  refine ⟨n, member, basis, present, missing, ?_⟩
+  intro same
+  exact missing (same.symm ▸ stable second)
+
+theorem stable_origins_cannot_derive_variable_effect
+    {World Node Rule : Type}
+    (origin : Node → Prop) (actual : World → Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (second : World) (effect : Node)
+    (preservesRules : ∀ r, (∀ p, premise r p → actual second p) → actual second (result r))
+    (absent : ¬ actual second effect) :
+    ¬ Least (fun n => origin n ∧ ∀ w, actual w n) premise result effect := by
+  intro derived
+  exact no_sufficient_basis_wholly_present _ premise result (actual second)
+    preservesRules derived absent (fun _ h => h.2 second)
+
+end WaslFasl.EverySufficientBasisAudit
