@@ -9263,3 +9263,24 @@ theorem consideration_cases (c : Consideration) :
   | denied => exact Or.inr (Or.inr rfl)
 
 end WaslFasl.Q9Reconstruction
+
+namespace WaslFasl.IntroductionLogic
+
+-- The negative form of reductio is constructive.
+theorem negative_reductio {p : Prop} (derivation : p → False) : ¬ p :=
+  fun witness => derivation witness
+
+theorem reductio_of_denial {p : Prop} (derivation : (¬ p) → False) : ¬ ¬ p :=
+  fun denial => derivation denial
+
+theorem recovery_with_established_split {p : Prop} (split : p ∨ ¬ p)
+    (derivation : (¬ p) → False) : p := by
+  cases split with
+  | inl positive => exact positive
+  | inr negative => exact False.elim (derivation negative)
+
+theorem a_negative_redution_does_not_require_split {p : Prop}
+    (positive : p) (negative : ¬ p) : False :=
+  negative positive
+
+end WaslFasl.IntroductionLogic
