@@ -77,8 +77,12 @@ def normalize_proof_prose(xml):
     parser.Parse(xml,True)
     in_block=False
     edits=[]
+    inserted_title_count = 0
     for para in sorted(records,key=lambda x:x['ordinal']):
-        if not para['body'] or para['ordinal']<374:
+        if re.fullmatch(r'700B50[0-9A-F]{2}', para['id'] or ''):
+            inserted_title_count += 1
+            continue
+        if not para['body'] or para['ordinal']-inserted_title_count<374:
             continue
         text=''.join(para['text']).strip()
         if not text:

@@ -122,7 +122,7 @@ def paragraph_insertions(edit):
     return insertion if isinstance(insertion, list) else [insertion]
 
 
-def apply_edits(xml, edits):
+def apply_edits(xml, edits, *, include_title=True):
     native_ids = {edit['para_id'] for edit in edits}
     inserted_ids = [p['para_id'] for edit in edits for p in paragraph_insertions(edit)]
     source = source_paragraphs(xml, native_ids | set(inserted_ids))
@@ -175,6 +175,9 @@ def apply_edits(xml, edits):
     if any(edit.get('formatting_policy') == 'regular-proof-prose-v1' for edit in edits):
         from normalize_proof_prose import normalize_proof_prose
         edited = normalize_proof_prose(edited)
+    if include_title:
+        from build_title_edition import add_title_to_review
+        edited = add_title_to_review(edited)
     return edited
 
 

@@ -7,7 +7,6 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 import hashlib
 import re
-from apply_verified_edits import source_paragraphs
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'edits/r2-reviewed.docx'
@@ -40,16 +39,17 @@ def page_before(p, styles):
         name = base.get(W+'val') if base is not None else None
     return False
 
-def para(text, font, size, alignment='center', rtl=True, after=0, before=0, new_page=False):
+def para(text, font, size, alignment='center', rtl=True, after=0, before=0, new_page=False, italic=False):
     page = '<w:pageBreakBefore/>' if new_page else ''
     # Explicit paragraph/run properties override manuscript theme and direction.
     bidi = '<w:bidi w:val="1"/>' if rtl and alignment=='center' else '<w:bidi w:val="0"/>'
     direction = '<w:rtl w:val="1"/>' if rtl else '<w:rtl w:val="0"/>'
+    italics = '<w:i/><w:iCs/>' if italic else '<w:i w:val="0"/><w:iCs w:val="0"/>'
     fonts = ''.join(' w:'+k+'="'+font+'"' for k in ('ascii','hAnsi','cs','eastAsia'))
     return (f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
             f'<w:keepLines/>{page}{bidi}<w:spacing w:before="{before}" w:after="{after}" w:line="252" w:lineRule="auto"/>'
             f'<w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="{alignment}"/><w:outlineLvl w:val="9"/></w:pPr>'
-            f'<w:r><w:rPr><w:rFonts{fonts}/><w:b w:val="0"/><w:bCs w:val="0"/><w:color w:val="000000"/>'
+            f'<w:r><w:rPr><w:rFonts{fonts}/><w:b w:val="0"/><w:bCs w:val="0"/>{italics}<w:color w:val="000000"/>'
             f'<w:sz w:val="{size*2}"/><w:szCs w:val="{size*2}"/>{direction}</w:rPr>'
             f'<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>')
 
@@ -71,14 +71,15 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
          + f'<w:spacing w:before="0" w:after="0" w:line="{spacer_height}" w:lineRule="exact"/>'
          '<w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>')
     p += para('الوصل والفصل','Qahiri',title_size)
-    p += para('المنظومة في المعرفة والوجود والأخلاق','Noto Naskh Arabic',21,after=260)
+    p += para('المنظومة في المعرفة والوجود والأخلاق','Qahiri',20,after=80)
+    p += para('Systema axiomaticum','EB Garamond',13,rtl=False,after=360,italic=True)
     borders = ''.join(f'<w:{k} w:val="nil"/>' for k in ('top','left','bottom','right','insideH','insideV'))
     margins = ''.join(f'<w:{k} w:w="{v}" w:type="dxa"/>' for k,v in [('top',0),('bottom',0),('left',30),('right',30)])
     p += (f'<w:tbl><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="{w1+w2}" w:type="dxa"/>'
           f'<w:jc w:val="center"/><w:tblBorders>{borders}</w:tblBorders><w:tblLayout w:type="fixed"/>'
           f'<w:tblCellMar>{margins}</w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="{w1}"/><w:gridCol w:w="{w2}"/></w:tblGrid>')
     for roman,label in TITLES:
-        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Noto Naskh Arabic',body_size,'right'))+cell(w2,para(roman,'Liberation Serif',17,'right',False))+'</w:tr>'
+        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right',after=60))+cell(w2,para(roman,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
     p += '</w:tbl>'
     if end_new_page:
         p += ('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
@@ -93,57 +94,72 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
         return '<w:p w14:paraId="%08X" w14:textId="77777777">' % (0x700B5000+count)
     return re.sub(r'<w:p>',addid,p).encode('utf-8'), count
 
+def add_title_to_review(raw):
+    """Insert exactly one title page; source proof text and identifiers are untouched."""
+    from apply_verified_edits import source_paragraphs
+    # The dimensions and breaks were verified on the preserved manuscript in
+    # review/title-edition-verification.txt. Keep them independent of its ledger.
+    if b'w14:paraId="525B613A"' not in raw:
+        return raw  # non-book fixtures
+    root = ET.fromstring(raw)
+    body = root.find(W+'body')
+    children = list(body)
+    ix = next(i for i,p in enumerate(children) if p.get(W14+'paraId')==ANCHOR)
+    assert ix == 2, ('Unexpected cover/first heading layout',ix)
+    assert children[0].get(W14+'paraId')=='525B613A'
+    assert children[1].get(W14+'paraId')=='22DA8C88'
+    assert ''.join(t.text or '' for t in children[ix].iter(W+'t')).startswith('توضيح المصطلحات')
+    addition,count = title_page(True,True,10466,15398)
+    ids={f'{0x700B5000+i:08X}' for i in range(1,count+1)}
+    assert not source_paragraphs(raw,ids)
+    offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
+    result=raw[:offset]+addition+raw[offset:]
+    assert result[:offset]+result[offset+len(addition):]==raw
+    assert len(source_paragraphs(result,ids))==count
+    ET.fromstring(result)
+    return result
+
 def main():
-    with ZipFile(SOURCE) as z:
-        raw = z.read(DOC)
-        root = ET.fromstring(raw)
-        styles = ET.fromstring(z.read('word/styles.xml'))
-        body = root.find(W+'body')
-        children = list(body)
-        ix = next(i for i,p in enumerate(children) if p.get(W14+'paraId')==ANCHOR)
-        assert ix == 2, ('Unexpected cover/first heading layout',ix)
-        assert children[0].get(W14+'paraId')=='525B613A'
-        assert children[1].get(W14+'paraId')=='22DA8C88'
-        prev = children[1]
-        heading = children[ix]
-        assert ''.join(t.text or '' for t in heading.iter(W+'t')).startswith('توضيح المصطلحات')
-        # Existing explicit break before the first content keeps the title on page 2.
-        boundary = any(b.get(W+'type')=='page' for b in prev.iter(W+'br')) or page_before(prev,styles)
-        section = prev.find(W+'pPr/'+W+'sectPr')
-        if section is not None:
-            typ = section.find(W+'type')
-            boundary |= typ is None or typ.get(W+'val') in ('nextPage','oddPage','evenPage')
-        end_break = not page_before(heading,styles)
-        # Determine the section in which the title will live, i.e. the next section endpoint.
-        section = next((p.find(W+'pPr/'+W+'sectPr') for p in children[ix:] if p.find(W+'pPr/'+W+'sectPr') is not None),None)
-        if section is None: section=body.find(W+'sectPr')
-        size=section.find(W+'pgSz'); margins=section.find(W+'pgMar')
-        width=int(size.get(W+'w','11906'))-int(margins.get(W+'left','1440'))-int(margins.get(W+'right','1440'))
-        height=int(size.get(W+'h','16838'))-int(margins.get(W+'top','1440'))-int(margins.get(W+'bottom','1440'))
-        addition,n = title_page(not boundary,end_break,width,height)
-        ids={f'{0x700B5000+i:08X}' for i in range(1,n+1)}
-        assert not source_paragraphs(raw,ids)
-        offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
-        revised=raw[:offset]+addition+raw[offset:]
-        assert revised[:offset]+revised[offset+len(addition):]==raw
-        ET.fromstring(revised)
-        assert len(source_paragraphs(revised,ids))==n
-        staging=OUT.with_suffix('.tmp')
+    """One-time migration, and reproducible refreshes from the original ledger."""
+    from apply_verified_edits import apply_edits
+    import json
+    import shutil
+    from normalize_proof_prose import normalize_proof_prose
+    source = ROOT/'source/r2.docx'
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == '326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
+    edits=json.loads((ROOT/'edits/approved.json').read_text(encoding='utf-8'))
+    with ZipFile(source) as original, ZipFile(SOURCE) as existing:
+        raw=original.read(DOC)
+        prior=apply_edits(raw,edits,include_title=False)
+        revised=apply_edits(raw,edits)
+        old=existing.read(DOC)
+        assert old in (prior,revised), 'Prior review differs from approved ledger'
+        assert revised==add_title_to_review(prior)
+        assert normalize_proof_prose(revised)==revised, 'Proof prose normalization changed the title edition'
+        assert existing.namelist()==original.namelist()
+        assert all(existing.read(k)==original.read(k) for k in original.namelist() if k!=DOC)
+        staging=SOURCE.with_suffix('.tmp')
         with ZipFile(staging,'w') as out:
-            out.comment=z.comment
-            for info in z.infolist():
-                out.writestr(copy(info),revised if info.filename==DOC else z.read(info.filename))
+            out.comment=original.comment
+            for info in original.infolist():
+                out.writestr(copy(info),revised if info.filename==DOC else original.read(info.filename))
         with ZipFile(staging) as out:
             assert out.testzip() is None
-            assert out.namelist()==z.namelist()
-            assert all(out.read(k)==z.read(k) for k in z.namelist() if k!=DOC)
-        staging.replace(OUT)
-        print('Inserted editable title page before',ANCHOR,'after cover paragraphs.')
-        print('Cover already ends at page boundary:',boundary,'explicit break after title:',end_break)
-        print('Usable page width/height twips:',width,height)
-        print('Added paragraphs:',n,'all original document XML and other package members preserved.')
-        print('Reviewed Word SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())
-        print('Publication Word SHA256:',hashlib.sha256(OUT.read_bytes()).hexdigest())
+            assert out.namelist()==original.namelist()
+            assert all(out.read(k)==original.read(k) for k in original.namelist() if k!=DOC)
+            assert out.read(DOC)==revised
+        old_root=ET.fromstring(prior)
+        new_root=ET.fromstring(revised)
+        m='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+        assert [ET.tostring(x) for x in old_root.iter(m+'oMath')]==[ET.tostring(x) for x in new_root.iter(m+'oMath')]
+        print('Preserved original review paragraphs:',sum(1 for x in old_root.iter(W+'p')))
+        print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
+        print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
+    staging.replace(SOURCE)
+    shutil.copyfile(SOURCE,OUT)
+    assert SOURCE.read_bytes()==OUT.read_bytes()
+    print('Integrated title into edits/r2-reviewed.docx; legacy publication copy is identical.')
+    print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())
 
 if __name__=='__main__':
     main()

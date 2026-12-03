@@ -1,4 +1,4 @@
-name: Build book edition with internal title page
+name: Integrate inner title into reviewed Word
 on:
   workflow_dispatch:
   push:
@@ -18,16 +18,25 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Insert editable inner title page and verify original manuscript integrity
-        run: python3 scripts/build_title_edition.py | tee review/title-edition-verification.txt
+      - name: Test anchored edits and integrate title into reviewed Word
         shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/test_apply_verified_edits.py
+          python3 scripts/build_title_edition.py | tee review/title-edition-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('review/CONTINUATION.md')
+          s=p.read_text()
+          p.write_text(s.replace('حالة الدمج: بانتظار نتيجة سير التحقق البنيوي والترحيل','حالة الدمج: نجح التحقق البنيوي وأُدرجت الصفحة في الريفيو'))
+          PY
       - name: Save publication Word on main
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-with-title-page.docx review/title-edition-verification.txt
+          git add edits/r2-reviewed.docx edits/r2-with-title-page.docx review/title-edition-verification.txt review/CONTINUATION.md
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish Word edition with editable Kufic inner title page"
+          git commit -m "Integrate verified title page into reviewed manuscript"
           git push origin HEAD:refs/heads/main
