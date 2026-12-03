@@ -8975,3 +8975,156 @@ theorem mutual_presence_with_one_way_grounding :
     | true => cases h.1
 
 end WaslFasl.ScopeConsistencyRepair
+
+
+namespace WaslFasl.FoundationalReconstruction
+
+-- قبلي ٢: sources may form arbitrary predicates, not only finite lists.
+inductive OriginReach {Node : Type} (origin : Node → Prop)
+    (edge : Node → Node → Prop) : Node → Prop where
+  | base {node} : origin node → OriginReach origin edge node
+  | transfer {source target} : edge source target →
+      OriginReach origin edge source → OriginReach origin edge target
+
+def ClosedRights {Node Rule : Type} (origin : Node → Prop)
+    (premise : Rule → Node → Prop) (result : Rule → Node)
+    (accepted : Node → Prop) : Prop :=
+  (∀ node, origin node → accepted node) ∧
+  (∀ rule, (∀ node, premise rule node → accepted node) → accepted (result rule))
+
+theorem arbitrary_premise_closed_entailment_has_origin
+    {Node Rule : Type} {origin : Node → Prop}
+    {premise : Rule → Node → Prop} {result : Rule → Node} {target : Node}
+    (nonempty : ∀ rule, ∃ node, premise rule node)
+    (entails : ∀ accepted : Node → Prop,
+      ClosedRights origin premise result accepted → accepted target) :
+    OriginReach origin (fun x y => ∃ rule, premise rule x ∧ result rule = y) target := by
+  apply entails
+  constructor
+  · intro node proof
+    exact .base proof
+  · intro rule all
+    obtain ⟨node, member⟩ := nonempty rule
+    exact .transfer ⟨rule, member, rfl⟩ (all node member)
+
+theorem origin_free_network_cannot_force_right
+    {Node Rule : Type} {origin : Node → Prop}
+    {premise : Rule → Node → Prop} {result : Rule → Node} {target : Node}
+    (nonempty : ∀ rule, ∃ node, premise rule node)
+    (noOrigin : ¬ OriginReach origin
+      (fun x y => ∃ rule, premise rule x ∧ result rule = y) target) :
+    ¬ (∀ accepted : Node → Prop,
+      ClosedRights origin premise result accepted → accepted target) := by
+  intro entails
+  exact noOrigin (arbitrary_premise_closed_entailment_has_origin nonempty entails)
+
+theorem origin_reach_exhibits_origin {Node : Type} {origin : Node → Prop}
+    {edge : Node → Node → Prop} {target : Node}
+    (derivation : OriginReach origin edge target) : ∃ node, origin node := by
+  induction derivation with
+  | base witness => exact ⟨_, witness⟩
+  | transfer _ _ previous => exact previous
+
+-- ق٧٫٤: an actual criterion's dependence on a total field and
+-- its invariance under report changes are different propositions.
+theorem total_withdrawal_refutes_dependence {Resource : Type}
+    {collective criterion : Resource → Prop} {r : Resource}
+    (criterionHolds : criterion r) (collectiveAbsent : ¬ collective r) :
+    ¬ (∀ s, criterion s → collective s) := by
+  intro dependency
+  exact collectiveAbsent (dependency r criterionHolds)
+
+theorem insufficient_act_can_remain_a_necessary_condition :
+    ∃ act criterion : Bool × Bool → Prop,
+      (∀ r, criterion r → act r) ∧
+      (∃ r, act r ∧ ¬ criterion r) ∧
+      (∃ r, criterion r) := by
+  refine ⟨fun r => r.1 = true, fun r => r.1 = true ∧ r.2 = true,
+    fun _ h => h.1, ?_, ?_⟩
+  · exact ⟨(true, false), rfl, fun h => Bool.noConfusion h.2⟩
+  · exact ⟨(true, true), rfl, rfl⟩
+
+theorem report_invariance_can_coexist_with_collective_dependence :
+    ∃ collective criterion : Bool × Bool → Prop,
+      (∀ c a b : Bool, criterion (c, a) ↔ criterion (c, b)) ∧
+      (∀ r, criterion r → collective r) ∧
+      (∃ r, criterion r) ∧ (∃ r, ¬ collective r ∧ ¬ criterion r) := by
+  refine ⟨fun r => r.1 = true, fun r => r.1 = true,
+    fun _ _ _ => Iff.rfl, fun _ h => h, ⟨(true, false), rfl⟩, ?_⟩
+  exact ⟨(false, false), fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
+
+-- ق٧٫٥: holding a predicate and constitutive inherence must be tracked separately.
+theorem distinct_intensions_can_apply_to_same_ungrounded_subject :
+    ∃ (essential nonessential : Bool → Prop) (support : Bool → Bool → Prop),
+      essential true ∧ nonessential true ∧
+      (∃ x, essential x ∧ ¬ nonessential x) ∧
+      (∀ x, ¬ support true x) := by
+  exact ⟨fun _ => True, fun x => x = true, fun _ _ => False,
+    True.intro, rfl, ⟨false, True.intro, fun h => Bool.noConfusion h⟩, fun _ h => h⟩
+
+theorem actual_inherence_excludes_bearerless_accident
+    {Object : Type} {support : Object → Object → Prop} {attribute : Object}
+    (inherence : ∃ bearer, support attribute bearer) :
+    ¬ (∀ bearer, ¬ support attribute bearer) := by
+  intro noBearer
+  obtain ⟨bearer, relation⟩ := inherence
+  exact noBearer bearer relation
+
+-- ق٢٫٥: content may be retained through a change of act.
+theorem transmitted_content_does_not_identify_its_acts :
+    ∃ (content : Bool → Unit) (given received : Bool),
+      given ≠ received ∧ content given = content received :=
+  ⟨fun _ => (), false, true, fun h => Bool.noConfusion h, rfl⟩
+
+theorem no_ready_act_before_its_occurrence {Resource : Type}
+    {given act : Resource → Prop} {before : Resource}
+    (available : given before) (notOccurred : ¬ act before) :
+    ¬ (∀ r, given r ↔ act r) := by
+  intro identical
+  exact notOccurred ((identical before).mp available)
+
+-- قبلي ١ وق١٩: existential import cannot be obtained from a definition.
+theorem empty_application_satisfies_definition :
+    ∃ first second : Unit → Prop,
+      (∀ x, first x ↔ second x) ∧ ¬ (∃ x, first x) :=
+  ⟨fun _ => False, fun _ => False, fun _ => Iff.rfl, fun ⟨_, h⟩ => h⟩
+
+theorem actual_asymmetric_condition_refutes_reverse
+    {Resource : Type} {condition dependent : Resource → Prop}
+    (forward : ∀ r, dependent r → condition r)
+    {witness : Resource} (conditionHolds : condition witness)
+    (dependentAbsent : ¬ dependent witness) :
+    (∀ r, dependent r → condition r) ∧ ¬ (∀ r, condition r → dependent r) := by
+  refine ⟨forward, ?_⟩
+  intro reverse
+  exact dependentAbsent (reverse witness conditionHolds)
+
+-- قبلي ناقص ١ وق١٨: local double negation elimination from an actual disjunction.
+theorem refutation_of_negation_with_explicit_split {p : Prop}
+    (split : p ∨ ¬ p) (refutesNegation : ¬ ¬ p) : p := by
+  cases split with
+  | inl positive => exact positive
+  | inr negative => exact False.elim (refutesNegation negative)
+
+-- ق٢٣: contingent exercise and a fixed independent source can coexist.
+theorem contingent_exercise_refutes_unconditional_sufficiency
+    {Resource : Type} {source effect : Resource → Prop}
+    {absent : Resource} (sourceHolds : source absent)
+    (effectAbsent : ¬ effect absent) :
+    ¬ (∀ r, source r → effect r) := by
+  intro sufficient
+  exact effectAbsent (sufficient absent sourceHolds)
+
+theorem invariant_source_with_contingent_joint_effect :
+    ∃ (source condition effect : Bool → Prop),
+      (∀ r, source r) ∧ (∀ r, effect r ↔ source r ∧ condition r) ∧
+      effect true ∧ ¬ effect false ∧
+      ¬ (∀ r, source r → effect r) := by
+  refine ⟨fun _ => True, fun r => r = true, fun r => r = true,
+    fun _ => True.intro, ?_, rfl, fun h => Bool.noConfusion h, ?_⟩
+  · intro r
+    exact ⟨fun h => ⟨True.intro, h⟩, fun h => h.2⟩
+  · intro sufficient
+    exact Bool.noConfusion (sufficient false True.intro)
+
+end WaslFasl.FoundationalReconstruction
