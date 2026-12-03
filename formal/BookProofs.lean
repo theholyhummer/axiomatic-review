@@ -9173,3 +9173,93 @@ theorem identical_premises_do_not_fix_all_rule_admissibility :
   ⟨fun _ => False, True, False, fun _ h => h, True.intro, id⟩
 
 end WaslFasl.PriorMinusOne.RuleDependencyAudit
+
+namespace WaslFasl.Q9Reconstruction
+
+open AnnexEleven
+
+-- 3–13: the existential atom is fresh for the entire conceptual theory,
+-- not merely absent from its list of defining constituents.
+theorem conceptual_poles_are_not_entailed {Atom : Type} {theory : Theory Atom}
+    (original : Atom → Prop) (initial : Prop)
+    (satisfies : Models (expansion original initial) theory)
+    (free : ∀ formula, theory formula → WFree formula) :
+    (¬ Entails theory revelation) ∧
+      (¬ Entails theory (.implies revelation .bottom)) := by
+  have both := two_expansions original initial satisfies free
+  constructor
+  · intro necessary
+    exact necessary (expansion original False) both.2
+  · intro impossible
+    exact impossible (expansion original True) both.1 True.intro
+
+-- 15–26 and 32–42: the modal verdict takes two universal tests as its
+-- content. Its subject and both poles are explicit.
+def PossibleByRelation {Resource : Type} (holds : Resource → Prop) : Prop :=
+  (¬ (∀ r, holds r)) ∧ (¬ (∀ r, ¬ holds r))
+
+theorem positive_and_negative_witnesses_establish_relation
+    {Resource : Type} {holds : Resource → Prop} {positive negative : Resource}
+    (hp : holds positive) (hn : ¬ holds negative) :
+    PossibleByRelation holds :=
+  ⟨fun all => hn (all negative), fun none => none positive hp⟩
+
+-- 43–56: the intermediate judgement is actually derived.
+theorem actuality_mediates_the_negative_pole
+    {Resource : Type} {holds : Resource → Prop} {actual : Resource}
+    (hp : holds actual) (hn : ¬ (∀ r, holds r)) :
+    PossibleByRelation holds :=
+  ⟨hn, fun impossible => impossible actual hp⟩
+
+theorem relational_modal_verdict_excludes_each_opposite
+    {Resource : Type} {holds : Resource → Prop}
+    (verdict : PossibleByRelation holds) :
+    ¬ ((∀ r, holds r) ∨ (∀ r, ¬ holds r)) := by
+  intro contrary
+  cases contrary with
+  | inl necessary => exact verdict.1 necessary
+  | inr impossible => exact verdict.2 impossible
+
+theorem denying_relation_while_preserving_both_tests_is_false
+    {Resource : Type} {holds : Resource → Prop} {actual : Resource}
+    (hp : holds actual) (hn : ¬ (∀ r, holds r))
+    (denies : ¬ PossibleByRelation holds) : False :=
+  denies (actuality_mediates_the_negative_pole hp hn)
+
+-- 57–62: a rule from bare actuality to contingency is invalid, without
+-- asserting existence of any metaphysically necessary individual.
+theorem actuality_alone_cannot_be_a_general_modal_rule :
+    ¬ (∀ holds : Unit → Prop, holds () → PossibleByRelation holds) := by
+  intro rule
+  exact (rule (fun _ => True) True.intro).1 (fun _ => True.intro)
+
+-- 63–68: a relational judgment cannot keep its constitutive content
+-- while losing either constituent. This concerns the judgment qua judgment.
+theorem removing_either_pole_removes_the_verdict
+    {Resource : Type} {holds : Resource → Prop}
+    (removed : (∀ r, holds r) ∨ (∀ r, ¬ holds r)) :
+    ¬ PossibleByRelation holds := by
+  intro verdict
+  exact relational_modal_verdict_excludes_each_opposite verdict removed
+
+-- Objections: absence of a considered constraint and consideration of
+-- its absence are different acts. The distinction has three cases.
+inductive Consideration where
+  | omitted
+  | affirmed
+  | denied
+  deriving DecidableEq
+
+theorem omission_is_not_negative_consideration :
+    Consideration.omitted ≠ Consideration.denied := by
+  intro h
+  cases h
+
+theorem consideration_cases (c : Consideration) :
+    c = .omitted ∨ c = .affirmed ∨ c = .denied := by
+  cases c with
+  | omitted => exact Or.inl rfl
+  | affirmed => exact Or.inr (Or.inl rfl)
+  | denied => exact Or.inr (Or.inr rfl)
+
+end WaslFasl.Q9Reconstruction
