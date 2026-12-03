@@ -1,0 +1,57 @@
+{
+  "base": "60f728cdd99d791ca4b1c08d6e079ec966a1615d",
+  "scope": "All acyclic directed graphs on three labeled nodes, all mental subsets, all mental starting nodes with an outgoing edge; all nodes share matter. Tests of specified inferences only.",
+  "checked": 156,
+  "valid": 156,
+  "terminal": 156,
+  "withAllMentalTarget": 69,
+  "chainWithoutDirect": 6,
+  "witnesses": {
+    "allMentalTerminal": {
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "mental": [
+        0,
+        1,
+        2
+      ],
+      "img": 0,
+      "reachable": [
+        0,
+        1
+      ],
+      "leaves": [
+        1
+      ]
+    },
+    "chainNotDirect": {
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mental": [
+        0,
+        1
+      ],
+      "img": 1,
+      "reachable": [
+        0,
+        1,
+        2
+      ],
+      "leaves": [
+        2
+      ]
+    }
+  }
+}
