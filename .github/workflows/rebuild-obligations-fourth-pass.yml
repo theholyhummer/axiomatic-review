@@ -33,3 +33,5 @@ jobs:
       - name: Verify and rebuild against current main with non-force retry
         shell: bash
         run: bash scripts/rebuild_obligations_fourth_pass.sh
+
+# Retry after renaming the reserved Lean identifier.

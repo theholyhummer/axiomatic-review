@@ -38,10 +38,10 @@ theorem issued_due_perfection_deficit {W K : Type}
   exact ⟨d, excluded w k (issuedLimited w i) d⟩
 
 theorem complete_designation_incompatible_with_denial {A : Type}
-    (attribute : A → Prop) (standsBySelf : A → Prop)
-    (inheres : ∀ a, attribute a → ¬ standsBySelf a)
-    (witness : ∃ a, attribute a) :
-    ¬ (∀ a, attribute a → standsBySelf a) := by
+    (property : A → Prop) (standsBySelf : A → Prop)
+    (inheres : ∀ a, property a → ¬ standsBySelf a)
+    (witness : ∃ a, property a) :
+    ¬ (∀ a, property a → standsBySelf a) := by
   intro all
   obtain ⟨a,h⟩ := witness
   exact inheres a h (all a h)
