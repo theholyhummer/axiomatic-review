@@ -9128,3 +9128,48 @@ theorem invariant_source_with_contingent_joint_effect :
     exact Bool.noConfusion (sufficient false True.intro)
 
 end WaslFasl.FoundationalReconstruction
+
+
+namespace WaslFasl.PriorMinusOne.RuleDependencyAudit
+
+-- The premises of a derivation are objects; its constructors are operations.
+inductive LocalProof (given : Nat → Prop) : Nat → Prop where
+  | premise {p} : given p → LocalProof given p
+  | unary {p q} : (p = q) → LocalProof given p → LocalProof given q
+
+theorem every_local_proof_has_its_given_premise
+    {given : Nat → Prop} {p : Nat} (tree : LocalProof given p) : given p := by
+  induction tree with
+  | premise evidence => exact evidence
+  | unary equality _ ih => exact equality ▸ ih
+
+-- The hypothetical universal denial cannot be used to withdraw a delivered
+-- witness while retaining the operation that delivers it.
+theorem denying_a_delivered_witness_refutes_the_denial
+    {Evidence Result : Prop} (evidence : Evidence)
+    (operation : Evidence → Result) : ¬ ¬ Result := by
+  intro denial
+  exact denial (operation evidence)
+
+theorem no_self_dependency_in_ranked_presentation {Node : Type}
+    (rank : Node → Nat) (edge : Node → Node → Prop)
+    (earlier : ∀ a b, edge a b → rank a < rank b) (node : Node) :
+    ¬ edge node node := by
+  intro self
+  exact Nat.lt_irrefl _ (earlier node node self)
+
+theorem no_two_way_dependency_in_ranked_presentation {Node : Type}
+    (rank : Node → Nat) (edge : Node → Node → Prop)
+    (earlier : ∀ a b, edge a b → rank a < rank b) {a b : Node}
+    (forward : edge a b) : ¬ edge b a := by
+  intro backward
+  exact Nat.lt_irrefl _ (Nat.lt_trans (earlier a b forward) (earlier b a backward))
+
+-- The same object-level premise set can admit or refuse a rule.
+-- Thus an empty premise list alone is not a proof of universal admissibility.
+theorem identical_premises_do_not_fix_all_rule_admissibility :
+    ∃ (premises : Unit → Prop) (ruleA ruleB : Prop),
+      (∀ p, ¬ premises p) ∧ ruleA ∧ ¬ ruleB :=
+  ⟨fun _ => False, True, False, fun _ h => h, True.intro, id⟩
+
+end WaslFasl.PriorMinusOne.RuleDependencyAudit
