@@ -12502,12 +12502,12 @@
     "locator": "document:00709",
     "para_id": "1CA53738",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ص: هذا يثبت أقل من عبارة أصل الضرورة الخلف. الجواب: هذه العبارة تحمل دعوى ماهوية أو إبستيمية زائدة. المتن المركزي يثبت لزوما برهانيا وتحويلا وإعادة استخراج للمضمون. فلا يحمل العنوان حكما ماهويا لم يدخل في ت4 أو ت6.",
-        "new": "اعتراض ص: هذا يثبت أقل من عبارة أصل الضرورة الخلف. الجواب. 1 التحويل المركزي يضم إلى د فرض نقيض نتيجته، ويطبق هذا النقيض على عين ما ثبت من د، ثم يستبقي د من مواده (الخطوات 5 إلى 21، وت3 الخطوة 4). 2 وبحذف هذا البناء العارض يعود د نفسه، فتوجد صورة إثبات المطلوب من مواده قبل هذه الإضافة وبعد محوها (القضية صفر 7، الخطوتان 6 و7، وت3 الخطوة 4). 3 فيثبت الرجوع في رتبة الصورة بحسب ت6. ودعوى أن صورة التحويل تثبت سبق الخلف في التسويغ يردّها حذف الفرض المضاف في ٢: يبقى د نفسه قبل الإضافة وبعد الحذف. وإذا أسقطنا د الموجب، يفيد رد النفي نفي نفي المطلوب، ويعمل القطع أو الاستقرار في صور ق٢، ٨ و١٣ (نتيجة، ١ و٢ وت٦ وق٢، ٨ و١٣).ودعوى أن صورة التحويل تثبت سبق الخلف في التسويغ يردّها حذف الفرض المضاف في ٢: يبقى د نفسه قبل الإضافة وبعد الحذف. وإذا أسقطنا د الموجب، يفيد رد النفي نفي نفي المطلوب، ويعمل القطع أو الاستقرار في صور ق٢، ٨ و١٣ (نتيجة، ١ و٢ وت٦ وق٢، ٨ و١٣).ودعوى أن صورة التحويل تثبت سبق الخلف في التسويغ يردّها حذف الفرض المضاف في ٢: يبقى د نفسه قبل الإضافة وبعد الحذف. وإذا أسقطنا د الموجب، يفيد رد النفي نفي نفي المطلوب، ويعمل القطع أو الاستقرار في صور ق٢، ٨ و١٣ (نتيجة، ١ و٢ وت٦ وق٢، ٨ و١٣)."
+        "new": "اعتراض ص: هذا يثبت أقل من عبارة أصل الضرورة الخلف. الجواب. 1 التحويل المركزي يضم إلى د فرض نقيض نتيجته، ويطبق هذا النقيض على عين ما ثبت من د، ثم يستبقي د من مواده (الخطوات 5 إلى 21، وت3 الخطوة 4). 2 وبحذف هذا البناء العارض يعود د نفسه، فتوجد صورة إثبات المطلوب من مواده قبل هذه الإضافة وبعد محوها (القضية صفر 7، الخطوتان 6 و7، وت3 الخطوة 4). 3 فيثبت الرجوع في رتبة الصورة بحسب ت6. ودعوى أن صورة التحويل تثبت سبق الخلف في التسويغ يردّها حذف الفرض المضاف في ٢: يبقى د نفسه قبل الإضافة وبعد الحذف. وإذا أسقطنا د الموجب، يفيد رد النفي نفي نفي المطلوب، ويعمل القطع أو الاستقرار في صور ق٢، ٨ و١٣ (نتيجة، ١ و٢ وت٦ وق٢، ٨ و١٣)."
       }
     ],
     "evidence": [
@@ -12525,10 +12525,12 @@
       "document:00586",
       "document:00649",
       "document:00620",
-      "formal/BookProofs.lean#withdrawing_the_added_premise_restores_the_context"
+      "formal/BookProofs.lean#withdrawing_the_added_premise_restores_the_context",
+      "document:00709",
+      "review/q9-q23-joint.md"
     ],
-    "inference_effect": "إتمام جواب سبق الخلف بتطبيق حذف ما أضيف على نفس الاشتقاق",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:00713",
@@ -31718,7 +31720,7 @@
       {
         "run": 1,
         "old": "66 لو كان الإمكان موجوداً خارجياً مستقلاً لكان متحققاً بوجوده الخاص، ومع ذلك يكون من حيث ذاته لا راجح الوجود ولا راجح العدم في ",
-        "new": "٦٦ لإجراء الشاهد خذ موردين تتّحد فيهما جهة المقارنة، ويتحقّق المحمول في أحدهما وينتفي في الآخر، واجعل مناط ذلك في شرط عينيّ مختلف بين الموردين. من الأوّل يثبت نفي الامتناع، ومن الثاني يثبت نفي الوجوب بحسب هذا المجال. ويجتمع ثبوت هذين الوجهين مع ثبوت منشأ عينيّ للاختلاف (بناء شاهد، ٥٢–٥٦ و٦٣–٦٥)."
+        "new": "٦٦ لنفرض أن الإمكان بما هو الحكم الجهوي نفسه قائم باستقلال عن طرفيه؛ فإن ثبت ارتفاع أحد طرفي الحكم، وهو نفي الوجوب أو نفي الامتناع، ارتفع اجتماع النفيين (ت٧). وإن حُفظ الطرفان كان قوام الحكم بهما محفوظًا (ت٧، م٢)."
       },
       {
         "run": 2,
@@ -31740,10 +31742,12 @@
       "document:05511",
       "document:05512",
       "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
-      "formal/BookProofs.lean#actual_contingency_can_have_a_distinct_external_ground"
+      "formal/BookProofs.lean#actual_contingency_can_have_a_distinct_external_ground",
+      "document:05513",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:05514",
@@ -31754,7 +31758,7 @@
       {
         "run": 1,
         "old": "67 فيلزم رجحان الوجود له من حيث تحققه وسلب رجحانه من حيث إمكانه في ",
-        "new": "٦٧ إذا أُخذ الإمكان حكمًا منتزعًا من نسبة الماهية إلى الوجود والعدم، كان موضوعه تلك النسبة في الجهة المأخوذة، ودليل انتزاعه اجتماع نفيَي الوجوب والامتناع بحسب ٥٥. ولا ينتج من إثبات هذا الحكم قيام شيء زائد بنفسه في الخارج (خطوة، ٥٥ و٦٤ و٦٦، ت٧)."
+        "new": "٦٧ فحفظ عين الحكم مع رفع أحد طرفي قوامه يوجب اجتماع النفيين مع انتفاء أحدهما، وهو خلف. ويثبت بالوجه نفسه امتناع انتزاع هذا الحكم بلا موضوع يتعين فيه صدق نسبته (م٤، ت٧، ت٨، ٣٦، ٤٢، ٦٦)."
       },
       {
         "run": 2,
@@ -31771,10 +31775,12 @@
       "document:05502",
       "document:05511",
       "document:05513",
-      "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility"
+      "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
+      "document:05514",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:05515",
@@ -31785,7 +31791,7 @@
       {
         "run": 1,
         "old": "68 إذن الإمكان ليس موجوداً خارجياً مستقلاً، ",
-        "new": "٦٨ ثبت أخذ الإمكان من نفيَي الوجوب والامتناع في ٦٦، وثبت إمكان أن يكون لكلّ منهما منشأ في جهة التحقّق. ولو لزم من انتزاع الإمكان بهذه النسبة خلوّ نسبته من كلّ منشأ عينيّ، انتفى في ٦٦ الشرط المختلفُ الذي به صدق المحمول في أحد الموردين دون الآخر. فشاهد ٦٦ يردّ هذا النفي العامّ (نتيجة، ٦٤–٦٧)."
+        "new": "٦٨ ثبت أن الإمكان من جهة الحكم معقول ثان متقوم بنسبة الموضوع إلى طرفي الوجود والعدم، وأن صدقه يتعلق بمنشأ النسبة بحسب ق٨٫٥. واستقلال عين الحكم عن طرفيه يناقض قوامه (٦٤–٦٧)."
       },
       {
         "run": 2,
@@ -31803,10 +31809,12 @@
       "document:05513",
       "document:05514",
       "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
-      "formal/BookProofs.lean#actual_contingency_can_have_a_distinct_external_ground"
+      "formal/BookProofs.lean#actual_contingency_can_have_a_distinct_external_ground",
+      "document:05515",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:05581",
@@ -32753,7 +32761,7 @@
       {
         "run": 1,
         "old": "69 الإمكان لا ينتزع من الماهية من حيث هي وحدها، ولا يدخل في حدها، ولا يوجد خارجاً مستقلاً، ولا ينشأ من العقل ابتداءً بلا مفهوم، ",
-        "new": "٦٩ يثبت الإمكان بما هو معقول ثانٍ من اعتبار نسبة المفهوم إلى الوجود والعدم، ويصحّ أخذه بواسطةٍ تدلّ على النسبة. ومن تحقّق الشيء يُستخرج عدم امتناعه، وبضمّ شاهد عدم الوجوب إليه يثبت الإمكان. وقد ثبت في ٦٦ و٦٨ أن منشأ الانتزاع قد يتعيّن بقيد عينيّ مع بقاء الإمكان من جهة التعقّل حكمًا على النسبة (نتيجة، ٢٠ و٢٦ و٤٢ و٤٩ و٥٦ و٦٢ و٦٦ و٦٨)."
+        "new": "٦٩ الإمكان معقول ثان ينتزع من مفهوم ملحوظ بالقياس إلى الوجود والعدم، ولا ينتزع من لحاظ الماهية المحضة وحدها، ولا يدخل في حدها، ويثبت له طريق الانتزاع بواسطة، ويستكشف من الوجود من حيث يعطي نفي الامتناع مع ضم نفي الوجوب بالذات. وقوام عين الحكم الجهوي بموضوعه وطرفيه محفوظ في جميع أنحاء انتزاعه (٢٠، ٢٦، ٤٢، ٤٩، ٥٦، ٦٢، ٦٨)."
       },
       {
         "run": 2,
@@ -32781,10 +32789,12 @@
       "document:05513",
       "document:05515",
       "formal/BookProofs.lean#actual_contingency_can_have_a_distinct_external_ground",
-      "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility"
+      "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
+      "document:05517",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:05646",
@@ -40940,17 +40950,20 @@
       {
         "run": 1,
         "old": "32 فإن أثبت موضوع النتيجة الإلهية فالموضوع إمّا مفهوم الله أو مصداق الله (حصر بالاستناد إلى ت5 وت6 وت11)، فإن كان مفهوم الله ثبت حمل أول أو تصور ذهني ولا يثبت مصداق عيني (بالاستناد إلى ت5 وت7 وت11)، وإن كان مصداق الله فقد أخذ المطلوب في الموضوع لأن المطلوب هو ثبوت هذا المصداق العيني (بالاستناد إلى ت14) فيلزم دور إثباتي مخالف لم3.",
-        "new": "٣٢ الشاهد العيني يُعطي فردًا لمحمول ثبت فيه. وشاهد ٢١ يحقّق ذلك في موردٍ ولا يحقق الوجوب؛ ففرض كفاية الشاهد وحده لثبوته يوجب الوجوب في عين التقويم الذي ينتفي فيه (خطوة، ٣١ و٢١–٢٣)."
+        "new": "٣٢ في إثبات الشاهد: لنفرض كفاية شاهد لمحمول عام ب في إثبات المصداق ذي الوجوب الذاتي ض. فإن كان ب مستلزمًا لض ثبت ض بتخصيص الكبرى في عين الشاهد؛ وإن تحقق ب في مورد وانتفى ض فيه ردّ هذا المورد عموم الملازمة. ففرضها مع ذلك المورد يوجب ض وسلبه (ت١٤، ت١٥، ٢١–٢٤)."
       }
     ],
     "evidence": [
       "document:06735",
       "document:06686",
       "document:06688",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06736",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06737",
@@ -40961,7 +40974,7 @@
       {
         "run": 1,
         "old": "33 وإن أثبت محمول النتيجة وهو ",
-        "new": "٣٣ ثبوت محمول عامّ على كلّ فرد تحت مقدّمة معلومة يُثبت شرطًا، ويجوز صدقه مع خلوّ التقويم من أفراد المقدّمة. فلو استُخرج منه الوجود بمجرّده لثبت فرد مع خلوّ المجال منه؛ ويبقى تطبيقه ممكنًا عند وجود شاهد من ٣٢ (خطوة، ٣١ و٣٢، وق٢٠، ١٦–١٨)."
+        "new": "٣٣ في إثبات المحمول: لنفرض استيفاء المادة لصدق كل مقدماتها مع عدم فرد لمحمولها العام ب. فصدق الكبرى «كل ب ض» مع خلو ب من الأفراد لا يعطي شاهدًا وجوديًا من الكبرى وحدها. ولو لزم الشاهد منها في هذه المادة لثبت فرد مع خلو المجال منه (ت١٢، ٣٢، ق٢٠، ١٦–١٨)."
       },
       {
         "run": 2,
@@ -40989,10 +41002,13 @@
       "document:06736",
       "document:06400",
       "document:06402",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06737",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06738",
@@ -41003,7 +41019,7 @@
       {
         "run": 1,
         "old": "34 وإن أثبت أن الحد الأوسط هو عين موضوع النتيجة الإلهية فالحد الأوسط إمّا عين الموضوع الإلهي قبل الإثبات أو بعده (حصر)، فإن كان عينه قبل الإثبات أخذ المطلوب في الحد الأوسط لأن الله صار حاضراً في الوسط (بالاستناد إلى ت14 وم3)، وإن صار عينه بعد الإثبات احتاج إلى انتقال يثبت الاتحاد وهذا الانتقال إمّا موضوعي أو محمولي أو ملازمي فيعود إلى 31 و32 و33 فيلزم دور أو تسلسل أو تبديل جهة (بالاستناد إلى ت13 وت15 وم3).",
-        "new": "٣٤ إذا استُعمل اتفاق المرجع لنقل الحكم في الدليل، وجب أن يحمل دليل الهوية عين المورد. وإذا اختلف المحتوى مع حفظ المرجع، عُيّنت الملازمة التي تغيّر المحمول في ت١٥. وحده اتفاق المرجع يحفظ الحكم السابق ولا يضيف جهة الوجوب (خطوة، ٣١ وت١٥ وق١٧، ١٦–١٩)."
+        "new": "٣٤ في اتحاد المرجع: لنفرض استبدال فرد بفرد مع حفظ الحكم بعينه. فإن اتحد المرجع حفظ الحكم بالتعويض؛ وإن قام دليل يميز المرجعين بصدق وصف على أحدهما وسلبه عن الآخر امتنع الاتحاد، وإلا انتقل عين الوصف إلى المرجع الذي سُلب عنه (ت١٥، ت١٦، م١)."
       }
     ],
     "evidence": [
@@ -41011,10 +41027,13 @@
       "document:06730",
       "document:06116",
       "document:06119",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06738",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06739",
@@ -41025,17 +41044,20 @@
       {
         "run": 1,
         "old": "35 وإن أثبت ملازمة بين حد أوسط وبين النتيجة الإلهية فالملازمة إمّا تحليلية أو شائعة أو وضعية بلا برهان (حصر بالاستناد إلى ت5 وت6 وت11)، فإن كانت تحليلية ثبتت في المفهوم ولا تثبت مصداقاً عينياً (بالاستناد إلى ت5 وت11)، وإن كانت شائعة احتاجت إلى انطباق عيني سابق، فإن كان سابقاً أخذ المطلوب، وإن لم يكن سابقاً بطل الحمل الشائع (بالاستناد إلى ت6 وت11 وم3)، وإن كانت وضعية بلا برهان لم تكن ملزمة (بالاستناد إلى ت4 وت8) فيلزم إثبات بلا إثبات مخالف لم1.",
-        "new": "٣٥ لنأخذ نتيجةً من صورة «يوجد فرد له ب»، وكبرى من صورة «كلّ فرد ثبت له ب ثبت له ض». يُختار فرد ثبوت ب منه بالأولى، وتُنزَّل الكبرى على ذلك الفرد فتعطي ض، ثم يشهد الفرد نفسه لوجود ذي ض. الوجود في النتيجة الأخيرة مولّد من شاهد ب وتطبيق الكبرى، ويصحّ الاشتقاق لهذه الصورة مهما اختلف مضمون المحمولين (اشتقاق، ٣٢ و٣٣ وت١٥)."
+        "new": "٣٥ في الملازمة: لنفرض أن مقدمات الدليل تحفظ صدقها في تقويمين مع إثبات محمول النتيجة في أحدهما وسلبه في الآخر. لو أوجبت تلك المقدمات النتيجة لثبت المحمول في الثاني، مع ثبوت سلبه فيه، وهو خلف. وتتعين مادة هذا الرد بحسب الدليل المبحوث (ت١٢، ت١٥، ٣٢–٣٤)."
       }
     ],
     "evidence": [
       "document:06736",
       "document:06737",
       "document:06730",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06739",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06740",
@@ -41100,7 +41122,7 @@
       {
         "run": 1,
         "old": "38 تقرير الحصر المغلق: لنفرض دليلاً خارجاً عن هذا الحصر (فرض خلف)، فإن كان دليلاً مثبتاً فهو حكم أو ترتيب أحكام (بالاستناد إلى ت12)، وكل حكم له موضوع ومحمول وجهة ونسبة (بالاستناد إلى ت8)، وكل نتيجة إلهية لها موضوع عيني تام ومحمول وجوب ذاتي وجهة ضرورة تامة (بالاستناد إلى ت3 وت14)، وكل برهان متناهٍ له انتقال أخير (بالاستناد إلى ت13)، وكل انتقال أخير لا يخلو عن إثبات الموضوع أو المحمول أو الاتحاد أو الملازمة (بالاستناد إلى 31)، فخروجه عن الحصر مع بقائه دليلاً يلزم منه دليل بلا صورة دليل وحكم بلا موضوع أو محمول أو جهة وهذا مخالف لم1 (بالاستناد إلى ت4 وت8 وت12 وت13).",
-        "new": "٣٨ يستوعب فحص الانتقال الأخير ما يعمل فيه كل دليل معيّن من شهادة أو حمل أو هوية أو ملازمة، لكن صدور جميع هذه الجهات عن النتيجة لا يُستخرج من حصر وظائفها. يُحكم بالدور بإظهار اعتماد الدليل على عين ما يراد تأسيسه في جهة الإثبات (نتيجة، ٣١ و٣٤ و٣٧ وق٥، المسألة ٤)."
+        "new": "٣٨ تُفحص مادة الانتقال الأخير بحصر جهة الشاهد والحمل واتحاد المرجع والملازمة. وفي كل جهة يعمل الخلف من مورد يحفظ المقدمات ويرفع النتيجة؛ إذ لو استلزمتها لثبتت في ذلك المورد واجتمع ثبوتها وسلبها (٣١–٣٥، م١)."
       }
     ],
     "evidence": [
@@ -41108,10 +41130,13 @@
       "document:06738",
       "document:06741",
       "document:04363",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06742",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06743",
@@ -41669,7 +41694,7 @@
       {
         "run": 1,
         "old": "29 فيسقط كون عين ",
-        "new": "٢٩ وفي شق الفعليّة المعيّنة تُحدَّد الهوية من المرجع العيني المشترك. فلو اختلف وصفان في جهة تعقلهما، أمكن أن يحفظ كلّ واحد منهما مرجع الآخر في التقويم ما دام لكلّ منهما جهة دلالة إلى المرجع نفسه (خطوة، ٢٧ وت١٦ وت١٧)."
+        "new": "٢٩ جهة المحمول بما هو معنى كلي مأخوذ في الحكم متميزة عن الموضوع العيني من حيث نوع المتعلق؛ فلو كان عين المعنى الذهني من حيث هو معنى هو عين الفرد الخارجي من حيث هو فرد لزم اتحادهما مع اختلاف ما به تعين كل منهما (ت٦م، ت١١، ت١٦)."
       },
       {
         "run": 2,
@@ -41696,10 +41721,12 @@
       "document:06871",
       "document:06834",
       "document:06835",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06873",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06874",
@@ -41710,7 +41737,7 @@
       {
         "run": 1,
         "old": "30 فيلزم هوية ولا هوية بحسب فرض 24 وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوة 24، الخطوة 29).",
-        "new": "٣٠ الاختلاف الذي يثبت من المقدّمة في ٢٨ اختلاف وظيفة المفهوم عن مصداقه. فلا يُنزَّل على صدق الهوية بين مرجعين عينيّين، إلا بعد أن يُثبت أن طرفها الثاني هو ذلك المفهوم نفسه، وهو الشقّ الأول من ٢٧ (خطوة، ٢٧–٢٩ وت٦م)."
+        "new": "٣٠ إثبات الهوية يستلزم انتقال كل وصف ثابت لأحد الطرفين إلى الآخر من جهة الوصف نفسه. فإذا ثبت وصف يختص بالمعنى المأخوذ في الذهن وسُلِب عن الفرد من حيث تحققه العيني، أعطى فرض الهوية ثبوت الوصف وسلبه لذلك الفرد (ق٢، ت١٦، ٢٩، م١)."
       }
     ],
     "evidence": [
@@ -41718,10 +41745,12 @@
       "document:06872",
       "document:06873",
       "document:06831",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06874",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06875",
@@ -42548,7 +42577,7 @@
       {
         "run": 1,
         "old": "124 بحسب فرض الخطوة 121، ليس ما به تحقق س عين س",
-        "new": "١٢٤ في فرض ١٢١ ثبتت المغايرة من حفظ طرفيه العينيّين في جهة التحقّق المعينة (خطوة، ١٢١–١٢٣ وت٢٣)."
+        "new": "١٢٤ لنفرض ثبوت مقوّم عيني مغاير لس في عين جهة أصل تحققه. وصف المغايرة يعيّن طرف التقوّم، وثبوت التقوّم يعيّن جهة افتقار الموضوع (ت٢٢، ت٢٣)."
       },
       {
         "run": 2,
@@ -42561,10 +42590,12 @@
       "document:07285",
       "document:07286",
       "document:07155",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07287",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07288",
@@ -42575,7 +42606,7 @@
       {
         "run": 1,
         "old": "125 إذن ما به تحقق س مغاير لس عينا (بالاستناد إلى ت24، الخطوات 121، 123، 124).",
-        "new": "١٢٥ يُضمّ تعيّن ص إلى مادة التوقّف عليه من ١٢١، فيثبت أنّ أصل تحقق س يقوم بالمغاير من هذه الجهة (خطوة، ١٢١ و١٢٤ وت٢٢ وت٢٣)."
+        "new": "١٢٥ يلزم من قيام أصل تحقق س بهذا المقوّم المغاير افتقار أصل تحققه إليه في نفس الجهة (ت٢٢، ١٢٤)."
       }
     ],
     "evidence": [
@@ -42583,10 +42614,12 @@
       "document:07287",
       "document:07154",
       "document:07155",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07288",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
     ],
-    "inference_effect": "اختبار دليل النفي العيني بتقويم يحفظ قيام الواجب بذاته وانتفاء الدور",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07293",
@@ -44556,7 +44589,7 @@
       {
         "run": 1,
         "old": "131 هذه العناوين إما تثبت موضوعا عينيا أو تبقى مفاهيم من غير موضوع عيني معين (حصر).",
-        "new": "١٣١ يُعيَّن لازمُ أصل تحقّق س قبل فحص رفعه. فإن قام الدليل على أنّ س يتقوّم بما عُيِّن، أو على أنّ تحقّقه يستلزم ذلك الوصف في نفس الجهة، أُعمل هذا الدليل على فرض ثبوت س في المورد الاعتباطيّ، فيثبت المعيَّن بمقتضى ثبوت س. ومن اللوازم المثبتة فعليّةُ س عند تحقّقه، إذ يُعمل سلب الفعليّة في الفعليّة المثبتة نفسها على طريق القسم الأول، ٨–١٧. ويُنزَّل ت٢٢ من القسم الرابع على جهة القوام، وتُعمل ق٢٠، ٢ و٥، على اللزوم الثابت. وبتكرار هذا الاستدلال لكلّ شرط قام دليله تثبت جملة الشروط عند ثبوت س. مدار هذا الانتقال دليلُ التقوّم أو اللزوم، وهو سابق على فرض رفع شيء من جملتها (خطوة، ١٣٠؛ والقسم الأول، ٨–١٧؛ والقسم الرابع، ت٢٢؛ وق٢٠، ٢ و٥)."
+        "new": "١٣١ يُحصى كل لازم ثابت لأصل تحقق س بمقتضى دليله. ثم لنفرض س متحققًا في مورد معتبر سُلب فيه لازم من هذه اللوازم؛ فيثبت اللازم من ملازمته ويُسلب من تعيين المورد، فيجتمع طرفا النقيض (ق٢٠، ٢–٧، م١)."
       }
     ],
     "evidence": [
@@ -44571,10 +44604,13 @@
       "document:06384",
       "formal/BookProofs.lean#failure_of_established_requirements_excludes_the_source",
       "document:06672",
-      "document:06681"
+      "document:06681",
+      "document:07559",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_joint_requirement_refutes_intrinsic_necessity",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_effect_refutes_unqualified_necessary_source"
     ],
-    "inference_effect": "إثبات عمل مجموعة اللوازم التي ثبتت مادتها في نفس جهة التحقق قبل إعمال سلبها",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07560",
@@ -44585,7 +44621,7 @@
       {
         "run": 1,
         "old": "132 إن بقيت مفاهيم بلا موضوع عيني لم تثبت النتيجة المعرفة في ت14 (بالاستناد إلى ت14).",
-        "new": "١٣٢ خذ تقويمًا معتبرًا يرتفع فيه لازمٌ من جملة ١٣١، أو يُسلب فيه اجتماع الجملة. لو تحقق س في هذا التقويم لثبت كلّ شرط من الجملة بتطبيق ١٣١، فيجتمع ثبوت الشرط وسلبه، أو ثبوت الجملة وسلب اجتماعها في عين التقويم. فيرتفع س في هذا التقويم، ويردّ هذا الارتفاع دعوى ثبوته في كلّ تقويم من ١٣٠. ويجري الخلف من سلب اجتماع الجملة ولو بقي الشرط المرفوع غير معيّن (ردّ فرض، ١٣٠ و١٣١ وم١؛ وق٢٠، ٣–٧؛ وق٢١، ت٢ و٥–٧)."
+        "new": "١٣٢ من ١٣١ ثبت ارتفاع س في مورد ارتفاع لازم أصل تحققه. ويعمل الخلف كذلك إذا سُلب اجتماع تمام الشروط اللازمة، ولو لم يتعين الشرط المرفوع: ففرض تحقق س ينتج اجتماعها جميعًا من ملازماتها، ويجتمع اجتماعها وسلب اجتماعها (١٣٠، ١٣١، م١)."
       }
     ],
     "evidence": [
@@ -44601,10 +44637,13 @@
       "formal/BookProofs.lean#intrinsic_necessity_excludes_two_constitutive_defeaters",
       "document:06443",
       "document:06455",
-      "document:06457"
+      "document:06457",
+      "document:07560",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_joint_requirement_refutes_intrinsic_necessity",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_effect_refutes_unqualified_necessary_source"
     ],
-    "inference_effect": "إعمال سلب لازم التحقق أو سلب اجتماع اللوازم في التقويم عينه لإبطال ثبوت المصدر فيه",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07561",
@@ -44615,7 +44654,7 @@
       {
         "run": 1,
         "old": "133 وإن ثبت موضوع عيني فإما أن يكون واجبا بالذات أو لا يكون (حصر).",
-        "new": "١٣٣ وتُختبر كفاية نفس ثبوت س لوقوع أثر معيّن باعتبارها تطبيقًا ممكنًا لـ١٣٢. فإذا قام الدليل على أنّ ثبوت س يستوفي تمام علّة ذلك الأثر، وعلى كفاية هذا التمام لوقوعه، أُثبت الأثر من ثبوت س بتطبيق الملازمتين. فلو حُفظ ثبوت س وسُلب الأثر في نفس التقويم وقع الخلف على هذا الفرض. وعند ثبوت الكفاية من تمام العلّة وحده، يعمل سلب الأثر في فرض بقاء التمام، ويُختبر أصل ثبوت س تطبيقًا لـ١٣٢ بحسب ما ثبت لزومه في ١٣١ (خطوة ونتيجة، ١٣١ و١٣٢؛ وق٢٠، ١٥–١٨)."
+        "new": "١٣٣ إن ثبت أن نفس تحقق س يستلزم تمام الشرط الكافي لوقوع م، لزم من تحقق س حصول ذلك الشرط، ومن حصول الشرط وقوع م. ورفع م في مورد معتبر يرد اجتماع الشرط الكافي في المورد، ويعمل ١٣٢ على ملازمة تحقق س لذلك الاجتماع (ق٢٠، ١٥–١٨، ١٣١–١٣٢)."
       }
     ],
     "evidence": [
@@ -44627,10 +44666,13 @@
       "document:06400",
       "document:06401",
       "document:06402",
-      "formal/BookProofs.lean#failure_of_established_requirements_excludes_the_source"
+      "formal/BookProofs.lean#failure_of_established_requirements_excludes_the_source",
+      "document:07561",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_joint_requirement_refutes_intrinsic_necessity",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_effect_refutes_unqualified_necessary_source"
     ],
-    "inference_effect": "إبقاء اختبار تمام العلة لأثر بعينه تطبيقًا للملازمة العامة مع ضبط طرف الشرط",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07562",
@@ -44641,7 +44683,7 @@
       {
         "run": 1,
         "old": "134 إن كان واجبا عاد 2 إلى 21 (بالاستناد إلى الخطوات 2 إلى 21).",
-        "new": "١٣٤ الطريق الآخر لنقض فرض ١٣٠ هو إثبات مقوِّم مغاير يتوقّف عليه أصل تحقّق س. فإذا ثبت هذا التوقّف في أصل التحقّق بحسب ت٢٢ وت٢٣، نُزِّل عليه نفي الافتقار في ١٣٠ وفق ت٢٥، فاجتمع الافتقار وسلبه في عين الجهة. هنا يقع الخلف في استقلال المصدر نفسه؛ ومادّته ثبوت التقوّم بالمغاير بحسب القسم الرابع، ١٢٦–١٢٩ (خطوة ونتيجة، ١٣٠؛ والقسم الرابع، ت٢٢ وت٢٣ وت٢٥ و١٢٦–١٢٩)."
+        "new": "١٣٤ لنفرض أن أصل تحقق س متقوم بمغاير في جهة تحققه؛ فيثبت افتقاره من هذا التقوّم ويُسلب الافتقار من فرض الوجوب بالذات. فيرد فرض الوجوب في عين جهة أصل التحقق (القسم الرابع، ت٢٢ وت٢٥، ١٢٤–١٢٩)."
       }
     ],
     "evidence": [
@@ -44655,10 +44697,13 @@
       "document:07157",
       "document:07289",
       "document:07292",
-      "formal/BookProofs.lean#intrinsic_necessity_excludes_two_constitutive_defeaters"
+      "formal/BookProofs.lean#intrinsic_necessity_excludes_two_constitutive_defeaters",
+      "document:07562",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_joint_requirement_refutes_intrinsic_necessity",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_effect_refutes_unqualified_necessary_source"
     ],
-    "inference_effect": "استعمال التقوم بالمغاير لإبطال الاستقلال من جهة أصل تحقق المصدر",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07563",
@@ -44696,7 +44741,7 @@
       {
         "run": 1,
         "old": "136 إذن اختلاف عنوان العلة والجاعل والمفيض والمدبر لا يفتح صورة خارج المفهوم والمصداق العيني (بالاستناد إلى الخطوات 130 إلى 135).",
-        "new": "١٣٦ ردّ الوجوب بالذات في هذا المسلك يقع برفع ما ثبت لزومه لأصل تحقّق س في تقويم معتبر على طريق ١٣١ و١٣٢، أو بإثبات تقوّم أصل س بمغاير على طريق ١٣٤. وغياب الأثر المعيّن يردّ دعوى كفاية نفس ثبوت س له في تطبيق ١٣٣. وفي تقويم ١٣٥ يغيب الأثر مع حفظ س واستقلال قوامه، فينتفي أن يكون غياب الأثر وحده شاهدًا على أحد الأمرين الأولين (نتيجة، ١٣٠–١٣٥)."
+        "new": "١٣٦ يتحد مسلك الخلف في رد الوجوب عند رفع لازم أصل تحقق الموضوع في مورد معتبر أو ثبوت تقوّم أصله بمغاير. ويُرد فرض كفاية ثبوت المصدر للأثر عند قيام شاهد غياب الأثر؛ إذ ينتج وقوع الأثر من الكفاية مع قيام شاهد سلبه (١٣١–١٣٤)."
       }
     ],
     "evidence": [
@@ -44710,10 +44755,13 @@
       "document:07560",
       "formal/BookProofs.lean#failure_of_established_requirements_excludes_the_source",
       "formal/BookProofs.lean#intrinsic_necessity_excludes_two_constitutive_defeaters",
-      "formal/BookProofs.lean#a_missing_effect_can_leave_all_established_source_requirements_satisfied"
+      "formal/BookProofs.lean#a_missing_effect_can_leave_all_established_source_requirements_satisfied",
+      "document:07564",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_joint_requirement_refutes_intrinsic_necessity",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.absent_effect_refutes_unqualified_necessary_source"
     ],
-    "inference_effect": "جمع طريقي إبطال أصل الوجوب وإبقاء الكفاية لأثر بعينه فرعًا من فروع اللزوم",
-    "dependent_review": "review/chapter-one-foundations.md#اللزوم-الذاتي-ورد-الوجوب"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:07603",
@@ -46637,7 +46685,7 @@
       {
         "run": 1,
         "old": "25 كل وجوب تام يستلزم امتناع العدم في موضوعه وجهته (بالاستناد إلى ت3)، لأن ضرورة الثبوت مع صحة السلب توجب ثبوت الشيء وسلبه في ",
-        "new": "٢٥ إذا ثبت وجوب موضوع في جهة معيّنة، نُزِّل ثبوتُه الكلّي على المورد المعيّن من تلك الجهة. فإنّ فُرض سلبه فيه، أُعمل السلب في عين الثبوت، فحصل المحال. وأمّا ردّ السلب في مورد واحد في ١٧، فيعمل حال حصول الفعليّة، وتقويم ٢١–٢٣ يبيّن الفرق بين الاتجاهين (خطوة، ت٣ و١٧ و٢١–٢٤)."
+        "new": "٢٥ كل وجوب تام يقتضي ثبوت المحمول في كل مورد من عين الجهة التي تعلقت بها ضرورته. لنفرض موردًا داخل تلك الجهة ارتفع فيه المحمول؛ فيثبت من عموم الوجوب ويسلب من المورد، فيجتمع النقيضان (ت٣، ت٩، م١)."
       },
       {
         "run": 2,
@@ -46655,10 +46703,13 @@
       "document:06681",
       "document:06686",
       "document:06689",
-      "formal/BookProofs.lean#present_actuality_excludes_its_own_denial"
+      "formal/BookProofs.lean#present_actuality_excludes_its_own_denial",
+      "document:06690",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:06751",
@@ -55307,7 +55358,7 @@
       {
         "run": 1,
         "old": "ثم يأتي الطرف",
-        "new": "ثم يأتي الطرف 3- الآخر وهو غالبا ما يتمثل في النصي كالنابتة الحشوية التي تغلق الباب من جهة مقابلة (حتى إن كان لهم دخول في هذه النقاشات كالتيمية رغم مشاكل أطروحاتهم وسيتم التعامل معها في النص نفسه سواء من خلال إثبات الكليات وكشفها عن الخارج أو من القسم الذي خصصته في قسم إلزام 5 بعد الباب 2.5 في قسم ملحق (سنوضح هناك سبب تسميته بهذا)، وهنا يصير المجال بين اختزال خارجي، وتسليم داخلي، ورفض نصي، والنتيجة غياب النقد المحايث، أي النقد الذي يبقى داخل المادة نفسها ويفرق بين الأداة والنتيجة، وبين التحليل والبرهان، وبين اسم الحقل ومضمونه الفعلي."
+        "new": "ثم يأتي الطرف 3- الآخر وهو غالبًا ما يتمثل في النصي كالنابتة الحشوية التي تغلق الباب من جهة مقابلة (حتى إن كان لهم دخول في هذه النقاشات كالتيمية رغم مشاكل أطروحاتهم وسيتم التعامل معها في النص نفسه سواء من خلال إثبات الكليات وكشفها عن الخارج أو من القسم الذي خصصته في قسم إلزام 5 بعد الباب 2.5 في قسم ملحق (سنوضح هناك سبب تسميته بهذا))، وهنا يصير المجال بين اختزال خارجي، وتسليم داخلي، ورفض نصي، والنتيجة غياب النقد المحايث، أي النقد الذي يبقى داخل المادة نفسها ويفرق بين الأداة والنتيجة، وبين التحليل والبرهان، وبين اسم الحقل ومضمونه الفعلي."
       },
       {
         "run": 2,
@@ -55382,10 +55433,11 @@
     ],
     "evidence": [
       "document:00125",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "review/q9-q23-joint.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   },
   {
     "locator": "document:00130",
@@ -56898,5 +56950,359 @@
     ],
     "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
     "dependent_review": "review/introduction-revision.md"
+  },
+  {
+    "locator": "document:05450",
+    "para_id": "1A87CF53",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 لنفرض أن الوجود لازم لـ م من حيث هي (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "٣ لنفرض أن مادة الماهية من حيث هي تستلزم الوجود. يُفصَل في الخلف بين مادة الحد المحفوظة في ٢ وبين حكم التحقق المراد استخراجه منها (ت٥، وق٨٫٨، ٨–١٦)."
+      }
+    ],
+    "evidence": [
+      "document:05450",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05451",
+    "para_id": "6729677C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 اللازم المقوم إذا ثبت في هذا الاعتبار دخل في الحد (بالاستناد إلى ت6).",
+        "new": "٤ نضبط مادة الحد في لغة تحفظ جميع القضايا الداخلة فيه، ونميّز فيها رمز التحقق من الرموز المعيِّنة للماهية. فإن خلت جميع مواد الحد من رمز التحقق بعد إظهار تعريفاتها، حُفظت قيمها عند تبديل قيمة ذلك الرمز (٢، ت٥)."
+      }
+    ],
+    "evidence": [
+      "document:05451",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05452",
+    "para_id": "3A73F310",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 دخول الوجود في حد م يجعل لحاظ الوجود داخلاً في حيثية من حيث هي (بالاستناد إلى الخطوة 3، الخطوة 4).",
+        "new": "٥ إثبات الحفظ بالخلف والاستقراء على التركيب: الذرة الداخلة في مادة الحد تحفظ قيمتها، والمحال يحفظ حكمه، والعطف والفصل يحفظان حكمهما بحفظ الطرفين، والشرط يحفظ حكمه بحفظ المقدّم والتالي. والنفي شرط تاليه المحال. فلو تبدلت قيمة صيغة من المادة المحفوظة بلا تبدل ذرة منها لزم تبدلها مع حفظ جميع أجزاء تركيبها، وهو محال (م١، ٤)."
+      }
+    ],
+    "evidence": [
+      "document:05452",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05453",
+    "para_id": "0D407FB0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 لكن حيثية من حيث هي تسلب لحاظ الوجود والعدم (بالاستناد إلى الخطوة 2).",
+        "new": "٦ نأخذ تقويمًا تصدق فيه مادة الحد، ونضع لرمز التحقق قيمة السلب مع حفظ قيم الرموز الداخلة فيه. فتصدق عين المادة في التقويم الثاني بعموم ٥."
+      }
+    ],
+    "evidence": [
+      "document:05453",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05454",
+    "para_id": "7E6F325D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 فيلزم لحاظ الوجود وسلب لحاظه في ",
+        "new": "٧ لو استلزمت مادة الحد الوجود في التقويمات الحافظة لها لصدق الوجود في تقويم ٦، فيجتمع ثبوت التحقق وسلبه في عين التقويم (٣، ٥، ٦، م١)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف الخطوة 5، الخطوة 6، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05454",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05455",
+    "para_id": "0AEC192B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إذن الوجود ليس لازماً لـ م من حيث هي (بالاستناد إلى الخطوة 3، الخطوة 7، فرض الخلف لنقيض المطلوب).",
+        "new": "٨ ثبت رد استلزام الوجود من مادة الماهية المحضة بطريق حفظ تلك المادة وتبديل رمز التحقق، مع رد دخول الوجود في حدها بق٨٫٨، ١٢ و١٦ (٣–٧)."
+      }
+    ],
+    "evidence": [
+      "document:05455",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05456",
+    "para_id": "1E8E3202",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 لنفرض أن العدم لازم لـ م من حيث هي (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "٩ لنفرض استلزام مادة الماهية المحضة للعدم، فنحفظ عين مادة الحد المعيّنة في ٤."
+      }
+    ],
+    "evidence": [
+      "document:05456",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05457",
+    "para_id": "502130B8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 دخول العدم في الحد يجعل لحاظ العدم داخلاً في حيثية من حيث هي (بالاستناد إلى ت6).",
+        "new": "١٠ نضع لرمز التحقق قيمة الإثبات في التقويم مع حفظ قيم الرموز الأصلية؛ فتبقى عين مادة الحد صادقة بمقتضى استقراء ٥."
+      }
+    ],
+    "evidence": [
+      "document:05457",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05458",
+    "para_id": "2456F350",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 لكن حيثية من حيث هي تسلب لحاظ العدم (بالاستناد إلى الخطوة 2).",
+        "new": "١١ ينتج العدم من استلزامه المفروض في ٩، وينتج التحقق من تعيين قيمة الرمز في ١٠، مع اتحاد التقويم ومادة الحد."
+      }
+    ],
+    "evidence": [
+      "document:05458",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05459",
+    "para_id": "36C11031",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 فيلزم لحاظ العدم وسلب لحاظه في ",
+        "new": "١٢ فيلزم ثبوت التحقق وسلبه في عين التقويم (٩–١١، م١)."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف الخطوة 10، الخطوة 11، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05459",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05460",
+    "para_id": "2796F042",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 إذن العدم ليس لازماً لـ م من حيث هي (بالاستناد إلى الخطوة 9، الخطوة 12، فرض الخلف لنقيض المطلوب).",
+        "new": "١٣ ثبت رد استلزام العدم من مادة الماهية المحضة بطريق حفظ مادة الحد وتبديل رمز التحقق (٩–١٢)."
+      }
+    ],
+    "evidence": [
+      "document:05460",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.polarity_from_preserved_theory",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05524",
+    "para_id": "78EABC08",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: دخوله في حدها يجعلها واجبة من حيث مفهومها ويخرجها عن كونها ملحوظة بلا تحقق، فيلزم لحاظ الوجود وسلب لحاظه (وهذا يخالف ت5، م1).",
+        "new": "الجواب: يُختبر اللزوم من مادة الماهية المحضة بإظهار مادتها وحفظ قيم قضاياها مع تبديل قيمة رمز التحقق. ففرض الاستلزام من تلك المادة يعطي الوجود في تقويم سلبه، كما ثبت في ٣–٨. ويُفحص لزوم الوصف غير المقوّم بدليله ونسبة محموله إلى مجموع المقدمات التي استعملها (ق٨٫٨، ١٢ و١٦)."
+      }
+    ],
+    "evidence": [
+      "document:05524",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:05526",
+    "para_id": "0D7904B7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: دخوله في حدها يجعلها ممتنعة من حيث مفهومها ويخرجها عن حيثية من حيث هي، فيلزم لحاظ العدم وسلب لحاظه (وهذا يخالف ت5، م1).",
+        "new": "الجواب: فرض استلزام العدم من مادة الماهية المحضة يعطي العدم في تقويم تحققها مع حفظ مادتها، فيجتمع طرفا النقيض (٩–١٣، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05526",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:07289",
+    "para_id": "01AC59C8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "126 إذا كان ما به تحقق س مغايرا لس عينا، كان أصل تحقق س متقوما بما هو مغاير له عينا (بالاستناد إلى ت22، ت23، الخطوة 125).",
+        "new": "١٢٦ لنفرض حفظ الوجوب بالذات مع هذا الافتقار، فيكون أصل التحقق متقومًا بالمغاير بحسب ١٢٥، ومستغنيًا عنه بحسب ت٢٥."
+      }
+    ],
+    "evidence": [
+      "document:07289",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:07290",
+    "para_id": "413E8843",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "127 س واجب الوجود بالذات (بالاستناد إلى الخطوة 121).",
+        "new": "١٢٧ ثبوت س واجبًا بالذات مأخذ نفي افتقار أصل تحققه إلى المقوّم المغاير (ت٣، ت٢٥، ١٢١)."
+      }
+    ],
+    "evidence": [
+      "document:07290",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:07291",
+    "para_id": "35DCC573",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "128 واجب الوجود بالذات يمتنع أن يكون أصل تحققه متقوما بما هو مغاير له عينا (بالاستناد إلى ت25).",
+        "new": "١٢٨ يُعمل نفي الافتقار على عين الافتقار المثبت في ١٢٥؛ فيجتمع الافتقار وسلبه في أصل التحقق نفسه (م١)."
+      }
+    ],
+    "evidence": [
+      "document:07291",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
+  },
+  {
+    "locator": "document:07292",
+    "para_id": "3061FCC7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "129 إذن فرض كون ما به تحقق س مغايرا لس يناقض كون س واجبا بالذات من عين جهة أصل التحقق (بالاستناد إلى الخطوات 126، 127، 128)، وهذا يخالف م1.",
+        "new": "١٢٩ ثبت امتناع كل مقوّم عيني مغاير لأصل تحقق الموضوع المفروض واجبًا بالذات. وامتناع التقوّم بالنفس بمعنى السبق القوامي الصارم ثابت من ق٥؛ فإن جُعل ما به التحقق طرفًا متقدمًا على س، امتنع أن يكون عين س من حيث هذا السبق (١٢٤–١٢٨، ق٥)."
+      }
+    ],
+    "evidence": [
+      "document:07292",
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.strict_prior_of_intrinsic_subject_is_impossible"
+    ],
+    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
+    "dependent_review": "review/q9-q23-joint.md"
   }
 ]
