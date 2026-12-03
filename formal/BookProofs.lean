@@ -9284,3 +9284,89 @@ theorem a_negative_redution_does_not_require_split {p : Prop}
   negative positive
 
 end WaslFasl.IntroductionLogic
+
+namespace WaslFasl.Q9Q23Joint
+
+open AnnexEleven
+
+-- The entire definitional theory, including nested connectives, is preserved.
+theorem polarity_from_preserved_theory {Atom : Type} {theory : Theory Atom}
+    (first second : Option Atom → Prop)
+    (model : Models first theory)
+    (preserved : ∀ formula, theory formula →
+      (Eval first formula ↔ Eval second formula))
+    (positive : Eval first revelation) (negative : ¬ Eval second revelation) :
+    ¬ Entails theory revelation ∧
+      ¬ Entails theory (.implies revelation .bottom) := by
+  have other : Models second theory :=
+    fun formula member => (preserved formula member).mp (model formula member)
+  exact ⟨fun proof => negative (proof second other),
+    fun proof => proof first model positive⟩
+
+-- Sections I and II: a refutation can preserve arbitrarily many premises.
+theorem preserved_premises_exclude_entailment {World Premise : Type}
+    (holds : World → Premise → Prop) (conclusion : World → Prop)
+    (w : World) (all : ∀ p, holds w p) (denial : ¬ conclusion w) :
+    ¬ (∀ v, (∀ p, holds v p) → conclusion v) := by
+  intro inference
+  exact denial (inference w all)
+
+theorem conditional_rule_without_witness_is_compatible_with_empty_extension :
+    ∃ b d : Unit → Prop,
+      (∀ x, b x → d x) ∧ ¬ (∃ x, b x) ∧ ¬ (∃ x, d x) :=
+  ⟨fun _ => False, fun _ => False, fun _ h => h,
+    fun ⟨_, h⟩ => h, fun ⟨_, h⟩ => h⟩
+
+-- Section III: genuinely distinguishing a predicate refutes identity.
+theorem actual_discriminant_excludes_identity {A : Type}
+    {x y : A} (description : A → Prop)
+    (positive : description x) (negative : ¬ description y) : x ≠ y := by
+  intro same
+  exact negative (same ▸ positive)
+
+-- Section IV: no actual strict prior can be consistent with intrinsic status.
+theorem strict_prior_of_intrinsic_subject_is_impossible {A : Type}
+    {prior : A → A → Prop} {x : A}
+    (irreflexive : ∀ a, ¬ prior a a)
+    (split : ∀ a : A, a = x ∨ a ≠ x)
+    (independent : ∀ a, a ≠ x → ¬ prior a x) :
+    ¬ (∃ a, prior a x) := by
+  rintro ⟨a, earlier⟩
+  cases split a with
+  | inl same =>
+    cases same
+    exact irreflexive a earlier
+  | inr distinct => exact independent a distinct earlier
+
+-- Section V: simultaneous necessary conditions, not only individual witnesses.
+theorem absent_joint_requirement_refutes_intrinsic_necessity
+    {World Condition : Type} {present : World → Prop}
+    (required : World → Condition → Prop)
+    (necessary : ∀ w, present w)
+    (entails : ∀ w, present w → ∀ c, required w c)
+    (w : World) (absent : ¬ (∀ c, required w c)) : False :=
+  absent (entails w (necessary w))
+
+theorem absent_effect_refutes_unqualified_necessary_source
+    {World : Type} {source complete effect : World → Prop}
+    (necessary : ∀ w, source w)
+    (completion : ∀ w, source w → complete w)
+    (sufficiency : ∀ w, complete w → effect w)
+    (w : World) (absent : ¬ effect w) : False :=
+  absent (sufficiency w (completion w (necessary w)))
+
+theorem independent_and_necessary_excludes_both_defeaters
+    {World A : Type} {presence : World → A → Prop} {prior : A → A → Prop}
+    {x : A} (necessary : ∀ w, presence w x)
+    (independent : ∀ a, ¬ prior a x) :
+    ¬ ((∃ w, ¬ presence w x) ∨ (∃ a, prior a x)) := by
+  intro failure
+  cases failure with
+  | inl absent =>
+    obtain ⟨w, hn⟩ := absent
+    exact hn (necessary w)
+  | inr grounded =>
+    obtain ⟨a, hg⟩ := grounded
+    exact independent a hg
+
+end WaslFasl.Q9Q23Joint
