@@ -14486,3 +14486,82 @@ theorem difference_requires_unsupported_material {A M W : Type}
     exact False.elim (nx ((all x w v).mp hx))
 
 end WaslFasl.BilateralMaterialDescent
+
+namespace WaslFasl.IntentionalStandingTransport
+open WaslFasl.PropositionTwentyThreeRepair
+
+def swapContent {C : Type} [DecidableEq C] (a b x : C) : C :=
+  if x = a then b else if x = b then a else x
+
+theorem swap_content_first {C : Type} [DecidableEq C] (a b : C) :
+    swapContent a b a = b := if_pos rfl
+
+theorem swap_content_second {C : Type} [DecidableEq C] (a b : C) :
+    swapContent a b b = a := by
+  by_cases same : b = a
+  · unfold swapContent
+    rw [if_pos same, same]
+  · unfold swapContent
+    rw [if_neg same, if_pos rfl]
+
+theorem swap_content_twice {C : Type} [DecidableEq C] (a b x : C) :
+    swapContent a b (swapContent a b x) = x := by
+  by_cases first : x = a
+  · subst x
+    rw [swap_content_first, swap_content_second]
+  · by_cases second : x = b
+    · subst x
+      rw [swap_content_second, swap_content_first]
+    · have fixed : swapContent a b x = x := by
+        unfold swapContent
+        rw [if_neg first, if_neg second]
+      rw [fixed, fixed]
+
+def fixStanding {S C : Type} (swap : C → C) : Sum S C → Sum S C
+  | .inl s => .inl s
+  | .inr c => .inr (swap c)
+
+theorem fix_standing_twice {S C : Type} (swap : C → C)
+    (involution : ∀ c, swap (swap c) = c) (x : Sum S C) :
+    fixStanding swap (fixStanding swap x) = x := by
+  cases x with
+  | inl s => rfl
+  | inr c =>
+    change Sum.inr (swap (swap c)) = Sum.inr c
+    rw [involution c]
+
+theorem transport_changes_target_while_fixing_all_standing
+    {S C : Type} [DecidableEq C]
+    (base : GroundingProfile (Sum S C)) (theory : GroundingFormula → Prop)
+    (admitted : base.models theory)
+    (s : S) (c d : C) (different : c ≠ d)
+    (points : base.grounds (.inr c) (.inl s))
+    (unique : ∀ e, base.grounds (.inr e) (.inl s) → e = c) :
+    ∃ alt : GroundingProfile (Sum S C),
+      alt.models theory ∧
+      (∀ t : S, alt.present (.inl t) ↔ base.present (.inl t)) ∧
+      (∀ t u : S, alt.grounds (.inl t) (.inl u) ↔ base.grounds (.inl t) (.inl u)) ∧
+      alt.grounds (.inr d) (.inl s) ∧
+      (∀ e, alt.grounds (.inr e) (.inl s) → e = d) ∧
+      ¬ alt.grounds (.inr c) (.inl s) := by
+  let swap := swapContent c d
+  let lifted : Sum S C → Sum S C := fixStanding swap
+  let alt := base.transport lifted
+  have involution : ∀ x : Sum S C, lifted (lifted x) = x :=
+    fix_standing_twice swap (swap_content_twice c d)
+  have model : alt.models theory :=
+    GroundingProfile.transport_models admitted involution
+  have changed : alt.grounds (.inr d) (.inl s) := by
+    change base.grounds (.inr (swapContent c d d)) (.inl s)
+    rw [swap_content_second]
+    exact points
+  have onlyD : ∀ e, alt.grounds (.inr e) (.inl s) → e = d := by
+    intro e edge
+    change base.grounds (.inr (swapContent c d e)) (.inl s) at edge
+    have eq := unique (swapContent c d e) edge
+    exact (swap_content_twice c d e).symm.trans
+      ((congrArg (swapContent c d) eq).trans (swap_content_first c d))
+  exact ⟨alt, model, fun _ => Iff.rfl, fun _ _ => Iff.rfl,
+    changed, onlyD, fun old => different (onlyD c old)⟩
+
+end WaslFasl.IntentionalStandingTransport
