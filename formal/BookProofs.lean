@@ -12858,3 +12858,54 @@ theorem role_distinction_compatible_with_same_subject {S : Type} (s : S) :
     role_indexed_identity_conflicts_with_distinction s s false true (by decide)⟩
 
 end WaslFasl.CarrierContentFollowup
+
+namespace WaslFasl.BridgeMaterialHierarchy
+
+-- An identified pair of carriers and a proof of common inherence
+-- yield identity even when the underlying ranks differ.
+theorem common_iff_no_disjointness {S : Type}
+    (first later : S → Prop) (split : ∀ p : Prop, p ∨ ¬ p) :
+    (∃ x, first x ∧ later x) ↔ ¬ (∀ x, first x → ¬ later x) := by
+  constructor
+  · rintro ⟨x, a, b⟩ disjoint
+    exact disjoint x a b
+  · intro no
+    cases split (∃ x, first x ∧ later x) with
+    | inl yes => exact yes
+    | inr absent =>
+      exact False.elim (no (fun x a b => absent ⟨x, a, b⟩))
+
+def Determines {R M C : Type} (material : R → M) (content : R → C) : Prop :=
+  ∀ r s, material r = material s → content r = content s
+
+theorem refinement_preserves_determination {R M N C : Type}
+    (coarse : R → M) (fine : R → N) (content : R → C)
+    (projection : N → M) (refines : ∀ r, projection (fine r) = coarse r)
+    (hDetermines : Determines coarse content) :
+    Determines fine content := by
+  intro r s same
+  apply hDetermines r s
+  exact (refines r).symm.trans ((congrArg projection same).trans (refines s))
+
+theorem failure_of_refinement_refutes_coarse_sufficiency {R M N C : Type}
+    (coarse : R → M) (fine : R → N) (content : R → C)
+    (projection : N → M) (refines : ∀ r, projection (fine r) = coarse r)
+    (fails : ¬ Determines fine content) :
+    ¬ Determines coarse content :=
+  fun hDetermines => fails (refinement_preserves_determination coarse fine content
+    projection refines hDetermines)
+
+-- Failure at a coarse profile does not propagate to a richer profile.
+-- Both profiles and the contents may be wholly mental in the tested model.
+theorem coarse_failure_compatible_with_mental_fine_sufficiency :
+    ∃ (coarse : Bool → Unit) (fine content : Bool → Bool)
+      (mental : Bool → Prop),
+      (∀ r, mental (content r)) ∧
+      (¬ Determines coarse content) ∧ Determines fine content := by
+  refine ⟨fun _ => (), id, id, fun _ => True, fun _ => True.intro, ?_, ?_⟩
+  · intro h
+    exact Bool.noConfusion (h false true rfl)
+  · intro _ _ same
+    exact same
+
+end WaslFasl.BridgeMaterialHierarchy
