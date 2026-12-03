@@ -340,3 +340,13 @@
 ## تحقيق حصر الجسور والصفات والمحتويات
 
 أُعيد تحرير 7 فقرة وحُفظت المراسي. نجح فحص 1521 تصريحًا. [التقرير](obligations-third-pass.md).
+
+## تحقيق شاهد التغير والحمل والقصد والتمييز
+
+أُعيد تحرير 20 فقرة وحُفظت المراسي. نجح فحص 1547 تصريحًا. [التقرير](recorded-change-audit.md).
+
+## اعتماد شهادات الحصر والخلف
+
+- استيفاء البند: connection-one-recorded-change — WaslFasl.RecordedChangeAudit.proof — [recorded-change-audit.md](recorded-change-audit.md).
+
+1558 Lean source declarations audited with no axiom dependencies
