@@ -1,0 +1,51 @@
+name: Verify closure certificates on main
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'review/closure-queue.json'
+      - '.github/workflows/verify-closure-certificates.yml'
+      - 'scripts/close_verified_issues.py'
+permissions:
+  contents: write
+concurrency:
+  group: closure-certificates-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Test three-leaf case tree and incomplete-tree rejection
+        run: python3 scripts/close_verified_issues.py --self-test
+      - name: Verify and transfer queued completed items
+        run: python3 scripts/close_verified_issues.py
+      - name: Save completed items on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git add -- review/open-issues.md review/accepted-edits.md review/CONTINUATION.md review/closure-certificates.json review/closure-queue.json
+          if test -f review/closure-verification.txt; then git add -- review/closure-verification.txt; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Accept verified exhaustive case certificates"
+          git push origin HEAD:refs/heads/main

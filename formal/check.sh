@@ -33,6 +33,15 @@ for source in ./*.lean; do
     set -- "$@" "$module"
 done
 
+# Optional generated certificate: compile and audit it with the book.
+if [ -n "${WASL_CLOSURE_AUDIT:-}" ]; then
+    cp "$WASL_CLOSURE_AUDIT" "$compiled_modules/ClosureGate.lean"
+    LEAN_PATH="$compiled_modules" "$lean_bin" --root="$compiled_modules" \
+        --trust=0 -DwarningAsError=true \
+        -o "$compiled_modules/ClosureGate.olean" "$compiled_modules/ClosureGate.lean"
+    set -- "$@" ClosureGate
+fi
+
 audit_source="$compiled_modules/CheckProofAxioms.lean"
 {
     for module in "$@"; do
