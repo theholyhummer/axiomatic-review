@@ -1,0 +1,81 @@
+
+namespace WaslFasl.PriorChoiceChain
+
+-- Reachable root, rather than an unrelated witness of sufficiency.
+theorem root_reached {A : Type} (occurs sufficient : A → Prop)
+    (prior : A → A → Prop) (wf : WellFounded prior)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (division : ∀ c, occurs c → sufficient c ∨ ∃ p, prior p c ∧ occurs p) :
+    ∀ c, occurs c → ∃ r, occurs r ∧ sufficient r ∧ (r = c ∨ prior r c) := by
+  intro c
+  induction c using wf.induction with
+  | h c ih =>
+    intro actual
+    cases division c actual with
+    | inl enough => exact ⟨c,actual,enough,Or.inl rfl⟩
+    | inr preceding =>
+      obtain ⟨p,hp,op⟩ := preceding
+      obtain ⟨r,orr,sr,reach⟩ := ih p hp op
+      cases reach with
+      | inl eq => exact ⟨r,orr,sr,Or.inr (eq.symm ▸ hp)⟩
+      | inr earlier => exact ⟨r,orr,sr,Or.inr (trans r p c earlier hp)⟩
+
+def Fixed {W A : Type} (history : W → Prop) (actual : W → A → Prop)
+    (x : A) : Prop := ∀ w, history w → actual w x
+
+-- A completed local transfer composes with an invariant predecessor.
+theorem fixed_predecessor_requires_sufficient_transfer {W A : Type}
+    (history : W → Prop) (actual : W → A → Prop) (p c : A)
+    (fixed : Fixed history actual p)
+    (transfer : ∀ w, history w → actual w p → actual w c) :
+    Fixed history actual c := by
+  intro w hw
+  exact transfer w hw (fixed w hw)
+
+theorem every_chain_choice_is_fixed {W A : Type}
+    (history : W → Prop) (actual : W → A → Prop) (observed : A → Prop)
+    (prior : A → A → Prop) (wf : WellFounded prior)
+    (division : ∀ c, observed c →
+      Fixed history actual c ∨
+        ∃ p, prior p c ∧ observed p ∧
+          (∀ w, history w → actual w p → actual w c)) :
+    ∀ c, observed c → Fixed history actual c := by
+  intro c
+  induction c using wf.induction with
+  | h c ih =>
+    intro hc
+    cases division c hc with
+    | inl fixed => exact fixed
+    | inr previous =>
+      obtain ⟨p,hp,op,transfer⟩ := previous
+      exact fixed_predecessor_requires_sufficient_transfer history actual p c
+        (ih p hp op) transfer
+
+-- Audit: a fixed root and an actual prior link can coexist with a
+-- varying successor; precedence itself is not sufficient transfer.
+def actual (w : Bool) (n : Nat) : Prop :=
+  n = 0 ∨ (n = 1 ∧ w = true)
+
+theorem fixed_root_with_varying_successor :
+    Fixed (fun _ : Bool => True) actual 0 ∧
+    actual true 1 ∧ ¬ actual false 1 ∧
+    (0 : Nat) < 1 ∧
+    (∀ n, actual true n →
+      Fixed (fun _ : Bool => True) actual n ∨
+      ∃ p, p < n ∧ actual true p) := by
+  refine ⟨fun _ _ => Or.inl rfl,Or.inr ⟨rfl,rfl⟩,?_,by decide,?_⟩
+  · intro h
+    cases h with
+    | inl h => exact (by decide : (1 : Nat) ≠ 0) h
+    | inr h => exact Bool.noConfusion h.2
+  · intro n h
+    cases h with
+    | inl eq =>
+      subst n
+      exact Or.inl (fun _ _ => Or.inl rfl)
+    | inr eq =>
+      obtain ⟨en,_⟩ := eq
+      subst n
+      exact Or.inr ⟨0,by decide,Or.inl rfl⟩
+
+end WaslFasl.PriorChoiceChain
