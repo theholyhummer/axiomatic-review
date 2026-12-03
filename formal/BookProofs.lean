@@ -13258,3 +13258,51 @@ theorem necessary_predicate_with_no_priority :
     fun _ h => h,rfl,fun h => h⟩
 
 end WaslFasl.DetachableIdentitySign
+
+namespace WaslFasl.IndividuationMaterialAudit
+
+-- The first premise of the proposed proof is congruence, not a new axiom.
+theorem identity_preserves_individuation {A I : Type} (indiv : A → I)
+    {s p : A} (same : p = s) : indiv p = indiv s :=
+  congrArg indiv same
+
+-- Genuine first origination is stronger than absence in the middle.
+theorem fresh_material_excludes_identity {A I T : Type}
+    (indiv : A → I) (present : T → I → Prop) (first : T) (s p : A)
+    (old : present first (indiv s))
+    (fresh : ¬ present first (indiv p)) : p ≠ s := by
+  intro same
+  exact fresh ((congrArg indiv same).symm ▸ old)
+
+-- If material is truly individuating, the proposed "new is distinct"
+-- premise at the disputed pair is equivalent to the desired inequality.
+theorem distinct_material_iff_distinct_reference {A I : Type}
+    (indiv : A → I) (s p : A)
+    (individuates : ∀ x y, indiv x = indiv y → x = y) :
+    indiv p ≠ indiv s ↔ p ≠ s := by
+  constructor
+  · intro different same
+    exact different (congrArg indiv same)
+  · intro different same
+    exact different (individuates p s same)
+
+-- Audit only: an injective material assignment and a complete empty
+-- middle are consistent with the same reference at the two endpoints.
+def materialPresent (t : Nat) (_ : Bool) : Prop := t = 0 ∨ t = 2
+
+theorem gap_does_not_entail_fresh_material :
+    (∀ i : Bool, ¬ materialPresent 1 i) ∧
+    materialPresent 0 false ∧ materialPresent 2 false ∧
+    (∀ x y : Bool, x = y → x = y) ∧
+    ¬ ((¬ materialPresent 1 false) → (false : Bool) ≠ false) := by
+  have absent : ∀ i : Bool, ¬ materialPresent 1 i := by
+    intro i h
+    change (1 : Nat) = 0 ∨ (1 : Nat) = 2 at h
+    cases h with
+    | inl e => exact (by decide : (1 : Nat) ≠ 0) e
+    | inr e => exact (by decide : (1 : Nat) ≠ 2) e
+  refine ⟨absent,Or.inl rfl,Or.inr rfl,fun _ _ h => h,?_⟩
+  intro fresh
+  exact fresh (absent false) rfl
+
+end WaslFasl.IndividuationMaterialAudit
