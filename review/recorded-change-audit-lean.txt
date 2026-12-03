@@ -1,0 +1,133 @@
+
+namespace WaslFasl.RecordedChangeAudit
+
+-- Historical observations: the same anchored written assertion occurs
+-- zero times before the verified revision and once afterwards.
+-- The workflow verifies both real Word snapshots and their parent relation.
+def occurs : Bool → Nat
+  | false => 0
+  | true => 1
+
+def Earlier (a b : Bool) : Prop := a = false ∧ b = true
+def Changed (a b : Bool) : Prop :=
+  Earlier a b ∧ occurs a = 0 ∧ occurs b > 0
+
+theorem actual_earlier_absence : occurs false = 0 := rfl
+theorem actual_later_presence : occurs true > 0 := by decide
+
+theorem changed_has_distinct_terms (a b : Bool) (h : Changed a b) : a ≠ b := by
+  intro same
+  have z : occurs b = 0 := same ▸ h.2.1
+  exact (Nat.ne_of_gt h.2.2) z
+
+structure Context where
+  split : ∀ p : Prop, p ∨ ¬ p
+
+def goal (_ : Context) : Prop :=
+  (∃ a b, Changed a b ∧ a ≠ b) ∧
+  (∀ a b, Changed a b → a ≠ b)
+
+def test (_ : Context) : Prop := occurs false > 0
+
+theorem split (x : Context) : (¬ goal x) → (test x ∨ ¬ test x) :=
+  fun _ => x.split (test x)
+
+theorem coverage (x : Context) (h : ¬ goal x) :
+    (¬ goal x ∧ test x) ∨ (¬ goal x ∧ ¬ test x) := by
+  cases split x h with
+  | inl yes => exact Or.inl ⟨h, yes⟩
+  | inr no => exact Or.inr ⟨h, no⟩
+
+theorem no_outside (x : Context) (h : ¬ goal x) :
+    ¬ ¬ ((¬ goal x ∧ test x) ∨ (¬ goal x ∧ ¬ test x)) :=
+  fun outside => outside (coverage x h)
+
+theorem refute_yes (x : Context) : ((¬ goal x) ∧ test x) → False := by
+  intro h
+  exact (Nat.ne_of_gt h.2) actual_earlier_absence
+
+theorem refute_no (x : Context) : ((¬ goal x) ∧ ¬ test x) → False := by
+  intro h
+  have change : Changed false true :=
+    ⟨⟨rfl, rfl⟩, actual_earlier_absence, actual_later_presence⟩
+  exact h.1 ⟨⟨false, true, change, changed_has_distinct_terms _ _ change⟩,
+    changed_has_distinct_terms⟩
+
+theorem recovery (x : Context) : (¬ ¬ goal x) → goal x := by
+  intro h
+  cases x.split (goal x) with
+  | inl yes => exact yes
+  | inr no => exact False.elim (h no)
+
+theorem proof (x : Context) : goal x := by
+  apply recovery x
+  intro h
+  cases coverage x h with
+  | inl yes => exact refute_yes x yes
+  | inr no => exact refute_no x no
+
+end WaslFasl.RecordedChangeAudit
+
+namespace WaslFasl.SubjectAndContentAudit
+
+-- The same numerically identified subject of opposite indexed predications
+-- supplies an actual common bearer; mere relatedness does not supply it.
+theorem common_subject_from_identified_predications {S : Type}
+    (prior later : S → Prop) (a b : S) (same : a = b)
+    (p : prior a) (q : later b) : ∃ s, prior s ∧ later s := by
+  exact ⟨a, p, same.symm ▸ q⟩
+
+theorem no_common_subject_refutes_same_subject {S : Type}
+    (prior later : S → Prop) (a b : S) (p : prior a) (q : later b)
+    (none : ¬ ∃ s, prior s ∧ later s) : a ≠ b := by
+  intro same
+  exact none (common_subject_from_identified_predications prior later a b same p q)
+
+theorem content_predication_preserved {A C : Type}
+    (content : A → C) (predicate : C → Prop) (a b : A)
+    (same : content a = content b) :
+    predicate (content a) ↔ predicate (content b) := by
+  constructor
+  · intro h
+    exact same ▸ h
+  · intro h
+    exact same.symm ▸ h
+
+theorem no_opposite_shared_content {A C : Type}
+    (content : A → C) (predicate : C → Prop) (a b : A)
+    (same : content a = content b) (positive : predicate (content a))
+    (negative : ¬ predicate (content b)) : False :=
+  negative ((content_predication_preserved content predicate a b same).mp positive)
+
+-- Truthful opposite discriminants on the same respect separate actual
+-- image tokens, or external referents when the predicate is on referents.
+theorem separated_predication_separates_target {A S : Type}
+    (target : A → S) (predicate : S → Prop) (a b : A)
+    (positive : predicate (target a)) (negative : ¬ predicate (target b)) :
+    target a ≠ target b := by
+  intro same
+  exact negative (same ▸ positive)
+
+theorem same_target_preserves_every_predicate {A S : Type}
+    (target : A → S) (a b : A) (same : target a = target b) :
+    ∀ predicate : S → Prop, predicate (target a) ↔ predicate (target b) :=
+  fun predicate => content_predication_preserved target predicate a b same
+
+theorem any_distinct_targets_have_a_discriminant {A S : Type}
+    (target : A → S) (a b : A) (different : target a ≠ target b) :
+    ∃ predicate : S → Prop, predicate (target a) ∧ ¬ predicate (target b) := by
+  refine ⟨fun x => x = target a, rfl, ?_⟩
+  intro same
+  exact different same.symm
+
+theorem distinction_iff_discriminant {A S : Type}
+    (target : A → S) (a b : A) :
+    (target a ≠ target b) ↔
+    ∃ predicate : S → Prop, predicate (target a) ∧ ¬ predicate (target b) := by
+  constructor
+  · exact any_distinct_targets_have_a_discriminant target a b
+  · intro h
+    obtain ⟨predicate, positive, negative⟩ := h
+    exact separated_predication_separates_target target predicate a b positive negative
+
+end WaslFasl.SubjectAndContentAudit
