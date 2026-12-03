@@ -11016,3 +11016,95 @@ theorem distinct_bearers_require_distinct_bearer_indexed_instances
   exact different (ownsI.symm.trans ((congrArg owner same).trans ownsJ))
 
 end WaslFasl.FirstTenAudit
+
+namespace WaslFasl.ConnectionsOneToFiveAudit
+
+-- W1: the same determinate judgment has opposite obtaining states.
+theorem distinct_judgment_stages {Stage : Type} (obtains : Stage → Prop)
+    (before after : Stage) (notBefore : ¬ obtains before) (atAfter : obtains after) :
+    before ≠ after := by
+  intro same
+  exact notBefore (same.symm ▸ atAfter)
+
+theorem actual_transition_refutes_universal_immutability {Stage : Type}
+    (obtains : Stage → Prop) (prior : Stage → Stage → Prop)
+    (before after : Stage) (ordered : prior before after)
+    (notBefore : ¬ obtains before) (atAfter : obtains after) :
+    ¬ (∀ x y, prior x y → (obtains x ↔ obtains y)) := by
+  intro fixed
+  exact notBefore ((fixed before after ordered).mpr atAfter)
+
+-- A rank relation alone need not give a missing earlier obtaining.
+theorem rank_without_change_countermodel :
+    ∃ obtains : Bool → Prop, obtains true ∧ obtains false := by
+  exact ⟨fun _ => True, True.intro, True.intro⟩
+
+-- W2: arbitrary bounds; no numerical or successor assumptions.
+theorem no_cover_iff_every_bound_misses {Item Bound : Type}
+    (member : Item → Prop) (covers : Bound → Item → Prop)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    (¬ ∃ b, ∀ x, member x → covers b x) ↔
+      (∀ b, ∃ x, member x ∧ ¬ covers b x) := by
+  constructor
+  · intro unbounded b
+    cases split (∃ x, member x ∧ ¬ covers b x) with
+    | inl witness => exact witness
+    | inr denied =>
+      exfalso
+      apply unbounded
+      refine ⟨b, ?_⟩
+      intro x hx
+      cases split (covers b x) with
+      | inl yes => exact yes
+      | inr no => exact False.elim (denied ⟨x, hx, no⟩)
+  · intro witnesses bounded
+    obtain ⟨b, all⟩ := bounded
+    obtain ⟨x, hx, outside⟩ := witnesses b
+    exact outside (all x hx)
+
+-- W3: one conserved bearer, with presence and loss in the same respects.
+theorem preserved_bearer_distinct_from_forms {Node : Type}
+    (earlier later : Node → Prop) (bearer lost gained : Node)
+    (hasEarlier : earlier bearer) (hasLater : later bearer)
+    (lostAbsent : ¬ later lost) (gainedAbsent : ¬ earlier gained) :
+    bearer ≠ lost ∧ bearer ≠ gained := by
+  constructor
+  · intro same
+    exact lostAbsent (same ▸ hasLater)
+  · intro same
+    exact gainedAbsent (same ▸ hasEarlier)
+
+-- A single relation can connect two distinct endpoints.
+theorem related_endpoints_without_identity :
+    ∃ linked : Bool → Bool → Prop, linked false true ∧ false ≠ true := by
+  exact ⟨fun x y => x = false ∧ y = true, ⟨rfl, rfl⟩, by decide⟩
+
+-- W4: shared intentional content defeats individuation by a single act.
+theorem shared_content_refutes_injective_individuation {Act Content : Type}
+    (content : Act → Content) (a b : Act) (different : a ≠ b)
+    (sameContent : content a = content b) :
+    ¬ (∀ x y, content x = content y → x = y) := by
+  intro individuates
+  exact different (individuates a b sameContent)
+
+theorem shared_content_without_external_witness :
+    ∃ (content : Bool → Unit) (external : Unit → Prop),
+      false ≠ true ∧ content false = content true ∧
+        ¬ ∃ c, external c := by
+  refine ⟨fun _ => (), fun _ => False, by decide, rfl, ?_⟩
+  intro h
+  obtain ⟨c, absent⟩ := h
+  exact absent
+
+-- W5: a real difference in a fixed predicate refutes identity.
+theorem same_respect_difference_refutes_identity {Node : Type}
+    (fact : Node → Prop) (a b : Node) (present : fact a)
+    (absent : ¬ fact b) : a ≠ b := by
+  intro same
+  exact absent (same ▸ present)
+
+theorem different_appearances_without_distinct_referents :
+    ∃ ref : Bool → Unit, false ≠ true ∧ ref false = ref true := by
+  exact ⟨fun _ => (), by decide, rfl⟩
+
+end WaslFasl.ConnectionsOneToFiveAudit
