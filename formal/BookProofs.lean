@@ -14162,3 +14162,49 @@ theorem lifted_mental_only_model_stays_mental_only {O : Type}
   exact nonmental (allMental x.1)
 
 end WaslFasl.OntologicalDuplicationAudit
+
+namespace WaslFasl.RootSufficiencyAudit
+
+theorem ilzam_prior_root_is_sufficient_for_choice {A : Type}
+    (occurs : A → Prop) (sufficient ground : A → A → Prop)
+    (a root : A)
+    (split : sufficient root a ∨ ¬ sufficient root a)
+    (missing : ¬ sufficient root a →
+      ∃ y, ground y a ∧ occurs y ∧ ¬ sufficient root y)
+    (allGrounds : ∀ y, ground y a → occurs y → sufficient root y) :
+    sufficient root a := by
+  cases split with
+  | inl yes => exact yes
+  | inr no =>
+    obtain ⟨y,hy,oy,ny⟩ := missing no
+    exact False.elim (ny (allGrounds y hy oy))
+
+open WaslFasl.ConcurrentSpecification
+
+def SufficientFor (r x : Bool) : Prop :=
+  ∀ w, actual w r → actual w x
+
+theorem unique_root_and_sufficient_predecessors_without_sufficient_choice :
+    WellFounded specifies ∧ actual true false ∧ actual true true ∧
+    (∀ y, ¬ specifies y false) ∧
+    (∀ x, actual true x → (∀ y, ¬ specifies y x) → x = false) ∧
+    (∀ y, specifies y true → actual true y → SufficientFor false y) ∧
+    ¬ SufficientFor false true := by
+  refine ⟨specifies_wf,Or.inl rfl,Or.inr rfl,?_,?_,?_,?_⟩
+  · intro y hy
+    exact Bool.noConfusion hy.2
+  · intro x _ minimal
+    cases x with
+    | false => rfl
+    | true => exact False.elim (minimal false ⟨rfl,rfl⟩)
+  · intro y hy _ w hw
+    have eq := hy.1
+    subst y
+    exact hw
+  · intro sufficient
+    have h := sufficient false (Or.inl rfl)
+    cases h with
+    | inl e => exact Bool.noConfusion e
+    | inr e => exact Bool.noConfusion e
+
+end WaslFasl.RootSufficiencyAudit
