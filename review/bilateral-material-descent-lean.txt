@@ -1,0 +1,137 @@
+
+namespace WaslFasl.BilateralMaterialDescent
+
+-- m7: the actual complete basis is sufficient in every resource
+-- preserving its material. m9: completed causal basis for a
+-- non-fixed actual contingent constituent. m11: strict rank.
+theorem bilateral_material_invariance {A M W : Type}
+    (holds : W → A → Prop) (material : W → M → Prop)
+    (support : M → A → Prop) (fixed : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (fixedAgrees : ∀ x, fixed x → ∀ w v, holds w x ↔ holds v x)
+    (materialExt : ∀ m w v,
+      (∀ y, support m y → (holds w y ↔ holds v y)) →
+      (material w m ↔ material v m))
+    (complete : ∀ w x, holds w x → ¬ fixed x →
+      ∃ basis : M → Prop,
+        (∀ m, basis m → material w m) ∧
+        (∀ m, basis m → ∀ y, support m y → fixed y ∨ rank y x) ∧
+        (∀ v, (∀ m, basis m → material v m) → holds v x)) :
+    ∀ x w v, holds w x ↔ holds v x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro w v
+    cases split (fixed x) with
+    | inl fx => exact fixedAgrees x fx w v
+    | inr nx =>
+      have transfer : ∀ u t, holds u x → holds t x := by
+        intro u t hx
+        obtain ⟨basis, actual, lower, sufficient⟩ := complete u x hx nx
+        apply sufficient t
+        intro m hm
+        apply (materialExt m u t ?_).mp (actual m hm)
+        intro y hy
+        cases lower m hm y hy with
+        | inl fy => exact fixedAgrees y fy u t
+        | inr ry => exact ih y ry u t
+      exact ⟨transfer w v, transfer v w⟩
+
+-- A negative material needs no extra positive event corresponding
+-- to its absence. Preservation of its underlying state suffices.
+def signedMaterial {A W : Type} (holds : W → A → Prop)
+    (w : W) (m : A × Bool) : Prop :=
+  if m.2 then holds w m.1 else ¬ holds w m.1
+
+theorem signed_material_extensional {A W : Type}
+    (holds : W → A → Prop) (m : A × Bool) (w v : W)
+    (agree : ∀ y, y = m.1 → (holds w y ↔ holds v y)) :
+    signedMaterial holds w m ↔ signedMaterial holds v m := by
+  obtain ⟨x,b⟩ := m
+  have h := agree x rfl
+  cases b with
+  | false =>
+    change (¬ holds w x) ↔ (¬ holds v x)
+    exact ⟨fun nw hv => nw (h.mpr hv), fun nv hw => nv (h.mp hw)⟩
+  | true => exact h
+
+theorem bilateral_signed_invariance {A W : Type}
+    (holds : W → A → Prop) (fixed : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (fixedAgrees : ∀ x, fixed x → ∀ w v, holds w x ↔ holds v x)
+    (complete : ∀ w x, holds w x → ¬ fixed x →
+      ∃ basis : (A × Bool) → Prop,
+        (∀ m, basis m → signedMaterial holds w m) ∧
+        (∀ m, basis m → fixed m.1 ∨ rank m.1 x) ∧
+        (∀ v, (∀ m, basis m → signedMaterial holds v m) → holds v x)) :
+    ∀ x w v, holds w x ↔ holds v x := by
+  apply bilateral_material_invariance holds (signedMaterial holds)
+    (fun m y => y = m.1) fixed rank wf split fixedAgrees
+    (signed_material_extensional holds)
+  intro w x hx nx
+  obtain ⟨basis,actual,lower,sufficient⟩ := complete w x hx nx
+  refine ⟨basis,actual,?_,sufficient⟩
+  intro m hm y hy
+  rw [hy]
+  exact lower m hm
+
+-- Extract the exact minimal obstruction from any two different
+-- occurrences: a material not preserved by fixed/lower support.
+theorem difference_requires_unsupported_material {A M W : Type}
+    (holds : W → A → Prop) (material : W → M → Prop)
+    (support : M → A → Prop) (fixed : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (fixedAgrees : ∀ x, fixed x → ∀ w v, holds w x ↔ holds v x)
+    (materialExt : ∀ m w v,
+      (∀ y, support m y → (holds w y ↔ holds v y)) →
+      (material w m ↔ material v m))
+    (complete : ∀ w x, holds w x → ¬ fixed x →
+      ∃ basis : M → Prop,
+        (∀ m, basis m → material w m) ∧
+        (∀ v, (∀ m, basis m → material v m) → holds v x))
+    (x : A) (w v : W) (hx : holds w x) (nx : ¬ holds v x) :
+    ∃ z u t m, holds u z ∧ ¬ holds t z ∧ material u m ∧
+      ¬ material t m ∧
+      (∃ y, support m y ∧ ¬ fixed y ∧ ¬ rank y z) := by
+  cases split (∃ z u t m, holds u z ∧ ¬ holds t z ∧ material u m ∧
+      ¬ material t m ∧
+      (∃ y, support m y ∧ ¬ fixed y ∧ ¬ rank y z)) with
+  | inl found => exact found
+  | inr none =>
+    have all : ∀ z u t, holds u z ↔ holds t z := by
+      intro z
+      induction z using wf.induction with
+      | h z ih =>
+        intro u t
+        cases split (fixed z) with
+        | inl fz => exact fixedAgrees z fz u t
+        | inr nz =>
+          have transfer : ∀ a b, holds a z → holds b z := by
+            intro a b az
+            cases split (holds b z) with
+            | inl bz => exact bz
+            | inr nb =>
+              obtain ⟨basis,actual,sufficient⟩ := complete a z az nz
+              apply sufficient b
+              intro m hm
+              cases split (material b m) with
+              | inl mb => exact mb
+              | inr nm =>
+                apply False.elim
+                apply nm
+                apply (materialExt m a b ?_).mp (actual m hm)
+                intro y hy
+                cases split (fixed y) with
+                | inl fy => exact fixedAgrees y fy a b
+                | inr ny =>
+                  cases split (rank y z) with
+                  | inl ry => exact ih y ry a b
+                  | inr nr => exact False.elim
+                      (none ⟨z,a,b,m,az,nb,actual m hm,nm,y,hy,ny,nr⟩)
+          exact ⟨transfer u t,transfer t u⟩
+    exact False.elim (nx ((all x w v).mp hx))
+
+end WaslFasl.BilateralMaterialDescent
