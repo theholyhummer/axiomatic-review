@@ -56,7 +56,13 @@ def para(text, font, size, alignment='center', rtl=True, after=0, before=0, new_
 def cell(width, p):
     return f'<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="{width}"/><w:vAlign w:val="center"/></w:tcPr>{p}</w:tc>'
 
-def title_page(start_new_page, end_new_page, available_width, available_height):
+def rtl_list_marker(roman):
+    # Keep the Latin numeral LTR but put its separator on the text-facing
+    # (left) side of the numeral in this right-to-left list.
+    assert roman.endswith('.')
+    return '\u2066.' + roman[:-1] + '\u2069'
+
+def title_page(start_new_page, end_new_page, available_width, available_height, *, old_markers=False):
     w2 = 749
     w1 = min(6264, available_width-w2-120)
     if w1 < 4100:
@@ -79,7 +85,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
           f'<w:jc w:val="center"/><w:tblBorders>{borders}</w:tblBorders><w:tblLayout w:type="fixed"/>'
           f'<w:tblCellMar>{margins}</w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="{w1}"/><w:gridCol w:w="{w2}"/></w:tblGrid>')
     for roman,label in TITLES:
-        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right',after=60))+cell(w2,para(roman,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
+        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right',after=60))+cell(w2,para(roman if old_markers else rtl_list_marker(roman),'EB Garamond',16,'right',False,after=60))+'</w:tr>'
     p += '</w:tbl>'
     if end_new_page:
         p += ('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
@@ -94,7 +100,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height):
         return '<w:p w14:paraId="%08X" w14:textId="77777777">' % (0x700B5000+count)
     return re.sub(r'<w:p>',addid,p).encode('utf-8'), count
 
-def add_title_to_review(raw, *, legacy=False):
+def add_title_to_review(raw, *, legacy=False, old_markers=False):
     """Insert exactly one title page; source proof text and identifiers are untouched."""
     from apply_verified_edits import source_paragraphs
     # The dimensions and breaks were verified on the preserved manuscript in
@@ -112,7 +118,7 @@ def add_title_to_review(raw, *, legacy=False):
     # The cover already occupies page 1 and leaves page 2 available in Word.
     # Starting another page here leaves page 2 empty. Retain only the trailing
     # break so the original first heading begins on the following page.
-    addition,count = title_page(legacy,True,10466,15398)
+    addition,count = title_page(legacy,True,10466,15398,old_markers=old_markers)
     ids={f'{0x700B5000+i:08X}' for i in range(1,count+1)}
     assert not source_paragraphs(raw,ids)
     offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
@@ -137,7 +143,23 @@ def main():
         revised=apply_edits(raw,edits)
         old=existing.read(DOC)
         legacy = add_title_to_review(prior, legacy=True)
-        assert old in (prior,legacy,revised), 'Prior review differs from approved ledger'
+        previous = add_title_to_review(prior, old_markers=True)
+        previous_legacy = add_title_to_review(prior, legacy=True, old_markers=True)
+        assert old in (prior,legacy,previous,previous_legacy,revised), 'Prior review differs from approved ledger'
+        # Verify that the six title markers are the only changes from the
+        # immediately preceding publication. Never replace text in the body.
+        previous_page,_ = title_page(False,True,10466,15398,old_markers=True)
+        current_page,_ = title_page(False,True,10466,15398)
+        expected_page = previous_page
+        for roman,_ in TITLES:
+            prefix = b'<w:t xml:space="preserve">'
+            old_marker = prefix + roman.encode('utf-8') + b'</w:t>'
+            new_marker = prefix + rtl_list_marker(roman).encode('utf-8') + b'</w:t>'
+            assert expected_page.count(old_marker)==1
+            expected_page = expected_page.replace(old_marker,new_marker,1)
+        assert expected_page == current_page
+        assert previous.count(previous_page)==1
+        assert revised == previous.replace(previous_page,current_page,1)
         # The pagination migration removes exactly the extra leading break.
         # No other text, formatting, or source anchor may change.
         assert revised == legacy.replace(b'<w:keepNext w:val="0"/><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="2720"', b'<w:keepNext w:val="0"/><w:spacing w:before="0" w:after="0" w:line="2720"', 1), 'Unexpected title migration difference'
@@ -161,6 +183,7 @@ def main():
         assert [ET.tostring(x) for x in old_root.iter(m+'oMath')]==[ET.tostring(x) for x in new_root.iter(m+'oMath')]
         print('Preserved original review paragraphs:',sum(1 for x in old_root.iter(W+'p')))
         print('Removed redundant leading title page break; preserved trailing page break.')
+        print('Verified six isolated Roman numerals with left-side separators; no other title changes.')
         print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
         print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
     staging.replace(SOURCE)
