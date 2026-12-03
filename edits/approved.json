@@ -31634,7 +31634,7 @@
       {
         "run": 1,
         "old": "54 عدم ",
-        "new": "٥٤ نضبط الوجود حاصلًا في تقويم وعينه مرتفعًا في تقويم آخر من جهة الذات. ارتفاعه في الثاني يردّ امتناع انفكاكه من نفس الجهة. ونختبر كفاية خلوّ الحد من الوجود بتقويمين آخرين يحفظان الحدّ وتتحقّق فيهما الماهية معًا، وإن لم يكن الوجود جزءًا من حدّها؛ فتسقط ملازمة خلوّ الحدّ لنفي الوجوب في هذا التقويم (امتحان المقدّمة، ٥٢ و٥٣ وق٨٫٨، ١٢)."
+        "new": "٥٤ لنفرض ثبوت نفي الوجوب بالذات، فإذا كان مستنده رفع التحقق عن عين الموضوع في مورد معتبر من الجهة المبحوثة، ففرض وجوبه يوجب ثبوته في ذلك المورد، فيجتمع ثبوته وسلبه (م١). وهذا هو الطرف المنضم إلى حاصل ٥٢ في الانتزاع من الوجود (ت١٠)."
       },
       {
         "run": 2,
@@ -31652,10 +31652,14 @@
       "document:05499",
       "document:05500",
       "formal/BookProofs.lean#an_omitted_condition_can_still_hold_in_every_state",
-      "formal/BookProofs.lean#a_single_world_cannot_establish_necessity_or_grounding"
+      "formal/BookProofs.lean#a_single_world_cannot_establish_necessity_or_grounding",
+      "document:05501",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
     ],
-    "inference_effect": "بيان الاشتقاق او شاهد الانقطاع في الموضع",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
   },
   {
     "locator": "document:05502",
@@ -31666,7 +31670,7 @@
       {
         "run": 1,
         "old": "55 عند ضم 52 إلى 54 ينتزع العقلُ الإمكانَ (بالاستناد إلى ت10).",
-        "new": "٥٥ من التحقّق في ٥٢ يُردّ امتناع الوجود. ومن التقويم الثاني في الفرض الأول من ٥٤ يُرد وجوبه من تلك الجهة، إذ لو امتنع انفكاكه لثبت في التقويم الذي ارتفع فيه. يُضمّ النفيان تحت ت٧ فيثبت الإمكان في هذه الصورة (اشتقاق، ٥٢–٥٤ وت٧ وت١٠)."
+        "new": "٥٥ لنفرض انتفاء الإمكان بعد ثبوت نفي الامتناع من ٥٢ وضم نفي الوجوب في ٥٤؛ فيلزم انتفاء اجتماع النفيين مع ثبوت كل منهما، وهو محال (ت٧، ت١٠، م١)."
       }
     ],
     "evidence": [
@@ -31674,10 +31678,14 @@
       "document:05500",
       "document:05501",
       "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
-      "formal/BookProofs.lean#a_single_world_cannot_establish_necessity_or_grounding"
+      "formal/BookProofs.lean#a_single_world_cannot_establish_necessity_or_grounding",
+      "document:05502",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
     ],
-    "inference_effect": "إتمام الجواب مباشرة وإزالة الإحالة المفتوحة",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
   },
   {
     "locator": "document:05506",
@@ -31688,16 +31696,18 @@
       {
         "run": 1,
         "old": "59 الواجب موجود أيضاً (تحليل الوجوب).",
-        "new": "٥٩ إن فُرض حكمٌ واجب الثبوت في الجهة المبحوثة، ثبت فيه أصل التحقّق، ممتنعَ الانفكاك منها. فصدق الوقوع في هذا الفرع يجامع بطلان وصف الإمكان المقابل للوجوب (اختبار الكفاية، ٥٧ و٥٨، ت٧)."
+        "new": "٥٩ نختبر الملازمة المفروضة في ٥٧ من حيث عمومها الاستدلالي: المحمول الثابت في جميع موارد مجال معين يصدق فيه حكم التحقق في كل مورد، ويمتنع سلب عموم ثبوته مع حفظ هذه المادة (م١)."
       }
     ],
     "evidence": [
       "document:05504",
       "document:05505",
-      "formal/BookProofs.lean#an_omitted_condition_can_still_hold_in_every_state"
+      "formal/BookProofs.lean#an_omitted_condition_can_still_hold_in_every_state",
+      "document:05506",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_alone_cannot_be_a_general_modal_rule"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
   },
   {
     "locator": "document:05513",
@@ -52445,7 +52455,7 @@
       {
         "run": 1,
         "old": "ت10 التعريف غير مثبت سابقاً وسيثبت بالخلف: الانتزاع من الوجود هو انتقال العقل من تحقق الشيء إلى عدم امتناعه ثم ضم نفي ",
-        "new": "ت١٠ الانتزاع من الوجود يبدأ بثبوت المتحقّق في جهة الحكم؛ فيمتنع أن يكون ممتنع الوجود من تلك الجهة، لأنّ فرض امتناعه مع ثبوته يجمع الثبوت ورفعه. ويُضمّ إلى هذا شاهدُ نفي الوجوب بالذات ليُنتزع الإمكان بحسب ت٧ (اشتقاق، ٥١–٥٥). وخروج الوجود عن الحدّ يثبت انتفاء دخوله في القوام المفهوميّ. وفي تقويم ٥٤ يُحفظ هذا الخروج مع ثبوت الموضوع في جميع الموارد، فيصدق خروج الوجود عن الحدّ ويكذب نفي وجوبه بحسب المجال؛ فيردّ التقويم إبدال شاهد نفي الوجوب بمجرّد الخروج عن الحدّ (اختبار الملازمة، ق٨٫٨، ١٢ و١٦؛ وهنا ٥٣ و٥٤ و٥٩)."
+        "new": "ت١٠* الانتزاع من الوجود: استخراج نفي الامتناع من تحقق الموضوع، وضم نفي الوجوب بالذات إليه. لنفرض تحقق الموضوع مع امتناعه من عين الجهة، فيثبت تحققه من الفرض ويسلب من الامتناع (م١). ولنفرض ثبوت نفي الوجوب والامتناع مع انتفاء الإمكان؛ فيلزم ثبوت طرفي الحكم وسلب اجتماع ما ثبت من الطرفين (ت٧، م١)."
       },
       {
         "run": 2,
@@ -52479,10 +52489,14 @@
       "document:05502",
       "document:05506",
       "formal/BookProofs.lean#actuality_and_nonnecessity_yield_possibility",
-      "formal/BookProofs.lean#an_omitted_condition_can_still_hold_in_every_state"
+      "formal/BookProofs.lean#an_omitted_condition_can_still_hold_in_every_state",
+      "document:05446",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
     ],
-    "inference_effect": "تصحيح إبدال شاهد نفي الوجوب بخروج الوجود عن الحدّ في ت١٠، مع حفظ منطوق ق٩",
-    "dependent_review": "review/chapter-one-foundations.md#القوام-المفهومي-واللزوم-في-ق٩"
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
   },
   {
     "locator": "document:00379",
@@ -53661,5 +53675,293 @@
     ],
     "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
     "dependent_review": "review/foundational-reconstruction-q75.md"
+  },
+  {
+    "locator": "document:05445",
+    "para_id": "7F6F7CB8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت9 التعريف غير مثبت سابقاً وسيثبت بالخلف: الانتزاع بواسطة هو أخذ معنى ثانٍ بعد ثبوت معنى متوسط يكشف جهة الانتزاع، وإثباته: لنفرض انتزاعاً بواسطة بلا متوسط، فإن كان مباشراً بطل كونه بواسطة، وإن كان بواسطة ثبت المتوسط (بالاستناد إلى ت9)، (حصر). فيلزم بواسطة ولا بواسطة (وهذا يخالف م1).",
+        "new": "ت٩* الانتزاع بواسطة هو انتقال العقل إلى الحكم عن طريق معنى متوسط يدل على بعض مادته أو تمامها. لنفرض انتزاعًا بواسطة مع انتفاء كل متوسط؛ فإما أن يحصل الحكم من مادته المباشرة (أ)، وإما أن يتوسط في حصوله حكم آخر (ب). في (أ) ينتفي التوسط بفرض انتفاء المتوسط، وفي (ب) يثبت المتوسط من تحقق الحكم بواسطة الحكم الآخر، فيلزم ثبوته وسلبه (ت٨، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05445",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05491",
+    "para_id": "2D50CEFF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "44 قد يحضر للعقل مفهوم م ولا يدرك مباشرة عدم استلزامه للوجود والعدم إلا بواسطة مفهوم أو حكم متوسط، كعدم دخول الوجود في حده أو تحقق فرده أو عدم قيام خلف من حده (فرض مورد ذهني).",
+        "new": "٤٤ في تحصيل الحكم الجهوي طريق مؤلف من حكم تحقق الموضوع، واستخراج نفي الامتناع منه، وضم نفي الوجوب (ت٧، ت١٠). وموضع التوسط حكم نفي الامتناع المستخرج من التحقق."
+      }
+    ],
+    "evidence": [
+      "document:05491",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05492",
+    "para_id": "1021C73C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "45 هذا المتوسط إما يكشف جهة الانتزاع أو لا يكشف (حصر) (بالاستناد إلى م2).",
+        "new": "٤٥ لنفرض أن حكم نفي الامتناع لا يثبت من التحقق؛ فإما أن يمتنع تحقق الموضوع في الجهة نفسها (أ)، أو ينتفي امتناعه (ب) (م٢)."
+      }
+    ],
+    "evidence": [
+      "document:05492",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05493",
+    "para_id": "7AE4FDEB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "46 إن كشف جهة الانتزاع فقد ثبت الانتزاع بواسطة (بالاستناد إلى ت9).",
+        "new": "٤٦ في (أ) ينتفي عين التحقق المفروض من حكم الامتناع، فيثبت التحقق وسلبه (٤٤، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05493",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05494",
+    "para_id": "3DEE1842",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "47 إن لم يكشفها لم يكن متوسطاً في هذا الباب (بالاستناد إلى ت9).",
+        "new": "٤٧ في (ب) ثبت نفي الامتناع، ومن اجتماعه مع نفي الوجوب يثبت الإمكان (ت٧). فقد توسط حكم نفي الامتناع في تحصيل الحكم التام (ت٩)."
+      }
+    ],
+    "evidence": [
+      "document:05494",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05495",
+    "para_id": "7225676D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "48 فيلزم واسطة ولا واسطة إذا منع الانتزاع معها بعد كونها كاشفة للجهة (وهذا يخالف الخطوة 45، الخطوة 46، الخطوة 47، م1).",
+        "new": "٤٨ فيلزم من فرض ٤٣ انتفاء التوسط، ويلزم من ٤٤–٤٧ ثبوته في هذا الطريق الاستدلالي، فيجتمع ثبوته وسلبه (م١)."
+      }
+    ],
+    "evidence": [
+      "document:05495",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05507",
+    "para_id": "230A7AFF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "60 لو كان الوجود وحده يعطي الإمكان التام لصار الواجب ممكناً من حيث ذاته (بالاستناد إلى الخطوة 57، الخطوة 58، الخطوة 59).",
+        "new": "٦٠ لنفرض صحة قاعدة ٥٧ في مادة ٥٩؛ فمن تحقق المحمول تنتج القاعدة نفي عموم ثبوته، مع أن عمومه ثابت بعين مادة ٥٩ (ت٧)."
+      }
+    ],
+    "evidence": [
+      "document:05507",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_alone_cannot_be_a_general_modal_rule"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05508",
+    "para_id": "641D3B36",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "61 فيلزم وجوب الذات وسلب وجوبها في ",
+        "new": "٦١ فيلزم عموم ثبوت المحمول في المجال نفسه وسلب عمومه (٥٩، ٦٠، م١). ولا يتوقف هذا الخلف على إثبات وجود فرد واجب بالذات في الخارج؛ مورده عموم قاعدة الاستنتاج المفروضة في ٥٧."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف الخطوة 60، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05508",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_alone_cannot_be_a_general_modal_rule"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05528",
+    "para_id": "5542D094",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الوجود يثبت عدم الامتناع فقط، وتمام الإمكان يحتاج نفي ",
+        "new": "الجواب: يستخرج من التحقق نفي الامتناع في عين الجهة (٥١، ٥٢)، ويضم إليه نفي الوجوب (٥٤، ٥٥). وفرض كفاية التحقق من حيث هو وحده يرد بالخلف في ٥٩–٦١ (ت١٠)."
+      },
+      {
+        "run": 2,
+        "old": "الوجوب بالذات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لأن الواجب موجود أيضاً (بالاستناد إلى ت10، الخطوة 57، الخطوة 62).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05528",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05548",
+    "para_id": "4AFB209B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: هذا يلزم إذا أخذ الوجود وحده، وأما البرهان يضم نفي الوجوب الذاتي، فمن تحقق الواجب لا ينتزع منه الإمكان الذاتي (بالاستناد إلى ت10، الخطوة 57، الخطوة 62).",
+        "new": "الجواب: الحكم بالإمكان يتألف من نفي الوجوب والامتناع، والتوصل إليه من التحقق يمر بنفي الامتناع وضم نفي الوجوب (٥٢–٥٦). لو أعطى التحقق وحده سلب عموم الثبوت في كل مورد للقاعدة لصدق العموم وسلبه في مادة ٥٩ (٦٠، ٦١، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05548",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05554",
+    "para_id": "79D2D883",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "قد يستكشف من الوجود مع ضم نفي الوجوب الذاتي، قضيتنا تثبت أن الممكن ليس واجباً بذاته ولا ممتنعاً بذاته، ولا أن الإمكان جزء ماهيته ولا أنه موجود خارجي مستقل، ولا أنه اختراع ذهني محض، أما إثبات واجب الوجود فيحتاج القضية لاحقة مستقلة.",
+        "new": "ملحوظة في رتبة الانتزاع: ثبوت الموضوع طريق إلى نفي امتناعه، ويكتمل الحكم بالإمكان بضم نفي وجوبه بالذات. قوام الحكم الجهوي بموضوعه وطرفيه محفوظ في جميع طرق تحصيله (٤٢، ٥٦، ٦٢)."
+      }
+    ],
+    "evidence": [
+      "document:05554",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05556",
+    "para_id": "4542DA41",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لن ندخل 8.5 كبرهان داخل كل القضية لاحقة ولن نعيد تفصيله، سيذكر فقط في ما تم إثباته سابقاً عند الحاجة هكذا: بالاستناد إلى القضية 8.5 ثبت أن ثبوت المفهوم ذهناً لا يستلزم انطباقاً خارجياً وأن الكاشفية تابعة لصدق الحمل أو السلب أو الانتزاع بحسب منشأ الانطباق أو مجال السلب أو منشأ الانتزاع، ثم تكمل البرهان الجديد مباشرةً؛ فدور 8.5 صار دور أصل وسيط مثبت لا جزء مكرر داخل كل برهان، أما إذا كانت القضية اللاحقة لا تتكلم عن مفهوم وانطباق وانتزاع وكاشفية فلا تذكر 8.5 أصلاً، وفي القضية 9 بالذات تذكرها لأن الإمكان معقول منتزع ولأن المطلوب مَنْعُ كونه اختراعاً ذهنياً بلا منشأ.",
+        "new": "بالاستناد إلى ق٨٫٥: ثبوت المفهوم ذهنًا مغاير لجهة انطباقه، وصدق الحمل والسلب والانتزاع يتعلق بمنشأ تصحيح الحكم في جهته. فتثبت للإمكان جهة انتزاع تتعين بمادة الحكم الجهوي (ت٧، ت٨، ٤٢)."
+      }
+    ],
+    "evidence": [
+      "document:05556",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
+  },
+  {
+    "locator": "document:05636",
+    "para_id": "495349C2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: الماهية من حيث هي لحاظ للذات بلا لحاظ التحقق، وبشرط لا لحاظ سلب كل قيد زائد من حيث النفي، والفرق بين عدم اللحاظ ولحاظ العدم محفوظ (بالاستناد إلى ق9، ت8، ت10).",
+        "new": "الجواب: الماهية من حيث هي لحاظ للذات بلا لحاظ التحقق (ق٩، ت٥)، وبشرط لا لحاظ سلب القيد، وعدم لحاظ القيد مغاير للحاظ سلبه؛ لنفرض اتحادهما، فيلزم من ثبوت لحاظ السلب ثبوت لحاظ القيد من جهة كونه طرف السلب وانتفاؤه من جهة فرض عدم اللحاظ، فيجتمع لحاظه وسلب لحاظه (ق١٠، ت٨–ت١٠، م١)."
+      }
+    ],
+    "evidence": [
+      "document:05636",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.omission_is_not_negative_consideration",
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.consideration_cases"
+    ],
+    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
+    "dependent_review": "review/q9-reconstruction.md"
   }
 ]
