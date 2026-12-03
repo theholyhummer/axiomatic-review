@@ -24,9 +24,10 @@ theorem shift_injective : ∀ a b, shift a = shift b → a = b := by
   intro a b h
   exact Nat.succ.inj (congrArg Subtype.val h)
 
-theorem shift_surjective : ∀ m : Nat, m ≠ 0 → ∃ a, (shift a).val = m
-  | 0, nonzero => False.elim (nonzero rfl)
-  | n+1, _ => ⟨n, rfl⟩
+theorem shift_surjective : ∀ m : Nat, m ≠ 0 → ∃ a : Nat, (shift a).val = m :=
+  Nat.rec (motive := fun m => m ≠ 0 → ∃ a : Nat, (shift a).val = m)
+    (fun nonzero => False.elim (nonzero rfl))
+    (fun n _ _ => Exists.intro n rfl)
 
 open WaslFasl.FoundationCutReconstruction
 
