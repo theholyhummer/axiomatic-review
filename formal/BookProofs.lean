@@ -8945,3 +8945,33 @@ theorem report_underdetermination_excludes_both_universal_verdicts
     cases h
 
 end WaslFasl.OriginalClaimScopeRepair
+
+
+namespace WaslFasl.ScopeConsistencyRepair
+
+-- Q19, objection Z: mutual presence is not mutual strict grounding.
+def present (resource : Bool) (_individual : Bool) : Prop :=
+  resource = true
+
+def prior (x y : Bool) : Prop := x = false ∧ y = true
+
+theorem mutual_presence_with_one_way_grounding :
+    (∀ w, present w false → present w true) ∧
+    (∀ w, present w true → present w false) ∧
+    present true false ∧ present true true ∧
+    ¬ present false false ∧ ¬ present false true ∧
+    prior false true ∧ ¬ prior true false ∧
+    (∀ x, ¬ prior x x) := by
+  refine ⟨fun _ h => h, fun _ h => h, rfl, rfl, ?_, ?_, ⟨rfl, rfl⟩, ?_, ?_⟩
+  · intro h
+    cases h
+  · intro h
+    cases h
+  · intro h
+    cases h.1
+  · intro x h
+    cases x with
+    | false => cases h.2
+    | true => cases h.1
+
+end WaslFasl.ScopeConsistencyRepair
