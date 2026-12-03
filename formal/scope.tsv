@@ -799,3 +799,6 @@ WaslFasl.IndividuationDescent.gap_transfers_to_material and WaslFasl.Individuati
 WaslFasl.PriorChoiceChain.root_reached and WaslFasl.PriorChoiceChain.every_chain_choice_is_fixed	1B65E3D1	تحقيق سريان التخصيص في document:15534
 WaslFasl.PriorChoiceChain.fixed_predecessor_requires_sufficient_transfer	2A29C4C2	تحقيق سريان التخصيص في document:15560
 WaslFasl.PriorChoiceChain.fixed_root_with_varying_successor	2A29C4C2	اختبار كفاية الجذر في دفتر التحقيق
+WaslFasl.ConcurrentSpecification.self_specification_impossible and WaslFasl.ConcurrentSpecification.concurrent_root	7DEB8F25	تحقيق التخصيص المقارن في document:15558
+WaslFasl.ConcurrentSpecification.first_unfixed_requires_missing_transfer and WaslFasl.ConcurrentSpecification.all_fixed_from_complete_transfer	50DF8623	تحقيق التخصيص المقارن في document:15559
+WaslFasl.ConcurrentSpecification.concurrent_root_does_not_fix_effect	50DF8623	اختبار انتقال الايجاب في دفتر التحقيق
