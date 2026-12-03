@@ -1,0 +1,92 @@
+
+namespace WaslFasl.AuthorRootPremiseAudit
+
+-- Exact equivalence of the new exclusivity premise and the old uniqueness goal.
+theorem exclusivity_iff_at_most_one_bearer
+    {A B : Type} (Inheres : A → B → Prop)
+    (split : ∀ p : Prop, p ∨ ¬ p) :
+    (∀ asp a b, Inheres asp a → a ≠ b → ¬ Inheres asp b) ↔
+    (∀ asp a b, Inheres asp a → Inheres asp b → a = b) := by
+  constructor
+  · intro exclusive asp a b ha hb
+    cases split (a = b) with
+    | inl same => exact same
+    | inr diff => exact False.elim (exclusive asp a b ha diff hb)
+  · intro unique asp a b ha diff hb
+    exact diff (unique asp a b ha hb)
+
+-- Q15 t6: the complete incidence includes its identified subject.
+-- Identity of that incidence, rather than of an arbitrary shared aspect,
+-- preserves the subject. This reuses the author's verified function lemma.
+theorem identical_complete_inherence_preserves_subject
+    {A B : Type} (x y : A × B) (same : x = y) :
+    x.2 = y.2 :=
+  WaslFasl.AuthorAspectAndMatter.wasl3_unity_of_aspect_implies_unity_of_bearer
+    Prod.snd x.2 y.2 x y rfl rfl same
+
+theorem distinct_subjects_exclude_identity_of_complete_inherence
+    {A B : Type} (x y : A × B) (different : x.2 ≠ y.2) :
+    x ≠ y :=
+  fun same => different (identical_complete_inherence_preserves_subject x y same)
+
+-- Q7 t13 and definition 7: a possible shared application refutes
+-- uniqueness throughout the admitted range, not necessarily actual uniqueness.
+theorem possible_shared_application_refutes_necessary_uniqueness
+    {W M O : Type} (allowed : W → Prop) (Fits : W → M → O → Prop) (k : M)
+    (shareable : ∃ w, allowed w ∧
+      WaslFasl.AuthorAspectAndMatter.TwoMatches (Fits w) k) :
+    ¬ (∀ w, allowed w →
+      WaslFasl.AuthorAspectAndMatter.UniqueMatch (Fits w) k) := by
+  intro necessary
+  obtain ⟨w, ok, a, b, ha, hb, different⟩ := shareable
+  exact different (necessary w ok a b ha hb)
+
+-- Conjunctive completion preserves shareability when the very same
+-- two candidates satisfy the entire collection, including infinite collections.
+theorem common_witnesses_preserve_shareability_of_all_constraints
+    {I O : Type} (Fits : I → O → Prop)
+    (a b : O) (different : a ≠ b)
+    (both : ∀ i, Fits i a ∧ Fits i b) :
+    ∃ x y, (∀ i, Fits i x) ∧ (∀ i, Fits i y) ∧ x ≠ y := by
+  exact ⟨a, b, fun i => (both i).1, fun i => (both i).2, different⟩
+
+-- Audit only: two separately nonunique predicates can have a unique intersection.
+theorem separately_shareable_constraints_can_have_unique_intersection :
+    ∃ (P Q : Option Bool → Prop),
+      (∃ a b, P a ∧ P b ∧ a ≠ b) ∧
+      (∃ a b, Q a ∧ Q b ∧ a ≠ b) ∧
+      (P none ∧ Q none) ∧
+      (∀ a b, P a → Q a → P b → Q b → a = b) := by
+  refine ⟨fun x => x ≠ some true, fun x => x ≠ some false, ?_, ?_, ?_, ?_⟩
+  · exact ⟨none, some false, by decide, by decide, by decide⟩
+  · exact ⟨none, some true, by decide, by decide, by decide⟩
+  · exact ⟨by decide, by decide⟩
+  · have onlyNone : ∀ x : Option Bool, x ≠ some true → x ≠ some false → x = none := by
+      intro x hp hq
+      cases x with
+      | none => rfl
+      | some b =>
+        cases b with
+        | false => exact False.elim (hq rfl)
+        | true => exact False.elim (hp rfl)
+    intro a b pa qa pb qb
+    exact (onlyNone a pa qa).trans (onlyNone b pb qb).symm
+
+-- Audit only: a universal in the sense of possible shareability can have
+-- exactly one actual match, as the book's definition 7 expressly allows.
+theorem possible_shareability_compatible_with_actual_unique_match :
+    ∃ Fits : Bool → Unit → Bool → Prop,
+      WaslFasl.AuthorAspectAndMatter.TwoMatches (Fits true) () ∧
+      WaslFasl.AuthorAspectAndMatter.UniqueMatch (Fits false) () ∧
+      Fits false () false := by
+  refine ⟨fun w _ o => w = true ∨ o = false, ?_, ?_, Or.inr rfl⟩
+  · exact ⟨false, true, Or.inl rfl, Or.inl rfl, by decide⟩
+  · intro a b ha hb
+    have onlyFalse : ∀ o : Bool, ((false : Bool) = true ∨ o = false) → o = false := by
+      intro o ho
+      cases ho with
+      | inl impossible => exact False.elim (Bool.noConfusion impossible)
+      | inr eq => exact eq
+    exact (onlyFalse a ha).trans (onlyFalse b hb).symm
+
+end WaslFasl.AuthorRootPremiseAudit
