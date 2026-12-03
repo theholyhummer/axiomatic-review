@@ -12491,3 +12491,118 @@ theorem mere_nonempty_does_not_preserve_witness :
   exact Bool.noConfusion (hn.symm.trans hp)
 
 end WaslFasl.Q9DeletionValidity
+
+namespace WaslFasl.TerminalConstitutionAudit
+
+def ActualRoot {A : Type} (actual : A → Prop) (prior : A → A → Prop) (x : A) : Prop :=
+  actual x ∧ ∀ y, actual y → ¬ prior y x
+
+def Reaches {A : Type} (prior : A → A → Prop) (a b : A) : Prop :=
+  a = b ∨ prior a b
+
+theorem reaches_compose {A : Type} (prior : A → A → Prop)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    {a b c : A} (ab : Reaches prior a b) (bc : Reaches prior b c) :
+    Reaches prior a c := by
+  rcases ab with same | first
+  · subst b
+    exact bc
+  · rcases bc with same | second
+    · subst c
+      exact Or.inr first
+    · exact Or.inr (trans a b c first second)
+
+theorem actual_terminal_ancestor {A : Type} (actual : A → Prop)
+    (prior : A → A → Prop) (ranked : WellFounded prior)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (split : ∀ q : Prop, q ∨ ¬ q) :
+    ∀ x, actual x → ∃ r, ActualRoot actual prior r ∧ Reaches prior r x := by
+  intro x
+  induction x using ranked.induction with
+  | h x earlier =>
+    intro hx
+    cases split (∃ y, actual y ∧ prior y x) with
+    | inl yes =>
+      obtain ⟨y, hy, edge⟩ := yes
+      obtain ⟨r, root, path⟩ := earlier y edge hy
+      exact ⟨r, root, reaches_compose prior trans path (Or.inr edge)⟩
+    | inr no =>
+      exact ⟨x, ⟨hx, fun y hy edge => no ⟨y, hy, edge⟩⟩, Or.inl rfl⟩
+
+theorem terminal_excludes_generated_kind {A : Type} (actual kind : A → Prop)
+    (prior : A → A → Prop)
+    (generated : ∀ x, actual x → kind x → ∃ y, actual y ∧ prior y x)
+    {r : A} (root : ActualRoot actual prior r) : ¬ kind r := by
+  intro h
+  obtain ⟨y, hy, edge⟩ := generated r root.1 h
+  exact root.2 y hy edge
+
+theorem every_actual_item_reaches_origin_outside_two_generated_kinds
+    {A : Type} (actual act image : A → Prop)
+    (prior : A → A → Prop) (ranked : WellFounded prior)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    (actPrior : ∀ x, actual x → act x → ∃ y, actual y ∧ prior y x)
+    (imagePrior : ∀ x, actual x → image x → ∃ y, actual y ∧ prior y x)
+    (x : A) (hx : actual x) :
+    ∃ r, ActualRoot actual prior r ∧ Reaches prior r x ∧ ¬ act r ∧ ¬ image r := by
+  obtain ⟨r, root, path⟩ := actual_terminal_ancestor actual prior ranked trans split x hx
+  exact ⟨r, root, path, terminal_excludes_generated_kind actual act prior actPrior root,
+    terminal_excludes_generated_kind actual image prior imagePrior root⟩
+
+theorem actual_endpoints_share_terminal_origin_of_uniquely_rooted_whole
+    {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (ranked : WellFounded prior)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (split : ∀ q : Prop, q ∨ ¬ q)
+    (a b whole : A) (ha : actual a) (hb : actual b)
+    (aw : Reaches prior a whole) (bw : Reaches prior b whole)
+    (unique : ∀ r s, ActualRoot actual prior r → ActualRoot actual prior s →
+      Reaches prior r whole → Reaches prior s whole → r = s) :
+    ∃ r, ActualRoot actual prior r ∧ Reaches prior r a ∧ Reaches prior r b := by
+  obtain ⟨r, rootR, ra⟩ := actual_terminal_ancestor actual prior ranked trans split a ha
+  obtain ⟨s, rootS, sb⟩ := actual_terminal_ancestor actual prior ranked trans split b hb
+  have eq := unique r s rootR rootS
+    (reaches_compose prior trans ra aw) (reaches_compose prior trans sb bw)
+  exact ⟨r, rootR, ra, eq.symm ▸ sb⟩
+
+-- Actual succession, two actual bearers, and one ordered relation do not
+-- require identity of the bearers across the two stages.
+theorem ordered_replacement_without_common_bearer :
+    ∃ (present : Bool → Bool → Prop) (earlier : Bool → Bool → Prop),
+      (∀ stage, ∃ x, present stage x) ∧
+      (∀ stage x y, present stage x → present stage y → x = y) ∧
+      earlier false true ∧
+      (∀ s, ¬ earlier s s) ∧
+      (∀ s t u, earlier s t → earlier t u → earlier s u) ∧
+      ¬ (∃ x, present false x ∧ present true x) := by
+  refine ⟨fun stage x => x = stage, fun s t => s = false ∧ t = true,
+    ?_, ?_, ⟨rfl, rfl⟩, ?_, ?_, ?_⟩
+  · intro stage
+    exact ⟨stage, rfl⟩
+  · intro _ _ _ h k
+    exact h.trans k.symm
+  · intro s h
+    exact Bool.noConfusion (h.1.symm.trans h.2)
+  · intro s t u h k
+    exact ⟨h.1, k.2⟩
+  · intro h
+    obtain ⟨x, hx, hy⟩ := h
+    exact Bool.noConfusion (hx.symm.trans hy)
+
+-- Even a terminal ancestor outside the two generated kinds does not make
+-- the represented content itself nonmental. A primitive mental determinant
+-- may be prior to both acts without being a complete image or an act.
+theorem mental_primitive_compatible_with_nonact_nonimage :
+    ∃ (mental act image : Bool → Prop) (prior : Bool → Bool → Prop),
+      (∀ x, mental x) ∧ act true ∧ ¬ act false ∧ ¬ image false ∧
+      prior false true ∧ (∀ x, ¬ prior x false) := by
+  refine ⟨fun _ => True, fun x => x = true, fun _ => False,
+    fun x y => x = false ∧ y = true, fun _ => True.intro, rfl,
+    ?_, id, ⟨rfl, rfl⟩, ?_⟩
+  · intro h
+    exact Bool.noConfusion h
+  · intro x h
+    exact Bool.noConfusion h.2
+
+end WaslFasl.TerminalConstitutionAudit
