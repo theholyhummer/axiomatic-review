@@ -9800,3 +9800,50 @@ theorem variation_reaches_variable_origin
         | isFalse missing => exact False.elim (noGap ⟨p, member, missing⟩)
 
 end WaslFasl.MultipleRootReconstruction
+
+namespace WaslFasl.BookRecoveryAudit
+
+open WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+-- No hypothesis that the particular proposition is decidable or stable.
+-- The established object calculus supplies the two cuts.
+theorem q18_recovery (p : Prop) :
+    PredicateSequent.{0} [] [(¬ ¬ p) → p] :=
+  .impRight (.propositional (lk_step_eight Not Or p))
+
+theorem q18_equivalence (p : Prop) :
+    PredicateSequent.{0} [] [(¬ ¬ p) ↔ p] :=
+  .iffRight (.propositional (lk_step_eight Not Or p))
+    (.propositional (.negRight (.negLeft (.identity p))))
+
+theorem q18_for_every_subject {A : Type} (p : A → Prop) :
+    PredicateSequent.{0} [] [∀ x, (¬ ¬ p x) ↔ p x] :=
+  .forallRight (fun x => q18_equivalence (p x))
+
+-- Q9: the object calculus turns denial of universal presence into an
+-- absence witness in the very same resource domain.
+theorem q9_denied_necessity_has_witness {A : Type} (p : A → Prop) :
+    PredicateSequent.{0} [] [(¬ (∀ x, True → p x)) → ∃ x, True ∧ ¬ p x] :=
+  lk_counterexample_from_denied_universal (fun _ => True) p
+
+end WaslFasl.BookRecoveryAudit
+
+namespace WaslFasl.FoundationCutReconstruction
+
+-- Requiring both directions of every local equation, rather than mere
+-- closure, does not strengthen consequence from the given material.
+theorem least_iff_all_exact_solutions {Node Rule : Type}
+    (origin : Node → Prop) (premise : Rule → Node → Prop)
+    (result : Rule → Node) (target : Node) :
+    Least origin premise result target ↔
+      (∀ accepted : Node → Prop,
+        (∀ n, accepted n ↔ Step origin premise result accepted n) →
+        accepted target) := by
+  constructor
+  · intro least accepted equations
+    exact least accepted (fun n step => (equations n).mpr step)
+  · intro exactConsequence
+    exact exactConsequence (Least origin premise result)
+      (least_is_exact_solution origin premise result)
+
+end WaslFasl.FoundationCutReconstruction
