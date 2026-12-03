@@ -12011,3 +12011,99 @@ theorem distinction_iff_discriminant {A S : Type}
     exact separated_predication_separates_target target predicate a b positive negative
 
 end WaslFasl.SubjectAndContentAudit
+
+namespace WaslFasl.ObligationsFourthPass
+
+theorem no_prior_basis_without_prior_difference
+    {Fact : Type} (first second earlier : Fact → Prop)
+    (preserved : ∀ a, earlier a → first a → second a)
+    (effect : Prop) (absent : ¬ effect)
+    (basis : Fact → Prop)
+    (prior : ∀ a, basis a → earlier a ∧ first a)
+    (sufficient : (∀ a, basis a → second a) → effect) : False := by
+  apply absent
+  apply sufficient
+  intro a b
+  exact preserved a (prior a b).1 (prior a b).2
+
+theorem fixed_choice_completion {W : Type} (completion effect : W → Prop)
+    (sufficient : ∀ w, completion w → effect w)
+    (second : W) (absent : ¬ effect second) :
+    ¬ completion second := by
+  intro full
+  exact absent (sufficient second full)
+
+-- Explicit consistency of the *specified* rank base, not of a larger
+-- theological system. No conclusion about external existence.
+theorem rank_base_consistent :
+    ∃ absolute existsAt : Bool → Prop,
+      existsAt true ∧ absolute true ∧ existsAt false ∧ false ≠ true ∧
+      (∀ x, absolute x → x = true) ∧ ¬ absolute false :=
+  ⟨fun x => x = true, fun _ => True, True.intro, rfl, True.intro,
+    fun h => Bool.noConfusion h, fun _ h => h, fun h => Bool.noConfusion h⟩
+
+theorem issued_due_perfection_deficit {W K : Type}
+    (issued limited : W → Prop) (due has : W → K → Prop)
+    (issuedLimited : ∀ w, issued w → limited w)
+    (excluded : ∀ w k, limited w → due w k → ¬ has w k) :
+    ∀ w k, issued w → due w k → due w k ∧ ¬ has w k := by
+  intro w k i d
+  exact ⟨d, excluded w k (issuedLimited w i) d⟩
+
+theorem complete_designation_incompatible_with_denial {A : Type}
+    (property : A → Prop) (standsBySelf : A → Prop)
+    (inheres : ∀ a, property a → ¬ standsBySelf a)
+    (witness : ∃ a, property a) :
+    ¬ (∀ a, property a → standsBySelf a) := by
+  intro all
+  obtain ⟨a,h⟩ := witness
+  exact inheres a h (all a h)
+
+theorem actual_ground_independence {A : Type} (prior : A → A → Prop) (a : A)
+    (irrefl : ∀ x, ¬ prior x x)
+    (independent : ∀ x, x ≠ a → ¬ prior x a)
+    (split : ∀ x, x = a ∨ x ≠ a) :
+    ¬ ∃ x, prior x a := by
+  intro h
+  obtain ⟨x,g⟩ := h
+  cases split x with
+  | inl e =>
+    cases e
+    exact irrefl a g
+  | inr n => exact independent x n g
+
+open WaslFasl.ObligationsSecondPass
+
+theorem full_observational_context_underdetermined {D : Type}
+    (G : ScopedFormula D → Prop) (P : D → Prop) (e : Nat → D)
+    (base : Satisfies G P e) (free : ∀ f, G f → OldOnly f)
+    (designated : D) :
+    (∃ Q : D → Prop, Satisfies G Q e ∧ Q designated) ∧
+    (∃ Q : D → Prop, Satisfies G Q e ∧ ¬ Q designated) := by
+  exact ⟨⟨fun _ => True, arbitrary_expansions G P e base free _, True.intro⟩,
+    ⟨fun _ => False, arbitrary_expansions G P e base free _, fun h => h⟩⟩
+
+theorem two_sided_preserved_totality {W : Type}
+    (effect positiveTotal negativeTotal : W → Prop)
+    (positive : ∀ w, positiveTotal w → effect w)
+    (negative : ∀ w, negativeTotal w → ¬ effect w) :
+    ¬ ∃ w, (effect w ∧ negativeTotal w) ∨ (¬ effect w ∧ positiveTotal w) := by
+  intro h
+  obtain ⟨w, alternative⟩ := h
+  cases alternative with
+  | inl a => exact negative w a.2 a.1
+  | inr a => exact a.1 (positive w a.2)
+
+theorem combined_descriptions_preserve_division {W O I : Type}
+    (observe : W → O) (description : I → O → Prop)
+    (target : W → Prop) (first second : W)
+    (same : observe first = observe second)
+    (all : ∀ i, description i (observe first)) (absent : ¬ target second) :
+    ¬ (∀ w, (∀ i, description i (observe w)) → target w) := by
+  intro entails
+  apply absent
+  apply entails second
+  intro i
+  exact same ▸ all i
+
+end WaslFasl.ObligationsFourthPass

@@ -350,3 +350,7 @@
 - استيفاء البند: connection-one-recorded-change — WaslFasl.RecordedChangeAudit.proof — [recorded-change-audit.md](recorded-change-audit.md).
 
 1558 Lean source declarations audited with no axiom dependencies
+
+## تحقيق جهات التمام والقيام والفصل
+
+أُعيد تحرير 8 فقرة وحُفظت المراسي. نجح فحص 1556 تصريحًا. [التقرير](obligations-fourth-pass.md).
