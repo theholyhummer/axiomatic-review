@@ -10128,3 +10128,124 @@ theorem removal_of_any_role_refutes_same_relation {R p q : Prop}
   · exact False.elim (d.1 hp)
 
 end WaslFasl.ArityAndErasureAudit
+
+namespace WaslFasl.JudgmentStructureAudit
+
+def Correct (fact : Prop) : Bool → Prop
+  | true => fact
+  | false => ¬ fact
+
+structure Context where
+  fact : Prop
+  first : Bool
+  second : Bool
+
+-- Two reports concerning the very same subject, predicate, and respect.
+-- Soundness of both reports excludes opposing signs.
+def goal (x : Context) : Prop :=
+  Correct x.fact x.first → Correct x.fact x.second → x.first = x.second
+
+def testFirst (x : Context) : Prop := x.first = true
+def testSecond (x : Context) : Prop := x.second = true
+
+theorem sign_split (b : Bool) : b = true ∨ ¬ b = true := by
+  cases b with
+  | false => exact Or.inr (fun h => nomatch h)
+  | true => exact Or.inl rfl
+
+theorem false_of_not_true (b : Bool) (h : ¬ b = true) : b = false := by
+  cases b with
+  | false => rfl
+  | true => exact False.elim (h rfl)
+
+theorem splitFirst (x : Context) (_h : ¬ goal x) :
+    testFirst x ∨ ¬ testFirst x := sign_split x.first
+
+theorem splitSecondYes (x : Context) (_h : (¬ goal x) ∧ testFirst x) :
+    testSecond x ∨ ¬ testSecond x := sign_split x.second
+
+theorem splitSecondNo (x : Context) (_h : (¬ goal x) ∧ ¬ testFirst x) :
+    testSecond x ∨ ¬ testSecond x := sign_split x.second
+
+theorem refuteBothAffirm (x : Context)
+    (h : ((¬ goal x) ∧ testFirst x) ∧ testSecond x) : False := by
+  apply h.1.1
+  intro _ _
+  exact h.1.2.trans h.2.symm
+
+theorem refuteAffirmDeny (x : Context)
+    (h : ((¬ goal x) ∧ testFirst x) ∧ ¬ testSecond x) : False := by
+  apply h.1.1
+  intro a b
+  have firstSign : x.first = true := h.1.2
+  have secondSign : x.second = false := false_of_not_true x.second h.2
+  rw [firstSign] at a
+  rw [secondSign] at b
+  exact False.elim (b a)
+
+theorem refuteDenyAffirm (x : Context)
+    (h : ((¬ goal x) ∧ ¬ testFirst x) ∧ testSecond x) : False := by
+  apply h.1.1
+  intro a b
+  have firstSign : x.first = false := false_of_not_true x.first h.1.2
+  have secondSign : x.second = true := h.2
+  rw [firstSign] at a
+  rw [secondSign] at b
+  exact False.elim (a b)
+
+theorem refuteBothDeny (x : Context)
+    (h : ((¬ goal x) ∧ ¬ testFirst x) ∧ ¬ testSecond x) : False := by
+  apply h.1.1
+  intro _ _
+  exact (false_of_not_true x.first h.1.2).trans
+    (false_of_not_true x.second h.2).symm
+
+theorem recover (x : Context) (nn : ¬ ¬ goal x) : goal x := by
+  intro a b
+  by_cases eq : x.first = x.second
+  · exact eq
+  · exact False.elim (nn (fun g => eq (g a b)))
+
+theorem correct_reports_agree (x : Context) : goal x := by
+  apply recover
+  intro denied
+  cases splitFirst x denied with
+  | inl a =>
+    cases splitSecondYes x ⟨denied, a⟩ with
+    | inl b => exact refuteBothAffirm x ⟨⟨denied, a⟩, b⟩
+    | inr b => exact refuteAffirmDeny x ⟨⟨denied, a⟩, b⟩
+  | inr a =>
+    cases splitSecondNo x ⟨denied, a⟩ with
+    | inl b => exact refuteDenyAffirm x ⟨⟨denied, a⟩, b⟩
+    | inr b => exact refuteBothDeny x ⟨⟨denied, a⟩, b⟩
+
+-- A system of accurate reports cannot remain accurate after permitting
+-- actual contrary reports about the same judgment.
+theorem noncontradiction_is_constitutive_of_correct_reports
+    {Address : Type} (truth : Address → Prop)
+    (reports : Address → Bool → Prop)
+    (accurate : ∀ address sign, reports address sign → Correct (truth address) sign) :
+    ∀ address, ¬ (reports address true ∧ reports address false) := by
+  intro address both
+  have eq := correct_reports_agree
+    ⟨truth address, true, false⟩
+    (accurate address true both.1) (accurate address false both.2)
+  exact Bool.noConfusion eq
+
+-- The same judgment admits no joint proof of a proposition and its denial.
+-- This principle does not require either proposition to be true everywhere.
+theorem same_judgment_no_both (p : Prop) : ¬ (p ∧ ¬ p) :=
+  fun h => h.2 h.1
+
+theorem reductio_uses_same_judgment_exclusion {p q : Prop}
+    (hypotheticalAffirm : p → q) (hypotheticalDeny : p → ¬ q) :
+    ¬ p := fun h => same_judgment_no_both q ⟨hypotheticalAffirm h, hypotheticalDeny h⟩
+
+theorem correctness_at_each_resource_preserves_exclusion
+    {Resource Address : Type} (truth : Resource → Address → Prop)
+    (reports : Resource → Address → Bool → Prop)
+    (accurate : ∀ r a sign, reports r a sign → Correct (truth r a) sign) :
+    ∀ r a, ¬ (reports r a true ∧ reports r a false) :=
+  fun r => noncontradiction_is_constitutive_of_correct_reports (truth r) (reports r) (accurate r)
+
+end WaslFasl.JudgmentStructureAudit
