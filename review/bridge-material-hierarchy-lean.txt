@@ -21,10 +21,10 @@ def Determines {R M C : Type} (material : R → M) (content : R → C) : Prop :=
 theorem refinement_preserves_determination {R M N C : Type}
     (coarse : R → M) (fine : R → N) (content : R → C)
     (projection : N → M) (refines : ∀ r, projection (fine r) = coarse r)
-    (suffices : Determines coarse content) :
+    (hDetermines : Determines coarse content) :
     Determines fine content := by
   intro r s same
-  apply suffices r s
+  apply hDetermines r s
   exact (refines r).symm.trans ((congrArg projection same).trans (refines s))
 
 theorem failure_of_refinement_refutes_coarse_sufficiency {R M N C : Type}
@@ -32,8 +32,8 @@ theorem failure_of_refinement_refutes_coarse_sufficiency {R M N C : Type}
     (projection : N → M) (refines : ∀ r, projection (fine r) = coarse r)
     (fails : ¬ Determines fine content) :
     ¬ Determines coarse content :=
-  fun suffices => fails (refinement_preserves_determination coarse fine content
-    projection refines suffices)
+  fun hDetermines => fails (refinement_preserves_determination coarse fine content
+    projection refines hDetermines)
 
 -- Failure at a coarse profile does not propagate to a richer profile.
 -- Both profiles and the contents may be wholly mental in the tested model.
