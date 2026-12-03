@@ -13306,3 +13306,48 @@ theorem gap_does_not_entail_fresh_material :
   exact fresh (absent false) rfl
 
 end WaslFasl.IndividuationMaterialAudit
+
+namespace WaslFasl.IndividuationDescent
+
+def Gap {A T : Type} (present : T → A → Prop)
+    (first middle last : T) (x : A) : Prop :=
+  present first x ∧ ¬ present middle x ∧ present last x
+
+theorem gap_transfers_to_material {A I T : Type}
+    (present : T → A → Prop) (materialPresent : T → I → Prop)
+    (indiv : A → I) (first middle last : T) (x : A)
+    (required : ∀ t, present t x → materialPresent t (indiv x))
+    (total : ¬ materialPresent middle (indiv x))
+    (restored : Gap present first middle last x) :
+    Gap materialPresent first middle last (indiv x) :=
+  ⟨required first restored.1, total, required last restored.2.2⟩
+
+-- A descending argument must also cover a minimal instance.
+theorem gap_requires_terminal_case {A : Type}
+    (prior : A → A → Prop) (gap : A → Prop)
+    (wf : WellFounded prior)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (x : A) (hx : gap x) :
+    ∃ y, gap y ∧ ∀ z, prior z y → ¬ gap z := by
+  induction x using wf.induction with
+  | h x ih =>
+    cases split (∃ y, prior y x ∧ gap y) with
+    | inl existsLower =>
+      obtain ⟨y,hy,hg⟩ := existsLower
+      exact ih y hy hg
+    | inr noLower =>
+      exact ⟨x,hx,fun z hz hg => noLower ⟨z,hz,hg⟩⟩
+
+theorem universal_strict_descent_excludes_gap {A : Type}
+    (prior : A → A → Prop) (gap : A → Prop)
+    (wf : WellFounded prior)
+    (everyGap : ∀ x, gap x → ∃ y, prior y x ∧ gap y) :
+    ∀ x, ¬ gap x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro hx
+    obtain ⟨y,hy,hg⟩ := everyGap x hx
+    exact ih y hy hg
+
+end WaslFasl.IndividuationDescent
