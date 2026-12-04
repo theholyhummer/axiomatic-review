@@ -1,0 +1,109 @@
+name: Verify founded preliminaries network
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-founded-network.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Integrate proof and scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace WaslFasl.PreliminariesFoundationalNetwork$' formal/BookProofs.lean
+          cat review/preliminaries-founded-network-lean.txt >> formal/BookProofs.lean
+          ! grep -nE '\bsorry\b' formal/BookProofs.lean
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          rows={p["index"]:p for line in Path("data/paragraphs.jsonl").read_text().splitlines() if line for p in [json.loads(line)] if p.get("part")=="word/document.xml"}
+          mappings=[
+            ("WaslFasl.PreliminariesFoundationalNetwork.FullWarrant",[2622,2623,2624],"استيفاء جميع مصادر النقلة الفعلية"),
+            ("WaslFasl.PreliminariesFoundationalNetwork.finite_acyclic_full_actual_warrant",[2622,2623,2624],"استخراج شجرة مؤسَّسة من تناهي المواد الفعلية وانتفاء العودة"),
+            ("WaslFasl.PreliminariesFoundationalNetwork.full_warrant_in_every_preserving_field",[2623,2624],"حفظ حق كل عقدة في جميع المجالات الحافظة لمواد اشتقاقها"),
+            ("WaslFasl.PreliminariesFoundationalNetwork.full_warrant_reaches_origin",[2624],"بلوغ أصل فعلي غير منقول"),
+            ("WaslFasl.PreliminariesFoundationalNetwork.full_warrant_origin_inside_footprint",[2791,2816],"حفظ أصل الاشتقاق في تمام المستعمل"),
+            ("WaslFasl.PreliminariesFoundationalNetwork.finite_network_proves_foundational_closure",[2791,2816],"وصل الاشتقاق التام إلى إغلاق تمام المستعمل في الشبكة المتناهية الخالية من العودة"),
+            ("WaslFasl.ArityAndErasureAudit.RankedNamedProof",[2216],"ترتيب استعمالات أسماء المواد المثبتة"),
+            ("WaslFasl.ArityAndErasureAudit.erase_ranked_names_from_all_layers",[2216],"نشر جميع الأسماء الأسبق بالاستقراء على الرتبة وشجرة الاشتقاق")
+          ]
+          with Path("formal/scope.tsv").open("a") as out:
+              for name,ids,meaning in mappings:
+                  out.write(name+"\t"+" ".join(rows[i]["para_id"] for i in ids)+"\t"+meaning+"\n")
+          PY
+      - name: Full kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Rebuild and verify Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_preliminaries_founded_network.py | tee review/preliminaries-founded-network-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          report=Path("review/preliminaries-founded-network-verification.txt").read_text()
+          count=re.search(r"Verified changed paragraphs: (\d+)",report).group(1)
+          proofs=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          status=f"نجح فحص {proofs} تصريحًا وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ المراسي والصيغ وأجزاء الحزمة."
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+"\n\nأُنجز استيفاء الاشتقاق في شبكة الحقوق المتناهية الخالية من العودة، وضم جميع مصادرها، وتطبيقه على إغلاق تمام المستعمل في قبلي ٣، ونشر الأسماء في طبقات التعريفات السابقة في قبلي ١. "+status+" [التقرير](preliminaries-founded-network.md). يبقى إثبات تمام مادة كل شبكة غير مستوفية لهذه الشروط، وتطبيق النشر على المواد الحدية بعينها. لا تغيير للدعاوى.\n",1))
+          p=Path("review/open-issues.md")
+          s=p.read_text()
+          old=[l for l in s.splitlines() if l.startswith("| قبلي 2 |")]
+          assert len(old)==1
+          new="| قبلي 2 | `document:02422` | 3 | 22 | استوفي اشتقاق جميع مصادر الحق في الشبكة المتناهية الخالية من العودة دون فرض رتبة سابقة. بقي تعيّن الحق الفعلي من تمام مواد تسويغه في الشبكة التي لم يثبت لها هذا الاستيفاء أو حسن التأسيس، بحيث يمتنع الحل الأدنى المخالف. [التحقيق](preliminaries-founded-network.md) |"
+          s=s.replace(old[0],new)
+          old=[l for l in s.splitlines() if l.startswith("| قبلي 3 |")]
+          assert len(old)==1
+          s=s.replace(old[0],"| قبلي 3 | `document:02771` | 0 | 0 | استوفي دخول أصل الحق في تمام المستعمل إذا استوفى حقه الاشتقاق المؤسس، ومنها الشبكة المتناهية الخالية من العودة. بقي انتقال كل حق مستعمل إلى الاشتقاق المؤسس بحسب المبرهنة ٨ من قبلي ٢. [التحقيق](preliminaries-founded-network.md) |")
+          old=[l for l in s.splitlines() if l.startswith("| قبلي 1 |")]
+          assert len(old)==1
+          s=s.replace(old[0],"| قبلي 1 | `document:01567` | 1 | 1 | استوفي نشر الأسماء عبر الطبقات بالاستقراء على رتب الاستناد مع حفظ القوة البرهانية. بقي تطبيقه على اشتقاقات المواد الحدية بعينها وشواهدها السابقة المستقلة في القسم الثالث. [التحقيق](preliminaries-founded-network.md) |")
+          p.write_text(s)
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+"\n## استيفاء مصادر الحقوق ونشر التعريفات المتدرجة\n\n"+status+" اعتمدت الملازمات المفصلة في [التقرير](preliminaries-founded-network.md)، دون شهادة إغلاق للمطالب التي لم تثبت بعمومها.\n")
+          p=Path("review/preliminaries-founded-network.md")
+          p.write_text(p.read_text()+"\n## نتيجة التحقق\n\n"+status+"\n")
+          PY
+          python3 scripts/close_verified_issues.py
+      - name: Save verified revision on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md review/open-issues.md review/accepted-edits.md review/preliminaries-founded-network.md review/preliminaries-founded-network-verification.txt
+          git commit -m "Apply verified founded preliminaries network revision and Word"
+          git push origin HEAD:refs/heads/main
