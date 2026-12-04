@@ -1,0 +1,102 @@
+name: Verify author-authorized Wasl 4 revision
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-wasl4-author-revision.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Integrate revised proof and scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace WaslFasl.WaslFourAuthorRevision$' formal/BookProofs.lean
+          cat review/wasl4-author-revision-lean.txt >> formal/BookProofs.lean
+          ! grep -nE '\bsorry\b' formal/BookProofs.lean
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rows={p["index"]:p for line in Path("data/paragraphs.jsonl").read_text().splitlines() if line for p in [json.loads(line)] if p.get("part")=="word/document.xml"}
+          mappings=[
+            ("bare_standing_and_causal_occurrence_insufficient", [9323,9385,9386,9387,9388,11047,11048,11049,11050,6046,6058], "الخلف من اختلاف الطرفين مع اتحاد وصف القيام وحصول السبب"),
+            ("determinate_distinct_titles_without_instances", [9386,11048,6053,6055], "اختبار ق١٦ لتمييز العنوانين مع انتفاء المصداق"),
+            ("t18_revised_uniform_bare_determination_refuted", [9292,9323,9389,9393,10985,11051,11055,9408,9412,11070,11074], "سلب الكفاية العامة للوصف المجرد دون سلب كفاية تمام المادة"),
+            ("fixed_mental_role_has_unique_endpoint", [9390,9391,11052,11053,3763,6055], "حفظ جهة اختصاص الطرف وتعيينه"),
+            ("t19_revised_intentional_presence_not_external_entailment", [9324,9394,9395,9396,9397,9398,9399,10986,11056,11057,11058,11059,11060,11061,5170,5173,9424,9425,11086,11087], "سلب الملازمة العامة من الثبوت القصدي للانطباق"),
+            ("t19_revised_same_subject_witness", [9394,9397,11056,11059], "حفظ عين موضوع السلب"),
+            ("calibrated_disclosure_retains_nonmental_ground", [9366,9367,9372,11028,11029,11034,9411,11073], "إبقاء شرط شاهد الكشف")
+          ]
+          with Path("formal/scope.tsv").open("a") as out:
+              for name,ids,meaning in mappings:
+                  out.write("WaslFasl.WaslFourAuthorRevision."+name+"\t"+" ".join(rows[i]["para_id"] for i in ids)+"\t"+meaning+"\n")
+          PY
+      - name: Full kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Rebuild and verify Word from original
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_wasl4_author_revision.py | tee review/wasl4-author-revision-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          report=Path("review/wasl4-author-revision-verification.txt").read_text()
+          count=re.search(r"Verified changed paragraphs: (\d+)",report).group(1)
+          proofs=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          status=f"نجح فحص {proofs} تصريحًا، وتحققت مطابقة {count} فقرة معدلة وحفظ المراسي والصيغ وأجزاء حزمة وورد. سُحبت الدعوى الوجودية السابقة بإذن المؤلف الخاص، لا بوصفها مبرهنة."
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+"\n\nأُنجز تعديل الوصل ٤ المأذون به وحده، وضُبط تكراره في الوصل ١٠. "+status+" [التقرير](wasl4-author-revision.md). يبقى التحقيق الشامل لبقية نطاق الوصلين وتبعياتهما الضمنية في مجاله.\n",1))
+          p=Path("review/open-issues.md")
+          s=p.read_text()
+          old=[l for l in s.splitlines() if l.startswith("| الوصل ٤ |") and "document:09291" in l]
+          assert len(old)==1
+          new="| الوصل ٤ | `document:09291` | — | — | سُحبت دعوى الاستنفاد المطلق والثبوت غير الذهني المستتر بإذن المؤلف في هذه الدفعة وحدها، وثبتت الصيغة البديلة بحسب صورنتها. تبقى مراجعة تغطية سائر خطوات النطاق والتبعيات الضمنية. [التقرير](wasl4-author-revision.md) |"
+          p.write_text(s.replace(old[0],new))
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+"\n## التعديل الخاص المأذون به في الوصل ٤\n\n"+status+" [التقرير](wasl4-author-revision.md).\n")
+          p=Path("review/REVISION-PLAN.md")
+          p.write_text(p.read_text()+"\nاستثناء خاص بالوصل ٤: أذن المؤلف بتغيير دعوى الثبوت غير الذهني المستتر إلى سلب كفاية مجرد القيام والحدوث السببي وسلب لزوم الانطباق من مجرد الثبوت القصدي، مع تعديل تكرارها في الوصل ١٠. بقية الدعاوى محفوظة. [التقرير](wasl4-author-revision.md).\n")
+          p=Path("review/wasl4-author-revision.md")
+          p.write_text(p.read_text()+"\n## نتيجة التحقق\n\n"+status+"\n")
+          PY
+      - name: Save verified revision and Word on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md review/open-issues.md review/accepted-edits.md review/REVISION-PLAN.md review/wasl4-author-revision.md review/wasl4-author-revision-verification.txt
+          git commit -m "Apply verified author-authorized Wasl 4 revision and Word"
+          git push origin HEAD:refs/heads/main
