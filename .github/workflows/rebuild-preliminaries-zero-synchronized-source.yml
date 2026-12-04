@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero synchronized source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-synchronized-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify synchronized rights branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^theorem uniform_original_grounds_make_all_transfer_policies_conservative' formal/BookProofs.lean
+          cat review/preliminaries-zero-synchronized-source-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroAudit."
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in ["uniform_original_grounds_make_all_transfer_policies_conservative","synchronizedGround","uniform_source_compatibility","SynchronizedDirect","SynchronizedGrant","synchronized_status_changes_for_every_case","synchronized_criterion_is_exact_for_every_policy","synchronized_policies_have_same_rights_and_different_transfer"]:
+                  out.write(prefix+name+"\t1155DA81 05B2B66C 39EA5054 588C9C41 7DCAC906 4AA61460\tاستقراء اشتقاق الحق المتساوي في جميع الأحوال وفصل تلازم الاستحقاق عن حكم النقل الداخلي\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## فرع تساوي الأحوال وتزامن تغيرها
+
+          استُوفي الاختبار المعيّن في الدفعة السابقة بلمّة عامة على جميع قوانين النقل في صورنة Entitlement، لا بتكرار البحث عن نموذج آخر. إذا كانت جميع المآخذ المباشرة متكافئة مع قضية واحدة، فإن كل حق مشتق يستلزم تلك القضية، بالاستقراء على الاشتقاق: في فرع الأصل تثبت القضية من المأخذ نفسه، وفي فرع النقل تستخرج من الاشتقاق السابق الأول. والعكس ثابت من المأخذ الأصلي. لا يتوقف هذا التكافؤ على أي قيمة في قانون النقل. وعند تغير القضية المشتركة مع السياق تتغير الحقوق جميعًا معًا، ويصدق شرط موافقة المصدر للمعيار في كل علاقة ذات سابق. فالملازمة السلبية المستخرجة في الدفعة السابقة لا تعطي موردًا في هذا الفرع، والملازمة الموجبة بين تحقق الحقوق لا تعطي بذاتها إذنًا داخليًا بنقل الحق. وتتحقق هذه الصورة في بنيتين تتفقان في المحتوى والوضع والاعتداد الفردي والمشترك وجميع الحقوق المشتقة في جميع السياقات، وتختلفان في تعين الإذن الداخلي. بقاء التغاير لا يثبت استحالة البرهنة من جميع مواد الكتاب، لكنه يحسم عدم كفاية هذا المسار بعينه ولو استوفيت جميع الاشتقاقات.
+
+          الطريق إلى المبرهنة الأصلية يقتضي مادة تعين جهة الاستمداد في القانون نفسه، مستقلة عن مجرد تحقق الحقوق وعن افتراض حكم النقل المطلوب. لا تُنسب تلك المادة إلى قبلي ناقص واحد صفر ٢؛ فإمكان تعيين رفع الحكم لا يثبت وجود حال مضادة مقوّمة في كل نظام بعينه. لا تغيير للدعوى أو وورد أو شهادة إغلاق. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاستُوفي اختبار فرع تزامن الحقوق في قبلي صفر ببرهان عام على جميع سياسات النقل في الصورنة، وثبت استقلال مجموع الحقوق عنها عند اتحاد المأخذ المباشر. نجح فحص {n} تصريحًا. لا يثبت من ذلك عموم الدعوى الأصلية، ولا تغيير للدعاوى أو وورد. [التحقيق](preliminaries-zero.md#فرع-تساوي-الأحوال-وتزامن-تغيرها).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify general synchronized-rights branch without changing the original thesis"
+          git push origin HEAD:refs/heads/main
