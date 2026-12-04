@@ -172,7 +172,7 @@ theorem redundant_rank_not_wellfounded : ¬ WellFounded redundantRank := by
     induction x using wf.induction with
     | h x ih =>
       intro nx
-      exact ih (x+1) ⟨nx,Or.inr rfl⟩ (Nat.succ_ne_zero x)
-  exact no 1 (Nat.succ_ne_zero 0)
+      exact ih (Nat.succ x) ⟨nx,Or.inr rfl⟩ (fun e => Nat.noConfusion e)
+  exact no 1 (fun e => Nat.noConfusion e)
 
 end WaslFasl.CausalGenerationClosure
