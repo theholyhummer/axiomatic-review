@@ -16770,3 +16770,60 @@ theorem nonempty_systemic_domain_does_not_supply_q8_bridge :
     exact Bool.noConfusion (bridge false actual)
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.MentalRelation
+open WaslFasl.IntentionalQuaInherence
+
+-- If the retained designation itself fixes a unique numerical reference,
+-- retaining that very relation and changing its reference is contradictory.
+theorem fixed_unique_designation_excludes_distinct_references
+    {B C : Type} (designates : B → C → Prop) (b : B) (c d : C)
+    (first : designates b c) (second : designates b d) (different : c ≠ d) :
+    ¬ (∀ x y, designates b x → designates b y → x = y) :=
+  fun unique => different (unique c d first second)
+
+-- Pointwise non-exhaustion by a specified complete material.
+def FiberNonexhaustion {X M C : Type}
+    (material : X → M) (content : X → C) (x : X) : Prop :=
+  ¬ (∀ y, material x = material y → content x = content y)
+
+-- A Q8 witness in the very same ambiguous material fiber suffices for
+-- the uniform nonentailment, without assuming a universal T18 bridge.
+-- The two actual references and their shared complete material remain
+-- explicit; the definition does not assert that they exist.
+theorem t19_from_q8_shared_material_fiber
+    {Act Term Respect Entity M C : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop}
+    (material : Term → M) (content : Term → C)
+    (split : ∀ p : Prop, p ∨ ¬ p)
+    (a b : Term) (shared : material a = material b)
+    (different : content a ≠ content b) (same : material term = material a)
+    (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term) :
+    ¬ SystemNec (FiberNonexhaustion material content)
+      (ExternallyInstantiated registry) := by
+  have systemic : FiberNonexhaustion material content term :=
+    no_pointwise_identification_by_that_material_fiber
+      material content split a b term shared different same
+  exact t19_from_uninstantiated_subject occupied absent
+    (FiberNonexhaustion material content) systemic
+
+-- Existence of one ambiguous material fiber does not entail
+-- non-exhaustion in every fiber of the full domain.
+theorem existential_fiber_witness_does_not_yield_universal :
+    ∃ (material : Option Bool → Bool) (content : Option Bool → Option Bool),
+      (∃ a b, material a = material b ∧ content a ≠ content b) ∧
+      ¬ (∀ x, FiberNonexhaustion material content x) := by
+  refine ⟨Option.isSome, id, ⟨some false, some true, rfl, by decide⟩, ?_⟩
+  intro all
+  apply all none
+  intro y h
+  cases y with
+  | none => rfl
+  | some b =>
+    change false = true at h
+    exact False.elim (Bool.noConfusion h)
+
+end WaslFasl.WaslFourDirectTransportAudit
