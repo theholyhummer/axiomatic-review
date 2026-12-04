@@ -1,0 +1,61 @@
+{
+  "base": "be53b309c13422f5193095d84240eabdd2dd6977",
+  "worlds": [
+    {
+      "h": 0,
+      "app": false,
+      "content": 0,
+      "mental": true
+    },
+    {
+      "h": 0,
+      "app": true,
+      "content": 0,
+      "mental": true
+    },
+    {
+      "h": 1,
+      "app": false,
+      "content": 1,
+      "mental": true
+    },
+    {
+      "h": 1,
+      "app": true,
+      "content": 1,
+      "mental": true
+    },
+    {
+      "h": 2,
+      "app": false,
+      "content": 0,
+      "mental": true
+    },
+    {
+      "h": 2,
+      "app": true,
+      "content": 0,
+      "mental": true
+    },
+    {
+      "h": 3,
+      "app": false,
+      "content": 1,
+      "mental": true
+    },
+    {
+      "h": 3,
+      "app": true,
+      "content": 1,
+      "mental": true
+    }
+  ],
+  "checks": {
+    "distinctHistoriesSameContent": true,
+    "contentFixedByHistory": true,
+    "allEssentialPredicatesFixedByContent": true,
+    "externalApplicationVariesAtFixedContent": true,
+    "allTargetsMental": true
+  },
+  "scope": "Test of the proposed implication, not a model of all book axioms"
+}
