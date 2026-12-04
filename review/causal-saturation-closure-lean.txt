@@ -65,7 +65,7 @@ theorem saturation_iff_all_dependencies_sufficient {A W : Type}
 -- but does not validate the maximal reading of m6.
 def present (w x : Bool) : Prop := x = false ∨ w = true
 def dependency (y x : Bool) : Prop := y = false ∧ x = true
-def suffices (j : Bool → Prop) (x : Bool) : Prop :=
+def sufficientSet (j : Bool → Prop) (x : Bool) : Prop :=
   ∀ w : Bool, (∀ y, j y → present w y) → present w x
 
 theorem dependency_wf : WellFounded dependency := by
@@ -89,7 +89,7 @@ theorem all_necessary_dependencies_can_be_present_without_sufficiency :
     (∀ w x y, present w x → dependency y x → present w y) ∧
     (∃ y, dependency y true) ∧ present true true ∧
     (∀ y, dependency y true → present false y) ∧
-    ¬ suffices (fun y => dependency y true) true := by
+    ¬ sufficientSet (fun y => dependency y true) true := by
   refine ⟨dependency_wf,?_,⟨false,rfl,rfl⟩,Or.inr rfl,?_,?_⟩
   · intro _ _ _ _ hy
     exact Or.inl hy.1
