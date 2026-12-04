@@ -14681,3 +14681,61 @@ theorem created_fact_completion_does_not_cover_unoriginated_relation :
     exact Bool.noConfusion h
 
 end WaslFasl.CausalFactBoundary
+
+namespace WaslFasl.PriorIntentionalBasisAudit
+
+-- Applies to any earlier reference, not merely the present act's image.
+-- The reference is either the alleged basis itself or a constituent
+-- on which that basis strictly depends.
+theorem prior_referential_basis_cannot_constitute_its_target
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target basis : A)
+    (contains : ∃ ref, prior target ref ∧ (ref = basis ∨ prior ref basis)) :
+    ¬ prior basis target := by
+  intro back
+  obtain ⟨ref, first, included⟩ := contains
+  cases included with
+  | inl same =>
+    exact irrefl target (trans target basis target (same ▸ first) back)
+  | inr before =>
+    exact irrefl target (trans target basis target
+      (trans target ref basis first before) back)
+
+theorem no_strictly_grounding_basis_contains_its_own_target_reference
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target basis : A) (ground : prior basis target) :
+    ¬ (∃ ref, prior target ref ∧ (ref = basis ∨ prior ref basis)) :=
+  fun contains =>
+    prior_referential_basis_cannot_constitute_its_target prior irrefl trans
+      target basis contains ground
+
+theorem identity_with_a_basis_is_not_strict_self_grounding
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (target basis : A) (same : basis = target) : ¬ prior basis target :=
+  fun ground => irrefl target (same ▸ ground)
+
+-- Audit only: a completed mental image of a distinct referent can itself
+-- be the target of a later act. All mental nodes have nonmental predecessors.
+-- The identity of the earlier image with that target is not a priority edge.
+theorem earlier_completed_image_can_be_later_target :
+    ∃ (mental : Nat → Prop) (target taking image : Bool → Nat),
+      WellFounded (fun a b : Nat => a < b) ∧
+      (∀ n, mental n → ∃ g, ¬ mental g ∧ g < n) ∧
+      (∀ b, mental (taking b) ∧ mental (image b) ∧
+        target b < taking b ∧ taking b < image b) ∧
+      mental (target true) ∧ target true = image false ∧
+      target false ≠ target true ∧ ¬ (image false < target true) := by
+  refine ⟨fun n => 0 < n, fun b => if b then 2 else 0,
+    fun b => if b then 3 else 1, fun b => if b then 4 else 2,
+    Nat.lt_wfRel.wf, ?_, ?_, by decide, rfl, by decide, by decide⟩
+  · intro n positive
+    exact ⟨0, by decide, positive⟩
+  · intro b
+    cases b <;> decide
+
+end WaslFasl.PriorIntentionalBasisAudit
