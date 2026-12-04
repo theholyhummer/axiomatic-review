@@ -1,0 +1,98 @@
+
+namespace WaslFasl.CompletedRegressIndependence
+
+def occurs (w t : Bool) (_ : Nat) : Prop :=
+  w = true ∧ t = true
+
+def precedes (y x : Nat) : Prop := x < y
+
+def sufficientSet (basis : Nat → Prop) (x : Nat) : Prop :=
+  ∀ w t, (∀ y, basis y → occurs w t y) → occurs w t x
+
+def completeAt (w t : Bool) (x : Nat) : Prop :=
+  (∀ y, precedes y x → occurs w t y) ∧
+    sufficientSet (fun y => precedes y x) x
+
+theorem past_agreement : ∀ w v x, occurs w false x ↔ occurs v false x := by
+  intro w v x
+  exact ⟨fun h => False.elim (Bool.noConfusion h.2),
+    fun h => False.elim (Bool.noConfusion h.2)⟩
+
+theorem all_actual_dependencies_are_actual :
+    ∀ w t x y, occurs w t x → precedes y x → occurs w t y := by
+  intro _ _ _ _ hx _
+  exact hx
+
+theorem saturation :
+    ∀ x (basis : Nat → Prop), (∀ y, precedes y x → basis y) →
+      sufficientSet basis x := by
+  intro x basis covered w t all
+  exact all (x + 1) (covered _ (Nat.lt_succ_self x))
+
+theorem every_actual_fact_has_completed_totality :
+    ∀ w t x, occurs w t x → completeAt w t x := by
+  intro w t x hx
+  exact ⟨fun _ _ => hx, saturation x _ (fun _ hy => hy)⟩
+
+theorem individual_complete_predecessor :
+    ∀ w t x, occurs w t x →
+      ∃ y, precedes y x ∧ occurs w t y ∧
+        sufficientSet (fun z => z = y) x := by
+  intro w t x hx
+  refine ⟨x + 1,Nat.lt_succ_self x,hx,?_⟩
+  intro v s all
+  exact all (x + 1) rfl
+
+theorem strict_order :
+    (∀ x, ¬ precedes x x) ∧
+    (∀ x y z, precedes x y → precedes y z → precedes x z) ∧
+    (∀ x y, precedes x y → ¬ precedes y x) := by
+  refine ⟨?_,?_,?_⟩
+  · intro x h
+    exact Nat.lt_irrefl x h
+  · intro x y z hxy hyz
+    exact Nat.lt_trans hyz hxy
+  · intro x y hxy hyx
+    exact Nat.lt_irrefl x (Nat.lt_trans hyx hxy)
+
+theorem order_not_wellfounded : ¬ WellFounded precedes := by
+  intro wf
+  have no : ∀ x : Nat, False := by
+    intro x
+    induction x using wf.induction with
+    | h x ih => exact ih (x + 1) (Nat.lt_succ_self x)
+  exact no 0
+
+-- The aggregate itself has a distinct sufficient predecessor.
+-- Adding the totality as node zero does not remove the infinite regress.
+theorem whole_and_members :
+    ∀ w t, occurs w t 0 ↔ ∀ n : Nat, occurs w t (n + 1) := by
+  intro w t
+  exact ⟨fun hx _ => hx,fun all => all 0⟩
+
+theorem whole_basis_complete :
+    (∀ n : Nat, occurs true true (n + 1)) ∧
+    sufficientSet (fun n => 0 < n) 0 := by
+  exact ⟨fun _ => ⟨rfl,rfl⟩,saturation 0 _ (fun _ hy => hy)⟩
+
+theorem counterexample_to_wellfoundedness_from_completed_totality :
+    (∀ w v x, occurs w false x ↔ occurs v false x) ∧
+    (∀ x (basis : Nat → Prop), (∀ y, precedes y x → basis y) →
+      sufficientSet basis x) ∧
+    (∀ w t x, occurs w t x → completeAt w t x) ∧
+    (∀ w t x, occurs w t x →
+      ∃ y, precedes y x ∧ occurs w t y ∧
+        sufficientSet (fun z => z = y) x) ∧
+    (∀ x, ¬ precedes x x) ∧
+    (∀ x y z, precedes x y → precedes y z → precedes x z) ∧
+    (∀ x y, precedes x y → ¬ precedes y x) ∧
+    (∀ w t, occurs w t 0 ↔ ∀ n : Nat, occurs w t (n + 1)) ∧
+    (∀ x, occurs true true x ∧ ¬ occurs false true x) ∧
+    ¬ WellFounded precedes := by
+  refine ⟨past_agreement,saturation,every_actual_fact_has_completed_totality,
+    individual_complete_predecessor,strict_order.1,strict_order.2.1,
+    strict_order.2.2,whole_and_members,?_,order_not_wellfounded⟩
+  intro x
+  exact ⟨⟨rfl,rfl⟩,fun h => Bool.noConfusion h.1⟩
+
+end WaslFasl.CompletedRegressIndependence
