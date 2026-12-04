@@ -1,0 +1,40 @@
+{
+  "base": "8292f86918374855b19da07f6dcc3036150c2df1",
+  "cases": [
+    {
+      "material": 0,
+      "act": false,
+      "reference": null,
+      "target": 0,
+      "mental": true
+    },
+    {
+      "material": 0,
+      "act": true,
+      "reference": 0,
+      "target": 0,
+      "mental": true
+    },
+    {
+      "material": 1,
+      "act": false,
+      "reference": null,
+      "target": 1,
+      "mental": true
+    },
+    {
+      "material": 1,
+      "act": true,
+      "reference": 1,
+      "target": 1,
+      "mental": true
+    }
+  ],
+  "checks": {
+    "withdrawalChangesReference": true,
+    "sameMaterialFixesTarget": true,
+    "actualReferenceNeedsAct": true,
+    "sameMaterialFixesEveryActualReference": true,
+    "allTargetsMental": true
+  }
+}
