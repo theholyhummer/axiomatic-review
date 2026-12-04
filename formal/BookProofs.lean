@@ -16061,3 +16061,66 @@ theorem backward_closure_does_not_imply_forward_closure :
     exact Bool.noConfusion (forwards false true rfl ⟨rfl, rfl⟩)
 
 end WaslFasl.IntentionalPrerequisiteWithdrawal
+
+namespace WaslFasl.LocalSourcehoodDivision
+
+-- m14: alternative while the very same complete cause is retained.
+theorem m14_impossible {W M : Type}
+    (occurs : W → Prop) (holds : W → M → Prop)
+    (basis : M → Prop)
+    (m7 : ∀ v, (∀ m, basis m → holds v m) → occurs v)
+    (v : W) (retained : ∀ m, basis m → holds v m)
+    (alternative : ¬ occurs v) : False := by
+  exact alternative (m7 v retained)
+
+-- Alternative and completeness are incompatible only in the
+-- same respect: past retention is not substituted for completeness.
+theorem alternative_requires_change_in_complete_basis {W M : Type}
+    (occurs : W → Prop) (holds : W → M → Prop)
+    (basis : M → Prop)
+    (m7 : ∀ v, (∀ m, basis m → holds v m) → occurs v)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (v : W) (alternative : ¬ occurs v) :
+    ∃ m, basis m ∧ ¬ holds v m := by
+  cases split (∃ m, basis m ∧ ¬ holds v m) with
+  | inl found => exact found
+  | inr none =>
+    apply False.elim
+    apply alternative
+    apply m7
+    intro m hm
+    cases split (holds v m) with
+    | inl yes => exact yes
+    | inr no => exact False.elim (none ⟨m,hm,no⟩)
+
+-- m16 as expressly defined: a real determining ground is admitted,
+-- but both self-grounding and any distinct determiner are excluded.
+theorem m16_impossible_by_exhaustive_identity {A : Type}
+    (determines : A → A → Prop) (x : A)
+    (m5 : ∃ y, determines y x)
+    (noSelf : ¬ determines x x)
+    (noOther : ∀ y, y ≠ x → ¬ determines y x)
+    (split : ∀ y, y = x ∨ y ≠ x) : False := by
+  obtain ⟨y,hy⟩ := m5
+  cases split y with
+  | inl eq =>
+    subst y
+    exact noSelf hy
+  | inr ne => exact noOther y ne hy
+
+-- Without the exclusion of a distinct ground, m16's contradiction
+-- cannot be transferred to a doctrine that denies only prior necessity.
+theorem distinct_ground_is_remaining_branch {A : Type}
+    (determines : A → A → Prop) (x : A)
+    (m5 : ∃ y, determines y x)
+    (noSelf : ¬ determines x x)
+    (split : ∀ y, y = x ∨ y ≠ x) :
+    ∃ y, y ≠ x ∧ determines y x := by
+  obtain ⟨y,hy⟩ := m5
+  cases split y with
+  | inl eq =>
+    subst y
+    exact False.elim (noSelf hy)
+  | inr ne => exact ⟨y,ne,hy⟩
+
+end WaslFasl.LocalSourcehoodDivision
