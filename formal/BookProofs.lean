@@ -16515,3 +16515,81 @@ theorem redundant_rank_not_wellfounded : ¬ WellFounded redundantRank := by
   exact no 1 (fun e => Nat.noConfusion e)
 
 end WaslFasl.CausalGenerationClosure
+
+namespace WaslFasl.WaslFourAuthorRevision
+open WaslFasl.MentalRelation
+
+-- T18: the bare occurrence of the very same presentation and its causal
+-- occurrence are shared by both endpoints. Role-specific designation is
+-- retained separately; the theorem does not deny any complete mental law.
+theorem bare_standing_and_causal_occurrence_insufficient
+    {Act Term Respect : Type} (taking : Taking Act Term Respect)
+    (caused : Prop) {a b : Term}
+    (first : Endpoint taking .whatTo a)
+    (second : Endpoint taking .whatBy b) (different : a ≠ b) :
+    ¬ ∃ D : (Prop × Prop) → Term,
+      ∀ role t, Endpoint taking role t → D (True, caused) = t := by
+  rintro ⟨D, determines⟩
+  exact different ((determines .whatTo a first).symm.trans
+    (determines .whatBy b second))
+
+-- Q16 30-37: a formed mental relation can have distinct, determinate
+-- terms even when neither has an external instance.
+theorem determinate_distinct_titles_without_instances :
+    ∃ (taking : Taking Unit Bool Unit) (registry : Bool → Unit → Prop),
+      Endpoint taking .whatTo false ∧ Endpoint taking .whatBy true ∧
+      false ≠ true ∧ ¬ ExternallyInstantiated registry false ∧
+      ¬ ExternallyInstantiated registry true := by
+  refine ⟨⟨(), (), .connects false true⟩, fun _ _ => False,
+    Occupies.whatTo false true, Occupies.whatBy false true, by decide, ?_, ?_⟩
+  · exact fun ⟨_, h⟩ => h
+  · exact fun ⟨_, h⟩ => h
+
+theorem t18_revised_uniform_bare_determination_refuted (caused : Prop) :
+    ¬ (∀ taking : Taking Unit Bool Unit,
+      ∃ D : (Prop × Prop) → Bool,
+        ∀ role t, Endpoint taking role t → D (True, caused) = t) := by
+  intro uniform
+  obtain ⟨taking, _, first, second, different, _, _⟩ :=
+    determinate_distinct_titles_without_instances
+  exact bare_standing_and_causal_occurrence_insufficient
+    taking caused first second different (uniform taking)
+
+-- The retained positive criterion is the particular role relation.
+theorem fixed_mental_role_has_unique_endpoint
+    {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {a b : Term}
+    (ha : Endpoint taking role a) (hb : Endpoint taking role b) :
+    a = b := by
+  cases taking with
+  | mk act respect presentation =>
+    change Occupies presentation role a at ha
+    change Occupies presentation role b at hb
+    cases ha <;> cases hb <;> rfl
+
+-- T19: Q8 only denies the general implication from intentional
+-- presentation to external fulfillment, not necessity for every item.
+theorem t19_revised_intentional_presence_not_external_entailment :
+    ¬ (∀ (taking : Taking Unit Unit Unit) (registry : Unit → Unit → Prop)
+        (t : Unit), ActualInTaking taking t → ExternallyInstantiated registry t) := by
+  intro necessary
+  obtain ⟨taking, registry, _, actual, absent⟩ :=
+    connection_compatible_with_external_absence
+  exact absent (necessary taking registry () actual)
+
+theorem t19_revised_same_subject_witness
+    {Act Term Respect Entity : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop} (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term) :
+    ¬ (∀ t, ActualInTaking taking t → ExternallyInstantiated registry t) :=
+  fun necessary => absent (necessary term (endpoint_realized_in_same_taking occupied))
+
+-- Preserve the first three parts: no external claim is extracted from
+-- mental presentation alone. A calibrated actual witness supplies its ground.
+theorem calibrated_disclosure_retains_nonmental_ground
+    {Witness : Type} (correct ground : Witness → Prop)
+    (w : Witness) (verified : correct w) (calibrated : ∀ t, correct t → ground t) :
+    ground w := calibrated w verified
+
+end WaslFasl.WaslFourAuthorRevision
