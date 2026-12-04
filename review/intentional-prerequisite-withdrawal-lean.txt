@@ -1,0 +1,116 @@
+
+namespace WaslFasl.IntentionalPrerequisiteWithdrawal
+
+-- A retained domain is closed under actual strict prerequisites.
+def Closed {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (keep : A → Prop) : Prop :=
+  ∀ a b, actual a → keep b → prior a b → keep a
+
+def Cone {A : Type} (actual : A → Prop) (prior : A → A → Prop)
+    (target a : A) : Prop :=
+  actual a ∧ (a = target ∨ prior a target)
+
+theorem cone_contains_target {A : Type} (actual : A → Prop)
+    (prior : A → A → Prop) (target : A) (present : actual target) :
+    Cone actual prior target target :=
+  ⟨present, Or.inl rfl⟩
+
+theorem cone_is_closed {A : Type} (actual : A → Prop)
+    (prior : A → A → Prop)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target : A) : Closed actual prior (Cone actual prior target) := by
+  intro a b ha hb edge
+  refine ⟨ha, Or.inr ?_⟩
+  cases hb.2 with
+  | inl same => exact same ▸ edge
+  | inr before => exact trans a b target edge before
+
+theorem every_closed_retention_contains_cone {A : Type}
+    (actual : A → Prop) (prior : A → A → Prop) (target : A)
+    (keep : A → Prop) (closed : Closed actual prior keep)
+    (retained : keep target) :
+    ∀ a, Cone actual prior target a → keep a := by
+  intro a member
+  cases member.2 with
+  | inl same => exact same.symm ▸ retained
+  | inr before => exact closed a target member.1 retained before
+
+-- Exact criterion for withdrawing any family of nodes while retaining
+-- the very same target, relative to closure under actual prerequisites.
+theorem closed_withdrawal_iff_no_forbidden_prerequisite {A : Type}
+    (actual forbidden : A → Prop) (prior : A → A → Prop)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target : A) (present : actual target) :
+    (∃ keep : A → Prop, keep target ∧
+      (∀ a, keep a → actual a) ∧ Closed actual prior keep ∧
+      (∀ a, forbidden a → ¬ keep a)) ↔
+    (∀ a, forbidden a → ¬ Cone actual prior target a) := by
+  constructor
+  · rintro ⟨keep, retained, _, closed, excludes⟩ a blocked member
+    exact excludes a blocked
+      (every_closed_retention_contains_cone actual prior target keep closed retained a member)
+  · intro disjoint
+    exact ⟨Cone actual prior target, cone_contains_target actual prior target present,
+      fun _ member => member.1, cone_is_closed actual prior trans target, disjoint⟩
+
+theorem cone_excludes_every_strict_successor {A : Type}
+    (actual : A → Prop) (prior : A → A → Prop)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (target successor : A) (after : prior target successor) :
+    ¬ Cone actual prior target successor := by
+  intro member
+  cases member.2 with
+  | inl same => exact irrefl target (same ▸ after)
+  | inr before => exact irrefl target (trans target successor target after before)
+
+def Restricted {A : Type} (keep : A → Prop) (prior : A → A → Prop)
+    (a b : A) : Prop :=
+  keep a ∧ keep b ∧ prior a b
+
+theorem restriction_preserves_transitivity {A : Type}
+    (keep : A → Prop) (prior : A → A → Prop)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c) :
+    ∀ a b c, Restricted keep prior a b → Restricted keep prior b c →
+      Restricted keep prior a c :=
+  fun a b c ab bc => ⟨ab.1, bc.2.1, trans a b c ab.2.2 bc.2.2⟩
+
+theorem restriction_preserves_well_foundedness {A : Type}
+    (keep : A → Prop) (prior : A → A → Prop) (wf : WellFounded prior) :
+    WellFounded (Restricted keep prior) := by
+  apply WellFounded.intro
+  intro a
+  induction a using wf.induction with
+  | h a ih => exact Acc.intro a (fun b edge => ih b edge.2.2)
+
+-- The restricted target relation retains every actual prerequisite of
+-- every retained act. Uniqueness is inherited, not postulated anew.
+theorem actual_target_retained {A : Type}
+    (actual keep : A → Prop) (prior refers : A → A → Prop)
+    (closed : Closed actual prior keep)
+    (targetPrior : ∀ t a, refers t a → prior t a)
+    (target act : A) (realized : actual target)
+    (retained : keep act) (ref : refers target act) :
+    Restricted keep refers target act :=
+  ⟨closed target act realized retained (targetPrior target act ref), retained, ref⟩
+
+theorem restricted_targets_remain_unique {A : Type}
+    (keep : A → Prop) (refers : A → A → Prop)
+    (unique : ∀ t u a, refers t a → refers u a → t = u) :
+    ∀ t u a, Restricted keep refers t a → Restricted keep refers u a → t = u :=
+  fun t u a ht hu => unique t u a ht.2.2 hu.2.2
+
+-- Necessary conditions are not automatically sufficient generation laws.
+-- A cut retaining a target may be closed backwards but not forwards.
+theorem backward_closure_does_not_imply_forward_closure :
+    ∃ (prior : Bool → Bool → Prop) (keep : Bool → Prop),
+      Closed (fun _ => True) prior keep ∧ keep false ∧ ¬ keep true ∧
+      prior false true ∧ ¬ (∀ a b, keep a → prior a b → keep b) := by
+  refine ⟨fun a b => a = false ∧ b = true, fun a => a = false,
+    ?_, rfl, by decide, ⟨rfl, rfl⟩, ?_⟩
+  · intro a b _ hb edge
+    exact False.elim (Bool.noConfusion (hb.symm.trans edge.2))
+  · intro forwards
+    exact Bool.noConfusion (forwards false true rfl ⟨rfl, rfl⟩)
+
+end WaslFasl.IntentionalPrerequisiteWithdrawal
