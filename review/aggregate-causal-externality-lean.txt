@@ -1,0 +1,83 @@
+
+namespace WaslFasl.AggregateCausalExternality
+
+-- D is the full collection of facts true in u and false in v.
+-- No well-foundedness or finiteness is required.
+def Difference {A W : Type} (actual : W → A → Prop)
+    (u v : W) (x : A) : Prop :=
+  actual u x ∧ ¬ actual v x
+
+theorem basis_for_difference_totality_intersects_difference {A W : Type}
+    (actual : W → A → Prop) (u v : W) (basis : A → Prop)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (present : ∀ y, basis y → actual u y)
+    (sufficient : (∀ y, basis y → actual v y) →
+      ∀ x, Difference actual u v x → actual v x)
+    (x : A) (hx : Difference actual u v x) :
+    ∃ y, basis y ∧ Difference actual u v y := by
+  cases split (∃ y, basis y ∧ Difference actual u v y) with
+  | inl found => exact found
+  | inr none =>
+    have preserved : ∀ y, basis y → actual v y := by
+      intro y hy
+      cases split (actual v y) with
+      | inl hv => exact hv
+      | inr nv => exact False.elim (none ⟨y,hy,present y hy,nv⟩)
+    exact False.elim (hx.2 (sufficient preserved x hx))
+
+-- A basis that is prior in the same respect to EVERY member
+-- cannot contain a member of the totality: m10, irreflexivity.
+theorem common_prior_basis_is_external {A W : Type}
+    (actual : W → A → Prop) (u v : W) (basis : A → Prop)
+    (rank : A → A → Prop) (irrefl : ∀ x, ¬ rank x x)
+    (prior : ∀ y, basis y → ∀ x, Difference actual u v x → rank y x) :
+    ∀ y, basis y → ¬ Difference actual u v y := by
+  intro y hy dy
+  exact irrefl y (prior y hy y dy)
+
+theorem no_difference_from_common_prior_complete_basis {A W : Type}
+    (actual : W → A → Prop) (u v : W) (rank : A → A → Prop)
+    (irrefl : ∀ x, ¬ rank x x) (split : ∀ P : Prop, P ∨ ¬ P)
+    (aggregate : (∃ x, Difference actual u v x) →
+      ∃ basis : A → Prop,
+        (∀ y, basis y → actual u y) ∧
+        (∀ y, basis y → ∀ x, Difference actual u v x → rank y x) ∧
+        ((∀ y, basis y → actual v y) →
+          ∀ x, Difference actual u v x → actual v x)) :
+    ∀ x, actual u x → actual v x := by
+  intro x hx
+  cases split (actual v x) with
+  | inl hv => exact hv
+  | inr nv =>
+    have dx : Difference actual u v x := ⟨hx,nv⟩
+    obtain ⟨basis,present,prior,suff⟩ := aggregate ⟨x,dx⟩
+    obtain ⟨y,hy,dy⟩ :=
+      basis_for_difference_totality_intersects_difference actual u v
+        basis split present suff x dx
+    exact False.elim (common_prior_basis_is_external actual u v
+      basis rank irrefl prior y hy dy)
+
+-- Being prior to the aggregate is not being prior to each member.
+-- The member can suffice for the aggregate without causing itself.
+def fact (_ : Bool) (w : Bool) : Prop := w = true
+def strictRank (y x : Bool) : Prop := y = false ∧ x = true
+
+theorem aggregate_prior_does_not_imply_member_prior :
+    (∀ x, ¬ strictRank x x) ∧
+    (∀ x y, strictRank x y → ¬ strictRank y x) ∧
+    strictRank false true ∧
+    (∀ w, fact true w ↔ fact false w) ∧
+    (∀ w, fact false w → fact true w) ∧
+    fact false true ∧ ¬ fact false false ∧
+    ¬ (∀ x, fact x true → ¬ fact x false → strictRank false x) := by
+  refine ⟨?_,?_,⟨rfl,rfl⟩,fun _ => ⟨fun h => h,fun h => h⟩,
+    fun _ h => h,rfl,fun h => Bool.noConfusion h,?_⟩
+  · intro x h
+    exact Bool.noConfusion (h.1.symm.trans h.2)
+  · intro x y h k
+    exact Bool.noConfusion (h.1.symm.trans k.2)
+  · intro prior
+    have h := prior false rfl (fun e => Bool.noConfusion e)
+    exact Bool.noConfusion h.2
+
+end WaslFasl.AggregateCausalExternality
