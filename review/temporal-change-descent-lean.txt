@@ -1,0 +1,157 @@
+
+namespace WaslFasl.TemporalChangeDescent
+
+def signed {A W : Type} (truth : W → A → Prop)
+    (w : W) (m : A × Bool) : Prop :=
+  if m.2 then truth w m.1 else ¬ truth w m.1
+
+theorem signed_congr {A W : Type} (truth : W → A → Prop)
+    (u v : W) (m : A × Bool)
+    (agree : truth u m.1 ↔ truth v m.1) :
+    signed truth u m ↔ signed truth v m := by
+  obtain ⟨x,b⟩ := m
+  cases b with
+  | false =>
+    change (¬ truth u x) ↔ (¬ truth v x)
+    exact ⟨fun nu hv => nu (agree.mpr hv), fun nv hu => nv (agree.mp hu)⟩
+  | true => exact agree
+
+theorem difference_after_agreement_is_change {A W : Type}
+    (past now : W → A → Prop) (u v : W) (x : A)
+    (split : past u x ∨ ¬ past u x)
+    (same : past u x ↔ past v x)
+    (hu : now u x) (hv : ¬ now v x) :
+    (¬ past u x ∧ now u x) ∨ (past v x ∧ ¬ now v x) := by
+  cases split with
+  | inl old => exact Or.inr ⟨same.mp old,hv⟩
+  | inr absent => exact Or.inl ⟨absent,hu⟩
+
+def LowerBasis {A W : Type} (now : W → A → Prop)
+    (rank : A → A → Prop) (u : W) (x : A) (pol : Bool) : Prop :=
+  ∃ basis : (A × Bool) → Prop,
+    (∀ m, basis m → rank m.1 x ∧ signed now u m) ∧
+    (∀ v, (∀ m, basis m → signed now v m) → signed now v (x,pol))
+
+theorem invariance_from_causes_of_changes {A W : Type}
+    (past now : W → A → Prop) (temporal : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (samePast : ∀ x u v, past u x ↔ past v x)
+    (timeless : ∀ x, ¬ temporal x → ∀ u v, now u x ↔ now v x)
+    (rise : ∀ u x, temporal x → ¬ past u x → now u x →
+      LowerBasis now rank u x true)
+    (fall : ∀ u x, temporal x → past u x → ¬ now u x →
+      LowerBasis now rank u x false) :
+    ∀ x u v, now u x ↔ now v x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro u v
+    cases split (temporal x) with
+    | inr nt => exact timeless x nt u v
+    | inl tx =>
+      have preserve : ∀ a b pol, LowerBasis now rank a x pol →
+          signed now b (x,pol) := by
+        intro a b pol h
+        obtain ⟨basis,lower,suff⟩ := h
+        apply suff b
+        intro m hm
+        exact (signed_congr now a b m (ih m.1 (lower m hm).1 a b)).mp
+          (lower m hm).2
+      have one : ∀ a b, now a x → now b x := by
+        intro a b ha
+        cases split (now b x) with
+        | inl hb => exact hb
+        | inr nb =>
+          cases difference_after_agreement_is_change past now a b x
+              (split (past a x)) (samePast x a b) ha nb with
+          | inl changeUp =>
+            have p := preserve a b true (rise a x tx changeUp.1 changeUp.2)
+            exact p
+          | inr changeDown =>
+            have p := preserve b a false (fall b x tx changeDown.1 changeDown.2)
+            exact False.elim (p ha)
+      exact ⟨one u v,one v u⟩
+
+theorem difference_forces_timeless_variation_or_uncovered_change {A W : Type}
+    (past now : W → A → Prop) (temporal : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (samePast : ∀ x u v, past u x ↔ past v x)
+    (x : A) (u v : W) (hu : now u x) (hv : ¬ now v x) :
+    (∃ z a b, ¬ temporal z ∧ now a z ∧ ¬ now b z) ∨
+    (∃ z a pol, temporal z ∧ ¬ signed past a (z,pol) ∧
+       signed now a (z,pol) ∧ ¬ LowerBasis now rank a z pol) := by
+  cases split (∃ z a b, ¬ temporal z ∧ now a z ∧ ¬ now b z) with
+  | inl h => exact Or.inl h
+  | inr noTimeless =>
+    cases split (∃ z a pol, temporal z ∧ ¬ signed past a (z,pol) ∧
+        signed now a (z,pol) ∧ ¬ LowerBasis now rank a z pol) with
+    | inl h => exact Or.inr h
+    | inr noChange =>
+      have timeless : ∀ z, ¬ temporal z → ∀ a b, now a z ↔ now b z := by
+        intro z nt a b
+        have one : ∀ c d, now c z → now d z := by
+          intro c d hc
+          cases split (now d z) with
+          | inl hd => exact hd
+          | inr nd => exact False.elim (noTimeless ⟨z,c,d,nt,hc,nd⟩)
+        exact ⟨one a b,one b a⟩
+      have rise : ∀ a z, temporal z → ¬ past a z → now a z →
+          LowerBasis now rank a z true := by
+        intro a z tz old h
+        cases split (LowerBasis now rank a z true) with
+        | inl basis => exact basis
+        | inr missing => exact False.elim (noChange ⟨z,a,true,tz,old,h,missing⟩)
+      have fall : ∀ a z, temporal z → past a z → ¬ now a z →
+          LowerBasis now rank a z false := by
+        intro a z tz old h
+        cases split (LowerBasis now rank a z false) with
+        | inl basis => exact basis
+        | inr missing =>
+          have oldFalse : ¬ signed past a (z,false) := fun p => p old
+          exact False.elim (noChange ⟨z,a,false,tz,oldFalse,h,missing⟩)
+      exact False.elim (hv ((invariance_from_causes_of_changes past now temporal
+        rank wf split samePast timeless rise fall x u v).mp hu))
+
+def oldState (_ : Bool) (x : Bool) : Prop := x = false
+def newState (w : Bool) (_ : Bool) : Prop := w = true
+def lowerState (x y : Bool) : Prop := x = false ∧ y = true
+
+theorem lowerState_wf : WellFounded lowerState := by
+  have root : Acc lowerState false := by
+    constructor
+    intro y hy
+    exact False.elim (Bool.noConfusion hy.2)
+  constructor
+  intro x
+  cases x with
+  | false => exact root
+  | true =>
+    constructor
+    intro y hy
+    have e := hy.1
+    subst y
+    exact root
+
+theorem positive_onset_completion_does_not_cover_cessation :
+    WellFounded lowerState ∧
+    (∀ x u v, oldState u x ↔ oldState v x) ∧
+    (∀ w x, ¬ oldState w x → newState w x →
+      LowerBasis newState lowerState w x true) ∧
+    newState true true ∧ ¬ newState false true ∧
+    oldState false false ∧ ¬ newState false false := by
+  refine ⟨lowerState_wf,fun _ _ _ => ⟨fun h => h,fun h => h⟩,?_,rfl,
+    fun h => Bool.noConfusion h,rfl,fun h => Bool.noConfusion h⟩
+  intro w x old h
+  cases x with
+  | false => exact False.elim (old rfl)
+  | true =>
+    refine ⟨fun m => m = (false,true),?_,?_⟩
+    · intro m hm
+      subst m
+      exact ⟨⟨rfl,rfl⟩,h⟩
+    · intro v all
+      exact all (false,true) rfl
+
+end WaslFasl.TemporalChangeDescent
