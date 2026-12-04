@@ -14896,3 +14896,127 @@ theorem positive_onset_completion_does_not_cover_cessation :
       exact all (false,true) rfl
 
 end WaslFasl.TemporalChangeDescent
+
+namespace WaslFasl.IntentionalPastExtension
+
+def AddTop {A : Type} (prior : A → A → Prop) : Option A → Option A → Prop
+  | some a, some b => prior a b
+  | some _, none => True
+  | none, _ => False
+
+theorem past_accessibility {A : Type} (prior : A → A → Prop)
+    (a : A) (acc : Acc prior a) : Acc (AddTop prior) (some a) := by
+  induction acc with
+  | intro x _ ih =>
+    apply Acc.intro
+    intro y edge
+    cases y with
+    | none => exact False.elim edge
+    | some y => exact ih y edge
+
+theorem extension_preserves_well_foundedness {A : Type}
+    (prior : A → A → Prop) (wf : WellFounded prior) :
+    WellFounded (AddTop prior) := by
+  apply WellFounded.intro
+  intro x
+  cases x with
+  | some a => exact past_accessibility prior a (wf.apply a)
+  | none =>
+    apply Acc.intro
+    intro y edge
+    cases y with
+    | none => exact False.elim edge
+    | some a => exact past_accessibility prior a (wf.apply a)
+
+theorem extension_preserves_irreflexivity {A : Type}
+    (prior : A → A → Prop) (irrefl : ∀ a, ¬ prior a a) :
+    ∀ a, ¬ AddTop prior a a := by
+  intro a h
+  cases a with
+  | none => exact h
+  | some a => exact irrefl a h
+
+theorem extension_preserves_transitivity {A : Type}
+    (prior : A → A → Prop) (trans : ∀ a b c, prior a b → prior b c → prior a c) :
+    ∀ a b c, AddTop prior a b → AddTop prior b c → AddTop prior a c := by
+  intro a b c ab bc
+  cases a with
+  | none => exact False.elim ab
+  | some a =>
+    cases b with
+    | none => exact False.elim bc
+    | some b =>
+      cases c with
+      | none => exact True.intro
+      | some c => exact trans a b c ab bc
+
+-- Edges point from the intended target to the act.
+def Select {A : Type} (oldRef : A → A → Prop) (chosen : A) :
+    Option A → Option A → Prop
+  | some t, some a => oldRef t a
+  | some t, none => t = chosen
+  | none, _ => False
+
+theorem selection_preserves_priority {A : Type} (prior oldRef : A → A → Prop)
+    (oldPrior : ∀ t a, oldRef t a → prior t a) (chosen : A) :
+    ∀ t a, Select oldRef chosen t a → AddTop prior t a := by
+  intro t a edge
+  cases t with
+  | none => exact False.elim edge
+  | some t =>
+    cases a with
+    | none => exact True.intro
+    | some a => exact oldPrior t a edge
+
+theorem selection_preserves_target_uniqueness {A : Type}
+    (oldRef : A → A → Prop) (chosen : A)
+    (unique : ∀ t u a, oldRef t a → oldRef u a → t = u) :
+    ∀ t u a, Select oldRef chosen t a → Select oldRef chosen u a → t = u := by
+  intro t u a ht hu
+  cases t with
+  | none => exact False.elim ht
+  | some t =>
+    cases u with
+    | none => exact False.elim hu
+    | some u =>
+      cases a with
+      | none =>
+        change t = chosen at ht
+        change u = chosen at hu
+        exact congrArg some (ht.trans hu.symm)
+      | some a => exact congrArg some (unique t u a ht hu)
+
+-- No permutation or replacement of a past individual is needed. The
+-- same prior domain and all its old reference edges admit two different
+-- choices for the new act, subject to the explicitly preserved constraints.
+theorem same_past_admits_distinct_new_target_selections
+    {A : Type} (prior oldRef : A → A → Prop)
+    (wf : WellFounded prior)
+    (irrefl : ∀ a, ¬ prior a a)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (oldPrior : ∀ t a, oldRef t a → prior t a)
+    (unique : ∀ t u a, oldRef t a → oldRef u a → t = u)
+    (first second : A) (different : first ≠ second) :
+    WellFounded (AddTop prior) ∧
+    (∀ a, ¬ AddTop prior a a) ∧
+    (∀ a b c, AddTop prior a b → AddTop prior b c → AddTop prior a c) ∧
+    ∃ r1 r2 : Option A → Option A → Prop,
+      (∀ t a : A, r1 (some t) (some a) ↔ oldRef t a) ∧
+      (∀ t a : A, r2 (some t) (some a) ↔ oldRef t a) ∧
+      (∀ t a, r1 t a → AddTop prior t a) ∧
+      (∀ t a, r2 t a → AddTop prior t a) ∧
+      (∀ t u a, r1 t a → r1 u a → t = u) ∧
+      (∀ t u a, r2 t a → r2 u a → t = u) ∧
+      r1 (some first) none ∧ r2 (some second) none ∧
+      ¬ r2 (some first) none := by
+  refine ⟨extension_preserves_well_foundedness prior wf,
+    extension_preserves_irreflexivity prior irrefl,
+    extension_preserves_transitivity prior trans, ?_⟩
+  exact ⟨Select oldRef first, Select oldRef second, fun _ _ => Iff.rfl,
+    fun _ _ => Iff.rfl, selection_preserves_priority prior oldRef oldPrior first,
+    selection_preserves_priority prior oldRef oldPrior second,
+    selection_preserves_target_uniqueness oldRef first unique,
+    selection_preserves_target_uniqueness oldRef second unique,
+    rfl, rfl, different⟩
+
+end WaslFasl.IntentionalPastExtension
