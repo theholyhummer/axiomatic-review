@@ -16827,3 +16827,68 @@ theorem existential_fiber_witness_does_not_yield_universal :
     exact False.elim (Bool.noConfusion h)
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.MentalRelation
+
+-- Q1 45 / Q16 30-37: a term in the very same presentation and role
+-- retains its identity. The registry of external instances is separate.
+theorem same_mental_designation_has_unique_title
+    {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {c d : Term}
+    (first : Endpoint taking role c) (second : Endpoint taking role d) :
+    c = d := by
+  cases taking with
+  | mk act respect presentation =>
+    change Occupies presentation role c at first
+    change Occupies presentation role d at second
+    cases first <;> cases second <;> rfl
+
+-- Parametric in the entire taking, the occupied role and the registry.
+-- Absence supplies no second reference in that same designation.
+theorem q16_unique_mental_designation_with_external_absence
+    {Act Term Respect Entity : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop}
+    (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term) :
+    ActualInTaking taking term ∧
+    ¬ ExternallyInstantiated registry term ∧
+    (∀ x y, Endpoint taking role x → Endpoint taking role y → x = y) ∧
+    ¬ (∃ x, Endpoint taking role x ∧ term ≠ x) := by
+  have actual := uninstantiated_title_retains_mental_role occupied absent
+  have unique : ∀ x y, Endpoint taking role x → Endpoint taking role y → x = y :=
+    fun _ _ first second => same_mental_designation_has_unique_title first second
+  refine ⟨actual.1, actual.2, unique, ?_⟩
+  rintro ⟨x, second, different⟩
+  exact fixed_unique_designation_excludes_distinct_references
+    (fun b t => Endpoint taking b t) role term x occupied second different unique
+
+-- This is a countermodel to the proposed inference from Q16 absence
+-- to nonfactorisation, not a model of every premise of the book.
+-- The entire taking is retained as material; the reference here is
+-- the intentional title itself, not an external instantiation.
+theorem complete_mental_presentation_can_determine_uninstantiated_title :
+    ∃ (material : Bool → Taking Unit Bool Unit)
+      (D : Taking Unit Bool Unit → Bool) (registry : Bool → Unit → Prop),
+      (∀ x, D (material x) = x) ∧
+      (∀ x, ActualInTaking (material x) x ∧ ¬ ExternallyInstantiated registry x) ∧
+      (∀ x, ¬ FiberNonexhaustion material (fun t => t) x) := by
+  let material : Bool → Taking Unit Bool Unit :=
+    fun x => ⟨(), (), .connects x (!x)⟩
+  let D : Taking Unit Bool Unit → Bool := fun b =>
+    match b.presentation with
+    | .isolated t => t
+    | .connects t _ => t
+  let registry : Bool → Unit → Prop := fun _ _ => False
+  refine ⟨material, D, registry, fun _ => rfl, ?_, ?_⟩
+  · intro x
+    have occupied : Endpoint (material x) .whatTo x := Occupies.whatTo x (!x)
+    have absent : ¬ ExternallyInstantiated registry x := fun ⟨_, h⟩ => h
+    exact uninstantiated_title_retains_mental_role occupied absent
+  · intro x nonexhaustion
+    apply nonexhaustion
+    intro y same
+    exact congrArg D same
+
+end WaslFasl.WaslFourDirectTransportAudit
