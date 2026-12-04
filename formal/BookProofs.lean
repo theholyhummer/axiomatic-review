@@ -15830,3 +15830,118 @@ theorem joint_local_requirements_do_not_refute_complete_mental_basis :
       (imaginary_target_lacks_external_appearance w).2⟩
 
 end WaslFasl.IntentionalJointPremiseAudit
+
+namespace WaslFasl.IntentionalExistenceWithdrawalAudit
+
+-- Definition 12 and Q6.41: exact determination of a fixed subject's
+-- presence by a material does not itself settle what occurs at withdrawal.
+theorem withdrawal_entailment_iff_negative_zero_value
+    {W M : Type} (material : W → M) (present : W → Prop)
+    (criterion : M → Prop) (empty : M)
+    (exactCriterion : ∀ w, present w ↔ criterion (material w))
+    (w0 : W) (emptyRealized : material w0 = empty) :
+    (∀ w, present w → material w ≠ empty) ↔ ¬ criterion empty := by
+  constructor
+  · intro depends yes
+    exact depends w0 ((exactCriterion w0).mpr (emptyRealized.symm ▸ yes)) emptyRealized
+  · intro no w yes absent
+    exact no (absent ▸ (exactCriterion w).mp yes)
+
+theorem positive_zero_value_refutes_dependence_of_same_subject
+    {W M : Type} (material : W → M) (present : W → Prop)
+    (criterion : M → Prop) (empty : M)
+    (exactCriterion : ∀ w, present w ↔ criterion (material w))
+    (w0 : W) (emptyRealized : material w0 = empty)
+    (survives : criterion empty) :
+    present w0 ∧ ¬ (∀ w, present w → material w ≠ empty) := by
+  refine ⟨(exactCriterion w0).mpr (emptyRealized.symm ▸ survives), ?_⟩
+  intro depends
+  exact ((withdrawal_entailment_iff_negative_zero_value material present
+    criterion empty exactCriterion w0 emptyRealized).mp depends) survives
+
+-- One and the same subject, not a replacement with equal description,
+-- must be retained under the admissible withdrawal. The conjunction
+-- also settles non-entailment of appearance for this particular subject.
+theorem retained_subject_withdrawal_and_nonappearance
+    {W A : Type} (present appears : W → A → Prop)
+    (standing : W → Prop) (subject : A) (actual withdrawn : W)
+    (actualSubject : present actual subject)
+    (retained : present withdrawn subject)
+    (absent : ¬ standing withdrawn) (hidden : ¬ appears withdrawn subject) :
+    present actual subject ∧
+      (¬ ∀ w, present w subject → standing w) ∧
+      (¬ ∀ w, present w subject → appears w subject) :=
+  ⟨actualSubject, fun dependency => absent (dependency withdrawn retained),
+    fun manifestation => hidden (manifestation withdrawn retained)⟩
+
+-- Audit only: two interpretations agree on the entire reference graph,
+-- including the absence of any act of reference after withdrawal, and
+-- on actual existence at every case with standing. Their ontic
+-- withdrawal verdict differs. Different structural selections remain
+-- possible in both interpretations.
+abbrev Resource := Bool × Bool × Bool
+abbrev Standing (w : Resource) : Prop := w.1 = true
+abbrev Material (w : Resource) : Bool × Bool := (w.1, w.2.1)
+abbrev Reference (w : Resource) : Option Bool :=
+  if w.1 then some w.2.1 else none
+abbrev Present (independent : Bool) (w : Resource) (a : Bool) : Prop :=
+  a = w.2.1 ∧ (independent = true ∨ Standing w)
+
+theorem every_report_has_actual_subject (independent : Bool)
+    (w : Resource) (a : Bool) (report : Reference w = some a) :
+    Present independent w a := by
+  rcases w with ⟨b, c, d⟩
+  cases b with
+  | false => cases report
+  | true =>
+    have eq : c = a := Option.some.inj report
+    exact ⟨eq.symm, Or.inr rfl⟩
+
+theorem reference_factors_through_material :
+    ∃ select : Bool × Bool → Option Bool,
+      ∀ w : Resource, Reference w = select (Material w) :=
+  ⟨fun m => if m.1 then some m.2 else none, fun _ => rfl⟩
+
+theorem presence_factors_through_material (independent : Bool) (a : Bool) :
+    ∃ criterion : Bool × Bool → Prop,
+      ∀ w : Resource, Present independent w a ↔ criterion (Material w) :=
+  ⟨fun m => a = m.2 ∧ (independent = true ∨ m.1 = true), fun _ => Iff.rfl⟩
+
+theorem both_interpretations_agree_with_standing (w : Resource) (a : Bool)
+    (standing : Standing w) :
+    Present true w a ↔ Present false w a := by
+  exact ⟨fun yes => ⟨yes.1, Or.inr standing⟩,
+    fun yes => ⟨yes.1, Or.inl rfl⟩⟩
+
+theorem dependent_interpretation_loses_subject_on_withdrawal :
+    ∀ w : Resource, Present false w false → Standing w := by
+  intro w holds
+  cases holds.2 with
+  | inl impossible => cases impossible
+  | inr yes => exact yes
+
+theorem independent_interpretation_retains_same_subject :
+    Present true (true, false, false) false ∧
+    Present true (false, false, false) false ∧
+    ¬ Standing (false, false, false) := by
+  exact ⟨⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl⟩, Bool.noConfusion⟩
+
+theorem identical_reference_data_underdetermine_ontic_dependence :
+    (∀ w a, Reference w = some a → Present true w a ∧ Present false w a) ∧
+    (∀ w a, Standing w → (Present true w a ↔ Present false w a)) ∧
+    Reference (true, false, false) = some false ∧
+    Reference (true, false, true) = some false ∧
+    Reference (true, true, false) = some true ∧
+    Reference (false, false, false) = none ∧
+    (∀ w : Resource, Present false w false → Standing w) ∧
+    ¬ (∀ w : Resource, Present true w false → Standing w) := by
+  refine ⟨?_, both_interpretations_agree_with_standing, rfl, rfl, rfl, rfl,
+    dependent_interpretation_loses_subject_on_withdrawal, ?_⟩
+  · intro w a report
+    exact ⟨every_report_has_actual_subject true w a report,
+      every_report_has_actual_subject false w a report⟩
+  · intro dependency
+    exact independent_interpretation_retains_same_subject.2.2
+      (dependency (false, false, false) independent_interpretation_retains_same_subject.2.1)
+
+end WaslFasl.IntentionalExistenceWithdrawalAudit
