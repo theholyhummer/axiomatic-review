@@ -1,0 +1,180 @@
+
+namespace WaslFasl.CausalGenerationClosure
+
+def Closed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop) : Prop :=
+  (∀ x, seed x → state x) ∧
+  (∀ (basis : A → Prop) x, rule basis x →
+    (∀ y, basis y → state y) → state x)
+
+def Generated {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (x : A) : Prop :=
+  ∀ state : A → Prop, Closed seed rule state → state x
+
+theorem generated_closed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) :
+    Closed seed rule (Generated seed rule) := by
+  constructor
+  · intro x hx state c
+    exact c.1 x hx
+  · intro basis x r all state c
+    exact c.2 basis x r (fun y hy => all y hy state c)
+
+theorem generated_is_least {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop)
+    (c : Closed seed rule state) :
+    ∀ x, Generated seed rule x → state x := by
+  intro x hx
+  exact hx state c
+
+def MinimalClosed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop) : Prop :=
+  Closed seed rule state ∧
+  (∀ other : A → Prop, Closed seed rule other →
+    (∀ x, other x → state x) → ∀ x, state x → other x)
+
+theorem minimal_closed_iff_generated {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop) :
+    MinimalClosed seed rule state ↔
+      (∀ x, state x ↔ Generated seed rule x) := by
+  constructor
+  · intro h x
+    exact ⟨h.2 (Generated seed rule) (generated_closed seed rule)
+      (generated_is_least seed rule state h.1) x,
+      fun hx => hx state h.1⟩
+  · intro h
+    have c : Closed seed rule state := by
+      constructor
+      · intro x hx
+        exact (h x).mpr ((generated_closed seed rule).1 x hx)
+      · intro basis x r all
+        apply (h x).mpr
+        exact (generated_closed seed rule).2 basis x r
+          (fun y hy => (h y).mp (all y hy))
+    refine ⟨c,?_⟩
+    intro other oc _ x hx
+    exact ((h x).mp hx) other oc
+
+-- Eliminate nonempty sets of facts whose every productive rule
+-- requires another fact in that same set. This is weaker than
+-- requiring well-foundedness of every possible causal edge.
+def ExternalSupport {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop) : Prop :=
+  ∀ residual : A → Prop, (∃ x, residual x) →
+    (∀ x, residual x → state x) →
+    ∃ x, residual x ∧ (seed x ∨
+      ∃ basis : A → Prop, rule basis x ∧
+        (∀ y, basis y → state y ∧ ¬ residual y))
+
+theorem external_support_iff_generated {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (state : A → Prop)
+    (split : ∀ P : Prop, P ∨ ¬ P)
+    (closed : Closed seed rule state) :
+    ExternalSupport seed rule state ↔
+      (∀ x, state x → Generated seed rule x) := by
+  constructor
+  · intro ext x hx
+    cases split (Generated seed rule x) with
+    | inl g => exact g
+    | inr ng =>
+      let residual : A → Prop := fun y => state y ∧ ¬ Generated seed rule y
+      obtain ⟨z,hz,root⟩ := ext residual ⟨x,hx,ng⟩ (fun _ h => h.1)
+      apply False.elim
+      apply hz.2
+      cases root with
+      | inl base => exact (generated_closed seed rule).1 z base
+      | inr derived =>
+        obtain ⟨basis,r,all⟩ := derived
+        apply (generated_closed seed rule).2 basis z r
+        intro y hy
+        cases split (Generated seed rule y) with
+        | inl g => exact g
+        | inr ngy => exact False.elim ((all y hy).2 ⟨(all y hy).1,ngy⟩)
+  · intro gen residual existsResidual subsetState
+    cases split (∃ x, residual x ∧ (seed x ∨
+      ∃ basis : A → Prop, rule basis x ∧
+        (∀ y, basis y → state y ∧ ¬ residual y))) with
+    | inl found => exact found
+    | inr none =>
+      let smaller : A → Prop := fun y => state y ∧ ¬ residual y
+      have c : Closed seed rule smaller := by
+        constructor
+        · intro y sy
+          exact ⟨closed.1 y sy,fun ry => none ⟨y,ry,Or.inl sy⟩⟩
+        · intro basis y r all
+          exact ⟨closed.2 basis y r (fun z hz => (all z hz).1),
+            fun ry => none ⟨y,ry,Or.inr ⟨basis,r,all⟩⟩⟩
+      obtain ⟨y,ry⟩ := existsResidual
+      exact False.elim (((gen y (subsetState y ry)) smaller c).2 ry)
+
+theorem prior_invariance_from_external_support {A W : Type}
+    (seed : A → Prop) (rule : (A → Prop) → A → Prop)
+    (actual : W → A → Prop) (split : ∀ P : Prop, P ∨ ¬ P)
+    (closed : ∀ w, Closed seed rule (actual w))
+    (support : ∀ w, ExternalSupport seed rule (actual w)) :
+    ∀ w v x, actual w x ↔ actual v x := by
+  intro w v x
+  exact ⟨fun hx => ((external_support_iff_generated seed rule (actual w)
+    split (closed w)).mp (support w) x hx) (actual v) (closed v),
+    fun hx => ((external_support_iff_generated seed rule (actual v)
+    split (closed v)).mp (support v) x hx) (actual w) (closed w)⟩
+
+-- Local sufficient support can exist without any generation from
+-- the past. The empty realization is also closed under these rules.
+def base (_ : Nat) : Prop := False
+def stepRule (basis : Nat → Prop) (x : Nat) : Prop :=
+  basis (x+1)
+
+theorem empty_closed : Closed base stepRule (fun _ => False) := by
+  exact ⟨fun _ h => h,fun basis x r all => all (x+1) r⟩
+
+theorem full_closed : Closed base stepRule (fun _ => True) := by
+  exact ⟨fun _ _ => True.intro,fun _ _ _ _ => True.intro⟩
+
+theorem each_actual_fact_has_local_support :
+    ∀ x : Nat, ∃ basis : Nat → Prop,
+      stepRule basis x ∧ (∀ y, basis y → x < y) := by
+  intro x
+  refine ⟨fun y => y = x+1,rfl,?_⟩
+  intro y h
+  rw [h]
+  exact Nat.lt_succ_self x
+
+theorem full_realization_is_not_generated :
+    ∀ x, ¬ Generated base stepRule x := by
+  intro x h
+  exact h (fun _ => False) empty_closed
+
+-- The sufficient production of every event from the past is
+-- compatible with redundant non-well-founded dependency edges.
+def seedZero (x : Nat) : Prop := x = 0
+def productiveRule (basis : Nat → Prop) (x : Nat) : Prop :=
+  (basis 0 ∧ x ≠ 0) ∨ (basis (x+1) ∧ x ≠ 0)
+
+theorem all_generated_with_redundant_regress :
+    ∀ x, Generated seedZero productiveRule x := by
+  intro x state c
+  have zero : state 0 := c.1 0 rfl
+  cases x with
+  | zero => exact zero
+  | succ n =>
+    apply c.2 (fun y => y = 0) (n+1)
+      (Or.inl ⟨rfl,Nat.succ_ne_zero n⟩)
+    intro y hy
+    rw [hy]
+    exact zero
+
+def redundantRank (y x : Nat) : Prop :=
+  x ≠ 0 ∧ (y = 0 ∨ y = x+1)
+
+theorem redundant_rank_not_wellfounded : ¬ WellFounded redundantRank := by
+  intro wf
+  have no : ∀ x, x ≠ 0 → False := by
+    intro x
+    induction x using wf.induction with
+    | h x ih =>
+      intro nx
+      exact ih (x+1) ⟨nx,Or.inr rfl⟩ (Nat.succ_ne_zero x)
+  exact no 1 (Nat.succ_ne_zero 0)
+
+end WaslFasl.CausalGenerationClosure
