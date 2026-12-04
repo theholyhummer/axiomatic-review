@@ -158,11 +158,9 @@ theorem all_generated_with_redundant_regress :
   cases x with
   | zero => exact zero
   | succ n =>
-    apply c.2 (fun y => y = 0) (n+1)
-      (Or.inl ⟨rfl,Nat.succ_ne_zero n⟩)
-    intro y hy
-    rw [hy]
-    exact zero
+    exact c.2 (fun y => y = 0) (Nat.succ n)
+      (Or.inl ⟨rfl,fun e => Nat.noConfusion e⟩)
+      (fun y hy => Eq.subst (motive := state) hy.symm zero)
 
 def redundantRank (y x : Nat) : Prop :=
   x ≠ 0 ∧ (y = 0 ∨ y = x+1)
