@@ -17297,3 +17297,79 @@ theorem semantic_source_limit_with_native_transfer_table_silence :
       direct_evidence_refuses_source_to_excluded
 
 end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- When the native grounds are uniform across subjects, the complete
+positive derivability relation does not depend on any transfer policy.
+This is a general induction, not a finite search over transfer tables. -/
+theorem uniform_original_grounds_make_all_transfer_policies_conservative
+    (s : System) (P : Prop) (c : Case) :
+    Entitlement s (fun _ => P) c ↔ P := by
+  constructor
+  · intro acquired
+    induction acquired with
+    | original ground => exact ground
+    | transferred _ _ _ ihFirst _ => exact ihFirst
+  · intro ground
+    exact Entitlement.original (s := s) (direct := fun _ => P) (subject := c) ground
+
+def synchronizedGround (stage : Stage) (_ : Case) : Prop :=
+  match stage with
+  | .initial => False
+  | .later => True
+
+theorem uniform_source_compatibility (earlier : Case) (remaining : List Case)
+    (later : Case) :
+    SourceCompatibleWithCriterion synchronizedGround earlier remaining later :=
+  fun _ first _ => first
+
+def SynchronizedDirect : System :=
+  { JointOnly with
+    status := fun stage _ =>
+      match stage with
+      | .initial => .suspended
+      | .later => .fixed
+    ownAdmission := fun _ => some true }
+
+def SynchronizedGrant : System :=
+  { SynchronizedDirect with transfer := EvidentialTransfer.transfer }
+
+theorem synchronized_status_changes_for_every_case (c : Case) :
+    SynchronizedDirect.status .initial c ≠ SynchronizedDirect.status .later c :=
+  fun h => nomatch h
+
+theorem synchronized_criterion_is_exact_for_every_policy
+    (s : System) (stage : Stage) (c : Case) :
+    Entitlement s (synchronizedGround stage) c ↔ synchronizedGround stage c := by
+  cases stage with
+  | initial =>
+    exact uniform_original_grounds_make_all_transfer_policies_conservative s False c
+  | later =>
+    exact uniform_original_grounds_make_all_transfer_policies_conservative s True c
+
+theorem synchronized_policies_have_same_rights_and_different_transfer :
+    DeterminateContent SynchronizedDirect ∧
+    DeterminateAdmission SynchronizedDirect ∧
+    (∀ c, SynchronizedDirect.status .initial c ≠ SynchronizedDirect.status .later c) ∧
+    (∀ earlier remaining later,
+      SourceCompatibleWithCriterion synchronizedGround earlier remaining later) ∧
+    (∀ stage c, Entitlement SynchronizedDirect (synchronizedGround stage) c ↔
+      Entitlement SynchronizedGrant (synchronizedGround stage) c) ∧
+    SynchronizedDirect.content = SynchronizedGrant.content ∧
+    SynchronizedDirect.status = SynchronizedGrant.status ∧
+    SynchronizedDirect.ownAdmission = SynchronizedGrant.ownAdmission ∧
+    SynchronizedDirect.jointAdmission = SynchronizedGrant.jointAdmission ∧
+    ¬ DeterminateTransfer SynchronizedDirect ∧
+    SynchronizedGrant.transfer [.source] .target = some .permits := by
+  refine ⟨by unfold DeterminateContent; decide,
+    Or.inl ⟨.source, true, rfl⟩,
+    synchronized_status_changes_for_every_case, uniform_source_compatibility,
+    ?_, rfl, rfl, rfl, rfl, ?_, rfl⟩
+  · intro stage c
+    exact (synchronized_criterion_is_exact_for_every_policy SynchronizedDirect stage c).trans
+      (synchronized_criterion_is_exact_for_every_policy SynchronizedGrant stage c).symm
+  · rintro ⟨_, _, _, ruling⟩
+    exact nomatch ruling
+
+end WaslFasl.PreliminariesZeroAudit
