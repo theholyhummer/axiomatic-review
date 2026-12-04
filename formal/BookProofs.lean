@@ -16992,3 +16992,75 @@ theorem complete_prior_field_precludes_fixed_reference_discriminant :
   rw [eq]
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+
+-- Well-founded induction on the very precedence relation.
+-- Every actual mental item has an actual predecessor, which need
+-- not itself be mental. Transitivity carries the nonmental ground
+-- to the original item. No universal existence of predecessors for
+-- arbitrary (including nonmental) items is assumed.
+theorem founded_mental_descent_reaches_nonmental
+    {A : Type} (prior : A → A → Prop) (actual mental : A → Prop)
+    (wf : WellFounded prior)
+    (trans : ∀ a b c, prior a b → prior b c → prior a c)
+    (split : ∀ x, mental x ∨ ¬ mental x)
+    (needs : ∀ x, actual x → mental x →
+      ∃ y, actual y ∧ prior y x) :
+    ∀ x, actual x → mental x →
+      ∃ g, actual g ∧ ¬ mental g ∧ prior g x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro ax mx
+    obtain ⟨y, ay, yx⟩ := needs x ax mx
+    cases split y with
+    | inl my =>
+      obtain ⟨g, ag, ng, gy⟩ := ih y yx ay my
+      exact ⟨g, ag, ng, trans g y x gy yx⟩
+    | inr ny =>
+      exact ⟨y, ay, ny, yx⟩
+
+-- The stronger hypothesis that every such predecessor must again
+-- be mental is contradictory on a nonempty actual mental domain.
+theorem founded_descent_refutes_all_mental_predecessor_requirement
+    {A : Type} (prior : A → A → Prop) (actual mental : A → Prop)
+    (wf : WellFounded prior)
+    (witness : ∃ x, actual x ∧ mental x) :
+    ¬ (∀ x, actual x → mental x →
+      ∃ y, actual y ∧ mental y ∧ prior y x) := by
+  intro repeatMental
+  exact WaslFasl.PropositionTwentyThreeRepair.universal_actual_grounding_conflicts_with_well_foundedness
+    (present := fun x => actual x ∧ mental x) wf witness
+    (fun x hx => by
+      obtain ⟨y, ay, my, yx⟩ := repeatMental x hx.1 hx.2
+      exact ⟨y, ⟨ay, my⟩, yx⟩)
+
+open WaslFasl.IntentionalJointPremiseAudit
+
+-- Apply the induction to the previously checked complete-field audit:
+-- grounding outside the mental domain and determining a reference
+-- from an earlier mental field are distinct relations.
+-- This tests their compatibility in that local model, not the
+-- satisfiability of the entire book.
+theorem founded_nonmental_ground_compatible_with_mental_determination :
+    ∀ w : Bool,
+      (∀ x, Actual w x → Mental x →
+        ∃ g, Actual w g ∧ ¬ Mental g ∧ Prior w g x) ∧
+      Actual w (Target w .affirm) ∧ Mental (Target w .affirm) ∧
+      Prior w (Target w .affirm) (Act .affirm) ∧
+      Exhausted w .affirm := by
+  intro w
+  have needs : ∀ x, Actual w x → Mental x →
+      ∃ y, Actual w y ∧ Prior w y x := by
+    intro x ax mx
+    obtain ⟨y, _, yx⟩ := every_actual_mental_has_external_prior w x ax mx
+    exact ⟨y, yx.1, yx⟩
+  have descent := founded_mental_descent_reaches_nonmental
+    (Prior w) (Actual w) Mental (prior_well_founded w)
+    (prior_transitive w) (fun n => if h : Mental n then Or.inl h else Or.inr h) needs
+  have target := selected_target_actual_mental w
+  exact ⟨descent, target.1, target.2, (acquisition_conditions w .affirm).1,
+    complete_past_determines_target w .affirm⟩
+
+end WaslFasl.WaslFourDirectTransportAudit
