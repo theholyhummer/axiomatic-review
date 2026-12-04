@@ -10,43 +10,43 @@ inductive Judgment where
   | external
   deriving DecidableEq
 
-def Mental (n : Nat) : Prop := 0 < n
+abbrev Mental (n : Nat) : Prop := 0 < n
 
-def Actual (w : Bool) (n : Nat) : Prop :=
+abbrev Actual (w : Bool) (n : Nat) : Prop :=
   n < 9 ∧ (n ≠ 2 ∨ w = true)
 
-def Past (w : Bool) (n : Nat) : Prop :=
+abbrev Past (w : Bool) (n : Nat) : Prop :=
   n = 1 ∨ (n = 2 ∧ w = true)
 
 def Selected (w : Bool) (n : Nat) : Prop :=
   WaslFasl.IntentionalLawFixedPointAudit.Greatest
     (fun x y : Nat => x ≤ y) (Past w) n
 
-def Chosen (w : Bool) : Nat := if w then 2 else 1
+abbrev Chosen (w : Bool) : Nat := if w then 2 else 1
 
-def Act : Judgment → Nat
+abbrev Act : Judgment → Nat
   | .affirm => 3
   | .deny => 5
   | .external => 7
 
-def Target (w : Bool) : Judgment → Nat
+abbrev Target (w : Bool) : Judgment → Nat
   | .affirm => Chosen w
   | .deny => Chosen w
   | .external => 0
 
-def Image (j : Judgment) : Nat := Act j + 1
+abbrev Image (j : Judgment) : Nat := Act j + 1
 
-def Polarity : Judgment → Prop
+abbrev Polarity : Judgment → Prop
   | .affirm => True
   | .deny => False
   | .external => True
 
-def Property (n : Nat) : Prop := n = 0 ∨ n = 2
+abbrev Property (n : Nat) : Prop := n = 0 ∨ n = 2
 
-def Correct (w : Bool) (j : Judgment) : Prop :=
+abbrev Correct (w : Bool) (j : Judgment) : Prop :=
   Polarity j ↔ Property (Target w j)
 
-def Prior (w : Bool) (a b : Nat) : Prop :=
+abbrev Prior (w : Bool) (a b : Nat) : Prop :=
   Actual w a ∧ Actual w b ∧ a < b
 
 def SamePast (w v : Bool) : Prop :=
@@ -55,7 +55,7 @@ def SamePast (w v : Bool) : Prop :=
 def Exhausted (w : Bool) (j : Judgment) : Prop :=
   ∀ v, SamePast w v → Target w j = Target v j
 
-def Appearance (n : Nat) : Prop := n = 0
+abbrev Appearance (n : Nat) : Prop := n = 0
 
 -- Q5, Q19: strict, transitive, well-founded precedence.
 theorem prior_well_founded (w : Bool) : WellFounded (Prior w) := by
