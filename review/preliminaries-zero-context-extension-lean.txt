@@ -1,0 +1,59 @@
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+def oppositeAssessment : Status → Status
+  | .fixed => .rejected
+  | .rejected => .fixed
+  | .suspended => .fixed
+
+theorem assessment_has_distinct_alternative (v : Status) :
+    v ≠ oppositeAssessment v := by
+  cases v <;> decide
+
+-- The extra coordinate is an added evaluation context. The original
+-- contexts are embedded at false; it is not a change inside the old domain.
+def extendedAssessment (s : System) (stage : Stage) (context : Bool)
+    (subject : Case) : Status :=
+  if context then oppositeAssessment (s.status stage subject)
+  else s.status stage subject
+
+theorem completion_preserves_assigned_admission (s : System)
+    (c : Case) (v : Bool) (h : s.ownAdmission c = some v) :
+    (completeDeterminations s).ownAdmission c = some v := by
+  change some ((s.ownAdmission c).getD false) = some v
+  rw [h]
+
+theorem completion_preserves_assigned_joint_admission (s : System)
+    (ps : List Case) (v : Bool) (h : s.jointAdmission ps = some v) :
+    (completeDeterminations s).jointAdmission ps = some v := by
+  change some ((s.jointAdmission ps).getD false) = some v
+  rw [h]
+
+theorem completion_preserves_assigned_transfer (s : System)
+    (ps : List Case) (c : Case) (v : Ruling)
+    (h : s.transfer ps c = some v) :
+    (completeDeterminations s).transfer ps c = some v := by
+  change some ((s.transfer ps c).getD .forbids) = some v
+  rw [h]
+
+theorem conservative_extension_all_four_and_alternative_contexts
+    (s : System) (semantic : DeterminateContent s) :
+    DeterminateContent (completeDeterminations s) ∧
+    DeterminateAdmission (completeDeterminations s) ∧
+    DeterminateStatus (completeDeterminations s) ∧
+    DeterminateTransfer (completeDeterminations s) ∧
+    (∀ stage subject, extendedAssessment (completeDeterminations s) stage false subject =
+      s.status stage subject) ∧
+    (∀ stage subject, extendedAssessment (completeDeterminations s) stage false subject ≠
+      extendedAssessment (completeDeterminations s) stage true subject) ∧
+    (completeDeterminations s).content = s.content ∧
+    (∀ direct subject, Entitlement (completeDeterminations s) direct subject ↔
+      Entitlement s direct subject) := by
+  obtain ⟨d, i, t, w, content, _⟩ :=
+    conservative_completion_has_all_four_determinations s semantic
+  refine ⟨d, i, t, w, fun _ _ => rfl, ?_, content,
+    conservative_completion_preserves_all_derived_rights s⟩
+  intro stage subject
+  exact assessment_has_distinct_alternative (s.status stage subject)
+
+end WaslFasl.PreliminariesZeroAudit
