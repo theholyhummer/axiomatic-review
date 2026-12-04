@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero context extension
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-context-extension.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify constructive extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def extendedAssessment' formal/BookProofs.lean
+          cat review/preliminaries-zero-context-extension-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          p="WaslFasl.PreliminariesZeroAudit."
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in ["oppositeAssessment","assessment_has_distinct_alternative","extendedAssessment","completion_preserves_assigned_admission","completion_preserves_assigned_joint_admission","completion_preserves_assigned_transfer","conservative_extension_all_four_and_alternative_contexts"]:
+                  out.write(p+name+"\t1155DA81 05B2B66C 6FA7F165 494BDE5D 588C9C41 4AA61460\tاستكمال محافظ مع سياق تقويم مضاف لا ينسب التغير أو الحكم الجديد إلى الأصل\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## حل إنشائي بديل جامع للتعيينات وسياقات التقويم
+
+          بعد استكمال الحكم بالمنع في المواضع الساكتة، ثبت حفظ كل حكم كان معينًا في الأصل، سواء كان إذنًا أو منعًا أو وقفًا، وحفظ جميع الحقوق المشتقة. تُمدد جهة التقويم بإضافة مؤشر جديد، فيكون الوضع في السياق الأول هو عينه في الأصل، وفي السياق الثاني وضعًا مغايرًا بحسب دالة oppositeAssessment. التعيين الدلالي محفوظ، ومجموع التعيينات الأربع متحقق في النسخة المستكملة. تبرهن conservative_extension_all_four_and_alternative_contexts هذه النتيجة الجامعة لكل نظام في الصورنة مستوف للتعيين الدلالي، من دون مسلمة صورية.
+
+          هذه نتيجة إنشائية تصلح أساسًا لصياغة بديلة تحافظ على وظيفة قبلي صفر في بناء نسق معرفي قابل للتقنين. ت٢: تتعين الحال بمحتواها ووضعها، ويُمكن إنشاء تقويم موسع يختلف فيه الوضع مع حفظ المحتوى والتقويم السابق. م٢: يقبل كل نظام من هذا المجال استكمالًا محافظًا لقانون الاعتداد. م٤: يقبل استكمالًا محافظًا لقانون انتقال الاستحقاق مع حفظ جميع الأذونات والحقوق المشتقة. م٢٠: يجمع الاستكمال الجهات الأربع ويحفظ كل الأحكام السابقة ويقبل توسيع سياق التقويم، مع فهرسة الهوية عند الحركة والمقارنة عند التدرج حيث ثبتت مادتهما. الفرق في الكم والجهة صريح: وجود استكمال للنظام لا يساوي وجود هذه الوظائف في النظام الأصلي. ولا يُعتمد تغيير هذه الدعاوى تلقائيًا دون الإذن الخاص، ولا يُنسب إلى الاستكمال حفظ جميع الآثار السلبية أو كل تفسير ممكن للحقوق خارج الصورنة. يلزم عند اختيار هذه الصياغة مقابلة ت٣ وت٥ وت٧ وم-٥ وم-٣ وم-١ وم٢ وم٤ وم١٤ وم١٧ وم٢٠ والردود والتنبيهات المرتبطة، وإحالات المقدمة وقبلي ١، قبل اعتماد الوورد. نجح فحص {n} تصريحًا. بقي النص الأصلي وسجل المسائل المفتوحة على حالهما.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nثبت الحل الإنشائي البديل الجامع للتعيينات الأربع واستكمال سياقات التقويم مع حفظ الأحكام المعينة والحقوق المشتقة في قبلي صفر. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية. لا تغيير للدعاوى أو وورد، ولا شهادة إغلاق للأصل. [التقرير](preliminaries-zero.md#حل-إنشائي-بديل-جامع-للتعيينات-وسياقات-التقويم).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify constructive extension of determinations and assessment contexts"
+          git push origin HEAD:refs/heads/main
