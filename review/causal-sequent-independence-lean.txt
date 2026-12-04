@@ -1,0 +1,155 @@
+
+namespace WaslFasl.CausalSequentIndependence
+
+def Sufficient {A W : Type} (occurs : W → Bool → A → Prop)
+    (basis : A → Prop) (x : A) : Prop :=
+  ∀ w t, (∀ y, basis y → occurs w t y) → occurs w t x
+
+-- Shared structure, actual grounds, saturated sufficient causes,
+-- strict transitive priority, and no outstanding completion.
+def LocalPrinciples {A W : Type} (occurs : W → Bool → A → Prop)
+    (ground : A → A → Prop) (created : A → Prop) : Prop :=
+  (∀ x, ¬ ground x x) ∧
+  (∀ x y z, ground x y → ground y z → ground x z) ∧
+  (∀ w t x y, occurs w t x → ground y x → occurs w t y) ∧
+  (∀ w t x, occurs w t x → Sufficient occurs (fun y => ground y x) x) ∧
+  (∀ w t x, created x → occurs w t x →
+    ∃ y, ground y x ∧ occurs w t y ∧
+      Sufficient occurs (fun z => z = y) x)
+
+def PriorDeterminism {A W : Type} (occurs : W → Bool → A → Prop) : Prop :=
+  ∀ u v, (∀ x, occurs u false x ↔ occurs v false x) →
+    ∀ x, occurs u true x ↔ occurs v true x
+
+inductive Fact where
+  | past
+  | event (b : Bool) (n : Nat)
+
+def occurrence (w t : Bool) (x : Fact) : Prop :=
+  match x with
+  | .past => True
+  | .event b _ => t = true ∧ w = b
+
+def createdFact (x : Fact) : Prop :=
+  match x with
+  | .past => False
+  | .event _ _ => True
+
+def grounding (y x : Fact) : Prop :=
+  match y,x with
+  | .past, .event _ _ => True
+  | .event b m, .event c n => b = c ∧ n < m
+  | _,_ => False
+
+theorem local_principles_hold :
+    LocalPrinciples occurrence grounding createdFact := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · intro x hx
+    cases x with
+    | past => exact hx
+    | event b n => exact Nat.lt_irrefl n hx.2
+  · intro x y z hxy hyz
+    cases x with
+    | past =>
+      cases y with
+      | past => exact False.elim hxy
+      | event c n =>
+        cases z with
+        | past => exact False.elim hyz
+        | event d k => exact True.intro
+    | event b m =>
+      cases y with
+      | past => exact False.elim hxy
+      | event c n =>
+        cases z with
+        | past => exact False.elim hyz
+        | event d k => exact ⟨hxy.1.trans hyz.1,Nat.lt_trans hyz.2 hxy.2⟩
+  · intro w t x y hx hy
+    cases x with
+    | past =>
+      cases y <;> exact False.elim hy
+    | event b n =>
+      cases y with
+      | past => exact True.intro
+      | event c m => exact ⟨hx.1,hx.2.trans hy.1.symm⟩
+  · intro w t x _ v s all
+    cases x with
+    | past => exact True.intro
+    | event b n =>
+      exact all (.event b (n+1)) ⟨rfl,Nat.lt_succ_self n⟩
+  · intro w t x hc hx
+    cases x with
+    | past => exact False.elim hc
+    | event b n =>
+      refine ⟨.event b (n+1),⟨rfl,Nat.lt_succ_self n⟩,hx,?_⟩
+      intro v s all
+      exact all (.event b (n+1)) rfl
+
+theorem common_nonempty_past :
+    (∀ w, occurrence w false .past) ∧
+    (∀ u v x, occurrence u false x ↔ occurrence v false x) := by
+  refine ⟨fun _ => True.intro,?_⟩
+  intro u v x
+  cases x with
+  | past => exact ⟨fun h => h,fun h => h⟩
+  | event b n =>
+    exact ⟨fun h => False.elim (Bool.noConfusion h.1),
+      fun h => False.elim (Bool.noConfusion h.1)⟩
+
+theorem each_alternative_is_actual_in_its_resource :
+    ∀ b n, occurrence b true (.event b n) ∧
+      ¬ occurrence (!b) true (.event b n) := by
+  intro b n
+  refine ⟨⟨rfl,rfl⟩,?_⟩
+  intro h
+  cases b <;> exact Bool.noConfusion h.2
+
+theorem prior_determinism_fails : ¬ PriorDeterminism occurrence := by
+  intro d
+  have h := (d true false (common_nonempty_past.2 true false)
+    (.event true 0)).mp ⟨rfl,rfl⟩
+  exact Bool.noConfusion h.2
+
+-- The universal inference is false, not just unproved by one search.
+theorem no_universal_inference_from_local_principles :
+    ¬ (∀ (A W : Type) (occurs : W → Bool → A → Prop)
+      (ground : A → A → Prop) (created : A → Prop),
+      LocalPrinciples occurs ground created → PriorDeterminism occurs) := by
+  intro derive
+  exact prior_determinism_fails
+    (derive Fact Bool occurrence grounding createdFact local_principles_hold)
+
+-- Alternative sufficient route: compare only the common past fiber,
+-- and use local completeness for all actual facts with a strict
+-- well-founded order; no assumption of a sufficient root is needed.
+theorem prior_determinism_from_rank_foundation {A W : Type}
+    (occurs : W → Bool → A → Prop) (ground : A → A → Prop)
+    (created : A → Prop) (h : LocalPrinciples occurs ground created)
+    (wf : WellFounded ground) : PriorDeterminism occurs := by
+  intro u v _
+  have all : ∀ x a b, occurs a true x → occurs b true x := by
+    intro x
+    induction x using wf.induction with
+    | h x ih =>
+      intro a b hx
+      apply h.2.2.2.1 a true x hx b true
+      intro y hy
+      exact ih y hy a b (h.2.2.1 a true x y hx hy)
+  intro x
+  exact ⟨all x u v,all x v u⟩
+
+-- Same-past determinism alone does not imply a well-founded order.
+theorem determinism_does_not_require_foundation :
+    ∃ (occurs : Bool → Bool → Nat → Prop) (ground : Nat → Nat → Prop),
+      PriorDeterminism occurs ∧ ¬ WellFounded ground := by
+  refine ⟨fun _ _ _ => True,fun y x => y = x+1,?_,?_⟩
+  · intro _ _ _ _
+    exact ⟨fun h => h,fun h => h⟩
+  · intro wf
+    have no : ∀ x : Nat, False := by
+      intro x
+      induction x using wf.induction with
+      | h x ih => exact ih (x+1) rfl
+    exact no 0
+
+end WaslFasl.CausalSequentIndependence
