@@ -1,0 +1,66 @@
+name: Verify Preliminaries Zero evidential source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-evidential-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify evidential source law
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def EvidentialDirect' formal/BookProofs.lean
+          cat review/preliminaries-zero-evidential-source-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroAudit."
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in ["truthOfCase","internalEvidenceStatus","EvidentialDirect","EvidentialTransfer","directEvidence","direct_evidence_is_factive","every_case_varies_under_same_evidential_law","native_source_refusal_yields_transfer","evidential_transfer_adds_no_right","evidential_policies_agree_on_all_actual_rights","factive_direct_and_transferred_systems_agree"]:
+                  out.write(prefix+name+"\t1155DA81 05B2B66C 6FA7F165 48F4AB91 39EA5054 494BDE5D 588C9C41 7DCAC906 4AA61460\tاختبار قانون تقويم داخلي موحد وصحة الحقوق وتغير وضع كل حال واستقلال حكم النقل عن مجموع الحقوق\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار القانون الداخلي من جهة مصدر الحق وصدق المعرفة
+
+          ت٢ وم٢ وم٤ وم٢٠ محفوظة بألفاظها. استُخرج حكم المنع من رفض مصدر بعينه حيث يكون الرفض نفسه جزءا من القانون الداخلي، كما في native_source_refusal_yields_transfer؛ لا يلزم أن تكون القاعدة مكتوبة في جدول مستقل. واختُبر استخراج مثل هذا الرفض من تمام الحقوق الفعلية وصدقها. يحكم قانون واحد في كلتا البنيتين بالوقف في مرحلة غياب الدليل وبالثبوت أو الرد عند حضوره بحسب الحالة. يتغير وضع كل حال مع حفظ المحتوى. جميع الحقوق المشتقة صادقة في كلتا البنيتين؛ وتتحقق أهلية الاعتداد الفردي والمشترك. في الأولى لا حكم نقل وفي الثانية إذن بنقل معين من حال إلى حال أخرى، مع حفظ جميع الحقوق المشتقة في كل مرحلة؛ إذ لا يضيف الإذن حقا جديدا إلى الحقوق المباشرة الموجودة. فالاختلاف هنا في الإذن الموجب نفسه لا في تغاير المنع والوقف فقط. لا يثبت وجود القانون الانتقالي من تمام الحقوق وصدقها ولو تحقق التغير العام للأوضاع. لا يُدّعى أن هذا نموذج لكل مباني الكتاب، ولا تُنسب إليه برهنة عدم إمكان مسلك آخر. ملازمة المصدر الداخلي المثبتة مشروطة بتحقق حكم المصدر، ولم يُثبت وجوده في كل نظام من المواد السابقة. لا تغيير للدعوى أو وورد أو سجل الإغلاق. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبر في قبلي صفر استخراج حكم المصدر من صدق الحقوق وتمامها مع قانون تقويم داخلي وتغير وضع كل حال، وثبت بقاء اختلاف إذن النقل مع حفظ الحقوق في كل مرحلة. نجح فحص {n} تصريحًا. لا تعديل للدعوى أو وورد أو شهادة إغلاق. [التحقيق](preliminaries-zero.md#اختبار-القانون-الداخلي-من-جهة-مصدر-الحق-وصدق-المعرفة).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify internal evidential source and factive entitlement test"
+          git push origin HEAD:refs/heads/main
