@@ -16892,3 +16892,53 @@ theorem complete_mental_presentation_can_determine_uninstantiated_title :
     exact congrArg D same
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.MentalRelation
+
+-- Q6: a fixed predicate of the reference would discriminate references.
+-- An indexed change in the external criterion is not such a predicate.
+theorem t18_from_fixed_reference_discriminant
+    {W B C : Type} (material : W → B) (content : W → C)
+    (status : C → Prop) (p q : W)
+    (same : material p = material q)
+    (yes : status (content p)) (no : ¬ status (content q)) :
+    ¬ ∃ D : B → C, ∀ w, content w = D (material w) := by
+  rintro ⟨D, determines⟩
+  have eq : content p = content q :=
+    (determines p).trans ((congrArg D same).trans (determines q).symm)
+  exact no (eq ▸ yes)
+
+-- Parametric in the entire mental presentation, not merely its occurrence.
+-- The two external registries vary independently of the judgment and
+-- retain one numerically identical intentional title and its exact role.
+-- This is a local audit of the proposed inference, not a model of the
+-- entire book or an assertion of metaphysical realizability of both states.
+theorem varying_external_match_compatible_with_fixed_complete_taking
+    {Act Term Respect : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    (occupied : Endpoint taking role term) :
+    ∃ (material : Bool → Taking Act Term Respect)
+      (K : Bool → Term) (D : Taking Act Term Respect → Term)
+      (registry : Bool → Term → Unit → Prop)
+      (criterion : Bool → Bool → Prop),
+      (∀ w, material w = taking) ∧
+      (∀ w, K w = D (material w)) ∧
+      (∀ w, Endpoint (material w) role (K w)) ∧
+      K true = K false ∧
+      ExternallyInstantiated (registry true) (K true) ∧
+      ¬ ExternallyInstantiated (registry false) (K false) ∧
+      (∀ w j, criterion w j ↔ ExternallyInstantiated (registry w) (K w)) ∧
+      (∀ w j k, criterion w j ↔ criterion w k) := by
+  let registry : Bool → Term → Unit → Prop := fun w _ _ => w = true
+  refine ⟨fun _ => taking, fun _ => term, fun _ => term, registry,
+    fun w _ => w = true, fun _ => rfl, fun _ => rfl, fun _ => occupied,
+    rfl, ⟨(), rfl⟩, ?_, ?_, ?_⟩
+  · rintro ⟨_, h⟩
+    exact Bool.noConfusion h
+  · intro w j
+    exact ⟨fun h => ⟨(), h⟩, fun ⟨_, h⟩ => h⟩
+  · intro w j k
+    exact Iff.rfl
+
+end WaslFasl.WaslFourDirectTransportAudit
