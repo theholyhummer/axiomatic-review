@@ -16124,3 +16124,216 @@ theorem distinct_ground_is_remaining_branch {A : Type}
   | inr ne => exact ⟨y,ne,hy⟩
 
 end WaslFasl.LocalSourcehoodDivision
+
+namespace WaslFasl.ChoiceDisjunctionClosure
+
+def Closed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (s : A → Prop) : Prop :=
+  (∀ x, seed x → s x) ∧
+  (∀ (basis : A → Prop) x, rule basis x →
+    (∀ y, basis y → s y) → s x)
+
+def Core {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (x : A) : Prop :=
+  ∀ s : A → Prop, Closed seed rule s → s x
+
+theorem core_closed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) :
+    Closed seed rule (Core seed rule) := by
+  constructor
+  · intro x hx s hs
+    exact hs.1 x hx
+  · intro basis x r all s hs
+    exact hs.2 basis x r (fun y hy => all y hy s hs)
+
+theorem intersection_closed {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (s t : A → Prop)
+    (cs : Closed seed rule s) (ct : Closed seed rule t) :
+    Closed seed rule (fun x => s x ∧ t x) := by
+  constructor
+  · intro x hx
+    exact ⟨cs.1 x hx,ct.1 x hx⟩
+  · intro basis x r all
+    exact ⟨cs.2 basis x r (fun y hy => (all y hy).1),
+      ct.2 basis x r (fun y hy => (all y hy).2)⟩
+
+-- A total choice entailed by positive sufficient-cause rules
+-- entails one fixed disjunct. No global generation, finiteness,
+-- or well-foundedness of the rules is assumed.
+theorem causal_disjunction_property {A : Type} (seed : A → Prop)
+    (rule : (A → Prop) → A → Prop) (f t : A)
+    (total : ∀ s : A → Prop, Closed seed rule s → s f ∨ s t) :
+    (∀ s : A → Prop, Closed seed rule s → s f) ∨
+    (∀ s : A → Prop, Closed seed rule s → s t) :=
+  total (Core seed rule) (core_closed seed rule)
+
+theorem fixed_choice_from_total_causal_consequence {A W : Type}
+    (seed : A → Prop) (rule : (A → Prop) → A → Prop)
+    (actual : W → A → Prop) (f t : A)
+    (closed : ∀ w, Closed seed rule (actual w))
+    (exclusive : ∀ w, actual w f → ¬ actual w t)
+    (total : ∀ s : A → Prop, Closed seed rule s → s f ∨ s t) :
+    (∀ w, actual w f ∧ ¬ actual w t) ∨
+    (∀ w, actual w t ∧ ¬ actual w f) := by
+  cases causal_disjunction_property seed rule f t total with
+  | inl hf =>
+    exact Or.inl (fun w => ⟨hf (actual w) (closed w),
+      exclusive w (hf (actual w) (closed w))⟩)
+  | inr ht =>
+    exact Or.inr (fun w => ⟨ht (actual w) (closed w),
+      fun hf => exclusive w hf (ht (actual w) (closed w))⟩)
+
+-- It suffices to establish exhaustiveness just on pairwise common
+-- facts of actual resources, instead of every abstract closed set.
+theorem agreement_from_intersection_totality {A W : Type}
+    (actual : W → A → Prop) (f t : A)
+    (exclusive : ∀ w, actual w f → ¬ actual w t)
+    (totalCommon : ∀ u v, (actual u f ∧ actual v f) ∨
+      (actual u t ∧ actual v t)) :
+    ∀ u v, actual u f ↔ actual v f := by
+  intro u v
+  cases totalCommon u v with
+  | inl hf => exact ⟨fun _ => hf.2,fun _ => hf.1⟩
+  | inr ht =>
+    exact ⟨fun h => False.elim (exclusive u h ht.1),
+      fun h => False.elim (exclusive v h ht.2)⟩
+
+inductive Fact where
+  | prior
+  | decision
+  | alternative (b : Bool) (n : Nat)
+
+def seed (x : Fact) : Prop := x = .prior
+
+def rule (basis : Fact → Prop) (x : Fact) : Prop :=
+  match x with
+  | .prior => False
+  | .decision => basis .prior
+  | .alternative b n => basis (.alternative b (n+1))
+
+def rank (y x : Fact) : Prop :=
+  match y,x with
+  | .prior,.decision => True
+  | .alternative b m,.alternative c n => b = c ∧ n < m
+  | _,_ => False
+
+def actual (w : Bool) (x : Fact) : Prop :=
+  match x with
+  | .prior => True
+  | .decision => True
+  | .alternative b _ => b = w
+
+def neutral (x : Fact) : Prop :=
+  match x with
+  | .prior => True
+  | .decision => True
+  | .alternative _ _ => False
+
+theorem actual_closed (w : Bool) : Closed seed rule (actual w) := by
+  constructor
+  · intro x hx
+    cases x with
+    | prior => exact True.intro
+    | decision => exact False.elim (Fact.noConfusion hx)
+    | alternative b n => exact False.elim (Fact.noConfusion hx)
+  · intro basis x r all
+    cases x with
+    | prior => exact True.intro
+    | decision => exact True.intro
+    | alternative b n => exact all (.alternative b (n+1)) r
+
+theorem neutral_closed : Closed seed rule neutral := by
+  constructor
+  · intro x hx
+    cases x with
+    | prior => exact True.intro
+    | decision => exact False.elim (Fact.noConfusion hx)
+    | alternative b n => exact False.elim (Fact.noConfusion hx)
+  · intro basis x r all
+    cases x with
+    | prior => exact True.intro
+    | decision => exact True.intro
+    | alternative b n => exact all (.alternative b (n+1)) r
+
+theorem strict_rank : (∀ x, ¬ rank x x) ∧
+    (∀ x y z, rank x y → rank y z → rank x z) := by
+  constructor
+  · intro x hx
+    cases x with
+    | prior => exact hx
+    | decision => exact hx
+    | alternative b n => exact Nat.lt_irrefl n hx.2
+  · intro x y z hxy hyz
+    cases x with
+    | prior =>
+      cases y with
+      | prior => exact False.elim hxy
+      | decision => cases z <;> exact False.elim hyz
+      | alternative b n => exact False.elim hxy
+    | decision => cases y <;> exact False.elim hxy
+    | alternative b m =>
+      cases y with
+      | prior => exact False.elim hxy
+      | decision => exact False.elim hxy
+      | alternative c n =>
+        cases z with
+        | prior => exact False.elim hyz
+        | decision => exact False.elim hyz
+        | alternative d k => exact ⟨hxy.1.trans hyz.1,Nat.lt_trans hyz.2 hxy.2⟩
+
+theorem each_nonseed_actual_has_strict_sufficient_basis :
+    ∀ w x, actual w x → ¬ seed x →
+      ∃ basis : Fact → Prop, rule basis x ∧
+        (∀ y, basis y → rank y x ∧ actual w y) := by
+  intro w x hx ns
+  cases x with
+  | prior => exact False.elim (ns rfl)
+  | decision =>
+    refine ⟨fun y => y = .prior,rfl,?_⟩
+    intro y hy
+    subst y
+    exact ⟨True.intro,True.intro⟩
+  | alternative b n =>
+    refine ⟨fun y => y = .alternative b (n+1),rfl,?_⟩
+    intro y hy
+    subst y
+    exact ⟨⟨rfl,Nat.lt_succ_self n⟩,hx⟩
+
+theorem actual_choice_total_exclusive (w : Bool) :
+    (actual w (.alternative false 0) ∨ actual w (.alternative true 0)) ∧
+    ¬ (actual w (.alternative false 0) ∧ actual w (.alternative true 0)) := by
+  cases w with
+  | false =>
+    exact ⟨Or.inl rfl,fun h => Bool.noConfusion h.2⟩
+  | true =>
+    exact ⟨Or.inr rfl,fun h => Bool.noConfusion h.1⟩
+
+theorem neutral_is_intersection :
+    ∀ x, neutral x ↔ actual false x ∧ actual true x := by
+  intro x
+  cases x with
+  | prior => exact ⟨fun _ => ⟨True.intro,True.intro⟩,fun _ => True.intro⟩
+  | decision => exact ⟨fun _ => ⟨True.intro,True.intro⟩,fun _ => True.intro⟩
+  | alternative b n =>
+    exact ⟨fun h => False.elim h,fun h => Bool.noConfusion (h.1.symm.trans h.2)⟩
+
+theorem actual_totality_does_not_imply_causal_totality :
+    (∀ w, Closed seed rule (actual w)) ∧
+    (∀ w, actual w .decision) ∧
+    (∀ w, (actual w (.alternative false 0) ∨ actual w (.alternative true 0)) ∧
+      ¬ (actual w (.alternative false 0) ∧ actual w (.alternative true 0))) ∧
+    (∀ w x, actual w x → ¬ seed x →
+      ∃ basis : Fact → Prop, rule basis x ∧
+        (∀ y, basis y → rank y x ∧ actual w y)) ∧
+    (∀ x, ¬ rank x x) ∧
+    (∀ x y z, rank x y → rank y z → rank x z) ∧
+    ¬ (∀ s : Fact → Prop, Closed seed rule s →
+      s (.alternative false 0) ∨ s (.alternative true 0)) := by
+  refine ⟨actual_closed,fun _ => True.intro,actual_choice_total_exclusive,
+    each_nonseed_actual_has_strict_sufficient_basis,strict_rank.1,strict_rank.2,?_⟩
+  intro total
+  cases total neutral neutral_closed with
+  | inl h => exact h
+  | inr h => exact h
+
+end WaslFasl.ChoiceDisjunctionClosure
