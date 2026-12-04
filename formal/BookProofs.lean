@@ -16593,3 +16593,182 @@ theorem calibrated_disclosure_retains_nonmental_ground
     ground w := calibrated w verified
 
 end WaslFasl.WaslFourAuthorRevision
+
+namespace WaslFasl.PreliminariesFoundationalNetwork
+open WaslFasl.ChapterOneEarlyPropositions
+open WaslFasl.PreliminariesTwoAudit
+
+-- The exact selected source list of each actual warrant is retained,
+-- including all joint premises, not merely one branch.
+inductive FullWarrant {A : Type} (sources : A → List A) (right : A → Prop) : A → Prop where
+  | origin {x} : right x → sources x = [] → FullWarrant sources right x
+  | transfer {x} : right x → sources x ≠ [] →
+      (∀ y, y ∈ sources x → FullWarrant sources right y) → FullWarrant sources right x
+
+private def without {A : Type} [DecidableEq A] (x : A) : List A → List A
+  | [] => []
+  | y :: ys => if y = x then ys else y :: without x ys
+
+private theorem without_smaller {A : Type} [DecidableEq A]
+    {x : A} {pool : List A} (member : x ∈ pool) :
+    (without x pool).length < pool.length := by
+  induction pool with
+  | nil => cases member
+  | cons y ys ih =>
+    by_cases same : y = x
+    · rw [without, if_pos same]
+      exact Nat.lt_succ_self _
+    · rw [without, if_neg same]
+      cases member with
+      | head => exact False.elim (same rfl)
+      | tail _ rest => exact Nat.succ_lt_succ (ih rest)
+
+private theorem without_retains_distinct {A : Type} [DecidableEq A]
+    {x y : A} {pool : List A} (different : y ≠ x) (member : y ∈ pool) :
+    y ∈ without x pool := by
+  induction pool with
+  | nil => cases member
+  | cons z zs ih =>
+    by_cases same : z = x
+    · rw [without, if_pos same]
+      cases member with
+      | head => exact False.elim (different same)
+      | tail _ rest => exact rest
+    · rw [without, if_neg same]
+      cases member with
+      | head => exact List.Mem.head _
+      | tail _ rest => exact List.Mem.tail _ (ih rest)
+
+-- Qabli 2, M8, 12-14. Finite coverage and absence of a return path
+-- provide the induction measure. No rank or global leastness is assumed.
+theorem finite_acyclic_full_actual_warrant {A : Type} [DecidableEq A]
+    (sources : A → List A) (right : A → Prop)
+    (acyclic : ∀ x, ¬ SupportPath (fun a b => b ∈ sources a) x x)
+    (sourceRight : ∀ x y, y ∈ sources x → right x → right y)
+    (pool : List A) {x : A}
+    (coverage : ∀ y, (x = y ∨ SupportPath (fun a b => b ∈ sources a) x y) → y ∈ pool)
+    (actual : right x) :
+    FullWarrant sources right x := by
+  suffices claim : ∀ n (remaining : List A) (current : A),
+      remaining.length = n →
+      (∀ y, (current = y ∨ SupportPath (fun a b => b ∈ sources a) current y) →
+        y ∈ remaining) →
+      right current → FullWarrant sources right current by
+    exact claim pool.length pool x rfl coverage actual
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro remaining current size covers holds
+    cases listing : sources current with
+    | nil => exact .origin holds listing
+    | cons first rest =>
+      refine .transfer holds (fun empty => List.noConfusion (listing.symm.trans empty)) ?_
+      intro child edge
+      have shorter : (without current remaining).length < n :=
+        size ▸ without_smaller (covers current (Or.inl rfl))
+      have childCoverage : ∀ y,
+          (child = y ∨ SupportPath (fun a b => b ∈ sources a) child y) →
+          y ∈ without current remaining := by
+        intro y reach
+        have path : SupportPath (fun a b => b ∈ sources a) current y := by
+          cases reach with
+          | inl same => subst y; exact .direct edge
+          | inr onward => exact .extend edge onward
+        have different : y ≠ current := by
+          intro same
+          subst y
+          exact acyclic current path
+        exact without_retains_distinct different (covers y (Or.inr path))
+      exact ih _ shorter _ child rfl childCoverage (sourceRight current child edge holds)
+
+-- The full tree supplies its conclusion in every field preserving the
+-- actual nontransferred rights and the same complete transfer rules.
+theorem full_warrant_in_every_preserving_field {A : Type}
+    {sources : A → List A} {right field : A → Prop}
+    (origins : ∀ x, right x → sources x = [] → field x)
+    (closed : ∀ x, sources x ≠ [] → (∀ y, y ∈ sources x → field y) → field x)
+    {x : A} (proof : FullWarrant sources right x) : field x := by
+  induction proof with
+  | origin actual empty => exact origins _ actual empty
+  | transfer actual nonempty _ inherited => exact closed _ nonempty inherited
+
+theorem full_warrant_reaches_origin {A : Type}
+    {sources : A → List A} {right : A → Prop}
+    {x : A} (proof : FullWarrant sources right x) :
+    ∃ a, right a ∧ sources a = [] ∧ Reaches (fun s t => s ∈ sources t) a x := by
+  induction proof with
+  | origin actual empty => exact ⟨_, actual, empty, .same⟩
+  | @transfer current actual nonempty _ inherited =>
+    cases listing : sources current with
+    | nil => exact False.elim (nonempty listing)
+    | cons first rest =>
+      have member : first ∈ sources current := by
+        rw [listing]
+        exact List.mem_cons_self
+      obtain ⟨a, holds, empty, path⟩ := inherited first member
+      exact ⟨a, holds, empty, .along path member⟩
+
+-- Qabli 3, 2791, 2816: the original material lies inside the complete
+-- actual footprint, not merely in a separately postulated field.
+theorem full_warrant_origin_inside_footprint {A : Type}
+    {sources : A → List A} {right complete : A → Prop}
+    (retains : ∀ x y, complete x → y ∈ sources x → complete y)
+    {x : A} (inside : complete x) (proof : FullWarrant sources right x) :
+    ∃ a, right a ∧ sources a = [] ∧ complete a ∧
+      Reaches (fun s t => s ∈ sources t) a x := by
+  obtain ⟨a, holds, empty, path⟩ := full_warrant_reaches_origin proof
+  have inherited : ∀ {p q : A}, Reaches (fun s t => s ∈ sources t) p q →
+      complete q → complete p := by
+    intro p q chain
+    induction chain with
+    | same => exact id
+    | along _ edge ih => exact fun last => ih (retains _ _ last edge)
+  exact ⟨a, holds, empty, inherited path inside, path⟩
+
+theorem finite_network_proves_foundational_closure {A : Type} [DecidableEq A]
+    (sources : A → List A) (right complete : A → Prop)
+    (acyclic : ∀ x, ¬ SupportPath (fun a b => b ∈ sources a) x x)
+    (sourceRight : ∀ x y, y ∈ sources x → right x → right y)
+    (retains : ∀ x y, complete x → y ∈ sources x → complete y)
+    (pool : List A) {x : A}
+    (coverage : ∀ y, (x = y ∨ SupportPath (fun a b => b ∈ sources a) x y) → y ∈ pool)
+    (actual : right x) (inside : complete x) :
+    ∃ a, right a ∧ sources a = [] ∧ complete a ∧
+      Reaches (fun s t => s ∈ sources t) a x :=
+  full_warrant_origin_inside_footprint retains inside
+    (finite_acyclic_full_actual_warrant sources right acyclic sourceRight pool coverage actual)
+
+end WaslFasl.PreliminariesFoundationalNetwork
+
+namespace WaslFasl.ArityAndErasureAudit
+
+-- Qabli 1, M18: allow earlier names to occur in each proof of material.
+-- All such names can be eliminated simultaneously without assuming their
+-- individual translations directly in the original language.
+inductive RankedNamedProof {Claim Rule Name : Type}
+    (base : Claim → Prop) (premise : Rule → Claim → Prop)
+    (result : Rule → Claim) (material : Name → Claim)
+    (rank : Name → Nat) (bound : Nat) : Claim → Prop where
+  | given {c} : base c → RankedNamedProof base premise result material rank bound c
+  | inferred (r : Rule) :
+      (∀ c, premise r c → RankedNamedProof base premise result material rank bound c) →
+      RankedNamedProof base premise result material rank bound (result r)
+  | named (n : Name) : rank n < bound →
+      RankedNamedProof base premise result material rank bound (material n)
+
+theorem erase_ranked_names_from_all_layers {Claim Rule Name : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {material : Name → Claim} {rank : Name → Nat}
+    (established : ∀ n, RankedNamedProof base premise result material rank (rank n) (material n)) :
+    ∀ bound c, RankedNamedProof base premise result material rank bound c →
+      PriorProof base premise result c := by
+  intro bound
+  induction bound using Nat.strongRecOn with
+  | ind bound previous =>
+    intro c proof
+    induction proof with
+    | given h => exact .given h
+    | inferred rule _ inherited => exact .inferred rule inherited
+    | named n earlier => exact previous (rank n) earlier (material n) (established n)
+
+end WaslFasl.ArityAndErasureAudit
