@@ -1,0 +1,66 @@
+name: Verify Preliminaries Zero source exhaustion
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-source-exhaustion.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify proposed source exhaustion
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def NativeSourceExhaustion' formal/BookProofs.lean
+          cat review/preliminaries-zero-source-exhaustion-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroAudit."
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in ["RecognizedSource","SourcesHaveNativeGrant","NativeSourceExhaustion","exhaustive_source_statute_yields_native_transfer","recognized_sources_have_native_grant","source_grant_exhaustiveness_is_not_native_exhaustion"]:
+                  out.write(prefix+name+"\t6FA7F165 48F4AB91 39EA5054 588C9C41 7DCAC906 4AA61460\tاختبار المقترح ن′ والفرق بين حصر المصادر المعترف بها والحصر التشريعي للأحكام في صورنة الجدول\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار مقدمة انحصار مصادر الحجية المقترحة ن′
+
+          صيغ المقترح على قراءتين. الأولى: كل مصدر معترف به من المصادر الممنوحة. في الصورنة التي يعرف فيها الاعتراف بالإذن الموجب، هذه قضية تعريفية تتحقق حتى عند خلو الجدول، فلا تنتج وجود حكم. الثانية: الحصر تشريعي، أي إن كل مصدر غير مأذون فيه محكوم بالمنع أو الوقف. صورنا هذه القراءة في الجدول الصريح بـ NativeSourceExhaustion، وبرهنا المبرهنة الانتقالية المشروطة بها: نأخذ موردًا بين حالين متميزين؛ فإن حمل حكمًا ثبت الشاهد، وإن خلا تعين أنه غير مأذون، فينتج من فرض الحصر حكم المنع أو الوقف، فيناقض الخلو. هذا تحقيق لفرع الحصر في نموذج الجدول، لا دعوى أن الحصر لا يمكن أن يعمل ضمنيًا، ولا صورنة لجميع معاني ن′ الممكنة. جسر الحكم على المصدر ثابت من الحصر التشريعي، لكن انحصار المصادر المعترف بها وحده لا يثبته. شاهد JointOnly يحقق القراءة الأولى دون الثانية. لا يصح إلحاق ن′ بالمقدمات المبرهنة بمجرد نجاح فحص النتيجة المشروطة، ولم يُضف إلى وورد بوصفه مسلمة أو نتيجة مبرهنة. الدعوى الأصلية محفوظة ولم تغلق. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبرت مقدمة انحصار مصادر الحجية ن′ في قبلي صفر. ثبت التعيين الانتقالي بشرط الحصر التشريعي في صورنة الجدول، وفُصل عن حصر المصادر المعترف بها. نجح فحص {n} تصريحًا. لم يثبت الحصر التشريعي من الأصول السابقة؛ لا اعتماد مسلمة جديدة ولا تعديل وورد ولا إغلاق. [التحقيق](preliminaries-zero.md#اختبار-مقدمة-انحصار-مصادر-الحجية-المقترحة-ن).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify the proposed source exhaustion argument without admitting its premise"
+          git push origin HEAD:refs/heads/main
