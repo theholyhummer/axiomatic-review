@@ -16700,3 +16700,73 @@ theorem mental_external_separation_does_not_supply_systemic_witness :
     fun _ h => False.elim h, fun ⟨_, h, _⟩ => h⟩
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.MentalRelation
+
+-- Q1 step 45 retains the identities of the two mental terms.
+-- Q16 steps 30-37 retain their determinate relational roles.
+-- Equal external absence does not make these roles interchangeable
+-- within the very same presentation.
+theorem distinct_uninstantiated_mental_roles_need_not_be_symmetric :
+    ∃ (taking : Taking Unit Bool Unit) (registry : Bool → Unit → Prop),
+      false ≠ true ∧
+      ActualInTaking taking false ∧ ActualInTaking taking true ∧
+      ¬ ExternallyInstantiated registry false ∧
+      ¬ ExternallyInstantiated registry true ∧
+      Endpoint taking .whatTo false ∧
+      ¬ Endpoint taking .whatTo true := by
+  let taking : Taking Unit Bool Unit := ⟨(), (), .connects false true⟩
+  let registry : Bool → Unit → Prop := fun _ _ => False
+  have first : Endpoint taking .whatTo false := Occupies.whatTo false true
+  have second : Endpoint taking .whatBy true := Occupies.whatBy false true
+  have absent (t : Bool) : ¬ ExternallyInstantiated registry t := by
+    rintro ⟨_, h⟩
+    exact h
+  have wrong : ¬ Endpoint taking .whatTo true := by
+    intro h
+    change Occupies (.connects false true) .whatTo true at h
+    cases h
+  have hfirst := uninstantiated_title_retains_mental_role first (absent false)
+  have hsecond := uninstantiated_title_retains_mental_role second (absent true)
+  exact ⟨taking, registry, by decide, hfirst.1, hsecond.1,
+    hfirst.2, hsecond.2, first, wrong⟩
+
+-- The exact requested composition, with the original missing universal
+-- bridge exposed as an input rather than supplied as an axiom.
+theorem t19_composition_from_universal_t18
+    {Act Term Respect Entity : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop}
+    (N : Term → Prop)
+    (t18 : ∀ t, ActualInTaking taking t → N t)
+    (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term) :
+    ¬ SystemNec N (ExternallyInstantiated registry) := by
+  have subject := uninstantiated_title_retains_mental_role occupied absent
+  exact t19_from_uninstantiated_subject occupied subject.2 N (t18 term subject.1)
+
+-- Nonempty systemic standing does not repair the missing bridge:
+-- the uninstantiated title may be outside N even when a different
+-- systemic subject is externally instantiated.
+theorem nonempty_systemic_domain_does_not_supply_q8_bridge :
+    ∃ (taking : Taking Unit Bool Unit) (registry : Bool → Unit → Prop)
+      (N : Bool → Prop),
+      ActualInTaking taking false ∧ ¬ ExternallyInstantiated registry false ∧
+      N true ∧ SystemNec N (ExternallyInstantiated registry) ∧
+      ¬ (∀ t, ActualInTaking taking t → N t) := by
+  let taking : Taking Unit Bool Unit := ⟨(), (), .connects false true⟩
+  let registry : Bool → Unit → Prop := fun t _ => t = true
+  let N : Bool → Prop := fun t => t = true
+  have actual : ActualInTaking taking false :=
+    ⟨.whatTo, Occupies.whatTo false true⟩
+  have absent : ¬ ExternallyInstantiated registry false := by
+    rintro ⟨_, h⟩
+    exact Bool.noConfusion h
+  refine ⟨taking, registry, N, actual, absent, rfl, ?_, ?_⟩
+  · intro t h
+    exact ⟨(), h⟩
+  · intro bridge
+    exact Bool.noConfusion (bridge false actual)
+
+end WaslFasl.WaslFourDirectTransportAudit
