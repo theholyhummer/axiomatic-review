@@ -17121,3 +17121,115 @@ theorem native_admission_iff_two_readings (s : System) (c : Case) (v : Bool) :
   native_assignment_iff_two_defaults (s.ownAdmission c) false true v (fun h => nomatch h)
 
 end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+-- A single internal evidential law: unavailable evidence suspends judgment;
+-- available evidence distinguishes true and false contents.
+def truthOfCase : Case → Prop := fun c => c ≠ .excluded
+
+def internalEvidenceStatus : Stage → Case → Status
+  | .initial, _ => .suspended
+  | .later, .excluded => .rejected
+  | .later, _ => .fixed
+
+def EvidentialDirect : System :=
+  { JointOnly with status := internalEvidenceStatus }
+
+def EvidentialTransfer : System :=
+  { EvidentialDirect with
+    transfer := fun ps c =>
+      match c with
+      | .target => if ps == [.source] then some .permits else none
+      | _ => none }
+
+def directEvidence (stage : Stage) (c : Case) : Prop :=
+  internalEvidenceStatus stage c = .fixed
+
+theorem direct_evidence_is_factive (stage : Stage) (c : Case) :
+    directEvidence stage c → truthOfCase c := by
+  intro evidence opposite
+  cases opposite
+  cases stage <;> exact nomatch evidence
+
+theorem every_case_varies_under_same_evidential_law (c : Case) :
+    EvidentialDirect.status .initial c ≠ EvidentialDirect.status .later c := by
+  cases c <;> decide
+
+-- General sufficiency of a genuinely internal source law: if an internal
+-- policy assigns a decision to each candidate source, a judgment of
+-- ineligibility of a transferred source is a negative transfer ruling.
+-- Here the source-law bridge must be justified by the actual internal law.
+theorem native_source_refusal_yields_transfer {s : System}
+    (sourceAllowed : List Case → Case → Bool)
+    (law : ∀ ps c, sourceAllowed ps c = false →
+      s.transfer ps c = some .forbids)
+    (ps : List Case) (c : Case)
+    (refused : sourceAllowed ps c = false) :
+    DeterminateTransfer s :=
+  ⟨ps, c, .forbids, law ps c refused⟩
+
+-- On these two internal policies the actual entitlements coincide,
+-- including at the stage of universal suspension. The positive policy
+-- permits a genuine distinct-source inference but adds no new right.
+theorem evidential_transfer_adds_no_right (stage : Stage) {c : Case}
+    (proof : Entitlement EvidentialTransfer (directEvidence stage) c) :
+    directEvidence stage c := by
+  induction proof with
+  | original ground => exact ground
+  | @transferred earlier remaining later _ _ grant ihFirst _ =>
+    cases stage with
+    | initial => exact nomatch ihFirst
+    | later =>
+      cases later with
+      | source => rfl
+      | target => rfl
+      | alternative => rfl
+      | excluded => exact nomatch grant
+
+theorem evidential_policies_agree_on_all_actual_rights (stage : Stage) (c : Case) :
+    Entitlement EvidentialTransfer (directEvidence stage) c ↔
+      Entitlement EvidentialDirect (directEvidence stage) c := by
+  have silent : ¬ DeterminateTransfer EvidentialDirect := by
+    rintro ⟨_, _, _, ruling⟩
+    exact nomatch ruling
+  constructor
+  · intro acquired
+    exact .original (evidential_transfer_adds_no_right stage acquired)
+  · intro acquired
+    exact .original ((silent_transfer_derivations_iff_original silent c).mp acquired)
+
+theorem factive_direct_and_transferred_systems_agree :
+    DeterminateContent EvidentialDirect ∧
+    DeterminateAdmission EvidentialDirect ∧
+    JointReliance EvidentialDirect ∧
+    (∀ c, EvidentialDirect.status .initial c ≠ EvidentialDirect.status .later c) ∧
+    (∀ stage c, Entitlement EvidentialDirect (directEvidence stage) c →
+      truthOfCase c) ∧
+    (∀ stage c, Entitlement EvidentialTransfer (directEvidence stage) c →
+      truthOfCase c) ∧
+    (∀ stage c, Entitlement EvidentialTransfer (directEvidence stage) c ↔
+      Entitlement EvidentialDirect (directEvidence stage) c) ∧
+    EvidentialTransfer.content = EvidentialDirect.content ∧
+    EvidentialTransfer.status = EvidentialDirect.status ∧
+    EvidentialTransfer.ownAdmission = EvidentialDirect.ownAdmission ∧
+    EvidentialTransfer.jointAdmission = EvidentialDirect.jointAdmission ∧
+    EvidentialTransfer.transfer [.source] .target = some .permits ∧
+    ¬ DeterminateTransfer EvidentialDirect := by
+  have silent : ¬ DeterminateTransfer EvidentialDirect := by
+    rintro ⟨_, _, _, ruling⟩
+    exact nomatch ruling
+  refine ⟨by unfold DeterminateContent; decide,
+    Or.inl ⟨.source, true, rfl⟩,
+    strong_local_determinations_without_transfer.2.2.2.1,
+    every_case_varies_under_same_evidential_law,
+    ?_, ?_, evidential_policies_agree_on_all_actual_rights,
+    rfl, rfl, rfl, rfl, rfl, silent⟩
+  · intro stage c acquired
+    exact direct_evidence_is_factive stage c
+      ((silent_transfer_derivations_iff_original silent c).mp acquired)
+  · intro stage c acquired
+    exact direct_evidence_is_factive stage c
+      (evidential_transfer_adds_no_right stage acquired)
+
+end WaslFasl.PreliminariesZeroAudit
