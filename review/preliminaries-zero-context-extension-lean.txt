@@ -21,20 +21,20 @@ theorem completion_preserves_assigned_admission (s : System)
     (c : Case) (v : Bool) (h : s.ownAdmission c = some v) :
     (completeDeterminations s).ownAdmission c = some v := by
   change some ((s.ownAdmission c).getD false) = some v
-  rw [h]
+  rw [h] <;> rfl
 
 theorem completion_preserves_assigned_joint_admission (s : System)
     (ps : List Case) (v : Bool) (h : s.jointAdmission ps = some v) :
     (completeDeterminations s).jointAdmission ps = some v := by
   change some ((s.jointAdmission ps).getD false) = some v
-  rw [h]
+  rw [h] <;> rfl
 
 theorem completion_preserves_assigned_transfer (s : System)
     (ps : List Case) (c : Case) (v : Ruling)
     (h : s.transfer ps c = some v) :
     (completeDeterminations s).transfer ps c = some v := by
   change some ((s.transfer ps c).getD .forbids) = some v
-  rw [h]
+  rw [h] <;> rfl
 
 theorem conservative_extension_all_four_and_alternative_contexts
     (s : System) (semantic : DeterminateContent s) :
