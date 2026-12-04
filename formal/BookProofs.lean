@@ -15249,3 +15249,107 @@ theorem counterexample_to_wellfoundedness_from_completed_totality :
   exact ⟨⟨rfl,rfl⟩,fun h => Bool.noConfusion h.1⟩
 
 end WaslFasl.CompletedRegressIndependence
+
+namespace WaslFasl.IntentionalLawFixedPointAudit
+
+-- Exact condition on a selector which is required to survive every
+-- permitted transformation of the prior material and its law.
+theorem invariant_unique_selection_iff_common_fixed_point
+    {A S : Type} (move : S → A → A) (chosen : A) :
+    (∃ select : A → Prop, select chosen ∧
+      (∀ x, select x → x = chosen) ∧
+      (∀ s x, select x → select (move s x))) ↔
+    (∀ s, move s chosen = chosen) := by
+  constructor
+  · rintro ⟨select, selected, unique, preserved⟩ s
+    exact unique (move s chosen) (preserved s chosen selected)
+  · intro fixed
+    refine ⟨fun x => x = chosen, rfl, fun _ hx => hx, ?_⟩
+    intro s x hx
+    exact (congrArg (move s) hx).trans (fixed s)
+
+theorem moved_point_excludes_unique_invariant_selection
+    {A S : Type} (move : S → A → A) (chosen : A)
+    (s : S) (different : move s chosen ≠ chosen) :
+    ¬ (∃ select : A → Prop, select chosen ∧
+      (∀ x, select x → x = chosen) ∧
+      (∀ q x, select x → select (move q x))) := by
+  intro selected
+  exact different ((invariant_unique_selection_iff_common_fixed_point move chosen).mp selected s)
+
+-- A law can select an individual by order alone, without a name for it.
+def Greatest {A : Type} (le : A → A → Prop) (eligible : A → Prop)
+    (a : A) : Prop :=
+  eligible a ∧ ∀ x, eligible x → le x a
+
+theorem greatest_is_unique {A : Type} (le : A → A → Prop)
+    (eligible : A → Prop)
+    (antisymm : ∀ x y, le x y → le y x → x = y)
+    (a b : A) (ha : Greatest le eligible a) (hb : Greatest le eligible b) :
+    a = b :=
+  antisymm a b (hb.2 a ha.1) (ha.2 b hb.1)
+
+theorem structural_law_preserved_by_involutive_order_transport
+    {A : Type} (le : A → A → Prop) (eligible : A → Prop)
+    (move : A → A) (inverse : ∀ a, move (move a) = a)
+    (eligiblePreserved : ∀ a, eligible a → eligible (move a))
+    (orderPreserved : ∀ a b, le a b → le (move a) (move b))
+    (a : A) (ha : Greatest le eligible a) :
+    Greatest le eligible (move a) := by
+  refine ⟨eligiblePreserved a ha.1, ?_⟩
+  intro b hb
+  have edge := orderPreserved (move b) a (ha.2 (move b) (eligiblePreserved b hb))
+  rw [inverse b] at edge
+  exact edge
+
+theorem structural_selection_is_fixed_by_every_such_transport
+    {A : Type} (le : A → A → Prop) (eligible : A → Prop)
+    (antisymm : ∀ x y, le x y → le y x → x = y)
+    (move : A → A) (inverse : ∀ a, move (move a) = a)
+    (eligiblePreserved : ∀ a, eligible a → eligible (move a))
+    (orderPreserved : ∀ a b, le a b → le (move a) (move b))
+    (a : A) (ha : Greatest le eligible a) :
+    move a = a :=
+  greatest_is_unique le eligible antisymm (move a) a
+    (structural_law_preserved_by_involutive_order_transport
+      le eligible move inverse eligiblePreserved orderPreserved a ha) ha
+
+-- Audit model: a structural law (not a constant naming the target)
+-- selects the greatest eligible item of a fixed earlier mental field.
+def PastEligible (n : Nat) : Prop := 0 < n ∧ n < 3
+
+def LawSelected (n : Nat) : Prop := Greatest (fun x y : Nat => x ≤ y) PastEligible n
+
+theorem past_greatest_exists : LawSelected 2 := by
+  refine ⟨⟨by decide, by decide⟩, ?_⟩
+  intro n hn
+  exact Nat.le_of_lt_succ hn.2
+
+theorem past_law_is_uniquely_determining :
+    ∀ n, LawSelected n → n = 2 := by
+  intro n hn
+  exact greatest_is_unique (fun x y : Nat => x ≤ y) PastEligible
+    (fun _ _ hab hba => Nat.le_antisymm hab hba) n 2 hn past_greatest_exists
+
+-- The same law determines the same earlier mental target for two distinct
+-- acts. Strict priority and an actual nonmental predecessor of every
+-- mental item hold simultaneously. No metaphysical premise is postulated.
+theorem fixed_structural_law_compatible_with_mental_target :
+    WellFounded (fun x y : Nat => x < y) ∧
+    (∀ n : Nat, 0 < n → ∃ g : Nat, ¬ 0 < g ∧ g < n) ∧
+    (∃ a b : Nat, PastEligible a ∧ PastEligible b ∧ a ≠ b) ∧
+    (∃ target : Nat, LawSelected target ∧
+      (∀ t, LawSelected t → t = target) ∧
+      0 < target ∧ target < 3 ∧ target < 5 ∧
+      (3 : Nat) ≠ 5 ∧
+      ¬ (∃ t : Nat, LawSelected t ∧ ¬ 0 < t)) := by
+  refine ⟨Nat.lt_wfRel.wf, ?_, ?_, ?_⟩
+  · intro n hn
+    exact ⟨0, by decide, hn⟩
+  · exact ⟨1, 2, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩, by decide⟩
+  · refine ⟨2, past_greatest_exists, past_law_is_uniquely_determining,
+      by decide, by decide, by decide, by decide, ?_⟩
+    rintro ⟨t, selected, nonmental⟩
+    exact nonmental selected.1.1
+
+end WaslFasl.IntentionalLawFixedPointAudit
