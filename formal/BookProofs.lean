@@ -16901,3 +16901,83 @@ theorem authorized_premise_use_and_warrant_yield_both
     ⟨earlier :: remaining, later, .permits, grant⟩⟩
 
 end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+-- A completion adds only negative judgments to undecided entries.
+-- It does not identify original silence with an original prohibition.
+def completeDeterminations (s : System) : System :=
+  { s with
+    ownAdmission := fun c => some ((s.ownAdmission c).getD false)
+    jointAdmission := fun ps => some ((s.jointAdmission ps).getD false)
+    transfer := fun ps c => some ((s.transfer ps c).getD .forbids) }
+
+theorem completion_preserves_positive_transfer (s : System)
+    (ps : List Case) (c : Case) :
+    (completeDeterminations s).transfer ps c = some .permits ↔
+      s.transfer ps c = some .permits := by
+  change some ((s.transfer ps c).getD .forbids) = some .permits ↔
+    s.transfer ps c = some .permits
+  cases s.transfer ps c with
+  | none =>
+    constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
+
+theorem completion_preserves_positive_admission (s : System) (c : Case) :
+    (completeDeterminations s).ownAdmission c = some true ↔
+      s.ownAdmission c = some true := by
+  change some ((s.ownAdmission c).getD false) = some true ↔
+    s.ownAdmission c = some true
+  cases s.ownAdmission c with
+  | none => constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
+
+theorem completion_preserves_positive_joint_admission (s : System) (ps : List Case) :
+    (completeDeterminations s).jointAdmission ps = some true ↔
+      s.jointAdmission ps = some true := by
+  change some ((s.jointAdmission ps).getD false) = some true ↔
+    s.jointAdmission ps = some true
+  cases s.jointAdmission ps with
+  | none => constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
+
+theorem entitlement_transport_under_preserved_permissions
+    {s t : System} {direct : Case → Prop}
+    (preserve : ∀ ps c, s.transfer ps c = some .permits →
+      t.transfer ps c = some .permits) {c : Case}
+    (proof : Entitlement s direct c) : Entitlement t direct c := by
+  induction proof with
+  | original ground => exact .original ground
+  | transferred _ _ ruling ihFirst ihRemaining =>
+    exact .transferred ihFirst ihRemaining (preserve _ _ ruling)
+
+theorem conservative_completion_preserves_all_derived_rights (s : System)
+    (direct : Case → Prop) (c : Case) :
+    Entitlement (completeDeterminations s) direct c ↔ Entitlement s direct c := by
+  constructor
+  · exact entitlement_transport_under_preserved_permissions
+      (fun ps t h => (completion_preserves_positive_transfer s ps t).mp h)
+  · exact entitlement_transport_under_preserved_permissions
+      (fun ps t h => (completion_preserves_positive_transfer s ps t).mpr h)
+
+theorem conservative_completion_has_all_four_determinations (s : System)
+    (semantic : DeterminateContent s) :
+    DeterminateContent (completeDeterminations s) ∧
+      DeterminateAdmission (completeDeterminations s) ∧
+      DeterminateStatus (completeDeterminations s) ∧
+      DeterminateTransfer (completeDeterminations s) ∧
+      (completeDeterminations s).content = s.content ∧
+      (completeDeterminations s).status = s.status := by
+  exact ⟨semantic, Or.inl ⟨.source, _, rfl⟩,
+    ⟨.initial, .source, _, rfl⟩, ⟨[.source], .target, _, rfl⟩, rfl, rfl⟩
+
+theorem completion_is_extension_not_proof_of_original_transfer :
+    DeterminateTransfer (completeDeterminations JointOnly) ∧
+      ¬ DeterminateTransfer JointOnly ∧
+      (∀ direct c, Entitlement (completeDeterminations JointOnly) direct c ↔
+        Entitlement JointOnly direct c) := by
+  exact ⟨⟨[.source], .target, .forbids, rfl⟩,
+    strong_local_determinations_without_transfer.2.2.2.2.2,
+    conservative_completion_preserves_all_derived_rights JointOnly⟩
+
+end WaslFasl.PreliminariesZeroAudit
