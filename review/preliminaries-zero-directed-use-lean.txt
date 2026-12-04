@@ -1,0 +1,58 @@
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+-- Directed gating of the later assessment by the earlier assessment.
+-- This is a rule of status, not a rule granting the earlier case's right
+-- to the later one.
+def statusGate : Status → Status
+  | .fixed => .fixed
+  | _ => .suspended
+
+def DirectedLocal : System :=
+  { JointOnly with
+    status := fun stage subject =>
+      match subject with
+      | .target => statusGate (JointOnly.status stage .source)
+      | other => JointOnly.status stage other }
+
+theorem directed_status_gate_with_original_entitlements :
+    DeterminateContent DirectedLocal ∧
+    DeterminateAdmission DirectedLocal ∧
+    (∀ stage, DirectedLocal.status stage .target =
+      statusGate (DirectedLocal.status stage .source)) ∧
+    DirectedLocal.status .initial .source ≠ DirectedLocal.status .later .source ∧
+    DirectedLocal.status .initial .target ≠ DirectedLocal.status .later .target ∧
+    (∃ direct : Case → Prop,
+      direct .source ∧ direct .target ∧
+      (∀ subject, Entitlement DirectedLocal direct subject ↔ direct subject)) ∧
+    ¬ DeterminateTransfer DirectedLocal := by
+  have silent : ¬ DeterminateTransfer DirectedLocal := by
+    rintro ⟨premises, later, ruling, assigned⟩
+    exact nomatch assigned
+  let direct : Case → Prop := fun subject =>
+    DirectedLocal.status .later subject = .fixed ∧
+      DirectedLocal.ownAdmission subject = some true
+  refine ⟨by unfold DeterminateContent; decide,
+    Or.inl ⟨.source, true, rfl⟩, fun _ => rfl, ?_, ?_,
+    ⟨direct, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ?_⟩, silent⟩
+  · change Status.suspended ≠ Status.fixed
+    decide
+  · change Status.suspended ≠ Status.fixed
+    decide
+  · intro subject
+    exact silent_transfer_derivations_iff_original
+      (s := DirectedLocal) (direct := direct) silent subject
+
+-- Q0.4: use as an authorized premise entails eligibility in the same
+-- respect. If the use grants a right, the transition is witnessed too.
+-- The two hypotheses distinguish the actual internal judgments; an
+-- external logical validity does not assign either judgment to s.
+theorem authorized_premise_use_and_warrant_yield_both
+    {s : System} {earlier later : Case} {remaining : List Case}
+    (admitted : s.jointAdmission (earlier :: remaining) = some true)
+    (grant : s.transfer (earlier :: remaining) later = some .permits) :
+    DeterminateAdmission s ∧ DeterminateTransfer s :=
+  ⟨joint_eligibility_witnesses_admission admitted,
+    ⟨earlier :: remaining, later, .permits, grant⟩⟩
+
+end WaslFasl.PreliminariesZeroAudit
