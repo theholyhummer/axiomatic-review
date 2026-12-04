@@ -15020,3 +15020,134 @@ theorem same_past_admits_distinct_new_target_selections
     rfl, rfl, different⟩
 
 end WaslFasl.IntentionalPastExtension
+
+namespace WaslFasl.CausalSaturationClosure
+
+-- m6 taken in its maximal literal sense: every collection containing
+-- every real dependency is sufficient, even if the collection is empty.
+theorem complete_collection_from_saturation {A W : Type}
+    (actual : W → A → Prop) (needs : W → A → A → Prop)
+    (sufficient : W → (A → Prop) → A → Prop)
+    (m6 : ∀ w x, actual w x → ∀ j : A → Prop,
+      (∀ y, needs w y x → j y) → sufficient w j x)
+    (w : W) (x : A) (hx : actual w x) :
+    sufficient w (fun y => needs w y x) x := by
+  exact m6 w x hx _ (fun _ hy => hy)
+
+-- No premise about the sufficiency of a root, occurrence of a
+-- determinant, origin of a fact, or invariance of the past is used.
+theorem saturation_and_wellfoundedness_entail_invariance {A W : Type}
+    (actual : W → A → Prop) (needs : W → A → A → Prop)
+    (sufficient : W → (A → Prop) → A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (m6 : ∀ w x, actual w x → ∀ j : A → Prop,
+      (∀ y, needs w y x → j y) → sufficient w j x)
+    (m7 : ∀ w v x (j : A → Prop), sufficient w j x →
+      (∀ y, j y → actual v y) → actual v x)
+    (realNeeds : ∀ w x y, actual w x → needs w y x →
+      actual w y ∧ rank y x) :
+    ∀ x w v, actual w x → actual v x := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro w v hx
+    apply m7 w v x (fun y => needs w y x)
+      (complete_collection_from_saturation actual needs sufficient m6 w x hx)
+    intro y hy
+    exact ih y (realNeeds w x y hx hy).2 w v (realNeeds w x y hx hy).1
+
+theorem no_dependencies_implies_invariant_actuality {A W : Type}
+    (actual : W → A → Prop) (needs : W → A → A → Prop)
+    (sufficient : W → (A → Prop) → A → Prop)
+    (m6 : ∀ w x, actual w x → ∀ j : A → Prop,
+      (∀ y, needs w y x → j y) → sufficient w j x)
+    (m7 : ∀ w v x (j : A → Prop), sufficient w j x →
+      (∀ y, j y → actual v y) → actual v x)
+    (w : W) (x : A) (hx : actual w x) (root : ∀ y, ¬ needs w y x) :
+    ∀ v, actual v x := by
+  intro v
+  exact m7 w v x (fun _ => False)
+    (m6 w x hx _ (fun y hy => root y hy)) (fun _ h => False.elim h)
+
+theorem saturation_iff_all_dependencies_sufficient {A W : Type}
+    (actual : W → A → Prop) (needs : W → A → A → Prop)
+    (sufficient : W → (A → Prop) → A → Prop)
+    (monotone : ∀ w x (j k : A → Prop), sufficient w j x →
+      (∀ y, j y → k y) → sufficient w k x) :
+    (∀ w x, actual w x → ∀ j : A → Prop,
+      (∀ y, needs w y x → j y) → sufficient w j x) ↔
+    (∀ w x, actual w x → sufficient w (fun y => needs w y x) x) := by
+  constructor
+  · intro sat w x hx
+    exact complete_collection_from_saturation actual needs sufficient sat w x hx
+  · intro all w x hx j covered
+    exact monotone w x _ j (all w x hx) covered
+
+-- This finite test preserves every necessary nonempty dependency,
+-- but does not validate the maximal reading of m6.
+def present (w x : Bool) : Prop := x = false ∨ w = true
+def dependency (y x : Bool) : Prop := y = false ∧ x = true
+def sufficientSet (j : Bool → Prop) (x : Bool) : Prop :=
+  ∀ w : Bool, (∀ y, j y → present w y) → present w x
+
+theorem dependency_wf : WellFounded dependency := by
+  have root : Acc dependency false := by
+    constructor
+    intro y hy
+    exact False.elim (Bool.noConfusion hy.2)
+  constructor
+  intro x
+  cases x with
+  | false => exact root
+  | true =>
+    constructor
+    intro y hy
+    have e := hy.1
+    subst y
+    exact root
+
+theorem all_necessary_dependencies_can_be_present_without_sufficiency :
+    WellFounded dependency ∧
+    (∀ w x y, present w x → dependency y x → present w y) ∧
+    (∃ y, dependency y true) ∧ present true true ∧
+    (∀ y, dependency y true → present false y) ∧
+    ¬ sufficientSet (fun y => dependency y true) true := by
+  refine ⟨dependency_wf,?_,⟨false,rfl,rfl⟩,Or.inr rfl,?_,?_⟩
+  · intro _ _ _ _ hy
+    exact Or.inl hy.1
+  · intro _ hy
+    exact Or.inl hy.1
+  · intro s
+    have h := s false (fun _ hy => Or.inl hy.1)
+    cases h with
+    | inl e => exact Bool.noConfusion e
+    | inr e => exact Bool.noConfusion e
+
+-- The maximal reading of m6 does not itself establish a
+-- well-founded order: every member of an infinite chain can have
+-- its own fully sufficient collection.
+def chainActual (w : Bool) (_ : Nat) : Prop := w = true
+def chainNeeds (y x : Nat) : Prop := y = x + 1
+
+theorem chain_complete_without_wellfoundedness :
+    (∀ w x y, chainActual w x → chainNeeds y x → chainActual w y) ∧
+    (∀ x (j : Nat → Prop), (∀ y, chainNeeds y x → j y) →
+      ∀ v, (∀ y, j y → chainActual v y) → chainActual v x) ∧
+    (∀ x, ¬ chainNeeds x x) ∧
+    ¬ WellFounded chainNeeds ∧
+    chainActual true 0 ∧ ¬ chainActual false 0 := by
+  refine ⟨?_,?_,?_,?_,rfl,fun h => Bool.noConfusion h⟩
+  · intro _ _ _ h _
+    exact h
+  · intro x j covered v all
+    exact all (x + 1) (covered (x + 1) rfl)
+  · intro x eq
+    exact (Nat.ne_of_lt (Nat.lt_succ_self x)) eq
+  · intro wf
+    have no : ∀ x : Nat, False := by
+      intro x
+      induction x using wf.induction with
+      | h x ih => exact ih (x + 1) rfl
+    exact no 0
+
+end WaslFasl.CausalSaturationClosure
