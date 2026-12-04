@@ -12,7 +12,8 @@ theorem uniform_original_grounds_make_all_transfer_policies_conservative
     induction acquired with
     | original ground => exact ground
     | transferred _ _ _ ihFirst _ => exact ihFirst
-  · exact Entitlement.original
+  · intro ground
+    exact Entitlement.original (s := s) (direct := fun _ => P) (subject := c) ground
 
 def synchronizedGround (stage : Stage) (_ : Case) : Prop :=
   match stage with
