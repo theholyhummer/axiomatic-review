@@ -68,3 +68,5 @@ jobs:
           git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
           git commit -m "Verify conservative completion and preservation of derived epistemic rights"
           git push origin HEAD:refs/heads/main
+
+# Retry with direct constructor elimination, without propext.
