@@ -16,22 +16,27 @@ theorem completion_preserves_positive_transfer (s : System)
   change some ((s.transfer ps c).getD .forbids) = some .permits ↔
     s.transfer ps c = some .permits
   cases s.transfer ps c with
-  | none => simp [Option.getD]
-  | some v => simp [Option.getD]
+  | none =>
+    constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
 
 theorem completion_preserves_positive_admission (s : System) (c : Case) :
     (completeDeterminations s).ownAdmission c = some true ↔
       s.ownAdmission c = some true := by
   change some ((s.ownAdmission c).getD false) = some true ↔
     s.ownAdmission c = some true
-  cases s.ownAdmission c <;> simp [Option.getD]
+  cases s.ownAdmission c with
+  | none => constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
 
 theorem completion_preserves_positive_joint_admission (s : System) (ps : List Case) :
     (completeDeterminations s).jointAdmission ps = some true ↔
       s.jointAdmission ps = some true := by
   change some ((s.jointAdmission ps).getD false) = some true ↔
     s.jointAdmission ps = some true
-  cases s.jointAdmission ps <;> simp [Option.getD]
+  cases s.jointAdmission ps with
+  | none => constructor <;> intro h <;> cases h
+  | some v => exact Iff.rfl
 
 theorem entitlement_transport_under_preserved_permissions
     {s t : System} {direct : Case → Prop}
