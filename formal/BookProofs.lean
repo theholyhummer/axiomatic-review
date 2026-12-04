@@ -16515,3 +16515,103 @@ theorem redundant_rank_not_wellfounded : ¬ WellFounded redundantRank := by
   exact no 1 (fun e => Nat.noConfusion e)
 
 end WaslFasl.CausalGenerationClosure
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.PropositionTwentyThreeRepair
+open WaslFasl.IntentionalStandingTransport
+open WaslFasl.PrimitiveIdentitySymmetry
+
+-- Internal standing only; this deliberately does not claim that mixed
+-- standing/target relations are internal observations.
+def internalTest {S C : Type} :
+    Sum S (S × S) → GroundingProfile (Sum S C) → Prop
+  | .inl t, p => p.present (.inl t)
+  | .inr tu, p => p.grounds (.inl tu.1) (.inl tu.2)
+
+theorem t18_internal_formula_no_designation
+    {S C : Type} [DecidableEq C]
+    (base : GroundingProfile (Sum S C)) (theory : GroundingFormula → Prop)
+    (admitted : base.models theory) (s : S) (c d : C)
+    (different : c ≠ d)
+    (points : base.grounds (.inr c) (.inl s))
+    (unique : ∀ e, base.grounds (.inr e) (.inl s) → e = c) :
+    ¬ ∃ f : EvidenceFormula (Sum S (S × S)),
+      ∀ p : GroundingProfile (Sum S C), p.models theory →
+        (eval internalTest p f ↔ p.grounds (.inr c) (.inl s)) := by
+  intro h
+  obtain ⟨f, defines⟩ := h
+  obtain ⟨alt, admittedAlt, hp, hg, _, _, noOld⟩ :=
+    transport_changes_target_while_fixing_all_standing
+      base theory admitted s c d different points unique
+  have same : ∀ i, internalTest i base ↔ internalTest i alt := by
+    intro i
+    cases i with
+    | inl t => exact (hp t).symm
+    | inr tu => exact (hg tu.1 tu.2).symm
+  have hbase := (defines base admitted).mpr points
+  have halt := (formula_invariance internalTest base alt same f).mp hbase
+  exact noOld ((defines alt admittedAlt).mp halt)
+
+-- The factorisation contradiction is equality of numerical targets.
+theorem t18_internal_factorisation_refuted
+    {S C : Type} [DecidableEq C]
+    (base : GroundingProfile (Sum S C)) (theory : GroundingFormula → Prop)
+    (admitted : base.models theory) (s : S) (c d : C)
+    (different : c ≠ d)
+    (points : base.grounds (.inr c) (.inl s))
+    (unique : ∀ e, base.grounds (.inr e) (.inl s) → e = c)
+    (D : GroundingProfile (Sum S C) → C)
+    (invariant : ∀ p q, (∀ i, internalTest i p ↔ internalTest i q) → D p = D q) :
+    ¬ (∀ p : GroundingProfile (Sum S C), p.models theory →
+      ∀ e, p.grounds (.inr e) (.inl s) → D p = e) := by
+  intro determines
+  obtain ⟨alt, admittedAlt, hp, hg, changed, _, _⟩ :=
+    transport_changes_target_while_fixing_all_standing
+      base theory admitted s c d different points unique
+  have same : ∀ i, internalTest i base ↔ internalTest i alt := by
+    intro i
+    cases i with
+    | inl t => exact (hp t).symm
+    | inr tu => exact (hg tu.1 tu.2).symm
+  exact different ((determines base admitted c points).symm.trans
+    ((invariant base alt same).trans (determines alt admittedAlt d changed)))
+
+-- Q16 25-37: including an already distinguishing mixed relation
+-- in the preserved material forbids this very reference transport.
+theorem mixed_relation_preservation_blocks_transport
+    {S C : Type} (base alt : GroundingProfile (Sum S C))
+    (s : S) (c d : C) (different : c ≠ d)
+    (points : base.grounds (.inr c) (.inl s))
+    (uniqueAlt : ∀ e, alt.grounds (.inr e) (.inl s) → e = d) :
+    ¬ (∀ e, base.grounds (.inr e) (.inl s) ↔
+      alt.grounds (.inr e) (.inl s)) := by
+  intro preserved
+  exact different (uniqueAlt c ((preserved c).mp points))
+
+-- Q8 14-17: the impossibility of external instantiation supplies
+-- absence. Membership of the very same subject in N remains explicit.
+def SystemNec {X : Type} (N A : X → Prop) : Prop :=
+  ∀ x, N x → A x
+
+theorem t19_uniform_nonentailment
+    {X : Type} (N A : X → Prop) (w : X)
+    (systemic : N w) (impossibleExternal : A w → False) :
+    ¬ SystemNec N A := by
+  intro necessary
+  exact impossibleExternal (necessary w systemic)
+
+-- The requested pointwise reading is stronger than uniform
+-- nonentailment if necessity is indexed by the individual.
+theorem witness_does_not_refute_each_instance :
+    ∃ (N A : Bool → Prop),
+      (∃ w, N w ∧ ¬ A w) ∧
+      ¬ SystemNec N A ∧
+      ¬ (∀ x, ¬ (N x → A x)) := by
+  refine ⟨fun _ => True, fun x => x = true, ?_, ?_, ?_⟩
+  · exact ⟨false, True.intro, fun h => Bool.noConfusion h⟩
+  · exact t19_uniform_nonentailment _ _ false True.intro
+      (fun h => Bool.noConfusion h)
+  · intro h
+    exact h true (fun _ => rfl)
+
+end WaslFasl.WaslFourDirectTransportAudit
