@@ -1,0 +1,82 @@
+name: Verify Preliminaries Zero determination audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-determination.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Integrate audit and run full verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def FrozenFull : System' formal/BookProofs.lean
+          cat review/preliminaries-zero-determination-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+      - name: Record precise remaining obligations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          count=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroAudit."
+          pairs=[
+          ("FrozenFull and four_determinations_with_no_same_case_status_variation","1155DA81 18348950 05B2B66C 6FA7F165","اختبار ثبوت الجهات الأربع مع ثبات وضع كل حال في كل مرحلة؛ ليس برهان العموم"),
+          ("stage_variation_preserves_case_content","1155DA81 18348950 05B2B66C","اشتقاق تغير وضع نفس الحال عند وجود مرحلتين مختلفتين مع حفظ محتواها"),
+          ("silent_transfer_derivations_iff_original","39EA5054 588C9C41 7DCAC906 4AA61460","استقراء البنية الاشتقاقية: غياب حكم النقل يجعل كل حق قابل للاشتقاق أصليا"),
+          ("completed_rights_without_any_transfer_ruling","6FA7F165 48F4AB91 588C9C41 7DCAC906 4AA61460","استيفاء جميع الحقوق المشتقة في نموذج المآخذ الأصلية مع بقاء السكوت عن النقل")]
+          with Path("formal/scope.tsv").open("a") as out:
+              for name,ids,meaning in pairs:
+                  out.write(prefix+name+"\t"+ids+"\t"+meaning+"\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار استيفاء التعيينات وثبات الوضع وتمام الحقوق الأصلية
+
+          قوبلت مواضع ت٢ (01085، 01092–01097) وت٣ (01099–01109) وم٢ (01264–01274) وم٤ (01289–01302) وم٢٠ (01485–01509) بأصلها وبالصورنة الحالية. لا يثبت إمكان اختلاف وضع عين الحال من اختلاف أحوال متعددة أو اختلاف حكم القانون عند تغيير القانون نفسه؛ فإن ت٢ يطلب الإمكان في النظام نفسه. حُفظ في FrozenFull التعيين الدلالي والإدراجي والثبوتي والانتقالي، وفُرق بين أوضاع الحالات، مع ثبات وضع كل حالة في المرحلتين. فإذا ثبت اختلاف الوضع في مرحلتين لنفس الحال استخرج الشاهد بضم ثبات محتواها، كما في stage_variation_preserves_case_content.
+
+          القراءة الجامعة لت٣ تعطي م٢ من نفس حكم الاعتداد المعين، ولا يلزم منها وقوع قبول موجب؛ سبق هذا الاشتقاق في joint_eligibility_witnesses_admission. أما البرهان في 01105 فيعطي انفصالا بين ثلاث جهات، فلا يستخرج منه الاقتران. قوبلت عبارة 00331 السابقة، وهي وعد بإثبات هذا القدر في قبلي صفر لا برهان مستقل عليه.
+
+          حاولنا استخراج م٤ من تمام مواد الحقوق الفعلية. في حالة اشتقاق حق غير أصلي تعطي آخر خطوة من اشتقاقه حكم النقل، كما في entitlement_without_direct_ground_exposes_transfer. وفي حال غياب كل حكم نقل، يستلزم كل حق مشتق مأخذا أصليا ويستفاد الحق من مأخذه الأصلي بالعكس، كما في silent_transfer_derivations_iff_original. يثبت completed_rights_without_any_transfer_ruling إمكان استيفاء هذه المطابقة لجميع الحالات مع صلاحية مشتركة وقانون اعتداد وبقاء السكوت عن النقل. فلا يلزم وقوع حق غير أصلي من مجرد تمام اشتقاق الحقوق أو من تمام الاعتداد المشترك. لا يستلزم هذا النموذج امتناع مسلك آخر من أصول النسق.
+
+          نجح الفحص الكامل على {count} تصريحًا بلا اعتماد على مسلمة صورية. لم يتغير أصل وورد أو نسخته المراجعة، ولم تتغير الدعاوى. لا شهادة إغلاق للبنود الثلاثة. هذا اختبار لحدود الصورنة والانتقالات المذكورة، وليس فحصًا شاملا لكل التبعيات الدلالية اللاحقة.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبرت مسائل قبلي صفر الثلاث: ثبات وضع عين الحال مع استيفاء التعيينات الأربع، واشتقاق م٢ من حكم الاعتداد المعين، ومطابقة جميع الحقوق المشتقة لمآخذها الأصلية في نظام ساكت عن النقل. نجح فحص {count} تصريحًا. لا تعديل وورد أو شهادة إغلاق؛ تبقى الملازمات المحددة في [دفتر قبلي صفر](preliminaries-zero.md#اختبار-استيفاء-التعيينات-وثبات-الوضع-وتمام-الحقوق-الأصلية).\n",1))
+          PY
+          git diff --exit-code -- source edits
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify Preliminaries Zero determination boundaries and complete original rights"
+          git push origin HEAD:refs/heads/main
