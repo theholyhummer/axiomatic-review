@@ -1,0 +1,48 @@
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- The proposed N' separates recognized sources from their authorization.
+The first condition is purely about the sources that have been recognized. -/
+def RecognizedSource (s : System) (ps : List Case) (c : Case) : Prop :=
+  s.transfer ps c = some .permits
+
+def SourcesHaveNativeGrant (s : System) : Prop :=
+  ∀ ps c, RecognizedSource s ps c → s.transfer ps c = some .permits
+
+/-- A genuinely exhaustive source statute also rules on every ungranted
+source; an explicit refusal or suspension may be represented. -/
+def NativeSourceExhaustion (s : System) : Prop :=
+  ∀ ps c, ¬ RecognizedSource s ps c →
+    s.transfer ps c = some .forbids ∨ s.transfer ps c = some .suspends
+
+theorem exhaustive_source_statute_yields_native_transfer (s : System)
+    (exhaustive : NativeSourceExhaustion s) :
+    DeterminateTransfer s := by
+  cases h : s.transfer [.source] .target with
+  | some ruling => exact ⟨[.source], .target, ruling, h⟩
+  | none =>
+    have ungranted : ¬ RecognizedSource s [.source] .target := by
+      intro recognized
+      change s.transfer [.source] .target = some .permits at recognized
+      rw [h] at recognized
+      exact nomatch recognized
+    rcases exhaustive [.source] .target ungranted with blocked | suspended
+    · exact ⟨[.source], .target, .forbids, blocked⟩
+    · exact ⟨[.source], .target, .suspends, suspended⟩
+
+theorem recognized_sources_have_native_grant (s : System) :
+    SourcesHaveNativeGrant s :=
+  fun _ _ recognized => recognized
+
+theorem source_grant_exhaustiveness_is_not_native_exhaustion :
+    SourcesHaveNativeGrant JointOnly ∧
+    DeterminateAdmission JointOnly ∧ JointReliance JointOnly ∧
+    ¬ NativeSourceExhaustion JointOnly ∧ ¬ DeterminateTransfer JointOnly := by
+  have silent := strong_local_determinations_without_transfer
+  refine ⟨recognized_sources_have_native_grant JointOnly,
+    silent.2.2.2.2.1, silent.2.2.2.1, ?_, silent.2.2.2.2.2⟩
+  intro exhaustive
+  exact silent.2.2.2.2.2
+    (exhaustive_source_statute_yields_native_transfer JointOnly exhaustive)
+
+end WaslFasl.PreliminariesZeroAudit
