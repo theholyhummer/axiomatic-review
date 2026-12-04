@@ -14565,3 +14565,119 @@ theorem transport_changes_target_while_fixing_all_standing
     changed, onlyD, fun old => different (onlyD c old)⟩
 
 end WaslFasl.IntentionalStandingTransport
+
+namespace WaslFasl.CausalFactBoundary
+
+-- The order is that of grounds in the resource where the fact holds.
+-- A fact may itself express the causal relation or a negative condition.
+theorem difference_reaches_uncovered_fact {A W : Type}
+    (holds : W → A → Prop) (fixed originated : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P) (u v : W)
+    (fixedAgrees : ∀ x, fixed x → holds u x → holds v x)
+    (complete : ∀ x, originated x → holds u x →
+      ∃ basis : A → Prop,
+        (∀ y, basis y → rank y x ∧ holds u y) ∧
+        ((∀ y, basis y → holds v y) → holds v x)) :
+    ∀ x, holds u x → ¬ holds v x →
+      ∃ z, holds u z ∧ ¬ holds v z ∧ ¬ fixed z ∧ ¬ originated z := by
+  intro x
+  induction x using wf.induction with
+  | h x ih =>
+    intro hx nx
+    have nf : ¬ fixed x := fun fx => nx (fixedAgrees x fx hx)
+    cases split (originated x) with
+    | inr no => exact ⟨x,hx,nx,nf,no⟩
+    | inl yes =>
+      obtain ⟨basis,lower,suff⟩ := complete x yes hx
+      cases split (∃ y, basis y ∧ ¬ holds v y) with
+      | inl missing =>
+        obtain ⟨y,hy,ny⟩ := missing
+        exact ih y (lower y hy).1 (lower y hy).2 ny
+      | inr none =>
+        apply False.elim
+        apply nx
+        apply suff
+        intro y hy
+        cases split (holds v y) with
+        | inl actual => exact actual
+        | inr absent => exact False.elim (none ⟨y,hy,absent⟩)
+
+theorem closure_from_coverage_of_unoriginated_facts {A W : Type}
+    (holds : W → A → Prop) (fixed originated : A → Prop)
+    (rank : A → A → Prop) (wf : WellFounded rank)
+    (split : ∀ P : Prop, P ∨ ¬ P) (u v : W)
+    (fixedAgrees : ∀ x, fixed x → holds u x → holds v x)
+    (complete : ∀ x, originated x → holds u x →
+      ∃ basis : A → Prop,
+        (∀ y, basis y → rank y x ∧ holds u y) ∧
+        ((∀ y, basis y → holds v y) → holds v x))
+    (coverage : ∀ z, holds u z → ¬ originated z → fixed z) :
+    ∀ x, holds u x → holds v x := by
+  intro x hx
+  cases split (holds v x) with
+  | inl actual => exact actual
+  | inr absent =>
+    obtain ⟨z,hz,_,nf,no⟩ :=
+      difference_reaches_uncovered_fact holds fixed originated rank wf
+        split u v fixedAgrees complete x hx absent
+    exact False.elim (nf (coverage z hz no))
+
+inductive Fact where
+  | past
+  | relation
+  | choice
+
+def holdsFact (w : Bool) (x : Fact) : Prop :=
+  match x with
+  | .past => True
+  | .relation => w = true
+  | .choice => w = true
+
+def rankFact (x y : Fact) : Prop :=
+  x = .relation ∧ y = .choice
+
+theorem rankFact_wf : WellFounded rankFact := by
+  have root : Acc rankFact Fact.relation := by
+    constructor
+    intro y hy
+    exact False.elim (Fact.noConfusion hy.2)
+  constructor
+  intro x
+  cases x with
+  | past =>
+    constructor
+    intro y hy
+    exact False.elim (Fact.noConfusion hy.2)
+  | relation => exact root
+  | choice =>
+    constructor
+    intro y hy
+    have e := hy.1
+    subst y
+    exact root
+
+-- The created choice has a complete strictly earlier ground in rank.
+-- A common past is present; the differing relation is not stipulated
+-- to be created. This tests the domain of m9, not all metaphysics.
+theorem created_fact_completion_does_not_cover_unoriginated_relation :
+    WellFounded rankFact ∧
+    (∀ w, holdsFact w Fact.past) ∧
+    (∀ w x, x = Fact.choice → holdsFact w x →
+      ∃ basis : Fact → Prop,
+        (∀ y, basis y → rankFact y x ∧ holdsFact w y) ∧
+        (∀ v, (∀ y, basis y → holdsFact v y) → holdsFact v x)) ∧
+    holdsFact true Fact.choice ∧ ¬ holdsFact false Fact.choice := by
+  refine ⟨rankFact_wf,fun _ => True.intro,?_,rfl,?_⟩
+  · intro w x e hx
+    subst x
+    refine ⟨fun y => y = Fact.relation,?_,?_⟩
+    · intro y hy
+      subst y
+      exact ⟨⟨rfl,rfl⟩,hx⟩
+    · intro v all
+      exact all Fact.relation rfl
+  · intro h
+    exact Bool.noConfusion h
+
+end WaslFasl.CausalFactBoundary
