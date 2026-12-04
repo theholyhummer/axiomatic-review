@@ -1,0 +1,81 @@
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+-- An assignment in the native partial law is characterized by agreement
+-- between two distinct defaults. This is a reconstruction criterion,
+-- not an assumption of completeness of the original law.
+theorem native_assignment_iff_two_defaults {A : Type}
+    (entry : Option A) (first second value : A) (distinct : first ≠ second) :
+    entry = some value ↔
+      (some (entry.getD first) = some value ∧
+       some (entry.getD second) = some value) := by
+  cases entry with
+  | none =>
+    constructor
+    · intro h
+      cases h
+    · rintro ⟨h₁, h₂⟩
+      have e₁ : first = value := Option.some.inj h₁
+      have e₂ : second = value := Option.some.inj h₂
+      exact False.elim (distinct (e₁.trans e₂.symm))
+  | some a =>
+    constructor
+    · intro h
+      exact ⟨h, h⟩
+    · exact And.left
+
+def fillNativeTransfer (s : System) (fallback : Ruling) : System :=
+  { s with transfer := fun ps c => some ((s.transfer ps c).getD fallback) }
+
+theorem negative_default_preserves_permissions (s : System)
+    (fallback : Ruling) (negative : fallback ≠ .permits)
+    (ps : List Case) (c : Case) :
+    (fillNativeTransfer s fallback).transfer ps c = some .permits ↔
+      s.transfer ps c = some .permits := by
+  change some ((s.transfer ps c).getD fallback) = some .permits ↔
+    s.transfer ps c = some .permits
+  cases s.transfer ps c with
+  | none =>
+    constructor
+    · intro h
+      exact False.elim (negative (Option.some.inj h))
+    · intro h
+      cases h
+  | some v => exact Iff.rfl
+
+theorem negative_default_preserves_derived_rights (s : System)
+    (fallback : Ruling) (negative : fallback ≠ .permits)
+    (direct : Case → Prop) (c : Case) :
+    Entitlement (fillNativeTransfer s fallback) direct c ↔ Entitlement s direct c := by
+  constructor
+  · exact entitlement_transport_under_preserved_permissions
+      (fun ps t h => (negative_default_preserves_permissions s fallback negative ps t).mp h)
+  · exact entitlement_transport_under_preserved_permissions
+      (fun ps t h => (negative_default_preserves_permissions s fallback negative ps t).mpr h)
+
+theorem native_transfer_iff_two_rights_preserving_readings
+    (s : System) (ps : List Case) (c : Case) (v : Ruling) :
+    s.transfer ps c = some v ↔
+      ((fillNativeTransfer s .forbids).transfer ps c = some v ∧
+       (fillNativeTransfer s .suspends).transfer ps c = some v) :=
+  native_assignment_iff_two_defaults (s.transfer ps c) .forbids .suspends v
+    (fun h => nomatch h)
+
+theorem two_readings_preserve_every_derived_right (s : System) :
+    ∀ direct c,
+      (Entitlement (fillNativeTransfer s .forbids) direct c ↔ Entitlement s direct c) ∧
+      (Entitlement (fillNativeTransfer s .suspends) direct c ↔ Entitlement s direct c) :=
+  fun direct c =>
+    ⟨negative_default_preserves_derived_rights s .forbids (fun h => nomatch h) direct c,
+     negative_default_preserves_derived_rights s .suspends (fun h => nomatch h) direct c⟩
+
+-- A native assignment in T5 is equally characterized by invariance of
+-- the individual entry under the two distinct defaults. These two
+-- admission completions preserve assigned values, not all permissions.
+theorem native_admission_iff_two_readings (s : System) (c : Case) (v : Bool) :
+    s.ownAdmission c = some v ↔
+      (some ((s.ownAdmission c).getD false) = some v ∧
+       some ((s.ownAdmission c).getD true) = some v) :=
+  native_assignment_iff_two_defaults (s.ownAdmission c) false true v (fun h => nomatch h)
+
+end WaslFasl.PreliminariesZeroAudit
