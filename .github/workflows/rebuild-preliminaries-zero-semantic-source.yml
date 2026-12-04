@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero semantic source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-semantic-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify semantic source limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def SourceCompatibleWithCriterion' formal/BookProofs.lean
+          cat review/preliminaries-zero-semantic-source-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroAudit."
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in ["SourceCompatibleWithCriterion","permitted_transfer_respects_internal_criterion","internal_criterion_refutes_source_sufficiency","negative_source_condition_excludes_a_grant","direct_evidence_refuses_source_to_excluded","semantic_source_limit_with_native_transfer_table_silence"]:
+                  out.write(prefix+name+"\t39EA5054 588C9C41 7DCAC906 4AA61460\tاشتقاق حد سلبي على كفاية المصدر من معيار الاستحقاق الداخلي دون افتراض تعيين خانة النقل\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اشتقاق الحد السلبي للنقل من القانون الداخلي
+
+          أُعيد النظر في دلالة النموذج السابق: خلو حقل النقل الصريح لا يكفي بذاته لسلب كل حكم داخلي ضمني. إذا كان معيار النظام حاكمًا على جميع الحقوق التي تُكتسب من مواده، فإن كل إذن ناقل يجب أن يحفظ المعيار. فمتى تحققت صلاحية السابق بحسب المعيار وسُلب استحقاق اللاحق بحسبه في السياق نفسه، امتنع أن تكون مادة السابق كافية لمنح ذلك الحق. البرهان لا يفترض حقل النقل السلبي، بل يستخرج امتناع الإذن من اجتماع حكمين متناقضين في معيار النظام. في نموذج EvidentialDirect نفسه ثبت هذا الحد السلبي للمورد الذي يكون فيه السابق مقبولًا واللاحق مردودًا. ومن ثم فإن اتخاذ خلو جدول النقل وحده شاهدًا على سلب كل ضابط انتقالي ضمني يحتاج إلى تقييد دلالي؛ إذ يحتوي النموذج على قيد سلبي مستفاد من قانون التقويم نفسه. ليس نفي كفاية موردٍ معيّن تعيينًا لقيمة المنع أو الوقف في الجدول، ولا يثبت بمجرده تعيين مصدر الحق على العموم.
+
+          تبقى مادة التعميم: وجود مورد تختلف فيه أهلية المصدر واستحقاق اللاحق أو دليل موجب آخر على جهة النقل في كل نظام، وبيان مطابقة الحد المستخرج لمنطوق ت٧، دون استبدال الحكم الداخلي بالملازمة الخارجية. لا تُجعل صحة المعيار فرضًا موضوعيًا جديدًا؛ ملازمة النقل هنا مشروطة بحفظ المعيار، ويتحقق الشرط في الشاهد الخاص المثبت سابقًا. ت٢ وم٢ وم٤ وم٢٠ محفوظة بألفاظها. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية. لم يُعدّل وورد أو سجل الإغلاق.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nفي قبلي صفر استُخرج حد سلبي على كفاية المصدر من معيار الاستحقاق الداخلي نفسه، حتى مع خلو جدول النقل الصريح، فحُدّت دلالة شاهد النقض السابق. نجح فحص {n} تصريحًا. لم يثبت عموم وجود المورد أو مطابقة الحد وحده لت٧؛ لا تغيير للدعوى أو وورد أو شهادة إغلاق. [التحقيق](preliminaries-zero.md#اشتقاق-الحد-السلبي-للنقل-من-القانون-الداخلي).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify implicit negative source constraint and refine countermodel adequacy"
+          git push origin HEAD:refs/heads/main
