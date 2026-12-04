@@ -1,0 +1,69 @@
+name: Verify Preliminaries Zero directed use audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-directed-use.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify directed use and preserve Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^def DirectedLocal : System' formal/BookProofs.lean
+          cat review/preliminaries-zero-directed-use-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          with Path("formal/scope.tsv").open("a") as out:
+              out.write("WaslFasl.PreliminariesZeroAudit.directed_status_gate_with_original_entitlements\t1155DA81 6FA7F165 39EA5054 7DCAC906 4AA61460\tاختبار اعتماد وضع اللاحق على وضع السابق مع أصالة الحقوق وسكوت النقل\n")
+              out.write("WaslFasl.PreliminariesZeroAudit.authorized_premise_use_and_warrant_yield_both\t49237528 4D4DF060 48F4AB91 39EA5054 494BDE5D 588C9C41\tاستخراج الإدراج والنقل من حكم الاعتداد ومنح الحق في عين المورد\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار القضية صفر ٤ والاعتماد الموجه
+
+          قبلي −١ القضية صفر ٤ (00486–00491) تثبت صلاحية الحكم للعمل في جهته عند استعماله مقدمة. إذا كان الحكم داخليا في أهلية الاعتداد بالمقدمات ومنح حق اللاحق باعتمادها ثبت الإدراج والنقل معا بشاهدي الحكمين. لا تعطي القضية وجود استعمال مقدمة في كل نظام معرفي.
+
+          اختبرنا قراءة صلاحيات الاعتماد بين الأحوال بمعنى اعتماد موجه بالفعل: في DirectedLocal يحدد وضع السابق وضع اللاحق بقانون ثابت، ويتغير الوضعان في المرحلتين، مع حفظ المحتوى والاعتداد الفردي والمشترك. ومع ذلك فإن جميع الحقوق المشتقة فيه أصلية بحسب Entitlement، وحقل حكم نقل الاستحقاق خال. هذا يفصل شرط ثبوت الوضع عن مصدر الاستحقاق المنقول، ولا يدعي تحقق جميع مقدمات الكتاب في النموذج.
+
+          نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية. لا تغيير للدعاوى أو وورد. لم يستوف التعميم في البنود الثلاثة؛ يبقى سجلها دون إسقاط.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبرت القضية صفر ٤ والاعتماد الموجه في قبلي صفر، واستُخرج الإدراج والنقل من الحكم الداخلي بالاعتداد ومنح الحق، وفُصل اعتماد الوضع عن نقل الاستحقاق. نجح فحص {n} تصريحًا. لا تغيير وورد أو شهادة إغلاق. [التحقيق](preliminaries-zero.md#اختبار-القضية-صفر-٤-والاعتماد-الموجه).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify directed status dependence and internal premise use in Preliminaries Zero"
+          git push origin HEAD:refs/heads/main
