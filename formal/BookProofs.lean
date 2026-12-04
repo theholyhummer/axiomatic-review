@@ -17233,3 +17233,67 @@ theorem factive_direct_and_transferred_systems_agree :
       (evidential_transfer_adds_no_right stage acquired)
 
 end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- A necessary condition for a source to grant a right consistently
+with the system's own criterion across its existing evaluation contexts.
+No transfer ruling is assumed in the definition. -/
+def SourceCompatibleWithCriterion (criterion : Stage → Case → Prop)
+    (earlier : Case) (remaining : List Case) (later : Case) : Prop :=
+  ∀ stage, criterion stage earlier →
+    (∀ p, p ∈ remaining → criterion stage p) → criterion stage later
+
+theorem permitted_transfer_respects_internal_criterion
+    {s : System} {criterion : Stage → Case → Prop}
+    (sound : ∀ stage c, Entitlement s (criterion stage) c → criterion stage c)
+    {earlier later : Case} {remaining : List Case}
+    (grant : s.transfer (earlier :: remaining) later = some .permits) :
+    SourceCompatibleWithCriterion criterion earlier remaining later := by
+  intro stage first rest
+  exact sound stage later
+    (.transferred (.original first) (fun p member => .original (rest p member)) grant)
+
+theorem internal_criterion_refutes_source_sufficiency
+    {criterion : Stage → Case → Prop} {earlier later : Case}
+    {remaining : List Case} (stage : Stage)
+    (first : criterion stage earlier)
+    (rest : ∀ p, p ∈ remaining → criterion stage p)
+    (denied : ¬ criterion stage later) :
+    ¬ SourceCompatibleWithCriterion criterion earlier remaining later :=
+  fun sufficient => denied (sufficient stage first rest)
+
+theorem negative_source_condition_excludes_a_grant
+    {s : System} {criterion : Stage → Case → Prop}
+    (sound : ∀ stage c, Entitlement s (criterion stage) c → criterion stage c)
+    {earlier later : Case} {remaining : List Case}
+    (failure : ¬ SourceCompatibleWithCriterion criterion earlier remaining later) :
+    s.transfer (earlier :: remaining) later ≠ some .permits :=
+  fun grant => failure (permitted_transfer_respects_internal_criterion sound grant)
+
+theorem direct_evidence_refuses_source_to_excluded :
+    ¬ SourceCompatibleWithCriterion directEvidence .source [] .excluded := by
+  apply internal_criterion_refutes_source_sufficiency .later
+  · rfl
+  · intro p member
+    exact nomatch member
+  · intro h
+    exact nomatch h
+
+/-- The earlier partial-table countermodel does have a semantic limit on
+source sufficiency derived from the internal evidential law itself.
+This is distinct from assigning a new entry in its partial table. -/
+theorem semantic_source_limit_with_native_transfer_table_silence :
+    ¬ SourceCompatibleWithCriterion directEvidence .source [] .excluded ∧
+    ¬ DeterminateTransfer EvidentialDirect ∧
+    (∀ s : System,
+      (∀ stage c, Entitlement s (directEvidence stage) c → directEvidence stage c) →
+      s.transfer [.source] .excluded ≠ some .permits) := by
+  refine ⟨direct_evidence_refuses_source_to_excluded, ?_, ?_⟩
+  · rintro ⟨_, _, _, ruling⟩
+    exact nomatch ruling
+  · intro s sound
+    exact negative_source_condition_excludes_a_grant sound
+      direct_evidence_refuses_source_to_excluded
+
+end WaslFasl.PreliminariesZeroAudit
