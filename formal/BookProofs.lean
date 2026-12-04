@@ -16942,3 +16942,53 @@ theorem varying_external_match_compatible_with_fixed_complete_taking
     exact Iff.rfl
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+
+-- Q6 T10-T12: priority of a target to the acquisition excludes the
+-- reverse grounding by the resulting image. It supplies a reference
+-- discriminator if the second reference lacks that very fixed priority.
+theorem t18_from_fixed_prior_discriminant
+    {W B C : Type} (material : W → B) (content : W → C)
+    (prior : C → C → Prop) (act : C) (p q : W)
+    (same : material p = material q)
+    (before : prior (content p) act)
+    (notBefore : ¬ prior (content q) act) :
+    ¬ ∃ D : B → C, ∀ w, content w = D (material w) :=
+  t18_from_fixed_reference_discriminant material content
+    (fun c => prior c act) p q same before notBefore
+
+-- Apply the previous joint-premise audit without removing its prior
+-- mental field, selection law, actual subject or acquisition order.
+-- The posterior image cannot constitute its prior target, but the
+-- complete prior mental field still determines that target.
+open WaslFasl.IntentionalJointPremiseAudit
+
+theorem q6_priority_and_complete_mental_determination_jointly :
+    ∀ w : Bool,
+      Prior w (Target w .affirm) (Act .affirm) ∧
+      ¬ Prior w (Image .affirm) (Target w .affirm) ∧
+      Actual w (Target w .affirm) ∧ Mental (Target w .affirm) ∧
+      Exhausted w .affirm := by
+  intro w
+  have acq := acquisition_conditions w .affirm
+  have noReverse :=
+    WaslFasl.IntentionalQuaInherence.same_acquisition_cannot_constitute_its_prior_target
+      (Prior w) (prior_irreflexive w) (prior_transitive w)
+      (Target w .affirm) (Act .affirm) (Image .affirm) acq.1 acq.2
+  have actual := selected_target_actual_mental w
+  exact ⟨acq.1, noReverse, actual.1, actual.2,
+    complete_past_determines_target w .affirm⟩
+
+-- Consequently no fixed predicate, including a fixed-rank predicate,
+-- can distinguish the targets of two resources with this same field.
+-- This tests the proposed inference locally, not all axioms of the book.
+theorem complete_prior_field_precludes_fixed_reference_discriminant :
+    ∀ (w v : Bool), SamePast w v →
+      ∀ status : Nat → Prop,
+        status (Target w .affirm) ↔ status (Target v .affirm) := by
+  intro w v same status
+  have eq := complete_past_determines_target w .affirm v same
+  rw [eq]
+
+end WaslFasl.WaslFourDirectTransportAudit
