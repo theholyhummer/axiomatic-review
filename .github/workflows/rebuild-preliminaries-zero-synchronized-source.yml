@@ -66,3 +66,5 @@ jobs:
           git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
           git commit -m "Verify general synchronized-rights branch without changing the original thesis"
           git push origin HEAD:refs/heads/main
+
+# Retry explicit original-ground constructor.
