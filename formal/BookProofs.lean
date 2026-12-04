@@ -16772,3 +16772,74 @@ theorem erase_ranked_names_from_all_layers {Claim Rule Name : Type}
     | named n earlier => exact previous (rank n) earlier (material n) (established n)
 
 end WaslFasl.ArityAndErasureAudit
+
+namespace WaslFasl.PreliminariesZeroAudit
+
+/-- The four determination fields can all be inhabited and the status
+law can discriminate cases while its value for each fixed case is
+invariant across every stage. This strengthens the T2 audit without
+denying any of the four determination fields. -/
+def FrozenFull : System :=
+  { JointOnly with
+    status := fun _ subject => JointOnly.status .later subject
+    transfer := fun _ _ => some .forbids }
+
+theorem four_determinations_with_no_same_case_status_variation :
+    DeterminateContent FrozenFull ∧
+    DeterminateAdmission FrozenFull ∧
+    DeterminateStatus FrozenFull ∧
+    DeterminateTransfer FrozenFull ∧
+    FrozenFull.status .later .source ≠ FrozenFull.status .later .excluded ∧
+    ¬ (∃ (subject : Case) (first second : Stage),
+      FrozenFull.status first subject ≠ FrozenFull.status second subject) := by
+  refine ⟨strong_local_determinations_without_transfer.1,
+    Or.inl ⟨.source, true, rfl⟩,
+    ⟨.initial, .source, .fixed, rfl⟩,
+    ⟨[.source], .target, .forbids, rfl⟩, ?_, ?_⟩
+  · change Status.fixed ≠ Status.rejected
+    decide
+  · rintro ⟨_, _, _, differs⟩
+    exact differs rfl
+
+/-- A same-case change follows from two stages of that very case with
+different determinate statuses, preserving its content (which is a
+function of the case, not the stage). -/
+theorem stage_variation_preserves_case_content (s : System)
+    (subject : Case) (first second : Stage)
+    (varies : s.status first subject ≠ s.status second subject) :
+    ∃ (before after : Stage), s.content subject = s.content subject ∧
+      s.status before subject ≠ s.status after subject :=
+  ⟨first, second, rfl, varies⟩
+
+/-- A complete derivation of a nonoriginal right actually supplies a
+transfer ruling. Conversely, silence makes every derivable right
+original, not just the two selected witnesses of the earlier audit. -/
+theorem silent_transfer_derivations_iff_original
+    {s : System} {direct : Case → Prop}
+    (silent : ¬ DeterminateTransfer s) (subject : Case) :
+    Entitlement s direct subject ↔ direct subject := by
+  constructor
+  · intro acquired
+    cases acquired with
+    | original ground => exact ground
+    | transferred _ _ ruling =>
+      exact False.elim (silent ⟨_, _, .permits, ruling⟩)
+  · exact Entitlement.original
+
+theorem completed_rights_without_any_transfer_ruling :
+    ∃ direct : Case → Prop,
+      JointReliance JointOnly ∧ DeterminateAdmission JointOnly ∧
+      (∀ subject, Entitlement JointOnly direct subject ↔
+        (JointOnly.status .later subject = .fixed ∧
+          JointOnly.ownAdmission subject = some true)) ∧
+      ¬ DeterminateTransfer JointOnly := by
+  let direct : Case → Prop := fun subject =>
+    JointOnly.status .later subject = .fixed ∧
+      JointOnly.ownAdmission subject = some true
+  have localFacts := strong_local_determinations_without_transfer
+  have silent := localFacts.2.2.2.2.2
+  exact ⟨direct, localFacts.2.2.2.1, localFacts.2.2.2.2.1,
+    fun subject => silent_transfer_derivations_iff_original
+      (s := JointOnly) (direct := direct) silent subject, silent⟩
+
+end WaslFasl.PreliminariesZeroAudit
