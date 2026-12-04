@@ -16615,3 +16615,88 @@ theorem witness_does_not_refute_each_instance :
     exact h true (fun _ => rfl)
 
 end WaslFasl.WaslFourDirectTransportAudit
+
+namespace WaslFasl.WaslFourDirectTransportAudit
+open WaslFasl.PropositionTwentyThreeRepair
+open WaslFasl.IntentionalStandingTransport
+
+-- The two results can be joined on the same admitted profiles.
+-- The extra discriminator is outside internalTest, not thereby outside
+-- every possible mental material or assignment relation.
+theorem t18_direct_transport_boundary
+    {S C : Type} [DecidableEq C]
+    (base : GroundingProfile (Sum S C)) (theory : GroundingFormula → Prop)
+    (admitted : base.models theory) (s : S) (c d : C)
+    (different : c ≠ d)
+    (points : base.grounds (.inr c) (.inl s))
+    (unique : ∀ e, base.grounds (.inr e) (.inl s) → e = c)
+    (D : GroundingProfile (Sum S C) → C)
+    (invariant : ∀ p q, (∀ i, internalTest i p ↔ internalTest i q) → D p = D q) :
+    (¬ (∀ p : GroundingProfile (Sum S C), p.models theory →
+      ∀ e, p.grounds (.inr e) (.inl s) → D p = e)) ∧
+    (∃ alt : GroundingProfile (Sum S C), alt.models theory ∧
+      (∀ i, internalTest i base ↔ internalTest i alt) ∧
+      ¬ (∀ e, base.grounds (.inr e) (.inl s) ↔
+        alt.grounds (.inr e) (.inl s))) := by
+  refine ⟨t18_internal_factorisation_refuted base theory admitted s c d
+    different points unique D invariant, ?_⟩
+  obtain ⟨alt, admittedAlt, hp, hg, _, onlyD, _⟩ :=
+    transport_changes_target_while_fixing_all_standing
+      base theory admitted s c d different points unique
+  refine ⟨alt, admittedAlt, ?_,
+    mixed_relation_preservation_blocks_transport base alt s c d different points onlyD⟩
+  intro i
+  cases i with
+  | inl t => exact (hp t).symm
+  | inr tu => exact (hg tu.1 tu.2).symm
+
+-- Audit of the inference to the full material: a distinguishing mixed
+-- assignment can determine the target while all internal tests agree.
+def mixedAssignment (k : Bool) : GroundingProfile (Sum Unit Bool) :=
+  ⟨fun _ => True, fun a b => match a, b with
+    | .inr e, .inl _ => e = k
+    | _, _ => False⟩
+
+theorem internal_agreement_compatible_with_full_assignment_determination :
+    (∀ i, internalTest i (mixedAssignment false) ↔
+      internalTest i (mixedAssignment true)) ∧
+    (∀ p q : Bool, (∀ e : Bool,
+      (mixedAssignment p).grounds (.inr e) (.inl ()) ↔
+      (mixedAssignment q).grounds (.inr e) (.inl ())) → p = q) ∧
+    false ≠ true := by
+  refine ⟨?_, ?_, by decide⟩
+  · intro i
+    cases i with
+    | inl t => exact Iff.rfl
+    | inr tu => exact Iff.rfl
+  · intro p q same
+    exact (same p).mp rfl
+
+open WaslFasl.MentalRelation
+
+-- Feed the Q8-type external absence directly to the nonentailment
+-- theorem. This discharges the absence premise; N-membership remains.
+theorem t19_from_uninstantiated_subject
+    {Act Term Respect Entity : Type}
+    {taking : Taking Act Term Respect} {role : Role} {term : Term}
+    {registry : Term → Entity → Prop} (occupied : Endpoint taking role term)
+    (absent : ¬ ExternallyInstantiated registry term)
+    (N : Term → Prop) (systemic : N term) :
+    ¬ SystemNec N (ExternallyInstantiated registry) :=
+  t19_uniform_nonentailment N (ExternallyInstantiated registry) term systemic
+    (uninstantiated_title_retains_mental_role occupied absent).2
+
+-- The already verified mental/external separation has a model in
+-- which N is empty. It cannot alone supply N-membership.
+theorem mental_external_separation_does_not_supply_systemic_witness :
+    ∃ (taking : Taking Unit Unit Unit) (registry : Unit → Unit → Prop)
+      (N : Unit → Prop),
+      ActualInTaking taking () ∧ ¬ ExternallyInstantiated registry () ∧
+      SystemNec N (ExternallyInstantiated registry) ∧
+      ¬ (∃ x, N x ∧ ¬ ExternallyInstantiated registry x) := by
+  obtain ⟨taking, registry, _, actual, absent⟩ :=
+    connection_compatible_with_external_absence
+  exact ⟨taking, registry, fun _ => False, actual, absent,
+    fun _ h => False.elim h, fun ⟨_, h, _⟩ => h⟩
+
+end WaslFasl.WaslFourDirectTransportAudit
