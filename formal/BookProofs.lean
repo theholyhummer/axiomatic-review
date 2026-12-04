@@ -15591,3 +15591,242 @@ theorem determinism_does_not_require_foundation :
     exact no 0
 
 end WaslFasl.CausalSequentIndependence
+
+namespace WaslFasl.IntentionalJointPremiseAudit
+
+-- Two interpretations of a previous mental field, with one fixed
+-- structural law, two distinct imaginary judgments and a calibrated
+-- external judgment. The target of the latter is not the imagined object.
+inductive Judgment where
+  | affirm
+  | deny
+  | external
+  deriving DecidableEq
+
+abbrev Mental (n : Nat) : Prop := 0 < n
+
+abbrev Actual (w : Bool) (n : Nat) : Prop :=
+  n < 9 ∧ (n ≠ 2 ∨ w = true)
+
+abbrev Past (w : Bool) (n : Nat) : Prop :=
+  n = 1 ∨ (n = 2 ∧ w = true)
+
+def Selected (w : Bool) (n : Nat) : Prop :=
+  WaslFasl.IntentionalLawFixedPointAudit.Greatest
+    (fun x y : Nat => x ≤ y) (Past w) n
+
+abbrev Chosen (w : Bool) : Nat := if w then 2 else 1
+
+abbrev Act : Judgment → Nat
+  | .affirm => 3
+  | .deny => 5
+  | .external => 7
+
+abbrev Target (w : Bool) : Judgment → Nat
+  | .affirm => Chosen w
+  | .deny => Chosen w
+  | .external => 0
+
+abbrev Image (j : Judgment) : Nat := Act j + 1
+
+abbrev Polarity : Judgment → Prop
+  | .affirm => True
+  | .deny => False
+  | .external => True
+
+abbrev Property (n : Nat) : Prop := n = 0 ∨ n = 2
+
+abbrev Correct (w : Bool) (j : Judgment) : Prop :=
+  Polarity j ↔ Property (Target w j)
+
+abbrev Prior (w : Bool) (a b : Nat) : Prop :=
+  Actual w a ∧ Actual w b ∧ a < b
+
+def SamePast (w v : Bool) : Prop :=
+  ∀ n, Past w n ↔ Past v n
+
+def Exhausted (w : Bool) (j : Judgment) : Prop :=
+  ∀ v, SamePast w v → Target w j = Target v j
+
+abbrev Appearance (n : Nat) : Prop := n = 0
+
+-- Q5, Q19: strict, transitive, well-founded precedence.
+theorem prior_well_founded (w : Bool) : WellFounded (Prior w) := by
+  apply WellFounded.intro
+  intro n
+  induction n using Nat.lt_wfRel.wf.induction with
+  | h n ih =>
+    exact Acc.intro n (fun m edge => ih m edge.2.2)
+
+theorem prior_transitive (w : Bool) :
+    ∀ a b c, Prior w a b → Prior w b c → Prior w a c := by
+  intro a b c ab bc
+  exact ⟨ab.1, bc.2.1, Nat.lt_trans ab.2.2 bc.2.2⟩
+
+theorem prior_irreflexive (w : Bool) :
+    ∀ a, ¬ Prior w a a := by
+  intro a edge
+  exact Nat.lt_irrefl a edge.2.2
+
+theorem mental_past_is_actual (w : Bool) :
+    ∀ n, Past w n → Actual w n ∧ Mental n := by
+  intro n member
+  cases member with
+  | inl one =>
+    subst n
+    exact ⟨⟨by decide, Or.inl (by decide)⟩, by decide⟩
+  | inr two =>
+    obtain ⟨eq, yes⟩ := two
+    subst n
+    exact ⟨⟨by decide, Or.inr yes⟩, by decide⟩
+
+theorem selected_exists (w : Bool) : Selected w (Chosen w) := by
+  cases w with
+  | false =>
+    refine ⟨Or.inl rfl, ?_⟩
+    intro n member
+    cases member with
+    | inl one =>
+      subst n
+      exact Nat.le_refl 1
+    | inr two =>
+      exact False.elim (Bool.noConfusion two.2)
+  | true =>
+    refine ⟨Or.inr ⟨rfl, rfl⟩, ?_⟩
+    intro n member
+    cases member with
+    | inl one =>
+      subst n
+      decide
+    | inr two =>
+      obtain ⟨eq, _⟩ := two
+      subst n
+      exact Nat.le_refl 2
+
+theorem selected_unique (w : Bool) (n : Nat) (hn : Selected w n) :
+    n = Chosen w :=
+  WaslFasl.IntentionalLawFixedPointAudit.greatest_is_unique
+    (fun x y : Nat => x ≤ y) (Past w)
+    (fun _ _ ab ba => Nat.le_antisymm ab ba)
+    n (Chosen w) hn (selected_exists w)
+
+theorem selected_target_actual_mental (w : Bool) :
+    Actual w (Chosen w) ∧ Mental (Chosen w) :=
+  mental_past_is_actual w _ (selected_exists w).1
+
+-- Q0.5 and Q2.5: all target, act, and completed image endpoints
+-- actually exist, with the target prior to taking and taking prior to image.
+theorem acquisition_conditions (w : Bool) (j : Judgment) :
+    Prior w (Target w j) (Act j) ∧ Prior w (Act j) (Image j) := by
+  cases w <;> cases j <;> decide
+
+theorem every_actual_mental_has_external_prior (w : Bool) :
+    ∀ n, Actual w n → Mental n →
+      ∃ g, ¬ Mental g ∧ Prior w g n := by
+  intro n actual mental
+  have zero : Actual w 0 := ⟨by decide, Or.inl (by decide)⟩
+  exact ⟨0, by decide, zero, actual, mental⟩
+
+theorem acts_are_mental (j : Judgment) : Mental (Act j) ∧ Mental (Image j) := by
+  cases j <;> decide
+
+-- M10: actual distinct acts with one and the same imagined subject.
+theorem distinct_acts_share_actual_mental_target (w : Bool) :
+    Act .affirm ≠ Act .deny ∧
+    Target w .affirm = Target w .deny ∧
+    Actual w (Target w .affirm) ∧ Mental (Target w .affirm) :=
+  ⟨by decide, rfl, selected_target_actual_mental w⟩
+
+-- M7, Q6: occurrence does not settle correctness, but the complete
+-- earlier mental field together with the fixed law and polarity does.
+theorem same_past_identifies_world {w v : Bool} (same : SamePast w v) :
+    w = v := by
+  cases w <;> cases v
+  · rfl
+  · have impossible : Past false 2 := (same 2).mpr (Or.inr ⟨rfl, rfl⟩)
+    exact False.elim (by
+      cases impossible with
+      | inl eq => exact (by decide : (2 : Nat) ≠ 1) eq
+      | inr both => exact Bool.noConfusion both.2)
+  · have impossible : Past false 2 := (same 2).mp (Or.inr ⟨rfl, rfl⟩)
+    exact False.elim (by
+      cases impossible with
+      | inl eq => exact (by decide : (2 : Nat) ≠ 1) eq
+      | inr both => exact Bool.noConfusion both.2)
+  · rfl
+
+theorem complete_past_determines_target (w : Bool) (j : Judgment) :
+    Exhausted w j := by
+  intro v same
+  exact congrArg (fun u => Target u j) (same_past_identifies_world same)
+
+theorem complete_past_and_judgment_determine_verdict
+    {w v : Bool} (same : SamePast w v) (j : Judgment) :
+    Correct w j ↔ Correct v j := by
+  have eq := same_past_identifies_world same
+  cases eq
+  exact Iff.rfl
+
+theorem occurring_judgment_can_fail_and_succeed :
+    Actual false (Act .affirm) ∧ Actual true (Act .affirm) ∧
+    ¬ Correct false .affirm ∧ Correct true .affirm := by
+  decide
+
+theorem different_reports_same_subject_and_criterion :
+    Target true .affirm = Target true .deny ∧
+    Correct true .affirm ∧ ¬ Correct true .deny := by
+  decide
+
+-- M8/M9 and calibrated Q6 witness: genuine external reference is
+-- available and nonvacuously verified for a separate report.
+theorem calibrated_external_report (w : Bool) :
+    Correct w .external ∧ Actual w (Target w .external) ∧
+    ¬ Mental (Target w .external) ∧
+    Appearance (Target w .external) ∧
+    Prior w (Target w .external) (Act .external) := by
+  cases w <;> decide
+
+-- Q8: mental targethood and external appearance are not coextensive.
+theorem imaginary_target_lacks_external_appearance (w : Bool) :
+    Actual w (Target w .affirm) ∧ ¬ Appearance (Target w .affirm) := by
+  cases w <;> decide
+
+theorem no_external_object_satisfies_the_mental_selection (w : Bool) :
+    ¬ (∃ n, Selected w n ∧ ¬ Mental n) := by
+  rintro ⟨n, selected, external⟩
+  exact external (mental_past_is_actual w n selected.1).2
+
+-- The relevant requirements hold jointly, not merely in separate models.
+-- Here Exhausted is exactly the sufficient-material invariance test of
+-- W4 12-20, applied to a complete prior field plus a fixed selector.
+theorem joint_local_requirements_do_not_refute_complete_mental_basis :
+    (∀ w, WellFounded (Prior w)) ∧
+    (∀ w a b c, Prior w a b → Prior w b c → Prior w a c) ∧
+    (∀ w a, ¬ Prior w a a) ∧
+    (∀ w j, Prior w (Target w j) (Act j) ∧ Prior w (Act j) (Image j)) ∧
+    (∀ w n, Actual w n → Mental n → ∃ g, ¬ Mental g ∧ Prior w g n) ∧
+    (∀ w, Act .affirm ≠ Act .deny ∧ Target w .affirm = Target w .deny) ∧
+    (Actual false (Act .affirm) ∧ Actual true (Act .affirm) ∧
+      ¬ Correct false .affirm ∧ Correct true .affirm) ∧
+    (∀ w, Correct w .external ∧ Actual w (Target w .external) ∧
+      ¬ Mental (Target w .external) ∧ Appearance (Target w .external)) ∧
+    (∀ w, Actual w (Target w .affirm) ∧ Mental (Target w .affirm) ∧
+      Selected w (Target w .affirm) ∧
+      (∀ n, Selected w n → n = Target w .affirm) ∧
+      Exhausted w .affirm ∧ ¬ Appearance (Target w .affirm)) := by
+  refine ⟨prior_well_founded, prior_transitive, prior_irreflexive,
+    acquisition_conditions, every_actual_mental_has_external_prior,
+    ?_, occurring_judgment_can_fail_and_succeed, ?_, ?_⟩
+  · intro w
+    exact ⟨(distinct_acts_share_actual_mental_target w).1, rfl⟩
+  · intro w
+    obtain ⟨correct, actual, external, appears, _⟩ := calibrated_external_report w
+    exact ⟨correct, actual, external, appears⟩
+  · intro w
+    exact ⟨(selected_target_actual_mental w).1,
+      (selected_target_actual_mental w).2,
+      selected_exists w, selected_unique w,
+      complete_past_determines_target w .affirm,
+      (imaginary_target_lacks_external_appearance w).2⟩
+
+end WaslFasl.IntentionalJointPremiseAudit
