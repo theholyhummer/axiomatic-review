@@ -33,7 +33,7 @@ def patch(path):
         vals=[ET.fromstring(b'<t>'+old[a:b]+b'</t>').text or '' for a,b in spans]
         if compact(''.join(vals))!=compact(t) or not any(vals):
             skipped.append((k,'complex text runs'));continue
-        if compact(t) not in {compact(r['source']),compact(candidates.get(k,''))}:
+        if compact(t) not in {compact(r['source']),compact(candidates.get(k,'')),compact(r.get('accepted',''))}:
             # Previously approved wording may differ. Never silently discard it.
             skipped.append((k,'other approved wording'));continue
         first=next(i for i,v in enumerate(vals) if v)

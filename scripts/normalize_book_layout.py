@@ -142,7 +142,7 @@ def document(raw,src):
         if p.tag==W+'p':
             t=normalized(text(p));k=pid(p);st=style(p).lower()
             if t=='القبليات' or k=='72E7700E':in_manuscript=True
-            if st.startswith('toc') or (t in ('الفهرس التفصيلي','الفهرس النهائي') and in_manuscript):ended=True
+            if in_manuscript and (st.startswith('toc') or t in ('الفهرس التفصيلي','الفهرس النهائي')):ended=True
             if ended or not t:continue
             original=src.get(k,{})
             original_heading=original.get('style')=='Heading3'

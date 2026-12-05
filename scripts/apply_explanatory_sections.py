@@ -134,6 +134,8 @@ def patch(path):
     patch_qabli_headings(path)
     from normalize_footnote_layout import patch as patch_footnote_layout
     patch_footnote_layout(path)
+    from apply_native_front_toc import patch as patch_native_front_toc
+    patch_native_front_toc(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'

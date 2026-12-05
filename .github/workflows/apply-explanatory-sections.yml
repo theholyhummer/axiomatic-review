@@ -17,6 +17,8 @@ on:
       - 'review/intro-allusions.json'
       - 'review/intro-polish.json'
       - 'scripts/apply_intro_polish.py'
+      - 'scripts/apply_native_front_toc.py'
+      - 'scripts/measure_front_toc.py'
       - 'review/transition-division-migration.json'
       - 'review/preliminaries-four-transition-division.lean.txt'
 permissions:
@@ -24,7 +26,7 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -45,7 +47,7 @@ jobs:
       - name: Verify complete Lean book before updating Word
         run: sh formal/check.sh
       - name: Install XML validation dependency
-        run: sudo apt-get install -y python3-lxml
+        run: sudo apt-get update && sudo apt-get install -y python3-lxml libreoffice-writer python3-uno fonts-noto-core
       - name: Apply and verify anchored native Word additions
         shell: bash
         run: |
@@ -63,12 +65,20 @@ jobs:
           s=p.read_text().replace('حالة إدراج قبلي حجية المنطق: قبل الفحص البنيوي.', 'حالة إدراج قبلي حجية المنطق: نجح الفحص البنيوي وأدرج القبلي وجداوله قبل قبلي ناقص ١ في وورد، مع بقاء بند الاسترداد العام في موضعه.')
           p.write_text(s)
           PY
+      - name: Resolve preliminary TOC page numbers from actual layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 scripts/measure_front_toc.py edits/r2-reviewed.docx review/front-toc-pages.json
+          python3 scripts/apply_native_front_toc.py edits/r2-reviewed.docx review/front-toc-pages.json
+          /usr/bin/python3 scripts/measure_front_toc.py edits/r2-reviewed.docx /tmp/front-toc-check.json
+          python3 -c "import json; assert json.load(open('review/front-toc-pages.json')) == json.load(open('/tmp/front-toc-check.json')), 'Page labels changed after cache insertion'"
       - name: Commit verified Word
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
+          git add review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             git push origin HEAD:refs/heads/main
