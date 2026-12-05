@@ -1,0 +1,53 @@
+name: Correct Arabic parentheses throughout reviewed Word
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apply-rtl-parentheses-once.yml']
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.event.before == '174f9c02bffeac1e1abf92ab0c810d188d7445dc'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify current head and archived source
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD^)" = "174f9c02bffeac1e1abf92ab0c810d188d7445dc"
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          sha256sum -c source/SHA256SUMS
+      - name: Correct and verify all Arabic citation paragraphs
+        run: |
+          set -euo pipefail
+          python3 scripts/normalize_arabic_parentheses.py --test
+          python3 scripts/normalize_arabic_parentheses.py edits/r2-reviewed.docx review/arabic-parentheses-audit.json | tee review/arabic-parentheses-verification.txt
+          python3 scripts/install_parentheses_policy.py
+          python3 scripts/test_apply_verified_edits.py
+          sha256sum -c source/SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('review/CONTINUATION.md')
+          s=p.read_text()
+          marker='## الحالة الحالية المعتمدة\n\n'
+          assert marker in s
+          msg='ضُبط اتجاه الأقواس ومقاطع الاستناد العربية في متن وورد وهوامشه دون تعديل النصوص، وأُلزم المولّد بإعادة تطبيق الضبط. [التحقيق](arabic-parentheses-format.md)، [نتيجة الفحص](arabic-parentheses-verification.txt).\n\n'
+          p.write_text(s.replace(marker,marker+msg,1))
+          PY
+      - name: Save checked formatting to main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/apply-rtl-parentheses-once.yml
+          git add -- .github/workflows/apply-rtl-parentheses-once.yml edits/r2-reviewed.docx scripts/apply_verified_edits.py scripts/build_title_edition.py scripts/apply_cover.py review/arabic-parentheses-audit.json review/arabic-parentheses-verification.txt review/CONTINUATION.md
+          git commit -m "Apply verified RTL parentheses formatting to reviewed Word and generator"
+          git push origin HEAD:refs/heads/main
