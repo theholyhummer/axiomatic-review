@@ -105,9 +105,9 @@ theorem criterion_determinacy_gives_root {Node : Type}
     Rooted (HasRight law actual) link target := by
   cases split with
   | inl root => exact root
-  | inr noRoot => exact False.elim
-      (criterion_determinacy_gives_root_double_negation monotone removal sourceRight
-        actualExact holds determinate noRoot)
+  | inr noRoot =>
+    exact False.elim (criterion_determinacy_gives_root_double_negation monotone removal
+      sourceRight actualExact holds determinate noRoot)
 
 /-- Any extra condition that selects the actual positive profile must
     do work beyond the exact local equations on a rootless ancestor cone. -/
