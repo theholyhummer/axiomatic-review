@@ -1,0 +1,167 @@
+namespace WaslFasl.PreliminariesFourTransition
+
+-- All semantic claims are indexed by the same explicitly supplied domain.
+def Holds {V : Type u} (D : V → Prop) (G : List (V → Prop)) : Prop :=
+  ∀ v, D v → ∀ p, p ∈ G → p v
+
+def Entails {V : Type u} (D : V → Prop) (G : List (V → Prop)) (p : V → Prop) : Prop :=
+  ∀ v, D v → (∀ q, q ∈ G → q v) → p v
+
+theorem entailment_no_counter {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (e : Entails D G p) :
+    ¬ ∃ v, D v ∧ (∀ q, q ∈ G → q v) ∧ ¬ p v := by
+  intro h
+  obtain ⟨v, dv, gv, np⟩ := h
+  exact np (e v dv gv)
+
+theorem premise_entails {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (m : p ∈ G) : Entails D G p :=
+  fun _ _ h => h p m
+
+theorem compose {V : Type u} {D : V → Prop} {G H : List (V → Prop)}
+    {p : V → Prop} (sources : ∀ q, q ∈ H → Entails D G q)
+    (last : Entails D H p) : Entails D G p := by
+  intro v dv gv
+  exact last v dv (fun q m => sources q m v dv gv)
+
+theorem actual_application {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (e : Entails D G p) (h : Holds D G) :
+    ∀ v, D v → p v := fun v dv => e v dv (h v dv)
+
+theorem restrict_domain {V : Type u} {D E : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (sub : ∀ v, E v → D v) (e : Entails D G p) :
+    Entails E G p := fun v ev => e v (sub v ev)
+
+theorem discharge {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p q : V → Prop} (e : Entails D (p :: G) q) :
+    Entails D G (fun v => p v → q v) := by
+  intro v dv gv pv
+  apply e v dv
+  intro r m
+  cases m with
+  | head => exact pv
+  | tail _ prior => exact gv r prior
+
+theorem apply_discharged {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p q : V → Prop} (e : Entails D G (fun v => p v → q v))
+    (hp : Entails D G p) : Entails D G q :=
+  fun v dv gv => e v dv gv (hp v dv gv)
+
+theorem cover {V : Type u} {D A B : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (split : ∀ v, D v → A v ∨ B v)
+    (left : Entails (fun v => D v ∧ A v) G p)
+    (right : Entails (fun v => D v ∧ B v) G p) :
+    Entails D G p := by
+  intro v dv gv
+  cases split v dv with
+  | inl av => exact left v ⟨dv, av⟩ gv
+  | inr bv => exact right v ⟨dv, bv⟩ gv
+
+theorem cover_no_outside {V : Type u} {D A B : V → Prop}
+    (split : ∀ v, D v → A v ∨ B v) (v : V) (dv : D v) :
+    ¬ (¬ A v ∧ ¬ B v) := by
+  intro h
+  cases split v dv with
+  | inl av => exact h.1 av
+  | inr bv => exact h.2 bv
+
+theorem split_from_decision (p : Prop) (d : Decidable p) : p ∨ ¬ p := by
+  cases d with
+  | isTrue hp => exact Or.inl hp
+  | isFalse hp => exact Or.inr hp
+
+theorem recover_from_decision {p : Prop} (d : Decidable p) (h : ¬ ¬ p) : p := by
+  cases d with
+  | isTrue hp => exact hp
+  | isFalse hp => exact False.elim (h hp)
+
+-- A derivation records all premises of each transition, including joint ones.
+inductive Trace {J : Type u} (base : J → Prop) (rule : List J → J → Prop) : J → Prop where
+  | initial {j : J} : base j → Trace base rule j
+  | transition {j : J} {gs : List J} :
+      rule gs j → (∀ g, g ∈ gs → Trace base rule g) → Trace base rule j
+
+theorem trace_sound {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {valid : J → Prop} (initial : ∀ j, base j → valid j)
+    (step : ∀ gs j, rule gs j → (∀ g, g ∈ gs → valid g) → valid j)
+    {j : J} (t : Trace base rule j) : valid j := by
+  induction t with
+  | initial h => exact initial _ h
+  | transition h _ ih => exact step _ _ h ih
+
+theorem trace_substitute {J : Type u} {base other : J → Prop}
+    {rule : List J → J → Prop}
+    (replace : ∀ j, base j → Trace other rule j)
+    {j : J} (t : Trace base rule j) : Trace other rule j :=
+  trace_sound replace (fun _ _ r h => Trace.transition r h) t
+
+-- A ranked schedule provides evidence for every used edge, not a global foundation.
+theorem ranked_sound {J : Type u} (rank : J → Nat) (valid : J → Prop)
+    (base : J → Prop) (edge : J → J → Prop)
+    (prior : ∀ a b, edge a b → rank a < rank b)
+    (init : ∀ j, base j → valid j)
+    (local : ∀ j, ¬ base j → (∀ a, edge a j → valid a) → valid j)
+    (dec : ∀ j, Decidable (base j)) : ∀ j, valid j := by
+  have bounded : ∀ k : Nat, ∀ j, rank j < k → valid j := by
+    intro k
+    induction k with
+    | zero =>
+      intro j hj
+      exact False.elim (Nat.not_lt_zero _ hj)
+    | succ k ih =>
+      intro j hj
+      cases dec j with
+      | isTrue hb => exact init j hb
+      | isFalse hb =>
+        apply local j hb
+        intro a ha
+        exact ih a (Nat.lt_of_lt_of_le (prior a j ha) (Nat.le_of_lt_succ hj))
+  intro j
+  exact bounded (Nat.succ (rank j)) j (Nat.lt_succ_self _)
+
+inductive Path {J : Type u} (edge : J → J → Prop) : J → J → Prop where
+  | single {a b : J} : edge a b → Path edge a b
+  | extend {a b c : J} : Path edge a b → edge b c → Path edge a c
+
+theorem path_rank {J : Type u} {edge : J → J → Prop} {rank : J → Nat}
+    (prior : ∀ a b, edge a b → rank a < rank b)
+    {a b : J} (path : Path edge a b) : rank a < rank b := by
+  induction path with
+  | single h => exact prior _ _ h
+  | extend _ h ih => exact Nat.lt_trans ih (prior _ _ h)
+
+theorem ranked_no_cycle {J : Type u} {edge : J → J → Prop} {rank : J → Nat}
+    (prior : ∀ a b, edge a b → rank a < rank b) (j : J) :
+    ¬ Path edge j j := fun h => Nat.lt_irrefl _ (path_rank prior h)
+
+-- Scope and language: a transport requires an independently supplied map.
+theorem language_transport {p q : Prop} (forward : p → q)
+    (proof : p) (reject : ¬ q) : False := reject (forward proof)
+
+theorem language_preserves_entailment {V U : Type u}
+    {D : V → Prop} {E : U → Prop} (decode : U → V)
+    (scope : ∀ u, E u → D (decode u))
+    {G : List (V → Prop)} {p : V → Prop} (e : Entails D G p) :
+    ∀ u, E u → (∀ q, q ∈ G → q (decode u)) → p (decode u) :=
+  fun u eu h => e (decode u) (scope u eu) h
+
+theorem opposite_certificates {p : Prop} (h : p) (n : ¬ p) : False := n h
+
+theorem diagonal_obstruction {Code : Type u} (halts : Code → Code → Prop)
+    (decision : Code → Code → Bool)
+    (correct : ∀ a b, decision a b = true ↔ halts a b)
+    (diagonal : ∃ d, halts d d ↔ decision d d = false) : False := by
+  obtain ⟨d, hd⟩ := diagonal
+  cases h : decision d d with
+  | false =>
+    have ht : halts d d := hd.mpr h
+    have bad : decision d d = true := (correct d d).mpr ht
+    rw [h] at bad
+    cases bad
+  | true =>
+    have ht : halts d d := (correct d d).mp h
+    have bad : decision d d = false := hd.mp ht
+    rw [h] at bad
+    cases bad
+
+end WaslFasl.PreliminariesFourTransition
