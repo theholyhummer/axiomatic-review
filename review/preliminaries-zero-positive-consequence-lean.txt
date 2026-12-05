@@ -1,0 +1,113 @@
+
+namespace WaslFasl.PreliminariesZeroImplicitAudit
+
+/-- All four status forms mentioned in T6, including degrees. -/
+inductive FullStatus where
+  | accepted | rejected | suspended | graded (n : Nat)
+  deriving DecidableEq
+
+inductive SemanticRuling where
+  | permits | forbids | suspends | graded (n : Nat)
+  deriving DecidableEq
+
+def rulingOf : FullStatus → SemanticRuling
+  | .accepted => .permits
+  | .rejected => .forbids
+  | .suspended => .suspends
+  | .graded n => .graded n
+
+/-- The proposed lawSound, with the omitted graded case restored.
+This formalizes the exact source-to-ruling bridge; it is not a theorem
+of the local conditions just by putting it in a record. -/
+def ContextContrast {State : Type}
+    (eligible : State → Prop)
+    (eval : List State → State → FullStatus)
+    (ps : List State) (y : State) : Prop :=
+  ps ≠ [] ∧ (∀ x, x ∈ ps → eligible x) ∧ eval ps y ≠ eval [] y
+
+def ProposedSound {State : Type}
+    (eligible : State → Prop)
+    (eval : List State → State → FullStatus)
+    (transfer : List State → State → Option SemanticRuling) : Prop :=
+  ∀ ps y, ContextContrast eligible eval ps y →
+    transfer ps y = some (rulingOf (eval ps y))
+
+theorem submitted_four_status_proof {State : Type}
+    (eligible : State → Prop)
+    (eval : List State → State → FullStatus)
+    (transfer : List State → State → Option SemanticRuling)
+    (sound : ProposedSound eligible eval transfer)
+    (contrast : ∃ ps y, ContextContrast eligible eval ps y) :
+    ∃ ps y r, transfer ps y = some r := by
+  rcases contrast with ⟨ps, y, h⟩
+  exact ⟨ps, y, rulingOf (eval ps y), sound ps y h⟩
+
+/-- A positive semantic consequence is extracted from the internal
+criterion without storing any transfer field. -/
+def LawConsequence {Context State : Type}
+    (accepted : Context → State → Prop)
+    (ps : List State) (y : State) : Prop :=
+  ∀ k, (∀ x, x ∈ ps → accepted k x) → accepted k y
+
+theorem synchronized_yields_consequence {Context State : Type}
+    (accepted : Context → State → Prop)
+    (sync : SynchronizedCriterion accepted)
+    (ps : List State) (y : State) (candidate : Candidate ps y) :
+    LawConsequence accepted ps y := by
+  intro k h
+  cases ps with
+  | nil => exact False.elim (candidate.1 rfl)
+  | cons source rest =>
+    have distinct : source ≠ y := by
+      intro he
+      apply candidate.2
+      rw [← he]
+      exact List.Mem.head rest
+    exact sync k source y distinct (h source (List.Mem.head rest))
+
+/-- On the remaining branch every candidate has a positive logical
+consequence, but compatibility does not entail a grant in all source
+interpretations. Both claims use the same admitted/accepted criterion. -/
+theorem remaining_branch_positive_consequence {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (allAdm : AllCandidateBundlesAdmitted admitted)
+    (sync : SynchronizedCriterion accepted)
+    (ps : List State) (y : State) (candidate : Candidate ps y) :
+    LawConsequence accepted ps y ∧
+    (∀ k, Maximal admitted accepted k ps y) ∧
+    (∀ k, ¬ ForcedPermission admitted accepted k ps y) := by
+  have consequence := synchronized_yields_consequence accepted sync ps y candidate
+  exact ⟨consequence, fun k => ⟨allAdm k ps y candidate, consequence k⟩,
+    fun k => compatibility_does_not_force_permission admitted accepted k ps y⟩
+
+/-- True conditional closure: if admissible law-consequence is sufficient
+for permission, the synchronized branch has a permission. This states
+the exact additional semantic identification, not a changed claim. -/
+theorem positive_branch_under_consequence_authority {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (permission : List State → State → Prop)
+    (allAdm : AllCandidateBundlesAdmitted admitted)
+    (sync : SynchronizedCriterion accepted)
+    (authority : ∀ ps y, (∀ k, admitted k ps) →
+      LawConsequence accepted ps y → permission ps y)
+    (candidateExists : ∃ ps y, Candidate ps y) :
+    ∃ ps y, Candidate ps y ∧ permission ps y := by
+  rcases candidateExists with ⟨ps, y, hc⟩
+  exact ⟨ps, y, hc, authority ps y (fun k => allAdm k ps y hc)
+    (synchronized_yields_consequence accepted sync ps y hc)⟩
+
+/-- T2's variation may be realized by rejection and suspension alone.
+There is no positive accepted antecedent in this branch. -/
+def NonpositiveVariation (k : Bool) : FullStatus :=
+  if k then .rejected else .suspended
+
+theorem nonpositive_variation :
+    NonpositiveVariation true ≠ NonpositiveVariation false ∧
+    ∀ k, NonpositiveVariation k ≠ .accepted := by
+  refine ⟨by decide, ?_⟩
+  intro k
+  cases k <;> decide
+
+end WaslFasl.PreliminariesZeroImplicitAudit
