@@ -94,3 +94,5 @@ jobs:
           git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md review/open-issues.md review/accepted-edits.md review/preliminaries-one-material-witnesses.md
           git commit -m "Apply verified Qabli One material witnesses and trace revision"
           git push origin HEAD:refs/heads/main
+
+# Retry with direct inductive arithmetic rather than max lemmas.

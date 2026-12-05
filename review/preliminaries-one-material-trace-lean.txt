@@ -8,19 +8,29 @@ inductive SourceTrace : Type where
 def traceLevel : SourceTrace → Nat
   | .leaf => 0
   | .single x => Nat.succ (traceLevel x)
-  | .joint x y => Nat.succ (max (traceLevel x) (traceLevel y))
+  | .joint x y => Nat.succ (traceLevel x + traceLevel y)
 
 inductive TraceEdge : SourceTrace → SourceTrace → Prop where
   | single (x : SourceTrace) : TraceEdge x (.single x)
   | left (x y : SourceTrace) : TraceEdge x (.joint x y)
   | right (x y : SourceTrace) : TraceEdge y (.joint x y)
 
+private theorem le_sum_left (a b : Nat) : a ≤ a + b := by
+  induction b with
+  | zero => exact Nat.le.refl
+  | succ b ih => exact Nat.le.step ih
+
+private theorem le_sum_right (a b : Nat) : b ≤ a + b := by
+  induction b with
+  | zero => exact Nat.zero_le a
+  | succ b ih => exact Nat.succ_le_succ ih
+
 theorem trace_edge_strict {a b : SourceTrace} (h : TraceEdge a b) :
     traceLevel a < traceLevel b := by
   cases h with
   | single _ => exact Nat.lt_succ_self _
-  | left _ _ => exact Nat.lt_succ_of_le (Nat.le_max_left _ _)
-  | right _ _ => exact Nat.lt_succ_of_le (Nat.le_max_right _ _)
+  | left _ _ => exact Nat.succ_le_succ (le_sum_left _ _)
+  | right _ _ => exact Nat.succ_le_succ (le_sum_right _ _)
 
 inductive TracePath : SourceTrace → SourceTrace → Prop where
   | edge {a b} : TraceEdge a b → TracePath a b
