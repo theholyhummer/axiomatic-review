@@ -95,8 +95,8 @@ theorem no_origin_exposes_undischarged_ancestor {Node Rule : Type}
   | inr assumed =>
     refine ⟨n, assumed, path, ?_⟩
     intro certified
-    obtain ⟨basis, original, prefix⟩ := derivation_reaches_material nonempty certified
-    exact noOrigin ⟨basis, original, compose_dependency_paths prefix path⟩
+    obtain ⟨basis, original, firstPath⟩ := derivation_reaches_material nonempty certified
+    exact noOrigin ⟨basis, original, compose_dependency_paths firstPath path⟩
 
 theorem prior_discharge_gives_origin {Node Rule : Type}
     {right ctx : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
