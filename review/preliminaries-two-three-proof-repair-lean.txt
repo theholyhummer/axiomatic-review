@@ -1,0 +1,41 @@
+
+namespace WaslFasl.PreliminariesTwoThreeProofRepair
+
+open PreliminariesThreeAudit
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit
+
+/-- The inferential rule actually used belongs to every domain that
+covers the occurrence. This conclusion concerns the operation of the
+rule, independently of any derivation about its right of use. -/
+theorem operative_rule_is_retained_in_every_cover
+    {Occurrence Evidence : Type}
+    (active : Occurrence → Prop) (requires : Occurrence → Evidence → Prop)
+    {occurrence : Occurrence} {rule : Evidence}
+    (occurs : active occurrence) (operates : requires occurrence rule) :
+    ∀ domain, CoversUse active requires domain → domain rule :=
+  (footprint_is_exactly_what_every_cover_retains active requires rule).mp
+    ⟨occurrence, occurs, operates⟩
+
+/-- The argument about an operating rule and the argument about the
+propositional right to use it have different inputs. When the latter
+has a foundational source, its root is retained in the actual domain. -/
+theorem operative_rule_and_root_of_its_warrant_are_retained
+    {Occurrence Evidence : Type}
+    (active : Occurrence → Prop) (requires : Occurrence → Evidence → Prop)
+    {occurrence : Occurrence} {rule warrant : Evidence}
+    (occurs : active occurrence)
+    (operates : requires occurrence rule) (citesWarrant : requires occurrence warrant)
+    (right : Evidence → Prop) (link : Evidence → Evidence → Prop)
+    (retainsSource : ∀ source target, link source target →
+      ActualFootprint active requires target → ActualFootprint active requires source)
+    (warrantRooted : Rooted right link warrant) :
+    ActualFootprint active requires rule ∧
+    ∃ root, NonTransferredRight link right root ∧
+      ActualFootprint active requires root ∧ Reaches link root warrant := by
+  obtain ⟨basis, independent, path⟩ := warrantRooted
+  exact ⟨⟨occurrence, occurs, operates⟩,
+    ⟨basis, independent,
+      used_path_retains_source retainsSource path ⟨occurrence, occurs, citesWarrant⟩, path⟩⟩
+
+end WaslFasl.PreliminariesTwoThreeProofRepair

@@ -1,0 +1,109 @@
+name: Verify and integrate the rebuilt Preliminaries Two and Three proofs
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-two-three-proofs.yml'
+permissions:
+  contents: write
+concurrency:
+  group: preliminaries-two-three-main
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Restrict the authorized batch to the prepared base
+        shell: bash
+        run: test "$(git rev-parse HEAD^)" = f1a6c0f1e64dc7729511cab3201116a74cbf5e5f
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' \
+            "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" \
+            --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify the complete formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! rg -q '^namespace WaslFasl.PreliminariesTwoThreeProofRepair$' formal/BookProofs.lean; then
+            cat review/preliminaries-two-three-proof-repair-lean.txt >> formal/BookProofs.lean
+          fi
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Regenerate and verify the manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/test_apply_verified_edits.py
+          python3 - <<'PY'
+          from pathlib import Path
+          helper = Path("scripts/apply_preliminaries_zero_revision.py")
+          text = helper.read_text()
+          assert text.count("review/preliminaries-zero.md") == 1
+          helper.write_text(text.replace("review/preliminaries-zero.md", "review/preliminaries-three.md")
+                            .replace("تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر", "تحرير جهة الاستدلال ومأخذ الحكم"))
+          PY
+          python3 scripts/apply_preliminaries_zero_revision.py review/preliminaries-two-three-proof-repair.json | tee "$RUNNER_TEMP/word-verification.txt"
+          git restore -- scripts/apply_preliminaries_zero_revision.py
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          changed_anchors = {int(key) for key in json.loads(Path("review/preliminaries-two-three-proof-repair.json").read_text())}
+          assert changed_anchors == {*range(2694, 2709), *range(2832, 2847), 2941}
+          rows = {r["index"]: r["para_id"]
+                  for line in Path("data/paragraphs.jsonl").open()
+                  if (r := json.loads(line))["part"] == "word/document.xml" and 2690 <= r["index"] <= 2941}
+          scope = Path("formal/scope.tsv")
+          with scope.open("a") as out:
+              for name, anchors, meaning in [
+                  ("WaslFasl.PreliminariesTwoDeletionAudit.pure_transport_obligation_independent", range(2700, 2704), "حفظ جميع شروط النقل المحض تحت سلب الحقوق في المبرهنة ١٤"),
+                  ("WaslFasl.PreliminariesTwoThreeProofRepair.operative_rule_is_retained_in_every_cover", range(2832, 2841), "دخول الاستتباع العامل بالفعل في تمام المستعمل"),
+                  ("WaslFasl.PreliminariesTwoThreeProofRepair.operative_rule_and_root_of_its_warrant_are_retained", [2841, 2842, 2843, 2844, 2845, 2846, 2941], "الفصل بين إدخال اللزوم العامل وحفظ أصل حق استعماله بعد ثبوت أصله"),
+              ]:
+                  out.write(f"{name}\t{' '.join(rows[i] for i in anchors)}\t{meaning}\n")
+
+          checked = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text())[1]
+          log = (Path(os.environ["RUNNER_TEMP"]) / "word-verification.txt").read_text()
+          count = re.search(r"Verified changed paragraphs: (\d+)", log)[1]
+          status = (f"أعيد بناء برهان المبرهنة ١٤ من قبلي ٢ على قصور النقل المحض، وأُقيم الإغلاق اللزومي في قبلي ٣ من الاستتباع العامل في عين الفعل. "
+                    f"بقي تعميم الأصل في المبرهنة ٨ والإغلاق التأسيسي التابع لها. "
+                    f"تحققت مطابقة {count} فقرة في وورد مع حفظ المراسي والصيغ وأجزاء الحزمة. "
+                    f"اجتاز الفحص {checked} تصريحًا بلا اعتماد على مسلمات صورية.")
+          continuation = Path("review/CONTINUATION.md")
+          label = "## الحالة الحالية المعتمدة"
+          original = continuation.read_text()
+          assert original.count(label) == 1
+          continuation.write_text(original.replace(label, label + "\n\n" + status + "\n", 1))
+          for filename in ("review/preliminaries-three.md", "review/accepted-edits.md"):
+              with Path(filename).open("a") as out:
+                  out.write("\n## قصور النقل المحض والإغلاق اللزومي\n\n" + status + "\n")
+          PY
+      - name: Save the verified text on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt \
+            edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md \
+            review/accepted-edits.md review/preliminaries-zero.md
+          git diff --exit-code
+          test "$(git diff --cached --name-only | wc -l)" -eq 8
+          git commit -m "Integrate verified reconstruction of pure transfer and inferential closure"
+          git push origin HEAD:refs/heads/main
