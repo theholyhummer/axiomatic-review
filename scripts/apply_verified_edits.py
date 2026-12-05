@@ -277,6 +277,9 @@ def main():
                 patch(staging_path)
             from normalize_arabic_parentheses import patch as patch_parentheses
             patch_parentheses(staging_path)
+            from apply_explanatory_sections import MANIFEST, patch as patch_explanations
+            if MANIFEST.exists():
+                patch_explanations(staging_path)
             os.replace(staging_path, options.output)
         finally:
             staging_path.unlink(missing_ok=True)

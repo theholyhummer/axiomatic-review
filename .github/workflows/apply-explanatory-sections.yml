@@ -1,0 +1,40 @@
+name: Apply requested explanatory sections
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-explanatory-sections.yml'
+      - 'review/explanatory-sections.json'
+      - 'scripts/apply_explanatory_sections.py'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Apply and verify anchored native Word additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_explanatory_sections.py | tee review/explanatory-sections-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('review/CONTINUATION.md')
+          s=p.read_text()
+          s=s.replace('حالة إدراج الشروح: قبل الفحص البنيوي.', 'حالة إدراج الشروح: نجح الفحص البنيوي وأدرجت الإضافات في وورد المراجعة. لم يفحص العرض المرئي للكتاب كاملا.')
+          p.write_text(s)
+          PY
+      - name: Commit verified Word
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
+            git push origin HEAD:refs/heads/main
+          fi
