@@ -17873,3 +17873,114 @@ theorem general_admission_uniform_criterion {Context State : Type}
     exact ⟨True.intro, fun h => h x (List.Mem.head _)⟩
 
 end WaslFasl.PreliminariesZeroImplicitAudit
+
+namespace WaslFasl.PreliminariesZeroImplicitAudit
+
+/-- Exact logical form of the revised submitted definition, even when
+the two predicates are independently defined. -/
+def RevisedSubmitted (localConditions effect transition : Prop) : Prop :=
+  localConditions ∧ (effect ∨ ¬ effect) ∧ (effect → transition) ∧
+    (¬ effect → False)
+
+theorem revised_submitted_equivalence (localConditions effect transition : Prop) :
+    RevisedSubmitted localConditions effect transition ↔
+      localConditions ∧ effect ∧ transition := by
+  constructor
+  · rintro ⟨hl, hd, hb, hn⟩
+    cases hd with
+    | inl he => exact ⟨hl, he, hb he⟩
+    | inr he => exact False.elim (hn he)
+  · rintro ⟨hl, he, ht⟩
+    exact ⟨hl, Or.inl he, fun _ => ht, fun hn => hn he⟩
+
+def Candidate {State : Type} (ps : List State) (target : State) : Prop :=
+  ps ≠ [] ∧ target ∉ ps
+
+def HasImplicitRefusal {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop) : Prop :=
+  ∃ k ps target, Candidate ps target ∧ ForcedRefusal admitted accepted k ps target
+
+def AllCandidateBundlesAdmitted {Context State : Type}
+    (admitted : Context → List State → Prop) : Prop :=
+  ∀ k ps target, Candidate ps target → admitted k ps
+
+def SynchronizedCriterion {Context State : Type}
+    (accepted : Context → State → Prop) : Prop :=
+  ∀ k source target, source ≠ target → accepted k source → accepted k target
+
+/-- Nonuniform status in the same context supplies an implicit negative
+ruling; no independently stored transition is required. -/
+theorem refusal_from_same_context_difference {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (source target : State) (distinct : source ≠ target)
+    (hs : accepted k source) (ht : ¬ accepted k target) :
+    HasImplicitRefusal admitted accepted := by
+  have candidate : Candidate [source] target := by
+    constructor
+    · intro h
+      exact nomatch h
+    · intro h
+      cases h with
+      | head => exact distinct rfl
+      | tail _ hnil => exact nomatch hnil
+  exact ⟨k, [source], target, candidate,
+    refusal_from_criterion admitted accepted k [source] target
+      (fun x hx => by
+        cases hx with
+        | head => exact hs
+        | tail _ hnil => exact nomatch hnil) ht⟩
+
+/-- Characterize all systems that escape the positive implicit-refusal
+argument, rather than merely giving a single synchronized example. -/
+theorem no_implicit_refusal_characterization {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (decAdmission : ∀ k ps, Decidable (admitted k ps))
+    (decAccepted : ∀ k x, Decidable (accepted k x)) :
+    (¬ HasImplicitRefusal admitted accepted) ↔
+      (AllCandidateBundlesAdmitted admitted ∧ SynchronizedCriterion accepted) := by
+  constructor
+  · intro absent
+    constructor
+    · intro k ps target hc
+      cases decAdmission k ps with
+      | isTrue h => exact h
+      | isFalse h =>
+        exact False.elim (absent ⟨k, ps, target, hc,
+          refusal_from_inadmissibility admitted accepted k ps target h⟩)
+    · intro k source target distinct hs
+      cases decAccepted k target with
+      | isTrue h => exact h
+      | isFalse h =>
+        exact False.elim (absent
+          (refusal_from_same_context_difference admitted accepted k source target distinct hs h))
+  · rintro ⟨allAdmitted, synchronized⟩ ⟨k, ps, target, hc, refusal⟩
+    apply no_refusal_when_compatible admitted accepted k ps target
+    · refine ⟨allAdmitted k ps target hc, ?_⟩
+      intro sourcesAccepted
+      cases ps with
+      | nil => exact False.elim (hc.1 rfl)
+      | cons source rest =>
+        have distinct : source ≠ target := by
+          intro he
+          apply hc.2
+          rw [← he]
+          exact List.Mem.head rest
+        exact synchronized k source target distinct
+          (sourcesAccepted source (List.Mem.head rest))
+    · exact refusal
+
+/-- A cross-stage difference by itself does not contradict synchronized
+status within each context. This is exactly the second disjunct of the
+revised submitted definition, on a binary status scale. -/
+theorem cross_stage_difference_with_synchronization
+    {State : Type} (source target : State) (distinct : source ≠ target) :
+    (∃ x y : State, x ≠ y ∧ (false : Bool) ≠ true) ∧
+      SynchronizedCriterion (fun (k : Bool) (_ : State) => k = true) := by
+  refine ⟨⟨source, target, distinct, by decide⟩, ?_⟩
+  intro _ _ _ _ h
+  exact h
+
+end WaslFasl.PreliminariesZeroImplicitAudit
