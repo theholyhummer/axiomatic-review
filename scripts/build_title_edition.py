@@ -159,7 +159,8 @@ def main():
             if has_front(existing.read(DOC)): expected_scaled=front_document(expected_scaled)
             from apply_arabic_layout import done, document
             if done(existing.read(DOC)): expected_scaled=document(expected_scaled)
-            assert existing.read(DOC)==expected_scaled, 'Unexpected scaled manuscript'
+            from normalize_arabic_parentheses import transform
+            assert transform(existing.read(DOC))==transform(expected_scaled), 'Unexpected scaled manuscript'
             old=revised
         legacy = add_title_to_review(prior, legacy=True)
         previous = add_title_to_review(prior, old_markers=True)
@@ -266,6 +267,8 @@ def main():
     patch_front(staging)
     from apply_arabic_layout import patch
     patch(staging)
+    from normalize_arabic_parentheses import patch as patch_parentheses
+    patch_parentheses(staging)
     staging.replace(SOURCE)
     print('Integrated title into edits/r2-reviewed.docx; sole reviewed Word output.')
     print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())

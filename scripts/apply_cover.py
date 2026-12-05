@@ -98,7 +98,11 @@ def verify_existing_parts(original, existing):
         for k,v in parts.items():
             if k==MEDIA: assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE,PREVIOUS_IMAGE)
             elif arabic_layout:
-                assert existing.read(k)==v,k
+                if k in ('word/footnotes.xml','word/endnotes.xml'):
+                    from normalize_arabic_parentheses import transform
+                    assert transform(existing.read(k))==transform(v),k
+                else:
+                    assert existing.read(k)==v,k
             elif has_front(existing.read(DOC)):
                 assert header_style(k,existing.read(k))==v,k
             else: assert existing.read(k)==v,k

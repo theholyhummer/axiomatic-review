@@ -223,7 +223,8 @@ def apply_edits(xml, edits, *, include_title=True):
     if include_title:
         from build_title_edition import add_title_to_review
         edited = add_title_to_review(edited)
-    return edited
+    from normalize_arabic_parentheses import transform
+    return transform(edited)
 
 
 def main():
@@ -274,6 +275,8 @@ def main():
                 patch_front(staging_path)
                 from apply_arabic_layout import patch
                 patch(staging_path)
+            from normalize_arabic_parentheses import patch as patch_parentheses
+            patch_parentheses(staging_path)
             os.replace(staging_path, options.output)
         finally:
             staging_path.unlink(missing_ok=True)
