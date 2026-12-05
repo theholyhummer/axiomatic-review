@@ -1,0 +1,124 @@
+
+namespace WaslFasl.PreliminariesTwoDeterminacyAudit
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit (Rooted)
+open WaslFasl.PreliminariesTwoGradingReconstruction
+
+/-- A weaker replacement for full uniqueness: exclude the null assignment
+by material that is preserved independently of the rights being tested. -/
+theorem independent_material_exclusion_gives_root {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    (sourceRight : ∀ s t, link s t → HasRight law actual t → HasRight law actual s)
+    {target : Node} (holds : HasRight law actual target)
+    (material : Profile Node → Prop)
+    (actualMaterial : material actual)
+    (preserveMaterial : material actual → material Zero)
+    (exclude : ExactOnAncestors law link target Zero → material Zero → False)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target := by
+  cases split with
+  | inl root => exact root
+  | inr absent =>
+    exact False.elim (exclude
+      (root_absence_forces_zero_exact_on_ancestors monotone removal sourceRight holds absent)
+      (preserveMaterial actualMaterial))
+
+def nextCriterion : Criterion Nat where
+  acceptance p n := (p (n + 1)).toNat
+  rejection _ _ := 0
+
+def positive : Profile Nat := fun _ => true
+
+theorem next_right_iff (p : Profile Nat) (n : Nat) :
+    HasRight nextCriterion p n ↔ p (n + 1) = true := by
+  change 0 < (p (n + 1)).toNat ↔ p (n + 1) = true
+  cases p (n + 1) with
+  | false =>
+    exact ⟨fun h => False.elim (Nat.lt_irrefl 0 h), fun h => by cases h⟩
+  | true =>
+    exact ⟨fun _ => rfl, fun _ => Nat.zero_lt_succ 0⟩
+
+def Exact (p : Profile Nat) : Prop :=
+  ∀ n, p n = true ↔ HasRight nextCriterion p n
+
+def SomeRight (p : Profile Nat) : Prop :=
+  ∃ n, HasRight nextCriterion p n
+
+theorem exact_next {p : Profile Nat} (exactly : Exact p) (n : Nat) :
+    p n = true ↔ p (n + 1) = true :=
+  (exactly n).trans (next_right_iff p n)
+
+theorem exact_positive_at_zero {p : Profile Nat} (exactly : Exact p)
+    (n : Nat) (member : p n = true) : p 0 = true := by
+  induction n with
+  | zero => exact member
+  | succ n ih => exact ih ((exact_next exactly n).mpr member)
+
+theorem nonempty_exact_determines_every_value {p : Profile Nat}
+    (exactly : Exact p) (nonempty : SomeRight p) : ∀ n, p n = true := by
+  obtain ⟨n, right⟩ := nonempty
+  have zero := exact_positive_at_zero exactly n ((exactly n).mpr right)
+  intro k
+  induction k with
+  | zero => exact zero
+  | succ k ih => exact (exact_next exactly k).mp ih
+
+theorem exact_positive : Exact positive := by
+  intro n
+  exact (Iff.rfl : positive n = true ↔ positive (n + 1) = true).trans
+    (next_right_iff positive n).symm
+
+theorem exact_zero : Exact Zero := by
+  intro n
+  exact (Iff.rfl : (Zero : Profile Nat) n = true ↔ Zero (n + 1) = true).trans
+    (next_right_iff Zero n).symm
+
+theorem positive_right (n : Nat) : HasRight nextCriterion positive n :=
+  (next_right_iff positive n).mpr rfl
+
+theorem zero_has_no_right (n : Nat) : ¬ HasRight nextCriterion Zero n := by
+  intro h
+  have impossible : false = true := (next_right_iff Zero n).mp h
+  cases impossible
+
+theorem next_monotone : MonotoneRight nextCriterion := by
+  intro p q includes n right
+  exact (next_right_iff q n).mpr (includes _ ((next_right_iff p n).mp right))
+
+theorem next_removal : OperativeRemoval nextCriterion positive earlierTransfer := by
+  intro s t _ _
+  exact ⟨Zero, rfl, fun n _ => rfl, zero_has_no_right t⟩
+
+theorem positive_source_right (s t : Nat) (_ : earlierTransfer s t)
+    (_ : HasRight nextCriterion positive t) : HasRight nextCriterion positive s :=
+  positive_right s
+
+theorem positive_has_no_root (target : Nat) :
+    ¬ Rooted (HasRight nextCriterion positive) earlierTransfer target := by
+  rintro ⟨root, ⟨_, noSource⟩, _⟩
+  exact noSource (root + 1) rfl
+
+/-- Nonemptiness, the formal consequence of demanding a right in an actual
+binding judgment, singles out the positive solution. It does not supply
+an independently grounded right. This tests a proposed bridge, not all
+the book's normative conditions. -/
+theorem determinate_among_nonempty_exact_profiles_without_root :
+    Exact positive ∧ SomeRight positive ∧ Exact Zero ∧
+    (∀ p, Exact p → SomeRight p → ∀ n, p n = positive n) ∧
+    MonotoneRight nextCriterion ∧
+    OperativeRemoval nextCriterion positive earlierTransfer ∧
+    (∀ target, ¬ Rooted (HasRight nextCriterion positive) earlierTransfer target) := by
+  exact ⟨exact_positive, ⟨0, positive_right 0⟩, exact_zero,
+    fun p exactP some n => nonempty_exact_determines_every_value exactP some n,
+    next_monotone, next_removal, positive_has_no_root⟩
+
+theorem nonemptiness_not_preserved_under_right_removal :
+    SomeRight positive ∧ ¬ SomeRight Zero := by
+  refine ⟨⟨0, positive_right 0⟩, ?_⟩
+  rintro ⟨n, h⟩
+  exact zero_has_no_right n h
+
+end WaslFasl.PreliminariesTwoDeterminacyAudit
