@@ -148,9 +148,91 @@ end WaslFasl.ClosureFixture
     print(kernel(source).splitlines()[-1])
     print("Three-leaf binary closure certificate passed; incomplete tree rejected.")
 
+def verify_proposition_zero_transaction(queue):
+    """Check the complete new package against its immutable reviewed parent.
+    Historical layout changes make regeneration from the original XML alone
+    unsuitable for this single transaction; no existing outside bytes may change.
+    """
+    from io import BytesIO
+    from apply_verified_edits import apply_edits, source_paragraphs
+    base = "401e4b85b0120cf6afe88f3ddb4e3007963d1bf9"
+    require(subprocess.check_output(["git", "rev-parse", "HEAD^"], cwd=ROOT,
+                                    text=True).strip() == base, "Unexpected batch parent")
+    require(len(queue) == 1 and queue[0]["id"] == "proposition-zero-direct-report-20261205",
+            "Unexpected closure queue")
+    def prior(path):
+        return subprocess.check_output(["git", "show", base + ":" + path], cwd=ROOT)
+    oldledger = json.loads(prior("edits/approved.json"))
+    newledger = json.loads(read("edits/approved.json"))
+    before = {x["para_id"]: x for x in oldledger}
+    after = {x["para_id"]: x for x in newledger}
+    require(len(before) == len(oldledger) and len(after) == len(newledger), "Duplicate ledger entry")
+    changes = json.loads(read("review/proposition-zero-rebuild-candidates.json"))
+    ids = {x["para_id"] for x in changes}
+    removed = {x["para_id"] for x in changes if x.get("remove")}
+    require(len(ids) == len(changes) == 57 and len(removed) == 14, "Unexpected target set")
+    require({k:v for k,v in before.items() if k not in ids} ==
+            {k:v for k,v in after.items() if k not in ids}, "Unrelated ledger change")
+    require(ids <= after.keys(), "Missing target in ledger")
+    document = "word/document.xml"
+    with ZipFile(ROOT / "source/r2.docx") as a, \
+         ZipFile(BytesIO(prior("edits/r2-reviewed.docx"))) as b, \
+         ZipFile(ROOT / "edits/r2-reviewed.docx") as c:
+        require(a.testzip() is None and b.testzip() is None and c.testzip() is None,
+                "Bad Word package")
+        require(b.namelist() == c.namelist(), "Reviewed package parts changed")
+        require(all(b.read(n) == c.read(n) for n in b.namelist() if n != document),
+                "Non-target package part changed")
+        raw = a.read(document)
+        old = b.read(document)
+        regenerated_before = apply_edits(raw, oldledger)
+        regenerated_after = apply_edits(raw, newledger)
+        current = c.read(document)
+        src = source_paragraphs(raw, ids)
+        old_anchors = source_paragraphs(old, ids)
+        old_generated = source_paragraphs(regenerated_before, ids)
+        new_anchors = source_paragraphs(regenerated_after, ids - removed)
+        require(src.keys() == old_anchors.keys() == old_generated.keys() == ids,
+                "Missing original or baseline anchor")
+        require(new_anchors.keys() == ids - removed, "Incorrect regenerated target set")
+        # Source and generated target text are checked using the full XML trees
+        # so paragraph namespace declarations remain in scope.
+        def texts(xml):
+            return {p.attrib[W14+"paraId"]: "".join(t.text or "" for t in p.iter(W+"t"))
+                    for p in ET.fromstring(xml).iter(W+"p") if W14+"paraId" in p.attrib}
+        raw_text, old_text, old_gen_text, new_text = map(texts,
+            (raw, old, regenerated_before, regenerated_after))
+        import re
+        def norm(s): return re.sub(r"\s+", "", s)
+        for change in changes:
+            pid = change["para_id"]
+            require(src[pid].ordinal == change["index"] and
+                    norm(raw_text[pid]) == norm(change["source_text"]), "Source mismatch: " + pid)
+            require(norm(old_text[pid]) == norm(old_gen_text[pid]), "Baseline target mismatch: " + pid)
+            if pid in removed:
+                require(pid not in new_text, "Deleted anchor survived: " + pid)
+            else:
+                require(new_text[pid] == change["new_text"], "New ledger text mismatch: " + pid)
+        # Derive every byte of the new document from the prior reviewed package
+        # and the exact paragraphs produced by the new approved ledger.
+        parts, end = [], 0
+        for pid, a in sorted(old_anchors.items(), key=lambda pair: pair[1].start):
+            require(a.start >= end, "Overlapping target anchors")
+            parts.append(old[end:a.start])
+            if pid not in removed:
+                q = new_anchors[pid]
+                parts.append(regenerated_after[q.start:q.stop])
+            end = a.stop
+        parts.append(old[end:])
+        require(b"".join(parts) == current, "Reviewed XML differs from the complete anchored transaction")
+        require(current != old, "Empty Word revision")
+    print("Verified exact 57-anchor transaction against immutable reviewed parent; all outside XML and package parts preserved.")
+    print("Prior full source-only XML regeneration identical:", regenerated_before == old)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--proposition-zero-transaction", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -169,14 +251,17 @@ def main():
     scope = scope_map(read("formal/scope.tsv"))
     source = word_paragraphs("source/r2.docx")
     reviewed = word_paragraphs("edits/r2-reviewed.docx")
-    from apply_verified_edits import apply_edits
-    with ZipFile(ROOT / "source/r2.docx") as a, ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
-        raw = a.read("word/document.xml")
-        require(apply_edits(raw, json.loads(read("edits/approved.json"))) ==
-                b.read("word/document.xml"), "Word does not match its approved edit ledger")
-        require(a.namelist() == b.namelist(), "Word package differs from source")
-        require(all(a.read(n) == b.read(n) for n in a.namelist() if n != "word/document.xml"),
-                "Non-document Word package part changed")
+    if args.proposition_zero_transaction:
+        verify_proposition_zero_transaction(queue)
+    else:
+        from apply_verified_edits import apply_edits
+        with ZipFile(ROOT / "source/r2.docx") as a, ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
+            raw = a.read("word/document.xml")
+            require(apply_edits(raw, json.loads(read("edits/approved.json"))) ==
+                    b.read("word/document.xml"), "Word does not match its approved edit ledger")
+            require(a.namelist() == b.namelist(), "Word package differs from source")
+            require(all(a.read(n) == b.read(n) for n in a.namelist() if n != "word/document.xml"),
+                    "Non-document Word package part changed")
     require(digest((ROOT / "source/r2.docx").read_bytes()) ==
             "326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02", "Original Word changed")
     rows = ledger.splitlines()

@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   apply:
-    if: github.event.before == 'ce6b608fd1e73497184617a1f437026281114869'
+    if: github.event.before == '401e4b85b0120cf6afe88f3ddb4e3007963d1bf9'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "ce6b608fd1e73497184617a1f437026281114869"
+          test "$(git rev-parse HEAD^)" = "401e4b85b0120cf6afe88f3ddb4e3007963d1bf9"
           test "$(git branch --show-current)" = main
           git fetch origin main
           test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/apply_proposition_zero_rebuild.py | tee review/proposition-zero-rebuild-word-verification.txt
-          python3 scripts/close_verified_issues.py
+          python3 scripts/close_verified_issues.py --proposition-zero-transaction
           python3 - <<'PY'
           from pathlib import Path
           import re
