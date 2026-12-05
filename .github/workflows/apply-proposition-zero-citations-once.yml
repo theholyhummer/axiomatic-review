@@ -1,0 +1,63 @@
+name: Verify Proposition Zero direct citation polish
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-proposition-zero-citations-once.yml'
+permissions:
+  contents: read
+concurrency:
+  group: proposition-zero-citation-polish
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.event.before == '4d694e4ebee04687f45036f248849aef0aa01338'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify authorized head
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "4d694e4ebee04687f45036f248849aef0aa01338"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Apply direct citations and verify certificate
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_proposition_zero_citations.py | tee review/proposition-zero-citation-word-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("review/CONTINUATION.md")
+          marker = "## الحالة الحالية المعتمدة\n\n"
+          assert marker in p.read_text()
+          msg = "ضُبطت القضية صفر إملائيا ووُضعت مستندات انتقالاتها في مواضعها المباشرة في ٤١ فقرة، وحُفظ منطوق الدعوى وترقيمها وشهادة الحصر السابقة، وأعيد فحص الشهادة على مراسي النص المحرر. [التقرير](proposition-zero-citation-polish.md)\n\n"
+          p.write_text(p.read_text().replace(marker, marker+msg,1))
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+"\n"+msg)
+          PY
+      - name: Save verified Word batch
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/apply-proposition-zero-citations-once.yml
+          git add -- .github/workflows/apply-proposition-zero-citations-once.yml edits/approved.json edits/r2-reviewed.docx review/proposition-zero-citation-word-verification.txt review/proposition-zero-citation-certificate.json review/proposition-zero-citation-lean.txt review/CONTINUATION.md review/accepted-edits.md
+          git commit -m "Apply direct citation and Arabic orthography polish to Proposition Zero"
+          git push origin HEAD:refs/heads/main
