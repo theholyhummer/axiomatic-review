@@ -124,6 +124,8 @@ def patch(path):
         patch_logic(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
+    from normalize_footnote_layout import patch as patch_footnote_layout
+    patch_footnote_layout(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
