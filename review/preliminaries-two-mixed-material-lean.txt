@@ -49,11 +49,23 @@ theorem transfer_source_necessary (p : Node → Bool) {s t : Node}
 
 theorem actual_exact : Exact actual := by
   intro n
-  cases n <;> decide
+  cases n with
+  | stream k => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | left => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | right => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | basis => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | derived => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | stopped => exact ⟨fun h => by cases h, fun h => False.elim (Nat.lt_irrefl 0 h)⟩
 
 theorem retained_exact : Exact retained := by
   intro n
-  cases n <;> decide
+  cases n with
+  | stream k => exact ⟨fun h => by cases h, fun h => False.elim (Nat.lt_irrefl 0 h)⟩
+  | left => exact ⟨fun h => by cases h, fun h => False.elim (Nat.lt_irrefl 0 h)⟩
+  | right => exact ⟨fun h => by cases h, fun h => False.elim (Nat.lt_irrefl 0 h)⟩
+  | basis => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | derived => exact ⟨fun _ => Nat.zero_lt_succ 0, fun _ => rfl⟩
+  | stopped => exact ⟨fun h => by cases h, fun h => False.elim (Nat.lt_irrefl 0 h)⟩
 
 theorem actual_source_right {s t : Node} (edge : Transfer s t)
     (right : RightAt actual t) : RightAt actual s :=
