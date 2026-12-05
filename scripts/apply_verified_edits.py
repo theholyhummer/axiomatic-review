@@ -192,6 +192,8 @@ def main():
         cli.error('--sha256 must be a lowercase SHA-256 hex digest')
     if options.source.resolve() == options.output.resolve():
         cli.error('Outputs must be separate from the original')
+    if options.edits.resolve() == options.output.resolve():
+        cli.error('Output must be separate from the approved edit manifest')
     if hashlib.sha256(options.source.read_bytes()).hexdigest() != options.sha256:
         cli.error('Source fingerprint differs from the preserved manuscript')
     edits = json.loads(options.edits.read_text(encoding='utf-8'))
