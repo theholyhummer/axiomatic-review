@@ -97,7 +97,7 @@ theorem grant_path_preserved_by_projection
     WaslFasl.PreliminariesTwoAudit.Reaches
       (ImageEdge laws k project) (project root) (project result) := by
   induction path with
-  | same _ => exact .same
+  | same => exact .same
   | along _ edge ih => exact .along ih ⟨_, _, edge, rfl, rfl⟩
 
 end WaslFasl.PreliminariesTwoGrantProvenance
