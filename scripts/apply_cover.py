@@ -88,6 +88,9 @@ def verify_existing_parts(original, existing):
         parts = {k:scale_xml(k,changes.get(k,original.read(k))) if scaled else changes.get(k,original.read(k)) for k in original.namelist() if k!=DOC}
         if MEDIA in changes: parts[MEDIA]=changes[MEDIA]
         parts.update(running_parts(parts[RELS],parts[TYPES]))
+        from apply_front_index import has_front, header_style
+        if has_front(existing.read(DOC)):
+            parts={k:header_style(k,v) for k,v in parts.items()}
         assert set(existing.namelist())==set(parts)|{DOC}
         for k,v in parts.items():
             if k==MEDIA: assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE,PREVIOUS_IMAGE)
