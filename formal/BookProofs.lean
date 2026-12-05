@@ -19789,3 +19789,158 @@ theorem necessity_alone_does_not_exclude_null (target : Nat) :
     WaslFasl.PreliminariesTwoDeterminacyAudit.positive_has_no_root target⟩
 
 end WaslFasl.PreliminariesTwoGrantNecessity
+namespace WaslFasl.PreliminariesGeneralFoundation
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.PreliminariesTwoDeletionAudit
+
+variable {Node Rule : Type}
+
+/-- The relation records all selected sources of the warrant in the
+actual justificatory respect. The source family need not be finite. -/
+inductive FullActualWarrant (source : Node → Node → Prop) (right : Node → Prop) :
+    Node → Prop where
+  | original {item : Node} :
+      right item → (∀ basis, ¬ source basis item) → FullActualWarrant source right item
+  | transferred {item : Node} :
+      right item → (∃ basis, source basis item) →
+      (∀ basis, source basis item → FullActualWarrant source right basis) →
+      FullActualWarrant source right item
+
+theorem accessible_actual_right_has_full_warrant
+    (source : Node → Node → Prop) (right : Node → Prop)
+    (decidesSources : ∀ item, (∃ basis, source basis item) ∨ (∀ basis, ¬ source basis item))
+    (rightPassesToSources : ∀ basis item, source basis item → right item → right basis)
+    {item : Node} (accessible : Acc source item) (actual : right item) :
+    FullActualWarrant source right item := by
+  revert actual
+  induction accessible with
+  | intro item _ inherited =>
+    intro actual
+    cases decidesSources item with
+    | inl hasSource =>
+      exact .transferred actual hasSource
+        (fun basis arrow => inherited basis arrow (rightPassesToSources basis item arrow actual))
+    | inr sourceFree => exact .original actual sourceFree
+
+theorem full_warrant_records_right_and_accessibility
+    {source : Node → Node → Prop} {right : Node → Prop}
+    {item : Node} (shown : FullActualWarrant source right item) :
+    right item ∧ Acc source item := by
+  induction shown with
+  | original actual sourceFree =>
+    exact ⟨actual, .intro _ (fun basis arrow => False.elim (sourceFree basis arrow))⟩
+  | transferred actual _ _ inherited =>
+    exact ⟨actual, .intro _ (fun basis arrow => (inherited basis arrow).2)⟩
+
+theorem full_warrant_iff_right_and_local_accessibility
+    (source : Node → Node → Prop) (right : Node → Prop)
+    (decidesSources : ∀ item, (∃ basis, source basis item) ∨ (∀ basis, ¬ source basis item))
+    (rightPassesToSources : ∀ basis item, source basis item → right item → right basis)
+    (item : Node) :
+    FullActualWarrant source right item ↔ right item ∧ Acc source item :=
+  ⟨full_warrant_records_right_and_accessibility, fun h =>
+    accessible_actual_right_has_full_warrant source right decidesSources
+      rightPassesToSources h.2 h.1⟩
+
+theorem every_full_actual_warrant_reaches_a_nontransferred_right
+    {source : Node → Node → Prop} {right : Node → Prop}
+    {item : Node} (shown : FullActualWarrant source right item) :
+    ∃ basis, NonTransferredRight source right basis ∧ Reaches source basis item := by
+  induction shown with
+  | original actual sourceFree => exact ⟨_, ⟨actual, sourceFree⟩, .same⟩
+  | transferred _ hasSource _ inherited =>
+    obtain ⟨basis, arrow⟩ := hasSource
+    obtain ⟨origin, primitive, reach⟩ := inherited basis arrow
+    exact ⟨origin, primitive, .along reach arrow⟩
+
+theorem every_accessible_used_right_has_origin_inside_its_footprint
+    (source : Node → Node → Prop) (right footprint : Node → Prop)
+    (decidesSources : ∀ item, (∃ basis, source basis item) ∨ (∀ basis, ¬ source basis item))
+    (rightPassesToSources : ∀ basis item, source basis item → right item → right basis)
+    (keepsUsed : ∀ basis item, source basis item → footprint item → footprint basis)
+    {item : Node} (accessible : Acc source item) (actual : right item) (used : footprint item) :
+    ∃ basis, NonTransferredRight source right basis ∧ footprint basis ∧ Reaches source basis item := by
+  obtain ⟨basis, primitive, reach⟩ := every_full_actual_warrant_reaches_a_nontransferred_right
+    (accessible_actual_right_has_full_warrant source right decidesSources
+      rightPassesToSources accessible actual)
+  exact ⟨basis, primitive, used_path_retains_source keepsUsed reach used, reach⟩
+
+/-- An exact local solution preserves all grounds and enforces the local
+step equations in both directions. It says nothing about which such
+solution is selected as the actual valuation. -/
+def ExactValuation (ground : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node) (right : Node → Prop) : Prop :=
+  ∀ node, right node ↔ Step ground source target right node
+
+end WaslFasl.PreliminariesGeneralFoundation
+
+namespace WaslFasl.PreliminariesActualGrounds
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.FoundationCutReconstruction
+open WaslFasl.PreliminariesGeneralFoundation
+open WaslFasl.PreliminariesTwoDeletionAudit
+
+theorem preservation_in_exact_actual_subprofiles_iff_derivation
+    {Node Rule : Type} (ground : Node → Prop) (sources : Rule → Node → Prop)
+    (output : Rule → Node) (actual : Node → Prop) (item : Node)
+    (actualExact : ExactValuation ground sources output actual) :
+    (∀ candidate, ExactValuation ground sources output candidate →
+      (∀ node, candidate node → actual node) → candidate item) ↔
+        JointDerivation ground sources output item := by
+  constructor
+  · intro preserved
+    apply (least_iff_joint_derivation ground sources output item).mp
+    refine preserved (Least ground sources output)
+      (least_is_exact_solution ground sources output) ?_
+    intro node least
+    exact least actual (fun entry justified => (actualExact entry).mpr justified)
+  · intro derived candidate exactCandidate _
+    apply (least_iff_all_exact_solutions ground sources output item).mp _ candidate exactCandidate
+    exact (least_iff_joint_derivation ground sources output item).mpr derived
+
+open WaslFasl.PreliminariesZeroRevision
+open WaslFasl.PreliminariesTwoGrantProvenance
+
+universe proofState proofContext proofContent proofGrade
+
+variable {State : Type proofState} {Context : Type proofContext}
+  {Content : Type proofContent} {Grade : Type proofGrade} {Node : Type}
+
+theorem certified_path_maps_to_original_network
+    {laws : Laws State Context Content Grade} {k : Context}
+    {link : Node → Node → Prop} (project : ProposedDerivation State → Node)
+    (edgeSound : ∀ ⦃source target⦄, GrantEdge laws k source target →
+      link (project source) (project target))
+    {first last : ProposedDerivation State} (path : GrantPath laws k first last) :
+    Reaches link (project first) (project last) := by
+  induction path with
+  | same => exact .same
+  | along _ edge mapped => exact .along mapped (edgeSound edge)
+
+theorem certified_grant_needs_reflection_only_at_direct_grounds
+    {laws : Laws State Context Content Grade} {k : Context}
+    {link : Node → Node → Prop} {right footprint : Node → Prop}
+    (project : ProposedDerivation State → Node)
+    (edgeSound : ∀ ⦃source target⦄, GrantEdge laws k source target →
+      link (project source) (project target))
+    (originalGroundSound : ∀ state, laws.originalGround k state →
+      right (project (.original state)))
+    (reflectionAtOriginal : ∀ state, laws.originalGround k state →
+      ∀ source, link source (project (.original state)) →
+        ∃ proof, GrantEdge laws k proof (.original state))
+    (retains : ∀ source target, link source target → footprint target → footprint source)
+    {proof : ProposedDerivation State} (checked : Valid laws k proof)
+    (used : footprint (project proof)) :
+    ∃ origin, NonTransferredRight link right origin ∧ footprint origin ∧
+      Reaches link origin (project proof) := by
+  obtain ⟨state, ground, proofPath⟩ := certified_grant_reaches_direct_ground checked
+  have actualPath := certified_path_maps_to_original_network project edgeSound proofPath
+  refine ⟨project (.original state), ⟨originalGroundSound state ground, ?_⟩,
+    used_path_retains_source retains actualPath used, actualPath⟩
+  intro source edge
+  obtain ⟨_, originalEdge⟩ := reflectionAtOriginal state ground source edge
+  exact direct_grant_has_no_incoming originalEdge
+
+end WaslFasl.PreliminariesActualGrounds
