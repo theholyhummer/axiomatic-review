@@ -1,0 +1,67 @@
+name: Verify Preliminaries Zero generative division
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-generative-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify division and generative sensitivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace WaslFasl.PreliminariesZeroGenerativeAudit' formal/BookProofs.lean
+          cat review/preliminaries-zero-generative-audit-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroGenerativeAudit."
+          names="Case Assessment Ruling content individuallyAdmitted jointAllowed directCriterion assessment transfer LawSensitivity SourceSensitivity NativeTransfer source_profile_invariance no_source_sensitivity law_sensitivity native_transfer_absent uniform_source_compatibility epistemic_conditions effect_partition partition_does_not_supply_bridge conditional_conclusion".split()
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in names:
+                  out.write(prefix+name+"\t6FA7F165 48F4AB91 0655E9F1 39EA5054 588C9C41 7DCAC906\tاختبار الحصر والتوليد من قانون الاعتداد المشترك مع فصل أثر اعتماد السابق عن المأخذ المباشر\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار الحصر والتوليد من قانون الاعتداد المشترك
+          
+          اختُبرت القسمة المقترحة إلى المؤثر وغير المؤثر: القسمة مانعة الخلو عند قابلية محمولها للبت، لكن الانتقال من تغير التقويم بتغير القانون إلى تأثره بتبديل اعتماد السابق لا يتبع منها. صيغ قانون يختار بين مجموعتي مادة الدليل، ويولّد الوضع من قبول المادة وتوافرها. يتغير التقويم عند تبديل القانون حقيقة، ويتغير وضع كل حال مع توافر الدليل مع حفظ المحتوى، وتتعين الصلاحيات الفردية والمشتركة. تغيير اعتماد السابق مع تثبيت المادة والقانون لا يغيّر التقويم. كما أن معيار التقويم المشترك لا يعطي اختلافًا بين قبول السابق وعدم قبول اللاحق في أي سياق. ثبت ذلك من الدالة المولدة، لا من مجرد خلو جدول النقل. لا يدعي الاختبار نفي كل تفسير ممكن للحكم الانتقالي الضمني ولا مطابقة جميع مباني الكتاب. الملازمة من الأثر البنيوي إلى حكم مصدرية الاستحقاق غير ثابتة بهذا الحصر؛ وإذا ثبتت المصدرية الخاصة كان الاستخراج الشرطي صحيحًا. حفظت م٤ بعمومها ولم يعدل وورد ولم يغلق البرهان. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبر الحصر التوليدي المقترح في قبلي صفر. ثبت تغير التقويم بتبديل قانون الاعتداد المشترك مع ثبات التقويم عند تبديل اعتماد السابق وتوافق معيار الحالات؛ فالقسمة لا تثبت جسر المصدرية. نجح فحص {n} تصريحًا. لم يغلق م٤ ولا تغيير للدعوى أو وورد. [التحقيق](preliminaries-zero.md#اختبار-الحصر-والتوليد-من-قانون-الاعتداد-المشترك).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Audit the generative division without assuming source-specific coupling"
+          git push origin HEAD:refs/heads/main
