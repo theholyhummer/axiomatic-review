@@ -18612,3 +18612,256 @@ theorem theorem20_existing_conclusion_supplies_revised_admission
 end InteriorRevision
 
 end WaslFasl.PreliminariesZeroInterior
+
+namespace WaslFasl.PreliminariesOneRankedSource
+open WaslFasl.ArityAndErasureAudit
+
+inductive RankedUse {Claim Rule Token : Type}
+    (base : Claim → Prop) (premise : Rule → Claim → Prop)
+    (result : Rule → Claim) (inputs : Token → Claim → Prop)
+    (output : Token → Claim) (rank : Token → Nat) (bound : Nat) : Claim → Prop where
+  | given {c} : base c → RankedUse base premise result inputs output rank bound c
+  | inferred (r : Rule) :
+      (∀ c, premise r c → RankedUse base premise result inputs output rank bound c) →
+      RankedUse base premise result inputs output rank bound (result r)
+  | used (t : Token) : rank t < bound →
+      (∀ c, inputs t c → RankedUse base premise result inputs output rank bound c) →
+      RankedUse base premise result inputs output rank bound (output t)
+
+theorem substitute_prior_base {Claim Rule : Type}
+    {base target : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim}
+    (replace : ∀ c, base c → PriorProof target premise result c)
+    {c : Claim} (proof : PriorProof base premise result c) :
+    PriorProof target premise result c := by
+  induction proof with
+  | given h => exact replace _ h
+  | inferred r _ ih => exact .inferred r ih
+
+theorem erase_ranked_uses_in_every_context {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (certificates : ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t)) :
+    ∀ bound (ctx : Claim → Prop) c,
+      RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c →
+      PriorProof (fun x => base x ∨ ctx x) premise result c := by
+  intro bound
+  induction bound using Nat.strongRecOn with
+  | ind bound previous =>
+    intro ctx c proof
+    induction proof with
+    | given h => exact .given h
+    | inferred r _ ih => exact .inferred r ih
+    | used t earlier _ ih =>
+      have prior := previous (rank t) earlier (inputs t) (output t) (certificates t)
+      apply substitute_prior_base (proof := prior)
+      intro x h
+      cases h with
+      | inl hb => exact .given (Or.inl hb)
+      | inr hi => exact ih x hi
+
+theorem nullary_material_is_established {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (certificates : ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t))
+    (t : Token) (nullary : ∀ c, ¬ inputs t c) :
+    PriorProof base premise result (output t) := by
+  have prior := erase_ranked_uses_in_every_context certificates (rank t)
+    (inputs t) (output t) (certificates t)
+  apply substitute_prior_base (proof := prior)
+  intro x h
+  cases h with
+  | inl hb => exact .given hb
+  | inr hi => exact False.elim (nullary x hi)
+
+theorem own_token_at_own_rank_is_excluded {Token : Type}
+    (rank : Token → Nat) (t : Token) : ¬ rank t < rank t :=
+  Nat.lt_irrefl _
+
+theorem mutual_rank_dependency_is_excluded {Token : Type}
+    (rank : Token → Nat) (s t : Token)
+    (forward : rank s < rank t) (backward : rank t < rank s) : False :=
+  Nat.lt_irrefl _ (Nat.lt_trans forward backward)
+
+theorem coverage_refutes_outside {Case Branch : Type}
+    {domain law : Case → Prop} {failure : Branch → Case → Prop}
+    (coverage : ∀ x, domain x → law x ∨ ∃ b, failure b x)
+    (x : Case) (inside : domain x) (notLaw : ¬ law x)
+    (notFailure : ∀ b, ¬ failure b x) : False := by
+  cases coverage x inside with
+  | inl h => exact notLaw h
+  | inr h =>
+    obtain ⟨b, hb⟩ := h
+    exact notFailure b hb
+
+theorem coverage_and_all_refutations_give_material {Case Branch : Type}
+    {domain law : Case → Prop} {failure : Branch → Case → Prop}
+    (coverage : ∀ x, domain x → law x ∨ ∃ b, failure b x)
+    (refute : ∀ b x, domain x → failure b x → False) :
+    ∀ x, domain x → law x := by
+  intro x inside
+  cases coverage x inside with
+  | inl h => exact h
+  | inr h =>
+    obtain ⟨b, hb⟩ := h
+    exact False.elim (refute b x inside hb)
+
+theorem actual_failure_of_condition {Case Condition : Type}
+    {law : Case → Prop} {condition : Condition → Case → Prop}
+    (necessity : ∀ x, law x → ∀ k, condition k x)
+    (x : Case) (k : Condition) (violation : ¬ condition k x) : ¬ law x :=
+  fun holds => violation (necessity x holds k)
+
+theorem retain_prior_in_ranked_use {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} (inputs : Token → Claim → Prop)
+    (output : Token → Claim) (rank : Token → Nat) (bound : Nat)
+    {c : Claim} (proof : PriorProof base premise result c) :
+    RankedUse base premise result inputs output rank bound c := by
+  induction proof with
+  | given h => exact .given h
+  | inferred r _ ih => exact .inferred r ih
+
+theorem conservativity_in_every_context {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (certificates : ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t))
+    (bound : Nat) (ctx : Claim → Prop) (c : Claim) :
+    RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c ↔
+      PriorProof (fun x => base x ∨ ctx x) premise result c :=
+  ⟨erase_ranked_uses_in_every_context certificates bound ctx c,
+    retain_prior_in_ranked_use inputs output rank bound⟩
+
+theorem erase_four_actual_sources {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (certificates : ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t))
+    (bound : Nat) (material coverage failure refutation : Claim)
+    (m : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound material)
+    (h : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound coverage)
+    (f : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound failure)
+    (r : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound refutation) :
+    PriorProof base premise result material ∧ PriorProof base premise result coverage ∧
+      PriorProof base premise result failure ∧ PriorProof base premise result refutation := by
+  have recover : ∀ c, RankedUse (fun x => base x ∨ False) premise result inputs output rank bound c →
+      PriorProof base premise result c := by
+    intro c proof
+    have old := erase_ranked_uses_in_every_context certificates bound (fun _ => False) c proof
+    apply substitute_prior_base (proof := old)
+    intro x hx
+    cases hx with
+    | inl hb => exact .given hb
+    | inr hf => exact False.elim hf
+  exact ⟨recover material m, recover coverage h, recover failure f, recover refutation r⟩
+
+theorem effect_division_recovery {E Goal : Prop} (split : E ∨ ¬ E)
+    (positive : E → Goal) (negative : ¬ E → Goal) : Goal := by
+  cases split with
+  | inl e => exact positive e
+  | inr e => exact negative e
+
+theorem outside_effect_division_impossible {E : Prop} (split : E ∨ ¬ E)
+    (outsidePositive : ¬ E) (outsideNegative : ¬ ¬ E) : False := by
+  cases split with
+  | inl e => exact outsidePositive e
+  | inr e => exact outsideNegative e
+
+end WaslFasl.PreliminariesOneRankedSource
+namespace WaslFasl.PreliminariesOneRankedSource
+open WaslFasl.ArityAndErasureAudit
+
+theorem preservation_implies_ranked_certificates {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (preserves : ∀ bound (ctx : Claim → Prop) c,
+      RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c →
+      PriorProof (fun x => base x ∨ ctx x) premise result c) :
+    ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t) := by
+  intro t
+  apply retain_prior_in_ranked_use inputs output rank (rank t)
+  apply preserves (rank t + 1) (inputs t) (output t)
+  exact .used t (Nat.lt_succ_self _) (fun _ h => .given (Or.inr h))
+
+theorem exact_contextual_preservation_criterion {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} :
+    (∀ bound (ctx : Claim → Prop) c,
+      RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c →
+      PriorProof (fun x => base x ∨ ctx x) premise result c) ↔
+    (∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t)) :=
+  ⟨preservation_implies_ranked_certificates, erase_ranked_uses_in_every_context⟩
+
+theorem missing_rule_certificate_refutes_contextual_preservation {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (t : Token)
+    (missing : ¬ PriorProof (fun c => base c ∨ inputs t c) premise result (output t)) :
+    RankedUse (fun c => base c ∨ inputs t c) premise result inputs output rank
+      (rank t + 1) (output t) ∧
+      ¬ PriorProof (fun c => base c ∨ inputs t c) premise result (output t) :=
+  ⟨.used t (Nat.lt_succ_self _) (fun _ h => .given (Or.inr h)), missing⟩
+
+theorem coverage_iff_material_after_refutations {Case Branch : Type}
+    {domain law : Case → Prop} {failure : Branch → Case → Prop}
+    (refute : ∀ b x, domain x → failure b x → False) :
+    (∀ x, domain x → law x ∨ ∃ b, failure b x) ↔
+      (∀ x, domain x → law x) :=
+  ⟨fun covers => coverage_and_all_refutations_give_material covers refute,
+    fun material x inside => Or.inl (material x inside)⟩
+
+theorem mere_negative_branch_does_not_establish_positive :
+    ¬ (∀ p q : Prop, ¬ q → p) := by
+  intro claimed
+  exact claimed False False (fun h => h)
+
+theorem three_effect_leaves {P Q : Prop} (p : P ∨ ¬ P) (q : Q ∨ ¬ Q) :
+    P ∨ ((¬ P ∧ Q) ∨ (¬ P ∧ ¬ Q)) := by
+  cases p with
+  | inl hp => exact Or.inl hp
+  | inr hp =>
+    cases q with
+    | inl hq => exact Or.inr (Or.inl ⟨hp, hq⟩)
+    | inr hq => exact Or.inr (Or.inr ⟨hp, hq⟩)
+
+theorem no_outside_three_effect_leaves {P Q : Prop}
+    (p : P ∨ ¬ P) (q : Q ∨ ¬ Q) (outsideP : ¬ P)
+    (outsideQ : ¬ (¬ P ∧ Q)) (outsideNeither : ¬ (¬ P ∧ ¬ Q)) : False := by
+  cases three_effect_leaves p q with
+  | inl hp => exact outsideP hp
+  | inr h =>
+    cases h with
+    | inl hq => exact outsideQ hq
+    | inr hn => exact outsideNeither hn
+
+theorem all_actual_sources_recover_original_basis {Claim Rule Token : Type}
+    {base roots : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat}
+    (basis : ∀ c, base c → PriorProof roots premise result c)
+    (certificates : ∀ t, RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t))
+    (bound : Nat) (material coverage failure refutation : Claim)
+    (m : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound material)
+    (h : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound coverage)
+    (f : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound failure)
+    (r : RankedUse (fun c => base c ∨ False) premise result inputs output rank bound refutation) :
+    PriorProof roots premise result material ∧ PriorProof roots premise result coverage ∧
+      PriorProof roots premise result failure ∧ PriorProof roots premise result refutation := by
+  obtain ⟨hm, hh, hf, hr⟩ := erase_four_actual_sources certificates bound material coverage failure refutation m h f r
+  exact ⟨substitute_prior_base basis hm, substitute_prior_base basis hh,
+    substitute_prior_base basis hf, substitute_prior_base basis hr⟩
+
+end WaslFasl.PreliminariesOneRankedSource
