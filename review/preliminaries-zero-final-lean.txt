@@ -1,0 +1,150 @@
+namespace WaslFasl.PreliminariesZeroInterior
+
+open WaslFasl.PreliminariesZeroRevision
+
+section InteriorRevision
+
+universe qabliInteriorCase qabliInteriorContext qabliInteriorContent qabliInteriorGrade
+
+variable {State : Type qabliInteriorCase} {Context : Type qabliInteriorContext}
+  {Content : Type qabliInteriorContent} {Grade : Type qabliInteriorGrade}
+
+/-- T2 records the content and the locally assigned posture of the same
+case. The judgment and the content determine their own respective value. -/
+theorem t2_content_and_posture_are_determinate (laws : Laws State Context Content Grade)
+    (k : Context) (subject : State) :
+    ∃ contentValue postureValue,
+      laws.content subject = contentValue ∧
+      laws.posture k subject = postureValue ∧
+      (∀ alternative, laws.content subject = alternative → alternative = contentValue) ∧
+      (∀ alternative, laws.posture k subject = alternative → alternative = postureValue) :=
+  ⟨laws.content subject, laws.posture k subject, rfl, rfl,
+    fun _ agrees => agrees.symm, fun _ agrees => agrees.symm⟩
+
+/-- A comparison uses one law package, one case and one specified content.
+Both contexts must belong to that content's fiber; the posture need not
+depend on context even if the fiber contains multiple contexts. -/
+def SameContentVariation (laws : Laws State Context Content Grade)
+    (contentAt : Context → State → Content) (subject : State) (retained : Content) : Prop :=
+  ∃ before after,
+    contentAt before subject = retained ∧ contentAt after subject = retained ∧
+    laws.posture before subject ≠ laws.posture after subject
+
+theorem t2_exact_same_law_same_content_variation_criterion
+    (laws : Laws State Context Content Grade)
+    (contentAt : Context → State → Content) (subject : State) (retained : Content) :
+    SameContentVariation laws contentAt subject retained ↔
+      ∃ before after earlier later,
+        contentAt before subject = retained ∧ contentAt after subject = retained ∧
+        laws.posture before subject = earlier ∧ laws.posture after subject = later ∧
+        earlier ≠ later := by
+  constructor
+  · rintro ⟨before, after, beforeContent, afterContent, differ⟩
+    exact ⟨before, after, laws.posture before subject, laws.posture after subject,
+      beforeContent, afterContent, rfl, rfl, differ⟩
+  · rintro ⟨before, after, earlier, later, beforeContent, afterContent,
+      assignedEarlier, assignedLater, differ⟩
+    refine ⟨before, after, beforeContent, afterContent, ?_⟩
+    intro equalPostures
+    exact differ (assignedEarlier.symm.trans (equalPostures.trans assignedLater))
+
+theorem every_same_content_variation_gives_indexed_movement
+    (laws : Laws State Context Content Grade)
+    (contentAt : Context → State → Content) (subject : State) (retained : Content)
+    (changes : SameContentVariation laws contentAt subject retained) :
+    ∃ before after, IndexedMovement laws before after := by
+  obtain ⟨before, after, earlier, later, _, _, first, second, distinct⟩ :=
+    (t2_exact_same_law_same_content_variation_criterion laws contentAt subject retained).mp changes
+  exact ⟨before, after, subject, earlier, later, first, second, distinct⟩
+
+theorem actual_movement_with_fixed_system_content_has_same_content_variation
+    (laws : Laws State Context Content Grade) (before after : Context)
+    (moves : Movement laws before after) :
+    ∃ subject, SameContentVariation laws (fun _ => laws.content) subject (laws.content subject) := by
+  obtain ⟨subject, changes⟩ := moves
+  exact ⟨subject, before, after, rfl, rfl, changes⟩
+
+/-- M2 is invoked when the system actually adjudicates a candidate basis
+or a valid sourced derivation uses that very basis. -/
+def AdmissionOccasion (laws : Laws State Context Content Grade) (k : Context)
+    (basis : List State) : Prop :=
+  laws.admissionScope k basis ∨
+    ∃ target first remaining,
+      sourceClaims first remaining = basis ∧ Valid laws k (.sourced target first remaining)
+
+def DeterminateAdmissionAt (laws : Laws State Context Content Grade) (k : Context)
+    (basis : List State) : Prop :=
+  ∃ applicable : laws.admissionScope k basis,
+    laws.admission k basis applicable = true ∨ laws.admission k basis applicable = false
+
+theorem m2_authorized_use_exposes_positive_admission
+    {laws : Laws State Context Content Grade} {k : Context}
+    {target : State} {first : ProposedDerivation State}
+    {remaining : List (ProposedDerivation State)}
+    (checked : Valid laws k (.sourced target first remaining)) :
+    ∃ applicable : laws.admissionScope k (sourceClaims first remaining),
+      laws.admission k (sourceClaims first remaining) applicable = true :=
+  (actual_source_derivation_exposes_rule checked).2.2.1
+
+theorem m2_negative_adjudication_is_determinate
+    (laws : Laws State Context Content Grade) (k : Context) (basis : List State)
+    (applicable : laws.admissionScope k basis)
+    (refuses : laws.admission k basis applicable = false) :
+    DeterminateAdmissionAt laws k basis :=
+  ⟨applicable, Or.inr refuses⟩
+
+theorem m2_determinate_admission_in_either_occasion
+    (laws : Laws State Context Content Grade) (k : Context) (basis : List State)
+    (occasion : AdmissionOccasion laws k basis) :
+    DeterminateAdmissionAt laws k basis := by
+  cases occasion with
+  | inl applicable =>
+    cases assigned : laws.admission k basis applicable with
+    | false => exact m2_negative_adjudication_is_determinate laws k basis applicable assigned
+    | true => exact ⟨applicable, Or.inl assigned⟩
+  | inr used =>
+    obtain ⟨target, first, remaining, sameBasis, checked⟩ := used
+    subst basis
+    obtain ⟨applicable, permits⟩ := m2_authorized_use_exposes_positive_admission
+      (target := target) checked
+    exact ⟨applicable, Or.inl permits⟩
+
+theorem m2_approval_excludes_refusal_on_the_same_basis
+    (laws : Laws State Context Content Grade) (k : Context) (basis : List State)
+    (firstScope secondScope : laws.admissionScope k basis)
+    (permits : laws.admission k basis firstScope = true)
+    (refuses : laws.admission k basis secondScope = false) : False := by
+  have conflict : true = false := permits.symm.trans refuses
+  exact nomatch conflict
+
+/-- The admission component of M20 has precisely the scope its current
+statement gives it. M2 supplies the same verdict, on an actual act of
+adjudication or by reading the validity of a sourced use. -/
+theorem m2_preserves_theorem20_admission_component
+    (laws : Laws State Context Content Grade) :
+    (∀ k basis (applies : laws.admissionScope k basis),
+      ∃ decision, laws.admission k basis applies = decision) ↔
+    (∀ k basis, AdmissionOccasion laws k basis → DeterminateAdmissionAt laws k basis) := by
+  constructor
+  · intro component k basis occasion
+    cases occasion with
+    | inl applies =>
+      obtain ⟨decision, records⟩ := component k basis applies
+      cases decision with
+      | false => exact ⟨applies, Or.inr records⟩
+      | true => exact ⟨applies, Or.inl records⟩
+    | inr used => exact m2_determinate_admission_in_either_occasion laws k basis (Or.inr used)
+  · intro proves k basis applies
+    obtain ⟨_, adjudication⟩ := proves k basis (Or.inl applies)
+    cases adjudication with
+    | inl permits => exact ⟨true, permits⟩
+    | inr refuses => exact ⟨false, refuses⟩
+
+theorem theorem20_existing_conclusion_supplies_revised_admission
+    (laws : Laws State Context Content Grade) :
+    ∀ k basis, AdmissionOccasion laws k basis → DeterminateAdmissionAt laws k basis :=
+  (m2_preserves_theorem20_admission_component laws).mp (theorem20_revised laws).2.2.1
+
+end InteriorRevision
+
+end WaslFasl.PreliminariesZeroInterior

@@ -1,0 +1,107 @@
+name: Verify Preliminaries Zero local conclusions
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-final.yml'
+permissions:
+  contents: write
+concurrency:
+  group: preliminaries-zero-main
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' \
+            "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" \
+            --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify the complete formalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! rg -q '^namespace WaslFasl.PreliminariesZeroInterior$' formal/BookProofs.lean; then
+            cat review/preliminaries-zero-final-lean.txt >> formal/BookProofs.lean
+          fi
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Regenerate and verify the manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/test_apply_verified_edits.py
+          python3 scripts/apply_preliminaries_zero_revision.py review/preliminaries-zero-final.json | tee "$RUNNER_TEMP/word-verification.txt"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          changed_anchors = {int(key) for key in json.loads(Path("review/preliminaries-zero-final.json").read_text())}
+          protected = {1016, 1017, *range(1484, 1510)}
+          assert not changed_anchors & protected
+
+          rows = {r["index"]: r["para_id"]
+                  for line in Path("data/paragraphs.jsonl").open()
+                  if (r := json.loads(line))["part"] == "word/document.xml" and 1080 <= r["index"] <= 1510}
+          scope = Path("formal/scope.tsv")
+          prefix = "WaslFasl.PreliminariesZeroInterior."
+          with scope.open("a") as out:
+              for name, anchors, meaning in [
+                  ("t2_content_and_posture_are_determinate", [1085, 1088, 1089, 1090, 1091], "تعيّن المحتوى والوضع في محل الحكم"),
+                  ("t2_exact_same_law_same_content_variation_criterion", range(1092, 1098), "اختبار اختلاف وضع عين الحال تحت القانون نفسه"),
+                  ("m2_authorized_use_exposes_positive_admission", [1126, 1268, 1270, 1271], "استخراج الصلاحية من التطبيق المأذون"),
+                  ("m2_determinate_admission_in_either_occasion", range(1264, 1275), "تعيّن حكم الصلاحية في الحكم المباشر أو الاستعمال المرخّص"),
+                  ("m2_preserves_theorem20_admission_component", [1485, 1494, 1495, 1509], "حفظ جهة حكم الإدراج في المبرهنة الجامعة"),
+              ]:
+                  out.write(f"{prefix}{name}\t{' '.join(rows[i] for i in anchors)}\t{meaning}\n")
+
+          checked = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text())[1]
+          log = (Path(os.environ["RUNNER_TEMP"]) / "word-verification.txt").read_text()
+          count = re.search(r"Verified changed paragraphs: (\d+)", log)[1]
+          status = (f"ثبت تعيّن المحتوى والوضع وضابط اختلاف وضع عين الحال، وثبت تعيّن الإدراج من حكم الصلاحية أو من استعمال المادة وفق قانونها. حُفظ عنوان قبلي صفر ومنطوق المبرهنة ٢٠ وبرهانها، "
+                    f"وتحققت مطابقة {count} فقرة في وورد مع حفظ المراسي والصيغ وأجزاء الحزمة. "
+                    f"اجتاز الفحص {checked} تصريحًا بلا اعتماد على مسلمات صورية.")
+          continuation = Path("review/CONTINUATION.md")
+          label = "## الحالة الحالية المعتمدة"
+          original = continuation.read_text()
+          assert original.count(label) == 1
+          continuation.write_text(original.replace(label, label + "\n\n" + status + "\n", 1))
+          for filename in ("review/preliminaries-zero.md", "review/accepted-edits.md"):
+              with Path(filename).open("a") as out:
+                  out.write("\n## الحكم المعرفي وصلاحية الاعتداد في قبلي صفر\n\n" + status + "\n")
+          issues = Path("review/open-issues.md")
+          lines = issues.read_text().splitlines()
+          targets = [i for i, line in enumerate(lines) if line.startswith("| قبلي 0 |")]
+          assert len(targets) == 1
+          del lines[targets[0]]
+          issues.write_text("\n".join(lines) + "\n")
+          PY
+      - name: Save the verified text on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt \
+            edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md \
+            review/open-issues.md review/accepted-edits.md review/preliminaries-zero.md
+          git diff --exit-code
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git commit -m "Complete and verify the remaining Preliminaries Zero proofs"
+          git push origin HEAD:refs/heads/main

@@ -30,7 +30,8 @@ def paragraph_text(node):
 
 
 def main():
-    revision = json.loads((ROOT / "review/preliminaries-zero-revision.json").read_text())
+    revision_path = Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT / "review/preliminaries-zero-revision.json"
+    revision = json.loads(revision_path.read_text())
     indices = {int(key): value for key, value in revision.items()}
     rows = {}
     with (ROOT / "data/paragraphs.jsonl").open() as index:
