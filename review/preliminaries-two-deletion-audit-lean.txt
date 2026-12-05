@@ -67,7 +67,7 @@ def replaceAt (input : Nat → Bool) (source : Nat) (value : Bool) (node : Nat) 
 theorem replace_preserves_other_inputs (input : Nat → Bool) (source node : Nat)
     (value : Bool) (different : node ≠ source) :
     replaceAt input source value node = input node := by
-  simp [replaceAt, different]
+  exact if_neg different
 
 theorem source_has_actual_effect (node : Nat) :
     evaluate (replaceAt (profile true) (node + 1) false) node ≠
