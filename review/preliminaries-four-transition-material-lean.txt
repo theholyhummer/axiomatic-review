@@ -1,0 +1,46 @@
+namespace WaslFasl.PreliminariesFourTransition.General.Material
+
+def Principles (p : Prop) : Prop := (¬ (p ∧ ¬ p)) ∧ (p ∨ ¬ p)
+
+theorem principles_at_true : Principles True :=
+  ⟨fun h => h.2 h.1,Or.inl True.intro⟩
+
+theorem principles_at_false : Principles False :=
+  ⟨fun h => h.2 h.1,Or.inr (fun h => h)⟩
+
+theorem principles_do_not_force_affirmation :
+    ¬ (∀ p : Prop, Principles p → p) :=
+  fun h => h False principles_at_false
+
+theorem principles_do_not_force_denial :
+    ¬ (∀ p : Prop, Principles p → ¬ p) :=
+  fun h => h True principles_at_true True.intro
+
+theorem invariant_laws_do_not_determine_atom (L : Bool → Prop)
+    (invariant : ∀ v, L v) :
+    (¬ (∀ v, L v → v = true)) ∧ (¬ (∀ v, L v → v = false)) :=
+  ⟨fun h => Bool.noConfusion (h false (invariant false)),
+   fun h => Bool.noConfusion (h true (invariant true))⟩
+
+theorem pure_laws_conservative {V : Type u} (D : V → Prop)
+    (L : V → Prop) (G : (V → Prop) → Prop) (p : V → Prop)
+    (validL : ∀ v, D v → L v) :
+    EntailsAll D (fun q => q = L ∨ G q) p ↔ EntailsAll D G p := by
+  constructor
+  · intro h v dv hg
+    apply h v dv
+    intro q member
+    cases member with
+    | inl eq => cases eq; exact validL v dv
+    | inr belongs => exact hg q belongs
+  · intro h v dv hg
+    exact h v dv (fun q member => hg q (Or.inr member))
+
+theorem actual_material_not_replaced_by_form {V : Type u}
+    (D : V → Prop) (G : (V → Prop) → Prop) (p : V → Prop)
+    (derivation : Derivation G (EntailsAll D) p)
+    (materials : ∀ v, D v → ∀ q, G q → q v) :
+    ∀ v, D v → p v :=
+  actual_application_all (entailment_sound derivation) materials
+
+end WaslFasl.PreliminariesFourTransition.General.Material

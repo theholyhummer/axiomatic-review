@@ -22605,3 +22605,114 @@ theorem decisive_nonjoint_without_root_division :
    WaslFasl.PriorLogic.root_split_fails⟩
 
 end WaslFasl.PreliminariesFourTransition.General.Audit
+
+namespace WaslFasl.PreliminariesFourTransition.General.Boundary
+
+def LocalBase {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (root : J) (a : J) : Prop :=
+  base a ∧ Reach (GeneralEdge rule) a root
+
+def LocalRule {J : Type u} (rule : (J → Prop) → J → Prop)
+    (root : J) (S : J → Prop) (j : J) : Prop :=
+  rule S j ∧ Reach (GeneralEdge rule) j root
+
+theorem localize {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {j : J}
+    (d : Derivation base rule j) :
+    ∀ root, Reach (GeneralEdge rule) j root →
+      Derivation (LocalBase base rule root) (LocalRule rule root) j := by
+  induction d with
+  | initial h =>
+    intro root route
+    exact .initial ⟨h,route⟩
+  | transition r _ ih =>
+    intro root route
+    apply Derivation.transition ⟨r,route⟩
+    intro a ha
+    exact ih a ha root (reach_trans (Or.inr (.single ⟨_,r,ha⟩)) route)
+
+theorem delocalize {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {root j : J}
+    (d : Derivation (LocalBase base rule root) (LocalRule rule root) j) :
+    Derivation base rule j :=
+  sound ⟨fun _ h => .initial h.1,fun _ _ r hs => .transition r.1 hs⟩ d
+
+theorem exact_local_boundary {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (root : J) :
+    Derivation base rule root ↔
+      Derivation (LocalBase base rule root) (LocalRule rule root) root :=
+  ⟨fun d => localize d root (reach_refl _ _), delocalize⟩
+
+theorem local_boundary_preserves_right {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {P : J → Prop} {root : J}
+    (valid : Closed base rule P) :
+    Closed (LocalBase base rule root) (LocalRule rule root) P :=
+  ⟨fun j b => valid.1 j b.1,fun S j r hs => valid.2 S j r.1 hs⟩
+
+-- The material boundary and the applicable rules are determined as predicates;
+-- no existence of an individually selected first source is inferred.
+theorem boundary_entitlement {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {P : J → Prop} {root : J}
+    (valid : Closed base rule P) (d : Derivation base rule root) :
+    (∀ a, LocalBase base rule root a → P a) ∧
+      Derivation (LocalBase base rule root) (LocalRule rule root) root ∧ P root :=
+  ⟨(local_boundary_preserves_right (root := root) valid).1,
+    (exact_local_boundary base rule root).mp d,sound valid d⟩
+
+-- Exact criterion for the localized proof in terms of all closed predicates.
+theorem boundary_completion_iff {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (root : J) :
+    Derivation base rule root ↔
+      ∀ P : J → Prop, Closed (LocalBase base rule root)
+        (LocalRule rule root) P → P root :=
+  (exact_local_boundary base rule root).trans
+    (derivation_iff_every_closed _ _ _)
+
+end WaslFasl.PreliminariesFourTransition.General.Boundary
+
+namespace WaslFasl.PreliminariesFourTransition.General.Material
+
+def Principles (p : Prop) : Prop := (¬ (p ∧ ¬ p)) ∧ (p ∨ ¬ p)
+
+theorem principles_at_true : Principles True :=
+  ⟨fun h => h.2 h.1,Or.inl True.intro⟩
+
+theorem principles_at_false : Principles False :=
+  ⟨fun h => h.2 h.1,Or.inr (fun h => h)⟩
+
+theorem principles_do_not_force_affirmation :
+    ¬ (∀ p : Prop, Principles p → p) :=
+  fun h => h False principles_at_false
+
+theorem principles_do_not_force_denial :
+    ¬ (∀ p : Prop, Principles p → ¬ p) :=
+  fun h => h True principles_at_true True.intro
+
+theorem invariant_laws_do_not_determine_atom (L : Bool → Prop)
+    (invariant : ∀ v, L v) :
+    (¬ (∀ v, L v → v = true)) ∧ (¬ (∀ v, L v → v = false)) :=
+  ⟨fun h => Bool.noConfusion (h false (invariant false)),
+   fun h => Bool.noConfusion (h true (invariant true))⟩
+
+theorem pure_laws_conservative {V : Type u} (D : V → Prop)
+    (L : V → Prop) (G : (V → Prop) → Prop) (p : V → Prop)
+    (validL : ∀ v, D v → L v) :
+    EntailsAll D (fun q => q = L ∨ G q) p ↔ EntailsAll D G p := by
+  constructor
+  · intro h v dv hg
+    apply h v dv
+    intro q member
+    cases member with
+    | inl eq => cases eq; exact validL v dv
+    | inr belongs => exact hg q belongs
+  · intro h v dv hg
+    exact h v dv (fun q member => hg q (Or.inr member))
+
+theorem actual_material_not_replaced_by_form {V : Type u}
+    (D : V → Prop) (G : (V → Prop) → Prop) (p : V → Prop)
+    (derivation : Derivation G (EntailsAll D) p)
+    (materials : ∀ v, D v → ∀ q, G q → q v) :
+    ∀ v, D v → p v :=
+  actual_application_all (entailment_sound derivation) materials
+
+end WaslFasl.PreliminariesFourTransition.General.Material
