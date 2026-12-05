@@ -83,12 +83,12 @@ theorem exact_completion_in_all_contexts {V : Type u} {I : Type v}
       (∀ G : (V → Prop) → Prop,
         EntailsAll D G original ↔ ∀ i, EntailsAll D G (facets i)) := by
   constructor
-  · intro match G
+  · intro faithful G
     constructor
     · intro h i v dv hg
-      exact ((match v dv).mp (h v dv hg)) i
+      exact ((faithful v dv).mp (h v dv hg)) i
     · intro h v dv hg
-      exact (match v dv).mpr (fun i => h i v dv hg)
+      exact (faithful v dv).mpr (fun i => h i v dv hg)
   · intro uniform v dv
     constructor
     · intro ho
