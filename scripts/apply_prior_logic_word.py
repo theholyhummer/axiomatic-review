@@ -29,16 +29,16 @@ def render():
         alignment='right' if level or cell else 'both'
         pr=f'<w:pStyle w:val="{style}"/>{keep}<w:bidi/><w:snapToGrid w:val="0"/><w:spacing w:before="{100 if level else 0}" w:after="{50 if cell else 80}" w:line="{260 if cell else 280}" w:lineRule="auto"/><w:jc w:val="{alignment}"/>'
         if level!=1:pr+='<w:outlineLvl w:val="9"/>'
-        return f'<w:p w14:paraId="{pid}" w14:textId="77777777"><w:pPr>{pr}</w:pPr>'+tx(t,14 if cell else (18 if level==1 else 16),bold or bool(level))+'</w:p>'
+        return f'<w:p w14:paraId="{pid}" w14:textId="77777777"><w:pPr>{pr}</w:pPr>'+tx(t,14 if cell else (18 if level==1 else 16),bold or level==1)+'</w:p>'
     def table(rows):
         count=len(rows[0]);assert all(len(r)==count for r in rows)
         widths={4:[1900,3100,3100,1900],5:[1450,2200,2250,2250,1850]}[count]
         assert sum(widths)==10000
-        s='<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="10000" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+''.join(f'<w:{k} w:val="single" w:sz="4" w:color="B0B0B0"/>' for k in ['top','left','bottom','right','insideH','insideV'])+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="75" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="75" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+''.join(f'<w:gridCol w:w="{width}"/>' for width in widths)+'</w:tblGrid>'
+        s='<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="10000" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+''.join(f'<w:{k} w:val="single" w:sz="4" w:color="000000"/>' for k in ['top','bottom','insideH'])+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="75" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="75" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+''.join(f'<w:gridCol w:w="{width}"/>' for width in widths)+'</w:tblGrid>'
         for i,row in enumerate(rows):
             s+='<w:tr><w:trPr><w:cantSplit/>'+('<w:tblHeader/>' if i==0 else '')+'</w:trPr>'
             for width,t in zip(widths,row):
-                s+=f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>'+('<w:shd w:val="clear" w:fill="EDEDED"/>' if i==0 else '')+'<w:vAlign w:val="center"/></w:tcPr>'+para(t,cell=True,bold=i==0)+'</w:tc>'
+                s+=f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>'+''+'<w:vAlign w:val="center"/></w:tcPr>'+para(t,cell=True,bold=i==0)+'</w:tc>'
             s+='</w:tr>'
         tables.append([[clean(t) for t in row] for row in rows])
         return s+'</w:tbl>'
@@ -56,7 +56,7 @@ def render():
             blocks.append(table(rows));continue
         if line.startswith('#'):
             marks,_,t=line.partition(' ')
-            blocks.append(para(t,1 if marks=='#' else 2))
+            blocks.append(para(t,1 if marks=='#' or clean(t)=='تمهيد' else 2))
         else:blocks.append(para(line))
         i+=1
     assert len(tables)==4 and expected[START]=='قبلي حجية المنطق'

@@ -7,6 +7,7 @@ on:
       - 'review/explanatory-sections.json'
       - 'scripts/apply_explanatory_sections.py'
       - 'scripts/apply_prior_logic_word.py'
+      - 'scripts/normalize_book_layout.py'
       - 'review/prior-logic-manuscript.md'
 permissions:
   contents: write
@@ -18,6 +19,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Install XML validation dependency
+        run: sudo apt-get install -y python3-lxml
       - name: Apply and verify anchored native Word additions
         shell: bash
         run: |
