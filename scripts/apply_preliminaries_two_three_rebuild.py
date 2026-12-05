@@ -29,7 +29,10 @@ with ZipFile(source) as z:
     raw = z.read(document)
 with ZipFile(reviewed) as z:
     old = z.read(document)
-assert apply_edits(raw, ledger) == old, "Existing manuscript not reproduced by ledger"
+baseline=apply_edits(raw,ledger)
+print("Previous reviewed XML equals full ledger regeneration:",baseline==old)
+base_root=ET.fromstring(baseline)
+base_paras={p.attrib[w14+"paraId"]:p for p in base_root.iter(w+"p") if w14+"paraId" in p.attrib}
 anchors = source_paragraphs(raw, ids)
 assert anchors.keys() == ids
 oldroot = ET.fromstring(old)
@@ -49,7 +52,9 @@ for c in changes:
     pid = c["para_id"]
     anchor = anchors[pid]
     assert anchor.ordinal == c["index"]
-    assert pid in oldparas
+    assert pid in oldparas and pid in base_paras
+    assert norm(xmltext(oldparas[pid]))==norm(xmltext(base_paras[pid])), (pid,"target changed outside ledger")
+    assert not list(oldparas[pid].iter(m+"oMath")) and not list(oldparas[pid].iter(w+"fldChar")),pid
     assert not list(rawparas[pid].iter(m+"oMath")), pid
     assert not list(rawparas[pid].iter(w+"fldChar")), pid
     values = [decode(raw[s:e]) for s,e in anchor.runs]
@@ -77,7 +82,25 @@ for c in changes:
         entry["formatting_policy"] = "regular-proof-prose-v1"
     replacements[pid]=entry
 newledger=[replacements.pop(x["para_id"],x) for x in ledger]+list(replacements.values())
-newraw=apply_edits(raw,newledger)
+generated=apply_edits(raw,newledger)
+current_anchors=source_paragraphs(old,ids)
+updated_anchors=source_paragraphs(generated,ids-removed)
+assert current_anchors.keys()==ids and updated_anchors.keys()==ids-removed
+patches=[]
+for pid,anchor in current_anchors.items():
+    if pid in removed:
+        replacement=b""
+    else:
+        updated=updated_anchors[pid]
+        replacement=generated[updated.start:updated.stop]
+    patches.append((anchor.start,anchor.stop,replacement))
+parts=[]
+end=0
+for start,stop,replacement in sorted(patches):
+    assert start>=end
+    parts.extend((old[end:start],replacement))
+    end=stop
+newraw=b"".join([*parts,old[end:]])
 newroot=ET.fromstring(newraw)
 newparas={p.attrib[w14+"paraId"]:p for p in newroot.iter(w+"p") if w14+"paraId" in p.attrib}
 assert list(newparas)==[pid for pid in oldparas if pid not in removed]
@@ -96,7 +119,6 @@ for pid in ("7CA6D1D7","1A855631","01F21EB7"):
     if pid in oldparas:
         assert xmltext(oldparas[pid])==xmltext(newparas[pid]),pid
 # No surviving local reference to the deleted theorem.
-all_source=source_paragraphs(raw,{p["para_id"] for p in json.loads((root/"review/preliminaries-two-three-rebuild-candidates.json").read_text())})
 source_rows=[json.loads(l) for l in (root/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 for row in source_rows:
     if 2546<=row["index"]<=2759 and row["para_id"] in newparas:
@@ -117,4 +139,4 @@ assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
 print("Removed paragraphs:",len(removed))
 print("Revised paragraphs:",len(changes)-len(removed))
 print("Retained paragraph anchors:",len(newparas))
-print("Original manuscript, central claims, mathematics and other package parts preserved.")
+print("Original manuscript, central claims, mathematics, all non-target XML bytes and other package parts preserved.")
