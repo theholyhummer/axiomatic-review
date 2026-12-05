@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero whole system division
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-whole-system.yml'
+      - 'review/preliminaries-zero-whole-system-lean.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify division and generative sensitivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^theorem whole_system_separation' formal/BookProofs.lean
+          cat review/preliminaries-zero-whole-system-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroGenerativeAudit."
+          names="Norm operativeNorm interpretNorm generated WholeSourceRegulation WholeAcceptanceEffect WholeEligibilityEffect WholeLawEffect WholeAvailabilityEffect generated_profile_invariant whole_acceptance_effect_absent whole_source_regulation_absent whole_eligibility_effect whole_availability_effect whole_law_effect all_used_material_accepted WholeBroadEffect whole_broad_partition whole_narrow_partition broad_branch_requires_source_bridge narrow_absence_preserves_joint_law whole_system_separation".split()
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in names:
+                  out.write(prefix+name+"\t6FA7F165 48F4AB91 0655E9F1 39EA5054 588C9C41 7DCAC906\tاختبار القسمة على مجموع القانون بلغة أحكام واحدة وتغيير الصلاحية والتوافر والاعتماد\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## اختبار القسمة على مجموع القانون
+
+          استُبدل جدول النقل المستقل بلغة واحدة للأحكام تشمل المأخذ المشترك وحكم المصدر المعتمد. تُستخرج الأوضاع من تفسير الأحكام. ثبت تغير الوضع بتبديل صلاحية مادة مغايرة وتوافرها وتبديل القانون، وثبت قبول كل مادة في سياق تحقق الوضع المقبول. وعلى تمام مجال الحالات والقوانين الممثلة ثبت استقلال التقويم عن ملف اعتماد السابق، وأن جميع الأحكام المعينة من نوع المأخذ المشترك. القسمة تامة في المحمول الواسع والخاص كل على حدة. لا تنتج من الشق الواسع قاعدة نقل في لغة الأحكام دون جسر إضافي، ولا ينتج من سلب تأثر التقويم بملف الاعتماد انتفاء أثر القانون المشترك. هذا فحص للصورة المحددة وليس برهانا على انتفاء كل حكم ضمني أو مطابقة كل مدلولات ت٣ وت٧. لم تعدل الدعوى ولا وورد ولم يعتمد إغلاق م٤. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبرت القسمة على مجموع القانون في قبلي صفر بلغة واحدة للأحكام مع تغير الصلاحية والتوافر والقانون. نجح فحص {n} تصريحًا. لا تغيير للدعوى أو وورد ولا إغلاق م٤. [التحقيق](preliminaries-zero.md#اختبار-القسمة-على-مجموع-القانون).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Audit the whole-system division in a unified rule language"
+          git push origin HEAD:refs/heads/main
