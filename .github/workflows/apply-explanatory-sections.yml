@@ -19,6 +19,7 @@ on:
       - 'scripts/apply_intro_polish.py'
       - 'scripts/apply_native_front_toc.py'
       - 'scripts/measure_front_toc.py'
+      - 'scripts/test_native_front_toc.py'
       - 'review/transition-division-migration.json'
       - 'review/preliminaries-four-transition-division.lean.txt'
 permissions:
@@ -48,6 +49,8 @@ jobs:
         run: sh formal/check.sh
       - name: Install XML validation dependency
         run: sudo apt-get update && sudo apt-get install -y python3-lxml libreoffice-writer python3-uno fonts-noto-core
+      - name: Test migration from deployed front table and native refresh
+        run: python3 scripts/test_native_front_toc.py
       - name: Apply and verify anchored native Word additions
         shell: bash
         run: |

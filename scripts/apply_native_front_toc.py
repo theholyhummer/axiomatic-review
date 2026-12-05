@@ -37,9 +37,33 @@ def row(key,label,page,i):
 def pack(raw,root,pages):
     body=root.find(W+'body')
     by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
-    existing=[p for p in body if p.tag==W+'p' and (p.get(W14+'paraId') or '').startswith('700C60')]
-    assert len(existing)==11,('front index paragraphs',len(existing))
-    oldtitle=existing[0];last=existing[-1];section=last.find(W+'pPr/'+W+'sectPr')
+    # The deployed Arabic layout has two body paragraphs enclosing an
+    # eight-row table. Fresh and already-native layouts use plain paragraphs.
+    oldtitle=by['700C6001'];last=by['700C600B']
+    assert oldtitle.getparent() is body and last.getparent() is body
+    start=body.index(oldtitle);stop=body.index(last)
+    assert stop>start
+    existing=list(body)[start:stop+1]
+    middle=existing[1:-1]
+    if len(middle)==1 and middle[0].tag==W+'tbl':
+        tbl=middle[0]
+        rows=tbl.findall(W+'tr')
+        assert len(rows)==len(LABELS)-1,('legacy table rows',len(rows))
+        for i,(tr,(_,key,_)) in enumerate(zip(rows,LABELS[:-1]),3):
+            cells=tr.findall(W+'tc')
+            assert len(cells)==2
+            ps=[list(c.iter(W+'p')) for c in cells]
+            assert all(len(x)==1 for x in ps)
+            assert [x[0].get(W14+'paraId') for x in ps]==[f'700C60{i:02X}',f'700C61{i:02X}']
+            assert [x.get(W+'anchor') for x in ps[0][0].iter(W+'hyperlink')]==['FrontIndex'+key]
+            fields=list(ps[1][0].iter(W+'fldSimple'))
+            assert len(fields)==1 and fields[0].get(W+'instr').split()[1]=='FrontIndex'+key
+        assert not list(tbl.iter(W+'sectPr'))
+    else:
+        assert len(existing)==11 and all(p.tag==W+'p' for p in existing)
+        assert [p.get(W14+'paraId') for p in existing]==[f'{0x700C6001+i:08X}' for i in range(11)]
+    assert all(not list(p.iter(W+'sectPr')) for p in existing[:-1])
+    section=last.find(W+'pPr/'+W+'sectPr')
     assert section is not None,'front section missing'
     # Retain original front-page section break as an independent paragraph.
     title=f'<w:p w14:paraId="700C6001" w14:textId="77777777"><w:pPr><w:pStyle w:val="Normal"/><w:keepNext/><w:keepLines/><w:pageBreakBefore/><w:bidi/><w:snapToGrid w:val="0"/><w:spacing w:before="480" w:after="300" w:line="300" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>{run(TITLE,24,True)}</w:p>'
@@ -85,8 +109,16 @@ def write(path,pages):
         assert len([x for x in r.iter(W+'instrText') if (x.text or '').strip().startswith('TC "') and r'\f F' in (x.text or '')])==len(LABELS)
         assert [E.tostring(x,with_tail=False) for x in old.iter(W+'sectPr')]==[E.tostring(x,with_tail=False) for x in r.iter(W+'sectPr')]
         def outside(doc):
-            return [(p.get(W14+'paraId'),txt(p)) for p in doc.iter(W+'p') if not (p.get(W14+'paraId') or '').startswith('700C60')]
+            return [(p.get(W14+'paraId'),txt(p)) for p in doc.iter(W+'p') if not (p.get(W14+'paraId') or '').startswith(('700C60','700C61'))]
         assert outside(old)==outside(r),'outside front index changed'
+        assert not any((p.get(W14+'paraId') or '').startswith(('700C60','700C61')) for tbl in r.iter(W+'tbl') for p in tbl.iter(W+'p'))
+        ids=[p.get(W14+'paraId') for p in r.iter(W+'p') if p.get(W14+'paraId')]
+        assert len(ids)==len(set(ids)), 'duplicate paragraph identifier'
+        def original_tables(doc):
+            return [E.tostring(t,with_tail=False) for t in doc.iter(W+'tbl') if not any((p.get(W14+'paraId') or '').startswith(('700C60','700C61')) for p in t.iter(W+'p'))]
+        assert original_tables(old)==original_tables(r),'unrelated table changed'
+        for tag in (W+'bookmarkStart',W+'bookmarkEnd',W+'footnoteReference','{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath'):
+            assert [E.tostring(x,with_tail=False) for x in old.iter(tag)]==[E.tostring(x,with_tail=False) for x in r.iter(tag)],tag
         settings=E.fromstring(z.read(SETTINGS));uf=settings.find(W+'updateFields')
         if uf is None:
             uf=E.Element(W+'updateFields');following={'hdrShapeDefaults','footnotePr','endnotePr','compat','docVars','rsids','mathPr','themeFontLang','clrSchemeMapping','shapeDefaults','decimalSymbol','listSeparator'}
