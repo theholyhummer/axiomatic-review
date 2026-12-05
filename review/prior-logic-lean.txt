@@ -34,7 +34,7 @@ theorem no_witness_yields_sound_for_stable {I : Type u}
 
 theorem local_dne_iff_reverse_contrapositive (Q : Prop) :
     (¬ ¬ Q → Q) ↔ (∀ P : Prop, (¬ Q → ¬ P) → P → Q) :=
-  ⟨fun s P h p => s (fun n => h n p),
+  ⟨fun s _P h p => s (fun n => h n p),
    fun h => h (¬ ¬ Q) (fun n d => d n)⟩
 
 theorem em_iff_dne :
@@ -152,7 +152,7 @@ inductive Term where
   | s | m | p
   deriving DecidableEq
 inductive Form where
-  | a | e | i | o
+  | A | E | I | O
   deriving DecidableEq
 inductive Figure where
   | first | second | third | fourth
@@ -180,10 +180,10 @@ structure Condition where
 
 def categorical (f : Form) (a b : Term) : Condition :=
   match f with
-  | .a => ⟨true, fun c => termValue a c && !(termValue b c)⟩
-  | .e => ⟨true, fun c => termValue a c && termValue b c⟩
-  | .i => ⟨false, fun c => termValue a c && termValue b c⟩
-  | .o => ⟨false, fun c => termValue a c && !(termValue b c)⟩
+  | .A => ⟨true, fun c => termValue a c && !(termValue b c)⟩
+  | .E => ⟨true, fun c => termValue a c && termValue b c⟩
+  | .I => ⟨false, fun c => termValue a c && termValue b c⟩
+  | .O => ⟨false, fun c => termValue a c && !(termValue b c)⟩
 
 def flip (s : Condition) : Condition := ⟨!s.universal,s.pattern⟩
 
@@ -215,7 +215,11 @@ theorem allTest_iff {X : Type u} (xs : List X) (f : X → Bool) :
     allTest xs f = true ↔ ∀ x, x ∈ xs → f x = true := by
   induction xs with
   | nil =>
-    exact ⟨fun _ _ m => nomatch m, fun _ => rfl⟩
+    constructor
+    · intro _ _ m
+      cases m
+    · intro _
+      rfl
   | cons x xs ih =>
     constructor
     · intro h y m
@@ -262,12 +266,12 @@ theorem present_allowed {gs : List Condition} {present : Cell → Prop}
   apply (allTest_iff _ _).mpr
   intro s ms
   cases hu : s.universal with
-  | false => rw [hu]; rfl
+  | false => rfl
   | true =>
     have hs := h s ms
     unfold Sat at hs
     rw [hu] at hs
-    rw [hu,hs c pc]
+    rw [hs c pc]
     rfl
 
 theorem consistent_of_model {gs : List Condition} {present : Cell → Prop}
@@ -275,7 +279,7 @@ theorem consistent_of_model {gs : List Condition} {present : Cell → Prop}
   apply (allTest_iff _ _).mpr
   intro s ms
   cases hu : s.universal with
-  | true => rw [hu]; rfl
+  | true => rfl
   | false =>
     have hs := h s ms
     unfold Sat at hs
@@ -283,7 +287,7 @@ theorem consistent_of_model {gs : List Condition} {present : Cell → Prop}
     obtain ⟨c,pc,pat⟩ := hs
     have existsCell : anyTest cells (fun c => allowed gs c && s.pattern c) = true :=
       (anyTest_iff _ _).mpr ⟨c,cells_complete c,(band _ _).mpr ⟨present_allowed h pc,pat⟩⟩
-    rw [hu,existsCell]
+    rw [existsCell]
     rfl
 
 theorem allowed_model {gs : List Condition} (h : consistent gs = true) :
@@ -424,76 +428,86 @@ theorem moodTest_iff (extra : List Condition) (fig : Figure) (a b c : Form) :
       Valid extra (major fig a) (minor fig b) (categorical c .s .p) :=
   validTest_iff _ _ _ _
 
-def forms : List Form := [.a,.e,.i,.o]
+def forms : List Form := [.A,.E,.I,.O]
 def moods : List (Form × Form × Form) :=
   forms.flatMap fun a => forms.flatMap fun b => forms.map fun c => (a,b,c)
 
+def selectList {X : Type u} (xs : List X) (f : X → Bool) : List X :=
+  match xs with
+  | [] => []
+  | x :: rest => match f x with
+    | true => x :: selectList rest f
+    | false => selectList rest f
+
 def goodMoods (extra : List Condition) (fig : Figure) : List (Form × Form × Form) :=
-  moods.filter (fun m => moodTest extra fig m.1 m.2.1 m.2.2)
+  selectList moods (fun m => moodTest extra fig m.1 m.2.1 m.2.2)
 
 -- Eight complete finite computations (64 moods in each figure).
 theorem first_plain : goodMoods [] .first =
-    [(.a,.a,.a),(.a,.i,.i),(.e,.a,.e),(.e,.i,.o)] := by decide
+    [(.A,.A,.A),(.A,.I,.I),(.E,.A,.E),(.E,.I,.O)] := by decide
 
 theorem second_plain : goodMoods [] .second =
-    [(.a,.e,.e),(.a,.o,.o),(.e,.a,.e),(.e,.i,.o)] := by decide
+    [(.A,.E,.E),(.A,.O,.O),(.E,.A,.E),(.E,.I,.O)] := by decide
 
 theorem third_plain : goodMoods [] .third =
-    [(.a,.i,.i),(.e,.i,.o),(.i,.a,.i),(.o,.a,.o)] := by decide
+    [(.A,.I,.I),(.E,.I,.O),(.I,.A,.I),(.O,.A,.O)] := by decide
 
 theorem fourth_plain : goodMoods [] .fourth =
-    [(.a,.e,.e),(.e,.i,.o),(.i,.a,.i)] := by decide
+    [(.A,.E,.E),(.E,.I,.O),(.I,.A,.I)] := by decide
 
 theorem first_inhabited : goodMoods nonemptyTerms .first =
-    [(.a,.a,.a),(.a,.a,.i),(.a,.i,.i),(.e,.a,.e),(.e,.a,.o),(.e,.i,.o)] := by decide
+    [(.A,.A,.A),(.A,.A,.I),(.A,.I,.I),(.E,.A,.E),(.E,.A,.O),(.E,.I,.O)] := by decide
 
 theorem second_inhabited : goodMoods nonemptyTerms .second =
-    [(.a,.e,.e),(.a,.e,.o),(.a,.o,.o),(.e,.a,.e),(.e,.a,.o),(.e,.i,.o)] := by decide
+    [(.A,.E,.E),(.A,.E,.O),(.A,.O,.O),(.E,.A,.E),(.E,.A,.O),(.E,.I,.O)] := by decide
 
 theorem third_inhabited : goodMoods nonemptyTerms .third =
-    [(.a,.a,.i),(.a,.i,.i),(.e,.a,.o),(.e,.i,.o),(.i,.a,.i),(.o,.a,.o)] := by decide
+    [(.A,.A,.I),(.A,.I,.I),(.E,.A,.O),(.E,.I,.O),(.I,.A,.I),(.O,.A,.O)] := by decide
 
 theorem fourth_inhabited : goodMoods nonemptyTerms .fourth =
-    [(.a,.a,.i),(.a,.e,.e),(.a,.e,.o),(.e,.a,.o),(.e,.i,.o),(.i,.a,.i)] := by decide
+    [(.A,.A,.I),(.A,.E,.E),(.A,.E,.O),(.E,.A,.O),(.E,.I,.O),(.I,.A,.I)] := by decide
 
 -- All triples of A/E/I/O occur in the finite enumeration.
 theorem moods_complete (a b c : Form) : (a,b,c) ∈ moods := by
   cases a <;> cases b <;> cases c <;> decide
 
 theorem filtered_member_iff {X : Type u} (xs : List X) (f : X → Bool) (x : X) :
-    x ∈ xs.filter f ↔ x ∈ xs ∧ f x = true := by
+    x ∈ selectList xs f ↔ x ∈ xs ∧ f x = true := by
   induction xs with
-  | nil => exact ⟨fun h => nomatch h, fun h => nomatch h.1⟩
+  | nil =>
+    constructor
+    · intro h
+      cases h
+    · intro h
+      exact nomatch h.1
   | cons y ys ih =>
+    unfold selectList
     cases h : f y with
     | true =>
-      change x ∈ (if f y then y :: ys.filter f else ys.filter f) ↔ _
-      rw [h]
       constructor
       · intro m
         cases m with
         | head => exact ⟨List.mem_cons_self,h⟩
         | tail _ t =>
-          have h := ih.mp t
-          exact ⟨List.Mem.tail _ h.1,h.2⟩
+          have hp := ih.mp t
+          exact ⟨List.Mem.tail _ hp.1,hp.2⟩
       · intro m
-        cases m.1 with
+        obtain ⟨hm,hx⟩ := m
+        cases hm with
         | head => exact List.mem_cons_self
-        | tail _ t => exact List.Mem.tail _ (ih.mpr ⟨t,m.2⟩)
+        | tail _ t => exact List.Mem.tail _ (ih.mpr ⟨t,hx⟩)
     | false =>
-      change x ∈ (if f y then y :: ys.filter f else ys.filter f) ↔ _
-      rw [h]
       constructor
       · intro m
         have hm := ih.mp m
         exact ⟨List.Mem.tail _ hm.1,hm.2⟩
       · intro m
-        cases m.1 with
+        obtain ⟨hm,hx⟩ := m
+        cases hm with
         | head =>
-          have hm := m.2
-          rw [h] at hm
-          cases hm
-        | tail _ t => exact ih.mpr ⟨t,m.2⟩
+          rw [h] at hx
+          cases hx
+        | tail _ t => exact ih.mpr ⟨t,hx⟩
 
 theorem complete_mood_table (extra : List Condition) (fig : Figure) (a b c : Form) :
     (a,b,c) ∈ goodMoods extra fig ↔
@@ -566,7 +580,7 @@ theorem invalid_mood_witness (extra : List Condition) (fig : Figure) (a b c : Fo
   unfold moodTest validTest at h
   let gs := major fig a :: minor fig b :: flip (categorical c .s .p) :: extra
   have consistentTrue : consistent gs = true := by
-    change !(consistent gs) = false at h
+    change (!(consistent gs)) = false at h
     cases eq : consistent gs with
     | true => rfl
     | false => rw [eq] at h; cases h
