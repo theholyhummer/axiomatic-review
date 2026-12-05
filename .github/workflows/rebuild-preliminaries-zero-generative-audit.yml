@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/rebuild-preliminaries-zero-generative-audit.yml'
+      - 'review/preliminaries-zero-generative-audit-lean.txt'
   workflow_dispatch:
 permissions:
   contents: write
