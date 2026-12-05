@@ -227,6 +227,8 @@ def main():
                 patch_running(staging_path)
                 from apply_front_index import patch_front
                 patch_front(staging_path)
+                from apply_arabic_layout import patch
+                patch(staging_path)
             os.replace(staging_path, options.output)
         finally:
             staging_path.unlink(missing_ok=True)

@@ -91,9 +91,14 @@ def verify_existing_parts(original, existing):
         from apply_front_index import has_front, header_style
         if has_front(existing.read(DOC)):
             parts={k:header_style(k,v) for k,v in parts.items()}
+        from apply_arabic_layout import done, part
+        arabic_layout=done(existing.read(DOC))
+        if arabic_layout: parts={k:part(k,v) for k,v in parts.items()}
         assert set(existing.namelist())==set(parts)|{DOC}
         for k,v in parts.items():
             if k==MEDIA: assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE,PREVIOUS_IMAGE)
+            elif arabic_layout:
+                assert existing.read(k)==v,k
             elif has_front(existing.read(DOC)):
                 assert header_style(k,existing.read(k))==v,k
             else: assert existing.read(k)==v,k
