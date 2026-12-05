@@ -79,11 +79,11 @@ theorem full_use_is_least {Node : Type} (link : Node → Node → Prop)
     ∀ n, FullUse link seed n → domain n := by
   intro n used
   obtain ⟨endpoint, active, path⟩ := used
-  have reverse : domain endpoint → domain n := by
-    induction path with
-    | same => exact id
-    | along _ edge ih => exact fun h => ih (retains _ _ edge h)
-  exact reverse (contains endpoint active)
+  have endpointIn := contains endpoint active
+  clear active
+  induction path with
+  | same => exact endpointIn
+  | along _ edge ih => exact ih (retains _ _ edge endpointIn)
 
 /-- Qabli 3: no separately assumed well-foundedness or footprint closure.
     The footprint is the exact least source-closed extension of actual uses. -/
