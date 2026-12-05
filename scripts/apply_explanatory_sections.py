@@ -124,6 +124,8 @@ def patch(path):
         patch_logic(path)
     from apply_transition_word import patch as patch_transition
     patch_transition(path)
+    from apply_intro_allusions import patch as patch_intro_allusions
+    patch_intro_allusions(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
     from split_qabli_headings import patch as patch_qabli_headings

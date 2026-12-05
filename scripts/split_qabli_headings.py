@@ -7,7 +7,7 @@ import re
 from lxml import etree as E
 from normalize_book_layout import W,W14,PORDER,RORDER,prop,props,parse,serial,text,pid,style,plain_label,normalized
 DOC='word/document.xml'
-CAP=re.compile(r'^(?P<kind>قبلي|(?:ال)?قضية|(?:ال)?وصل|(?:ال)?إلزام|(?:ال)?الزام|(?:ال)?فصل|(?:ال)?تناقض)\s+(?P<sign>ناقص\s*|[-−–]\s*)?(?P<num>[0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)*)\s*[—–\-:：]+\s*(?P<title>\S.*)
+CAP=re.compile(r'^(?P<kind>قبلي|(?:ال)?قضية|(?:ال)?وصل|(?:ال)?إلزام|(?:ال)?الزام|(?:ال)?فصل|(?:ال)?تناقض)\s+(?P<sign>ناقص\s*|[-−–]\s*)?(?P<num>[0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)*)\s*[—–\-:：]+\s*(?P<title>\S.*)$')
 TRANS=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
 def set_text(p,t):
     assert all(x.tag in {W+y for y in ('pPr','r','bookmarkStart','bookmarkEnd','proofErr')} for x in p),pid(p)
@@ -27,6 +27,7 @@ def set_text(p,t):
 def heading(p,num=False):
     plain_label(p,True)
     pp=props(p,'pPr')
+    prop(pp,'jc',PORDER,val='center')
     for k in ('shd','pBdr'):
         for x in pp.findall(W+k):pp.remove(x)
     prop(pp,'spacing',PORDER,before='100' if num else '0',after='0' if num else '80',line='280',lineRule='auto')
@@ -138,4 +139,4 @@ def patch(path):
             for item in z.infolist():out.writestr(copy(item),after if item.filename==DOC else z.read(item.filename))
         with ZipFile(tmp) as out:assert out.testzip() is None and all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
     tmp.replace(path)
-    print('Verified numbered Qabli headings: number and title each Heading3, consecutive, no decorative separator:',changes)
+    print('Verified numbered original-unit headings: number and title each Heading3, consecutive, no decorative separator:',changes)
