@@ -185,7 +185,7 @@ def document(raw,src):
                 align_original(p);aligned.append((k,t))
             # Center all ordinary book paragraphs, including the introduction,
             # preserving cover artwork, fields, TOC and equation content.
-            if not ended and (in_manuscript or (k in src and original.get('scope')=='المقدمة') or k.startswith('76E')):
+            if not ended and (in_manuscript or in_terms or original.get('chapter')=='intro' or k.startswith('76E')):
                 pp=props(p,'pPr')
                 prop(pp,'jc',PORDER,val='center')
                 prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
@@ -216,6 +216,8 @@ def document(raw,src):
     for k in ('5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'):
         if k in byid: assert style(byid[k])=='Heading3',(k,'standalone definition')
     for p in body:
+        if p.tag==W+'p' and pid(p)=='5502E895':
+            assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
         if p.tag==W+'p' and pid(p).startswith('76E2'):
             assert style(p)=='Heading3' and p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
