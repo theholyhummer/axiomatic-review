@@ -1,0 +1,131 @@
+
+namespace WaslFasl.PreliminariesTwoGradingReconstruction
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit (Rooted)
+
+abbrev Profile (Node : Type) := Node → Bool
+
+structure Criterion (Node : Type) where
+  acceptance : Profile Node → Node → Nat
+  rejection : Profile Node → Node → Nat
+
+def HasRight {Node : Type} (law : Criterion Node) (p : Profile Node)
+    (n : Node) : Prop := law.rejection p n < law.acceptance p n
+
+def Zero {Node : Type} : Profile Node := fun _ => false
+
+def MonotoneRight {Node : Type} (law : Criterion Node) : Prop :=
+  ∀ p q : Profile Node, (∀ n, p n = true → q n = true) →
+    ∀ n, HasRight law p n → HasRight law q n
+
+def ExactOnAncestors {Node : Type} (law : Criterion Node)
+    (link : Node → Node → Prop) (target : Node) (p : Profile Node) : Prop :=
+  ∀ n, Reaches link n target → (p n = true ↔ HasRight law p n)
+
+/-- Removal may affect a jointly necessary group, not just one input.
+    The condition is scoped to one operative grant direction. -/
+def OperativeRemoval {Node : Type} (law : Criterion Node)
+    (actual : Profile Node) (link : Node → Node → Prop) : Prop :=
+  ∀ s t, link s t → HasRight law actual t →
+    ∃ p : Profile Node, p s = false ∧
+      (∀ n, p n = true → actual n = true) ∧ ¬ HasRight law p t
+
+theorem zero_below_every_profile {Node : Type} (p : Profile Node) :
+    ∀ n, (Zero : Profile Node) n = true → p n = true := by
+  intro n impossible
+  cases impossible
+
+theorem zero_right_excludes_operating_transfer {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    {target : Node} (holds : HasRight law actual target)
+    (zeroRight : HasRight law Zero target) :
+    ∀ s, ¬ link s target := by
+  intro s edge
+  obtain ⟨p, _, _, notRight⟩ := removal s target edge holds
+  exact notRight (monotone Zero p (zero_below_every_profile p) target zeroRight)
+
+theorem actual_right_on_all_ancestors {Node : Type}
+    {right : Node → Prop} {link : Node → Node → Prop}
+    (sourceRight : ∀ s t, link s t → right t → right s)
+    {n target : Node} (path : Reaches link n target) (holds : right target) :
+    right n := by
+  induction path with
+  | same => exact holds
+  | along _ edge ih => exact ih (sourceRight _ _ edge holds)
+
+theorem root_absence_forces_zero_exact_on_ancestors {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    (sourceRight : ∀ s t, link s t → HasRight law actual t → HasRight law actual s)
+    {target : Node} (holds : HasRight law actual target)
+    (noRoot : ¬ Rooted (HasRight law actual) link target) :
+    ExactOnAncestors law link target Zero := by
+  intro n path
+  constructor
+  · intro impossible
+    cases impossible
+  · intro zeroRight
+    have actualRight := actual_right_on_all_ancestors sourceRight path holds
+    exact False.elim (noRoot ⟨n, ⟨actualRight,
+      zero_right_excludes_operating_transfer monotone removal actualRight zeroRight⟩, path⟩)
+
+theorem actual_and_zero_disagree_at_target {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    {target : Node} (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target) : actual target ≠ Zero target := by
+  have positive := (actualExact target .same).mpr holds
+  intro same
+  have impossible : false = true := same.symm.trans positive
+  cases impossible
+
+theorem criterion_determinacy_gives_root_double_negation {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    (sourceRight : ∀ s t, link s t → HasRight law actual t → HasRight law actual s)
+    {target : Node} (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (determinate : ∀ p, ExactOnAncestors law link target p → p target = actual target) :
+    ¬ ¬ Rooted (HasRight law actual) link target := by
+  intro noRoot
+  have zeroExact := root_absence_forces_zero_exact_on_ancestors monotone removal
+    sourceRight holds noRoot
+  exact actual_and_zero_disagree_at_target actualExact holds (determinate Zero zeroExact).symm
+
+theorem criterion_determinacy_gives_root {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    (sourceRight : ∀ s t, link s t → HasRight law actual t → HasRight law actual s)
+    {target : Node} (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (determinate : ∀ p, ExactOnAncestors law link target p → p target = actual target)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target := by
+  cases split with
+  | inl root => exact root
+  | inr noRoot => exact False.elim
+      (criterion_determinacy_gives_root_double_negation monotone removal sourceRight
+        actualExact holds determinate noRoot)
+
+/-- Any extra condition that selects the actual positive profile must
+    do work beyond the exact local equations on a rootless ancestor cone. -/
+theorem additional_selector_is_not_entailed_by_local_laws {Node : Type}
+    {law : Criterion Node} {actual : Profile Node} {link : Node → Node → Prop}
+    (monotone : MonotoneRight law) (removal : OperativeRemoval law actual link)
+    (sourceRight : ∀ s t, link s t → HasRight law actual t → HasRight law actual s)
+    {target : Node} (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (noRoot : ¬ Rooted (HasRight law actual) link target)
+    (selector : Profile Node → Prop)
+    (determinate : ∀ p, ExactOnAncestors law link target p → selector p →
+      p target = actual target) :
+    ¬ (∀ p, ExactOnAncestors law link target p → selector p) := by
+  intro allExact
+  have zeroExact := root_absence_forces_zero_exact_on_ancestors monotone removal
+    sourceRight holds noRoot
+  exact actual_and_zero_disagree_at_target actualExact holds
+    (determinate Zero zeroExact (allExact Zero zeroExact)).symm
+
+end WaslFasl.PreliminariesTwoGradingReconstruction
