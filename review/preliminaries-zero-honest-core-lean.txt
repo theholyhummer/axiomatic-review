@@ -1,0 +1,83 @@
+
+namespace EpistemicHonestCore
+
+inductive Status where
+  | accepted
+  | rejected
+  | suspended
+  | graded (n : Nat)
+  deriving DecidableEq
+
+inductive Ruling where
+  | permits
+  | forbids
+  | suspends
+  | graded (n : Nat)
+  deriving DecidableEq
+
+inductive State where
+  | a
+  | b
+  deriving DecidableEq
+
+structure Context where
+  sources : List State
+  target : State
+  deriving DecidableEq
+
+structure System where
+  content : State → Bool
+  admissible : State → Bool
+  eval : Context → Status
+  transfer : List State → State → Option Ruling
+
+def Transitional (s : System) : Prop :=
+  ∃ xs y r, s.transfer xs y = some r
+
+def CoreSystem (s : System) : Prop :=
+  (∃ x y, s.content x ≠ s.content y) ∧
+  (∃ x, s.admissible x = true)
+
+def TransitionPrinciple : Prop :=
+  ∀ s, CoreSystem s → Transitional s
+
+theorem theorem_4_explicit (hP : TransitionPrinciple) (s : System) (hC : CoreSystem s) :
+    Transitional s :=
+  hP s hC
+
+def Sample : System where
+  content := fun x => match x with | .a => true | .b => false
+  admissible := fun _ => true
+  eval := fun ctx => if ctx.sources.isEmpty then .suspended else .accepted
+  transfer := fun xs _ => if xs.isEmpty then none else some .permits
+
+theorem sample_core_and_transitional : CoreSystem Sample ∧ Transitional Sample := by
+  exact ⟨⟨⟨.a, .b, by decide⟩, ⟨.a, rfl⟩⟩, ⟨[.a], .b, .permits, rfl⟩⟩
+
+/-- Audit of the exact submitted predicate: neither evaluation nor
+source rulings affect its truth value. -/
+theorem core_invariant (s : System) (ev : Context → Status)
+    (tr : List State → State → Option Ruling) :
+    CoreSystem {s with eval := ev, transfer := tr} ↔ CoreSystem s :=
+  Iff.rfl
+
+/-- Even with a nonempty source law the submitted predicate does not
+enforce variation of epistemic status, a condition of T2. -/
+theorem core_does_not_enforce_status_variation :
+    ∃ s : System, CoreSystem s ∧ Transitional s ∧
+      (∀ k l, s.eval k = s.eval l) := by
+  let s : System := { Sample with eval := fun _ => .suspended }
+  exact ⟨s, sample_core_and_transitional.1, sample_core_and_transitional.2,
+    fun _ _ => rfl⟩
+
+/-- Refutation of the literal submitted TransitionPrinciple, whose
+antecedent omits the law-sensitive organization in T3. This is not a
+countermodel of the original philosophical theorem. -/
+theorem submitted_principle_false : ¬ TransitionPrinciple := by
+  intro h
+  let s : System := { Sample with transfer := fun _ _ => none }
+  have hc : CoreSystem s := sample_core_and_transitional.1
+  rcases h s hc with ⟨ps, target, ruling, hr⟩
+  exact nomatch hr
+
+end EpistemicHonestCore
