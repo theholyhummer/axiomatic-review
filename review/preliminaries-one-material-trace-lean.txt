@@ -1,0 +1,41 @@
+namespace WaslFasl.PreliminariesOneMaterialWitnesses
+
+inductive SourceTrace : Type where
+  | leaf
+  | single (child : SourceTrace)
+  | joint (left right : SourceTrace)
+
+def traceLevel : SourceTrace → Nat
+  | .leaf => 0
+  | .single x => Nat.succ (traceLevel x)
+  | .joint x y => Nat.succ (max (traceLevel x) (traceLevel y))
+
+inductive TraceEdge : SourceTrace → SourceTrace → Prop where
+  | single (x : SourceTrace) : TraceEdge x (.single x)
+  | left (x y : SourceTrace) : TraceEdge x (.joint x y)
+  | right (x y : SourceTrace) : TraceEdge y (.joint x y)
+
+theorem trace_edge_strict {a b : SourceTrace} (h : TraceEdge a b) :
+    traceLevel a < traceLevel b := by
+  cases h with
+  | single _ => exact Nat.lt_succ_self _
+  | left _ _ => exact Nat.lt_succ_of_le (Nat.le_max_left _ _)
+  | right _ _ => exact Nat.lt_succ_of_le (Nat.le_max_right _ _)
+
+inductive TracePath : SourceTrace → SourceTrace → Prop where
+  | edge {a b} : TraceEdge a b → TracePath a b
+  | trans {a b c} : TracePath a b → TracePath b c → TracePath a c
+
+theorem trace_path_strict {a b : SourceTrace} (h : TracePath a b) :
+    traceLevel a < traceLevel b := by
+  induction h with
+  | edge h => exact trace_edge_strict h
+  | trans _ _ ih1 ih2 => exact Nat.lt_trans ih1 ih2
+
+theorem own_material_use_cycle_impossible {a b c : SourceTrace}
+    (materialBeforeIntro : TracePath a b) (introBeforeUse : TracePath b c)
+    (useBeforeMaterial : TracePath c a) : False :=
+  Nat.lt_irrefl _ (Nat.lt_trans (trace_path_strict materialBeforeIntro)
+    (Nat.lt_trans (trace_path_strict introBeforeUse) (trace_path_strict useBeforeMaterial)))
+
+end WaslFasl.PreliminariesOneMaterialWitnesses

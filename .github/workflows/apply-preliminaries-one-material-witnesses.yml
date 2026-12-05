@@ -1,0 +1,96 @@
+name: Apply verified Qabli One material witnesses
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-preliminaries-one-material-witnesses.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qabli-one-material-witnesses-main
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Integrate and verify complete Lean book
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace WaslFasl.PreliminariesOneMaterialWitnesses$' formal/BookProofs.lean
+          printf '\n' >> formal/BookProofs.lean
+          cat review/preliminaries-one-material-witnesses-lean.txt review/preliminaries-one-material-trace-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Regenerate and verify Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/test_apply_verified_edits.py
+          python3 scripts/apply_preliminaries_one_material_witnesses.py review/preliminaries-one-material-witnesses-revision.json | tee "$RUNNER_TEMP/word-verification.txt"
+          python3 - <<'PY'
+          import os, re, json
+          from pathlib import Path
+          rows = {r["index"]: r["para_id"] for line in Path("data/paragraphs.jsonl").open() if (r := json.loads(line))["part"] == "word/document.xml"}
+          mapping = [
+              ("expanded_material_proof", [1962,1972,1981,1993,2004,2016,2028,2039], "إثبات القوانين الثمانية المصورة دون افتراض صدقها"),
+              ("material_basis_sound", [2298,2299,2301], "كل مادة في الأساس الصوري لها برهان"),
+              ("every_named_material_has_prior_derivation", [1976,2302], "شهادة اشتقاق المادة المصورة"),
+              ("every_named_material_has_actual_witness", [2302], "تحقق المواد الثماني المصورة"),
+              ("material_split_and_refutation", [1943,2300], "فصل المادة المصورة ونقيضها مع الرد"),
+              ("no_outside_material_split", [1943,2300], "رد فرض الخارج عن النقيضين"),
+              ("actual_family_recovers_roots", [2236,2237,2238,2239,2240,2241,2242], "رد أسرة الدلائل إلى الأصول بشرط شهادات المآخذ"),
+              ("all_roles_iff_each_actual_source", [2236,2241], "استيعاب أفراد الأسرة عند تعيين أدوارها الأربعة"),
+              ("trace_edge_strict", [1938,1947], "زيادة الرتبة على المأخذ المباشر في شجرة متناهية"),
+              ("trace_path_strict", [1948], "تعدي الزيادة على مسار المآخذ"),
+              ("own_material_use_cycle_impossible", [1947,1948,1949], "امتناع عودة مسار الشجرة إلى عقدته"),
+          ]
+          with Path("formal/scope.tsv").open("a") as out:
+              for name, indices, explanation in mapping:
+                  out.write("WaslFasl.PreliminariesOneMaterialWitnesses."+name+"\t"+" ".join(rows[i] for i in indices)+"\t"+explanation+"\n")
+          n = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text())[1]
+          count = re.search(r"Verified changed paragraphs: (\d+)", (Path(os.environ["RUNNER_TEMP"]) / "word-verification.txt").read_text())[1]
+          status = f"ثبتت القوانين الثمانية المصورة في قبلي ١ وشهادات اشتقاقها من أساس ذي براهين، وامتناع دورة المسار في شجرة اشتقاق متناهية. اجتاز الفحص {n} تصريحًا دون اعتماد على مسلمات صورية، وتحققت مطابقة {count} فقرة معدلة في وورد مع حفظ الأصل والتعريفات والمبرهنات."
+          p = Path("review/CONTINUATION.md")
+          s = p.read_text()
+          marker = "## الحالة الحالية المعتمدة"
+          assert s.count(marker) == 1
+          p.write_text(s.replace(marker, marker+"\n\n"+status+" [التحقيق](preliminaries-one-material-witnesses.md). تبقى مطابقة كل قانون مصور بتمام المآخذ النصية للمواد الثماني وتحقق فرض استقلال الأصول وتعيين الأدوار في م٢١.\n",1))
+          p = Path("review/open-issues.md")
+          s = p.read_text()
+          old = [l for l in s.splitlines() if l.startswith("| قبلي 1 |")]
+          assert len(old) == 1
+          replacement = "| قبلي 1 | `document:01567` | 1 | 1 | ثبت نشر القواعد والأسماء وتكافؤ المحافظة وشهادات النقل، والقوانين الثمانية المصورة وشهادات اشتقاقها، وامتناع دورة مسار المآخذ في شجرة متناهية. بقي استيفاء المطابقة الدلالية بين المواد الحدية الأصلية والقوانين المصورة وشهادات الأصول الفعلية وتعيين أدوارها في م٢١ ود٣؛ لا تعاد المبرهنات الصورية المثبتة. [التحقيق](preliminaries-one-material-witnesses.md) |"
+          p.write_text(s.replace(old[0], replacement))
+          for path in ("review/accepted-edits.md", "review/preliminaries-one-material-witnesses.md"):
+              with Path(path).open("a") as out:
+                  out.write("\n## تحقق المواد المصورة ومسار المآخذ في قبلي ١\n\n"+status+" تبقى المطابقة الدلالية المذكورة في سجل المسائل المفتوحة، ولا يعلن إغلاق القضية كلها.\n")
+          PY
+      - name: Save verified partial proof on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md review/open-issues.md review/accepted-edits.md review/preliminaries-one-material-witnesses.md
+          git commit -m "Apply verified Qabli One material witnesses and trace revision"
+          git push origin HEAD:refs/heads/main
