@@ -39,7 +39,7 @@ jobs:
           from apply_running_heads import has_running
           from apply_front_index import has_front, verify_package
           with ZipFile(os.path.join(os.environ['RUNNER_TEMP'],'pre-type-scale.docx')) as before, ZipFile('edits/r2-reviewed.docx') as after:
-              if has_running(before) and not has_front(before.read('word/document.xml')):
+              if has_running(before):
                   verify_package(before, after)
           PY
           sha256sum -c source/SHA256SUMS

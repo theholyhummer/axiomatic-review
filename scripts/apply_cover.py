@@ -94,6 +94,8 @@ def verify_existing_parts(original, existing):
         assert set(existing.namelist())==set(parts)|{DOC}
         for k,v in parts.items():
             if k==MEDIA: assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE,PREVIOUS_IMAGE)
+            elif has_front(existing.read(DOC)):
+                assert header_style(k,existing.read(k))==v,k
             else: assert existing.read(k)==v,k
         if MEDIA in existing.namelist(): assert fragment(existing.read(DOC))==NEW
         return

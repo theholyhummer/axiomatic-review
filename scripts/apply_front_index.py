@@ -17,13 +17,25 @@ HEADERS={f'word/header{i}.xml' for i in range(21,29)}
 
 def has_front(raw): return MARK in raw
 
+# A4 (11906 twips), 720 twips left and right margins.
+# The paragraph border spans 7654 twips from the physical left page edge,
+# and the first line retains the normal left margin for the title itself.
+RULE=b'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="2" w:color="000000"/></w:pBdr>'
+RULE_INDENT=b'<w:ind w:left="-720" w:right="3532" w:firstLine="720"/>'
+
 def header_style(name, raw):
     if name not in HEADERS: return raw
-    if b'<w:jc w:val="left"/>' in raw: return raw
-    assert raw.count(b'<w:jc w:val="center"/>')==1
-    assert raw.count(b'<w:b w:val="0"/><w:bCs w:val="0"/>')==1
-    assert raw.count(b'<w:rtl/>')==1
-    return raw.replace(b'<w:jc w:val="center"/>',b'<w:bidi w:val="0"/><w:jc w:val="left"/>').replace(b'<w:b w:val="0"/><w:bCs w:val="0"/>',b'<w:b/><w:bCs/>').replace(b'<w:rtl/>',b'<w:u w:val="single"/><w:rtl/>')
+    if RULE in raw:
+        assert RULE_INDENT in raw and b'<w:u ' not in raw
+        return raw
+    if b'<w:jc w:val="center"/>' in raw:
+        assert raw.count(b'<w:jc w:val="center"/>')==1
+        assert raw.count(b'<w:b w:val="0"/><w:bCs w:val="0"/>')==1
+        raw=raw.replace(b'<w:jc w:val="center"/>',b'<w:bidi w:val="0"/><w:jc w:val="left"/>').replace(b'<w:b w:val="0"/><w:bCs w:val="0"/>',b'<w:b/><w:bCs/>')
+    assert b'<w:jc w:val="left"/>' in raw and b'<w:b/><w:bCs/>' in raw
+    raw=raw.replace(b'<w:u w:val="single"/>',b'')
+    assert raw.count(b'<w:spacing ')==1 and raw.count(b'<w:jc w:val="left"/>')==1
+    return raw.replace(b'<w:spacing ',RULE+b'<w:spacing ',1).replace(b'<w:jc w:val="left"/>',RULE_INDENT+b'<w:jc w:val="left"/>',1)
 
 def match_para(raw,pid):
     p=re.compile(rb'<w:p\b[^>]*\bw14:paraId="'+pid.encode()+rb'"[^>]*>.*?</w:p>',re.S)
@@ -110,8 +122,13 @@ def verify_package(before,after):
         root=ET.fromstring(after.read(k))
         assert root.find('.//'+W+'jc').get(W+'val')=='left'
         assert root.find('.//'+W+'b') is not None and root.find('.//'+W+'bCs') is not None
-        assert root.find('.//'+W+'u').get(W+'val')=='single'
-    print('Verified eight running headings: far-left alignment, bold Arabic and Latin, single underline; centered page-number footer unchanged.')
+        assert root.find('.//'+W+'u') is None
+        border=root.find('.//'+W+'pBdr/'+W+'bottom')
+        assert border.get(W+'val')=='single' and border.get(W+'sz')=='4'
+        ind=root.find('.//'+W+'ind')
+        assert tuple(ind.get(W+k) for k in ('left','right','firstLine'))==('-720','3532','720')
+        assert 11906-720-720-int(ind.get(W+'left'))-int(ind.get(W+'right'))==7654
+    print('Verified eight left-aligned bold running headings with an independent 13.5 cm horizontal rule from the physical left edge; no character underlining; centered PAGE footer unchanged.')
 
 def patch_front(path):
     path=Path(path); assert path.name!='r2.docx'
