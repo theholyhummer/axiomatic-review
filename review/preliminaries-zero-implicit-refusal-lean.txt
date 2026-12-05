@@ -117,7 +117,7 @@ theorem exact_compatibility_division {Context State : Type}
     exact Or.inl (fun grant respects proposed =>
       incompatible (respects k ps y proposed))
 
-/-- Apply the negative result to the prior joint-admission model, where
+/- Apply the negative result to the prior joint-admission model, where
 the AC bundle is expressly disallowed, though its individual cases
 are accepted. This supplies an implicit refusal if joint admission
 governs possible source uses as well as direct material uses. -/
