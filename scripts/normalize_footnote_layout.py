@@ -167,7 +167,21 @@ def patch(path):
                 assert b.testzip() is None and a.namelist()==b.namelist()
                 assert all(a.read(k)==b.read(k) for k in a.namelist() if k not in changes)
                 second,_=transform(b)
-                assert all(b.read(k)==v for k,v in second.items()),'footnote pass not idempotent'
+                for k,v in second.items():
+                    if b.read(k)!=v:
+                        # XML attribute order and namespace serialization are immaterial.
+                        x=parse(b.read(k)); y=parse(v)
+                        def semantic(e):
+                            return (e.tag,dict(e.attrib),e.text,e.tail,tuple(semantic(c) for c in e))
+                        if semantic(x)!=semantic(y):
+                            def difference(x,y,path=''):
+                                path += '/'+str(x.tag).split('}')[-1]
+                                if (x.tag,dict(x.attrib),x.text,x.tail)!=(y.tag,dict(y.attrib),y.text,y.tail):
+                                    return path, E.tostring(x)[:350], E.tostring(y)[:350]
+                                if len(x)!=len(y):return path, 'children', [c.tag for c in x], [c.tag for c in y]
+                                for a,c in zip(x,y):
+                                    if semantic(a)!=semantic(c):return difference(a,c,path)
+                            raise AssertionError((k,difference(x,y)))
         tmp.replace(path)
     finally:tmp.unlink(missing_ok=True)
     print('Verified native RTL footnotes and separator, logical start alignment, reserved footer clearance, intact notes and automatic references.')
