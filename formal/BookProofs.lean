@@ -2,6 +2,92 @@ import Std
 
 set_option warningAsError true
 
+-- قبلي −٢: minimal rules, independently of all later book declarations.
+namespace WaslFasl.PriorMinusTwo.Core
+
+inductive Derives : List Prop → Prop → Prop where
+  | given {ctx : List Prop} {p : Prop} : p ∈ ctx → Derives ctx p
+  | andLeft {ctx : List Prop} {p q : Prop} : Derives ctx (p ∧ q) → Derives ctx p
+  | andRight {ctx : List Prop} {p q : Prop} : Derives ctx (p ∧ q) → Derives ctx q
+  | impElim {ctx : List Prop} {p q : Prop} :
+      Derives ctx (p → q) → Derives ctx p → Derives ctx q
+  | impIntro {ctx : List Prop} {p q : Prop} :
+      Derives (p :: ctx) q → Derives ctx (p → q)
+
+theorem sound {ctx : List Prop} {p : Prop} (d : Derives ctx p) :
+    (∀ a, a ∈ ctx → a) → p := by
+  induction d with
+  | given member => exact fun h => h _ member
+  | andLeft _ ih => exact fun h => (ih h).1
+  | andRight _ ih => exact fun h => (ih h).2
+  | impElim _ _ ihImp ihArg => exact fun h => ihImp h (ihArg h)
+  | impIntro _ ih =>
+    intro h hp
+    apply ih
+    intro a member
+    rcases List.mem_cons.mp member with same | prior
+    · subst a
+      exact hp
+    · exact h a prior
+
+/-- This proof uses only the local hypothetical pair, even with an empty context. -/
+theorem no_joint_in_context (ctx : List Prop) (p : Prop) :
+    Derives ctx (¬ (p ∧ ¬ p)) :=
+  .impIntro (.impElim (.andRight (.given List.mem_cons_self))
+    (.andLeft (.given List.mem_cons_self)))
+
+theorem no_joint (p : Prop) : ¬ (p ∧ ¬ p) :=
+  sound (no_joint_in_context [] p) (fun _ h => nomatch h)
+
+theorem apply_decisive_rejection {p : Prop} (evidence : p)
+    (reject : p → False) : False :=
+  reject evidence
+
+/-- The two formulations have exactly the same logical content. -/
+theorem rejection_equivalence (p : Prop) :
+    (¬ (p ∧ ¬ p)) ↔ (∀ _ : p, (p → False) → False) :=
+  ⟨fun noPair proof reject => noPair ⟨proof, reject⟩,
+    fun rejectPair pair => rejectPair pair.1 pair.2⟩
+
+/-- Prior in this proof-theoretic sense: derivable before any material premises,
+    and valid under any additions to those premises. -/
+theorem premise_independent (p : Prop) :
+    Derives [] (¬ (p ∧ ¬ p)) ∧
+      (∀ ctx : List Prop, Derives ctx (¬ (p ∧ ¬ p))) :=
+  ⟨no_joint_in_context [] p, fun ctx => no_joint_in_context ctx p⟩
+
+/-- A successful foundation must deliver evidence of its very claim.
+    The constraint is uniform in the kind and number of foundations. -/
+theorem every_delivered_ground {Foundation : Type u} {Presentation : Type v}
+    {Judgment : Type w} (warrant : Judgment → Prop)
+    (delivers : Foundation → Presentation → Judgment → Prop)
+    (soundDelivery : ∀ origin presentation claim, delivers origin presentation claim → warrant claim) :
+    ∀ origin presentation claim,
+      ¬ (delivers origin presentation claim ∧ ¬ warrant claim) :=
+  fun origin presentation claim pair =>
+    apply_decisive_rejection (soundDelivery origin presentation claim pair.1) pair.2
+
+theorem identity_presentation_recovers_no_joint (p : Prop)
+    (uniform : ∀ (d : Prop), ¬ (d ∧ ¬ d)) : ¬ (p ∧ ¬ p) :=
+  uniform p
+
+/-- Negation introduction does not imply double-negation elimination. -/
+theorem discharge_negative_hypothesis {p : Prop}
+    (contradiction : (p → False) → False) : ¬ ¬ p :=
+  contradiction
+
+#print axioms sound
+#print axioms no_joint_in_context
+#print axioms no_joint
+#print axioms apply_decisive_rejection
+#print axioms rejection_equivalence
+#print axioms premise_independent
+#print axioms every_delivered_ground
+#print axioms identity_presentation_recovers_no_joint
+#print axioms discharge_negative_hypothesis
+
+end WaslFasl.PriorMinusTwo.Core
+
 -- قبلي −١، الخلف والضرورة
 
 namespace WaslFasl.PriorMinusOne
@@ -19,7 +105,7 @@ theorem necessity_instantiates {r : Resource} (uniform : NecessaryIn domain pred
 
 theorem contrary_at_member_impossible {r : Resource} (uniform : NecessaryIn domain predicate)
     (member : domain r) (contrary : ¬ predicate r) : False :=
-  contrary (necessity_instantiates domain predicate uniform member)
+  PriorMinusTwo.Core.apply_decisive_rejection (necessity_instantiates domain predicate uniform member) contrary
 
 def restrictedScope (r : Bool) : Prop := r = true
 
@@ -5756,7 +5842,7 @@ theorem a_ground_survives_no_decisive_refutation {Judgment : Type u}
     (warrant : Judgment → Prop) {judgment : Judgment} {Presentation : Type v}
     (delivers : Presentation → warrant judgment) (presented : Presentation) :
     ¬ (warrant judgment → False) :=
-  fun refute => refute (delivers presented)
+  fun refute => Core.apply_decisive_rejection (delivers presented) refute
 
 /-- Evidence from whichever foundation a presentation uses is subject to
     the same constraint. The deduction uses neither existence, uniqueness
@@ -5767,7 +5853,7 @@ theorem prior_to_each_foundation {Foundation Presentation Judgment : Type _}
     ∀ origin presentation claim,
       ¬ (delivers origin presentation claim ∧ (warrant claim → False)) := by
   rintro origin presentation claim ⟨established, refute⟩
-  exact refute (sound origin presentation claim established)
+  exact Core.apply_decisive_rejection (sound origin presentation claim established) refute
 
 open PreliminariesMinusOneAudit.SplitSemantics in
 theorem joint_designation_remains_possible_in_lp :

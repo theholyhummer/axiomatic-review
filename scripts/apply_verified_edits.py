@@ -122,6 +122,43 @@ def paragraph_insertions(edit):
     return insertion if isinstance(insertion, list) else [insertion]
 
 
+def set_paragraph_styles(xml, styles):
+    if not styles:
+        return xml
+    anchors = source_paragraphs(xml, set(styles))
+    if anchors.keys() != styles.keys():
+        raise ValueError('Missing paragraph style anchor')
+    changes = []
+    for pid, style in styles.items():
+        if style != 'Heading3':
+            raise ValueError('Unsupported original-title paragraph style')
+        anchor = anchors[pid]
+        block = xml[anchor.start:anchor.stop]
+        opening = re.match(rb'<w:p(?=[\s>])[^>]*>', block)
+        assert opening
+        at = opening.end()
+        prop = re.match(rb'<w:pPr(?:\s[^>]*)?(?:/>|>.*?</w:pPr>)', block[at:], re.S)
+        tag = b'<w:pStyle w:val="Heading3"/>'
+        if prop is None:
+            replacement = block[:at] + b'<w:pPr>' + tag + b'</w:pPr>' + block[at:]
+        else:
+            old = prop.group()
+            if old.endswith(b'/>') and b'</w:pPr>' not in old:
+                new = b'<w:pPr>' + tag + b'</w:pPr>'
+            else:
+                inside = old[old.index(b'>')+1:-len(b'</w:pPr>')]
+                inside = re.sub(rb'<w:(?:pStyle|outlineLvl)(?=[\s/>])[^>]*/>', b'', inside)
+                new = b'<w:pPr>' + tag + inside + b'</w:pPr>'
+            replacement = block[:at] + new + block[at+len(old):]
+        changes.append((anchor.start, anchor.stop, replacement))
+    result, end = [], 0
+    for start, stop, replacement in sorted(changes):
+        assert start >= end
+        result.extend((xml[end:start], replacement))
+        end = stop
+    return b''.join([*result, xml[end:]])
+
+
 def apply_edits(xml, edits, *, include_title=True):
     native_ids = {edit['para_id'] for edit in edits}
     inserted_ids = [p['para_id'] for edit in edits for p in paragraph_insertions(edit)]
@@ -172,6 +209,14 @@ def apply_edits(xml, edits, *, include_title=True):
     expected = (native_ids - removed_ids) | set(inserted_ids)
     if source_paragraphs(edited, expected | removed_ids).keys() != expected:
         raise ValueError('Unexpected edited paragraph IDs')
+    styles = {}
+    for edit in edits:
+        if 'paragraph_style' in edit:
+            styles[edit['para_id']] = edit['paragraph_style']
+        for insertion in paragraph_insertions(edit):
+            if 'paragraph_style' in insertion:
+                styles[insertion['para_id']] = insertion['paragraph_style']
+    edited = set_paragraph_styles(edited, styles)
     if any(edit.get('formatting_policy') == 'regular-proof-prose-v1' for edit in edits):
         from normalize_proof_prose import normalize_proof_prose
         edited = normalize_proof_prose(edited)

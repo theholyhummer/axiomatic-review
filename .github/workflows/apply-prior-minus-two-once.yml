@@ -1,0 +1,61 @@
+name: Verify and apply prior minus two reconstruction
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-prior-minus-two-once.yml'
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.event.before == '20154838d6cb69f9db3ffd369cbdcc7b2f8142ad'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify exact head
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "20154838d6cb69f9db3ffd369cbdcc7b2f8142ad"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean and Word
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee formal/verification.txt
+          python3 scripts/apply_prior_minus_two_reconstruction.py | tee review/prior-minus-two-reconstruction-word.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          msg="أُعيد تحقيق قبلي ناقص ٢ مع حفظ منطوقه: اشتقاق خال من مواد التأسيس، وتكافؤ الرد القاطع والامتناع، وتعيين جهة الاستناد والحدسي والأدوات الأولية، وضبط Heading3. بقيت حجية جميع الحسابات خارج هذا الاشتقاق. [التحقيق](prior-minus-two-reconstruction.md).\n\n"
+          p=Path("review/CONTINUATION.md")
+          marker="## الحالة الحالية المعتمدة\n\n"
+          assert marker in p.read_text()
+          p.write_text(p.read_text().replace(marker,marker+msg,1))
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+"\n"+msg)
+          PY
+      - name: Save verified Word and Lean log
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/apply-prior-minus-two-once.yml
+          git add -- .github/workflows/apply-prior-minus-two-once.yml edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/prior-minus-two-reconstruction-word.txt review/CONTINUATION.md review/accepted-edits.md
+          git commit -m "Apply verified prior minus two independence and Heading3 revision"
+          git push origin HEAD:refs/heads/main
