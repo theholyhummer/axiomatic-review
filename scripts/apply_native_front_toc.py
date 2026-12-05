@@ -65,7 +65,7 @@ def pack(raw,root,pages):
         code=' TC "'+label+r'" \f F \l 1 '
         old=[x for x in p.iter(W+'instrText') if (x.text or '').strip()==code.strip()]
         if old:assert len(old)==1;continue
-        f=E.fromstring(('<x '+ns+'>'+fld('begin',True)+instr(code,True)+fld('end',True)+'</x>').encode())
+        f=E.fromstring(('<x '+ns+'>'+fld('begin')+instr(code)+fld('end')+'</x>').encode())
         # The TC field follows the title within the target paragraph.
         end=next(x for x in p if x.tag==W+'bookmarkEnd' and x.get(W+'id')==marks[0].get(W+'id'))
         at=p.index(end)
