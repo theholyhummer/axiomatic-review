@@ -215,10 +215,10 @@ theorem component_respects_representatives {J : Type u} {edge : J → J → Prop
   constructor
   · intro h
     exact ⟨reach_trans aa.2 (reach_trans h.1 bb.1),
-      fun back => h.2 (reach_trans bb.1 (reach_trans back aa.1))⟩
+      fun back => h.2 (reach_trans bb.1 (reach_trans back aa.2))⟩
   · intro h
     exact ⟨reach_trans aa.1 (reach_trans h.1 bb.2),
-      fun back => h.2 (reach_trans bb.2 (reach_trans back aa.2))⟩
+      fun back => h.2 (reach_trans bb.2 (reach_trans back aa.1))⟩
 
 -- Actual occurrence addresses, rather than proposition labels, preserve
 -- directed priority even when a judgment appears at several places.
@@ -414,5 +414,113 @@ theorem em_yields_connected_source {J : Type u}
     ∃ s, Source base rule s ∧ Reach (GeneralEdge rule) s j :=
   connected_source (fun S _ _ => (em (∃ a, S a)).elim Or.inl
     (fun no => Or.inr (fun a ha => no ⟨a,ha⟩))) d
+
+
+-- Preserve the original rule label and every premise position, even when two
+-- positions carry the same judgment or the rule uses resource-sensitive data.
+def PresentedRule {J : Type u} {R : Type v} (I : R → Type w)
+    (input : (r : R) → I r → J) (output : R → J)
+    (S : J → Prop) (j : J) : Prop :=
+  ∃ r, output r = j ∧ (∀ a, S a ↔ ∃ i : I r, input r i = a)
+
+inductive IndexedDerivation {J : Type u} {R : Type v}
+    (base : J → Prop) (I : R → Type w)
+    (input : (r : R) → I r → J) (output : R → J) : J → Prop where
+  | initial {j : J} : base j → IndexedDerivation base I input output j
+  | transition (r : R) :
+      (∀ i : I r, IndexedDerivation base I input output (input r i)) →
+      IndexedDerivation base I input output (output r)
+
+theorem indexed_into_general {J : Type u} {R : Type v} {base : J → Prop}
+    {I : R → Type w} {input : (r : R) → I r → J} {output : R → J}
+    {j : J} (d : IndexedDerivation base I input output j) :
+    Derivation base (PresentedRule I input output) j := by
+  induction d with
+  | initial hb => exact .initial hb
+  | transition r _ ih =>
+    apply Derivation.transition (S := fun a => ∃ i : I r, input r i = a)
+    · exact ⟨r,rfl,fun _ => Iff.rfl⟩
+    · intro a ha
+      obtain ⟨i,eq⟩ := ha
+      cases eq
+      exact ih i
+
+theorem general_into_indexed {J : Type u} {R : Type v} {base : J → Prop}
+    {I : R → Type w} {input : (r : R) → I r → J} {output : R → J}
+    {j : J} (d : Derivation base (PresentedRule I input output) j) :
+    IndexedDerivation base I input output j :=
+  sound (P := IndexedDerivation base I input output)
+    ⟨fun _ hb => .initial hb, fun S j rr children => by
+      obtain ⟨r,eq,members⟩ := rr
+      cases eq
+      exact .transition r (fun i => children (input r i)
+        ((members (input r i)).mpr ⟨i,rfl⟩))⟩ d
+
+theorem exact_indexed_representation {J : Type u} {R : Type v} (base : J → Prop)
+    (I : R → Type w) (input : (r : R) → I r → J) (output : R → J)
+    (j : J) :
+    IndexedDerivation base I input output j ↔
+      Derivation base (PresentedRule I input output) j :=
+  ⟨indexed_into_general,general_into_indexed⟩
+
+theorem indexed_uniform_sound_iff {J : Type u} {R : Type v}
+    (I : R → Type w) (input : (r : R) → I r → J) (output : R → J)
+    (P : J → Prop) :
+    (∀ r, (∀ i : I r, P (input r i)) → P (output r)) ↔
+      (∀ base : J → Prop, (∀ j, base j → P j) →
+        ∀ j, IndexedDerivation base I input output j → P j) := by
+  constructor
+  · intro localSound base hb j d
+    induction d with
+    | initial h => exact hb _ h
+    | transition r _ ih => exact localSound r ih
+  · intro h r hs
+    apply h (fun j => ∃ i : I r, input r i = j)
+    · intro j hj
+      obtain ⟨i,eq⟩ := hj
+      cases eq
+      exact hs i
+    · exact .transition r (fun i => .initial ⟨i,rfl⟩)
+
+-- Context management does not require that the old or new context be finite.
+theorem restrict_all_domain {V : Type u} {D E : V → Prop}
+    {G : (V → Prop) → Prop} {p : V → Prop}
+    (included : ∀ v, E v → D v) (h : EntailsAll D G p) : EntailsAll E G p :=
+  fun v ev hg => h v (included v ev) hg
+
+theorem discharge_all {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p q : V → Prop}
+    (h : EntailsAll D (fun a => a = p ∨ G a) q) :
+    EntailsAll D G (fun v => p v → q v) := by
+  intro v dv hg pv
+  apply h v dv
+  intro a ha
+  cases ha with
+  | inl eq => cases eq; exact pv
+  | inr member => exact hg a member
+
+theorem discharge_all_converse {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p q : V → Prop}
+    (h : EntailsAll D G (fun v => p v → q v)) :
+    EntailsAll D (fun a => a = p ∨ G a) q :=
+  fun v dv hg => h v dv (fun a ha => hg a (Or.inr ha)) (hg p (Or.inl rfl))
+
+theorem discharge_all_iff {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p q : V → Prop} :
+    EntailsAll D (fun a => a = p ∨ G a) q ↔
+      EntailsAll D G (fun v => p v → q v) :=
+  ⟨discharge_all,discharge_all_converse⟩
+
+theorem actual_application_all {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p : V → Prop}
+    (h : EntailsAll D G p) (available : ∀ v, D v → ∀ a, G a → a v) :
+    ∀ v, D v → p v :=
+  fun v dv => h v dv (available v dv)
+
+theorem apply_conditional_all {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p q : V → Prop}
+    (cond : EntailsAll D G (fun v => p v → q v)) (hp : EntailsAll D G p) :
+    EntailsAll D G q :=
+  fun v dv hg => cond v dv hg (hp v dv hg)
 
 end WaslFasl.PreliminariesFourTransition.General
