@@ -25,10 +25,9 @@ theorem sound {ctx : List Prop} {p : Prop} (d : Derives ctx p) :
     intro h hp
     apply ih
     intro a member
-    rcases List.mem_cons.mp member with same | prior
-    · subst a
-      exact hp
-    · exact h a prior
+    cases member with
+    | head => exact hp
+    | tail _ prior => exact h a prior
 
 /-- This proof uses only the local hypothetical pair, even with an empty context. -/
 theorem no_joint_in_context (ctx : List Prop) (p : Prop) :
@@ -75,6 +74,34 @@ theorem identity_presentation_recovers_no_joint (p : Prop)
 theorem discharge_negative_hypothesis {p : Prop}
     (contradiction : (p → False) → False) : ¬ ¬ p :=
   contradiction
+
+/-- Semantic transport preserves the role of evidence and rejection without
+    identifying expression tokens or assuming propositional extensionality. -/
+theorem language_transport {p q : Prop}
+    (forward : p → q) (evidence : p) (rejection : q → False) : False :=
+  rejection (forward evidence)
+
+theorem equivalent_contents_preserve_prohibition {p q : Prop}
+    (forward : p → q) (backward : q → p) :
+    (¬ (p ∧ ¬ p)) ↔ (¬ (q ∧ ¬ q)) :=
+  ⟨fun noP pair => noP ⟨backward pair.1, fun hp => pair.2 (forward hp)⟩,
+   fun noQ pair => noQ ⟨forward pair.1, fun hq => pair.2 (backward hq)⟩⟩
+
+/-- A claimed universal decisive refutation fails at any given instance.
+    This is the denial of the prohibition, not a claim of another negation. -/
+theorem no_decisive_denial_of_prohibition (p : Prop) :
+    ¬ (¬ (p ∧ ¬ p) → False) :=
+  fun reject => reject (no_joint p)
+
+/-- Excluding a third case as rejection of both sides requires no classical
+    disjunction. This does not manufacture a positive instance of the split. -/
+theorem no_decisive_rejection_of_split (p : Prop) : ¬ (¬ p ∧ ¬ ¬ p) :=
+  fun pair => pair.2 pair.1
+
+#print axioms language_transport
+#print axioms equivalent_contents_preserve_prohibition
+#print axioms no_decisive_denial_of_prohibition
+#print axioms no_decisive_rejection_of_split
 
 #print axioms sound
 #print axioms no_joint_in_context

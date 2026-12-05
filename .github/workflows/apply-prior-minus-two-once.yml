@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   apply:
-    if: github.event.before == '20154838d6cb69f9db3ffd369cbdcc7b2f8142ad'
+    if: github.event.before == 'cfd91a17a0cefd83aeb10d203b68a6ab082b2d65'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -20,7 +20,7 @@ jobs:
       - name: Verify exact head
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "20154838d6cb69f9db3ffd369cbdcc7b2f8142ad"
+          test "$(git rev-parse HEAD^)" = "cfd91a17a0cefd83aeb10d203b68a6ab082b2d65"
           git fetch origin main
           test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
       - name: Install pinned Lean
@@ -40,7 +40,7 @@ jobs:
           python3 scripts/apply_prior_minus_two_reconstruction.py | tee review/prior-minus-two-reconstruction-word.txt
           python3 - <<'PY'
           from pathlib import Path
-          msg="أُعيد تحقيق قبلي ناقص ٢ مع حفظ منطوقه: اشتقاق خال من مواد التأسيس، وتكافؤ الرد القاطع والامتناع، وتعيين جهة الاستناد والحدسي والأدوات الأولية، وضبط Heading3. بقيت حجية جميع الحسابات خارج هذا الاشتقاق. [التحقيق](prior-minus-two-reconstruction.md).\n\n"
+          msg="أُعيد تحقيق قبلي ناقص ٢ مع حفظ منطوقه: اشتقاق خال من مواد التأسيس، وتكافؤ الرد القاطع والامتناع، وتعيين جهة الاستناد والحدسي والأدوات الأولية، وردّ الاعتراض اللغوي والنفي القاطع وضبط Heading3. بقيت حجية جميع الحسابات خارج هذا الاشتقاق. [التحقيق](prior-minus-two-reconstruction.md).\n\n"
           p=Path("review/CONTINUATION.md")
           marker="## الحالة الحالية المعتمدة\n\n"
           assert marker in p.read_text()
