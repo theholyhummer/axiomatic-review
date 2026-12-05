@@ -6,6 +6,8 @@ on:
       - '.github/workflows/apply-explanatory-sections.yml'
       - 'review/explanatory-sections.json'
       - 'scripts/apply_explanatory_sections.py'
+      - 'scripts/apply_prior_logic_word.py'
+      - 'review/prior-logic-manuscript.md'
 permissions:
   contents: write
 jobs:
@@ -26,6 +28,10 @@ jobs:
           p=Path('review/CONTINUATION.md')
           s=p.read_text()
           s=s.replace('حالة إدراج الشروح: قبل الفحص البنيوي.', 'حالة إدراج الشروح: نجح الفحص البنيوي وأدرجت الإضافات في وورد المراجعة. لم يفحص العرض المرئي للكتاب كاملا.')
+          s=s.replace('حالة إدراج قبلي حجية المنطق: قبل الفحص البنيوي.', 'حالة إدراج قبلي حجية المنطق: نجح الفحص البنيوي وأدرج القبلي وجداوله قبل قبلي ناقص ١ في وورد، مع بقاء بند الاسترداد العام في موضعه.')
+          p.write_text(s)
+          p=Path('review/prior-logic.md')
+          s=p.read_text().replace('حالة إدراج قبلي حجية المنطق: قبل الفحص البنيوي.', 'حالة إدراج قبلي حجية المنطق: نجح الفحص البنيوي وأدرج القبلي وجداوله قبل قبلي ناقص ١ في وورد، مع بقاء بند الاسترداد العام في موضعه.')
           p.write_text(s)
           PY
       - name: Commit verified Word
@@ -33,7 +39,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             git push origin HEAD:refs/heads/main

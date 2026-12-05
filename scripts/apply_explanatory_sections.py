@@ -34,7 +34,7 @@ def splice(raw,changes):
         assert a>=end
         out.extend((raw[end:a],data));end=b
     return b''.join([*out,raw[end:]])
-def patch(path):
+def _patch_explanations(path):
     data=json.loads(MANIFEST.read_text())
     with ZipFile(path) as z: old=z.read(DOC); oldfn=z.read(FN)
     root,prior=pars(old)
@@ -117,6 +117,12 @@ def patch(path):
     print('Verified explanatory sections:',len(sections),'new paragraphs:',len(expected),'terminology rows:',len(data['rows']),'native RTL footnotes:',len(newnotes))
     print('Preserved pre-existing paragraph content/order, math, sections, notes and all other package parts.')
     print('Structural verification only; visual full-book render not performed.')
+def patch(path):
+    _patch_explanations(path)
+    from apply_prior_logic_word import MANUSCRIPT, patch as patch_logic
+    if MANUSCRIPT.exists():
+        patch_logic(path)
+
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
     assert hashlib.sha256(source.read_bytes()).hexdigest()=='326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
