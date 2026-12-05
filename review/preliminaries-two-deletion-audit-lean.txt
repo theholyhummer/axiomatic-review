@@ -72,9 +72,11 @@ theorem replace_preserves_other_inputs (input : Nat → Bool) (source node : Nat
 theorem source_has_actual_effect (node : Nat) :
     evaluate (replaceAt (profile true) (node + 1) false) node ≠
       evaluate (profile true) node := by
-  change false ≠ true
+  have computed : replaceAt (profile true) (node + 1) false (node + 1) = false :=
+    if_pos rfl
   intro equal
-  cases equal
+  have conflict : false = true := computed.symm.trans equal
+  cases conflict
 
 theorem operative_profiles_are_exact (context : Bool) (node : Nat) :
     evaluate (profile context) node = profile context node := rfl
