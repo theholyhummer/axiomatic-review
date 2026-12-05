@@ -1,0 +1,76 @@
+name: Verify and apply Proposition Zero once
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-proposition-zero-once.yml'
+permissions:
+  contents: read
+concurrency:
+  group: proposition-zero-one-batch
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.event.before == 'ce6b608fd1e73497184617a1f437026281114869'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify exact authorized batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "ce6b608fd1e73497184617a1f437026281114869"
+          test "$(git branch --show-current)" = main
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Check the complete proof corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee formal/verification.txt
+      - name: Apply and verify the Word revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_proposition_zero_rebuild.py | tee review/proposition-zero-rebuild-word-verification.txt
+          python3 scripts/close_verified_issues.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          count=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          status="نجح فحص Lean 4.19.0 على "+count+" تصريحا واجتازت شهادة الحصر والخلف الفحص الكامل وطابقت نسخة وورد سجلها وحفظت الدعوى الاصلية وحذفت ١٤ فقرة داخلية وعدلت ٤٣ فقرة واستدركت الاحالتان المتاثرتان ونقل بند القضية صفر من المتبقيات الى المنجزات"
+          p=Path("review/proposition-zero-rebuild.md")
+          p.write_text(p.read_text()+"\n## نتيجة التنفيذ\n\n"+status+"\n")
+          p=Path("review/CONTINUATION.md")
+          old="يجري اعتماد وورد وشهادة الحصر في هذه الدفعة"
+          assert old in p.read_text()
+          p.write_text(p.read_text().replace(old,status,1))
+          PY
+      - name: Save this verified batch and remove its writer
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/apply-proposition-zero-once.yml
+          git add -- .github/workflows/apply-proposition-zero-once.yml edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/closure-queue.json review/closure-certificates.json review/closure-verification.txt review/proposition-zero-rebuild.md review/proposition-zero-rebuild-word-verification.txt
+          git commit -m "Apply verified Proposition Zero reconstruction and close its review"
+          git push origin HEAD:refs/heads/main

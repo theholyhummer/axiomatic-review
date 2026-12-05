@@ -20242,3 +20242,96 @@ theorem no_origin_retains_open_ancestor {Node Rule : Type}
       (full_use_in_every_cover cover used), path, undischarged⟩
 
 end WaslFasl.PreliminariesTwoThreeContextElimination
+
+namespace WaslFasl.ChapterOne.PropositionZero.Reconstruction
+
+open WaslFasl.ChapterOneFoundations
+
+/-- Variables of one actual truth evaluation; the two source links are the
+previously proved results of propositions -1 and -2, with a fixed respect. -/
+structure Context where
+  Meaning : Type
+  Respect : Type
+  grounds : Grounds Meaning Respect
+  report : Report Meaning Respect
+  actual : TruthJudgment grounds report
+
+def Goal (x : Context) : Prop :=
+  UsesIntellect x.grounds x.report ∧
+  MentalPresence x.grounds x.report.subject x.report.respect ∧
+  Appears x.grounds x.report.subject x.report.respect
+
+def Affirmative (x : Context) : Prop := x.report.polarity = .affirmation
+
+theorem exhaustive_division (x : Context) : Affirmative x ∨ ¬ Affirmative x := by
+  cases h : x.report.polarity with
+  | affirmation => exact Or.inl h
+  | negation => exact Or.inr (fun impossible => Polarity.noConfusion (h.symm.trans impossible))
+
+theorem divided_under_denial (x : Context) (_denial : ¬ Goal x) :
+    Affirmative x ∨ ¬ Affirmative x := exhaustive_division x
+
+theorem no_outside_division (x : Context) :
+    ¬ (¬ Affirmative x ∧ ¬ ¬ Affirmative x) :=
+  fun h => h.2 h.1
+
+theorem disjoint_division (x : Context) :
+    ¬ (Affirmative x ∧ ¬ Affirmative x) := fun h => h.2 h.1
+
+theorem negative_form (x : Context) (negative : ¬ Affirmative x) :
+    x.report.polarity = .negation := by
+  cases (actual_polarity_partition x.report).1 with
+  | inl positive => exact (negative positive).elim
+  | inr result => exact result
+
+theorem affirmative_result (x : Context) (positive : Affirmative x) : Goal x := by
+  have exercise : UsesIntellect x.grounds x.report :=
+    ⟨.affirmation, x.actual.1, positive⟩
+  have taking := (actual_judging_relation x.grounds x.report x.actual.1).1
+  exact ⟨exercise, present_through_own_taking x.grounds _ _ taking,
+    taking_yields_appearance x.grounds _ _ taking⟩
+
+theorem negative_result (x : Context) (negative : ¬ Affirmative x) : Goal x := by
+  have exercise : UsesIntellect x.grounds x.report :=
+    ⟨.negation, x.actual.1, negative_form x negative⟩
+  have taking := (actual_judging_relation x.grounds x.report x.actual.1).1
+  exact ⟨exercise, present_through_own_taking x.grounds _ _ taking,
+    taking_yields_appearance x.grounds _ _ taking⟩
+
+theorem affirmative_refuted (x : Context) (h : (¬ Goal x) ∧ Affirmative x) : False :=
+  h.1 (affirmative_result x h.2)
+
+theorem negative_refuted (x : Context) (h : (¬ Goal x) ∧ ¬ Affirmative x) : False :=
+  h.1 (negative_result x h.2)
+
+theorem original_claim (x : Context) : Goal x := by
+  cases exhaustive_division x with
+  | inl positive => exact affirmative_result x positive
+  | inr negative => exact negative_result x negative
+
+/-- Recovery retains the same positive branch witnesses; it does not add
+double-negation elimination as a new logical axiom. -/
+theorem recover_goal (x : Context) (_notnot : ¬ ¬ Goal x) : Goal x := original_claim x
+
+theorem withdrawal_of_subject (x : Context)
+    (absent : ¬ MentalPresence x.grounds x.report.subject x.report.respect) :
+    ¬ x.grounds.taken x.report.subject x.report.respect ∧
+    ¬ JudgingRelation x.grounds x.report.subject x.report.content x.report.respect ∧
+    ¬ TruthJudgment x.grounds x.report :=
+  mental_withdrawal_suppresses_relation_and_truth_report x.grounds x.report absent
+
+/-- The result holds for every actual evaluation, independently of any
+classification of truth bearers or interpretation of non-occurrent knowledge. -/
+theorem no_discarded_premise_used (x : Context) (extra : Prop) :
+    (extra → Goal x) ∧ (¬ extra → Goal x) :=
+  ⟨fun _ => original_claim x, fun _ => original_claim x⟩
+
+#print axioms exhaustive_division
+#print axioms affirmative_result
+#print axioms negative_result
+#print axioms original_claim
+#print axioms recover_goal
+#print axioms withdrawal_of_subject
+#print axioms no_discarded_premise_used
+
+end WaslFasl.ChapterOne.PropositionZero.Reconstruction
