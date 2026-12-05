@@ -1273,3 +1273,21 @@ WaslFasl.PreliminariesTwoGrantProvenance.SourcedFiber	0B4C26E2 70536712	تعيي
 WaslFasl.PreliminariesTwoGrantProvenance.incoming_image_iff_sourced_fiber	0B4C26E2 70536712 2BC8E66F	تكافؤ وجود حافة واردة ووجود شهادة مستمدة في ليف الصورة
 WaslFasl.PreliminariesTwoGrantProvenance.no_incoming_image_iff_no_sourced_fiber	2BC8E66F 70536712 3E77A838	معيار لازم وكاف لحفظ سلب النقل الوارد عند جمع الشهادات
 WaslFasl.PreliminariesTwoGrantProvenance.grant_path_preserved_by_projection	52D7F7CF 1882D59C	حفظ مسار النقل عند الإسقاط مع استقلال شرط حفظ سلب النقل
+WaslFasl.PreliminariesTwoDeletionAudit.Rooted	2BC8E66F 7CA6D1D7	وجود أصل غير منقول متصل بالحق في شبكة النقل
+WaslFasl.PreliminariesTwoDeletionAudit.CentralConclusion	63CB8F66 7CA6D1D7 1A855631	تمثيل النتيجة المركزية نفسها لكل حق مستعمل
+WaslFasl.PreliminariesTwoDeletionAudit.FoundationalFootprint	01F21EB7 082E761B 738BE44D 783AA301	وجود أصل متصل داخل تمام المستعمل لكل حق مستعمل
+WaslFasl.PreliminariesTwoDeletionAudit.used_path_retains_source	4B9FAD7A 4C7EB4E1 738BE44D	استبقاء المصدر عند حفظ جميع حواف الاستعمال
+WaslFasl.PreliminariesTwoDeletionAudit.central_conclusion_iff_foundational_footprint	63CB8F66 7CA6D1D7 1A855631 01F21EB7 082E761B 783AA301	تكافؤ محمول النتيجة المركزية مع الإغلاق التأسيسي المصور عند حفظ المصادر؛ لا إثبات لأحدهما ابتداء
+WaslFasl.PreliminariesTwoDeletionAudit.pure_transport_obligation_independent	3297FE84 0C0BE519 3F60B893 7C95C257	قصور الوصلات ذات المصادر غير الخالية وحدها عن استلزام حق دون افتراض م٨
+WaslFasl.PreliminariesTwoDeletionAudit.profile and evaluate	719F0D36 0B4C26E2	ملف تقويم يحقق الأثر التشغيلي المحلي لا تمام التسويغ المعياري
+WaslFasl.PreliminariesTwoDeletionAudit.rightAt and rejectAt	0B4C26E2	صورتا القبول والرد في التقويم المحلي
+WaslFasl.PreliminariesTwoDeletionAudit.replaceAt and replace_preserves_other_inputs	074C7570	تغيير قيمة المصدر وحدها وحفظ بقية المدخلات
+WaslFasl.PreliminariesTwoDeletionAudit.source_has_actual_effect	074C7570	ثبوت الأثر المحلي في التقويم عند تبديل المصدر
+WaslFasl.PreliminariesTwoDeletionAudit.operative_profiles_are_exact	0B4C26E2	اتساق الملف مع قانون التقييم المحلي
+WaslFasl.PreliminariesTwoDeletionAudit.same_content_can_change_posture	588C9C41 0B4C26E2	تغاير وضع الحال في سياقين للقانون نفسه
+WaslFasl.PreliminariesTwoDeletionAudit.no_joint_acceptance_and_rejection	0B4C26E2	امتناع اجتماع القبول والرد في السياق نفسه في الشاهد
+WaslFasl.PreliminariesTwoDeletionAudit.exact_transfer_on_every_profile	0B4C26E2 074C7570	تحقق معادلة النقل في كلا الملفين
+WaslFasl.PreliminariesTwoDeletionAudit.operative_right_requires_its_source	0B4C26E2	لزوم قبول المصدر المحلي من قبول نتيجته
+WaslFasl.PreliminariesTwoDeletionAudit.no_origin_in_positive_profile	2BC8E66F 7CA6D1D7	غياب أصل في ملف النقل المحلي الموجب
+WaslFasl.PreliminariesTwoDeletionAudit.local_operativity_does_not_supply_central_conclusion	63CB8F66 7CA6D1D7 1A855631	قصور الشروط التشغيلية الممثلة عن استلزام النتيجة العامة
+WaslFasl.PreliminariesTwoDeletionAudit.source_closed_footprint_without_foundational_closure	01F21EB7 783AA301	حفظ المصادر وحده لا يستلزم الإغلاق التأسيسي

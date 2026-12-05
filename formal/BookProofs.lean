@@ -19270,3 +19270,127 @@ theorem grant_path_preserved_by_projection
   | along _ edge ih => exact .along ih ⟨_, _, edge, rfl, rfl⟩
 
 end WaslFasl.PreliminariesTwoGrantProvenance
+
+
+namespace WaslFasl.PreliminariesTwoDeletionAudit
+
+open WaslFasl.PreliminariesTwoAudit
+
+def Rooted {Node : Type} (right : Node → Prop) (link : Node → Node → Prop)
+    (item : Node) : Prop :=
+  ∃ root, NonTransferredRight link right root ∧ Reaches link root item
+
+def CentralConclusion {Node : Type} (right used : Node → Prop)
+    (link : Node → Node → Prop) : Prop :=
+  ∀ item, used item → right item → Rooted right link item
+
+def FoundationalFootprint {Node : Type} (right used : Node → Prop)
+    (link : Node → Node → Prop) : Prop :=
+  ∀ item, used item → right item →
+    ∃ root, NonTransferredRight link right root ∧ used root ∧ Reaches link root item
+
+theorem used_path_retains_source {Node : Type} {used : Node → Prop}
+    {link : Node → Node → Prop}
+    (retains : ∀ source target, link source target → used target → used source)
+    {root item : Node} (path : Reaches link root item) (inside : used item) :
+    used root := by
+  induction path with
+  | same => exact inside
+  | along _ edge ih => exact ih (retains _ _ edge inside)
+
+theorem central_conclusion_iff_foundational_footprint {Node : Type}
+    (right used : Node → Prop) (link : Node → Node → Prop)
+    (retains : ∀ source target, link source target → used target → used source) :
+    CentralConclusion right used link ↔ FoundationalFootprint right used link := by
+  constructor
+  · intro founded item inside actual
+    obtain ⟨root, independent, path⟩ := founded item inside actual
+    exact ⟨root, independent, used_path_retains_source retains path inside, path⟩
+  · intro closed item inside actual
+    obtain ⟨root, independent, _, path⟩ := closed item inside actual
+    exact ⟨root, independent, path⟩
+
+/-- Independent of M8: the pure, nonempty-source transfer rules by themselves
+do not entail a particular right, including in a branching network. -/
+theorem pure_transport_obligation_independent {Node Rule : Type}
+    (source : Rule → Node → Prop) (target : Rule → Node)
+    (nonempty : ∀ r, ∃ p, source r p) (item : Node) :
+    ¬ JointConsequence (fun _ => False) source target item := by
+  intro forced
+  exact forced (fun _ => False) (fun _ impossible => impossible)
+    (fun rule all => by
+      obtain ⟨p, member⟩ := nonempty rule
+      exact all p member)
+
+/-- Two operative profiles; the content is the node itself in both contexts.
+The evaluator depends on the source's actual acceptance value. -/
+def profile (context : Bool) (_ : Nat) : Bool := context
+
+def evaluate (input : Nat → Bool) (node : Nat) : Bool := input (node + 1)
+
+def rightAt (context : Bool) (node : Nat) : Prop :=
+  evaluate (profile context) node = true
+
+def rejectAt (context : Bool) (node : Nat) : Prop :=
+  evaluate (profile context) node = false
+
+def replaceAt (input : Nat → Bool) (source : Nat) (value : Bool) (node : Nat) : Bool :=
+  if node = source then value else input node
+
+theorem replace_preserves_other_inputs (input : Nat → Bool) (source node : Nat)
+    (value : Bool) (different : node ≠ source) :
+    replaceAt input source value node = input node := by
+  exact if_neg different
+
+theorem source_has_actual_effect (node : Nat) :
+    evaluate (replaceAt (profile true) (node + 1) false) node ≠
+      evaluate (profile true) node := by
+  have computed : replaceAt (profile true) (node + 1) false (node + 1) = false :=
+    if_pos rfl
+  intro equal
+  have conflict : false = true := computed.symm.trans equal
+  cases conflict
+
+theorem operative_profiles_are_exact (context : Bool) (node : Nat) :
+    evaluate (profile context) node = profile context node := rfl
+
+theorem same_content_can_change_posture (node : Nat) :
+    rightAt true node ∧ rejectAt false node := ⟨rfl, rfl⟩
+
+theorem no_joint_acceptance_and_rejection (context : Bool) (node : Nat) :
+    ¬ (rightAt context node ∧ rejectAt context node) := by
+  rintro ⟨accepts, rejects⟩
+  have conflict : true = false := accepts.symm.trans rejects
+  cases conflict
+
+theorem exact_transfer_on_every_profile (context : Bool) :
+    ConditionalTransfers earlierTransfer (rightAt context) := by
+  intro input output _
+  exact Iff.rfl
+
+theorem operative_right_requires_its_source (context : Bool) (node : Nat) :
+    rightAt context node → rightAt context (node + 1) := id
+
+theorem no_origin_in_positive_profile :
+    ¬ ∃ root, NonTransferredRight earlierTransfer (rightAt true) root := by
+  rintro ⟨root, _, noSource⟩
+  exact noSource (root + 1) rfl
+
+theorem local_operativity_does_not_supply_central_conclusion :
+    ¬ CentralConclusion (rightAt true) (fun _ => True) earlierTransfer := by
+  intro founded
+  obtain ⟨root, independent, _⟩ := founded 0 True.intro rfl
+  exact no_origin_in_positive_profile ⟨root, independent⟩
+
+theorem source_closed_footprint_without_foundational_closure :
+    (∀ (source target : Nat), earlierTransfer source target → True → True) ∧
+      ¬ FoundationalFootprint (rightAt true) (fun _ => True) earlierTransfer := by
+  constructor
+  · intro _ _ _ _
+    exact True.intro
+  · intro closure
+    exact local_operativity_does_not_supply_central_conclusion
+      ((central_conclusion_iff_foundational_footprint (rightAt true)
+        (fun _ => True) earlierTransfer (fun _ _ _ _ => True.intro)).mpr closure)
+
+end WaslFasl.PreliminariesTwoDeletionAudit
