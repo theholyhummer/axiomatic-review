@@ -15,6 +15,8 @@ on:
       - 'scripts/split_qabli_headings.py'
       - 'scripts/apply_intro_allusions.py'
       - 'review/intro-allusions.json'
+      - 'review/intro-polish.json'
+      - 'scripts/apply_intro_polish.py'
       - 'review/transition-division-migration.json'
       - 'review/preliminaries-four-transition-division.lean.txt'
 permissions:
@@ -66,7 +68,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
+          git add review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             git push origin HEAD:refs/heads/main
