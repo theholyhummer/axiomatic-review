@@ -1,0 +1,110 @@
+
+namespace WaslFasl.PreliminariesZeroGenerativeAudit
+
+/-- A rule language: direct joint evidence and rules on accepted sources.
+There is no independent transfer table in this interpretation. -/
+inductive Norm where
+  | originalBundle (materials : List Case) (target : Case)
+  | sourceRuling (sources : List Case) (target : Case) (ruling : Ruling)
+
+def operativeNorm (policy : Bool) (target : Case) : Norm :=
+  .originalBundle (if policy then [.alpha, .beta] else [.alpha, .gamma]) target
+
+def interpretNorm (available eligible earlier : Case → Bool) (rule : Norm) :
+    Assessment :=
+  match rule with
+  | .originalBundle materials _ =>
+      if materials.all (fun x => available x && eligible x) then
+        .accepted else .suspended
+  | .sourceRuling sources _ .permits =>
+      if sources.all earlier then .accepted else .suspended
+  | .sourceRuling _ _ _ => .suspended
+
+def generated (policy : Bool) (available eligible earlier : Case → Bool)
+    (target : Case) : Assessment :=
+  interpretNorm available eligible earlier (operativeNorm policy target)
+
+def WholeSourceRegulation : Prop :=
+  ∃ policy sources target ruling,
+    operativeNorm policy target = .sourceRuling sources target ruling
+
+def WholeAcceptanceEffect : Prop :=
+  ∃ (policy : Bool) (available eligible earlier later : Case → Bool) (target : Case),
+    generated policy available eligible earlier target ≠
+      generated policy available eligible later target
+
+def WholeEligibilityEffect : Prop :=
+  ∃ (source target : Case), source ≠ target ∧
+    generated true (fun _ => true) (fun _ => true) (fun _ => true) target =
+      .accepted ∧
+    generated true (fun _ => true) (fun x => x != source) (fun _ => true) target =
+      .suspended
+
+def WholeLawEffect : Prop :=
+  ∃ (available eligible earlier : Case → Bool) (target : Case),
+    generated true available eligible earlier target ≠
+      generated false available eligible earlier target
+
+def WholeAvailabilityEffect : Prop :=
+  ∃ (source target : Case), source ≠ target ∧
+    generated true (fun _ => true) (fun _ => true) (fun _ => true) target =
+      .accepted ∧
+    generated true (fun x => x != source) (fun _ => true) (fun _ => true) target =
+      .suspended
+
+theorem generated_profile_invariant (policy : Bool)
+    (available eligible earlier later : Case → Bool) (target : Case) :
+    generated policy available eligible earlier target =
+      generated policy available eligible later target := rfl
+
+theorem whole_acceptance_effect_absent : ¬ WholeAcceptanceEffect := by
+  rintro ⟨policy, available, eligible, earlier, later, target, h⟩
+  exact h (generated_profile_invariant policy available eligible earlier later target)
+
+theorem whole_source_regulation_absent : ¬ WholeSourceRegulation := by
+  rintro ⟨policy, sources, target, ruling, h⟩
+  cases policy <;> exact nomatch h
+
+theorem whole_eligibility_effect : WholeEligibilityEffect :=
+  ⟨.alpha, .beta, by decide, rfl, rfl⟩
+
+theorem whole_availability_effect : WholeAvailabilityEffect :=
+  ⟨.alpha, .beta, by decide, rfl, rfl⟩
+
+theorem whole_law_effect : WholeLawEffect :=
+  ⟨fun x => x != .gamma, fun _ => true, fun _ => true, .beta, by decide⟩
+
+/-- Every material used in a successful original assessment is itself
+accepted by the same system, in every policy and context. -/
+theorem all_used_material_accepted (policy : Bool)
+    (available eligible earlier : Case → Bool) (source target : Case)
+    (h : generated policy available eligible earlier target = .accepted) :
+    generated policy available eligible earlier source = .accepted := h
+
+/-- All candidates are covered by the very same broad partition. -/
+def WholeBroadEffect : Prop :=
+  WholeEligibilityEffect ∨ WholeAvailabilityEffect ∨ WholeAcceptanceEffect
+
+theorem whole_broad_partition : WholeBroadEffect ∨ ¬ WholeBroadEffect :=
+  Or.inl (Or.inl whole_eligibility_effect)
+
+theorem whole_narrow_partition : WholeAcceptanceEffect ∨ ¬ WholeAcceptanceEffect :=
+  Or.inr whole_acceptance_effect_absent
+
+theorem broad_branch_requires_source_bridge :
+    ¬ (WholeBroadEffect → WholeSourceRegulation) := by
+  intro bridge
+  exact whole_source_regulation_absent (bridge (Or.inl whole_eligibility_effect))
+
+theorem narrow_absence_preserves_joint_law :
+    ¬ (¬ WholeAcceptanceEffect → ¬ WholeLawEffect) := by
+  intro bridge
+  exact bridge whole_acceptance_effect_absent whole_law_effect
+
+theorem whole_system_separation :
+    WholeEligibilityEffect ∧ WholeAvailabilityEffect ∧ WholeLawEffect ∧
+      ¬ WholeAcceptanceEffect ∧ ¬ WholeSourceRegulation :=
+  ⟨whole_eligibility_effect, whole_availability_effect, whole_law_effect,
+    whole_acceptance_effect_absent, whole_source_regulation_absent⟩
+
+end WaslFasl.PreliminariesZeroGenerativeAudit
