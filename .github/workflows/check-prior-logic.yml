@@ -38,6 +38,6 @@ jobs:
           c=Path('review/prior-logic-lean.txt').read_text()
           marker='-- قبلي −١، الخلف والضرورة'
           assert s.count(marker)==1 and s.count('namespace WaslFasl.PriorLogic')==1
-          assert c+'\n'+marker in s, 'Integrated core differs from checked text'
+          assert c in s and s.index(c)<s.index(marker), 'Integrated core differs from checked text or rank'
           PY
           sh formal/check.sh

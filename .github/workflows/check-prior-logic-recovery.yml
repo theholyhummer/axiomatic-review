@@ -37,10 +37,7 @@ jobs:
           s=p.read_text()
           c=Path('review/prior-logic-recovery-lean.txt').read_text()
           marker='-- قبلي −١، الخلف والضرورة'
-          start=s.index('namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes\n\n/-- The LK fragment')
-          end=s.index('namespace ThreeValue',start)
-          s=s[:start]+'namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes\n\n'+s[end:]
           assert s.count(marker)==1
-          p.write_text(s.replace(marker,c+'\n'+marker))
+          assert c+'\n'+marker in s, 'Integrated earlier core differs from verified candidate'
           PY
           sh formal/check.sh
