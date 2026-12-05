@@ -1336,3 +1336,14 @@ WaslFasl.PreliminariesTwoThreeRebuild.full_use_exactly_intersection	01F21EB7 4B9
 WaslFasl.PreliminariesTwoThreeRebuild.stated_closure_definition_without_M4_M8	01F21EB7 691BF5DC	إثبات الفصل الوارد في حد غ من جهة دخول الشرط مع حفظ تغاير هذا الحكم ووجود أصل لكل حق
 WaslFasl.PreliminariesTwoThreeRebuild.outside_complete_cover_refutes_actual_requirement	17AF6D65 47CEF1B8	خلف فرض خروج جهة يتوقف عليها العمل من تمامه
 WaslFasl.PreliminariesTwoThreeRebuild.separate_states_each_retain_their_dependencies	01F21EB7 4B9FAD7A	حفظ تمام جهات القوام في كل حال فعلية مع إمكان تغيرها
+WaslFasl.PreliminariesTwoThreeContextElimination.Direct	2BC8E66F 0B4C26E2	تعيين الأصل غير المنقول في شبكة المنح المشتركة
+WaslFasl.PreliminariesTwoThreeContextElimination.restrict_open_material	7CA6D1D7 6F31F755	حفظ جميع مصادر النقل وتقييد الفروض المحلية بطريق اتصالها بالنتيجة
+WaslFasl.PreliminariesTwoThreeContextElimination.substitute_joint_material	680EBBE6 6F31F755	إحلال اشتقاقات المواد المحلية في بناء الاشتقاق
+WaslFasl.PreliminariesTwoThreeContextElimination.context_restriction_is_exact	680EBBE6 7CA6D1D7	تكافؤ الاشتقاق السياقي وتقييده بالمقدمات المحلية المتصلة
+WaslFasl.PreliminariesTwoThreeContextElimination.discharge_reachable_material	680EBBE6 7CA6D1D7	حذف المقدمات المحلية المتصلة عند ثبوت اشتقاق كل منها من مادة الأصل
+WaslFasl.PreliminariesTwoThreeContextElimination.derivation_reaches_material	7CA6D1D7 0B4C26E2	استخراج مادة متصلة من شهادة الاشتقاق ذي المصادر غير الخالية
+WaslFasl.PreliminariesTwoThreeContextElimination.no_origin_exposes_undischarged_ancestor	680EBBE6 7CA6D1D7	نفي الأصل في اشتقاق سياقي يستلزم وجود فرض محلي متصل غير قابل للاشتقاق من الأصول الممثلة
+WaslFasl.PreliminariesTwoThreeContextElimination.prior_discharge_gives_origin	7CA6D1D7 2BC8E66F	استرداد الأصل من الاشتقاق عند حذف الفروض المتصلة المثبتة
+WaslFasl.PreliminariesTwoThreeContextElimination.transport_path_into_use	01F21EB7 4B9FAD7A	حفظ مسار النقل عند الانتقال إلى شبكة تمام الاستعمال الأعم
+WaslFasl.PreliminariesTwoThreeContextElimination.prior_discharge_closes_actual_cover	01F21EB7 4B9FAD7A 738BE44D	حفظ الأصل في كل غطاء تام بعد استيفاء اشتقاق المقدمات المحلية
+WaslFasl.PreliminariesTwoThreeContextElimination.no_origin_retains_open_ancestor	680EBBE6 01F21EB7 4B9FAD7A	حفظ المقدمة المحلية غير المستوفاة في كل غطاء تام عند نفي الأصل

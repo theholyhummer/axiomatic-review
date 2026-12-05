@@ -20079,3 +20079,166 @@ theorem separate_states_each_retain_their_dependencies {State Node : Type}
   fun state => full_use_is_complete_cover (seed state) (requires state)
 
 end WaslFasl.PreliminariesTwoThreeRebuild
+
+
+namespace WaslFasl.PreliminariesTwoThreeContextElimination
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoThreeRebuild
+
+def Direct {Node Rule : Type} (right : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) : Node → Prop :=
+  NonTransferredRight (JointLink source target) right
+
+/-- Restrict a contextual derivation to the open assumptions on actual
+    ancestor paths. All jointly used premises are kept. -/
+theorem restrict_open_material {Node Rule : Type}
+    {base ctx : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    {item endpoint : Node}
+    (proof : JointDerivation (fun n => base n ∨ ctx n) source target item) :
+    Reaches (JointLink source target) item endpoint →
+      JointDerivation (fun n => base n ∨
+        (ctx n ∧ Reaches (JointLink source target) n endpoint)) source target item := by
+  induction proof with
+  | grounded h =>
+    intro suffix
+    cases h with
+    | inl independent => exact .grounded (Or.inl independent)
+    | inr assumed => exact .grounded (Or.inr ⟨assumed, suffix⟩)
+  | transferred rule _ ih =>
+    intro suffix
+    apply JointDerivation.transferred
+    intro n member
+    exact ih n member (compose_dependency_paths
+      (.along .same ⟨rule, member, rfl⟩) suffix)
+
+theorem substitute_joint_material {Node Rule : Type}
+    {base replacement : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    (replace : ∀ n, base n → JointDerivation replacement source target n)
+    {item : Node} (proof : JointDerivation base source target item) :
+    JointDerivation replacement source target item := by
+  induction proof with
+  | grounded h => exact replace _ h
+  | transferred rule _ ih => exact .transferred rule ih
+
+theorem context_restriction_is_exact {Node Rule : Type}
+    (base ctx : Node → Prop) (source : Rule → Node → Prop) (target : Rule → Node)
+    (item : Node) :
+    JointDerivation (fun n => base n ∨ ctx n) source target item ↔
+    JointDerivation (fun n => base n ∨ (ctx n ∧ Reaches (JointLink source target) n item))
+      source target item := by
+  constructor
+  · intro d
+    exact restrict_open_material d .same
+  · intro d
+    apply substitute_joint_material (proof := d)
+    intro n h
+    cases h with
+    | inl direct => exact .grounded (Or.inl direct)
+    | inr assumed => exact .grounded (Or.inr assumed.1)
+
+/-- Only the open premises that actually lie in the target's ancestor
+    cone need to be discharged. This is a substitution theorem, not an
+    assertion that every actual right comes with such a derivation. -/
+theorem discharge_reachable_material {Node Rule : Type}
+    {base ctx : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    {item : Node}
+    (proof : JointDerivation (fun n => base n ∨ ctx n) source target item)
+    (discharge : ∀ n, ctx n → Reaches (JointLink source target) n item →
+      JointDerivation base source target n) :
+    JointDerivation base source target item := by
+  apply substitute_joint_material (proof := restrict_open_material proof Reaches.same)
+  intro n h
+  cases h with
+  | inl direct => exact .grounded direct
+  | inr assumed => exact discharge n assumed.1 assumed.2
+
+theorem derivation_reaches_material {Node Rule : Type}
+    {base : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    (nonempty : ∀ r, ∃ n, source r n)
+    {item : Node} (proof : JointDerivation base source target item) :
+    ∃ n, base n ∧ Reaches (JointLink source target) n item :=
+  joint_consequence_has_reaching_ground nonempty
+    (joint_consequence_iff_derivation.mpr proof)
+
+theorem no_origin_exposes_undischarged_ancestor {Node Rule : Type}
+    {right ctx : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    (nonempty : ∀ r, ∃ n, source r n)
+    {item : Node}
+    (proof : JointDerivation (fun n => Direct right source target n ∨ ctx n)
+      source target item)
+    (noOrigin : ¬ ∃ n, Direct right source target n ∧
+      Reaches (JointLink source target) n item) :
+    ∃ n, ctx n ∧ Reaches (JointLink source target) n item ∧
+      ¬ JointDerivation (Direct right source target) source target n := by
+  obtain ⟨n, material, path⟩ := derivation_reaches_material nonempty proof
+  cases material with
+  | inl original => exact False.elim (noOrigin ⟨n, original, path⟩)
+  | inr assumed =>
+    refine ⟨n, assumed, path, ?_⟩
+    intro certified
+    obtain ⟨basis, original, firstPath⟩ := derivation_reaches_material nonempty certified
+    exact noOrigin ⟨basis, original, compose_dependency_paths firstPath path⟩
+
+theorem prior_discharge_gives_origin {Node Rule : Type}
+    {right ctx : Node → Prop} {source : Rule → Node → Prop} {target : Rule → Node}
+    (nonempty : ∀ r, ∃ n, source r n)
+    {item : Node}
+    (proof : JointDerivation (fun n => Direct right source target n ∨ ctx n)
+      source target item)
+    (discharge : ∀ n, ctx n → Reaches (JointLink source target) n item →
+      JointDerivation (Direct right source target) source target n) :
+    ∃ n, Direct right source target n ∧ Reaches (JointLink source target) n item :=
+  derivation_reaches_material nonempty (discharge_reachable_material proof discharge)
+
+theorem transport_path_into_use {Node : Type}
+    {link requires : Node → Node → Prop}
+    (includes : ∀ a b, link a b → requires a b)
+    {a b : Node} (path : Reaches link a b) : Reaches requires a b := by
+  induction path with
+  | same => exact .same
+  | along _ edge ih => exact .along ih (includes _ _ edge)
+
+theorem prior_discharge_closes_actual_cover {Node Rule : Type}
+    {right ctx seed domain : Node → Prop}
+    {source : Rule → Node → Prop} {target : Rule → Node}
+    {requires : Node → Node → Prop}
+    (includes : ∀ a b, JointLink source target a b → requires a b)
+    (cover : CompleteCover seed requires domain)
+    (nonempty : ∀ r, ∃ n, source r n)
+    {item : Node} (used : FullUse seed requires item)
+    (proof : JointDerivation (fun n => Direct right source target n ∨ ctx n)
+      source target item)
+    (discharge : ∀ n, ctx n → Reaches (JointLink source target) n item →
+      JointDerivation (Direct right source target) source target n) :
+    ∃ n, Direct right source target n ∧ domain n ∧
+      Reaches (JointLink source target) n item := by
+  obtain ⟨n, original, path⟩ := prior_discharge_gives_origin nonempty proof discharge
+  exact ⟨n, original,
+    every_complete_cover_retains_path cover (transport_path_into_use includes path)
+      (full_use_in_every_cover cover used), path⟩
+
+/-- If the strong foundational conclusion fails for a presented
+    contextual proof, the remaining open premise is itself in every
+    complete cover. No completeness postulate is used. -/
+theorem no_origin_retains_open_ancestor {Node Rule : Type}
+    {right ctx seed domain : Node → Prop}
+    {source : Rule → Node → Prop} {target : Rule → Node}
+    {requires : Node → Node → Prop}
+    (includes : ∀ a b, JointLink source target a b → requires a b)
+    (cover : CompleteCover seed requires domain)
+    (nonempty : ∀ r, ∃ n, source r n)
+    {item : Node} (used : FullUse seed requires item)
+    (proof : JointDerivation (fun n => Direct right source target n ∨ ctx n)
+      source target item)
+    (noOrigin : ¬ ∃ n, Direct right source target n ∧
+      Reaches (JointLink source target) n item) :
+    ∃ n, ctx n ∧ domain n ∧ Reaches (JointLink source target) n item ∧
+      ¬ JointDerivation (Direct right source target) source target n := by
+  obtain ⟨n, assumed, path, undischarged⟩ :=
+    no_origin_exposes_undischarged_ancestor nonempty proof noOrigin
+  exact ⟨n, assumed,
+    every_complete_cover_retains_path cover (transport_path_into_use includes path)
+      (full_use_in_every_cover cover used), path, undischarged⟩
+
+end WaslFasl.PreliminariesTwoThreeContextElimination
