@@ -2,7 +2,7 @@
 namespace WaslFasl.PreliminariesZeroGenerativeAudit
 
 inductive Case where
-  | a | b | c
+  | alpha | beta | gamma
   deriving DecidableEq
 
 inductive Assessment where
@@ -15,22 +15,22 @@ inductive Ruling where
 
 def content (c : Case) : Bool :=
   match c with
-  | .a => true
-  | .b => false
-  | .c => false
+  | .alpha => true
+  | .beta => false
+  | .gamma => false
 
 def individuallyAdmitted (_c : Case) : Bool := true
 
 /-- A law on joint original evidence bundles AB and AC. -/
 def jointAllowed (policy : Bool) (cs : List Case) : Bool :=
-  if cs == [.a, .b] then policy
-  else if cs == [.a, .c] then !policy
+  if cs == [.alpha, .beta] then policy
+  else if cs == [.alpha, .gamma] then !policy
   else true
 
 /-- Availability of the AB evidence bundle is a context, not an earlier
 accepted judgment. The law really governs its entry into the assessment. -/
 def directCriterion (policy available : Bool) (_c : Case) : Bool :=
-  available && jointAllowed policy [.a, .b]
+  available && jointAllowed policy [.alpha, .beta]
 
 /-- Earlier acceptance is an independent input; original assessment uses
 the admitted evidence bundle, not an earlier judgment's accepted status. -/
@@ -42,11 +42,11 @@ def transfer (_ps : List Case) (_c : Case) : Option Ruling := none
 
 def LawSensitivity : Prop :=
   ∃ available earlier c,
-    jointAllowed true [.a, .b] ≠ jointAllowed false [.a, .b] ∧
+    jointAllowed true [.alpha, .beta] ≠ jointAllowed false [.alpha, .beta] ∧
     assessment true available earlier c ≠ assessment false available earlier c
 
 def SourceSensitivity : Prop :=
-  ∃ policy available (earlier later : Case → Bool) c,
+  ∃ (policy available : Bool) (earlier later : Case → Bool) (c : Case),
     assessment policy available earlier c ≠ assessment policy available later c
 
 def NativeTransfer : Prop :=
@@ -63,7 +63,7 @@ theorem no_source_sensitivity : ¬ SourceSensitivity := by
   exact h (source_profile_invariance policy available p q c)
 
 theorem law_sensitivity : LawSensitivity := by
-  refine ⟨true, fun _ => false, .a, ?_, ?_⟩
+  refine ⟨true, fun _ => false, .alpha, ?_, ?_⟩
   · decide
   · decide
 
@@ -83,10 +83,10 @@ theorem uniform_source_compatibility (policy available : Bool) (p : Case → Boo
 theorem epistemic_conditions :
     (∃ a b, content a ≠ content b) ∧
     (∀ c, individuallyAdmitted c = true) ∧
-    (jointAllowed true [.a, .b] = true ∧ jointAllowed true [.a, .c] = false) ∧
+    (jointAllowed true [.alpha, .beta] = true ∧ jointAllowed true [.alpha, .gamma] = false) ∧
     (∀ c p, assessment true false p c ≠ assessment true true p c) ∧
     LawSensitivity ∧ ¬ SourceSensitivity ∧ ¬ NativeTransfer := by
-  refine ⟨⟨.a, .b, by decide⟩, ?_, ⟨rfl, rfl⟩, ?_,
+  refine ⟨⟨.alpha, .beta, by decide⟩, ?_, ⟨rfl, rfl⟩, ?_,
     law_sensitivity, no_source_sensitivity, native_transfer_absent⟩
   · intro c
     rfl
