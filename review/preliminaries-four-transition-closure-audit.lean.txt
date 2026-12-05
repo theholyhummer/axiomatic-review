@@ -162,4 +162,59 @@ theorem graph_joint_completion {N : Type u} {V : Type v} {I : Type w}
   have ho := (sameTarget v dv).mp (hc v dv)
   exact ⟨ho,(allFacets v dv).mp ho⟩
 
+
+-- Abstract representation, independent of Boolean or predicate semantics.
+-- The equivalence exposes precisely the identity and composition laws of
+-- a consequence relation, rather than assuming representability.
+theorem abstract_representation_iff {J : Type u}
+    (R : (J → Prop) → J → Prop) :
+    ((∀ G j, G j → R G j) ∧
+     (∀ G H j, (∀ a, H a → R G a) → R H j → R G j)) ↔
+      (∀ G j, R G j ↔ Derivation G R j) := by
+  constructor
+  · intro laws G j
+    constructor
+    · intro h
+      exact .transition h (fun _ member => .initial member)
+    · intro d
+      exact sound (P := R G)
+        ⟨fun j hb => laws.1 G j hb,
+         fun H j ruleProof premises => laws.2 G H j premises ruleProof⟩ d
+  · intro rep
+    constructor
+    · intro G j member
+      exact (rep G j).mpr (.initial member)
+    · intro G H j premises transfer
+      exact (rep G j).mpr (.transition transfer
+        (fun a ha => (rep G a).mp (premises a ha)))
+
+-- Any derivation in an arbitrary locally sound system obtains an actual
+-- entitled source on a connected dependency path under classical division.
+-- The dependency on division is explicit, not smuggled in by a tactic.
+theorem entitled_connected_source {J : Type u}
+    (em : ∀ p : Prop, p ∨ ¬ p)
+    {base : J → Prop} {rule : (J → Prop) → J → Prop} {P : J → Prop}
+    (valid : Closed base rule P) {j : J} (d : Derivation base rule j) :
+    ∃ s, Source base rule s ∧ Reach (GeneralEdge rule) s j ∧ P s := by
+  obtain ⟨s,hs,path⟩ := em_yields_connected_source em d
+  have ds : Derivation base rule s := by
+    cases hs with
+    | inl hb => exact .initial hb
+    | inr hr =>
+      obtain ⟨S,r,empty⟩ := hr
+      exact .transition r (fun a ha => False.elim (empty a ha))
+  exact ⟨s,hs,path,sound valid ds⟩
+
+-- In the actual two-world comparison from the earlier logic investigation,
+-- exclusion of a positive/negative joint state holds everywhere, while
+-- positive division at the root fails.
+theorem decisive_nonjoint_without_root_division :
+    (∀ w : WaslFasl.PriorLogic.World,
+      ¬ (WaslFasl.PriorLogic.Atom w ∧
+         WaslFasl.PriorLogic.KNeg WaslFasl.PriorLogic.Atom w)) ∧
+      ¬ (WaslFasl.PriorLogic.Atom .root ∨
+         WaslFasl.PriorLogic.KNeg WaslFasl.PriorLogic.Atom .root) :=
+  ⟨fun w => WaslFasl.PriorLogic.kripke_no_joint _ w,
+   WaslFasl.PriorLogic.root_split_fails⟩
+
 end WaslFasl.PreliminariesFourTransition.General.Audit
