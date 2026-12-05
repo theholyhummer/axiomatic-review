@@ -1,0 +1,43 @@
+name: Check Prior Logic categorical and consequence candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'review/prior-logic-lean.txt'
+      - '.github/workflows/check-prior-logic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Insert candidate before PriorMinusOne and check all declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('formal/BookProofs.lean')
+          s=p.read_text()
+          c=Path('review/prior-logic-lean.txt').read_text()
+          marker='-- قبلي −١، الخلف والضرورة'
+          assert s.count(marker)==1 and 'namespace WaslFasl.PriorLogic' not in s
+          p.write_text(s.replace(marker,c+'\n'+marker))
+          PY
+          sh formal/check.sh
