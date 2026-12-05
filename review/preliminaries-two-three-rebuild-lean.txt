@@ -1,0 +1,93 @@
+
+namespace WaslFasl.PreliminariesTwoThreeRebuild
+open WaslFasl.PreliminariesTwoAudit
+
+/-- A seed is a material actually used in the occurrence. The dependence
+    relation includes constitutive prerequisites, not only transfers of rights. -/
+def FullUse {Node : Type} (seed : Node → Prop)
+    (requires : Node → Node → Prop) (item : Node) : Prop :=
+  ∃ target, seed target ∧ Reaches requires item target
+
+def CompleteCover {Node : Type} (seed : Node → Prop)
+    (requires : Node → Node → Prop) (domain : Node → Prop) : Prop :=
+  (∀ item, seed item → domain item) ∧
+    (∀ source target, requires source target → domain target → domain source)
+
+theorem compose_dependency_paths {Node : Type} {requires : Node → Node → Prop}
+    {a b c : Node} (first : Reaches requires a b) (second : Reaches requires b c) :
+    Reaches requires a c := by
+  induction second with
+  | same => exact first
+  | along _ edge ih => exact .along ih edge
+
+theorem seed_in_full_use {Node : Type} {seed : Node → Prop}
+    {requires : Node → Node → Prop} {item : Node} (used : seed item) :
+    FullUse seed requires item := ⟨item, used, .same⟩
+
+theorem full_use_retains_prerequisite {Node : Type} {seed : Node → Prop}
+    {requires : Node → Node → Prop} {a b : Node}
+    (edge : requires a b) (used : FullUse seed requires b) :
+    FullUse seed requires a := by
+  obtain ⟨target, actual, path⟩ := used
+  exact ⟨target, actual, compose_dependency_paths (.along .same edge) path⟩
+
+theorem full_use_is_complete_cover {Node : Type} (seed : Node → Prop)
+    (requires : Node → Node → Prop) :
+    CompleteCover seed requires (FullUse seed requires) :=
+  ⟨fun _ h => seed_in_full_use h, fun _ _ edge used =>
+    full_use_retains_prerequisite edge used⟩
+
+theorem every_complete_cover_retains_path {Node : Type}
+    {seed domain : Node → Prop} {requires : Node → Node → Prop}
+    (cover : CompleteCover seed requires domain)
+    {a b : Node} (path : Reaches requires a b) :
+    domain b → domain a := by
+  induction path with
+  | same => exact id
+  | along _ edge ih => exact fun h => ih (cover.2 _ _ edge h)
+
+theorem full_use_in_every_cover {Node : Type} {seed domain : Node → Prop}
+    {requires : Node → Node → Prop}
+    (cover : CompleteCover seed requires domain) {item : Node}
+    (used : FullUse seed requires item) : domain item := by
+  obtain ⟨target, actual, path⟩ := used
+  exact every_complete_cover_retains_path cover path (cover.1 target actual)
+
+theorem full_use_exactly_intersection {Node : Type} (seed : Node → Prop)
+    (requires : Node → Node → Prop) (item : Node) :
+    FullUse seed requires item ↔
+      ∀ domain, CompleteCover seed requires domain → domain item := by
+  constructor
+  · intro used domain cover
+    exact full_use_in_every_cover cover used
+  · intro each
+    exact each _ (full_use_is_complete_cover seed requires)
+
+/-- The disjunctive definition in Qabli Three d02783: a prerequisite
+    belongs to the operative totality or ends in an untransferred right
+    within it. Inclusion proves the stated disjunction, not its stronger
+    existential-root conjunct in the later thesis. -/
+theorem stated_closure_definition_without_M4_M8 {Node : Type}
+    (seed : Node → Prop) (requires link : Node → Node → Prop)
+    (right domain : Node → Prop)
+    (cover : CompleteCover seed requires domain) :
+    ∀ item, FullUse seed requires item →
+      domain item ∨
+      (∃ root, NonTransferredRight link right root ∧ domain root ∧
+        Reaches link root item) := by
+  intro item used
+  exact Or.inl (full_use_in_every_cover cover used)
+
+theorem outside_complete_cover_refutes_actual_requirement {Node : Type}
+    {seed domain : Node → Prop} {requires : Node → Node → Prop}
+    (cover : CompleteCover seed requires domain) {item : Node}
+    (outside : ¬ domain item) : ¬ FullUse seed requires item :=
+  fun used => outside (full_use_in_every_cover cover used)
+
+theorem separate_states_each_retain_their_dependencies {State Node : Type}
+    (seed : State → Node → Prop) (requires : State → Node → Node → Prop) :
+    ∀ state, CompleteCover (seed state) (requires state)
+      (FullUse (seed state) (requires state)) :=
+  fun state => full_use_is_complete_cover (seed state) (requires state)
+
+end WaslFasl.PreliminariesTwoThreeRebuild
