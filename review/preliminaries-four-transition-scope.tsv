@@ -1,0 +1,12 @@
+Lean	موضع في مرشح المتن (ليس مرساة وورد)	وجه التحقق
+WaslFasl.PreliminariesFourTransition.entailment_no_counter, compose, actual_application, restrict_domain	المبرهنة ١	امتناع الناقض وحفظ جميع المواد والمجال
+WaslFasl.PreliminariesFourTransition.rule_sound_iff_uniform_trace, actual_trace_sound_iff_local, trace_entails	المبرهنة ٢	الضرورة من بناء اشتقاق ذي نقلة واحدة والكفاية بالاستقراء
+WaslFasl.PreliminariesFourTransition.discharge, apply_discharged	المبرهنة ٣	طي الفرض واستعمال الاستلزام
+WaslFasl.PreliminariesFourTransition.coverage_iff_uniform_cases, cover, cover_no_outside, split_from_decision	المبرهنة ٤	تكافؤ الاستيعاب وصلاحية القسمة العامة
+WaslFasl.PreliminariesFourTransition.path_rank, ranked_no_cycle, insert_ordered, order_finite_list, path_concat, finite_acyclic_order, ranked_sound	المبرهنة ٥	ترتيب القائمة مع شاهد الفصل وسلامة التقييم المرتب
+WaslFasl.PreliminariesFourTransition.trace_has_stage, stage_has_trace, trace_stage_equiv, trace_has_start	المبرهنة ٦	مرحلة مستخرجة من بنية الاشتقاق وشاهد ابتداء متصل
+WaslFasl.PreliminariesFourTransition.target_replacement_iff, preserve_target_both_directions, trace_substitute	المبرهنة ٧	حفظ المطلوب والسياق عند الإحلال
+WaslFasl.PreliminariesFourTransition.inquiry_cases, inquiry_no_both, opposite_certificates	المبرهنة ٨	امتناع اجتماع الشهادتين القاطعتين والحالات عند شاهد الفصل
+WaslFasl.PreliminariesFourTransition.language_transport, language_preserves_entailment	اعتراض أ	حفظ المعنى عند تحقق النقل الدلالي
+WaslFasl.PreliminariesFourTransition.inclusion_chain, exclusion_chain, particular_from_witness, particular_requires_witness	اعتراض ب	سلامة بعض صور القياس وتعيين شرط الشاهد الجزئي
+WaslFasl.PreliminariesFourTransition.diagonal_obstruction	اعتراض و	رد الحاسم مع شاهد إمكان التركيب القطري

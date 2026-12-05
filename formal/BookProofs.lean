@@ -20448,3 +20448,485 @@ theorem no_discarded_premise_used (x : Context) (extra : Prop) :
 #print axioms no_discarded_premise_used
 
 end WaslFasl.ChapterOne.PropositionZero.Reconstruction
+
+namespace WaslFasl.PreliminariesFourTransition
+
+-- All semantic claims are indexed by the same explicitly supplied domain.
+def Holds {V : Type u} (D : V → Prop) (G : List (V → Prop)) : Prop :=
+  ∀ v, D v → ∀ p, p ∈ G → p v
+
+def Entails {V : Type u} (D : V → Prop) (G : List (V → Prop)) (p : V → Prop) : Prop :=
+  ∀ v, D v → (∀ q, q ∈ G → q v) → p v
+
+theorem entailment_no_counter {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (e : Entails D G p) :
+    ¬ ∃ v, D v ∧ (∀ q, q ∈ G → q v) ∧ ¬ p v := by
+  intro h
+  obtain ⟨v, dv, gv, np⟩ := h
+  exact np (e v dv gv)
+
+theorem premise_entails {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (m : p ∈ G) : Entails D G p :=
+  fun _ _ h => h p m
+
+theorem compose {V : Type u} {D : V → Prop} {G H : List (V → Prop)}
+    {p : V → Prop} (sources : ∀ q, q ∈ H → Entails D G q)
+    (last : Entails D H p) : Entails D G p := by
+  intro v dv gv
+  exact last v dv (fun q m => sources q m v dv gv)
+
+theorem actual_application {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (e : Entails D G p) (h : Holds D G) :
+    ∀ v, D v → p v := fun v dv => e v dv (h v dv)
+
+theorem restrict_domain {V : Type u} {D E : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (sub : ∀ v, E v → D v) (e : Entails D G p) :
+    Entails E G p := fun v ev => e v (sub v ev)
+
+theorem discharge {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p q : V → Prop} (e : Entails D (p :: G) q) :
+    Entails D G (fun v => p v → q v) := by
+  intro v dv gv pv
+  apply e v dv
+  intro r m
+  cases m with
+  | head => exact pv
+  | tail _ prior => exact gv r prior
+
+theorem apply_discharged {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p q : V → Prop} (e : Entails D G (fun v => p v → q v))
+    (hp : Entails D G p) : Entails D G q :=
+  fun v dv gv => e v dv gv (hp v dv gv)
+
+theorem cover {V : Type u} {D A B : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop} (split : ∀ v, D v → A v ∨ B v)
+    (left : Entails (fun v => D v ∧ A v) G p)
+    (right : Entails (fun v => D v ∧ B v) G p) :
+    Entails D G p := by
+  intro v dv gv
+  cases split v dv with
+  | inl av => exact left v ⟨dv, av⟩ gv
+  | inr bv => exact right v ⟨dv, bv⟩ gv
+
+theorem cover_no_outside {V : Type u} {D A B : V → Prop}
+    (split : ∀ v, D v → A v ∨ B v) (v : V) (dv : D v) :
+    ¬ (¬ A v ∧ ¬ B v) := by
+  intro h
+  cases split v dv with
+  | inl av => exact h.1 av
+  | inr bv => exact h.2 bv
+
+theorem split_from_decision (p : Prop) (d : Decidable p) : p ∨ ¬ p := by
+  cases d with
+  | isTrue hp => exact Or.inl hp
+  | isFalse hp => exact Or.inr hp
+
+theorem recover_from_decision {p : Prop} (d : Decidable p) (h : ¬ ¬ p) : p := by
+  cases d with
+  | isTrue hp => exact hp
+  | isFalse hp => exact False.elim (h hp)
+
+-- A derivation records all premises of each transition, including joint ones.
+inductive Trace {J : Type u} (base : J → Prop) (rule : List J → J → Prop) : J → Prop where
+  | initial {j : J} : base j → Trace base rule j
+  | transition {j : J} {gs : List J} :
+      rule gs j → (∀ g, g ∈ gs → Trace base rule g) → Trace base rule j
+
+theorem trace_sound {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {valid : J → Prop} (initial : ∀ j, base j → valid j)
+    (step : ∀ gs j, rule gs j → (∀ g, g ∈ gs → valid g) → valid j)
+    {j : J} (t : Trace base rule j) : valid j := by
+  induction t with
+  | initial h => exact initial _ h
+  | transition h _ ih => exact step _ _ h ih
+
+theorem trace_substitute {J : Type u} {base other : J → Prop}
+    {rule : List J → J → Prop}
+    (replace : ∀ j, base j → Trace other rule j)
+    {j : J} (t : Trace base rule j) : Trace other rule j :=
+  trace_sound replace (fun _ _ r h => Trace.transition r h) t
+
+-- A ranked schedule provides evidence for every used edge, not a global foundation.
+theorem ranked_sound {J : Type u} (rank : J → Nat) (valid : J → Prop)
+    (base : J → Prop) (edge : J → J → Prop)
+    (prior : ∀ a b, edge a b → rank a < rank b)
+    (init : ∀ j, base j → valid j)
+    (localStep : ∀ j, ¬ base j → (∀ a, edge a j → valid a) → valid j)
+    (dec : ∀ j, Decidable (base j)) : ∀ j, valid j := by
+  have bounded : ∀ k : Nat, ∀ j, rank j < k → valid j := by
+    intro k
+    induction k with
+    | zero =>
+      intro j hj
+      exact False.elim (Nat.not_lt_zero _ hj)
+    | succ k ih =>
+      intro j hj
+      cases dec j with
+      | isTrue hb => exact init j hb
+      | isFalse hb =>
+        apply localStep j hb
+        intro a ha
+        exact ih a (Nat.lt_of_lt_of_le (prior a j ha) (Nat.le_of_lt_succ hj))
+  intro j
+  exact bounded (Nat.succ (rank j)) j (Nat.lt_succ_self _)
+
+inductive Path {J : Type u} (edge : J → J → Prop) : J → J → Prop where
+  | single {a b : J} : edge a b → Path edge a b
+  | extend {a b c : J} : Path edge a b → edge b c → Path edge a c
+
+theorem path_rank {J : Type u} {edge : J → J → Prop} {rank : J → Nat}
+    (prior : ∀ a b, edge a b → rank a < rank b)
+    {a b : J} (path : Path edge a b) : rank a < rank b := by
+  induction path with
+  | single h => exact prior _ _ h
+  | extend _ h ih => exact Nat.lt_trans ih (prior _ _ h)
+
+theorem ranked_no_cycle {J : Type u} {edge : J → J → Prop} {rank : J → Nat}
+    (prior : ∀ a b, edge a b → rank a < rank b) (j : J) :
+    ¬ Path edge j j := fun h => Nat.lt_irrefl _ (path_rank prior h)
+
+-- Scope and language: a transport requires an independently supplied map.
+theorem language_transport {p q : Prop} (forward : p → q)
+    (proof : p) (reject : ¬ q) : False := reject (forward proof)
+
+theorem language_preserves_entailment {V U : Type u}
+    {D : V → Prop} {E : U → Prop} (decode : U → V)
+    (scope : ∀ u, E u → D (decode u))
+    {G : List (V → Prop)} {p : V → Prop} (e : Entails D G p) :
+    ∀ u, E u → (∀ q, q ∈ G → q (decode u)) → p (decode u) :=
+  fun u eu h => e (decode u) (scope u eu) h
+
+theorem opposite_certificates {p : Prop} (h : p) (n : ¬ p) : False := n h
+
+theorem diagonal_obstruction {Code : Type u} (halts : Code → Code → Prop)
+    (decision : Code → Code → Bool)
+    (correct : ∀ a b, decision a b = true ↔ halts a b)
+    (diagonal : ∃ d, halts d d ↔ decision d d = false) : False := by
+  obtain ⟨d, hd⟩ := diagonal
+  cases h : decision d d with
+  | false =>
+    have ht : halts d d := hd.mpr h
+    have bad : decision d d = true := (correct d d).mpr ht
+    rw [h] at bad
+    cases bad
+  | true =>
+    have ht : halts d d := (correct d d).mp h
+    have bad : decision d d = false := hd.mp ht
+    rw [h] at bad
+    cases bad
+
+
+-- Construct a schedule from a transitive, irreflexive predecessor relation.
+-- Every input occurrence is represented; no later item precedes an earlier one.
+inductive Ordered {J : Type u} (before : J → J → Prop) : List J → Prop where
+  | nil : Ordered before []
+  | cons {a : J} {xs : List J} : Ordered before xs →
+      (∀ z, z ∈ xs → ¬ before z a) → Ordered before (a :: xs)
+
+theorem insert_ordered {J : Type u} {before : J → J → Prop}
+    (irrefl : ∀ a, ¬ before a a)
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (dec : ∀ a b, Decidable (before a b))
+    (x : J) {xs : List J} (o : Ordered before xs) :
+    ∃ ys, Ordered before ys ∧ (∀ z, z ∈ ys ↔ z ∈ x :: xs) := by
+  induction o with
+  | nil =>
+    exact ⟨[x], .cons .nil (fun _ h => nomatch h), fun _ => Iff.rfl⟩
+  | @cons a xs ordered noBack ih =>
+    cases dec x a with
+    | isTrue hxa =>
+      have nb : ∀ z, z ∈ a :: xs → ¬ before z x := by
+        intro z hz hzx
+        cases hz with
+        | head => exact irrefl x (trans x a x hxa hzx)
+        | tail _ ht => exact noBack z ht (trans z x a hzx hxa)
+      exact ⟨x :: a :: xs, .cons (.cons ordered noBack) nb, fun _ => Iff.rfl⟩
+    | isFalse hxa =>
+      obtain ⟨ys, oy, mem⟩ := ih
+      have nb : ∀ z, z ∈ ys → ¬ before z a := by
+        intro z hz
+        have h := (mem z).mp hz
+        cases h with
+        | head => exact hxa
+        | tail _ ht => exact noBack z ht
+      refine ⟨a :: ys, .cons oy nb, ?_⟩
+      intro z
+      constructor
+      · intro hz
+        cases hz with
+        | head => exact List.Mem.tail _ List.mem_cons_self
+        | tail _ ht =>
+          have h := (mem z).mp ht
+          cases h with
+          | head => exact List.mem_cons_self
+          | tail _ h => exact List.Mem.tail _ (List.Mem.tail _ h)
+      · intro hz
+        cases hz with
+        | head => exact List.Mem.tail _ ((mem x).mpr List.mem_cons_self)
+        | tail _ ht =>
+          cases ht with
+          | head => exact List.mem_cons_self
+          | tail _ h =>
+            exact List.Mem.tail _ ((mem z).mpr (List.Mem.tail _ h))
+
+theorem order_finite_list {J : Type u} {before : J → J → Prop}
+    (irrefl : ∀ a, ¬ before a a)
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (dec : ∀ a b, Decidable (before a b))
+    (xs : List J) : ∃ ys, Ordered before ys ∧ (∀ z, z ∈ ys ↔ z ∈ xs) := by
+  induction xs with
+  | nil => exact ⟨[], .nil, fun _ => Iff.rfl⟩
+  | cons x xs ih =>
+    obtain ⟨ys, oy, mem⟩ := ih
+    obtain ⟨zs, oz, memz⟩ := insert_ordered irrefl trans dec x oy
+    refine ⟨zs, oz, ?_⟩
+    intro z
+    constructor
+    · intro hz
+      have h := (memz z).mp hz
+      cases h with
+      | head => exact List.mem_cons_self
+      | tail _ ht => exact List.Mem.tail _ ((mem z).mp ht)
+    · intro hz
+      apply (memz z).mpr
+      cases hz with
+      | head => exact List.mem_cons_self
+      | tail _ ht => exact List.Mem.tail _ ((mem z).mpr ht)
+
+theorem path_concat {J : Type u} {edge : J → J → Prop} {a b c : J}
+    (p : Path edge a b) (q : Path edge b c) : Path edge a c := by
+  induction q with
+  | single h => exact .extend p h
+  | extend _ h ih => exact .extend ih h
+
+theorem finite_acyclic_order {J : Type u} (edge : J → J → Prop)
+    (acyclic : ∀ j, ¬ Path edge j j)
+    (dec : ∀ a b, Decidable (Path edge a b)) (vertices : List J) :
+    ∃ ys, Ordered (Path edge) ys ∧ (∀ z, z ∈ ys ↔ z ∈ vertices) :=
+  order_finite_list acyclic (fun _ _ _ p q => path_concat p q) dec vertices
+
+-- Soundness of the actual syntax tree with a semantic rule and its full context.
+theorem trace_entails {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop}
+    (t : Trace (fun q => q ∈ G) (Entails D) p) : Entails D G p :=
+  trace_sound (fun _ h => premise_entails h)
+    (fun _ _ h hs => compose hs h) t
+
+-- Explicit distinction between semantic support and absence of counterevidence.
+theorem no_counter_recovers_entailment {V : Type u} {D : V → Prop}
+    {G : List (V → Prop)} {p : V → Prop}
+    (dec : ∀ v, Decidable (p v))
+    (h : ¬ ∃ v, D v ∧ (∀ q, q ∈ G → q v) ∧ ¬ p v) :
+    Entails D G p := by
+  intro v dv gv
+  exact recover_from_decision (dec v) (fun np => h ⟨v, dv, gv, np⟩)
+
+-- A failed test of one proof cannot count as a proof of its target's negation.
+theorem local_failure_does_not_supply_rejection {Certificate : Type u}
+    {accepts : Certificate → Prop} {p : Prop}
+    (sound : ∀ c, accepts c → p)
+    (accepted : ∃ c, accepts c) : ¬ (¬ p) := by
+  intro np
+  obtain ⟨c, hc⟩ := accepted
+  exact np (sound c hc)
+
+
+-- A bounded proof stage is generated by its sources, not by a rank assigned
+-- to propositions in an epistemic network. Repeated conclusions are allowed.
+inductive Stage {J : Type u} (base : J → Prop) (rule : List J → J → Prop) :
+    Nat → J → Prop where
+  | initial {j : J} : base j → Stage base rule 0 j
+  | transition {n : Nat} {j : J} {gs : List J} :
+      rule gs j → (∀ g, g ∈ gs → Stage base rule n g) → Stage base rule (n+1) j
+  | lift {n : Nat} {j : J} : Stage base rule n j → Stage base rule (n+1) j
+
+theorem stage_mono {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {n m : Nat} (h : n ≤ m) {j : J} (t : Stage base rule n j) :
+    Stage base rule m j := by
+  induction h with
+  | refl => exact t
+  | step _ ih => exact .lift ih
+
+theorem le_add_first (a b : Nat) : a ≤ a + b := by
+  induction b with
+  | zero => exact Nat.le.refl
+  | succ b ih => exact Nat.le.step ih
+
+theorem le_add_second (a b : Nat) : b ≤ a + b := by
+  induction b with
+  | zero => exact Nat.zero_le _
+  | succ b ih => exact Nat.succ_le_succ ih
+
+theorem finite_common_bound {J : Type u} (P : Nat → J → Prop)
+    (mono : ∀ n m, n ≤ m → ∀ j, P n j → P m j)
+    (xs : List J) (h : ∀ x, x ∈ xs → ∃ n, P n x) :
+    ∃ n, ∀ x, x ∈ xs → P n x := by
+  induction xs with
+  | nil => exact ⟨0, fun _ hx => nomatch hx⟩
+  | cons x xs ih =>
+    obtain ⟨a, ha⟩ := h x List.mem_cons_self
+    obtain ⟨b, hb⟩ := ih (fun z hz => h z (List.Mem.tail _ hz))
+    refine ⟨a + b, ?_⟩
+    intro z hz
+    cases hz with
+    | head => exact mono a (a + b) (le_add_first a b) x ha
+    | tail _ ht => exact mono b (a + b) (le_add_second a b) z (hb z ht)
+
+theorem trace_has_stage {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {j : J} (t : Trace base rule j) : ∃ n, Stage base rule n j := by
+  induction t with
+  | initial h => exact ⟨0, .initial h⟩
+  | @transition j gs r children ih =>
+    obtain ⟨n, hn⟩ := finite_common_bound (Stage base rule)
+      (fun _ _ h _ t => stage_mono h t) gs ih
+    exact ⟨n+1, .transition r hn⟩
+
+theorem stage_has_trace {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {n : Nat} {j : J} (t : Stage base rule n j) : Trace base rule j := by
+  induction t with
+  | initial h => exact .initial h
+  | transition h children ih => exact .transition h ih
+  | lift t ih => exact ih
+
+theorem trace_stage_equiv {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    (j : J) : Trace base rule j ↔ ∃ n, Stage base rule n j :=
+  ⟨trace_has_stage, fun h => by
+    obtain ⟨_, t⟩ := h
+    exact stage_has_trace t⟩
+
+def RuleEdge {J : Type u} (rule : List J → J → Prop) (a b : J) : Prop :=
+  ∃ gs, rule gs b ∧ a ∈ gs
+
+theorem trace_has_start {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
+    {j : J} (t : Trace base rule j) :
+    ∃ s, (base s ∨ rule [] s) ∧ (s = j ∨ Path (RuleEdge rule) s j) := by
+  induction t with
+  | initial h => exact ⟨_, Or.inl h, Or.inl rfl⟩
+  | @transition j gs r children ih =>
+    cases gs with
+    | nil => exact ⟨j, Or.inr r, Or.inl rfl⟩
+    | cons g gs =>
+      obtain ⟨s, hs, hp⟩ := ih g List.mem_cons_self
+      have edge : RuleEdge rule g j := ⟨g :: gs, r, List.mem_cons_self⟩
+      cases hp with
+      | inl eq =>
+        cases eq
+        exact ⟨g, hs, Or.inr (.single edge)⟩
+      | inr route => exact ⟨s, hs, Or.inr (.extend route edge)⟩
+
+-- Certificates for the two polarities have distinct soundness conditions.
+inductive InquiryState (positive negative : Prop) : Prop where
+  | positiveOnly : positive → ¬ negative → InquiryState positive negative
+  | negativeOnly : negative → ¬ positive → InquiryState positive negative
+  | unresolved : ¬ positive → ¬ negative → InquiryState positive negative
+
+theorem inquiry_cases (p pos neg : Prop)
+    (soundPos : pos → p) (soundNeg : neg → ¬ p)
+    (dp : Decidable pos) (dn : Decidable neg) : InquiryState pos neg := by
+  cases dp with
+  | isTrue hp =>
+    exact .positiveOnly hp (fun hn => soundNeg hn (soundPos hp))
+  | isFalse hp =>
+    cases dn with
+    | isTrue hn => exact .negativeOnly hn hp
+    | isFalse hn => exact .unresolved hp hn
+
+theorem inquiry_no_both {p pos neg : Prop}
+    (soundPos : pos → p) (soundNeg : neg → ¬ p) :
+    ¬ (pos ∧ neg) := fun h => soundNeg h.2 (soundPos h.1)
+
+-- At a fixed interpretation, Aristotelian inclusion and exclusion
+-- syllogisms can be validated without assuming their universal completeness.
+theorem inclusion_chain {D : Type u} {A B C : D → Prop}
+    (ab : ∀ x, A x → B x) (bc : ∀ x, B x → C x) :
+    ∀ x, A x → C x := fun x ax => bc x (ab x ax)
+
+theorem exclusion_chain {D : Type u} {A B C : D → Prop}
+    (ab : ∀ x, A x → B x) (bc : ∀ x, B x → ¬ C x) :
+    ∀ x, A x → ¬ C x := fun x ax => bc x (ab x ax)
+
+theorem particular_from_witness {D : Type u} {A B C : D → Prop}
+    (witness : ∃ x, A x ∧ B x) (bc : ∀ x, B x → C x) :
+    ∃ x, A x ∧ C x := by
+  obtain ⟨x, ax, bx⟩ := witness
+  exact ⟨x, ax, bc x bx⟩
+
+theorem particular_requires_witness {D : Type u} {A C : D → Prop}
+    (h : ∃ x, A x ∧ C x) : ∃ x, A x := by
+  obtain ⟨x, ax, _⟩ := h
+  exact ⟨x, ax⟩
+
+
+-- Necessity is tested on the raw syntax, independently of the truth predicate.
+def RuleSound {J : Type u} (rule : List J → J → Prop) (valid : J → Prop) : Prop :=
+  ∀ gs j, rule gs j → (∀ g, g ∈ gs → valid g) → valid j
+
+def UniformTraceSound {J : Type u} (rule : List J → J → Prop) (valid : J → Prop) : Prop :=
+  ∀ base : J → Prop, (∀ j, base j → valid j) → ∀ j, Trace base rule j → valid j
+
+theorem rule_sound_iff_uniform_trace {J : Type u} (rule : List J → J → Prop)
+    (valid : J → Prop) :
+    RuleSound rule valid ↔ UniformTraceSound rule valid := by
+  constructor
+  · intro h base hb j t
+    exact trace_sound hb h t
+  · intro h gs j r sources
+    apply h (fun g => g ∈ gs) sources j
+    exact .transition r (fun g hg => .initial hg)
+
+theorem actual_trace_sound_iff_local {J : Type u} (base : J → Prop)
+    (rule : List J → J → Prop) (valid : J → Prop) :
+    (∀ j, Trace base rule j → valid j) ↔
+      ((∀ j, base j → valid j) ∧
+       (∀ gs j, rule gs j → (∀ g, g ∈ gs → Trace base rule g) →
+         (∀ g, g ∈ gs → valid g) → valid j)) := by
+  constructor
+  · intro h
+    exact ⟨fun j b => h j (.initial b),
+      fun _ j r sub _ => h j (.transition r sub)⟩
+  · intro h j t
+    induction t with
+    | initial b => exact h.1 _ b
+    | transition r sub ih => exact h.2 _ _ r sub ih
+
+-- Exhaustiveness is necessary for a uniform argument by these very branches:
+-- choose the disjunction of branch membership as the conclusion.
+theorem coverage_iff_uniform_cases {V : Type u} (D A B : V → Prop) :
+    (∀ v, D v → A v ∨ B v) ↔
+    (∀ p : V → Prop,
+       (∀ v, D v → A v → p v) →
+       (∀ v, D v → B v → p v) →
+       ∀ v, D v → p v) := by
+  constructor
+  · intro split p left right v dv
+    cases split v dv with
+    | inl av => exact left v dv av
+    | inr bv => exact right v dv bv
+  · intro uniform v dv
+    exact uniform (fun w => A w ∨ B w)
+      (fun _ _ av => Or.inl av) (fun _ _ bv => Or.inr bv) v dv
+
+-- Replacing a target preserves proof in every context exactly when the
+-- replacement entails the original in the same domain.
+theorem target_replacement_iff {V : Type u} (D : V → Prop) (old new : V → Prop) :
+    (∀ v, D v → new v → old v) ↔
+      (∀ G : List (V → Prop), Entails D G new → Entails D G old) := by
+  constructor
+  · intro h G e v dv gv
+    exact h v dv (e v dv gv)
+  · intro h v dv nv
+    apply h [new] (premise_entails List.mem_cons_self) v dv
+    intro q mq
+    cases mq with
+    | head => exact nv
+    | tail _ m => nomatch m
+
+theorem preserve_target_both_directions {V : Type u} (D : V → Prop) (old new : V → Prop)
+    (equiv : ∀ v, D v → (old v ↔ new v)) :
+    ∀ G : List (V → Prop), Entails D G old ↔ Entails D G new :=
+  fun G => ⟨(target_replacement_iff D new old).mp
+      (fun v dv => (equiv v dv).mp) G,
+    (target_replacement_iff D old new).mp
+      (fun v dv => (equiv v dv).mpr) G⟩
+
+end WaslFasl.PreliminariesFourTransition
