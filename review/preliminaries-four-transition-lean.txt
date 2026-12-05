@@ -296,6 +296,16 @@ theorem stage_mono {J : Type u} {base : J → Prop} {rule : List J → J → Pro
   | refl => exact t
   | step _ ih => exact .lift ih
 
+theorem le_add_first (a b : Nat) : a ≤ a + b := by
+  induction b with
+  | zero => exact Nat.le.refl
+  | succ b ih => exact Nat.le.step ih
+
+theorem le_add_second (a b : Nat) : b ≤ a + b := by
+  induction b with
+  | zero => exact Nat.zero_le _
+  | succ b ih => exact Nat.succ_le_succ ih
+
 theorem finite_common_bound {J : Type u} (P : Nat → J → Prop)
     (mono : ∀ n m, n ≤ m → ∀ j, P n j → P m j)
     (xs : List J) (h : ∀ x, x ∈ xs → ∃ n, P n x) :
@@ -305,11 +315,11 @@ theorem finite_common_bound {J : Type u} (P : Nat → J → Prop)
   | cons x xs ih =>
     obtain ⟨a, ha⟩ := h x List.mem_cons_self
     obtain ⟨b, hb⟩ := ih (fun z hz => h z (List.Mem.tail _ hz))
-    refine ⟨max a b, ?_⟩
+    refine ⟨a + b, ?_⟩
     intro z hz
     cases hz with
-    | head => exact mono a (max a b) (Nat.le_max_left a b) x ha
-    | tail _ ht => exact mono b (max a b) (Nat.le_max_right a b) z (hb z ht)
+    | head => exact mono a (a + b) (le_add_first a b) x ha
+    | tail _ ht => exact mono b (a + b) (le_add_second a b) z (hb z ht)
 
 theorem trace_has_stage {J : Type u} {base : J → Prop} {rule : List J → J → Prop}
     {j : J} (t : Trace base rule j) : ∃ n, Stage base rule n j := by
@@ -394,5 +404,78 @@ theorem particular_requires_witness {D : Type u} {A C : D → Prop}
     (h : ∃ x, A x ∧ C x) : ∃ x, A x := by
   obtain ⟨x, ax, _⟩ := h
   exact ⟨x, ax⟩
+
+
+-- Necessity is tested on the raw syntax, independently of the truth predicate.
+def RuleSound {J : Type u} (rule : List J → J → Prop) (valid : J → Prop) : Prop :=
+  ∀ gs j, rule gs j → (∀ g, g ∈ gs → valid g) → valid j
+
+def UniformTraceSound {J : Type u} (rule : List J → J → Prop) (valid : J → Prop) : Prop :=
+  ∀ base : J → Prop, (∀ j, base j → valid j) → ∀ j, Trace base rule j → valid j
+
+theorem rule_sound_iff_uniform_trace {J : Type u} (rule : List J → J → Prop)
+    (valid : J → Prop) :
+    RuleSound rule valid ↔ UniformTraceSound rule valid := by
+  constructor
+  · intro h base hb j t
+    exact trace_sound hb h t
+  · intro h gs j r sources
+    apply h (fun g => g ∈ gs) sources j
+    exact .transition r (fun g hg => .initial hg)
+
+theorem actual_trace_sound_iff_local {J : Type u} (base : J → Prop)
+    (rule : List J → J → Prop) (valid : J → Prop) :
+    (∀ j, Trace base rule j → valid j) ↔
+      ((∀ j, base j → valid j) ∧
+       (∀ gs j, rule gs j → (∀ g, g ∈ gs → Trace base rule g) →
+         (∀ g, g ∈ gs → valid g) → valid j)) := by
+  constructor
+  · intro h
+    exact ⟨fun j b => h j (.initial b),
+      fun _ j r sub _ => h j (.transition r sub)⟩
+  · intro h j t
+    induction t with
+    | initial b => exact h.1 _ b
+    | transition r sub ih => exact h.2 _ _ r sub ih
+
+-- Exhaustiveness is necessary for a uniform argument by these very branches:
+-- choose the disjunction of branch membership as the conclusion.
+theorem coverage_iff_uniform_cases {V : Type u} (D A B : V → Prop) :
+    (∀ v, D v → A v ∨ B v) ↔
+    (∀ p : V → Prop,
+       (∀ v, D v → A v → p v) →
+       (∀ v, D v → B v → p v) →
+       ∀ v, D v → p v) := by
+  constructor
+  · intro split p left right v dv
+    cases split v dv with
+    | inl av => exact left v dv av
+    | inr bv => exact right v dv bv
+  · intro uniform v dv
+    exact uniform (fun w => A w ∨ B w)
+      (fun _ _ av => Or.inl av) (fun _ _ bv => Or.inr bv) v dv
+
+-- Replacing a target preserves proof in every context exactly when the
+-- replacement entails the original in the same domain.
+theorem target_replacement_iff {V : Type u} (D : V → Prop) (old new : V → Prop) :
+    (∀ v, D v → new v → old v) ↔
+      (∀ G : List (V → Prop), Entails D G new → Entails D G old) := by
+  constructor
+  · intro h G e v dv gv
+    exact h v dv (e v dv gv)
+  · intro h v dv nv
+    apply h [new] (premise_entails List.mem_cons_self) v dv
+    intro q mq
+    cases mq with
+    | head => exact nv
+    | tail _ m => nomatch m
+
+theorem preserve_target_both_directions {V : Type u} (D : V → Prop) (old new : V → Prop)
+    (equiv : ∀ v, D v → (old v ↔ new v)) :
+    ∀ G : List (V → Prop), Entails D G old ↔ Entails D G new :=
+  fun G => ⟨(target_replacement_iff D new old).mp
+      (fun v dv => (equiv v dv).mp) G,
+    (target_replacement_iff D old new).mp
+      (fun v dv => (equiv v dv).mpr) G⟩
 
 end WaslFasl.PreliminariesFourTransition
