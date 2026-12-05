@@ -115,6 +115,760 @@ theorem no_decisive_rejection_of_split (p : Prop) : ¬ (¬ p ∧ ¬ ¬ p) :=
 
 end WaslFasl.PriorMinusTwo.Core
 
+namespace WaslFasl.PriorLogic
+
+-- A comparison preserves the very claim and the very rejection.
+theorem rejection_incompatible {P Q : Prop} (translate : P → Q)
+    (p : P) (reject : Q → False) : False :=
+  PriorMinusTwo.Core.apply_decisive_rejection (translate p) reject
+
+theorem rule_transport {I J : Type u} (decode : J → I)
+    (premises conclusion : I → Prop) (otherPremises otherConclusion : J → Prop)
+    (input : ∀ j, otherPremises j → premises (decode j))
+    (output : ∀ j, conclusion (decode j) → otherConclusion j)
+    (sound : ∀ i, premises i → conclusion i) :
+    ∀ j, otherPremises j → otherConclusion j :=
+  fun j p => output j (sound (decode j) (input j p))
+
+theorem decisive_sound_rule_no_witness {I : Type u} {premises conclusion : I → Prop}
+    (sound : ∀ i, premises i → conclusion i) :
+    ¬ ∃ i, premises i ∧ ¬ conclusion i := by
+  intro h
+  obtain ⟨i, p, n⟩ := h
+  exact n (sound i p)
+
+theorem no_witness_yields_double_negation {I : Type u} {premises conclusion : I → Prop}
+    (h : ¬ ∃ i, premises i ∧ ¬ conclusion i) :
+    ∀ i, premises i → ¬ ¬ conclusion i :=
+  fun i p n => h ⟨i, p, n⟩
+
+theorem no_witness_yields_sound_for_stable {I : Type u}
+    {premises conclusion : I → Prop}
+    (stable : ∀ i, ¬ ¬ conclusion i → conclusion i)
+    (h : ¬ ∃ i, premises i ∧ ¬ conclusion i) :
+    ∀ i, premises i → conclusion i :=
+  fun i p => stable i (no_witness_yields_double_negation h i p)
+
+theorem local_dne_iff_reverse_contrapositive (Q : Prop) :
+    (¬ ¬ Q → Q) ↔ (∀ P : Prop, (¬ Q → ¬ P) → P → Q) :=
+  ⟨fun s _P h p => s (fun n => h n p),
+   fun h => h (¬ ¬ Q) (fun n d => d n)⟩
+
+theorem em_iff_dne :
+    (∀ P : Prop, P ∨ ¬ P) ↔ (∀ P : Prop, ¬ ¬ P → P) := by
+  constructor
+  · intro em p d
+    cases em p with
+    | inl h => exact h
+    | inr n => exact False.elim (d n)
+  · intro dne p
+    apply dne
+    intro r
+    exact r (Or.inr (fun h => r (Or.inl h)))
+
+theorem double_negated_split (P : Prop) : ¬ ¬ (P ∨ ¬ P) :=
+  fun reject => reject (Or.inr (fun p => reject (Or.inl p)))
+
+-- A two-world persistent semantics: the root has double-negated evidence
+-- of the atom without evidence of the atom or its internal negation.
+inductive World where
+  | root | top
+  deriving DecidableEq
+
+def Access : World → World → Prop
+  | .root, _ => True
+  | .top, .top => True
+  | .top, .root => False
+
+theorem access_refl (w : World) : Access w w := by cases w <;> exact True.intro
+
+theorem access_trans {a b c : World} (ab : Access a b) (bc : Access b c) :
+    Access a c := by
+  cases a <;> cases b <;> cases c <;> first | exact True.intro | exact ab | exact bc
+
+def Atom (w : World) : Prop := w = .top
+def KNeg (p : World → Prop) (w : World) : Prop :=
+  ∀ v, Access w v → p v → False
+
+theorem atom_persistent {a b : World} (h : Access a b) (p : Atom a) : Atom b := by
+  cases a with
+  | root => cases p
+  | top =>
+    cases b with
+    | root => exact False.elim h
+    | top => rfl
+
+theorem kneg_persistent {p : World → Prop} {a b : World}
+    (h : Access a b) (n : KNeg p a) : KNeg p b :=
+  fun v hv pv => n v (access_trans h hv) pv
+
+theorem kripke_no_joint (p : World → Prop) (w : World) :
+    ¬ (p w ∧ KNeg p w) := fun h => h.2 w (access_refl w) h.1
+
+theorem atom_root_absent : ¬ Atom .root := by intro h; cases h
+theorem atom_root_neg_absent : ¬ KNeg Atom .root :=
+  fun h => h .top True.intro rfl
+
+theorem root_double_negated : KNeg (KNeg Atom) .root := by
+  intro w _ n
+  cases w with
+  | root => exact n .top True.intro rfl
+  | top => exact n .top True.intro rfl
+
+theorem root_split_fails : ¬ (Atom .root ∨ KNeg Atom .root) :=
+  fun h => h.elim atom_root_absent atom_root_neg_absent
+
+theorem root_dne_fails :
+    ¬ (KNeg (KNeg Atom) .root → Atom .root) :=
+  fun h => atom_root_absent (h root_double_negated)
+
+-- Belnap-Dunn truth/falsity supports; the two coordinates need not be complements.
+structure Support where
+  positive : Bool
+  negative : Bool
+
+def neg (s : Support) : Support := ⟨s.negative, s.positive⟩
+def disj (a b : Support) : Support :=
+  ⟨a.positive || b.positive, a.negative && b.negative⟩
+def conj (a b : Support) : Support :=
+  ⟨a.positive && b.positive, a.negative || b.negative⟩
+def Designated (s : Support) : Prop := s.positive = true
+def Both : Support := ⟨true,true⟩
+def Neither : Support := ⟨false,false⟩
+def FalseOnly : Support := ⟨false,true⟩
+
+theorem both_designated : Designated Both ∧ Designated (neg Both) :=
+  ⟨rfl,rfl⟩
+
+theorem falseonly_not_designated : ¬ Designated FalseOnly := by
+  intro h; cases h
+
+theorem explosion_fails :
+    ¬ (∀ p q : Support, Designated p → Designated (neg p) → Designated q) :=
+  fun h => falseonly_not_designated (h Both FalseOnly rfl rfl)
+
+theorem fde_split_fails : ¬ Designated (disj Neither (neg Neither)) := by
+  intro h; cases h
+
+theorem object_neg_not_decisive :
+    ¬ (∀ p : Support, Designated (neg p) → ¬ Designated p) :=
+  fun h => h Both rfl rfl
+
+theorem support_neg_involutive (p : Support) : neg (neg p) = p := by cases p; rfl
+
+theorem classical_complement_exclusive (p : Bool) :
+    ¬ (p = true ∧ (!p) = true) := by cases p <;> decide
+
+theorem classical_complement_exhaustive (p : Bool) :
+    p = true ∨ (!p) = true := by cases p <;> decide
+
+theorem classical_dne (p : Bool) : (!(!p)) = p := by cases p <;> rfl
+
+-- Categorical syllogisms. The eight cells exhaust membership in three terms.
+inductive Term where
+  | s | m | p
+  deriving DecidableEq
+inductive Form where
+  | A | E | I | O
+  deriving DecidableEq
+inductive Figure where
+  | first | second | third | fourth
+  deriving DecidableEq
+
+abbrev Cell := Bool × Bool × Bool
+
+def cells : List Cell :=
+  [(false,false,false),(false,false,true),(false,true,false),(false,true,true),
+   (true,false,false),(true,false,true),(true,true,false),(true,true,true)]
+
+theorem cells_complete (c : Cell) : c ∈ cells := by
+  obtain ⟨a,b,d⟩ := c
+  cases a <;> cases b <;> cases d
+  · exact List.mem_cons_self
+  · exact List.Mem.tail _ (List.mem_cons_self)
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))
+
+def termValue (t : Term) (c : Cell) : Bool :=
+  match t with
+  | .s => c.1
+  | .m => c.2.1
+  | .p => c.2.2
+
+structure Condition where
+  universal : Bool
+  pattern : Cell → Bool
+
+def categorical (f : Form) (a b : Term) : Condition :=
+  match f with
+  | .A => ⟨true, fun c => termValue a c && !(termValue b c)⟩
+  | .E => ⟨true, fun c => termValue a c && termValue b c⟩
+  | .I => ⟨false, fun c => termValue a c && termValue b c⟩
+  | .O => ⟨false, fun c => termValue a c && !(termValue b c)⟩
+
+def flip (s : Condition) : Condition := ⟨!s.universal,s.pattern⟩
+
+def Sat (present : Cell → Prop) (s : Condition) : Prop :=
+  match s.universal with
+  | true => ∀ c, present c → s.pattern c = false
+  | false => ∃ c, present c ∧ s.pattern c = true
+
+def AllSat (present : Cell → Prop) (gs : List Condition) : Prop :=
+  ∀ s, s ∈ gs → Sat present s
+
+theorem band (a b : Bool) : (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;> decide
+
+theorem bor (a b : Bool) : (a || b) = true ↔ a = true ∨ b = true := by
+  cases a <;> cases b <;> decide
+
+def allTest {X : Type u} (xs : List X) (f : X → Bool) : Bool :=
+  match xs with
+  | [] => true
+  | x :: rest => f x && allTest rest f
+
+def anyTest {X : Type u} (xs : List X) (f : X → Bool) : Bool :=
+  match xs with
+  | [] => false
+  | x :: rest => f x || anyTest rest f
+
+theorem allTest_iff {X : Type u} (xs : List X) (f : X → Bool) :
+    allTest xs f = true ↔ ∀ x, x ∈ xs → f x = true := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro _ _ m
+      cases m
+    · intro _
+      rfl
+  | cons x xs ih =>
+    constructor
+    · intro h y m
+      have parts := (band (f x) (allTest xs f)).mp h
+      cases m with
+      | head => exact parts.1
+      | tail _ t => exact ih.mp parts.2 y t
+    · intro h
+      exact (band _ _).mpr ⟨h x List.mem_cons_self,
+        ih.mpr (fun y m => h y (List.Mem.tail _ m))⟩
+
+theorem anyTest_iff {X : Type u} (xs : List X) (f : X → Bool) :
+    anyTest xs f = true ↔ ∃ x, x ∈ xs ∧ f x = true := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h; cases h
+    · intro h; obtain ⟨_,m,_⟩ := h; cases m
+  | cons x xs ih =>
+    constructor
+    · intro h
+      cases (bor (f x) (anyTest xs f)).mp h with
+      | inl hx => exact ⟨x,List.mem_cons_self,hx⟩
+      | inr ht =>
+        obtain ⟨y,m,hy⟩ := ih.mp ht
+        exact ⟨y,List.Mem.tail _ m,hy⟩
+    · intro h
+      obtain ⟨y,m,hy⟩ := h
+      apply (bor _ _).mpr
+      cases m with
+      | head => exact Or.inl hy
+      | tail _ t => exact Or.inr (ih.mpr ⟨y,t,hy⟩)
+
+def allowed (gs : List Condition) (c : Cell) : Bool :=
+  allTest gs (fun s => !s.universal || !s.pattern c)
+
+def consistent (gs : List Condition) : Bool :=
+  allTest gs (fun s => s.universal ||
+    anyTest cells (fun c => allowed gs c && s.pattern c))
+
+theorem present_allowed {gs : List Condition} {present : Cell → Prop}
+    (h : AllSat present gs) {c : Cell} (pc : present c) :
+    allowed gs c = true := by
+  apply (allTest_iff _ _).mpr
+  intro s ms
+  cases hu : s.universal with
+  | false => rfl
+  | true =>
+    have hs := h s ms
+    unfold Sat at hs
+    rw [hu] at hs
+    rw [hs c pc]
+    rfl
+
+theorem consistent_of_model {gs : List Condition} {present : Cell → Prop}
+    (h : AllSat present gs) : consistent gs = true := by
+  apply (allTest_iff _ _).mpr
+  intro s ms
+  cases hu : s.universal with
+  | true => rfl
+  | false =>
+    have hs := h s ms
+    unfold Sat at hs
+    rw [hu] at hs
+    obtain ⟨c,pc,pat⟩ := hs
+    have existsCell : anyTest cells (fun c => allowed gs c && s.pattern c) = true :=
+      (anyTest_iff _ _).mpr ⟨c,cells_complete c,(band _ _).mpr ⟨present_allowed h pc,pat⟩⟩
+    rw [existsCell]
+    rfl
+
+theorem allowed_model {gs : List Condition} (h : consistent gs = true) :
+    AllSat (fun c => allowed gs c = true) gs := by
+  intro s ms
+  unfold Sat
+  cases hu : s.universal with
+  | true =>
+    intro c hc
+    have hs := (allTest_iff _ _).mp hc s ms
+    rw [hu] at hs
+    cases hp : s.pattern c with
+    | false => rfl
+    | true =>
+      rw [hp] at hs
+      cases hs
+  | false =>
+    have hs := (allTest_iff _ _).mp h s ms
+    rw [hu] at hs
+    have he : anyTest cells (fun c => allowed gs c && s.pattern c) = true := hs
+    obtain ⟨c,_,pat⟩ := (anyTest_iff _ _).mp he
+    exact ⟨c,(band _ _).mp pat⟩
+
+theorem consistent_iff_model (gs : List Condition) :
+    consistent gs = true ↔ ∃ profile : Cell → Bool,
+      AllSat (fun c => profile c = true) gs :=
+  ⟨fun h => ⟨allowed gs,allowed_model h⟩,
+   fun h => by obtain ⟨_,m⟩ := h; exact consistent_of_model m⟩
+
+theorem opposite_sat {present : Cell → Prop} (s : Condition)
+    (p : Sat present s) (n : Sat present (flip s)) : False := by
+  cases s with
+  | mk u pattern =>
+    cases u with
+    | false =>
+      change (∃ c, present c ∧ pattern c = true) at p
+      change (∀ c, present c → pattern c = false) at n
+      obtain ⟨c,hc,hp⟩ := p
+      have hn := n c hc
+      rw [hp] at hn
+      cases hn
+    | true =>
+      change (∀ c, present c → pattern c = false) at p
+      change (∃ c, present c ∧ pattern c = true) at n
+      obtain ⟨c,hc,hn⟩ := n
+      have hp := p c hc
+      rw [hn] at hp
+      cases hp
+
+-- Use the Bool recursor directly; this does not rewrite propositions by extensionality.
+theorem bool_elim_eq (b : Bool) (P : Prop)
+    (onFalse : b = false → P) (onTrue : b = true → P) : P :=
+  Bool.rec (motive := fun v => (v = false → P) → (v = true → P) → P)
+    (fun f _ => f rfl) (fun _ t => t rfl) b onFalse onTrue
+
+theorem occupied_pattern_split (profile pattern : Cell → Bool) :
+    (∃ c, profile c = true ∧ pattern c = true) ∨
+    (∀ c, profile c = true → pattern c = false) :=
+  bool_elim_eq (anyTest cells (fun c => profile c && pattern c)) _
+    (fun h => Or.inr (fun c pc =>
+      bool_elim_eq (pattern c) _ (fun hp => hp) (fun hp =>
+        let htrue := (anyTest_iff cells (fun k => profile k && pattern k)).mpr
+          ⟨c,cells_complete c,(band _ _).mpr ⟨pc,hp⟩⟩
+        False.elim (Bool.noConfusion (h.symm.trans htrue)))))
+    (fun h => by
+      obtain ⟨c,_,hc⟩ := (anyTest_iff _ _).mp h
+      exact Or.inl ⟨c,(band _ _).mp hc⟩)
+
+theorem sat_split (profile : Cell → Bool) (s : Condition) :
+    Sat (fun c => profile c = true) s ∨ Sat (fun c => profile c = true) (flip s) :=
+  match s with
+  | ⟨false, pattern⟩ => occupied_pattern_split profile pattern
+  | ⟨true, pattern⟩ => (occupied_pattern_split profile pattern).elim Or.inr Or.inl
+
+def Valid (extra : List Condition) (a b c : Condition) : Prop :=
+  ∀ profile : Cell → Bool, AllSat (fun k => profile k = true) extra →
+    Sat (fun k => profile k = true) a → Sat (fun k => profile k = true) b →
+    Sat (fun k => profile k = true) c
+
+def validTest (extra : List Condition) (a b c : Condition) : Bool :=
+  !(consistent (a :: b :: flip c :: extra))
+
+theorem validTest_iff (extra : List Condition) (a b c : Condition) :
+    validTest extra a b c = true ↔ Valid extra a b c := by
+  constructor
+  · intro tested profile he ha hb
+    cases sat_split profile c with
+    | inl hc => exact hc
+    | inr hn =>
+      have hall : AllSat (fun k => profile k = true) (a :: b :: flip c :: extra) := by
+        intro s hs
+        cases hs with
+        | head => exact ha
+        | tail _ t =>
+          cases t with
+          | head => exact hb
+          | tail _ t =>
+            cases t with
+            | head => exact hn
+            | tail _ t => exact he s t
+      have bad := consistent_of_model hall
+      unfold validTest at tested
+      rw [bad] at tested
+      cases tested
+  · intro valid
+    unfold validTest
+    cases bad : consistent (a :: b :: flip c :: extra) with
+    | false => rfl
+    | true =>
+      have hm := allowed_model bad
+      have ha := hm a List.mem_cons_self
+      have hb := hm b (List.Mem.tail _ List.mem_cons_self)
+      have hn := hm (flip c) (List.Mem.tail _ (List.Mem.tail _ List.mem_cons_self))
+      have he : AllSat (fun k => allowed (a :: b :: flip c :: extra) k = true) extra :=
+        fun s hs => hm s (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ hs)))
+      exact False.elim (opposite_sat c (valid _ he ha hb) hn)
+
+def major (fig : Figure) (f : Form) : Condition :=
+  match fig with
+  | .first | .third => categorical f .m .p
+  | .second | .fourth => categorical f .p .m
+
+def minor (fig : Figure) (f : Form) : Condition :=
+  match fig with
+  | .first | .second => categorical f .s .m
+  | .third | .fourth => categorical f .m .s
+
+def inhabitedTerm (t : Term) : Condition := ⟨false,termValue t⟩
+def nonemptyTerms : List Condition := [inhabitedTerm .s,inhabitedTerm .m,inhabitedTerm .p]
+
+def moodTest (extra : List Condition) (fig : Figure) (a b c : Form) : Bool :=
+  validTest extra (major fig a) (minor fig b) (categorical c .s .p)
+
+theorem moodTest_iff (extra : List Condition) (fig : Figure) (a b c : Form) :
+    moodTest extra fig a b c = true ↔
+      Valid extra (major fig a) (minor fig b) (categorical c .s .p) :=
+  validTest_iff _ _ _ _
+
+def forms : List Form := [.A,.E,.I,.O]
+def moods : List (Form × Form × Form) :=
+  forms.flatMap fun a => forms.flatMap fun b => forms.map fun c => (a,b,c)
+
+def selectList {X : Type u} (xs : List X) (f : X → Bool) : List X :=
+  match xs with
+  | [] => []
+  | x :: rest => match f x with
+    | true => x :: selectList rest f
+    | false => selectList rest f
+
+def goodMoods (extra : List Condition) (fig : Figure) : List (Form × Form × Form) :=
+  selectList moods (fun m => moodTest extra fig m.1 m.2.1 m.2.2)
+
+-- Eight complete finite computations (64 moods in each figure).
+theorem first_plain : goodMoods [] .first =
+    [(.A,.A,.A),(.A,.I,.I),(.E,.A,.E),(.E,.I,.O)] := by decide
+
+theorem second_plain : goodMoods [] .second =
+    [(.A,.E,.E),(.A,.O,.O),(.E,.A,.E),(.E,.I,.O)] := by decide
+
+theorem third_plain : goodMoods [] .third =
+    [(.A,.I,.I),(.E,.I,.O),(.I,.A,.I),(.O,.A,.O)] := by decide
+
+theorem fourth_plain : goodMoods [] .fourth =
+    [(.A,.E,.E),(.E,.I,.O),(.I,.A,.I)] := by decide
+
+theorem first_inhabited : goodMoods nonemptyTerms .first =
+    [(.A,.A,.A),(.A,.A,.I),(.A,.I,.I),(.E,.A,.E),(.E,.A,.O),(.E,.I,.O)] := by decide
+
+theorem second_inhabited : goodMoods nonemptyTerms .second =
+    [(.A,.E,.E),(.A,.E,.O),(.A,.O,.O),(.E,.A,.E),(.E,.A,.O),(.E,.I,.O)] := by decide
+
+theorem third_inhabited : goodMoods nonemptyTerms .third =
+    [(.A,.A,.I),(.A,.I,.I),(.E,.A,.O),(.E,.I,.O),(.I,.A,.I),(.O,.A,.O)] := by decide
+
+theorem fourth_inhabited : goodMoods nonemptyTerms .fourth =
+    [(.A,.A,.I),(.A,.E,.E),(.A,.E,.O),(.E,.A,.O),(.E,.I,.O),(.I,.A,.I)] := by decide
+
+-- All triples of A/E/I/O occur in the finite enumeration.
+theorem moods_complete (a b c : Form) : (a,b,c) ∈ moods := by
+  cases a <;> cases b <;> cases c
+  · exact List.mem_cons_self
+  · exact List.Mem.tail _ (List.mem_cons_self)
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  · exact List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.mem_cons_self)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem filtered_member_iff {X : Type u} (xs : List X) (f : X → Bool) (x : X) :
+    x ∈ selectList xs f ↔ x ∈ xs ∧ f x = true := by
+  induction xs with
+  | nil =>
+    constructor
+    · intro h
+      cases h
+    · intro h
+      exact nomatch h.1
+  | cons y ys ih =>
+    unfold selectList
+    cases h : f y with
+    | true =>
+      constructor
+      · intro m
+        cases m with
+        | head => exact ⟨List.mem_cons_self,h⟩
+        | tail _ t =>
+          have hp := ih.mp t
+          exact ⟨List.Mem.tail _ hp.1,hp.2⟩
+      · intro m
+        obtain ⟨hm,hx⟩ := m
+        cases hm with
+        | head => exact List.mem_cons_self
+        | tail _ t => exact List.Mem.tail _ (ih.mpr ⟨t,hx⟩)
+    | false =>
+      constructor
+      · intro m
+        have hm := ih.mp m
+        exact ⟨List.Mem.tail _ hm.1,hm.2⟩
+      · intro m
+        obtain ⟨hm,hx⟩ := m
+        cases hm with
+        | head =>
+          rw [h] at hx
+          cases hx
+        | tail _ t => exact ih.mpr ⟨t,hx⟩
+
+theorem complete_mood_table (extra : List Condition) (fig : Figure) (a b c : Form) :
+    (a,b,c) ∈ goodMoods extra fig ↔
+      Valid extra (major fig a) (minor fig b) (categorical c .s .p) := by
+  constructor
+  · intro h
+    exact (moodTest_iff _ _ _ _ _).mp
+      ((filtered_member_iff moods (fun m => moodTest extra fig m.1 m.2.1 m.2.2) (a,b,c)).mp h).2
+  · intro h
+    exact (filtered_member_iff moods (fun m => moodTest extra fig m.1 m.2.1 m.2.2) (a,b,c)).mpr
+      ⟨moods_complete a b c,(moodTest_iff _ _ _ _ _).mpr h⟩
+
+-- Every interpreted domain with a faithful occupancy profile transfers its
+-- actual categorical assertions in both directions.
+def SatOn {X : Type u} (interpret : X → Cell) (s : Condition) : Prop :=
+  match s.universal with
+  | true => ∀ x, s.pattern (interpret x) = false
+  | false => ∃ x, s.pattern (interpret x) = true
+
+theorem occupancy_transfer {X : Type u} (interpret : X → Cell) (profile : Cell → Bool)
+    (faithful : ∀ c, profile c = true ↔ ∃ x, interpret x = c)
+    (s : Condition) : Sat (fun c => profile c = true) s ↔ SatOn interpret s := by
+  unfold Sat SatOn
+  cases hu : s.universal with
+  | true =>
+    constructor
+    · intro h x
+      exact h (interpret x) ((faithful _).mpr ⟨x,rfl⟩)
+    · intro h c pc
+      obtain ⟨x,eq⟩ := (faithful c).mp pc
+      exact eq ▸ h x
+  | false =>
+    constructor
+    · intro h
+      obtain ⟨c,pc,hc⟩ := h
+      obtain ⟨x,eq⟩ := (faithful c).mp pc
+      exact ⟨x,eq.symm ▸ hc⟩
+    · intro h
+      obtain ⟨x,hx⟩ := h
+      exact ⟨interpret x,(faithful _).mpr ⟨x,rfl⟩,hx⟩
+
+theorem valid_on_interpreted_domain {X : Type u} (interpret : X → Cell)
+    (profile : Cell → Bool) (faithful : ∀ c, profile c = true ↔ ∃ x, interpret x = c)
+    {extra : List Condition} {a b c : Condition}
+    (valid : Valid extra a b c)
+    (ex : ∀ s, s ∈ extra → SatOn interpret s)
+    (ha : SatOn interpret a) (hb : SatOn interpret b) : SatOn interpret c :=
+  (occupancy_transfer interpret profile faithful c).mp
+    (valid profile (fun s m => (occupancy_transfer interpret profile faithful s).mpr (ex s m))
+      ((occupancy_transfer interpret profile faithful a).mpr ha)
+      ((occupancy_transfer interpret profile faithful b).mpr hb))
+
+-- The canonical profile is itself realized by its occupied cells.
+theorem profile_realized (profile : Cell → Bool) (c : Cell) :
+    profile c = true ↔ ∃ x : {k : Cell // profile k = true}, x.val = c := by
+  constructor
+  · intro h
+    exact ⟨⟨c,h⟩,rfl⟩
+  · intro h
+    obtain ⟨⟨k,hk⟩,eq⟩ := h
+    exact eq ▸ hk
+
+theorem invalid_mood_witness (extra : List Condition) (fig : Figure) (a b c : Form)
+    (h : moodTest extra fig a b c = false) :
+    ∃ profile : Cell → Bool,
+      AllSat (fun k => profile k = true) extra ∧
+      Sat (fun k => profile k = true) (major fig a) ∧
+      Sat (fun k => profile k = true) (minor fig b) ∧
+      Sat (fun k => profile k = true) (flip (categorical c .s .p)) := by
+  unfold moodTest validTest at h
+  let gs := major fig a :: minor fig b :: flip (categorical c .s .p) :: extra
+  have consistentTrue : consistent gs = true := by
+    change (!(consistent gs)) = false at h
+    cases eq : consistent gs with
+    | true => rfl
+    | false => rw [eq] at h; cases h
+  have hm := allowed_model consistentTrue
+  exact ⟨allowed gs,
+    fun s hs => hm s (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ hs))),
+    hm _ List.mem_cons_self, hm _ (List.Mem.tail _ List.mem_cons_self),
+    hm _ (List.Mem.tail _ (List.Mem.tail _ List.mem_cons_self))⟩
+
+#print axioms rejection_incompatible
+#print axioms rule_transport
+#print axioms decisive_sound_rule_no_witness
+#print axioms no_witness_yields_double_negation
+#print axioms no_witness_yields_sound_for_stable
+#print axioms local_dne_iff_reverse_contrapositive
+#print axioms em_iff_dne
+#print axioms double_negated_split
+#print axioms Access
+#print axioms access_refl
+#print axioms access_trans
+#print axioms Atom
+#print axioms KNeg
+#print axioms atom_persistent
+#print axioms kneg_persistent
+#print axioms kripke_no_joint
+#print axioms atom_root_absent
+#print axioms atom_root_neg_absent
+#print axioms root_double_negated
+#print axioms root_split_fails
+#print axioms root_dne_fails
+#print axioms neg
+#print axioms disj
+#print axioms conj
+#print axioms Designated
+#print axioms Both
+#print axioms Neither
+#print axioms FalseOnly
+#print axioms both_designated
+#print axioms falseonly_not_designated
+#print axioms explosion_fails
+#print axioms fde_split_fails
+#print axioms object_neg_not_decisive
+#print axioms support_neg_involutive
+#print axioms classical_complement_exclusive
+#print axioms classical_complement_exhaustive
+#print axioms classical_dne
+#print axioms cells
+#print axioms cells_complete
+#print axioms termValue
+#print axioms categorical
+#print axioms flip
+#print axioms Sat
+#print axioms AllSat
+#print axioms band
+#print axioms bor
+#print axioms allTest
+#print axioms anyTest
+#print axioms allTest_iff
+#print axioms anyTest_iff
+#print axioms allowed
+#print axioms consistent
+#print axioms present_allowed
+#print axioms consistent_of_model
+#print axioms allowed_model
+#print axioms consistent_iff_model
+#print axioms opposite_sat
+#print axioms bool_elim_eq
+#print axioms occupied_pattern_split
+#print axioms sat_split
+#print axioms Valid
+#print axioms validTest
+#print axioms validTest_iff
+#print axioms major
+#print axioms minor
+#print axioms inhabitedTerm
+#print axioms nonemptyTerms
+#print axioms moodTest
+#print axioms moodTest_iff
+#print axioms forms
+#print axioms moods
+#print axioms selectList
+#print axioms goodMoods
+#print axioms first_plain
+#print axioms second_plain
+#print axioms third_plain
+#print axioms fourth_plain
+#print axioms first_inhabited
+#print axioms second_inhabited
+#print axioms third_inhabited
+#print axioms fourth_inhabited
+#print axioms moods_complete
+#print axioms filtered_member_iff
+#print axioms complete_mood_table
+#print axioms SatOn
+#print axioms occupancy_transfer
+#print axioms valid_on_interpreted_domain
+#print axioms profile_realized
+#print axioms invalid_mood_witness
+
+end WaslFasl.PriorLogic
+
 -- قبلي −١، الخلف والضرورة
 
 namespace WaslFasl.PriorMinusOne

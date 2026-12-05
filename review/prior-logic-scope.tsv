@@ -1,0 +1,14 @@
+Lean	موضع في النص المرشح (ليس مرساة وورد)	وجه التحقق
+WaslFasl.PriorLogic.rejection_incompatible, decisive_sound_rule_no_witness, no_witness_yields_double_negation, no_witness_yields_sound_for_stable	المبرهنة ١	رد شاهد النقض والفرق بين رفع الرد والاسترداد الموجب
+WaslFasl.PriorLogic.rule_transport, rejection_incompatible	المبرهنة ٢	حفظ الانتقال عند توفر شاهدي نقل المادة والمدلول
+WaslFasl.PriorLogic.em_iff_dne, double_negated_split, local_dne_iff_reverse_contrapositive	المبرهنة ٣	تكافؤ الفصل العام والاسترداد العام مع تمييز نفي النفي
+WaslFasl.PriorLogic.cells_complete	المبرهنة ٤	استيعاب الحالات الثماني بشواهد العضوية البنائية
+WaslFasl.PriorLogic.opposite_sat, occupied_pattern_split, sat_split	المبرهنة ٥	امتناع اجتماع طرفي التقابل واستيفاء الفصل في ملف إشغال ثنائي
+WaslFasl.PriorLogic.present_allowed, consistent_of_model, allowed_model, consistent_iff_model	المبرهنة ٦	ضرورة شرط الخلية المسموحة وكفايته ببناء النموذج
+WaslFasl.PriorLogic.validTest_iff, moodTest_iff, moods_complete, complete_mood_table, invalid_mood_witness	المبرهنة ٧	الفحص الكامل لجميع الصور وشاهد نقض لكل صورة غير صحيحة
+WaslFasl.PriorLogic.first_plain, second_plain, third_plain, fourth_plain	جدول المبرهنة ٧ العمود الأول	الصور الخمس عشرة دون اشتراط وجود كل حد
+WaslFasl.PriorLogic.first_inhabited, second_inhabited, third_inhabited, fourth_inhabited	جدول المبرهنة ٧ العمود الثاني مع الأول	الصور الأربع والعشرون مع وجود الحدود الثلاثة
+WaslFasl.PriorLogic.occupancy_transfer, valid_on_interpreted_domain, profile_realized	المبرهنة ٨	نقل الحكم إلى المجال عند تحقق المطابقة وبناء مجال من الخلايا المشغولة
+WaslFasl.PriorLogic.classical_complement_exclusive, classical_complement_exhaustive, classical_dne	جدول التقابل الدلالة الثنائية	امتناع الاجتماع والفصل والنفي المكرر للقيمتين
+WaslFasl.PriorLogic.access_refl, access_trans, atom_persistent, kneg_persistent, kripke_no_joint, root_split_fails, root_dne_fails	جدول التقابل دلالة الامتداد	نموذج امتداد معين يحفظ منع الاجتماع ويخفق فيه الفصل والاسترداد العام
+WaslFasl.PriorLogic.both_designated, object_neg_not_decisive, explosion_fails, fde_split_fails, support_neg_involutive	جدول التقابل دلالة التأييد والمعارضة	تعيين اختلاف النفي التبادلي وعدم الانفجار وإخفاق الفصل في الدلالة الأربع
