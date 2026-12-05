@@ -18097,3 +18097,101 @@ theorem nonpositive_variation :
   cases k <;> decide
 
 end WaslFasl.PreliminariesZeroImplicitAudit
+
+namespace EpistemicDirectClosure
+
+inductive Status where
+  | accepted | rejected | suspended | graded (n : Nat)
+  deriving DecidableEq
+inductive Ruling where
+  | permits | forbids | suspends | graded (n : Nat)
+  deriving DecidableEq
+inductive State where
+  | a | b
+  deriving DecidableEq
+structure Context where
+  sources : List State
+  target : State
+  deriving DecidableEq
+structure System where
+  content : State → Bool
+  admissible : State → Bool
+  eval : Context → Status
+  transfer : List State → State → Option Ruling
+def Transitional (s : System) : Prop :=
+  ∃ xs y r, s.transfer xs y = some r
+def CoEvalShift (s : System) : Prop :=
+  ∃ xs y, xs ≠ [] ∧ (∀ x ∈ xs, s.admissible x = true) ∧
+    s.eval ⟨xs, y⟩ ≠ s.eval ⟨[], y⟩
+def EpistemicSystem (s : System) : Prop :=
+  (∃ x y, s.content x ≠ s.content y) ∧
+  (∃ x, s.admissible x = true) ∧ CoEvalShift s
+def EntailsTransition (s : System) : Prop :=
+  CoEvalShift s → Transitional s
+theorem theorem_4_from_shift (s : System)
+    (hSys : EpistemicSystem s)
+    (hEntails : EntailsTransition s) : Transitional s := by
+  exact hEntails hSys.2.2
+def Sample : System where
+  content := fun x => match x with | .a => true | .b => false
+  admissible := fun _ => true
+  eval := fun ctx => if ctx.sources.isEmpty then .suspended else .accepted
+  transfer := fun xs _ => if xs.isEmpty then none else some .permits
+theorem sample_satisfies_all :
+    EpistemicSystem Sample ∧ EntailsTransition Sample ∧ Transitional Sample := by
+  refine ⟨?_, ?_, ?_⟩
+  · refine ⟨⟨.a, .b, by decide⟩, ⟨.a, rfl⟩, ⟨[.a], .b, ?_, ?_, ?_⟩⟩
+    · intro h
+      exact nomatch h
+    · intro _ _
+      rfl
+    · decide
+  · intro _
+    exact ⟨[.a], .b, .permits, rfl⟩
+  · exact ⟨[.a], .b, .permits, rfl⟩
+
+/-- Exact strength of the new external bridge on epistemic systems. -/
+theorem bridge_equivalent_on_system (s : System) (h : EpistemicSystem s) :
+    EntailsTransition s ↔ Transitional s := by
+  exact ⟨fun hb => hb h.2.2, fun ht _ => ht⟩
+
+theorem universal_bridge_equivalent :
+    (∀ s, EpistemicSystem s → EntailsTransition s) ↔
+    (∀ s, EpistemicSystem s → Transitional s) := by
+  exact ⟨fun h s hs => (h s hs) hs.2.2, fun h s hs _ => h s hs⟩
+
+end EpistemicDirectClosure
+
+namespace WaslFasl.PreliminariesZeroImplicitAudit
+
+/-- Where a law is itself available as an inference rule on admitted
+acceptance premises, the conclusion is obtained by applying that rule.
+No native transfer field is used. -/
+theorem consequence_applies_to_admitted_source {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (ps : List State) (target : State)
+    (admission : ∀ k, admitted k ps)
+    (law : LawConsequence accepted ps target) :
+    ∀ k, (∀ x, x ∈ ps → accepted k x) →
+      admitted k ps ∧ accepted k target :=
+  fun k hs => ⟨admission k, law k hs⟩
+
+/-- Applying an available consequence is possible in the synchronized
+branch, but that application does not establish a permission forced
+by all source interpretations. -/
+theorem synchronized_application_and_permission_distinct {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (allAdm : AllCandidateBundlesAdmitted admitted)
+    (sync : SynchronizedCriterion accepted)
+    (ps : List State) (target : State) (hc : Candidate ps target) :
+    (∀ k, (∀ x, x ∈ ps → accepted k x) →
+      admitted k ps ∧ accepted k target) ∧
+    (∀ k, ¬ ForcedPermission admitted accepted k ps target) :=
+  ⟨consequence_applies_to_admitted_source admitted accepted ps target
+      (fun k => allAdm k ps target hc)
+      (synchronized_yields_consequence accepted sync ps target hc),
+    fun k => compatibility_does_not_force_permission admitted accepted k ps target⟩
+
+end WaslFasl.PreliminariesZeroImplicitAudit
