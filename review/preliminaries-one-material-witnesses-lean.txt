@@ -1,0 +1,249 @@
+namespace WaslFasl.PreliminariesOneMaterialWitnesses
+open WaslFasl.ArityAndErasureAudit
+open WaslFasl.PreliminariesOneRankedSource
+
+structure EarlierCalculus where
+  Claim : Type
+  Rule : Type
+  Token : Type
+  base : Claim → Prop
+  premise : Rule → Claim → Prop
+  result : Rule → Claim
+  inputs : Token → Claim → Prop
+  output : Token → Claim
+  rank : Token → Nat
+
+abbrev old (k : EarlierCalculus) (b : k.Claim → Prop) (c : k.Claim) : Prop :=
+  PriorProof b k.premise k.result c
+
+abbrev extended (k : EarlierCalculus) (b : k.Claim → Prop)
+    (n : Nat) (c : k.Claim) : Prop :=
+  RankedUse b k.premise k.result k.inputs k.output k.rank n c
+
+def LocalDerivations (k : EarlierCalculus) : Prop :=
+  ∀ t, extended k (fun c => k.base c ∨ k.inputs t c) (k.rank t) (k.output t)
+
+def Preserves (k : EarlierCalculus) : Prop :=
+  ∀ n (ctx : k.Claim → Prop) c,
+    extended k (fun x => k.base x ∨ ctx x) n c →
+    old k (fun x => k.base x ∨ ctx x) c
+
+def EstablishedMaterials (k : EarlierCalculus) : Prop :=
+  ∀ t, (∀ c, ¬ k.inputs t c) → old k k.base (k.output t)
+
+def RecoversActualSources (k : EarlierCalculus) : Prop :=
+  ∀ (roots : k.Claim → Prop), (∀ c, k.base c → old k roots c) →
+    LocalDerivations k → ∀ (n : Nat) (I : Type) (claim : I → k.Claim),
+    (∀ i, extended k (fun c => k.base c ∨ False) n (claim i)) →
+    ∀ i, old k roots (claim i)
+
+theorem actual_family_recovers_roots (k : EarlierCalculus) :
+    RecoversActualSources k := by
+  intro roots basis cert n I claim proofs i
+  have prior := erase_ranked_uses_in_every_context cert n
+    (fun _ => False) (claim i) (proofs i)
+  apply substitute_prior_base (proof := prior)
+  intro c h
+  cases h with
+  | inl hb => exact basis c hb
+  | inr hf => exact False.elim hf
+
+inductive EvidenceRole : Type where
+  | material
+  | coverage
+  | failure
+  | refutation
+
+theorem all_roles_iff_each_actual_source (I : Type)
+    (role : I → EvidenceRole) (supported : I → Prop) :
+    (∀ i, supported i) ↔
+      (∀ i, role i = .material → supported i) ∧
+      (∀ i, role i = .coverage → supported i) ∧
+      (∀ i, role i = .failure → supported i) ∧
+      (∀ i, role i = .refutation → supported i) := by
+  constructor
+  · intro all
+    exact ⟨fun i _ => all i, fun i _ => all i,
+      fun i _ => all i, fun i _ => all i⟩
+  · intro separate i
+    cases h : role i with
+    | material => exact separate.1 i h
+    | coverage => exact separate.2.1 i h
+    | failure => exact separate.2.2.1 i h
+    | refutation => exact separate.2.2.2 i h
+
+def CoverageLaw : Prop :=
+  ∀ (Case Branch : Type) (domain law : Case → Prop) (failure : Branch → Case → Prop),
+    ((∀ x, domain x → law x ∨ ∃ b, failure b x) →
+      ∀ x, domain x → ¬ law x → (∀ b, ¬ failure b x) → False) ∧
+    ((∀ b x, domain x → failure b x → False) →
+      ((∀ x, domain x → law x ∨ ∃ b, failure b x) ↔
+        (∀ x, domain x → law x)))
+
+def FailureLaw : Prop :=
+  ∀ (Case Condition : Type) (law : Case → Prop) (conditions : Condition → Case → Prop),
+    (∀ x, law x → ∀ j, conditions j x) →
+      ∀ x, (∃ j, ¬ conditions j x) → ¬ law x
+
+-- The eight expressions below are stated using the previous calculus and
+-- actual rule derivations. Their proofs precede the introduction of any
+-- of the eight name tokens. They are metatheoretic laws, not claims that
+-- an arbitrary purported coverage or failure witness is already proved.
+inductive MaterialKind : Type where
+  | language
+  | material
+  | coverage
+  | failure
+  | independence
+  | deletion
+  | preservation
+  | star
+
+def ExpandedMaterial : MaterialKind → Prop
+  | .language =>
+      ∀ (k : EarlierCalculus) (t : k.Token) (n : Nat),
+        n ≤ k.rank t → ¬ k.rank t < n
+  | .material =>
+      ∀ k : EarlierCalculus, LocalDerivations k → EstablishedMaterials k
+  | .coverage => CoverageLaw ∧ ¬ (∀ p q : Prop, ¬ q → p)
+  | .failure => FailureLaw
+  | .independence =>
+      (∀ k : EarlierCalculus, RecoversActualSources k) ∧
+      (∀ (I : Type) (role : I → EvidenceRole) (supported : I → Prop),
+        (∀ i, supported i) ↔
+          (∀ i, role i = .material → supported i) ∧
+          (∀ i, role i = .coverage → supported i) ∧
+          (∀ i, role i = .failure → supported i) ∧
+          (∀ i, role i = .refutation → supported i))
+  | .deletion => ∀ k : EarlierCalculus, LocalDerivations k → Preserves k
+  | .preservation =>
+      ∀ k : EarlierCalculus,
+        (Preserves k ↔ LocalDerivations k) ∧
+        (∀ n (ctx : k.Claim → Prop) c,
+          old k (fun x => k.base x ∨ ctx x) c →
+          extended k (fun x => k.base x ∨ ctx x) n c)
+  | .star =>
+      ∀ k : EarlierCalculus, LocalDerivations k →
+        EstablishedMaterials k ∧ RecoversActualSources k ∧ Preserves k
+
+theorem expanded_material_proof (kind : MaterialKind) : ExpandedMaterial kind := by
+  cases kind with
+  | language =>
+    intro k t n h
+    exact Nat.not_lt_of_ge h
+  | material =>
+    intro k cert t nullary
+    exact nullary_material_is_established cert t nullary
+  | coverage =>
+    refine ⟨?_, mere_negative_branch_does_not_establish_positive⟩
+    intro Case Branch domain law failure
+    constructor
+    · intro coverage x hx noLaw noFailure
+      exact coverage_refutes_outside coverage x hx noLaw noFailure
+    · intro refute
+      exact coverage_iff_material_after_refutations refute
+  | failure =>
+    intro Case Condition law conditions necessity x witness
+    obtain ⟨j, h⟩ := witness
+    exact actual_failure_of_condition necessity x j h
+  | independence =>
+    exact ⟨actual_family_recovers_roots, all_roles_iff_each_actual_source⟩
+  | deletion =>
+    intro k cert
+    exact erase_ranked_uses_in_every_context cert
+  | preservation =>
+    intro k
+    constructor
+    · exact exact_contextual_preservation_criterion
+    · intro n ctx c proof
+      exact retain_prior_in_ranked_use k.inputs k.output k.rank n proof
+  | star =>
+    intro k cert
+    exact ⟨fun t h => nullary_material_is_established cert t h,
+      actual_family_recovers_roots k, erase_ranked_uses_in_every_context cert⟩
+
+-- Every element of the actual earlier basis is supported by one of the
+-- eight proved expanded formulas, rather than being granted as an axiom.
+def MaterialBasis (p : Prop) : Prop := ∃ kind, p = ExpandedMaterial kind
+
+theorem material_basis_sound {p : Prop} (h : MaterialBasis p) : p := by
+  obtain ⟨kind, eq⟩ := h
+  rw [eq]
+  exact expanded_material_proof kind
+
+inductive OrdinaryRule : Type where
+  | applyImp (p q : Prop)
+  | join (p q : Prop)
+  | left (p q : Prop)
+  | right (p q : Prop)
+
+def ordinaryPremise : OrdinaryRule → Prop → Prop
+  | .applyImp p q, c => c = p ∨ c = (p → q)
+  | .join p q, c => c = p ∨ c = q
+  | .left p q, c => c = (p ∧ q)
+  | .right p q, c => c = (p ∧ q)
+
+def ordinaryResult : OrdinaryRule → Prop
+  | .applyImp _ q => q
+  | .join p q => p ∧ q
+  | .left p _ => p
+  | .right _ q => q
+
+theorem ordinary_rule_sound (r : OrdinaryRule)
+    (h : ∀ p, ordinaryPremise r p → p) : ordinaryResult r := by
+  cases r with
+  | applyImp p q => exact (h (p → q) (Or.inr rfl)) (h p (Or.inl rfl))
+  | join p q => exact ⟨h p (Or.inl rfl), h q (Or.inr rfl)⟩
+  | left p q => exact (h (p ∧ q) rfl).1
+  | right p q => exact (h (p ∧ q) rfl).2
+
+theorem material_prior_sound {p : Prop}
+    (proof : PriorProof MaterialBasis ordinaryPremise ordinaryResult p) : p := by
+  induction proof with
+  | given h => exact material_basis_sound h
+  | inferred r _ ih => exact ordinary_rule_sound r ih
+
+def introductionRank : MaterialKind → Nat
+  | .language => 1
+  | .material => 2
+  | .coverage => 3
+  | .failure => 4
+  | .independence => 5
+  | .deletion => 6
+  | .preservation => 7
+  | .star => 8
+
+-- These are name tokens only. Their premises are empty because their
+-- actual propositions have already been proved, not because some
+-- material or epistemic prerequisite has been omitted.
+def nameInputs (_ : MaterialKind) (_ : Prop) : Prop := False
+
+theorem eight_explicit_local_derivations :
+    ∀ kind, RankedUse (fun p => MaterialBasis p ∨ nameInputs kind p)
+      ordinaryPremise ordinaryResult nameInputs ExpandedMaterial introductionRank
+      (introductionRank kind) (ExpandedMaterial kind) := by
+  intro kind
+  exact .given (Or.inl ⟨kind, rfl⟩)
+
+theorem every_named_material_has_prior_derivation (kind : MaterialKind) :
+    PriorProof MaterialBasis ordinaryPremise ordinaryResult (ExpandedMaterial kind) :=
+  nullary_material_is_established eight_explicit_local_derivations kind (fun _ h => h)
+
+theorem every_named_material_has_actual_witness (kind : MaterialKind) :
+    ExpandedMaterial kind :=
+  material_prior_sound (every_named_material_has_prior_derivation kind)
+
+-- The positive proof is already present before this reductio. Thus
+-- neither the split nor the refutation is used to assume the material.
+theorem material_split_and_refutation (kind : MaterialKind) :
+    (ExpandedMaterial kind ∨ ¬ ExpandedMaterial kind) ∧
+    (¬ ExpandedMaterial kind → False) := by
+  have prior := every_named_material_has_actual_witness kind
+  exact ⟨Or.inl prior, fun denied => denied prior⟩
+
+theorem no_outside_material_split (kind : MaterialKind)
+    (outsidePositive : ¬ ExpandedMaterial kind)
+    (outsideNegative : ¬ ¬ ExpandedMaterial kind) : False :=
+  outsideNegative outsidePositive
+
+end WaslFasl.PreliminariesOneMaterialWitnesses
