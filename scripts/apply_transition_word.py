@@ -3,7 +3,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
-import re
+import re,json
 from xml.etree import ElementTree as ET
 from apply_arabic_layout import tx
 from apply_verified_edits import source_paragraphs
@@ -59,7 +59,32 @@ def patch(path):
             assert ps[k].find(W+'pPr/'+W+'bidi') is not None
         return ps
     if START in prior:
-        check(old);print('Transition chapter matches source, objection and Heading3 explanation.');return
+        migration=json.loads((ROOT/'review/transition-division-migration.json').read_text(encoding='utf-8'))
+        changes=[]
+        for k,item in migration.items():
+            assert expected[k]==item['new'],k
+            if plain(prior[k])==item['new']:continue
+            assert plain(prior[k])==item['old'],k
+            changes.append(k)
+        if not changes:
+            check(old);print('Transition chapter matches source, objection and Heading3 explanation.');return
+        loc=source_paragraphs(old,set(changes))
+        # Replace only specifically verified old paragraphs; retain their IDs.
+        rendered=ET.fromstring(b'<w:body xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+raw+b'</w:body>')
+        newparas={p.get(W14+'paraId'):p for p in rendered}
+        for k in sorted(changes,key=lambda x:loc[x].start,reverse=True):
+            # Use original XML prefix declarations and the exact rendered fragment.
+            frag=next(x for x in raw.split(b'</w:p>') if b'w14:paraId="'+k.encode()+b'"' in x)+b'</w:p>'
+            old=old[:loc[k].start]+frag+old[loc[k].stop:]
+        check(old)
+        tmp=path.with_suffix('.division.tmp')
+        with ZipFile(path) as z,ZipFile(tmp,'w') as out:
+            out.comment=z.comment
+            for item in z.infolist():out.writestr(copy(item),old if item.filename==DOC else z.read(item.filename))
+        with ZipFile(tmp) as out:assert out.testzip() is None
+        tmp.replace(path)
+        print('Verified concrete division witnesses, migrated existing paragraphs:',len(changes))
+        return
     assert not set(expected)&set(prior)
     loc=source_paragraphs(old,{ANCHOR})[ANCHOR]
     new=old[:loc.start]+raw+old[loc.start:]

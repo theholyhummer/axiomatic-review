@@ -12,6 +12,8 @@ on:
       - 'review/prior-logic-manuscript.md'
       - 'review/preliminaries-four-transition-general-manuscript.md'
       - 'scripts/apply_transition_word.py'
+      - 'scripts/split_qabli_headings.py'
+      - 'review/transition-division-migration.json'
 permissions:
   contents: write
 jobs:

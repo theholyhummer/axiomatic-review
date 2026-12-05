@@ -126,6 +126,8 @@ def patch(path):
     patch_transition(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
+    from split_qabli_headings import patch as patch_qabli_headings
+    patch_qabli_headings(path)
     from normalize_footnote_layout import patch as patch_footnote_layout
     patch_footnote_layout(path)
 

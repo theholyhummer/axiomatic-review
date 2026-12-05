@@ -22716,3 +22716,53 @@ theorem actual_material_not_replaced_by_form {V : Type u}
   actual_application_all (entailment_sound derivation) materials
 
 end WaslFasl.PreliminariesFourTransition.General.Material
+
+namespace WaslFasl.PreliminariesFourTransition.General.Division
+
+-- Explicit exhaustiveness witnesses for the actual structural divisions.
+theorem derivation_exhaustive {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {j : J}
+    (d : Derivation base rule j) :
+    base j ∨ ∃ S, rule S j ∧ (∀ a, S a → Derivation base rule a) := by
+  cases d with
+  | initial h => exact Or.inl h
+  | @transition j S r children => exact Or.inr ⟨S,r,children⟩
+
+theorem path_exhaustive {J : Type u} {edge : J → J → Prop} {a b : J}
+    (h : Path edge a b) :
+    edge a b ∨ ∃ c, Path edge a c ∧ edge c b := by
+  cases h with
+  | single e => exact Or.inl e
+  | @extend a c b p e => exact Or.inr ⟨c,p,e⟩
+
+theorem reach_exhaustive {J : Type u} {edge : J → J → Prop} {a b : J}
+    (h : Reach edge a b) : a = b ∨ Path edge a b := h
+
+theorem no_outside_derivation {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {j : J}
+    (d : Derivation base rule j) (ni : ¬ base j)
+    (nt : ¬ ∃ S, rule S j ∧ (∀ a, S a → Derivation base rule a)) : False :=
+  (derivation_exhaustive d).elim ni nt
+
+-- Exhaust the two constructor cases of a specified Boolean decision,
+-- not the truth of an arbitrary proposition.
+theorem boolean_exhaustive (b : Bool) : b = false ∨ b = true := by
+  cases b with
+  | false => exact Or.inl rfl
+  | true => exact Or.inr rfl
+
+-- No arbitrary excluded middle is needed to evaluate an actual certificate.
+-- The state with no available certificate is handled as a separate implication,
+-- without claiming a decision procedure for the existence of certificates.
+theorem actual_certificate_exhaustive (p pos neg : Prop)
+    (hp : pos → p) (hn : neg → ¬ p) (cert : pos ∨ neg) :
+    (pos ∧ p ∧ ¬ neg) ∨ (neg ∧ ¬ p ∧ ¬ pos) := by
+  cases cert with
+  | inl h => exact Or.inl ⟨h,hp h,fun n => hn n (hp h)⟩
+  | inr h => exact Or.inr ⟨h,hn h,fun q => hn h (hp q)⟩
+
+theorem no_certificate_no_certified_result (pos neg : Prop)
+    (hpos : ¬ pos) (hneg : ¬ neg) : ¬ (pos ∨ neg) :=
+  fun h => h.elim hpos hneg
+
+end WaslFasl.PreliminariesFourTransition.General.Division
