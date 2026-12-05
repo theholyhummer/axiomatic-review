@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/build_title_edition.py'
+      - 'scripts/apply_cover.py'
+      - 'edits/cover.jpg'
       - '.github/workflows/build-title-edition.yml'
 permissions:
   contents: write

@@ -13,7 +13,8 @@ DOC = 'word/document.xml'
 RELS = 'word/_rels/document.xml.rels'
 TYPES = '[Content_Types].xml'
 MEDIA = 'word/media/new-cover.jpg'
-EXPECTED_IMAGE = 'c03688529767b9f601831aee2cf01493c86364d87b723bacd006316f51bb707c'
+EXPECTED_IMAGE = '2557f3e472e152b1775027f89c6b46cfeb757896c8cc2bba842311c9e2d56fd6'
+PREVIOUS_IMAGE = 'c03688529767b9f601831aee2cf01493c86364d87b723bacd006316f51bb707c'
 EXPECTED_OLD = '47b533f6ab68ec720bf834437a47c5119a64daf7268001a6085f393cfc9c5c46'
 NEW = '''<w:p w14:paraId="525B613A" w14:textId="1DCFF732" w:rsidR="00413F2B" w:rsidRPr="00E44153" w:rsidRDefault="00F460C9" w:rsidP="00955BDA"><w:pPr><w:keepNext w:val="0"/><w:keepLines w:val="0"/><w:pageBreakBefore w:val="0"/><w:widowControl w:val="0"/><w:snapToGrid w:val="0"/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:jc w:val="center"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr><w:sectPr w:rsidR="00413F2B" w:rsidRPr="00E44153" w:rsidSect="00413F2B"><w:headerReference w:type="even" r:id="rId9"/><w:headerReference w:type="default" r:id="rId10"/><w:footnotePr><w:pos w:val="beneathText"/><w:numFmt w:val="upperRoman"/><w:numRestart w:val="eachPage"/></w:footnotePr><w:pgSz w:w="10004" w:h="16523"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/><w:pgNumType w:chapSep="emDash"/><w:cols w:space="720"/><w:titlePg/></w:sectPr></w:pPr><w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251909120" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1" wp14:anchorId="4E4AF87A" wp14:editId="6B821AA2"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="6352540" cy="10492105"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="1295046266" name="Book cover" descr="الوصل والفصل"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1295046266" name="Picture 1295046266"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId11"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="6352540" cy="10492105"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p>'''.encode('utf-8')
 
@@ -83,7 +84,9 @@ def verify_existing_parts(original, existing):
         changes = changed_parts(original)
         assert set(existing.namelist()) == set(original.namelist()) | {MEDIA}
         for k in existing.namelist():
-            if k != DOC:
+            if k == MEDIA:
+                assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE, PREVIOUS_IMAGE), k
+            elif k != DOC:
                 assert existing.read(k) == (changes[k] if k in changes else original.read(k)), k
         assert fragment(existing.read(DOC)) == NEW
     else:
@@ -98,25 +101,35 @@ def patch_cover(path):
         raise ValueError('The original must never be changed')
     try:
         with ZipFile(path) as old:
-            if MEDIA in old.namelist():
-                assert fragment(old.read(DOC)) == NEW
-                assert old.read(MEDIA) == image_bytes()
-                return
-            changes = changed_parts(old)
             raw = old.read(DOC)
-            changes[DOC] = cover_xml(raw)
-            assert restore_cover(changes[DOC], raw) == raw
+            already_covered = MEDIA in old.namelist()
+            if already_covered:
+                assert fragment(raw) == NEW
+                current = image_bytes()
+                previous = old.read(MEDIA)
+                if previous == current:
+                    return
+                assert hashlib.sha256(previous).hexdigest() == PREVIOUS_IMAGE
+                changes = {MEDIA: current}
+            else:
+                changes = changed_parts(old)
+                changes[DOC] = cover_xml(raw)
+                assert restore_cover(changes[DOC], raw) == raw
             with ZipFile(staging, 'w', ZIP_DEFLATED) as out:
                 out.comment = old.comment
                 for info in old.infolist():
                     out.writestr(copy(info), changes[info.filename] if info.filename in changes else old.read(info.filename))
-                out.writestr(MEDIA, changes[MEDIA])
+                if not already_covered:
+                    out.writestr(MEDIA, changes[MEDIA])
             with ZipFile(staging) as new:
                 assert new.testzip() is None
                 assert set(new.namelist()) == set(old.namelist()) | {MEDIA}
                 for k in new.namelist():
                     assert new.read(k) == (changes[k] if k in changes else old.read(k)), k
-                assert restore_cover(new.read(DOC), raw) == raw
+                if already_covered:
+                    assert new.read(DOC) == raw
+                else:
+                    assert restore_cover(new.read(DOC), raw) == raw
         staging.replace(path)
         print('Verified exact JPEG SHA256:', EXPECTED_IMAGE)
         print('Verified full-page cover: 10004 x 16523 twips, zero margins, exact 976:1612 aspect ratio.')
