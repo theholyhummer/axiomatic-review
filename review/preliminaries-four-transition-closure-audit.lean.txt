@@ -1,0 +1,165 @@
+namespace WaslFasl.PreliminariesFourTransition.General.Audit
+
+-- No global well-foundedness or finite cardinality is assumed. Accessibility
+-- of the actual target is exactly what uniform evaluation of its dependencies
+-- requires. P is independent of the graph and can be any judgment predicate.
+theorem rooted_evaluation_iff_accessible {N : Type u}
+    (edge : N → N → Prop) (root : N) :
+    Acc edge root ↔
+      (∀ P : N → Prop, (∀ n, (∀ m, edge m n → P m) → P n) → P root) := by
+  constructor
+  · intro h P step
+    induction h with
+    | intro n _ ih => exact step n ih
+  · intro h
+    exact h (Acc edge) (fun n hs => Acc.intro n hs)
+
+-- A real starting material carries independent entitlement, and each real
+-- transition supplies a rule together with its full input positions.
+-- Evaluation gives a derivation and does not require a single numerical rank.
+theorem actual_graph_derivation {N : Type u} {J : Type v}
+    {edge : N → N → Prop} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} (claim : N → J)
+    (localShape : ∀ n, base (claim n) ∨
+      ∃ S, rule S (claim n) ∧ (∀ j, S j →
+        ∃ m, edge m n ∧ claim m = j))
+    {root : N} (access : Acc edge root) : Derivation base rule (claim root) := by
+  apply (rooted_evaluation_iff_accessible edge root).mp access
+    (fun n => Derivation base rule (claim n))
+  intro n prior
+  cases localShape n with
+  | inl b => exact .initial b
+  | inr h =>
+    obtain ⟨S,r,inputs⟩ := h
+    apply Derivation.transition r
+    intro j hj
+    obtain ⟨m,em,eq⟩ := inputs j hj
+    exact eq ▸ prior m em
+
+theorem actual_graph_preserves_entitlement {N : Type u} {J : Type v}
+    {edge : N → N → Prop} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {P : J → Prop} (claim : N → J)
+    (localShape : ∀ n, base (claim n) ∨
+      ∃ S, rule S (claim n) ∧ (∀ j, S j →
+        ∃ m, edge m n ∧ claim m = j))
+    (soundness : Closed base rule P) {root : N} (access : Acc edge root) :
+    P (claim root) :=
+  sound soundness (actual_graph_derivation claim localShape access)
+
+-- The proof of the local transfer obligation is not supplied by the rank.
+-- Failure of that obligation in an actually entitled one-step context is
+-- incompatible with uniform soundness.
+theorem actual_rule_necessary {J : Type u} (rule : (J → Prop) → J → Prop)
+    (P : J → Prop)
+    (uniform : ∀ B : J → Prop, (∀ j, B j → P j) →
+      ∀ j, Derivation B rule j → P j)
+    {S : J → Prop} {j : J} (r : rule S j)
+    (actual : ∀ a, S a → P a) : P j :=
+  (uniform_sound_iff rule P).mpr uniform S j r actual
+
+-- Exact joint completion, with arbitrary target arity and unchanged domain.
+-- Each demanded facet is preserved, including the case of no demanded facets.
+def Joint {V : Type u} {I : Type v} (target : I → V → Prop) : V → Prop :=
+  fun v => ∀ i, target i v
+
+theorem joint_entails_iff {V : Type u} {I : Type v} (D : V → Prop)
+    (G : (V → Prop) → Prop) (target : I → V → Prop) :
+    EntailsAll D G (Joint target) ↔ ∀ i, EntailsAll D G (target i) :=
+  ⟨fun h i v dv hg => h v dv hg i,
+   fun h v dv hg i => h i v dv hg⟩
+
+theorem joint_derivation_iff {V : Type u} {I : Type v} (D : V → Prop)
+    (G : (V → Prop) → Prop) (target : I → V → Prop) :
+    Derivation G (EntailsAll D) (Joint target) ↔
+      ∀ i, Derivation G (EntailsAll D) (target i) :=
+  ⟨fun h i => every_entailment_represented
+      ((joint_entails_iff D G target).mp (entailment_sound h) i),
+   fun h => every_entailment_represented
+      ((joint_entails_iff D G target).mpr (fun i => entailment_sound (h i)))⟩
+
+theorem exact_completion_in_all_contexts {V : Type u} {I : Type v}
+    (D : V → Prop) (original : V → Prop) (facets : I → V → Prop) :
+    (∀ v, D v → (original v ↔ Joint facets v)) ↔
+      (∀ G : (V → Prop) → Prop,
+        EntailsAll D G original ↔ ∀ i, EntailsAll D G (facets i)) := by
+  constructor
+  · intro match G
+    constructor
+    · intro h i v dv hg
+      exact ((match v dv).mp (h v dv hg)) i
+    · intro h v dv hg
+      exact (match v dv).mpr (fun i => h i v dv hg)
+  · intro uniform v dv
+    constructor
+    · intro ho
+      have e : EntailsAll D (fun q => q = original) original :=
+        fun w _ hg => hg original rfl
+      have each := (uniform _).mp e
+      intro i
+      apply each i v dv
+      intro q eq
+      cases eq
+      exact ho
+    · intro hf
+      have each : ∀ i, EntailsAll D (fun q => q = Joint facets) (facets i) :=
+        fun i w _ hg => hg (Joint facets) rfl i
+      apply (uniform _).mpr each v dv
+      intro q eq
+      cases eq
+      exact hf
+
+theorem missing_facet_rejects_claim {V : Type u} {I : Type v}
+    {D : V → Prop} {original : V → Prop} {facets : I → V → Prop}
+    (preserves : ∀ v, D v → original v → Joint facets v)
+    {v : V} (dv : D v) (i : I) (deny : ¬ facets i v) :
+    ¬ original v :=
+  fun originalProof => deny (preserves v dv originalProof i)
+
+-- The source obstruction survives fully entitled premises and a locally
+-- sound transition. It is not an empty-field artifact: all judgments in this
+-- two-judgment system are true, with the full input family defined by p.
+theorem split_system_fully_sound (p : Prop) :
+    Closed (SplitBase p) (SplitRule p) (fun _ => True) :=
+  ⟨fun _ _ => True.intro,fun _ _ _ _ => True.intro⟩
+
+theorem positive_actual_source_iff_em :
+    (∀ (base : Bool → Prop) (rule : (Bool → Prop) → Bool → Prop)
+       (P : Bool → Prop) (j : Bool), Closed base rule P →
+       Derivation base rule j → ∃ s, Source base rule s ∧ P s) ↔
+      (∀ p : Prop, p ∨ ¬ p) := by
+  constructor
+  · intro positive p
+    obtain ⟨s,hs,_⟩ := positive (SplitBase p) (SplitRule p) (fun _ => True)
+      false (split_system_fully_sound p) (split_derivation p)
+    exact source_gives_split p ⟨s,hs⟩
+  · intro em base rule P j valid d
+    obtain ⟨s,hs,_⟩ := em_yields_connected_source em d
+    have derivation : Derivation base rule s := by
+      cases hs with
+      | inl b => exact .initial b
+      | inr r =>
+        obtain ⟨S,step,empty⟩ := r
+        exact .transition step (fun a ha => False.elim (empty a ha))
+    exact ⟨s,hs,sound valid derivation⟩
+
+-- On every graph with a genuine local evaluation and explicit initial
+-- boundary, the actual entitlement of every required target facet follows.
+theorem graph_joint_completion {N : Type u} {V : Type v} {I : Type w}
+    {edge : N → N → Prop} {D : V → Prop}
+    {G : (V → Prop) → Prop} (claim : N → V → Prop)
+    (localShape : ∀ n, G (claim n) ∨
+      ∃ S, EntailsAll D S (claim n) ∧
+        (∀ j, S j → ∃ m, edge m n ∧ claim m = j))
+    {root : N} (access : Acc edge root)
+    (original : V → Prop) (facets : I → V → Prop)
+    (sameTarget : ∀ v, D v → (claim root v ↔ original v))
+    (allFacets : ∀ v, D v → (original v ↔ Joint facets v))
+    (actual : ∀ v, D v → ∀ p, G p → p v) :
+    ∀ v, D v → original v ∧ Joint facets v := by
+  have d := actual_graph_derivation claim localShape access
+  have hc := actual_application_all (entailment_sound d) actual
+  intro v dv
+  have ho := (sameTarget v dv).mp (hc v dv)
+  exact ⟨ho,(allFacets v dv).mp ho⟩
+
+end WaslFasl.PreliminariesFourTransition.General.Audit
