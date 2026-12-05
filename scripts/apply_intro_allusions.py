@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Insert the requested short philosophical allusions in the introduction only."""
+"""Apply the authorized introduction additions and their exact-text revisions."""
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
@@ -17,11 +17,17 @@ def patch(path):
     anchors={x['before'] for x in entries}
     assert anchors<=prior.keys()
     loc=source_paragraphs(old,anchors)
-    patches=[];added=set()
+    patches=[];added=set();updated=set()
+    existing={x['id'] for x in entries if x['id'] in prior}
+    existing_loc=source_paragraphs(old,existing) if existing else {}
     for x in entries:
         k=x['id']
         if k in prior:
-            assert plain(prior[k])==x['text'],k
+            if plain(prior[k])!=x['text']:
+                assert plain(prior[k])==x.get('previous'),(k,'unexpected existing introduction text')
+                p=existing_loc[k]
+                patches.append((p.start,p.stop,paragraph(k,x['text'])))
+                updated.add(k)
         else:
             p=loc[x['before']].start
             patches.append((p,p,paragraph(k,x['text'])))
@@ -29,15 +35,15 @@ def patch(path):
     new=splice(old,patches)
     rr,ps=pars(new)
     assert set(ps)==set(prior)|added
-    assert all(ET.tostring(p)==ET.tostring(ps[k]) for k,p in prior.items())
+    assert all(ET.tostring(p)==ET.tostring(ps[k]) for k,p in prior.items() if k not in updated)
     body=list(rr.find(W+'body'))
     for x in entries:
         p=ps[x['id']]
         assert plain(p)==x['text'] and p.find(W+'pPr/'+W+'pStyle').get(W+'val')=='Normal'
         i=body.index(p)
         assert body[i+1].get(W14+'paraId')==x['before']
-    if not added:
-        print('Verified four introductory allusions already present.')
+    if not added and not updated:
+        print('Verified introductory additions already present.')
         return
     tmp=path.with_suffix('.intro.tmp')
     with ZipFile(path) as z,ZipFile(tmp,'w') as out:
@@ -47,4 +53,4 @@ def patch(path):
         assert out.testzip() is None and z.namelist()==out.namelist()
         assert all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
     tmp.replace(path)
-    print('Verified four short introductory allusions at their anchors; exact text, Normal style; all previous paragraphs and other package parts preserved.')
+    print('Verified introductory additions at their anchors; exact text, Normal style; all unrelated paragraphs and package parts preserved.')

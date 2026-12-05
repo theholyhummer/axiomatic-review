@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Check Python syntax before generating Word
+        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py
       - name: Install pinned Lean
         shell: bash
         run: |
