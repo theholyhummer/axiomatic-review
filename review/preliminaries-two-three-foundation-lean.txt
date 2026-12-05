@@ -1,0 +1,64 @@
+
+namespace WaslFasl.PreliminariesDemonstrativeMaterial
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit
+open WaslFasl.PreliminariesTwoGradingReconstruction
+open WaslFasl.PreliminariesTwoGrantNecessity
+
+/-- Alter only positive right assignments, retaining the same judgment
+law on every ancestor of the right under assessment. -/
+def RetainsRightUnderContraction {Node : Type}
+    (law : Criterion Node) (link : Node → Node → Prop) (actual : Profile Node)
+    (target : Node) : Prop :=
+  ∀ candidate : Profile Node, ExactOnAncestors law link target candidate →
+    (∀ item, candidate item = true → actual item = true) →
+    HasRight law candidate target
+
+theorem explicit_failure_of_null_evaluation_gives_actual_origin {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop} {actual : Profile Node}
+    {target ancestor : Node}
+    (necessary : NecessarySource law link)
+    (exactActual : ExactOnAncestors law link target actual)
+    (actualRight : HasRight law actual target)
+    (path : Reaches link ancestor target)
+    (nullMismatch : HasRight law NullProfile ancestor) :
+    Rooted (HasRight law actual) link target := by
+  have actualAncestor := ancestor_right_with_suffix necessary exactActual path .same actualRight
+  exact ⟨ancestor, ⟨actualAncestor, null_right_excludes_source necessary nullMismatch⟩, path⟩
+
+theorem retained_right_has_actual_origin {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop} {actual : Profile Node} {target : Node}
+    (necessary : NecessarySource law link)
+    (exactActual : ExactOnAncestors law link target actual)
+    (actualRight : HasRight law actual target)
+    (retained : RetainsRightUnderContraction law link actual target)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target := by
+  cases split with
+  | inl rooted => exact rooted
+  | inr rootless =>
+    have nullExact := null_exact_without_root necessary exactActual actualRight rootless
+    have nullRight := retained NullProfile nullExact (fun _ impossible => nomatch impossible)
+    exact explicit_failure_of_null_evaluation_gives_actual_origin
+      necessary exactActual actualRight .same nullRight
+
+theorem retained_right_has_actual_origin_inside_the_operative_footprint {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop} {actual : Profile Node} {target : Node}
+    {used : Node → Prop}
+    (necessary : NecessarySource law link)
+    (exactActual : ExactOnAncestors law link target actual)
+    (actualRight : HasRight law actual target)
+    (retained : RetainsRightUnderContraction law link actual target)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target)
+    (retainsSource : ∀ source result, link source result → used result → used source)
+    (targetUsed : used target) :
+    ∃ basis, NonTransferredRight link (HasRight law actual) basis ∧
+      used basis ∧ Reaches link basis target := by
+  obtain ⟨basis, primitive, path⟩ :=
+    retained_right_has_actual_origin necessary exactActual actualRight retained split
+  exact ⟨basis, primitive, used_path_retains_source retainsSource path targetUsed, path⟩
+
+end WaslFasl.PreliminariesDemonstrativeMaterial
