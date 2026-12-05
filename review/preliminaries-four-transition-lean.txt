@@ -164,4 +164,119 @@ theorem diagonal_obstruction {Code : Type u} (halts : Code → Code → Prop)
     rw [h] at bad
     cases bad
 
+
+-- Construct a schedule from a transitive, irreflexive predecessor relation.
+-- Every input occurrence is represented; no later item precedes an earlier one.
+inductive Ordered {J : Type u} (before : J → J → Prop) : List J → Prop where
+  | nil : Ordered before []
+  | cons {a : J} {xs : List J} : Ordered before xs →
+      (∀ z, z ∈ xs → ¬ before z a) → Ordered before (a :: xs)
+
+theorem insert_ordered {J : Type u} {before : J → J → Prop}
+    (irrefl : ∀ a, ¬ before a a)
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (dec : ∀ a b, Decidable (before a b))
+    (x : J) {xs : List J} (o : Ordered before xs) :
+    ∃ ys, Ordered before ys ∧ (∀ z, z ∈ ys ↔ z ∈ x :: xs) := by
+  induction o with
+  | nil =>
+    exact ⟨[x], .cons .nil (fun _ h => nomatch h), fun _ => Iff.rfl⟩
+  | @cons a xs ordered noBack ih =>
+    cases dec x a with
+    | isTrue hxa =>
+      have nb : ∀ z, z ∈ a :: xs → ¬ before z x := by
+        intro z hz hzx
+        cases hz with
+        | head => exact irrefl x (trans x a x hxa hzx)
+        | tail _ ht => exact noBack z ht (trans z x a hzx hxa)
+      exact ⟨x :: a :: xs, .cons (.cons ordered noBack) nb, fun _ => Iff.rfl⟩
+    | isFalse hxa =>
+      obtain ⟨ys, oy, mem⟩ := ih
+      have nb : ∀ z, z ∈ ys → ¬ before z a := by
+        intro z hz
+        have h := (mem z).mp hz
+        cases h with
+        | head => exact hxa
+        | tail _ ht => exact noBack z ht
+      refine ⟨a :: ys, .cons oy nb, ?_⟩
+      intro z
+      constructor
+      · intro hz
+        cases hz with
+        | head => exact List.Mem.tail _ List.mem_cons_self
+        | tail _ ht =>
+          have h := (mem z).mp ht
+          cases h with
+          | head => exact List.mem_cons_self
+          | tail _ h => exact List.Mem.tail _ (List.Mem.tail _ h)
+      · intro hz
+        cases hz with
+        | head => exact List.Mem.tail _ ((mem x).mpr List.mem_cons_self)
+        | tail _ ht =>
+          cases ht with
+          | head => exact List.mem_cons_self
+          | tail _ h =>
+            exact List.Mem.tail _ ((mem z).mpr (List.Mem.tail _ h))
+
+theorem order_finite_list {J : Type u} {before : J → J → Prop}
+    (irrefl : ∀ a, ¬ before a a)
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (dec : ∀ a b, Decidable (before a b))
+    (xs : List J) : ∃ ys, Ordered before ys ∧ (∀ z, z ∈ ys ↔ z ∈ xs) := by
+  induction xs with
+  | nil => exact ⟨[], .nil, fun _ => Iff.rfl⟩
+  | cons x xs ih =>
+    obtain ⟨ys, oy, mem⟩ := ih
+    obtain ⟨zs, oz, memz⟩ := insert_ordered irrefl trans dec x oy
+    refine ⟨zs, oz, ?_⟩
+    intro z
+    constructor
+    · intro hz
+      have h := (memz z).mp hz
+      cases h with
+      | head => exact List.mem_cons_self
+      | tail _ ht => exact List.Mem.tail _ ((mem z).mp ht)
+    · intro hz
+      apply (memz z).mpr
+      cases hz with
+      | head => exact List.mem_cons_self
+      | tail _ ht => exact List.Mem.tail _ ((mem z).mpr ht)
+
+theorem path_concat {J : Type u} {edge : J → J → Prop} {a b c : J}
+    (p : Path edge a b) (q : Path edge b c) : Path edge a c := by
+  induction q with
+  | single h => exact .extend p h
+  | extend _ h ih => exact .extend ih h
+
+theorem finite_acyclic_order {J : Type u} (edge : J → J → Prop)
+    (acyclic : ∀ j, ¬ Path edge j j)
+    (dec : ∀ a b, Decidable (Path edge a b)) (vertices : List J) :
+    ∃ ys, Ordered (Path edge) ys ∧ (∀ z, z ∈ ys ↔ z ∈ vertices) :=
+  order_finite_list acyclic (fun _ _ _ p q => path_concat p q) dec vertices
+
+-- Soundness of the actual syntax tree with a semantic rule and its full context.
+theorem trace_entails {V : Type u} {D : V → Prop} {G : List (V → Prop)}
+    {p : V → Prop}
+    (t : Trace (fun q => q ∈ G) (Entails D) p) : Entails D G p :=
+  trace_sound (fun _ h => premise_entails h)
+    (fun _ _ h hs => compose hs h) t
+
+-- Explicit distinction between semantic support and absence of counterevidence.
+theorem no_counter_recovers_entailment {V : Type u} {D : V → Prop}
+    {G : List (V → Prop)} {p : V → Prop}
+    (dec : ∀ v, Decidable (p v))
+    (h : ¬ ∃ v, D v ∧ (∀ q, q ∈ G → q v) ∧ ¬ p v) :
+    Entails D G p := by
+  intro v dv gv
+  exact recover_from_decision (dec v) (fun np => h ⟨v, dv, gv, np⟩)
+
+-- A failed test of one proof cannot count as a proof of its target's negation.
+theorem local_failure_does_not_supply_rejection {Certificate : Type u}
+    {accepts : Certificate → Prop} {p : Prop}
+    (sound : ∀ c, accepts c → p)
+    (accepted : ∃ c, accepts c) : ¬ (¬ p) := by
+  intro np
+  obtain ⟨c, hc⟩ := accepted
+  exact np (sound c hc)
+
 end WaslFasl.PreliminariesFourTransition
