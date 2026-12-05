@@ -223,6 +223,8 @@ def main():
             if b'w14:paraId="525B613A"' in revised:
                 from apply_type_scale import patch_typography
                 patch_typography(staging_path)
+                from apply_running_heads import patch_running
+                patch_running(staging_path)
             os.replace(staging_path, options.output)
         finally:
             staging_path.unlink(missing_ok=True)

@@ -153,6 +153,8 @@ def main():
         old=restore_cover(existing.read(DOC), prior)
         if is_scaled(existing):
             expected_scaled = scale_xml(DOC, cover_xml(revised) if MEDIA in existing.namelist() else revised)
+            from apply_running_heads import has_running, running_document
+            if has_running(existing): expected_scaled=running_document(expected_scaled)
             assert existing.read(DOC)==expected_scaled, 'Unexpected scaled manuscript'
             old=revised
         legacy = add_title_to_review(prior, legacy=True)
@@ -254,6 +256,8 @@ def main():
         patch_cover(staging)
     from apply_type_scale import patch_typography
     patch_typography(staging)
+    from apply_running_heads import patch_running
+    patch_running(staging)
     staging.replace(SOURCE)
     print('Integrated title into edits/r2-reviewed.docx; sole reviewed Word output.')
     print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())

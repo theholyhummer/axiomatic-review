@@ -7,6 +7,7 @@ on:
       - 'scripts/build_title_edition.py'
       - 'scripts/apply_cover.py'
       - 'scripts/apply_type_scale.py'
+      - 'scripts/apply_running_heads.py'
       - 'scripts/apply_verified_edits.py'
       - 'edits/cover.jpg'
       - '.github/workflows/build-title-edition.yml'
@@ -33,10 +34,11 @@ jobs:
           import sys, os
           from zipfile import ZipFile
           sys.path.insert(0, 'scripts')
-          from apply_type_scale import is_scaled, verify_parts
+          from apply_type_scale import is_scaled
+          from apply_running_heads import has_running, verify_running
           with ZipFile(os.path.join(os.environ['RUNNER_TEMP'],'pre-type-scale.docx')) as before, ZipFile('edits/r2-reviewed.docx') as after:
-              if not is_scaled(before):
-                  verify_parts(before, after)
+              if is_scaled(before) and not has_running(before):
+                  verify_running(before, after)
           PY
           sha256sum -c source/SHA256SUMS
           python3 - <<'PY'

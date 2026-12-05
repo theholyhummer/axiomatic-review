@@ -82,6 +82,18 @@ def changed_parts(z):
 def verify_existing_parts(original, existing):
     from apply_type_scale import is_scaled, scale_xml
     scaled = is_scaled(existing)
+    from apply_running_heads import has_running, running_parts
+    if has_running(existing):
+        changes = changed_parts(original) if MEDIA in existing.namelist() else {}
+        parts = {k:scale_xml(k,changes.get(k,original.read(k))) if scaled else changes.get(k,original.read(k)) for k in original.namelist() if k!=DOC}
+        if MEDIA in changes: parts[MEDIA]=changes[MEDIA]
+        parts.update(running_parts(parts[RELS],parts[TYPES]))
+        assert set(existing.namelist())==set(parts)|{DOC}
+        for k,v in parts.items():
+            if k==MEDIA: assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE,PREVIOUS_IMAGE)
+            else: assert existing.read(k)==v,k
+        if MEDIA in existing.namelist(): assert fragment(existing.read(DOC))==NEW
+        return
     def expected_part(k, raw):
         return scale_xml(k, raw) if scaled else raw
     if MEDIA in existing.namelist():
