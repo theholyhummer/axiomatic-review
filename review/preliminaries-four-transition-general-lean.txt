@@ -311,4 +311,108 @@ theorem opposite_derivations {J : Type u} {base : J → Prop}
     (p : Derivation base rule j) (n : Derivation base rule k) : False :=
   opposite (sound closed p) (sound closed n)
 
+
+-- The unrestricted calculus exactly represents semantic validity when the
+-- rule used is the independently defined semantic consequence relation.
+-- This is a representation theorem, not an existence theorem for entailment.
+theorem every_entailment_represented {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p : V → Prop}
+    (h : EntailsAll D G p) : Derivation G (EntailsAll D) p :=
+  .transition h (fun _ member => .initial member)
+
+theorem exact_semantic_representation {V : Type u} (D : V → Prop)
+    (G : (V → Prop) → Prop) (p : V → Prop) :
+    EntailsAll D G p ↔ Derivation G (EntailsAll D) p :=
+  ⟨every_entailment_represented,entailment_sound⟩
+
+-- Occurrences are represented by the entire route from the target.
+-- Distinct uses of one proposition need not have the same address.
+inductive Occurrence {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (root : J) : J → List J → Prop where
+  | top : Derivation base rule root → Occurrence base rule root root []
+  | child {parent a : J} {tail : List J} {S : J → Prop} :
+      Occurrence base rule root parent tail →
+      rule S parent → (∀ b, S b → Derivation base rule b) →
+      S a → Occurrence base rule root a (parent :: tail)
+
+theorem occurrence_derivation {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {root j : J} {tail : List J}
+    (h : Occurrence base rule root j tail) : Derivation base rule j := by
+  cases h with
+  | top d => exact d
+  | child _ _ children member => exact children _ member
+
+-- Expansion preserves every premise in an arbitrary family. This describes
+-- all available expansions, not a selection by an axiom of choice.
+theorem occurrence_expands {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {root j : J} {tail : List J}
+    (h : Occurrence base rule root j tail) :
+    base j ∨ ∃ S, rule S j ∧ (∀ a, S a →
+      Occurrence base rule root a (j :: tail)) := by
+  cases occurrence_derivation h with
+  | initial hb => exact Or.inl hb
+  | @transition j S r children =>
+    exact Or.inr ⟨S,r,fun _ ha => .child h r children ha⟩
+
+theorem occurrence_expansion_is_ordered {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {root j : J} {tail : List J}
+    (h : Occurrence base rule root j tail) :
+    base j ∨ ∃ S, rule S j ∧ (∀ a, S a →
+      Occurrence base rule root a (j :: tail) ∧
+      AddressEdge (a :: j :: tail) (j :: tail)) := by
+  cases occurrence_expands h with
+  | inl hb => exact Or.inl hb
+  | inr step =>
+    obtain ⟨S,r,children⟩ := step
+    exact Or.inr ⟨S,r,fun a ha => ⟨children a ha,⟨a,rfl⟩⟩⟩
+
+theorem connected_boundary_not_absent {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {j : J} (d : Derivation base rule j) :
+    ¬ ¬ ∃ s, Source base rule s ∧ Reach (GeneralEdge rule) s j := by
+  induction d with
+  | initial hb =>
+    intro deny
+    exact deny ⟨_,Or.inl hb,reach_refl _ _⟩
+  | @transition j S r _ ih =>
+    intro deny
+    have empty : ∀ a, ¬ S a := by
+      intro a ha
+      apply ih a ha
+      intro found
+      obtain ⟨s,hs,path⟩ := found
+      exact deny ⟨s,hs,reach_trans path (Or.inr (.single ⟨S,r,ha⟩))⟩
+    exact deny ⟨j,Or.inr ⟨S,r,empty⟩,reach_refl _ _⟩
+
+-- An unconditional positive source theorem for arbitrary Prop-indexed
+-- premise families would imply excluded middle, even on two judgments.
+def SplitBase (p : Prop) (j : Bool) : Prop := j = true ∧ p
+def SplitRule (p : Prop) (S : Bool → Prop) (j : Bool) : Prop :=
+  j = false ∧ (∀ a, S a ↔ SplitBase p a)
+
+theorem split_derivation (p : Prop) : Derivation (SplitBase p) (SplitRule p) false :=
+  .transition (S := SplitBase p) ⟨rfl,fun _ => Iff.rfl⟩ (fun _ h => .initial h)
+
+theorem source_gives_split (p : Prop) (h : ∃ s, Source (SplitBase p) (SplitRule p) s) :
+    p ∨ ¬ p := by
+  obtain ⟨_,source⟩ := h
+  cases source with
+  | inl hb => exact Or.inl hb.2
+  | inr r =>
+    obtain ⟨_,ruleProof,empty⟩ := r
+    exact Or.inr (fun hp => empty true ((ruleProof.2 true).mpr ⟨rfl,hp⟩))
+
+theorem universal_positive_source_implies_em
+    (positive : ∀ (base : Bool → Prop) (rule : (Bool → Prop) → Bool → Prop)
+      (j : Bool), Derivation base rule j → ∃ s, Source base rule s) :
+    ∀ p : Prop, p ∨ ¬ p :=
+  fun p => source_gives_split p (positive _ _ _ (split_derivation p))
+
+theorem em_yields_connected_source {J : Type u}
+    (em : ∀ p : Prop, p ∨ ¬ p)
+    {base : J → Prop} {rule : (J → Prop) → J → Prop}
+    {j : J} (d : Derivation base rule j) :
+    ∃ s, Source base rule s ∧ Reach (GeneralEdge rule) s j :=
+  connected_source (fun S _ _ => (em (∃ a, S a)).elim Or.inl
+    (fun no => Or.inr (fun a ha => no ⟨a,ha⟩))) d
+
 end WaslFasl.PreliminariesFourTransition.General
