@@ -512,3 +512,6 @@
 - استيفاء البند: proposition-zero-direct-report-20261205 — WaslFasl.ChapterOne.PropositionZero.Reconstruction.original_claim — [proposition-zero-rebuild.md](proposition-zero-rebuild.md).
 
 2599 Lean source declarations audited with no axiom dependencies
+
+ضُبطت القضية صفر إملائيا ووُضعت مستندات انتقالاتها في مواضعها المباشرة في ٤١ فقرة، وحُفظ منطوق الدعوى وترقيمها وشهادة الحصر السابقة، وأعيد فحص الشهادة على مراسي النص المحرر. [التقرير](proposition-zero-citation-polish.md)
+
