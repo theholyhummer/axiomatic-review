@@ -1,0 +1,314 @@
+namespace WaslFasl.PreliminariesFourTransition.General
+
+-- A rule may have an arbitrary family of premises. No enumeration, decidability
+-- of membership, cardinality bound, or well-ordering of the judgments is assumed.
+inductive Derivation {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) : J → Prop where
+  | initial {j : J} : base j → Derivation base rule j
+  | transition {j : J} {S : J → Prop} :
+      rule S j → (∀ a, S a → Derivation base rule a) → Derivation base rule j
+
+def Closed {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (P : J → Prop) : Prop :=
+  (∀ j, base j → P j) ∧
+  (∀ S j, rule S j → (∀ a, S a → P a) → P j)
+
+theorem sound {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {P : J → Prop}
+    (closed : Closed base rule P) {j : J} (d : Derivation base rule j) : P j := by
+  induction d with
+  | initial h => exact closed.1 _ h
+  | transition r _ ih => exact closed.2 _ _ r ih
+
+theorem generated_closed {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) : Closed base rule (Derivation base rule) :=
+  ⟨fun _ h => .initial h, fun _ _ r hs => .transition r hs⟩
+
+-- The least closure property is proved in both directions, rather than added
+-- to the notion of semantic truth. This uses only the two raw constructors.
+theorem derivation_iff_every_closed {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (j : J) :
+    Derivation base rule j ↔ ∀ P : J → Prop, Closed base rule P → P j :=
+  ⟨fun h _ cl => sound cl h, fun h => h _ (generated_closed base rule)⟩
+
+theorem substitute {J : Type u} {base other : J → Prop}
+    {rule : (J → Prop) → J → Prop}
+    (replace : ∀ j, base j → Derivation other rule j)
+    {j : J} (d : Derivation base rule j) : Derivation other rule j :=
+  sound ⟨replace, fun _ _ r hs => .transition r hs⟩ d
+
+-- Uniform necessity is obtained by constructing the raw one-step derivation.
+-- The validity predicate is arbitrary and independent of the constructors.
+theorem uniform_sound_iff {J : Type u} (rule : (J → Prop) → J → Prop)
+    (P : J → Prop) :
+    (∀ S j, rule S j → (∀ a, S a → P a) → P j) ↔
+    (∀ base : J → Prop, (∀ j, base j → P j) →
+       ∀ j, Derivation base rule j → P j) := by
+  constructor
+  · intro localSound base hb j d
+    exact sound ⟨hb,localSound⟩ d
+  · intro global S j r hs
+    exact global S hs j (.transition r (fun a ha => .initial ha))
+
+theorem fixed_context_sound_iff {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (P : J → Prop) :
+    (∀ j, Derivation base rule j → P j) ↔
+      ((∀ j, base j → P j) ∧
+       (∀ S j, rule S j → (∀ a, S a → Derivation base rule a) →
+         (∀ a, S a → P a) → P j)) := by
+  constructor
+  · intro h
+    exact ⟨fun j b => h j (.initial b),
+      fun _ j r children _ => h j (.transition r children)⟩
+  · intro h j d
+    induction d with
+    | initial b => exact h.1 _ b
+    | transition r children ih => exact h.2 _ _ r children ih
+
+-- Conservative extension of the old finite-arity calculus: no propositional
+-- extensionality is used to identify a predicate with a list of premises.
+def ListRule {J : Type u} (rule : List J → J → Prop)
+    (S : J → Prop) (j : J) : Prop :=
+  ∃ gs, rule gs j ∧ (∀ a, S a ↔ a ∈ gs)
+
+theorem finite_into_general {J : Type u} {base : J → Prop}
+    {rule : List J → J → Prop} {j : J} (t : Trace base rule j) :
+    Derivation base (ListRule rule) j := by
+  induction t with
+  | initial h => exact .initial h
+  | @transition j gs r _ ih =>
+    exact .transition (S := fun a => a ∈ gs) ⟨gs,r,fun _ => Iff.rfl⟩ ih
+
+theorem general_into_finite {J : Type u} {base : J → Prop}
+    {rule : List J → J → Prop} {j : J}
+    (t : Derivation base (ListRule rule) j) : Trace base rule j :=
+  sound (P := Trace base rule)
+    ⟨fun _ h => .initial h, fun S _ h hs => by
+      obtain ⟨gs,r,eq⟩ := h
+      exact .transition r (fun a ha => hs a ((eq a).mpr ha))⟩ t
+
+theorem list_conservative {J : Type u} (base : J → Prop)
+    (rule : List J → J → Prop) (j : J) :
+    Trace base rule j ↔ Derivation base (ListRule rule) j :=
+  ⟨finite_into_general,general_into_finite⟩
+
+-- Arbitrary domains and arbitrary families of premises, including infinitary
+-- rules: semantic entailment is independent of the syntax of derivation.
+def EntailsAll {V : Type u} (D : V → Prop)
+    (G : (V → Prop) → Prop) (p : V → Prop) : Prop :=
+  ∀ v, D v → (∀ q, G q → q v) → p v
+
+theorem compose_all {V : Type u} {D : V → Prop}
+    {G H : (V → Prop) → Prop} {p : V → Prop}
+    (source : ∀ q, H q → EntailsAll D G q)
+    (last : EntailsAll D H p) : EntailsAll D G p :=
+  fun v dv gv => last v dv (fun q hq => source q hq v dv gv)
+
+theorem entailment_sound {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p : V → Prop}
+    (proof : Derivation G (EntailsAll D) p) : EntailsAll D G p :=
+  sound ⟨fun _ h _ _ all => all _ h,fun _ _ h hs => compose_all hs h⟩ proof
+
+theorem no_counter_all {V : Type u} {D : V → Prop}
+    {G : (V → Prop) → Prop} {p : V → Prop}
+    (h : EntailsAll D G p) :
+    ¬ ∃ v, D v ∧ (∀ q, G q → q v) ∧ ¬ p v := by
+  intro bad
+  obtain ⟨v,dv,hg,np⟩ := bad
+  exact np (h v dv hg)
+
+theorem target_all_iff {V : Type u} (D : V → Prop) (old new : V → Prop) :
+    (∀ v, D v → new v → old v) ↔
+    (∀ G : (V → Prop) → Prop, EntailsAll D G new → EntailsAll D G old) := by
+  constructor
+  · intro h G e v dv hg
+    exact h v dv (e v dv hg)
+  · intro h v dv nv
+    apply h (fun q => q = new) (fun w _ hs => hs new rfl) v dv
+    intro q eq
+    cases eq
+    exact nv
+
+-- The order is generated by edges, not assumed as a numerical rank.
+-- The type of vertices is unrestricted; paths record finite reachability in
+-- any graph, even one with infinitely many vertices and arbitrarily long paths.
+def Reach {J : Type u} (edge : J → J → Prop) (a b : J) : Prop :=
+  a = b ∨ Path edge a b
+
+theorem reach_refl {J : Type u} (edge : J → J → Prop) (a : J) : Reach edge a a :=
+  Or.inl rfl
+
+theorem reach_trans {J : Type u} {edge : J → J → Prop} {a b c : J}
+    (ab : Reach edge a b) (bc : Reach edge b c) : Reach edge a c := by
+  cases ab with
+  | inl eq => cases eq; exact bc
+  | inr p =>
+    cases bc with
+    | inl eq => cases eq; exact Or.inr p
+    | inr q => exact Or.inr (path_concat p q)
+
+theorem reach_least {J : Type u} {edge before : J → J → Prop}
+    (refl : ∀ a, before a a)
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (includes : ∀ a b, edge a b → before a b)
+    {a b : J} (r : Reach edge a b) : before a b := by
+  cases r with
+  | inl eq => cases eq; exact refl _
+  | inr p =>
+    induction p with
+    | single h => exact includes _ _ h
+    | extend _ h ih => exact trans _ _ _ ih (includes _ _ h)
+
+theorem path_into_transitive {J : Type u} {edge before : J → J → Prop}
+    (trans : ∀ a b c, before a b → before b c → before a c)
+    (includes : ∀ a b, edge a b → before a b)
+    {a b : J} (p : Path edge a b) : before a b := by
+  induction p with
+  | single h => exact includes _ _ h
+  | extend _ h ih => exact trans _ _ _ ih (includes _ _ h)
+
+-- This is an exact characterization for every graph, not merely a sufficient
+-- condition for finite lists. No well-foundedness or choice is used.
+theorem strict_order_iff_acyclic {J : Type u} (edge : J → J → Prop) :
+    (∃ before : J → J → Prop,
+       (∀ a, ¬ before a a) ∧
+       (∀ a b c, before a b → before b c → before a c) ∧
+       (∀ a b, edge a b → before a b)) ↔
+    (∀ a, ¬ Path edge a a) := by
+  constructor
+  · intro h a p
+    obtain ⟨before,ir,trans,incl⟩ := h
+    exact ir a (path_into_transitive trans incl p)
+  · intro noCycle
+    exact ⟨Path edge,noCycle,
+      fun _ _ _ p q => path_concat p q,fun _ _ e => .single e⟩
+
+-- Every network, cyclic or not, has a canonical preorder. Mutual reachability
+-- determines precisely the components in which strict priority is impossible.
+def SameComponent {J : Type u} (edge : J → J → Prop) (a b : J) : Prop :=
+  Reach edge a b ∧ Reach edge b a
+
+def StrictComponent {J : Type u} (edge : J → J → Prop) (a b : J) : Prop :=
+  Reach edge a b ∧ ¬ Reach edge b a
+
+theorem same_refl {J : Type u} (edge : J → J → Prop) (a : J) :
+    SameComponent edge a a := ⟨reach_refl edge a,reach_refl edge a⟩
+
+theorem same_symm {J : Type u} {edge : J → J → Prop} {a b : J}
+    (h : SameComponent edge a b) : SameComponent edge b a := ⟨h.2,h.1⟩
+
+theorem same_trans {J : Type u} {edge : J → J → Prop} {a b c : J}
+    (ab : SameComponent edge a b) (bc : SameComponent edge b c) :
+    SameComponent edge a c := ⟨reach_trans ab.1 bc.1,reach_trans bc.2 ab.2⟩
+
+theorem strict_component_irrefl {J : Type u} (edge : J → J → Prop) (a : J) :
+    ¬ StrictComponent edge a a := fun h => h.2 h.1
+
+theorem strict_component_trans {J : Type u} {edge : J → J → Prop} {a b c : J}
+    (ab : StrictComponent edge a b) (bc : StrictComponent edge b c) :
+    StrictComponent edge a c :=
+  ⟨reach_trans ab.1 bc.1,fun ca => ab.2 (reach_trans bc.1 ca)⟩
+
+theorem component_respects_representatives {J : Type u} {edge : J → J → Prop}
+    {a a' b b' : J} (aa : SameComponent edge a a') (bb : SameComponent edge b b') :
+    StrictComponent edge a b ↔ StrictComponent edge a' b' := by
+  constructor
+  · intro h
+    exact ⟨reach_trans aa.2 (reach_trans h.1 bb.1),
+      fun back => h.2 (reach_trans bb.1 (reach_trans back aa.1))⟩
+  · intro h
+    exact ⟨reach_trans aa.1 (reach_trans h.1 bb.2),
+      fun back => h.2 (reach_trans bb.2 (reach_trans back aa.2))⟩
+
+-- Actual occurrence addresses, rather than proposition labels, preserve
+-- directed priority even when a judgment appears at several places.
+def AddressEdge {J : Type u} (child parent : List J) : Prop :=
+  ∃ a, child = a :: parent
+
+theorem address_strict {J : Type u} {a b : List J} (h : AddressEdge a b) :
+    b.length < a.length := by
+  obtain ⟨x,eq⟩ := h
+  cases eq
+  exact Nat.lt_succ_self _
+
+theorem address_path_strict {J : Type u} {a b : List J}
+    (p : Path (@AddressEdge J) a b) : b.length < a.length :=
+  path_into_transitive (before := fun a b => b.length < a.length)
+    (fun _ _ _ h k => Nat.lt_trans k h) (fun _ _ h => address_strict h) p
+
+theorem address_no_cycle {J : Type u} (a : List J) :
+    ¬ Path (@AddressEdge J) a a :=
+  fun h => Nat.lt_irrefl _ (address_path_strict h)
+
+-- Acyclic order need not possess a least element or a natural-valued
+-- increasing rank. This tests the stronger claim independently of derivations.
+theorem descending_acyclic : ∀ a : Nat, ¬ Path (fun a b : Nat => b < a) a a :=
+  fun a h => Nat.lt_irrefl a
+    (path_into_transitive (before := fun a b : Nat => b < a)
+      (fun _ _ _ h k => Nat.lt_trans k h) (fun _ _ e => e) h)
+
+theorem descending_has_predecessor (a : Nat) : ∃ b, a < b :=
+  ⟨a+1,Nat.lt_succ_self a⟩
+
+theorem descending_no_nat_rank :
+    ¬ ∃ rank : Nat → Nat, ∀ a b, b < a → rank a < rank b := by
+  intro h
+  obtain ⟨rank,prior⟩ := h
+  have impossible : ∀ k n, rank n < k → False := by
+    intro k
+    induction k with
+    | zero => intro n hn; exact Nat.not_lt_zero _ hn
+    | succ k ih =>
+      intro n hn
+      exact ih (n+1) (Nat.lt_of_lt_of_le (prior (n+1) n (Nat.lt_succ_self n))
+        (Nat.le_of_lt_succ hn))
+  exact impossible (rank 0+1) 0 (Nat.lt_succ_self _)
+
+-- The starting boundary is established by the generating proof. Even without
+-- deciding membership, a system with no initial source and no zero-premise
+-- rule cannot generate a proof merely from its edges.
+def Source {J : Type u} (base : J → Prop)
+    (rule : (J → Prop) → J → Prop) (j : J) : Prop :=
+  base j ∨ ∃ S, rule S j ∧ (∀ a, ¬ S a)
+
+theorem no_source_no_derivation {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop}
+    (none : ∀ j, ¬ Source base rule j)
+    {j : J} (d : Derivation base rule j) : False :=
+  sound (P := fun _ => False)
+    ⟨fun j hb => none j (Or.inl hb),
+     fun S j r hs => none j (Or.inr ⟨S,r,hs⟩)⟩ d
+
+theorem derivation_excludes_absent_boundary {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {j : J} (d : Derivation base rule j) :
+    ¬ ¬ ∃ s, Source base rule s :=
+  fun none => no_source_no_derivation (fun s hs => none ⟨s,hs⟩) d
+
+def GeneralEdge {J : Type u} (rule : (J → Prop) → J → Prop) (a b : J) : Prop :=
+  ∃ S, rule S b ∧ S a
+
+theorem connected_source {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop}
+    (split : ∀ S j, rule S j → (∃ a, S a) ∨ (∀ a, ¬ S a))
+    {j : J} (d : Derivation base rule j) :
+    ∃ s, Source base rule s ∧ Reach (GeneralEdge rule) s j := by
+  induction d with
+  | initial h => exact ⟨_,Or.inl h,reach_refl _ _⟩
+  | @transition j S r _ ih =>
+    cases split S j r with
+    | inl has =>
+      obtain ⟨a,ha⟩ := has
+      obtain ⟨s,hs,route⟩ := ih a ha
+      exact ⟨s,hs,reach_trans route (Or.inr (.single ⟨S,r,ha⟩))⟩
+    | inr empty => exact ⟨j,Or.inr ⟨S,r,empty⟩,reach_refl _ _⟩
+
+-- Completion is equivalent to membership in every admissible closure. The
+-- opposite polarity cannot be established by the same sound material.
+theorem opposite_derivations {J : Type u} {base : J → Prop}
+    {rule : (J → Prop) → J → Prop} {P : J → Prop}
+    (closed : Closed base rule P) {j k : J}
+    (opposite : P j → P k → False)
+    (p : Derivation base rule j) (n : Derivation base rule k) : False :=
+  opposite (sound closed p) (sound closed n)
+
+end WaslFasl.PreliminariesFourTransition.General
