@@ -337,36 +337,30 @@ theorem opposite_sat {present : Cell → Prop} (s : Condition)
       rw [hn] at hp
       cases hp
 
+-- Use the Bool recursor directly; this does not rewrite propositions by extensionality.
+theorem bool_elim_eq (b : Bool) (P : Prop)
+    (onFalse : b = false → P) (onTrue : b = true → P) : P :=
+  Bool.rec (motive := fun v => (v = false → P) → (v = true → P) → P)
+    (fun f _ => f rfl) (fun _ t => t rfl) b onFalse onTrue
+
 theorem occupied_pattern_split (profile pattern : Cell → Bool) :
     (∃ c, profile c = true ∧ pattern c = true) ∨
-    (∀ c, profile c = true → pattern c = false) := by
-  cases h : anyTest cells (fun c => profile c && pattern c) with
-  | true =>
-    obtain ⟨c,_,hc⟩ := (anyTest_iff _ _).mp h
-    exact Or.inl ⟨c,(band _ _).mp hc⟩
-  | false =>
-    apply Or.inr
-    intro c pc
-    cases hp : pattern c with
-    | false => rfl
-    | true =>
-      have htrue := (anyTest_iff cells (fun c => profile c && pattern c)).mpr
-        ⟨c,cells_complete c,(band _ _).mpr ⟨pc,hp⟩⟩
-      have impossible : false = true := h.symm.trans htrue
-      cases impossible
+    (∀ c, profile c = true → pattern c = false) :=
+  bool_elim_eq (anyTest cells (fun c => profile c && pattern c)) _
+    (fun h => Or.inr (fun c pc =>
+      bool_elim_eq (pattern c) _ (fun hp => hp) (fun hp =>
+        let htrue := (anyTest_iff cells (fun k => profile k && pattern k)).mpr
+          ⟨c,cells_complete c,(band _ _).mpr ⟨pc,hp⟩⟩
+        False.elim (Bool.noConfusion (h.symm.trans htrue)))))
+    (fun h => by
+      obtain ⟨c,_,hc⟩ := (anyTest_iff _ _).mp h
+      exact Or.inl ⟨c,(band _ _).mp hc⟩)
 
 theorem sat_split (profile : Cell → Bool) (s : Condition) :
-    Sat (fun c => profile c = true) s ∨ Sat (fun c => profile c = true) (flip s) := by
-  cases s with
-  | mk u pattern =>
-    cases u with
-    | false =>
-      exact occupied_pattern_split profile pattern
-    | true =>
-      exact (occupied_pattern_split profile pattern).elim Or.inr Or.inl
-
-#print axioms occupied_pattern_split
-#print axioms sat_split
+    Sat (fun c => profile c = true) s ∨ Sat (fun c => profile c = true) (flip s) :=
+  match s with
+  | ⟨false, pattern⟩ => occupied_pattern_split profile pattern
+  | ⟨true, pattern⟩ => (occupied_pattern_split profile pattern).elim Or.inr Or.inl
 
 def Valid (extra : List Condition) (a b c : Condition) : Prop :=
   ∀ profile : Cell → Bool, AllSat (fun k => profile k = true) extra →
@@ -593,5 +587,95 @@ theorem invalid_mood_witness (extra : List Condition) (fig : Figure) (a b c : Fo
     fun s hs => hm s (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ hs))),
     hm _ List.mem_cons_self, hm _ (List.Mem.tail _ List.mem_cons_self),
     hm _ (List.Mem.tail _ (List.Mem.tail _ List.mem_cons_self))⟩
+
+#print axioms rejection_incompatible
+#print axioms rule_transport
+#print axioms decisive_sound_rule_no_witness
+#print axioms no_witness_yields_double_negation
+#print axioms no_witness_yields_sound_for_stable
+#print axioms local_dne_iff_reverse_contrapositive
+#print axioms em_iff_dne
+#print axioms double_negated_split
+#print axioms Access
+#print axioms access_refl
+#print axioms access_trans
+#print axioms Atom
+#print axioms KNeg
+#print axioms atom_persistent
+#print axioms kneg_persistent
+#print axioms kripke_no_joint
+#print axioms atom_root_absent
+#print axioms atom_root_neg_absent
+#print axioms root_double_negated
+#print axioms root_split_fails
+#print axioms root_dne_fails
+#print axioms neg
+#print axioms disj
+#print axioms conj
+#print axioms Designated
+#print axioms Both
+#print axioms Neither
+#print axioms FalseOnly
+#print axioms both_designated
+#print axioms falseonly_not_designated
+#print axioms explosion_fails
+#print axioms fde_split_fails
+#print axioms object_neg_not_decisive
+#print axioms support_neg_involutive
+#print axioms classical_complement_exclusive
+#print axioms classical_complement_exhaustive
+#print axioms classical_dne
+#print axioms cells
+#print axioms cells_complete
+#print axioms termValue
+#print axioms categorical
+#print axioms flip
+#print axioms Sat
+#print axioms AllSat
+#print axioms band
+#print axioms bor
+#print axioms allTest
+#print axioms anyTest
+#print axioms allTest_iff
+#print axioms anyTest_iff
+#print axioms allowed
+#print axioms consistent
+#print axioms present_allowed
+#print axioms consistent_of_model
+#print axioms allowed_model
+#print axioms consistent_iff_model
+#print axioms opposite_sat
+#print axioms bool_elim_eq
+#print axioms occupied_pattern_split
+#print axioms sat_split
+#print axioms Valid
+#print axioms validTest
+#print axioms validTest_iff
+#print axioms major
+#print axioms minor
+#print axioms inhabitedTerm
+#print axioms nonemptyTerms
+#print axioms moodTest
+#print axioms moodTest_iff
+#print axioms forms
+#print axioms moods
+#print axioms selectList
+#print axioms goodMoods
+#print axioms first_plain
+#print axioms second_plain
+#print axioms third_plain
+#print axioms fourth_plain
+#print axioms first_inhabited
+#print axioms second_inhabited
+#print axioms third_inhabited
+#print axioms fourth_inhabited
+#print axioms moods_complete
+#print axioms filtered_member_iff
+#print axioms complete_mood_table
+#print axioms SatOn
+#print axioms occupancy_transfer
+#print axioms valid_on_interpreted_domain
+#print axioms profile_realized
+#print axioms invalid_mood_witness
 
 end WaslFasl.PriorLogic
