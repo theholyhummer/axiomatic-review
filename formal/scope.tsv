@@ -1303,3 +1303,13 @@ WaslFasl.PreliminariesTwoGradingReconstruction.actual_and_zero_disagree_at_targe
 WaslFasl.PreliminariesTwoGradingReconstruction.criterion_determinacy_gives_root_double_negation	7CA6D1D7 1A855631	رد فرض الخلو عند تعين الملف من التقويم الرتيب ذي النقل المؤثر
 WaslFasl.PreliminariesTwoGradingReconstruction.criterion_determinacy_gives_root	7CA6D1D7 1A855631	استيفاء الفصل في المسلك البديل ضمن فروض التقويم المصرح بها
 WaslFasl.PreliminariesTwoGradingReconstruction.additional_selector_is_not_entailed_by_local_laws	63CB8F66 7CA6D1D7	عدم استلزام قوانين التقويم المحلية لقيد اختيار الملف الموجب في شبكة خالية من أصل
+WaslFasl.PreliminariesTwoDeterminacyAudit.independent_material_exclusion_gives_root	7CA6D1D7 63CB8F66	استبدال فرض وحدانية جميع الحلول باستبعاد ملف السلب من مادة محفوظة تحت النزع مع التصريح بفروض المعيار
+WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion and positive and next_right_iff	0F15FF4D 5439D8D1 074C7570	معيار رجحان عددي عامل في ملف الحقوق الاختباري
+WaslFasl.PreliminariesTwoDeterminacyAudit.Exact and SomeRight and exact_next	0F15FF4D 0B4C26E2	مطابقة الملف للتقويم وشرط عدم خلوه من حق
+WaslFasl.PreliminariesTwoDeterminacyAudit.exact_positive_at_zero and nonempty_exact_determines_every_value	0F15FF4D 7CA6D1D7	تعين الملف الموجب من وجود حق واحد تحت قانون التطابق المحلي
+WaslFasl.PreliminariesTwoDeterminacyAudit.exact_positive and exact_zero	5439D8D1	مطابقة ملفي الإثبات والسلب للقانون نفسه
+WaslFasl.PreliminariesTwoDeterminacyAudit.positive_right and zero_has_no_right	0F15FF4D	تحقق الرجحان في الملف الموجب وانتفاؤه في ملف السلب
+WaslFasl.PreliminariesTwoDeterminacyAudit.next_monotone and next_removal and positive_source_right	0B4C26E2 074C7570	رتابة المعيار وأثر نزع المدخلات وفعلية المصدر في الاختبار
+WaslFasl.PreliminariesTwoDeterminacyAudit.positive_has_no_root	2BC8E66F 7CA6D1D7	انتفاء الأصل في ملف النقل المحلي الموجب
+WaslFasl.PreliminariesTwoDeterminacyAudit.determinate_among_nonempty_exact_profiles_without_root	7CA6D1D7 63CB8F66	قصور التعين المشروط بوجود حق عن استلزام الأصل في البنية المحلية الممثلة
+WaslFasl.PreliminariesTwoDeterminacyAudit.nonemptiness_not_preserved_under_right_removal	0F15FF4D 7CA6D1D7	عدم حفظ شرط وجود حق عند نزع الحقوق
