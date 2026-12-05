@@ -17539,3 +17539,63 @@ theorem conditional_conclusion (regulated : Prop) (h : regulated)
   sourceSpecific h
 
 end WaslFasl.PreliminariesZeroGenerativeAudit
+
+namespace WaslFasl.PreliminariesZeroGenerativeAudit
+
+/-- The ordinary two-branch inference, with exactly the same P in both branches. -/
+theorem division_is_valid (E P T : Prop) (partition : P ∨ ¬ P)
+    (positive : P → T) (negative : ¬ P → ¬ E) (system : E) : T := by
+  cases partition with
+  | inl h => exact positive h
+  | inr h => exact False.elim (negative h system)
+
+/-- A member of the joint original evidence bundle is actually used
+when the law admits that available bundle. -/
+def ActuallyUsed (policy available : Bool) (source : Case) : Prop :=
+  source ∈ [.alpha, .beta] ∧ directCriterion policy available .beta = true
+
+/-- The objection that an actually used item cannot be unaccepted
+is respected here, not assumed false in the model. -/
+theorem actually_used_is_accepted (policy available : Bool)
+    (p : Case → Bool) (source : Case) (h : ActuallyUsed policy available source) :
+    assessment policy available p source = .accepted := by
+  have hc : directCriterion policy available source = true := h.2
+  unfold assessment
+  rw [hc]
+  rfl
+
+/-- Actual use of a distinct accepted case, and actual sensitivity of the
+target assessment to availability of the joint material under a fixed law. -/
+def BroadEffect : Prop :=
+  ∃ source target : Case, source ≠ target ∧
+    ActuallyUsed true true source ∧
+    assessment true true (fun _ => true) source = .accepted ∧
+    assessment true true (fun _ => true) target ≠
+      assessment true false (fun _ => true) target
+
+theorem broad_effect_witness : BroadEffect := by
+  refine ⟨.alpha, .beta, by decide, ?_, rfl, ?_⟩
+  · exact ⟨List.Mem.head _, rfl⟩
+  · decide
+
+theorem broad_partition : BroadEffect ∨ ¬ BroadEffect :=
+  Or.inl broad_effect_witness
+
+theorem narrow_partition : SourceSensitivity ∨ ¬ SourceSensitivity :=
+  Or.inr no_source_sensitivity
+
+theorem broad_positive_branch_not_native_consequence :
+    ¬ (BroadEffect → NativeTransfer) := by
+  intro h
+  exact native_transfer_absent (h broad_effect_witness)
+
+theorem narrow_negative_branch_not_law_contradiction :
+    ¬ (¬ SourceSensitivity → ¬ LawSensitivity) := by
+  intro h
+  exact h no_source_sensitivity law_sensitivity
+
+theorem accepted_use_with_both_distinctions :
+    BroadEffect ∧ LawSensitivity ∧ ¬ SourceSensitivity ∧ ¬ NativeTransfer :=
+  ⟨broad_effect_witness, law_sensitivity, no_source_sensitivity, native_transfer_absent⟩
+
+end WaslFasl.PreliminariesZeroGenerativeAudit
