@@ -97,6 +97,8 @@
 
 ## الحالة الحالية المعتمدة
 
+ضُبط موضع الاستناد وعلامات الترقيم في 56 فقرة من القضيتين ناقص ٢ وناقص ١، وحُفظت عناوينهما وترقيمهما وأجزاء الحزمة والصورنة. [التقرير](prior-propositions-citation-polish.md).
+
 ضُبطت القضية صفر إملائيا ووُضعت مستندات انتقالاتها في مواضعها المباشرة في ٤١ فقرة، وحُفظ منطوق الدعوى وترقيمها وشهادة الحصر السابقة، وأعيد فحص الشهادة على مراسي النص المحرر. [التقرير](proposition-zero-citation-polish.md)
 
 - استيفاء البند: proposition-zero-direct-report-20261205 — WaslFasl.ChapterOne.PropositionZero.Reconstruction.original_claim — [proposition-zero-rebuild.md](proposition-zero-rebuild.md).
