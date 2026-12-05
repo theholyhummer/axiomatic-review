@@ -55,7 +55,19 @@ def normalize_style(root):
     for sid,s in ss.items():
         if sid not in ('Normal','FootnoteText'):
             assert direction(ss,sid,default)==previous[sid],sid
+    for sid,s in ss.items():
+        if sid in ('Normal','FootnoteText'):
+            canonical_order(s,'name aliases basedOn next link autoRedefine hidden uiPriority semiHidden unhideWhenUsed qFormat locked personal personalCompose personalReply rsid pPr rPr tblPr trPr tcPr tblStylePr'.split())
     return previous['Normal']
+def canonical_order(element, order):
+    """Keep all existing properties; put them in schema order in one pass."""
+    rank={W+tag:i for i,tag in enumerate(order)}
+    children=list(element)
+    sorted_children=sorted(children,key=lambda c:rank.get(c.tag,len(rank)))
+    if children!=sorted_children:
+        for child in children:element.remove(child)
+        for child in sorted_children:element.append(child)
+
 def note_run(rp,mark=False):
     prop(rp,'rFonts',RORDER,ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
     prop(rp,'b',RORDER,val='0');prop(rp,'bCs',RORDER,val='0')
@@ -63,6 +75,7 @@ def note_run(rp,mark=False):
     prop(rp,'sz',RORDER,val='24');prop(rp,'szCs',RORDER,val='24')
     prop(rp,'rtl',RORDER,val='1');prop(rp,'lang',RORDER,bidi='ar-SA')
     if mark:prop(rp,'vertAlign',RORDER,val='superscript')
+    canonical_order(rp,RORDER)
 def note_para(pp,separator,style=False):
     if not style:prop(pp,'pStyle',PORDER,val='Normal' if separator else 'FootnoteText')
     prop(pp,'bidi',PORDER,val='1')
@@ -73,6 +86,7 @@ def note_para(pp,separator,style=False):
     prop(pp,'keepNext',PORDER,val='0');prop(pp,'keepLines',PORDER,val='0')
     prop(pp,'snapToGrid',PORDER,val='0')
     note_run(props(pp,'rPr'),False)
+    canonical_order(pp,PORDER)
 def normalize_notes(root):
     # Retain both native separator marks and all original note texts and IDs.
     notes=root.findall(W+'footnote')
