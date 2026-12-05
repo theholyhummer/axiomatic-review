@@ -151,7 +151,7 @@ def document(raw,src):
             # labels. Repeated qabli captions inside arguments are not units.
             standalone_definitions={'5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'}
             repeated_qabli={'003577AF','7F510B52','0A4C8F20'}
-            if k.startswith('76E2'):
+            if k.startswith(('76E2','76E4')):
                 # The title below a numbered theorem is a real Heading3.
                 plain_label(p,True)
             elif in_manuscript and k in repeated_qabli:
@@ -218,7 +218,7 @@ def document(raw,src):
     for p in body:
         if p.tag==W+'p' and pid(p)=='5502E895':
             assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
-        if p.tag==W+'p' and pid(p).startswith('76E2'):
+        if p.tag==W+'p' and pid(p).startswith(('76E2','76E4')):
             assert style(p)=='Heading3' and p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
     return serial(root),report

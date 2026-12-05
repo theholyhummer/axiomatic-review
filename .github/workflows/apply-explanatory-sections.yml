@@ -10,6 +10,8 @@ on:
       - 'scripts/normalize_book_layout.py'
       - 'scripts/normalize_footnote_layout.py'
       - 'review/prior-logic-manuscript.md'
+      - 'review/preliminaries-four-transition-general-manuscript.md'
+      - 'scripts/apply_transition_word.py'
 permissions:
   contents: write
 jobs:
@@ -20,6 +22,19 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify complete Lean book before updating Word
+        run: sh formal/check.sh
       - name: Install XML validation dependency
         run: sudo apt-get install -y python3-lxml
       - name: Apply and verify anchored native Word additions

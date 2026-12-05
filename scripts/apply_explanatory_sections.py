@@ -122,6 +122,8 @@ def patch(path):
     from apply_prior_logic_word import MANUSCRIPT, patch as patch_logic
     if MANUSCRIPT.exists():
         patch_logic(path)
+    from apply_transition_word import patch as patch_transition
+    patch_transition(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
     from normalize_footnote_layout import patch as patch_footnote_layout

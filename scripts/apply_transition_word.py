@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Insert reviewed transition chapter before Qabli 2; retain all prior anchors."""
+from pathlib import Path
+from zipfile import ZipFile
+from copy import copy
+import re
+from xml.etree import ElementTree as ET
+from apply_arabic_layout import tx
+from apply_verified_edits import source_paragraphs
+ROOT=Path(__file__).resolve().parents[1]
+MANUSCRIPT=ROOT/'review/preliminaries-four-transition-general-manuscript.md'
+DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+START='76E30000'
+ANCHOR='58E6B043'
+def plain(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
+def render():
+    expected={};blocks=[];heading_ids=set()
+    def para(t,heading=False,keep=False,identifier=None):
+        k=identifier or f'{0x76E30000+len(expected):08X}'
+        assert k not in expected
+        expected[k]=t
+        if heading:heading_ids.add(k)
+        style='Heading3' if heading else 'Normal'
+        pr=f'<w:pStyle w:val="{style}"/>'+('<w:keepNext/><w:keepLines/>' if heading or keep else '')+'<w:bidi/><w:snapToGrid w:val="0"/><w:spacing w:before="'+('100' if heading else '0')+'" w:after="80" w:line="280" w:lineRule="auto"/><w:jc w:val="center"/>'
+        pr+='<w:outlineLvl w:val="'+('2' if heading else '9')+'"/>'
+        blocks.append(f'<w:p w14:paraId="{k}" w14:textId="77777777"><w:pPr>{pr}</w:pPr>'+tx(t,18 if heading else 16,heading)+'</w:p>')
+    for line in MANUSCRIPT.read_text(encoding='utf-8').splitlines():
+        t=line.strip().replace('**','')
+        if t=='## سجل التحقيق خارج المتن':break
+        if not t or t.startswith('المقابلة'):continue
+        if t.startswith('#'):
+            marks,_,t=t.partition(' ')
+            match=re.fullmatch(r'(المبرهنة\s+[٠-٩0-9]+)\s*:\s*(.+)',t)
+            if match:
+                para(match.group(1),keep=True)
+                para(match.group(2),heading=True,identifier=f'{0x76E40000+len(expected):08X}')
+            else:
+                if t=='الدعوى الأصلية المحفوظة':t='المطلوب'
+                para(t,heading=marks=='#' or t=='تمهيد',keep=True)
+        else:para(t)
+    assert expected[START]=='قبلي الانتقال'
+    assert sum(t=='إشارة - توضيح' for t in expected.values())==1
+    assert any(t.startswith('اعتراض ز:') for t in expected.values())
+    return ''.join(blocks).encode(),expected,heading_ids
+def patch(path):
+    with ZipFile(path) as z:old=z.read(DOC)
+    r=ET.fromstring(old);prior={p.get(W14+'paraId'):p for p in r.iter(W+'p') if W14+'paraId' in p.attrib}
+    raw,expected,heads=render()
+    def check(doc):
+        rr=ET.fromstring(doc);ps={p.get(W14+'paraId'):p for p in rr.iter(W+'p') if W14+'paraId' in p.attrib}
+        body=[p.get(W14+'paraId') for p in rr.find(W+'body')]
+        i=body.index(START);j=body.index(ANCHOR)
+        assert body[i:j]==list(expected), (i,j)
+        for k,t in expected.items():
+            assert plain(ps[k])==t,k
+            assert ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')==('Heading3' if k in heads else 'Normal'),k
+            assert ps[k].find(W+'pPr/'+W+'bidi') is not None
+        return ps
+    if START in prior:
+        check(old);print('Transition chapter matches source, objection and Heading3 explanation.');return
+    assert not set(expected)&set(prior)
+    loc=source_paragraphs(old,{ANCHOR})[ANCHOR]
+    new=old[:loc.start]+raw+old[loc.start:]
+    ps=check(new)
+    assert set(ps)==set(prior)|set(expected)
+    assert [k for k in ps if k in prior]==list(prior)
+    assert all(ET.tostring(p)==ET.tostring(ps[k]) for k,p in prior.items())
+    tmp=path.with_suffix('.transition.tmp')
+    with ZipFile(path) as z,ZipFile(tmp,'w') as out:
+        out.comment=z.comment
+        for item in z.infolist():out.writestr(copy(item),new if item.filename==DOC else z.read(item.filename))
+    with ZipFile(path) as z,ZipFile(tmp) as out:
+        assert out.testzip() is None and z.namelist()==out.namelist()
+        assert all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
+    tmp.replace(path)
+    print('Verified Qabli transition before Qabli 2:',len(expected),'paragraphs;',len(heads),'Heading3 titles; objection Z; independent explanation; preserved prior paragraphs and package parts.')
