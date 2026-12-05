@@ -17709,3 +17709,167 @@ theorem whole_system_separation :
     whole_acceptance_effect_absent, whole_source_regulation_absent⟩
 
 end WaslFasl.PreliminariesZeroGenerativeAudit
+
+namespace WaslFasl.PreliminariesZeroImplicitAudit
+
+/-- The submitted code defines InterStateEffect and Transitional by the
+same expression. The three other conditions are collected in Local. -/
+def Submitted (Local T : Prop) : Prop :=
+  Local ∧ (T ∨ ¬ T) ∧ (T → T) ∧ (¬ T → False)
+
+theorem submitted_exact_equivalence (Local T : Prop) :
+    Submitted Local T ↔ Local ∧ T := by
+  constructor
+  · rintro ⟨hLocal, hDivision, _, hNegative⟩
+    cases hDivision with
+    | inl h => exact ⟨hLocal, h⟩
+    | inr h => exact False.elim (hNegative h)
+  · rintro ⟨hLocal, h⟩
+    exact ⟨hLocal, Or.inl h, fun ht => ht, fun hn => hn h⟩
+
+/-- Source permissions are interpretations of the law, not fields of a
+particular model. A legal grant must admit the source bundle, and must
+preserve the internal acceptance criterion whenever its sources hold. -/
+def SourceInterpretation (Context State : Type) :=
+  Context → List State → State → Prop
+
+def Respects {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (grant : SourceInterpretation Context State) : Prop :=
+  ∀ k ps y, grant k ps y →
+    admitted k ps ∧ ((∀ x, x ∈ ps → accepted k x) → accepted k y)
+
+def ForcedRefusal {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State) : Prop :=
+  ∀ grant, Respects admitted accepted grant → ¬ grant k ps y
+
+def ForcedPermission {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State) : Prop :=
+  ∀ grant, Respects admitted accepted grant → grant k ps y
+
+/-- A genuine implicit negative constraint from a law of admission.
+It does not rely on an absent entry in a transfer table. -/
+theorem refusal_from_inadmissibility {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State)
+    (blocked : ¬ admitted k ps) :
+    ForcedRefusal admitted accepted k ps y := by
+  intro grant respects proposed
+  exact blocked (respects k ps y proposed).1
+
+/-- Another implicit negative constraint, from the internal criterion. -/
+theorem refusal_from_criterion {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State)
+    (earlier : ∀ x, x ∈ ps → accepted k x)
+    (later : ¬ accepted k y) :
+    ForcedRefusal admitted accepted k ps y := by
+  intro grant respects proposed
+  exact later ((respects k ps y proposed).2 earlier)
+
+/-- The maximal compatible interpretation is constructed from the law.
+No independently stipulated prohibition or permission is used. -/
+def Maximal {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop) :
+    SourceInterpretation Context State :=
+  fun k ps y => admitted k ps ∧
+    ((∀ x, x ∈ ps → accepted k x) → accepted k y)
+
+theorem maximal_respects {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop) :
+    Respects admitted accepted (Maximal admitted accepted) :=
+  fun _ _ _ h => h
+
+theorem no_refusal_when_compatible {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State)
+    (compatible : Maximal admitted accepted k ps y) :
+    ¬ ForcedRefusal admitted accepted k ps y := by
+  intro h
+  exact h (Maximal admitted accepted) (maximal_respects admitted accepted) compatible
+
+/-- If a source-sensitive law is not part of the stated constraints,
+compatibility by itself does not force the grant in all interpretations. -/
+theorem compatibility_does_not_force_permission {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State) :
+    ¬ ForcedPermission admitted accepted k ps y := by
+  intro h
+  have respects : Respects admitted accepted (fun _ _ _ => False) := by
+    intro _ _ _ impossible
+    exact False.elim impossible
+  exact h (fun _ _ _ => False) respects
+
+/-- Exhaustive constructive split for a decided compatibility test:
+every incompatible resource is negatively constrained; a compatible
+resource is not forced to be forbidden by these criteria. -/
+theorem exact_compatibility_division {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (k : Context) (ps : List State) (y : State)
+    (test : Decidable (Maximal admitted accepted k ps y)) :
+    ForcedRefusal admitted accepted k ps y ∨
+      ¬ ForcedRefusal admitted accepted k ps y := by
+  cases test with
+  | isTrue compatible =>
+    exact Or.inr (no_refusal_when_compatible admitted accepted k ps y compatible)
+  | isFalse incompatible =>
+    exact Or.inl (fun grant respects proposed =>
+      incompatible (respects k ps y proposed))
+
+/- Apply the negative result to the prior joint-admission model, where
+the AC bundle is expressly disallowed, though its individual cases
+are accepted. This supplies an implicit refusal if joint admission
+governs possible source uses as well as direct material uses. -/
+open WaslFasl.PreliminariesZeroGenerativeAudit in
+theorem old_joint_constraint_has_implicit_refusal :
+    (assessment true true (fun _ => true) .alpha = .accepted) ∧
+    (assessment true true (fun _ => true) .gamma = .accepted) ∧
+    ForcedRefusal
+      (fun (k : Bool) ps => jointAllowed k ps = true)
+      (fun (k : Bool) x => assessment k true (fun _ => true) x = .accepted)
+      true [.alpha, .gamma] .beta := by
+  refine ⟨rfl, rfl, ?_⟩
+  apply refusal_from_inadmissibility
+  decide
+
+/-- The general positive result, with no transfer table. A single
+expressly excluded candidate bundle or an incompatible accepted source
+resource suffices. The original universal quantifier is not replaced
+by this conditional lemma. -/
+theorem existence_from_incompatibility {Context State : Type}
+    (admitted : Context → List State → Prop)
+    (accepted : Context → State → Prop)
+    (witness : ∃ k ps y, ps ≠ [] ∧ y ∉ ps ∧
+      ¬ Maximal admitted accepted k ps y) :
+    ∃ k ps y, ps ≠ [] ∧ y ∉ ps ∧ ForcedRefusal admitted accepted k ps y := by
+  rcases witness with ⟨k, ps, y, hn, hd, hi⟩
+  exact ⟨k, ps, y, hn, hd, fun grant respects proposed =>
+    hi (respects k ps y proposed)⟩
+
+/-- A synchronized original criterion with general admission is
+compatible with every candidate source grant; all contexts included. -/
+theorem general_admission_uniform_criterion {Context State : Type}
+    (criterion : Context → Prop) (k : Context) (ps : List State) (y : State) :
+    ¬ ForcedRefusal (fun _ _ => True) (fun k _ => criterion k) k ps y ∧
+      ¬ ForcedPermission (fun _ _ => True) (fun k _ => criterion k) k ps y
+      ∨ ps = [] := by
+  cases ps with
+  | nil => exact Or.inr rfl
+  | cons x xs =>
+    refine Or.inl ⟨?_, compatibility_does_not_force_permission _ _ _ _ _⟩
+    apply no_refusal_when_compatible
+    exact ⟨True.intro, fun h => h x (List.Mem.head _)⟩
+
+end WaslFasl.PreliminariesZeroImplicitAudit
