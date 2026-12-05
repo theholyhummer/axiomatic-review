@@ -1291,3 +1291,15 @@ WaslFasl.PreliminariesTwoDeletionAudit.operative_right_requires_its_source	0B4C2
 WaslFasl.PreliminariesTwoDeletionAudit.no_origin_in_positive_profile	2BC8E66F 7CA6D1D7	غياب أصل في ملف النقل المحلي الموجب
 WaslFasl.PreliminariesTwoDeletionAudit.local_operativity_does_not_supply_central_conclusion	63CB8F66 7CA6D1D7 1A855631	قصور الشروط التشغيلية الممثلة عن استلزام النتيجة العامة
 WaslFasl.PreliminariesTwoDeletionAudit.source_closed_footprint_without_foundational_closure	01F21EB7 783AA301	حفظ المصادر وحده لا يستلزم الإغلاق التأسيسي
+WaslFasl.PreliminariesTwoGradingReconstruction.Profile and Criterion and HasRight	0F15FF4D 5439D8D1	تمثيل الرجحان المعياري بملف مدخلات ودرجتي القبول والرد
+WaslFasl.PreliminariesTwoGradingReconstruction.Zero and MonotoneRight	5439D8D1 074C7570	ملف سلب الحقوق ورتابة الرجحان في جهة المنح؛ الرتابة فرض صريح في المرشح
+WaslFasl.PreliminariesTwoGradingReconstruction.ExactOnAncestors	7CA6D1D7 1A855631	مطابقة حكم التقويم على تمام شبكة أسلاف الحق
+WaslFasl.PreliminariesTwoGradingReconstruction.OperativeRemoval	0B4C26E2 074C7570	تمثيل أثر نزع المدخلات في جهة النقل الفعلي
+WaslFasl.PreliminariesTwoGradingReconstruction.zero_below_every_profile	5439D8D1	دنو ملف السلب من كل ملف حقوق
+WaslFasl.PreliminariesTwoGradingReconstruction.zero_right_excludes_operating_transfer	2BC8E66F 074C7570	استخراج سلب النقل من ثبات الرجحان في ملف السلب مع الرتابة وأثر النزع
+WaslFasl.PreliminariesTwoGradingReconstruction.actual_right_on_all_ancestors	0B4C26E2 7CA6D1D7	حفظ فعلية الحق في كل سابق متصل بشرط لزوم حق المصدر
+WaslFasl.PreliminariesTwoGradingReconstruction.root_absence_forces_zero_exact_on_ancestors	7CA6D1D7 63CB8F66	خلو شبكة الأسلاف من أصل يستلزم مطابقة ملف السلب تحت مواد المرشح
+WaslFasl.PreliminariesTwoGradingReconstruction.actual_and_zero_disagree_at_target	0F15FF4D 7CA6D1D7	تغاير حكم الحق المستعمل بين الملف الفعلي وملف السلب
+WaslFasl.PreliminariesTwoGradingReconstruction.criterion_determinacy_gives_root_double_negation	7CA6D1D7 1A855631	رد فرض الخلو عند تعين الملف من التقويم الرتيب ذي النقل المؤثر
+WaslFasl.PreliminariesTwoGradingReconstruction.criterion_determinacy_gives_root	7CA6D1D7 1A855631	استيفاء الفصل في المسلك البديل ضمن فروض التقويم المصرح بها
+WaslFasl.PreliminariesTwoGradingReconstruction.additional_selector_is_not_entailed_by_local_laws	63CB8F66 7CA6D1D7	عدم استلزام قوانين التقويم المحلية لقيد اختيار الملف الموجب في شبكة خالية من أصل
