@@ -19,7 +19,9 @@ theorem actually_used_is_accepted (policy available : Bool)
     (p : Case → Bool) (source : Case) (h : ActuallyUsed policy available source) :
     assessment policy available p source = .accepted := by
   have hc : directCriterion policy available source = true := h.2
-  simp [assessment, hc]
+  unfold assessment
+  rw [hc]
+  rfl
 
 /-- Actual use of a distinct accepted case, and actual sensitivity of the
 target assessment to availability of the joint material under a fixed law. -/
@@ -32,7 +34,7 @@ def BroadEffect : Prop :=
 
 theorem broad_effect_witness : BroadEffect := by
   refine ⟨.alpha, .beta, by decide, ?_, rfl, ?_⟩
-  · exact ⟨by simp, rfl⟩
+  · exact ⟨List.Mem.head _, rfl⟩
   · decide
 
 theorem broad_partition : BroadEffect ∨ ¬ BroadEffect :=
