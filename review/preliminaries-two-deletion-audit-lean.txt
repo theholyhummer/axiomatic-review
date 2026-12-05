@@ -72,7 +72,9 @@ theorem replace_preserves_other_inputs (input : Nat → Bool) (source node : Nat
 theorem source_has_actual_effect (node : Nat) :
     evaluate (replaceAt (profile true) (node + 1) false) node ≠
       evaluate (profile true) node := by
-  simp [evaluate, replaceAt, profile]
+  change false ≠ true
+  intro equal
+  cases equal
 
 theorem operative_profiles_are_exact (context : Bool) (node : Nat) :
     evaluate (profile context) node = profile context node := rfl
