@@ -1,0 +1,401 @@
+namespace WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+/-- The LK fragment used in the closing note. The right side is a list. -/
+inductive Sequent (neg : F → F) (disj : F → F → F) : List F → List F → Prop where
+  | identity (p) : Sequent neg disj [p] [p]
+  | negRight : Sequent neg disj (p :: g) d → Sequent neg disj g (neg p :: d)
+  | exchange : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (q :: p :: d)
+  | orRight : Sequent neg disj g (p :: q :: d) → Sequent neg disj g (disj p q :: d)
+  | negLeft : Sequent neg disj g (p :: d) → Sequent neg disj (neg p :: g) d
+  | cut : Sequent neg disj g (p :: d) → Sequent neg disj (p :: h) e →
+      Sequent neg disj (g ++ h) (d ++ e)
+
+theorem lk_split (neg : F → F) (disj : F → F → F) (p : F) :
+    Sequent neg disj [] [disj p (neg p)] :=
+  .orRight (.exchange (.negRight (.identity p)))
+
+/-- Reconstruct the implication by two ordinary cuts, keeping the surviving
+    occurrence of the consequent on the right of the final cut. -/
+theorem lk_converse {neg : F → F} {disj : F → F → F} {a b : F}
+    (contraposed : Sequent neg disj [neg b] [neg a]) : Sequent neg disj [a] [b] := by
+  have clash : Sequent neg disj [neg b, a] [] :=
+    Sequent.cut contraposed (.negLeft (.identity a))
+  exact Sequent.cut (.negRight (.identity b)) clash
+
+theorem lk_step_eight (neg : F → F) (disj : F → F → F) (p : F) :
+    Sequent neg disj [neg (neg p)] [p] := by
+  have contraposed : Sequent neg disj [neg p] [neg (neg (neg p))] :=
+    .negRight (.negLeft (.identity (neg p)))
+  exact lk_converse contraposed
+
+/-- An actual denial of recovery at the resource contradicts step 7. -/
+theorem step_seven_refutes_denial_of_recovery {p : Prop} (seventh : ¬ ¬ p)
+    (denial : ¬ (¬ ¬ p → p)) : False :=
+  seventh (fun positive => denial (fun _ => positive))
+
+private theorem onCons {F : Type} {test : F → Prop} {l : List F} {a : F}
+    (head : test a) (tail : ∀ x ∈ l, test x) : ∀ x ∈ a :: l, test x := by
+  intro x member
+  cases member with
+  | head => exact head
+  | tail _ rest => exact tail x rest
+
+private theorem onNil {test : Prop → Prop} : ∀ x ∈ ([] : List Prop), test x :=
+  fun _ impossible => nomatch impossible
+
+private theorem deniedSingleton {p : Prop} (denied : ¬ p) : ∀ q ∈ [p], ¬ q :=
+  onCons denied onNil
+
+private theorem holdsAppend {g h : List Prop}
+    (left : ∀ a ∈ g, a) (right : ∀ a ∈ h, a) : ∀ a ∈ g ++ h, a := by
+  induction g with
+  | nil => exact right
+  | cons a rest ih =>
+    exact onCons (left a (.head _)) (ih (fun b member => left b (.tail _ member)))
+
+/-- All the propositional moves exclude a simultaneous counterassignment.
+    This interpretation itself needs no elimination of double negation. -/
+theorem sequent_excludes_counterassignment {g d : List Prop} (tree : Sequent Not Or g d) :
+    (∀ p ∈ g, p) → (∀ p ∈ d, ¬ p) → False := by
+  induction tree with
+  | identity p =>
+    intro given denied
+    exact denied p (.head _) (given p (.head _))
+  | negRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp =>
+      ih (onCons hp given) (fun x hx => denied x (.tail _ hx)))
+  | exchange _ ih =>
+    intro given denied
+    exact ih given (onCons (denied _ (.tail _ (.head _)))
+      (onCons (denied _ (.head _)) (fun x hx => denied x (.tail _ (.tail _ hx)))))
+  | orRight _ ih =>
+    intro given denied
+    have neither := denied _ (.head _)
+    exact ih given (onCons (fun hp => neither (.inl hp))
+      (onCons (fun hq => neither (.inr hq)) (fun x hx => denied x (.tail _ hx))))
+  | negLeft _ ih =>
+    intro given denied
+    exact ih (fun x hx => given x (.tail _ hx)) (onCons (given _ (.head _)) denied)
+  | cut _ _ left right =>
+    intro given denied
+    have denyCut := fun positive => right
+      (onCons positive (fun x hx => given x (List.mem_append_right _ hx)))
+      (fun x hx => denied x (List.mem_append_right _ hx))
+    exact left (fun x hx => given x (List.mem_append_left _ hx))
+      (onCons denyCut (fun x hx => denied x (List.mem_append_left _ hx)))
+
+universe r
+
+/-- Predicate rules used in Q1–Q3. The antecedents of forallRight are fixed
+    outside the binder; existsRight takes an actual resource as witness.
+    A derivation is distinct from a proof of its conclusion in Lean's Prop. -/
+inductive PredicateSequent : List Prop → List Prop → Prop where
+  | propositional : Sequent Not Or g d → PredicateSequent g d
+  | assumption : p ∈ g → PredicateSequent g [p]
+  | andRight : PredicateSequent g [p] → PredicateSequent g [q] → PredicateSequent g [p ∧ q]
+  | existsRight {I : Type r} {body : I → Prop} (witness : I) :
+      PredicateSequent g [body witness] → PredicateSequent g [∃ x, body x]
+  | negLeft : PredicateSequent g [p] → PredicateSequent (g ++ [¬ p]) []
+  | negRight : PredicateSequent (p :: g) [] → PredicateSequent g [¬ p]
+  | cut : PredicateSequent g [p] → PredicateSequent [p] [q] → PredicateSequent g [q]
+  | impRight : PredicateSequent (p :: g) [q] → PredicateSequent g [p → q]
+  | forallRight {I : Type r} {body : I → Prop} :
+      (∀ x, PredicateSequent g [body x]) → PredicateSequent g [∀ x, body x]
+  | andLeft : PredicateSequent (p :: q :: g) d → PredicateSequent ((p ∧ q) :: g) d
+  | existsLeft {I : Type r} {body : I → Prop} :
+      (∀ x, PredicateSequent (body x :: g) d) → PredicateSequent ((∃ x, body x) :: g) d
+  | forallLeft {I : Type r} {body : I → Prop} (x : I) :
+      PredicateSequent (g ++ [body x]) d → PredicateSequent (g ++ [∀ y, body y]) d
+  | impLeft : PredicateSequent g [p] → PredicateSequent (h ++ [q]) d →
+      PredicateSequent ((g ++ h) ++ [p → q]) d
+  | iffRight : PredicateSequent (p :: g) [q] → PredicateSequent (q :: g) [p] →
+      PredicateSequent g [p ↔ q]
+
+theorem lk_necessity_from_no_failure {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [¬ ∃ x, d x ∧ ¬ p x] [∀ x, d x → p x] := by
+  apply PredicateSequent.forallRight
+  intro x
+  apply PredicateSequent.impRight
+  have witness : PredicateSequent.{r} [¬ p x, d x] [∃ y, d y ∧ ¬ p y] :=
+    .existsRight x (.andRight (.assumption (.tail _ (.head _))) (.assumption (.head _)))
+  have seventh : PredicateSequent.{r} [d x, ¬ ∃ y, d y ∧ ¬ p y] [¬ ¬ p x] :=
+    .negRight (.negLeft witness)
+  exact .cut seventh (.propositional (lk_step_eight Not Or (p x)))
+
+theorem lk_q2 {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(¬ ∃ x, d x ∧ ¬ p x) → ∀ x, d x → p x] :=
+  .impRight (lk_necessity_from_no_failure d p)
+
+/-- Q1 instantiates the universal at the counterexample supplied on the left. -/
+theorem lk_no_failure_from_necessity {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [∀ x, d x → p x] [¬ ∃ x, d x ∧ ¬ p x] := by
+  apply PredicateSequent.negRight
+  apply PredicateSequent.existsLeft
+  intro x
+  apply PredicateSequent.andLeft
+  apply PredicateSequent.forallLeft (g := [d x, ¬ p x]) x
+  apply PredicateSequent.impLeft (g := [d x]) (h := [¬ p x])
+  · exact .assumption (.head _)
+  · exact .propositional (.negLeft (.identity (p x)))
+
+/-- Both directions are object derivations and the final sequent has no antecedent. -/
+theorem lk_q3 {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(∀ x, d x → p x) ↔ ¬ ∃ x, d x ∧ ¬ p x] :=
+  .iffRight (lk_no_failure_from_necessity d p) (lk_necessity_from_no_failure d p)
+
+theorem lk_q2_refutes_step_two {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [¬ ∃ x, d x ∧ ¬ p x, ¬ (∀ x, d x → p x)] [] :=
+  .negLeft (lk_necessity_from_no_failure d p)
+
+/-- A separate derivation with only the denial of the universal still open.
+    The earlier no-failure assumption is discharged before recovering the
+    existential conclusion. Nothing here supplies a choice function. -/
+theorem lk_counterexample_from_denied_universal {I : Type r} (d p : I → Prop) :
+    PredicateSequent.{r} [] [(¬ (∀ x, d x → p x)) → ∃ x, d x ∧ ¬ p x] := by
+  have doubleNegation : PredicateSequent.{r}
+      [¬ (∀ x, d x → p x)] [¬ ¬ (∃ x, d x ∧ ¬ p x)] :=
+    .negRight (lk_q2_refutes_step_two d p)
+  exact .impRight (.cut doubleNegation (.propositional (lk_step_eight Not Or _)))
+
+/-- Semantic audit in a classical reading. The decision principle occurs
+    in this interpreter, not among the premises of the Q2 proof tree. -/
+theorem predicate_sequent_classical_sound (split : ∀ p : Prop, p ∨ ¬ p)
+    {g d : List Prop} (tree : PredicateSequent.{r} g d) :
+    (∀ p ∈ g, p) → (∀ p ∈ d, ¬ p) → False := by
+  have recover {p : Prop} (h : (∀ q ∈ [p], ¬ q) → False) : p :=
+    WaslFasl.PriorLogic.em_iff_dne.mp split p (fun np => h (deniedSingleton np))
+  induction tree with
+  | propositional tree => exact sequent_excludes_counterassignment tree
+  | assumption member =>
+    intro given denied
+    exact denied _ (.head _) (given _ member)
+  | andRight _ _ left right =>
+    intro given denied
+    exact denied _ (.head _) ⟨recover (left given), recover (right given)⟩
+  | existsRight x _ ih =>
+    intro given denied
+    exact denied _ (.head _) ⟨x, recover (ih given)⟩
+  | negLeft _ ih =>
+    intro given _
+    exact ih (fun x hx => given x (List.mem_append_left _ hx))
+      (deniedSingleton (given _ (List.mem_append_right _ (.head _))))
+  | negRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp => ih (onCons hp given) onNil)
+  | cut _ _ left right =>
+    intro given denied
+    exact right (onCons (recover (left given)) onNil) denied
+  | impRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun hp => recover (ih (onCons hp given)))
+  | forallRight _ ih =>
+    intro given denied
+    exact denied _ (.head _) (fun x => recover (ih x given))
+  | andLeft _ ih =>
+    intro given denied
+    have pair := given _ (.head _)
+    exact ih (onCons pair.1 (onCons pair.2 (fun x hx => given x (.tail _ hx)))) denied
+  | existsLeft _ ih =>
+    intro given denied
+    obtain ⟨x, witness⟩ := given _ (.head _)
+    exact ih x (onCons witness (fun a ha => given a (.tail _ ha))) denied
+  | forallLeft x _ ih =>
+    intro given denied
+    have universal := given _ (List.mem_append_right _ (.head _))
+    exact ih (holdsAppend (fun a ha => given a (List.mem_append_left _ ha))
+      (onCons (universal x) onNil)) denied
+  | impLeft _ _ first second =>
+    intro given denied
+    have fromLeft := fun a ha => given a (List.mem_append_left _ (List.mem_append_left _ ha))
+    have fromRight := fun a ha => given a (List.mem_append_left _ (List.mem_append_right _ ha))
+    have follows := given _ (List.mem_append_right _ (.head _))
+    exact second (holdsAppend fromRight (onCons (follows (recover (first fromLeft))) onNil)) denied
+  | iffRight _ _ forward backward =>
+    intro given denied
+    exact denied _ (.head _) ⟨fun hp => recover (forward (onCons hp given)),
+      fun hq => recover (backward (onCons hq given))⟩
+
+/-- Reading every singleton predicate sequent as a positive implication in
+    the ambient logic has exactly the strength of double-negation elimination. -/
+theorem singleton_reading_iff_dne :
+    (∀ a b : Prop, PredicateSequent.{r} [a] [b] → a → b) ↔
+      (∀ b : Prop, ¬ ¬ b → b) := by
+  constructor
+  · intro read b
+    exact read (¬ ¬ b) b (.propositional (lk_step_eight Not Or b))
+  · intro dne a b tree given
+    apply dne b
+    intro denied
+    exact predicate_sequent_classical_sound
+      (WaslFasl.PriorLogic.em_iff_dne.mpr dne) tree
+      (onCons given onNil) (deniedSingleton denied)
+
+#print axioms lk_converse
+#print axioms lk_step_eight
+#print axioms step_seven_refutes_denial_of_recovery
+#print axioms sequent_excludes_counterassignment
+#print axioms lk_necessity_from_no_failure
+#print axioms lk_q2
+#print axioms lk_no_failure_from_necessity
+#print axioms lk_q3
+#print axioms lk_q2_refutes_step_two
+#print axioms lk_counterexample_from_denied_universal
+#print axioms predicate_sequent_classical_sound
+#print axioms singleton_reading_iff_dne
+
+
+/-- A direct Boolean semantics for the whole propositional LK fragment.
+    No decision function on arbitrary Lean propositions is used. -/
+theorem neg_false_to_true (b : Bool) (h : (!b) = false) : b = true := by
+  cases b with
+  | false => exact False.elim (Bool.noConfusion h)
+  | true => rfl
+
+theorem neg_true_to_false (b : Bool) (h : (!b) = true) : b = false := by
+  cases b with
+  | false => rfl
+  | true => exact False.elim (Bool.noConfusion h)
+
+theorem or_false_components (a b : Bool) (h : (a || b) = false) :
+    a = false ∧ b = false := by
+  cases a with
+  | false =>
+    cases b with
+    | false => exact ⟨rfl,rfl⟩
+    | true => exact False.elim (Bool.noConfusion h)
+  | true => exact False.elim (Bool.noConfusion h)
+
+theorem boolean_sequent_sound {F : Type u} {neg : F → F} {disj : F → F → F}
+    (eval : F → Bool)
+    (negEval : ∀ p, eval (neg p) = !(eval p))
+    (orEval : ∀ p q, eval (disj p q) = (eval p || eval q))
+    {g d : List F} (tree : Sequent neg disj g d) :
+    (∀ p ∈ g, eval p = true) → (∀ p ∈ d, eval p = false) → False := by
+  induction tree with
+  | identity p =>
+    intro given denied
+    exact Bool.noConfusion ((given p (.head _)).symm.trans (denied p (.head _)))
+  | @negRight p g d tree ih =>
+    intro given denied
+    have np : (!(eval p)) = false := (negEval p).symm.trans (denied (neg p) (.head _))
+    exact ih (onCons (neg_false_to_true (eval p) np) given)
+      (fun x hx => denied x (.tail _ hx))
+  | exchange tree ih =>
+    intro given denied
+    exact ih given (onCons (denied _ (.tail _ (.head _)))
+      (onCons (denied _ (.head _)) (fun x hx => denied x (.tail _ (.tail _ hx)))))
+  | @orRight p q g d tree ih =>
+    intro given denied
+    have parts := or_false_components (eval p) (eval q)
+      ((orEval p q).symm.trans (denied (disj p q) (.head _)))
+    exact ih given (onCons parts.1 (onCons parts.2 (fun x hx => denied x (.tail _ hx))))
+  | @negLeft g p d tree ih =>
+    intro given denied
+    have np : (!(eval p)) = true := (negEval p).symm.trans (given (neg p) (.head _))
+    exact ih (fun x hx => given x (.tail _ hx))
+      (onCons (neg_true_to_false (eval p) np) denied)
+  | @cut g p d h e left right ihLeft ihRight =>
+    intro given denied
+    exact WaslFasl.PriorLogic.bool_elim_eq (eval p) False
+      (fun hp => ihLeft (fun x hx => given x (List.mem_append_left _ hx))
+        (onCons hp (fun x hx => denied x (List.mem_append_left _ hx))))
+      (fun hp => ihRight (onCons hp (fun x hx => given x (List.mem_append_right _ hx)))
+        (fun x hx => denied x (List.mem_append_right _ hx)))
+
+-- Every domain, including an infinite one, is admitted. Only the interpretation
+-- of a classical predicate supplies a Boolean truth value for each instance.
+theorem q2_in_every_bivalent_interpretation {I : Type u}
+    (domain : I → Prop) (value : I → Bool)
+    (noFailure : ¬ ∃ x, domain x ∧ value x = false) :
+    ∀ x, domain x → value x = true :=
+  fun x dx => WaslFasl.PriorLogic.bool_elim_eq (value x) (value x = true)
+    (fun f => False.elim (noFailure ⟨x,dx,f⟩)) id
+
+theorem q3_in_every_bivalent_interpretation {I : Type u}
+    (domain : I → Prop) (value : I → Bool) :
+    (∀ x, domain x → value x = true) ↔ ¬ ∃ x, domain x ∧ value x = false :=
+  ⟨fun h bad => by
+      obtain ⟨x,dx,f⟩ := bad
+      exact Bool.noConfusion ((h x dx).symm.trans f),
+    q2_in_every_bivalent_interpretation domain value⟩
+
+-- Faithful interpretation transfers the original Q2 proposition unchanged.
+-- No decision of an existential or universal proposition is required.
+theorem q2_from_faithful_interpretation {I : Type u}
+    (domain predicate : I → Prop) (value : I → Bool)
+    (faithful : ∀ x, domain x → (value x = true ↔ predicate x))
+    (noFailure : ¬ ∃ x, domain x ∧ ¬ predicate x) :
+    ∀ x, domain x → predicate x := by
+  have noFalse : ¬ ∃ x, domain x ∧ value x = false := by
+    intro bad
+    obtain ⟨x,dx,f⟩ := bad
+    exact noFailure ⟨x,dx,fun hp =>
+      Bool.noConfusion (f.symm.trans ((faithful x dx).mpr hp))⟩
+  intro x dx
+  exact (faithful x dx).mp (q2_in_every_bivalent_interpretation domain value noFalse x dx)
+
+#print axioms boolean_sequent_sound
+#print axioms q2_in_every_bivalent_interpretation
+#print axioms q3_in_every_bivalent_interpretation
+#print axioms q2_from_faithful_interpretation
+
+end WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+namespace WaslFasl.PriorLogic.Recovery
+
+open WaslFasl.PriorMinusTwo.Core (Derives)
+
+-- Lift the given proof without using the new hypothesis.
+theorem weaken_core {G H : List Prop} {p : Prop} (proof : Derives G p)
+    (includes : ∀ q, q ∈ G → q ∈ H) : Derives H p := by
+  induction proof generalizing H with
+  | given member => exact .given (includes _ member)
+  | andLeft _ ih => exact .andLeft (ih includes)
+  | andRight _ ih => exact .andRight (ih includes)
+  | impElim _ _ major minor => exact .impElim (major includes) (minor includes)
+  | impIntro _ ih =>
+    apply Derives.impIntro
+    apply ih
+    intro q mem
+    cases mem with
+    | head => exact .head _
+    | tail _ m => exact .tail _ (includes q m)
+
+-- A genuine positive proof and its contradictory extension retain the same
+-- conclusion and context. The certificate does not manufacture the positive proof.
+inductive PreservedReductio (G : List Prop) (p : Prop) : Prop where
+  | form : Derives G p → Derives (¬ p :: G) False → PreservedReductio G p
+
+theorem make_reductio {G : List Prop} {p : Prop} (proof : Derives G p) :
+    PreservedReductio G p :=
+  .form proof (.impElim (.given List.mem_cons_self)
+    (weaken_core proof (fun _ member => List.Mem.tail _ member)))
+
+theorem read_reductio {G : List Prop} {p : Prop} (certificate : PreservedReductio G p) :
+    Derives G p := by
+  cases certificate with
+  | form positive _ => exact positive
+
+theorem reductio_preserves_exact_derivability (G : List Prop) (p : Prop) :
+    Derives G p ↔ PreservedReductio G p :=
+  ⟨make_reductio,read_reductio⟩
+
+-- This is exactly the full Q2 implication when the actual domain is a singleton.
+-- Both directions are explicit; strengthening an arbitrary judgment by mere
+-- determination of its subject or scope cannot remove this obligation.
+theorem full_q2_iff_recovery :
+    (∀ (I : Type u) (d p : I → Prop), (¬ ∃ x, d x ∧ ¬ p x) →
+      ∀ x, d x → p x) ↔ (∀ P : Prop, ¬ ¬ P → P) := by
+  constructor
+  · intro q2 P nn
+    exact q2 (ULift.{u} Unit) (fun _ => True) (fun _ => P)
+      (fun h => by obtain ⟨_,_,np⟩ := h; exact nn np) ⟨()⟩ True.intro
+  · intro recover I d p noFailure x dx
+    exact recover (p x) (fun np => noFailure ⟨x,dx,np⟩)
+
+#print axioms weaken_core
+#print axioms reductio_preserves_exact_derivability
+#print axioms full_q2_iff_recovery
+
+end WaslFasl.PriorLogic.Recovery
