@@ -1,0 +1,120 @@
+
+namespace WaslFasl.PreliminariesTwoThreeMaterialRebuild
+open WaslFasl.PreliminariesTwoAudit
+
+/-- The base is the extension of the original definition A, not a postulate
+    that it is inhabited. Rules are actual grants in the very same direction. -/
+def DirectMaterial {Node Rule : Type} (right : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) : Node → Prop :=
+  NonTransferredRight (JointLink source target) right
+
+/-- Explicit proposed substantive normative postulate for the reconstructed
+    system, not a consequence claimed of the original local transfer laws. -/
+def MaterialCompleteness {Node Rule : Type} (right : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) : Prop :=
+  ∀ n, right n → JointConsequence (DirectMaterial right source target) source target n
+
+def RootSet {Node Rule : Type} (right : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) (n : Node) : Prop :=
+  ∃ root, DirectMaterial right source target root ∧
+    Reaches (JointLink source target) root n
+
+theorem root_set_contains_direct {Node Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop) (target : Rule → Node) :
+    ∀ n, DirectMaterial right source target n → RootSet right source target n :=
+  fun n direct => ⟨n, direct, .same⟩
+
+theorem root_set_closed_under_joint_material {Node Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop) (target : Rule → Node)
+    (nonempty : ∀ r, ∃ s, source r s) :
+    ∀ r, (∀ s, source r s → RootSet right source target s) →
+      RootSet right source target (target r) := by
+  intro r inherited
+  obtain ⟨s, member⟩ := nonempty r
+  obtain ⟨root, independent, path⟩ := inherited s member
+  exact ⟨root, independent, .along path ⟨r, member, rfl⟩⟩
+
+/-- Qabli 2: a direct consequence argument, not descent through the network.
+    Neither M4 nor the former M8 is a premise. -/
+theorem every_actual_right_has_origin {Node Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop) (target : Rule → Node)
+    (nonempty : ∀ r, ∃ s, source r s)
+    (material : MaterialCompleteness right source target) :
+    ∀ n, right n → RootSet right source target n := by
+  intro n actual
+  exact material n actual (RootSet right source target)
+    (root_set_contains_direct right source target)
+    (root_set_closed_under_joint_material right source target nonempty)
+
+def FullUse {Node : Type} (link : Node → Node → Prop)
+    (seed : Node → Prop) (n : Node) : Prop :=
+  ∃ used, seed used ∧ Reaches link n used
+
+theorem concat_paths {Node : Type} {link : Node → Node → Prop}
+    {a b c : Node} (first : Reaches link a b) (second : Reaches link b c) :
+    Reaches link a c := by
+  induction second with
+  | same => exact first
+  | along _ edge ih => exact .along ih edge
+
+theorem seed_in_full_use {Node : Type} (link : Node → Node → Prop)
+    (seed : Node → Prop) : ∀ n, seed n → FullUse link seed n :=
+  fun n used => ⟨n, used, .same⟩
+
+theorem path_retained_in_full_use {Node : Type} {link : Node → Node → Prop}
+    {seed : Node → Prop} {s t : Node} (path : Reaches link s t)
+    (used : FullUse link seed t) : FullUse link seed s := by
+  obtain ⟨endpoint, active, suffix⟩ := used
+  exact ⟨endpoint, active, concat_paths path suffix⟩
+
+theorem full_use_retains_source {Node : Type} {link : Node → Node → Prop}
+    {seed : Node → Prop} {s t : Node} (edge : link s t)
+    (used : FullUse link seed t) : FullUse link seed s :=
+  path_retained_in_full_use (.along .same edge) used
+
+theorem full_use_is_least {Node : Type} (link : Node → Node → Prop)
+    (seed domain : Node → Prop)
+    (contains : ∀ n, seed n → domain n)
+    (retains : ∀ s t, link s t → domain t → domain s) :
+    ∀ n, FullUse link seed n → domain n := by
+  intro n used
+  obtain ⟨endpoint, active, path⟩ := used
+  have reverse : domain endpoint → domain n := by
+    induction path with
+    | same => exact id
+    | along _ edge ih => exact fun h => ih (retains _ _ edge h)
+  exact reverse (contains endpoint active)
+
+/-- Qabli 3: no separately assumed well-foundedness or footprint closure.
+    The footprint is the exact least source-closed extension of actual uses. -/
+theorem foundational_closure_of_full_use {Node Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop) (target : Rule → Node)
+    (seed : Node → Prop) (nonempty : ∀ r, ∃ s, source r s)
+    (material : MaterialCompleteness right source target) :
+    ∀ n, FullUse (JointLink source target) seed n → right n →
+      ∃ root, NonTransferredRight (JointLink source target) right root ∧
+        FullUse (JointLink source target) seed root ∧
+        Reaches (JointLink source target) root n := by
+  intro n used actual
+  obtain ⟨root, independent, path⟩ :=
+    every_actual_right_has_origin right source target nonempty material n actual
+  exact ⟨root, independent, path_retained_in_full_use path used, path⟩
+
+/-- Logical closure for every actual inferential occurrence, whether or not
+    the rule is itself the object of a separate warranted proposition. -/
+theorem operative_law_inside_full_use {Node : Type}
+    (link : Node → Node → Prop) (seed : Node → Prop)
+    {law result : Node} (operates : link law result) (used : seed result) :
+    FullUse link seed law :=
+  full_use_retains_source operates (seed_in_full_use link seed result used)
+
+theorem logical_closure_independent_of_foundation {Node : Type}
+    (link : Node → Node → Prop) (seed : Node → Prop)
+    (occurs : Node → Node → Prop)
+    (actualUses : ∀ law result, occurs law result → seed result ∧ link law result) :
+    ∀ law result, occurs law result → FullUse link seed law := by
+  intro law result occurrence
+  obtain ⟨used, operates⟩ := actualUses law result occurrence
+  exact operative_law_inside_full_use link seed operates used
+
+end WaslFasl.PreliminariesTwoThreeMaterialRebuild
