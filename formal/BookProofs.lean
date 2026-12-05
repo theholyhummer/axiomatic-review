@@ -17421,3 +17421,121 @@ theorem source_grant_exhaustiveness_is_not_native_exhaustion :
     (exhaustive_source_statute_yields_native_transfer JointOnly exhaustive)
 
 end WaslFasl.PreliminariesZeroAudit
+
+namespace WaslFasl.PreliminariesZeroGenerativeAudit
+
+inductive Case where
+  | alpha | beta | gamma
+  deriving DecidableEq
+
+inductive Assessment where
+  | accepted | suspended
+  deriving DecidableEq
+
+inductive Ruling where
+  | permits | forbids | suspends | graded (n : Nat)
+  deriving DecidableEq
+
+def content (c : Case) : Bool :=
+  match c with
+  | .alpha => true
+  | .beta => false
+  | .gamma => false
+
+def individuallyAdmitted (_c : Case) : Bool := true
+
+/-- A law on joint original evidence bundles AB and AC. -/
+def jointAllowed (policy : Bool) (cs : List Case) : Bool :=
+  if cs == [.alpha, .beta] then policy
+  else if cs == [.alpha, .gamma] then !policy
+  else true
+
+/-- Availability of the AB evidence bundle is a context, not an earlier
+accepted judgment. The law really governs its entry into the assessment. -/
+def directCriterion (policy available : Bool) (_c : Case) : Bool :=
+  available && jointAllowed policy [.alpha, .beta]
+
+/-- Earlier acceptance is an independent input; original assessment uses
+the admitted evidence bundle, not an earlier judgment's accepted status. -/
+def assessment (policy available : Bool) (_earlier : Case → Bool)
+    (c : Case) : Assessment :=
+  if directCriterion policy available c then .accepted else .suspended
+
+def transfer (_ps : List Case) (_c : Case) : Option Ruling := none
+
+def LawSensitivity : Prop :=
+  ∃ available earlier c,
+    jointAllowed true [.alpha, .beta] ≠ jointAllowed false [.alpha, .beta] ∧
+    assessment true available earlier c ≠ assessment false available earlier c
+
+def SourceSensitivity : Prop :=
+  ∃ (policy available : Bool) (earlier later : Case → Bool) (c : Case),
+    assessment policy available earlier c ≠ assessment policy available later c
+
+def NativeTransfer : Prop :=
+  ∃ ps c r, transfer ps c = some r
+
+/-- No earlier acceptance can change the generated assessment, even when
+the policy itself changes it. -/
+theorem source_profile_invariance (policy available : Bool)
+    (p q : Case → Bool) (c : Case) :
+    assessment policy available p c = assessment policy available q c := rfl
+
+theorem no_source_sensitivity : ¬ SourceSensitivity := by
+  rintro ⟨policy, available, p, q, c, h⟩
+  exact h (source_profile_invariance policy available p q c)
+
+theorem law_sensitivity : LawSensitivity := by
+  refine ⟨true, fun _ => false, .alpha, ?_, ?_⟩
+  · decide
+  · decide
+
+theorem native_transfer_absent : ¬ NativeTransfer := by
+  rintro ⟨ps, c, r, h⟩
+  exact nomatch h
+
+/-- The common internal criterion never supplies a source-accepted /
+target-not-accepted incompatibility, in any context or policy. -/
+theorem uniform_source_compatibility (policy available : Bool) (p : Case → Bool)
+    (a b : Case) :
+    assessment policy available p a = .accepted →
+      assessment policy available p b = .accepted := by
+  intro h
+  exact h
+
+theorem epistemic_conditions :
+    (∃ a b, content a ≠ content b) ∧
+    (∀ c, individuallyAdmitted c = true) ∧
+    (jointAllowed true [.alpha, .beta] = true ∧ jointAllowed true [.alpha, .gamma] = false) ∧
+    (∀ c p, assessment true false p c ≠ assessment true true p c) ∧
+    LawSensitivity ∧ ¬ SourceSensitivity ∧ ¬ NativeTransfer := by
+  refine ⟨⟨.alpha, .beta, by decide⟩, ?_, ⟨rfl, rfl⟩, ?_,
+    law_sensitivity, no_source_sensitivity, native_transfer_absent⟩
+  · intro c
+    rfl
+  · intro c p
+    change Assessment.suspended ≠ Assessment.accepted
+    decide
+
+/-- The proposed effect/no-effect partition is exhaustive when the
+effect tested is decidable. This alone supplies no semantic bridge. -/
+theorem effect_partition (effect : Prop) [Decidable effect] :
+    effect ∨ ¬ effect := by
+  cases (inferInstance : Decidable effect) with
+  | isTrue h => exact Or.inl h
+  | isFalse h => exact Or.inr h
+
+theorem partition_does_not_supply_bridge :
+    ¬ (LawSensitivity → SourceSensitivity ∨ NativeTransfer) := by
+  intro bridge
+  cases bridge law_sensitivity with
+  | inl h => exact no_source_sensitivity h
+  | inr h => exact native_transfer_absent h
+
+/-- If the missing source-specific implication is supplied, the
+existential conclusion follows; this is only a conditional lemma. -/
+theorem conditional_conclusion (regulated : Prop) (h : regulated)
+    (sourceSpecific : regulated → NativeTransfer) : NativeTransfer :=
+  sourceSpecific h
+
+end WaslFasl.PreliminariesZeroGenerativeAudit
