@@ -18278,3 +18278,187 @@ theorem submitted_principle_false : ¬ TransitionPrinciple := by
   exact nomatch hr
 
 end EpistemicHonestCore
+namespace WaslFasl.PreliminariesZeroRevision
+
+universe qabliCase qabliContext qabliContent qabliGrade
+
+inductive Posture (Grade : Type qabliCase) where
+  | accepted
+  | rejected
+  | suspended
+  | graded (value : Grade)
+
+inductive SourceVerdict (Grade : Type qabliCase) where
+  | permits
+  | forbids
+  | suspends
+  | graded (value : Grade)
+
+inductive GradeComparison where
+  | lower
+  | equal
+  | higher
+  | incomparable
+
+/-- Scope records the application domain of a law. Admission and source
+authority are separate operations. The grade comparator is part of the
+operative grading law when the system assigns grades. -/
+structure Laws (State : Type qabliCase) (Context : Type qabliContext) (Content : Type qabliContent) (Grade : Type qabliGrade) where
+  content : State → Content
+  posture : Context → State → Posture Grade
+  originalGround : Context → State → Prop
+  admissionScope : Context → List State → Prop
+  admission : (k : Context) → (basis : List State) → admissionScope k basis → Bool
+  sourceScope : Context → List State → State → Prop
+  sourceVerdict : (k : Context) → (basis : List State) → (target : State) →
+    sourceScope k basis target → SourceVerdict Grade
+  gradeComparison : Grade → Grade → GradeComparison
+
+/-- A proposed derivation carries its syntax independently of permission
+or membership in the application domains of the laws. -/
+inductive ProposedDerivation (State : Type qabliCase) where
+  | original (target : State)
+  | sourced (target : State) (first : ProposedDerivation State)
+      (remaining : List (ProposedDerivation State))
+
+def ProposedDerivation.target : ProposedDerivation State → State
+  | .original target => target
+  | .sourced target _ _ => target
+
+def sourceClaims (first : ProposedDerivation State)
+    (remaining : List (ProposedDerivation State)) : List State :=
+  first.target :: remaining.map ProposedDerivation.target
+
+variable {State : Type qabliCase} {Context : Type qabliContext} {Content : Type qabliContent} {Grade : Type qabliGrade}
+
+inductive Valid (laws : Laws State Context Content Grade) (k : Context) :
+    ProposedDerivation State → Prop where
+  | original (target : State) :
+      laws.originalGround k target → Valid laws k (.original target)
+  | sourced (target : State) (first : ProposedDerivation State)
+      (remaining : List (ProposedDerivation State)) :
+      Valid laws k first →
+      (∀ part ∈ remaining, Valid laws k part) →
+      (admissible : laws.admissionScope k (sourceClaims first remaining)) →
+      laws.admission k (sourceClaims first remaining) admissible = true →
+      (jurisdiction : laws.sourceScope k (sourceClaims first remaining) target) →
+      laws.sourceVerdict k (sourceClaims first remaining) target jurisdiction = .permits →
+      Valid laws k (.sourced target first remaining)
+
+def Entitled (laws : Laws State Context Content Grade) (k : Context) (target : State) : Prop :=
+  ∃ proof : ProposedDerivation State, proof.target = target ∧ Valid laws k proof
+
+def LastStepGround (laws : Laws State Context Content Grade) (k : Context) :
+    ProposedDerivation State → Prop
+  | .original target => laws.originalGround k target
+  | .sourced target first remaining =>
+      ∃ jurisdiction : laws.sourceScope k (sourceClaims first remaining) target,
+        laws.sourceVerdict k (sourceClaims first remaining) target jurisdiction = .permits
+
+theorem original_derivation_recognized_independently
+    (laws : Laws State Context Content Grade) (k : Context) (target : State) :
+    Valid laws k (.original target) ↔ laws.originalGround k target := by
+  constructor
+  · intro checked
+    cases checked with
+    | original _ ground => exact ground
+  · exact Valid.original target
+
+theorem original_laws_with_no_source_scope_supply_rights
+    (laws : Laws State Context Content Grade) (k : Context)
+    (suppliesGround : ∀ target, laws.originalGround k target)
+    (noSourceScope : ∀ basis target, ¬ laws.sourceScope k basis target) :
+    (∀ target, Entitled laws k target) ∧
+    (∀ target first remaining, ¬ Valid laws k (.sourced target first remaining)) := by
+  refine ⟨fun target => ⟨.original target, rfl, Valid.original target (suppliesGround target)⟩, ?_⟩
+  intro target first remaining checked
+  cases checked with
+  | sourced _ _ _ _ _ _ _ jurisdiction _ =>
+    exact noSourceScope (sourceClaims first remaining) target jurisdiction
+
+theorem actual_source_derivation_exposes_rule
+    {laws : Laws State Context Content Grade} {k : Context}
+    {target : State} {first : ProposedDerivation State}
+    {remaining : List (ProposedDerivation State)}
+    (checked : Valid laws k (.sourced target first remaining)) :
+    Valid laws k first ∧
+    (∀ part ∈ remaining, Valid laws k part) ∧
+    (∃ admissible : laws.admissionScope k (sourceClaims first remaining),
+      laws.admission k (sourceClaims first remaining) admissible = true) ∧
+    (∃ jurisdiction : laws.sourceScope k (sourceClaims first remaining) target,
+      laws.sourceVerdict k (sourceClaims first remaining) target jurisdiction = .permits) := by
+  cases checked with
+  | sourced _ _ _ firstChecked remainingChecked admitted admits jurisdiction authorizes =>
+    exact ⟨firstChecked, remainingChecked, ⟨admitted, admits⟩, ⟨jurisdiction, authorizes⟩⟩
+
+theorem every_valid_last_step_has_an_internal_ground
+    {laws : Laws State Context Content Grade} {k : Context}
+    {proof : ProposedDerivation State} (checked : Valid laws k proof) :
+    LastStepGround laws k proof := by
+  cases checked with
+  | original _ ground => exact ground
+  | sourced _ _ _ _ _ _ _ jurisdiction authorizes => exact ⟨jurisdiction, authorizes⟩
+
+theorem divided_provenance_of_an_entitlement
+    {laws : Laws State Context Content Grade} {k : Context} {target : State}
+    (entitlement : Entitled laws k target) :
+    laws.originalGround k target ∨
+    ∃ first remaining,
+      Valid laws k first ∧ (∀ part ∈ remaining, Valid laws k part) ∧
+      (∃ jurisdiction : laws.sourceScope k (sourceClaims first remaining) target,
+        laws.sourceVerdict k (sourceClaims first remaining) target jurisdiction = .permits) := by
+  obtain ⟨proof, sameTarget, checked⟩ := entitlement
+  cases checked with
+  | original candidate ground =>
+    exact Or.inl (sameTarget ▸ ground)
+  | sourced candidate first remaining firstChecked remainingChecked _ _ jurisdiction authorizes =>
+    subst target
+    exact Or.inr ⟨first, remaining, firstChecked, remainingChecked, jurisdiction, authorizes⟩
+
+/-- Replacement claim: internal posture determination for every case,
+and internal grounds according to the actual last step of a valid derivation. -/
+theorem theorem4_revised (laws : Laws State Context Content Grade) :
+    (∀ k state, ∃ value, laws.posture k state = value) ∧
+    (∀ k proof, Valid laws k proof → LastStepGround laws k proof) :=
+  ⟨fun k state => ⟨laws.posture k state, rfl⟩,
+    fun _ _ checked => every_valid_last_step_has_an_internal_ground checked⟩
+
+def Movement (laws : Laws State Context Content Grade) (before after : Context) : Prop :=
+  ∃ state, laws.posture before state ≠ laws.posture after state
+
+def IndexedMovement (laws : Laws State Context Content Grade) (before after : Context) : Prop :=
+  ∃ state earlier later,
+    laws.posture before state = earlier ∧ laws.posture after state = later ∧ earlier ≠ later
+
+theorem movement_has_one_state_index (laws : Laws State Context Content Grade)
+    (before after : Context) (movement : Movement laws before after) :
+    IndexedMovement laws before after := by
+  obtain ⟨state, changes⟩ := movement
+  exact ⟨state, laws.posture before state, laws.posture after state, rfl, rfl, changes⟩
+
+/-- Grade applicability is witnessed by actual graded postures. The same
+interface admits a comparison result of incomparability. -/
+def AssignedGrade (laws : Laws State Context Content Grade) (value : Grade) : Prop :=
+  ∃ k state, laws.posture k state = .graded value
+
+/-- The scopes determine where conditional adjudication clauses apply;
+    no existential nonempty source jurisdiction is asserted. -/
+theorem theorem20_revised (laws : Laws State Context Content Grade) :
+    (∀ state, ∃ value, laws.content state = value) ∧
+    (∀ k state, ∃ value, laws.posture k state = value) ∧
+    (∀ k basis (applies : laws.admissionScope k basis),
+      ∃ decision, laws.admission k basis applies = decision) ∧
+    (∀ k basis target (applies : laws.sourceScope k basis target),
+      ∃ decision, laws.sourceVerdict k basis target applies = decision) ∧
+    (∀ k proof, Valid laws k proof → LastStepGround laws k proof) ∧
+    (∀ before after, Movement laws before after → IndexedMovement laws before after) ∧
+    (∀ first second, AssignedGrade laws first → AssignedGrade laws second →
+      ∃ comparison, laws.gradeComparison first second = comparison) := by
+  obtain ⟨determinatePosture, actualProvenance⟩ := theorem4_revised laws
+  exact ⟨fun state => ⟨laws.content state, rfl⟩, determinatePosture,
+    fun k basis applies => ⟨laws.admission k basis applies, rfl⟩,
+    fun k basis target applies => ⟨laws.sourceVerdict k basis target applies, rfl⟩,
+    actualProvenance, movement_has_one_state_index laws,
+    fun first second _ _ => ⟨laws.gradeComparison first second, rfl⟩⟩
+
+end WaslFasl.PreliminariesZeroRevision

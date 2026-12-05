@@ -3220,21 +3220,29 @@
     "locator": "document:01541",
     "para_id": "6FFA9BB9",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:01144",
       "document:01160",
-      "document:01294"
+      "document:01294",
+      "document:01541",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "يمنع مساواة حكم الوقف بالسكوت، ويقصر الجواب على تعيين محل الدعوى كما هو.",
-    "dependent_review": "review/preliminaries-zero.md، المبرهنتان -2 و5 تفرقان أحوال الحكم عن الوقوع، والمبرهنة 4 معلقة في جهة تعميم الانتقالي ولا تزعم هذه الصياغة تصحيح دليلها.",
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
     "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض",
+        "new": "اعتراض ظ: يمكن ترك بعض دعاوى الانتقال بلا حكم. الجواب. الوقف حكم في المورد الذي تتناوله القاعدة. ويُعيَّن الجواز في المبرهنة ٤ عند ثبوت الاستمداد المانح في عين الاشتقاق. ومحل الحكم الآخر هو مورد تعلّق القانون به، والسكوت سلب لهذا التعلّق (ت٧ والمبرهنة ١٧، الخطوة ٤)."
+      },
       {
         "run": 2,
         "old": " ظ: يمكن ترك بعض دعاوى الانتقال بلا حكم. الجواب: ت7 يسمح بالوقف (بالاستناد إلى ت7)، والمبرهنة 4 لا تشترط حكماً على كل علاقة ممكنة، بل ترد سلب كل تعيين انتقالي عن النظام كله (بالاستناد إلى المبرهنة 4).",
-        "new": " ظ: يمكن ترك بعض دعاوى الانتقال بلا حكم. الجواب: الوقف حكمٌ يعيِّنه القانون في مورده (بالاستناد إلى ت7)، وسكوت القانون عن مورد هو عدم حكمه فيه. ومحل المبرهنة 4 سلب الحكم الانتقالي من جميع الموارد، من غير اشتراط الحكم على كل علاقة ممكنة (بالاستناد إلى المبرهنة 4، الخطوة 4)."
+        "new": ""
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01545",
@@ -5950,12 +5958,12 @@
     "locator": "document:01386",
     "para_id": "14A574E2",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "لا تدعي المبرهنة 11 أن الخلف المستعمل حدسي أو خال من القوة الكلاسيكية، لأن ت3 في قبلي -1 هو برهان الخلف القاطع. الدعوى فقط أن ح المولد للشاهد غير مستعمل.",
-        "new": "مدار المبرهنة 11 أن استخراج الشاهد من مقدّمته المعيّنة في الخطوات 2–5 لا يستدعي اختيار شاهد مسبق لكلّ مورد، وإنما يبقى تعيين المقدّمات لكلّ نظام في المبرهنتين 2 و4. تنبيه المصادرة. ت3 من قبلي −1 تحفظ الموجب الذي له اشتقاق قائم، وجعلها تنتج الموجب من ردّ سلبه وحده يستعمل حذف النفي المزدوج في عين الموضع (المبرهنة 11، الخطوات 6–10، وقبلي −1 ت3، الخطوة 4)."
+        "new": "تنبيه المصادرة. ردّ سلب الشاهد يحفظ الموجب المثبت من مادته. ويثبت الحكم الكلي بإعمال المقدمات العامة على مورد اعتباطي من مجالها، بحسب المبرهنة ١١، الخطوتين ٦ و٧."
       }
     ],
     "evidence": [
@@ -5972,21 +5980,24 @@
       "document:01382",
       "document:01383",
       "document:01384",
-      "formal/BookProofs.lean#refutation_introduces_double_negation"
+      "formal/BookProofs.lean#refutation_introduces_double_negation",
+      "document:01386",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01563",
     "para_id": "2C63694D",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "المبرهنات",
-        "new": "استخراج الشواهد من أدلتها المعيّنة يسبق ردّ الفرض المضاف، بحسب المبرهنة 11، الخطوات 6–10 وقبلي −1 ت3، الخطوة 4. وتملك المبرهنتان 2 و4 استخراج الشاهد في الفروع التي عُيّنت فيها مقدماته، ويتعلق العموم بتحقق هذه المقدّمات بحسب المبرهنة 11، الخطوتين 3 و5."
+        "new": "يُستخرج الشاهد من حكم معيّن أو اشتقاق قائم في مورده، ويُعمل الخلف في فرض سلبه بحسب المبرهنة ١١، الخطوتين ٦ و٧. ويُثبت تصنيف مأخذ الاستحقاق من جهة عمل القاعدة في كل اشتقاق بحسب المبرهنة ٤."
       },
       {
         "run": 2,
@@ -6006,10 +6017,13 @@
       "document:01382",
       "document:01383",
       "document:01384",
-      "formal/BookProofs.lean#refutation_introduces_double_negation"
+      "formal/BookProofs.lean#refutation_introduces_double_negation",
+      "document:01563",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01697",
@@ -12904,12 +12918,12 @@
     "locator": "document:01517",
     "para_id": "49179DB7",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ج: يمكن لنظام معرفي أن يملك أحوالاً مستقلة بلا قانون يتعلق باستقلالها. الجواب: إذا لم تعمل قوانين النظام في المحتوى ولا الصلاحية ولا الوضع ولا انتقال الاستحقاق من كل جهة، لم يتحقق ت3 بوصفه نظاماً معرفياً واحداً (بالاستناد إلى ت3، المبرهنة 18، المبرهنة 19).",
-        "new": "اعتراض ج: يمكن لنظام معرفيّ أن يملك أحوالًا مستقلة بلا قانون يتعلّق باستقلالها. الجواب. 1 استقلال مأخذ الحال محفوظ بحسب المبرهنة −1. 2 يوجد في المبرهنة 4، الخطوة 8، بناء يحفظ المحتوى والوضع والأهلية الفردية والمشتركة مع السكوت عن نقل الحقّ. 3 تتعلّق مناقشة هذا البناء بدليل أن وصف النظام المعرفيّ يتوقف على حكم زائد على هذه القوانين بعينها (المبرهنة 4، الخطوتان 9 و12)."
+        "new": "اعتراض ج: يمكن لنظام معرفيّ أن يملك أحوالًا مستقلة بلا قانون يتعلّق باستقلالها. الجواب. استقلال مأخذ كل حال يحدد كيفية منح حقها. ويثبت في المبرهنة ٤ شق المأخذ المباشر لكل اشتقاق استوفى هذا الوصف. وتعيّن الحكم في جهة الاستمداد يُؤخذ من القاعدة العاملة فيها أو من فعل منح الحق بها (المبرهنتان ناقص ١ و٤)."
       }
     ],
     "evidence": [
@@ -12920,21 +12934,24 @@
       "document:01299",
       "document:01298",
       "document:01302",
-      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence"
+      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence",
+      "document:01517",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01519",
     "para_id": "6835D299",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض هـ: التعيين الانتقالي صار غير قابل للنقض. الجواب: المبرهنة 17 تعيّن صورة سلبه صراحة، ثم تثبت أن هذه الصورة لا تجتمع مع ت3 (بالاستناد إلى المبرهنة 17). فالسلب مفهوم، والممتنع اجتماعه مع المحمول المحدد.",
-        "new": "اعتراض هـ: التعيين الانتقاليّ صار غير قابل للنقض. الجواب. بناء المبرهنة 17، الخطوات 2–5، يُصرِّح بسلب حكم النقل في جميع موارده. وتطبيقه على الدعوى العامة يرد إلى تحقّق ت3 في عين البناء، وقد فُصّلت جهاته في المبرهنة 4، الخطوتين 8 و9."
+        "new": "اعتراض هـ: التعيين الانتقالي صار غير قابل للنقض. الجواب. يعيّن ت٧ متعلّق الحكم. وتقابل المبرهنة ١٧ بين بناء تنحصر قواعده في جهات المأخذ المباشر وبناء يتناول قانونُه الاستمداد في مورد؛ فتُستخرج جهة السلب والإثبات من متعلّق القاعدة (المبرهنة ١٧، الخطوات ٤–٨)."
       }
     ],
     "evidence": [
@@ -12948,10 +12965,13 @@
       "document:01453",
       "document:01454",
       "document:01455",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01519",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01528",
@@ -12983,12 +13003,12 @@
     "locator": "document:01536",
     "para_id": "16D312C3",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض",
-        "new": "اعتراض ت: ت3 مصادرة على الانتقاليّ. الجواب. تدل الصلاحية المشتركة في ت3 على حكم الاعتداد في المجموع عند ثبوت مورده. ويطلب ت7 حُكمًا على منح اللّاحق حقّه باعتماد السابق. وقد احتفظ بناء المبرهنة 4، الخطوتين 8 و9 بالأولى مع سلب الثاني. تنبيه المصادرة. عدّ الحكمين حُكمًا واحدًا يحتاج إلى إبطال الفرق الذي أثبتته هذه المقابلة أو إلى استخراج حكم النقل من دليل الاستحقاق على نحو الخطوة 10."
+        "new": "اعتراض ت: ت٣ مصادرة على الانتقالي. الجواب. مأخذ ت٣ عمل القانون في جهة معرفية. وتصنيف المبرهنة ٤ يفحص حقًّا حاصلًا ويعيّن جهة المانح من دليله. تنبيه المصادرة. تعيين قانون الجواز يستند إلى منح الحق بالفعل بواسطة اعتماد السابق في الاشتقاق، وصلاحية الاعتداد تؤخذ من قانونها في محل حكمه (ت٣، الخطوة ٩، والمبرهنة ١٤، الخطوة ٧، والمبرهنة ٤)."
       },
       {
         "run": 2,
@@ -13004,10 +13024,13 @@
       "document:01298",
       "document:01300",
       "document:01302",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01536",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02350",
@@ -13914,31 +13937,34 @@
     "locator": "document:01520",
     "para_id": "73DD21C1",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض و: المعرفة المباشرة لا تملك انتقالاً. الجواب: المبرهنة -1 تحفظ أصليتها، ولا تجعل ت7 موجباً لاشتقاق كل حال من سابق (بالاستناد إلى المبرهنة -1، ت7).",
-        "new": "اعتراض و: المعرفة المباشرة لا تملك انتقالاً. الجواب. ١ الطريق المباشر يثبت للحال وضعها بحسب مأخذها من غير استمداد من حال أسبق (المبرهنة −1). ٢ إن فُرض أن وضع حال أخرى استُمد منه، فالمبحوث في ت7 حكم هذا الطريق الثاني. ٣ فرض توقف الوضع المباشر نفسه على هذا النقل يثبت استقلال المأخذ ويسلبه بحسب الفرض (المبرهنة −1، الخطوة 13)."
+        "new": "اعتراض و: المعرفة المباشرة لا تملك انتقالًا. الجواب. يحصل حق الحال المباشرة من مأخذها، وقد يصير اعتمادها مادةً في منح حق حال أخرى إذا عملت فيه قاعدة استمداد. فجهة تحصيل حق الأولى مباشرة، وجهة تحصيل حق الثانية استمداد حيث تحقّق هذا المنح (المبرهنتان ناقص ١ و٤)."
       }
     ],
     "evidence": [
       "document:01248",
-      "document:01321"
+      "document:01321",
+      "document:01520",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01521",
     "para_id": "0564D1B8",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ز: إذا كانت كل المعارف مباشرة فلا يوجد انتقال موجب. الجواب: غياب الانتقال الموجب لا يساوي سلب كل قانون للانتقال (بالاستناد إلى المبرهنة 6). وإذا حكم النظام بعدم انتقال الاستحقاق بينها، ثبت ت7 من جهة المنع (بالاستناد إلى ت7).",
-        "new": "اعتراض ز: إذا كانت كلّ المعارف مباشرة فلا يوجد انتقال موجب. الجواب. المباشرة ترفع الحاجة إلى ناقل في نفس المأخذ. ويتحقق ذلك في نحوين: قانون منع النقل في المبرهنة 6، ومجال خال من كلّ حكم فيه في المبرهنة 4، الخطوة 8. ثبوت حكم المنع أو السكوت في كلّ بناء مأخوذ من قاعدته المعيّنة."
+        "new": "اعتراض ز: إذا كانت كل المعارف مباشرة فلا يوجد انتقال موجب. الجواب. تتعين المباشرة إذا كان المأخذ المباشر هو المانح في عين الاشتقاق. ويحكم على طريق الاستمداد بما يتناوله قانون النظام؛ فثبوت حكم المنع في مورد ممكن مع مباشرة المآخذ، كما في المبرهنة ناقص ١، الخطوة ٨."
       }
     ],
     "evidence": [
@@ -13953,10 +13979,13 @@
       "document:01322",
       "document:01323",
       "document:01324",
-      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence"
+      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence",
+      "document:01521",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01523",
@@ -15594,7 +15623,7 @@
       {
         "run": 1,
         "old": "10 وهذا يجمع تنظيم صلاحيات الاعتماد وسلب كل تنظيم لانتقالها في المورد الذي يتناوله القانون (بالاستناد إلى الخطوتين 2 و9).",
-        "new": "10 إذا ثبت للّاحق استحقاق بدليل، وثبت سلب أصلية مأخذه، وكان طريق استحقاقه محصورًا في المأخذ الأصلي أو اكتسابه من اعتماد سابق، عُيّن السابق من الخطوة الأخيرة لذلك الطريق؛ معها يُستخرج شاهد حكم النقل. وأما صلاحية الاعتداد المشترك فتتحقق ولو استحق كلّ واحد من أصله (خطوة، 2 و4 و9، ت5 وت7)."
+        "new": "10 وفي شق الخلو يناقض انتفاء الحكم تعلّق القانون بالمورد في جهة المنح (خلف، 1 و6)."
       }
     ],
     "evidence": [
@@ -15604,10 +15633,13 @@
       "document:01149",
       "document:01154",
       "document:01121",
-      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer"
+      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer",
+      "document:01155",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01156",
@@ -15618,7 +15650,7 @@
       {
         "run": 1,
         "old": "11 فينتج المحال (بالاستناد إلى قبلي -1 ت1، قبلي -1 ت2).",
-        "new": "11 عند ثبوت ذلك الشاهد، يجتمع ثبوت حكم النقل وسلبه عن المورد نفسه في جهة حكمه، وهذا هو المحال المتعيِّن في هذا الفرع (تناقض، 1 و4 و10، قبلي −1 ت1 وت2)."
+        "new": "11 والقسمة مستوعبة لاتحاد مورد الإثبات والسلب وجهتهما (خطوة، 3)."
       }
     ],
     "evidence": [
@@ -15626,10 +15658,13 @@
       "document:01149",
       "document:01155",
       "document:00461",
-      "document:00479"
+      "document:00479",
+      "document:01156",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01157",
@@ -15640,17 +15675,20 @@
       {
         "run": 1,
         "old": "12 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "12 فيُردّ فرض خلو النظام من الحكم الانتقالي في الفرع الذي ثبت فيه حكم موردٍ منه، ويبقى شاهد ذلك الحكم بما ثبت قبل فرض سلبه (نتيجة، 4 و10 و11، قبلي −1 ت3، الخطوة 4)."
+        "new": "12 فثبت تعيّن جهة النقل حيث يحكم فيها القانون (نتيجة، 9–11)."
       }
     ],
     "evidence": [
       "document:00531",
       "document:01149",
       "document:01155",
-      "document:01156"
+      "document:01156",
+      "document:01157",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01158",
@@ -15661,7 +15699,7 @@
       {
         "run": 1,
         "old": "13 فثبت لزوم ت7 (بالاستناد إلى ت3).",
-        "new": "13 ثبت مناط الحكم الانتقاليّ عند قيام دليل ينصبّ على نفس اكتساب الاستحقاق. وتعطي الخطوة 10 طريقًا لاستخراج حكم الإذن من الاشتقاق المنقول. تنبيه المصادرة. إسناد النقل إلى صلاحية الاجتماع وحدها يستبدل مأخذ حقّ اللّاحق بحكم الاعتداد بالمجموع (نتيجة، 2 و10–12، المبرهنة صفر، الخطوة 11)."
+        "new": "13 واستناد التعيين إلى حكم المورد يحفظ الفرق بين تعيّن القانون ووقوع المنح (نتيجة، 7 و8 و12)."
       }
     ],
     "evidence": [
@@ -15671,10 +15709,13 @@
       "document:01156",
       "document:01157",
       "document:01147",
-      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence"
+      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence",
+      "document:01158",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01242",
@@ -15685,7 +15726,7 @@
       {
         "run": 1,
         "old": "7 وإذا كانت جميع الحالات أصلية، فإمّا أن يحدد النظام عدم انتقال الاستحقاق بينها، أو لا يحدد شيئاً في صلاحيات الاعتماد بينها (حصر).",
-        "new": "7 ولتكن جميع الحالات أصليّة، فثبوت منع انتقال الاستحقاق بينها حكم من ت7، وسكوت النظام عنه سلب لتعيّن الحكم بهذا النقل، والحالان تتميزان مع بقاء مباشرة المعرفة في كلّ منهما (خطوة، 4–6، ت7، المبرهنة −2، الخطوة 3)."
+        "new": "٧ في شق تعيّن الحكم يُؤخذ مورد حكمه وعين مأخذ الحال المباشر؛ ثبوت الثاني لا ينقض الحكم على الاستمداد في ذلك المورد (خطوة، ٤–٦)."
       }
     ],
     "evidence": [
@@ -15693,10 +15734,13 @@
       "document:01228",
       "document:01239",
       "document:01240",
-      "document:01241"
+      "document:01241",
+      "document:01242",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01243",
@@ -15707,16 +15751,19 @@
       {
         "run": 1,
         "old": "8 في الأول ثبت قانون الانتقال من جهة المنع (بالاستناد إلى الخطوة 7).",
-        "new": "8 فيُفرض قانون يمنع النقل بين هذه الأحوال، وتبقى الأوضاع المباشرة عليها كما ثبتت من مآخذها، فيثبت تعيّن القانون من جهة المنع مع أصليّة كلّ حال من جهة مأخذها (بناء للشاهد، 5 و7، المبرهنة −2، الخطوة 3)."
+        "new": "٨ يتّسق أن تقوم كل الحقوق الفعلية على مآخذها المباشرة ويحكم القانون بالمنع في طريق معيّن للاستمداد؛ فيبقى المأخذ المباشر عاملًا في منح الحق ويعمل المنع في طريق الاستمداد (إنشاء الشاهد، ٣–٧، المبرهنة ناقص ٢، الخطوة ٣)."
       }
     ],
     "evidence": [
       "document:01228",
       "document:01240",
-      "document:01242"
+      "document:01242",
+      "document:01243",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01244",
@@ -15727,7 +15774,7 @@
       {
         "run": 1,
         "old": "9 وفي الثاني يخالف ذلك كون قوانين النظام منظمة لصلاحيات الاعتماد إذا كانت هذه الصلاحيات داخلة في نظاميته المعرفية (وهذا يخالف ت3).",
-        "new": "9 فرض الخطوة 2 يجعل نفس المباشرة رافعةً للقانون الذي ثبت معها في الخطوة 8، فيجتمع تعيّن حكم المنع وسلبه من جهة انتقال الاستحقاق نفسها (تناقض، 2 و7 و8، قبلي −1 ت1 وت2)."
+        "new": "٩ فرض الخطوة ٢ يسلب حكم المنع من جهة الاستمداد نفسها التي أثبت القانون حكمه فيها في الخطوة ٨ (تناقض، ٢ و٨)."
       }
     ],
     "evidence": [
@@ -15735,10 +15782,13 @@
       "document:01242",
       "document:01243",
       "document:00461",
-      "document:00479"
+      "document:00479",
+      "document:01244",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01245",
@@ -15749,16 +15799,19 @@
       {
         "run": 1,
         "old": "10 ففرض الخطوة 2 يسوي بين وجود قانون الانتقال ووجوب اشتقاق كل حال من سابق (بالاستناد إلى الخطوة 2).",
-        "new": "10 ومحل التناقض فرض إبطال القانون بنفس مباشرة المعرفة، والسكوت عن القانون في غير هذا البناء يُعرف من فحصه في مورده (خطوة، 7–9)."
+        "new": "١٠ وفي شق الخلو يُستخرج الخلو من فحص تعلق القانون بالاستمداد؛ ومباشرة المأخذ ثابتة من الخطوة ٥ في الفرعين (خطوة، ٥ و٦)."
       }
     ],
     "evidence": [
       "document:01242",
       "document:01243",
-      "document:01244"
+      "document:01244",
+      "document:01245",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01246",
@@ -15769,15 +15822,18 @@
       {
         "run": 1,
         "old": "11 وهذا يخالف ت7 (وهذا يخالف ت7).",
-        "new": "11 ومأخذ الوضع المباشر باقٍ باستقلاله الذي ثبت في الخطوة 5، وكذلك شاهد الاجتماع بين المباشرة وحكم المنع ثابت في الخطوة 8 (خطوة، 5 و8)."
+        "new": "١١ تنبيه المصادرة. مباشرة المأخذ حجة على كيفية منح الحق في عين الاشتقاق، ويثبت خلو القانون أو حكمه على الاستمداد بدليل في جهته (تحرير الاستناد، ٤ و٨ و١٠)."
       }
     ],
     "evidence": [
       "document:01240",
-      "document:01243"
+      "document:01243",
+      "document:01246",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01247",
@@ -15788,7 +15844,7 @@
       {
         "run": 1,
         "old": "12 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "12 فيردّ فرض الخطوة 2 ويبقى الشاهد المثبت للاجتماع، كما تبقى مباشرة المعرفة من جهة مأخذها قبل فرض ردّ القانون (نتيجة، 9–11، قبلي −1 ت3، الخطوة 4)."
+        "new": "١٢ فيرد فرض أن المباشرة تسلب الحكم الانتقالي بذاتها، ويبقى مأخذ الحق قائمًا بدليله (نتيجة، ٥ و٩ و١٠)."
       }
     ],
     "evidence": [
@@ -15796,10 +15852,13 @@
       "document:01237",
       "document:01244",
       "document:01245",
-      "document:01246"
+      "document:01246",
+      "document:01247",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01248",
@@ -15810,17 +15869,20 @@
       {
         "run": 1,
         "old": "13 فثبتت المبرهنة -1 (بالاستناد إلى ت3، ت7).",
-        "new": "13 فثبتت المبرهنة -1 (نتيجة، 5 و8 و12)."
+        "new": "١٣ ثبت استقلال المأخذ المباشر عن نقل سابق في اكتسابه واتساق مباشرته مع تعيّن حكم الاستمداد حيث تناول القانون تلك الجهة (نتيجة، ٥ و٨ و١٢)."
       }
     ],
     "evidence": [
       "document:01234",
       "document:01240",
       "document:01243",
-      "document:01247"
+      "document:01247",
+      "document:01248",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01268",
@@ -16160,7 +16222,7 @@
       {
         "run": 1,
         "old": "3 قوانين س منظمة لصلاحيات الاعتماد (بالاستناد إلى ت3).",
-        "new": "3 ت3 يثبت عمل قانون في جهة معرفية. تُعيَّن مادة البحث بأن يُسأل عن كلّ قانون في جهة حكمه: هل يضبط اكتساب اللّاحق حقّه بسبب اعتماد السابق، أو يعين المحتوى أو الوضع أو الاعتداد في جهة مستقلة عن هذا الاكتساب؟ ويتبين من البناءين في الخطوتين 8 و9 إن كان هذا الفرق مؤثرا (خطوة، ت3، الخطوتان 5 و9، وت5 وت7)."
+        "new": "3 إمّا أن يكون اعتماد حال أخرى أو مجموعة أحوال أخرى مقدّمةً مانحةً في هذه الخطوة، وإمّا أن ينتفي استعمال الاعتماد السابق من هذه الجهة (حصر بالنقيضين، 2)."
       }
     ],
     "evidence": [
@@ -16169,10 +16231,13 @@
       "document:01291",
       "document:01109",
       "document:01121",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01293",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01298",
@@ -16183,7 +16248,7 @@
       {
         "run": 1,
         "old": "8 وإذا لم يوجد أي حكم في أي مورد، سلب عن قوانين س كل ضبط لعلاقات انتقال صلاحيات الاعتماد (بالاستناد إلى الخطوة 4).",
-        "new": "8 عيّن أربع حالات بقانون للمحتوى وقانون للوضع يجيز تغيّر وضع الأولى مع بقاء محتواها. يثبت قانون الاعتداد صلاحية الثلاث الأوليات منفرداتٍ، ويقبل اجتماع الأولى والثانية ويحظر اجتماع الأولى والثالثة. ويحظر الاعتداد بالرابعة وحدها أو في مجموع. فيعمل القانون في الجمع بحسب العلاقة بين الأحوال مع صلاحية كلّ حال من الأوليات بمأخذها، ويظل مجال الحكم على اكتساب اللّاحق حقّه من السابق خاليًا (بناء للشاهد، 3 و4، ت1–ت3 وت5)."
+        "new": "8 اعتماد الخطوة في النظام يتضمن جواز منح عين الحق من عين مأخذه في المورد الذي تحققت فيه شروطها (خطوة، 1 و7)."
       }
     ],
     "evidence": [
@@ -16195,10 +16260,13 @@
       "document:01099",
       "document:01109",
       "document:01293",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01298",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01299",
@@ -16209,7 +16277,7 @@
       {
         "run": 1,
         "old": "9 وهذا يخالف كون بعض قوانين النظام منظمة لصلاحيات الاعتماد إذا كان الانتقال بين الأحوال داخلاً في تلك الصلاحيات (وهذا يخالف ت3).",
-        "new": "9 ويمكن إبقاء جميع تلك القوانين وإضافة حكم يمنع نقل الاستحقاق من الحال الأولى إلى الثانية. فيبقى المحتوى والوضع وأهلية الاعتداد الفردي والمشترك كما كانت، ويختلف حكم النقل في عين المورد. فالقانون الداخلي الذي يُنتج حكم الاعتداد بالمجموع غير كاف لتعيين حكم النقل، حتى إذا أخذنا ت3 على اجتماع الأنحاء الثلاثة (خطوة، 3 و5–8، ت5 وت7)."
+        "new": "9 فلو سُلب جواز المنح من هذا المأخذ في عين المورد والجهة لاجتمع اعتماد الخطوة وسلب جوازها من الجهة التي اعتمدت بها (خلف، 7 و8)."
       }
     ],
     "evidence": [
@@ -16222,10 +16290,13 @@
       "document:01298",
       "document:01099",
       "document:01109",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01299",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01300",
@@ -16236,7 +16307,7 @@
       {
         "run": 1,
         "old": "10 فجميع الأقسام ترد سلب كل تعيين انتقالي (بالاستناد إلى الخطوات 5 إلى 9).",
-        "new": "10 إذا تحقّق للّاحق استحقاق، وثبت سلب أصالته، وثبت أن طريق ثبوته أصالة المأخذ أو الاستمداد باعتماد سابق، فانظر في الخطوة المانحة في دليل استحقاقه. يرُدّ سلب الأصالة الفرع الأول، فتعيّن الخطوة الثانية السابق واللّاحق وحكم الإذن بالنسبة إلى الاستحقاق المنقول. وهذا شاهد موجب للخطوة 5 (استخراج الشاهد بالسبر، 3–5، ت7، الخطوة 10)."
+        "new": "10 فتعيّن حكم الجواز في مورد الاستمداد، وبه يتحقق التعيين الانتقالي في المورد (نتيجة، 8 و9 وت7)."
       }
     ],
     "evidence": [
@@ -16250,10 +16321,13 @@
       "document:01155",
       "document:01293",
       "document:01294",
-      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer"
+      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer",
+      "document:01300",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01301",
@@ -16264,7 +16338,7 @@
       {
         "run": 1,
         "old": "11 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "11 بعد تعيين حكم النقل في 5–7 أو استخراجه في 10، يسلب فرض الخطوة 2 نفس ما قام عليه الشاهد في المورد والجهة، فيُردّ مع حفظ دليله. وعند مباشرة المآخذ جميعًا، يمكن إبقاء الأحكام المنجزة في 8 كلها مع سلب التعيين الانتقاليّ (تناقض في فرع الشاهد وفحص فرع الخلو، 2 و5–10، قبلي −1 ت1 وت2 وت3، الخطوة 4)."
+        "new": "11 تتعلّق القسمة باشتقاق الحق المعيّن، ويجوز أن يجتمع للحال الواحدة اشتقاق مباشر واشتقاق بالاستمداد إذا اختلف المأخذ (خطوة، 2–5 و7)."
       }
     ],
     "evidence": [
@@ -16280,10 +16354,13 @@
       "document:01295",
       "document:01296",
       "document:01297",
-      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence"
+      "formal/BookProofs.lean#direct_entitlements_can_coexist_with_joint_reliance_and_silence",
+      "document:01301",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01302",
@@ -16294,7 +16371,7 @@
       {
         "run": 1,
         "old": "12 فثبتت المبرهنة 4 (بالاستناد إلى ت3، ت7، المبرهنة -2).",
-        "new": "12 دعوى المبرهنة 4 محفوظة بعمومها. يختبرها بناء الخطوتين 8 و9، الذي يحقّق الوظائف المذكورة في ت3 ويسلب حكم النقل. تنبيه المصادرة. إدخال اكتساب اللّاحق حقّه من السابق في أصل معنى النظام المعرفيّ يستدعي جوابا عن هذا البناء بدليل قائم قبل ت7؛ وذكر الشرط في صورة اسم أو عبارة مجملة لا يسد موضع اللزوم (نتيجة، 8–11، المبرهنة صفر الخطوة 11)."
+        "new": "12 فمأخذ المنح في الاشتقاق المعتمد مباشر أو مستمد، وكل استمداد معتمد يعيّن حكم الجواز في مورده (نتيجة، 4–6 و10)."
       }
     ],
     "evidence": [
@@ -16307,10 +16384,13 @@
       "document:01301",
       "document:01099",
       "document:01144",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01302",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01343",
@@ -16468,7 +16548,7 @@
       {
         "run": 1,
         "old": "3 والمبرهنة 2 تبدأ من قوانين صلاحية الاعتماد الثابتة في حد النظام المعرفي (بالاستناد إلى المبرهنة 2، ت3).",
-        "new": "3 في المبرهنة 2 يُستخرج الشاهد من قانون الحكم في صلاحية الاعتداد، اتّفاقًا أو منعًا. وأما تحقّق ذلك القانون في كلّ نظام من القدر المبرهَن في ت3 فاختبرته المبرهنة 2 في الخطوتين 6 و7 (خطوة، المبرهنة 2)."
+        "new": "٣ في المبرهنة ٢ يُستخرج التعيين من نفس حكم الصلاحية عند ثبوته في مورد الاعتداد (خطوة، المبرهنة ٢، الخطوتان ٥ و٨)."
       }
     ],
     "evidence": [
@@ -16477,10 +16557,13 @@
       "document:01270",
       "document:01271",
       "document:01272",
-      "formal/BookProofs.lean#joint_eligibility_witnesses_admission"
+      "formal/BookProofs.lean#joint_eligibility_witnesses_admission",
+      "document:01377",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01379",
@@ -16491,7 +16574,7 @@
       {
         "run": 1,
         "old": "5 والمبرهنة 4 تبدأ من قوانين صلاحيات الاعتماد ثم تفحص وجود حكم انتقالي أو سلبه الكلي (بالاستناد إلى المبرهنة 4، ت3، ت7).",
-        "new": "5 وفي المبرهنة 4 يُستخرج شاهد الحكم من طريق مكتسب لا يقوم استحقاق لاحقِه على الأصالة، أو من قانون يضبط نفس النقل، ويُفحَص عمومه ببيان نظام أحوال أصلية في الخطوتين 8 و9 (خطوة، المبرهنة 4، 5–11)."
+        "new": "٥ وفي المبرهنة ٤ يُعيَّن نوع المأخذ بفحص الجهة المانحة في الاشتقاق. وحيث يمنح اعتماد السابق الحق، يثبت الجواز من نفس عمل القاعدة المانحة (خطوة، المبرهنة ٤، قسمة المأخذ واستخراج الجواز)."
       }
     ],
     "evidence": [
@@ -16502,10 +16585,13 @@
       "document:01295",
       "document:01296",
       "document:01297",
-      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer"
+      "formal/BookProofs.lean#entitlement_without_direct_ground_exposes_transfer",
+      "document:01379",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01382",
@@ -16516,7 +16602,7 @@
       {
         "run": 1,
         "old": "8 ففرض الحاجة إلى ح المولد للشاهد يخالف بنية المبرهنات 1 إلى 4 (تناقض مع الخطوات 2 إلى 7).",
-        "new": "8 في صورة الاشتقاق الموجب من الشاهد المحصَّل يجعل فرض الحاجة إلى ح الشاهدَ متوقفًا على قاسمة مولِّدة له مع ثبوته من مادته المعينة قبل إدخالها، فيبطل الفرض من هذه الجهة (تناقض، 2–7، قبلي −1 ت3، الخطوة 4)."
+        "new": "٨ فرض التوقف يجعل إثبات الشاهد ممتنعًا عند حذف الحصر المولّد، ودليل الخطوة ٦ يثبته بعد حذف ذلك الحصر، فيثبت التوقف ويسقط في عين الاشتقاق (تناقض، ١ و٦ و٧)."
       }
     ],
     "evidence": [
@@ -16526,10 +16612,13 @@
       "document:01378",
       "document:01379",
       "document:01380",
-      "document:01381"
+      "document:01381",
+      "document:01382",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01384",
@@ -16540,7 +16629,7 @@
       {
         "run": 1,
         "old": "10 فثبتت المبرهنة 11 (بالاستناد إلى المبرهنة 1، المبرهنة 2، المبرهنة 3، المبرهنة 4).",
-        "new": "10 الثابت استقلال استخراج الشاهد من مادته المعينة عن ح، وأما عموم المبرهنات الأصلية فالعبرة بتمام مأخذ كل شاهد فيها بحسب الموضع الذي عيّنته خطواتها (نتيجة، 2–9، قبلي −1 ت3، الخطوة 4)."
+        "new": "١٠ ثبت استخراج الشاهد من دليله المعين من غير حصر سابق يولّده. ويُحفظ لكل شاهد موضوعه وشرط انطباق دليله (نتيجة، ٦–٩)."
       }
     ],
     "evidence": [
@@ -16550,10 +16639,13 @@
       "document:01378",
       "document:01379",
       "document:01382",
-      "document:01383"
+      "document:01383",
+      "document:01384",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01444",
@@ -16564,7 +16656,7 @@
       {
         "run": 1,
         "old": "6 وقد ثبت كل واحد منها برد سلب الشرط مع حفظ وصف النظام المعرفي (بالاستناد إلى المبرهنة 1، المبرهنة 2، المبرهنة 3، المبرهنة 4).",
-        "new": "6 والبحث في ثبوت كل شرط يرجع إلى مآخذه في المبرهنات 1 إلى 4، واتجاه دعوى اللزوم فيها لا يتغير بتفاوت ما ثبت من أدلتها (خطوة، 2–5)."
+        "new": "٦ الكفاية المبحوثة هنا هي كفاية الشرط لعكس اتجاه اللزوم؛ وأما شروط الحكم في تطبيقاته فتُؤخذ من دليل كل واحد في موضعه (تحرير المحل، ٢–٥)."
       }
     ],
     "evidence": [
@@ -16574,10 +16666,13 @@
       "document:01440",
       "document:01441",
       "document:01442",
-      "document:01443"
+      "document:01443",
+      "document:01444",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01452",
@@ -16588,7 +16683,7 @@
       {
         "run": 1,
         "old": "2 يمكن تعيين بنية تملك أحوالاً ذات محتويات وأوضاعاً منفردة، مع سلب كل قانون داخلي يحكم انتقال الاستحقاق بينها (بناء مضاد).",
-        "new": "2 خذ النظام المعيّن في المبرهنة 4، الخطوة 8. تظل قوانين المحتوى والوضع والاعتداد الفردي والمشترك عاملة فيه، ولا يُسند إلى أيّ مورد حكم في نقل الحقّ (بناء للشاهد، المبرهنة 4، 8 و9)."
+        "new": "٢ لِنأخذ بنيةً تعمل فيها أحكام المحتوى والوضع والاعتداد، وتقوم طرق منح الحقوق فيها على مآخذها المباشرة، وتنحصر أحكامها في هذه الجهات (فرض الشاهد)."
       }
     ],
     "evidence": [
@@ -16598,10 +16693,13 @@
       "document:01451",
       "document:01298",
       "document:01299",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01452",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01454",
@@ -16612,7 +16710,7 @@
       {
         "run": 1,
         "old": "4 إمّا أن تحقق هذه البنية ت3، أو لا تحققه (حصر).",
-        "new": "4 ثبوت السلب في هذه البنية يتعلّق بخلو مورد النقل من الحكم. وتعيّن القانون في المورد عند إضافته يظهر من الصورة الثانية في الخطوة 9 من المبرهنة 4 (خطوة، 2 و3، ت7)."
+        "new": "٤ ينحصر مورد الحكم في ثبوت تعلق قاعدة بالاستمداد أو انتفاء ذلك التعلق. في الشق الأول يُعيّن المورد ونوع الحكم، وفي الثاني يُطلب ثبوت السلب من حصر جهات القواعد (حصر، ٢ و٣)."
       }
     ],
     "evidence": [
@@ -16621,10 +16719,13 @@
       "document:01453",
       "document:01144",
       "document:01299",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01454",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01455",
@@ -16635,7 +16736,7 @@
       {
         "run": 1,
         "old": "5 إذا حققته، كانت ناقضاً للمبرهنة 4 (بالاستناد إلى المبرهنة 4).",
-        "new": "5 إذا أُخِذ ت3 بحسب حكم القانون في المحتوى والوضع وصلاحية الاعتداد، تحقّقت جهاته في الشاهد وبقي سلب ت7 ثابتًا بحسب الخطوة 3 (خطوة، ت3، الخطوتان 5 و9، والمبرهنة 4، الخطوتان 8 و9)."
+        "new": "٥ في بناء الخطوة ٢ كل الأحكام عاملة في الجهات المحصورة فيه؛ فلو عمل حكم في جهة الاستمداد لكان متعلّقه في حدود القسمة وخارجها من عين الجهة (تناقض، ٢–٤)."
       }
     ],
     "evidence": [
@@ -16646,10 +16747,13 @@
       "document:01109",
       "document:01298",
       "document:01299",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01455",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01456",
@@ -16660,7 +16764,7 @@
       {
         "run": 1,
         "old": "6 وإذا لم تحققه، ثبت أن سلب التعيين الانتقالي متصور ومحدد، لكن اجتماعه مع النظام المعرفي المحدد في ت3 ممتنع (بالاستناد إلى ت3).",
-        "new": "6 وإن فُسّر ت3 ابتداءً بحكم النقل بعينه، خرجت هذه البنية من هذا الاصطلاح، وبقيت صورة السلب نفسها من إنشاء الخطوة 2. يُفحَص استناد ذلك التفسير بالتنبيه في المبرهنة 4، الخطوة 12 (خطوة، 2–5)."
+        "new": "٦ ويمكن أن يجعل القانون الاستمداد موردًا لحكمه في جهة معيّنة مع بقاء وضع الحال المباشر ثابتًا بمأخذه، كما ثبت في المبرهنة ناقص ١، الخطوة ٨ (خطوة، ٣ و٤)."
       }
     ],
     "evidence": [
@@ -16668,10 +16772,13 @@
       "document:01453",
       "document:01454",
       "document:01302",
-      "document:01455"
+      "document:01455",
+      "document:01456",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01457",
@@ -16682,7 +16789,7 @@
       {
         "run": 1,
         "old": "7 المبرهنة 4 ترد القسم الأول، فيتعين القسم الثاني (بالاستناد إلى المبرهنة 4).",
-        "new": "7 فمدار تصور النقض هو انضباط سلب التعيين في الخطوتين 2 و3، سواء ثبتت معرفية البنية أم سُلِبت، والحكمان المذكوران في الخطوتين 5 و6 يتناولان انطباق العنوان على البنية (نتيجة، 2–6)."
+        "new": "٧ فشق السلب في الخطوة ٥ يعيَّن بانتفاء الحكم في جهة الاستمداد، وشق الإثبات في الخطوة ٦ يعيَّن بتعلق حكم معيّن بها (خطوة، ٤–٦)."
       }
     ],
     "evidence": [
@@ -16690,10 +16797,13 @@
       "document:01453",
       "document:01454",
       "document:01455",
-      "document:01456"
+      "document:01456",
+      "document:01457",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01458",
@@ -16704,16 +16814,19 @@
       {
         "run": 1,
         "old": "8 فالسلب محدد، والبرهان يثبت عدم اجتماعه مع ت3، ولا يجعله مستحيلاً لفظاً (بالاستناد إلى الخطوتين 6 و7).",
-        "new": "8 فالسلب معيّن في جهة الحكم على نقل الاستحقاق، وافتقار اجتماع هذا السلب مع ت3 إلى الفحص لا يزيل تعيّن السلب في حدّ ت7 (نتيجة، 3 و7، ت7)."
+        "new": "٨ تنبيه المصادرة. التعيين الانتقالي يؤخذ من حكم القانون في نفس جهة الاستمداد. واستيفاء السلب في ٥ مستنده حصر جهات الحكم في الشاهد، أما ثبوت المأخذ المباشر وحده فمدلوله محصور في جهة حصول الحق (تحرير الاستناد، ٢–٧)."
       }
     ],
     "evidence": [
       "document:01144",
       "document:01453",
-      "document:01457"
+      "document:01457",
+      "document:01458",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٠ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01461",
@@ -16724,7 +16837,7 @@
       {
         "run": 1,
         "old": "11 فثبتت المبرهنة 17 (بالاستناد إلى ت3، ت7، المبرهنة 4).",
-        "new": "11 فثبتت المبرهنة 17 بشاهد معيّن يسلب فيه حكم النقل، وبنظير له يتعيّن فيه الحكم مع حفظ الجهات الأخرى. واتصاف البنية بعنوانها بحسب أحد تفسيري ت3 مسألة فُصلت في الخطوتين 5 و6 (نتيجة، 2–10)."
+        "new": "١١ ثبت تميّز سلب حكم الاستمداد وثبوته بحسب تعلّق القانون به، وظهر لكل طرف موضعه في الخطوتين ٥ و٦ (نتيجة، ٧–١٠)."
       }
     ],
     "evidence": [
@@ -16740,10 +16853,13 @@
       "document:01299",
       "document:01459",
       "document:01460",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01461",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01490",
@@ -16754,7 +16870,7 @@
       {
         "run": 1,
         "old": "4 والتعيين الإدراجي ثابت بالمبرهنة 2 (بالاستناد إلى المبرهنة 2).",
-        "new": "4 التعيين الإدراجيّ يثبت إذا عُرِض الحكم في أهلية الاعتداد المشترك أو الفردي. وبناء المبرهنة 2، الخطوة 6، يثبت أن تعيين المحتوى والوضع لا ينهض وحده لإثبات هذا الحكم (تركيب للحجة مع بيان المأخذ، المبرهنة 2، الخطوات 3–8)."
+        "new": "4 انتفاء هذه الوظيفة عن جميع القوانين يسلب جهة الانتظام المعرفي عن س (خلف، 1 و3 وت3)."
       }
     ],
     "evidence": [
@@ -16764,10 +16880,13 @@
       "document:01269",
       "document:01270",
       "document:01271",
-      "formal/BookProofs.lean#content_and_status_without_admission"
+      "formal/BookProofs.lean#content_and_status_without_admission",
+      "document:01490",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01492",
@@ -16778,7 +16897,7 @@
       {
         "run": 1,
         "old": "6 والتعيين الانتقالي ثابت بالمبرهنة 4 (بالاستناد إلى المبرهنة 4).",
-        "new": "6 التعيين الانتقاليّ يثبت من حكم في نقل الحقّ نفسه، ويُستخرج من دليل استحقاق غير أصلي متى تم حصر طرقه واستوفى الشرط في المبرهنة 4، الخطوة 10. والبناء في الخطوة 8 منها يحفظ 3–5 ويسلب هذا التعيين (تركيب للحجة وامتحان المأخذ، المبرهنة 4، الخطوات 8–12)."
+        "new": "6 ويتعين في هذا المحل وضع الحال بحسب الحكم الجاري عليها (خطوة، ت6 وم3)."
       }
     ],
     "evidence": [
@@ -16790,10 +16909,13 @@
       "document:01489",
       "document:01490",
       "document:01491",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01492",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01502",
@@ -16804,7 +16926,7 @@
       {
         "run": 1,
         "old": "16 والتعيين الانتقالي قابل للسلب مفهوماً، ويمتنع سلبه مع حفظ ت3 (بالاستناد إلى المبرهنة 17).",
-        "new": "16 سلب التعيين الانتقاليّ متحقق في بناء يحفظ المحتوى والوضع وحكم الاعتداد الفردي والمشترك كما فصلت المبرهنة 17، الخطوتان 2 و5 (خطوة، المبرهنة 4، الخطوة 8)."
+        "new": "16 وفي القسم الأول يحفظ تعين الحال عبر الموضعين في إسناد الوضعين إليها (خطوة، 14 وت8)."
       }
     ],
     "evidence": [
@@ -16814,10 +16936,13 @@
       "document:01298",
       "document:01452",
       "document:01455",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01502",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01506",
@@ -16828,7 +16953,7 @@
       {
         "run": 1,
         "old": "20 فكل قسم من فرض السلب يخالف مبرهنة أو حداً سابقاً (بالاستناد إلى الخطوات 3 إلى 19).",
-        "new": "20 تأليف المطلوب اقتران التعيينات الأربعة من 3–6 وشرطي الحركة والتدرّج من 18 و19. الدليل الموجب المركّب حاصل عند اجتماع تلك المآخذ في النظام المفروض. ويكفي سلب حدّ واحد منها لردّ الاقتران في بناء يحقّق وصف النظام (خطوة، 2–6 و18 و19)."
+        "new": "20 فيثبت تعيّن علاقات الدرجات في محل التدرج (نتيجة، 18 و19)."
       }
     ],
     "evidence": [
@@ -16839,10 +16964,13 @@
       "document:01492",
       "document:01504",
       "document:01505",
-      "formal/BookProofs.lean#conjunction_of_sections"
+      "formal/BookProofs.lean#conjunction_of_sections",
+      "document:01506",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01507",
@@ -16853,7 +16981,7 @@
       {
         "run": 1,
         "old": "21 فينتج المحال (بالاستناد إلى قبلي -1 ت1، قبلي -1 ت2).",
-        "new": "21 حيث ثبت المأخذ لكلّ واحد من أجزاء الخطوة 20، يرفع فرض السلب عن أيّ جزء عين ما استُخرج بدليله في الجهة نفسها، فيُردّ الفرض ويبقى الاقتران بدليله. وفي فرع الخلو في بناء المبرهنة 4، الخطوة 8، يبقى سلب جزء النقل مع ثبوت 3–5 (تناقض في فرع اجتماع الأدلة وفحص الفرع الآخر، 2–6 و18–20، قبلي −1 ت3، الخطوة 4)."
+        "new": "21 فرض سلب بعض المطلوب يستوعب المواطن المذكورة في 3 و5 و6 و8 و10–12 و14 و18 (حصر بحسب أجزاء المطلوب، 2)."
       }
     ],
     "evidence": [
@@ -16869,10 +16997,13 @@
       "document:01492",
       "document:01504",
       "document:01505",
-      "formal/BookProofs.lean#local_model_refutes_full_conjunction"
+      "formal/BookProofs.lean#local_model_refutes_full_conjunction",
+      "document:01507",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01508",
@@ -16883,7 +17014,7 @@
       {
         "run": 1,
         "old": "22 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "22 لا يرفع تحقّق شرطي الحركة والتدرّج هذا السلب. فلو صدق مجموع المطلوب في بناء الخطوة 21، للزم منه حكم نقل بعينه، وقد خلت موارده من ذلك الحكم. تنبيه المصادرة. أخذ تمام التعيينات من عنوان النظام يحذف امتحان وجود مآخذها في 4 و6 (تناقض في بناء الخلو، 4 و6 و18–21)."
+        "new": "22 وقد ردّ سلب كل جزء في محل ثبوته (نتيجة، 4 و7 و9 و13 و17 و20 و21)."
       }
     ],
     "evidence": [
@@ -16897,10 +17028,13 @@
       "document:01507",
       "document:01504",
       "document:01505",
-      "formal/BookProofs.lean#local_model_refutes_full_conjunction"
+      "formal/BookProofs.lean#local_model_refutes_full_conjunction",
+      "document:01508",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01509",
@@ -16911,7 +17045,7 @@
       {
         "run": 1,
         "old": "23 فثبتت الدعوى: كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الدلالي والإدراجي والثبوتي والانتقالي، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرج (بالاستناد إلى ت8، ت9، المبرهنة 1، المبرهنة 2، المبرهنة 3، المبرهنة 4).",
-        "new": "٢٣ المطلوب: كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الدلالي والإدراجي والثبوتي والانتقالي، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرّج. (موضع التحقيق، ت٨ وت٩ والمبرهنات ١–٤)."
+        "new": "23 فثبت عمل القانون في الجهة المعرفية، وتعين المحتوى والوضع والإدراج والانتقال في مواردها، وحفظ هوية الحال عند الحركة، وتعين علاقات الدرجات عند التدرج (نتيجة، 22)."
       }
     ],
     "evidence": [
@@ -16922,10 +17056,13 @@
       "document:01264",
       "document:01289",
       "formal/BookProofs.lean#local_model_refutes_full_conjunction",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:01509",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01593",
@@ -25095,17 +25232,20 @@
       "document:01382",
       "document:01383",
       "document:01384",
-      "formal/BookProofs.lean#refutation_introduces_double_negation"
+      "formal/BookProofs.lean#refutation_introduces_double_negation",
+      "document:01497",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
     "runs": [
       {
         "run": 1,
         "old": "11 والحصر ح المولد للشاهد غير لازم فوق الخلف السابق (بالاستناد إلى المبرهنة 11).",
-        "new": "11 تُستخرج الشواهد عند تحقّق مآخذها بلا حصر ح مولّد للشاهد، ولا يستوفي هذا الوصف تحقّق تلك المآخذ في كلّ نظام (خطوة، المبرهنة 11، الخطوات 6–10)."
+        "new": "11 وفي شق الاستمداد يثبت جواز المنح في عين مورده (خطوة، م4 الخطوة 10)."
       }
     ],
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00688",
@@ -26941,17 +27081,20 @@
       {
         "run": 1,
         "old": "5 إذا عمل قانون واحد في محتوى حال أو وضعها أو صلاحية اعتمادها، ثبت المطلوب وسقط فرض الخلو (بالاستناد إلى الخطوة 4).",
-        "new": "٥ شاهد عمل القانون في المحتوى يردّ سلب كلّ أثر، لأنّه يثبت أثرًا بعينه. ونضبط تقويمًا يعمل فيه القانون في المحتوى فقط، وتغيب فيه جهتا تغيير الوضع ونقل الاعتداد؛ فيتحقّق نفي انعدام الأثر ويخفق إثبات الجهات الثلاث. فتُحفظ لكلّ جهة مادّة عملها في ٤ (خطوة، ١ و٤)."
+        "new": "٥ شاهد عمل القانون في المحتوى يردّ سلب كلّ أثر، لأنه يثبت أثرًا بعينه. والتقويم الذي يعمل فيه القانون في المحتوى وحده يحدّد وجه عمله؛ ويُفحص تعيين الوضع وحكم الصلاحية كل منهما من قاعدته (خطوة، ١ و٤)."
       }
     ],
     "evidence": [
       "document:01101",
       "document:01104",
       "formal/BookProofs.lean#content_and_status_without_admission",
-      "formal/BookProofs.lean#denying_any_declared_effect_does_not_supply_all_effects"
+      "formal/BookProofs.lean#denying_any_declared_effect_does_not_supply_all_effects",
+      "document:01105",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01108",
@@ -27068,7 +27211,7 @@
       {
         "run": 1,
         "old": "2 قوانين النظام المعرفي تنظم صلاحيات الاعتماد (بالاستناد إلى ت3).",
-        "new": "2 يُقصَد باعتماد الأحوال بعضها مع بعض في هذا الفحص صلاحية اجتماعها في الاعتداد، ويُستخرج حكم النقل عند ثبوت اعتماد سابق يعطي اللّاحق حقّه في جهة معيّنة. الفحص على اللفظين بحسب موضع الحكم في ت3 وت5 وت7 (تحرير المحلّ، 1)."
+        "new": "2 ولنفرض خلوّ هذا المورد من كل تعيين انتقالي (فرض الخلف)."
       }
     ],
     "evidence": [
@@ -27077,10 +27220,13 @@
       "document:01121",
       "document:01144",
       "document:01146",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01147",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01148",
@@ -27091,16 +27237,19 @@
       {
         "run": 1,
         "old": "3 إمّا أن يحدد النظام حكماً على انتقال الاستحقاق في مورد واحد على الأقل، أو لا يحدد أي حكم على أي انتقال في جميع موارده (حصر).",
-        "new": "3 يُختبر كلّ مأخذ بتعيين موضوعه وأثره. إن وُجِد حكمٌ على اكتساب اللّاحق حقّه من اعتماد السابق، أُخِذ الحكم ومورده، وسلب جميع هذه الأحكام هو فرض الخطوة 1 (حصر لمحل الحكم وسلبه، ت7، 1–2)."
+        "new": "3 الحكم في المورد إمّا أن يثبت له حكمٌ في جهة المنح أو ينتفي عنه ذلك الحكم (حصر بالنقيضين في عين المورد والجهة)."
       }
     ],
     "evidence": [
       "document:01144",
       "document:01146",
-      "document:01147"
+      "document:01147",
+      "document:01148",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01166",
@@ -27258,16 +27407,19 @@
       {
         "run": 1,
         "old": "4 إمّا أن يوجد في النظام حكم على انتقال الاستحقاق في مورد واحد على الأقل، أو لا يوجد أي حكم من هذا النوع (حصر).",
-        "new": "4 ثبوت حكم النقل يَشهد عليه موردٌ واحد يتعيّن فيه متعلّق الحكم ومأخذ الاستحقاق. وسلب ذلك الثبوت في جميع الموارد هو فرض الخطوة 2. والفرع الموجب يُثبت بعرض طريق الحكم، لأن القسمة هنا تعيين لطرفي النزاع (حصر، 2 و3، ت7)."
+        "new": "4 موضوع القسمة هو خطوة المنح في الاشتقاق المعيّن. فلو فرض لها قسم ثالث لانتفى فيه استعمال اعتماد السابق في جهة المنح، فيندرج في الشق الثاني (خلف الحصر، 3)."
       }
     ],
     "evidence": [
       "document:01144",
       "document:01292",
-      "document:01293"
+      "document:01293",
+      "document:01294",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01333",
@@ -27278,7 +27430,7 @@
       {
         "run": 1,
         "old": "3 إمّا أن يغير الوصف حكماً داخلياً في س، أو لا يغير (حصر).",
-        "new": "3 ثبت الوصف الخارجي، فأبقِه على عينه مع حفظ المحتوى والوضع وحكم الاعتداد. بدّل حكم النقل وحده بإثبات المنع في صورة وسلب أيّ حكم فيه في الأخرى، وفق المبرهنة 4، الخطوتين 8 و9 (بناء للشاهد، 1 و2، ت7)."
+        "new": "٣ افحص في الوصف الخارجي استقلال المأخذين، وقابله بنطاق حكم القانون. في شق أول تقتصر أحكام البنية على الوضع والمحتوى والاعتداد، وفي شق ثان تعمل هذه القواعد نفسها ويضاف إليها حكم بالمنع في طريق من الاستمداد. وتثبت مباشرة المأخذ في الجهتين بما به منح الحق، وحكم المنع يتعلّق بالطريق الناقل (تحرير الشاهد، ١ و٢، المبرهنة ناقص ١، الخطوات ٥–٨، ت٧)."
       }
     ],
     "evidence": [
@@ -27287,10 +27439,13 @@
       "document:01299",
       "document:01331",
       "document:01332",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01333",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01334",
@@ -27342,7 +27497,7 @@
       {
         "run": 1,
         "old": "6 ففرض أن الوصف الخارجي بما هو خارجي يولد قانوناً داخلياً يسوي القسمين (بالاستناد إلى الخطوتين 4 و5).",
-        "new": "6 يجتمع ثبوت المنع في الصورة الثانية المستخرَج من فرض الكفاية وسلبه الثابت من بنائها (تناقض، 3–5، قبلي −1 ت1 وت2)."
+        "new": "٦ فرض كفاية الوصف يُثبت حكم المنع في الشق الأول من الخطوة ٣، وحصر أحكام ذلك الشق في الوضع والمحتوى والاعتداد يستبعد نفس الحكم المتعلّق بالاستمداد، فيثبت الحكم ويسلب في عين الجهة (تناقض، ٣–٥)."
       }
     ],
     "evidence": [
@@ -27351,10 +27506,13 @@
       "document:01335",
       "document:00463",
       "document:00475",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01336",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01338",
@@ -27388,7 +27546,7 @@
       {
         "run": 1,
         "old": "1 لنفرض حالتين مستقلتين في الواقع الوصفي، ولا قانون داخل س يتعلق بعلاقتهما (فرض).",
-        "new": "1 خذ استقلال مأخذي الحالين من بناء المبرهنة 4، الخطوتين 8 و9، فهو حاصل عند السكوت وعند حكم المنع (بناء للشاهد، ت5 وت7)."
+        "new": "١ استقلال المأخذين ثابت في الصورتين المعيّنتين في المبرهنة ٧، الخطوة ٣، ويختلف انتساب حكم المنع إلى القانون بين الصورتين (خطوة، المبرهنة ٧، الخطوتان ٣ و٦)."
       }
     ],
     "evidence": [
@@ -27396,10 +27554,13 @@
       "document:01144",
       "document:01298",
       "document:01299",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01342",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01354",
@@ -27497,17 +27658,20 @@
       {
         "run": 1,
         "old": "1 لنفرض محتوى متعيناً لحال، والنظام يوقف الحكم على وضعها (فرض).",
-        "new": "1 خذ حالًا متعيّنة المحتوى يحكم النظام بالوقف في وضعها، كما في الحال الأولى من بناء المبرهنة 4، الخطوة 8. يتعيّن محتواها بقانون الدلالة وتثبت لها قيمة الوقف في موضع الحكم (بناء للشاهد، ت4 وت6)."
+        "new": "١ لِنأخذ حالًا يتعيّن محتواها بقانونه ويُسند إليها نظام التقويم الوقف في وضعها. موضع تعيّن المحتوى هو متعلّق الحال، وموضع الوقف هو الحكم على وضعها (فرض الشاهد، ت٤ وت٦)."
       }
     ],
     "evidence": [
       "document:01111",
       "document:01133",
       "document:01298",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01364",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01371",
@@ -27544,7 +27708,7 @@
       {
         "run": 1,
         "old": "6 المبرهنة -3 تثبت إمكان تغير الثبوتي مع حفظ الدلالي (بالاستناد إلى المبرهنة -3).",
-        "new": "6 من بناء المبرهنة 4، الخطوة 8، يثبت إمكان تغيّر الوضع مع بقاء المحتوى. ومن بناء المبرهنة 2، الخطوة 6، ومقارنته بالخطوة 8 من المبرهنة 4، تبقى قواعد المحتوى والوضع نفسها عند إضافة حكم الاعتداد (خطوة، ت4–ت6)."
+        "new": "٦ يتعيّن الفرق بين المحتوى والوضع من إمكان بقاء المحتوى مع اختلاف وضعه في شاهدي ت٢، الخطوة ٥؛ ويحصل تعيين الصلاحية بفعل قانون الاعتداد في مورده كما في المبرهنة ٢، الخطوة ٥ (خطوة، ٢–٤)."
       }
     ],
     "evidence": [
@@ -27553,10 +27717,13 @@
       "document:01133",
       "document:01271",
       "document:01298",
-      "formal/BookProofs.lean#content_and_status_without_admission"
+      "formal/BookProofs.lean#content_and_status_without_admission",
+      "document:01416",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01417",
@@ -27567,17 +27734,20 @@
       {
         "run": 1,
         "old": "7 والمبرهنة -2 تثبت إمكان تعين القانون الانتقالي مع عدم وقوع الانتقال (بالاستناد إلى المبرهنة -2).",
-        "new": "7 وفوق ذلك يبقى القانون في الجهات الثلاث بعينه عند الانتقال من سكوت الحكم في النقل إلى تعيّن المنع فيه (خطوة، المبرهنة 4، الخطوتان 8 و9، ت7)."
+        "new": "٧ ويتعيّن الفرق بين الاعتداد بالمادة والاستمداد منها من جهة منح الحق: قانون الاعتداد يحكم بصلاحية المادة للدخول، وقاعدة الاستمداد تمنح الحق للّاحق باعتماد السابق عند عملها (خطوة، ٣ و٥، ت٥ وت٧، المبرهنة ٤)."
       }
     ],
     "evidence": [
       "document:01144",
       "document:01298",
       "document:01299",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01417",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01421",
@@ -27588,7 +27758,7 @@
       {
         "run": 1,
         "old": "11 فثبتت المبرهنة 14 (بالاستناد إلى ت4، ت5، ت6، ت7، المبرهنة -3، المبرهنة -2).",
-        "new": "11 ثبت تغاير مواد الجهات بالشاهدين في 6 و7 وتعريف جهة كلّ واحد في 2–5. تنبيه المصادرة. تغاير المواد لا يمنح شاهدًا على وجود كلّ مادة؛ فيرجع وجود الحكم في الصلاحية والنقل إلى المبرهنتين 2 و4 (نتيجة، 2–10)."
+        "new": "١١ ثبت تغاير موضوعات هذه الأحكام بحسب مآخذها في الخطوات ٢ إلى ٧. تنبيه المصادرة. تعيين محل الحكم يسبق إثبات حصوله؛ ويُثبت حصول حكم الاعتداد في مورده بدليل المبرهنة ٢، وحكم الجواز في جهة الاستمداد الفعلي بدليل المبرهنة ٤ (نتيجة، ٨–١٠)."
       }
     ],
     "evidence": [
@@ -27603,10 +27773,13 @@
       "document:01418",
       "document:01419",
       "document:01420",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01421",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01426",
@@ -27717,7 +27890,7 @@
       {
         "run": 1,
         "old": "9 فثبتت المبرهنة 16 (بالاستناد إلى المبرهنة 1، المبرهنة 2، المبرهنة 3، المبرهنة 4).",
-        "new": "9 ثبتت المبرهنة 16 من اختلاف اتجاه اللزوم في الخطوتين 2 و3. وتقويم صدق اللزوم في التعيينات الأربعة يستند إلى المآخذ المحرَّرة في مواضعها (نتيجة، 2–8)."
+        "new": "٩ ثبت اختلاف اتجاه اللزوم عن اتجاه الكفاية بحسب تعلّق كل منهما بموضوعه. وتظل جهة الأمر اللازم مضبوطة بمأخذه في كل تطبيق (نتيجة، ٢–٨)."
       }
     ],
     "evidence": [
@@ -27727,10 +27900,13 @@
       "document:01443",
       "document:01444",
       "document:01445",
-      "document:01446"
+      "document:01446",
+      "document:01447",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01478",
@@ -27785,7 +27961,7 @@
       {
         "run": 1,
         "old": "13 والتحصيل اللفظي مردود باختلاف الجهات الأربع (بالاستناد إلى المبرهنة 14).",
-        "new": "13 تختلف الجهات الأربع بمادة كلّ حكم. ويثبت استقلال تعيين حكم النقل عن تعيين الأحكام الثلاثة الأخرى بالمقابلة في المبرهنة 14، الخطوة 7 (خطوة، المبرهنة 14، 2–7)."
+        "new": "13 فسلب التعيين في أحد هذين الموضعين يناقض تعلق الحكم بعين جهة الاستمداد (خلف، 2 و11 و12)."
       }
     ],
     "evidence": [
@@ -27795,10 +27971,13 @@
       "document:01415",
       "document:01416",
       "document:01417",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01499",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01518",
@@ -27809,7 +27988,7 @@
       {
         "run": 1,
         "old": "اعتراض د: هذا مجرد تضييق لتعريف النظام. الجواب: ت1 يثبت أن النظام يحتاج قانون وحدة (بالاستناد إلى ت1)، وت3 يثبت أن وصف النظام بالمعرفي يقتضي عمل بعض قوانينه في الجهة المعرفية (بالاستناد إلى ت3). فالمحمولان متميزان، ولا تستخرج المعرفية من لفظ النظام وحده (بالاستناد إلى المبرهنة 15).",
-        "new": "اعتراض د: هذا مجرد تضييق لتعريف النظام. الجواب. يعيّن ت1 حكم وحدة الكثرة، ويعيّن ت3 عمل القانون في جهة معرفية بحسب الخطوة 5 منه، وتُبيّن المبرهنة 15 استقلال النظر في الجهتين. تنبيه المصادرة. اشتراط حكم النقل في التعريف يحتاج إلى دفع البناء في المبرهنة 4، الخطوة 8 بدليل على وصف المعرفية قبل إدخال ت7."
+        "new": "اعتراض د: هذا مجرد تضييق لتعريف النظام. الجواب. تعمل مادة ت١ في وحدة الكثرة وتعمل مادة ت٣ في تنظيم جهة معرفية. وتُقسَم مآخذ الحقوق في المبرهنة ٤ بحسب جهة المانح في الاشتقاق. تنبيه المصادرة. إثبات حكم على الاستمداد يتعلق بموضع عمل قاعدته، كما فُصّل في المبرهنة ١٤، الخطوة ٧."
       }
     ],
     "evidence": [
@@ -27819,10 +27998,13 @@
       "document:01302",
       "document:01426",
       "document:01432",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01518",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01526",
@@ -27858,7 +28040,7 @@
       {
         "run": 1,
         "old": "اعتراض",
-        "new": "اعتراض ث: هذا تحصيل حاصل تحليلي. الجواب: ٦ و٧ من المبرهنة ١٤ تميزان مواد التعيين بمقابلة الأبنية. فإذا تحقق من القانون أثر في مادة دون الباقي، حفظ هذا التقويم الفرق المثبت وردّ استخراج اجتماع المواد من مجرد إثبات إحداها. ولو لزم الاجتماع لثبتت المادة التي ارتفعت في عين التقويم (المبرهنة ١٤، ٦ و٧، والمبرهنة التمهيدية، ٥)."
+        "new": "اعتراض ث: هذا تحصيل حاصل تحليلي. الجواب. تتعيّن في المبرهنة ١٤، الخطوات ٦–٨ جهات المحتوى والوضع والصلاحية والاستمداد. وآلة تصنيف الاشتقاق في المبرهنة ٤ هي جهة المانح في مادته، فيثبت الحكم من عمل القاعدة في تلك الجهة."
       },
       {
         "run": 2,
@@ -27874,10 +28056,13 @@
       "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
       "document:01105",
       "document:01510",
-      "formal/BookProofs.lean#denying_any_declared_effect_does_not_supply_all_effects"
+      "formal/BookProofs.lean#denying_any_declared_effect_does_not_supply_all_effects",
+      "document:01537",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01540",
@@ -27888,7 +28073,7 @@
       {
         "run": 1,
         "old": "اعتراض",
-        "new": "اعتراض ض: استقلال الأحوال نفسه مجرد وصف ميتا. الجواب. في المبرهنتين 7 و8 يثبت وصف الاستقلال في البنيتين مع اختلاف حكم النقل. وإذا اقترن تغيّر الوصف بتغير الحكم، عُيّن القانون الداخلي الذي يربط الحكم بشرطه."
+        "new": "اعتراض ض: استقلال الأحوال نفسه مجرد وصف ميتا. الجواب. يُعرف أصلية المأخذ من دليل حصول الحق. ويُعرف أثر الوصف في الاستمداد من القاعدة التي تجعله مناطًا لحكمها بحسب المبرهنتين ٧ و٨؛ ويُعيَّن مورد الانتقال من نفس عمل القاعدة أو نطقها بالحكم كما في ت٧ والمبرهنة ٤."
       },
       {
         "run": 2,
@@ -27902,10 +28087,13 @@
       "document:01335",
       "document:01342",
       "document:01346",
-      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer"
+      "formal/BookProofs.lean#local_judgments_do_not_determine_transfer",
+      "document:01540",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01543",
@@ -27969,7 +28157,7 @@
       {
         "run": 1,
         "old": "سلب",
-        "new": "سلب حكم النقل محدّدٌ في ت7، وتُبيّن المبرهنة 4، الخطوتان 8 و9 اجتماع هذا السلب مع تعيّن المحتوى والوضع والاعتداد الفردي والمشترك، وتُبيّن الخطوة 10 طريق استخراج شاهد النقل حيث ثبت الاستحقاق غير الأصلي بشروطه."
+        "new": "السلب في جهة الحكم على الاستمداد يُستخرج من تعيين جهات عمل القانون، والمباشرة تُستخرج من تعيين جهة منح الحق في الاشتقاق. وتُثبت المبرهنة ٤ الجواز عند تحقق المنح بالاستمداد (المبرهنة ١٧، الخطوات ٤–٨، والمبرهنة ناقص ١)."
       },
       {
         "run": 2,
@@ -27982,10 +28170,13 @@
       "document:01298",
       "document:01299",
       "document:01300",
-      "formal/BookProofs.lean#strong_local_determinations_without_transfer"
+      "formal/BookProofs.lean#strong_local_determinations_without_transfer",
+      "document:01559",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01565",
@@ -27996,7 +28187,7 @@
       {
         "run": 1,
         "old": "الدعوى",
-        "new": "المطلوب المحفوظ في المبرهنة 20 أن يشتمل كلّ نظام معرفيّ ضرورة على التعيين الدلاليّ والإدراجيّ والثبوتيّ والانتقاليّ، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرّج. دليل التركيب في الخطوتين 20 و21 منها، وبناء سلب حكم النقل مع تحقّق التعيينات الأخرى في الخطوة 22، ومأخذ التعيين الإدراجيّ مفصول في المبرهنة 2."
+        "new": "يرجع تعيّن الحكم في كل جهة إلى مأخذه: جهة تنظيم المعرفة إلى ت٣، وتعيّن المحتوى والوضع إلى ت٢ وت٤ وت٦، وحكم الصلاحية إلى قانونها في مورده، والاستمداد إلى قاعدة المنح أو الحكم الداخلي المتعلّق به. وتضم المبرهنة ٢٠ هذه الجهات وتربط حفظ الهوية وتعيّن علاقات الدرجات بتحقق الحركة والتدرج."
       },
       {
         "run": 2,
@@ -28015,10 +28206,13 @@
       "document:01507",
       "document:01508",
       "document:01509",
-      "formal/BookProofs.lean#local_model_refutes_full_conjunction"
+      "formal/BookProofs.lean#local_model_refutes_full_conjunction",
+      "document:01565",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01087",
@@ -28150,7 +28344,7 @@
       {
         "run": 1,
         "old": "أما ",
-        "new": "أمّا بالنسبة إلى أسلوب النص المتَّبَع، فيبحث قبلي صفر دعوى أن كلّ نظام معرفيّ، مهما اختلفت لغته، يحدّد ما يعنيه وما يلتزمه وما يثبته وما يلزم عنه. وتعيّن المبرهنات 2 و4 و20 مآخذ إثبات هذه الجهات ومحل اجتماعها."
+        "new": "أمّا بالنسبة إلى أسلوب النص المتَّبَع، فيبحث قبلي صفر عمل القانون في تنظيم المعرفة وتعيّن المحتوى والوضع عند الحكم. وتُحرَّر صلاحية الاعتداد في المبرهنة ٢، ويُقسَم مأخذ الاستحقاق إلى المباشرة والاستمداد في المبرهنة ٤، وتُجمع هذه الجهات بشروطها في المبرهنة ٢٠."
       },
       {
         "run": 2,
@@ -28190,10 +28384,13 @@
       "document:01289",
       "document:01302",
       "document:01485",
-      "document:01509"
+      "document:01509",
+      "document:00331",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01405",
@@ -28247,16 +28444,19 @@
       {
         "run": 1,
         "old": "2 ولنفرض سلب واحد من التعيين الدلالي، أو الإدراجي، أو الثبوتي، أو الانتقالي، أو سلب فهرسة الحال عند تحقق الحركة، أو سلب بنية المقارنة عند تحقق التدرج (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "2 لنفرض سلب اقتران هذه الجهات في س. ويُفحص السلب المعين لكلّ من التعيينات الأربعة وكل واحد من شرطي الحركة والتدرّج على حدة. يتألف ردّ سلب الاقتران من أدلة الأجزاء جميعًا إذا ثبتت (فرض الخلف وتعيين مجال السبر، 1، مطلوب المبرهنة)."
+        "new": "2 ولنفرض سلب جزء من المطلوب في موضع تحقق موضوعه (فرض الخلف)."
       }
     ],
     "evidence": [
       "document:01485",
       "document:01487",
-      "formal/BookProofs.lean#conjunction_of_sections"
+      "formal/BookProofs.lean#conjunction_of_sections",
+      "document:01488",
+      "review/preliminaries-zero.md"
     ],
-    "inference_effect": "تحرير مقدار النتيجة وتعيين مستند الخطوة في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md#إعادة-بناء-قبلي-صفر"
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:01551",
@@ -65876,5 +66076,1040 @@
     ],
     "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
     "dependent_review": "review/preliminaries-founded-network.md"
+  },
+  {
+    "locator": "document:00060",
+    "para_id": "4C458B71",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:00060",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "والثانية، مشكلة المصادرة البنيوية، أي استعمال بناء استدلالي من تعيين واعتماد وانتقال في أثناء البرهنة على لزوم بعض هذه الجهات نفسها، سواء في الصناعة السابقة التي يستند إليها البحث أو داخل البحث نفسه. (سيعالج هذا في قبلي 0، في المبرهنة صفر).",
+        "new": "والثانية، مسألة المصادرة البنيوية: يَستعمل قبلي ناقص ١ وقبلي صفر التعيين والاستناد والانتقال، وتبحث المبرهنة صفر من قبلي صفر استقلال الأدلة عن الأحكام التي تستخلصها في جهاتها."
+      }
+    ]
+  },
+  {
+    "locator": "document:01021",
+    "para_id": "40FABF7C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01021",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "والشق الثاني: أن قبلي 0 نفسه يستعمل أثناء البرهنة تعينا، واعتمادا، وانتقالا، ثم يثبت لزوم هذه الجهات للنظام المعرفي؛ فيقال إن المطلوب مستعمل داخل فعل إثباته.",
+        "new": "والشق الثاني: أن قبلي صفر يستعمل أثناء البرهنة تعيينًا واعتمادًا وانتقالًا، ثم يستخلص أحكام هذه الجهات في مواردها؛ فيقال إن تلك الأحكام مقدّمات في عين إثباتها."
+      }
+    ]
+  },
+  {
+    "locator": "document:01027",
+    "para_id": "07BBB5DB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01027",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ولأجل هذه المبرهنة فقط يراد بـدعوى قبلي 0 الحكم الكلي الذي سيبحث لاحقا في لزوم التعيين الدلالي والإدراجي والثبوتي والانتقالي للنظام المعرفي.",
+        "new": "ويراد بدعوى قبلي صفر هنا مجموع الأحكام التي تُعرض لاحقًا في جهة تنظيم المعرفة وتعيين المحتوى والوضع والاعتداد ومأخذ الاستحقاق. ويُحمَل كل حكم على مورده بحسب مقدّماته."
+      }
+    ]
+  },
+  {
+    "locator": "document:01031",
+    "para_id": "67DFB88F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01031",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 أما دعوى قبلي 0 فهي دعوى لزوم كلي تتناول كل نظام معرفي من حيث كونه نظاما معرفيا، ",
+        "new": "٣ أحكام قبلي صفر تتناول الأنظمة والأحوال والاشتقاقات بحسب موضوع كل حكم وشرطه، فتحقّق تلك البنية في قبلي ناقص ١ مورد معيّن من البحث (خطوة، تعيين الدعوى، ٢)."
+      },
+      {
+        "run": 2,
+        "old": "أعني أنه ليس فقط ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تحقق تلك البنية في قبلي -1. (بالاستناد إلى تحديد دعوى قبلي 0 المتقدم).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:01145",
+    "para_id": "6D1885E6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01145",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "إثبات لزوم الحد بالخلف:",
+        "new": "تحقيق حد التعيين الانتقالي بالخلف:"
+      }
+    ]
+  },
+  {
+    "locator": "document:01146",
+    "para_id": "60D5AB29",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01146",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض نظاماً معرفياً، ثم نسلب كل قانون يحدد انتقال الاستحقاق بين أوضاعه المعرفية (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "1 لنفرض موردًا يفصل فيه قانون النظام في منح اعتماد السابق حقًّا للاحق (فرض)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01149",
+    "para_id": "3857F74C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01149",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 إذا حدده بالجواز أو المنع أو الوقف أو الدرجة، ثبت التعيين الانتقالي (بالاستناد إلى الخطوة 3).",
+        "new": "4 إن ثبت الحكم تناول المنح بالإذن أو المنع أو الوقف أو تعيين الدرجة بحسب حكم القانون (خطوة، 1 و3)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01150",
+    "para_id": "21B701F7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01150",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 وإذا لم يحدد أي حكم على أي انتقال، لم يميز داخلياً بين انتقال معتبر وانتقال غير معتبر (بالاستناد إلى الخطوة 3).",
+        "new": "5 فكل وجه منها يحقق حدّ التعيين الانتقالي في المورد (خطوة، 4 وت7)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01151",
+    "para_id": "04D33507",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01151",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 فإن كانت الأحوال مستقلة استقلالاً تاماً من جهة الاستدلال، فإمّا أن يكون هذا الاستقلال محكوماً بقانون داخل النظام، أو مجرد وصف خارجي (حصر).",
+        "new": "6 وإن انتفى الحكم من هذه الجهة سُلب ما أثبته الفرض الأول في عين المورد (خطوة، 1 و3)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01152",
+    "para_id": "35A60E48",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01152",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إذا كان محكوماً بقانون داخل النظام، فقد تعين حكم عدم الانتقال، فيثبت التعيين الانتقالي من جهة المنع (بالاستناد إلى الخطوة 6).",
+        "new": "7 المنع حكمٌ يبطل الإذن في المورد، والوقف حكمٌ يعلّق الفصل في استحقاقه، ولكل منهما أثر معيّن في جهة النقل (خطوة، ت7)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01153",
+    "para_id": "3E7EB799",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01153",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 وإذا كان مجرد وصف خارجي، لم يثبت منه قانون داخل النظام (بالاستناد إلى الخطوة 6).",
+        "new": "8 ومجرد انتفاء المنح في الواقعة يتحقق مع تعيّن المنع أو الوقف، ويتحقق مع انتفاء الحكم من هذه الجهة (خطوة، 3 و7)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01154",
+    "para_id": "1E564173",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01154",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 فيبقى فرض السلب محتاجاً إلى نظام معرفي تنظم قوانينه صلاحيات الاعتماد، مع سلب كل حكم داخلي على انتقال هذه الصلاحيات (بالاستناد إلى الخطوات 5 و8).",
+        "new": "9 ففي شق الحكم يناقض ثبوت التعيين فرض خلوّ المورد منه (خلف، 2 و5)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01237",
+    "para_id": "705F4165",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01237",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ولنفرض أن هذا يهدم ت7 (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "٢ ولنفرض أن مباشرة مأخذ الحال تسلب كل حكم على استمداد الاستحقاق في النظام نفسه (فرض الخلف)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01238",
+    "para_id": "115CA2F9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01238",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 ت7 لا يوجب اشتقاق كل حال من سابق (بالاستناد إلى ت7).",
+        "new": "٣ يعيّن ت٧ حكم الاستمداد متى تناول القانون تلك الجهة في مورد (خطوة، ت٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01239",
+    "para_id": "29E4F7DC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01239",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 وإنما يحدد حكم النظام على انتقال الاستحقاق حيث يكون الانتقال مورداً للحكم (بالاستناد إلى ت7).",
+        "new": "٤ موضوع المباشرة هو مأخذ حق الحال المعينة، وموضوع قانون النقل هو الاستمداد في الجهة التي يحكم فيها (تحرير المحل، ١ و٣)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01240",
+    "para_id": "50057EC0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01240",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 أصلية الحال تعني أن وضعها لا يتوقف على انتقال من حال سابقة (بالاستناد إلى الخطوة 1).",
+        "new": "٥ الحال المعينة قائمة بحقّها من مأخذها المباشر بموجب الفرض (خطوة، ١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01241",
+    "para_id": "7DDC5EB1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01241",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 وهذا لا يثبت سلب كل قانون انتقال في النظام (بالاستناد إلى الخطوتين 4 و5).",
+        "new": "٦ في حكم الاستمداد في النظام يُقسَم النظر بين تعيّن حكم في مورد منه وخلوه من التعيين؛ والمباشرة ثابتة في جهة مأخذ الحال في الشقين (حصر، ٣–٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01289",
+    "para_id": "588C9C41",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01289",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الانتقالي.",
+        "new": "مأخذ الاستحقاق في كل اشتقاق مُعتمَد داخل النظام محصور بين المباشرة والاستمداد من اعتماد سابق. وكل منح بالاستمداد يعيّن حكم الجواز في مورد المنح."
+      }
+    ]
+  },
+  {
+    "locator": "document:01291",
+    "para_id": "0996E50E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01291",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض س نظاماً معرفياً (فرض).",
+        "new": "1 لنفرض اشتقاقًا معتمدًا يمنح حالًا استحقاقًا معرفيًّا داخل النظام (فرض)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01292",
+    "para_id": "7CDDEF06",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01292",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ولنفرض سلب كل تعيين انتقالي (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "2 ولنعيّن الخطوة التي يثبت بها عين الحق في هذا الاشتقاق (خطوة، 1)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01295",
+    "para_id": "7276E813",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01295",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 إذا ثبت جواز انتقال في مورد، ثبت التعيين الانتقالي (بالاستناد إلى ت7).",
+        "new": "5 في شق انتفاء الاستعمال يُستمد الحق من مأخذه المباشر في هذا الاشتقاق (خطوة، 2 و3)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01296",
+    "para_id": "56B20BAD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01296",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 وإذا ثبت منع انتقال في مورد، ثبت التعيين الانتقالي من جهة المنع من غير أن يلزم وقوع الانتقال (بالاستناد إلى ت7، المبرهنة -2).",
+        "new": "6 ولو افتقر الحق في هذا الاشتقاق إلى اعتماد سابق بوصفه مقدّمةً مانحةً، لثبت فيه الاستعمال المسلوب بعينه (خلف شق المباشرة، 3 و5)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01297",
+    "para_id": "0776BF8C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01297",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 وإذا ثبت الوقف أو التدرج، ثبت التعيين الانتقالي كذلك (بالاستناد إلى ت7).",
+        "new": "7 وفي شق الاستعمال تتعين الحال التي يمنحها الاعتماد حقًّا، ويتعين السابق أو مجموع السوابق الذي يتوقف عليه المنح في الخطوة (خطوة، 2 و3)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01375",
+    "para_id": "53BF8A40",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01375",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض أن إثبات المبرهنات 1 إلى 4 يتوقف على حصر ح يختار مقدماً لكل مورد شاهداً للموجب أو شاهداً لفشله (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "١ لنفرض أن حصول نتيجة من المبرهنات ١ إلى ٤ بعد استيفاء مآخذها يتوقف على حصر ح يعيّن مسبقًا لكل مورد شاهد الإثبات أو شاهد السلب (فرض الخلف)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01380",
+    "para_id": "60AD85F6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01380",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 فلا تستعمل واحدة منها دالة سابقة تختار لكل مورد شاهداً لأحد طرفين (بالاستناد إلى الخطوات 2 إلى 5).",
+        "new": "٦ فمادة كل شاهد في الخطوات ٢ إلى ٥ مأخوذة من الحكم أو الاشتقاق المعطى في مورده (خطوة، ٢–٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01381",
+    "para_id": "7BF9255A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01381",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 وأما رد نقيض المطلوب فيستعمل ت3 من قبلي -1 صراحة، وهي القوة الخلفية المثبتة هناك (بالاستناد إلى قبلي -1 ت3).",
+        "new": "٧ يُعمل الخلف في فرض سلب الشاهد بعد تعيين الموجب من دليله (خطوة، ٦، قبلي ناقص ١ ت٣، الخطوة ٤)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01418",
+    "para_id": "46AA6EF8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01418",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 فاختلاف شروط التعيين وإمكان تغير بعض الجهات مع بقاء غيرها يمنع اتحادها في مجرد اسم واحد (بالاستناد إلى الخطوات 2 إلى 7).",
+        "new": "٨ تتعيّن موضوعات الأحكام في الخطوات ٢ إلى ٧ بموادها: المحتوى والصلاحية والوضع ومنح الحق بطريق الاستمداد. واسم النظام يجري على البنية التي تُبحث فيها تلك المواد (خطوة، ٢–٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01419",
+    "para_id": "137001E1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01419",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 وهذا يخالف فرض الخطوة 1 (تناقض مع الخطوة 1).",
+        "new": "٩ فرض الخطوة ١ يجعل مواد الأحكام واحدة بمجرد انطباق الاسم. وتعيينها في الخطوة ٨ يثبت أن حكم الصلاحية يتعلق بالدخول في الاعتداد وأن حكم الاستمداد يتعلق بمنح الحق، فيثبت اختلاف محل الحكمين ويسلب في دعوى اتحادهما في تلك الجهة (تناقض، ١ و٧ و٨)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01431",
+    "para_id": "23EF53F7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01431",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 هذه الجهات تدخل بعد ت2 وت3 ثم تفصل في ت4 إلى ت7 (بالاستناد إلى ت2، ت3، ت4، ت5، ت6، ت7).",
+        "new": "٧ ويتعيّن محل كل حكم معرفيّ باستعمال ت٢ إلى ت٧ في نوعه، ويَعرض الاشتقاق المنقول جهة الجواز على مقتضى المبرهنة ٤ (خطوة، ٣–٦)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01432",
+    "para_id": "2F74EDDE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01432",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 فحذف الجهة المعرفية يمنع انتقال ت1 وحده إلى المبرهنات 1 إلى 4 (بالاستناد إلى الخطوات 3 إلى 7).",
+        "new": "٨ شاهد الخطوة ٢ يستوفي النظامية، وقوانينه في ذلك الشاهد تستنفدها أحكام ترتيب المواضع؛ فيبقى إثبات أي جهة معرفية من نفس تلك الأحكام ممتنعًا في الشاهد (خطوة، ٢–٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01443",
+    "para_id": "2D038386",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01443",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 الدعوى في المبرهنات 1 إلى 4 دعوى لزوم (بالاستناد إلى المبرهنات 1 إلى 4).",
+        "new": "٥ وفي المبرهنة ٤ يلزم تعيّن الجواز عند منح الحق باستمداد من سابق. في المبرهنة ٢٠ تحفظ جهة كل حكم وشرط تطبيقه عند التركيب (تطبيق، ٢–٤، المبرهنتان ٤ و٢٠)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01453",
+    "para_id": "14EE3808",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01453",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 هذه الصورة تسلب ت7 بحسب حد التعيين الانتقالي (بالاستناد إلى ت7).",
+        "new": "٣ المأخذ المباشر يمنح الحق في جهة أصله، والحكم الانتقاليّ يتناول الاستمداد من اعتماد سابق (خطوة، ٢، ت٧، المبرهنتان ناقص ١ و٤)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01459",
+    "para_id": "349D2239",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01459",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 وهذا يخالف فرض الخطوة 1 (تناقض مع الخطوة 1).",
+        "new": "٩ يلزم من فرض امتناع تصور السلب ثبوت حكم في عين جهة الاستمداد في بناء الخطوة ٥؛ وقد سُلِب عنه هذا الحكم بتعيين نطاق قواعده (تناقض، ١ و٥ و٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01485",
+    "para_id": "179DD595",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01485",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل نظام معرفي بما هو نظام معرفي يشتمل ضرورة على قدر أدنى من التعيين الدلالي والإدراجي والثبوتي والانتقالي، مع فهرسة الحال عند الحركة وبنية المقارنة عند التدرج.",
+        "new": "ينتظم كل نظام معرفي بقانون عامل في جهة معرفية. ويتعيّن محتوى الحال المعرفية ووضعها في محل الحكم، وصلاحية الإدراج حيث يحكم فيها القانون، وجهة الانتقال حيث يقع المنح بالاستمداد أو يفصل القانون في حكمه. وتُحفظ هوية الحال عند الحركة وتتعين علاقات الدرجات عند التدرج."
+      }
+    ]
+  },
+  {
+    "locator": "document:01487",
+    "para_id": "25E6D60D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01487",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض نظاماً معرفياً س (فرض).",
+        "new": "1 لنفرض نظامًا معرفيًّا س (فرض)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01489",
+    "para_id": "78575B61",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01489",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 التعيين الدلالي ثابت بالمبرهنة 1 (بالاستناد إلى المبرهنة 1).",
+        "new": "3 إمّا أن يعمل بعض قوانين س في جهة معرفية أو تنتفي هذه الوظيفة عن جميع قوانينه (حصر بالنقيضين، ت3)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01491",
+    "para_id": "6ACF7212",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01491",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 والتعيين الثبوتي ثابت بالمبرهنة 3 (بالاستناد إلى المبرهنة 3).",
+        "new": "5 وفي محل الحكم تتعين الحال التي يقع عليها الحكم ومحتواها الذي يتعلق به (خطوة، ت2 وم1)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01493",
+    "para_id": "53EF3264",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01493",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 مباشرة بعض المعارف لا تسلب التعيين الانتقالي (بالاستناد إلى المبرهنة -1).",
+        "new": "7 فسلب المحتوى يسلب متعلق الحكم المعيّن، وسلب الوضع يسلب الحكم الجاري في محله (خلف، 2 و5 و6)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01494",
+    "para_id": "1A6D0916",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01494",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 وغياب الاستدلال الموجب لا يساوي غياب قانون الانتقال (بالاستناد إلى المبرهنة 6).",
+        "new": "8 وفي محل حكم الإدراج إمّا أن تثبت للمادة صلاحية الاعتداد أو ينفيها القانون (حصر في مضمون حكم الصلاحية، ت5)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01495",
+    "para_id": "640253E7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01495",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 والوصف الخارجي لا يولد قانوناً داخلياً (بالاستناد إلى المبرهنة 7، المبرهنة 8).",
+        "new": "9 في الوجهين يتعين حكم الصلاحية ففرض سلب التعيين يسلب الحكم المثبت في المورد (خلف، 2 و8 وت5)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01496",
+    "para_id": "4859A6A0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01496",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 والتعيين الدلالي متقدم رتبة على الوضع الثبوتي (بالاستناد إلى المبرهنة -6، المبرهنة 9، المبرهنة 10).",
+        "new": "10 وفي كل اشتقاق يمنح حقًّا، يعيّن مأخذ الخطوة المانحة جهة المباشرة أو الاستمداد (خطوة، م4)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01498",
+    "para_id": "4606DBB7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01498",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 ومشروعية الخلف سابقة على هذا القبلي (بالاستناد إلى المبرهنة 12، المبرهنة 13).",
+        "new": "12 وحيث يحكم القانون في الاستمداد يتعين أثر حكمه في المورد من جهة الجواز أو المنع أو الوقف أو الدرجة (خطوة، ت7 الخطوتان 4 و12)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01500",
+    "para_id": "61974ED3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01500",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 وتعميم خواص النظام المجرد مردود (بالاستناد إلى المبرهنة 15).",
+        "new": "14 وعند الحركة إمّا أن تبقى الحال هي عينها عبر الموضعين، وإمّا أن تتعاقب حالان (حصر بالنقيضين في وحدة الحال، ت8)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01501",
+    "para_id": "04B7D7C9",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01501",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 واللزوم لا يتوقف على الكفاية (بالاستناد إلى المبرهنة 16).",
+        "new": "15 القسم الثاني يسلب حركة الحال الواحدة المفروضة (خلف، 14 وت8)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01503",
+    "para_id": "2DB5FE3F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01503",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 والكثرة المستقلة من كل قانون معرفي لا تحقق وحدها نظاماً معرفياً واحداً (بالاستناد إلى المبرهنة 18، المبرهنة 19).",
+        "new": "17 فسلب حفظها يسلب وحدة ما يُسند إليه الوضعان المفترضان (خلف، 2 و16)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01504",
+    "para_id": "39E78D34",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01504",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 وإذا تحققت حركة لحال واحدة، لزمت فهرسة تحفظ تعينها عبر مواضع الحركة (بالاستناد إلى ت8).",
+        "new": "18 وعند التدرج إمّا أن يعين القانون علاقة الدرجات وإمّا أن ينتفي حكم العلاقة في البنية (حصر بالنقيضين، ت9)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01505",
+    "para_id": "0320E753",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01505",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 وإذا تحقق تدرج معرفي، لزمت بنية مقارنة بين درجاته (بالاستناد إلى ت9).",
+        "new": "19 وانتفاء حكم العلاقة يسلب الجهة التي بها تتعين القيم رتبًا في ذلك التدرج (خلف، 18 وت9)."
+      }
+    ]
+  },
+  {
+    "locator": "document:01527",
+    "para_id": "00CC3082",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01527",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض",
+        "new": "اعتراض م: الحال الأصلية لا تحتاج انتقالًا. الجواب. مأخذها المباشر مستقلّ في منح حقها بمقتضى المبرهنة ناقص ١، الخطوات ٥ و١٢ و١٣. ويقتضي حصر المبرهنة ٤ تعيين تلك الجهة في كل اشتقاق تحقّق فيه هذا الاستقلال."
+      },
+      {
+        "run": 2,
+        "old": " م: الحال الأصلية لا تحتاج انتقالاً. الجواب: هذا محفوظ في المبرهنة -1 (بالاستناد إلى المبرهنة -1). ت7 متعلق بقانون انتقال الاستحقاق حيث يكون الانتقال مورداً للحكم، لا بوجوب وجود سابق لكل حال.",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:01538",
+    "para_id": "6489431E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01538",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض",
+        "new": "اعتراض خ: هذا يثبت شروطًا لازمة فقط. الجواب. اتجاه اللزوم من تحقق مورده إلى ثبوت الحكم فيه. فحصول الاستمداد المانح من سابق يقتضي تعيّن جوازه، كما في المبرهنة ٤، وتجري المقارنة بالكفاية بحسب اتجاه الحمل في المبرهنة ١٦، الخطوتين ٢ و٣."
+      },
+      {
+        "run": 2,
+        "old": " خ: هذا يثبت شروطاً لازمة فقط. الجواب: هذا هو المحمول المقصود، والمبرهنة 16 تفصل اللزوم عن الكفاية (بالاستناد إلى المبرهنة 16).",
+        "new": ""
+      }
+    ]
+  },
+  {
+    "locator": "document:01553",
+    "para_id": "6BDEACC3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:01553",
+      "review/preliminaries-zero.md"
+    ],
+    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
+    "dependent_review": "review/preliminaries-zero.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التعيين",
+        "new": "يتعيّن الانتقال بتعلّق القانون بالاستمداد، ويثبت جوازه من عمل قاعدة المنح حيث يكون اعتماد السابق مأخذًا للحق (ت٧ والمبرهنة ٤)."
+      },
+      {
+        "run": 2,
+        "old": " الانتقالي يتعلق بقانون انتقال الاستحقاق المعرفي، ولا يساوي وقوع الانتقال ولا غيابه و",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أعني أنه ليس فقط ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الوصف الخارجي.",
+        "new": ""
+      }
+    ]
   }
 ]
