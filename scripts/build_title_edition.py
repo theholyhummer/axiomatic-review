@@ -63,7 +63,7 @@ def rtl_list_marker(roman):
     # Unicode isolate controls, which can display as boxes and wrap the cell.
     return '.' + roman[:-1]
 
-def title_page(start_new_page, end_new_page, available_width, available_height, *, old_markers=False, isolated_markers=False, epigraph=True):
+def title_page(start_new_page, end_new_page, available_width, available_height, *, old_markers=False, isolated_markers=False, epigraph=True, legacy_fonts=False):
     w2 = 749
     w1 = min(6264, available_width-w2-120)
     if w1 < 4100:
@@ -89,11 +89,11 @@ def title_page(start_new_page, end_new_page, available_width, available_height, 
         marker = roman if old_markers else rtl_list_marker(roman)
         if isolated_markers:
             marker = '\u2066' + rtl_list_marker(roman) + '\u2069'
-        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri',body_size,'right',after=60))+cell(w2,para(marker,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
+        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri' if legacy_fonts or roman=='VI.' else 'Traditional Arabic',body_size,'right',after=60))+cell(w2,para(marker,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
     p += '</w:tbl>'
     if epigraph:
         p += para("„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis allererst zur Wissenschaft, d. i. aus einem bloßen Aggregat derselben ein System macht, …“",'EB Garamond',13,rtl=False,before=520,after=140,italic=True)
-        p += para("«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»",'Amiri',14,after=120)
+        p += para("«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»",'Amiri' if legacy_fonts else 'Traditional Arabic',14,after=120)
         p += para("Immanuel Kant — Kritik der reinen Vernunft, A 832 / B 860",'EB Garamond',11,rtl=False)
     if end_new_page:
         p += ('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:keepNext w:val="0"/>'
@@ -108,7 +108,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height, 
         return '<w:p w14:paraId="%08X" w14:textId="77777777">' % (0x700B5000+count)
     return re.sub(r'<w:p>',addid,p).encode('utf-8'), count
 
-def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_markers=False, epigraph=True):
+def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_markers=False, epigraph=True, legacy_fonts=False):
     """Insert exactly one title page; source proof text and identifiers are untouched."""
     from apply_verified_edits import source_paragraphs
     # The dimensions and breaks were verified on the preserved manuscript in
@@ -126,7 +126,7 @@ def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_marker
     # The cover already occupies page 1 and leaves page 2 available in Word.
     # Starting another page here leaves page 2 empty. Retain only the trailing
     # break so the original first heading begins on the following page.
-    addition,count = title_page(legacy,True,10466,15398,old_markers=old_markers,isolated_markers=isolated_markers,epigraph=epigraph)
+    addition,count = title_page(legacy,True,10466,15398,old_markers=old_markers,isolated_markers=isolated_markers,epigraph=epigraph,legacy_fonts=legacy_fonts)
     ids={f'{0x700B5000+i:08X}' for i in range(1,count+1)}
     assert not source_paragraphs(raw,ids)
     offset=source_paragraphs(raw,{ANCHOR})[ANCHOR].start
@@ -154,7 +154,8 @@ def main():
         previous_legacy = add_title_to_review(prior, legacy=True, old_markers=True)
         isolated_previous = add_title_to_review(prior, isolated_markers=True)
         before_epigraph = add_title_to_review(prior, epigraph=False)
-        assert old in (prior,legacy,previous,previous_legacy,isolated_previous,before_epigraph,revised), 'Prior review differs from approved ledger'
+        previous_fonts = add_title_to_review(prior, legacy_fonts=True)
+        assert old in (prior,legacy,previous,previous_legacy,isolated_previous,before_epigraph,previous_fonts,revised), 'Prior review differs from approved ledger'
         # Verify that the six title markers are the only changes from the
         # immediately preceding publication. Never replace text in the body.
         previous_page,_ = title_page(False,True,10466,15398,old_markers=True)
@@ -194,6 +195,23 @@ def main():
         for control in range(0x2066,0x206A):
             assert chr(control).encode('utf-8') not in current_page
         title_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+current_page+b'</root>')
+        old_font_page,_ = title_page(False,True,10466,15398,legacy_fonts=True)
+        font_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+old_font_page+b'</root>')
+        changed = 0
+        targets = {label for _,label in TITLES[:5]}
+        targets.add(expected[1])
+        for pp in font_root.iter(W+'p'):
+            if ''.join(t.text or '' for t in pp.iter(W+'t')) in targets:
+                for ff in pp.iter(W+'rFonts'):
+                    for key in ('ascii','hAnsi','cs','eastAsia'):
+                        assert ff.get(W+key)=='Amiri'
+                        ff.set(W+key,'Traditional Arabic')
+                    changed += 1
+        assert changed == 6
+        assert ET.tostring(font_root)==ET.tostring(title_root)
+        assert previous_fonts.count(old_font_page)==1
+        assert revised==previous_fonts.replace(old_font_page,current_page,1)
+        print('Verified Traditional Arabic in five Arabic list labels and Arabic epigraph; all other XML unchanged.')
         for row,(roman,label) in zip(title_root.iter(W+'tr'),TITLES,strict=True):
             marker_p = row.findall(W+'tc')[1].find(W+'p')
             assert ''.join(t.text or '' for t in marker_p.iter(W+'t')) == rtl_list_marker(roman)
