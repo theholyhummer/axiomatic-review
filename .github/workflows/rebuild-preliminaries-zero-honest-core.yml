@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero honest core
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-honest-core.yml'
+      - 'review/preliminaries-zero-honest-core-lean.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify submitted honest core
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace EpistemicHonestCore' formal/BookProofs.lean
+          cat review/preliminaries-zero-honest-core-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="EpistemicHonestCore."
+          names="Status Ruling State Context System Transitional CoreSystem TransitionPrinciple theorem_4_explicit Sample sample_core_and_transitional core_invariant core_does_not_enforce_status_variation submitted_principle_false".split()
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in names:
+                  out.write(prefix+name+"\t6FA7F165 48F4AB91 0655E9F1 39EA5054 588C9C41 7DCAC906\tفحص صورنة الشروط المحلية وأثر حذف شروط تغير الوضع والتنظيم القانوني\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## فحص صورنة CoreSystem
+
+          فُحصت الصورنة الأخيرة EpistemicHonestCore مع حذف اسم المتغير غير المستعمل في دالة النقل. ثبتت النتيجة الشرطية وشاهدها. وثبت أن CoreSystem لا يتأثر بتغيير دالة التقويم أو النقل، وأنه يصدق مع ثبات الوضع في جميع السياقات حتى مع وجود حكم نقل. كما ثبت نفي TransitionPrinciple على مدلوله الصوري المرسل، لأن شروطه لا تتضمن التنظيم القانوني في ت٣ ولا تغير الوضع في ت٢. لا يُتخذ ذلك نقضا للمبرهنة الأصلية التي لم يُمثَّل تمام موضوعها في CoreSystem. لم تُغيّر الدعوى أو التعريفات أو وورد. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nفُحصت صورنة EpistemicHonestCore وثبتت نتيجتها الشرطية ونفي مبدأ الانتقال بمدلوله الصوري الذي لا يحقق تمام شروط النظام. نجح فحص {n} تصريحًا. لا تغيير للدعوى أو وورد ولا إغلاق م٤. [التحقيق](preliminaries-zero.md#فحص-صورنة-coresystem).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Verify submitted honest core and exact scope of its premises"
+          git push origin HEAD:refs/heads/main
