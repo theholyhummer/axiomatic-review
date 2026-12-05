@@ -145,6 +145,22 @@ def note_sig(root):
     return [(n.get(W+'id'),tuple(t.text or '' for t in n.iter(W+'t')),len(list(n.iter(W+'footnoteRef'))),len(list(n.iter(W+'separator'))),len(list(n.iter(W+'continuationSeparator')))) for n in root.findall(W+'footnote')]
 def story(k):
     return k==DOC or bool(re.fullmatch(r'word/(?:header\d+|footer\d+|endnotes|comments)\.xml',k))
+def normalize_page_footer(root):
+    fields=[f for f in root.iter(W+'fldSimple') if f.get(W+'instr','').strip()=='PAGE']
+    assert len(fields)==1
+    p=fields[0].getparent()
+    assert p.tag==W+'p'
+    pp=props(p,'pPr')
+    prop(pp,'bidi',PORDER,val='0')
+    prop(pp,'jc',PORDER,val='center')
+    prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
+    prop(pp,'spacing',PORDER,before='0',after='0',line='240',lineRule='auto')
+    prop(pp,'snapToGrid',PORDER,val='0')
+    canonical_order(pp,PORDER)
+    for run in fields[0].iter(W+'r'):
+        prop(props(run,'rPr'),'rtl',RORDER,val='0')
+        canonical_order(props(run,'rPr'),RORDER)
+
 def transform(z):
     changes={}
     s=parse(z.read(ST));previous=normalize_style(s);changes[ST]=serial(s)
@@ -156,8 +172,9 @@ def transform(z):
         r=parse(z.read(k));sig=body_sig(r)
         c=preserve_normal(r,previous);preserved+=c
         if k==DOC:sections=normalize_sections(r)
+        if k=='word/footer21.xml':normalize_page_footer(r)
         assert body_sig(r)==sig,('story content altered',k)
-        if c or k==DOC:changes[k]=serial(r)
+        if c or k in (DOC,'word/footer21.xml'):changes[k]=serial(r)
     f=parse(z.read(FN));sig=note_sig(f);count=normalize_notes(f)
     assert note_sig(f)==sig,'footnote material altered'
     changes[FN]=serial(f)

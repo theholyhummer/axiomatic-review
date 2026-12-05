@@ -55,7 +55,7 @@ def plain_label(p,structural):
     pp=props(p,'pPr')
     prop(pp,'pStyle',PORDER,val='Heading3' if structural else 'Normal')
     prop(pp,'bidi',PORDER,val='1')
-    prop(pp,'jc',PORDER,val='right')
+    prop(pp,'jc',PORDER,val='center')
     prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
     prop(pp,'outlineLvl',PORDER,val='2' if structural else '9')
     prop(pp,'keepNext',PORDER,val='1')
@@ -74,7 +74,7 @@ def plain_label(p,structural):
 def align_original(p):
     pp=props(p,'pPr')
     prop(pp,'bidi',PORDER,val='1')
-    prop(pp,'jc',PORDER,val='right')
+    prop(pp,'jc',PORDER,val='center')
     prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
     for r in p.findall(W+'r'):
         if re.search(r'[\u0600-\u06ff]',text(r)):
@@ -110,7 +110,7 @@ def fix_table(t,term_table=False):
                 prop(pp,'pStyle',PORDER,val='Normal')
                 prop(pp,'outlineLvl',PORDER,val='9')
                 prop(pp,'bidi',PORDER,val='1')
-                prop(pp,'jc',PORDER,val='right')
+                prop(pp,'jc',PORDER,val='center')
                 prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
                 # Do not resize equations, numerical columns, or change any cell content.
                 for r in p.findall(W+'r'):
@@ -151,7 +151,10 @@ def document(raw,src):
             # labels. Repeated qabli captions inside arguments are not units.
             standalone_definitions={'5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'}
             repeated_qabli={'003577AF','7F510B52','0A4C8F20'}
-            if in_manuscript and k in repeated_qabli:
+            if k.startswith('76E2'):
+                # The title below a numbered theorem is a real Heading3.
+                plain_label(p,True)
+            elif in_manuscript and k in repeated_qabli:
                 if st.startswith('heading'):demoted.append((k,t))
                 plain_label(p,False)
             elif in_manuscript and k in standalone_definitions:
@@ -180,6 +183,12 @@ def document(raw,src):
                     plain_label(p,False)
             elif st=='heading3':
                 align_original(p);aligned.append((k,t))
+            # Center all ordinary book paragraphs, including the introduction,
+            # preserving cover artwork, fields, TOC and equation content.
+            if not ended and (in_manuscript or (k in src and original.get('scope')=='المقدمة') or k.startswith('76E')):
+                pp=props(p,'pPr')
+                prop(pp,'jc',PORDER,val='center')
+                prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
         elif p.tag==W+'tbl':
             ids={pid(x) for x in p.iter(W+'p')}
             terms='3E01C129' in ids or '76E01000' in ids
@@ -194,18 +203,21 @@ def document(raw,src):
     if any(pid(p).startswith('76E1') for p in body):
         appendix=[p for p in body if p.tag==W+'p' and normalized(text(p))=='ملحق التقابل المنطقي']
         assert len(appendix)==1 and style(appendix[0])=='Normal'
-        assert appendix[0].find(W+'pPr/'+W+'jc').get(W+'val')=='right'
+        assert appendix[0].find(W+'pPr/'+W+'jc').get(W+'val')=='center'
         intro=[p for p in body if p.tag==W+'p' and pid(p).startswith('76E1') and normalized(text(p))=='تمهيد']
         assert len(intro)==1 and style(intro[0])=='Heading3'
     for p in body:
         if p.tag==W+'p' and style(p)=='Heading3' and normalized(text(p)):
             if p.find(W+'pPr/'+W+'jc') is not None:
-                assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='right' or not any(pid(p)==x[0] for x in promoted+aligned)
+                assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='center' or not any(pid(p)==x[0] for x in promoted+aligned)
     byid={pid(p):p for p in body if p.tag==W+'p'}
     for k in ('003577AF','7F510B52','0A4C8F20'):
         if k in byid: assert style(byid[k])=='Normal',(k,'internal caption')
     for k in ('5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'):
         if k in byid: assert style(byid[k])=='Heading3',(k,'standalone definition')
+    for p in body:
+        if p.tag==W+'p' and pid(p).startswith('76E2'):
+            assert style(p)=='Heading3' and p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
     return serial(root),report
 def styles(raw):
@@ -214,7 +226,7 @@ def styles(raw):
         if s.get(W+'styleId')=='Heading3':
             pp=props(s,'pPr')
             prop(pp,'bidi',PORDER,val='1')
-            prop(pp,'jc',PORDER,val='right')
+            prop(pp,'jc',PORDER,val='center')
             prop(pp,'ind',PORDER,left='0',right='0',firstLine='0')
     return serial(r)
 def patch(path):

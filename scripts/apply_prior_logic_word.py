@@ -19,14 +19,16 @@ START='76E10000'
 def text(p): return ''.join(x.text or '' for x in p.iter(W+'t'))
 def clean(s):return s.replace('**','').strip()
 def render():
-    n=0; expected={}; blocks=[]; tables=[]
-    def para(t,level=0,cell=False,bold=False):
+    n=0; expected={}; blocks=[]; tables=[]; splits={}
+    def para(t,level=0,cell=False,bold=False,pid_override=None):
         nonlocal n
-        pid=f'{0x76E10000+n:08X}';n+=1
+        if pid_override is None:
+            pid=f'{0x76E10000+n:08X}';n+=1
+        else:pid=pid_override
         t=clean(t);expected[pid]=t
         style='Heading3' if level==1 else 'Normal'
         keep='<w:keepNext/><w:keepLines/>' if level else ''
-        alignment='right' if level or cell else 'both'
+        alignment='center'
         pr=f'<w:pStyle w:val="{style}"/>{keep}<w:bidi/><w:snapToGrid w:val="0"/><w:spacing w:before="{100 if level else 0}" w:after="{50 if cell else 80}" w:line="{260 if cell else 280}" w:lineRule="auto"/><w:jc w:val="{alignment}"/>'
         if level!=1:pr+='<w:outlineLvl w:val="9"/>'
         return f'<w:p w14:paraId="{pid}" w14:textId="77777777"><w:pPr>{pr}</w:pPr>'+tx(t,14 if cell else (18 if level==1 else 16),bold or level==1)+'</w:p>'
@@ -56,19 +58,53 @@ def render():
             blocks.append(table(rows));continue
         if line.startswith('#'):
             marks,_,t=line.partition(' ')
-            blocks.append(para(t,1 if marks=='#' or clean(t)=='تمهيد' else 2))
+            match=re.fullmatch(r'(المبرهنة\s+[٠-٩0-9]+)\s*[:—–-]?\s+(.+)',clean(t)) if marks=='###' else None
+            if match:
+                number_id=f'{0x76E10000+n:08X}'
+                title_id=f'{0x76E20000+n:08X}'
+                number=para(match.group(1),2)
+                title=para(match.group(2),1,pid_override=title_id)
+                blocks.extend([number,title])
+                splits[number_id]=(title_id,number+title)
+            else:blocks.append(para(t,1 if marks=='#' or clean(t)=='تمهيد' else 2))
         else:blocks.append(para(line))
         i+=1
     assert len(tables)==4 and expected[START]=='قبلي حجية المنطق'
-    return ''.join(blocks).encode(),expected,tables
+    return ''.join(blocks).encode(),expected,tables,splits
 def patch(path):
     with ZipFile(path) as z:old=z.read(DOC)
     oldroot=ET.fromstring(old)
     prior={p.get(W14+'paraId'):p for p in oldroot.iter(W+'p') if W14+'paraId' in p.attrib}
-    raw,expected,tables=render()
+    raw,expected,tables,splits=render()
     if START in prior:
-        assert all(k in prior and text(prior[k])==v for k,v in expected.items())
-        print('Prior logic chapter already present and matches source.')
+        # Migrate only the old combined captions; all other paragraph IDs and
+        # existing text remain unchanged. The split is stable on regeneration.
+        changes=[]
+        for k,(title_id,xml) in splits.items():
+            if title_id in prior:
+                assert text(prior[k])==expected[k] and text(prior[title_id])==expected[title_id]
+                continue
+            combined=text(prior[k])
+            assert re.fullmatch(re.escape(expected[k])+r'\s*[:—–-]?\s+'+re.escape(expected[title_id]),combined), (k,combined)
+            changes.append((k,xml.encode()))
+        if changes:
+            loc=source_paragraphs(old,{k for k,_ in changes})
+            for k,xml in sorted(changes,key=lambda item:loc[item[0]].start,reverse=True):
+                old=old[:loc[k].start]+xml+old[loc[k].stop:]
+            newroot=ET.fromstring(old)
+            actual={p.get(W14+'paraId'):p for p in newroot.iter(W+'p') if W14+'paraId' in p.attrib}
+            changed={k for k,_ in changes}
+            assert all(ET.tostring(p)==ET.tostring(actual[k]) for k,p in prior.items() if k not in changed)
+            assert all(k in actual and text(actual[k])==v for k,v in expected.items())
+            tmp=path.with_suffix('.caption-tmp')
+            with ZipFile(path) as z,ZipFile(tmp,'w') as out:
+                out.comment=z.comment
+                for info in z.infolist():out.writestr(copy(info),old if info.filename==DOC else z.read(info.filename))
+            with ZipFile(tmp) as z:assert z.testzip() is None
+            tmp.replace(path)
+            print('Separated theorem numbers and titles:',len(changes))
+        else:assert all(k in prior and text(prior[k])==v for k,v in expected.items())
+        print('Prior logic chapter matches source.')
         return
     assert not set(expected)&set(prior)
     assert ANCHOR in prior
