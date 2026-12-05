@@ -92,7 +92,7 @@ theorem positive_branch_under_consequence_authority {Context State : Type}
     (sync : SynchronizedCriterion accepted)
     (authority : ∀ ps y, (∀ k, admitted k ps) →
       LawConsequence accepted ps y → permission ps y)
-    (candidateExists : ∃ ps y, Candidate ps y) :
+    (candidateExists : ∃ (ps : List State) (y : State), Candidate ps y) :
     ∃ ps y, Candidate ps y ∧ permission ps y := by
   rcases candidateExists with ⟨ps, y, hc⟩
   exact ⟨ps, y, hc, authority ps y (fun k => allAdm k ps y hc)
