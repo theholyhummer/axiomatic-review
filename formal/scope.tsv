@@ -12,7 +12,7 @@ PriorMinusOne.T3.transform_ends_in_t3 and erase_t3	41F03316 48EF22CC 0BFD15C7 00
 PriorMinusOneModels.t4_disjunct_not_selected	033A001B 6322BB63	الحصر بين العضوية ورفعها يجامع انتفاء الطرف الاول
 PriorMinusOneModels.q2_countermodel	2C47CBBF 32DA3B3B 1E24DB58	في نموذج كريبكي ثابت المجال ونقطة لها امتدادان يثبت منع الشاهد السالب عند النقطة ويبقى المحمول غير متحقق عندها
 PriorMinusOneModels.t5_countermodel and t5_split_not_forced_at_root	153B44A1 1DC481AC 16AF6B45	في نموذج كريبكي بمجال من موردين يثبت سلب الكلية عند الجذر ويتعذر فيه تعيين مورد يتحقق سلب محموله وتبطل دعوى تمام الحصر في ذلك النموذج
-PriorTwo.regress_countermodel	0B4C26E2 2BC8E66F 07933935 15894243 6C037D45 7CA6D1D7	تحقق الحقوق وانتقالها محليا يجامعان خلو مسار مرتب ترتيبا صارما من حق مستقل تحت قراءة العلاقات المحلية
+PriorTwo.regress_countermodel	0B4C26E2 2BC8E66F 0B4C26E2 15894243 6C037D45 7CA6D1D7	تحقق الحقوق وانتقالها محليا يجامعان خلو مسار مرتب ترتيبا صارما من حق مستقل تحت قراءة العلاقات المحلية
 PriorTwo.Q5.strict_dependence_excludes_mutuality	2F835AC1 68DD08D6 32868FAD 6F42BB1C 6E110426 1DD92410	يلزم منع التوقف المتقابل من التعدي وامتناع التقدم على النفس المستعملين صراحة في هذه الخطوة
 PriorTwo.Q5.source_removal_entails_target_removal and intermediary_possession_is_a_third_case	45618F22 67F067FF 3957353D 29F2C22E 61102A3D	تعيين صورة لحصول جهة الاعطاء بالتوسط مع حفظ لزوم ارتفاع المشروط برفع شرطه في النموذج المحلي وتغاير فقد الاستقلال وفقد جهة الاعطاء بالمرة
 PriorTwo.cycle_valuation_countermodel	0B4C26E2 14CA81E0	تقييم يحقق حقوقا متبادلة بعلاقات النقل المحلية لتمييز امكان التقييم من استنباط الحق من العلاقات وحدها
@@ -55,10 +55,10 @@ PreliminariesOneAudit.sameRuleExcludesContrary	6AEFAC4F 2BD2DFDA 5BE41E56 3A73AE
 PreliminariesOneAudit.affirmedAfterExhaustiveDivision and exhaustiveDivisionWithReductio	324AA639 74D7A787 24AE25CB 47ECB563	القسمة المستوعبة ورد الشق المضاد يثبتان الدخول لكل مورد من المجال ثم يحفظ الدليل الموجب في صيغة الخلف
 PreliminariesOneAudit.missingEvidenceDoesNotProduceAnAdmissibleContrary	2283FFB8	نموذج يفصل غياب دليل التمام عن إمكان تحقق الضد في جهة الحكم
 PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient	52E4EFF0 0C37A027 3161FB30	رد شق معيّن دون ثبوت شمول القسمة لا ينتج دخول المورد تحت الشق المعطى الباقي
-PreliminariesTwoAudit.absent_source_precludes_attribution	0B4C26E2 07933935 4800AB70	غياب حق المصدر يسلب نسبة حق النتيجة إلى هذا النقل دون تعرّض لطريق آخر
+PreliminariesTwoAudit.absent_source_precludes_attribution	0B4C26E2 0B4C26E2 4800AB70	غياب حق المصدر يسلب نسبة حق النتيجة إلى هذا النقل دون تعرّض لطريق آخر
 PreliminariesTwoAudit.no_gap_between_complementary_statuses and complementary_statuses_have_double_negated_disjunction	2FE205C5	الصورتان ن وسلب ن متقابلتان، ونفي نفي القسمة غير تعيين شق بالفعل
 PreliminariesTwoAudit.pure_links_do_not_entail_any_right and joint_links_do_not_entail_any_right	14CA81E0 15894243 339F5D13	صيغ النقل وحدها تحتمل التقويم الخالي من الحقوق ولو اشترك أكثر من مصدر في كل قاعدة
-PreliminariesTwoAudit.local_transfer_does_not_force_a_basis and matching_lower_material_without_basis	0F15FF4D 7AB1931A 07933935 14CA81E0 15894243 7CA6D1D7	نموذج يجمع تحقق الحق ونفي الإلزام المعاكس وقصور الوصلات معرضة وحدها واعتماد كل حق على أسبق مع انتفاء الأصل في الشبكة
+PreliminariesTwoAudit.local_transfer_does_not_force_a_basis and matching_lower_material_without_basis	0F15FF4D 7AB1931A 0B4C26E2 14CA81E0 15894243 7CA6D1D7	نموذج يجمع تحقق الحق ونفي الإلزام المعاكس وقصور الوصلات معرضة وحدها واعتماد كل حق على أسبق مع انتفاء الأصل في الشبكة
 PreliminariesTwoAudit.presented_warrant_has_reaching_basis and finite_ranked_sources_have_reaching_basis	7CA6D1D7 6F31F755 03640ED5 339F5D13	يثبت أصل متصل بالحق إذا اكتمل بسط الدليل المتفرع أو انتظمت جميع مصادره في رتب مصرح بها، ويختبر هذا المسار في بحث عموم المبرهنة ٨
 PreliminariesTwoAudit.one_direction_of_strict_comparison	0F15FF4D 7AB1931A 2FF9CE22 0EEC13AF	امتناع انعكاس الرجحان في جهة واحدة بحسب معنى المقارنة الصارمة
 PreliminariesThreeAudit.footprint_covers_use and footprint_least	207023C4 04F83188 055043A8	مجموعة ما استعمله فعل الحكم مستوعبة لأدلته الفعلية وتدخل في كل بنية تحفظ هذه الأدلة
@@ -550,7 +550,7 @@ WaslFasl.CrossFoundationClosure.invariance_does_not_refute_necessary_codependenc
 WaslFasl.CrossFoundationClosure.contrary_judgments_cannot_both_be_correct	60674022 74144ECF	امتناع صدق الحكمين المتقابلين بحسب محتوى واحد
 WaslFasl.CrossFoundationClosure.positive_and_negative_are_decided_for_a_fixed_content	60674022 74144ECF	تحقق الفصل الفعلي في المحتوى المحسوم
 WaslFasl.CrossFoundationClosure.distinct_acts_same_received_content	5F465D2E 779505C8	تغاير الفعلين مع وحدة المضمون
-WaslFasl.CrossFoundationDetermination.empty_solution_of_pure_transfer	0B4C26E2 52CEBC60 15894243	اشتقاق الحل الخالي من الحقوق لكل شبكة نقل محض ذات مقدمات غير خالية
+WaslFasl.CrossFoundationDetermination.empty_solution_of_pure_transfer	0B4C26E2 0B4C26E2 15894243	اشتقاق الحل الخالي من الحقوق لكل شبكة نقل محض ذات مقدمات غير خالية
 WaslFasl.CrossFoundationDetermination.pure_transfer_cannot_determine_positive_right	15894243 7CA6D1D7	رد تعيين حق موجب في جميع حلول علاقات النقل المحض
 WaslFasl.CrossFoundationDetermination.a_positive_solution_is_not_unique_on_its_right	15894243 7CA6D1D7	الحل الموجب والنموذج الخالي يثبتان عدم تعيين الحق بنفس علاقات النقل
 WaslFasl.CrossFoundationDetermination.contradictory_reports_refute_voluntarism	60674022 74144ECF	رد كفاية صدور الحكم للصدق عند تحقق تقريرين متناقضين
@@ -1329,3 +1329,10 @@ WaslFasl.PreliminariesActualGrounds.certified_grant_needs_reflection_only_at_dir
 WaslFasl.PreliminariesTwoDeletionAudit.pure_transport_obligation_independent	00D626B8 3297FE84 0C0BE519 3F60B893	حفظ جميع شروط النقل المحض تحت سلب الحقوق في المبرهنة ١٤
 WaslFasl.PreliminariesTwoThreeProofRepair.operative_rule_is_retained_in_every_cover	0ED80046 0F8F290B 02263389 0E93CC84 57198AD8 09F0555E 6407A2E8 14017B1F 17DD09C3	دخول الاستتباع العامل بالفعل في تمام المستعمل
 WaslFasl.PreliminariesTwoThreeProofRepair.operative_rule_and_root_of_its_warrant_are_retained	15CC4BD8 59865451 115D7FC5 4AFB61F6 28E9F974 33139DE0 38873C4A	الفصل بين إدخال اللزوم العامل وحفظ أصل حق استعماله بعد ثبوت أصله
+WaslFasl.PreliminariesTwoThreeRebuild.FullUse and CompleteCover	01F21EB7 40910D13 17AF6D65 4B9FAD7A	تمام جميع جهات القوام المتصلة بالمستعمل الفعلي
+WaslFasl.PreliminariesTwoThreeRebuild.compose_dependency_paths and seed_in_full_use and full_use_retains_prerequisite	4B9FAD7A 01F21EB7	حفظ كل شرط قوامي على طريق اتصال معين من غير فرض رتبة للشبكة
+WaslFasl.PreliminariesTwoThreeRebuild.full_use_is_complete_cover and every_complete_cover_retains_path and full_use_in_every_cover	4B9FAD7A 47CEF1B8 01F21EB7	إغلاق مجال الاستعمال وحفظه في كل غطاء تام
+WaslFasl.PreliminariesTwoThreeRebuild.full_use_exactly_intersection	01F21EB7 4B9FAD7A	تمام المستعمل أصغر مجال حافظ لجميع مواد القوام
+WaslFasl.PreliminariesTwoThreeRebuild.stated_closure_definition_without_M4_M8	01F21EB7 691BF5DC	إثبات الفصل الوارد في حد غ من جهة دخول الشرط مع حفظ تغاير هذا الحكم ووجود أصل لكل حق
+WaslFasl.PreliminariesTwoThreeRebuild.outside_complete_cover_refutes_actual_requirement	17AF6D65 47CEF1B8	خلف فرض خروج جهة يتوقف عليها العمل من تمامه
+WaslFasl.PreliminariesTwoThreeRebuild.separate_states_each_retain_their_dependencies	01F21EB7 4B9FAD7A	حفظ تمام جهات القوام في كل حال فعلية مع إمكان تغيرها
