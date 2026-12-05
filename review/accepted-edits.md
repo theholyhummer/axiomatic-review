@@ -506,3 +506,9 @@
 ## حذف المبرهنة ٤ وإعادة برهان حد غ
 
 نجح فحص Lean على 2555 تصريحًا بلا اعتماد على مسلمات صورية. حُذفت فقرات م٤ الإحدى عشرة من وورد المراجعة، واستُدركت إحالاتها، وأعيد برهان حدّ غ في قبلي ٣ من تمام القوام. تحققت مطابقة ٢٦ فقرة معدلة وحفظ منطوق م٨ والنتيجة المركزية والصيغ وأجزاء الحزمة. لم تفحص الصفحات بصريًا. بقي البرهان العام لوجود أصل في كل شبكة مفتوحًا؛ لا شهادة إغلاق لقبلي ٢ و٣. [التحقيق](preliminaries-two-three-rebuild.md).
+
+## اعتماد شهادات الحصر والخلف
+
+- استيفاء البند: proposition-zero-direct-report-20261205 — WaslFasl.ChapterOne.PropositionZero.Reconstruction.original_claim — [proposition-zero-rebuild.md](proposition-zero-rebuild.md).
+
+2599 Lean source declarations audited with no axiom dependencies
