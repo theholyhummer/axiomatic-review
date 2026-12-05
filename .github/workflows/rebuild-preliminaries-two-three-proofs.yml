@@ -5,13 +5,15 @@ on:
     paths:
       - '.github/workflows/rebuild-preliminaries-two-three-proofs.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: preliminaries-two-three-main
   cancel-in-progress: false
 jobs:
   integrate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.before == 'f8509aaff0e3c53c40f803a0b2bfc6cefe04cd6e'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -20,7 +22,7 @@ jobs:
           fetch-depth: 0
       - name: Restrict the authorized batch to the prepared base
         shell: bash
-        run: test "$(git rev-parse HEAD^)" = f1a6c0f1e64dc7729511cab3201116a74cbf5e5f
+        run: test "$(git rev-parse HEAD^)" = f8509aaff0e3c53c40f803a0b2bfc6cefe04cd6e
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -102,8 +104,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt \
             edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md \
-            review/accepted-edits.md review/preliminaries-zero.md
+            review/accepted-edits.md review/preliminaries-three.md
+          git rm -- .github/workflows/rebuild-preliminaries-two-three-proofs.yml
           git diff --exit-code
-          test "$(git diff --cached --name-only | wc -l)" -eq 8
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
           git commit -m "Integrate verified reconstruction of pure transfer and inferential closure"
           git push origin HEAD:refs/heads/main
