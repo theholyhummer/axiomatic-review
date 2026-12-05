@@ -1,0 +1,68 @@
+name: Verify Preliminaries Zero implicit source constraints
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-preliminaries-zero-implicit-refusal.yml'
+      - 'review/preliminaries-zero-implicit-refusal-lean.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify implicit refusal and the submitted proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^theorem submitted_exact_equivalence' formal/BookProofs.lean
+          cat review/preliminaries-zero-implicit-refusal-lean.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          sha256sum -c source/SHA256SUMS
+          git diff --exit-code -- source edits
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          n=re.search(r"(\d+) Lean source declarations audited",Path("formal/verification.txt").read_text()).group(1)
+          prefix="WaslFasl.PreliminariesZeroImplicitAudit."
+          names="Submitted submitted_exact_equivalence SourceInterpretation Respects ForcedRefusal ForcedPermission refusal_from_inadmissibility refusal_from_criterion Maximal maximal_respects no_refusal_when_compatible compatibility_does_not_force_permission exact_compatibility_division old_joint_constraint_has_implicit_refusal existence_from_incompatibility general_admission_uniform_criterion".split()
+          with Path("formal/scope.tsv").open("a") as out:
+              for name in names:
+                  out.write(prefix+name+"\t6FA7F165 48F4AB91 0655E9F1 39EA5054 588C9C41 7DCAC906\tاستخراج المنع الضمني من قيود القانون ومقابلة القسمة المقدمة بتمام مادتها\n")
+          p=Path("review/preliminaries-zero.md")
+          p.write_text(p.read_text()+f"""
+          ## استخراج المنع الضمني من القانون
+
+          فُحصت الصورنة التي قدمها المؤلف بعد تعريف الأثر البيني والنقل بالتعبير نفسه. ثبت تكافؤ شروطها مع اجتماع الشروط المحلية والمطلوب، ولذلك لا يُستفاد وجوده من مجرد صحة القسمة أو الشاهد غير الخاوي. وبُني مسلك إيجابي مختلف: استُخرج الحكم السلبي الضمني من عدم صلاحية مجموعة المصدر للدخول في بناء الوضع، أو من مخالفة النقل معيار الاستحقاق الداخلي، عبر جميع تفسيرات الإذن المتوافقة مع هذه القيود. ثبت بذلك منع ضمني في شاهد الاعتداد المشترك السابق، بشرط أن يتناول قانون الصلاحية المعروض استعمال المجموعة في جهة المصدر أيضا. لا يُتخذ خلو جدوله بعد ذلك دليلا على نفي كل حكم ضمني. أُثبت تمام القسمة في اختبار التوافق المعين عند قابلية البت. أما الصلاحية العامة والمعيار المتزامن فيسمحان بتفسيرين متوافقين مع القيود المعينة مع اختلاف الإذن، فلا يستخرج منهما وحدهما حكم ملزم على جهة الاستمداد. هذا حد الاستنباط من القيود الممثلة، لا نفي للدعوى الفلسفية أو تغيير لها. لم يثبت استيعاب مورد عدم التوافق لجميع الأنظمة ولم يعتمد الإغلاق أو تعديل وورد. نجح فحص {n} تصريحًا بلا اعتماد على مسلمات صورية.
+          """.replace("\n          ","\n"))
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          marker="## الحالة الحالية المعتمدة"
+          assert marker in s
+          p.write_text(s.replace(marker,marker+f"\n\nاختُبرت القسمة على مجموع القانون في قبلي صفر بلغة واحدة للأحكام مع تغير الصلاحية والتوافر والقانون. نجح فحص {n} تصريحًا. لا تغيير للدعوى أو وورد ولا إغلاق م٤. [التحقيق](preliminaries-zero.md#اختبار-القسمة-على-مجموع-القانون).\n",1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- formal/BookProofs.lean formal/scope.tsv formal/verification.txt review/preliminaries-zero.md review/CONTINUATION.md
+          git commit -m "Extract implicit source refusal without assuming the conclusion"
+          git push origin HEAD:refs/heads/main
