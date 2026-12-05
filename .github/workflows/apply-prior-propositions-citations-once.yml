@@ -1,0 +1,61 @@
+name: Verify prior propositions direct citations
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-prior-propositions-citations-once.yml'
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.event.before == 'e9f280e81ed1c9553983134af2d9b913d3fc0ee1'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify exact batch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "e9f280e81ed1c9553983134af2d9b913d3fc0ee1"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify proofs and apply reviewed paragraphs
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee review/prior-propositions-citation-lean.txt
+          python3 scripts/apply_prior_propositions_citations.py | tee review/prior-propositions-citation-word-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          msg="ضُبط موضع الاستناد وعلامات الترقيم في 56 فقرة من القضيتين ناقص ٢ وناقص ١، وحُفظت عناوينهما وترقيمهما وأجزاء الحزمة والصورنة. [التقرير](prior-propositions-citation-polish.md).\n\n"
+          p=Path("review/CONTINUATION.md")
+          marker="## الحالة الحالية المعتمدة\n\n"
+          assert marker in p.read_text()
+          p.write_text(p.read_text().replace(marker,marker+msg,1))
+          p=Path("review/accepted-edits.md")
+          p.write_text(p.read_text()+"\n"+msg)
+          PY
+      - name: Save verified manuscript
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/apply-prior-propositions-citations-once.yml
+          git add -- .github/workflows/apply-prior-propositions-citations-once.yml edits/approved.json edits/r2-reviewed.docx review/prior-propositions-citation-lean.txt review/prior-propositions-citation-word-verification.txt review/CONTINUATION.md review/accepted-edits.md
+          git commit -m "Apply local citation polish to prior propositions minus two and minus one"
+          git push origin HEAD:refs/heads/main
