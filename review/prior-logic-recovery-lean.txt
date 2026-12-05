@@ -266,6 +266,13 @@ theorem or_false_components (a b : Bool) (h : (a || b) = false) :
     | true => exact False.elim (Bool.noConfusion h)
   | true => exact False.elim (Bool.noConfusion h)
 
+private theorem boolOnCons {F : Type u} {test : F → Prop} {l : List F} {a : F}
+    (head : test a) (tail : ∀ x ∈ l, test x) : ∀ x ∈ a :: l, test x := by
+  intro x member
+  cases member with
+  | head => exact head
+  | tail _ rest => exact tail x rest
+
 theorem boolean_sequent_sound {F : Type u} {neg : F → F} {disj : F → F → F}
     (eval : F → Bool)
     (negEval : ∀ p, eval (neg p) = !(eval p))
@@ -279,28 +286,36 @@ theorem boolean_sequent_sound {F : Type u} {neg : F → F} {disj : F → F → F
   | @negRight p g d tree ih =>
     intro given denied
     have np : (!(eval p)) = false := (negEval p).symm.trans (denied (neg p) (.head _))
-    exact ih (onCons (neg_false_to_true (eval p) np) given)
+    exact ih (boolOnCons (test := fun x => eval x = true)
+      (neg_false_to_true (eval p) np) given)
       (fun x hx => denied x (.tail _ hx))
   | exchange tree ih =>
     intro given denied
-    exact ih given (onCons (denied _ (.tail _ (.head _)))
-      (onCons (denied _ (.head _)) (fun x hx => denied x (.tail _ (.tail _ hx)))))
-  | @orRight p q g d tree ih =>
+    apply ih given
+    intro x hx
+    cases hx with
+    | head => exact denied _ (.tail _ (.head _))
+    | tail _ h =>
+      cases h with
+      | head => exact denied _ (.head _)
+      | tail _ h => exact denied _ (.tail _ (.tail _ h))
+  | @orRight g p q d tree ih =>
     intro given denied
     have parts := or_false_components (eval p) (eval q)
       ((orEval p q).symm.trans (denied (disj p q) (.head _)))
-    exact ih given (onCons parts.1 (onCons parts.2 (fun x hx => denied x (.tail _ hx))))
+    exact ih given (boolOnCons (test := fun x => eval x = false) parts.1
+      (boolOnCons (test := fun x => eval x = false) parts.2 (fun x hx => denied x (.tail _ hx))))
   | @negLeft g p d tree ih =>
     intro given denied
     have np : (!(eval p)) = true := (negEval p).symm.trans (given (neg p) (.head _))
     exact ih (fun x hx => given x (.tail _ hx))
-      (onCons (neg_true_to_false (eval p) np) denied)
+      (boolOnCons (test := fun x => eval x = false) (neg_true_to_false (eval p) np) denied)
   | @cut g p d h e left right ihLeft ihRight =>
     intro given denied
     exact WaslFasl.PriorLogic.bool_elim_eq (eval p) False
       (fun hp => ihLeft (fun x hx => given x (List.mem_append_left _ hx))
-        (onCons hp (fun x hx => denied x (List.mem_append_left _ hx))))
-      (fun hp => ihRight (onCons hp (fun x hx => given x (List.mem_append_right _ hx)))
+        (boolOnCons (test := fun x => eval x = false) hp (fun x hx => denied x (List.mem_append_left _ hx))))
+      (fun hp => ihRight (boolOnCons (test := fun x => eval x = true) hp (fun x hx => given x (List.mem_append_right _ hx)))
         (fun x hx => denied x (List.mem_append_right _ hx)))
 
 -- Every domain, including an infinite one, is admitted. Only the interpretation
@@ -365,7 +380,7 @@ theorem weaken_core {G H : List Prop} {p : Prop} (proof : Derives G p)
 -- A genuine positive proof and its contradictory extension retain the same
 -- conclusion and context. The certificate does not manufacture the positive proof.
 inductive PreservedReductio (G : List Prop) (p : Prop) : Prop where
-  | form : Derives G p → Derives (¬ p :: G) False → PreservedReductio G p
+  | form : Derives G p → Derives ((¬ p) :: G) False → PreservedReductio G p
 
 theorem make_reductio {G : List Prop} {p : Prop} (proof : Derives G p) :
     PreservedReductio G p :=
