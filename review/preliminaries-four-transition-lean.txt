@@ -100,7 +100,7 @@ theorem ranked_sound {J : Type u} (rank : J → Nat) (valid : J → Prop)
     (base : J → Prop) (edge : J → J → Prop)
     (prior : ∀ a b, edge a b → rank a < rank b)
     (init : ∀ j, base j → valid j)
-    (local : ∀ j, ¬ base j → (∀ a, edge a j → valid a) → valid j)
+    (localStep : ∀ j, ¬ base j → (∀ a, edge a j → valid a) → valid j)
     (dec : ∀ j, Decidable (base j)) : ∀ j, valid j := by
   have bounded : ∀ k : Nat, ∀ j, rank j < k → valid j := by
     intro k
@@ -113,7 +113,7 @@ theorem ranked_sound {J : Type u} (rank : J → Nat) (valid : J → Prop)
       cases dec j with
       | isTrue hb => exact init j hb
       | isFalse hb =>
-        apply local j hb
+        apply localStep j hb
         intro a ha
         exact ih a (Nat.lt_of_lt_of_le (prior a j ha) (Nat.le_of_lt_succ hj))
   intro j
