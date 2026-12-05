@@ -1313,3 +1313,12 @@ WaslFasl.PreliminariesTwoDeterminacyAudit.next_monotone and next_removal and pos
 WaslFasl.PreliminariesTwoDeterminacyAudit.positive_has_no_root	2BC8E66F 7CA6D1D7	انتفاء الأصل في ملف النقل المحلي الموجب
 WaslFasl.PreliminariesTwoDeterminacyAudit.determinate_among_nonempty_exact_profiles_without_root	7CA6D1D7 63CB8F66	قصور التعين المشروط بوجود حق عن استلزام الأصل في البنية المحلية الممثلة
 WaslFasl.PreliminariesTwoDeterminacyAudit.nonemptiness_not_preserved_under_right_removal	0F15FF4D 7CA6D1D7	عدم حفظ شرط وجود حق عند نزع الحقوق
+WaslFasl.PreliminariesTwoGrantNecessity.NullProfile	5439D8D1	ملف نزع جميع الحقوق
+WaslFasl.PreliminariesTwoGrantNecessity.NecessarySource	0B4C26E2 074C7570	لزوم حق المصدر في كل تقويم حافظ لعين جهة المنح؛ فرض مطابقة الحواف
+WaslFasl.PreliminariesTwoGrantNecessity.null_right_excludes_source	2BC8E66F 074C7570	استخراج انتفاء الحافة من تحقق الرجحان مع سلب حقوق المصادر بلا فرض الرتابة
+WaslFasl.PreliminariesTwoGrantNecessity.join_paths and ancestor_right_with_suffix	0B4C26E2 7CA6D1D7	حفظ فعلية حقوق جميع الأسلاف المتصلين بموجب لزوم المصدر ومطابقة التقويم
+WaslFasl.PreliminariesTwoGrantNecessity.null_exact_without_root	7CA6D1D7 63CB8F66	لزوم تطابق ملف السلب عند نفي الأصل في عين شبكة المنح
+WaslFasl.PreliminariesTwoGrantNecessity.null_exclusion_without_monotonicity	7CA6D1D7 1A855631	استرداد الأصل عند استبعاد ملف السلب من المواد دون رتابة أو وحدانية
+WaslFasl.PreliminariesTwoGrantNecessity.sufficient_material_gives_root	7CA6D1D7 1A855631	البرهان البديل المشروط بكفاية مادة التسويغ في كل تقويم مطابق وحفظ جهة الحواف
+WaslFasl.PreliminariesTwoGrantNecessity.root_or_null_exact	63CB8F66 7CA6D1D7	حصر النتيجة بين ثبوت أصل وتطابق ملف السلب دون حصر أشكال الرسم
+WaslFasl.PreliminariesTwoGrantNecessity.next_criterion_necessary and necessity_alone_does_not_exclude_null	0B4C26E2 7CA6D1D7	اختبار قصور لزوم المصدر في جميع التقويمات عن استلزام الأصل من الشروط المحلية وحدها

@@ -19651,3 +19651,141 @@ theorem nonemptiness_not_preserved_under_right_removal :
   exact zero_has_no_right n h
 
 end WaslFasl.PreliminariesTwoDeterminacyAudit
+
+
+namespace WaslFasl.PreliminariesTwoGrantNecessity
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit (Rooted)
+open WaslFasl.PreliminariesTwoGradingReconstruction
+abbrev NullProfile {Node : Type} : Profile Node :=
+  WaslFasl.PreliminariesTwoGradingReconstruction.Zero
+
+/-- An actual transfer is considered in its own grant direction.
+    A result that is retained in another direction is not the same grant. -/
+def NecessarySource {Node : Type} (law : Criterion Node)
+    (link : Node → Node → Prop) : Prop :=
+  ∀ s t, link s t → ∀ p : Profile Node, HasRight law p t → p s = true
+
+theorem null_right_excludes_source {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    (necessary : NecessarySource law link) {n : Node}
+    (holds : HasRight law NullProfile n) : ∀ s, ¬ link s n := by
+  intro s edge
+  have impossible : false = true := necessary s n edge NullProfile holds
+  cases impossible
+
+
+theorem join_paths {Node : Type} {link : Node → Node → Prop}
+    {a b c : Node} (first : Reaches link a b) (second : Reaches link b c) :
+    Reaches link a c := by
+  induction second with
+  | same => exact first
+  | along _ edge ih => exact .along ih edge
+
+theorem ancestor_right_with_suffix {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    {actual : Profile Node} {target a b : Node}
+    (necessary : NecessarySource law link)
+    (exactly : ExactOnAncestors law link target actual)
+    (path : Reaches link a b) :
+    Reaches link b target → HasRight law actual b → HasRight law actual a := by
+  induction path with
+  | same => exact fun _ h => h
+  | along previous edge ih =>
+    intro suffix holds
+    have extended := join_paths (Reaches.along Reaches.same edge) suffix
+    exact ih extended ((exactly _ extended).mp (necessary _ _ edge actual holds))
+
+theorem null_exact_without_root {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    {actual : Profile Node} {target : Node}
+    (necessary : NecessarySource law link)
+    (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (noRoot : ¬ Rooted (HasRight law actual) link target) :
+    ExactOnAncestors law link target NullProfile := by
+  intro n path
+  constructor
+  · intro impossible
+    cases impossible
+  · intro right
+    have actualRight :=
+      ancestor_right_with_suffix necessary actualExact path Reaches.same holds
+    exact False.elim (noRoot ⟨n, ⟨actualRight,
+      null_right_excludes_source necessary right⟩, path⟩)
+
+theorem null_exclusion_without_monotonicity {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    {actual : Profile Node} {target : Node}
+    (necessary : NecessarySource law link)
+    (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (excluded : ¬ ExactOnAncestors law link target NullProfile)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target := by
+  cases split with
+  | inl rooted => exact rooted
+  | inr absent =>
+    exact False.elim (excluded (null_exact_without_root necessary actualExact holds absent))
+
+/-- It suffices that the actual right is warranted by every exact valuation
+of the same material, rather than that all their values are unique. -/
+theorem sufficient_material_gives_root {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    {actual : Profile Node} {target : Node}
+    (necessary : NecessarySource law link)
+    (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (sufficient : ∀ p, ExactOnAncestors law link target p → HasRight law p target)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target := by
+  apply null_exclusion_without_monotonicity necessary actualExact holds _ split
+  intro exactNull
+  have impossible : false = true :=
+    (exactNull target Reaches.same).mpr (sufficient NullProfile exactNull)
+  cases impossible
+
+/-- The alternative is exhaustive without imposing a shape on the network. -/
+theorem root_or_null_exact {Node : Type}
+    {law : Criterion Node} {link : Node → Node → Prop}
+    {actual : Profile Node} {target : Node}
+    (necessary : NecessarySource law link)
+    (actualExact : ExactOnAncestors law link target actual)
+    (holds : HasRight law actual target)
+    (split : Rooted (HasRight law actual) link target ∨
+      ¬ Rooted (HasRight law actual) link target) :
+    Rooted (HasRight law actual) link target ∨
+      ExactOnAncestors law link target NullProfile := by
+  cases split with
+  | inl yes => exact Or.inl yes
+  | inr no => exact Or.inr (null_exact_without_root necessary actualExact holds no)
+
+/-- A concrete operative law meets the stronger universal source condition.
+    It still has two exact profiles. -/
+theorem next_criterion_necessary :
+    NecessarySource WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion earlierTransfer := by
+  intro s t edge p right
+  have same : s = t + 1 := edge
+  rw [same]
+  exact (WaslFasl.PreliminariesTwoDeterminacyAudit.next_right_iff p t).mp right
+
+theorem necessity_alone_does_not_exclude_null (target : Nat) :
+    NecessarySource WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion earlierTransfer ∧
+    ExactOnAncestors WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion earlierTransfer target
+      WaslFasl.PreliminariesTwoDeterminacyAudit.positive ∧
+    HasRight WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion
+      WaslFasl.PreliminariesTwoDeterminacyAudit.positive target ∧
+    ExactOnAncestors WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion earlierTransfer target NullProfile ∧
+    ¬ Rooted
+      (HasRight WaslFasl.PreliminariesTwoDeterminacyAudit.nextCriterion
+        WaslFasl.PreliminariesTwoDeterminacyAudit.positive) earlierTransfer target := by
+  exact ⟨next_criterion_necessary,
+    fun n _ => WaslFasl.PreliminariesTwoDeterminacyAudit.exact_positive n,
+    WaslFasl.PreliminariesTwoDeterminacyAudit.positive_right target,
+    fun n _ => WaslFasl.PreliminariesTwoDeterminacyAudit.exact_zero n,
+    WaslFasl.PreliminariesTwoDeterminacyAudit.positive_has_no_root target⟩
+
+end WaslFasl.PreliminariesTwoGrantNecessity
