@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/build_title_edition.py'
       - 'scripts/apply_cover.py'
+      - 'scripts/apply_type_scale.py'
+      - 'scripts/apply_verified_edits.py'
       - 'edits/cover.jpg'
       - '.github/workflows/build-title-edition.yml'
 permissions:
@@ -24,8 +26,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cp edits/r2-reviewed.docx "$RUNNER_TEMP/pre-type-scale.docx"
           python3 scripts/test_apply_verified_edits.py
           python3 scripts/build_title_edition.py | tee review/title-edition-verification.txt
+          python3 - <<'PY'
+          import sys, os
+          from zipfile import ZipFile
+          sys.path.insert(0, 'scripts')
+          from apply_type_scale import is_scaled, verify_parts
+          with ZipFile(os.path.join(os.environ['RUNNER_TEMP'],'pre-type-scale.docx')) as before, ZipFile('edits/r2-reviewed.docx') as after:
+              if not is_scaled(before):
+                  verify_parts(before, after)
+          PY
+          sha256sum -c source/SHA256SUMS
           python3 - <<'PY'
           from pathlib import Path
           p=Path('review/CONTINUATION.md')

@@ -80,6 +80,10 @@ def changed_parts(z):
 
 
 def verify_existing_parts(original, existing):
+    from apply_type_scale import is_scaled, scale_xml
+    scaled = is_scaled(existing)
+    def expected_part(k, raw):
+        return scale_xml(k, raw) if scaled else raw
     if MEDIA in existing.namelist():
         changes = changed_parts(original)
         assert set(existing.namelist()) == set(original.namelist()) | {MEDIA}
@@ -87,11 +91,11 @@ def verify_existing_parts(original, existing):
             if k == MEDIA:
                 assert hashlib.sha256(existing.read(k)).hexdigest() in (EXPECTED_IMAGE, PREVIOUS_IMAGE), k
             elif k != DOC:
-                assert existing.read(k) == (changes[k] if k in changes else original.read(k)), k
+                assert existing.read(k) == expected_part(k, changes[k] if k in changes else original.read(k)), k
         assert fragment(existing.read(DOC)) == NEW
     else:
         assert existing.namelist() == original.namelist()
-        assert all(existing.read(k) == original.read(k) for k in original.namelist() if k != DOC)
+        assert all(existing.read(k) == expected_part(k, original.read(k)) for k in original.namelist() if k != DOC)
 
 
 def patch_cover(path):
