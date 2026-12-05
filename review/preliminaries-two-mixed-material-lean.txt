@@ -1,0 +1,178 @@
+
+namespace WaslFasl.PreliminariesTwoMixedMaterial
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit (Rooted)
+
+inductive Node where
+  | stream : Nat → Node
+  | left | right | basis | derived | stopped
+
+inductive Transfer : Node → Node → Prop where
+  | step (n : Nat) : Transfer (.stream (n + 1)) (.stream n)
+  | toLeft : Transfer .right .left
+  | toRight : Transfer .left .right
+  | fromBasis : Transfer .basis .derived
+
+def grade (p : Node → Bool) : Node → Nat
+  | .stream n => (p (.stream (n + 1))).toNat
+  | .left => (p .right).toNat
+  | .right => (p .left).toNat
+  | .basis => 1
+  | .derived => (p .basis).toNat
+  | .stopped => 0
+
+def RightAt (p : Node → Bool) (n : Node) : Prop := 0 < grade p n
+def actual : Node → Bool
+  | .stopped => false
+  | _ => true
+
+def retained : Node → Bool
+  | .basis | .derived => true
+  | _ => false
+
+def Exact (p : Node → Bool) : Prop :=
+  ∀ n, p n = true ↔ RightAt p n
+
+theorem grade_bool_iff (b : Bool) : 0 < b.toNat ↔ b = true := by
+  cases b with
+  | false => exact ⟨fun h => False.elim (Nat.lt_irrefl 0 h), fun h => by cases h⟩
+  | true => exact ⟨fun _ => rfl, fun _ => Nat.zero_lt_succ 0⟩
+
+theorem transfer_source_necessary (p : Node → Bool) {s t : Node}
+    (edge : Transfer s t) : RightAt p t ↔ p s = true := by
+  cases edge with
+  | step n => exact grade_bool_iff (p (.stream (n + 1)))
+  | toLeft => exact grade_bool_iff (p .right)
+  | toRight => exact grade_bool_iff (p .left)
+  | fromBasis => exact grade_bool_iff (p .basis)
+
+theorem actual_exact : Exact actual := by
+  intro n
+  cases n <;> decide
+
+theorem retained_exact : Exact retained := by
+  intro n
+  cases n <;> decide
+
+theorem actual_source_right {s t : Node} (edge : Transfer s t)
+    (right : RightAt actual t) : RightAt actual s :=
+  (actual_exact s).mp ((transfer_source_necessary actual edge).mp right)
+
+theorem basis_is_independent : NonTransferredRight Transfer (RightAt actual) .basis := by
+  constructor
+  · exact Nat.zero_lt_succ 0
+  · intro s edge
+    cases edge
+
+theorem stopped_has_no_right : ¬ RightAt actual .stopped :=
+  Nat.lt_irrefl 0
+
+theorem stopped_cannot_transfer {t : Node} : ¬ Transfer .stopped t := by
+  intro edge
+  cases edge
+
+theorem all_transfers_operate {s t : Node} (edge : Transfer s t) :
+    RightAt actual s ∧ RightAt actual t := by
+  cases edge <;> exact ⟨Nat.zero_lt_succ 0, Nat.zero_lt_succ 0⟩
+
+def IsStream : Node → Prop
+  | .stream _ => True
+  | _ => False
+
+theorem stream_source {s t : Node} (edge : Transfer s t)
+    (stream : IsStream t) : IsStream s := by
+  cases edge with
+  | step _ => exact True.intro
+  | toLeft => exact False.elim stream
+  | toRight => exact False.elim stream
+  | fromBasis => exact False.elim stream
+
+theorem stream_ancestor {s t : Node} (path : Reaches Transfer s t) :
+    IsStream t → IsStream s := by
+  induction path with
+  | same => exact id
+  | along _ edge ih => exact fun target => ih (stream_source edge target)
+
+theorem stream_has_incoming (n : Node) (stream : IsStream n) :
+    ∃ s, Transfer s n := by
+  cases n with
+  | stream k => exact ⟨.stream (k + 1), .step k⟩
+  | left => exact False.elim stream
+  | right => exact False.elim stream
+  | basis => exact False.elim stream
+  | derived => exact False.elim stream
+  | stopped => exact False.elim stream
+
+theorem stream_no_reachable_basis (n : Nat) :
+    ¬ Rooted (RightAt actual) Transfer (.stream n) := by
+  rintro ⟨root, ⟨_, independent⟩, path⟩
+  obtain ⟨s, edge⟩ := stream_has_incoming root (stream_ancestor path True.intro)
+  exact independent s edge
+
+def IsCycle : Node → Prop
+  | .left | .right => True
+  | _ => False
+
+theorem cycle_omitted (n : Node) (cycle : IsCycle n) :
+    ¬ RightAt retained n := by
+  cases n <;> exact fun h => by
+    first | exact Nat.lt_irrefl 0 h | exact False.elim cycle
+
+/-- The preserved profile retains a genuine independent ground and all the
+same local grant laws, but withholds the entire cyclic and infinite parts. -/
+theorem preserved_profile_omits_stream (n : Nat) :
+    Exact retained ∧ RightAt retained .basis ∧ RightAt retained .derived ∧
+      ¬ RightAt retained (.stream n) := by
+  exact ⟨retained_exact, Nat.zero_lt_succ 0, Nat.zero_lt_succ 0, Nat.lt_irrefl 0⟩
+
+def Demand (n : Node) : Prop := actual n = true
+
+theorem demand_requires_right (n : Node) : Demand n → RightAt actual n :=
+  (actual_exact n).mp
+
+def Truth (v : Nat → Bool) : Node → Prop
+  | .stream n => ∀ k, k ≤ n → v k = true
+  | .left => v 0 = true ∧ v 1 = true
+  | .right => v 1 = true ∧ v 0 = true
+  | .basis | .derived => v 2 = true
+  | .stopped => v 3 = false
+
+theorem content_entailment {s t : Node} (edge : Transfer s t) :
+    ∀ v, Truth v s → Truth v t := by
+  cases edge with
+  | step n =>
+    intro v prior k bound
+    exact prior k (Nat.le.step bound)
+  | toLeft => exact fun _ h => ⟨h.2, h.1⟩
+  | toRight => exact fun _ h => ⟨h.2, h.1⟩
+  | fromBasis => exact fun _ h => h
+
+theorem accepted_contents_true (n : Node) (right : RightAt actual n) :
+    Truth (fun _ => true) n := by
+  cases n with
+  | stream _ => exact fun _ _ => rfl
+  | left => exact ⟨rfl, rfl⟩
+  | right => exact ⟨rfl, rfl⟩
+  | basis => exact rfl
+  | derived => exact rfl
+  | stopped => exact False.elim (stopped_has_no_right right)
+
+theorem mixed_material_obstruction :
+    Exact actual ∧ Exact retained ∧
+    (∀ n, Demand n → RightAt actual n) ∧
+    (∀ s t, Transfer s t → RightAt actual s ∧ RightAt actual t) ∧
+    (∀ s t, Transfer s t → ∀ v, Truth v s → Truth v t) ∧
+    NonTransferredRight Transfer (RightAt actual) .basis ∧
+    Transfer .left .right ∧ Transfer .right .left ∧
+    (∀ n, Transfer (.stream (n + 1)) (.stream n)) ∧
+    ¬ RightAt actual .stopped ∧
+    RightAt actual (.stream 0) ∧
+    ¬ Rooted (RightAt actual) Transfer (.stream 0) := by
+  exact ⟨actual_exact, retained_exact, demand_requires_right,
+    fun _ _ e => all_transfers_operate e,
+    fun _ _ e => content_entailment e,
+    basis_is_independent, .toRight, .toLeft, Transfer.step,
+    stopped_has_no_right, Nat.zero_lt_succ 0, stream_no_reachable_basis 0⟩
+
+end WaslFasl.PreliminariesTwoMixedMaterial
