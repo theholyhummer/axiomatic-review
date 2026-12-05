@@ -337,32 +337,36 @@ theorem opposite_sat {present : Cell → Prop} (s : Condition)
       rw [hn] at hp
       cases hp
 
+theorem occupied_pattern_split (profile pattern : Cell → Bool) :
+    (∃ c, profile c = true ∧ pattern c = true) ∨
+    (∀ c, profile c = true → pattern c = false) := by
+  cases h : anyTest cells (fun c => profile c && pattern c) with
+  | true =>
+    obtain ⟨c,_,hc⟩ := (anyTest_iff _ _).mp h
+    exact Or.inl ⟨c,(band _ _).mp hc⟩
+  | false =>
+    apply Or.inr
+    intro c pc
+    cases hp : pattern c with
+    | false => rfl
+    | true =>
+      have htrue := (anyTest_iff cells (fun c => profile c && pattern c)).mpr
+        ⟨c,cells_complete c,(band _ _).mpr ⟨pc,hp⟩⟩
+      have impossible : false = true := h.symm.trans htrue
+      cases impossible
+
 theorem sat_split (profile : Cell → Bool) (s : Condition) :
     Sat (fun c => profile c = true) s ∨ Sat (fun c => profile c = true) (flip s) := by
-  have classify :
-      (∃ c, profile c = true ∧ s.pattern c = true) ∨
-      (∀ c, profile c = true → s.pattern c = false) := by
-    cases h : anyTest cells (fun c => profile c && s.pattern c) with
-    | true =>
-      obtain ⟨c,_,hc⟩ := (anyTest_iff _ _).mp h
-      exact Or.inl ⟨c,(band _ _).mp hc⟩
-    | false =>
-      apply Or.inr
-      intro c pc
-      cases hp : s.pattern c with
-      | false => rfl
-      | true =>
-        have htrue := (anyTest_iff cells (fun c => profile c && s.pattern c)).mpr
-          ⟨c,cells_complete c,(band _ _).mpr ⟨pc,hp⟩⟩
-        rw [h] at htrue
-        cases htrue
   cases s with
   | mk u pattern =>
     cases u with
     | false =>
-      exact classify
+      exact occupied_pattern_split profile pattern
     | true =>
-      exact classify.elim Or.inr Or.inl
+      exact (occupied_pattern_split profile pattern).elim Or.inr Or.inl
+
+#print axioms occupied_pattern_split
+#print axioms sat_split
 
 def Valid (extra : List Condition) (a b c : Condition) : Prop :=
   ∀ profile : Cell → Bool, AllSat (fun k => profile k = true) extra →
