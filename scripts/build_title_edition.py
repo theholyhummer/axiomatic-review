@@ -148,7 +148,8 @@ def main():
         raw=original.read(DOC)
         prior=apply_edits(raw,edits,include_title=False)
         revised=apply_edits(raw,edits)
-        old=existing.read(DOC)
+        from apply_cover import restore_cover, verify_existing_parts
+        old=restore_cover(existing.read(DOC), prior)
         legacy = add_title_to_review(prior, legacy=True)
         previous = add_title_to_review(prior, old_markers=True)
         previous_legacy = add_title_to_review(prior, legacy=True, old_markers=True)
@@ -222,8 +223,7 @@ def main():
         assert revised == legacy.replace(b'<w:keepNext w:val="0"/><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="2720"', b'<w:keepNext w:val="0"/><w:spacing w:before="0" w:after="0" w:line="2720"', 1), 'Unexpected title migration difference'
         assert revised==add_title_to_review(prior)
         assert normalize_proof_prose(revised)==revised, 'Proof prose normalization changed the title edition'
-        assert existing.namelist()==original.namelist()
-        assert all(existing.read(k)==original.read(k) for k in original.namelist() if k!=DOC)
+        verify_existing_parts(original, existing)
         staging=SOURCE.with_suffix('.tmp')
         with ZipFile(staging,'w') as out:
             out.comment=original.comment
@@ -244,6 +244,9 @@ def main():
         print('Verified German Kant epigraph, Arabic translation using manuscript term سيستم, and reference; only title page changed.')
         print('Inserted title paragraphs:',sum(1 for x in new_root.iter(W+'p'))-sum(1 for x in old_root.iter(W+'p')))
         print('Preserved math objects:',sum(1 for x in old_root.iter(m+'oMath')))
+    from apply_cover import ASSET, patch_cover
+    if ASSET.exists():
+        patch_cover(staging)
     staging.replace(SOURCE)
     print('Integrated title into edits/r2-reviewed.docx; sole reviewed Word output.')
     print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())

@@ -217,6 +217,9 @@ def main():
                     expected = revised if name == DOCUMENT else original.read(name)
                     if output.read(name) != expected:
                         raise ValueError(f'Unexpected package change in {name}')
+            from apply_cover import ASSET, patch_cover
+            if ASSET.exists() and b'w14:paraId="525B613A"' in revised:
+                patch_cover(staging_path)
             os.replace(staging_path, options.output)
         finally:
             staging_path.unlink(missing_ok=True)
