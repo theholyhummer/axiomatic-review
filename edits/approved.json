@@ -4303,260 +4303,293 @@
     "locator": "document:02560",
     "para_id": "37E529B8",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02560",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "1 لنفرض دورة من حقوق القبول، كل حق فيها منقول حصراً عن حق آخر داخل الدورة، ولا يوجد لأي عضو فيها حق قبول من خارج الدورة أو غير منقول، ثم لنفرض أن الدورة وحدها تثبت ح لأحد أعضائها (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "1 لنفرض دورة نقل محض، تستند فيها كل وصلة إلى حق عضو من داخلها، ثم نفرض أن مجرد وصلاتها، من غير مقدمة تثبت حقًا بعينه، يستلزم ثبوت حق قبول لأحد أعضائها. (فرض، حد ن، المبرهنة 4)."
+        "new": "١ لتكن شبكة دورية يعمل كل نقل فيها بمواد من حقوق سابقة داخلها، ولنفرض استلزام قواعد النقل الدائرية وحدها حقَّ قبول معيّنًا (فرض الخلف، تعريف ن)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02561",
     "para_id": "6D7E4C49",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02561",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "2 خذ عضواً ح1 ثبت حقه، بحسب الفرض، من ح2 داخل الدورة (بالاستناد إلى الخطوة 1).",
-        "new": "2 اختر العضو الذي ادعى الفرض لزوم حقه، وسمِّه ح1، وسمِّ ح2 العضو الذي تشترط وصلته حقًّا قائمًا له حتى ينتقل إلى ح1. اختيار موضع البحث لا يثبت الحق للمصدر ولا للمتلقي. (خطوة، 1)."
+        "new": "٢ تتعلق كل قاعدة بثبوت حق النتيجة إذا تحققت الحقوق التي تستعملها من مصادرها، واقتضاء النتيجة حق تلك المصادر في عين جهة النقل (خطوة، ١، المبرهنة ٤)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02562",
     "para_id": "2141818F",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02562",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "3 وحق ح2 لا يثبت إلا من ح3 داخل الدورة (بالاستناد إلى الخطوة 1).",
-        "new": "3 ومن حيث الوصلة التالية يكون حق ح2 مشروطًا بحق ح3 على الوجه نفسه. التوقف المذكور في كل موضع تعيين لشرط الاستمداد في تلك الوصلة. (خطوة، 1، 2)."
+        "new": "٣ ضع تقويمًا تسلب فيه جميع الحقوق داخل الدورة وتُحفظ صيغ قواعد انتقالها من مصدر إلى نتيجة (فرض التقويم، ٢)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02563",
     "para_id": "69141A4C",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02563",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "4 ويستمر الاعتماد حتى يعود إلى ح1؛ لأن السلسلة دور بحسب الفرض (بالاستناد إلى الخطوة 1).",
-        "new": "4 وبحسب صورة الدورة يعود مسار الاشتراط إلى ح1، فتُستوفى وصلاتها مع حفظ افتقار كل نقل فيها إلى حق مصدره. (خطوة، 1–3)."
+        "new": "٤ في كل وصلة إمّا أن تتحقق مادة المصدر في هذا التقويم أو تنتفي. فإذا تحققت ثبت فيها حق مصدر من أعضاء الدورة وقد سلب في الخطوة ٣ (خلف، ٢ و٣)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02564",
     "para_id": "4341BD29",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02564",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "5 كل انتقال داخل الدورة من نوع ن، والنقل لا يولّد ح من غير ح سابق (بالاستناد إلى المبرهنة 4).",
-        "new": "5 مادة كل وصلة من حيث هي قاعدة نقل تقتضي انتقال الحق إذا ثبت حق المصدر، وتقتضي افتقار الحق المنسوب إلى تلك الوصلة إلى حق المصدر بعينه. (خطوة، 4، حد ن، المبرهنة 4)."
+        "new": "٥ وإذا انتفت مادة المصدر يبقى الحكم الشرطي في الوصلة محفوظًا؛ إذ لا يجتمع تحقق مادة النقل مع سقوط الحكم الذي تقرره القاعدة (خطوة، ٢–٤)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02565",
     "para_id": "4C02A8C8",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02565",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "6 إمّا أن يكون عند بدء فحص الدورة حق قبول فعلي مستقل لعضو منها، أو لا يكون (حصر).",
-        "new": "6 يُفحَص استلزام مواد الدورة لحق ح1 في اعتبار ينتفي فيه حق القبول عن جميع أعضائها مع حفظ جهات الوصل. المقصود تعيين قدر ما يلزم من هذه المواد نفسها. (خطوة، 1، 4، 5)."
+        "new": "٦ فالتقويم يوافق كل قاعدة نقل عامل فيها ذلك الشرط، سواء كانت الوصلة مفردة أم اجتمعت لها مقدمات من الدورة (نتيجة، ٤ و٥)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02566",
     "para_id": "1D11E729",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02566",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "7 إن كان هناك حق مستقل، لم تعد الدورة محضة؛ لأن فرداً من ح ثبت من غير النقل الداخلي، فيتحقق أ بالنسبة إلى الدورة (بالاستناد إلى أ).",
-        "new": "7 في هذا الاعتبار لا يثبت من الوصلة حق عند انتفاء حق المصدر، ولا يثبت حق منسوب إلى الوصلة مع فقد حق المصدر. فتحفظ القاعدتان معًا، إذ لا يوجد في أي وصلة إثبات لمقدّم الشرط مع سلب تاليه. (خطوة، 5، 6)."
+        "new": "٧ الاستلزام المذكور في فرض الخطوة ١ يقتضي ثبوت حق الهدف في كل تقويم يحفظ قواعد النقل التي حُصرت فيه جهة الدليل (خطوة، ١، تعريف ل)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02567",
     "para_id": "52DDD5F4",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02567",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "8 وإن لم يوجد حق مستقل، لم يوجد في أي انتقال ما يمكن نقله ابتداءً؛ لأن كل نتيجة تنتظر حق مقدمة، وكل مقدمة تنتظر حقاً آخر داخل الدورة (بالاستناد إلى الخطوة 6).",
-        "new": "8 ويجري هذا الاعتبار في كل مجموعة من الوصلات التي تشترط حقًّا فعليًّا لمصدر النقل، ما دام المطلوب لزوم الحق من الوصلات نفسها. فقد يحفظ كل شرط محلي مع انتفاء الحقوق جميعًا، وعدد الوصلات لا يغيّر صدق كل شرط في هذا الاعتبار. (نتيجة، 5–7)."
+        "new": "٨ فتقويم الخطوة ٦ يثبت حق الهدف بمقتضى ٧ ويسلبه من جهة ٣ (تناقض، ٣ و٦ و٧)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02568",
     "para_id": "2365C51D",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02568",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "9 افتراض ح1 في موضع لكي يمنح ح2 ثم استعادة ح1 من المسار نفسه يستعمل ح1 شرطاً في إثبات ح1 (بالاستناد إلى الخطوات 2 إلى 8).",
-        "new": "9 لو كان حق ح1 لازمًا عن مجرد وصلات الدورة، لثبت في كل اعتبار محفوظ الشروط من عين هذه الجهة، ومنه الاعتبار المعين في الخطوة 6. (خطوة، 1، 5، 8، حد ل)."
+        "new": "٩ والعودة إلى عين الحق تعيد شرط النقل إليه؛ فإن رُدَّ ثبوته إلى النقلة التي تعتمد عليه من تلك الجهة، بقي حق المصدر مأخوذًا شرطًا في عين ما يراد استلزامه (خطوة، ٢ و٤)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02569",
     "para_id": "1247AA5A",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02569",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "10 فيثبت أن الدورة تحفظ حقاً مفروضاً إن أدخل إليها، ولا تنشئ ذلك الحق من داخلها (بالاستناد إلى الخطوة 9).",
-        "new": "10 فيثبت في الاعتبار نفسه حق ح1 بحسب فرض اللزوم، مع سلب حقه في ذلك الاعتبار، والمحمول والعضو والجهة محفوظة. (خطوة، 6، 9، قبلي -1 ت1)."
+        "new": "١٠ وإذا عمل في نفس الشبكة مأخذ مستقل منح حقًّا لأحد أعضائها، تعيّنت مادة تمنح الحق بحسب قاعدتها، وحكمُ النقل فيها تابع لعمل مصدره (خطوة، تعريف أ وت ن)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02570",
     "para_id": "625EF6BD",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02570",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "11 وهذا يخالف فرض أن الدورة وحدها أثبتت ح1 (تناقض مع الخطوة 1).",
-        "new": "11 محالُ الجمع بين ثبوت حق ح1 وسلبه في الاعتبار نفسه يرد دعوى أن هيئة الدورة وحدها تُثبت الحق. (نتيجة، 9، 10، قبلي -1 ت2)."
+        "new": "١١ مناط الخلف سلب الحقوق مع حفظ القواعد النقلية المحضة في عين مجالها. فإذا ثبتت مادة مستقلة للمنح فموافقة التقويم لها وجه آخر للفحص (تحرير الاستناد، ٣ و٦ و١٠)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02571",
     "para_id": "702CABC4",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4567,46 +4600,52 @@
       "document:02564",
       "document:02567",
       "document:02570",
-      "formal/BookProofs.lean#pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#pure_links_do_not_entail_any_right",
+      "document:02571",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "12 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "١٢ إذا أعطت المادة حقّ المصدر قبل إعمال وصلة الدورة فيه، عُمِل بشرط النقل وثبت حقّ النتيجة. وتناول مادّة ١١ لنفس الوصلة بلا ذلك المصدر لا ينتج الحق: تقويم الوصلات الخالية من الحقوق يحفظ مادتها ويمنع اشتقاق أول حق منها (خطوة، ٥ و٨ و١١ وحدّ أ)."
+        "new": "١٢ فيُرد فرض استلزام حق الهدف من قواعد النقل الدائري المحض بمناقضة تقويم يحفظ جميع تلك القواعد (نتيجة، ٦–٨ و١١)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02572",
     "para_id": "7CC668BF",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
       "document:02547",
       "document:02559",
       "document:02573",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02572",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "حفظ لفظ مطلوب المبرهنة ٥ وإثبات عدم كفاية الوصلات الشرطية وحدها من غير نفي إمكان كل تقويم دوراني",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "13 فثبتت المبرهنة 5 (بالاستناد إلى ن، أ، المبرهنة 4).",
-        "new": "13 فثبتت المبرهنة 5 (بالاستناد إلى الخطوات 7 إلى 11 وإلى حد ن)."
+        "new": "١٣ فثبت أن الدور المحض لا يستلزم حق قبول من علاقاته النقلية وحدها (نتيجة، ١٢)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02577",
     "para_id": "4DBFD244",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4614,23 +4653,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02577",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "1 لنفرض سلسلة غير منتهية ح1، ح2، ح3، وهكذا، بحيث يكون كل حن منقولاً حصراً عن حن+1، ولا يوجد في السلسلة أي أ، ثم لنفرض أن هذه السلسلة وحدها تثبت ح1 (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "1 لنفرض سلسلة غير منتهية ح1، ح2، ح3، وهكذا، كل وصلة فيها تجعل حق حن تابعًا لحق حن+1، ولا تشتمل من حيث الصورة على حق ثبت من غير النقل، ولنفرض أن هذه الوصلات وحدها تثبت حق ح1. (فرض، حد ن، حد أ)."
+        "new": "١ لتكن سلسلة نقل غير منتهية، وكل حق يتناوله نقلها يتوقف في جهة مصدره على حق أسبق. ولنفرض أن قواعد نقلها وحدها تستلزم حقًّا معينًا في السلسلة (فرض الخلف، تعريف ن)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02578",
     "para_id": "52F250F2",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4638,23 +4680,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02578",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "2 كل انتقال من حن+1 إلى حن نقل تسويغي بحسب ن (بالاستناد إلى ن).",
-        "new": "2 جهة النقل المقررة في كل وصلة هي استمداد حق حن من حق حن+1 عند ثبوته، وليس في تعيين الوصلة نفسها إثبات لحق مصدرها. (خطوة، 1، حد ن)."
+        "new": "٢ في كل نقلة يعمل مصدرها في حق نتيجتها من عين جهة الاستمداد (خطوة، ١، تعريف ن)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02583",
     "para_id": "4C17C22E",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4668,23 +4713,26 @@
       "document:02579",
       "document:02580",
       "document:02581",
-      "document:02582"
+      "document:02582",
+      "document:02583",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تعيين الخطوة المنقولة من برهان الدورة في سياق التسلسل",
-    "dependent_review": "review/preliminaries.md#المراجعة-الختامية",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "7 إمّا أن يوجد في السلسلة موضع يملك ح فيه حق قبول لا يستمده من التالي، أو لا يوجد (حصر).",
-        "new": "7 لاشتراط حقّ المصدر في كل وصلة، تدخل هذه الوصلات في الحكم المثبت للمادة الشرطية المجرّدة في الخطوة 8 من برهان المبرهنة 5، سواء بلغت مبلغ سلسلة غير منتهية أو انحصرت في دورة (خطوة، الخطوات 2 إلى 6، والخطوة 8 من برهان المبرهنة 5)."
+        "new": "٧ تحقق المادة في الشق الأول يثبت حقًّا في أحد مواضع تقويم الخطوة ٥، فيتناقض ثبوت حق المصدر وسلبه (خلف، ٥ و٦)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02584",
     "para_id": "4681328E",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4696,23 +4744,26 @@
       "document:00433",
       "document:00437",
       "document:02583",
-      "formal/BookProofs.lean#pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#pure_links_do_not_entail_any_right",
+      "document:02584",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إتمام الجواب مباشرة وإزالة الإحالة المفتوحة",
-    "dependent_review": "review/local-proof-closure.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "8 إن وجد، تحقق أ، وخالف فرض خلو السلسلة من أ (وهذا يخالف الخطوة 1).",
-        "new": "٨ إذا عيّن الشاهد في قبلي ناقص ١ تحقق الحق من نفس عمل التقرير، وكان فحصنا محصورًا في اشتقاق ذلك الشاهد، خلت مادته من نقل الحق إليه من عقدة أخرى، فيثبت أ فيه. وتقويم ٧ الذي يخلو من كلّ حقّ مع حفظ الوصلات يردّ استخراج هذا الشاهد من الوصلات وحدها (١ و٧ وحدّ أ)."
+        "new": "٨ وفي الشق الثاني تتحقق صيغة قاعدة النقل مع انتفاء مادة إعمالها، إذ تنتفي الحالة التي تثبت فيها حقوق المصدر ويتخلف حكم النقل (خطوة، ٢ و٦)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02585",
     "para_id": "657D553D",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4724,23 +4775,26 @@
       "document:02566",
       "document:02567",
       "document:02583",
-      "document:02584"
+      "document:02584",
+      "document:02585",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "فصل الخطوتين في البرهان الجاري عن مستندهما في المبرهنة 5",
-    "dependent_review": "review/preliminaries.md#المراجعة-الختامية",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "9 وإن لم يوجد، لم يوجد في السلسلة موضع يدخل منه حق قبول إلى عمليات النقل؛ لأن كل موضع لا يملك إلا قابلية نقل حق سابق عليه (بالاستناد إلى الخطوة 7).",
-        "new": "9 مجال الفحص في هذا الفرع هو الوصلات الشرطية وحدها، فيصحّ اعتبار تنتفي فيه حقوق جميع الأعضاء مع حفظ كل وصلة كما سبق إثباته (خطوة، الخطوتان 7 و8، والخطوتان 7 و8 من برهان المبرهنة 5)."
+        "new": "٩ فيثبت حفظ قاعدة النقل المعيّنة في هذا التقويم، مع سلب حق القبول من مواضعها (نتيجة، ٥ و٧ و٨)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02586",
     "para_id": "143BF555",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4748,23 +4802,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02586",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "10 ولنفرض أن مجرد وجود جميع علاقات النقل يكفي لإثبات ح1 مع عدم ثبوت أي مصدر غير منقول (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "10 ولنحفظ فرض الخطوة 1 القائل إن كل هذه الوصلات من حيث هي هي كافية لإثبات حق ح1. (فرض، الخطوة 1)."
+        "new": "١٠ اختيار قاعدة الفحص اعتباطي في تمام مجموعة الخطوة ٤، فيحفظ التقويم الواحد جميع القواعد بهذه الجهة (تعميم، ٤ و٦–٩)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02587",
     "para_id": "5B3F6E22",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4772,23 +4829,25 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "11 علاقات النقل تحدد: إذا ثبت حق المقدمة انتقل إلى النتيجة (بالاستناد إلى ن).",
-        "new": "11 كل علاقة نقل مقررة في محلها تجعل تحقق حق المصدر شرطًا في النقل، وتشمل الخطوة 7 جميعها من حيث هذا المحمول. (خطوة، 2، 7، المبرهنة 4)."
+        "new": "١١ ولأن حق الهدف مسلوب في هذا التقويم بفرض الخطوة ٥، اجتمع حفظ جميع القواعد وسلب حق الهدف من جهتها (خطوة، ٥ و١٠)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02588",
     "para_id": "2B70E74B",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4796,23 +4855,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02588",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "12 وهي لا تثبت بنفسها حق أي مقدمة؛ لأن ذلك يجعل النقل مولّداً لحق من غير حق سابق (وهذا يخالف المبرهنة 4).",
-        "new": "12 والاعتبار الخالي من الحقوق يوافق مادة الخطوة 11، لأن جميع شروطها قد حُفظت فيه كما ثبت في الخطوة 9. فلا يتوقف العمل بهذا الاعتبار على قطع السلسلة عند عضو بعدد معيّن. (خطوة، 7، 9، 11)."
+        "new": "١٢ لو استلزمت المادة المحفوظة في الخطوة ١١ حق الهدف، لثبت الحق في كل تقويم يحفظها بحسب ل (خطوة، ١ و١١، تعريف ل)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02589",
     "para_id": "2565F307",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4820,23 +4882,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02589",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "13 فإثبات ح1 من مجرد العلاقات المتسلسلة يستعمل أثراً لا يوجد في أي علاقة من العلاقات المفترضة (بالاستناد إلى الخطوتين 11 و12).",
-        "new": "13 حق ح1 لا يثبت في اعتبار الخطوة 9، لأن هذا العضو من السلسلة التي سُلِبت حقوقها في ذلك الاعتبار بعينه. (خطوة، 1، 9)."
+        "new": "١٣ والتقويم نفسه يحفظ المادة من الخطوة ١٠ ويسلب عين الحق من الخطوة ١١، فيلزم ثبوته وسلبه من عين الجهة (تناقض، ١٠–١٢)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02590",
     "para_id": "532911A8",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4844,23 +4909,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02590",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "14 وهذا يخالف تعريف ن والمبرهنة 4 (تناقض مع الخطوة 12).",
-        "new": "14 لو لزم حق ح1 عن تلك الوصلات للزم ثبوته في هذا الاعتبار بحفظ الوصلات، فيجتمع ثبوت حقه وسلبه في هذا الاعتبار من الجهة نفسها. (خطوة، 10، 12، 13، حد ل، قبلي -1 ت1)."
+        "new": "١٤ لا يغيّر استمرار السلسلة جهة إثبات هذه النتيجة؛ إذ الحكم في الخطوة ١٠ على كل وصلة من غير اشتراط نهاية لمسار الفحص (تحرير العموم، ٦ و١٠ و١٣)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02591",
     "para_id": "69974A1F",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4868,23 +4936,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02591",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "15 فيسقط فرض الخطوة 10 (بالاستناد إلى قبلي -1 ت3).",
-        "new": "15 يجري امتناع التناقض على نفس ثبوت الحق وسلبه في الخطوة 14، فيرد فرض أن الهيئة وحدها تستلزم حق ح1. (نتيجة، 13، 14، قبلي -1 ت2)."
+        "new": "١٥ وإذا ثبت في جهة التسويغ مأخذ آخر يمنح الحق من مادته، فيُحفظ حكم تلك المادة في فحص استلزام الحق بحسب موردها (خطوة، ٤ و١١، تعريف أ)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02592",
     "para_id": "6C037D45",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4892,23 +4963,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02592",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "16 ويبقى أن السلسلة بلا أ لا تحتوي إلا عمليات نقل معلقة على حقوق سابقة غير متحققة من داخل السلسلة (بالاستناد إلى الخطوات 9، 13 إلى 15).",
-        "new": "16 لا تقتضي النتيجة امتناع كل بناء يوافق تلك الوصلات وتحصل فيه حقوق فعلية، لأن محل النفي هنا استلزام حق مفرد من هيئة العلاقات وحدها. وهذا النفي كامل قدره بشاهد واحد يحفظها مع انتفاء الحق. (خطوة، 9، 13–15، حد ل)."
+        "new": "١٦ تنبيه المصادرة. تعيّن حفظ القواعد في الخطوة ١٠ من شكل النقل وشروط عمله، وثبوت حق في ملف فعلي لا يقوم مقام استلزام الحق من هذه القواعد في عرض الخطوة ١٢ (تحرير الاستناد، ٣ و١٠–١٣)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02593",
     "para_id": "5CE9C37D",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4916,23 +4990,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02593",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "17 وهذا يخالف فرض الخطوة 1 بأن السلسلة وحدها تثبت ح1 (تناقض مع الخطوة 1).",
-        "new": "17 فكل مادة زائدة يراد بها تعيين حق فعلي لأحد الأعضاء تُفحَص من حيث جهتها وثبوتها، ولا يصح حمل قضيتها على مجرد هيئة التسلسل. (نتيجة، 12–16)."
+        "new": "١٧ والتناقض المعيّن في الخطوة ١٣ يرد فرض كفاية علاقات النقل في عين الدليل المحدد في الخطوة ٤ (نتيجة، ١٣ و١٤)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02594",
     "para_id": "0EFD8355",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4940,23 +5017,26 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02594",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "18 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
-        "new": "18 الحكم الثابت هو رفع لازم دعوى كفاية الوصلات وحدها، ويحفظ اشتقاقه من الخطوتين 12 و13 بعد رد فرض حصول ذلك الحق منها في الخطوة 15. (نتيجة، 12–15، قبلي -1 ت3)."
+        "new": "١٨ فيسقط الاستدلال باستمرار النقل على أن علاقاته المحضة تقتضي حقًّا من ذاتها (نتيجة، ١٦ و١٧)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02595",
     "para_id": "2EA3FD17",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02487",
       "document:02497",
@@ -4964,17 +5044,20 @@
       "document:02576",
       "document:02587",
       "document:02596",
-      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right"
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoAudit.pure_links_do_not_entail_any_right",
+      "document:02595",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إثبات عدم كفاية التسلسل النقلي المجرد لثبوت حق مع حفظ نطاق المبرهنة ٦ وقطع الالتباس بين الفعلية والاستلزام",
-    "dependent_review": "review/preliminaries-two.md#استكمال-الإحالات-والتعديلات-القابلة-للتحقيق",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "19 فثبتت المبرهنة 6 (بالاستناد إلى ن، أ، المبرهنة 4).",
-        "new": "19 فثبتت المبرهنة 6 (بالاستناد إلى الخطوات 7 إلى 15 و18 وإلى حد ن)."
+        "new": "١٩ فثبت قصور التسلسل النقلي المحض عن استلزام حق قبول فعلي من علاقات النقل وحدها (نتيجة، ١٧ و١٨)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02601",
@@ -5175,17 +5258,20 @@
       "document:02610",
       "document:02627",
       "document:02628",
-      "document:02629"
+      "document:02629",
+      "document:02779",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "م5 وجود ا كما ثبت في قبلي 2 القسم 2 ط.",
-        "new": "م5 وجود أ كما تقرّره المبرهنة 8 من قبلي 2، القسم السادس، الخطوتان 18 و19. يُبيّن مستند الاستعمال بحسب تمام برهانها في الخطوة 17، وتظل الملازمات المستقلة عنها قائمة بمآخذها المعينة."
+        "new": "م٥ وجود أصل غير منقول في شبكة كل حق يلزم من تمام دليل الإلزام، كما ثبت في قبلي ٢، القسم السادس، المبرهنة ٨."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02780",
@@ -5218,57 +5304,64 @@
       "document:02789",
       "document:02791",
       "review/explicit-division.md",
-      "review/preliminaries-founded-network.md"
+      "review/preliminaries-founded-network.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
-    "dependent_review": "review/preliminaries-founded-network.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "فان كان س يستعمل هذا ا فعلا في تسويغ ق كان ا من تمام البنية التي يعمل بها س لان تمام البنية هنا مجموع ما يتوقف عليه فعل الالزام من جهة القوام (بالاستناد الى الخطوة 6).",
-        "new": "فإن كان س يستعمل هذا أ فعلًا في تسويغ ق كان أ من تمام البنية التي يعمل بها س، لأن تمام البنية مجموع ما يتوقف عليه فعل الإلزام من جهة القوام. وكل مادة مستعملة بالفعل وكل مقدمة يتوقف عليها استعمال مادة من تلك المواد تندرج في تمام البنية، بالاستقراء على طريق الاستناد. فإذا استوفى حق ق طريق الاشتقاق في قبلي ٢، المبرهنة ٨، ١٢–١٤، ثبت أن أصله غير المنقول محفوظ في تمام البنية: كل انتقال من حق داخلها إلى مصدره الفعلي يحفظ دخول المصدر، فيحفظ طريق الانتقال دخول الأصل الذي ينتهي إليه. ولا يلزم من اجتماع مواد الاستعمال وحده تحقق جميع فروض طريق الاشتقاق (حد تمام البنية في الملحوظة الأولى، قبلي ٢، المبرهنة ٨، ١٢–١٤)."
+        "new": "بإعمال الخطوة السابقة على الطريق من جهة الحق المستعمل إلى مصدره يدخل الأصل في تمام المستعمل، وتُحفظ فيه جميع حواف الطريق الفعلي (خطوة، تعيين الطريق وحفظ المصدر عند كل نقلة)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02807",
     "para_id": "79AE52A5",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02807",
-      "document:02818"
+      "document:02818",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تصحيح رتبة الفرض من غير تعديل المدعى أو إثبات جديد.",
-    "dependent_review": "review/preliminaries-three.md، document:02830 يستعمل خطوة 1 في تعيين س. تبقى شروط الإلزام الفعلي ثابتة في مواضع الاستعمال.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "1 لنفرض س نظاما يصدر عنه الزام فعلي لقضية ق (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "1 لنفرض س نظامًا يصدر عنه إلزام فعلي لقضية ق (فرض لتعيين محل الدعوى)."
+        "new": "١ لنأخذ فعل إلزام في نظام س، ونعين حقه الفعلي وما استعمله من جهات الحكم في تلك الواقعة (فرض، ت ح وحدّ تمام المستعمل)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02809",
     "para_id": "7A38E34A",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02444",
       "document:02518",
       "document:02526",
-      "document:02507"
+      "document:02507",
+      "document:02809",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تسند الخطوة السالبة إلى المبرهنة التي تنفي إلزاما فعليا بلا ح، مع إبقاء الفصل عن وجود أ.",
-    "dependent_review": "review/preliminaries-three.md، document:02830 يستعملها في تمييز حالة سقوط الإلزام من حال تحقق ح. لا يؤثر التصحيح في الفروع التي تفترض ح فعليا.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "3 ان لم يوجد ح ق لم يوجد الزام ق (بالاستناد الى ت ا).",
-        "new": "3 إن لم يوجد ح ق لم يوجد إلزام ق (بالاستناد إلى حد ح، وإلى قبلي 2، القسم الأول، المبرهنة 1، الخطوة 8)."
+        "new": "٣ يُعين تمام المستعمل بجمع ما به تعمل جهة الإلزام في هذه الواقعة، من المادة والاستتباع وسائر ما تتوقف عليه عين النقلة (خطوة، ١ وتعريف تمام المستعمل)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02820",
@@ -5276,17 +5369,20 @@
     "status": "approved",
     "kind": "proof_revision",
     "evidence": [
-      "document:02818"
+      "document:02818",
+      "document:02820",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "14 كونه خارج تمام ما يعمل به س معناه ان تمام س من جهة العمل التسويغي لا يشتمل ما يتوقف عليه هذا العمل (بالاستناد الى الخطوة 11).",
-        "new": "14 سلب دخوله في تمام التسويغ من عين هذه الجهة هو الطرف المفروض في الخطوة 12 (خطوة، الخطوة 12)."
+        "new": "١٤ في الأول يكون وقوع أ في تمام المستعمل وقوعَ الحق الذي به يعمل الفعل في الخطوة ١، فيتناقض داخله المفروض وخارجه المدعى (خلف، ٩ و١١–١٣)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02843",
@@ -5297,15 +5393,16 @@
       "document:02779",
       "document:02842",
       "document:02843",
-      "review/preliminaries-three.md"
+      "review/preliminaries-three.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
     "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
-    "dependent_review": "review/preliminaries-three.md",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "12 وقد انتهت تلك السلسلة الى ا بعد سقوط الدور والتسلسل والوقف (بالاستناد الى الخطوة 7، الخطوة 8، الخطوة 9، الخطوة 10).",
-        "new": "١٢ وفي شق النقل يجري دليل الأصل في شبكة حقها المعيّنة، ويُردّ كل استدلال على حقها إلى مصادره الفعلية في تلك الشبكة (خطوة، ١١، م٥ والقسم الأول، الخطوات ١٢–١٧)."
+        "new": "١٢ وفي شق النقل يُطبق م٥ على حق قبول القاعدة إذا استلزمه تمام دليله، فيثبت أصل متصل به من عين جهة منحه (خطوة، ١١، م٥ والقسم الأول، الخطوات ١٠–١٧)."
       }
     ],
     "formatting_policy": "regular-proof-prose-v1"
@@ -5334,102 +5431,117 @@
     "locator": "document:02789",
     "para_id": "37FB672F",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02610",
       "document:02497",
       "document:02785",
-      "document:02791"
+      "document:02791",
+      "document:02789",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يعرّف مورد تطبيق م5 بدل حصر الانتقال في أصناف مسار مفرد، ويحفظ شرط فعلية الحق في نفس الجهة.",
-    "dependent_review": "review/preliminaries-three.md، تسمية أ عند document:02790 ودخوله في تمام المستعمل عند document:02791 يبقيان بمدلولهما، ويظل تأسيس م5 خارج هذا التحرير.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "فان كان منقولا رجع الى القسمة الرباعية في 2 د وقد سقط الدور والتسلسل والوقف وثبت الانتهاء الى ا (بالاستناد الى 2 هـ 2 و 2 ز 2 ح).",
-        "new": "فإن كان حقُّها منقولًا، وكانت ج مسوِّغًا فعليًا في جهة الإلزام بق، دخل حقُّ قبولها في موضوع م5، فاقتضى أصلًا غير منقول في شبكة تسويغه (بالاستناد إلى م5 وإلى حدّ ن)."
+        "new": "في كلا الشقين يتعيّن أصل وطريق منه إلى الحق. ويشمل الطريقُ حالة كون الحق نفسه أصلًا مستقلًّا (خطوة، ثبوت أ من نفس الحق أو بالمبرهنة ٨)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02812",
     "para_id": "111C5C45",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02810",
       "document:02779",
-      "document:02610"
+      "document:02610",
+      "document:02812",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يثبت مناط تطبيق الأصل المصرح به، مع فصل فرض النقل عن حصر طبيعته في مسار مفرد.",
-    "dependent_review": "review/preliminaries-three.md، تستعمله الخطوة 10 والخطوة 22 في document:02828 لتعيين موضوع م5، ولا تقتضي الخطوة انقطاع سائر المسارات.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "6 ان كان منقولا فالنقل اما دور والتسلسل أو تسلسل بلا نهاية او وقف بلا موجب او انتهاء الى ا (حصر) لأنه يلزم من الدور استدعاء التسلسل لاستحالة التوقف على المتوقف عليه نفسه.",
-        "new": "6 وإن كان ح ق منقولًا، فح ق فعلي ومُستعمَل في الإلزام المفروض، فتدخل شبكة تسويغه في موضوع م5 (بالاستناد إلى الخطوتين 1 و4، وإلى م5)."
+        "new": "٦ في فرع عملها تدخل في مجموع ما عمل به الفعل بحسب حد التمام (خطوة، ٣ و٥)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02813",
     "para_id": "080C6B62",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02560",
       "document:02567",
-      "document:02573"
+      "document:02573",
+      "document:02813",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يسند عدم التوليد المحلي إلى حكم الدور نفسه ويفصل منع توليده للحق من نفي وجوده أو استلزام امتناع التسلسل.",
-    "dependent_review": "review/preliminaries-three.md، الخطوة 10 تستنتج وجود أ بم5 ولا تحتاج هذه الدعوى العامة الزائدة، وتبقى الإحالات المتعلقة بعدم التوليد المحلي مقيدة بالمحوضة.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "7 الدور والتسلسل ساقط (بالاستناد الى الخطوة 6) ويلزم من سقوط الدور سقوط التسلسل اللانهائي معه للتلازم بينهما في تعليق حق القبول (بالاستناد الى الخطوة 6).",
-        "new": "7 الدور المحض من حيث هو نقل بين أعضائه لا يُنشِئ حقَّ قبول لأحدها من مجرد علاقات النقل، وصورته أن ينحصر ما يُدَّعى من التسويغ فيها في النقل الدائر بلا حقٍّ من غيره (بالاستناد إلى قبلي 2، القسم الثالث، المبرهنة 5، الخطوات 8 إلى 13)."
+        "new": "٧ وفي فرع عدم عملها يسقط عنها وصف كونها ذات أثر في عين الفعل المفروض في الخطوة ٤ (خلف، ٤ و٥)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02814",
     "para_id": "5F803770",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02586",
       "document:02591",
-      "document:02610"
+      "document:02610",
+      "document:02814",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يعزل قصور مجرد علاقة النقل من دعوى أن كل سلسلة لا متناهية متناقضة، ويترك شمول التأسيس لم٥ المشروطة بصحتها.",
-    "dependent_review": "review/preliminaries-three.md، لا يعتمد وجود أ في 10 على استخراج انتهاء كل فرع. إحالة document:02843 من قسم ل يعاد بناؤها بم5 نفسها.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "8 التسلسل النقلي المحض ساقط (بالاستناد الى الخطوة 6).",
-        "new": "8 والتسلسل النقلي المحض بلا أ لا يثبت حقًّا من مجرد علاقات النقل، إذ تفيد كلُّ علاقة انتقالَ الحقّ على تقدير ثبوته لمقدمتها، ويبقى تعيين رتبة المصدر في مجموع الشبكة من جهة م5 (بالاستناد إلى قبلي 2، القسم الرابع، المبرهنة 6، الخطوات 10 إلى 15، وإلى م5)."
+        "new": "٨ جهة الخطوة ٦ داخلة في التمام بإعمالها، وفرض الخطوة ٤ يسلب دخولها في التمام مع حفظ عملها في عين الجهة (تناقض، ٤ و٦)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02815",
     "para_id": "54DB9D4D",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02497",
       "document:02603",
-      "document:02607"
+      "document:02607",
+      "document:02815",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يثبت عدم صلاحية الوقف في جهة نقل معينة دون سلب حق قد يقوم من جهة أخرى.",
-    "dependent_review": "review/preliminaries-three.md، تظل نتيجة الخطوة 10 مرهونة بم5 في الشق المنقول، وتستبقي خاتمة الاعتراض على الوقف الفرق بين آخر المسار وأ.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "9 الوقف بلا موجب ساقط (بالاستناد الى الخطوة 6).",
-        "new": "9 والوقف عند قضية بلا ح لا يسوِّغ نقل حق قبول عنها، إذ مسوِّغ النقل من جهة هذه القضية متوقف على ح فيها (بالاستناد إلى حدّ ن وإلى قبلي 2، القسم الخامس، المبرهنة 7، الخطوات 4 إلى 8)."
+        "new": "٩ فيثبت دخول كل جهة عاملة في تمام المستعمل، ويختبر حق قبول ما تستعمله كل جهة بحسب مادة تسويغه (نتيجة، ٣–٨)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02816",
@@ -5449,17 +5561,19 @@
       "document:02816",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
-      "review/preliminaries-founded-network.md"
+      "review/preliminaries-founded-network.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
-    "dependent_review": "review/preliminaries-founded-network.md",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "10 بقي الانتهاء الى ا (بالاستناد الى الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9).",
-        "new": "١٠ إذا ثبت انحصار مواد استناد ق في قائمة متناهية وانتفاء العودة إلى عين الحق في طريق نقله، ثبت الاشتقاق بجميع المصادر العاملة، وبلغ أصله غير المنقول، واندرج الأصل في تمام الاستعمال بحسب قبلي ٢، المبرهنة ٨، ١٢–١٤، وحد غ. وفي الطريق الآخر، إذا لزم حق ق من جميع مواد إلزامه في كل مجال حافظ لها، امتنع سلب كل أصل متصل به؛ لأن المجال المنشأ في قبلي ٢، المبرهنة ٨، ١٥، يحفظ الأصول والنقل ويسلب الحق في فرض خلو مساره من أصل. فمناط هذا الخلف عين جهة الاستلزام، ومناط الطريق الأول انحصار المواد وانتفاء العودة (قبلي ٢، المبرهنة ٨، ١٢–١٨، م٥)."
+        "new": "١٠ ولحق قبول يلزم من تمام دليل الإلزام به أصل غير منقول متصل به في شبكة تسويغه بحسب م٥ (خطوة، م٥)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02842",
@@ -5511,21 +5625,24 @@
     "locator": "document:02863",
     "para_id": "668E216C",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02861",
       "document:02862",
-      "document:02610"
+      "document:02610",
+      "document:02863",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يستبدل الحصر القاصر بين سلسلة محضة أو أصل بتعيين شرط تطبيق المبرهنة على تقرير التغير حين تكون له قوة إلزام.",
-    "dependent_review": "review/preliminaries-three.md، كانت الخطوة 17 في document:02864 تستعمل الخطوة 10 من القسم الأول، وهي بعد تحريرها نفس تطبيق م5. لا يتبدل محل خاتمة document:02865.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "16 هذه الطبقة اما سلسلة نقل محضة او تنتهي الى ا (حصر).",
-        "new": "16 والجهة التي يُحكَم بها على تغيّر الطبقة، إذا أقامت تقريرًا ملزمًا بحقِّ قبولٍ فعليّ، دخل حقُّ قبولها في موضوع م5 في تلك الحال (بالاستناد إلى الخطوتين 14 و15 وإلى م5)."
+        "new": "١٦ متى استُعمل معيار عامل في الحكم بتغيّر طبقة من الطبقات دخل في تمام فعل ذلك الحكم، ويُبحث حق قبوله من جهة دليله (خطوة، ١٣–١٥، القسم الأول، الخطوة ٩)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02871",
@@ -5614,23 +5731,36 @@
     "locator": "document:02930",
     "para_id": "1DF73D59",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "evidence": [
       "document:02559",
       "document:02576",
       "document:02779",
       "document:02871",
-      "document:02875"
+      "document:02875",
+      "document:02930",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "يحفظ الاعتراض والجواب ويعيد كل شق إلى مستنده. تتوقف دعوى انتفاء النقل المحض بالفعل على م5 ولا يتولد من نفي الدور نفي التسلسل.",
-    "dependent_review": "review/preliminaries-three.md، الملحق يقيّد فهم الخاتمة document:02951 بجهة الرد، ولا يُستعمل بوصفه مقدمة مستقلة لأي من الأقسام السابقة.",
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أ: بالدور والتسلسل",
+        "new": "اعتراض أ: بالدور والتسلسل. الجواب. يُفحص فعل الاعتراض من جهة شروطه العاملة، ويُفحص حق قبول قاعدته من جهة الدليل المانح له. ظهور وظيفة في نفس الاعتراض يعيّن قيام الفعل بها. واستلزام حق القبول من تمام دليله يثبت الأصل في شبكة تسويغه كما في القسم الأول، الخطوات ١٠–٢١. وصور النقل المحض تتناولها المبرهنة ١٤ من قبلي ٢."
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
       {
         "run": 3,
         "old": "نفرض غ دائرا ومتسلسلا لان النظام يثبت قواعده بقواعده فيلزم الدور والتسلسل الممنوعان لمنع توقف الشيء على نفسه واستدعائه ما لا نهاية له (هذا هو فرض الخلف لنقيض المطلوب) (بالاستناد الى م5). الاثبات اما نقل ح من مقدم اسبق او كشف عن شرط قائم في نفس فعل الاعتراض (حصر). ان كان نقلا عاد الى قبلي 2 وسقط الدور والتسلسل (بالاستناد الى م5). وان كان كشفا عن شرط الفعل فالمطلوب بيان الملازمة بين فعل الالزام وشرطه وقد ثبتت بالخلف فتؤدي لسقوط الدور والتسلسل، فلا يلزم توقف الشي على نفسه بل يلزم امتناع فعل الالزام مع سلب مقومه (بالاستناد الى م5).",
-        "new": "لنفرض أن جهة تسويغ غ لا تثبت إلّا بحكم يتوقف في الجهة نفسها على ثبوتها، أو بنقل محض لا أصل له في مجموع الشبكة (فرض الخلف). فإن كان إثبات جهة الإلزام بنقل ح، عاد البحث إلى موضوع م5 بشرط فعلية ح، وقصور مجرد النقل الدائر أو المتسلسل بحسب قيد المحوضة في قبلي 2، المبرهنتان 5 و6. وإن كان كشفًا عن شرط يعمل في نفس فعل الاعتراض، فثبوت استعماله من جهة فعل الاعتراض قائم في تلك الجهة، ويردُّ فرض إثبات الفعل مع سلب مقوِّمه، كما في الخطوات 5 إلى 9 من القسم الرابع."
+        "new": ""
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02941",
@@ -6338,21 +6468,24 @@
     "locator": "document:02788",
     "para_id": "1560A735",
     "status": "approved",
-    "kind": "citation_repair",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "وان كان لها ح فحها اما منقول او غير منقول (حصر بالاستناد الى قبلي 2 القسم 2 ب).",
-        "new": "وإن كان لها ح، فحقّها إمّا منقول أو غير منقول (حصر، قبلي 2 القسم الثاني المبرهنة 3 الخطوات 2 إلى 4)."
+        "new": "وإن كان مستمدًّا، ثبت أصل متصل به في شبكة تسويغه من استلزام الحق عن تمام دليله (خطوة، م٥)."
       }
     ],
     "evidence": [
       "document:02541",
       "document:02542",
-      "document:02543"
+      "document:02543",
+      "document:02788",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "رد القسمة إلى محلها الصريح مع حفظ نصها",
-    "dependent_review": "review/preliminaries.md#المراجعة-الختامية"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02805",
@@ -6445,17 +6578,17 @@
     "locator": "document:02931",
     "para_id": "30F945B1",
     "status": "approved",
-    "kind": "proof_repair",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض",
-        "new": ""
+        "new": "اعتراض ب: بالمصادرة. الجواب. دخول الجهة العاملة في التمام ثابت من وقوع استعمالها في القسم الأول، الخطوات ٣–٩. ووجود أصل لحق لازم من تمام دليله ثابت بم٥ في الخطوة ١٠. وتثبت صلة الأصل بهذا التمام بحفظ مصادر الطريق في الخطوات ١٥–١٧."
       },
       {
         "run": 2,
         "old": " ب: بالمصادرة لنفرض غ مفروضا في مقدم البرهان (هذا هو فرض الخلف لنقيض المطلوب). اما توجد خطوة قبل النتيجة تضع غ بلا اثبات او لا توجد (حصر). ان وجدت فلتعين وان لم توجد فقد انتج غ من ح ون وا والقسمة المثبتة والخطوات 1 الى 24 من القسم الاول فدعوى المصادرة بلا موضع معين بلا ح كاف لرد البرهان (بالاستناد الى ت ع، ت ل).",
-        "new": "اعتراض ب بالمصادرة. محلّ الفحص استعمال غ أو ما يكافئها في الجهة نفسها لإثباتها. في القسم الأول يستند ثبوت الأصل في شبكة الحقّ الفعلي إلى م5، ويستند دخوله في التمام عند استعماله إلى حدّ تمام البنية. فثبوت الأصل ودخوله مرحلتان، ومستند م5 هو المبرهنة 8 من قبلي 2، ويُردّ توهّم عود الاستناد إلى غ من هذا الطريق بتعيين رتبتيه (بالاستناد إلى م5 والخطوة 10 والخطوات 12 إلى 17 من القسم الأول)."
+        "new": ""
       }
     ],
     "evidence": [
@@ -6464,10 +6597,13 @@
       "document:02779",
       "document:02816",
       "document:02818",
-      "document:02823"
+      "document:02823",
+      "document:02931",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "فصل فحص المصادرة الصورية المحلية عن فحص حجية المقدمة المستعملة",
-    "dependent_review": "review/preliminaries.md#المراجعة-الختامية"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00717",
@@ -13316,12 +13452,12 @@
     "locator": "document:02730",
     "para_id": "2C1DD5EA",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ق: الدور قد يولد دعماً متبادلاً من غير أصل. الجواب: المبرهنة 5 تميز بين حفظ حق أُدخل إلى الدورة وبين توليد الحق منها. العلاقات الدائرية تنقل ما يفترض في أحد مواضعها، ولا تثبت من داخلها أول حق يستعمل في النقل. فإذا وجد حق مستقل دخل أ، وإذا لم يوجد بقيت الدورة بلا مصدر لحق فعلي (بالاستناد إلى المبرهنة 5).",
-        "new": "اعتراض ق: الدور قد يولد دعماً متبادلاً من غير أصل. الجواب. ١ تفرض الدورة استفادة كل انتقال من حق آخر في الدورة وفق ن والمبرهنة 4. ٢ تحفظ المبرهنة 5 في الخطوات 7 إلى 11 علاقات النقل مع عدم ثبوت حق من مجردها، فيسقط القول إن الشكل الدائري بذاته يوجب حقًا. ٣ إثبات حقوق فعلية بطريق آخر، أو فرضها في نموذج يحقق علاقات النقل، يتعلق بتقويم آخر. الاعتراض يتعين بحسب هذه المرتبة كما في جواب ف على السلسلة، ومحل البحث العام في المبرهنة 8."
+        "new": "اعتراض ق: قد يكون الدور منشأ دعم متبادل. الجواب. تعمل قاعدة النقل في حق النتيجة عند حق مصدرها. وفي تقويم المبرهنة ٥، الخطوات ٣–٨، تحفظ جميع قواعد التبادل مع سلب الحقوق، فيثبت قصورها عن استلزام حق العضو من تلك القواعد وحدها."
       }
     ],
     "evidence": [
@@ -13330,42 +13466,48 @@
       "document:02566",
       "document:02570",
       "document:02610",
-      "document:02728"
+      "document:02728",
+      "document:02730",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02743",
     "para_id": "1D5CDE32",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أد: المبرهنة 6 تفترض أن النقل يحتاج بداية. الجواب: الذي تستعمله المبرهنة 6 هو المبرهنة 4: كل عملية نقل تحتاج حق قبول للمقدمة التي تنقل عنها. ثم تبين أن مجرد تكرار هذه العلاقة إلى غير نهاية لا يضيف حقاً غير منقول. فعدم كفاية التسلسل نتيجة من طبيعة النقل المثبتة، لا مسلمة كل سلسلة لها بداية (بالاستناد إلى المبرهنة 4، المبرهنة 6).",
-        "new": "اعتراض أد: المبرهنة 6 تفترض أن النقل يحتاج بداية. الجواب. يُرجع إلى جواب اعتراض ف. مادة المبرهنة 6 هي وصلات يثبت أثرها عند ثبوت حق المصدر، ومادة قاطع الكفاية إمكان بقاء الوصلات مع عدم ثبوت حق من نفسها (المبرهنة 4، والمبرهنة 6 الخطوات 9 إلى 16). اشتراط أول زماني ليس جزءًا من هذا الاستدلال. فرض لزوم الحق من شكل السلسلة مع إمكان هذا التقويم يجمع إثبات اللازم وسلبه في نفس المواد."
+        "new": "اعتراض أد: هل تفرض المبرهنة ٦ بدء سلسلة النقل؟ الجواب. البرهان يفحص شرط كل وصلة في تقويم واحد يحفظ جميع الوصلات. ويستخرج عدم الاستلزام من موافقة التقويم لقواعد النقل مع سلب الحق، كما في الخطوات ٥–١٣."
       }
     ],
     "evidence": [
       "document:02547",
       "document:02585",
       "document:02592",
-      "document:02728"
+      "document:02728",
+      "document:02743",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02744",
     "para_id": "0EC4EC06",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أهـ: قد يكون التسويغ علاقة كلية لا عملية نقل خطوة بخطوة. الجواب: إن كان حق النتيجة قائماً بعلاقة كلية غير مستمدة من حق قضية أسبق بواسطة ن، فقد تحقق أ بالنسبة إلى تعريف هذا الباب. وإن كان مستمداً من حقوق قضايا أخرى دخل تحت النقل، فتجري عليه المبرهنة 8.",
-        "new": "اعتراض أهـ: قد يكون التسويغ علاقة كلية لا عملية نقل خطوة بخطوة. الجواب. ١ ح حق قبول، ون جهة الاستمداد من حق أسبق داخل الشبكة المعيّنة. ٢ إذا ثبت حق لعلاقة كلية وثبت استقلاله عن كل نقل في الشبكة، انطبق حد أ. وإن ثبت أن كل عضو يأخذ الحق من حقوق أخرى، فذلك يعيّنه في جهة النقل. ٣ كون العلاقات كثيرة أو كلية لا يبتّ في تحقق أ، وصحة تطبيق المبرهنة 8 على هذه الصورة تابعة لتمام دليلها. ما يحمله برهان المبرهنتين 5 و6 هو قصور الوصلات المجردة كما في جواب اعتراض ف."
+        "new": "اعتراض أهـ: قد يكون التسويغ علاقة كلية. الجواب. يُعرف المأخذ من حكم الجهة التي تمنح الحق: فإن منحته المادة المجموعة من غير نقل عن حق قضية أخرى تحقق أ في تلك الجهة؛ وإن عملت حقوق أعضائها بوصفها مصادر نقل، فحكم تمام الدليل مأخوذ من جميع أسلاف النتيجة (المبرهنة ٨، الخطوات ١–٤ و١٢–١٨)."
       }
     ],
     "evidence": [
@@ -13375,21 +13517,24 @@
       "document:02559",
       "document:02576",
       "document:02610",
-      "document:02728"
+      "document:02728",
+      "document:02744",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02745",
     "para_id": "339F5D13",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أو: يمكن للتبرير أن يكون هولستياً، فلا يوجد خط اعتماد واحد. الجواب: المبرهنة 8 لا تشترط خطاً واحداً. الشبكة قد تكون متفرعة. إمّا أن تحتوي حقاً غير منقول، فيثبت أ، أو تكون جميع حقوقها مستمدة داخلياً فقط. وفي الحالة الثانية كل دورة داخلية ترد إلى المبرهنة 5، وكل فرع نقلي ممتد بلا أصل يرد إلى المبرهنة 6، وكل نهاية بلا حق ترد إلى المبرهنة 7.",
-        "new": "اعتراض أو: يمكن للتبرير أن يكون هولستياً، فلا يوجد خط اعتماد واحد. الجواب. 1 تُجعل كل مجموعة مصادر مشتركة في النقل مادةً واحدة لقاعدتها، فيلزم من ثبوت جميع حقوقها ما يثبته النقل، وتبقى صلاحية كل مصدر بجهته في المبرهنة 4. 2 يتحقق تقدير يسلب الحق عن جميع الأعضاء ويحفظ القواعد المحضة ذات المصادر، لأن مواد تلك القواعد غير قائمة في هذا التقدير؛ فيبطل دعوى لزوم الحق من مجرد القواعد المشتركة. 3 فإذا ثبت لزوم حق ح0 من المواد المستوفاة بما فيها الحقوق المستقلة، استخرج أصل من طريق التقدير في 15 أ. أما تصوير شبكة تُسند حقوقًا فعلية لجميع أعضائها بمجرد قيام شرط الوصلات، فيبقى موضع فحص الاستيعاب ومعنى اللزوم المبين في 15 ب، سواء كان النقل بفرع واحد أم كان بمجموع مصادر (المبرهنة 4 والمبرهنة 6، والمبرهنة 8 الخطوتان 15 و17)."
+        "new": "اعتراض أو: قد تتفرع شبكة التسويغ. الجواب. الفحص في المبرهنة ٨ يجري على تمام الأسلاف الفعلية في عين جهة الحق. ومطابقة التقويم في الخطوتين ١٢ و١٣ محفوظة عند تعدد فروع النقل، فتثبت النتيجة من مجموع مواد دليلها."
       }
     ],
     "evidence": [
@@ -13403,21 +13548,24 @@
       "document:02619",
       "document:02620",
       "document:02625",
-      "document:02627"
+      "document:02627",
+      "document:02745",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "فحص كفاية جميع النقل المشترك وفرز الاستتباع الكلي عن تحقق الحقوق في تقويم واحد",
-    "dependent_review": "review/five-proof-repairs.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02746",
     "para_id": "03C272E7",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أز: التماسك الكلي بين المعتقدات قد يمنحها الحق من غير أساس. الجواب: إذا كان التماسك نفسه معياراً يمنح الشبكة حق قبول، فإمّا أن حق هذا المعيار منقول عن قضية أسبق أو غير منقول (حصر). إن كان غير منقول ثبت أ. وإن كان منقولاً دخل في المبرهنة 8. ولا يخرج تغيير اسم المصدر من القسمة.",
-        "new": "اعتراض أز: التماسك الكلي بين المعتقدات قد يمنحها الحق من غير أساس. الجواب. ١ إن كان التماسك معيارًا يعمل في إثبات الترجيح، يُعيَّن وجه لزوم حق القبول من هذا المعيار بحسب ح وع ول. ٢ بعد ثبوت الحق يُفحص وصف استمداده، ويصدق أ على ما تحقّق حقه وثبت انتفاء نقله في تلك الشبكة. ٣ مجرد كون المرجح جماعةً من الشروط لا يعطي وجود أصل مستقل، ونقل الحق من مواد عديدة يُفحص كما في جواب اعتراض أو. فاستعمال التماسك في الإلزام وعين دعوى التأسيس لهما موضعان من الاستدلال."
+        "new": "اعتراض أز: قد يكون التماسك الكلي مناط التسويغ. الجواب. إذا استعمل التماسك في منح الحق، فليتعين حكمه المانح في عين الجهة. ويُبحث ما إذا كان الحق يثبت من تمام مواد هذا الحكم عند حفظ ما يعمل فيها، ويجري حينئذ دليل المبرهنة ٨ بحسب تلك المواد."
       }
     ],
     "evidence": [
@@ -13425,26 +13573,29 @@
       "document:02454",
       "document:02487",
       "document:02507",
-      "document:02745"
+      "document:02745",
+      "document:02746",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير مسار جواب الاعتراض وإسناد انتقالاته إلى البرهان المعين",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02940",
     "para_id": "3B79538E",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "ا",
-        "new": ""
+        "new": "اعتراض ك: بالميتامنطق. الجواب. ما يستعمل بالفعل من معيار الميتامنطق في الحكم يدخل في تمام ذلك الفعل من جهة عمله. ويثبت الأصل لحق قبول القاعدة الميتامنطقية عند استلزامه من تمام دليله، ويدخل أصله في التمام بحفظ مسار المنح (القسم الأول، الخطوات ٩–٢١، والقسم الثاني، الخطوات ٨–١٤)."
       },
       {
         "run": 2,
         "old": "عتراض ك: بالميتامنطق لنفرض كل نظام يحتاج ميتانظاما خارجه فيبطل غ (هذا هو فرض الخلف لنقيض المطلوب). الميتانظام اما له ح في حكمه على النظام الاول او بلا ح (حصر). ان كان بلا ح فلا يلزم وان كان ذا ح فحها اما منقول او غير منقول فيعود برهان قبلي 2 وينتهي الى ا فان ضممنا كل ما يستعمل فعلا في الحكم حصل تمام البنية وان ابقينا ما يستعمل فعلا خارج اسمها كان الخلاف في تسمية حدود س لا في وجود الاغلاق التاسيسي (بالاستناد الى القسم الاول).",
-        "new": "اعتراض ك بالميتامنطق الخارج. ١ كون التقويم واردًا من جهاز آخر يبيّن جهة نسبته إلى اسم النظام الأول. ٢ متى استُعمل فعلًا في تقويم إلزام معين دخل في تمام البنية المستعملة من تلك الجهة، كما في الملحوظة الأولى والخطوات 12 إلى 17 من القسم الأول. ٣ فرض حذفه من هذا التمام مع حفظ دوره فيه يجمع تمام وصف المستعمل وسلب أحد أجزائه في عين الوصف. وهذا يثبت جهة الإدخال عند الاستعمال، ووجود أصل لحقه الفعلي يعود إلى م5 والمبرهنة 8 من قبلي 2 في موضعهما."
+        "new": ""
       }
     ],
     "evidence": [
@@ -13452,10 +13603,13 @@
       "document:02773",
       "document:02779",
       "document:02818",
-      "document:02823"
+      "document:02823",
+      "document:02940",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير محل الاعتراض ومسار رده مع حفظ منطوق الدعوى",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02943",
@@ -13490,17 +13644,17 @@
     "locator": "document:02944",
     "para_id": "58F30CE1",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "ا",
-        "new": ""
+        "new": "اعتراض س: بتناقض بعض قضايا النظام. الجواب. الفحص متعلق بأثر التناقض على فعل الإلزام المعيّن. فإذا عمل معيار واستتباع في جهة مفحوصة دخلا في تمام عملها. ويُشترط لإثبات الأصل فيها أن يلزم حقها من تمام دليله (القسم الأول، الخطوات ٩–٢١)."
       },
       {
         "run": 2,
         "old": "عتراض س: بان النظام قد يكون متناقضا لنفرض تناقض بعض قضايا س يبطل غ (هذا هو فرض الخلف لنقيض المطلوب). التناقض اما يسقط كل معيار قبول في س او يبقى معه معيار (حصر). ان اسقط كل معيار لم يبق نظام الزام وان بقي معيار ثبت ع وعدم القبول النسقي بحسب منطق س فيبقى الاغلاق متعلقا بجهات الالزام ولا ينتج من غ اتساق جميع مواد س (بالاستناد الى ت ع).",
-        "new": "اعتراض س في اجتماع التناقض في النظام. ١ وصف التمام في الملحوظة الأولى يتعلق بما يستعمله فعل الإلزام فعلًا. ٢ اتساق مواد النظام حكم على عدم اجتماع المتقابلين في مواده، ووجود مادتين متقابلتين لا يسلب من نفسه شمول وصف البنية لما استُعمل فيها. ٣ إذا تناول التناقض ترجيحي القبول والرد الملزمين في عين الجهة، رجع إلى المسار المعين في جواب اعتراض و. فمحل أثر النقض اجتماع الإلزامين في نفس الجهة لا مجرد اجتماع مواد متقابلة في النظام."
+        "new": ""
       }
     ],
     "evidence": [
@@ -13508,10 +13662,13 @@
       "document:02483",
       "document:02773",
       "document:02925",
-      "document:02935"
+      "document:02935",
+      "document:02944",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير محل الاعتراض ومسار رده مع حفظ منطوق الدعوى",
-    "dependent_review": "review/objections-first-book-sections.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02945",
@@ -18478,17 +18635,20 @@
       {
         "run": 1,
         "old": "3 ح0 إمّا منقول أو غير منقول (حصر) (بالاستناد إلى المبرهنة 3).",
-        "new": "3 ليكن ح حقًّا فعليًّا في شبكة تسويغ ح0، وهو ح0 أو حق ثبت اتصاله به بطريق نقل. فإذا تحقق سلب كل مصدر ناقل لح في هذه الشبكة تحقق أ لح، لأن حقه ثابت، ولأن السلب واقع على عين الاستمداد المذكور في حد أ. (خطوة، 1، تعريف أ)."
+        "new": "٣ تتعين شبكة الفحص بجميع الأسلاف المتصلة بح٠ بطرق النقل الفعلي، وتُلحق بها عين ح٠. ويُراعى في كل وصلة أن يكون حق المصدر ضروريًّا لحق النتيجة في عين جهة استمدادها (خطوة، ١، تعريف ن، المبرهنة ٤)."
       }
     ],
     "evidence": [
       "document:02507",
       "document:02610",
       "document:02611",
-      "document:02612"
+      "document:02612",
+      "document:02613",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02614",
@@ -18499,7 +18659,7 @@
       {
         "run": 1,
         "old": "4 لو كان غير منقول تحقق أ، وهذا يخالف الخطوة 2 (تناقض مع الخطوة 2).",
-        "new": "4 في فرض الخطوة 2 يمتنع اجتماع ثبوت هذا الأصل مع نفي جميع أصول الشبكة. فكل ح بالصفة المذكورة يمتنع فيه فرض سلب كل مصدر ناقل. (نتيجة، 2، 3، قبلي -1 ت1 وت2)."
+        "new": "٤ جميع الحقوق السابقة المتصلة بح٠ على هذا الوجه حقوق فعلية في جهاتها، إذ يثبت حق المصدر عند كل نقلة من فعلية حق نتيجتها، ويُستردّ الحق في كل موضع من طريقه المتصل بح٠ (خطوة، ١ و٣، المبرهنة ٤)."
       }
     ],
     "evidence": [
@@ -18507,10 +18667,13 @@
       "document:02612",
       "document:02613",
       "document:00461",
-      "document:00479"
+      "document:00479",
+      "document:02614",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02615",
@@ -18521,17 +18684,20 @@
       {
         "run": 1,
         "old": "5 فيتعين أن يكون ح0 منقولاً (بالاستناد إلى الخطوتين 3 و4).",
-        "new": "5 ومن فرض عدم وجود أي مصدر ناقل لح يثبت سلب النقل عن كل مصدر فيها، إذ لو تحقق مصدر بعينه لشهد لوجود المصدر. فينقض ما ثبت في الخطوة 4 هذا الفرض، ويثبت نفي نفي وجود المصدر لكل ح بالصفة المذكورة. (نتيجة، 3، 4، تعريف ن وتعريف أ)."
+        "new": "٥ يُسبر موضع سابق باعتبار ورود نقل عليه من مصدر في الشبكة أو سلب وروده. فإن انتفى عنه ذلك النقل كان حقًّا فعليًّا غير منقول في عين الجهة، فيثبت أ ويناقض فرض الخطوة ٢ (خلف شق انتفاء النقل، ٢–٤، تعريف أ)."
       }
     ],
     "evidence": [
       "document:02497",
       "document:02507",
       "document:02613",
-      "document:02614"
+      "document:02614",
+      "document:02615",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02616",
@@ -18542,7 +18708,7 @@
       {
         "run": 1,
         "old": "6 وكل حق ينقل عنه ح0 إمّا منقول أو غير منقول (حصر) (بالاستناد إلى المبرهنة 3).",
-        "new": "٦ في مسار ١٢ يعيّن بيان وجوه حقّ العقدة إحدى حالتين: خلوّها من كل ناقل، أو قيام حقّها بنقلة معلومة المصادر. فإذا ثبتت الحال الأولى في فرض ٢ أعطت أصلًا كما في ٤ وردّت الفرض، وإذا ثبتت الثانية نُزّل الانتقال على نقلة العقدة كما في ٥. وليس سلب الأصل في ٢ إثباتًا لاختيار النقلة؛ ففي مقابل الحصر اللفظي يعيّن بيان الحق شعبته عند البناء في ١٣ (خطوة، ٢ و٤ و٥ و١٢ و١٣)."
+        "new": "٦ فيلزم على فرض الخطوة ٢ أن يكون لكل موضع مفحوص مصدر ينقل إليه الحق في عين الجهة، ويدخل المصدر نفسه في شبكة الفحص باتصال مساره إلى ح٠ (خطوة، ٣–٥)."
       }
     ],
     "evidence": [
@@ -18555,10 +18721,13 @@
       "document:02612",
       "document:02622",
       "document:02623",
-      "formal/BookProofs.lean#well_founded_transfer_reconstructs_joint_derivation"
+      "formal/BookProofs.lean#well_founded_transfer_reconstructs_joint_derivation",
+      "document:02616",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02617",
@@ -18569,7 +18738,7 @@
       {
         "run": 1,
         "old": "7 وبحسب الخطوة 2 يتعين في كل مرة القسم المنقول (بالاستناد إلى الخطوة 2).",
-        "new": "7 تنبيه المصادرة. تعيين الشق الباقي في الخطوة 6 موقوف على حصر ذي شاهد، وأما مجرد امتناع الجمع بين إثبات المصدر وسلبه فمادته أضيق من إثبات هذا الحصر. ومتى ثبت أن مصدرًا معينًا ناقل لحق ح، ثبت حق ذلك المصدر من الجهة التي يعمل بها في هذا النقل. (خطوة، 5، 6، المبرهنة 4 الخطوات 2 إلى 7)."
+        "new": "٧ اعتبر تقويم نزع جميع مدخلات الحقوق في شبكة الأسلاف، مع حفظ مواد المنح المستقلة وقواعد الإسناد والنقل نفسها (فرض التقويم السالب، ١ و٣)."
       }
     ],
     "evidence": [
@@ -18581,10 +18750,13 @@
       "document:02553",
       "document:02554",
       "document:02615",
-      "document:02616"
+      "document:02616",
+      "document:02617",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02618",
@@ -18595,7 +18767,7 @@
       {
         "run": 1,
         "old": "8 مسار الاعتماد الناتج إمّا يعيد حقاً سبق في المسار، أو لا يعيده (حصر).",
-        "new": "8 فكل موضع بلغ إليه الفحص بالرجوع من ح0 في وصلات النقل إلى مصادره المعيَّنة يحمل حقًّا فعليًّا، لأن كل امتداد للفحص من الحق إلى مصدره يحفظ ثبوت حق المصدر. وتعدد المصادر يقتضي حفظ أثر كل مصدر بحسب الوصلة التي ثبتت له. (نتيجة، 1، 7، المبرهنة 4 الخطوات 2 إلى 7)."
+        "new": "٨ لو حكم القانون بإبقاء حق في موضع من ذلك التقويم، فإمّا أن يبقى مع ورود مصدر ناقل في عين جهة المنح، وإمّا مع انتفاء كل مصدر عنها (حصر بالنقيضين، ٣ و٧)."
       }
     ],
     "evidence": [
@@ -18603,10 +18775,13 @@
       "document:02549",
       "document:02554",
       "document:02611",
-      "document:02617"
+      "document:02617",
+      "document:02618",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02619",
@@ -18617,7 +18792,7 @@
       {
         "run": 1,
         "old": "9 إن أعاده، تحقق الدور التسويغي المحض (بالاستناد إلى الخطوة 8).",
-        "new": "٩ نضبط نقلةً من حقّين يعملان معًا في حقّ النتيجة. إذا ثبت أحدهما وارتفع الثاني انقطع طريق هذه النقلة، وإن بقي المسار الذي يصل الأول بالنتيجة في رسم الشبكة. ففحص مسارٍ واحد لا يستوعب مادّة النقل المشترك. وإذا عاد المسار إلى عقدته ثبتت دورة، ويُبطل تقويم المبرهنة ٥ إيجاب الحق من وصلات الدورة وحدها (خطوة، ٨ والمبرهنة ٥، ٨–١٢)."
+        "new": "٩ في شق ورود المصدر يلزم حق المصدر في هذا التقويم من ثبوت حق نتيجته من جهة النقل. وقد سُلِب عن جميع مدخلات التقويم، فيجتمع ثبوته وسلبه في عين الجهة (خلف، ٣ و٧ و٨، المبرهنة ٤)."
       }
     ],
     "evidence": [
@@ -18629,10 +18804,13 @@
       "document:02570",
       "document:02571",
       "document:02618",
-      "formal/BookProofs.lean#retaining_part_of_an_input_can_lose_the_value"
+      "formal/BookProofs.lean#retaining_part_of_an_input_can_lose_the_value",
+      "document:02619",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إتمام الانتقال أو إثبات انقطاعه في موضعه",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02620",
@@ -18643,7 +18821,7 @@
       {
         "run": 1,
         "old": "10 والدور المحض لا يكفي لإثبات حق القبول (وهذا يخالف المبرهنة 5).",
-        "new": "10 وامتداد النقل في فرع بلا نهاية يثبت وصف ذلك الفرع. المبرهنة 6 تردّ كفاية مجموع الوصلات الشرطية لإيجاب حق، ولا تسلب حقًّا أخذ ثبوته في الفرض، لأن التقويم الموافق لشروط الوصلات مع سلب الحق يبطل لزومه من الهيئة وحدها. (خطوة، 1، 8، المبرهنة 6 الخطوات 9 إلى 16)."
+        "new": "١٠ وفي شق انتفاء المصدر يثبت حق مستقل في موضع ثبتت له الفعلية في الخطوة ٤؛ فذلك أصل في شبكة الفحص ويناقض فرض خلوها من أصل (خلف، ٢ و٤ و٨، تعريف أ)."
       }
     ],
     "evidence": [
@@ -18656,10 +18834,13 @@
       "document:02591",
       "document:02592",
       "document:02611",
-      "document:02618"
+      "document:02618",
+      "document:02620",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02621",
@@ -18670,7 +18851,7 @@
       {
         "run": 1,
         "old": "11 وإن لم يعد أي حق، فإمّا أن يقف المسار عند قضية بلا حق قبول، أو يستمر في نقل غير منته بلا أ (حصر).",
-        "new": "11 وإذا انتهى طريق مفحوص إلى قضية مسلوب حقها من جهة النقل، امتنع أن يكون آخر انتقال في الطريق نقل حق منها، وإلا ثبت لها الحق بكونها مصدرًا وسُلب عنها في الفرض. ويبقى فحص الحق المستند إلى غير هذا الطريق بحسب مادته. (نتيجة، 8، المبرهنة 7 الخطوات 2 إلى 7)."
+        "new": "١١ فحكم القانون في كل موضع تحت فرض الخطوة ٢ يوافق سلب الحق في تقويم الخطوة ٧. ولا يُسلب في هذا الفحص حكم مستقل على غير جهة الحق المفحوصة (نتيجة، ٨–١٠)."
       }
     ],
     "evidence": [
@@ -18680,10 +18861,13 @@
       "document:02604",
       "document:02605",
       "document:02606",
-      "document:02618"
+      "document:02618",
+      "document:02621",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "إظهار رتبة شاهد النقل ورفع انتقال غير لازم في المبرهنة ٨ دون تبديل منطوقها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02622",
@@ -18694,7 +18878,7 @@
       {
         "run": 1,
         "old": "12 الوقف بلا حق قبول لا يؤسس الإلزام (وهذا يخالف المبرهنة 7).",
-        "new": "١٢ إذا ثبت حسن تأسيس ترتيب مصادر نقل الحق في الشبكة المفحوصة أمكن بناء اشتقاق كل حق بعد بناء اشتقاقات مصادره. ويثبت صلاح الاستقراء أيضًا في الشبكة التي تنحصر جميع موادها الواصلة إلى حق معين في قائمة متناهية وتنتفي فيها عودة طريق النقل إلى عين مبدئه. نأخذ عدد عناصر القائمة مقياسًا للنزول؛ فإذا انتقل النظر من حق إلى مصدره، حُذف الحق الأول من قائمة المواد. وكل مادة تبلغ من المصدر محفوظة في القائمة الباقية، لأنها مما يبلغ من الحق الأول، وفرض كونها عين الحق المحذوف يحقق طريق عودة إلى ذلك الحق، وقد سُلبت العودة في هذه الشبكة. فتنقص القائمة في كل فرع، ولا يُفترض لذلك ترتيب عددي سابق على مواد الشبكة (٦ و٨، المبرهنة ٥؛ الاستقراء على عدد عناصر القائمة)."
+        "new": "١٢ بهذا تتطابق مدخلات الحق ونتائج تقويمها في كل موضع من شبكة الأسلاف، فتحفظ في التقويم نفسه شروط المنح الفعلية في عين الجهة (خطوة، ٣ و٧ و١١)."
       }
     ],
     "evidence": [
@@ -18708,10 +18892,12 @@
       "document:04389",
       "formal/BookProofs.lean#well_founded_transfer_reconstructs_joint_derivation",
       "document:02622",
-      "review/preliminaries-founded-network.md"
+      "review/preliminaries-founded-network.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
-    "dependent_review": "review/preliminaries-founded-network.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02623",
@@ -18722,7 +18908,7 @@
       {
         "run": 1,
         "old": "13 والتسلسل النقلي المحض بلا أ لا يؤسس حق قبول فعلياً (وهذا يخالف المبرهنة 6).",
-        "new": "١٣ نُجري الاستقراء على رتبة حسن التأسيس، أو على طول القائمة المتناهية المستوفية بحسب ١٢. فإذا خلت قائمة المصادر الفعلية لحق ثابت من كل مصدر ناقل، ثبت الأصل بحسب تعريف أ. وإذا اشتملت على مصدر، ثبت حق كل مصدر في القائمة من ٨، ويجري حكم الاستقراء على كل واحد منها، إذ تنقص قائمة المواد الباقية في كل فرع بحسب ١٢. وتُجمع اشتقاقات جميع المصادر العاملة في النقلة، فتثبت نتيجتها بواسطة ل ون. وتمام الحصر في هذا المسلك من انحصار قائمة المصادر بين الخلو وعدم الخلو؛ وفرض خروجها عن الطرفين يثبت الخلو ويسلبه في الجهة نفسها. وفي فرع الخلو يثبت الأصل، وفي فرع عدم الخلو تثبت جميع اشتقاقات النقلة، ولا يكتفى باستخراج أحد فروعها (٦ و٨ و١٢، قبلي ناقص ١، ق٣؛ تعريف أ ون)."
+        "new": "١٣ وتقويم الخطوة ١٢ لا يضيف حقًّا إلى الملف الفعلي، فتتحقق فيه جهة الانطباق التي بها يعمل استلزام ح٠ من تمام دليل الإلزام (خطوة، ١ و٧ و١٢)."
       }
     ],
     "evidence": [
@@ -18734,10 +18920,12 @@
       "document:02618",
       "formal/BookProofs.lean#well_founded_transfer_reconstructs_joint_derivation",
       "document:02623",
-      "review/preliminaries-founded-network.md"
+      "review/preliminaries-founded-network.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
-    "dependent_review": "review/preliminaries-founded-network.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02624",
@@ -18748,7 +18936,7 @@
       {
         "run": 1,
         "old": "14 فجميع صور استمرار فرض الخطوة 2 تسلب ح0 الذي فرض فعلياً في الخطوة 1 (بالاستناد إلى الخطوات 9 إلى 13).",
-        "new": "١٤ بتطبيق ١٣ على ح٠ يثبت اشتقاق حقه بجميع المصادر العاملة في النقل. وكل مجال يحفظ الأصول المثبتة وقواعد النقل المستوفية لمقدماتها يحفظ هذا الحق بالاستقراء على شجرة اشتقاقه؛ إذ يحفظ الحق الأصلي، ويحفظ المنقول بحفظ جميع مقدماته. ولح٠ أصل فعلي غير منقول متصل به: في فرع الأصل هو نفس الحق، وفي فرع النقل يُؤخذ أصل متصل بأحد مصادر النقلة ويضم طريقه إلى وصلة المصدر بالنتيجة. فيرد فرض سلب كل أصل في ٢ في هذا المسلك (١ و١٢ و١٣، تعريف أ ون)."
+        "new": "١٤ يلزم ثبوت ح٠ في التقويم الموافق من استلزامه عن تمام دليله، ويثبت سلب ح٠ في التقويم عينه من نتيجة الخطوة ١١ (تناقض، ١ و١١–١٣)."
       }
     ],
     "evidence": [
@@ -18758,10 +18946,12 @@
       "document:02623",
       "formal/BookProofs.lean#well_founded_actual_right_has_reaching_nontransferred_right",
       "document:02624",
-      "review/preliminaries-founded-network.md"
+      "review/preliminaries-founded-network.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحقيق النشر المتدرج واستيفاء شجرة مصادر الحق في الشبكة المتناهية مع حفظ منطوق القبليات",
-    "dependent_review": "review/preliminaries-founded-network.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02625",
@@ -18772,7 +18962,7 @@
       {
         "run": 1,
         "old": "15 فيثبت ح0 ويسلب ح0 من جهة كونه حق قبول مؤسساً في الشبكة نفسها (بالاستناد إلى الخطوتين 1 و14).",
-        "new": "١٥ لنفرض استلزام حق ح٠ من جميع الأصول ومواد النقل المثبتة، مع سلب كل أصل يمكن بلوغه من ح٠ في شبكة استناده (فرض خلف). نعين مجالًا لكل حق يتصل بأصل غير منقول إما بنفسه وإما بعلاقات النقل. كل أصل داخل هذا المجال ابتداءً. وكل نقلة ذات مقدمات غير خالية، إذا حصلت جميع مقدماتها في المجال، حصلت نتيجتها فيه: يؤخذ مصدر من مقدماتها ويضم طريق أصله إلى وصلة النقل. يصح هذا مهما بلغ عدد المقدمات، لأن فرض حصول جميعها يستوعب المصدر المختار. فيكون المجال حافظًا للأصول مغلقًا تحت كل قواعد النقل المفروضة، وينتفي ح٠ منه بفرض الخلف. فيلزم ثبوت ح٠ في كل مجال حافظ للمواد وانتفاؤه في هذا المجال بعينه (تناقض، تعريف أ وتعريف ن، المبرهنة ٤، ٨–١٤)."
+        "new": "١٥ طرفا التناقض هما حق ح٠ وسلبه في عين جهة المنح، والمادة المستقلة وقوانين المنح محفوظة في جانبي الاستنتاج (تحرير الخلف، ٣ و٧ و١٤)."
       }
     ],
     "evidence": [
@@ -18787,10 +18977,12 @@
       "document:02745",
       "document:02625",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02626",
@@ -18801,7 +18993,7 @@
       {
         "run": 1,
         "old": "16 وهذا محال (بالاستناد إلى قبلي -1 ت1، قبلي -1 ت2).",
-        "new": "١٦ في التسويغ بالمجموع، إما أن يكون للمجموع حق مستقل عن النقل بين أعضائه فيكون مصدرًا غير منقول في عين الجهة، وإما أن تكون جهته قاعدة نقل عاملة بمقدمات. فإن خلت مقدماتها كانت مادتها المثبتة أصلًا في الاستناد، وإن لم تخل دخلت في حكم ١٥ ولو كثرت. وأما تحقق جميع الحقوق محليًّا في شبكة بلا أصل فلا يحقق استلزامها من موادها، لأن مجال ١٥ يحقق المواد ويسلب الحق الذي لا يبلغ أصلًا (حصر بحسب مادّة المصدر، ١٥، تعريف أ ون)."
+        "new": "١٦ وهكذا يُردّ شق خلو شبكة التسويغ من أصل؛ أما شق وجود الأصل فيعيّن حقًّا فعليًّا بلا مصدر ناقل في عين الجهة وطريق اتصاله بح٠ (نتيجة، ٢ و٥ و١٥، تعريف أ)."
       }
     ],
     "evidence": [
@@ -18815,10 +19007,12 @@
       "document:02613",
       "document:02626",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02627",
@@ -18829,7 +19023,7 @@
       {
         "run": 1,
         "old": "17 فيسقط فرض خلو الشبكة من أ (بالاستناد إلى قبلي -1 ت3).",
-        "new": "١٧ إذا كان ح٠ مستلزمًا من مجموع الأصول ومواد النقل الداخلة في إلزامه، بطل فرض خلو شبكة استناده من أصل متصل به، بتطبيق ١٥ و١٦ دون افتراض تناهي الشبكة أو حسن تأسيس ترتيبها. ويُعرف حق الإلزام من جهة استلزامه، ويُعرف وقوع القبول من جهة حصوله؛ فلا يُجعل حصول الثاني شاهدًا على تمام مادة الأول (نتيجة، ٢ و١٥ و١٦)."
+        "new": "١٧ يقوم استخراج الأصل على استلزام الحق من تمام مادة الإلزام، ويقوم تعيين جهة الاستمداد على مطابقة الحواف للنقل الفعلي. تنبيه المصادرة. يُحفظ في التقويم دليل الحق وقواعده، ويُستنتج الحق بإعمال لزوم الدليل فيه (تحرير الاستناد، ١ و٣ و٧ و١٤)."
       }
     ],
     "evidence": [
@@ -18842,10 +19036,12 @@
       "formal/BookProofs.lean#well_founded_actual_right_has_reaching_nontransferred_right",
       "document:02627",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02628",
@@ -18856,7 +19052,7 @@
       {
         "run": 1,
         "old": "18 فيثبت وجود أ واحد على الأقل في كل شبكة تسويغ تؤسس حق قبول فعلياً (بالاستناد إلى الخطوات 1 إلى 17).",
-        "new": "١٨ لنفرض أن ح٠ يتعيّن من الأصول ومعادلات النقل التامّة مع خلوّ جهة استناده من أصل. نأخذ مجموعة ق تضم ح٠ وتخلو من الأصول ولكل نقلة نتيجتها فيها مقدّمة فيها، فيحفظ خارج ق الأصول والنقل. وتقاطع جميع المجالات الحافظة حل تام للمعادلات بحسب حفظه الأصول والنقل وانغلاق مجال نتائج النقلات المستوفية لمقدماتها فيه. وهو عين مجال الاشتقاقات المؤسسة: مجال الاشتقاقات حافظ، فيندرج التقاطع فيه؛ وكل اشتقاق مؤسس محفوظ في كل مجال حافظ بالاستقراء على شجرته، فيندرج مجال الاشتقاقات في التقاطع. فالتعيّن في كل حل تام يكافئ وجود الاشتقاق المؤسس بعينه. ولنفرض حقًا يخرج عن الفصل بين وجود هذا الاشتقاق وسلبه، فيثبت الفصل من قبلي ناقص ١، ق٣، ويلزم اندراجه في أحد الطرفين مع سلبهما، وهو خلف. فإذا تعيّن الحق في كل حل تام ثبت اشتقاقه في التقاطع، ومن ١٥ يبلغ أصلًا؛ وإن سلب اشتقاقه كان التقاطع نفسه شاهدًا على رفع تعيّنه. ولما خلا خارج ق من ح٠ خلا منه التقاطع فثبت ح٠ فيه بفرض التعين وانتفى فيه بفرض خلوّ جهة استناده من أصل (١٥–١٧، المبرهنة ٤، تعريف أ ون)."
+        "new": "١٨ يثبت الأصل غير المنقول داخل شبكة تسويغ كل حق يلزم من تمام دليل الإلزام به، وتتعيّن جهة اتصاله بالحق في نفس الشبكة (نتيجة، ١٦ و١٧)."
       }
     ],
     "evidence": [
@@ -18873,10 +19069,12 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
       "review/foundation-cut-reconstruction.md",
       "review/recovery-audit.md",
-      "review/explicit-division.md"
+      "review/explicit-division.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/explicit-division.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02629",
@@ -18887,7 +19085,7 @@
       {
         "run": 1,
         "old": "19 فثبتت التأسيسية في محل هذا الباب (بالاستناد إلى المبرهنة 3، المبرهنة 5، المبرهنة 6، المبرهنة 7).",
-        "new": "١٩ المبرهنة الثامنة: كل حقّ قبول فعليّ مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلًا غير منقول واحدًا على الأقلّ. وثبت في ١٥–١٨ امتناع خلوّ شبكة حقٍّ مستلزَم من الأصول ومواد النقل من أصل متصل به، إذ يلزم ثبوت الحق في كل مجال حافظ للمواد وانتفاؤه في المجال المغلق المنشأ في ١٥ (المبرهنات ٤–٧، ١٥–١٨)."
+        "new": "١٩ ثبتت التأسيسية لكل حق يثبته تمام دليل الإلزام في عين جهة منحه، ويجري الدليل على شبكة أسلافه بمجموع فروعها (نتيجة، ١١–١٨)."
       }
     ],
     "evidence": [
@@ -18900,10 +19098,12 @@
       "document:02629",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02701",
@@ -19134,17 +19334,17 @@
     "locator": "document:02759",
     "para_id": "421F8264",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أر:",
-        "new": ""
+        "new": "اعتراض أر: هل تجري المبرهنة بمجرد تحقق فعل إلزام؟ الجواب. للإلزام الفعلي حق يعمل به بحسب المبرهنة ١، ويثبت الأصل في المبرهنة ٨ عند استلزام الحق من تمام دليله (المبرهنة ٨، الخطوتان ١ و١٧)."
       },
       {
         "run": 2,
         "old": " الخلاصة قد تكون صحيحة فقط إذا وجد إلزام فعلي أصلاً. الجواب: نعم، والمبرهنة تأسيسية شرطية على مقام الإلزام. المبرهنة 2 تضيف أن كل نفي ملزم لوجود حق القبول يثبت في فعله حق قبول، ولذلك لا يستطيع اعتراض ملزم أن يقف خارج شرط المبرهنة.",
-        "new": "اعتراض أر: الخلاصة قد تكون صحيحة فقط إذا وجد إلزام فعلي أصلاً. الجواب، ١ حق القبول الفعلي في مقام الإلزام موضوع المبرهنة 8 كما في الخطوة 1. ٢ ووجود حقٍّ فعلي للمعترض لازم لو كان نفيه لكل ح ملزمًا بالفعل، كما في المبرهنة 2، الخطوات 3 إلى 6. ٣ لو جُعل ثبوت هذا الحق نفسه دليلاً على كونه أصلًا غير منقول، لاحتاج الاستدلال إلى شاهد سلب استمداده في الشبكة، بحسب حد أ والمبرهنة 8، الخطوتين 3 و17. فيبقى حكم الاعتراض منوطًا بعين ما ينفيه من وجود حق أو وجود أصل."
+        "new": ""
       }
     ],
     "evidence": [
@@ -19155,10 +19355,13 @@
       "document:02534",
       "document:02611",
       "document:02613",
-      "document:02627"
+      "document:02627",
+      "document:02759",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تعيين البرهان الذي يرد وجه الاعتراض ومحل عمومه المحفوظ",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02641",
@@ -19212,7 +19415,7 @@
       {
         "run": 1,
         "old": "9 وبذلك تكون هـ من الأصول الشرطية غير المنقولة في مقام الإلزام (بالاستناد إلى الخطوة 8).",
-        "new": "9 فثبت امتناع استمداد هـ صلاحيتها كلها من البرهان الموصوف في المبرهنة، فهو يستعمل حكمًا معينًا، ومن شرط هذا الاستعمال حفظ المقدار المبين في الخطوة 3. وتعيين حقّ قضية مقررة لهذه الوظيفة غير منقول من كل وجه موضع المبرهنة 13. (نتيجة، 1 إلى 8)."
+        "new": "٩ فحفظ تعيّن المحكوم عليه وجهة الحكم شرط مباشر في فعل الإلزام الذي يستعمله، ويُعرف هذا التقدم من نفس جهة عمله (نتيجة، ٤–٨)."
       }
     ],
     "evidence": [
@@ -19221,10 +19424,13 @@
       "document:02639",
       "document:02641",
       "document:02646",
-      "document:02680"
+      "document:02680",
+      "document:02647",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02650",
@@ -19399,17 +19605,20 @@
       {
         "run": 1,
         "old": "9 فتثبت ض أصلاً شرطياً غير منقول في مقام الإلزام (بالاستناد إلى الخطوات 1 إلى 8).",
-        "new": "9 فثبت حكم المبرهنة في الدليل الموصوف فيها، ويظل إثبات كون قضية ض ذات حق غير منقول من كل وجه موقوفًا على جهة ما يستمد منه حقها في الشبكة. (نتيجة، 7، 8، تعريف أ)."
+        "new": "٩ فامتناع الجمع بين الإلزامين المتقابلين في عين الجهة شرط في استقامة البرهان الملزم الذي يقع فيه هذا التقابل (نتيجة، ٣–٨)."
       }
     ],
     "evidence": [
       "document:02507",
       "document:02649",
       "document:02656",
-      "document:02657"
+      "document:02657",
+      "document:02658",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02668",
@@ -19420,7 +19629,7 @@
       {
         "run": 1,
         "old": "8 فيثبت ل أصلاً شرطياً غير منقول في مقام كل استدلال (بالاستناد إلى الخطوات 1 إلى 7).",
-        "new": "8 فثبت أن أصل ل لا يستمد صلاحيته بتمامها من استدلال لا يستعمل أي لزوم، ولا يتعين من هذا القدر حكمُ صلاحية نوع معين من اللزوم إذا برهن عليه بنوع آخر مستقل في جهة اعتماده. (نتيجة، 2 إلى 7، تعريف ل)."
+        "new": "٨ فعمل علاقة الاستتباع شرط في فعل الاستدلال من حيث هو انتقال من دليل إلى مدلول، ويثبت سبقها على الاحتجاج بذلك الفعل (نتيجة، ٣–٧)."
       }
     ],
     "evidence": [
@@ -19431,10 +19640,13 @@
       "document:02664",
       "document:02665",
       "document:02666",
-      "document:02667"
+      "document:02667",
+      "document:02668",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02678",
@@ -19445,7 +19657,7 @@
       {
         "run": 1,
         "old": "8 فيثبت ع أصلاً شرطياً غير منقول في مقام التمييز البرهاني (بالاستناد إلى الخطوات 1 إلى 7).",
-        "new": "8 فثبت أن ع لا يستمد صلاحيته كلها من برهان لا يستعمل أي معيار للتمييز بين القبول والرد، إذ يسقط فيه ما به يتعين ترجيح قبوله. وحكمُ انتقال الحق من معيار إلى معيار معيّن يتبع دليله في تلك الجهة. (نتيجة، 2 إلى 7، تعريف ع)."
+        "new": "٨ فتمييز جهة رجحان القبول عن الرد شرط في كل فعل تمييز برهاني يتحقق به الإلزام (نتيجة، ٣–٧)."
       }
     ],
     "evidence": [
@@ -19456,10 +19668,13 @@
       "document:02674",
       "document:02675",
       "document:02676",
-      "document:02677"
+      "document:02677",
+      "document:02678",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02686",
@@ -19519,7 +19734,7 @@
       {
         "run": 1,
         "old": "8 فثبتت المبرهنة 13 (بالاستناد إلى المبرهنة 9، المبرهنة 10، المبرهنة 11، المبرهنة 12).",
-        "new": "٨ المطلوب تمام المبرهنة ١٣ على عمومها الوارد في صدرها. (موضع التحقيق، المبرهنات ٩–١٢، وحدّ أ)."
+        "new": "٨ فثبت أن البرهان الذي يطلب إثبات حكم على إحدى هذه الوظائف يستعمل قدرها الذي تقوم به جهة إلزامه، وتُعرف حجة قبول ذلك الحكم من مادتها (نتيجة، ٢–٧)."
       }
     ],
     "evidence": [
@@ -19531,10 +19746,13 @@
       "document:02680",
       "document:02686",
       "document:02687",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:02688",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02690",
@@ -19545,17 +19763,20 @@
       {
         "run": 1,
         "old": "كون هذه الأصول غير منقولة في شرط الإلزام لا يعني أن جميع تطبيقاتها الجزئية معصومة، ولا أنها تكشف وحدها عن كل حقيقة خارجية. المعنى أن فعل البرهنة الملزمة يستعملها قبل أن يستطيع إقامة نقل برهاني عليها.",
-        "new": "ثبوت وظيفة من وظائف التعيّن واللزوم والمعيار في البرهان يُفحَص في عين الاستعمال، وصحة قضية مصوغة في وصف الوظيفة تُفحَص في عين دليلها. وأما إثبات حق تلك القضية بغير نقل في مجموع الشبكة فموضوعه المعين في المبرهنة 13، الخطوتين 7 و8؛ وتبقى تطبيقات الوظائف على الخارج تابعة لشاهد الانطباق في كل مورد، كما في قبلي 1 القسم الثاني المبرهنة 20."
+        "new": "تتعيّن رتبة الوظيفة العاملة من دخولها في قوام فعل البرهنة. وعند إقامة حق قبول لقضية في صلاحية تلك الوظيفة يُفحص هذا الحق في جهة دليله، ويجري حكم المبرهنة ٨ على ما يستلزمه تمام ذلك الدليل."
       }
     ],
     "evidence": [
       "document:02687",
       "document:02688",
       "document:01883",
-      "document:01893"
+      "document:01893",
+      "document:02690",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة حجة الشرط الوظيفي لعين منطوق المبرهنة وفصلها عن دعوى عدم النقل",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02631",
@@ -19566,7 +19787,7 @@
       {
         "run": 1,
         "old": "النقل قد يكثر، وقد يطول، وقد يكون ذا فروع كثيرة، ولا يغير ذلك المبرهنة 8؛ لأن المحمول هو لزوم دخول حق قبول غير منقول في الشبكة، لا تعيين عدد الوسائط.",
-        "new": "النقل قد يكثر وقد يطول وقد يكون ذا فروع كثيرة. ومطلوب المبرهنة 8 ثابت بلفظه في هذه الصور كلها، وهو لزوم دخول حق قبول غير منقول في الشبكة. مسلك الخطوات 12 إلى 14 يعمل في فروع النقل التي ثبت ترتيب مصادرها، ولا يُعيّن مجرد عدد الوسائط ذلك الترتيب."
+        "new": "قد تتعدد موارد النقل وتتفرع مساراته. ومناط استخراج الأصل أن يستلزم تمام الدليل الحق مع حفظ جهات المنح، فيتناول الفحص جميع الأسلاف في عين تلك الجهة (المبرهنة ٨، الخطوات ٣ و١٢ و١٨)."
       }
     ],
     "evidence": [
@@ -19574,10 +19795,13 @@
       "document:02622",
       "document:02623",
       "document:02624",
-      "document:02627"
+      "document:02627",
+      "document:02631",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02633",
@@ -19588,7 +19812,7 @@
       {
         "run": 1,
         "old": "المبرهنة 8 لا تجعل كل مقدمة أولية، بل تثبت أن النقل المحض غير كاف، وأن شبكة الإلزام الفعلي تحتاج على الأقل إلى حق قبول لا يستمد حقه من نقل آخر داخل الشبكة.",
-        "new": "يقوم مطلوب المبرهنة 8 على أن شبكة الإلزام الفعلي تحتاج على الأقل إلى حق قبول لا يستمد حقه من نقل آخر داخل الشبكة. والمبرهنات 5 و6 و7 ترد كفاية مجرد النقل بوجوهه المذكورة فيها. ويعيّن برهان المبرهنة 8 في الخطوات 12 إلى 17 موضع الانتقال من هذه النتائج إلى إثبات الأصل بالفعل."
+        "new": "يتحقق الأصل في حق غير منقول في شبكة الدليل التام، ويعمل النقل في سائر المشاركات بحسب مأخذ كل حق (المبرهنة ٨، الخطوات ١٦–١٩)."
       }
     ],
     "evidence": [
@@ -19597,10 +19821,13 @@
       "document:02599",
       "document:02610",
       "document:02622",
-      "document:02627"
+      "document:02627",
+      "document:02633",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02710",
@@ -19611,7 +19838,7 @@
       {
         "run": 1,
         "old": "النتيجة المركزية لقبلي 2 هي: كل إلزام عقلي فعلي يملك حق قبول، وكل حق قبول إمّا منقول أو غير منقول، والنقل لا يولّد حق قبول من غير حق سابق، والدور المحض لا ينشئ الحق الذي يدور فيه، والتسلسل النقلي المحض لا ينشئ حقاً من مجرد تأجيل المصدر، والوقف بلا حق قبول لا يلزم، فيلزم وجود أصل غير منقول في كل شبكة تسويغ فعلي.",
-        "new": "المطلوب المركزي لقبلي ٢: وجود أصل غير منقول في كلّ شبكة تسويغ فعليّ. وموادّ البرهان حقّ القبول، وقسمة المنقول وغير المنقول، وامتناع توليد الحقّ بالنقل المحض، وامتناع تأسيسه بالدور المحض أو التسلسل النقليّ المحض، وفساد الوقف بلا حقّ. (المبرهنات ١–٨؛ تحقيق الاستيعاب في المبرهنة ٨)."
+        "new": "النتيجة المركزية لقبلي ٢: كل إلزام عقلي فعلي يعمل بحق قبول، والنقل يقتضي حق مصدره في عين جهة الاستمداد. فإذا استلزم تمام دليل الإلزام حقَّ القبول وجب في شبكة تسويغه أصل غير منقول. ويثبت قصور الدور المحض والتسلسل النقلي المحض عن استلزام الحق من علاقات النقل وحدها، ويمتنع النقل عن موضع بلا حق (المبرهنات ١ و٤ و٧ و٨ و١٤)."
       }
     ],
     "evidence": [
@@ -19625,21 +19852,24 @@
       "document:02617",
       "document:02622",
       "document:02627",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:02710",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02732",
     "para_id": "2D5A915E",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ش: الأصل غير المنقول قد يكون خاطئاً. الجواب: المبرهنة 8 تثبت بنية التسويغ، ولا تجعل كل دعوى تدعي الأصالة صحيحة. تعيين أي أصل بعينه يحتاج فحصاً بحسب ع وض ول وبحسب المجال. والمبرهنات 9 إلى 13 تعين أصولاً شرطية ",
-        "new": "اعتراض ش: الأصل غير المنقول قد يكون خاطئاً. الجواب، ١ وصف الحق بعدم النقل يتعلق باستمداده في شبكة معينة بحسب حد أ. ٢ وصف الحكم بالمطابقة يتعلق بتمام شاهد الانطباق، كما في قبلي 1 القسم الثاني المبرهنة 20. ٣ ثبوت أحد الوصفين في مورد لا يعيّن الآخر من جهته؛ فمن أراد إبطال أصل معين بالخطأ فليقم شاهد الخطأ في عين متعلق الحكم، ومن أراد نفي أصل كل حق فعلي فمحل فحصه المبرهنة 8."
+        "new": "اعتراض ش: قد يخطئ من يدعي أن حقه غير منقول. الجواب. يُمتحن تعيّن الحق في مادة دليله، ويُفحص ورود النقل على عين جهته. والمبرهنة ٨ تستخرج أ لحق يلزم من تمام تلك المادة وتعين موضعه في شبكة تسويغه."
       },
       {
         "run": 2,
@@ -19657,62 +19887,71 @@
       "document:01893",
       "document:02507",
       "document:02610",
-      "document:02627"
+      "document:02627",
+      "document:02732",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02736",
     "para_id": "336FE5E8",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ذ: الأصل غير المنقول نفسه يحتاج حق قبول، فيبدأ تسلسل جديد. الجواب: أ لا يعني غياب حق القبول، بل هو حق قبول لا يستمد حقه بواسطة ن من قضية أسبق. طلب نقل أسبق لأصل كل حق يعيد فرض أن كل ح منقول، وهو الفرض الذي ردته المبرهنة 8 (بالاستناد إلى المبرهنة 8).",
-        "new": "اعتراض ذ: الأصل غير المنقول نفسه يحتاج حق قبول، فيبدأ تسلسل جديد. الجواب، ١ فعلية حق أ داخلة في حده قبل الحكم بسلب النقل. ٢ فإذا ثبت في مورد حقه وثبت سلب استمداده من كل مصدر بحسب المبرهنة 8 الخطوة 13، ففرض أنه يستمده من مصدر ناقل يجمع ثبوت النقل وسلبه في الشبكة والجهة نفسيهما. ٣ وأما دعوى أن كل حق فعلي منقول ومنها حق يطلب تعيين أ فيه، فموضع اختبارها المبرهنة 8 الخطوة 17."
+        "new": "اعتراض ذ: الأصل غير المنقول نفسه يحتاج حق قبول. الجواب. ثبوت الحق للأصل مأخوذ في تعريف أ. ويثبت عدم استمداده من حق سابق في عين الشبكة كما في المبرهنة ٨، الخطوات ٤–١٦، مع ثبوت حقه الفعلي."
       }
     ],
     "evidence": [
       "document:02507",
       "document:02623",
-      "document:02627"
+      "document:02627",
+      "document:02736",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02737",
     "para_id": "66D3C561",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ض: يمكن أن توجد عدة أصول غير منقولة لا أصل واحد. الجواب: المبرهنة 8 تثبت وجود واحد على الأقل، ولا تثبت وحدته العددية. تعدد الأصول متوافق مع المحمول المركزي.",
-        "new": "اعتراض ض: يمكن أن توجد عدة أصول غير منقولة لا أصل واحد. الجواب، ثبوت فرد واحد يحقق الكم المطلوب في المبرهنة 8 بحسب منطوقها، ولا يسلب ثبوت فرد آخر من الجهة نفسها. وعين الشاهد في الخطوة 14 من المبرهنة 8 يختبر وجود أصل في الشبكة بحسب حد أ، دون استعمال انحصار مصادر الحق في أصل واحد."
+        "new": "اعتراض ض: يمكن أن توجد عدة أصول. الجواب. تثبت المبرهنة ٨ وجود أصل واحد على الأقل لحق يلزم من تمام الدليل، ويتعيّن عدد الأصول بحسب ما يعمل في شبكة تسويغه."
       }
     ],
     "evidence": [
       "document:02507",
       "document:02610",
       "document:02623",
-      "document:02624"
+      "document:02624",
+      "document:02737",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02738",
     "para_id": "6547FABE",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ظ: يمكن أن تختلف الأصول بين مجالات البرهنة. الجواب: المبرهنة 8 تثبت لزوم أصل غير منقول في كل شبكة إلزام. أمّا تعيين المادة الخاصة بكل مجال فمسألة لاحقة. المبرهنات 9 إلى 13 تعين شروطاً مشتركة لفعل الإلزام نفسه.",
-        "new": "اعتراض ظ: يمكن أن تختلف الأصول بين مجالات البرهنة. الجواب، ١ محل المبرهنة 8 أصل في شبكة تسويغ الحق المعين. ٢ اختلاف تعيين الأصل يجامع ثبوت أصل لكل حق على جهة الكم في منطوق المبرهنة، ولا يقدح فيه بمجرده. ٣ الضرورات الوظيفية التي تبدأ بها المبرهنات 9 إلى 12 تحفظ في مواردها بحسب أدلتها، ويعاد فيها تعيين جهة استناد كل وظيفة كما في المبرهنة 13، الخطوتين 7 و8."
+        "new": "اعتراض ظ: يمكن أن تختلف الأصول بين مجالات البرهنة. الجواب. يُعرف كل أصل من جهة تسويغ الحق ومادة إلزامه كما في المبرهنة ٨. وتُعرف وظائف الإلزام المشتركة من قيام كل فعل بجهته في المبرهنات ٩–١٣."
       }
     ],
     "evidence": [
@@ -19722,36 +19961,42 @@
       "document:02668",
       "document:02678",
       "document:02687",
-      "document:02688"
+      "document:02688",
+      "document:02738",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02757",
     "para_id": "7EC761D7",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أص",
-        "new": ""
+        "new": "اعتراض أص: لماذا يسمى هذا تأسيسية؟ الجواب. لأن حق القبول الذي يستلزمه تمام دليل الإلزام به يحتاج في شبكة تسويغه إلى حق قبول غير منقول، كما ثبت في المبرهنة ٨."
       },
       {
         "run": 2,
         "old": ": لماذا يسمى هذا تأسيسية. الجواب: لأن كل شبكة إلزام فعلي تحتاج بحسب المبرهنة 8 إلى حق قبول لا يستمد حقه من نقل أسبق داخل الشبكة، وهو وظيفة الأساس في رتبة التسويغ.",
-        "new": "اعتراض أص: لماذا يسمى هذا تأسيسية. الجواب، الاسم واقع على المطلوب الذي تقرره المبرهنة 8: في شبكة تسويغ كل حق فعلي مستعمل في الإلزام البرهاني أصل غير منقول واحد على الأقل. ومعنى الأصل من حد أ، ومادة إثباته وحدود ما ثبت من المسالك في المبرهنة 8، الخطوات 12 إلى 19."
+        "new": ""
       }
     ],
     "evidence": [
       "document:02507",
       "document:02610",
       "document:02622",
-      "document:02629"
+      "document:02629",
+      "document:02757",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02765",
@@ -19762,7 +20007,7 @@
       {
         "run": 1,
         "old": "امتناع الدور والتسلسل في هذا الباب لم يوضع مسلمة. المبرهنة 5 أثبتت عدم كفاية الدور المحض، والمبرهنة 6 أثبتت عدم كفاية التسلسل النقلي المحض، ثم استعملتهما المبرهنة 8 لإثبات لزوم الأصل غير المنقول.",
-        "new": "المبرهنة 5 تثبت عدم كفاية الدور المحض، والمبرهنة 6 تثبت عدم كفاية التسلسل النقلي المحض. وتُعمل النتيجتان في المبرهنة 8 عند اختبار كفاية الوصلات، ويستند إثبات أصل فعلي في المسلك المحرَّر فيها إلى ترتيب مصادر الحق وثبوت حصرها. (المبرهنة 8، الخطوات 9 و10 و12 إلى 17)."
+        "new": "يتعيّن قصور النقل المحض من حفظ شروطه في تقويم سلب الحقوق (المبرهنة ١٤). ويثبت الأصل في المبرهنة ٨ بتطبيق نزع الحقوق على تمام الأسلاف في عين جهة المنح وبإعمال لزوم الحق من تمام الدليل."
       }
     ],
     "evidence": [
@@ -19771,10 +20016,13 @@
       "document:02619",
       "document:02620",
       "document:02622",
-      "document:02627"
+      "document:02627",
+      "document:02765",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "مطابقة الإحالة اللاحقة لما ثبت من دليل التأسيس مع حفظ عين الدعوى المحال إليها",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02797",
@@ -19825,17 +20073,19 @@
       {
         "run": 1,
         "old": "11 ا اما داخل تمام ما يعمل به س او خارج عنه مع استعمال س له (حصر).",
-        "new": "١١ لنأخذ أ المستعمل بالفعل في تسويغ ق. نفصل بين دخوله في تمام ما يعمل به س وسلب دخوله، في عين جهة التسويغ. وبرهان تمام الحصر أن فرض أ ثالثًا خارج الطرفين يقتضي سلب الدخول وسلب سلب الدخول، مع الفصل المبرهن لكل قضية في قبلي ناقص ١، ق٣، فيلزم اندراجه في أحد الطرفين وسلب اندراجه فيه. والحكم على الداخل والخارج هنا حكم على مادة الاستعمال بعينها (حد تمام البنية في الملحوظة الأولى، ١٠، قبلي ناقص ١، ق٣)."
+        "new": "١١ وليكن ح٠ حقًّا يعمل به الفعل، ويستلزمه تمام دليل الإلزام، وليكن أ الأصل المتصل به من الخطوة ١٠ (تعيين مورد الإغلاق التأسيسي، ١ و١٠)."
       }
     ],
     "evidence": [
       "document:02773",
       "document:02816",
       "document:02817",
-      "review/explicit-division.md"
+      "review/explicit-division.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/explicit-division.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02819",
@@ -19846,15 +20096,18 @@
       {
         "run": 1,
         "old": "13 استعمال س له معناه توقف ح ق عليه من جهة التسويغ (بالاستناد الى ت ا، ت ن).",
-        "new": "13 أ الذي يتناوله الفرض هو المستعمَل فعلاً في تسويغ ق، فيثبت ما به دخوله في تمام ذلك التسويغ بمقتضى حدّ التمام (خطوة، الخطوة 12 والملحوظة الأولى)."
+        "new": "١٣ إمّا أن يكون ح٠ نفسه هو الأصل، وإمّا أن يكون المسار من أ إليه مشتملًا على نقلة واحدة على الأقل (حصر، ١١)."
       }
     ],
     "evidence": [
       "document:02773",
-      "document:02818"
+      "document:02818",
+      "document:02819",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02821",
@@ -19865,15 +20118,18 @@
       {
         "run": 1,
         "old": "15 فيلزم ان يكون تمام س تاما من جهة التسويغ وغير تام من الجهة نفسها (بالاستناد الى الخطوة 12، الخطوة 13، الخطوة 14).",
-        "new": "15 ثبت دخول عين أ من جهة وقوع استعماله في التسويغ في الخطوة 13، وسُلِب دخوله من الجهة نفسها في الخطوة 14، فيجتمع الطرفان المتناقضان (خطوة، الخطوتان 13 و14)."
+        "new": "١٥ وفي الثاني كل نقلة من مصدر إلى حق في التمام تُدخل مصدرها في التمام؛ لأن النقلة تستعمله في عين ما تولد من جهته (خطوة، ٣ و٩، تعريف ن)."
       }
     ],
     "evidence": [
       "document:02819",
-      "document:02820"
+      "document:02820",
+      "document:02821",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02823",
@@ -19884,17 +20140,20 @@
       {
         "run": 1,
         "old": "17 اذن ا داخل تمام ما يعمل به س (بالاستناد الى الخطوة 11، الخطوة 16).",
-        "new": "17 إذن أ داخل تمام ما يعمل به س من حيث قيام هذا التسويغ باستعماله، ومادة الدخول الموجبة هي عين الاستعمال الثابت في جهة الدعوى (نتيجة، الخطوة 13 ورد فرض الخطوة 12 في الخطوتين 15 و16)."
+        "new": "١٧ فيدخل أ في التمام في الشق الثاني أيضًا، ويقع التناقض مع فرض خروجه في عين جهة الاستعمال (خلف ونتيجة، ١٢–١٦)."
       }
     ],
     "evidence": [
       "document:02818",
       "document:02819",
       "document:02821",
-      "document:02822"
+      "document:02822",
+      "document:02823",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02833",
@@ -20424,17 +20683,17 @@
     "locator": "document:02942",
     "para_id": "3720A439",
     "status": "approved",
-    "kind": "objection_reply",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "ا",
-        "new": ""
+        "new": "اعتراض م: بالوقف الاعتباطي. الجواب. الأصل حق فعلي له مادة في جهة دليله ويتعين بعد رد ورود النقل على عين جهته. ومجرد قطع البحث عند قول بلا حق يبطل شرط النقل، كما في المبرهنة ٧ من قبلي ٢. وتعمل المبرهنة ٨ في الحق الذي يستلزمه تمام دليل الإلزام."
       },
       {
         "run": 2,
         "old": "عتراض م: بالوقف الاعتباطي لنفرض غ مجرد وقف تعسفي عند ا (هذا هو فرض الخلف لنقيض المطلوب). ا اما اختير بلا موجب مع امكان طلب ح اسبق منه او ثبت ان كل طلب برهان له يستعمله قبل انتاجه (حصر). الاول هو الوقف بلا موجب وقد سقط والثاني هو ما ثبت لهـ وض ول وع فكونه غير منقول معلول لكون فعل النقل نفسه متقوما به (بالاستناد الى ت هـ، ت ض، ت ل، ت ع).",
-        "new": "اعتراض م في الوقف الاعتباطي. ١ إذا خلت الوقفة من حقّ قبول فعلي، امتنع نقل الحق من مادتها بحسب حد ن والمبرهنة 7 من قبلي 2، وهو مورد القسم الأول الخطوة 9. ٢ وإذا ثبت الحق بالفعل وثبت سلب استمداده بالنقل داخل الشبكة، صدق أ بحده، ويُفحص ثبوت الحق وثبوت سلب النقل كلٌّ في مأخذه. ٣ ردّ الوقف المجرد وافتراض عمل وظيفة في نفس الدليل لا ينتجان وحدهما حقًّا غير منقول في الشبكة. موضع هذا الوجود م5، وموضع دخول ما عُمِل به من أصل إن ثبت القسم الأول الخطوات 12 إلى 17."
+        "new": ""
       }
     ],
     "evidence": [
@@ -20443,10 +20702,13 @@
       "document:02779",
       "document:02815",
       "document:02818",
-      "document:02823"
+      "document:02823",
+      "document:02942",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02948",
@@ -20489,7 +20751,7 @@
       {
         "run": 1,
         "old": "1 لتكن ر مجموعة الوظائف التي ثبت ان تفترض لزوم كل الزام وهي هـ وض ول وع وح مع انتهاء النقل الى ا (بالاستناد الى ت هـ، ت ض، ت ل، ت ع، ت ح، ت ا).",
-        "new": "1 لتكن ر مجموعة الوظائف التي يتناولها البحث في لزوم كل إلزام، وهي هـ وض ول وع وح مع انتهاء النقل إلى أ. مدار الخمسة الأولى على حدودها ووجوه استعمالها المثبتة، وموضع إثبات الانتهاء م5 (تعيين محل الدعوى، م1 إلى م5 وحدّ ح)."
+        "new": "١ لتكن ر مجموعة الوظائف التي يقوم بها الإلزام، من تعيين القضية وجهة الحكم، ومنع الإلزامين المتقابلين في تلك الجهة، وتمييز الرجحان، والاستتباع، وحق القبول (فرض وتعيين للمجال، هـ وض وع ول وح)."
       }
     ],
     "evidence": [
@@ -20498,10 +20760,13 @@
       "document:02776",
       "document:02777",
       "document:02778",
-      "document:02779"
+      "document:02779",
+      "document:02867",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي ٣ مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-proof-revision.md"
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02900",
@@ -68257,15 +68522,16 @@
     "formatting_policy": "regular-proof-prose-v1",
     "evidence": [
       "document:02845",
-      "review/preliminaries-three.md"
+      "review/preliminaries-three.md",
+      "review/preliminaries-two-grant-provenance-draft.md"
     ],
     "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
-    "dependent_review": "review/preliminaries-three.md",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
     "runs": [
       {
         "run": 1,
         "old": "14 اذن يوجد في كل فعل استدلال تمام رتبي يقف عنده حق استعمال اللزوم (بالاستناد الى الخطوة 8، الخطوة 9، الخطوة 10، الخطوة 11، الخطوة 12، الخطوة 13).",
-        "new": "١٤ فتعيّنت جهة اللزوم في تمام المستعمل بالخطوة ٧ وتعيّن مأخذ الحق في جهة الاحتجاج بجواز القاعدة بالخطوات ١٠–١٣. ويقع أصل الحق المستعمل في تمام الشبكة التي منحت حق استعمالها (نتيجة، ٧ و١٠–١٣، م٥)."
+        "new": "١٤ فتعيّن اللزوم العامل في تمام المستعمل بالخطوة ٧. وثبت دخول أصل حق استعمال القاعدة حيث يلزم هذا الحق من تمام دليله، بمقتضى حفظ طريق المنح في الخطوتين ١٢ و١٣ (نتيجة، ٧ و١٠–١٣)."
       }
     ]
   },
@@ -68286,6 +68552,866 @@
         "run": 1,
         "old": "15 وهذا هو الاغلاق اللزومي المقصود (بالاستناد الى الخطوة 14).",
         "new": "١٥ وهذا هو الإغلاق اللزومي في جهة الاستتباع العامل، وتجري حجة الإغلاق التأسيسي على حق استعمال القاعدة من جهة تسويغه (نتيجة، ٧ و١٤، ت غد والقسم الأول)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02426",
+    "para_id": "362EE020",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02426",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تنويه في جهة الاستناد إلى قبلي 1: ثبت في قبلي 1 القسم الأول أن الحكم البرهاني يحتاج قانون تعيين منضبطاً (بالاستناد إلى قبلي 1 القسم الأول ت1)، وأن إثبات عين أحد طرفي القسمة بعد رد الآخر لا يصح قبل ثبوت استيعاب القسمة (بالاستناد إلى قبلي 1 القسم الأول المبرهنة 3، قبلي 1 القسم الأول المبرهنة 4). وثبت في قبلي 1 القسم الثالث أن الدور المحلي الذي يعيد المادة إلى اسمها يسقط استقلالها، وأن التسلسل الذي يمنع تحقق النشر يسقط وصف الحذف المدعى، من غير تحويل ذلك إلى مذهب عام في كل تبرير (بالاستناد إلى قبلي 1 القسم الثالث المبرهنة د1، قبلي 1 القسم الثالث المبرهنة د2). وهذه النتائج تستعمل هنا في ضبط صورة الاعتماد فقط، أمّا لزوم الأصل غير المنقول لحق القبول فيثبت في هذا الباب نفسه.",
+        "new": "تنويه في جهة الاستناد إلى قبلي ١: يستعمل هنا تعيّن جهات الحكم وتمام الحصر وفق القسم الأول، وضبط رتبة الاعتماد في القسم الثالث. وأصل الحق الذي يلزم من تمام الدليل يثبت في هذا الباب من فحص علاقات المنح في عين جهة الإلزام."
+      }
+    ]
+  },
+  {
+    "locator": "document:02429",
+    "para_id": "63CB8F66",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02429",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تنويه في معنى التأسيسية هنا: المحمول المراد إثباته هو: كل حق قبول فعلي مستعمل في إلزام برهاني إمّا غير منقول في سلسلة ذلك الإلزام، وإمّا منقول عن حق قبول أسبق، والنقل المحض لا يولّد حق القبول من غير حق قبول سابق، ولذلك لا يكون الدور المحض ولا التسلسل المحض ولا الوقف بلا موجب مصدراً كافياً لحق قبول فعلي. فوجود حق قبول فعلي يستلزم في شبكة تسويغه أصلاً واحداً على الأقل لا يستمد حقه بواسطة النقل من قضية أسبق في تلك الشبكة.",
+        "new": "تنويه في معنى التأسيسية هنا: إذا استلزم تمام دليل الإلزام حقَّ القبول، فله في شبكة تسويغه أصل غير منقول. ويُفحص الاستلزام بحفظ المواد المستقلة وقوانين المنح في الجهة نفسها، ثم بتقويم ما يمكن سلبه من الحقوق دون إخلال بتلك المواد والقوانين. ويُميَّز حق القبول الفعلي في ذلك التقويم من لزومه عن تمام الدليل."
+      }
+    ]
+  },
+  {
+    "locator": "document:02573",
+    "para_id": "62AD72FA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02573",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة: امتناع الدور هنا ليس مسلمة سابقة. الذي ثبت هو عدم كفاية الدور المحض لتوليد حق قبول. فإذا دخل حق قبول غير دائري في الدورة أمكن انتقاله خلالها، ويكون ذلك الحق أصلاً غير منقول بالنسبة إلى الدورة.",
+        "new": "يعمل النقل الدائري بقدر ما يتحقق حق مصدره. ويُستدل على مضمون المبرهنة بفحص التقويم الذي يحفظ علاقات النقل في الخطوتين ٣ و٦."
+      }
+    ]
+  },
+  {
+    "locator": "document:02579",
+    "para_id": "35183060",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02579",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 وكل نقل يتوقف على حق قبول فعلي للمقدمة التي ينقل عنها (بالاستناد إلى المبرهنة 4).",
+        "new": "٣ وجود مادة المصدر هو شرط إعمال النقل بالنسبة إلى كل وصلة في السلسلة (خطوة، ٢، المبرهنة ٤)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02580",
+    "para_id": "7C04B241",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02580",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 إذن ح1 لا يثبت من ح2 إلا إذا كان لح2 حق قبول (بالاستناد إلى الخطوتين 2 و3).",
+        "new": "٤ ولتكن جهة الاحتجاج هي جميع تلك القواعد، بحيث يُحفظ في التقويم كل حكم منها بموضوعه وشرطه (تحرير المستند، ١–٣)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02581",
+    "para_id": "5B377095",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02581",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 وح2 لا يثبت من ح3 إلا إذا كان لح3 حق قبول (بالاستناد إلى الخطوتين 2 و3).",
+        "new": "٥ خذ تقويمًا يُسلب فيه حق القبول عن كل موضع تتناوله تلك القواعد مع حفظ صيغها (فرض اختبار الاستلزام، ٤)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02582",
+    "para_id": "78E6DF77",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02582",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 وهذا الحكم يتكرر في كل رتبة من السلسلة (بالاستناد إلى الخطوتين 4 و5).",
+        "new": "٦ افحص قاعدة اعتباطية من القواعد. إمّا أن تُفترض لها مادة مصدر صالحة للنقل في هذا التقويم، وإمّا أن تنتفي عنها تلك المادة (حصر، ٣ و٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02596",
+    "para_id": "64313172",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02596",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة: المبرهنة 6 لا تقول إن كل سلسلة تفسيرية أو سببية أو معرفية متناهية. المحمول أدق: سلسلة النقل التسويغي المحض التي لا تحتوي أي حق غير منقول لا تنتج حق قبول فعلياً من مجرد النقل. فإذا احتوت السلسلة اللانهائية حقوقاً قائمة من غير النقل، فقد ثبت أ ولم تعد مثالاً على النقل المحض.",
+        "new": "مناط المبرهنة حفظ قواعد النقل في تقويم مشترك مع سلب الحقوق من جهة النقل المحض. ويعمل مأخذ مستقل للحق بحسب حكمه في تقويم مجموع مواد الدليل (الخطوات ٥–١٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02608",
+    "para_id": "5018C5C8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02608",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم السادس في المبرهنة الرئيسة للتأسيسية.",
+        "new": "القسم السادس في ضرورة الأصل غير المنقول في دليل الإلزام التام."
+      }
+    ]
+  },
+  {
+    "locator": "document:02610",
+    "para_id": "7CA6D1D7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02610",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل حق قبول فعلي مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل.",
+        "new": "كل حق قبول فعلي يستلزمه تمام دليل الإلزام به يشتمل تسويغه في عين جهة المنح على أصل غير منقول."
+      }
+    ]
+  },
+  {
+    "locator": "document:02611",
+    "para_id": "26CD1F77",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02611",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض ح0 حق قبول فعلياً مستعملاً في إلزام برهاني (فرض).",
+        "new": "١ ليكن ح٠ حق قبول فعليًّا يستلزمه تمام دليل الإلزام به. فكل تقويم مطابق لقوانين منحه في شبكة أسلافه، يحفظ المواد المستقلة في عين الجهة وما بقي من الحقوق الفعلية، يثبت فيه ح٠ (فرض وتعيين لجهة اللزوم، ح ول ون)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02612",
+    "para_id": "263CE389",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02612",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ولنفرض أن شبكة تسويغ ح0 لا تحتوي أي أ (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "٢ ولنفرض خلوّ شبكة تسويغ ح٠ في جهة منحه من أصل غير منقول (فرض الخلف، تعريف أ)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02680",
+    "para_id": "50C3A331",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02680",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الأصول هـ وض ول وع لا تستمد أصل صلاحيتها الإلزامية من نقل أسبق؛ لأن كل نقل يراد لإثبات واحد منها يستعمله في شرط إمكان ذلك النقل.",
+        "new": "تعمل وظائف هـ وض ول وع في الشروط التي يتوقف عليها فعل الإلزام، ويثبت تقدم الوظيفة العاملة في برهان يتوقف عليها لإثبات حكم يتناولها."
+      }
+    ]
+  },
+  {
+    "locator": "document:02733",
+    "para_id": "06878BC2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02733",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ت: التأسيسية تخلط بين كون الشيء شرطاً للجدل وبين كونه صادقاً. الجواب: محل البرهان هو شرط الإلزام العقلي نفسه. المبرهنات 9 إلى 13 تثبت أن إنكار الأصول بوصفها شروطاً للإلزام يستخدمها في فعل الإنكار الملزم. ولا ينتقل المتن من ذلك وحده إلى دعوى مطابقة خارجية شاملة.",
+        "new": "اعتراض ت: كون الشيء شرطًا للجدل لا يكفي لإثبات صدقه. الجواب. شروط وظائف الإلزام تستخرج من جهة قيام الفعل بها في المبرهنات ٩–١٣. وحق قبول قضية تصف إحدى تلك الوظائف يُبحث في مادة دليله وجهة انطباقه."
+      }
+    ]
+  },
+  {
+    "locator": "document:02739",
+    "para_id": "156B496E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02739",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض غ: التأسيسية هنا أضعف من التأسيسية المعرفية التقليدية. الجواب: المحمول المثبت محدد: كل حق قبول فعلي في شبكة إلزام لا يمكن أن يكون ثمرة نقل محض إلى غير أصل. كل دعوى أقوى عن جميع المعتقدات أو جميع المعارف تحتاج تحديداً مستقلاً. ولا يؤثر ذلك في صحة المحمول المثبت هنا.",
+        "new": "اعتراض غ: هل يلزم تعميم التأسيسية على جميع المعتقدات؟ الجواب. يتعلق الدليل بحق القبول اللازم من تمام مادة إلزامه. وتُفحص صحة مادة كل دعوى وتعين مجالها بما يخصها (المبرهنة ٨، الخطوتان ١ و١٨)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02748",
+    "para_id": "0A818147",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02748",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض اط: يمكن تبني اللاتأسيسية بلا محاولة إلزام أحد بها. الجواب: يمكن ذلك بوصفه إمساكاً شخصياً. ولا يكون نقضاً ملزماً للمبرهنة؛ لأن موضوعها كل دعوى تطالب بحق القبول.",
+        "new": "اعتراض اط: قد يمتنع شخص عن تقرير أصل للتسويغ. الجواب. دعوى الإلزام تُفحص بحق قبولها من جهة دليلها. وعند الإقبال على الاحتجاج بلزوم هذا الامتناع يتعيّن النظر في تمام المادة التي تستلزمه (المبرهنة ٨، الخطوة ١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02769",
+    "para_id": "06063164",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02769",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المذهب المثبت هنا لا يقول إن كل قضية مبرهنة مباشرة، ولا إن كل سلسلة معرفية قصيرة، ولا إن كل أصل قضية خارجية بديهية. المحمول الوحيد هو امتناع قيام الإلزام الفعلي على النقل المحض وحده من غير حق قبول غير منقول.",
+        "new": "التأسيسية هنا ثبوت أصل غير منقول لكل حق يلزم من تمام دليل الإلزام، وتتعيّن مادة الأصل من جهة التسويغ. ويقع النقل بحسب علاقاته وتفرّع موارده في شبكة تلك الجهة."
+      }
+    ]
+  },
+  {
+    "locator": "document:02773",
+    "para_id": "207023C4",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02773",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة: المراد بالنظام المغلق هنا الاغلاق التاسيسي واللزومي بالنسبة الى مقام الالزام، والمراد به تمام الجهات التي يستعملها النظام بالفعل لتعيين القضية وتمييز قبولها ونقل حق قبولها وانتهاء هذا النقل الى اصول غير منقولة، ولا يراد به منع دخول معلوم جديد ولا منع تغير الاعتقاد ولا منع تصحيح قضية خارجية ولا دعوى تمام كل المعارف الممكنة لان هذه المحمولات زائدة على المطلوب وتحتاج براهين مستقلة.",
+        "new": "ملحوظة: تمام المستعمل في النظام هو مجموع الجهات العاملة بالفعل في مقام الإلزام من تعيين القضية وتمييز القبول والاستتباع ونقل الحق. وتثبت جهة الإغلاق اللزومي لكل انتقال بمعرفة علقة استتباعه العاملة. ويثبت الإغلاق التأسيسي لحق يلزم من تمام دليل الإلزام، من جهة وقوع أصله داخل تمام المستعمل. ويُفحص الانطباق على الواقع بدليله."
+      }
+    ]
+  },
+  {
+    "locator": "document:02783",
+    "para_id": "01F21EB7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02783",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(غ*) الاغلاق التاسيسي لنظام س هو كون كل جهة يتوقف عليها حق القبول الفعلي في س اما داخلة في البنية التي بها يعمل س واما منتهية داخل تمام تلك البنية الى ا غير منقول.",
+        "new": "(غ*) الإغلاق التأسيسي هو دخول أصل غير منقول في تمام المستعمل في شبكة تسويغ الحق الذي يلزم من تمام دليل الإلزام، واتصال ذلك الأصل بالحق في عين جهة منحه."
+      }
+    ]
+  },
+  {
+    "locator": "document:02785",
+    "para_id": "17AF6D65",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02785",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لنفرض حق قبول فعليا ح لقضية ق في س مع جهة ج يتوقف عليها ح وهي خارجة عن تمام بنية س من كل وجه (فرض الخلف).",
+        "new": "لنفرض حق قبول يلزم من تمام دليل الإلزام به في س، ولنفرض خلوّ تمام المستعمل من كل أصل غير منقول يتصل به في عين جهة منحه (فرض الخلف، غ)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02786",
+    "para_id": "40047DDA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02786",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ج اما لها ح او بلا ح (حصر بالاستناد الى قبلي 2 ح وض).",
+        "new": "يُسبر الحق بين قيامه على مأخذ مستقل واستمداده من حق سابق في نفس الجهة التي وقع فيها الإلزام (حصر بحسب جهة المنح، قبلي ٢، تعريف أ وتعريف ن)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02787",
+    "para_id": "075CFCF3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02787",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "فان كانت بلا ح لم تصلح لتسويغ ح ق لان نقل التسويغ يتطلب ح في جهة الناقل (بالاستناد الى قبلي 2 ن ول).",
+        "new": "فإن قام على مأخذ مستقل كان حقًّا فعليًّا لا حافة نقل واردة عليه في عين الجهة، فثبت أ في موضعه (خطوة، الحصر وتعريف أ)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02790",
+    "para_id": "42B24220",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02790",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وان كان غير منقول فهو ا (بالاستناد الى تعريف ا المثبت في قبلي 2).",
+        "new": "كل خطوة من طريق المنح تستعمل حق مصدرها في عين إعمالها. فإذا دخلت نتيجة الخطوة في تمام المستعمل دخل مصدرها بهذه الجهة أيضًا (خطوة، تعريف ن وتعيين تمام المستعمل)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02792",
+    "para_id": "47CEF1B8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02792",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وان قيل يبقى خارجها مع توقف ح ق عليه لزم ان يكون س مستغنيا عنه ومتوقفا عليه من الجهة نفسها وهو اجتماع السلب والايجاب في جهة القوام (م2).",
+        "new": "فيثبت أصل متصل داخل تمام المستعمل، ويسلبه فرض الخلف في عين الجهة (تناقض، فرض الخلف والخطوة السابقة)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02793",
+    "para_id": "691BF5DC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02793",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "فثبت غ (بالاستناد الى م2 م5).",
+        "new": "فثبت غ لكل حق يلزم من تمام دليل الإلزام به (نتيجة، م٥ وثبوت انتماء الأصل إلى التمام)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02808",
+    "para_id": "2FA579A8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02808",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ح ق اما موجود او غير موجود (حصر).",
+        "new": "٢ وجود حق يعمل به فعل الإلزام مأخوذ من جهة الرجحان في عين ذلك الفعل (خطوة، ١، قبلي ٢، المبرهنة ١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02810",
+    "para_id": "7374961A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02810",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 ان وجد ح ق فح ق اما منقول او غير منقول (حصر).",
+        "new": "٤ ولنفرض وجود جهة لها أثر فعلي في عين الإلزام وهي خارجة عن تمام المستعمل في تلك الواقعة (فرض الخلف، ٣)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02811",
+    "para_id": "5AAF45FA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02811",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 ان كان غير منقول فقد ثبت ا في ق او في جهة حق قبولها (بالاستناد الى ت ا).",
+        "new": "٥ تتعين جهة المادة في عين استعمالها: إما أن تعمل في الإلزام المفروض، وإما أن ينتفي عملها في تلك الواقعة (حصر بالنقيضين، ١ و٣)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02818",
+    "para_id": "31E8D6A1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02818",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 لنفرض انه خارج عنه مع استعمال س له (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "١٢ لنفرض أن أ خارج عن تمام ما يعمل به هذا الفعل مع ثبوت طريق النقل الفعلي منه إلى ح٠ في عين الجهة (فرض الخلف، ١١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02822",
+    "para_id": "1A2E0BEB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02822",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 (وهذا يخالف م2).",
+        "new": "١٦ ابتداءً من ح٠ الواقع في التمام يُسترد دخول ما قبله على طريق النقل بتطبيق الخطوة ١٥ على كل حافة من الطريق الفعلي (خطوة، ١١ و١٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02824",
+    "para_id": "58C24513",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02824",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 لنفرض جهة اخرى ج لازمة لتشغيل ا في مقام الالزام وهي خارجة عن تمام س (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "١٨ يمتد الفحص إلى كل حق يلزم من تمام دليله ويعمل به هذا الفعل، لأن استخراج الأصل يتناول ذلك الحق في عين جهة منحه (خطوة، ١٠ و١١ و١٧، م٥)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02825",
+    "para_id": "2FE0C158",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02825",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 ج اما ذات ح او بلا ح (حصر).",
+        "new": "١٩ وإذا جاء الأصل من خارج الاسم أو التقنين المعهود للنظام ثم استُعمل في الدليل، دخل في التمام من جهة العمل (خطوة، ٣ و٩ و١٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02826",
+    "para_id": "5C6625D5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02826",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 ان كانت بلا ح لم تسوغ استعمال ا (بالاستناد الى ت ح، ت ع).",
+        "new": "٢٠ وتظل علة دخول المصدر في التمام جهة استعماله الفعلي، سواء اتحدت الصيغة التي تسمّيه أم تعددت (خطوة، ٣ و٩)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02827",
+    "para_id": "55C6468D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02827",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 ان كانت ذات ح فحها اما منقول او غير منقول (حصر).",
+        "new": "٢١ فيتعيّن لكل حق مستعمل يلزم من تمام مواد دليله أصل في شبكة تسويغه، ويتعين وقوع هذا الأصل داخل التمام من جهة نفس مسار المنح (نتيجة، ١٠–٢٠)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02828",
+    "para_id": "328D77D3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02828",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 ان كان منقولا عاد الى 6 وان كان غير منقول صار ا اخر من الاصول الداخلة في تمام البنية (بالاستناد الى الخطوة 11، الخطوة 12، الخطوة 13، الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17).",
+        "new": "٢٢ تنبيه المصادرة. دخول الشروط العاملة في التمام مأخوذ من استعمالها في الخطوات ٣–٩. ووجود الأصل مأخوذ من م٥ في الخطوة ١٠. ويُضم الدليلان بحفظ المسار في الخطوات ١٥–١٧ (تحرير الاستناد، ٣–١٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02829",
+    "para_id": "783AA301",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02829",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 اذن لا تبقى جهة لازمة بالفعل لحق قبول ق معلقة خارج تمام البنية الى غير انتهاء (بالاستناد الى الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22).",
+        "new": "٢٣ يستوعب البرهان جميع الحقوق التي يعمل بها فعل الإلزام ويستلزمها تمام دليلها، دون توقف على عدد وسائط طريق الأصل أو عدد فروع الشبكة (نتيجة، ١٠ و١٧–٢٢)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02830",
+    "para_id": "7C8C56E5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02830",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 فكل نظام ذي الزام فعلي له تمام تاسيسي مغلق بالنسبة الى جهات ذلك الالزام (بالاستناد الى ت غ، الخطوة 1، الخطوة 2، الخطوة 3، الخطوة 4، الخطوة 5، الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9، الخطوة 10، الخطوة 11، الخطوة 12، الخطوة 13، الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23).",
+        "new": "٢٤ فثبت دخول جهات العمل في تمام المستعمل، وثبت الإغلاق التأسيسي لحقوق القبول التي يلزم قبولها من تمام دليل الإلزام (نتيجة، ٩ و٢١–٢٣)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02856",
+    "para_id": "76977A37",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02856",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 ان كان ذا ح عاد الى البرهان التاسيسي في القسم الاول وانتهى الى غ (بالاستناد الى الخطوة 24 من القسم الاول).",
+        "new": "٩ إن كان للمعيار حق قبول واستلزمه تمام دليل الإلزام بالتعديل، ثبت أصل متصل به في تمام المستعمل في مقام هذا الحكم (خطوة، ٦–٨، القسم الأول، الخطوات ١٠–٢١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02857",
+    "para_id": "2C3898BA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02857",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 اذن الانفتاح المعلوماتي يفترض اغلاقا رتبيـا في كل حال يقع فيها حكم (بالاستناد الى الخطوة 2، الخطوة 3، الخطوة 4، الخطوة 5، الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9).",
+        "new": "١٠ فدخول معلوم يسبب تعديلًا معرفيًّا من جهة دليله يعمل بمعيار واستتباع في تمام فعل التعديل. ويثبت أصل الحق في ذلك التعديل متى استلزم حقَّه تمام دليل الإلزام (نتيجة، ٢–٩)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02864",
+    "para_id": "75A52384",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02864",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 ثبت الانتهاء الى ا (بالاستناد الى الخطوة 10 من القسم الاول).",
+        "new": "١٧ وإذا استلزم تمام الدليل حق قبول المعيار، ثبت له أصل داخل تمام المستعمل في تلك الجهة (خطوة، ١٦، القسم الأول، الخطوات ١٠–٢١)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02865",
+    "para_id": "5B5085BF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02865",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 اذن النظام المتغير سلسلة حالات لكل حال منها قدر مغلق من شروط الالزام ولا يلزم من الحركة رفع الاغلاق التاسيسي (بالاستناد الى الخطوة 16، الخطوة 17).",
+        "new": "١٨ فلكل فعل تقييم في نظام متغير تمام مستعمل يضم الجهات العاملة فيه، ولحقه المستلزم من تمام دليله أصل داخل ذلك التمام، سواء بقيت صيغ المعايير أم تغيرت (نتيجة، ١١–١٧)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02932",
+    "para_id": "65F36047",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02932",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ج: بالنظام المفتوح لنفرض نظاما مفتوحا يبطل غ (هذا هو فرض الخلف لنقيض المطلوب). انفتاحه اما دخول معلومات او تبدل معايير او انعدام كل معيار (حصر). دخول المعلومات عولج في القسم الثالث وتبدل المعايير عولج في القسم الثالث وانعدام كل معيار يسقط صفة التعديل المعرفي لعدم ع فتبقى غ في كل حالة الالزام (بالاستناد الى الخطوة 10 من القسم الثالث، الخطوة 18 من القسم الثالث).",
+        "new": "اعتراض ج: بالنظام المفتوح. الجواب. يُعرف تمام ما يستعمله فعل الحكم عند ورود المعلوم أو تبدل المعيار من جهة عمله. فإذا لزم حق التعديل من تمام دليله ثبت له أصل داخل ذلك التمام (القسم الثالث، الخطوتان ١٠ و١٨)."
+      }
+    ]
+  },
+  {
+    "locator": "document:02951",
+    "para_id": "06FC6432",
+    "status": "approved",
+    "kind": "proof_revision",
+    "formatting_policy": "regular-proof-prose-v1",
+    "evidence": [
+      "document:02951",
+      "review/preliminaries-two-grant-provenance-draft.md"
+    ],
+    "inference_effect": "تحرير جهة الاستدلال ومأخذ الحكم",
+    "dependent_review": "review/preliminaries-two-grant-provenance-draft.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل إعتراض يستعمل ما يتوقف عليه هذا الفعل يدخل في تمام البنية التي يعمل بها الفعل فيثبت الاغلاق التاسيسي، وكل انتقال من مقدم الى نتيجة يستلزم ل فيثبت الاغلاق اللزومي، وكل انفتاح معلوماتي او تعديل يقع بوصفه انتقالا معرفيا يستعمل في حال وقوعه هذه الجهات فيثبت ان الحركة لا ترفع الاغلاق الرتبي، وقابلية التكذيب تفترض قضية مكذبة ومعيار قبول وعلاقة ضدية ولزوما من المكذب الى سقوط المكذب به فيثبت ان فعل التكذيب نفسه متاخر رتبة عن الوظائف التي يقوم بها الحكم، وعدم قابلية هذه الوظائف الدنيا للتكذيب الملزم ناشية من امتناع تكوين مكذب ملزم لها جميعا مع سلب الشروط التي بها يكون مكذبا، ومعيار بوبر متعلق بتمييز النظام التجريبي بحسب طريقة الاختبار فلا ينتقل منه سقوط حق القبول عن شروط الاختبار والاستدلال نفسها، وبذلك يبقى كل مدعى خارجي قابلا لبحث انطباق مستقل، ويبقى تمام شروط الالزام مغلقا من جهة القوام والتاسيس واللزوم.",
+        "new": "تدخل جهات التعيين والتمييز والاستتباع في تمام الفعل بالنظر إلى عملها فيه. ويثبت الإغلاق التأسيسي للحق الذي يلزم من تمام دليل الإلزام، فيقع أصله غير المنقول في تمام المستعمل بحفظ طريق المنح. ويقوم الإغلاق اللزومي على الاستتباع العامل في عين الانتقال. وعند التعلم أو تعديل المعيار يُعرف التمام من جهة الفعل الواقع، ويثبت الأصل لحق التعديل الذي يستلزمه تمام دليله. وتعمل شروط التعيين والتمييز والاستتباع في كل فعل تكذيب ملزم، فيمتنع سلبها جميعًا من عين الجهة التي بها يكون ذلك الفعل تكذيبًا ملزمًا. ويتعلق المعيار البوبري بتمييز الاختبار التجريبي، ويُفحص انطباق كل دعوى على الواقع بدليلها."
       }
     ]
   }
