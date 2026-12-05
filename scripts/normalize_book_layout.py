@@ -147,8 +147,27 @@ def document(raw,src):
             original=src.get(k,{})
             original_heading=original.get('style')=='Heading3'
             newlogic=k.startswith('76E1')
+            # Source anchors distinguish independent definitions from proof-local
+            # labels. Repeated qabli captions inside arguments are not units.
+            standalone_definitions={'5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'}
+            repeated_qabli={'003577AF','7F510B52','0A4C8F20'}
+            if in_manuscript and k in repeated_qabli:
+                if st.startswith('heading'):demoted.append((k,t))
+                plain_label(p,False)
+            elif in_manuscript and k in standalone_definitions:
+                assert original_heading, (k,'expected original standalone definition')
+                if st!='heading3':promoted.append((k,t))
+                plain_label(p,True)
+                # Remove the body-size and weight overrides left by demotion.
+                # The actual Heading3 style supplies the title typography.
+                for r in p.findall(W+'r'):
+                    if not text(r).strip():continue
+                    rp=r.find(W+'rPr')
+                    if rp is not None:
+                        for tag in ('rFonts','sz','szCs','b','bCs','color'):
+                            for child in rp.findall(W+tag):rp.remove(child)
             # Recognize independent authored titles; protect front matter and TOC.
-            if in_manuscript and label(t):
+            elif in_manuscript and label(t):
                 if st!='heading3':promoted.append((k,t))
                 plain_label(p,True)
             elif in_manuscript and inside(t) and (st.startswith('heading') or newlogic or (len(t)<70 and ':' not in t and t in ('البرهان','المسلمات','التعريفات','ملحق التقابل المنطقي','ملحق الاعتراضات','التمهيدات المنطقية','ملحوظات قبل البرهان','المطلوب','المسلمة'))):
@@ -182,6 +201,11 @@ def document(raw,src):
         if p.tag==W+'p' and style(p)=='Heading3' and normalized(text(p)):
             if p.find(W+'pPr/'+W+'jc') is not None:
                 assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='right' or not any(pid(p)==x[0] for x in promoted+aligned)
+    byid={pid(p):p for p in body if p.tag==W+'p'}
+    for k in ('003577AF','7F510B52','0A4C8F20'):
+        if k in byid: assert style(byid[k])=='Normal',(k,'internal caption')
+    for k in ('5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'):
+        if k in byid: assert style(byid[k])=='Heading3',(k,'standalone definition')
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
     return serial(root),report
 def styles(raw):
