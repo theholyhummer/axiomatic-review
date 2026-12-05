@@ -22733,7 +22733,7 @@ theorem path_exhaustive {J : Type u} {edge : J → J → Prop} {a b : J}
     edge a b ∨ ∃ c, Path edge a c ∧ edge c b := by
   cases h with
   | single e => exact Or.inl e
-  | @extend a c b p e => exact Or.inr ⟨c,p,e⟩
+  | extend p e => exact Or.inr ⟨_,p,e⟩
 
 theorem reach_exhaustive {J : Type u} {edge : J → J → Prop} {a b : J}
     (h : Reach edge a b) : a = b ∨ Path edge a b := h

@@ -14,6 +14,7 @@ on:
       - 'scripts/apply_transition_word.py'
       - 'scripts/split_qabli_headings.py'
       - 'review/transition-division-migration.json'
+      - 'review/preliminaries-four-transition-division.lean.txt'
 permissions:
   contents: write
 jobs:
