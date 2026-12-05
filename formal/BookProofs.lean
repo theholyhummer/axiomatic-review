@@ -19166,3 +19166,107 @@ theorem own_material_use_cycle_impossible {a b c : SourceTrace}
     (Nat.lt_trans (trace_path_strict introBeforeUse) (trace_path_strict useBeforeMaterial)))
 
 end WaslFasl.PreliminariesOneMaterialWitnesses
+
+
+namespace WaslFasl.PreliminariesTwoGrantProvenance
+
+open WaslFasl.PreliminariesZeroRevision
+
+universe st cx ct gr
+
+variable {State : Type st} {Context : Type cx} {Content : Type ct}
+  {Grade : Type gr} {Node : Type}
+
+/-- Only a certified occurrence of a source is a transfer edge. -/
+inductive GrantEdge (laws : Laws State Context Content Grade) (k : Context) :
+    ProposedDerivation State → ProposedDerivation State → Prop where
+  | first {target first remaining} :
+      Valid laws k (.sourced target first remaining) →
+      GrantEdge laws k first (.sourced target first remaining)
+  | other {target first remaining part} :
+      Valid laws k (.sourced target first remaining) →
+      part ∈ remaining →
+      GrantEdge laws k part (.sourced target first remaining)
+
+inductive GrantPath (laws : Laws State Context Content Grade) (k : Context) :
+    ProposedDerivation State → ProposedDerivation State → Prop where
+  | same (proof : ProposedDerivation State) : GrantPath laws k proof proof
+  | along {root middle result} :
+      GrantPath laws k root middle → GrantEdge laws k middle result →
+      GrantPath laws k root result
+
+theorem direct_grant_has_no_incoming
+    {laws : Laws State Context Content Grade} {k : Context}
+    {input : ProposedDerivation State} {target : State} :
+    ¬ GrantEdge laws k input (.original target) := by
+  intro edge
+  cases edge
+
+theorem certified_grant_reaches_direct_ground
+    {laws : Laws State Context Content Grade} {k : Context}
+    {proof : ProposedDerivation State} (checked : Valid laws k proof) :
+    ∃ root : State, laws.originalGround k root ∧
+      GrantPath laws k (.original root) proof := by
+  induction checked with
+  | original target ground =>
+      exact ⟨target, ground, .same _⟩
+  | sourced target first remaining firstChecked remainingChecked admissible admits jurisdiction authorizes ihFirst ihRemaining =>
+      obtain ⟨root, ground, path⟩ := ihFirst
+      have certified : Valid laws k (.sourced target first remaining) :=
+        .sourced target first remaining firstChecked remainingChecked admissible admits jurisdiction authorizes
+      exact ⟨root, ground, .along path (.first certified)⟩
+
+theorem entitled_has_certified_direct_ground
+    {laws : Laws State Context Content Grade} {k : Context} {target : State}
+    (entitlement : Entitled laws k target) :
+    ∃ (proof : ProposedDerivation State) (root : State),
+      proof.target = target ∧ Valid laws k proof ∧ laws.originalGround k root ∧
+      GrantPath laws k (.original root) proof ∧
+      (∀ input, ¬ GrantEdge laws k input (.original root)) := by
+  obtain ⟨proof, sameTarget, checked⟩ := entitlement
+  obtain ⟨root, ground, path⟩ := certified_grant_reaches_direct_ground checked
+  exact ⟨proof, root, sameTarget, checked, ground, path, fun _ => direct_grant_has_no_incoming⟩
+
+def ImageEdge (laws : Laws State Context Content Grade) (k : Context)
+    (project : ProposedDerivation State → Node) (a b : Node) : Prop :=
+  ∃ input output, GrantEdge laws k input output ∧ project input = a ∧ project output = b
+
+def SourcedFiber (laws : Laws State Context Content Grade) (k : Context)
+    (project : ProposedDerivation State → Node) (b : Node) : Prop :=
+  ∃ target first remaining, Valid laws k (.sourced target first remaining) ∧
+    project (.sourced target first remaining) = b
+
+theorem incoming_image_iff_sourced_fiber
+    (laws : Laws State Context Content Grade) (k : Context)
+    (project : ProposedDerivation State → Node) (b : Node) :
+    (∃ a, ImageEdge laws k project a b) ↔ SourcedFiber laws k project b := by
+  constructor
+  · rintro ⟨_, input, output, edge, _, hit⟩
+    cases edge with
+    | first checked => exact ⟨_, _, _, checked, hit⟩
+    | other checked _ => exact ⟨_, _, _, checked, hit⟩
+  · rintro ⟨target, first, remaining, checked, hit⟩
+    exact ⟨project first, first, .sourced target first remaining, .first checked, rfl, hit⟩
+
+theorem no_incoming_image_iff_no_sourced_fiber
+    (laws : Laws State Context Content Grade) (k : Context)
+    (project : ProposedDerivation State → Node) (b : Node) :
+    (∀ a, ¬ ImageEdge laws k project a b) ↔ ¬ SourcedFiber laws k project b := by
+  constructor
+  · intro noIncoming sourced
+    obtain ⟨a, edge⟩ := (incoming_image_iff_sourced_fiber laws k project b).mpr sourced
+    exact noIncoming a edge
+  · intro noSourced a edge
+    exact noSourced ((incoming_image_iff_sourced_fiber laws k project b).mp ⟨a, edge⟩)
+
+theorem grant_path_preserved_by_projection
+    {laws : Laws State Context Content Grade} {k : Context}
+    (project : ProposedDerivation State → Node)
+    {root result : ProposedDerivation State} (path : GrantPath laws k root result) :
+    WaslFasl.PreliminariesTwoAudit.Reaches
+      (ImageEdge laws k project) (project root) (project result) := by
+  induction path with
+  | same => exact .same
+  | along _ edge ih => exact .along ih ⟨_, _, edge, rfl, rfl⟩
+
+end WaslFasl.PreliminariesTwoGrantProvenance

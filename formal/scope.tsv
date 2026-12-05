@@ -1263,3 +1263,13 @@ WaslFasl.PreliminariesOneMaterialWitnesses.all_roles_iff_each_actual_source	5439
 WaslFasl.PreliminariesOneMaterialWitnesses.trace_edge_strict	3C013542 2578E2AB	زيادة الرتبة على المأخذ المباشر في شجرة متناهية
 WaslFasl.PreliminariesOneMaterialWitnesses.trace_path_strict	299C9084	تعدي الزيادة على مسار المآخذ
 WaslFasl.PreliminariesOneMaterialWitnesses.own_material_use_cycle_impossible	2578E2AB 299C9084 7660DBFC	امتناع عودة مسار الشجرة إلى عقدته
+WaslFasl.PreliminariesTwoGrantProvenance.GrantEdge	0B4C26E2 074C7570 719F0D36	تمثيل النقل من مصدر فعلي داخل اشتقاق منح معتمد بجميع شروطه
+WaslFasl.PreliminariesTwoGrantProvenance.GrantPath	0B4C26E2 08F1C74E 52D7F7CF	مسار النقل في شهادات المنح المعتمدة
+WaslFasl.PreliminariesTwoGrantProvenance.direct_grant_has_no_incoming	2BC8E66F 3E77A838	انتفاء الحافة الناقلة الواردة إلى شهادة المأخذ المباشر بعينها
+WaslFasl.PreliminariesTwoGrantProvenance.certified_grant_reaches_direct_ground	1882D59C 6F31F755	استخراج مأخذ مباشر متصل في كل اشتقاق منح معتمد بالاستقراء على شهادته دون فرض حسن تأسيس الشبكة العامة
+WaslFasl.PreliminariesTwoGrantProvenance.entitled_has_certified_direct_ground	7CA6D1D7 1882D59C 6F31F755	استخراج الأصل وشهادته ومساره لكل حق ممثل بوجود اشتقاق معتمد ولا يدعي اكتمال تمثيل كل حق فعلي
+WaslFasl.PreliminariesTwoGrantProvenance.ImageEdge	0B4C26E2 70536712	صورة حواف المنح عند جمع الشهادات بحسب خريطة تعيين المورد
+WaslFasl.PreliminariesTwoGrantProvenance.SourcedFiber	0B4C26E2 70536712	تعيين الشهادات المستمدة في ليف صورة جهة المنح
+WaslFasl.PreliminariesTwoGrantProvenance.incoming_image_iff_sourced_fiber	0B4C26E2 70536712 2BC8E66F	تكافؤ وجود حافة واردة ووجود شهادة مستمدة في ليف الصورة
+WaslFasl.PreliminariesTwoGrantProvenance.no_incoming_image_iff_no_sourced_fiber	2BC8E66F 70536712 3E77A838	معيار لازم وكاف لحفظ سلب النقل الوارد عند جمع الشهادات
+WaslFasl.PreliminariesTwoGrantProvenance.grant_path_preserved_by_projection	52D7F7CF 1882D59C	حفظ مسار النقل عند الإسقاط مع استقلال شرط حفظ سلب النقل
