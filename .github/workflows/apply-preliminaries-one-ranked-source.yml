@@ -1,0 +1,107 @@
+name: Apply verified Qabli One ranked source proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-preliminaries-one-ranked-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qabli-one-ranked-source-main
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Integrate and verify complete Lean book
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -q '^namespace WaslFasl.PreliminariesOneRankedSource$' formal/BookProofs.lean
+          printf '\n' >> formal/BookProofs.lean
+          cat review/preliminaries-one-ranked-source-lean.txt review/preliminaries-one-ranked-source-extra.txt >> formal/BookProofs.lean
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Regenerate and verify Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/test_apply_verified_edits.py
+          python3 scripts/apply_preliminaries_one_ranked_source.py review/preliminaries-one-ranked-source-revision.json | tee "$RUNNER_TEMP/word-verification.txt"
+          python3 - <<'PY'
+          import os, re, json
+          from pathlib import Path
+          rows = {r["index"]: r["para_id"] for line in Path("data/paragraphs.jsonl").open() if (r := json.loads(line))["part"] == "word/document.xml"}
+          mapping = [
+              ("RankedUse", [1962,1972,2016,2216], "حساب الأسماء والقواعد المتدرجة مع مقدماتها المحلية"),
+              ("substitute_prior_base", [2022,2216], "إحلال دليل الفرض المحلي مع حفظ القاعدة السابقة"),
+              ("erase_ranked_uses_in_every_context", [2016,2022,2216], "نشر الأسماء والقواعد بالاستقراء على الرتبة"),
+              ("nullary_material_is_established", [1972,1976,2216], "استرداد مادة الاسم المثبت دون فرض محلي"),
+              ("own_token_at_own_rank_is_excluded", [1947,1948,1967,1968], "امتناع تقدم النقلة على نفسها"),
+              ("mutual_rank_dependency_is_excluded", [1947,1948,1968], "رد تقدم الرتبة على نفسها"),
+              ("coverage_refutes_outside", [1981,1984,1987], "رد الخارج من شاهد الاستيعاب"),
+              ("coverage_and_all_refutations_give_material", [1987,1989], "استخراج الموجب من الاستيعاب ورد الفروع"),
+              ("actual_failure_of_condition", [1993,1997,1999], "تناقض الشرط اللازم مع خرقه"),
+              ("retain_prior_in_ranked_use", [2028,2037,2216], "بقاء الاشتقاق السابق"),
+              ("conservativity_in_every_context", [2022,2028,2216], "المحافظة تحت عين السياق"),
+              ("erase_four_actual_sources", [2004,2236,2242], "نشر الدلائل الأربعة عند تحقق شهاداتها"),
+              ("effect_division_recovery", [2211,2212,2213,2214], "ضم الفرعين مع الموجب المحفوظ"),
+              ("outside_effect_division_impossible", [1984,2211], "رد الخارج عن الفصل"),
+              ("preservation_implies_ranked_certificates", [2022], "استخراج شهادة النقلة من المحافظة"),
+              ("exact_contextual_preservation_criterion", [2022,2216], "تكافؤ المحافظة وشهادات النقل"),
+              ("missing_rule_certificate_refutes_contextual_preservation", [2021,2023], "تحقق الزيادة في سياق المقدمات"),
+              ("coverage_iff_material_after_refutations", [1987,1988], "تكافؤ الاستيعاب والموجب تحت الرد"),
+              ("mere_negative_branch_does_not_establish_positive", [1988,1989], "امتناع استنتاج الموجب الاعتباطي من مجرد النفي"),
+              ("three_effect_leaves", [2019], "حصر أوراق زيادة المضمون والقاعدة"),
+              ("no_outside_three_effect_leaves", [2019], "رد الخارج عن أوراق الحصر"),
+              ("all_actual_sources_recover_original_basis", [2004,2236,2242], "نشر الدلائل الأربعة إلى الأصول عند تحقق الشهادات")
+          ]
+          with Path("formal/scope.tsv").open("a") as out:
+              for name, indices, explanation in mapping:
+                  out.write("WaslFasl.PreliminariesOneRankedSource."+name+"\t"+" ".join(rows[i] for i in indices)+"\t"+explanation+"\n")
+          n = re.search(r"(\d+) Lean source declarations audited", Path("formal/verification.txt").read_text())[1]
+          count = re.search(r"Verified changed paragraphs: (\d+)", (Path(os.environ["RUNNER_TEMP"]) / "word-verification.txt").read_text())[1]
+          status = f"ثبت نشر الأسماء والقواعد تحت مقدماتها المحلية، وتكافؤ المحافظة في جميع السياقات وشهادات النقل المتدرجة، وتحرير جهة الاستيعاب ورد الفروع. اجتاز الفحص {n} تصريحًا بلا اعتماد على مسلمات صورية، وتحققت مطابقة {count} فقرة معدلة في وورد وحفظ المراسي والصيغ وأجزاء الحزمة. لا تغيير لمنطوق التعريفات أو المبرهنات."
+          p = Path("review/CONTINUATION.md")
+          s = p.read_text()
+          marker = "## الحالة الحالية المعتمدة"
+          assert s.count(marker) == 1
+          p.write_text(s.replace(marker, marker+"\n\n"+status+" [التحقيق](preliminaries-one-ranked-source.md). تبقى شهادات المآخذ الفعلية للمواد الحدية غير المستوفاة.\n",1))
+          p = Path("review/open-issues.md")
+          s = p.read_text()
+          old = [l for l in s.splitlines() if l.startswith("| قبلي 1 |")]
+          assert len(old) == 1
+          replacement = "| قبلي 1 | `document:01567` | 1 | 1 | استوفي نشر الأسماء والقواعد المرتبطة بها تحت مقدماتها المحلية وتكافؤ المحافظة في جميع السياقات وشهادات النقل المتدرجة وتحرير جهة الاستيعاب في ت٣. بقي استيفاء شهادات المآخذ الفعلية للمواد الحدية وشواهدها في القسم الثالث، ولا يعاد طلب مبرهنة النشر نفسها. [التحقيق](preliminaries-one-ranked-source.md) |"
+          p.write_text(s.replace(old[0], replacement))
+          for path in ("review/accepted-edits.md", "review/preliminaries-one-ranked-source.md"):
+              with Path(path).open("a") as out:
+                  out.write("\n## تحقق النشر المرتب والسياق المحلي في قبلي ١\n\n"+status+" بقيت المواد الحدية التي لم تستوف شهادات المآخذ في سجلها، ولم تغلق القضية كلها.\n")
+          PY
+      - name: Save verified partial proof on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add formal/BookProofs.lean formal/scope.tsv formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/CONTINUATION.md review/open-issues.md review/accepted-edits.md review/preliminaries-one-ranked-source.md
+          git commit -m "Apply verified Qabli One ranked-rule erasure and Word proof revision"
+          git push origin HEAD:refs/heads/main
