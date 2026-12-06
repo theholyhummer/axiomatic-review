@@ -18,7 +18,7 @@ def main():
     assert c25['removed_wrong_context_paragraphs']==304
     assert c25['core_and_opening_exact']>=90
     assert c25['borderless_parallel_tables']>0
-    assert ob['records']==12 and ob['insertions'] in (0,1)
+    assert ob['records']==13 and ob['explicit_reply_labels']==65 and ob['insertions'] in (0,1)
     verification=(ROOT/'formal/verification.txt').read_text(encoding='utf-8')
     m=re.findall(r'(\d+) Lean source declarations audited with no axiom dependencies',verification)
     assert m,'Lean audit count missing'
