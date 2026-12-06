@@ -92780,7 +92780,7 @@
       {
         "run": 1,
         "old": "في أن الهيولي شرط سابق ",
-        "new": "في ان الهيولى شرط سابق لوجود الشيء اي ان وجود الموجود مشروط بها"
+        "new": "في أن الهيولي شرط سابق لوجود الشيئ أي الوجود (وجود الموجود) مشروط بها."
       },
       {
         "run": 2,
@@ -92822,7 +92822,7 @@
       "formal/RemainingSevenFinalClosure.lean",
       "review/remaining-seven-final-closure.md"
     ],
-    "inference_effect": "استعادة منطوق الوصل 10 الكلي مع ابقاء تشخيص استقلال جسره في سجل التحقيق",
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
     "dependent_review": "review/remaining-seven-universal-independence-final.md",
     "formatting_policy": "heading3-original-claim-v1"
   },
@@ -93500,7 +93500,7 @@
       "formal/RemainingSevenUniversalIndependence.lean",
       "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "استعادة منطوق الوصل 10 الكلي مع ابقاء تشخيص استقلال جسره في سجل التحقيق",
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
     "dependent_review": "review/remaining-seven-universal-independence-final.md",
     "formatting_policy": "heading3-original-claim-v1"
   },
@@ -113497,12 +113497,12 @@
     "locator": "document:08532",
     "para_id": "0AD8240F",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "في أن هناك فرق بين الشيئ في ذاته وما يظهر لنا",
-        "new": "في الفرق بين الشيء في ذاته وما يظهر لنا في القسم الأول وفي أن مجرد الظهور لا يثبت الخارج العيني وأن الدلالة عليه تحصل بالحكم الصادق بحسب منشأ انطباقه أو مجال سلبه أو منشأ انتزاعه في القسم الثاني"
+        "new": "في أن هناك فرق بين الشيئ في ذاته وما يظهر لنا  (القسم الأول) ، وفي أن الشيئ الظاهر لنا يدل على الخارج  (القسم الثاني)."
       },
       {
         "run": 2,
@@ -113553,11 +113553,13 @@
     "evidence": [
       "document:08532",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:12341",
@@ -113688,12 +113690,12 @@
     "locator": "document:18650",
     "para_id": "1498ACDA",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "الذاتي",
-        "new": "في أن السيلان لا يعلل بالصورة ولا بالهيولى في جهة القوام وأن اللزوم الذاتي المثبت هنا هو اللزوم داخل الحصر الهيولاني الصوري"
+        "new": "الذاتي لا يعلل فلا يسأل لماذا الأشياء هكذا."
       },
       {
         "run": 2,
@@ -113714,11 +113716,13 @@
     "evidence": [
       "document:18650",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:12772",
@@ -113933,12 +113937,12 @@
     "locator": "document:17872",
     "para_id": "624E0A58",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "في نفي الوجوب",
-        "new": "في إبطال طرق إثبات الوجوب بالذات ضمن الحصر البرهاني مع فصل ذلك عن نفي المصداق العيني بمجرد فشل الطريق"
+        "new": "في نفي الوجوب بالذات."
       },
       {
         "run": 2,
@@ -113954,11 +113958,13 @@
     "evidence": [
       "document:17872",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:11266",
@@ -114006,22 +114012,18 @@
     "locator": "document:11094",
     "para_id": "0769EC4E",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
-    "runs": [
-      {
-        "run": 1,
-        "old": "لمن يقول أن الوجود ليس ذاتي للماهية",
-        "new": "في جهتي شرط الوجود وشرط الظهور"
-      }
-    ],
+    "kind": "universal_claim_restoration",
+    "runs": [],
     "evidence": [
       "document:11094",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:12167",
@@ -114115,12 +114117,12 @@
     "locator": "document:11095",
     "para_id": "1DDB0A6C",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "في أن الهيولي (إلى الأن فقط في المبرهنات اللاحقة سيتم تحديد أي شرط) شرط ظهور الموجود وشرط سلبي لجعله موجود أي شرطان",
-        "new": "في أن الهيولى شرط وجود في مورد التحقق القابل للحد أو الصورة أو الحركة أو القبول وشرط ظهور عقلي تام في مورد المعقول المتضمن قبولا أو حركة وقد تجتمع الشرطيتان في مورد واحد"
+        "new": "في أن الهيولي (إلى الأن فقط في المبرهنات اللاحقة سيتم تحديد أي شرط) شرط ظهور الموجود وشرط سلبي لجعله موجود أي شرطان."
       },
       {
         "run": 2,
@@ -114131,11 +114133,13 @@
     "evidence": [
       "document:11095",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:12496",
@@ -115006,12 +115010,12 @@
     "locator": "document:18460",
     "para_id": "7B9610CB",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "تضايفهما في التحقق ",
-        "new": "في تضايف الحركة الأخص والهيولى ودخول الحركة الأعم في هذا التضايف من جهة اقترانها بالحركة الأخص في التحقق الرتبي"
+        "new": "تضايفهما في التحقق أي بين الحركة الأخص والهيولي والحركة الأعم لا ينفك عنهما أبداً."
       },
       {
         "run": 2,
@@ -115062,11 +115066,13 @@
     "evidence": [
       "document:18460",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:18740",
@@ -115306,12 +115312,12 @@
     "locator": "document:12083",
     "para_id": "121F176C",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "اثبات ان الحركة الاعم تجدد اخذ الفعلية والتحصل بالحمل الشائع ونفي الخالق والعلة المطلقة والعلة الفياضية الرتبية والوجود الرابط والواجب والاتصال بواجب عنها بطرق الحصر والتغاير الذاتي والحمل والفاعل ونفي قوة الوجود ونفي الانات والهيولى والصورة (القسم الاول) اثبات ان الوجود بما هو جهة الفعلية والتحصل في الحمل الشائع لا يحتاج خالقا ولا علة مطلقة ولا علة وجودية ولا علة فياضية رتبية ولا وجودا رابطا ولا واجبا ولا اتصالا بواجب مع دفع الحد الماهوي والمصادرة ومنشأ الانطباق والوجوب (القسم الثاني) اثبات ان ",
-        "new": "في أن الحركة الأعم تجدد أخذ الفعلية والتحصل بالحمل الشائع وأن تغير النسبة يغير الحالة الكلية وأن السيلان فعل تحقق متصل لا قوة وجود ولا حركة أخص ولا تعاقب آنات مستقلة مع تحليل دعاوى العلة والواجب والوجود الرابط بحسب جهاتها من غير جعل مجرد الفعلية دليلا على نفي علة مغايرة"
+        "new": "اثبات ان الحركة الاعم تجدد اخذ الفعلية والتحصل بالحمل الشائع ونفي الخالق والعلة المطلقة والعلة الفياضية الرتبية والوجود الرابط والواجب والاتصال بواجب عنها بطرق الحصر والتغاير الذاتي والحمل والفاعل ونفي قوة الوجود ونفي الانات والهيولى والصورة (القسم الاول) اثبات ان الوجود بما هو جهة الفعلية والتحصل في الحمل الشائع لا يحتاج خالقا ولا علة مطلقة ولا علة وجودية ولا علة فياضية رتبية ولا وجودا رابطا ولا واجبا ولا اتصالا بواجب مع دفع الحد الماهوي والمصادرة ومنشأ الانطباق والوجوب (القسم الثاني) اثبات ان المتحققات المتحققة بما هي متحققة متعينة لا تحتاج خالقا ولا علة ولا فيضا ولا واجبا ولا وجودا رابطا مع حفظ التكثر والتعين ومنشأ الصدق ودفع خرق م7 وم9 (القسم الثالث) اثبات انسداد الاعتراضات الكلية على الحصر والعلية والفيضان والوجود الرابط والوجوب والقوة والانات والتكثر والظهور والحد الماهوي (القسم الرابع) تنبيهات لازمة في ضبط عدم توقف البرهان على الوصل 5 وضبط القوة الثابتة وضبط منشأ الصدق وضبط التعريفات: النجمية وحدود الجهة (القسم الخامس)."
       },
       {
         "run": 2,
@@ -115372,11 +115378,13 @@
     "evidence": [
       "document:12083",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:12788",
@@ -115476,5 +115484,126 @@
     "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
     "dependent_review": "review/remaining-seven-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:24142",
+    "para_id": "1A2622F3",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24142",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24243",
+    "para_id": "65EE8CCA",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الذاتي",
+        "new": "الذاتي لا يعلل فلا يسأل لماذا الأشياء هكذا."
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لا يعلل فلا يسأل لماذا الأشياء هكذا.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:24243",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24167",
+    "para_id": "09C60A61",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24167",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24081",
+    "para_id": "2B951972",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24081",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24143",
+    "para_id": "44178145",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24143",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24237",
+    "para_id": "625B8F69",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24237",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:24240",
+    "para_id": "58C075E6",
+    "status": "approved",
+    "kind": "universal_claim_restoration",
+    "runs": [],
+    "evidence": [
+      "document:24240",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
+    ],
+    "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   }
 ]
