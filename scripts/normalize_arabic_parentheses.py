@@ -43,8 +43,16 @@ def set_flag(block, outer, props, flag, following, enabled=True):
         start=old.index(b'>')+1
         inner=old[start:-len(b'</w:'+prop+b'>')]
         existing=re.compile(rb'<w:'+flag.encode()+rb'(?=[\s/>])[^>]*/>')
-        if existing.search(inner):
-            new=old[:start]+existing.sub(tag,inner)+b'</w:'+prop+b'>'
+        # In paragraph properties a section-property subtree may itself contain
+        # <w:bidi>. That node governs the section and must never be mistaken for
+        # the direct paragraph <w:bidi>. Direct pPr properties precede sectPr.
+        search_inner=inner
+        if prop==b'pPr':
+            sect=inner.find(b'<w:sectPr')
+            if sect>=0:search_inner=inner[:sect]
+        direct=existing.search(search_inner)
+        if direct:
+            new=old[:start]+inner[:direct.start()]+tag+inner[direct.end():]+b'</w:'+prop+b'>'
         else:
             nextprop=re.search(rb'<w:(?:'+b'|'.join(x.encode() for x in following)+rb')(?=[\s/>])',inner)
             pos=nextprop.start() if nextprop else len(inner)
@@ -300,6 +308,7 @@ def test():
     raw=('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
     '<w:p><w:pPr><w:bidi w:val="0"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rtl w:val="0"/></w:rPr><w:t>12 الطرف المحفوظ </w:t></w:r><w:r><w:t>(</w:t></w:r><w:r><w:t>4</w:t></w:r><w:r><w:t>)</w:t></w:r><w:r><w:t> عين ما تناولته جهة تقرير ح (ت2)</w:t></w:r><w:r><w:t> (Lean)</w:t></w:r><m:oMath><m:r><m:t>P(x)</m:t></m:r></m:oMath></w:p>'
     '<w:p><w:pPr w:rsidP="00ABCDEF"/><w:r><w:rPr w:rsidRPr="00112233"/><w:t>نص عربي (4)</w:t></w:r></w:p>'
+    '<w:p><w:pPr><w:sectPr><w:bidi w:val="1"/></w:sectPr></w:pPr><w:r><w:t>نص عربي بقسم مستقل (5)</w:t></w:r></w:p>'
     '<w:p><w:r><w:t>English (4)</w:t></w:r></w:p></w:body></w:document>').encode()
     new=transform(raw);verify(raw,new)
     root=ET.fromstring(new)
@@ -311,8 +320,11 @@ def test():
     attrp=list(root.iter(NS+'p'))[1]
     assert attrp.find(NS+'pPr').get(NS+'rsidP')=='00ABCDEF'
     assert attrp.find(NS+'r').find(NS+'rPr').get(NS+'rsidRPr')=='00112233'
-    assert list(root.iter(NS+'p'))[2].find(NS+'pPr') is None
-    print('Regression passed: numbered Arabic step, split citation parentheses, Latin token, inline equation, self-closing property attributes, unchanged logical text and idempotence.')
+    sectp=list(root.iter(NS+'p'))[2]
+    assert sectp.find(NS+'pPr/'+NS+'bidi') is not None
+    assert sectp.find(NS+'pPr/'+NS+'sectPr/'+NS+'bidi').get(NS+'val')=='1'
+    assert list(root.iter(NS+'p'))[3].find(NS+'pPr') is None
+    print('Regression passed: numbered Arabic step, split citation parentheses, Latin token, inline equation, self-closing property attributes, section bidi preservation, unchanged logical text and idempotence.')
     mixed=('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
            '<w:p><w:r><w:t>لكل π يوجد T(</w:t></w:r><w:r><w:t>π</w:t></w:r>'
            '<w:r><w:t>) يثبت الضرورة (صياغة رمزية).</w:t></w:r></w:p>'
