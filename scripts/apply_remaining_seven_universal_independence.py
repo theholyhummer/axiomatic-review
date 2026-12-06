@@ -13,6 +13,12 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}';W14='{http://
 def vals(xml,p):return [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
 def ptext(xml,p):return ''.join(vals(xml,p))
 def norm(s):return re.sub(r'\s+','',s)
+def desired_values(source_values,target,toc=False):
+ nz=[i for i,x in enumerate(source_values) if x];assert nz
+ out=list(source_values);first=nz[0];out[first]=target
+ for i in nz[1:]:
+  if not toc or not re.fullmatch(r'\d+',source_values[i].strip()):out[i]=''
+ return out
 def patch(path=REVIEWED):
  path=Path(path);assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==DIGEST
  rec=json.loads(MANIFEST.read_text(encoding='utf-8'))['records'];ids={r['para_id'] for r in rec}
@@ -50,7 +56,7 @@ def patch(path=REVIEWED):
   txt=texts[r['para_id']]
   if r.get('toc_title'):
    assert norm(txt).startswith(norm(r['new_text'])),(r['para_id'],txt)
-   page=[x for x in vals(source,sp[r['para_id']]) if re.fullmatch(r'\\d+',x.strip())]
+   page=[x for x in vals(source,sp[r['para_id']]) if re.fullmatch(r'\d+',x.strip())]
    if page:assert page[-1] in txt,(r['para_id'],'TOC page result lost',page[-1],txt)
   else:
    assert txt==r['new_text'],(r['para_id'],txt,r['new_text'])
