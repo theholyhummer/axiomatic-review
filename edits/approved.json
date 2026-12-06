@@ -18148,7 +18148,7 @@
       {
         "run": 1,
         "old": "2 إمّا أن يكون افتراض مادّة ت في مدخل إنتاج مضمونها، أو في شاهد الاستيعاب، أو في تعيين شاهد الفشل، أو في سبب رد الفرع (حصر).",
-        "new": "2 يفحص كل مأخذ فعلي في البراهين الأربعة: برهان إنتاج المادة، ودليل استيعاب القسيمة، ودليل تعيين الخرق، ودليل رد الفرع. وما يثبت مقدمة أو قاعدة أو تعيين مجال يستعمل في واحد من هذه البراهين يدخل في شجرة مآخذه. وليس من شرط هذا الاستيعاب أن تختص كل مقدمة ببرهان واحد؛ فالمأخذ المشترك يفحص في جميع مواضع تأثيره."
+        "new": "٢ تؤخذ البراهين الأربعة المتحققة بحسب ت٥، ويحفظ كل موضع استعمل في إثبات المادة أو الحصر أو تعيين الفشل أو رد الفرع (خطوة، ت٥). ويُنشر كل استعمال استدلالي للاسم وقواعده إلى دليله السابق تحت مقدماته (خطوة، ت٦ والمبرهنة ١٨)."
       }
     ],
     "evidence": [
@@ -18156,10 +18156,13 @@
       "document:02004",
       "document:02235",
       "document:02236",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18171,7 +18174,7 @@
       {
         "run": 1,
         "old": "3 دخوله في مدخل إنتاج المضمون يخالف المبرهنة التمهيدية 0 (وهذا يخالف المبرهنة التمهيدية 0).",
-        "new": "3 لا يكفي في فحص برهان المادة حذف رسم ت، بل ينشر كل ورود مؤثر إلى برهانه السابق تحت مقدماته المحلية، ثم تستبدل كل مقدمة مأخوذة بدليلها من الأصول السابقة. فإن كانت عين المادة أو قضية مكافئة لها مأخوذة بلا مأخذ مستقل سابق، لم يتحقق استقلال هذا البرهان؛ وإن ثبتت بمأخذ مستقل قبل إثباتها الجاري، صح إحلال ذلك المأخذ من دون افتراض النتيجة الجاري تأسيسها (بالاستناد إلى المبرهنة التمهيدية 0 وت2 وت5)."
+        "new": "٣ لكل دليل بعد النشر ثلاث صور بحسب بنائه: أ. دليل سابق ثابت، ب. أخذ عين المطلوب بلا دليل سابق، ج. إعمال قاعدة سابقة على أدلة جميع موادها (حصر بحسب بناء الدليل، ٢). وفرض خروج دليل حاصل عنها يرد في عين الشق الذي حصل به من صور توليده (خلف، ٣)."
       }
     ],
     "evidence": [
@@ -18183,10 +18186,13 @@
       "document:02120",
       "formal/BookProofs.lean#joint_consequence_iff_derivation",
       "document:02237",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18198,7 +18204,7 @@
       {
         "run": 1,
         "old": "4 ودخوله في شاهد الحصر يخالف ت3 (وهذا يخالف ت3).",
-        "new": "4 ويجري الإحلال نفسه في شاهد الاستيعاب حتى يبلغ أصوله السابقة. فإن أخذ الاستيعاب نفس النتيجة الجاري إثباتها بلا مأخذ سابق، انتفى استقلاله؛ وإن ثبت من مآخذ سابقة بقي شاهدًا على دخول كل حالة في قسم من الأقسام بعد حذف الاسم (بالاستناد إلى ت3)."
+        "new": "٤ لنفرض وجود أخذ للمطلوب بلا دليل سابق في شجرة مستقلة (فرض الخلف في عين الدليل، ١). في الصورة الأولى ثبت دليل سابق للمادة (٣ أ)، فيرد فرض أخذها بلا ذلك الدليل. وفي الصورة الثانية أخذ المطلوب بلا مأخذ سابق، فيرد وصف الاستقلال (٣ ب، ت٥). وفي الثالثة يلزم من حصول ذلك الأخذ في النقلة تحققه في واحد من أدلة موادها (٣ ج)."
       }
     ],
     "evidence": [
@@ -18206,10 +18212,13 @@
       "document:01981",
       "document:02237",
       "document:02238",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18221,7 +18230,7 @@
       {
         "run": 1,
         "old": "5 ودخوله في تعيين شاهد الفشل يخالف ت4 (وهذا يخالف ت4).",
-        "new": "5 وفي تعيين شاهد الفشل يفصل بين تعيين ملازمة القانون لشرطه وبين الحكم بثبوت القانون. ومن ثبوت الملازمة وقيام دليل مستقل على خرق الشرط يلزم انتفاء القانون في الموضع بعينه؛ فلا يستمد إثبات الخرق من افتراض تحقق المطلوب (بالاستناد إلى ت4)."
+        "new": "٥ وكل دليل من أدلة مواد النقلة المستقلة مستقل من جهة مأخذه الفعلي (٢، ت٥). فلو تحقق الأخذ المفروض في أحدها ثبت فيه الاستقلال مع تحقق عين الأخذ المنافي له (٤، فرض الاستقراء على بناء الدليل). فيرد ذلك الأخذ في كل شجرة مأخذ (٤ و٥)، فلا يتحقق في النقلة (٣ ج)."
       }
     ],
     "evidence": [
@@ -18229,10 +18238,13 @@
       "document:01993",
       "document:02237",
       "document:02239",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18244,7 +18256,7 @@
       {
         "run": 1,
         "old": "6 ودخوله في سبب الرد يخالف المبرهنة 4 وت5 (وهذا يخالف المبرهنة 4، ت5).",
-        "new": "6 ويفحص رد الفرع من حيث مقدماته وقواعده الفعلية؛ فإن احتاج إلى أخذ المطلوب بلا مأخذ سابق انتفى استقلال الرد، وإن نشر إلى دلائله السابقة بقي رد الفرع بعد حذف الاسم. وباجتماع الاستيعاب والرد يستخرج الموجب (بالاستناد إلى ت3 وت5 والمبرهنتين 4 و6)."
+        "new": "٦ ومن سلب الأخذ بلا مأخذ في جميع مواضع الشجرة يسترد اشتقاق نتيجتها في اللغة السابقة: يحفظ الدليل السابق بدليله (٣ أ)، ويمتنع فرع الفرض المفتوح (٣ ب وفرض السلب)، وتحفظ النقلة بإعمال قاعدتها على اشتقاقات جميع موادها المستردة بالاستقراء (٣ ج). فتثبت النتيجة في اللغة السابقة دون قيد على عدد المآخذ (نتيجة، ٣ إلى ٦)."
       }
     ],
     "evidence": [
@@ -18252,10 +18264,13 @@
       "document:02237",
       "document:02239",
       "document:02240",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18267,7 +18282,7 @@
       {
         "run": 1,
         "old": "7 وهذه المواضع حاصرة بالنسبة إلى صناعة البرهان التعريفي التي ثُبتت قبل تعريفات هذا القسم (بالاستناد إلى المبرهنة التمهيدية 0).",
-        "new": "7 وكل مأخذ فعال في هذه الصناعة داخل في شجرة دليل من الدلائل الأربعة بحسب ما ينتجه أو ما يسهم في إنتاجه. وبنشر جميع هذه الأشجار إلى الأصول التي ثبتت قبل المطلوب تبقى نتائجها من نفس الأصول. وهذا الاستيعاب يتعلق بمجموع المآخذ الفعلية، فلا يستثني القاعدة المضمرة ولا المقدمة المشتركة (بالاستناد إلى الخطوات 2 إلى 6)."
+        "new": "٧ لو تحقق تحصيل في إثبات المادة مع استقلال البراهين الأربعة، لتعين له موضع استعمال في واحد من الأدلة الفعلية (٢ وت٥). وفي هذا الدليل يثبت الاستقلال من شرطه في ت٥، ويمتنع مورد التحصيل فيه (٤ و٥). ويثبت عين ذلك المورد بفرض الخلف (١ و٧)، فيجتمع ثبوته وسلبه في شجرة الدليل نفسها."
       }
     ],
     "evidence": [
@@ -18278,10 +18293,13 @@
       "document:02239",
       "document:02240",
       "document:02241",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18293,7 +18311,7 @@
       {
         "run": 1,
         "old": "8 فلا يبقى محل استدلالي لتحصيل المطلوب من نفسه مع حفظ الشروط الأربعة (بالاستناد إلى الخطوات 3 إلى 7).",
-        "new": "8 فإذا فرض التحصيل في واحد من هذه المواضع مع حفظ استقلالها لزم أخذ النتيجة الجاري إثباتها بلا دليل مستقل سابق مع ثبوت هذا الدليل في نفس الموضع. فينتفي التحصيل مع تحقق الاستقلال في جميع المآخذ، ولا يستفاد تحقق الاستقلال بمجرد تسمية المادة به (بالاستناد إلى الخطوات 3 إلى 7)."
+        "new": "٨ وهذا محال (قبلي ناقص ٢، أصل امتناع الاجتماع). وتسترد اشتقاقات نتائج الأدلة الأربعة جميعها في اللغة السابقة (٦ وت٥). فالرد متعلق بعين المآخذ المستعملة بعد نشرها، بما فيها المقدمات المشتركة، ولا يستمد استقلالها من مجرد وضع الاسم أو من إمكان دليل آخر لا يحفظ مواضع استعمالها (نتيجة، ٢ إلى ٧)."
       }
     ],
     "evidence": [
@@ -18301,10 +18319,13 @@
       "document:02235",
       "document:02241",
       "document:02242",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.m21_actual_four_role_forest"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "استيعاب موارد الفرض المفتوح في عين شجرة الدليل وإحلال المآخذ السابقة",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18316,7 +18337,7 @@
       {
         "run": 1,
         "old": "2 المبرهنة التمهيدية 0 سابقة على ت1 إلى ت8 في رتبة الاستناد (معطى).",
-        "new": "2 مادة المبرهنة التمهيدية 0 تشتمل على فصل وجود التحويل البرهاني عن سلبه، وعلى حفظ الاشتقاق بإحلال المآخذ السابقة، وعلى امتناع عودة مسار الاعتماد إلى عقدته في نفس بناء الإثبات. وهذه العلاقات تبرهن قبل تسمية المواد الثماني."
+        "new": "٢ أصل رفع التحصيل في المبرهنة التمهيدية ٠ سابق على تعريفات ت١ إلى ت٨، ومادته تحليل الورود الاستدلالي إلى قابل للنشر وغير قابل للنشر مع قواعد النقيض والمحال والخلف السابقة، فلا يستعمل صلاح واحد من تعريفات القسم الثالث (بالاستناد إلى المبرهنة التمهيدية ٠، وقبلي ناقص ١ ت١ وت٢ وت٣)."
       }
     ],
     "evidence": [
@@ -18324,10 +18345,13 @@
       "document:01933",
       "document:01942",
       "document:02298",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18339,7 +18363,7 @@
       {
         "run": 1,
         "old": "3 ومادتها مستمدة من قبلي -1، ومن قبلي 1 القسم الأول، ومن تحليل ورود الاسم إلى قابل للنشر وغير قابل للنشر (بالاستناد إلى المبرهنة التمهيدية 0).",
-        "new": "3 يحفظ الإحلال النتيجة بالاستقراء على بناء البرهان؛ فالأصل السابق يبقى بأصله، والفرض المحلي يحل دليله محله، ونتيجة النقلة تبقى بتطبيق قاعدتها السابقة على أدلة مقدماتها. وامتناع العودة ينتج من زيادة رتبة العقدة الفعلية على رتبة مأخذها وتعدي هذه الزيادة (بالاستناد إلى المبرهنة التمهيدية 0، الخطوات 2 إلى 8)."
+        "new": "٣ وبعد ثبوت هذا الأصل تعينت مواد ت١ إلى ت٨ على الترتيب في اللغة السابقة، ومادة الاسم، وشاهد الاستيعاب، وشاهد الفشل، والاستقلال البرهاني، والحذف، والمحافظة، والنجمي، وكل واحد منها مضبوط بمادته وشروطه السابقة لا بمجرد رسم الاسم (بالاستناد إلى ت١ إلى ت٨ وتعريفاتها)."
       }
     ],
     "evidence": [
@@ -18347,10 +18371,13 @@
       "document:01948",
       "document:01949",
       "document:02299",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18362,7 +18389,7 @@
       {
         "run": 1,
         "old": "4 إمّا أن يوجد في المبرهنة التمهيدية 0 استناد إلى ت1 أو ت2 أو ت3 أو ت4 أو ت5 أو ت6 أو ت7 أو ت8 من هذا القسم، أو لا يوجد (حصر).",
-        "new": "4 إمّا أن تكون إحدى مواد ت1 إلى ت8 مأخوذة بلا دليل سابق في إثبات هذا الأصل، أو لا تكون. والقسمان نقيضان من جهة وجود الأخذ المؤثر نفسه، فلا قسم ثالث (حصر)."
+        "new": "٤ يؤخذ لكل واحدة من المواد الثماني دليلها الفعلي، وينشر كل استعمال استدلالي لاسم أو قاعدة إلى مآخذه السابقة. وبحسب بناء الدليل لا يخرج الشاهد عن دليل سابق ثابت، أو فرض مفتوح للمطلوب، أو إعمال قاعدة سابقة على أدلة جميع موادها (بالاستناد إلى م٢١، وت٦، والمبرهنة ١٨)."
       }
     ],
     "evidence": [
@@ -18372,10 +18399,13 @@
       "document:01955",
       "document:02299",
       "document:02300",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18387,7 +18417,7 @@
       {
         "run": 1,
         "old": "5 لا يوجد مثل هذا الاستناد في أي خطوة من خطوات المبرهنة التمهيدية 0 (بالاستناد إلى الخطوة 4).",
-        "new": "5 في فحص القسم الأول لا يعتمد نفيه على خلو العبارة من رسم الأسماء الثمانية، بل على مآخذ الفصل والإحلال وترتيب العقد المبرهنة في الخطوتين 2 و3؛ فهذه النقلات تستبقي مقدماتها وقواعدها السابقة ولو لم توضع أسماء المواد الثماني أصلًا."
+        "new": "٥ في الشواهد الثمانية الفعلية تقع المادة في صورة الدليل السابق، لا في صورة الفرض المفتوح؛ لأن دليلها قائم قبل استعمال الاسم بوصفه اسما مثبتا. لذلك يمتنع مورد أخذ المطلوب بلا مأخذ في عين شجرة كل مادة (بالاستناد إلى ت٢ وم٢١)."
       }
     ],
     "evidence": [
@@ -18397,10 +18427,13 @@
       "document:01952",
       "document:02300",
       "document:02301",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18412,7 +18445,7 @@
       {
         "run": 1,
         "old": "6 فت1 إلى ت5 تسمي علاقات بني أصلها بعد المبرهنة التمهيدية 0، وت6 إلى ت8 تضبط آثار الاستعمال اللاحق بعد ثبوت المادة (بالاستناد إلى الخطوة 5).",
-        "new": "6 وبعد ذلك تستخرج مواد الحدود: اللغة السابقة من رتبة المأخذ، ومادة الاسم من اشتقاقها السابق، والاستيعاب من دليل دخول كل حالة في القسيمة، والفشل من خرق الشرط، والاستقلال من دلائل المآخذ الأربعة، والحذف من الإحلال، والمحافظة من حفظ نتائج السياق، والنجميّة من اجتماع موادها. ولا تدخل تسمية هذه المواد في البرهان السابق على تسميتها (بالاستناد إلى الخطوات 2 و3 و5)."
+        "new": "٦ ومن نظافة هذه الأشجار يسترد لكل مادة من المواد الثماني اشتقاق في اللغة السابقة، دون استعمال صلاح الاسم الجاري تعريفه ودون جعل عضويته في قائمة الأسماء مقدمة لصدق مادته (بالاستناد إلى م٢١ وت٦)."
       }
     ],
     "evidence": [
@@ -18421,10 +18454,13 @@
       "document:02297",
       "document:02301",
       "document:02302",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18436,17 +18472,20 @@
       {
         "run": 1,
         "old": "7 فيسقط فرض أن تعريفات القسم استعملت لإثبات أصل مشروعيتها (تناقض مع الخطوة 1).",
-        "new": "7 فيسقط فرض أن صلاحية الأسماء الثمانية هي المأخذ الذي يثبت أصل مشروعيتها؛ إذ المآخذ الفعلية في أصل البرهان هي ما استوفي في الخطوتين 2 و3، وصلاحية استعمال الاسم لاحقة على إثبات مادته."
+        "new": "٧ فلو توقف الأصل الرافع لتحصيل الحاصل على قبول واحد من ت١ إلى ت٨ قبل هذا الاشتقاق، لكان ذلك القبول لازما لشجرة البرهان مع قيام شجرة تامة للمادة لا تشتمل عليه بوصفه فرضا مفتوحا، فيسقط دعوى التوقف من الجهة نفسها (بالاستناد إلى الخطوات ٢ إلى ٦)."
       }
     ],
     "evidence": [
       "document:02297",
       "document:02302",
       "document:02303",
-      "review/preliminaries-one-material-witnesses.md"
+      "review/preliminaries-one-material-witnesses.md",
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
     ],
-    "inference_effect": "تحرير مآخذ المواد الثماني ومسار الاعتماد في قبلي ١",
-    "dependent_review": "review/preliminaries-one-material-witnesses.md",
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -69445,6 +69484,48 @@
     ],
     "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
     "dependent_review": "review/preliminaries-two-binding-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:02304",
+    "para_id": "09D50107",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 فيسقط فرض الخلف (بالاستناد إلى قبلي -1 ت3).",
+        "new": "٨ فيسقط فرض الخلف، ويبقى ورود تعريفات ت١ إلى ت٨ بعد ذلك تسمية لما ثبتت مادته، أو استعمالا استدلاليا قابلا للنشر إلى تلك المادة، من غير رجوع إلى صلاح الاسم نفسه (بالاستناد إلى المبرهنة التمهيدية ٠ وم٢١)."
+      }
+    ],
+    "evidence": [
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
+    ],
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:02305",
+    "para_id": "4B953046",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 فثبتت د3 (بالاستناد إلى المبرهنة التمهيدية 0).",
+        "new": "٩ فثبتت د٣: تعريفات القسم الثالث لا تستعمل صلاحها هي في إثبات الأصل الرافع لتحصيل الحاصل (بالاستناد إلى المبرهنة التمهيدية ٠ وم٢١ وت٦)."
+      }
+    ],
+    "evidence": [
+      "review/preliminaries-one-exact-evidence.md",
+      "review/preliminaries-one-semantic-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesOneExactEvidence.d3_actual_eight_have_no_open_assumption"
+    ],
+    "inference_effect": "إثبات استقلال مواد ت١ إلى ت٨ عن صلاح أسمائها بشواهد الاشتقاق الفعلية",
+    "dependent_review": "review/preliminaries-one-semantic-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
