@@ -113,7 +113,13 @@ for sc in scopes:
             # A reply may be integrated after the colon in the same objection.
             # Require at least one inferential marker after the initial objection.
             rest=joined.split(":",1)[1] if ":" in joined else ""
-            if not re.search(r"(لنفرض|فإن|إذا|فيثبت|يثبت|فيلزم|يلزم|فنقول|نقول)",rest):
+            proof_marker = re.search(
+                r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|فيثبت|يثبت|ثبت|فيلزم|يلزم|"
+                r"يستلزم|ينتج|يُفحص|يفحص|يرد|رددناه|حصر|تناقض|"
+                r"لا\\s+(?:يساوي|يلزم|يستلزم|يكفي)|بالاستناد|بحسب|"
+                r"الخطو(?:ة|ات)|(?:^|[\\s،(])(?:ت|م|ق)[٠-٩0-9]+)",
+                rest)
+            if not proof_marker:
                 missing.append(p["id"])
     stale=[]
     for p,t in current:

@@ -44,6 +44,7 @@ def decode(data): return ET.fromstring(b"<t>"+data+b"</t>").text or ""
 
 replacements={}
 changes=[]
+expected_changed=set()
 for c in candidates:
     pid=c["para_id"]
     src=source_loc[pid]
@@ -54,15 +55,20 @@ for c in candidates:
     source_values=[decode(raw[a:b]) for a,b in src.runs]
     current_values=[decode(old[a:b]) for a,b in cur.runs]
     assert norm("".join(source_values))==norm(c["source_text"]),(pid,"source mismatch")
-    assert norm("".join(current_values))==norm(c["prior_review_text"]),(pid,"current review mismatch","".join(current_values),c["prior_review_text"])
+    current_text="".join(current_values)
+    new=c["new_text"]
+    current_is_prior=norm(current_text)==norm(c["prior_review_text"])
+    current_is_new=norm(current_text)==norm(new)
+    assert current_is_prior or current_is_new,(pid,"current review mismatch",current_text,c["prior_review_text"],new)
     nonempty=[i for i,x in enumerate(source_values) if x]
     assert nonempty,pid
     first=nonempty[0]
-    new=c["new_text"]
-    for i,(a,b) in enumerate(cur.runs):
-        target=new if i==first else ""
-        if current_values[i]!=target:
-            changes.append((a,b,escape(target).encode("utf-8")))
+    if not current_is_new:
+        expected_changed.add(pid)
+        for i,(a,b) in enumerate(cur.runs):
+            target=new if i==first else ""
+            if current_values[i]!=target:
+                changes.append((a,b,escape(target).encode("utf-8")))
     existing=by_id.get(pid)
     if existing: assert "remove_paragraph_sha256" not in existing,pid
     runs=[{"run":i+1,"old":x,"new":new if i==first else ""}
@@ -101,7 +107,7 @@ def paragraphs(root):
 pa,pb=paragraphs(oldroot),paragraphs(newroot)
 assert [x for x,_ in pa]==[x for x,_ in pb],"paragraph identity/order changed"
 changed={x for (x,a),(y,b) in zip(pa,pb) if a!=b}
-assert changed==ids,("unexpected paragraph changes",sorted(changed^ids))
+assert changed==expected_changed,("unexpected paragraph changes",sorted(changed^expected_changed))
 assert [ET.tostring(x) for x in oldroot.iter(m+"oMath")]==[ET.tostring(x) for x in newroot.iter(m+"oMath")],"math changed"
 newparas={p.attrib[w14+"paraId"]:p for p in newroot.iter(w+"p") if w14+"paraId" in p.attrib}
 for c in candidates:
