@@ -156,6 +156,10 @@ def patch(path):
     patch_shared_bold(path)
     from apply_chapter25_borderless import patch as patch_chapter25_borderless
     patch_chapter25_borderless(path)
+    from polish_reviewed_arabic import patch as patch_arabic_prose
+    patch_arabic_prose(path)
+    from normalize_arabic_parentheses import patch as patch_parentheses
+    patch_parentheses(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
