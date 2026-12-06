@@ -23,9 +23,9 @@ theorem fixed_complete_determinant_fixes_effect
     (sufficient : Complete → Effect) : Effect :=
   sufficient complete
 
-theorem obligation_two_exhaustive_completion_branch (Complete : Prop) :
-    Complete ∨ ¬ Complete :=
-  Classical.em Complete
+theorem obligation_two_exhaustive_completion_branch (Complete : Prop) [Decidable Complete] :
+    Complete ∨ ¬ Complete := by
+  exact if h : Complete then Or.inl h else Or.inr h
 
 /-- Obligation 3: uniqueness of the absolute excludes absoluteness of a
 distinct existent. Calling that deficit "evil" needs a further bridge. -/
@@ -148,9 +148,9 @@ theorem criterion_countermodel_refutes_miracle_entailment
   intro entails
   exact miracleFails (entails criterionHolds)
 
-theorem miracle_internal_external_division (Internal : Prop) :
-    Internal ∨ ¬ Internal :=
-  Classical.em Internal
+theorem miracle_internal_external_division (Internal : Prop) [Decidable Internal] :
+    Internal ∨ ¬ Internal := by
+  exact if h : Internal then Or.inl h else Or.inr h
 
 /-- Obligation 13: multiplicity/independence of reports does not alone entail
 truth whenever there is a model preserving those report-conditions and
