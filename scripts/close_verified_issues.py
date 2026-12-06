@@ -60,7 +60,7 @@ def scope_map(source):
     return result
 
 def make_lean(certificates):
-    lines = ["import BookProofs", "", "namespace WaslFasl.ClosureGate"]
+    lines = ["import BookProofs", "import RemainingSevenFinalClosure", "", "namespace WaslFasl.ClosureGate"]
     for index, cert in enumerate(certificates):
         context, goal = ident(cert["context"]), ident(cert["goal"])
         prefix = "gate" + str(index)

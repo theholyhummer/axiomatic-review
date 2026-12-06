@@ -1,0 +1,61 @@
+name: Close remaining seven connections
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/RemainingSevenFinalClosure.lean'
+      - 'formal/scope.tsv'
+      - 'review/remaining-seven-final-closure.json'
+      - 'review/remaining-seven-final-closure.md'
+      - 'review/remaining-seven-w10-certificate.json'
+      - 'scripts/apply_remaining_seven_final_closure.py'
+      - 'scripts/finalize_remaining_seven_title_corrections.py'
+      - 'scripts/close_verified_issues.py'
+      - '.github/workflows/close-remaining-seven-final.yml'
+  workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  close:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0}
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify apply and close
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            python3 scripts/apply_remaining_seven_final_closure.py
+            cp review/remaining-seven-w10-certificate.json review/closure-queue.json
+            python3 scripts/close_verified_issues.py
+            python3 scripts/finalize_remaining_seven_title_corrections.py
+            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/open-issues.md review/accepted-edits.md review/CONTINUATION.md review/closure-certificates.json review/closure-queue.json review/closure-verification.txt review/remaining-seven-final-closure-verification.json review/remaining-seven-title-correction-certificates.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Close final seven reviewed connections"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
