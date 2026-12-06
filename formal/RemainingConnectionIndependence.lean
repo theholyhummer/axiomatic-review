@@ -27,7 +27,17 @@ theorem wasl28_structural_noncontradiction_is_compatible_with_external_source :
   intro p both
   exact both.2 both.1
 
+/-- Establishing one fixed bearer does not establish that it is the unique
+fixed bearer.  This isolates the missing exhaustiveness bridge in W23. -/
+theorem wasl23_fixed_hyle_does_not_entail_unique_fixed_subject :
+    ∃ fixed : Bool → Prop,
+      fixed false ∧ fixed true ∧ ¬ (∀ x, fixed x → x = false) := by
+  refine ⟨fun _ => True, True.intro, True.intro, ?_⟩
+  intro unique
+  exact Bool.noConfusion (unique true True.intro)
+
 #print axioms wasl10_appearance_condition_does_not_entail_hyle_as_existence_condition
 #print axioms wasl28_structural_noncontradiction_is_compatible_with_external_source
+#print axioms wasl23_fixed_hyle_does_not_entail_unique_fixed_subject
 
 end WaslFasl.RemainingConnectionIndependence
