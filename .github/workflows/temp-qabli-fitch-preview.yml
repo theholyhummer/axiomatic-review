@@ -68,7 +68,7 @@ jobs:
               labels+=parts
               return '\n'.join(dict.fromkeys(labels))
           src=Path('edits/r2-reviewed.docx')
-          out=Path('temp/qabli-fitch-preview.docx')
+          out=Path('temp/qabli-fitch-v2.docx')
           out.parent.mkdir(exist_ok=True)
           doc='word/document.xml'
           with ZipFile(src) as z: root=E.fromstring(z.read(doc))
@@ -102,77 +102,124 @@ jobs:
           for x in list(body): body.remove(x)
           # Scope annotations are deliberately provisional. Keep all original paragraphs unchanged.
           audit={'source':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'paragraphs':orig_count,'groups':[],'unformatted_numbered':[],'unnumbered_proof_cues':[]}
+          # Scope intervals end BEFORE a discharge line. The root bar is not a subproof.
+          # Explicitly read source proofs: inclusive start, exclusive end; exact source line IDs.
+          manual={
+           '1E3D3324': {'count':26,'intervals':[(1,20),(3,19),(6,14)],'rules':{11:'R 6',12:'∧I 10, 11',13:'⊥I 12',14:'¬I 6–13'}},
+           '7A25E8C0': {'count':9,'intervals':[(1,8),(2,7)],'rules':{5:'∧I 3, 4',6:'⊥I 5',7:'¬I 2–6'}},
+           '033A001B': {'count':7,'intervals':[(1,8),(4,6)],'rules':{}},
+           '1DC481AC': {'count':8,'intervals':[(1,7)],'rules':{}},
+           '59601801': {'count':7,'intervals':[(4,7)],'rules':{}},
+           '6FD42331': {'count':7,'intervals':[(1,7)],'rules':{}},
+           '7510B990': {'count':7,'intervals':[(1,7)],'rules':{}},
+           '632C4026': {'count':10,'intervals':[(1,8),(2,7)],'rules':{}},
+           '791B3BEB': {'count':11,'intervals':[(1,10)],'rules':{}},
+           '1A26E59C': {'count':7,'intervals':[(1,6)],'rules':{}},
+           '6635F017': {'count':7,'intervals':[(1,6)],'rules':{}},
+          }
           def scope_rows(group):
-              rows=[]; stack=[]; divisions={}; bynum={}
-              for i,p in enumerate(group):
-                  s=txt(p); n=number(s); links=refnums(s)
-                  op=assumptions(s); close=rejection(s)
-                  branch=None
-                  if op:
-                      candidates=[v for v in links if v in divisions]
-                      if candidates: branch=candidates[-1]
-                      if branch is not None:
-                          base=divisions[branch]
-                          while len(stack)>base: stack.pop()
-                      stack.append({'num':n,'branch':branch})
-                  if close and stack and not op:
-                      target=None
-                      explicit=re.search(r'فرض\s+الخطوة\s+(\d+)',contents(s))
-                      if explicit:
-                          target=int(explicit.group(1))
-                      elif len(links)>=2 and re.search(r'(?:الخطوات|الخطوتين)',s):
-                          base=links[0]
-                          if base in divisions and divisions[base]>0:
-                              target=stack[min(divisions[base]-1,len(stack)-1)]['num']
-                      if target is not None and any(x['num']==target for x in stack):
-                          while stack and stack[-1]['num']!=target:stack.pop()
-                      discharged=stack.pop()['num']
-                  else: discharged=None
-                  # A new top-level proof is handled by group segmentation; do not infer
-                  # a formal rule where the prose does not explicitly supply one.
-                  if division(s): divisions[n]=len(stack)
-                  rows.append(dict(n=n,depth=len(stack),opened=op,discharged=discharged,refs=evidence(s),anchor=pid(p),division=division(s)))
-                  bynum[n]=i
-              return rows
-          def cell(row,width,border=False,underline=False):
+              ss={number(txt(p)):txt(p) for p in group}
+              nums=list(ss)
+              ident=pid(group[0]); record=manual.get(ident)
+              opens={n for n,s in ss.items() if assumptions(s)}
+              intervals=[]; rules={}; pending=set(opens)
+              if record and len(group)==record['count'] and nums==list(range(1,len(group)+1)) and all(a in ss and (b in ss or b==nums[-1]+1) for a,b in record['intervals']):
+                  intervals=list(record['intervals']);rules=record['rules'];pending-=set(a for a,b in intervals)
+                  # Other initial given premises or arbitrary parameter choices remain outside local scopes.
+                  pending={n for n in pending if n>1 and re.search(r'فرض الخلف',ss[n])}
+                  method='manual-source-reading'
+              else:
+                  method='explicit-reference-candidates'
+                  # Only draw a bounded scope when the prose names its assumption in an
+                  # explicit discharge, or when an explicit immediate contradiction cites it.
+                  # Do not push all phrases beginning "suppose" onto an unbounded stack.
+                  for n,s in ss.items():
+                      t=contents(s)
+                      closing=bool(re.search(r'(?:يرد|رد|يسقط|سقط|بطل|يبطل|ينتفي|امتنع|يمتنع)\s+(?:هذا\s+)?(?:الفرض|فرض|نفي)',t))
+                      if not closing:continue
+                      targets=set(int(x) for x in re.findall(r'(?:فرض|نفي)\s+(?:في\s+)?الخطوة\s+(\d+)',t))
+                      if not targets and n-1 in ss:
+                          prev=norm(ss[n-1])
+                          if re.search(r'تناقض|يخالف|محال',prev):
+                              targets=set(int(x) for x in re.findall(r'(?:فرض\s+(?:في\s+)?)?الخطوة\s+(\d+)',prev))
+                      targets &= pending
+                      targets={x for x in targets if x<n}
+                      if len(targets)!=1:continue
+                      a=next(iter(targets))
+                      # Refuse inferred intervals spanning another unresolved assumption.
+                      if any(a<x<n for x in pending if x!=a):continue
+                      if any(a<c<n<d or c<a<d<n for c,d in intervals):continue
+                      intervals.append((a,n));pending.remove(a)
+              intervals=sorted(intervals)
+              for i,(a,b) in enumerate(intervals):
+                  assert a<b
+                  for c,d in intervals[i+1:]:assert not (a<c<b<d)
+              rows=[]
+              for p in group:
+                  s=txt(p);n=number(s); active=[(a,b) for a,b in intervals if a<=n<b]
+                  rows.append(dict(n=n,depth=len(active),opened=any(a==n for a,b in intervals),
+                      discharged=[a for a,b in intervals if b==n],rule=rules.get(n,''),anchor=pid(p),
+                      unresolved=n in pending))
+              return rows,method,intervals,sorted(pending)
+          def cell(row,width,border=False,underline=False,span=1,rail=False):
               tc=el(row,'tc'); pr=el(tc,'tcPr'); el(pr,'tcW',w=width,type='dxa')
+              if span>1:el(pr,'gridSpan',val=span)
               if border or underline:
                   bs=el(pr,'tcBorders')
-                  if border: el(bs,'right',val='single',sz='6',color='000000')
-                  if underline: el(bs,'bottom',val='single',sz='6',color='000000')
+                  if border:el(bs,'right',val='single',sz='6',color='000000')
+                  if underline:el(bs,'bottom',val='single',sz='6',color='000000')
+              if rail:
+                  cm=el(pr,'tcMar')
+                  for k in ('top','bottom','left','right'):el(cm,k,w='0',type='dxa')
               el(pr,'vAlign',val='top')
               return tc
-          def label(tc,s,center=False):
-              p=el(tc,'p'); pr=el(p,'pPr'); el(pr,'bidi'); el(pr,'spacing',before='0',after='0',line='240',lineRule='auto');el(pr,'jc',val='center' if center else 'right')
-              for i,line in enumerate(s.split('\n')):
-                  r=el(p,'r'); rp=el(r,'rPr');el(rp,'rFonts',ascii='Arial',hAnsi='Arial',cs='Arial');el(rp,'sz',val='18');el(rp,'szCs',val='18');el(rp,'rtl')
-                  if i: el(r,'br')
-                  t=el(r,'t');t.text=line;t.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+          def label(tc,s):
+              p=el(tc,'p');pr=el(p,'pPr');el(pr,'spacing',before='0',after='0',line='240',lineRule='auto');el(pr,'jc',val='left')
+              r=el(p,'r');rp=el(r,'rPr');el(rp,'rFonts',ascii='Traditional Arabic',hAnsi='Traditional Arabic',cs='Traditional Arabic');el(rp,'sz',val='22');el(rp,'szCs',val='22')
+              el(r,'t').text=s
+          def empty_rail(tc):
+              p=el(tc,'p');pr=el(p,'pPr');el(pr,'spacing',before='0',after='0',line='20',lineRule='exact')
+              rp=el(pr,'rPr');el(rp,'sz',val='2');el(rp,'szCs',val='2')
           def table(group):
-              rows=scope_rows(group); depths=max(r['depth'] for r in rows)
-              # Native table columns, not drawn lines, are stable under pagination.
-              rail=max(70,min(125,1000//max(1,depths+1)))
-              nw=440; jw=int(width*.24); tw=width-nw-jw-rail*(depths+1)
-              widths=[nw]+[rail]*(depths+1)+[tw,jw]
-              tbl=E.Element(q('tbl')); pr=el(tbl,'tblPr'); el(pr,'bidiVisual');el(pr,'tblW',w=width,type='dxa');el(pr,'jc',val='center')
+              rows,method,intervals,pending=scope_rows(group);depths=max(r['depth'] for r in rows)
+              rail=150
+              jw=1060 if any(r['rule'] for r in rows) else 0
+              tw=width-jw-rail*(depths+1)
+              assert tw>4000
+              widths=[rail]*(depths+1)+[tw]+([jw] if jw else [])
+              tbl=E.Element(q('tbl'));pr=el(tbl,'tblPr');el(pr,'bidiVisual');el(pr,'tblW',w=width,type='dxa');el(pr,'jc',val='center')
               bs=el(pr,'tblBorders')
               for name in ('top','left','bottom','right','insideH','insideV'):el(bs,name,val='nil')
-              el(pr,'tblLayout',type='fixed'); cm=el(pr,'tblCellMar')
-              for name,v in [('top',30),('bottom',30),('left',35),('right',35)]:el(cm,name,w=v,type='dxa')
+              el(pr,'tblLayout',type='fixed');cm=el(pr,'tblCellMar')
+              for name,v in [('top',0),('bottom',0),('left',55),('right',55)]:el(cm,name,w=v,type='dxa')
               grid=el(tbl,'tblGrid')
               for ww in widths:el(grid,'gridCol',w=ww)
-              for i,(p,r) in enumerate(zip(group,rows)):
-                  row=el(tbl,'tr'); rp=el(row,'trPr');el(rp,'cantSplit')
-                  c=cell(row,nw);label(c,str(r['n']),True)
-                  # Right-to-left rails: outermost scope followed by nested active scopes.
-                  for d in range(depths+1):
-                      active=d<=r['depth']
-                      c=cell(row,rail,border=active,underline=r['opened'] and d==r['depth'])
-                      el(c,'p')
-                  c=cell(row,tw,underline=r['opened']);c.append(p)
-                  c=cell(row,jw);label(c,r['refs'])
-              audit['groups'].append({'first':rows[0]['anchor'],'last':rows[-1]['anchor'],'steps':len(rows),'max_inferred_depth':depths,'rows':rows})
+              for p,r in zip(group,rows):
+                  row=el(tbl,'tr');rp=el(row,'trPr');el(rp,'cantSplit')
+                  # Only active rails occupy visible indentation. Inactive grid columns are
+                  # merged into the prose cell, restoring the full width on scope exit.
+                  for d in range(r['depth']+1):
+                      c=cell(row,rail,border=True,underline=r['opened'] and d==r['depth'],rail=True);empty_rail(c)
+                  remaining=depths-r['depth']
+                  c=cell(row,tw+remaining*rail,underline=r['opened'],span=remaining+1);c.append(p)
+                  if jw:
+                      c=cell(row,jw);label(c,r['rule'])
+              audit['groups'].append({'first':rows[0]['anchor'],'last':rows[-1]['anchor'],'steps':len(rows),'max_inferred_depth':depths,'scope_method':method,'intervals':intervals,'unresolved_assumptions':pending,'rows':rows})
               return tbl
+          # Apply the requested typeface only to ordinary text, not to existing math.
+          # Preserve all words, spaces, source paragraph IDs and embedded equation XML.
+          def set_font(p):
+              for r in p.iter(q('r')):
+                  if not any(c.tag==q('t') for c in r):continue
+                  rp=r.find(q('rPr'))
+                  if rp is None:rp=E.Element(q('rPr'));r.insert(0,rp)
+                  f=rp.find(q('rFonts'))
+                  if f is None:f=E.Element(q('rFonts'));rp.insert(0,f)
+                  for key in ('asciiTheme','hAnsiTheme','eastAsiaTheme','cstheme','csTheme'):f.attrib.pop(q(key),None)
+                  for key in ('ascii','hAnsi','eastAsia','cs'):f.set(q(key),'Traditional Arabic')
+              # No changes to math or to the actual source text.
+          for x in selected:
+              for p in x.iter(q('p')):set_font(p)
           group=[]
           def flush():
               if not group:return
@@ -198,13 +245,21 @@ jobs:
           after_paras=[p for p in body.iter(q('p')) if pid(p) in source_ids]
           expected=[p for p in original_paras if pid(p) in source_ids]
           assert [pid(p) for p in after_paras]==[pid(p) for p in expected]
-          assert snapshot(after_paras)==snapshot(expected), 'Original paragraph XML changed'
+          assert [txt(p) for p in after_paras]==[txt(p) for p in expected], 'Original paragraph text changed'
+          def strip_font(p):
+              p=deepcopy(p)
+              for f in list(p.iter(q('rFonts'))):
+                  if f.getparent().tag==q('rPr'):
+                      parent=f.getparent();parent.remove(f)
+                      if len(parent)==0 and not parent.attrib:parent.getparent().remove(parent)
+              return E.tostring(p,method='c14n',exclusive=True)
+          assert [strip_font(p) for p in after_paras]==[strip_font(p) for p in expected], 'Unexpected non-font changes'
           # All original text tokens, including paragraphs with no paraId, remain in sequence.
           def original_tokens(paras):return [txt(p) for p in paras]
           audit['preserved_original_paragraphs_with_id']=len(expected)
           audit['numbered_steps_formatted']=sum(g['steps'] for g in audit['groups'])
           audit['proof_tables']=len(audit['groups'])
-          audit['status']='Temporary structural preview. Scope depths and discharge detection are heuristic, not a formal verification. Unnumbered and inline proofs remain unchanged. Original citations are mirrored, not moved.'
+          audit['status']='Second temporary preview: original text preserved, Traditional Arabic, no duplicated justifications or numbering. Manually read scope intervals for selected proofs; other intervals are explicit-reference candidates only. Unresolved assumptions and unnumbered prose are not claimed as formal Fitch derivations.'
           xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
           with ZipFile(src) as old,ZipFile(out,'w') as new:
               new.comment=old.comment
@@ -213,8 +268,9 @@ jobs:
               assert new.testzip() is None
               assert old.namelist()==new.namelist()
               assert all(old.read(n)==new.read(n) for n in old.namelist() if n!=doc)
-          Path('temp/qabli-fitch-preview-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
+          Path('temp/qabli-fitch-v2-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
           print({k:v for k,v in audit.items() if k not in ['groups','unformatted_numbered','unnumbered_proof_cues']})
+          print('manual scope groups',sum(g['scope_method']=='manual-source-reading' for g in audit['groups']),'unresolved assumptions',sum(len(g['unresolved_assumptions']) for g in audit['groups']))
           print('isolated numbered',len(audit['unformatted_numbered']),'inline cues',len(audit['unnumbered_proof_cues']))
           
           PY
@@ -223,10 +279,10 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f temp/qabli-fitch-preview.docx temp/qabli-fitch-preview-audit.json
-          git commit -m 'Add temporary Qabli Fitch formatting preview only'
+          git add -f temp/qabli-fitch-v2.docx temp/qabli-fitch-v2-audit.json
+          git commit -m 'Add second temporary Qabli Fitch scope preview only'
           git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         with:
           name: qabli-fitch-preview
-          path: temp/qabli-fitch-preview*
+          path: temp/qabli-fitch-v2*
