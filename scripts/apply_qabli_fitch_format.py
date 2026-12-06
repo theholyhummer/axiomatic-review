@@ -343,7 +343,7 @@ def sample_table(width):
       ('٦ ','يطوى فرض أ وتستخرج النتيجة خارج النطاقين'),
     ]
     intervals=[(2,6),(3,5)]
-    maxdepth=2;numw=520;railw=165;textw=max(5000,width-numw-railw*maxdepth)
+    maxdepth=2;numw=820;railw=165;textw=max(5000,width-numw-railw*maxdepth)
     tbl=ET.Element(qw('tbl'));pr=ET.SubElement(tbl,qw('tblPr'))
     cap=ET.SubElement(pr,qw('tblCaption'));cap.set(qw('val'),'QabliFitchSample')
     ET.SubElement(pr,qw('bidiVisual'))
@@ -361,7 +361,9 @@ def sample_table(width):
         active=sorted([(a,b) for a,b in intervals if a<=n<b])
         d=len(active)
         tr=ET.SubElement(tbl,qw('tr'));trpr=ET.SubElement(tr,qw('trPr'));ET.SubElement(trpr,qw('cantSplit'))
-        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,numw);tc.append(new_number_p(prefix,sample_paragraph('',SAMPLE_IDS['r1'])))
+        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,numw)
+        tcpr=tc.find(qw('tcPr'));ET.SubElement(tcpr,qw('noWrap'))
+        tc.append(new_number_p(prefix,sample_paragraph('',SAMPLE_IDS['r1'])))
         for level in range(d):
             tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,railw);set_border(tc,'right');tc.append(empty_p())
             if n in starts and active[level][0]==n and level==d-1:set_border(tc,'bottom')
@@ -388,6 +390,8 @@ def insert_fitch_sample(root,width):
       sample_table(width),
       sample_paragraph('تكمن فائدة هذا العرض في ضبط تبعية كل خطوة ومنع استعمال الفرض بعد طيه وتمييز المقدمات الجذرية التي تبقى سارية من الفروض الموقتة التي تنتهي صلاحيتها بانتهاء نطاقها ولذلك تبقى المقدمة الجذرية بلا قضيب ويعود السطر بعد طي الفرض الى مستوى النطاق الاعلى',SAMPLE_IDS['explain2']),
     ]
+    title_pr=items[0].find(qw('pPr'));ET.SubElement(title_pr,qw('pageBreakBefore'));ET.SubElement(title_pr,qw('keepNext'))
+    explain_pr=items[1].find(qw('pPr'));ET.SubElement(explain_pr,qw('keepNext'))
     for item in items:
         parent.insert(at,item);at+=1
     return True
@@ -408,7 +412,7 @@ def make_table(group, width, audit):
         for c,d in intervals[i+1:]:
             if a<c<b<d:raise ValueError(f'Crossing Fitch scopes in {gp}: {(a,b)} {(c,d)}')
     maxdepth=max([sum(1 for a,b in intervals if a<=x['n']<b) for x in lines] or [0])
-    numw=520;railw=165
+    numw=820;railw=165
     textw=max(5000,width-numw-railw*maxdepth)
 
     tbl=ET.Element(qw('tbl'))
@@ -434,7 +438,9 @@ def make_table(group, width, audit):
         active=sorted([(a,b) for a,b in intervals if a<=n<b],key=lambda x:(x[0],-x[1]))
         d=len(active)
         tr=ET.SubElement(tbl,qw('tr'));trpr=ET.SubElement(tr,qw('trPr'));ET.SubElement(trpr,qw('cantSplit'))
-        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,numw);tc.append(new_number_p(prefix,p))
+        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,numw)
+        tcpr=tc.find(qw('tcPr'));ET.SubElement(tcpr,qw('noWrap'))
+        tc.append(new_number_p(prefix,p))
         for level in range(d):
             tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,railw);set_border(tc,'right');tc.append(empty_p())
             if n in starts and active[level][0]==n and level==d-1:
