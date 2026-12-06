@@ -23216,8 +23216,6 @@ end WaslFasl.PropositionHalfClosure
 
 namespace WaslFasl.PreliminariesFourTransition.General.FinalClosure
 
-universe u v w
-
 /--
 An actual demonstrative transition in this chapter is evidence-bearing:
 it has explicit initial materials, an explicit rule family, an actual derivation,
