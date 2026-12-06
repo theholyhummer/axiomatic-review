@@ -9,6 +9,7 @@ from copy import copy
 from xml.parsers import expat
 from xml.etree import ElementTree as ET
 import json, re, unicodedata, sys, hashlib
+from xml.sax.saxutils import escape
 
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main '
 W14='http://schemas.microsoft.com/office/word/2010/wordml paraId'
@@ -21,12 +22,12 @@ def arabic(s):
     return any(unicodedata.bidirectional(c)=='AL' for c in s)
 def latin(s):
     return any(unicodedata.bidirectional(c)=='L' for c in s)
-def set_flag(block, outer, props, flag, following):
+def set_flag(block, outer, props, flag, following, enabled=True):
     opening=re.match(rb'<w:'+outer.encode()+rb'(?=[\s>])[^>]*>',block)
     assert opening
     at=opening.end()
     prop=props.encode()
-    tag=b'<w:'+flag.encode()+b'/>'
+    tag=b'<w:'+flag.encode()+(b'/>' if enabled else b' w:val="0"/>')
     m=re.match(rb'<w:'+prop+rb'(?:\s[^>]*)?(?:/>|>.*?</w:'+prop+rb'>)',block[at:],re.S)
     if not m:
         return block[:at]+b'<w:'+prop+b'>'+tag+b'</w:'+prop+b'>'+block[at:]
@@ -101,7 +102,67 @@ def balance(s):
             if depth<0:return False
     return depth==0
 
+def symbol_spans(p):
+    # The photographed mixed-script formula must retain its logical LTR order.
+    # Only identify exact tokens, never reorder Arabic or edit logical text.
+    if 'T(π)' not in p['text']:
+        return []
+    return [m.span() for m in re.finditer(r'T\(π\)|(?<!\S)π(?!\S)',p['text'])]
+
+def positioned_runs(p):
+    runs=sorted(p['runs'],key=lambda r:r['start'])
+    if ''.join(r['text'] for r in runs)!=p['text']:
+        return []
+    offset=0
+    out=[]
+    for run in runs:
+        end=offset+len(run['text'])
+        out.append((offset,end,run))
+        offset=end
+    return out
+
+def isolate_mixed_symbols(xml):
+    # Split only plain direct text runs at verified symbolic boundaries. Preserve
+    # original properties, logical text, math objects and other XML verbatim.
+    edits=[]
+    for p in inspect(xml):
+        if not eligible(p):continue
+        spans=symbol_spans(p)
+        if not spans:continue
+        for a,b,r in positioned_runs(p):
+            cuts=sorted({x-a for pair in spans for x in pair if a<x<b})
+            if not cuts:continue
+            raw=xml[r['start']:r['stop']]
+            match=re.fullmatch(rb'(<w:r(?=[\s>])[^>]*>)(<w:rPr(?:\s[^>]*)?(?:/>|>.*?</w:rPr>))?(<w:t(?:\s[^>]*)?>)([^<]*)(</w:t></w:r>)',raw,re.S)
+            if not match or b'<w:rPrChange' in raw:continue
+            head,props,opening,encoded,closing=match.groups()
+            if (ET.fromstring(b'<t>'+encoded+b'</t>').text or '')!=r['text']:continue
+            if b'xml:space=' not in opening:
+                opening=opening[:-1]+b' xml:space="preserve">'
+            points=[0,*cuts,len(r['text'])]
+            chunks=[head+(props or b'')+opening+escape(r['text'][x:y]).encode('utf-8')+closing for x,y in zip(points,points[1:])]
+            edits.append((r['start'],r['stop'],b''.join(chunks)))
+    result=[];pos=0
+    for a,b,new in sorted(edits):
+        assert a>=pos
+        result.extend((xml[pos:a],new));pos=b
+    return b''.join([*result,xml[pos:]])
+
+def symbol_run_starts(p):
+    spans=symbol_spans(p)
+    if not spans:return set()
+    out=set()
+    for a,b,r in positioned_runs(p):
+        t=r['text']
+        if not t.strip():continue
+        lo=a+len(t)-len(t.lstrip())
+        hi=a+len(t.rstrip())
+        if any(x<=lo and hi<=y for x,y in spans):
+            out.add(r['start'])
+    return out
+
 def transform(xml, report=None):
+    xml=isolate_mixed_symbols(xml)
     edits=[]
     for p in inspect(xml):
         if not eligible(p):continue
@@ -115,15 +176,17 @@ def transform(xml, report=None):
         # paragraph from the outer paragraph's span.
         if re.search(rb'<w:p(?=[\s>])',old[old.index(b'>')+1:]):continue
         pieces=[];end=a
+        symbols=symbol_run_starts(p)
         for run in sorted(p['runs'],key=lambda x:x['start']):
             t=run['text']
-            if not t.strip() or latin(t):continue
-            # Arabic and numeric/neutral citation runs, including split brackets.
-            # Preserve LTR runs and all equation runs exactly.
-            if not arabic(t) and not any(c.isdigit() or c in '()،؛:.-–٫' for c in t):continue
+            is_symbol=run['start'] in symbols
+            if not is_symbol:
+                if not t.strip() or latin(t):continue
+                # Arabic and numeric/neutral citation runs, including split brackets.
+                if not arabic(t) and not any(c.isdigit() or c in '()،؛:.-–٫' for c in t):continue
             x,y=run['start'],run['stop']
             assert x>=end and y<=b
-            pieces.extend((xml[end:x],set_flag(xml[x:y],'r','rPr','rtl',R_AFTER)))
+            pieces.extend((xml[end:x],set_flag(xml[x:y],'r','rPr','rtl',R_AFTER,enabled=not is_symbol)))
             end=y
         pieces.append(xml[end:b])
         new=set_flag(b''.join(pieces),'p','pPr','bidi',P_AFTER)
@@ -158,11 +221,11 @@ def signature(raw):
     return ET.tostring(root)
 
 def verify(old,new):
-    assert signature(old)==signature(new), 'Non-directional Word XML changed'
+    assert signature(isolate_mixed_symbols(old))==signature(new), 'Non-directional Word XML changed'
     assert transform(new)==new,'RTL transformation is not idempotent'
     a,b=ET.fromstring(old),ET.fromstring(new)
     assert [ET.tostring(x) for x in a.iter(M+'oMath')]==[ET.tostring(x) for x in b.iter(M+'oMath')]
-    assert [(p.get('{http://schemas.microsoft.com/office/word/2010/wordml}paraId'),tuple(t.text for t in p.iter(NS+'t'))) for p in a.iter(NS+'p')]==[(p.get('{http://schemas.microsoft.com/office/word/2010/wordml}paraId'),tuple(t.text for t in p.iter(NS+'t'))) for p in b.iter(NS+'p')]
+    assert [(p.get('{http://schemas.microsoft.com/office/word/2010/wordml}paraId'),''.join(t.text or '' for t in p.iter(NS+'t'))) for p in a.iter(NS+'p')]==[(p.get('{http://schemas.microsoft.com/office/word/2010/wordml}paraId'),''.join(t.text or '' for t in p.iter(NS+'t'))) for p in b.iter(NS+'p')]
 
 def patch(path, report_path=None):
     path=Path(path)
@@ -208,6 +271,20 @@ def test():
     assert runs[5].find(NS+'rPr') is None
     assert list(root.iter(NS+'p'))[1].find(NS+'pPr') is None
     print('Regression passed: numbered Arabic step, split citation parentheses, Latin token, inline equation, unchanged logical text and idempotence.')
+    mixed=('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+           '<w:p><w:r><w:t>لكل π يوجد T(</w:t></w:r><w:r><w:t>π</w:t></w:r>'
+           '<w:r><w:t>) يثبت الضرورة (صياغة رمزية).</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>يوجد T(π) يثبت المطلوب (9).</w:t></w:r></w:p>'
+           '</w:body></w:document>').encode()
+    fixed=transform(mixed);verify(mixed,fixed)
+    for p in inspect(fixed):
+        selected=symbol_run_starts(p)
+        assert selected
+        for r in p['runs']:
+            if r['start'] in selected:
+                assert b'<w:rtl w:val="0"/>' in fixed[r['start']:r['stop']]
+    assert b'<w:rtl/>' in fixed
+    print('Mixed Arabic and T(pi) regression passed: explicit LTR symbolic spans, unchanged logical text.')
 if __name__=='__main__':
     if len(sys.argv)==2 and sys.argv[1]=='--test':test()
     else:patch(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None)
