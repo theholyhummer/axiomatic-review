@@ -37,7 +37,7 @@ theorem bridge_bundle (c : Context) : BridgeBundle c :=
   ⟨c.realizedIsThing, c.thingIsConceivable, c.conceivableHasPotency,
    c.potencyHasBearer, c.bearerIsFirstHyle, c.uniqueFirstHyle⟩
 
-theorem proof (c : Context) : Goal c := by
+theorem conditional_goal_from_assumed_bridge_fields (c : Context) : Goal c := by
   obtain ⟨h, hh, hu⟩ := c.uniqueFirstHyle
   refine ⟨h, hh, ?_⟩
   intro x hx
@@ -56,17 +56,17 @@ theorem split_bridge (c : Context) :
 
 theorem yes_refute (c : Context) :
     ((¬ Goal c) ∧ BridgeBundle c) → False :=
-  fun h => h.1 (proof c)
+  fun h => h.1 (conditional_goal_from_assumed_bridge_fields c)
 
 theorem no_refute (c : Context) :
     ((¬ Goal c) ∧ ¬ BridgeBundle c) → False :=
   fun h => h.2 (bridge_bundle c)
 
 theorem recovery (c : Context) : (¬ ¬ Goal c) → Goal c :=
-  fun _ => proof c
+  fun _ => conditional_goal_from_assumed_bridge_fields c
 
 #print axioms bridge_bundle
-#print axioms proof
+#print axioms conditional_goal_from_assumed_bridge_fields
 #print axioms split_bridge
 #print axioms yes_refute
 #print axioms no_refute
