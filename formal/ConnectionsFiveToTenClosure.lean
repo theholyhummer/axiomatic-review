@@ -85,7 +85,7 @@ theorem accepted_actualization_has_a_bearer
 #print axioms accepted_actualization_has_a_bearer
 
 theorem existence_does_not_entail_material_acceptance :
-    ∃ (exists accepts : Bool → Prop), exists false ∧ ¬ accepts false :=
+    ∃ (occurs accepts : Bool → Prop), occurs false ∧ ¬ accepts false :=
   ⟨fun _ => True, fun _ => False, True.intro, fun h => h⟩
 #print axioms existence_does_not_entail_material_acceptance
 end W10
