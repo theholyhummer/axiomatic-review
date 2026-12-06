@@ -36,15 +36,14 @@ theorem one_change_has_one_bearer
     ∃ s, before s c.lost ∧ after s c.gained :=
   ⟨c.subject, c.prior, c.later⟩
 
-theorem changing_the_ground_does_not_remove_the_bearer
-    {Subject Form Ground : Type} {before after : Subject → Form → Prop}
-    (c : ChangeFrame Subject Form before after)
-    (ground : Subject → Ground → Prop) :
+theorem constitutive_ground_question_does_not_remove_the_bearer
+    {Subject Form : Type} {before after : Subject → Form → Prop}
+    (c : ChangeFrame Subject Form before after) :
     ∃ s, before s c.lost ∧ after s c.gained :=
   one_change_has_one_bearer c
 
 #print axioms one_change_has_one_bearer
-#print axioms changing_the_ground_does_not_remove_the_bearer
+#print axioms constitutive_ground_question_does_not_remove_the_bearer
 end W3
 
 namespace W4
