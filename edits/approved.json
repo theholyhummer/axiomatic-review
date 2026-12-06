@@ -31262,12 +31262,12 @@
     "locator": "document:04379",
     "para_id": "3957353D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "14 ب لنفرض تحقق م0 من فرد وسيط من، فمن إما واجد لجهة الإعطاء من ذاته في هذه ",
-        "new": "١٤ في فرع الفرد الوسيط يُسأل عن ثبوت جهة الإعطاء له حين يعمل، ثمّ عن مأخذها. فإن ثبتت، جاز أن تكون له من ذاته أو من سابق، وإن انتفت انتفى الإعطاء من هذه الجهة (تحرير الفرع، ١١ و١٢، ت٨ وت٩، المسألة ٣)."
+        "new": "14 لنفرض ان جهة اعطاء م0 تحملها واسطة فجهة اعطاء الواسطة اما غير منقولة عن سابق فتكون اصلا في هذه الجهة او منقولة بنقلة فعلية مستوفاة من مادة قوامية سابقة حصر بحسب ت8 وت9"
       },
       {
         "run": 2,
@@ -31286,21 +31286,25 @@
       "document:04355",
       "document:04356",
       "document:04362",
-      "formal/BookProofs.lean#regress_countermodel"
+      "formal/BookProofs.lean#regress_countermodel",
+      "document:04379",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04381",
     "para_id": "29F2C22E",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "16 إن كان فاقدا لها وأعطى م0 فقد أعطى الفاقد من حيث هو فاقد، فيلزم فاقد وواجد لجهة الإعطاء من ",
-        "new": "١٦ إذا انتفت الجهة من ذات الوسيط، جاز أن تثبت له من سابق. وأمّا إذا انتفت عنه مطلقًا، امتنع أن يعطي من حيث انتفاؤها، إذ يرتفع بذلك ما به الإعطاء في عين الجهة (خطوة، ١٤ و١٥، المسألة ٣)."
+        "new": "16 ان كانت جهة الاعطاء منقولة لم تكن الواسطة تمام المعطي بنفسها بل يتوقف عملها على المادة السابقة واذا ادعي ان السلسلة تمام القوام وجب ادخال هذه النقلة ومصدرها في شهادة القوام الفعلية للمشروط"
       },
       {
         "run": 2,
@@ -31317,21 +31321,25 @@
       "document:04379",
       "document:04380",
       "document:04362",
-      "formal/BookProofs.lean#regress_countermodel"
+      "formal/BookProofs.lean#regress_countermodel",
+      "document:04381",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04382",
     "para_id": "61102A3D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "17 إذن لا يتحقق م0 من فرد وسيط بما هو وسيط (بالاستناد إلى الخطوة 14، الخطوة 15، الخطوة 16).",
-        "new": "١٧ لإجراء الامتحان، رتِّب الوسائط بعددٍ يبدأ من الصفر، واجعل مصدر كلّ واسطة الواسطة التي يليها عددها، فهي أسبق منها في جهة الإعطاء. ولتكن جهة الإعطاء حاصلةً بكلّ واحدة من وجه اعتمادها على سابقتها. إذا ثبتت الجهة لجميعها صدقت روابط النقل جميعًا، ولو انتفت عن الجميع بقيت الروابط نفسها صالحةً. ويزيد العدد في كلّ رجوع، فيمتنع الدور، ويُعطى لكلّ واسطةٍ سابقةٌ معيّنة، فينتفي الأصل في عين هذا الترتيب (بناء شاهد، ١٤–١٦، ت٨ وت٩)."
+        "new": "17 اذن الفرد الوسيط لا يغلق جهة القوام بنفسه فان كانت جهة اعطائه اصلية ثبت الاصل وان كانت منقولة انتقل الفحص الى شهادة النقل الفعلية"
       }
     ],
     "evidence": [
@@ -31344,17 +31352,27 @@
       "formal/BookProofs.lean#accessible_sources_have_reaching_basis",
       "document:04355",
       "document:04356",
-      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis"
+      "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
+      "document:04382",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "اشتقاق الحكم من مادته وتعيين شاهد اختبار عمومه في نفس الموضع",
-    "dependent_review": "review/chapter-one-foundations.md#تحقيق-المقدمات-الباقية"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04392",
     "para_id": "3160EB7F",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 إذن جميع أقسام تحقق م0 مع فرض التسلسل بلا أصل باطلة (بالاستناد إلى الخطوة 12، الخطوة 13، الخطوة 17، الخطوة 25، الخطوة 26).",
+        "new": "27 جميع اقسام دعوى تمام تحقق م0 مع سلب الاصل باطلة اما بلا معط فيبطل الشرط واما باصل فيبطل فرض لا اصل واما بشهادة نقل منجزة فتستخرج الشهادة اصلا"
+      }
+    ],
     "evidence": [
       "document:04378",
       "document:04382",
@@ -31368,18 +31386,26 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
       "review/q5-regress-obstruction.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04395",
     "para_id": "6D40DFB0",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 إذن التسلسل القبلي القوامي بلا أصل غير موقوف محال بالخلف (بالاستناد إلى الخطوة 8، الخطوة 29).",
+        "new": "30 يمتنع التسلسل القبلي القوامي بلا اصل اذا اتخذ تمام ما به قوام مشروط متحقق بشهادة فعلية منجزة ولا يلزم من هذا الحكم امتناع كل ترتيب لا نهائي لا يدعى به تمام القوام"
+      }
+    ],
     "evidence": [
       "document:04363",
       "document:04382",
@@ -31401,22 +31427,24 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
       "review/q5-regress-obstruction.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04388",
     "para_id": "3D20C084",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "23 إن كان داخلا عاد إلى فرد وسيط وقد بطل إعطاؤه ابتداء (بالاستناد إلى الخطوة 17).",
-        "new": "٢٣ إذا كان المعطي فردًا من السلسلة، تُختبر مادّة ثبوت الإعطاء له. فإن أُثبت قيام المشروط بحامل مخصوص في آخر خطوة من اشتقاقه، ثبت لِم١ موضوع مباشر. ثمّ يُتتبّع دليل قيام ذلك الحامل نفسه ما دام الدليل قائمًا على حاملٍ قبله (تحرير مسار القيام، ١٧ و٢٢، المسألة ٣). ولتحقيق جهة الانتهاء من كامل مواد النقل في ٢٥، نأخذ مجموعة ج من الوقائع الفعلية خالية من الأصول، وتكون كل نقلة فعلية مستوفاة إلى فرد منها مشتملة على مقدمة فيها. المجال المؤلف من الوقائع الفعلية بعد رفع ج يحفظ كل أصل وكل نقلة: فإن ثبتت مقدمات نقلة فيه ثبتت نتيجتها في المجال الفعلي الأول، وإما أن تقع النتيجة في ج أو خارجها؛ في الأول تلزم مقدمة في ج مع حفظ جميع المقدمات خارجه، وهو خلف، وفي الثاني تبقى النتيجة في المجال المرفوع منه ج. فتقاطع المجالات الحافظة في ٢٥ داخل في هذا المجال، ولو ثبت فيه فرد من ج لثبت وقوعه خارج ج وداخلها (قبلي ٢، المبرهنة ٨، ١٥–١٨؛ ٢٥، م١)."
+        "new": "23 فاذا سلب كل اصل غير موقوف امتنع وجود شهادة قوام فعلية منجزة للمشروط لان كل شهادة من هذا النوع تستخرج اصلا بحسب بنائها"
       }
     ],
     "evidence": [
@@ -31426,21 +31454,24 @@
       "document:04362",
       "formal/BookProofs.lean#grounded_attribute_has_immediate_and_final_bearer",
       "document:04388",
-      "review/first-ten-audit.md"
+      "review/first-ten-audit.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تعيين جهة القوام من كامل المواد وضبط حفظ المدخلات ومعيار التصحيح",
-    "dependent_review": "review/first-ten-audit.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04389",
     "para_id": "2C864FA9",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "24 إن كان خارجا عنها فهو إما أصل فيبطل فرض لا أصل، وإما وسيط زائد فيدخل في حكم الوسائط ويطلب سابقا فيعود الحصر عينه، (حصر) (بالاستناد إلى ت8، ت9، ت10، الخطوة 17، الخطوة 21).",
-        "new": "٢٤ إذا انحصرت الموضوعات التي يُبلَغ إليها من المشروط في قائمة مستوعبة، وحُصرت لكل فرد مصادر قيامه المباشرة بالفعل ودُلّ على أنّ قيامه يحفظ تحقّق كلّ مصدرٍ مُدرج في جهته، استُخرج الأصل باستقراء عدد المرشّحين. خذ المشروط، فإن خلت قائمة مصادره ثبت أصلًا في هذه الجهة. وإن أثبتت القائمة مصدرًا، فطبّق دليل تحقّقه في جهة القيام، واحذف المشروط من قائمة المرشّحين وانتقل إلى المصدر. لا يُحذف موضوع يمكن بلوغه من المصدر، لأنّ بلوغ المشروط منه يعيد الطريق إليه مع قيام المشروط به، فيقع الدور المردود في ٤. وتنقص القائمة بالحذف، فيبلغ المسار فردًا فعليًّا استُنفدت قائمة مصادره، ويُحفظ اتصاله بالمشروط بضمّ علاقات القيام. والقائمة التي تحصي المصادر الممكنة وحدها لا تجيز الخطوة من المشروط الفعليّ إلى مصدرٍ فعليّ (نتيجة، ٤ و١٧ و٢٢ و٢٣ وبرهان التعريف ١٢، ٢ و٥)."
+        "new": "24 اضافة واسطة خارج السلسلة لا تفتح قسما جديدا فان كانت جهة اعطائها غير منقولة فهي اصل وان كانت منقولة دخلت مع مصدرها في شهادة القوام ويجري عليها الحكم نفسه"
       }
     ],
     "evidence": [
@@ -31455,17 +31486,27 @@
       "document:02622",
       "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis",
       "document:03213",
-      "document:03216"
+      "document:03216",
+      "document:04389",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "التصريح بشرط تحقق المصادر في الاستقراء السابق من دون تحويل الممكن إلى الفعلي",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١١-إلى-٢٠"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04390",
     "para_id": "37AAD9B7",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 إذن لا يتحقق م0 من مجموع الوسائط بما هي وسائط بلا أصل (بالاستناد إلى الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24).",
+        "new": "25 اذن لا يكون مجموع وسائط بلا اصل تمام ما به قوام مشروط متحقق في المعنى المحدد هنا اما وجود سلسلة علاقات غير منتهية لا تقدم شهادة تمام للقوام فليس هو مطلوب القضية"
+      }
+    ],
     "evidence": [
       "document:04384",
       "document:04386",
@@ -31482,10 +31523,12 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
       "review/foundation-cut-reconstruction.md",
       "review/explicit-division.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -41733,22 +41776,26 @@
     "locator": "document:06728",
     "para_id": "6219748A",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت13 الانتقال الأخير هو الموضع الذي لا تكون النتيجة الإلهية ثابتة قبله وتكون ثابتة به، وإثباته بالخلف: لنفرض برهاناً متناهياً يثبت النتيجة بلا انتقال أخير، فإن ثبتت قبله كانت النتيجة مأخوذة قبل الدليل، فيلزم دور إثباتي مخالف لم3، وإن لم تثبت قبله ولم تثبت به لم تثبت أصلاً، فيلزم إثبات ولا إثبات مخالف لم1، وإن كان البرهان غير متناهٍ في مقام الإثبات لم تتم النتيجة المعينة، فيلزم تسلسل في ما به الإثبات وهو مخالف لم3، فكل برهان مثبت للنتيجة الإلهية يحتاج إلى انتقال أخير (بالاستناد إلى م3 وت4 وت8).",
-        "new": "ت١٣ الانتقال الأخير في اشتقاق منجز هو تطبيق القاعدة التي تدخل القضية المطلوبة في آخر بناء حُجّتها. ويُعيَّن من بنية الاشتقاق، فيجوز أن تحمل المراحل السابقة شاهدًا عينيًّا وكبرى كلّية، ثمّ يجتمعان في التطبيق الأخير كما في ٣٥ و٣٩ (تحرير محلّ الاستناد، ت١٢ و٣٥ و٣٩)."
+        "new": "ت13 الانتقال الاخير هو الموضع الذي لا تكون النتيجة المقصودة ثابتة قبله وتكون ثابتة به في كل دليل مثبت منجز بحسب ت12 فالدليل الذي لا يعين موضع حصول نتيجته ليس دليلا منجزا عليها في اصطلاح هذا الباب ولا يحتاج هذا الحكم الى منع كل تسلسل لا نهائي"
       }
     ],
     "evidence": [
       "document:06727",
       "document:06739",
       "document:06743",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06728",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06729",
@@ -41870,8 +41917,14 @@
     "locator": "document:06731",
     "para_id": "2DB8473A",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 المطلوب: كل دليل مطلقاً إذا قصد إثبات وجود الله وقع في قفل القضية 23 فلا ينتج إلا أحد أمور أربعة: مفهوم بلا عين، أو ثبوت موجود بلا ألوهية، أو صفة نسبية بلا وجوب ذاتي، أو وجوب مأخوذ في الوسط أو النتيجة (بالاستناد إلى 17 و20 و21 و22 و23 و24 و25 و26 وت12 وت13 وت14 وت15).",
+        "new": "27 المطلوب كل دليل مثبت منجز بحسب ت12 الى ت15 اذا قصد اثبات النتيجة الالهية المحددة في ت14 فلا يخرج انتقاله الاخير عن اثبات الموضوع او المحمول او اتحاد الوسط بالموضوع او ملازمته بالمحمول وهذه الصور هي محل الحصر لا اسم الدليل ولا مدرسته"
+      }
+    ],
     "evidence": [
       "document:06681",
       "document:06689",
@@ -41882,10 +41935,12 @@
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -41912,21 +41967,25 @@
     "locator": "document:06733",
     "para_id": "0C15E5CD",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "29 هذا الدليل إمّا حكم أو لا حكم (حصر بالاستناد إلى ت12)، فإن لم يكن حكماً لم يثبت مطلوباً، وإن كان حكماً دخل تحت موضوع ومحمول وجهة ونسبة (بالاستناد إلى ت4 وت8 وت12).",
-        "new": "٢٩ الشاهد قد يُنتج من دليل عينيّ يثبت محمولًا أوسع من الوجوب، والكبرى قد تُنتج من دليل ملازميّ. تُعيّن مادة كلّ منهما قبل تطبيقه على الآخر (خطوة، ٢٨ وت١٥)."
+        "new": "30 الدليل المثبت المنجز بحسب ت12 وت13 له انتقال اخير بحكم معنى الانجاز في هذا الباب واما امتداد لا يعين موضع ثبوت النتيجة فلا يعد شهادة اثبات منجزة عليها"
       }
     ],
     "evidence": [
       "document:06732",
       "document:06730",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06733",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06734",
@@ -41952,22 +42011,26 @@
     "locator": "document:06735",
     "para_id": "6BDEE1AF",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "31 الانتقال الأخير إمّا يثبت موضوع النتيجة الإلهية أو يثبت محمولها أو يثبت أن الحد الأوسط هو عين موضوعها أو يثبت ملازمة بين حد أوسط والنتيجة (حصر لأن النتيجة الإلهية قضية ذات موضوع ومحمول وجهة ولا يلزمها إلا إثبات الموضوع أو المحمول أو اتحاد الوسط بالموضوع أو ملازمة الوسط بالمحمول بالاستناد إلى ت8 وت9 وت14 وت15).",
-        "new": "٣١ مواضع الفحص في الانتقال الأخير هي الشاهد، وثبوت محمول النتيجة له، واتحاد المرجع عند الاستبدال، ووجه الملازمة عند الانتقال إلى محمول آخر. تجتمع هذه الوظائف في انتقال واحد إذا استوفى مواضعها؛ ويُختبر استقلالها في ٣٢–٣٩ (تقسيم لجهات الاستعمال، ت١٢ وت١٥ و٣٠)."
+        "new": "31 الانتقال الاخير في لغة هذا الباب اما ان يثبت موضوع النتيجة او محمولها او اتحاد الحد الاوسط بموضوعها او ملازمة الحد الاوسط بمحمولها لان كل حكم مقصود يحفظ موضوعا ومحمولا وجهة ولان وظيفة الوسط في الانتقال الاخير لا تتجاوز تعيين احد الطرفين او ربطه بالآخر بحسب ت8 وت12 الى ت15"
       }
     ],
     "evidence": [
       "document:06727",
       "document:06730",
       "document:06734",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06735",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06736",
@@ -42091,12 +42154,12 @@
     "locator": "document:06740",
     "para_id": "435F4D62",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "36 إذن كل انتقال أخير يثبت وجود الله إمّا يصادر على الموضوع أو يصادر على المحمول أو يبدل الموضوع أو يبدل ",
-        "new": "36 إذن كل انتقال أخير يثبت وجود الله إمّا يصادر على الموضوع أو يصادر على المحمول أو يبدل الموضوع أو يبدل الجهة أو ينتج ضرورة بشرط الموضوع أو يثبت مفهوماً بلا مصداق (بالاستناد إلى 31 و32 و33 و34 و35)."
+        "new": "36 بعد فحص الفروع الاربعة لا يثبت الانتقال الاخير النتيجة الالهية الا اذا اخذ موضوعها او وجوبها في مادة سابقة او اقيم جسر مستقل يثبت الاتحاد او الملازمة ويحفظ الموضوع والمحمول والجهة"
       },
       {
         "run": 2,
@@ -42120,22 +42183,24 @@
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06741",
     "para_id": "3A2873C1",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "37 وبما أن كل دليل مثبت لا يخلو عن انتقال أخير (بالاستناد إلى 30 وت13) فكل دليل مطلقاً يمتنع أن يثبت وجود الله بالمعنى العيني الواجب بالذات (بالاستناد إلى 27 إلى 36).",
-        "new": "٣٧ اعتراض عدم المصادرة في صورة الانتقال الأخير: يفرض المعترض شاهدًا على ب وكبرى «كل ب ض». لنفرض كفاية الكبرى وحدها لإثبات مصداق ض، فيلزم ثبوت المصداق في مورد خلوّ ب وض من الأفراد، مع سلبه فيه في ٣٣. ولنفرض كفاية الشاهد العام وحده للوجوب، فيلزم ثبوت الوجوب في التقويم الذي تحقّق فيه الشاهد وسُلب فيه الوجوب في ٢١–٢٤. فيردّ كلّ من فرضي الكفاية في مورده (٢١–٢٤ و٣٢–٣٥ وم١)."
+        "new": "37 لذلك كل دليل مثبت منجز داخل تعريف ت12 الى ت15 يخضع لهذا الحصر عند الموضع الاول الذي تظهر فيه النتيجة الالهية ولا يخرج منه بتغيير اسم الدليل او بكثرة مراحله"
       }
     ],
     "evidence": [
@@ -42145,21 +42210,24 @@
       "document:06740",
       "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
       "document:06741",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06742",
     "para_id": "3CED9412",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "38 تقرير الحصر المغلق: لنفرض دليلاً خارجاً عن هذا الحصر (فرض خلف)، فإن كان دليلاً مثبتاً فهو حكم أو ترتيب أحكام (بالاستناد إلى ت12)، وكل حكم له موضوع ومحمول وجهة ونسبة (بالاستناد إلى ت8)، وكل نتيجة إلهية لها موضوع عيني تام ومحمول وجوب ذاتي وجهة ضرورة تامة (بالاستناد إلى ت3 وت14)، وكل برهان متناهٍ له انتقال أخير (بالاستناد إلى ت13)، وكل انتقال أخير لا يخلو عن إثبات الموضوع أو المحمول أو الاتحاد أو الملازمة (بالاستناد إلى 31)، فخروجه عن الحصر مع بقائه دليلاً يلزم منه دليل بلا صورة دليل وحكم بلا موضوع أو محمول أو جهة وهذا مخالف لم1 (بالاستناد إلى ت4 وت8 وت12 وت13).",
-        "new": "٣٨ جهات الانتقال الأخير هي الشاهد والحمل واتحاد المرجع والملازمة بحسب ٣١. فإذا ثبت في إحدى الجهات مورد يحفظ مواد الدليل ويسلب النتيجة، لزم من فرض الاستلزام ثبوت النتيجة فيه وسلبها بعين الجهة، وهو خلف. وبهذا يردّ فرض الاستلزام في الشاهد العام وحده والكبرى الخالية من الشاهد في ٣٧ (٣١–٣٧ وم١)."
+        "new": "38 الحصر مغلق بالنسبة الى صورة الدليل المعرفة في هذا الكتاب لان كل دليل منجز له حكم مقصود وانتقال اخير وكل انتقال اخير مصنف في 31 فمن ادعى صورة خامسة فعليه تعيين وظيفة استدلالية لا ترجع الى اثبات طرف من الحكم ولا الى ربط الوسط به"
       }
     ],
     "evidence": [
@@ -42171,10 +42239,13 @@
       "document:06742",
       "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.preserved_premises_exclude_entailment",
       "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.conditional_rule_without_witness_is_compatible_with_empty_extension",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06743",
@@ -42223,8 +42294,14 @@
     "locator": "document:06744",
     "para_id": "5F55AC32",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 تقرير نفي الله برهانياً: الله المقصود في الدعوى الإلهية هو موضوع عيني تام واجب الوجود بذاته (بالاستناد إلى ت3 وت14)، وثبوت هذا الموضوع لا يحصل إلا بحكم مثبت أو ببداهة حكمية أو بحضور بلا حكم (حصر بالاستناد إلى ت4 وت12)، فإن كان بحكم مثبت فقد بطل بعموم 37، وإن كان ببداهة حكمية فهي حكم فتدخل تحت ت8 ثم تحت 31 إلى 36، وإن كان بحضور بلا حكم لم يثبت قضية الله موجود (بالاستناد إلى ت4)، فثبوت الله البرهاني والبدهي ممتنع، فيلزم أن قضية الله موجود لا تثبت لا بدليله ولا ببداهته (بالاستناد إلى 37 و38 و39)، ومن جعل غير الثابت ثابتاً جمع بين ثبوت ولا ثبوت في جهة واحدة وهذا مخالف لم1.",
+        "new": "40 نتيجة القسم لا يثبت في صورة البرهان المعرفة في ت12 الى ت15 موضوع عيني واجب بالذات من عنوان اعم او حضور غير حكمي او بداهة لم تعين انتقالا حافظا للموضوع والمحمول والجهة وهذا حكم في جهة الاثبات ولا يساوي من ذاته نفي وجود مصداق عيني خارج هذه الجهة"
+      }
+    ],
     "evidence": [
       "document:06686",
       "document:06689",
@@ -42239,10 +42316,12 @@
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -42434,43 +42513,51 @@
     "locator": "document:06767",
     "para_id": "3BBDD0EE",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ك: يقال أنتم نفيتم الإثبات ولم تنفوا الله: الجواب: لنفرض أن الله ثابت مع امتناع كل طريق حكمي وبدهي إلى ثبوته (فرض خلف)، ثبوته إمّا قضية ثابتة أو حضور بلا قضية (حصر بالاستناد إلى ت4)، فإن كان قضية فهي حكم داخل في الحصر وقد بطل بعموم 37، وإن كان حضوراً بلا قضية لم يثبت قول الله موجود (بالاستناد إلى ت4)، فإن قيل هو ثابت بلا ثبوت حكمي فقد جمع بين الثبوت وعدم الثبوت في جهة الإثبات وهذا مخالف لم1.",
-        "new": "اعتراض ك: نفي طريق الإثبات لا ينفي مدلوله. الجواب: يحسم ٤٠ هذا الفرق بتقويمين يتفقان في امتناع سلب الفعلية في جهتها، ويختلفان في ثبوت موضوع واجب بالذات. فمن أعمل نفي طريق ٢٤ لنفي الموضوع تجاوز ما يثبته شاهد الانقطاع (٢١–٢٤ و٤٠)."
+        "new": "اعتراض ك يقال نفيتم الاثبات ولم تنفوا المصداق الجواب نعم نتيجة هذا القسم خاصة بجهة الاثبات المنجز بحسب ت12 الى ت15 ولا يستخرج منها نفي عيني للمصداق وما يختبر من احكام عينية في الاقسام اللاحقة يحتاج حصره الخاص ولا يجوز حمل فشل البرهان على عدم الوجود"
       }
     ],
     "evidence": [
       "document:06686",
       "document:06689",
       "document:06744",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06767",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06769",
     "para_id": "69F41F20",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "الحصر هنا صوري مطلق لا حصر أسماء الأدلة، فكل ما يسمى دليلاً إذا أثبت صار حكماً، وكل حكم له موضوع ومحمول وجهة، وكل برهان له انتقال أخير، وكل انتقال أخير لا يجاوز إثبات موضوع أو محمول أو اتحاد أو ملازمة.",
-        "new": "تعيين وظائف آخر انتقال في ٣١ يفيد فحص الدليل المحدّد، وتحقّق المصادرة يُختبر في شبكة مادّته بإرجاع كلّ خطوة إلى مقدمتها. واستيفاء ٣٥ مادتَيه يبيّن أن وجود انتقال أخير لا يدلّ على المصادرة بنفسه (٣١ و٣٥–٣٩)."
+        "new": "الحصر هنا صوري بالنسبة الى تعريف الدليل المثبت في هذا الكتاب لا حصر اسماء الادلة فكل دليل منجز بحسب ت12 له حكم مقصود وانتقال اخير وتفحص وظيفة الانتقال لا تسميته"
       }
     ],
     "evidence": [
       "document:06735",
       "document:06739",
       "document:06743",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06769",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06771",
@@ -42528,12 +42615,12 @@
     "locator": "document:06778",
     "para_id": "34C291EC",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "تنبيهٌ مهمٌّ: المصادرةُ هنا بحسب القضية 23 أنّها دائمةٌ بالنسبة إلى كلّ برهانٍ ممكنٍ داخل صورة الإثبات التي حصرها البرهان. والموضع الدقيق لذلك هو ت13، ثم الخطوات 31 إلى 39. ت13 ",
-        "new": "تنبيه المصادرة. إذا ثبت اعتماد الكبرى على سبق إثبات عين الوجود الواجب المراد في النتيجة، عاد دور الإثبات في ق٥. وأمّا سبق إثبات قاعدة عامّة، مع ثبوت شاهدها بدليل مغاير، فيحقق ٣٥ إمكان استعمالها من غير أن تُفترض النتيجة الوجوديّة. لذا يختبر كلّ دليل عيني في مقدماته، ويثبت الردّ على ما اقتصر في إثبات الوجوب على ١٧ و٢٤، لأنّ ٢١–٢٣ يحققان تلك المقدمات مع غياب النتيجة (٢١–٢٤ و٣٥–٤٠ وق٥، المسألة ٤)."
+        "new": "تنبيه مهم المصادرة في هذا القسم حكم على الانتقال الاخير داخل صورة الاثبات المعرفة في ت12 الى ت15 فاذا قدم برهان جديد فالمطلوب تعيين موضع دخوله الاول في النتيجة ثم تصنيف وظيفته بحسب 31 ولا يستعمل هذا التنبيه لنفي مصداق عيني لمجرد تعذر اثباته"
       },
       {
         "run": 2,
@@ -42607,10 +42694,14 @@
       "document:06739",
       "document:06744",
       "document:04363",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:06778",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إبطال عموم المصادرة من بنية الدليل وإثبات عمل الشاهد والكبرى مع بيان مدلول ق٢٣ الأول",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06835",
@@ -42657,12 +42748,12 @@
     "locator": "document:06871",
     "para_id": "50B49FB8",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "27 إمّا أن تكون ",
-        "new": "٢٧ نميّز بين تعيين معنى المحمول وبين تعيين مرجعه حين يرد في دعوى هوية. وتختلف القراءتان في ت١٧ بحسب ما أُخذ طرفًا: المفهوم العام أو الفعليّة المعيّنة (تقسيم لقراءتي الدعوى، ٢٥ و٢٦ وت١٧)."
+        "new": "27 ثبوت المحمول على الموضوع يثبت الانطباق ولا يثبت من نفسه الهوية العددية بين مفهوم المحمول او جهته التحليلية وبين المرجع العيني بحسب ت6م"
       },
       {
         "run": 2,
@@ -42689,21 +42780,25 @@
       "document:06869",
       "document:06870",
       "document:06835",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06871",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06872",
     "para_id": "3C603B72",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "28 إن كانت محمولا فقد بقي س موضوعا و",
-        "new": "٢٨ إن أُخذ مفهوم الوجود العام طرفًا للهوية، فالقضية تعادل جعل المتحقّق العيني نفس المفهوم من حيث هو مفهوم. وثبوت الحمل في ت٦م يعطينا انطباق المفهوم على المصداق في جهته (خطوة، ٢٧ وت٦م)."
+        "new": "28 لذلك لا ينتج من صدق موجود على س وحده ان س عين جهة الوجود عددا"
       },
       {
         "run": 2,
@@ -42719,21 +42814,25 @@
     "evidence": [
       "document:06871",
       "document:06831",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06872",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06873",
     "para_id": "52D569F1",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "29 فيسقط كون عين ",
-        "new": "٢٩ جهة المحمول بما هو معنى كلي مأخوذ في الحكم متميزة عن الموضوع العيني من حيث نوع المتعلق؛ فلو كان عين المعنى الذهني من حيث هو معنى هو عين الفرد الخارجي من حيث هو فرد لزم اتحادهما مع اختلاف ما به تعين كل منهما (ت٦م، ت١١، ت١٦)."
+        "new": "29 اذا اضيف شاهد مستقل يثبت الهوية العددية خرج الاستدلال من مجرد الحمل ودخل القسم ج"
       },
       {
         "run": 2,
@@ -42762,21 +42861,24 @@
       "document:06835",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06873",
-      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity"
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
-    "dependent_review": "review/q9-q23-joint.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06874",
     "para_id": "604E211C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "30 فيلزم هوية ولا هوية بحسب فرض 24 وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوة 24، الخطوة 29).",
-        "new": "٣٠ إثبات الهوية يستلزم انتقال كل وصف ثابت لأحد الطرفين إلى الآخر من جهة الوصف نفسه. فإذا ثبت وصف يختص بالمعنى المأخوذ في الذهن وسُلِب عن الفرد من حيث تحققه العيني، أعطى فرض الهوية ثبوت الوصف وسلبه لذلك الفرد (ق٢، ت١٦، ٢٩، م١)."
+        "new": "30 اذن الحمل والانطباق وحدهما لا يثبتان الهوية العددية ولا ينفيان امكانها"
       }
     ],
     "evidence": [
@@ -42786,21 +42888,24 @@
       "document:06831",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06874",
-      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity"
+      "formal/BookProofs.lean#WaslFasl.Q9Q23Joint.actual_discriminant_excludes_identity",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
-    "dependent_review": "review/q9-q23-joint.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06875",
     "para_id": "305911DB",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "31 وإن كانت ",
-        "new": "٣١ اعتراض اتحاد المرجع: يفرض المعترض وصفين مختلفين في الدلالة ويعيّن مرجعهما بفرد واحد، فيصفه من جهة شخصه ومن جهة فعليّته (٢٧ و٢٩ وت١٦)."
+        "new": "31 القسم ب لنفرض ان الهوية العددية تستخرج من اتحاد مفهومي"
       },
       {
         "run": 2,
@@ -42829,21 +42934,24 @@
       "document:06834",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06875",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06876",
     "para_id": "640EBA80",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "32 إن بقيت عين ",
-        "new": "٣٢ يصدق في تقويم ٣١ اختلاف واصفي الذات والفعليّة، ويصدق تساوي مدلوليهما العينيين. فالاختلاف محمولٌ على الوصفين، والاتحاد محمولٌ على المرجعين، ويثبت كل واحد من مادة التقويم في رتبته (خطوة، ٣١ وت٦م وت١٦)."
+        "new": "32 الاتحاد المفهومي يقرر وحدة المعنى او الحد في جهة التصور ولا يكفي بنفسه لاثبات هوية مرجع عيني بحسب ت5 وت16"
       },
       {
         "run": 2,
@@ -42860,21 +42968,25 @@
       "document:06875",
       "document:06831",
       "document:06834",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06876",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06877",
     "para_id": "2415A654",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "33 فيلزم ",
-        "new": "٣٣ لنفرض استلزام تغاير الوصفين تغاير مرجعيهما من مجرد تغاير الوصفين. عند تعيين المرجعين بفرد واحد في ٣١، يثبت الاتحاد من تعيين المرجع ويُسلب من فرض الملازمة. فينصبّ الاعتراض على إعمال الملازمة من تغاير الأوصاف وحده (٢٩ و٣١ و٣٢ وم١)."
+        "new": "33 اذا بقي الاتحاد مفهوميا لم تحصل الهوية العددية واذا نقل الى الهوية العددية احتاج جسر اثبات مستقل"
       },
       {
         "run": 2,
@@ -42904,21 +43016,24 @@
       "document:06809",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06877",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06878",
     "para_id": "6D9AB895",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "34 وإن تحولت إلى ذات مخصوصه تغير معنى المحمول بحسب ت15 (بالاستناد إلى ت15).",
-        "new": "٣٤ ثبوت الهوية في هذا التقويم لا يعكسه إلى وحدة الوصفين، إذ تبقى دلالة كلّ وصف على جهته كما ضُبط في ٣١. ويستبقي ذلك فرق ق٨٫٨ بين التحليل المفهومي ومناط الحمل (خطوة، ٣١ و٣٢ وق٨٫٨، ١٢–١٦)."
+        "new": "34 تغيير معنى المحمول او الموضوع لا يثبت عين الدعوى بل ينشئ حكما اخر بحسب ت15"
       }
     ],
     "evidence": [
@@ -42926,21 +43041,25 @@
       "document:06876",
       "document:05412",
       "document:05416",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06878",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06879",
     "para_id": "63A824B0",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "35 فيلزم حفظ معنى الوجود وتبديله في عين البرهان وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوة 26، الخطوة 34).",
-        "new": "٣٥ لنفرض اتحاد مرجعين ثبت وصف لأحدهما وسُلِب عن الآخر في عين الجهة. ينتقل الوصف إلى الآخر بالهوية فيثبت له ويسلب عنه، وهو خلف ٣٠. وإذا ثبت لذات مفروضة الوجوب افتقار أصل تحققها إلى مغاير، اجتمع الافتقار وسلبه في عين جهة القوام (القسم الرابع، ١٢١–١٣١)."
+        "new": "35 اذن الاتحاد المفهومي وحده لا يثبت الهوية العددية ولا يسلبها"
       }
     ],
     "evidence": [
@@ -42951,21 +43070,24 @@
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "formal/BookProofs.lean#external_constitutive_dependence_refutes_intrinsic_status",
       "document:06879",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06880",
     "para_id": "449457D1",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "36 إذن القسم ا باطل (بالاستناد إلى الخطوات 25 إلى 35).",
-        "new": "٣٦ ثبت امتناع اتحاد الفرد العيني بالمفهوم العام من حيث هو مفهوم عند تحقق الوصف الفاصل في ٢٩ و٣٠، وامتناع هوية مرجعين ثبت التمييز بينهما عينا في ٣٥. واعتراض ٣١ موضوعه اتحاد المرجع مع اختلاف الوصفين، فيتعيّن فيه محل الوصف الفاصل قبل إعمال ٣٠ (٢٧–٣٥)."
+        "new": "36 انتهى القسم ا وب الى عدم كفاية الحمل والاتحاد المفهومي لاثبات الهوية العددية"
       }
     ],
     "evidence": [
@@ -42974,21 +43096,24 @@
       "document:06879",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06880",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06884",
     "para_id": "05439A9D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "40 إن ثبتت انتقل الاتحاد المفهومي إلى اتحاد عيني مع اختلاف ",
-        "new": "٤٠ إن أُثبتت الهوية العينيّة في المادة نفسها، نُظر في دلالة لفظيها على المرجعين كما في ٢٩–٣٢. وتمام تعيين المفهوم في ٣٨ لا يستخرج تلك الهوية بمفرده (خطوة، ٣٨ و٢٩–٣٢ وت٥ وت١٦)."
+        "new": "40 ان قام فلا يرده هذا القسم بمجرد اختلاف الدور الدلالي بين الموضوع والمحمول"
       },
       {
         "run": 2,
@@ -43006,42 +43131,50 @@
       "document:06873",
       "document:06876",
       "document:06834",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06884",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06889",
     "para_id": "79907E8C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "45 إن اثبتتها عادت 24 إلى 36 (بالاستناد إلى الخطوات 24 إلى 36).",
-        "new": "٤٥ إن أثبتت هذه الأوصاف الهوية بدليل على عين المرجعين، أُجريت على اختبار ٢٩–٣٦، ولا تردّ لمجرد التغاير بين سياقي الوصف (خطوة، ٤٣ و٢٩–٣٦)."
+        "new": "45 وان لم يثبت لم تنتج هذه العبارات الهوية العددية من ذاتها"
       }
     ],
     "evidence": [
       "document:06887",
       "document:06873",
       "document:06880",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06889",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06892",
     "para_id": "3E759F2C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "48 جميع أقسام الحصر باطله (بالاستناد إلى الخطوات 23 إلى 47).",
-        "new": "٤٨ يتعلّق الخلف في الهوية العينيّة بعين المرجعين من جهة وصف ثبت لأحدهما وسُلِب عن الآخر؛ فإن فرض اتحادهما ثبت الوصف وسُلب في عين المرجع. ويتعلق الخلف في الهوية المفهوميّة بجهة الدلالة، فيُحفظ اختلاف محلّي الحكم عند تطبيق ٣٠ و٣٥ (٣١–٣٦ و٤٢ و٤٧)."
+        "new": "48 جميع فروع الاستدلال من الحمل او الاتحاد المفهومي لا تنتج الهوية العددية من غير شاهد مستقل"
       }
     ],
     "evidence": [
@@ -43051,21 +43184,24 @@
       "document:06891",
       "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
       "document:06892",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06893",
     "para_id": "41683546",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "49 إذن فرض 22 باطل (بالاستناد إلى الخطوة 48).",
-        "new": "٤٩ فرض ٢٢ يتفصّل بحسب تعيين الطرف الثاني في ت١٧: محل ردّ الهوية في القراءة الأولى هو جعل نفس المفهوم فردًا عينيًّا، وأما القراءة الثانية فيحفظها تقويم ٣١ مع بقاء معنى الفعليّة في جهة المرجع (نتيجة، ٢٢ وت١٧ و٣١–٣٦)."
+        "new": "49 فرض استخراج الهوية من هذه المواد وحدها غير منتج"
       }
     ],
     "evidence": [
@@ -43073,17 +43209,27 @@
       "document:06835",
       "document:06875",
       "document:06880",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06893",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير الفرق بين الهوية في المرجع واختلاف الوصف والمفهوم",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06894",
     "para_id": "55D0938C",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "50 إذن يستحيل مطلقًا تحقق ذات عينيه يكون وجودها عين ذاتها (بالاستناد إلى ت24، الخطوة 49).",
+        "new": "50 النتيجة لا تثبت الهوية العددية بين ذات عينية وجهة وجودها من مجرد الحمل او التحليل ولا يثبت من هذا وحده استحالة تلك الهوية عينا"
+      }
+    ],
     "evidence": [
       "document:06871",
       "document:06880",
@@ -43095,10 +43241,12 @@
       "formal/BookProofs.lean",
       "review/q23-identity-boundary-audit.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -44231,12 +44379,12 @@
     "locator": "document:07432",
     "para_id": "4C544933",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "4 تحقق س إما له ما به تحقق أو لا ما به تحقق له (حصر).",
-        "new": "٤ بعد ثبوت س عينا نفصل في وجود مقوم مغاير لأصل تحققه وسلبه. ولو فرض خارج عن الشقين ثبت أحد طرفي الفصل مع سلبه، وهو خلف (ت٢٥ وت٢٧ و٣، قبلي ناقص ١، ق٣)."
+        "new": "4 الانتقال الاخير اما يثبت الموضوع او المحمول او اتحاد الوسط بالموضوع او ملازمته بالمحمول بحسب حصر القسم الثاني 31"
       }
     ],
     "evidence": [
@@ -44245,41 +44393,48 @@
       "document:07431",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07432",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07433",
     "para_id": "58890503",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "5 لنفرض لا ما به تحقق له (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "٥ لنفرض حصول س من غير مصدر مغاير في جهة أصل تحقّقه (فرض شعبة، ٤ وت٢٥)."
+        "new": "5 ان اثبت الموضوع اختبر هل الموضوع العيني ثابت في مواد سابقة او حصل بهذا الانتقال"
       }
     ],
     "evidence": [
       "document:07432",
       "document:07418",
-      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity"
+      "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
+      "document:07433",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "استيفاء فروع النفي مع فصل المصداق عن المفهوم والقوام عن صدق الحمل",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07434",
     "para_id": "1B923BFA",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "6 إما أن يصدق س متحقق مع ارتفاع كل ما يتوقف عليه صدق تحققه أو لا يصدق (حصر).",
-        "new": "٦ ثبوت س في فرض ٥ هو مادة صدق حصوله في جهة الحمل؛ وسلب المقوم المغاير هو مادة الشعبة الثانية من ٤. فيحفظ كل حكم في عين جهته (ت٢٥)."
+        "new": "6 ان كان ثابتا سابقا لم يكن الانتقال اثباتا جديدا لوجوده وان لم يكن ثابتا جرى حكم فرع اثبات الموضوع في القسم الثاني 32"
       }
     ],
     "evidence": [
@@ -44287,21 +44442,24 @@
       "document:07418",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07434",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07435",
     "para_id": "5413B146",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "7 إن صدق ثبت تحقق مع سلب ما به التحقق المفروض لازما لصدق التحقق (بالاستناد إلى ت25)، فيلزم ما به تحقق ولا ما به تحقق من عين الجهة (وهذا يخالف م1).",
-        "new": "٧ في شعبة سلب المقوم المغاير يطلب ثبوت س من جهة أصل التحقق. ويفصل في ثبوت سابق قوامي صارم له وسلبه؛ والخارج عن الفصل يجمع سلب النقيضين مع ثبوت أحدهما (٤–٦، م١، قبلي ناقص ١، ق٣)."
+        "new": "7 ان اثبت المحمول اختبر مصدر الوجوب بالذات فان كان مأخوذا في المادة فقد ثبت قبل الانتقال وان لم يكن مأخوذا احتاج جسر ملازمة مستقل بحسب 33 و35"
       }
     ],
     "evidence": [
@@ -44311,21 +44469,24 @@
       "document:07305",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07435",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07436",
     "para_id": "1284A0E6",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "8 وإن لم يصدق بطل كونه موضوعا عينيا متحققا (وهذا ضد الخطوتين 2 و3).",
-        "new": "٨ إن ثبت السابق القوامي الصارم لس عاد إلى فصل الهوية والمغايرة في ١٦؛ وإن انتفى السابق انتفى كل مقوم مغاير في تلك الجهة، لأن المقوم في فرض ٤ سابق قوامي بمقتضى ق١٩. ففرض ثبوت ذلك المقوم مع سلب كل سابق يثبت عين السابق ويسلبه (٤، ٧، ق١٩، ق٥، م١)."
+        "new": "8 ان اثبت اتحاد الوسط بالموضوع احتاج شاهد هوية مستقل فان كان ثابتا قبل الانتقال دخل في المواد وان لم يكن ثابتا كان نفس انتقال الهوية موضع الفحص بحسب 34"
       }
     ],
     "evidence": [
@@ -44335,21 +44496,24 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07436",
       "review/q23-model-relocation.md",
-      "review/q23-prior-repair.md"
+      "review/q23-prior-repair.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح انتقال نفي السابق القوامي وبرهان الاستلزام المحلي",
-    "dependent_review": "review/q23-prior-repair.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07437",
     "para_id": "051D6290",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "9 إذن لس ما به تحقق (بالاستناد إلى الخطوات 4 إلى 8، ت25).",
-        "new": "٩ نفصل في وجود سابق قوامي صارم مغاير لس وسلبه. فإن ثبت عمل الخلف في ١١–١٥؛ وإن انتفى امتنع أن يُستخرج وجود سابق من ذلك السلب، إذ السابق المفروض إما عين س فيعود إلى سبق الذات لنفسها أو مغاير لها فيثبت المقوم المغاير الذي سلب في الشعبة. وفرض الخارج عن الهوية والمغايرة يرد بالفصل المبرهن في ت٢٧ (٤–٨، ق٥، المسألة ٤، قبلي ناقص ١، ق٣)."
+        "new": "9 ان اثبت الملازمة كان البرهان على الملازمة جزءا من المسار نفسه ويخضع عند موضع نتيجته لحصر 31 الى 35"
       }
     ],
     "evidence": [
@@ -44358,21 +44522,24 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07437",
       "review/q23-model-relocation.md",
-      "review/q23-prior-repair.md"
+      "review/q23-prior-repair.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح انتقال نفي السابق القوامي وبرهان الاستلزام المحلي",
-    "dependent_review": "review/q23-prior-repair.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07438",
     "para_id": "535ADAF8",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "10 ما به تحقق س إما عين س أو مغاير له عينا (حصر) (بالاستناد إلى ت27).",
-        "new": "١٠ عند تعيين مصدر في نسبة القوام نفصل في كونه عين المرجع أو مغايرا له. ويختلف هذا الفصل عن فصل وجود المصدر وسلب وجوده في ٧ (ت٢٧ و٩)."
+        "new": "10 اذن كل انتقال اخير منجز في هذه اللغة يعود الى الفروع الاربعة ولا يبقى قسم خامس بمجرد تغيير اسم الدليل"
       }
     ],
     "evidence": [
@@ -44380,17 +44547,26 @@
       "document:07437",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07438",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07444",
     "para_id": "2CB8E6FE",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 إذن ما به تحقق س عين س (بالاستناد إلى الخطوات 10 إلى 15).",
+        "new": "16 واذا لم يقدم الشاهد فلا تنتج الهوية او الالفاظ وحدها تحقق المصداق بحسب حدود القسمين الثالث والرابع"
+      }
+    ],
     "evidence": [
       "document:07435",
       "document:07440",
@@ -44401,22 +44577,24 @@
       "review/q23-author-text.md",
       "review/q23-conclusive-prose.md",
       "review/q23-prior-repair.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07445",
     "para_id": "4C8270D8",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "17 ما به تحقق الموضوع من حيث الفعلية والتحصل هو جهة الوجود المحددة في ت0 (بالاستناد إلى ت0، ت25، الخطوة 3).",
-        "new": "١٧ عند تعيين مرجع الذات ومرجع وصف الفعلية يثبت فصل الهوية والمغايرة بحسب القسم الرابع، ١٣٣، والقسم الثالث، ٣١–٣٦."
+        "new": "17 لذلك يفصل الحصر بين رد التقوم بمغاير وبين فرع الاصل الذاتي ولا يحول الاول الى نفي للثاني"
       }
     ],
     "evidence": [
@@ -44424,21 +44602,24 @@
       "document:07306",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07445",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07446",
     "para_id": "432FEEC0",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "18 إذن جهة وجود س التي بها تحققه عين س بالمعنى المحدد في ت16 (بالاستناد إلى ت16، الخطوتين 16 و17).",
-        "new": "١٨ إذا فرض اتحاد المرجعين وفرض أن الاتحاد نفسه تقدم قوامي صارم لزم تقدم المرجع على نفسه، وهو خلف (١٦–١٧، القسم الرابع، ١٣٨)."
+        "new": "18 المفهوم المنتزع والحمل الشائع ونسبة الصدور تختبر بوصفها طرق اثبات فان انتهت الى شاهد عيني مستقل صار الحكم تابعا للشاهد وان لم تنته لم تثبت النتيجة"
       }
     ],
     "evidence": [
@@ -44447,21 +44628,24 @@
       "document:06834",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07446",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07447",
     "para_id": "20E72540",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "19 وقد ثبت استحالة تحقق ذات عينية يكون وجودها عين ذاتها (بالاستناد إلى القضية 23 القسم الثالث الخطوات 21 إلى 50).",
-        "new": "١٩ إذا ثبت تغاير المرجعين وافتقار أصل تحقق س إلى المغاير جرى خلف ١٢–١٥. ويحفظ الفرق بين تغاير الوصفين وتغاير المرجعين بحسب القسم الثالث، ٣١–٣٦ و٥٠ (١٧–١٨)."
+        "new": "19 لا تستعمل نتائج الهوية في القسم الثالث بوصفها دليلا على استحالة المصداق بعد تحريرها الى حدود الاستدلال"
       }
     ],
     "evidence": [
@@ -44472,21 +44656,24 @@
       "document:06894",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07447",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07448",
     "para_id": "5E8CD87F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "20 فيلزم من فرض س موضوعا عينيا واجبا ثبوت عينية وجوده لذاته واستحالة عينية وجوده لذاته من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوات 2 و18 و19)، وهذا يخالف م1.",
-        "new": "٢٠ من ١٦ يمتنع أن يكون أصل تحقق س في فرض الوجوب الذاتي نتيجة قوام صارم من سابق. ولو جعلت الهوية بين وصف الذات ووصف الفعلية طريقًا لإثبات سابق في ١٨، لزم من اتحاد المرجعين سبق الذات لنفسها. ولو جعلت المغايرة وحدها طريقًا لإثبات القوام في ١٩، لزم إثبات علاقة القوام من دون ثبوت مادة الافتقار التي تعينها ت٢٥. فمدار الرد على قيام علاقة القوام في عين جهة أصل التحقق، وحكم نفي السابق في ١٦ محفوظ في كلتا شعبتي الهوية والمغايرة (١٦–١٩، ق٥، المسألة ٤، م١)."
+        "new": "20 اذن الحصر يغلق طرق الاثبات المعرفة في الكتاب ولا يثبت من ذاته عدم وجود موضوع عيني واجب بالذات خارج جهة الاثبات"
       }
     ],
     "evidence": [
@@ -44498,17 +44685,26 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07448",
       "review/q23-model-relocation.md",
-      "review/q23-prior-repair.md"
+      "review/q23-prior-repair.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح انتقال نفي السابق القوامي وبرهان الاستلزام المحلي",
-    "dependent_review": "review/q23-prior-repair.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07449",
     "para_id": "5C5A6E94",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 إذن يمتنع تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوات 2 إلى 20).",
+        "new": "21 نتيجة القسم يستحيل ان يثبت برهان منجز داخل صورة ت12 الى ت15 النتيجة الالهية من مجرد عنوان اعم او هوية غير مبرهنة او ملازمة غير مستوفاة ويظل الحكم على المصداق العيني تابعا لشاهد مستقل لا الى فشل هذه الطرق"
+      }
+    ],
     "evidence": [
       "document:07435",
       "document:07440",
@@ -44521,10 +44717,12 @@
       "review/q23-model-relocation.md",
       "formal/BookProofs.lean",
       "review/q23-intrinsic-root-objection-audit.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -47059,12 +47257,12 @@
     "locator": "document:04339",
     "para_id": "20492461",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "جميع الدور الذي ستستعمله سيكون ليس هذا بعد هذا اي ليس تلازمي او زماني ",
-        "new": "الدور المحال هنا في أصل القوام: إن توقف قيام أ على ب وتوقف قيام ب على عين أ في نفس الجهة، تركّب السبقان فأعطيا تقدم أ على نفسه في ترتيب صارم. ويجتمع توقّف طرف على الآخر مع معيته له في الزمن، كما في التعريف ١٢، ١٢–١٤ (التعريف ١٢ وق٥، المسألة ٤)."
+        "new": "المقصود بالدور هنا رجوع التوقف القوامي الى عين طرفه في الرتبة نفسها والمقصود بالتسلسل في القسم الثاني ليس كل ترتيب لا نهائي بل السلسلة التي يدعى انها تمام ما به قوام مشروط متحقق من الجهة نفسها وهذا التقييد داخل في تعيين محل القضية قبل فرض الخلف"
       },
       {
         "run": 2,
@@ -47081,21 +47279,25 @@
       "document:03223",
       "document:03225",
       "document:04363",
-      "formal/BookProofs.lean#reciprocal_constitution_violates_a_strict_rank"
+      "formal/BookProofs.lean#reciprocal_constitution_violates_a_strict_rank",
+      "document:04339",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "بيان الاشتقاق او شاهد الانقطاع في الموضع",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04341",
     "para_id": "717981D9",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "هنا نفرق جليا بين الشرط الذي يدخل في تحقق الشيئ كما هو رتبة وتوقف زماني كما الملحوظة السابقة أي كلمة شرط هنا سنعني فيها",
-        "new": "في الشرط القوامي المأخوذ في ت٣ يُختبر حفظ الشيء بعينه عند رفع شرط قوامه. أمّا ترتيب الوقائع في الزمن فيختلف مناطه، لأنّ تقويم المعية في التعريف ١٢، ١٢–١٤، يحقّق الافتقار مع اجتماع الطرفين في وقت واحد (ت٢ وت٣، والتعريف ١٢)."
+        "new": "الشرط في هذا الباب ما يدخل في قوام تحقق المشروط بحسب ت5 وت6 ولذلك يختلف عن التلازم الزماني وعن مجرد التعاقب وعن علاقة لا يدعى انها تمام جهة القوام"
       },
       {
         "run": 2,
@@ -47123,10 +47325,14 @@
       "document:03216",
       "document:03223",
       "document:03225",
-      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity"
+      "formal/BookProofs.lean#priority_by_dependence_allows_simultaneity",
+      "document:04341",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "بيان الاشتقاق او شاهد الانقطاع في الموضع",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04538",
@@ -47924,12 +48130,12 @@
     "locator": "document:06909",
     "para_id": "6E97086C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "64 إذن يستحيل مطلقًا كون ذات عينيه هي نفس الوجود (بالاستناد إلى ت24، الخطوة 63).",
-        "new": "٦٤ يمتنع أخذ «نفس الوجود» مفهومًا كلّيًّا، ثمّ جعله بنفس الاعتبار فردًا عينيًّا. وإنّ أُريد به مرجع الفعليّة المتعيّنة، اختُبِر اتّحادُ المرجعين بما في ٣١–٣٦. تقويم الوصفين يعطي وحدة المرجع مع اختلاف الوصف. فتعيين محلّ حمل اللفظ هو الذي يحدّد وجه هذا الردّ (نتيجة، ٣١–٣٦ و٥٥–٦٣)."
+        "new": "64 لا ينتج من تعريف الوجود في ت0 وحده ان ذاتا عينية هي نفس الوجود عددا ولا ينتج منه استحالة ذلك مطلقا"
       }
     ],
     "evidence": [
@@ -47937,21 +48143,25 @@
       "document:06880",
       "document:06894",
       "document:06908",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06909",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06927",
     "para_id": "28D99C77",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "82 إذن يستحيل مطلقًا كون ذات عينيه هي الوجود المطلق (بالاستناد إلى ت24، الخطوات 75 إلى 81).",
-        "new": "٨٢ في أخذ الوجود مطلقًا بمعنى المحمول العامّ، تُفحَص نسبة الحمل بحسب ت٦م، فيثبت المصداق من مادّة التطبيق. وإذا قيل إنّ المصداق نفسه حقيقة عينيّة، فلا تُنقَل إليه أحكام عموم المحمول أو إطلاقه لمجرّد صدق وصفه عليه. وتقويم ٣١–٣٦ يعيّن حكم الهوية في فرض اشتراك الوصفين بمرجعٍ متعيّن (نتيجة، ٣١–٣٦ و٧٥–٨١ وت٦م)."
+        "new": "82 تعريف الوجود المطلق لا يكفي وحده لاثبات ان ذاتا عينية هي المطلق عددا ولا لنفي امكان هذا المصداق"
       }
     ],
     "evidence": [
@@ -47959,10 +48169,14 @@
       "document:06875",
       "document:06880",
       "document:06926",
-      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject"
+      "formal/BookProofs.lean#distinct_descriptions_can_denote_one_subject",
+      "document:06927",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "إعادة مقابلة أقسام ق٢٣ على تقويمات المادة وجهة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07314",
@@ -55286,12 +55500,12 @@
     "locator": "document:00054",
     "para_id": "69D5B3ED",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "ولا يراد من مجرد إدراج هذه الأوصاف أن ماهياتها قد ثبتت برهانيا في هذا الموضع. ويخص التنبيه التعريفات على وجه أخص، لأن ",
-        "new": "ولا يراد من مجرد إدراج هذه الأوصاف أن ماهياتها قد ثبتت برهانيا في هذا الموضع. ويخص التنبيه التعريفات على وجه أخص، لأن هناك اختلاف في قضية التعريف، وفي كونه مجرد مواضعة لفظية أو اختصارا قابلا للإزالة أو مسلمة معنى أو مادة ذات مضمون قضوي."
+        "new": "رمزا ت وت* يحددان رتبة مادة تعريفية داخل البناء ولا يفيدان قبول مضمونها قبل برهانه ولا يفيدان ثبوت ماهية لمجرد ادراجها في الجدول"
       },
       {
         "run": 2,
@@ -55321,21 +55535,24 @@
     ],
     "evidence": [
       "document:00054",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00062",
     "para_id": "27AA3B24",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "وسيتم توضيح عدم وجود مصادرة في كل منهم",
-        "new": "وسيتم توضيح عدم وجود مصادرة في كل منهم سواء بالاعتراضات أو التنبيهات أو المتن."
+        "new": "تجري معالجة هذه المشكلات في مواضعها بالبراهين والاعتراضات والتنبيهات ولا يحمل هذا التنبيه نتيجة مسبقة عنها"
       },
       {
         "run": 2,
@@ -55345,59 +55562,68 @@
     ],
     "evidence": [
       "document:00062",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00065",
     "para_id": "1A924B55",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "لفظ المسلمة في الجدول يحدد رتبة استعمال المادة داخل البرهان ولا يثبت بذاته انها اصل تاسيسي غير منقول",
-        "new": "لفظ المسلمة في الجدول يحدد رتبة استعمال المادة داخل البرهان ولا يثبت بذاته أنها اصل تاسيسي غير منقول"
+        "new": "لفظ المسلمة في الجدول يحدد مادة مأخوذة داخل البرهان المعين على الوجه المصرح به ولا يعني انها اصل تاسيسي غير منقول ولا يعني ثبوتها خارج جهة البرهان"
       }
     ],
     "evidence": [
       "document:00065",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00066",
     "para_id": "1124FA57",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "وتنشا هنا شبهة دور لان اثبات التاسيسية لو توقف على مسلمة يفترض مسبقا ان حق قبولها غير منقول لكانت النتيجة مفترضة في مقدمتها",
-        "new": "وتنشا هنا شبهة دور لان اثبات التأسيسية لو توقف على مسلمة يفترض مسبقا ان حق قبولها غير منقول لكانت النتيجة مفترضة في مقدمتها"
+        "new": "اذا اريد من مادة مسماة مسلمة ان تكون اصلا تاسيسيا غير منقول لزم اثبات هذا الوصف مستقلا ولا يكفي اسم المسلمة لان جعل وصف الاساس جزءا من المادة التي يراد اثبات تاسيسيتها مصادرة"
       }
     ],
     "evidence": [
       "document:00066",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00068",
     "para_id": "5675DE37",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "فرتبة المادة بوصفها مسلمة داخل البرهان غير رتبتها بوصفها اصلا في شبكة التسويغ والتاسيسية تثبت من تحليل علاقة نقل حق القبول لا من منح المسلمة سلفا صفة ",
-        "new": "فرتبة المادة بوصفها مسلمة داخل البرهان غير رتبتها بوصفها اصلا في شبكة التسويغ والتأسيسية تثبت من تحليل علاقة نقل حق القبول لا من منح المسلمة سلفا صفة الأساس"
+        "new": "رتبة المادة بوصفها مسلمة داخل برهان غير رتبتها بوصفها اصلا في شبكة التسويغ وحكم التأسيسية يتبع علاقة نقل حق القبول وشروطها لا الاسم الموضوع للمادة"
       },
       {
         "run": 2,
@@ -55407,67 +55633,79 @@
     ],
     "evidence": [
       "document:00068",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00071",
     "para_id": "59881751",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "التنبيه الأول:هذه المقدمة توضيحية، فلا تحمل في طياتها برهنة، سيكون هناك ذكر لما توصلت إليه المبرهنات وكيفية وصولنا إلى النتائج تلك بشكل تقريري لن يكون كما في النص نفسه لهذا يفضل الذهاب إلى المواضع نفسها.",
-        "new": "التنبيه الأول: المقدمة توضيحية تعرض مقاصد الكتاب ونتائج مباحثه إجمالًا، وتحيل إلى مواضع البراهين والاعتراضات في المتن."
+        "new": "التنبيه الاول المقدمة تقرير لخريطة الكتاب ونتائجه ولا تقوم مقام براهين المواضع المحال اليها فكل حكم برهاني يعتمد نصه في بابه لا الصياغة المختصرة هنا"
       }
     ],
     "evidence": [
       "document:00071",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00072",
     "para_id": "363E6B95",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "التنبيه الثاني: وهنا قد نذكر تاريخ التطور الفلسفي أو كيفية التطور وبغض النظر عن صحة الإستناد التاريخي من حيث التاريخ نفسه أو حتى في كونه (التاريخ) مصدر معرفة نحن نتكلم عن البنية وهذا ما ساركز عليه أي قد نذكر لمن تنسب لكن ليس المطلوب انها تنسب له.",
-        "new": "التنبيه الثاني: تُذكر بعض النسب التاريخية لتعيين البنية المفهومية للمذاهب، بصرف النظر عن صحة ترتيبها التاريخي أو اعتبار التاريخ مصدرًا للمعرفة. مناط البحث هو البنية البرهانية ومادة الدعوى."
+        "new": "التنبيه الثاني النسب التاريخية والامثلة المدرسية في المقدمة مواد تفسيرية لا مقدمات في براهين الكتاب وصحة البرهان لا تتوقف على صحة نسبة قول الى صاحبه ما لم يصرح الموضع باستعمال النقل نفسه مادة"
       }
     ],
     "evidence": [
       "document:00072",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00073",
     "para_id": "0261417D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "التنبيه الثالث: حين نشير إلى شيء لاحق كقضية أو وصل (راجع الجدول) فهنا نحيل إلى مكان تناولنا للموضوع.",
-        "new": "التنبيه الثالث: الإحالة إلى قضية أو وصل أو مبرهنة لاحقة تعيّن موضع معالجة المسألة في المتن (راجع جدول الرموز)."
+        "new": "التنبيه الثالث كل احالة الى قضية او وصل لاحق تعين موضع البحث او البرهان ولا تجعل النتيجة اللاحقة مقدمة في الموضع السابق"
       }
     ],
     "evidence": [
       "document:00073",
-      "review/introduction-revision.md"
+      "review/introduction-revision.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "ضبط لغوي وإحالي للمقدمة مع حفظ المطلوب وإدراج اعتراض المنطق الحدسي وردّه في موضعه",
-    "dependent_review": "review/introduction-revision.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00075",
@@ -66808,19 +67046,21 @@
     "locator": "document:00060",
     "para_id": "4C458B71",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "formatting_policy": "regular-proof-prose-v1",
     "evidence": [
       "document:00060",
-      "review/preliminaries-zero.md"
+      "review/preliminaries-zero.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تحرير جهة الاستحقاق ومأخذ الحكم في قبلي صفر",
-    "dependent_review": "review/preliminaries-zero.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "runs": [
       {
         "run": 1,
         "old": "والثانية، مشكلة المصادرة البنيوية، أي استعمال بناء استدلالي من تعيين واعتماد وانتقال في أثناء البرهنة على لزوم بعض هذه الجهات نفسها، سواء في الصناعة السابقة التي يستند إليها البحث أو داخل البحث نفسه. (سيعالج هذا في قبلي 0، في المبرهنة صفر).",
-        "new": "والثانية، مسألة المصادرة البنيوية: يَستعمل قبلي ناقص ١ وقبلي صفر التعيين والاستناد والانتقال، وتبحث المبرهنة صفر من قبلي صفر استقلال الأدلة عن الأحكام التي تستخلصها في جهاتها."
+        "new": "المشكلة الثانية المصادرة البنيوية اي رجوع النتيجة او ما يكافئها الى مواد عين اشتقاقها وتفحص مسارات الاعتماد في قبلي صفر ولا يعد ظهور التعيين والاعتماد والانتقال في صورة البرهان افتراضا بصحتها الكلية"
       }
     ]
   },
@@ -69696,12 +69936,12 @@
     "locator": "document:04331",
     "para_id": "717677DC",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "الدور القبلي محال",
-        "new": "الدور القبلي القوامي محال، وأما التسلسل بلا أصل فلا يبطل من التعدي واللاتعاكس وحدهما، ويُستخرج الأصل عند تحقق شرط التأسيس."
+        "new": "الدور القبلي القوامي محال في عين الجهة والقسم الثاني في امتناع اتخاذ تسلسل بلا اصل تمام ما به قوام مشروط متحقق"
       },
       {
         "run": 2,
@@ -69724,21 +69964,24 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.unconditional_regress_elimination_is_false",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
-      "review/q5-regress-obstruction.md"
+      "review/q5-regress-obstruction.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح ق٥ بفصل امتناع الدور عن دعوى منع التسلسل المطلقة وتعيين شرطي الاغلاق المبرهنين",
-    "dependent_review": "review/q5-final-resolution.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04396",
     "para_id": "2A22A844",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "31 التعميم لازم لأن صورة البرهان واحدة في كل باب قوامي: مشروط متحقق يطلب ما به تحققه ووسائط بلا أصل، فتنحصر جهة تحققه في الأقسام الأربعة، وكل قسم منها يفضي إلى تناقض (بالاستناد إلى ت4، الخطوة 12، الخطوة 27، الخطوة 30).",
-        "new": "٣١ يعمم حكم الوصول إلى الأصل على كل باب قوامي بعد إثبات شرط الإغلاق في ذلك الباب: إما حسن تأسيس علاقة التوقف الفعلي مع استيعاب الأصل والسابق، وإما شهادة توليد فعلية من أصول ونقلات مستوفاة. أما مجرد كون السلسلة قوامية ولا دورية فلا يثبت انتهاءها، فلا ينقل الحكم إلى باب آخر إلا مع تعيين شرطه ومادته (ت٤، ١٧ و٢٧ و٣٠)."
+        "new": "31 يعمم الحكم على كل باب يصدق عليه حد القوام في ت4 وت5 ويثبت فيه ان المواد المذكورة تستوفي تمام جهة تحقق المشروط بالفعل اما العلاقات اللانهائية المجردة التي لا تستوفي هذا الشرط فخارجة عن موضوع النتيجة"
       }
     ],
     "evidence": [
@@ -69746,10 +69989,13 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.unconditional_regress_elimination_is_false",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
-      "review/q5-regress-obstruction.md"
+      "review/q5-regress-obstruction.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح ق٥ بفصل امتناع الدور عن دعوى منع التسلسل المطلقة وتعيين شرطي الاغلاق المبرهنين",
-    "dependent_review": "review/q5-final-resolution.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04895",
@@ -73871,46 +74117,62 @@
     "locator": "document:06899",
     "para_id": "320721C7",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم الثالث: في الاستحاله المطلقه لكون ذات عينيه نفس الوجود أو الوجود المحض أو الوجود المطلق.",
+        "new": "القسم الثالث في حدود الانتقال من نفس الوجود والوجود المحض والوجود المطلق الى الهوية العددية"
+      }
+    ],
     "evidence": [
       "document:06899",
       "formal/BookProofs.lean",
       "review/q23-identity-boundary-audit.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06900",
     "para_id": "56A7AD41",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "55 المطلوب الأول: يستحيل مطلقًا كون ذات عينيه س هي نفس الوجود المحدد في ت0 (بالاستناد إلى القضية 21، القضية 22 السابقتين، ت24).",
+        "new": "55 المطلوب الاول قول س نفس الوجود المحدد في ت0 لا يثبت هوية عددية بين س وجهة الوجود ما لم يقم شاهد هوية مستقل"
+      }
+    ],
     "evidence": [
       "document:06900",
       "formal/BookProofs.lean",
       "review/q23-identity-boundary-audit.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06903",
     "para_id": "3801546B",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "58 إن حفظ صار س نفس ",
-        "new": "٥٨ إن حفظ معنى ت٠ بوصفه جهة تحليلية بقي الفرق بين الوصف التحليلي وبين المرجع العيني الذي يصدق عليه الوصف (ت٠ والقسم الأول، ٢١)."
+        "new": "58 اذا حفظ معنى ت0 بقي الوجود جهة فعلية وتحصل او محمولا تحليليا ولا يتحول بهذا الحفظ وحده الى فرد عيني"
       },
       {
         "run": 2,
@@ -73936,30 +74198,36 @@
     "evidence": [
       "document:06903",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06905",
     "para_id": "5BDCE156",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "60 وهذا يخالف 22 السابق (بالاستناد إلى القضية 22).",
-        "new": "٦٠ ولا يثبت من كون س ذاتًا عينية أن جهة التحليل نفسها فرد عيني مستقل؛ فهذا هو الفرق المحفوظ في القسم الأول، ٢٢ (القسم الأول، ٢٢)."
+        "new": "60 كون س ذاتا عينية مخصوصة لا يجعل جهة التحليل نفسها ذاتا مخصوصة ولا يوجب تناقضا بين الدورين"
       }
     ],
     "evidence": [
       "document:06905",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07062",
@@ -74317,12 +74585,12 @@
     "locator": "document:06725",
     "para_id": "5E5ED1A7",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "امتناع جعل اي دليل ",
-        "new": "امتناع جعل اي دليل سواء الامكان او الحدوث او الحركة او النظام او الغاية مثبتا لوجود الله من نتيجة (17) و(24)."
+        "new": "في امتناع جعل اي دليل مثبت منجز بحسب ت12 الى ت15 مثبتا للنتيجة الالهية من عنوان اعم من الوجوب بالذات من غير انتقال مستقل مستوف"
       },
       {
         "run": 2,
@@ -74345,44 +74613,62 @@
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07384",
     "para_id": "08A6DC62",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القضية 23 القسم الخامس: في استلزام نفي واجب الوجود بالذات بكل صوره بعد استنفاد المفهوم والمصداق والانتزاع وما به التحقق والصدور.",
+        "new": "القضية 23 القسم الخامس في اغلاق طرق اثبات واجب الوجود بالذات داخل حصر الدليل وما به التحقق والانتزاع والحمل والصدور مع فصل جهة الاثبات عن نفي المصداق العيني"
+      }
+    ],
     "evidence": [
       "document:07384",
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07697",
     "para_id": "51094424",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "النتيجة: يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14، ويمتنع جعل المفهوم المنتزع بما هو مفهوم فاعلا عينيا، ويمتنع جعل الحمل الشائع منشئا للمصداق الذي يتوقف عليه، ويمتنع جعل نسبة الصدور العلي نفسها عين مطابق الموجودية من غير تبديل في المحمول والجهة، وتعود صيغ نفس الوجود والوجود المحض والوجود المطلق ومجهول الكنه وسلب الماهية والوجود الخاص والاقتضاء والتقرر والفاعلية جميعا إلى فروع الحصر السابقة (بالاستناد إلى الخطوات 1 إلى 191).",
+        "new": "النتيجة يغلق حصر القضية 23 جميع طرق الاثبات المعرفة في ت12 الى ت15 بعد رد التقوم بالمغاير وفصل المفهوم المنتزع والحمل والصدور عن المصداق وفصل الهوية العددية عن مجرد الحمل والتحليل ولا ينتج من هذا الاغلاق نفي المصداق العيني خارج جهة الاثبات فاذا قدم شاهد مستقل على اصل ذاتي متحقق فحكمه يتبع ذلك الشاهد ولا يرد بمجرد القفل البرهاني"
+      }
+    ],
     "evidence": [
       "document:07697",
       "formal/BookProofs.lean",
       "review/proposition-logical-finalization.md",
       "review/scope-diagnostics-relocated.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -87891,12 +88177,12 @@
     "locator": "document:04394",
     "para_id": "57E45294",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "internal_scope_closure",
     "runs": [
       {
         "run": 1,
         "old": "29 فيلزم تحقق م0 وعدم تحقق م0 من ",
-        "new": "29 لو ثبتت الخطوة 27 لزم من اجتماعها مع تحقق م0 في 28 التناقض المذكور. لكن شاهد الواسطة المشتقة في 17 يبين أن 27 لا تنتج من المواد السابقة ما لم يثبت بدليل مستقل أن كل جهة إعطاء مشتقة تنتهي إلى أصل غير موقوف أو إلى هيئة قوامية تكون أصلا في بابها. فموضع الإغلاق الباقي هو هذه الملازمة لا امتناع الدور (بالاستناد إلى 17 و23 و24)."
+        "new": "29 فيلزم من فرض م0 مشروطا متحققا مع دعوى استيفاء تمام ما به قوامه وسلب كل اصل ان تثبت جهة القوام المنجزة وتسلب في عين الباب وهو خلف"
       },
       {
         "run": 2,
@@ -87912,10 +88198,13 @@
     "evidence": [
       "document:04394",
       "formal/Q5DerivativeBoundary.lean",
-      "review/q5-cycle-cleanup.md"
+      "review/q5-cycle-cleanup.md",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
     ],
-    "inference_effect": "كشف فرع الواسطة المشتقة وسحب منع التسلسل المطلق من الدورات القوامية المحلية",
-    "dependent_review": "review/q5-cycle-cleanup.md"
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:11077",
@@ -87966,5 +88255,1712 @@
     ],
     "inference_effect": "كشف فرع الواسطة المشتقة وسحب منع التسلسل المطلق من الدورات القوامية المحلية",
     "dependent_review": "review/q5-cycle-cleanup.md"
+  },
+  {
+    "locator": "document:00055",
+    "para_id": "0B37C1F4",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": " ولذلك فالوصف الذي نعتمده هنا للتعريف داخل هذا النظام سيبرهن لاحقا في القبليات",
+        "new": "التعريف الذي يعمل بوصفه اصطلاحا يحدد المعنى فقط واما التعريف ذو المضمون القضوي فلا يستعمل في انتاج نتيجة الا بعد اثباته في موضعه والجدول يسجل الرتبة والمرجع ولا يضيف مقدمة غير مبرهنة"
+      },
+      {
+        "run": 2,
+        "old": " وفي باب القبليات 0 سنوضح خارطة هذا والمشكلة وغيره",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "و",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "يذكر في الجدول لتعيين طريقة قراءة رموز الكتاب وتنظيم مراتبه فقط. فإذا ثبت لاحقا أن التعريف في هذا النسق ذو قوة قضوية مبرهنة، صار ذلك الحكم مستندا إلى البرهان اللاحق",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00055",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06869",
+    "para_id": "308C7032",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 س ذات مخصوصه محفوظة في الحكم بحسب ت21 (بالاستناد إلى ت21).",
+        "new": "25 الحمل يحفظ س موضوعا محفوظا ويقرر صدق المحمول عليه بحسب ت8 وت11"
+      }
+    ],
+    "evidence": [
+      "document:06869",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06881",
+    "para_id": "09F9CBA4",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 القسم ب: لنفرض العينيه اتحادا مفهوميا: (فرض فرعي).",
+        "new": "37 القسم ج لنفرض وجود شاهد مستقل على الهوية العددية بين المرجعين"
+      }
+    ],
+    "evidence": [
+      "document:06881",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06886",
+    "para_id": "46BFE560",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "42 إذن القسم ب باطل (بالاستناد إلى الخطوات 37 إلى 41).",
+        "new": "42 اذن هذا القسم لا يبرهن استحالة الهوية العينية بل يحدد ما لا يكفي لاثباتها"
+      }
+    ],
+    "evidence": [
+      "document:06886",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07431",
+    "para_id": "06D24957",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 س متحقق بالفعل من جهة كونه موضوعا عينيا (بالاستناد إلى ت0، ت14، الخطوة 2).",
+        "new": "3 النتيجة تحفظ موضوعا عينيا ومحمول الوجوب بالذات وجهة الضرورة بحسب ت8 وت14"
+      }
+    ],
+    "evidence": [
+      "document:07431",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06985",
+    "para_id": "53B20C9F",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "139 إذن وصف فوق الماهيه لا يفتح قسمًا ثالثًا (بالاستناد إلى الخطوات 135 إلى 138).",
+        "new": "139 اذن وصف فوق الماهية لا يفتح طريقا جديدا لاثبات الهوية ويبقى الحكم تابعا لشاهدها المستقل"
+      }
+    ],
+    "evidence": [
+      "document:06985",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07442",
+    "para_id": "71725C08",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 واجب الوجود بالذات يمتنع أن يكون أصل تحققه متقوما بمغاير له عينا (بالاستناد إلى ت28).",
+        "new": "14 اثبات فرع الاصل الذاتي يحتاج شاهدا مستقلا على تحقق س وعلى كون ضرورة وجوده من ذاته بحسب ت3 وت14"
+      }
+    ],
+    "evidence": [
+      "document:07442",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06930",
+    "para_id": "3C6CD5B1",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "85 كلّ واجب عيني يجعل نفس الوجود المطلق داخل تحت 82 (بالاستناد إلى ت14، الخطوة 82).",
+        "new": "85 وكل دعوى تجعله عين الوجود المطلق تحتاج الشاهد نفسه بعد حفظ معنى المطلق"
+      }
+    ],
+    "evidence": [
+      "document:06930",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00059",
+    "para_id": "07B88150",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وتنشأ هنا ثلاث مشكلات مستقلة: الأولى، مشكلة مشروعية بعض صور البرهنة نفسها، وخصوصا برهان الخلف، وما قد يلزم من استعمال صورة البرهان في إثبات مشروعيتها. (سيعالج هذا في قبلي -1).",
+        "new": "المشكلة الاولى مشروعية صور الاستدلال المستعملة وخصوصا الخلف والفصل والاسترداد وتفحص في قبلي ناقص 1 ولا يعد مجرد استعمال صورة محلية حكما مسبقا بحجيتها العامة"
+      }
+    ],
+    "evidence": [
+      "document:00059",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06906",
+    "para_id": "43BD7510",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "61 فيلزم ذات عينيه وغير ذات عينيه من عين ",
+        "new": "61 الحاصل اختلاف في وظيفة اللفظ لا ثبوت هوية عددية ولا سلبها"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوات 58 إلى 60).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06906",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06890",
+    "para_id": "3753AD48",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "46 إن لم تثبتها سقط قيد عين ذاته بحسب ت17 (بالاستناد إلى ت17).",
+        "new": "46 لا يفتح اختلاف الالفاظ قسما استدلاليا ثالثا بين وجود شاهد هوية مستقل وعدم وجوده"
+      }
+    ],
+    "evidence": [
+      "document:06890",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07440",
+    "para_id": "1590526E",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 حينئذ أصل تحقق س متقوم بمغاير له عينا (بالاستناد إلى ت25، ت26، الخطوتين 9 و11).",
+        "new": "12 اذا كان ما به التحقق مغايرا لس مع فرض الوجوب بالذات وقع خلف الافتقار المحدد في ت28"
+      }
+    ],
+    "evidence": [
+      "document:07440",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06994",
+    "para_id": "3FB27185",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "148 المطلوب التاسع: قول حقيقه مجهوله ",
+        "new": "148 قول حقيقة مجهولة الكنه هي نفس الوجود يحتاج جسر الهوية نفسه المبين في القسمين السابقين"
+      },
+      {
+        "run": 2,
+        "old": "الكنة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " هي نفس الوجود يدخل تحت 64 (بالاستناد إلى ت20، الخطوة 64).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06994",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04383",
+    "para_id": "44314399",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 ج لنفرض تحقق م0 من مجموع الوسائط، فالمجموع إما واجد لجهة الإعطاء بما هو مجموع أو فاقد لها، (حصر) (بالاستناد إلى م3).",
+        "new": "18 لنفرض ان مجموع الوسائط هو تمام ما به قوام م0 فجهة اعطاء المجموع اما ثابتة له من غير سابق فتكون اصلا بحسب ت8 او حاصلة من نقلات فعلية بين مواده بحسب ت9 وت11"
+      }
+    ],
+    "evidence": [
+      "document:04383",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06910",
+    "para_id": "332B0F1F",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "65 المطلوب الثاني: يستحيل مطلقًا كون ذات عينيه هي الوجود المحض (بالاستناد إلى ت18).",
+        "new": "65 المطلوب الثاني وصف الوجود بالمحض بحسب ت18 لا يثبت من ذاته هوية عددية بين محمول غير مقيد بخصوصية ماهوية وبين ذات عينية مخصوصة"
+      }
+    ],
+    "evidence": [
+      "document:06910",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06974",
+    "para_id": "78C500E5",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "128 المطلوب السادس: البساطه لا ترفع النفي (بالاستناد إلى ت4م).",
+        "new": "128 المطلوب السادس البساطة لا تثبت الهوية العددية بين الذات والوجود من ذات معناها"
+      }
+    ],
+    "evidence": [
+      "document:06974",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06986",
+    "para_id": "709B0314",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "140 المطلوب الثامن: قول ذات الله حقيقه عينيه مجهوله ",
+        "new": "140 المطلوب الثامن صيغة حقيقة عينية مجهولة الكنه ووجودها عين ذاتها لا تستخرج الهوية من الجهل او سلب الحد والجنس والفصل والبساطة"
+      },
+      {
+        "run": 2,
+        "old": "الكنة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ووجوده عين ذاته يدخل تحت 50 (بالاستناد إلى الخطوات 87 إلى 139).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06986",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06980",
+    "para_id": "30C91385",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "134 المطلوب السابع: قول الحقيقه فوق الماهيه لا يرفع النفي (بالاستناد إلى ت21).",
+        "new": "134 المطلوب السابع وصف الحقيقة بانها فوق الماهية لا يثبت الهوية العددية بين الذات والوجود"
+      }
+    ],
+    "evidence": [
+      "document:06980",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04384",
+    "para_id": "30FB0B77",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 إن كان فاقدا لها وأعطى فقد لزم فاقد وواجد لجهة الإعطاء من ",
+        "new": "19 اذا كانت جهة اعطاء المجموع غير موقوفة على سابق كان المجموع او هيئته اصلا في الباب فيناقض فرض لا اصل"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها (بالاستناد إلى المسألة 3)، (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04384",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04357",
+    "para_id": "0CD27F3A",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10 التسلسل القبلي القوامي هو سلسلة وسائط يتوقف كل واحد منها على سابق في ",
+        "new": "ت10 التسلسل القبلي القوامي في محل هذه القضية سلسلة وسائط في ما به القوام يدعى بها استيفاء جهة تحقق مشروط متحقق مع توقف كل واسطة على سابق في الجهة نفسها وسلب كل اصل غير موقوف من تمام المسار ولا يشمل اللفظ مجرد ترتيب لا نهائي لا يدعى به تمام القوام"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها بلا أصل غير موقوف في ذلك الباب. وإثباته بالخلف: لنفرض تسلسلاً قبلياً مع أصل غير موقوف، (هذا هو فرض الخلف لنقيض المطلوب). فإن وجد الأصل انقطع كونه بلا أصل، وإن لم يوجد الأصل ثبت الوصف (بالاستناد إلى ت10). فالجمع يوجب تسلسلاً بلا أصل وتسلساً مع أصل من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "عينها (وهذا يخالف ت8، م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04357",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06953",
+    "para_id": "19C82B1B",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "107 وإن قيل ذاتها نفس الوجود عادت 64 (بالاستناد إلى الخطوة 64).",
+        "new": "108 اذن سلب الحد مع حفظ حقيقة الموضوع لا يثبت من ذاته الهوية العددية بين الذات والوجود بل يعيد المسالة الى الشاهد المستقل"
+      }
+    ],
+    "evidence": [
+      "document:06953",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04377",
+    "para_id": "7DF819B8",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 فأقسام تحقق م0 أربعة: أ بلا معط. ب بفرد وسيط. ج بمجموع الوسائط. د بأصل غير موقوف (بالاستناد إلى الخطوة 10، الخطوة 11).",
+        "new": "12 فاقسام دعوى تمام قوام م0 ثلاثة بلا معط او باصل غير موقوف او بشهادة قوام فعلية من وسائط تنقل جهة الاعطاء من مواد سابقة"
+      }
+    ],
+    "evidence": [
+      "document:04377",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04378",
+    "para_id": "31FFB1DD",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 أ لنفرض تحقق م0 بلا معط مع كونه مشروطا، (هذا هو فرض الخلف لنقيض المطلوب). فالمشروط تحقق بلا ما به يتحقق، فيلزم كونه مشروطا وغير مشروط من ",
+        "new": "13 فرض تحقق م0 بلا معط مع كونه مشروطا يبطل حد الشرط القوامي لان رفع تمام ما به القوام مع بقاء المشروط يجمع ثبوت الشرط وسلب شرطه في عين الجهة ت5 وت6"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها (بالاستناد إلى ت5، المسألة 1)، (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04378",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06933",
+    "para_id": "34CBE589",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "87 المطلوب الأول: جهل ",
+        "new": "87 المطلوب الاول جهل الكنه لا يثبت الهوية العددية ولا يسلبها وانما يصف نسبة العلم الى الموضوع بحسب ت20"
+      },
+      {
+        "run": 2,
+        "old": "الكنة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لا يغير حكم الهوية العينيه (بالاستناد إلى ت20).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06933",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06888",
+    "para_id": "14BEDF7D",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "44 هذه المعاني إمّا تثبت الهوية العينيه في ت16 أو لا (حصر).",
+        "new": "44 ان ثبت التكافؤ كان دليل الهوية هو دليل التكافؤ مع مادته"
+      }
+    ],
+    "evidence": [
+      "document:06888",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06917",
+    "para_id": "74E8C621",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "72 إن لم تكن عينه بطل الفرض (بالاستناد إلى الخطوة 66).",
+        "new": "72 ومع عدم الشاهد لا تثبت الهوية ولا يلزم من ذلك استحالتها عينا"
+      }
+    ],
+    "evidence": [
+      "document:06917",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00061",
+    "para_id": "7E1DB65B",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "والثالثة، مشكلة أصل التبرير، أي ما إذا كانت سلسلة الاستحقاق يمكن أن تقوم على النقل أو الدور أو التسلسل المحض، أو يلزم فيها أصل غير منقول. (سيعالج هذا في قبلي 2).",
+        "new": "المشكلة الثالثة اصل حق القبول وانتقاله بين المواد وتفحص في قبلي 2 من جهة الاستعمال الفعلي في الالزام وشروط النقل والابتداء ولا تؤخذ نتيجة التأسيسية مسلمة قبل ذلك الفحص"
+      }
+    ],
+    "evidence": [
+      "document:00061",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06883",
+    "para_id": "32CD33A9",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 إمّا أن يثبت هوية عينيه أو لا (حصر).",
+        "new": "39 الشاهد المستقل اما قائم او غير قائم في عين المورد"
+      }
+    ],
+    "evidence": [
+      "document:06883",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06928",
+    "para_id": "3F54572C",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "83 كلّ واجب عيني يجعل نفس الوجود داخل تحت 64 (بالاستناد إلى ت14، الخطوة 64).",
+        "new": "83 كل دعوى تجعل واجبا عين نفس الوجود تحتاج شاهد الهوية المستقل المبين في 37 الى 42"
+      }
+    ],
+    "evidence": [
+      "document:06928",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06923",
+    "para_id": "42CAB5A5",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "78 إن لم تدخل بقيت خصوصيه س غير عين ",
+        "new": "78 وان لم تدخل بقي الاطلاق وصفا للمحمول ولا ينتج منه سلب انطباقه على س"
+      },
+      {
+        "run": 2,
+        "old": "جهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الاطلاق (بالاستناد إلى ت19).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06923",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06885",
+    "para_id": "0D8F1FB4",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 إن لم تثبت لم يتحقق المطلوب العيني (بالاستناد إلى الخطوة 21).",
+        "new": "41 وان لم يقم بقيت الهوية العددية غير مثبتة"
+      }
+    ],
+    "evidence": [
+      "document:06885",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06866",
+    "para_id": "33142B4F",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 لنفرض س عينا ووجودها عين ذاتها (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "22 لنفرض استدلالا يريد اثبات الهوية العددية بين ذات س وجهة وجودها من مواد الحمل والتحليل في هذا القسم"
+      }
+    ],
+    "evidence": [
+      "document:06866",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06992",
+    "para_id": "0A59A238",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "146 إذن جميع صور المخرج الكلامي إمّا تسقط قيد الهوية أو تبقيه تحت 50 (حصر) (بالاستناد إلى الخطوات 142 إلى 145).",
+        "new": "146 اذن هذه الاوصاف اما تسقط قيد الهوية او تبقيه دعوى تحتاج شاهدها المستقل ولا تنتج الهوية بنفسها"
+      }
+    ],
+    "evidence": [
+      "document:06992",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00067",
+    "para_id": "0FB5976C",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ويعالج قبلي 2 هذه الشبهة صراحة فلا يضع وجود اصل غير منقول ولا امتناع الدور ولا امتناع التسلسل ضمن المسلمات بل يصرح بعدم افتراضها ثم يعرف الاصل غير المنقول من غير افتراض وجود فرد منه ثم يثبت عدم كفاية النقل المحض والدور المحض والتسلسل النقلي المحض والوقف بلا حق قبول ثم يستخرج في المبرهنة 8 لزوم وجود اصل غير منقول في كل شبكة تسويغ فعلي",
+        "new": "قبلي 2 يفصل رتبة المادة داخل الاستدلال عن رتبتها في شبكة التسويغ ويعرف الاصل غير المنقول ثم يفحص متى يلزم وجوده من استعمال حق القبول في الالزام البرهاني فلا يتوقف الحكم على مجرد تسمية مادة بالمسلمة"
+      }
+    ],
+    "evidence": [
+      "document:00067",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06962",
+    "para_id": "77235864",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "116 المطلوب الرابع: سلب الجنس والفصل لا يرفع النفي (بالاستناد إلى ت22).",
+        "new": "116 المطلوب الرابع سلب الجنس والفصل لا يثبت الهوية العددية بين الذات والوجود"
+      }
+    ],
+    "evidence": [
+      "document:06962",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07441",
+    "para_id": "5CB6F218",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 س واجب الوجود بالذات (بالاستناد إلى الخطوة 2).",
+        "new": "13 واذا كان ما به التحقق عين س فهذا هو فرع الاصل الذاتي ولا ينتج منه تناقض بمجرد الهوية"
+      }
+    ],
+    "evidence": [
+      "document:07441",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06887",
+    "para_id": "4ACF7B6D",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "43 القسم ج: لنفرض العينيه تعني عدم الزياده أو عدم الافتراق أو التقرر بالذات أو الانتزاع بلا واسطه أو ضروره الوجود: (فرض فرعي).",
+        "new": "43 العبارات من نحو عدم الزيادة والتقرر بالذات والانتزاع بلا واسطة وضرورة الوجود اما ان يثبت تكافؤها مع الهوية العددية بدليل مستقل او لا"
+      }
+    ],
+    "evidence": [
+      "document:06887",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06968",
+    "para_id": "33EC5FA9",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "122 المطلوب الخامس: سلب الحد لا يرفع النفي (بالاستناد إلى ت22).",
+        "new": "122 المطلوب الخامس سلب الحد لا يثبت الهوية العددية بين الذات والوجود"
+      }
+    ],
+    "evidence": [
+      "document:06968",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04375",
+    "para_id": "7AE7A8A8",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 تحقق م0 في هذه ",
+        "new": "10 تحقق م0 من جهة القوام اما بلا مادة تعطي جهة تحققه او بمادة قوامية فعلية داخلة في تمام هذه الجهة حصر بحسب ت5 وت9"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إما بلا معط أو بمعط، (حصر) (بالاستناد إلى م3).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04375",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06918",
+    "para_id": "2105D69A",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "73 إذن يستحيل مطلقًا كون ذات عينيه هي الوجود المحض (بالاستناد إلى ت24، الخطوات 66 إلى 72).",
+        "new": "73 تعريف الوجود المحض لا يكفي وحده لاثبات ان ذاتا عينية هي المحض عددا ولا لنفي هذا المصداق مطلقا"
+      }
+    ],
+    "evidence": [
+      "document:06918",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06940",
+    "para_id": "37147D5F",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "94 إذن جهل ",
+        "new": "94 اذن جهل الكنه لا يغير مقدار ما ثبت من الهوية ولا يقوم مقام شاهد الهوية المستقل"
+      },
+      {
+        "run": 2,
+        "old": "الكنة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لا يرفع النفي (بالاستناد إلى الخطوات 88 إلى 93).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06940",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06891",
+    "para_id": "202B76B4",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "47 إذن القسم ج باطل بالنسبة إلى عين الدعوى (بالاستناد إلى الخطوات 43 إلى 46).",
+        "new": "47 بهذا يستوفى الحصر في مواد هذا القسم من جهة طرق اثبات الهوية لا من جهة امكان المصداق في نفسه"
+      }
+    ],
+    "evidence": [
+      "document:06891",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04376",
+    "para_id": "243E1D55",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 المعطي إما فرد من السلسلة، وإما مجموع السلسلة، وإما أصل غير موقوف، (حصر) (بالاستناد إلى ت8، ت9، ت11، م3).",
+        "new": "11 المادة القوامية الفعلية اما اصل غير موقوف او واسطة تستمد جهة اعطائها بنقلة فعلية من مادة قوامية سابقة او هيئة قوامية حاصلة حصر بحسب ت8 وت9 وت11"
+      }
+    ],
+    "evidence": [
+      "document:04376",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07000",
+    "para_id": "47BFDA53",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "154 إذن المصداق مستحيل مطلقًا بحسب عين الدعوى (بالاستناد إلى ت24، الخطوات 149 إلى 153).",
+        "new": "154 اذن جهل الكنه لا يضيف دليلا على كون الذات نفس الوجود ولا يثبت استحالة ذلك خارج جهة الاستدلال"
+      }
+    ],
+    "evidence": [
+      "document:07000",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06882",
+    "para_id": "4F05F678",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 هذا داخل في الحمل الأول بحسب ت5 (بالاستناد إلى ت5).",
+        "new": "38 اذا ثبت الشاهد بشروطه كانت الهوية نتيجة ذلك الشاهد لا نتيجة مجرد الحمل او التحليل"
+      }
+    ],
+    "evidence": [
+      "document:06882",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06913",
+    "para_id": "238D6A48",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "68 إن دخلت بطل المحض بحسب ت18 (وهذا ضد ت18).",
+        "new": "68 ان دخلت خصوصية س في نفس مفهوم المحض بطل وصف المحض بحسب ت18"
+      }
+    ],
+    "evidence": [
+      "document:06913",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07439",
+    "para_id": "5F8F3FD2",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 لنفرضه مغايرا لس (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "11 اما من جهة القوام فكل ما به تحقق س اما عين س او مغاير له بحسب ت27"
+      }
+    ],
+    "evidence": [
+      "document:07439",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07443",
+    "para_id": "4B418C87",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 فيلزم س واجب الوجود بالذات وغير واجب الوجود بالذات من عين جهة منشأ ضرورة أصل التحقق (بالاستناد إلى الخطوات 12 إلى 14)، وهذا يخالف م1.",
+        "new": "15 اذا قدم هذا الشاهد فقد ثبتت مادة النتيجة به ولا يرده هذا القسم لمجرد كونه اصلا ذاتيا"
+      }
+    ],
+    "evidence": [
+      "document:07443",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06922",
+    "para_id": "5CDA6E6A",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "77 إن دخلت صار المطلق مخصوصا وخالف ت19 (وهذا ضد ت19).",
+        "new": "77 ان دخلت خصوصية س في نفس مفهوم المطلق بطل الاطلاق بحسب ت19"
+      }
+    ],
+    "evidence": [
+      "document:06922",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07430",
+    "para_id": "463F55FB",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 لنفرض س موضوعا عينيا واجب الوجود بالذات (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "2 لنفرض برهانا منجزا يثبت النتيجة المحددة في ت14"
+      }
+    ],
+    "evidence": [
+      "document:07430",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06870",
+    "para_id": "16B8F5A6",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26 وجود س بحسب ت0 ",
+        "new": "26 جهة الوجود في ت0 تؤخذ من حيث الفعلية والتحصل ويستعملها الحمل محمولا او جهة تحليلية"
+      },
+      {
+        "run": 2,
+        "old": "جهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الفعليه والتحصل (بالاستناد إلى ت0).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06870",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06931",
+    "para_id": "364EC869",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم الرابع: في إبطال الصيغه الكلاميه للحقيقه العينيه مجهوله ",
+        "new": "القسم الرابع في اختبار الصيغة الكلامية للحقيقة العينية مجهولة الكنه وهل تضيف دليلا على الهوية العددية"
+      },
+      {
+        "run": 2,
+        "old": "الكنة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " التي يقال وجودها عين ذاتها.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06931",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06993",
+    "para_id": "2BB0FBA3",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "147 إذن هذا المصداق مستحيل مطلقًا بحسب التعريف المحدد (بالاستناد إلى ت24، الخطوة 146).",
+        "new": "147 لا يثبت من مواد هذه الصيغة وحدها ان المصداق مستحيل عينا ولا ان الهوية ثابتة بل يتعين دليل الهوية على حدة"
+      }
+    ],
+    "evidence": [
+      "document:06993",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06919",
+    "para_id": "78069A19",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "74 المطلوب الثالث: يستحيل مطلقًا كون ذات عينيه هي الوجود المطلق بما هو مطلق (بالاستناد إلى ت19).",
+        "new": "74 المطلوب الثالث وصف الوجود بالمطلق بحسب ت19 لا يثبت من ذاته هوية عددية بين المحمول غير المختص وذات عينية مخصوصة"
+      }
+    ],
+    "evidence": [
+      "document:06919",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04372",
+    "para_id": "48BCFD28",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "برهان امتناع التسلسل القبلي القوامي:",
+        "new": "برهان امتناع التسلسل القبلي القوامي بوصفه تمام ما به القوام المنجز"
+      }
+    ],
+    "evidence": [
+      "document:04372",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06867",
+    "para_id": "27CE4E31",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 العينيه إمّا عينيه حقيقيه أو اتحاد مفهومي أو حكم آخر (حصر).",
+        "new": "23 مادة اثبات الهوية اما حمل وانطباق او اتحاد مفهومي او شاهد مستقل على الهوية العددية حصر بحسب ت5 وت6م وت16"
+      }
+    ],
+    "evidence": [
+      "document:06867",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06864",
+    "para_id": "26ACEABE",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم الثاني: في الاستحاله المطلقه لذات عينيه يكون وجودها عين ذاتها.",
+        "new": "القسم الثاني في حد ما يثبته الحمل والتحليل من دعوى عينية وجود الذات"
+      }
+    ],
+    "evidence": [
+      "document:06864",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06979",
+    "para_id": "6C771E0F",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "133 إذن البساطه لا ترفع النفي (بالاستناد إلى الخطوات 129 إلى 132).",
+        "new": "133 اذن البساطة لا تضيف شاهد الهوية المطلوب في 37 الى 42"
+      }
+    ],
+    "evidence": [
+      "document:06979",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04387",
+    "para_id": "5B71F069",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 إن ثبتت بسابق فالسابق إما داخل السلسلة أو خارجها، (حصر) (بالاستناد إلى م3).",
+        "new": "22 كل شهادة قوام فعلية منجزة تبنى من مادة ابتدائية او من نقلة على شهادة سابقة ولذلك يكشف الاستقراء على نفس الشهادة مادة ابتدائية غير منقولة ولا يحتاج هذا الى منع كل سلسلة لا نهائية في الخارج"
+      }
+    ],
+    "evidence": [
+      "document:04387",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06908",
+    "para_id": "0AF831B1",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "63 إذن فرض 56 باطل (بالاستناد إلى الخطوات 57 إلى 62).",
+        "new": "63 اذن فرض الهوية لا يثبت من مجرد ت0 فان اريد اثباتها لزم شاهد مستقل يحفظ المعنى والمرجع"
+      }
+    ],
+    "evidence": [
+      "document:06908",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00058",
+    "para_id": "68971975",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لفظ البرهان في الجدول الآتي مستعمل ابتداء للدلالة على مسار استدلال من مواد سابقة إلى نتيجة، ولا يراد من هذا الاستعمال وحده إثبات ",
+        "new": "لفظ البرهان في الجدول يعني مسارا استدلاليا معين المواد والقواعد والنتيجة ولا يتضمن هذا اللفظ قبولا مسبقا بسلامة كل قاعدة على العموم بل تفحص سلامة كل جهة في موضعها"
+      },
+      {
+        "run": 2,
+        "old": "ماهو تحديداً",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " البرهان، ولا مشروعية جميع قواعده.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:00058",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:07429",
+    "para_id": "7A8B1F5E",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 المطلوب: يستحيل تحقق موضوع عيني واجب الوجود بالذات بكل صورة تحفظ معنى ت3 وت14 سواء قيل ذاتا أو مصداقا أو موجودا بنفسه أو وجودا صرفا أو وجودا محضا أو وجودا مطلقا أو حقيقة مجهولة الكنه أو علة أو جاعلا أو مفيضا أو مدبرا أو موضوعا يصدق عليه الموجود بلا حيثية زائدة (بالاستناد إلى ت3، ت14).",
+        "new": "1 المطلوب كل برهان منجز بحسب ت12 الى ت15 يريد اثبات موضوع عيني واجب بالذات من صور ما به التحقق او الانتزاع او الحمل او الصدور يقع في الحصر السابق ولا يثبت النتيجة من مجرد تلك الصور من غير انتقال مستقل مستوف"
+      }
+    ],
+    "evidence": [
+      "document:07429",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06967",
+    "para_id": "67048843",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "121 إذن سلب الجنس والفصل لا يرفع النفي (بالاستناد إلى الخطوات 117 إلى 120).",
+        "new": "121 اذن سلب الجنس والفصل لا يضيف جسر هوية فوق ما ثبت في 50"
+      }
+    ],
+    "evidence": [
+      "document:06967",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06926",
+    "para_id": "3BF10856",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "81 إن لم تكن عينه بطل الفرض (بالاستناد إلى الخطوة 75).",
+        "new": "81 ومع عدم الشاهد لا تثبت الهوية ولا يلزم من ذلك استحالتها في نفسها"
+      }
+    ],
+    "evidence": [
+      "document:06926",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06865",
+    "para_id": "52B634CB",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 المطلوب: يستحيل مطلقًا تحقق س عينا مع كون وجود س عين ذات س بالمعنى المحدد في ت17 (بالاستناد إلى ت16، ت17، ت24).",
+        "new": "21 المطلوب مجرد حمل الوجود على س او تحليل مفهوم الوجود لا يثبت الهوية العددية بين جهة الوجود وذات س ولا يثبت سلب هذه الهوية من غير شاهد مستقل"
+      }
+    ],
+    "evidence": [
+      "document:06865",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06925",
+    "para_id": "2E277CF1",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "80 إن كانت عينه لزم دخول خصوصيه س وعدم دخولها وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوات 76 إلى 79).",
+        "new": "80 اثبات الهوية العددية بين س والمطلق يحتاج شاهدا مستقلا غير مجرد تعريف المطلق"
+      }
+    ],
+    "evidence": [
+      "document:06925",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06916",
+    "para_id": "3D44010B",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "71 إن كانت عينه لزم دخول خصوصيه س وعدم دخولها من عين ",
+        "new": "71 اثبات الهوية العددية في هذا الفرع يحتاج شاهدا مستقلا يزيد على تعريف المحض"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "وهذا مخالف لم1 (وهذا يخالف م1) (بالاستناد إلى الخطوات 67 إلى 70).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06916",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06973",
+    "para_id": "74303743",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "127 إذن سلب الحد لا يرفع النفي (بالاستناد إلى الخطوات 123 إلى 126).",
+        "new": "127 اذن امتناع الحد لا يثبت الهوية العددية ولا يغير حد الاستدلال في 50"
+      }
+    ],
+    "evidence": [
+      "document:06973",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06914",
+    "para_id": "03331F2E",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "69 إن لم تدخل بقيت خصوصيه س خارج نفس ",
+        "new": "69 وان لم تدخل بقي مفهوم المحض غير متضمن لخصوصية س ولا ينتج من ذلك سلب انطباقه عليها"
+      },
+      {
+        "run": 2,
+        "old": "جهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "المحض (بالاستناد إلى ت18).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06914",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04385",
+    "para_id": "29F3A7A1",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 إن كان واجدا لها فجهة الإعطاء إما ثابتة له من غير سابق في ",
+        "new": "20 واذا كانت جهة اعطائه منقولة فدعوى تمام القوام لا تتم بمجرد وجود علاقات محلية بل تحتاج شهادة فعلية تجمع مواد النقل الى م0"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "عينها أو ثابتة بسابق، (حصر) (بالاستناد إلى م3).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04385",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06868",
+    "para_id": "309A7522",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 القسم أ: لنفرض العينيه حقيقيه: (فرض فرعي).",
+        "new": "24 القسم ا لنفرض ان الهوية تستخرج من الحمل والانطباق"
+      }
+    ],
+    "evidence": [
+      "document:06868",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:06929",
+    "para_id": "21A119F0",
+    "status": "approved",
+    "kind": "internal_scope_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "84 كلّ واجب عيني يجعل نفس الوجود المحض داخل تحت 73 (بالاستناد إلى ت14، الخطوة 73).",
+        "new": "84 وكل دعوى تجعله عين الوجود المحض تحتاج الشاهد نفسه بعد حفظ معنى المحض"
+      }
+    ],
+    "evidence": [
+      "document:06929",
+      "formal/Q5Q23InternalClosure.lean",
+      "review/q5-q23-internal-closure.md"
+    ],
+    "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
+    "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   }
 ]
