@@ -1,0 +1,94 @@
+namespace WaslFasl.DialecticalObligationsFullClosure
+
+theorem obligation1_total_annihilation_blocks_numerical_return
+    (totalAnnihilation preservedIdentityGround numericalReturn : Prop)
+    (annihilationRemoves : totalAnnihilation → ¬ preservedIdentityGround)
+    (returnRequires : numericalReturn → preservedIdentityGround)
+    (hAnn : totalAnnihilation) : ¬ numericalReturn := by
+  intro hReturn
+  exact annihilationRemoves hAnn (returnRequires hReturn)
+
+theorem obligation2_fixed_complete_basis_excludes_opposite
+    (completeBasis outcome : Prop)
+    (sufficient : completeBasis → outcome)
+    (hBasis : completeBasis) : ¬ outcome → False := by
+  intro hNot
+  exact hNot (sufficient hBasis)
+
+theorem obligation3_rank_deficiency_is_conditional
+    (otherExists absoluteOther rankDeficiency : Prop)
+    (otherNotAbsolute : otherExists → ¬ absoluteOther)
+    (deficiencyOfNonAbsolute : ¬ absoluteOther → rankDeficiency)
+    (hOther : otherExists) : rankDeficiency :=
+  deficiencyOfNonAbsolute (otherNotAbsolute hOther)
+
+theorem obligation4_peripatetic_evil_requires_aptitude_bridge
+    (limitedIssued aptForPerfection lacksPerfection privativeEvil : Prop)
+    (limitedLacks : limitedIssued → lacksPerfection)
+    (bridge : limitedIssued → aptForPerfection)
+    (evilDef : aptForPerfection → lacksPerfection → privativeEvil)
+    (h : limitedIssued) : privativeEvil :=
+  evilDef (bridge h) (limitedLacks h)
+
+theorem obligation5_distinct_intrinsic_attribute_needs_dependence_bridge
+    (distinctIntrinsic dependent selfSufficient : Prop)
+    (bridge : distinctIntrinsic → dependent)
+    (selfExcludes : selfSufficient → ¬ dependent)
+    (hAttr : distinctIntrinsic) (hSelf : selfSufficient) : False :=
+  selfExcludes hSelf (bridge hAttr)
+
+theorem obligation6_local_causal_rules_do_not_yield_a_first_member
+    (LocalRule FirstMember : Prop)
+    (countermodel : LocalRule ∧ ¬ FirstMember) : ¬ (LocalRule → FirstMember) := by
+  intro h
+  exact countermodel.2 (h countermodel.1)
+
+theorem obligation7_fixed_complete_cause_fixes_outcome
+    (completeCause outcome : Prop)
+    (sufficient : completeCause → outcome)
+    (hCause : completeCause) : outcome :=
+  sufficient hCause
+
+theorem obligation8_simplicity_conflict_requires_intrinsic_content_bridge
+    (distinctObjects distinctIntrinsicContents simple : Prop)
+    (bridge : distinctObjects → distinctIntrinsicContents)
+    (simplicityExcludes : simple → ¬ distinctIntrinsicContents)
+    (hObjects : distinctObjects) (hSimple : simple) : False :=
+  simplicityExcludes hSimple (bridge hObjects)
+
+theorem obligation9_attribute_conflict_requires_intrinsic_dependence
+    (intrinsicDistinctAttribute dependentOnAttribute simpleSelf : Prop)
+    (bridge : intrinsicDistinctAttribute → dependentOnAttribute)
+    (simpleExcludes : simpleSelf → ¬ dependentOnAttribute)
+    (hAttr : intrinsicDistinctAttribute) (hSimple : simpleSelf) : False :=
+  simpleExcludes hSimple (bridge hAttr)
+
+theorem obligation10_observation_does_not_entail_prophecy
+    (observationalBundle prophecy : Prop)
+    (hObs : observationalBundle) (hNot : ¬ prophecy) :
+    ¬ (observationalBundle → prophecy) := by
+  intro h
+  exact hNot (h hObs)
+
+theorem obligation11_event_does_not_entail_revelation
+    (eventBundle revelation : Prop)
+    (hEvent : eventBundle) (hNot : ¬ revelation) :
+    ¬ (eventBundle → revelation) := by
+  intro h
+  exact hNot (h hEvent)
+
+theorem obligation12_descriptions_do_not_entail_divine_sign
+    (descriptiveBundle divineSign : Prop)
+    (hDesc : descriptiveBundle) (hNot : ¬ divineSign) :
+    ¬ (descriptiveBundle → divineSign) := by
+  intro h
+  exact hNot (h hDesc)
+
+theorem obligation13_testimony_multiplicity_does_not_entail_certainty
+    (testimonyBundle truth : Prop)
+    (hBundle : testimonyBundle) (hNotTruth : ¬ truth) :
+    ¬ (testimonyBundle → truth) := by
+  intro h
+  exact hNotTruth (h hBundle)
+
+end WaslFasl.DialecticalObligationsFullClosure
