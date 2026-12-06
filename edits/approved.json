@@ -31753,7 +31753,7 @@
       {
         "run": 1,
         "old": "34 إذن المنشأ العيني جهات متعددة بالعدد متحدة بالسنخ الانتزاعي لا جزئيات صرفة ولا كلي واحد بالعدد (بالاستناد إلى الخطوة 31، الخطوة 32، الخطوة 33، ت15).",
-        "new": "٣٤ المطلوب: المنشأ العينيّ جهات متعددة بالعدد متحدة بالسنخ الانتزاعيّ، لا جزئيّات صرفة ولا كلّيّ واحد بالعدد. (موضع التحقيق، ٣١–٣٣ وت١٥)."
+        "new": "٣٤ النتيجة الدقيقة: إذا ثبت لكل حمل عيني تحقق مفهرس بحامله فتغاير الحاملين يوجب تغاير التحققين المفهرسين. ويبقى المعنى الكلي في رتبة المفهوم واحدا صالحا للحمل على كثيرين. ولا يثبت من تعدد الحوامل وحده اتحاد التحققات العينية في سنخ واحد ولا تعدد عين الكلي؛ فذلك يحتاج علاقة تشابه او تكافؤ عينية مستقلة (١٧ و٢٩ وت١٣–ت١٥)."
       }
     ],
     "evidence": [
@@ -31770,10 +31770,16 @@
       "formal/BookProofs.lean#common_instance_does_not_identify_predicates",
       "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
       "formal/BookProofs.lean#one_relational_term_can_be_shared_by_distinct_subjects",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:04740",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:04814",
@@ -32023,7 +32029,7 @@
       {
         "run": 1,
         "old": "29 إن لم تنتهِ لم يتم قيام العرض الفعلي لأن تمام ما به قيامه لم يحصل؛ التسلسل والدور في توقف القيام محال (القضية 5)، فيلزم عرض قائم بالفعل ولا عرض قائم بالفعل (وهذا يخالف ت14، م1).",
-        "new": "٢٩ إذا ثبت القيام، وأمكن استيعاب ما يُبلَغ إليه من موضوعاته في قائمة أُثبتت فيها مصادر كلّ موضوع، عمل برهان القضية ٥، الخطوة ٢٤. يُحذف الموضوع الذي خرجنا منه عند الانتقال، وتبقى موضوعات الطريق، لأنّ الرجوع إلى المحذوف دورة. وبنقص عدد المرشّحين يثبت موضوعٌ فعليّ بلا موضوعٍ قبله في الجهة، وهو الحامل الأخير. ويثبت أيضًا من اشتقاقٍ مستوفٍ: يعطي آخر تطبيق الموضوع المباشر ودليل قيامه، ويُتتبَّع الدليل الأقصر إلى القائم بنفسه، وتُضمّ علاقات القيام المحفوظة (اشتقاق، ٢٥–٢٨، والقضية ٥، ٢٤). وفي جهة مواد النقل التامة، يكفي تعيّن قيام العرض من هذه المواد بحسب ق٥، ٣٠، إذ لو انتفى عنه كل أصل واصل إليه بمواد النقل مع ثبوت قيامه في تقاطع المجالات الحافظة، لزم ثبوته فيه وسلبه من جهة امتناع اشتقاقه من الأصل أو من النقل المستوفى المنتهي إليه. ويتعين أول الاشتقاق من أصل وآخر تطبيقه في جهة العرض من مواد القيام، وتضم جهات الوصول المحفوظة عند كل تطبيق (ق٥، ٢٣ و٢٥–٣٠؛ ٢٥–٢٨)."
+        "new": "٢٩ يثبت الحامل الاخير في صورتين مبرهنتين. الاولى اذا كانت علاقة القيام الفعلي حسنة التاسيس وكان كل موضوع فعلي اما قائما بنفسه او له موضوع فعلي سابق فتستخرج النهاية بالاستقراء على حسن التاسيس. والثانية اذا قدم قيام العرض بشهادة توليد فعلية من قائم بنفسه ونقلات قيام مستوفاة فيستخرج الاصل بالاستقراء على الشهادة. والقائمة المستوعبة المنتهية تحقق الصورة الاولى. اما حفظ كل قيام محلي مع سابق فعلي لكل حلقة فلا يكفي وشاهد ق٥ ١٧ يحقق ذلك بلا حامل اخير (ق٥ ١٧ و٢٤ و٣٠)."
       }
     ],
     "evidence": [
@@ -32039,10 +32045,15 @@
       "formal/BookProofs.lean#grounded_attribute_has_immediate_and_final_bearer",
       "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis",
       "document:04940",
-      "review/first-ten-audit.md"
+      "review/first-ten-audit.md",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "تعيين جهة القوام من كامل المواد وضبط حفظ المدخلات ومعيار التصحيح",
-    "dependent_review": "review/first-ten-audit.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:04943",
@@ -32053,7 +32064,7 @@
       {
         "run": 1,
         "old": "32 إذن على كل تقدير يوجد جوهر (بالاستناد إلى الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24، الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28، الخطوة 29، الخطوة 30، الخطوة 31).",
-        "new": "٣٢ المطلوب: على كلّ تقدير يوجد جوهر. ومادّة الحصر قيام الموجود بنفسه أو بغيره، وفي فرع العرض يُستخرج حامله من جهة قوامه. (موضع التحقيق، ٢١–٣١ وق٥)."
+        "new": "٣٢ اذا ثبت ابتداء مورد عيني بحسب شاهد ق٦ ٤٢ ثم كان قائما بنفسه فهو جوهر بالحد. وان كان قائما بموضوع ثبت الجوهر الحامل عند تحقق شرط الانتهاء في ٢٩. فلا يثبت الجوهر من مجرد المعيارية ولا من سلسلة قيام محلية غير مؤسسة (٢١–٣١ وق٥ ١٧ و٣٠)."
       }
     ],
     "evidence": [
@@ -32068,10 +32079,16 @@
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
       "formal/BookProofs.lean#grounded_item_is_a_basis_or_reaches_one",
       "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:04943",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:05012",
@@ -32105,7 +32122,7 @@
       {
         "run": 1,
         "old": "18 هذا تسلسل في تمام ما به القوام وهو محال (وهذا يخالف م2).",
-        "new": "١٨ يعطي آخر تطبيق في دليل قيام العرض المستوفي موضوعه المباشر ودليل قيام ذلك الموضوع. فإن قام بنفسه، ثبت الحامل الأخير، وإن قام بآخر انتقلنا إلى دليله الأقصر، ثمّ تُضمّ علاقات القيام المحفوظة. ويثبت الانتهاء أيضًا إذا انحصرت موضوعات القيام في قائمة معلومة المصادر وانتفى الدور: تُزال كلّ حلقة بعد الانتقال، وتبقى جميع موضوعات الطريق، لأنّ عود الطريق إلى المحذوف دورة، فتنقص القائمة حتى حامل بلا مصدر في الجهة (اشتقاق، ٥ و١٥–١٧، والقضية ٥، ٢٤، والقضية ٧٫٥، ٢٩). ويجري معيار ق٥، ٣٠، على عين قيام العرض: إذا انتفت كل مجموعة فعلية تحتويه وتخلو من الأصول وتحصر في نفسها مقدمة من كل نقلة مستوفاة إليها، ثبت قيامه في تقاطع المجالات الحافظة، وإلا أعطى ق٥، ٣٠، مجموعة بهذه الصفة تحتويه. ومن ثبوت قيامه في التقاطع يستخرج أصل واصل إليه في سلسلة مواد القيام كما في ق٧٫٥، ٢٩، مع حفظ الموضوع المباشر من آخر تطبيق (ق٥، ٢٣ و٣٠؛ ١٥–١٧)."
+        "new": "١٨ الموضوع المباشر يثبت من نفس نسبة قيام العرض. اما الحامل الاخير فيثبت اذا كانت علاقة القيام الفعلي حسنة التاسيس مع استيعاب كل موضوع بين القائم بنفسه والسابق الفعلي او اذا قدم القيام بشهادة توليد فعلية من قائم بنفسه. وفي غياب هذين الشرطين يحقق شاهد ق٥ ١٧ قياما محليا متتابعا بلا حامل اخير فلا يجوز استخراج النهاية من الفعلية وحدها (١٥–١٧ وق٧ ونصف ٢٩)."
       }
     ],
     "evidence": [
@@ -32122,10 +32139,15 @@
       "document:04940",
       "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis",
       "document:05025",
-      "review/first-ten-audit.md"
+      "review/first-ten-audit.md",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "تعيين جهة القوام من كامل المواد وضبط حفظ المدخلات ومعيار التصحيح",
-    "dependent_review": "review/first-ten-audit.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:05026",
@@ -32136,7 +32158,7 @@
       {
         "run": 1,
         "old": "19 إذن قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير (بالاستناد إلى الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18).",
-        "new": "١٩ المطلوب: قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير. ويُعيَّن الموضوع المباشر من نسبة القيام، والحامل الأخير من جهة انتهاء ما به القوام. (موضع التحقيق، ١٤–١٨ وق٥)."
+        "new": "١٩ النتيجة الدقيقة: قيام العرض يثبت موضوعا مباشرا. وانتهاء القيام الى جوهر حامل اخير نتيجة مشروطة باحد شرطي الاغلاق في ١٨ ولا يلزم من الموضوع المباشر وحده (١٤–١٨ وق٥ ١٧ و٣٠)."
       }
     ],
     "evidence": [
@@ -32151,10 +32173,16 @@
       "document:04382",
       "formal/BookProofs.lean#grounded_attribute_has_immediate_and_final_bearer",
       "formal/BookProofs.lean#strictly_ordered_support_admits_actuality_without_basis",
-      "review/scope-diagnostics-relocated.md"
+      "review/scope-diagnostics-relocated.md",
+      "document:05026",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "استعادة المنطوق العام وفصل تشخيص الانقطاع إلى سجل التحقيق مع حفظ رتبة المطلوب",
-    "dependent_review": "review/scope-diagnostics-relocated.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:05131",
@@ -45457,7 +45485,7 @@
       {
         "run": 1,
         "old": "30 إذن تنتهي إلى قائم بنفسه (بالاستناد إلى الخطوة 28، الخطوة 29، فرض الخلف لنقيض المطلوب).",
-        "new": "٣٠ ثبت موضوع العرض المباشر من القيام في ٢٨. ويثبت بلوغ حامل أخير من فرع القائمة المستوعبة أو من اشتقاق القيام المستوفي في ٢٩. أمّا إن اقتصر الفرض على حفظ كلّ قيامٍ محلي، فيحقّق شاهد ق٥، ١٧، تلك الروابط مع انتفاء الطرف الأخير، فتفحص مادّة الانتهاء في نفس مورد الدعوى (نتيجة، ٢٨ و٢٩ وق٥، ١٧ و٢٤)."
+        "new": "٣٠ يثبت من القيام موضوع العرض المباشر. ويثبت بلوغ قائم بنفسه حامل اخير عند تحقق احد شرطي ٢٩. اما مع الروابط المحلية وحدها فيبقى الموضوع المباشر ثابتا ولا يلزم الحامل الاخير (٢٨ و٢٩ وق٥ ١٧)."
       }
     ],
     "evidence": [
@@ -45465,10 +45493,16 @@
       "document:04940",
       "document:04382",
       "document:04389",
-      "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis"
+      "formal/BookProofs.lean#finite_acyclic_actual_support_reaches_basis",
+      "document:04941",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "رفع الزيادة على ما يثبته استقراء حامل العرض",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-خاتمة-الباب-الأول"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:15843",
@@ -54391,16 +54425,21 @@
       {
         "run": 1,
         "old": "ت14 التعريف غير مثبت سابقاً وسيثبت بالخلف: التسلسل والدور محال (القضية 5)، والتسلسل القيامي الباطل هو توقف قيام موجود فعلي على موضوع ثم توقف ذلك الموضوع من جهة تمام القيام على موضوع آخر بلا نهاية وإثبات بطلانه: لنفرض عرضاً قائماً بالفعل ولا تمام لما به قيامه، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون قيامه تاماً الآن أو غير تام، (حصر). فإن كان تاماً فقد حصل منتهى ما به القيام، وإن لم يكن تاماً لم يكن قائماً بالفعل (بالاستناد إلى ت12، ت13) فيلزم قائم بالفعل ولا قائم بالفعل (وهذا يخالف م1).",
-        "new": "ت١٤* التسلسل القيامي: امتداد قيام كل موضوع بموضوع قبله في عين جهة القوام بلا حامل أخير (القضية ٥، ت١٠). إذا ثبت اشتقاق القيام من حامل قائم بنفسه أو ثبت استيعاب موضوعاته في قائمة فعلية مع انتفاء الدور، امتنع فرض خلو المسار من حامل أخير ببرهان القضية ٥، ٢٤. وتُحفظ دعوى امتناع التسلسل القوامي بعمومها في القضية ٥، ٣٠."
+        "new": "ت١٤* التسلسل القيامي هو امتداد قيام كل موضوع بموضوع قبله في عين جهة القوام بلا حامل اخير. مجرد تحقق الروابط المحلية لا يبطل هذه الصورة. ويثبت الحامل الاخير اذا كانت علاقة القيام الفعلي حسنة التاسيس مع استيعاب كل موضوع بين القائم بنفسه والسابق الفعلي او اذا كان القيام معطى بشهادة توليد فعلية من قائم بنفسه. والقائمة المستوعبة المنتهية حالة خاصة من الشرط الاول (ق٥ ١٧ و٢٤ و٣٠)."
       }
     ],
     "evidence": [
       "document:04910",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:04921",
@@ -54781,16 +54820,21 @@
       {
         "run": 1,
         "old": "41 إذن الكاشفية الصدقية تثبت ما عنه كشفاً غير متقوم بالوعي من حيث المعيارية وهذا يكفي لإبطال حصر الوجود في فعل الوعي، وثبوت ما عنه الكشف يوجب ثبوت الجوهر على كل تقدير وثبوت الحمل غير الماهوي الصادق على الخارج يوجب ثبوت العرض (بالاستناد إلى الخطوة 19، الخطوة 32، الخطوة 39، الخطوة 40).",
-        "new": "٤١ المطلوب: الكاشفية الصدقية تثبت ما عنه كشفًا غير متقوّم بالوعي من حيث المعيارية وهذا يكفي لإبطال حصر الوجود في فعل الوعي، وثبوت ما عنه الكشف يوجب ثبوت الجوهر على كل تقدير وثبوت الحمل غير الماهوي الصادق على الخارج يوجب ثبوت العرض (١٩ و٣٢ و٣٩ و٤٠)."
+        "new": "٤١ الخلاصة: استقلال معيار الكشف عن فعل الحكم المفرد يثبت رتبة معيارية ولا يثبت وحده موجودا عينيا. اذا ثبت شاهد المرجع العيني كما في ق٦ ٤٢ ثبت المورد الخارجي. ويثبت العرض من حمل غير ماهوي عيني مستوف. ويثبت الجوهر الحامل الاخير في فرع العرض عند تحقق شرط التاسيس او شهادة التوليد في ٢٩ ولا يثبت من الروابط المحلية وحدها (١٩ و٢١ و٢٩ و٣٩)."
       }
     ],
     "evidence": [
       "document:04952",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.actual_inherence_excludes_bearerless_accident",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.distinct_intensions_can_apply_to_same_ungrounded_subject",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   },
   {
     "locator": "document:04963",
@@ -69629,5 +69673,173 @@
     ],
     "inference_effect": "تصحيح ق٥ بفصل امتناع الدور عن دعوى منع التسلسل المطلقة وتعيين شرطي الاغلاق المبرهنين",
     "dependent_review": "review/q5-final-resolution.md"
+  },
+  {
+    "locator": "document:04895",
+    "para_id": "7D769162",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م5 التسلسل والدور محال ",
+        "new": "م٥ الدور القوامي الصارم محال. واما انتهاء التسلسل القيامي فيثبت عند حسن تأسيس علاقة القيام مع استيعاب الاصل والسابق او عند قيام شهادة توليد فعلية من حامل قائم بنفسه بحسب ق٥ ٣٠."
+      },
+      {
+        "run": 2,
+        "old": "(القضية",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 5",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ").",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04895",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:04990",
+    "para_id": "5C44716D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 التسلسل والدور محال ",
+        "new": "م٢ الدور القوامي الصارم محال. وانتهاء التسلسل القيامي يحتاج حسن التاسيس مع استيعاب الاصل والسابق او شهادة توليد فعلية من اصل بحسب ق٥ ٣٠."
+      },
+      {
+        "run": 2,
+        "old": "(القضية",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 5",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ").",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04990",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:04993",
+    "para_id": "20DAAC21",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م5 قيام العرض ينتهي إلى جوهر قائم بنفسه (القضية 7.5).",
+        "new": "م٥ قيام العرض له موضوع مباشر. وانتهاء قيامه الى جوهر قائم بنفسه مشروط بتحقق احد شرطي الاغلاق المثبتين في ق٧ ونصف ٢٩."
+      }
+    ],
+    "evidence": [
+      "document:04993",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:04999",
+    "para_id": "6506AF82",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت3 قيام العرض ينتهي إلى جوهر (القضية 7.5).",
+        "new": "ت٣ قيام العرض ينتهي الى جوهر عند حسن تاسيس مسار القيام المستوفي او عند تقديم شهادة توليد فعلية من جوهر حامل بحسب ق٧ ونصف ٢٩."
+      }
+    ],
+    "evidence": [
+      "document:04999",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:05004",
+    "para_id": "5F9AAD55",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت8* الجوهر الحامل الأخير: قائم بنفسه تنتهي إليه سلسلة قيام العرض، لنفرض انتهاءَ قيامِ العرضِ إلى ما ليسَ قائماً بنفسِهِ، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون قائماً بغيره فيتسلسل أو ينتهي إلى قائم بنفسه، (حصر). فإن كان قائماً بغيرِهِ طلبَ ما يقومُ بهِ، وإن لم ينتهِ لزمَ تسلسلٌ في تمامِ القيامِ (وهذا يخالف م2)، وإن انتهى إلى قائمٍ بنفسِهِ ثبتَ الجوهرُ الحاملُ الأخيرُ (بالاستناد إلى ت8).",
+        "new": "ت٨* الجوهر الحامل الاخير قائم بنفسه تنتهي اليه سلسلة قيام العرض متى ثبت انتهاء المسار. ويثبت الانتهاء في هذا الباب بحسن تاسيس علاقة القيام الفعلي مع استيعاب كل موضوع بين القائم بنفسه والسابق او بشهادة توليد فعلية من قائم بنفسه. ولا يدخل مجرد وجود موضوع سابق لكل حلقة في هذا الحد (م٢ وق٧ ونصف ٢٩)."
+      }
+    ],
+    "evidence": [
+      "document:05004",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:05006",
+    "para_id": "1957E42D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10* العرض القائم بالجوهر: العرض من حيث انتهاء قيامه إلى جوهر حامل أخير، لنفرض عرضاً لا ينتهي قيامُهُ إلى جوهرٍ، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يتسلسل أو يقوم بنفسه أو ينتهي إلى جوهر، (حصر). فإن كان لا يزالُ قائماً بغيرِهِ بلا نهايةٍ لزمَ تسلسلٌ في تمامِ القيامِ (وهذا يخالف م2)، وإن قامَ بنفسِهِ صارَ جوهراً، وإن انتهى إلى جوهرٍ ثبتَ الحدُّ (بالاستناد إلى ت10).",
+        "new": "ت١٠* العرض القائم بالجوهر هو العرض من حيث ثبوت مسار قيام ينتهي الى جوهر حامل اخير. وجود هذا المسار المنتهي مادة زائدة على مجرد قيام العرض بموضوع مباشر ويثبت بشروط ت٨ وق٧ ونصف ٢٩."
+      }
+    ],
+    "evidence": [
+      "document:05006",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
+    "dependent_review": "review/q7-final-resolution.md"
   }
 ]
