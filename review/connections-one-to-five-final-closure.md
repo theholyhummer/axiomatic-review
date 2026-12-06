@@ -16,3 +16,7 @@ WaslFasl.ConnectionsOneToFiveFinalClosure.W4.bare_occurrence_is_not_uniform_dete
 WaslFasl.ConnectionsOneToFiveFinalClosure.W5.distinct_occurrences_have_separator
 WaslFasl.ConnectionsOneToFiveFinalClosure.W5.referent_difference_from_separator
 WaslFasl.ConnectionsOneToFiveFinalClosure.W5.distinct_appearances_can_share_one_referent
+
+## نتيجة التحقق النهائي
+
+نجح الفحص الكامل في 3116 تصريح Lean بلا تبعيات مسلمات وطبقت 100 فقرة مستهدفة في وورد مع حفظ بقية الفقرات والصيغ والاشارات المرجعية والمقاطع واجزاء الحزمة وبذلك خرجت الوصول 3 و4 و5 من سجل المفتوح وبقيت شهادتا اغلاق 1 و2 المعتمدتان ساريتين
