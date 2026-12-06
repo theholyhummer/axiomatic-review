@@ -40,7 +40,11 @@ inductive FinalMove where
 
 theorem final_move_exhaustive (m : FinalMove) :
     m = .subject ∨ m = .predicate ∨ m = .identity ∨ m = .implication := by
-  cases m <;> simp
+  cases m with
+  | subject => exact Or.inl rfl
+  | predicate => exact Or.inr (Or.inl rfl)
+  | identity => exact Or.inr (Or.inr (Or.inl rfl))
+  | implication => exact Or.inr (Or.inr (Or.inr rfl))
 
 structure ExhaustiveAudit (Proof : Type) where
   move : Proof → FinalMove
