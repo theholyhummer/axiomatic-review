@@ -79,6 +79,26 @@ def BindingEntitlement
       (NonTransferredRight (JointLink source target) right)
       source target item
 
+/-- The reductio can be displayed directly with the null profile. If every
+direct right is denied, that profile preserves all direct material vacuously.
+It also preserves every transfer rule because each transfer has an actual
+source position, so its all-sources antecedent is false in the null profile.
+Binding consequence would then force the target right in the null profile. -/
+theorem binding_entitlement_refutes_no_direct_right
+    {Node Rule : Type}
+    {right : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (binding : BindingEntitlement right source target item) :
+    ¬ (∀ node, ¬ NonTransferredRight (JointLink source target) right node) := by
+  intro noDirect
+  have targetInNull : False := binding.2 (fun _ => False)
+    (fun node direct => False.elim (noDirect node direct))
+    (fun rule allInputs => by
+      obtain ⟨input, member⟩ := nonemptyTransfer rule
+      exact False.elim (allInputs input member))
+  exact targetInNull
+
 /-- This is the bridge used by Qabli Two M8: a demonstratively binding right
 cannot be sustained by nonempty transfer rules alone. It reaches an actual
 nontransferred right in the same indexed justificatory network. -/
@@ -123,6 +143,7 @@ theorem no_origin_refutes_binding_entitlement
 #print axioms joint_derivation_to_transition
 #print axioms transition_to_joint_derivation
 #print axioms joint_consequence_iff_transition_derivation
+#print axioms binding_entitlement_refutes_no_direct_right
 #print axioms binding_entitlement_has_reaching_origin
 #print axioms theorem_eight_for_binding_entitlements
 #print axioms no_origin_refutes_binding_entitlement
