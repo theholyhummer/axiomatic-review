@@ -221,7 +221,18 @@ def signature(raw):
                 for n in list(prop):
                     if n.tag==NS+'rtl':prop.remove(n)
                 if not len(prop) and not prop.attrib and not (prop.text or '').strip():run.remove(prop)
-    return ET.tostring(root)
+    # Compare XML semantically rather than through ElementTree serialization.
+    # Namespace-prefix allocation and empty-element spelling are lexical details;
+    # tag names, attributes, text, tails and child order are the protected state.
+    def freeze(node):
+        return (
+            node.tag,
+            tuple(sorted(node.attrib.items())),
+            node.text or '',
+            node.tail or '',
+            tuple(freeze(child) for child in list(node)),
+        )
+    return freeze(root)
 
 def verify(old,new):
     assert signature(isolate_mixed_symbols(old))==signature(new), 'Non-directional Word XML changed'
