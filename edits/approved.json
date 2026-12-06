@@ -30835,12 +30835,12 @@
     "locator": "document:03975",
     "para_id": "774C6844",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "26 إن كانت متميزة في جهة الإدراك قبل تمام الأخذ فقد حصلت صورة س إدراكياً قبل الأخذ ومع فرض أنها تحصل بالأخذ يلزم حصولها قبل الأخذ وحصولها بالأخذ في ",
-        "new": "٢٦ لنفرض تمام الصورة المأخوذة في جهة الإدراك قبل تمام فعل الأخذ. إن كانت عين الصورة الحاصلة بهذا الفعل لزم حصولها عند انتفاء ما به حصولها؛ وإن كانت مغايرةً لها وجب تعيين وجه الأخذ ونسبة مضمونها إلى الصورة الحاصلة، كما يقتضيه ت١٤. (فرض وفرز جهتي الهوية، ٢٠ و٢٤ و٢٥)."
+        "new": "٢٦ في الشق الأول ينتج تمام الصورة عند الآخذ قبل حصول فعل أخذها ثبوت تمام النسبة الإدراكية له في رتبة رفعها؛ فيلزم ثبوتها وسلبها (١٧ و٢٠، م١)."
       },
       {
         "run": 2,
@@ -30864,9 +30864,11 @@
       "document:03975",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/BookProofs.lean",
+      "review/proposition-original-claim-restoration.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
     "dependent_review": "review/proposition-original-claim-restoration.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
@@ -30942,12 +30944,12 @@
     "locator": "document:04044",
     "para_id": "5F465D2E",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "84 كونه عدماً محضاً باطل (بالاستناد إلى الخطوة 13)، وكونه خالياً من كل تعين باطل (بالاستناد إلى الخطوة 8)، وكونه علماً أو صورة تامة باطل (بالاستناد إلى الخطوة 22)، وكون الصورة الإدراكية مأخوذة منه بما هي تامة باطل (بالاستناد إلى الخطوة 29)، وإسقاطه بالكلية باطل (بالاستناد إلى الخطوة 35)، وكون الربط ينشئ طرفيه بلا تميز سابق باطل (بالاستناد إلى الخطوة 43)، وكون الطبيعي صورة إدراكية بذاته باطل (بالاستناد إلى الخطوة 53)، وكون الوعي بلا طرف ناقضاً باطل (بالاستناد إلى الخطوة 59)، وكون الاستجابة حكماً بلا ثبوت ذهني باطل (بالاستناد إلى الخطوة 69)، وكون المقايسة أو الانطباع أو التفعيل صورة تامة باطل (بالاستناد إلى الخطوة 82).",
-        "new": "٨٤ انتفاء كلّ تعيّن يسلب جهة اختصاص التعلّق، فثبت القدر الإعداديّ بحسب ٨ و١٣. وتُفحص في ٢٦ هوية الصورة الحاصلة ومأخذ تعيّنها في جهة الإدراك. (٨ و١٣ و٢٠ و٢٦)."
+        "new": "٨٤ في (ج) و(د) ينتفي ما به صلاحية المعطى لطرفية التعلّق، وتثبت الصلاحية من كونه معطى لهذا التعلّق بحسب ٨ و١٤ و٣٥؛ فيجتمع ثبوتها وسلبها. وفي (أ) تثبت تمام الصورة عند الآخذ قبل حصول تعيّنه الإدراكي، فينتج ثبوت عين التعيّن عنده من تمام الصورة بحسب ١٧، وسلبه من فرض سبق المعطى على حصول الإدراك في ١٩؛ وهذا خلف ٢٠ و٢٦ و٢٧. فيتعين (ب) بحسب الحصر في ٨٣ (م١ وم٢)."
       }
     ],
     "evidence": [
@@ -30964,9 +30966,11 @@
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation",
       "review/explicit-division.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/BookProofs.lean",
+      "review/proposition-original-claim-restoration.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
     "dependent_review": "review/proposition-original-claim-restoration.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
@@ -33185,12 +33189,12 @@
     "locator": "document:04840",
     "para_id": "74EE97D5",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "35 كلا المحالين باطلان بـ م1 وم3 (بالاستناد إلى م1، م3).",
-        "new": "٣٥ محلّ الخلف هو فرض تقوّم المعيار بالوعي الكلّيّ، ويُسبر فيه مناط الفصل من جهة وقوع الحكم ومن جهة أصل القاعدة التي يصحّ بها الحكم. (موضع التحقيق، ١٠ و٣٤)."
+        "new": "٣٥ لنفرض أن المعيار سابق في رتبة القوام الصارم على فعل الحكم الصادق. فإمّا أن يتقوّم بعين ذلك الحكم فيتقدّم الحكم عليه، أو يرتفع هذا التقوّم. في الشق الأول يلزم بتعدّي القوام الصارم تقدّم المعيار على نفسه، وهو خلف ق٥. فيتعين الشق الثاني بالنسبة إلى عين فعل الحكم (ق٦، ٤١؛ ق٥، القسم الأول، ٣–٥)."
       }
     ],
     "evidence": [
@@ -33202,9 +33206,11 @@
       "document:04840",
       "review/listed-revision.md",
       "review/foundation-cut-reconstruction.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/BookProofs.lean",
+      "review/proposition-original-claim-restoration.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
     "dependent_review": "review/proposition-original-claim-restoration.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
@@ -33212,12 +33218,12 @@
     "locator": "document:04841",
     "para_id": "0043BA72",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "36 إذن فرض الخلف باطل (بالاستناد إلى الخطوة 11، الخطوة 34، الخطوة 35).",
-        "new": "٣٦ يُعيَّن في الحصر مناط تحقّق معيار الفصل بالنسبة إلى الوعي الحاكم والوعي الكلّيّ، ويُختبر أصل التقوّم المفروض في كلّ شقّ. (موضع التحقيق، ٣٤ و٣٥)."
+        "new": "٣٦ وفي جهة الوعي الكلّي، لنفرض تحقق المعيار في مورد رفع مجموع الوعي. فإن قيل بتقوّمه بالمجموع لزم ارتفاع عين المعيار في المورد نفسه بمقتضى ت٥، مع ثبوته فيه من الفرض. فينتفي التقوّم في هذا المورد ويثبت استقلال أصل التحقق بحسب ت١٢ (١٥ و٢٥ و٣٥ وت٥ وم١)."
       }
     ],
     "evidence": [
@@ -33227,9 +33233,11 @@
       "review/scope-diagnostics-relocated.md",
       "document:04841",
       "review/listed-revision.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/BookProofs.lean",
+      "review/proposition-original-claim-restoration.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
     "dependent_review": "review/proposition-original-claim-restoration.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
@@ -38584,12 +38592,12 @@
     "locator": "document:06355",
     "para_id": "03DA81B9",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "الجواب: إن كان التوقف من ",
-        "new": "الجواب: إن ثبت توقّف كلّ طرف على الآخر في عين جهة القوام الصارم لزم من تركيب السبقين سبق الشيء نفسه، فيردّ ببرهان الدور في ق٥. وأمّا اجتماع ملازمتي الثبوت فليكن حضورهما في مورد واحد وارتفاعهما في مورد آخر؛ فتصدق الملازمتان، ويُفرض في القوام اتجاه واحد، فيبطل استنتاج اتجاهين قواميّين من ملازمتي الثبوت وحدهما. وهذا الشاهد مغاير لشاهد ١٧ الذي يثبت الشرطيّة مع انتفاء عكس الملازمة. (٧–١٣ وق٥ وق٢٠)."
+        "new": "الجواب: إن ثبت التقدم القوامي الصارم في الاتجاهين لزم سبق النفس بتعديهما. وأما ملازمتا الثبوت فقد تجتمعان مع اتجاه قوامي واحد كما في تقويم هذا الاعتراض؛ فلا ينتج الدور من مجرد ثبوتهما. وفرض الشرطية مع ثبوت المشروط عند رفع شرطه يرد بإعمال الملازمة على ذلك المورد (٧–١٣ و٢٦، ق٥)."
       },
       {
         "run": 2,
@@ -38631,9 +38639,11 @@
       "formal/BookProofs.lean#WaslFasl.ScopeConsistencyRepair.mutual_presence_with_one_way_grounding",
       "document:06355",
       "review/ten-twenty-joint.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/BookProofs.lean",
+      "review/proposition-original-claim-restoration.md"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
     "dependent_review": "review/proposition-original-claim-restoration.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
