@@ -39,7 +39,7 @@ def pack(raw,root,pages):
     by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
     # The deployed Arabic layout has two body paragraphs enclosing an
     # eight-row table. Fresh and already-native layouts use plain paragraphs.
-    oldtitle=by['700C6001'];last=by['700C600B']
+    oldtitle=by['700C6001'];last=by[f'{0x700C6000+len(LABELS)+2:08X}']
     assert oldtitle.getparent() is body and last.getparent() is body
     start=body.index(oldtitle);stop=body.index(last)
     assert stop>start
@@ -60,8 +60,8 @@ def pack(raw,root,pages):
             assert len(fields)==1 and fields[0].get(W+'instr').split()[1]=='FrontIndex'+key
         assert not list(tbl.iter(W+'sectPr'))
     else:
-        assert len(existing)==11 and all(p.tag==W+'p' for p in existing)
-        assert [p.get(W14+'paraId') for p in existing]==[f'{0x700C6001+i:08X}' for i in range(11)]
+        assert len(existing)==len(LABELS)+2 and all(p.tag==W+'p' for p in existing)
+        assert [p.get(W14+'paraId') for p in existing]==[f'{0x700C6001+i:08X}' for i in range(len(LABELS)+2)]
     assert all(not list(p.iter(W+'sectPr')) for p in existing[:-1])
     section=last.find(W+'pPr/'+W+'sectPr')
     assert section is not None,'front section missing'
