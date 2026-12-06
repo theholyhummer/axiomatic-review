@@ -85,13 +85,13 @@ for c in candidates:
         "evidence": list(dict.fromkeys([
             *(entry.get("evidence") or []),
             c["locator"],
-            "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q23Final.exact_same_subject_representation_gives_both_poles",
-            "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q23Final.omission_alone_does_not_give_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
+            "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.Final.fixed_origin_can_coexist_with_variable_origin",
+            "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.Final.varying_effect_reaches_some_variable_origin",
+            "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.variation_reaches_variable_origin",
+            "review/foundation-cut-reconstruction.md",
             "review/nine-twenty-three-division.md",
         ])),
-        "inference_effect": "تصحيح ق٩ بتعيين مجال الموارد المعتبرة لعين الموضوع وربط شاهد السلب بتمثيل تام لنفس المجال مع رد كفاية الحذف المفهومي",
+        "inference_effect": "تصحيح ق٢٣ بفصل وجود اصل متغير في كل مادة كافية عن دعوى تغير كل اصل او تغير اصل ثابت معين بعينه",
         "dependent_review": "review/q23-final-resolution.md",
     })
     replacements[pid] = entry
