@@ -49,7 +49,8 @@ theorem finite_capacity_model :
     ∃ capacity : Nat → Prop, ∃ k, ∀ n, capacity n → n ≤ k := by
   refine ⟨fun n => n = 0, 0, ?_⟩
   intro n hn
-  simpa [hn]
+  cases hn
+  exact Nat.le_refl 0
 #print axioms finite_capacity_model
 
 theorem unbounded_capacity_model :
