@@ -2353,6 +2353,50 @@ theorem intermediary_possession_is_a_third_case (carrier : Nat) :
   intro independent
   exact independent.2 (carrier + 1) rfl
 
+
+
+/-- The valid Q5 premises of strictness and transitivity do not by themselves
+exclude an actual infinite regress.  Larger naturals are earlier than smaller
+ones; every actual item has an actual earlier item and there is no basis. -/
+theorem strict_transitive_actual_regress_countermodel :
+    ∃ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      (∀ a b c, prior a b → prior b c → prior a c) ∧
+      (∀ a, ¬ prior a a) ∧
+      actual 0 ∧
+      (∀ x, actual x → ∃ y, prior y x ∧ actual y) ∧
+      ¬ (∃ root, actual root ∧ ∀ y, ¬ prior y root) := by
+  refine ⟨fun earlier later => later < earlier, fun _ => True, ?_, ?_, True.intro, ?_, ?_⟩
+  · intro a b c ab bc
+    exact Nat.lt_trans bc ab
+  · intro a aa
+    exact Nat.lt_irrefl a aa
+  · intro x _
+    exact ⟨x + 1, Nat.lt_succ_self x, True.intro⟩
+  · rintro ⟨root, _, noEarlier⟩
+    exact noEarlier (root + 1) (Nat.lt_succ_self root)
+
+/-- The missing closure principle can be stated exactly as well-foundedness of
+the actual constitutive predecessor relation together with an exhaustive
+basis-or-predecessor division.  Under that principle an actual basis follows. -/
+theorem well_founded_actual_dependence_reaches_basis
+    {Node : Type} (prior : Node → Node → Prop) (actual : Node → Prop)
+    (wf : WellFounded prior)
+    (division : ∀ x, actual x →
+      (∀ y, ¬ prior y x) ∨ ∃ y, prior y x ∧ actual y) :
+    ∀ x, actual x → ∃ root, actual root ∧ ∀ y, ¬ prior y root := by
+  intro x
+  induction x using wf.induction with
+  | h x earlier =>
+    intro hx
+    cases division x hx with
+    | inl basis => exact ⟨x, hx, basis⟩
+    | inr step =>
+      obtain ⟨y, yx, hy⟩ := step
+      exact earlier y yx hy
+
+#print axioms strict_transitive_actual_regress_countermodel
+#print axioms well_founded_actual_dependence_reaches_basis
+
 end Q5
 
 def cycleEdge (source target : Bool) : Prop := source = !target
