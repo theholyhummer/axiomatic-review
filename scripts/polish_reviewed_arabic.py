@@ -81,11 +81,10 @@ def polish_text(s):
     # Move only punctuation that already separates the proposition from its citation.
     pat=r'([.،؛])\s*(\('+CITE_START+r'[^)]*\))'
     s=re.sub(pat,lambda m:' '+m.group(2)+m.group(1),s)
-    # Normalize an inline author answer boundary without leaving ",." or duplicate punctuation.
-    s=re.sub(r'\s*[،؛,:]\s*الجواب\s*[.:]?\s*', '. الجواب: ', s)
-    s=re.sub(r'\s+الجواب\s*[.]\s*', '. الجواب: ', s)
-    s=re.sub(r'\s+الجواب\s*:\s*', '. الجواب: ', s)
-    s=re.sub(r'(?<![.؟!])\s+الجواب\s+(?=[\u0600-\u06ff])', '. الجواب: ', s)
+    # Normalize an inline author answer boundary in one idempotent rule.
+    # Existing sentence punctuation plus the answer label is collapsed to exactly
+    # one full stop and one label; an answer label at paragraph start is preserved.
+    s=re.sub(r'(?:[،؛,:.؟!]\s*|\s+)الجواب\s*[.:]?\s*', '. الجواب: ', s)
     s=re.sub(r'(^|[.؟!؛:]\s+)اذن(?=\s)',r'\1إذن،',s)
     s=re.sub(r'[ \t]{2,}',' ',s)
     return s
