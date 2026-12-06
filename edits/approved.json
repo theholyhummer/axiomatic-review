@@ -66069,20 +66069,23 @@
     "locator": "document:10963",
     "para_id": "1E1AE6B3",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "م7 كل حكم صادق يحتاج معيار صدق غير متقوم بمجرد فعل الذهن (الذي هو حكم لان التعريف 11 يقرر ان التعريف 9 هو هذا)، وهذا ثابت (بالاستناد إلى القضية 6، الخطوة رقم 54 والتي ثبت فيها أن: صدق الحكم يحتاج معيار فصل غير متقوم بنفس الحكم).",
-        "new": "م٧ كل حكم صادق يحتاج جهة فصل في صدقه، ويمتنع أن يكون مجرد وقوع الحكم تمام معيار صدقه أو أن يتقوم المعيار بنفس الحكم الذي يزنه في عين جهة القوام. وإذا ثبت شاهد تتوقف صحته على تحقق المرجع غير الذهني ثبت المرجع في مورده (ق٦، ٣٤–٤٣ و٥٤؛ الوصل ٤، م٧)."
+        "new": "3 جهة القبول لذلك الفعل تقوم بموضوع معين بحسب م2 وم3"
       }
     ],
     "evidence": [
       "document:10963",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10985",
@@ -67103,27 +67106,24 @@
     "locator": "document:24099",
     "para_id": "169C4009",
     "status": "approved",
-    "kind": "connections_1_5_final_closure",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "في أن الوجود ذاتيّ للماهية: أي أن الماهية لا تُثبَت موضوعًا في أي رتبة إلا وهي موجودة في تلك الرتبة، وأن الاعتبار لا ينفك عن الوجود الذهني، وأن التصور الكاشف عن غير الذهني لا يتحقق بلا منشأ انتزاع غير ذهني على نحوٍ ما، وأن للمتخيل بما هو متعلَّق قصدي وجودًا غير ذهنيًّا مستترًا.",
         "new": "في أن الوجود ذاتي للماهية بمعنى أن الماهية لا تثبت موضوعا في رتبة حكم إلا بثبوت رتبي فيها وأن الاعتبار لا ينفك عن الوجود الذهني وأن دعوى الكشف عن غير الذهني إذا قامت على شاهد يتوقف صدقه على منشأ غير ذهني ثبت المنشأ في مورده وأن مجرد قيام الصورة الذهنية أو مجرد تحقق أسباب حدوثها لا يكفي على وجه عام لتعيين متعلقها القصدي ولا يستلزم ثبوت المتخيل انطباقه الخارجي"
-      },
-      {
-        "run": 2,
-        "old": "381",
-        "new": ""
       }
     ],
     "evidence": [
       "document:24099",
       "review/wasl4-author-revision.md",
       "formal/ConnectionsOneToFiveFinalClosure.lean",
-      "review/connections-one-to-five-final-closure.md"
+      "review/connections-one-to-five-final-closure.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
-    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -88315,32 +88315,35 @@
     "locator": "document:11077",
     "para_id": "6998B733",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض س: يقال الطرفية يصنعها الحكم نفسه. الجواب: الحكم يتوقف على ما عليه الحكم، وما عليه الحكم سابق رُتبة على الحكم، والشرط متقدم على المشروط رُتبة لا زماناً، فإن جعل الحكم صانعاً للطرف من حيث الطرفية التي يقوم بها الحكم لزم دور وتسلسل في ما به القوام، ويلزم التسلسل هنا لأن توقف الطرفية على الحكم وتوقف الحكم على الطرفية يفتح سلسلة من التوقفات لا تنتهي وهو محال (بالاستناد إلى القضية 5، القضية 19).",
-        "new": "اعتراض س: يقال الطرفية يصنعها الحكم نفسه. الجواب: الحكم يتوقف على ما عليه الحكم وما عليه الحكم سابق رتبة على الحكم والشرط متقدم على المشروط رتبة لا زمانا. فإن جعل الحكم صانعا للطرف من حيث الطرفية التي يقوم بها الحكم توقفت الطرفية على الحكم وتوقف الحكم على الطرفية في الجهة نفسها فيلزم سبق الطرفية لنفسها بالتعدي وهو دور قوامي محال (بالاستناد إلى القضية 5 القسم الأول، القضية 19)."
+        "new": "اعتراض س في الملحق يقال الطرفية يصنعها الحكم نفسه الجواب اذا توقف الحكم على طرفيته في عين الجهة ثم جعل نفس الحكم منشئا لتلك الطرفية لزم دور قوامي صارم بحسب القضية 5 ولا يحتاج الرد الى منع مطلق التسلسل"
       }
     ],
     "evidence": [
       "document:11077",
       "formal/Q5DerivativeBoundary.lean",
-      "review/q5-cycle-cleanup.md"
+      "review/q5-cycle-cleanup.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "كشف فرع الواسطة المشتقة وسحب منع التسلسل المطلق من الدورات القوامية المحلية",
-    "dependent_review": "review/q5-cycle-cleanup.md"
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:11090",
     "para_id": "4F469AA1",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض غ: يقال الكلام كله اصطلاحي. الجواب: الاصطلاح لا يعمل مقدمة منتجة قبل البرهان،",
-        "new": "اعتراض غ: يقال الكلام كله اصطلاحي. الجواب: الاصطلاح لا يعمل مقدمة منتجة قبل البرهان لكن ت* يوضع ثم يثبت نقيضه بالخلف إلى حكم بلا موضوع أو نسبة بلا طرف أو عدم محض ذو طرفية أو توقف متبادل في عين جهة القوام. وفي الفرع الأخير يلزم بالتعدي سبق الشيء لنفسه فيبطل بالدور القوامي الصارم من غير استعمال منع التسلسل المطلق وبعد ذلك يعمل ت* كحد مبرهن."
+        "new": "اعتراض غ في الملحق يقال الكلام اصطلاحي الجواب الاصطلاح لا ينتج المضمون وحده وكل توقف متبادل صارم في عين جهة القوام يرد بالقضية 5 ولا يستعمل هنا منع مطلق التسلسل"
       },
       {
         "run": 2,
@@ -88356,10 +88359,13 @@
     "evidence": [
       "document:11090",
       "formal/Q5DerivativeBoundary.lean",
-      "review/q5-cycle-cleanup.md"
+      "review/q5-cycle-cleanup.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "كشف فرع الواسطة المشتقة وسحب منع التسلسل المطلق من الدورات القوامية المحلية",
-    "dependent_review": "review/q5-cycle-cleanup.md"
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00055",
@@ -91046,26 +91052,23 @@
     "locator": "document:24096",
     "para_id": "42644B4E",
     "status": "approved",
-    "kind": "connections_1_5_final_closure",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "كلُّ تغيُّرٍ واقعٍ في انحاء الوجود إنما هو انتقالٌ مِن صورةٍ إلى صورة، ويستلزمُ ضرورةً محلًّا تُحمَل عليه الصُّورُ المتبدّلة.",
         "new": "كل تغير متعين من حيث يصح إسناده والحكم به في أنحاء الوجود هو انتقال من صورة مرفوعة إلى صورة حاصلة على موضوع محفوظ في عين جهة التغير وهذا الموضوع هو المحل المقصود في هذه المبرهنة"
-      },
-      {
-        "run": 2,
-        "old": "375",
-        "new": ""
       }
     ],
     "evidence": [
       "document:24096",
       "formal/ConnectionsOneToFiveFinalClosure.lean",
-      "review/connections-one-to-five-final-closure.md"
+      "review/connections-one-to-five-final-closure.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
-    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -91297,26 +91300,23 @@
     "locator": "document:24105",
     "para_id": "03F2D33D",
     "status": "approved",
-    "kind": "connections_1_5_final_closure",
+    "kind": "connections_5_10_closure",
     "runs": [
       {
         "run": 1,
         "old": "في أن الأشياء التي ندركها أي الصور بالضرورة متمايزة في حقيقتها أي كلها مختلفة في وجودها أي والا لم تدرك.",
         "new": "في أن الصور الإدراكية المتعددة متمايزة من جهة تحققها بوصفها صورا أو أفعالا متشخصة ولا يلزم من تعدد الصور تعدد مراجعها العينية ويثبت تغاير المرجعين عند قيام جهة فاصلة محفوظة في نفس المرجعين"
-      },
-      {
-        "run": 2,
-        "old": "388",
-        "new": ""
       }
     ],
     "evidence": [
       "document:24105",
       "formal/ConnectionsOneToFiveFinalClosure.lean",
-      "review/connections-one-to-five-final-closure.md"
+      "review/connections-one-to-five-final-closure.md",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
-    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -91708,6 +91708,2043 @@
     ],
     "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
     "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09881",
+    "para_id": "3C8B83C0",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن جهة الانتزاع لازمة للموضوع من حيث كونه موضوعاً لحمل متحقق لزوماً شرطياً رتبياً (بالاستناد إلى الخطوة 5، الخطوة 11).",
+        "new": "12 إذن لكل موضوع يصدق عليه حمل متحقق جهة تصحيح لازمة له في ذلك المقام ولا يستخرج من هذا الكم الموزع شاهد واحد مشترك بالعدد"
+      }
+    ],
+    "evidence": [
+      "document:09881",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24112",
+    "para_id": "11B71B93",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجهة التي بوصل 6 لازمة.",
+        "new": "جهة التصحيح لازمة لكل موضوع من حيث حمله الصادق ولا يلزم اتحادها بالعدد بين الموارد"
+      }
+    ],
+    "evidence": [
+      "document:24112",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10903",
+    "para_id": "68F0EE45",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 لنفرض دوام الإمكان المنتزع بواسطة جهة القبول (فرض).",
+        "new": "31 لنفرض دوام الامكان المنتزع من جهة القبول في المجال المبحوث"
+      }
+    ],
+    "evidence": [
+      "document:10903",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:19513",
+    "para_id": "421C2E98",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت5 الهيولى شرط رتبي سابق للتحدد الصوري والحركة والتغير (الوصل 10).",
+        "new": "ت5 الهيولى شرط رتبي سابق للتحدد الصوري والحركة والتغير في جهة القبول بحسب الوصل 10 ولا يلزم من ذلك تقدمها على اصل وجود كل موجود"
+      }
+    ],
+    "evidence": [
+      "document:19513",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09896",
+    "para_id": "66C2988B",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "جهة الانتزاع في الوصل 6 لازمة للموضوع من حيث هو موضوع لحمل متحقق لزوماً شرطياً رتبياً، فارتفاعها يرفع صدق متحقق ويرفع موضوعية الموضوع بهذا الوجه، وهذا اللزوم لا يحولها إلى جامع ذاتي لأن الجامع الذاتي يدخل في جواب ما هو والوجود لا يدخل في حد الماهية، وبيان ماهية هذه ",
+        "new": "جهة التصحيح لازمة للموضوع من حيث كونه موضوعا لهذا الحمل لزوما شرطيا رتبيا ويجوز تعدد المصححات العينية بتعدد الموارد ولا يحول هذا اللزوم الجهة الى جامع ذاتي او موجود واحد بالعدد"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لاحق لإثبات أصل لزومها لأن البرهان يثبت أولاً شرط الصدق ثم يطلب بعد ذلك تحقيق ماهية الشرط.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09896",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10960",
+    "para_id": "348C58C9",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م4 لا حكم بلا ما عليه الحكم من (بالاستناد إلى القضية -2، التعريف 4 والتي ثبت فيها أن: الإثبات بلا ما يثبت عليه إثبات وغير إثبات، والنفي بلا ما ينفى عنه نفي وغير نفي).",
+        "new": "ت1 شرط الوجود من جهة القبول هو ما يلزم لحصول الفعل المقبول في الموضوع من تلك الجهة ولا يساوي شرط اصل وجود الموضوع من كل جهة"
+      }
+    ],
+    "evidence": [
+      "document:10960",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10370",
+    "para_id": "44590C55",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت5* الهيولى الأولى اسم لموضوع تعلقات الإمكان (وهو التعريف 1 في الباب الثاني) من جهة القبول الأول الذي لا يُحمل في جهة القبول نفسها على قابل أسبق، وإثباته بالخلف: لنفرض جهة قبول لا تنتهي إلى حامل أول (هذا هو فرض الخلف لنقيض المطلوب)، فإما أن يُحمل رفع الحال وحصوله على واحد محفوظ فيثبت الحامل، وإما لا يُحملان على واحد فتبطل وحدة التغير (حصر)، وإن جُعل كل حامل محمولاً على حامل أسبق بلا انتهاء لم يتم حامل معين مع فرض تغير معين ",
+        "new": "ت5* الهيولى هنا اسم لموضوع القبول في تغير معين من جهة حمل الرفع والحصول ولا يثبت بهذا الحد انه اول مطلقا او واحد بالعدد مع موضوعات قبول اخرى"
+      },
+      {
+        "run": 2,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " المحال (وهذا يخالف م1)، ويسمى الحامل الأول من جهة القبول هيولى أولى",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10370",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10374",
+    "para_id": "3F25BFAF",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "البرهان",
+        "new": "تحقيق دعوى الوحدة العددية السابقة:"
+      },
+      {
+        "run": 2,
+        "old": ":",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10374",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10155",
+    "para_id": "407885B7",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "صيغة الحد: الهيولى جوهر بالقوة قابل لكل صورة بالأعم من غير تعين نوعي بالفعل، وهذا حدٌّ ناقصٌ لا حدٌّ تامٌّ، لأن القابلية العامة لازمة كاشفة عن حقيقتها من جهة القبول وليست فصلاً مقوماً نوعياً لها، إذ الفصل المقوم يثبت نوعاً متعيناً، والهيولى شرط تعين الأنواع لا نوعٌ متعينٌ بالفعل.",
+        "new": "صيغة الحد الوظيفي الهيولى موضوع القبول في التغير المعين القابل للصورة من جهة ما لم تحصل ولا يتضمن هذا الحد حكما بالوحدة العددية او الاولية المطلقة"
+      }
+    ],
+    "evidence": [
+      "document:10155",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10958",
+    "para_id": "6B67985F",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 ارتفاع الإثبات والسلب عن محل مأخوذ للحكم محال (بالاستناد إلى التعريف 13، الخطوة رقم 6 والتي ثبت فيها أن: يمتنع خلو الحكم عن تقرير ثبوت نسبة وعن تقرير رفع ثبوت نسبة معاً).",
+        "new": "م2 القابلية جهة في موضوع معين بالنسبة الى فعل او صورة لم تحصل بعد بحسب الوصل 7"
+      }
+    ],
+    "evidence": [
+      "document:10958",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18469",
+    "para_id": "6158EDC5",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م8: كل جهة موجبة لا تقوم بلا قائم وإلا لزم قيام ما لا قائم له (بالاستناد إلى الوصل 10، المسلمة 5 والتي ثبت فيها أن: ",
+        "new": "م8 كل جهة موجبة قائمة بغيرها تحتاج قائما في عين جهة قيامها ويستند ذلك الى قاعدة الطرف والحامل لا الى دعوى كون الهيولى شرطا لاصل الوجود الوصل 10 النتيجة المقيدة"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "القائمة بغيرها لا تقوم بلا ما تقوم به؛ والتوضيح هنا أن موجبة تعني جهة ثبوتية كقوة الاستعداد لتمييزها عن السلب المحض، ولا تعارض لأن ما هو ثبوتي يفتقر بالضرورة إلى محل وقائم يقوم فيه بخلاف العدم).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18469",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10011",
+    "para_id": "3FA522C0",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إذن وجود القابلية في موضوع لا يجعل القابلية من شؤون الوجود بما هو وجود (بالاستناد إلى الخطوات 3 إلى 7).",
+        "new": "8 إذن وجود القابلية في موضوع لا يجعلها شانا للوجود بما هو وجود ولا يثبت ان موضوعها حامل اول مطلق"
+      }
+    ],
+    "evidence": [
+      "document:10011",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10215",
+    "para_id": "31747FAA",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(ليس من جهة الفعل)",
+        "new": "المقصود سلب استخراج الحد الذاتي من مجرد القابلية لا اثبات عدد لا متناه من الافعال او التعلقات"
+      }
+    ],
+    "evidence": [
+      "document:10215",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10354",
+    "para_id": "5860BF92",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا يوجد إلّا هيولى",
+        "new": "وحدة معنى القبول لا تستلزم وحدة الهيولى بالعدد وتعدد الحوامل ممكن ما لم يقم جسر هوية مستقل"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أولى واحدة",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10354",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10959",
+    "para_id": "004D679B",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 لا نسبة بلا طرفين متمايزين، وهذا ثابت في (القضية 0.5).",
+        "new": "م3 الهيولى في هذا الباب اسم لموضوع القبول من جهة القبول في التغير المعين ولا يثبت من الاسم اولية مطلقة او وحدة عددية"
+      }
+    ],
+    "evidence": [
+      "document:10959",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09867",
+    "para_id": "59BCA499",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6 جهة الانتزاع هنا هي شرط صدق لازم لتعين الموضوع في مقام حمل متحقق أو انتزاع مفهوم الوجود منه لا جامع ذاتي في حدود الحقائق، (بالاستناد إلى الوصل 6، البرهان الثاني عشر الخطوة رقم 5 والتي ثبت فيها أن: المشترك الجهوي الانتزاعي هو معنى واحد في جهة التحقق وشرط الصدق، و",
+        "new": "ت6 جهة الانتزاع هنا شرط صدق لازم للموضوع من حيث هذا الحمل بعينه ويجوز ان يختلف مصححه العيني عن مصحح مورد آخر مع بقاء وحدة المفهوم المحمول"
+      },
+      {
+        "run": 2,
+        "old": "ما توصلنا إليه",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " والتي ثبت فيها أن: الاشتراك في الوجود اشتراك جهوي شرطي أو رتبي في التحقق لا جامع ماهوي داخل في الحدود).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09867",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10956",
+    "para_id": "04536244",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المسلمات:",
+        "new": "مقدمات البرهان:"
+      }
+    ],
+    "evidence": [
+      "document:10956",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10238",
+    "para_id": "6C0DA4A7",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت11* لا التناهي الإمكاني اسم بعدي لثبوت عدم الحد الذاتي في القبول بعد البرهان ولا يعمل مقدمة فيه، وسيثبت بالخلف بعد ثبوت ت10: لنفرض أن اللفظ لا يصح بعد ثبوت سلب الحد الذاتي عن القبول (هذا هو فرض الخلف لنقيض المطلوب)، فإن أُريد به حصول أفراد فعلية غير متناهية فقد تبدل الموضوع من القبول إلى الفعل (بالاستناد إلى م3)، وإن أُريد به عدم حصر التعلقات بحد ذاتي فقد ثبت الاسم (حصر)، وإن مُنع كل اسم مع بقاء المعنى بقي المعنى المبرهن وسقط النزاع اللفظي.",
+        "new": "ت11* لا التناهي الامكاني في هذا الموضع اسم لنفي حد ذاتي ثبت بدليل مستقل ولا يعمل نفس لفظ القابلية دليلا على هذا النفي ولا يساوي لا تناهيا فعليا"
+      }
+    ],
+    "evidence": [
+      "document:10238",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10909",
+    "para_id": "75030EB8",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 قيامها بالمركب السابق بما هو مركب إما بصورته، أو بمجموعه، أو بنسبته، أو بجهته المادية (حصر).",
+        "new": "37 هذا الفرض يحقق وجود حامل للقبول في كل مرحلة ولا يناقض دوام جهة القبول"
+      }
+    ],
+    "evidence": [
+      "document:10909",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10965",
+    "para_id": "6F57EA04",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م9كل دعوى كشف عن غير فعل الذهن تحتاج متعلقاً إحالياً",
+        "new": "5 اذن موضوع القبول شرط رتبي لتمام حصول الفعل المقبول في المتغير من جهة القبول"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى القضية 8، الخطوات رقم 24 و 25 و 26 و 30 والتي ثبت فيها أن: الكشف الخارجي يثبت عند صدق الحمل أو السلب أو الانتزاع بحسب منشأ الانطباق أو مجال السلب أو منشأ الانتزاع).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10965",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10908",
+    "para_id": "430369EA",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "36 قيامها بالعدم المحض يجعل العدم طرفاً ومنشأ تعيين وقد بطل (بالاستناد إلى القضية العدم).",
+        "new": "36 ولنفرض ثانيا ان لكل مرحلة موضوع قبول مع جواز اختلافه عن موضوع مرحلة اخرى"
+      }
+    ],
+    "evidence": [
+      "document:10908",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09809",
+    "para_id": "07665986",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "مفهوم الوجود من حيث هو مفهوم حاضر في الذهن وصالح للحمل الشائع على المتحققات، ومن حيث صدقه يحتاج جهة تحقق ومنشأ انتزاع، ومن حيث ثبوته الذهني وانتزاعه من منشأ عيني مع سلب الهوهوية بينه وبين منشئه فهو عرضي اعتباري انتزاعي، والواحد المنتزع من الكثير لا ينتزع من خصوصية هذا وذاك ولا يصير عين الكثير بالهوهوية",
+        "new": "مفهوم الوجود حاضر في الذهن وصالح للحمل الشائع على متحققات متعددة ولكل حمل صادق جهة تصحيح بحسب مورده ولا يلزم من وحدة المفهوم وحدة المصحح العيني بالعدد ولا هوية المفهوم مع المصداق فالاشتراك جهوي دلالي موزع على الموارد والحمل الشائع يحفظ تغاير المفهوم والمصداق"
+      },
+      {
+        "run": 2,
+        "old": " إنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ينتزع من جهة مشتركة شرطية أو رتبية يصح بها الحمل الشائع، والاشتراك في الوجود اشتراك جهوي في التحقق لا جامع ماهوي داخل في الحدود ولا اشتراك لفظي محض، وعرضية المفهوم لا تنفي أصالة المصداق لأن حكم الذهني لا ينتقل إلى العيني إلا بالهوهوية، والهوهوية بين المفهوم والمصداق ممتنعة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09809",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:19753",
+    "para_id": "40EBD139",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت5 الهيولى شرط رتبي سابق للتحدد الصوري والحركة والتغير (الوصل 10).",
+        "new": "ت5 الهيولى شرط رتبي سابق للتحدد الصوري والحركة والتغير في جهة القبول بحسب الوصل 10 ولا يلزم من ذلك تقدمها على اصل وجود كل موجود"
+      }
+    ],
+    "evidence": [
+      "document:19753",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10905",
+    "para_id": "3F348F0F",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 جهة القبول إما تقوم بنفس الإمكان، أو بالصورة، أو بالعدم المحض، أو بالمركب السابق بما هو مركب، أو بالقابل الأول، أو بسلسلة قابلات بلا أول (حصر).",
+        "new": "33 كل جهة قبول في مرحلة تحتاج موضوعا تقوم به في تلك المرحلة ولا يثبت من هذا وحده ان موضوعات المراحل كلها فرد واحد بالعدد"
+      }
+    ],
+    "evidence": [
+      "document:10905",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10147",
+    "para_id": "69DB5E8D",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولى تثبت من وحدة التغير الجوهري ومن لزوم محل حامل للصور المتبدلة، لا من تخيل حسي ولا من انتزاع لفظي ولا من قياس ذهني، ومعنى وجودها بالقوة ثبوتها من حيث القبول لا تحقق صورة بالفعل، ومعنى قيامها بذاتها سلب قيام قابليتها بموضوع أسبق في نفس جهة القبول لا استقلالها بالفعل عن كل صورة، والوجود بما هو وجود فعلية والتحصل، والهيولى قابلة لما لم يحصل، فإدراجها في الوجود بما هو فعل يوجب اجتماع الفعل والقوة في جهة واحدة، والهيولى ليست صورة مرفوعة ولا صورة حاصلة ولا عدماً محضاً ولا نسبة انتزاعية،",
+        "new": "الهيولى في هذا الوصل موضوع القبول المحفوظ في التغير المعين من جهة حمل الصورة المرفوعة والحاصلة ومعنى القوة سلب تحقق الفعل المقبول في تلك الجهة ولا يستخرج من ذلك جوهر اول مطلق او نهاية لسلسلة القوام او وحدة عددية لجميع موضوعات القبول"
+      },
+      {
+        "run": 2,
+        "old": " إنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "محل أول للتبدل من جهة القبول، وكل نقض عليها يرجع إلى تغير بلا محل، أو محل هو إحدى الصورتين، أو نسبة بلا حامل، أو عدم محض ذو طرفية، أو وجود بالفعل هو بعينه قوة لما ليس بالفعل.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10147",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09678",
+    "para_id": "24978BBC",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت18* الاشتراك الجهوي هو وحدة جهة صدق أو انتزاع مع تباين الحقائق الماهوية، وسيثبت بالخلف: لنفرض صدقاً واحداً على كثيرين متبايني الحقائق بلا جهة واحدة (هذا هو فرض الخلف لنقيض المطلوب)، فإن بقي الصدق واحداً ثبتت ",
+        "new": "ت18* الاشتراك الجهوي هو وحدة جهة الدلالة او نوع معيار الصدق في الحمل مع جواز تعدد المصححات العينية بحسب الموارد ولا يعني وجود مصحح عيني واحد بالعدد في جميع المصاديق"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى م3)، وإن سُلبت ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "صار كل صدق معنى آخر (حصر)، فيلزم صدق واحد ولا صدق واحد (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09678",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10962",
+    "para_id": "6089B613",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م6 الشرط متقدم على المشروط رُتبة لا زماناً، وهذا ثابت في (القضية 19).",
+        "new": "2 ثبوت هذا التغير يثبت موضوعا محفوظا يحمل طرفي التبدل بحسب م1"
+      }
+    ],
+    "evidence": [
+      "document:10962",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10940",
+    "para_id": "296AC00B",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم الأول أثبت أن الإمكان المنتزع بواسطة جهة القبول دائم بدوام مجال الوجود الممكن المتغير، والقسم الثاني أثبت أن هذا الإمكان منتزع من الهيولى بواسطة الوجود بمعنى أن الهيولى موضوع القبول الأول والوجود الممكن المتغير مجال ظهور جهة القبول التي منها ينتزع الإمكان، والقسم الثالث أثبت أن دوام هذا الإمكان يستلزم دوام الهيولى، والقسم الرابع أبطل المصادرة والاشتراك اللفظي ونقص الحصر والعلية الفاعلية. ف",
+        "new": "القسم الاول يثبت دوام الامكان بقدر دوام مجال الوجود الممكن المتغير والقسم الثاني يربط هذا الامكان بمنشا قبول في المورد والقسم الثالث يثبت وجود موضوع قبول في كل مرحلة ولا يثبت من ذلك هوية عددية لحامل واحد عبر جميع المراحل ولا علية فاعلية بين الوجود والامكان وموضوع القبول"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " طالما ثبت مجال وجود ممكن متغير ثبت إمكانه، وطالما ثبت هذا الإمكان ثبتت الهيولى، لا لأنها علة الوجود ولا لأن الوجود علة لها",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وفي الواقع ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "لأن جهة القبول لا تقوم بلا موضوع قبول أول.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10940",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09799",
+    "para_id": "11816987",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 إذن اشتراك مفهوم الوجود جهوي انتزاعي لا ماهوي ولا لفظي محض (بالاستناد إلى الخطوات 2 إلى 8).",
+        "new": "9 إذن اشتراك مفهوم الوجود اشتراك في جهة الحمل ومعيار التصحيح بحسب الموارد لا جامع ماهوي ولا مصحح عيني واحد بالعدد"
+      }
+    ],
+    "evidence": [
+      "document:09799",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24125",
+    "para_id": "16931653",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولي الأولى لا متناهية من جهة الإمكان لأن تعلقاتها لا متناهية",
+        "new": "مجرد جهة القبول لا يثبت حدا ذاتيا مانعا ولا يثبت لا تناه فعليا للتعلقات"
+      }
+    ],
+    "evidence": [
+      "document:24125",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24109",
+    "para_id": "0CFD03E2",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الصدق المفهومي موقوف على جهة مشتركة منتزعة لا من ذات الهوية الخارجية للوجود  (ليس لنفس الجهة المشتركة سنوضح بوصل 6.5).",
+        "new": "الصدق المفهومي في الحمل الشائع يقتضي جهة تصحيح بحسب كل مورد ولا يقتضي جهة عينية واحدة بالعدد ولا هوية المفهوم مع المصداق"
+      }
+    ],
+    "evidence": [
+      "document:24109",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10954",
+    "para_id": "03A53DAC",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن الهيولي شرط سابق ",
+        "new": "في ان الهيولى شرط رتبي لتمام التحقق من جهة قبول الصورة او الحد او الحركة في المتغير ولا يثبت بهذا الوصل انها شرط لاصل وجود كل موجود"
+      },
+      {
+        "run": 2,
+        "old": "لوجود الشيئ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " أي الوجود",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "(وجود الموجود)",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " مشروط بها",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10954",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09649",
+    "para_id": "4791103C",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الصدق المفهومي موقوف على جهة مشتركة منتزعة لا ",
+        "new": "الصدق المفهومي في الحمل الشائع يقتضي لكل مورد صادق جهة تصحيح او منشأ صدق بحسب ذلك المورد ولا يقتضي ان تكون جهة عينية واحدة بالعدد مشتركة في جميع الموارد ولا يقتضي هوية المفهوم مع المصداق"
+      },
+      {
+        "run": 2,
+        "old": "من ذات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الهوية الخارجية",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " للوجود ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "(ليس لنفس ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "المشتركة سنوضح بوصل 6.5)",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09649",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10907",
+    "para_id": "4C71C0EF",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "35 قيامها بالصورة يجعل الطرف المرفوع أو الحاصل حاملاً لما به يقبل رفعه وحصول غيره، والصورة طرف في التغير لا موضوع القبول الأول (بالاستناد إلى التعريف 2 الوصل 3).",
+        "new": "35 عندئذ يثبت بقاء ب في جميع المراحل بقدر ذلك الجسر"
+      }
+    ],
+    "evidence": [
+      "document:10907",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10351",
+    "para_id": "256ACD20",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اللفظ لا تناهي امكاني اسم لاحق لنتيجة مبرهنة هي عدم الحد الذاتي المانع في قبول الهيولى، فلا يعمل مقدمة ولا يلزم من رفض الاسم رفض المعنى، والهيولى لا تُستعمل هنا بمعنى مادة طبيعية متعينة بصورة،",
+        "new": "الحاصل ان جهة القبول من حيث تعريفها لا تعطي بذاتها حدا ذاتيا مانعا ولا تعطي بذاتها لا تناهيا فعليا فكل حد مانع يحتاج دليلا زائدا وكل دعوى بعدم الحد تحتاج استيفاء حصر مستقل وتبقى التعلقات الفعلية تابعة لشروطها ولا يستخرج عددها من مجرد القابلية"
+      },
+      {
+        "run": 2,
+        "old": " وإنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "بمعنى جوهر بالقوة قابل بالأعم، واللفظ صورة لا يراد به الصورة النوعية التامة،",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وأنما ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "الحال المتعين المحمول رفعاً أو حصولاً بقدر الوصل 3، والتعين القبولي العام لا يضاف إلى الهيولى كفصل نوعي ولا كصفة مانعة،",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " لكن ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "هو نفس ثبوتها موضوعاً قابلاً فثبوت هذا التعين يمنع تحولها إلى عدم محض وجعله فصلاً يحولها إلى نوع بالفعل، والإمكان لازم انتزاعي تابع لقبولها لا عين ذاتها، والتناهي الذاتي يحتاج حداً مانعاً، والحد المانع يحتاج جهة تمييز في الذات، و",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": "المميزة إما فصل نوعي، أو حد مخصص، أو سلب معين، أو عدم محض، أو شرط خارج؛ وكل قسم يرجع إلى تناقض أو خروج عن محل الدعوى، وعدم تناهي التعلقات لا يثبت حصول متعلقات لا نهاية لها بالفعل لأن الفعلية تعين والقابلية جهة ما لم يحصل، والامتناع الراجع إلى المحال أو إلى شرط النظام راجع إلى المتعلق أو النظام لا إلى حد ذاتي في الهيولى، ومَنْ ينكر مبادئ الخلف إن حفظ اعتراضه استعملها وإن لم يحفظه لم ينعقد نقضاً، ومَنْ جعل الحكم بلا معيار أبطل إلزامه، ومَنْ جعل المادة برزخاً بلا جهة حكم رفع الموضوع، ومَنْ جعلها قوة ذات موضوع ثبت المطلوب؛ ف",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": " الهيولى الأولى لا حد ذاتي فيها يخصص تعلقات قبولها من حيث ذاتها، وتعلقات إمكانها غير محصورة بحد ذاتي، وهذا هو لا تناهيها الإمكاني لا الفعلي.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10351",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10912",
+    "para_id": "0E033FAC",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 قيامها بالقابل الأول يثبت الهيولى الأولى (بالاستناد إلى ت3).",
+        "new": "40 اذا ثبتت هوية الحامل بدليل مستقل جاز حمل الدوام عليها والا بقي الكم موزعا على المراحل"
+      }
+    ],
+    "evidence": [
+      "document:10912",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:19505",
+    "para_id": "44F373D6",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م12 القبول شرط لتمام الفِعْل في القابل في الحركة الأخص (الوصل 10، الخطوات 5 و 34 و 35 والتي ثبت فيها أن: كل كمال أول لما بالقوة يقتضي جهة قبول، وأن ما لا يُحفظ وجود المتعين مع رفعه فهو شرط له).",
+        "new": "م12 القبول شرط لتمام الفعل في القابل في الحركة الاخص بالمعنى المقيد في الوصل 10 اي من جهة قبول الفعل لا من جهة اصل وجود القابل"
+      }
+    ],
+    "evidence": [
+      "document:19505",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09901",
+    "para_id": "1D407FE1",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض د: يقال هذا دور والتسلسل لأنك تثبت ",
+        "new": "اعتراض د يقال هذا دور لانك تثبت الجهة ثم تبحث عنها الجواب المثبت اولا وجود مصحح بحسب صدق المورد والبحث اللاحق في ماهية ذلك المصحح فلا توقف متبادل في عين الجهة"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ثم تبحث عنها. الجواب: المثبت أولاً أصل الشرطية من استحالة الصدق بلا معيار، والبحث اللاحق في ماهية الشرط، ومَنْ جعل التفصيل سابقاً على أصل الثبوت جعل معرفة الشيء متوقفة على ثبوته وثبوته متوقفاً على معرفته تفصيلاً (بالاستناد إلى القضة 5).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09901",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10949",
+    "para_id": "292C99D1",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ح: يقال التغير لا يستلزم دوام الهيولى",
+        "new": "اعتراض ح يقال التغير لا يستلزم دوام حامل واحد الجواب صحيح فالمثبت دوام وظيفة القبول ووجود حامل بحسب كل مرحلة واما وحدة الحامل العددية فتحتاج جسر هوية مستقل"
+      },
+      {
+        "run": 2,
+        "old": " وإنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "بقاءها مؤقتاً، الجواب: طالما بقي مجال الوجود الممكن المتغير محفوظاً ثبتت جهة القبول، وطالما ثبتت جهة القبول استلزمت موضوع القبول الأول المحفوظ، فارتفاع المحفوظ مع بقاء جهة القبول يوجب قيام ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "بلا ما تقوم به (بالاستناد إلى ت5، م4، البرهان 44).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10949",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10158",
+    "para_id": "6B8CB2B6",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وبيانه بالخلف: لنفرض لها حداً تاماً نوعياً بفصل مقوم، فالفصل إما يعطيها تعيناً نوعياً بالفعل أو لا يعطي، فإن أعطى صارت صورة نوعية أو مركباً نوعياً، وإن لم يعط لم يكن فصلاً مقوماً، فيلزم حدٌّ تامٌّ ولا حدٌّ تامٌّ، ولنفترض أنها بلا أصل ثبوت فهي عدمٌ محضٌ، والعدم المحض لا يقبل صورة ولا يحمل تعاقب الصور، ولنفترض ثبوتها فعلاً بلا صورة فهي جوهرٌ تامٌّ بالفعل لا مادة أولى، ولنفترض قيامها بموضوع أسبق فذلك الموضوع هو القابل الأول أو يلزم تسلسل القوابل؛ فالتحديد المنضبط: هي جوهر أول بالقوة من حيث ذاته.",
+        "new": "فاذا ثبت موضوع يحمل الرفع والحصول ثبتت الهيولى بهذا المعنى الوظيفي واذا اريد اثبات انه اول في القوام او واحد بالعدد او جوهر بالقوة على الاطلاق لزم جسر زائد لا يستخرج من مجرد القابلية"
+      }
+    ],
+    "evidence": [
+      "document:10158",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10964",
+    "para_id": "091114CE",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م8 كل حمل شائع صادق يحتاج جهة تحقق أو منشأ انطباق بحسب رُتبته",
+        "new": "4 لو سلب موضوع القبول مع حفظ نفس القبول في عين المورد لثبتت جهة قبول بلا ما تقوم به وسلب شرط اسناد الفعل الى قابل"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى القضية 8.6، الخطوة رقم 16 والتي ثبت فيها أن: المفهوم المنطبق في الحمل الشائع يكشف عن متحقق بحسب مرتبته، والقضية 8، الخطوة رقم 24 والتي ثبت فيها أن: الحمل الصادق يكشف عن منشأ انطباق؛ حيث يثبت الأول لزوم جهة التحقق للحمل الشائع ويثبت الثاني لزوم منشأ الانطباق للحمل الصادق).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10964",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24136",
+    "para_id": "3FAEE25E",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "أن الإمكان دائم في مجال الوجود الممكن المتغير (القسم الأول)، ثم بما أن الإمكان منتزع من الهيولى بواسطة الوجود (القسم الثاني)، فالهيولى دائمة بدوام ذلك المجال (القسم الثالث)، من غير علية فاعلية بين الوجود والإمكان والهيولى.",
+        "new": "في ان دوام المجال الممكن المتغير يستلزم جهة قبول وموضوعا لها في كل مرحلة ولا يستلزم وحده حاملا واحدا بالعدد عبر جميع المراحل"
+      }
+    ],
+    "evidence": [
+      "document:24136",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10906",
+    "para_id": "5E610E62",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 قيامها بنفس الإمكان يجعل النسبة موضوع نفسها، فيلزم الدور والتسلسل في ما به القوام، ويلزم التسلسل هنا لأن توقف قوام النسبة على نفسها يفتح سلسلة من التوقفات لا تنتهي وهو محال (بالاستناد إلى م2، م5).",
+        "new": "34 لنفرض اولا ان جسر هوية مستقل يثبت ان موضوع القبول في كل مرحلة هو عين ب"
+      }
+    ],
+    "evidence": [
+      "document:10906",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10157",
+    "para_id": "4485F244",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولى لا تُعطى بحدٍّ تامٍّ حقيقيٍّ، لأن الحد التام يطلب جنساً قريباً وفصلاً مقوماً، والفصل المقوم يثبت تعيناً نوعياً بالفعل، والهيولى من حيث هي هي موضوعٌ أولٌ بالقوةِ فاقدٌ للتعين النوعي بالفعل، فلو أُخذت بفصل مقوم صارت نوعاً بالفعل أو صورة أو مركباً من مادة وصورة، فيلزم هيولى ولا هيولى، لذلك",
+        "new": "لا يعطى من مواد هذا الموضع حد ماهوي تام للهيولى وانما حد وظيفي يثبت موضوع القبول في جهة التغير وتفصيل نحو وجوده وقوامه ووحدته العددية يحتاج ادلة مستقلة"
+      },
+      {
+        "run": 2,
+        "old": " التعريف",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ها التام بالتحليل السلبي اللازم لا بالحد النوعي: الهيولى هي الموضوع الأول القائم بذاته في جهة القبول لا في موضوع أسبق، الموجود بالقوة من حيث ذاته، القابل للصور الجسمية على البدل، الخالي عن كل تعين نوعي بالفعل، المتقوم بالصورة في فعلية الوجود لا في أصل جهة القبول.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10157",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09912",
+    "para_id": "06A75DD1",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن القابلية لا تقوم من جهة الوجود بما هو وجود بالفعل ولا تندرج في مراتب الوجود بالفعل، وأن ثبوتها في الممكن من جهة الإمكان والماهية",
+        "new": "في ان القابلية ليست نفس الوجود بما هو وجود بالفعل بل جهة قبول في موضوع معين بالنسبة الى فعل او صورة لم تحصل بعد ولا يثبت من هذا وحده موضوع اول مطلق او حامل واحد لجميع القابليات"
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09912",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24115",
+    "para_id": "7500E6E7",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن القابلية لا تقوم من جهة الوجود بما هو وجود بالفعل ولا تندرج في مراتب الوجود بالفعل، وأن ثبوتها في الممكن من جهة الإمكان والماهية.",
+        "new": "في ان القابلية جهة قبول في موضوع معين بالنسبة الى فعل لم يحصل ولا تثبت من الوجود بما هو وجود ولا تثبت موضوعا اول مطلقا"
+      }
+    ],
+    "evidence": [
+      "document:24115",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10002",
+    "para_id": "584811FE",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إذن تعين القابلية لا يحتاج تحقق الفعل بالفعل",
+        "new": "7 إذن تعين القابلية لا يقتضي تحقق الفعل بالفعل بل يقتضي موضوعا معينا وتعلقا بفعل مخصوص لم يحصل من جهة القبول"
+      },
+      {
+        "run": 2,
+        "old": " وبالمقابل ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يحتاج تعلقاً تحديدياً بفعل مخصوص مع قيامها بمحل ممكن قابل (بالاستناد إلى الخطوات 2 إلى 6).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10002",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10911",
+    "para_id": "11B5FEF9",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 قيامها بسلسلة قابلات بلا أول يمنع تمام حامل معين مع فرض تغير معين (بالاستناد إلى م5، الوصل 3).",
+        "new": "39 فلا يستخرج من دوام المجال وحده نفي سلسلة الحوامل او اثبات حامل اول او واحد"
+      }
+    ],
+    "evidence": [
+      "document:10911",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10376",
+    "para_id": "3706265B",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 ",
+        "new": "2 هذا الفرض متسق من حيث اصل المفهوم ما لم يثبت ان كل مميز بين الحاملين ممتنع"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يلزم وجود ه1 وه2 بحيث ه1 غير ه2 من جهة القبول الأول (بالاستناد إلى الخطوة 1، ت7)",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10376",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10957",
+    "para_id": "0DED8081",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م1 اجتماع الإثبات والسلب في جهة واحدة وباعتبار واحد محال (المسلمة 1).",
+        "new": "م1 كل تغير متعين يسند رفع صورة وحصول صورة الى موضوع محفوظ في عين جهة التغير بحسب الوصل 3"
+      }
+    ],
+    "evidence": [
+      "document:10957",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10135",
+    "para_id": "6AD88DC4",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 ",
+        "new": "23 إذن الهيولى في هذا السياق اسم لموضوع القبول الذي يحمل عليه استعداد الصورة في التغير المعين وهي ليست نفس نسبة الامكان ولا نفس الصورة ولا العدم المحض ولا يثبت بهذا الوصل انها اول مطلقا او واحدة بالعدد"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الهيولى ليست انتزاعاً لأن الانتزاع تابع لمنشأ ولا يحمل وحدة التغير، وليست قياساً لأن القياس حكم بين طرفين ولا يكون ما عليه الرفع والحصول، وليست الوجود بما هو وجود بالفعل لأن القابلية ليست من شؤونه،",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وأنما ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "هي محل أول ثابت بالقوة قائم بنفسه من جهة القبول ومغاير لجهة الوجود الفعلي بما هو فعل.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10135",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10913",
+    "para_id": "2DAE5937",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 إذن دوام جهة القبول يستلزم دوام موضوع القبول الأول وهو الهيولى (بالاستناد إلى الخطوات 33 إلى 40).",
+        "new": "41 اذن دوام جهة القبول يستلزم وجود موضوع قبول في كل مرحلة ولا يستلزم وحده دوام موضوع واحد بالعدد"
+      }
+    ],
+    "evidence": [
+      "document:10913",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10134",
+    "para_id": "5FA25207",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 إذن الهيولى محل قائم بنفسه في جهة القبول، لا بمعنى فعلية تامة مفارقة للصورة،",
+        "new": "22 إذن موضوع القبول قائم في جهة اسناد القابلية لهذا المورد ولا يثبت هنا سلب كل موضوع اسبق في جهة قوام اخرى"
+      },
+      {
+        "run": 2,
+        "old": " عوضا عن ذلك ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "بمعنى عدم قيام قابليته بموضوع أسبق في نفس جهة القبول (18 21 بالخلف).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10134",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24139",
+    "para_id": "38678A96",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن الهيولي شرط سابق لوجود الشيئ أي الوجود (وجود الموجود) مشروط بها.",
+        "new": "في ان الهيولى شرط رتبي لتمام التحقق من جهة قبول الصورة او الحد او الحركة في المتغير ولا يثبت انها شرط لاصل وجود كل موجود"
+      }
+    ],
+    "evidence": [
+      "document:24139",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10961",
+    "para_id": "0736E8B2",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م5 العدم المحض لا يكون طرفاً ولا موضوع فعل، وهذا ثابت في (القضية 14 القسم الأول).",
+        "new": "1 لنفرض موضوعا س متغيرا من جهة قبول صورة او حد او حركة مخصوصة"
+      }
+    ],
+    "evidence": [
+      "document:10961",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10461",
+    "para_id": "3D07FABC",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 ",
+        "new": "13 لا يستخرج من وحدة معنى القبول ولا من ابطال بعض جهات الامتياز وحدة الحامل بالعدد لان استيعاب جميع المميزات لم يثبت ولذلك تبقى الوحدة العددية محتاجة جسر هوية مستقل"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فبطلت كثرة الحامل قبل المميز مع حفظ وحدة جهة القبول الأول",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10461",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10214",
+    "para_id": "6534C781",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولي",
+        "new": "مجرد جهة القبول لا يثبت حدا ذاتيا مانعا لتعلقاتها ولا يثبت من ذلك لا تناه فعلي للتعلقات"
+      },
+      {
+        "run": 2,
+        "old": " الأولى",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لا متناهية من جهة الإمكان لأن تعلقاتها لا متناهية",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10214",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10375",
+    "para_id": "26376ABA",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1",
+        "new": "1 لنفرض تعدد موضوعي قبول ه1 وه2 مع اشتراكهما في معنى القبول"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "لنفرض نقيض المطلوب وهو تعدد الهيولى الأولى من حيث القبول الأول فرض خلف (هذا هو فرض الخلف لنقيض المطلوب)",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10375",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10371",
+    "para_id": "273AF51E",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6* القبول الأول اسم لجهة حمل الرفع والحصول قبل كل مميز صوري ومقداري ووضعي، وإثبات ضبطه بالخلف: لنفرض قبولاً أول متعيناً بصورة أو مقدار أو وضع قبله (هذا هو فرض الخلف لنقيض المطلوب)، فإن كان المميز قبله لم يكن لاحقاً بالتعين الصوري أو المقداري أو الوضعي، وإن كان بعده لم يميز قبله (حصر)، وإن كان معه من ",
+        "new": "ت6* القبول الاول هنا اول بالنسبة الى الصورة المقبولة في هذا التغير اي سابق عليها في جهة الاستعداد ولا يعني اولية مطلقة في سلسلة القوام"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها صار القبول متعيناً بما يتوقف عليه القبول ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " الدور (وهذا يخالف م1)",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10371",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09892",
+    "para_id": "3441A3E5",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 إن كان سابقاً لزم توقف إثبات أصل ",
+        "new": "23 إن جعل تفصيل ماهية الجهة شرطا سابقا لاصل ثبوت كل معيار لزم طلب ما لم يثبت بعد اما اذا ثبت اصل المصحح من صدق المورد ثم بحث تفصيله فلا دور"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "على معرفة ماهيتها مع أن معرفة ماهيتها فرع ثبوتها كجهة مطلوب تفسيرها، فيلزم دور والتسلسل في ما به القوام، ويلزم التسلسل لأن توقف إثبات أصل ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "على بيان ماهيتها، وبيان ماهيتها على إثبات أصلها يفتح سلسلة توقفات لا تقف عند حد وهو محال (بالاستناد إلى القضية 5).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09892",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10910",
+    "para_id": "1158AB72",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 إن قبل بصورته لزم بقاء الصورة المرفوعة حاملة لرفع نفسها، وإن قبل بمجموعه لزم بقاء المركب بما هو ذلك المركب مع زوال ما به هو ذلك المركب، وإن قبل بنسبته لزم بقاء نسبة مع ارتفاع طرفها، وإن قبل بجهته المادية ثبت القابل الأول (بالاستناد إلى م1، م2، الوصل 3).",
+        "new": "38 اذن الدوام الوظيفي لجهة القبول يجتمع مع وحدة الحامل العددية ويجتمع مع تعدده بحسب المراحل"
+      }
+    ],
+    "evidence": [
+      "document:10910",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10904",
+    "para_id": "7DF1C58C",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "32 دوام هذا الإمكان يقتضي دوام جهة القبول التي بها يصح الانتزاع (بالاستناد إلى ت6، م3).",
+        "new": "32 في كل مرحلة يصدق فيها هذا الامكان يلزم منشأ قبول يخص ذلك المورد بحسب ت6 وم3"
+      }
+    ],
+    "evidence": [
+      "document:10904",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10849",
+    "para_id": "781F33A3",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "أن الإمكان دائم في مجال الوجود الممكن المتغير (القسم الأول)، ثم بما أن الإمكان منتزع من الهيولى بواسطة الوجود (القسم الثاني)، فالهيولى دائمة بدوام ذلك المجال (القسم الثالث)، من غير علية فاعلية بين الوجود والإمكان والهيولى",
+        "new": "في ان دوام مجال الوجود الممكن المتغير يستلزم تحقق جهة قبول وموضوع لها في كل مرحلة ولا يستلزم وحده بقاء حامل واحد بالعدد عبر جميع المراحل"
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10849",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09936",
+    "para_id": "031369F5",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10* التعريف غير مثبت سابقاً وسيثبت بالخلف: القابلية هي جهة في محل بها يصح إسناد حصول فعل مخصوص لم يحصل بعد من حيث هو قابل لذلك الفعل. وإثباته: لنفرض قابلية بلا محل أو بلا فعل مخصوص أو بلا جهة إسناد (هذا هو فرض الخلف لنقيض المطلوب)، فإن سُلب المحل بطل القبول لأن الفعل لا يحصل إلا في قابل (بالاستناد إلى م8)، وإن سُلب الفعل المخصوص صارت قابلية غير معينة فلا تكون قابلية لهذا الفعل، وإن سُلبت جهة الإسناد لم تنسب إلى محل (حصر)، فيلزم قابلية ولا قابلية (وهذا يخالف م1 وم4).",
+        "new": "ت10* القابلية في هذا الوصل جهة في موضوع معين بها يصح اسناد حصول فعل مخصوص لم يحصل من تلك الجهة ويثبت منها موضوع القبول لذلك المورد ولا يثبت من حدها انه اول مطلقا او مستقل قواميا"
+      }
+    ],
+    "evidence": [
+      "document:09936",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10966",
+    "para_id": "1C7A820E",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م10 كل متعلق قصدي إذا أُخذ موضوعاً واحداً لأحكام متعددة يحتاج وحدة موضوعية في جهة القصد",
+        "new": "6 لا يتعدى هذا الحكم الى موجود لا يؤخذ من جهة قبول صورة او حركة ولا يثبت ان الهيولى علة فاعلية للوجود او شرط لاصل وجود كل موجود"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "(بالاستناد إلى التعريف 0 للأخذ الواحد في الباب الأول، والذي ثبت فيه أن: تبديل المتعلق مع فرض الوحدة يوجب تعدد النسبة وهو محال، وإلى القضية 6، التعريف 8 والذي ثبت فيه أن: القصد فعل توجه إلى متعلق معين؛ حيث يثبت الأول لزوم الوحدة للحكم المتعدد ويثبت الثاني تعين المتعلق في فعل القصد).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10966",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10947",
+    "para_id": "5510556E",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض و: يقال يمكن فرض سلسلة قابلات بلا أول، الجواب: فرض سلسلة بلا أول من القابلات يمنع تمامية حامل القبول لتبدل معين في جهة التحقق، فيبطل التغير المتعين المشروط بوجود محل محفوظ (بالاستناد إلى م5، الوصل 3، البرهان 39).",
+        "new": "اعتراض و يقال يمكن فرض سلسلة قابلات بلا اول الجواب هذا لا يناقض المطلوب المصحح لان المطلوب وجود موضوع قبول في كل مرحلة لا حامل اول مطلق ولا يمنع الوصل السلسلة لمجرد لا نهايتها"
+      }
+    ],
+    "evidence": [
+      "document:10947",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10154",
+    "para_id": "63EE1A6C",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وبيانه: الجنس هو الجوهر لأنها محل لا في موضوع من جهة القبول، والفصل المقوم لا يؤخذ فيها لأن الفصل يوجب تعيناً نوعياً بالفعل، والهيولى من حيث هي هي فاقدة للتعين النوعي بالفعل، فلو حُدَّت بفصل نوعي صارت صورة نوعية أو مركباً نوعياً، ويلزم هيولى ولا هيولى، والخاص اللازم هو القبول العام للصور، لأن",
+        "new": "وبيانه ان الوصل 3 يثبت موضوع الحمل المحفوظ في التغير والوصل 7 يثبت جهة القبول لذلك الموضوع اما وصف الجوهر الاول بالقوة او سلب كل حامل اسبق فدعوى زائدة تحتاج برهانا مستقلا"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 3 أثبت أن كل تغير متعين يحتاج محلاً تُحمل عليه الصورة المرفوعة والصورة الحاصلة، ووصل 5 أثبت أن القابلية لا ترجع إلى الوجود بما هو وجود بالفعل",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وإنما ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "إلى جهة الإمكان والماهية، فحيث طلبنا المحل الأول لهذه القابلية العامة ثبتت الهيولى محلاً أولياً بالقوة لا انتزاعاً ولا قياساً ولا صورة حاصلة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10154",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10153",
+    "para_id": "4067A9E9",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولى بالحد الناقص: جوهرٌ أولٌ بالقوةِ محضٌ من جهة القبول قائمٌ بذاته في رتبة القبول لا بموضوعٍ أسبق، قابلٌ لكل صورة بالأعم من حيث إمكان تعاقب الصور عليه ولا تعين نوعي له بالفعل.",
+        "new": "الهيولى بالحد الوظيفي موضوع ثابت في جهة حمل التغير من حيث القبول قابل لصورة لم تحصل بعد ولا يثبت بهذا الحد انه جوهر اول مطلق او انه لا يقوم بغيره من جهة اخرى"
+      }
+    ],
+    "evidence": [
+      "document:10153",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09852",
+    "para_id": "081C24BF",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجهة ",
+        "new": "جهة التصحيح لازمة لكل موضوع من حيث كونه موردا لحمل صادق في جهته ولا يلزم اتحاد المصحح بالعدد بين جميع الموضوعات"
+      },
+      {
+        "run": 2,
+        "old": "التي بوصل 6 لازمة",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09852",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10967",
+    "para_id": "69AC305C",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التعريفات",
+        "new": "ملحق استطرادي يعيد مواد من الوصل 4 ولا يعمل مقدمة في اثبات عنوان هذا الوصل:"
+      },
+      {
+        "run": 2,
+        "old": ":",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10967",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24128",
+    "para_id": "29DD24EB",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا يوجد إلّا هيولى",
+        "new": "وحدة معنى القبول لا تستلزم وحدة الهيولى بالعدد وتعدد الحوامل ممكن ما لم يقم جسر هوية مستقل"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أولى واحدة",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:24128",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10359",
+    "para_id": "128E62CD",
+    "status": "approved",
+    "kind": "connections_5_10_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 كل جهة امتياز مفروضة في هذا الباب إما ذاتية، أو عرضية، أو صورية، أو مقدار، أو وضع، أو عدد محض، أو تشكيك، أو نسبة، أو شرط خارج، أو آنية بسيطة مدعاة، ولا قسم وراء ذلك، وإثباته بالخلف: لنفرض مميزاً خارجاً عن هذه الأقسام (هذا هو فرض الخلف لنقيض المطلوب)، فهو إما راجع إلى ما به الشيء هو هو فيكون ذاتياً، وإما قائم بموضوع فيكون عرضياً، وإما حالّ محصّل فيكون صورة، وإما كمّ فيكون مقداراً، وإما جهة ترتيب أو أين فيكون وضعاً، وإما اثنينية بلا مضمون زائد فيكون عدداً محضاً، وإما تفاوت في جهة مشتركة فيكون تشكيكاً، وإما إضافة إلى غير فيكون نسبة، وإما توقف على خارج فيكون شرطاً خارجاً، وإما هوية مفروضة بلا حد مانع ولا جهة زائدة فيكون الآنية المدعاة، وإن لم يدخل في شيء منها كان عدماً محضاً (حصر)، والعدم المحض لا يميز ",
+        "new": "م3 الاوصاف الذاتية والعرضية والصورية والمقدارية والوضعية والعددية والتشكيكية والنسبية والشروط الخارجية والانية البسيطة جهات امتياز مفحوصة في هذا الباب ولا يدعى بهذا السرد استيعاب كل مميز ممكن"
+      },
+      {
+        "run": 2,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " المحال (وهذا يخالف م1)",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10359",
+      "formal/ConnectionsFiveToTenClosure.lean",
+      "review/connections-five-to-ten-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
+    "dependent_review": "review/connections-five-to-ten-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
