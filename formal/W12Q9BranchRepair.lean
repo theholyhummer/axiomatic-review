@@ -46,4 +46,65 @@ theorem q9_possibility_survives_without_intrinsic_essence_possibility :
 #print axioms q9_second_intention_is_not_external_rank
 #print axioms q9_possibility_survives_without_intrinsic_essence_possibility
 
+
+structure ClaimSignature where
+  subject : Nat
+  predicate : Nat
+  quantifier : Nat
+  domain : Nat
+  respect : Nat
+  strength : Nat
+  deriving DecidableEq
+
+theorem changed_subject_changes_claim
+    {a b : ClaimSignature} (h : a.subject ≠ b.subject) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.subject hab)
+
+theorem changed_predicate_changes_claim
+    {a b : ClaimSignature} (h : a.predicate ≠ b.predicate) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.predicate hab)
+
+theorem changed_quantifier_changes_claim
+    {a b : ClaimSignature} (h : a.quantifier ≠ b.quantifier) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.quantifier hab)
+
+theorem changed_domain_changes_claim
+    {a b : ClaimSignature} (h : a.domain ≠ b.domain) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.domain hab)
+
+theorem changed_respect_changes_claim
+    {a b : ClaimSignature} (h : a.respect ≠ b.respect) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.respect hab)
+
+theorem changed_strength_changes_claim
+    {a b : ClaimSignature} (h : a.strength ≠ b.strength) : a ≠ b := by
+  intro hab
+  exact h (congrArg ClaimSignature.strength hab)
+
+theorem local_disambiguation_preserves_claim
+    {a b : ClaimSignature}
+    (hs : a.subject = b.subject)
+    (hp : a.predicate = b.predicate)
+    (hq : a.quantifier = b.quantifier)
+    (hd : a.domain = b.domain)
+    (hr : a.respect = b.respect)
+    (ht : a.strength = b.strength) :
+    a = b := by
+  cases a
+  cases b
+  simp_all
+
+#print axioms changed_subject_changes_claim
+#print axioms changed_predicate_changes_claim
+#print axioms changed_quantifier_changes_claim
+#print axioms changed_domain_changes_claim
+#print axioms changed_respect_changes_claim
+#print axioms changed_strength_changes_claim
+#print axioms local_disambiguation_preserves_claim
+
 end WaslFasl.W12Q9BranchRepair
