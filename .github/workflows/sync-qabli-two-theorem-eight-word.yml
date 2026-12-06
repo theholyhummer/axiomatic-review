@@ -1,0 +1,73 @@
+name: Sync Qabli Two theorem eight across Word
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'review/preliminaries-two-theorem-eight-sync-candidates.json'
+      - 'scripts/sync_qabli_two_theorem_eight_word.py'
+      - '.github/workflows/sync-qabli-two-theorem-eight-word.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0}
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify formal book
+        run: sh formal/check.sh
+      - name: Install render dependencies
+        run: sudo apt-get update && sudo apt-get install -y libreoffice-writer poppler-utils fonts-noto-core
+      - name: Sync Word
+        run: python3 scripts/sync_qabli_two_theorem_eight_word.py
+      - name: Render all repaired theorem occurrences
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lo /tmp/qa
+          HOME=/tmp/lo libreoffice --headless --convert-to pdf --outdir /tmp/qa edits/r2-reviewed.docx
+          pdftotext -layout /tmp/qa/r2-reviewed.pdf /tmp/qa/book.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          pages=Path('/tmp/qa/book.txt').read_text().split('\f')
+          needles=['تمام مواد تسويغه','القوة التأسيسية هنا قوة الاستلزام']
+          hits=sorted({i+1 for i,p in enumerate(pages) for n in needles if n in p})
+          assert hits,hits
+          selected=sorted({q for p in hits for q in (p,p+1) if q<=len(pages)})
+          Path('/tmp/qa/pages.txt').write_text(' '.join(map(str,selected))+'\n')
+          for p in selected:
+              subprocess.check_call(['pdftoppm','-f',str(p),'-l',str(p),'-png','-r','150','/tmp/qa/r2-reviewed.pdf',f'/tmp/qa/m8-{p}'])
+          print('hits',hits,'selected',selected)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qabli-two-theorem-eight-sync-qa
+          path: |
+            /tmp/qa/m8-*.png
+            /tmp/qa/pages.txt
+          if-no-files-found: error
+      - name: Commit synchronized Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/approved.json edits/r2-reviewed.docx
+          if ! git diff --cached --quiet; then
+            git commit -m "Synchronize repaired Qabli Two theorem eight across manuscript"
+            git push origin HEAD:refs/heads/main
+          fi
