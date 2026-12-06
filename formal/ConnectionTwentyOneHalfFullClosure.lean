@@ -1,5 +1,4 @@
 import BookProofs
-import ConnectionsSeventeenToNineteenFullClosure
 
 namespace WaslFasl.ConnectionTwentyOneHalfFullClosure
 
@@ -19,7 +18,8 @@ theorem appearance_potency_does_not_assert_external_nonactuality
     AppearancePotency conceivable s ∧ actual s :=
   ⟨canAppear, isActual⟩
 
-open WaslFasl.ConnectionsSeventeenToNineteenFullClosure
+structure BroadMotionOccurrence (Existence : Type) where
+  existence : Existence
 
 def ExistentiallyActual {Existence : Type} (e : Existence) : Prop :=
   ∃ m : BroadMotionOccurrence Existence, m.existence = e
