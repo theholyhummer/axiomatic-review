@@ -214,7 +214,10 @@ def document(raw,src):
                 # A standalone note explicitly authored as a source-level unit
                 # is distinct from an inner note or proof label.
                 standalone=original_heading and t in ('ملحوظة','تنبيه هام')
-                if standalone:\n                    plain_label(p,True)\n                    if t=='تنبيه هام':regular_weight(p)\n                    aligned.append((k,t))
+                if standalone:
+                    plain_label(p,True)
+                    if t=='تنبيه هام':regular_weight(p)
+                    aligned.append((k,t))
                 else:
                     if st.startswith('heading'):demoted.append((k,t))
                     plain_label(p,False)
