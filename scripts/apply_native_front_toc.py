@@ -68,8 +68,12 @@ def pack(raw,root,pages):
             assert len(fields)==1 and fields[0].get(W+'instr').split()[1]=='FrontIndex'+key
         assert not list(tbl.iter(W+'sectPr'))
     else:
-        assert len(existing)==len(LABELS)+2 and all(p.tag==W+'p' for p in existing)
-        assert [p.get(W14+'paraId') for p in existing]==[f'{0x700C6001+i:08X}' for i in range(len(LABELS)+2)]
+        assert all(p.tag==W+'p' for p in existing)
+        ids=[p.get(W14+'paraId') for p in existing]
+        fresh=[f'{0x700C6001+i:08X}' for i in range(len(LABELS)+2)]
+        legacy=[f'{0x700C6001+i:08X}' for i in range(len(LABELS)+1)]
+        legacy[-1]=expected_last
+        assert ids in (fresh,legacy),('front native paragraphs',ids,fresh,legacy)
     assert all(not list(p.iter(W+'sectPr')) for p in existing[:-1])
     section=last.find(W+'pPr/'+W+'sectPr')
     assert section is not None,'front section missing'
