@@ -148,6 +148,8 @@ def patch(path):
     patch_native_front_toc(path)
     from set_notice_regular_weight import patch as patch_notice_weight
     patch_notice_weight(path)
+    from bold_shared_explanatory_rows import patch as patch_shared_bold
+    patch_shared_bold(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
