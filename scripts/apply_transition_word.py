@@ -7,6 +7,7 @@ import re,json
 from xml.etree import ElementTree as ET
 from apply_arabic_layout import tx
 from apply_verified_edits import source_paragraphs
+from polish_preliminary_prose import equivalent
 ROOT=Path(__file__).resolve().parents[1]
 MANUSCRIPT=ROOT/'review/preliminaries-four-transition-general-manuscript.md'
 DOC='word/document.xml'
@@ -54,7 +55,7 @@ def patch(path):
         i=body.index(START);j=body.index(ANCHOR)
         assert body[i:j]==list(expected), (i,j)
         for k,t in expected.items():
-            assert plain(ps[k])==t,k
+            assert equivalent(plain(ps[k]),t),k
             actual_style=ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')
             # Accept the old style during migration only. The final layout pass
             # enforces Normal and explicit non-bold weight for every such title.
@@ -66,7 +67,7 @@ def patch(path):
         changes=[]
         for k,item in migration.items():
             assert expected[k]==item['new'],k
-            if plain(prior[k])==item['new']:continue
+            if equivalent(plain(prior[k]),item['new']):continue
             assert plain(prior[k])==item['old'],k
             changes.append(k)
         if not changes:

@@ -136,6 +136,8 @@ def patch(path):
     patch_qabli_headings(path)
     from normalize_footnote_layout import patch as patch_footnote_layout
     patch_footnote_layout(path)
+    from polish_preliminary_prose import patch as patch_preliminary_prose
+    patch_preliminary_prose(path)
     from apply_native_front_toc import patch as patch_native_front_toc
     patch_native_front_toc(path)
 
