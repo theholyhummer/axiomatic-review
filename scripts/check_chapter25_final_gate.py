@@ -31,6 +31,12 @@ THEOREMS=[
  'phase_paradox_requires_extrinsic_determiner_bridge',
  'specificity_regress_requires_strict_external_ground',
  'objection_is_decisive_when_it_denies_the_bridge',
+ 'no_reciprocal_priority_is_consistent',
+ 'relational_presence_without_generated_actuality_is_consistent',
+ 'simultaneity_with_dependence_is_consistent',
+ 'simple_source_with_distinct_effects_is_consistent_without_bridge',
+ 'specific_phase_without_extrinsic_determiner_is_consistent',
+ 'specific_effect_without_external_specificity_ground_is_consistent',
 ]
 
 def txt(p):
