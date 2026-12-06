@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'review/preliminaries-one-exact-evidence-lean.txt'
+      - 'formal/QabliOneSemanticClosure.lean'
+      - 'review/preliminaries-one-semantic-closure.md'
       - '.github/workflows/check-preliminaries-one-exact-evidence.yml'
   workflow_dispatch:
 permissions:

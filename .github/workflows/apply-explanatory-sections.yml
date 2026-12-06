@@ -22,6 +22,8 @@ on:
       - 'review/intro-polish.json'
       - 'scripts/apply_intro_polish.py'
       - 'review/preliminaries-one-exact-evidence-migration.json'
+      - 'review/preliminaries-one-semantic-closure.md'
+      - 'formal/QabliOneSemanticClosure.lean'
       - 'scripts/apply_preliminaries_one_exact_evidence.py'
       - 'scripts/apply_native_front_toc.py'
       - 'scripts/measure_front_toc.py'
@@ -52,7 +54,10 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
       - name: Verify complete Lean book before updating Word
-        run: sh formal/check.sh
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee formal/verification.txt
       - name: Install XML validation dependency
         run: sudo apt-get update && sudo apt-get install -y python3-lxml libreoffice-writer python3-uno fonts-noto-core
       - name: Test migration from deployed front table and native refresh
@@ -91,7 +96,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md
+          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md formal/verification.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             git push origin HEAD:refs/heads/main
