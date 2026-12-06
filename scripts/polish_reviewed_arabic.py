@@ -27,7 +27,7 @@ WORDCH=r'[\w\u0600-\u06ff]'
 
 WORDS={
  'اذا':'إذا','الى':'إلى','الا':'إلا','اما':'أما','اذن':'إذن','لان':'لأن',
- 'بانه':'بأنه','بانها':'بأنها','بانهم':'بأنهم','بان':'بأن',
+ 'بانه':'بأنه','بانها':'بأنها','بانهم':'بأنهم',
  'انه':'أنه','انها':'أنها','انهم':'أنهم','انهن':'أنهن',
  'اثبات':'إثبات','اثبت':'أثبت','اصل':'أصل','اصلا':'أصلًا','اصول':'أصول','اصلي':'أصلي',
  'اول':'أول','اولا':'أولًا','اخر':'آخر','اخرى':'أخرى','اكثر':'أكثر','اقل':'أقل',
@@ -72,6 +72,14 @@ def polish_text(s):
         s=word_replace(s,a,b)
     for a,b in PHRASES:
         s=re.sub(a,b,s)
+    # Frequent conjunctional particles in this manuscript.
+    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])فان(?=\\s)', 'فإن', s)
+    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])وان(?=\\s)', 'وإن', s)
+    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])ان(?=\\s+(?:كان|كانت|لم|قيل|ثبت|أريد|اريد|وجد|وجدت|صح|صحح|بطل|بطلت|تعذر|تعين|ظهر|حصل|وقع|فرض))', 'إن', s)
+    # Repair logically reversed Arabic evidential parentheses only when their
+    # content carries an unmistakable proof/citation cue.
+    cue=r'(?:بالاستناد|استنادا|وهذا|هذا هو|حصر|فرض|المسلمة|القضية|الوصل|التعريف|الخطوة|الخطوات|المبرهنة)'
+    s=re.sub(r'\\)\\s*('+cue+r'[^()]{0,700})\\(', lambda m:'('+m.group(1).strip()+')', s)
     s=s.replace(',', '،').replace(';','؛')
     s=re.sub(r'\s+([،؛:.؟!])',r'\1',s)
     s=re.sub(r'([،؛:؟!])(?=[\u0600-\u06ff0-9٠-٩])',r'\1 ',s)
@@ -155,6 +163,8 @@ def prose_terminal(style,text):
         return False
     if re.fullmatch(r'(?:البرهان|برهان|التعريفات|تعريفات|المسلمات|مسلمات|الاعتراضات|ملحق الاعتراضات|تنبيه|تنبيهات)[:：]?',t):
         return False
+    if re.match(r'^(?:المبرهنة|مبرهنة|البرهان|القسم|المطلب|المطلوب|ملحق|تنبيه|تنبيهات|اعتراضات|الاعتراضات|تعريفات|التعريفات)\\b',t):
+        return False
     if len(t)<24:
         return False
     if t.endswith(('.', '؟','!','؛',':','،')):
@@ -193,8 +203,9 @@ def transform(raw,report):
                 break
         if re.search(r'[.،؛]\s*\('+CITE_START+r'[^)]*\)',joined):
             report['misplaced_citations'].append({'para_id':pid,'text':joined})
+        balance_text=re.sub(r'^\\s*[0-9٠-٩]+\\)\\s*','',joined)
         depth=0;bad_balance=False
-        for c in joined:
+        for c in balance_text:
             if c=='(': depth+=1
             elif c==')':
                 depth-=1
@@ -251,6 +262,7 @@ def patch(path,report_path=None):
         print('Residual safe-word defects:',residual,'misplaced existing citations:',misplaced,'unbalanced parentheses:',unbalanced)
         assert residual==0
         assert misplaced==0
+        assert unbalanced==0
     finally:
         tmp.unlink(missing_ok=True)
 
