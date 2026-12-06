@@ -23643,3 +23643,60 @@ theorem preserved_total_material_with_different_verdict_refutes_determination
 #print axioms preserved_total_material_with_different_verdict_refutes_determination
 
 end WaslFasl.ChapterOneEarlyPropositions.Q74Final
+
+
+namespace WaslFasl.PropositionAudit.RegressRepair
+
+/-- A finite chain of constitutive or justificatory links collapses to one
+strict dependency whenever the underlying dependency is transitive. -/
+inductive FiniteRoute {Node : Type} (prior : Node → Node → Prop) : Node → Node → Prop where
+  | one {a b} : prior a b → FiniteRoute prior a b
+  | cons {a b c} : prior a b → FiniteRoute prior b c → FiniteRoute prior a c
+
+theorem finite_route_collapses {Node : Type} (prior : Node → Node → Prop)
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    {a b : Node} (route : FiniteRoute prior a b) : prior a b := by
+  induction route with
+  | one h => exact h
+  | cons h _ ih => exact transitive _ _ _ h ih
+
+/-- If a target strictly depends on a source, no finite mediated route can
+make that same target prior to its source in the same strict dependency
+relation. -/
+theorem reverse_finite_route_is_impossible {Node : Type}
+    (prior : Node → Node → Prop)
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a)
+    {source target : Node} (sourcePrior : prior source target)
+    (reverseRoute : FiniteRoute prior target source) : False := by
+  exact irreflexive source
+    (transitive source target source sourcePrior
+      (finite_route_collapses prior transitive reverseRoute))
+
+/-- The manuscript may use an actually generated proof object to close an
+epistemic chain.  Such a proof has a basis by induction on the certificate;
+an endless deferral is therefore not itself a completed proof object. -/
+theorem generated_evidence_has_basis {Node : Type}
+    {basis : Node → Prop} {transfer : Node → Node → Prop} {target : Node}
+    (proof : WaslFasl.PriorTwo.Generated basis transfer target) :
+    ∃ source, basis source :=
+  WaslFasl.PriorTwo.generated_has_basis proof
+
+/-- Strictness and transitivity alone still do not refute an actually
+instantiated infinite regress.  This keeps the ontological and epistemic
+repairs separate from a hidden no-regress axiom. -/
+theorem strict_order_allows_groundless_regress :
+    ∃ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      (∀ a b c, prior a b → prior b c → prior a c) ∧
+      (∀ a, ¬ prior a a) ∧
+      actual 0 ∧
+      (∀ x, actual x → ∃ y, prior y x ∧ actual y) ∧
+      ¬ (∃ root, actual root ∧ ∀ y, ¬ prior y root) :=
+  WaslFasl.PriorTwo.Q5.strict_transitive_actual_regress_countermodel
+
+#print axioms finite_route_collapses
+#print axioms reverse_finite_route_is_impossible
+#print axioms generated_evidence_has_basis
+#print axioms strict_order_allows_groundless_regress
+
+end WaslFasl.PropositionAudit.RegressRepair
