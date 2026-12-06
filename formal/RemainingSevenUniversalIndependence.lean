@@ -15,7 +15,7 @@ def SpecialMotion (x : Bool) : Prop := x = true
 def BroadMotion (_ : Bool) : Prop := True
 
 theorem unique_first_hyle :
-    ∃! x : Bool, FirstHyle x := by
+    ∃ x : Bool, FirstHyle x ∧ ∀ y : Bool, FirstHyle y → y = x := by
   refine ⟨true, rfl, ?_⟩
   intro y hy
   exact hy
@@ -33,13 +33,16 @@ theorem special_motion_and_hyle_are_coextensive :
 theorem realized_item_can_lack_hyle :
     ∃ x, Realized x ∧ ¬ FirstHyle x := by
   refine ⟨false, True.intro, ?_⟩
-  decide
+  intro h
+  exact Bool.noConfusion h
 
 theorem broad_motion_can_lack_hyle_and_special_motion :
     ∃ x, BroadMotion x ∧ ¬ FirstHyle x ∧ ¬ SpecialMotion x := by
   refine ⟨false, True.intro, ?_, ?_⟩
-  · decide
-  · decide
+  · intro h
+    exact Bool.noConfusion h
+  · intro h
+    exact Bool.noConfusion h
 
 #print axioms unique_first_hyle
 #print axioms local_acceptance_condition
@@ -57,7 +60,10 @@ def Hyle (_ : Bool) : Prop := False
 
 theorem ground_irreflexive : ∀ x, ¬ Ground x x := by
   intro x h
-  cases x <;> simp [Ground] at h
+  rcases h with ⟨ha, hb⟩
+  cases x
+  · exact Bool.noConfusion hb
+  · exact Bool.noConfusion ha
 
 theorem ground_transitive :
     ∀ a b c, Ground a b → Ground b c → Ground a c := by
@@ -122,7 +128,8 @@ theorem true_judgment_still_reaches_external :
 theorem appearance_alone_does_not_force_externality :
     ∃ x, Appears x ∧ ¬ External x := by
   refine ⟨false, True.intro, ?_⟩
-  decide
+  intro h
+  exact Bool.noConfusion h
 
 #print axioms true_judgment_still_reaches_external
 #print axioms appearance_alone_does_not_force_externality
