@@ -8,7 +8,7 @@
     },
     "context": "WaslFasl.RemainingSevenFinalClosure.W10.Context",
     "goal": "WaslFasl.RemainingSevenFinalClosure.W10.Goal",
-    "proof": "WaslFasl.RemainingSevenFinalClosure.W10.proof",
+    "proof": "WaslFasl.RemainingSevenFinalClosure.W10.conditional_goal_from_assumed_bridge_fields",
     "recovery": "WaslFasl.RemainingSevenFinalClosure.W10.recovery",
     "conclusion": {
       "para_id": "1C7A820E",
@@ -41,14 +41,15 @@
       }
     },
     "review": {
-      "scope_matches_original": true,
+      "scope_matches_original": false,
       "premises_and_objections_checked": true,
       "coverage_and_branch_text_checked": true,
       "report": "review/remaining-seven-final-closure.md",
-      "scope_explanation": "الهدف يثبت وجود الهيولى الاولى الواحدة شرطا لكل متحقق مع سبقها الرتبي ولا يستبدل شرط الوجود بشرط قبول محلي",
+      "scope_explanation": "الصورنة تطابق شكل النتيجة لكنها تفترض جسور الانتقال داخل Context ولا تشتقها من مواد الكتاب السابقة لذلك لا تعد شهادة اغلاق للمنطوق الكلي",
       "premise_sources": "حد الشيء في الباب الاول تعريف 5 وحد الظهور في تعريف 9 والوصل 7 في موضوع القبول الاول والوصل 8.5 في الوحدة العددية والقضية 19 في تقدم الشرط رتبة",
       "objections_and_dependencies": "فحص نموذج HyleUniversal القديم واتضح انه يسقط بعد اثبات جسر قوة الظهور وحاملها الاول كما راجعت استعمالات الوصلين 11 و15 وصححت عناوينهما الى نتائج برهانيهما",
       "coverage_explanation": "الخطوة 9 تحصر انقطاع الجسر في الخروج عن حد الشيء او سلب صلوح التصور او قوة الظهور او قائمها او هوية القائم الاول او وحدة الهيولى وترد كل شق بمستنده السابق"
-    }
+    },
+    "certificate_status": "invalidated_as_universal_closure"
   }
 ]
