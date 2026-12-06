@@ -53,7 +53,8 @@ def patch(path):
     path=Path(path);tmp=path.with_suffix('.preliminary-prose.tmp')
     with ZipFile(path) as z:
         raw=z.read(DOC);after,report=document(raw)
-        assert document(after)[0]==after,'lexical pass not idempotent'
+        second,second_report=document(after)
+        assert second==after,('lexical pass not idempotent',second_report['revised'])
         a=parse(raw);b=parse(after)
         def structure(r):
             return [(x.tag,tuple(sorted((k,v) for k,v in x.attrib.items() if not(x.tag==W+'t' and k==SPACE))),None if x.tag==W+'t' else x.text) for x in r.iter()]
