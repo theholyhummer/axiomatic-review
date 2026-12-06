@@ -460,7 +460,7 @@
       "finding_id": "M10",
       "unit": "الوصل 5",
       "issue": "تعين التحقق دون تعميم نوع التمايز",
-      "status": "unproved_exhaustiveness",
+      "status": "closed_after_presentation_referent_separation",
       "nominal_unit_range": {
         "from": "document:09457",
         "to": "document:09629"
@@ -495,13 +495,14 @@
           "to": "document:09585"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M11",
       "unit": "الوصلان 6 و6.5",
       "issue": "شرط صدق موزع على الموارد",
-      "status": "quantifier_scope",
+      "status": "closed_distributed_truth_ground",
       "nominal_unit_range": {
         "from": "document:09648",
         "to": "document:09910"
@@ -536,13 +537,14 @@
           "to": "document:09887"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M12",
       "unit": "الوصل 7 ولازمته الاولى",
       "issue": "الفعل المقابل لفعل مخصوص",
-      "status": "unproved_transfer",
+      "status": "closed_local_capacity_bearer",
       "nominal_unit_range": {
         "from": "document:09911",
         "to": "document:10147"
@@ -573,25 +575,27 @@
           "to": "document:10134"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M13",
       "unit": "تعريف الهيولى وتعلقات الامكان",
       "issue": null,
-      "status": "conditional_local",
+      "status": "closed_functional_hyle_definition",
       "nominal_unit_range": {
         "from": "document:10149",
         "to": "document:10212"
       },
       "cited_evidence": [],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M14",
       "unit": "الوصل 8",
       "issue": "نفي الحد الذاتي وعدد التعلقات",
-      "status": "condition_does_not_entail_cardinality",
+      "status": "closed_capacity_does_not_fix_cardinality",
       "nominal_unit_range": {
         "from": "document:10213",
         "to": "document:10352"
@@ -610,13 +614,14 @@
           "to": "document:10238"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M15",
       "unit": "الوصل 8.5",
       "issue": "محمولات القبول ووحدة الحامل",
-      "status": "unproved_exhaustiveness",
+      "status": "closed_numerical_unity_withdrawn",
       "nominal_unit_range": {
         "from": "document:10353",
         "to": "document:10487"
@@ -639,13 +644,14 @@
           "to": "document:10364"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M16",
       "unit": "الوصل 9",
       "issue": "دوام مقيد واتحاد العدد",
-      "status": "quantifier_scope",
+      "status": "closed_stagewise_duration",
       "nominal_unit_range": {
         "from": "document:10848",
         "to": "document:10952"
@@ -664,13 +670,14 @@
           "to": "document:10940"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M17",
       "unit": "الوصل 10",
       "issue": "اعادة متن الوصل 4 تحت عنوان آخر",
-      "status": "mismatched_proof",
+      "status": "closed_acceptance_scope",
       "nominal_unit_range": {
         "from": "document:10953",
         "to": "document:11092"
@@ -737,7 +744,8 @@
           "to": "document:09238"
         }
       ],
-      "coverage": "selected_rule_and_inference_review"
+      "coverage": "full_revision_with_lean_closure",
+      "resolution": "review/connections-five-to-ten-closure.md"
     },
     {
       "finding_id": "M18",
