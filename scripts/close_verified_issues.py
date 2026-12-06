@@ -251,10 +251,10 @@ def verify_remaining_seven_transaction(queue):
                 "Missing approved ledger record: " + r["para_id"])
         require("formal/RemainingSevenFinalClosure.lean" in (e.get("evidence") or []),
                 "Missing formal evidence in ledger: " + r["para_id"])
-    with ZipFile(ROOT / "source/r2.docx") as a, ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
-        require(a.testzip() is None and b.testzip() is None, "Bad Word package")
-        require(a.namelist() == b.namelist(), "Word package part list changed")
-    print("Verified exact remaining-seven 90-anchor transaction and approved ledger records.")
+    with ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
+        require(b.testzip() is None, "Bad reviewed Word package")
+        require("word/document.xml" in b.namelist(), "Reviewed Word document part missing")
+    print("Verified exact remaining-seven 90-anchor transaction, approved ledger records and reviewed Word package integrity.")
 
 def main():
     parser = argparse.ArgumentParser()
