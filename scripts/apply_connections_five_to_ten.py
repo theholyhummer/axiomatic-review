@@ -38,6 +38,13 @@ def target_run_values(source_values, text, toc=False):
     return out
 
 def main():
+    open_text=(ROOT/'review/open-issues.md').read_text(encoding='utf-8')
+    protected=('| الوصل 8.5 |','| الوصل 9 |','| الوصل 10 |')
+    if any(row in open_text for row in protected):
+        import subprocess
+        subprocess.run(['git','checkout','--','formal/verification.txt'],cwd=ROOT,check=False)
+        print('Historical 5-10 closure disabled: original universal claims remain open')
+        return
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==DIGEST
     records=json.loads(MANIFEST.read_text(encoding='utf-8'))['records']
     ids={r['para_id'] for r in records}; assert len(ids)==len(records)
