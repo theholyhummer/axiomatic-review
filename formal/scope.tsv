@@ -1424,3 +1424,6 @@ WaslFasl.RemainingConnectionIndependence.wasl10_appearance_condition_does_not_en
 WaslFasl.RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source	3DCCD111 7CFDB457 49F7C698 418A9833	الشرط البنيوي لمنع التناقض يجامع فرض مصدر خارجي مستقل
 WaslFasl.RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject	4325FCFD 2C9E13D5	ثبوت حامل ثابت معين لا يستلزم انفراده بكل حمل ثابت في الوصل ٢٣
 Q23 connection cycle-only dependency repair	4325FCFD 20B493F4 3DA38C0D 38CF1E75 37F76E0A 63C8AA0C 39B5E4C1	سحب امتناع التسلسل المفتوح من فروع المادة والصورة والاكتفاء بالدور القوامي الصارم او حد الماهية
+WaslFasl.Q5DerivativeBoundary.derivative_intermediary_is_a_third_case	3957353D 29F2C22E 61102A3D	فرع الواسطة المشتقة ثالث بين الاستقلال المطلق وفقد جهة الاعطاء
+WaslFasl.Q5DerivativeBoundary.derivative_branch_can_persist_without_basis	61102A3D 57E45294 6D40DFB0	تكرار الاستمداد المشتق يجامع سلسلة فعلية صارمة بلا اصل
+Q5 cycle-only dependency cleanup	057BA3F7 7F6FD4CA 6998B733 4F469AA1	الدورات المحلية تغلق بامتناع الدور القوامي ولا تستعمل منع التسلسل المطلق
