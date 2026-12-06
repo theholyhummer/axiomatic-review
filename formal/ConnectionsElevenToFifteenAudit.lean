@@ -110,6 +110,29 @@ end W147
 
 namespace W15
 
+structure DirectedPotency (Bearer Act : Type) where
+  bearer : Bearer
+  endpoint : Act
+
+def SpecialMotionRelation {Bearer Act : Type} (p : DirectedPotency Bearer Act) (a : Act) : Prop :=
+  a = p.endpoint
+
+theorem directed_potency_has_special_motion_relation
+    {Bearer Act : Type} (p : DirectedPotency Bearer Act) :
+    ∃ a, SpecialMotionRelation p a :=
+  ⟨p.endpoint, rfl⟩
+
+theorem directed_endpoint_does_not_entail_actualized_endpoint :
+    ∃ (p : DirectedPotency Unit Bool) (actualized : Bool → Prop),
+      SpecialMotionRelation p p.endpoint ∧ ¬ actualized p.endpoint := by
+  refine ⟨⟨(), true⟩, fun _ => False, rfl, ?_⟩
+  exact id
+
+theorem special_motion_relation_retains_its_bearer
+    {Bearer Act : Type} (p : DirectedPotency Bearer Act) :
+    ∃ b, b = p.bearer ∧ ∃ a, SpecialMotionRelation p a :=
+  ⟨p.bearer, rfl, p.endpoint, rfl⟩
+
 theorem positive_potency_can_exist_without_actualized_motion :
     ∃ (hyle potency actualMotion : Bool → Prop),
       (∀ x, hyle x → potency x) ∧
@@ -136,6 +159,9 @@ end W15
 #print axioms W14.distinct_actual_ground_can_exist_without_self_priority
 #print axioms W145.a_result_depending_on_an_open_premise_does_not_establish_that_premise
 #print axioms W147.failed_proof_routes_do_not_entail_nonexistence
+#print axioms W15.directed_potency_has_special_motion_relation
+#print axioms W15.directed_endpoint_does_not_entail_actualized_endpoint
+#print axioms W15.special_motion_relation_retains_its_bearer
 #print axioms W15.positive_potency_can_exist_without_actualized_motion
 #print axioms W15.irreflexivity_does_not_exclude_an_unending_chain
 
