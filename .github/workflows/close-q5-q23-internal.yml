@@ -4,12 +4,15 @@ on:
     branches: [main]
     paths:
       - 'formal/Q5Q23InternalClosure.lean'
-      - 'formal/scope.tsv'
       - 'review/q5-q23-internal-closure.json'
       - 'review/q5-q23-internal-closure.md'
       - 'scripts/apply_q5_q23_internal_closure.py'
       - '.github/workflows/close-q5-q23-internal.yml'
   workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 jobs:
