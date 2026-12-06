@@ -148,9 +148,11 @@ theorem criterion_countermodel_refutes_miracle_entailment
   intro entails
   exact miracleFails (entails criterionHolds)
 
-theorem miracle_internal_external_division (Internal : Prop) [Decidable Internal] :
+theorem miracle_internal_external_division (Internal : Prop) [decision : Decidable Internal] :
     Internal ∨ ¬ Internal := by
-  exact if h : Internal then Or.inl h else Or.inr h
+  cases decision with
+  | isTrue h => exact Or.inl h
+  | isFalse h => exact Or.inr h
 
 /-- Obligation 13: multiplicity/independence of reports does not alone entail
 truth whenever there is a model preserving those report-conditions and
