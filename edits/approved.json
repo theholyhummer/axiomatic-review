@@ -92081,21 +92081,23 @@
     "locator": "document:10215",
     "para_id": "31747FAA",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "(ليس من جهة الفعل)",
-        "new": "المقصود سلب استخراج الحد الذاتي من مجرد القابلية لا إثبات عدد لا متناه من الافعال او التعلقات"
+        "new": "ليس من جهة الفعل بل بمعنى انتفاء الحد الذاتي المانع عن تعلقات القبول"
       }
     ],
     "evidence": [
       "document:10215",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92208,21 +92210,23 @@
     "locator": "document:10238",
     "para_id": "6C0DA4A7",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت11* لا التناهي الإمكاني اسم بعدي لثبوت عدم الحد الذاتي في القبول بعد البرهان ولا يعمل مقدمة فيه، وسيثبت بالخلف بعد ثبوت ت10: لنفرض أن اللفظ لا يصح بعد ثبوت سلب الحد الذاتي عن القبول (هذا هو فرض الخلف لنقيض المطلوب)، فإن أُريد به حصول أفراد فعلية غير متناهية فقد تبدل الموضوع من القبول إلى الفعل (بالاستناد إلى م3)، وإن أُريد به عدم حصر التعلقات بحد ذاتي فقد ثبت الاسم (حصر)، وإن مُنع كل اسم مع بقاء المعنى بقي المعنى المبرهن وسقط النزاع اللفظي.",
-        "new": "ت11* لا التناهي الامكاني في هذا الموضع اسم لنفي حد ذاتي ثبت بدليل مستقل ولا يعمل نفس لفظ القابلية دليلا على هذا النفي ولا يساوي لا تناهيا فعليا"
+        "new": "ت11* لا التناهي الإمكاني اسم بعدي لانتفاء الحد الذاتي المانع في قبول الهيولى بعد البرهان ولا يعني حصول صور غير متناهية بالفعل ولا يعمل الاسم مقدمة في إثبات نفسه"
       }
     ],
     "evidence": [
       "document:10238",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92715,12 +92719,12 @@
     "locator": "document:10351",
     "para_id": "256ACD20",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اللفظ لا تناهي امكاني اسم لاحق لنتيجة مبرهنة هي عدم الحد الذاتي المانع في قبول الهيولى، فلا يعمل مقدمة ولا يلزم من رفض الاسم رفض المعنى، والهيولى لا تُستعمل هنا بمعنى مادة طبيعية متعينة بصورة،",
-        "new": "تنبيه: لفظ لا تناهي إمكاني لا يعمل مقدمة في هذا الوصل. المثبت أن مجرد القابلية لا يعين حدا ذاتيا مانعا بعينه، ولا يكفي في المقابل لسلب كل حد مانع ممكن (بالاستناد إلى البرهانين الأول والثاني). فإذا ثبت سلب كل حد بدليل مستقل سمي ذلك لا تناهيا إمكانيا بالمعنى الاصطلاحي، ولا يلزم منه لا تناه فعلي (بالاستناد إلى ت11 والبرهان الثالث)."
+        "new": "تنبيه لا تناهي الهيولى في هذا الوصل إمكاني لا فعلي ومعناه انتفاء الحد الذاتي المانع في جهة القبول الأول ودليله أن حد الهيولى السابق يثبت قبول كل صورة بالأعم على البدل ففرض جهة ذاتية تمنع بعض تلك الصور يثبت قبول الصورة وسلب قبولها في الجهة نفسها ولا يستعمل اسم لا تناهي مقدمة ولا يستخرج منه اجتماع صور غير متناهية بالفعل"
       },
       {
         "run": 2,
@@ -92776,10 +92780,12 @@
     "evidence": [
       "document:10351",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93366,12 +93372,12 @@
     "locator": "document:10214",
     "para_id": "6534C781",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "الهيولي",
-        "new": "مجرد جهة القبول لا يثبت حدا ذاتيا مانعا لتعلقاتها ولا يثبت من ذلك لا تناه فعلي للتعلقات"
+        "new": "الهيولى الأولى لا متناهية من جهة الإمكان لأن تعلقاتها لا متناهية"
       },
       {
         "run": 2,
@@ -93387,10 +93393,12 @@
     "evidence": [
       "document:10214",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93887,12 +93895,12 @@
     "locator": "document:10327",
     "para_id": "1EF7EE07",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ل: يقال قبول كل صورة بالأعم يثبت صورة جامعة. الجواب: القبول العام جهة استعداد، و",
-        "new": "اعتراض ل: يقال قبول كل صورة بالأعم يثبت صورة جامعة. الجواب: عموم قبول كل صورة ليس مقدمة ثابتة بمجرد ت6 بعد التصحيح (بالاستناد إلى ت6 والنتيجة المصححة). فإذا قدم عموم مستقل فبحث لوازمه يتبع دليله، ولا يثبت من أصل القابلية وحده."
+        "new": "اعتراض ل: يقال قبول كل صورة بالأعم يثبت صورة جامعة. الجواب: العموم في ت6 عموم الصلوح القبولي للصور على البدل لا صورة واحدة جامعة حاصلة بالفعل"
       },
       {
         "run": 2,
@@ -93908,22 +93916,24 @@
     "evidence": [
       "document:10327",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10316",
     "para_id": "25865E2A",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أ",
-        "new": "اعتراض أ: يقال لا التناهي الإمكاني مصادرة. الجواب: النتيجة المصححة لا تثبت لا تناهيا من مجرد القابلية، بل تمنع استعمال الاسم قبل دليل مستقل على سلب كل حد ذاتي (بالاستناد إلى ت11 والبرهان الأول)."
+        "new": "اعتراض أ: يقال لا التناهي الإمكاني مصادرة. الجواب: الاسم لا يعمل مقدمة بل يثبت أولا انتفاء الحد الذاتي المانع من ت6 وت9 ثم يسمى هذا الثبوت لا تناهيا إمكانيا بحسب ت11"
       },
       {
         "run": 2,
@@ -93954,22 +93964,24 @@
     "evidence": [
       "document:10316",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10346",
     "para_id": "39AE1AA2",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أج:",
-        "new": "اعتراض أج: يقال إذا لم تحص التعلقات فلا تعرف لا تناهيها. الجواب: صحيح أن مجرد القابلية لا يكفي (بالاستناد إلى البرهانين الأول والثاني). ولا يثبت عدم الحصر إلا بدليل يستوفي الحدود المانعة، وهو خارج القدر المثبت هنا."
+        "new": "اعتراض أج: يقال إذا لم تحص التعلقات فلا تعرف لا تناهيها. الجواب: لا يحتاج سلب الحد الذاتي إلى إحصاء المتعلقات لأن فرض الحد يعطي متعلقا ممنوعا بينما ت6 يعمه بالقبول"
       },
       {
         "run": 2,
@@ -93980,10 +93992,12 @@
     "evidence": [
       "document:10346",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94051,21 +94065,23 @@
     "locator": "document:10318",
     "para_id": "102D2083",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ج: يقال أقبل الهيولى قابلة بالأعم ولا أقبل سلب الحد الذاتي. الجواب: القابلة بالأعم إما لها حد يمنع بعض التعلقات أو لا حد لها (حصر)، فإن ثبت الحد بطلت العمومية الأولى، وإن سُلب الحد ثبت المطلوب (بالاستناد إلى البرهان الأول).",
-        "new": "اعتراض ج: يقال أقبل القابلية بالأعم ولا أقبل سلب الحد الذاتي. الجواب: هذا متسق مع النتيجة المصححة؛ القابلية وحدها لا تثبت سلب كل حد، ومن يدعي السلب يحتاج حصر الحدود المانعة وإبطالها استقلالا (بالاستناد إلى البرهان الأول)."
+        "new": "اعتراض ج: يقال أقبل القابلية بالأعم ولا أقبل سلب الحد الذاتي. الجواب: إذا حفظ حد الهيولى في لازمة التعريف 2 بوصفها قابلة لكل صورة بالأعم فإثبات حد ذاتي يمنع صورة بالأعم يثبت قبولها وسلب قبولها في جهة القبول نفسها"
       }
     ],
     "evidence": [
       "document:10318",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94166,12 +94182,12 @@
     "locator": "document:10338",
     "para_id": "3967869A",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ث: يقال الحكم كله لفظي. الجواب: احذف لفظ لا تناهي ويبقى المعنى: لا حد ذاتي مانع لقبول الهيولى، فإن أثبت ال",
-        "new": "اعتراض ث: يقال الحكم كله لفظي. الجواب: القدر البرهاني هنا غير لفظي: تعريف القابلية وحده لا يعين حدا مانعا ولا يسلب جميع الحدود الممكنة، وأي زيادة على ذلك تحتاج مادة مستقلة (بالاستناد إلى البرهانين الأول والثاني)."
+        "new": "اعتراض ث: يقال الحكم كله لفظي. الجواب: يحذف لفظ لا تناهي ويبقى الحكم البرهاني أن ما يصدق عليه حد الهيولى القابل لكل صورة بالأعم لا يثبت في ذاته ما يمنع بعض تلك الصور من جهة القبول نفسها"
       },
       {
         "run": 2,
@@ -94187,10 +94203,12 @@
     "evidence": [
       "document:10338",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94296,21 +94314,23 @@
     "locator": "document:10333",
     "para_id": "366CF4C8",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ص: يقال التعلقات غير المتناهية ذهنية. الجواب: ذهنيتها من حيث المفهوم، وصدقها يرجع إلى عدم حد ذاتي في الموضوع القابل (بالاستناد إلى البرهان الثاني).",
-        "new": "اعتراض ص: يقال التعلقات غير المتناهية ذهنية. الجواب: لا يحكم الوصل بعد التصحيح بغير تناهي التعلقات من مجرد القابلية (بالاستناد إلى النتيجة المصححة). صدق أي حكم بعدم الحد يتوقف على دليله المستقل ومورده."
+        "new": "اعتراض ص: يقال التعلقات غير المتناهية ذهنية. الجواب: المفهوم ذهني وأما الحكم المقصود فهو انتفاء الحد الذاتي المانع في موضوع القبول بحسب حد الهيولى ولا يلزم منه تحقق المتعلقات بالفعل"
       }
     ],
     "evidence": [
       "document:10333",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94379,12 +94399,12 @@
     "locator": "document:10345",
     "para_id": "212C405E",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أب:",
-        "new": "اعتراض أب: يقال لا نهاية التعلقات تحتاج كل متعلق مفصلا. الجواب: دعوى لا النهاية ليست نتيجة هذا الوصل بلا دليل سلب الحد؛ فإذا أقيم ذلك الدليل كان المطلوب سلب الحصر لا تعداد الأفراد (بالاستناد إلى ت11)."
+        "new": "اعتراض أب: يقال لا نهاية التعلقات تحتاج كل متعلق مفصلا. الجواب: المطلوب سلب الحد الذاتي المانع لا إحصاء الصور فردا فردا لأن الحد المفروض نفسه يختار صورة يمنعها فيناقض عموم ت6"
       },
       {
         "run": 2,
@@ -94405,10 +94425,12 @@
     "evidence": [
       "document:10345",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94505,21 +94527,23 @@
     "locator": "document:10279",
     "para_id": "6C65DAD3",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "15 وبعد ثبوت هذا يقال تعلقاتها لا متناهية من جهة الإمكان بالاسم البعدي لا بالمقدمة (بالاستناد إلى ت11).",
-        "new": "15 إذا أقيم لاحقا دليل مستقل على سلب كل حد ذاتي جاز تسميته لا تناهيا إمكانيا بالمعنى الاصطلاحي في ت11، ولا ينتج ذلك لا تناهيا فعليا (بالاستناد إلى ت11 والخطوة 14)."
+        "new": "15 وهذا هو مقدار لا التناهي الإمكاني في ت11 ولا يستلزم عددا لا متناهيا من الصور الحاصلة بالفعل"
       }
     ],
     "evidence": [
       "document:10279",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94688,12 +94712,12 @@
     "locator": "document:10278",
     "para_id": "4C1BAEB0",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "14 ",
-        "new": "14 الفروع السابقة تبين قصور بعض صور الحصر، ولا تثبت سلب كل حد ممكن ما لم يستوف حصر الحدود المانعة استقلالا (بالاستناد إلى الخطوات 4 إلى 13)."
+        "new": "14 فثبت أن تعلقات إمكان هـ لا تنحصر بحد ذاتي مانع"
       },
       {
         "run": 2,
@@ -94709,10 +94733,12 @@
     "evidence": [
       "document:10278",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94953,21 +94979,23 @@
     "locator": "document:10259",
     "para_id": "480B38E6",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "17 إذن كل فرض لحد ذاتي مانع في هـ يوجب إما تعيناً نوعياً بالفعل، أو حداً مخصصاً ذاتياً، أو سلباً بلا موضوع، أو عدماً محضاً ذا فصل، أو شرطاً خارجاً سُمي ذاتياً (بالاستناد إلى الخطوات 5 إلى 16).",
-        "new": "17 الفروع المفحوصة تبطل صورا معينة من الحد عند ضم فروضها، لكنها لا تستوعب كل حد ذاتي ممكن لمجرد تعريف القابلية (بالاستناد إلى الخطوات 5 إلى 16)."
+        "new": "17 إذن كل ما يصدق عليه حد الهيولى الأولى في ت6 يسلب عنه الحد الذاتي المانع في جهة القبول الأول"
       }
     ],
     "evidence": [
       "document:10259",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95329,21 +95357,23 @@
     "locator": "document:10317",
     "para_id": "2ED72EDA",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ب: يقال كل لا تناهٍ يستلزم أفراداً فعلية لا نهاية لها. الجواب: هذا تفسير للفعلية لا للقبول، وقد أبطل البرهان الثالث لزوم الفعلية لأن حصول الأحوال بالفعل يعين الهيولى فعلاً (بالاستناد إلى البرهان الثالث).",
-        "new": "اعتراض ب: يقال كل لا تناه يستلزم أفرادا فعلية لا نهاية لها. الجواب: حتى مع ثبوت سلب الحد بدليل مستقل لا يلزم منه حصول أفراد غير متناهية بالفعل، لأن الإمكان غير الفعل (بالاستناد إلى البرهان الثالث)."
+        "new": "اعتراض ب: يقال كل لا تناه يستلزم أفرادا فعلية لا نهاية لها. الجواب: لا التناهي هنا سلب الحد الذاتي عن جهة القبول لا حصول المتعلقات بالفعل وت6 يثبت القبول بالأعم لا الفعل"
       }
     ],
     "evidence": [
       "document:10317",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95392,42 +95422,46 @@
     "locator": "document:10242",
     "para_id": "1DDA0D02",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "البرهان الأول في إثبات عدم الحد الذاتي المانع قبل تسمية ذلك لا تناهياً:",
-        "new": "البرهان الأول: اختبار إمكان استخراج سلب الحد الذاتي من مجرد القابلية:"
+        "new": "البرهان الأول في إثبات عدم الحد الذاتي المانع من حد الهيولى السابق"
       }
     ],
     "evidence": [
       "document:10242",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10295",
     "para_id": "4CB8D1E6",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "7 إذن ثبوت هـ كهيولى أولى يقتضي تعيناً قبولياً عاماً لا فصلاً نوعياً ولا صفة مانعة (بالاستناد إلى الخطوات 2 إلى 6).",
-        "new": "7 إذن وجود موضوع قبول في المورد يثبت تعينا وظيفيا لذلك الموضوع، ولا يثبت من ذاته قبولا غير محدود ولا وحدة عددية ولا أولية مطلقة (بالاستناد إلى الخطوات 2 إلى 6)."
+        "new": "7 إذن ثبوت هـ كهيولى أولى يقتضي تعينا قبوليا عاما بلا فصل نوعي بالفعل ولا صفة ذاتية مانعة لبعض الصور بالأعم"
       }
     ],
     "evidence": [
       "document:10295",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95793,21 +95827,23 @@
     "locator": "document:10314",
     "para_id": "5E6A4091",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "ثبت أولاً عدم الحد الذاتي المانع في قبول الهيولى، وثبت ثانياً أن تعلقات إمكانها لا تنحصر بحد ذاتي، وثبت ثالثاً أن ذلك لا يستلزم حصول أحوال أو صور غير متناهية بالفعل، وثبت رابعاً أن للهيولى تعيناً قبولياً عاماً هو عين موضوعيتها القابلة لا فصل نوعي بالفعل ولا صفة مانعة، وثبت خامساً أن الإمكان لازم انتزاعي لها لا عينها؛ فالقضية النهائية: الهيولى الأولى من حيث هي جوهر بالقوة وموضوع تعلقات الإمكان لا تضع ذاتها حداً مانعاً لبعض التعلقات الإمكانية دون بعض، وهذا الثبوت يسمى بعد البرهان لا تناهياً إمكانياً، ومعناه سلب التناهي الذاتي عن القبول لا إثبات صور فعلية غير متناهية.",
-        "new": "إذن ثبت أن مجرد جهة القبول لا تعين حدا ذاتيا مانعا بعينه، ولا تثبت في الوقت نفسه سلب كل حد ذاتي ممكن (بالاستناد إلى البرهانين الأول والثاني). كما أن سلب حد معين أو حتى سلب الحدود بدليل مستقل لا يستلزم حصول صور غير متناهية بالفعل (بالاستناد إلى البرهان الثالث). فعدد التعلقات وحدودها يحتاجان مادة مستقلة عن مجرد تعريف القابلية."
+        "new": "ثبت عدم الحد الذاتي المانع في قبول الهيولى من عموم قبول الصور بالأعم الداخل في حدها الناقص وثبت أن تعلقات إمكانها لا تنحصر بحد ذاتي وأن هذا لا يستلزم حصول صور غير متناهية بالفعل فالقضية النهائية أن الهيولى الأولى لا متناهية من جهة الإمكان بهذا المعنى لا من جهة الفعل"
       }
     ],
     "evidence": [
       "document:10314",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96111,21 +96147,23 @@
     "locator": "document:10264",
     "para_id": "26A457F5",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "البرهان الثاني في أن تعلقات الإمكان لا تنحصر بحد ذاتي:",
-        "new": "البرهان الثاني: اختبار دعوى أن التعلقات لا تنحصر بحد ذاتي:"
+        "new": "البرهان الثاني في أن تعلقات الإمكان لا تنحصر بحد ذاتي مانع"
       }
     ],
     "evidence": [
       "document:10264",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96163,12 +96201,12 @@
     "locator": "document:10349",
     "para_id": "05B1584F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أو:",
-        "new": "اعتراض أو: يقال قبولها لكل صورة يقتضي تعاقبا فعليا غير متناه. الجواب: عموم القبول غير مثبت من مجرد القابلية في هذا الوصل (بالاستناد إلى ت6 والنتيجة المصححة). وعلى فرض ثبوته لا يساوي التعاقب الفعلي، لأن الانتقال إلى الفعل يحتاج شروطه الخاصة."
+        "new": "اعتراض أو: يقال قبولها لكل صورة يقتضي تعاقبا فعليا غير متناه. الجواب: القبول بالأعم صلوح على البدل ولا يستلزم حصول الصور أو تعاقبها بالفعل"
       },
       {
         "run": 2,
@@ -96179,10 +96217,12 @@
     "evidence": [
       "document:10349",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96870,12 +96910,12 @@
     "locator": "document:10233",
     "para_id": "23CE06B5",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت6 الهيولى جوهر بالقوة قابل لكل صورة بالأعم من غير تعين نوعي بالفعل ",
-        "new": "ت6: الهيولى في هذا الوصل موضوع قبول في مورد تغير معين، ولا يتضمن هذا الحد وحده أنه يقبل كل صورة ممكنة أو أن تعلقاته غير محدودة (بالاستناد إلى الوصل 7، الخطوة 23)."
+        "new": "ت6 الهيولى بالحد الناقص جوهر بالقوة قابل لكل صورة بالأعم من غير تعين نوعي بالفعل بحسب لازمة التعريف 2"
       },
       {
         "run": 2,
@@ -96891,10 +96931,12 @@
     "evidence": [
       "document:10233",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97151,12 +97193,12 @@
     "locator": "document:10263",
     "para_id": "17E09E5F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "21 وبعد ثبوت 20 يسمى هذا لا تناهياً إمكانياً لا من حيث الفعل",
-        "new": "21 لا يسمى القبول لا متناهيا إمكانيا إلا بعد دليل مستقل يستوفي سلب كل حد ذاتي مانع، فلا يعمل الاسم مقدمة في هذا البرهان (بالاستناد إلى ت11 والخطوة 20)."
+        "new": "21 ويسمى هذا بعد البرهان لا تناهيا إمكانيا بحسب ت11 من غير نقل الحكم إلى لا تناه فعلي"
       },
       {
         "run": 2,
@@ -97172,10 +97214,12 @@
     "evidence": [
       "document:10263",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97835,21 +97879,23 @@
     "locator": "document:10246",
     "para_id": "6B79D136",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "4 لنفرض نقيض المطلوب الأول: في هـ حد ذاتي مانع يخصص قبولها لبعض الأحوال دون بعض فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "4 لنفرض أن مجرد ثبوت القابلية يكفي لإثبات سلب كل حد ذاتي مانع عنها (فرض اختبار)."
+        "new": "4 لنفرض نقيض المطلوب الأول: في هـ حد ذاتي مانع يخصص قبولها لبعض الصور بالأعم دون بعض"
       }
     ],
     "evidence": [
       "document:10246",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97922,21 +97968,23 @@
     "locator": "document:10268",
     "para_id": "12C3D624",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "4 لنفرض نقيض المطلوب: تعلقات هـ الإمكانية محصورة بحد ذاتي فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "4 لنفرض أن مجرد القابلية يثبت أن التعلقات غير محصورة بكل حد ذاتي ممكن (فرض اختبار)."
+        "new": "4 لنفرض أن تعلقات هـ الإمكانية محصورة بحد ذاتي مانع"
       }
     ],
     "evidence": [
       "document:10268",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98050,21 +98098,23 @@
     "locator": "document:10262",
     "para_id": "167A5045",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "20 ثبت عدم الحد الذاتي في قبول هـ، أعني سلب كل جهة ذاتية تمنع بعض التعلقات من حيث ذاتها (بالاستناد إلى ت10).",
-        "new": "20 إذن لا يثبت من مجرد القابلية سلب كل حد ذاتي، وإنما يثبت أن القابلية وحدها لا تعين حدا مانعا بعينه (بالاستناد إلى الخطوات 4 إلى 19)."
+        "new": "20 وثبت أن هذا السلب مستخرج من عموم القبول الداخل في حد الهيولى السابق لا من لفظ القابلية المجرد"
       }
     ],
     "evidence": [
       "document:10262",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -99692,63 +99742,63 @@
     "locator": "document:19739",
     "para_id": "43D1338D",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "م8 الفِعْل المحدود لا يستنفد أصل القابلية المطلقة واثباته بالخلف: لنفرض فعلاً محدوداً يستنفد أصل القابلية المطلقة (هذا هو فرض الخلف لنقيض المطلوب)؛ فإن بقي محدوداً بقي خارج حده وجوه قبول لا تدخل في حد فِعْله، وإن لم يبق خارج حده وجه قبول صار غير محدود من جهة الاستنفاد (حصر)، وإن جمع الحد وعدم الحد لزم اجتماع الإثبات والسلب (وهذا يخالف م1 ووصل 7 ووصل 8).",
-        "new": "م8 حصول فعل مخصوص لا يثبت بذاته بقاء حامل القابلية بعده ولا فناءه. الفرق بين محدودية الفعل ومطلق القابلية يمنع مساواة المفهومين ولا يثبت استمرار مصداق الحامل عبر الرتبتين من غير جسر بقاء مستقل"
+        "new": "م8 حصول فعل مخصوص يرفع الاستعداد الخاص لذلك الفعل ولا يرفع أصل قابلية عين الهيولى الأولى لأن الوصل 9 يثبت دوام عين الهيولى الواحدة بالعدد في مجال الوجود الممكن المتغير والوصل 8 يثبت جهة قبولها من حيث الهيولى"
       }
     ],
     "evidence": [
       "document:19739",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:19733",
     "para_id": "483D76F7",
     "status": "approved",
-    "kind": "connections_21_25_audit",
-    "runs": [
-      {
-        "run": 1,
-        "old": "م2 الدور والتسلسل في ما به القوام محالان (القضية 5).",
-        "new": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية 5 القسم الاول واما التسلسل غير المنتهي فلا يبطل لمجرد لا نهايته وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
-      }
-    ],
+    "kind": "connections_8_21_closure",
+    "runs": [],
     "evidence": [
       "document:19733",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:19809",
     "para_id": "6116E0E1",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "37 إذن حصول الفِعْل يرفع الاستعداد الخاص لذلك الفِعْل ويبقي أصل القابلية (بالاستناد إلى الخطوة 18 إلى 36).",
-        "new": "37 ثبت ان الاستعداد الخاص لذلك الفعل يرتفع بحصوله. واما بقاء اصل القابلية فيحتاج زيادة على ذلك الى ثبوت بقاء الحامل نفسه بعد الفعل وعدم زوال جهة القبول معه"
+        "new": "37 ثبت أن الاستعداد الخاص لذلك الفعل يرتفع بحصوله وأن عين الهيولى الأولى تبقى بحسب الوصل 9 فيبقى أصل قابليتها بحسب حد الهيولى والوصل 8"
       }
     ],
     "evidence": [
       "document:19809",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -99879,12 +99929,12 @@
     "locator": "document:19899",
     "para_id": "065D8E29",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "الجواب:",
-        "new": "الجواب قيام العرض بغيره لا يثبت وحده انتهاء كل قيام الى جوهر باق ولا يثبت بقاء حامل القبول بعد الفعل. فان اريد رد الدور الصارم بين العرض وحامله لزم اتحاد جهة التوقف بحسب القضية 5 وان اريد اصل نهائي لزم تحقق شرط تمام ما به القوام المنجز"
+        "new": "الجواب قيام العرض بغيره لا يستعمل هنا لإثبات بقاء الحامل بعد الفعل لأن بقاء عين الهيولى الأولى ثابت مستقلا بالوصل 9 ووحدة موضوع القبول الأول ثابتة بالوصل 8.5"
       },
       {
         "run": 2,
@@ -99895,10 +99945,12 @@
     "evidence": [
       "document:19899",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100281,12 +100333,12 @@
     "locator": "document:19927",
     "para_id": "50A0DCAD",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "العرض حُذف من أصل حصر المادة النوعية لأنَّ موضوع الوصل هو المادة النوعية وهي بحسب",
-        "new": "تنبيه نتيجة ارتفاع الاستعداد الخاص بعد حصول فعله ثابتة في جهة ذلك الاستعداد اما بقاء اصل القابلية في عين الحامل بعد الفعل فليس نتيجة من محدودية الفعل وحدها ويحتاج برهان بقاء الحامل. وكذلك المادة النوعية اذا اثبتت جهة قبول نوعي فلا يستخرج من ذلك بقاء جوهر بعينه ما لم يثبت حاملها. ولا يستعمل نفي الدور دليلا على نفي كل تسلسل"
+        "new": "تنبيه ارتفاع الاستعداد الخاص بعد حصول فعله لا يرفع أصل القابلية لأن الحامل المقصود هو عين الهيولى الأولى الواحدة بالعدد الباقية بحسب الوصل 9 ومادة النوعية تثبت في جهة التقييد اللاحق مع بقاء أصل القبول فلا يعتمد هذا الوصل على استنتاج بقاء الحامل من محدودية الفعل وحدها"
       },
       {
         "run": 2,
@@ -100332,10 +100384,12 @@
     "evidence": [
       "document:19927",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100384,21 +100438,23 @@
     "locator": "document:19793",
     "para_id": "594AB5DB",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_8_21_closure",
     "runs": [
       {
         "run": 1,
         "old": "21 رفع أصل القابلية يجعل فعلاً محدوداً مستنفِداً لقابلية مطلقة فيلزم مساواة المحدود للمطلق في جهة الاستنفاد (وهذا يخالف م8).",
-        "new": "21 رفع اصل القابلية بعد حصول الفعل لا يلزم منه ان الفعل المحدود صار عين القابلية المطلقة. هذا الفرع يبدل حكم بقاء الحامل بحكم في سعة الفعل ولا يثبت الخلف من م8 وحدها"
+        "new": "21 رفع أصل القابلية مع بقاء عين الهيولى الأولى يناقض حدها من جهة القبول بينما الوصل 9 يثبت بقاء عين الحامل عبر المراحل فالحاصل بالفعل يرفع استعداده الخاص ولا يرفع أصل القابلية"
       }
     ],
     "evidence": [
       "document:19793",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -103960,6 +104016,382 @@
     ],
     "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
     "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10248",
+    "para_id": "5008BDFD",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إن كان جهة ثبوتية في ذات هـ فهذه ",
+        "new": "6 إذن يلزم من فرض الحد صورة بالأعم ص تكون من حيث حد الهيولى مما يقبله هـ ويكون هـ من حيث الحد الذاتي المانع غير قابل لها"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "إما فصل نوعي بالفعل، وإما تعين قبولي عام، وإما حد مانع زائد (حصر).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10248",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10276",
+    "para_id": "4169A2BD",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن حصر التعلقات الإمكانية بالذات يرجع إلى حد ذاتي مانع، أو شرط خارج، أو حكم بلا معيار (بالاستناد إلى الخطوات 5 إلى 11).",
+        "new": "12 إذن الحصر بشرط خارج لا يكون حدا ذاتيا في الهيولى والحصر الذاتي يرجع إلى الحد المانع المردود"
+      }
+    ],
+    "evidence": [
+      "document:10276",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:19752",
+    "para_id": "403EB67E",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت4 الهيولى الأولى واحدة من جهة القبول الأول (الوصل 8.5).",
+        "new": "ت4 الهيولى الأولى واحدة بالعدد من جهة القبول الأول بحسب الوصل 8.5 وتدوم عينها في مجال الوجود الممكن المتغير بحسب الوصل 9"
+      }
+    ],
+    "evidence": [
+      "document:19752",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10253",
+    "para_id": "4E2BD5C7",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 إن كان الحد سلباً معيناً في ذات هـ أعني لا تقبل ص دون س، فهذا السلب إما قائم بذات هـ، وإما قائم بشرط خارج، وإما بلا موضوع (حصر).",
+        "new": "11 وهذا يخالف م1"
+      }
+    ],
+    "evidence": [
+      "document:10253",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10254",
+    "para_id": "02B50D10",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إن قام بذات هـ صار حداً ذاتياً مخصصاً فيرجع إلى 6 إلى 10 (بالاستناد إلى ت9).",
+        "new": "12 فلا يثبت في هـ حد ذاتي مانع لبعض الصور بالأعم مع حفظ حد الهيولى"
+      }
+    ],
+    "evidence": [
+      "document:10254",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10255",
+    "para_id": "76C2C326",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 إن قام بشرط خارج لم يكن ذاتياً في هـ",
+        "new": "13 وإذا كان المانع من شرط خارج لم يكن حدا ذاتيا في هـ بحسب ت9"
+      },
+      {
+        "run": 2,
+        "old": " إنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "شرطاً في نظام أو مقارنة (بالاستناد إلى ت9).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10255",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10249",
+    "para_id": "7A6D6F12",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إن كانت فصلاً نوعياً بالفعل صارت هـ نوعاً بالفعل، وقد فُرضت جوهراً بالقوة بلا تعين نوعي بالفعل، فيلزم هيولى ولا هيولى (وهذا يخالف ت6، م1).",
+        "new": "7 ت6 المستفاد من لازمة التعريف 2 يثبت أن هـ قابل لكل صورة بالأعم من جهة القبول الأول"
+      }
+    ],
+    "evidence": [
+      "document:10249",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10272",
+    "para_id": "51A5EC1D",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إن كان بنوع مخصوص فقد ثبت حد ذاتي يميز المقبول من الممنوع في هـ (بالاستناد إلى ت9، ت12).",
+        "new": "8 وقد بطل كل حد ذاتي مانع من هذا القبيل في البرهان الأول"
+      }
+    ],
+    "evidence": [
+      "document:10272",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10250",
+    "para_id": "534AEF69",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إن كانت تعيناً قبولياً عاماً لم تمنع بعض الأحوال دون بعض، لأن القبول العام جهة صلوح بالأعم لا جهة تخصيص مانع، فيلزم مانع ولا مانع (وهذا يخالف ت13، م1).",
+        "new": "8 فتثبت قابلية هـ للصورة ص بحسب حد الهيولى"
+      }
+    ],
+    "evidence": [
+      "document:10250",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10251",
+    "para_id": "7CCF824E",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 إن كانت حداً مانعاً زائداً فقد صارت هـ ذات تركيب ذاتي من قابلية عامة وحد مخصص، وهذا يرفع كونها محلاً أولياً للقابلية العامة من حيث هيولى أولى (بالاستناد إلى ت6، ت9).",
+        "new": "9 ويفرض الحد الذاتي المانع سلب قابلية هـ للصورة ص من الجهة نفسها"
+      }
+    ],
+    "evidence": [
+      "document:10251",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10222",
+    "para_id": "7378DC4B",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م6 التسلسل والدور في ما به القوام محال ",
+        "new": "م6 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وأما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وإنما يمتنع اتخاذ سلسلة بلا أصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10222",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10252",
+    "para_id": "3FC6F182",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 فيلزم محل أول بلا حد مخصص ومحل أول بحد مخصص في ",
+        "new": "10 فيجتمع قبول ص وسلب قبول ص في هـ من جهة القبول الأول"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10252",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10271",
+    "para_id": "7AC423FF",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 وقد بطل الحد الذاتي المانع في البرهان الأول (بالاستناد إلى البرهان الأول).",
+        "new": "7 كل حصر ذاتي يمنع بعض التعلقات يثبت جهة في ذات هـ تمنع قبول بعض الصور بالأعم بحسب ت9 وت12"
+      }
+    ],
+    "evidence": [
+      "document:10271",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10261",
+    "para_id": "234B2FED",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 فبطل فرض الحد الذاتي المانع في هـ (بالاستناد إلى الخطوات 4 إلى 18).",
+        "new": "19 فبطل فرض الحد الذاتي المانع في هـ"
+      }
+    ],
+    "evidence": [
+      "document:10261",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10247",
+    "para_id": "3B5BE90F",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 هذا الحد إما جهة ثبوتية في ذات هـ، وإما سلب معين في ذات هـ، وإما عدم محض، وإما شرط خارج عن هـ (حصر).",
+        "new": "5 الحد الذاتي المانع بحسب ت9 جهة في ذات القابل تمنع قبول حال مخصوص من حيث ذاته"
+      }
+    ],
+    "evidence": [
+      "document:10247",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10223",
+    "para_id": "7EA80D7F",
+    "status": "approved",
+    "kind": "connections_8_21_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م7 التسلسل في تمام ما به قوام متعين حاصل محال (القضية 5).",
+        "new": "م7 إذا ادعي أن سلسلة بلا أصل هي تمام ما به قوام متعين حاصل جرى عليها حكم القضية 5 بقدر هذه الدعوى ولا يستعمل هنا منع مطلق التسلسل"
+      }
+    ],
+    "evidence": [
+      "document:10223",
+      "formal/ConnectionsEightAndTwentyOneClosure.lean",
+      "review/connections-eight-and-twenty-one-closure.md"
+    ],
+    "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
+    "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
