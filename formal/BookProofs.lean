@@ -23582,3 +23582,64 @@ theorem conceptual_stability_is_realization_independent {Content : Type}
 #print axioms conceptual_stability_is_realization_independent
 
 end WaslFasl.ChapterOneClosing.Q24Final
+
+namespace WaslFasl.ChapterOneEarlyPropositions.Q74Final
+
+/--
+A criterion may be independent of the individual report while being exactly
+constituted by the total-awareness state.  Therefore independence from the
+single act of judgment does not entail independence from total awareness.
+-/
+theorem report_independence_does_not_force_total_awareness_independence :
+    ∃ (report totalAwareness criterion : Bool → Prop),
+      report true ∧ report false ∧
+      totalAwareness true ∧ ¬ totalAwareness false ∧
+      criterion true ∧ ¬ criterion false ∧
+      (∀ w, criterion w ↔ totalAwareness w) := by
+  refine ⟨fun _ => True, fun w => w = true, fun w => w = true,
+    True.intro, True.intro, rfl, ?_, rfl, ?_, ?_⟩
+  · decide
+  · decide
+  · intro w
+    rfl
+
+def ConstitutedBy {World : Type}
+    (criterion totalAwareness : World → Prop) : Prop :=
+  ∀ w, criterion w → totalAwareness w
+
+/--
+A same-world witness preserving the criterion while total awareness is absent
+directly refutes constitution of that criterion by total awareness.
+-/
+theorem preserved_criterion_with_absent_total_awareness_refutes_constitution
+    {World : Type} (criterion totalAwareness : World → Prop) (w : World)
+    (holds : criterion w) (absent : ¬ totalAwareness w) :
+    ¬ ConstitutedBy criterion totalAwareness := by
+  intro h
+  exact absent (h w holds)
+
+/--
+If two admissible cases preserve the whole proposed awareness-material but
+receive different truth verdicts, no function of that material alone can
+determine the verdict.  This is the exact underdetermination route used in the
+revised Q7.4.
+-/
+theorem preserved_total_material_with_different_verdict_refutes_determination
+    {World Material : Type}
+    (material : World → Material) (verdict : World → Bool)
+    (first second : World)
+    (sameMaterial : material first = material second)
+    (differentVerdict : verdict first ≠ verdict second) :
+    ¬ ∃ determine : Material → Bool, ∀ w, verdict w = determine (material w) := by
+  rintro ⟨determine, h⟩
+  apply differentVerdict
+  calc
+    verdict first = determine (material first) := h first
+    _ = determine (material second) := congrArg determine sameMaterial
+    _ = verdict second := (h second).symm
+
+#print axioms report_independence_does_not_force_total_awareness_independence
+#print axioms preserved_criterion_with_absent_total_awareness_refutes_constitution
+#print axioms preserved_total_material_with_different_verdict_refutes_determination
+
+end WaslFasl.ChapterOneEarlyPropositions.Q74Final
