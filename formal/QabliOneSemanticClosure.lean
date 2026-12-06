@@ -4,7 +4,6 @@ namespace WaslFasl.QabliOneSemanticClosure
 
 open WaslFasl.PreliminariesOneRankedSource
 open WaslFasl.PreliminariesOneMaterialWitnesses
-open WaslFasl.PreliminariesOneLocalPriority
 open WaslFasl.PreliminariesOneExactEvidence
 
 /-- The current name cannot be used as an earlier name at its own rank.
@@ -12,6 +11,37 @@ This is the rank-theoretic core of the author's "previous language" boundary. -/
 theorem previous_language_excludes_own_name {Token : Type}
     (rank : Token → Nat) (t : Token) : ¬ rank t < rank t :=
   own_token_at_own_rank_is_excluded rank t
+
+/-- Every use below the current introduction rank expands to the previous
+calculus using certificates that are themselves strictly earlier. -/
+theorem erase_strictly_earlier_author {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} :
+    ∀ bound,
+      (∀ t, rank t < bound → RankedUse (fun c => base c ∨ inputs t c)
+        premise result inputs output rank (rank t) (output t)) →
+      ∀ (ctx : Claim → Prop) c,
+        RankedUse (fun x => base x ∨ ctx x)
+          premise result inputs output rank bound c →
+        WaslFasl.ArityAndErasureAudit.PriorProof
+          (fun x => base x ∨ ctx x) premise result c := by
+  intro bound
+  induction bound using Nat.strongRecOn with
+  | ind bound previous =>
+    intro certificates ctx c proof
+    induction proof with
+    | given h => exact .given h
+    | inferred r _ ih => exact .inferred r ih
+    | used t earlier _ ih =>
+      have prior := previous (rank t) earlier
+        (fun u hu => certificates u (Nat.lt_trans hu earlier))
+        (inputs t) (output t) (certificates t earlier)
+      apply substitute_prior_base (proof := prior)
+      intro x h
+      cases h with
+      | inl hb => exact .given (Or.inl hb)
+      | inr hi => exact ih x hi
 
 /-- All eight boundary materials used by Qabli One are theorems of the
 previous calculus; none is inserted as an unproved object-level axiom. -/
@@ -78,7 +108,7 @@ theorem deletion_is_contextual_expansion {Claim Rule Token : Type}
       RankedUse (fun x => base x ∨ ctx x)
         premise result inputs output rank bound c →
       WaslFasl.ArityAndErasureAudit.PriorProof (fun x => base x ∨ ctx x) premise result c :=
-  erase_strictly_earlier bound certificates
+  erase_strictly_earlier_author bound certificates
 
 /-- D3 is witnessed on the actual eight proofs: each is clean, has no open
 use of its own target, and recovers its material. -/
@@ -88,6 +118,7 @@ theorem d3_no_boundary_is_assumed (target : Prop) :
   d3_actual_eight_have_no_open_assumption target
 
 #print axioms previous_language_excludes_own_name
+#print axioms erase_strictly_earlier_author
 #print axioms all_eight_boundaries
 #print axioms material_is_prior
 #print axioms coverage_and_refutation_yield_material
