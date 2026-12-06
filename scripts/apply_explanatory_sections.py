@@ -65,7 +65,7 @@ def _patch_explanations(path):
         edits=[]
         for j,(pid,t) in enumerate(zip(ids,vals)):
             new=f'{0x76E01000+i*16+j:08X}';expected[new]=t
-            edits.append((loc[pid].start-st,loc[pid].stop-st,paragraph(new,t,table=True,bold=(j==0))))
+            edits.append((loc[pid].start-st,loc[pid].stop-st,paragraph(new,t,table=True,bold=True)))
         clone.append(splice(row,edits))
     patches.append((en,en,b''.join(clone)))
     # Actual Word footnotes, using the existing Arabic footnote style helpers.
