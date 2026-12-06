@@ -63,7 +63,7 @@ def render():
                 number_id=f'{0x76E10000+n:08X}'
                 title_id=f'{0x76E20000+n:08X}'
                 number=para(match.group(1),2)
-                title=para(match.group(2),1,pid_override=title_id)
+                title=para(match.group(2),2,pid_override=title_id)
                 blocks.extend([number,title])
                 splits[number_id]=(title_id,number+title)
             else:blocks.append(para(t,1 if marks=='#' or clean(t)=='تمهيد' else 2))

@@ -35,7 +35,7 @@ def render():
             match=re.fullmatch(r'(المبرهنة\s+[٠-٩0-9]+)\s*:\s*(.+)',t)
             if match:
                 para(match.group(1),keep=True)
-                para(match.group(2),heading=True,identifier=f'{0x76E40000+len(expected):08X}')
+                para(match.group(2),keep=True,identifier=f'{0x76E40000+len(expected):08X}')
             else:
                 if t=='الدعوى الأصلية المحفوظة':t='المطلوب'
                 para(t,heading=marks=='#' or t=='تمهيد',keep=True)
@@ -55,7 +55,10 @@ def patch(path):
         assert body[i:j]==list(expected), (i,j)
         for k,t in expected.items():
             assert plain(ps[k])==t,k
-            assert ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')==('Heading3' if k in heads else 'Normal'),k
+            actual_style=ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')
+            # Accept the old style during migration only. The final layout pass
+            # enforces Normal and explicit non-bold weight for every such title.
+            assert actual_style==('Heading3' if k in heads else 'Normal') or (k.startswith('76E4') and actual_style=='Heading3'),k
             assert ps[k].find(W+'pPr/'+W+'bidi') is not None
         return ps
     if START in prior:

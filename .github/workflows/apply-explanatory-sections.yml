@@ -8,6 +8,7 @@ on:
       - 'scripts/apply_explanatory_sections.py'
       - 'scripts/apply_prior_logic_word.py'
       - 'scripts/normalize_book_layout.py'
+      - 'scripts/test_proof_heading_styles.py'
       - 'scripts/normalize_footnote_layout.py'
       - 'review/prior-logic-manuscript.md'
       - 'review/preliminaries-four-transition-general-manuscript.md'
@@ -51,6 +52,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3-lxml libreoffice-writer python3-uno fonts-noto-core
       - name: Test migration from deployed front table and native refresh
         run: python3 scripts/test_native_front_toc.py
+      - name: Test proof-local heading typography
+        run: python3 scripts/test_proof_heading_styles.py
       - name: Apply and verify anchored native Word additions
         shell: bash
         run: |

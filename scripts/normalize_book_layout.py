@@ -51,6 +51,17 @@ def label(t):
 def inside(t):
     if len(t)>180:return False
     return bool(re.match(r'^(?:(?:قسم\s+)?(?:ال)?(?:برهان|مسلمات|مسلمة|تعريفات|تعريف|مبرهنة|اعتراضات|اعتراض|تمهيدات(?: منطقية)?|مطلوب|ملحوظات|تنويهات|تنبيهات|نتيجة|نتائج|خطوات|فروع)|ملحق\s+(?:التقابل|الاعتراضات|التحقيق|البرهان)|(?:قسم\s+)?تنويه|تنبيه(?:\s|:|$)|ملحوظة(?:\s|:|$))(?:\s|[:：.]|$)',t))
+def theorem_caption(p):
+    """A proof-local numbered theorem is distinct from an original unit."""
+    return bool(re.fullmatch(r'(?:ال)?مبرهنة\s*[-−–]?\s*'+D+r'+(?:[.,٫،]'+D+r'+)*\s*[:.]?',normalized(text(p))))
+def theorem_title(p):
+    if pid(p).startswith(('76E2','76E4')):
+        return True
+    previous=p.getprevious()
+    return (previous is not None and previous.tag==W+'p' and
+            theorem_caption(previous) and
+            (style(p).lower().startswith('heading') or
+             (style(p)=='Normal' and p.find(W+'pPr/'+W+'keepNext') is not None)))
 def plain_label(p,structural):
     pp=props(p,'pPr')
     prop(pp,'pStyle',PORDER,val='Heading3' if structural else 'Normal')
@@ -151,8 +162,13 @@ def document(raw,src):
             # labels. Repeated qabli captions inside arguments are not units.
             standalone_definitions={'5F023FB3','41B7EC74','5CEBAE15','6DBE7908','6618CB2D','12C891DC'}
             repeated_qabli={'003577AF','7F510B52','0A4C8F20'}
-            if k.startswith(('76E2','76E4','76E5')):
-                # The title below a numbered theorem is a real Heading3.
+            if in_manuscript and (theorem_caption(p) or theorem_title(p)):
+                if st.startswith('heading'):demoted.append((k,t))
+                plain_label(p,False)
+                pp=props(p,'pPr')
+                prop(pp,'spacing',PORDER,before='0',after='80',line='280',lineRule='auto')
+            elif k.startswith('76E5'):
+                # Titles of independent numbered units remain genuine headings.
                 plain_label(p,True)
             elif in_manuscript and k in repeated_qabli:
                 if st.startswith('heading'):demoted.append((k,t))
@@ -218,8 +234,20 @@ def document(raw,src):
     for p in body:
         if p.tag==W+'p' and pid(p)=='5502E895':
             assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
-        if p.tag==W+'p' and pid(p).startswith(('76E2','76E4','76E5')):
+        if p.tag==W+'p' and pid(p).startswith('76E5'):
             assert style(p)=='Heading3' and p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
+        if p.tag==W+'p' and (pid(p).startswith(('76E2','76E4')) or any(pid(p)==x[0] for x in demoted) and theorem_caption(p)) and normalized(text(p)) and not style(p).lower().startswith('toc'):
+            # Explicit weight overrides also prevent bold Arabic complex-script
+            # typography inherited through a previous paragraph style.
+            assert style(p)=='Normal',(pid(p),text(p),'proof-local theorem style')
+            assert p.find(W+'pPr/'+W+'outlineLvl').get(W+'val')=='9'
+            for r in p.findall(W+'r'):
+                if not text(r).strip() or r.find(W+'fldChar') is not None or r.find(W+'footnoteReference') is not None:continue
+                for tag in ('b','bCs'):
+                    assert r.find(W+'rPr/'+W+tag).get(W+'val')=='0',(pid(p),tag)
+    reported=[p for p in body if p.tag==W+'p' and normalized(text(p))=='صحة القياس وتمام جدول اشكاله']
+    if any(pid(p).startswith('76E1') for p in body):
+        assert len(reported)==1 and style(reported[0])=='Normal', 'Reported theorem title must be plain body text'
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
     return serial(root),report
 def styles(raw):
