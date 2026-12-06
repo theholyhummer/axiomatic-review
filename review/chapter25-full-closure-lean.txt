@@ -49,4 +49,34 @@ theorem objection_is_decisive_when_it_denies_the_bridge
     causalCore ∧ ¬ bridge :=
   ⟨hCore, hNoBridge⟩
 
+theorem no_reciprocal_priority_is_consistent :
+    ∃ (α : Type) (r : α → α → Prop) (determination actuality : α),
+      ¬ r determination actuality ∧ ¬ r actuality determination := by
+  refine ⟨Bool, fun _ _ => False, false, true, ?_, ?_⟩ <;> intro h <;> exact h
+
+theorem relational_presence_without_generated_actuality_is_consistent :
+    ∃ relationalPresence generatedActuality : Prop,
+      relationalPresence ∧ ¬ generatedActuality := by
+  exact ⟨True, False, True.intro, fun h => h⟩
+
+theorem simultaneity_with_dependence_is_consistent :
+    ∃ simultaneous dependentAfter : Prop,
+      simultaneous ∧ dependentAfter := by
+  exact ⟨True, True, True.intro, True.intro⟩
+
+theorem simple_source_with_distinct_effects_is_consistent_without_bridge :
+    ∃ simple distinctEffects intrinsicMultiplicity : Prop,
+      simple ∧ distinctEffects ∧ ¬ intrinsicMultiplicity := by
+  exact ⟨True, True, False, True.intro, True.intro, fun h => h⟩
+
+theorem specific_phase_without_extrinsic_determiner_is_consistent :
+    ∃ specificPhase extrinsicCompleteDeterminer : Prop,
+      specificPhase ∧ ¬ extrinsicCompleteDeterminer := by
+  exact ⟨True, False, True.intro, fun h => h⟩
+
+theorem specific_effect_without_external_specificity_ground_is_consistent :
+    ∃ specificEffect externalSpecificityGround : Prop,
+      specificEffect ∧ ¬ externalSpecificityGround := by
+  exact ⟨True, False, True.intro, fun h => h⟩
+
 end WaslFasl.ChapterTwoHalfClosure
