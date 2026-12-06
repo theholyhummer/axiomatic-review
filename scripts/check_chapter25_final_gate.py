@@ -14,6 +14,7 @@ DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 BORDERS=('top','left','bottom','right','insideH','insideV','start','end')
+REMOVED_RANGE=(14647,14950)
 RANGES=[
  (12896,13391,'محل الحكم قيد السبق المتبادل'),
  (13392,13799,'محل الحكم مساواة الثبوت العلاقي'),
