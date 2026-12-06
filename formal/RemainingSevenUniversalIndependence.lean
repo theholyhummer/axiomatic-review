@@ -8,17 +8,17 @@ namespace WaslFasl.RemainingSevenUniversalIndependence
 
 namespace HyleUniversal
 
-def Realized (x : Bool) : Prop := True
+def Realized (_ : Bool) : Prop := True
 def Capable (x : Bool) : Prop := x = true
 def FirstHyle (x : Bool) : Prop := x = true
 def SpecialMotion (x : Bool) : Prop := x = true
-def BroadMotion (x : Bool) : Prop := True
+def BroadMotion (_ : Bool) : Prop := True
 
 theorem unique_first_hyle :
     ∃! x : Bool, FirstHyle x := by
   refine ⟨true, rfl, ?_⟩
   intro y hy
-  simpa [FirstHyle] using hy
+  exact hy
 
 theorem local_acceptance_condition :
     ∀ x, Capable x → Realized x → FirstHyle x := by
@@ -62,19 +62,25 @@ theorem ground_irreflexive : ∀ x, ¬ Ground x x := by
 theorem ground_transitive :
     ∀ a b c, Ground a b → Ground b c → Ground a c := by
   intro a b c hab hbc
-  cases b <;> simp [Ground] at hab hbc
+  rcases hab with ⟨_, hbTrue⟩
+  rcases hbc with ⟨hbFalse, _⟩
+  have impossible : true = false := hbTrue.symm.trans hbFalse
+  exact False.elim (Bool.noConfusion impossible)
 
 theorem distinct_actual_ground_model :
-    Actual false ∧ Actual true ∧ false ≠ true ∧ Ground false true :=
-  ⟨True.intro, True.intro, by decide, rfl, rfl⟩
+    Actual false ∧ Actual true ∧ false ≠ true ∧ Ground false true := by
+  refine ⟨True.intro, True.intro, ?_, ?_⟩
+  · decide
+  · exact ⟨rfl, rfl⟩
 
 theorem external_ground_survives_exclusion_of_form_and_hyle :
     (∀ x, ¬ Form x) ∧ (∀ x, ¬ Hyle x) ∧ Ground false true := by
-  refine ⟨?_, ?_, rfl, rfl⟩
-  · intro x
-    exact id
-  · intro x
-    exact id
+  refine ⟨?_, ?_, ?_⟩
+  · intro x h
+    exact h
+  · intro x h
+    exact h
+  · exact ⟨rfl, rfl⟩
 
 #print axioms ground_irreflexive
 #print axioms ground_transitive
@@ -84,7 +90,7 @@ end DistinctExternalGround
 
 namespace NecessaryReferent
 
-def Holds (entity state : Bool) : Prop := entity = true
+def Holds (entity : Bool) (_ : Bool) : Prop := entity = true
 def Realized (entity : Bool) : Prop := entity = true
 def RouteSucceeds (_ : Bool) : Prop := False
 
