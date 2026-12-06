@@ -4,12 +4,14 @@ on:
     branches: [main]
     paths:
       - 'formal/ConnectionsElevenToFifteenAudit.lean'
-      - 'formal/scope.tsv'
       - 'review/connections-eleven-to-fifteen-audit.json'
       - 'review/connections-eleven-to-fifteen-audit.md'
       - 'scripts/apply_connections_eleven_to_fifteen_audit.py'
       - '.github/workflows/audit-connections-eleven-to-fifteen.yml'
   workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

@@ -4,12 +4,14 @@ on:
     branches: [main]
     paths:
       - 'formal/ConnectionsSixteenToTwentyAudit.lean'
-      - 'formal/scope.tsv'
       - 'review/connections-sixteen-to-twenty-audit.json'
       - 'review/connections-sixteen-to-twenty-audit.md'
       - 'scripts/apply_connections_sixteen_to_twenty_audit.py'
       - '.github/workflows/audit-connections-sixteen-to-twenty.yml'
   workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
 permissions: {contents: write}
 jobs:
   audit:
