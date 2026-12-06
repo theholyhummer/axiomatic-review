@@ -19,7 +19,7 @@ END_PID='6BD3321C'     # document:02952
 FONT='Traditional Arabic'
 
 ARABIC_DIGITS=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
-ARABIC_ALEF=str.maketrans('إأآٱ','ا')
+ARABIC_ALEF=str.maketrans({'إ':'ا','أ':'ا','آ':'ا','ٱ':'ا'})
 
 MANUAL={
     '033A001B': [(4,6)],
