@@ -1,0 +1,119 @@
+namespace WaslFasl.PreliminariesOneLocalPriority
+
+open WaslFasl.ArityAndErasureAudit
+open WaslFasl.PreliminariesOneRankedSource
+open WaslFasl.PreliminariesOneMaterialWitnesses
+
+-- Only strictly earlier certificates are quantified over. In particular
+-- the rule being established, and every rule of equal or greater rank,
+-- are absent from the certificate requirement.
+theorem erase_strictly_earlier {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} :
+    ∀ bound,
+      (∀ t, rank t < bound → RankedUse (fun c => base c ∨ inputs t c)
+        premise result inputs output rank (rank t) (output t)) →
+      ∀ (ctx : Claim → Prop) c,
+        RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c →
+        PriorProof (fun x => base x ∨ ctx x) premise result c := by
+  intro bound
+  induction bound using Nat.strongRecOn with
+  | ind bound previous =>
+    intro certificates ctx c proof
+    induction proof with
+    | given h => exact .given h
+    | inferred r _ ih => exact .inferred r ih
+    | used t earlier _ ih =>
+      have prior := previous (rank t) earlier
+        (fun s hs => certificates s (Nat.lt_trans hs earlier))
+        (inputs t) (output t) (certificates t earlier)
+      apply substitute_prior_base (proof := prior)
+      intro x h
+      cases h with
+      | inl hb => exact .given (Or.inl hb)
+      | inr hi => exact ih x hi
+
+-- This is also necessary: preservation in every local context yields
+-- the certificate for each strictly earlier token, in its own language.
+theorem exact_local_priority {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} (bound : Nat) :
+    (∀ (ctx : Claim → Prop) c,
+      RankedUse (fun x => base x ∨ ctx x) premise result inputs output rank bound c →
+      PriorProof (fun x => base x ∨ ctx x) premise result c) ↔
+    (∀ t, rank t < bound →
+      RankedUse (fun c => base c ∨ inputs t c)
+        premise result inputs output rank (rank t) (output t)) := by
+  constructor
+  · intro preserved t earlier
+    have d : RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank bound (output t) :=
+      .used t earlier (fun _ h => .given (Or.inr h))
+    exact retain_prior_in_ranked_use inputs output rank (rank t)
+      (preserved (inputs t) (output t) d)
+  · intro cert
+    exact erase_strictly_earlier bound cert
+
+theorem establishment_without_own_certificate {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} (t : Token)
+    (priorCertificates : ∀ s, rank s < rank t →
+      RankedUse (fun c => base c ∨ inputs s c)
+        premise result inputs output rank (rank s) (output s))
+    (presented : RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t)) :
+    PriorProof (fun c => base c ∨ inputs t c) premise result (output t) :=
+  erase_strictly_earlier (rank t) priorCertificates
+    (inputs t) (output t) presented
+
+-- At a nullary introduction all remaining local assumptions are
+-- discharged; no certificate for the introduced name is used to erase it.
+theorem nullary_establishment_without_own_certificate {Claim Rule Token : Type}
+    {base : Claim → Prop} {premise : Rule → Claim → Prop}
+    {result : Rule → Claim} {inputs : Token → Claim → Prop}
+    {output : Token → Claim} {rank : Token → Nat} (t : Token)
+    (priorCertificates : ∀ s, rank s < rank t →
+      RankedUse (fun c => base c ∨ inputs s c)
+        premise result inputs output rank (rank s) (output s))
+    (presented : RankedUse (fun c => base c ∨ inputs t c)
+      premise result inputs output rank (rank t) (output t))
+    (nullary : ∀ c, ¬ inputs t c) :
+    PriorProof base premise result (output t) := by
+  apply substitute_prior_base (proof :=
+    establishment_without_own_certificate t priorCertificates presented)
+  intro c h
+  cases h with
+  | inl hb => exact .given hb
+  | inr hi => exact False.elim (nullary c hi)
+
+-- Expose the eight concrete earlier proofs as already demonstrated
+-- nullary theorems, not membership assumptions in MaterialBasis.
+-- The soundness proof calls their actual previous kernel proofs.
+def earlierTheoremPremise (_ : MaterialKind) (_ : Prop) : Prop := False
+
+theorem earlier_theorem_rule_sound (k : MaterialKind) :
+    (∀ p, earlierTheoremPremise k p → p) → ExpandedMaterial k :=
+  fun _ => expanded_material_proof k
+
+theorem empty_base_calculus_sound {p : Prop}
+    (d : PriorProof (fun _ => False) earlierTheoremPremise ExpandedMaterial p) :
+    p := by
+  induction d with
+  | given h => exact False.elim h
+  | inferred r _ ih => exact earlier_theorem_rule_sound r ih
+
+theorem each_material_from_empty_assumption_base (k : MaterialKind) :
+    PriorProof (fun _ => False) earlierTheoremPremise ExpandedMaterial
+      (ExpandedMaterial k) :=
+  .inferred k (fun _ h => False.elim h)
+
+theorem d3_eight_certificates_without_assumed_material (k : MaterialKind) :
+    (PriorProof (fun _ => False) earlierTheoremPremise ExpandedMaterial
+      (ExpandedMaterial k)) ∧ ExpandedMaterial k :=
+  ⟨each_material_from_empty_assumption_base k,
+    empty_base_calculus_sound (each_material_from_empty_assumption_base k)⟩
+
+end WaslFasl.PreliminariesOneLocalPriority
