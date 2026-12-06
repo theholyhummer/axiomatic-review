@@ -1,0 +1,66 @@
+namespace WaslFasl.PreliminariesThreeEmpiricalBoundary
+
+universe u
+
+/-- An empirical defeater must have a possible instance in the domain
+    and its meaning must entail rejection of the very claim in that domain.
+    The definition does not require that the observation has occurred. -/
+def EmpiricalDefeat {W : Type u} (domain claim : W → Prop) : Prop :=
+  ∃ evidence : W → Prop,
+    (∃ w, domain w ∧ evidence w) ∧
+    (∀ w, domain w → evidence w → ¬ claim w)
+
+theorem necessary_claim_excludes_empirical_defeat {W : Type u}
+    {domain claim : W → Prop}
+    (law : ∀ w, domain w → claim w) :
+    ¬ EmpiricalDefeat domain claim := by
+  rintro ⟨evidence, ⟨w, admissible, observed⟩, refutes⟩
+  exact refutes w admissible observed (law w admissible)
+
+/-- The established prior law is the impossibility of delivering both
+    a witness and its exact denial. No material assumption is used. -/
+def ExactConflictLaw {W : Type u} (witness : W → Prop) (w : W) : Prop :=
+  ¬ (witness w ∧ ¬ witness w)
+
+theorem prior_law_in_every_domain {W : Type u}
+    (domain witness : W → Prop) :
+    ∀ w, domain w → ExactConflictLaw witness w :=
+  fun _ _ both => both.2 both.1
+
+/-- One independently warranted logical claim suffices to refute the
+    unrestricted epistemic requirement. The right premise is the right
+    of the specific already established prior law, not foundationalism
+    or a general equivalence of truth and entitlement. -/
+theorem universal_empirical_requirement_refuted {W : Type u}
+    (domain witness : W → Prop) (right : (W → Prop) → Prop)
+    (priorRight : right (ExactConflictLaw witness)) :
+    ¬ (∀ claim, right claim → EmpiricalDefeat domain claim) := by
+  intro requirement
+  exact necessary_claim_excludes_empirical_defeat
+    (prior_law_in_every_domain domain witness)
+    (requirement _ priorRight)
+
+/-- A restricted requirement can consistently exclude that logical law
+    from its scope. Its domain is not the domain of all rational rights. -/
+theorem restricted_requirement_excludes_prior_law {W : Type u}
+    (domain witness : W → Prop) (right scope : (W → Prop) → Prop)
+    (priorRight : right (ExactConflictLaw witness))
+    (requirement : ∀ claim, scope claim → right claim →
+      EmpiricalDefeat domain claim) :
+    ¬ scope (ExactConflictLaw witness) := by
+  intro included
+  exact necessary_claim_excludes_empirical_defeat
+    (prior_law_in_every_domain domain witness)
+    (requirement _ included priorRight)
+
+/-- Strongest supported witness: the logical law has a proof in the
+    empty material context and has no possible empirical defeater. -/
+theorem proved_law_is_not_empirically_defeasible {W : Type u}
+    (domain witness : W → Prop) :
+    (∀ w, domain w → ExactConflictLaw witness w) ∧
+      ¬ EmpiricalDefeat domain (ExactConflictLaw witness) :=
+  ⟨prior_law_in_every_domain domain witness,
+    necessary_claim_excludes_empirical_defeat
+      (prior_law_in_every_domain domain witness)⟩
+
+end WaslFasl.PreliminariesThreeEmpiricalBoundary
