@@ -51737,22 +51737,26 @@
     "locator": "document:08977",
     "para_id": "2B83AA02",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م6 التسلسل والدور محال بالاستناد لقضية 5.",
-        "new": "م٦ في ترتيب القوام الصارم يمتنع التوقّف المعكوس في الجهة نفسها، إذ يعطي تركيب الرتبتين سبق الطرف على نفسه (ق٥، المسألة ٤، وق١٩، ٧–١٣)."
+        "new": "م6 إذا وردت دعوى دور أو تسلسل قوامي فحكمها بقدر القضية 5: يمتنع الدور القوامي الصارم في عين الجهة ويمتنع اتخاذ سلسلة بلا أصل تمام ما به القوام المنجز ولا يثبت بذلك منع كل ترتيب لا نهائي"
       }
     ],
     "evidence": [
       "document:04363",
       "document:06321",
       "document:06327",
-      "formal/BookProofs.lean#reciprocal_constitution_violates_a_strict_rank"
+      "formal/BookProofs.lean#reciprocal_constitution_violates_a_strict_rank",
+      "document:08977",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تصحيح كم الاستئناف وتعيين جهة معيار الصدق واختبار الكثرة الفعلية في الاعتراضات",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:08978",
@@ -61307,22 +61311,25 @@
     "locator": "document:09234",
     "para_id": "4AA36544",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "19 إن بقيت بلا واحد محفوظ فقد ثبتت وحدة تغير بلا ما به وحدة الرفع والحصول في جهة التغير فيلزم وحدة ولا وحدة (بالاستناد إلى ت7) (وهذا يخالف م1).",
-        "new": "١٩ إذا ثبت أن الرفع والحصول محمولان على موضوع بعينه في الجهة المحفوظة، استحال أن يكون ما عليه الرفع غير ما عليه الحصول من جهة هوية ذلك الموضوع. ولنفرض مغايرتهما؛ إما أن يصدق الحملان على عين الموضوع أو يسلب أحدهما عنه (قبلي ناقص ١ ق٣). في الأول يثبت اتحاد الحامل مع فرض مغايرته، وفي الثاني يثبت الحمل ويسلب في عين الجهة. فمتى وقع السلب والإيجاب المتعاقبان على عين موضوع التحقق ثبت حامل واحد لهما. وأما الوحدة الرابطة بين الطرفين فيتعيّن متعلقها من جهة حمل النسبة بحسب م٤ (١٥–١٨، ت٤ وت٧، م١). ويثبت حفظ الحامل عبر كل سلسلة من الانتقالات المتصلة التي يثبت فيها لكل حال متعين حامل مباشر واحد وتثبت لكل انتقال مجاور مادة الحملين في حامل مشترك. لنفرض حاملي حالين متصلين متغايرين. في كل وصلة من السلسلة يحمل الحامل المشترك الحال الأولى والثانية؛ فإن غاير حامل إحداهما ثبت لها حاملان مباشران مع فرض وحدته، وهو خلف. فيتحد الحاملان في كل وصلة، ويتركب الاتحاد بالهوية عبر الوصلات، من غير اشتراط وحدة الصورة أو ثبات محمولاتها الأخرى (ت٤، ١٥–١٨، م١)."
+        "new": "19 إذن عين الموضوع المحفوظ في إسناد الرفع والحصول هو حامل الصورتين من جهة الحكم وهو المحل المقصود هنا"
       }
     ],
     "evidence": [
       "document:09234",
       "review/connections-one-to-five-audit.md",
       "review/recorded-change-audit.md",
-      "review/carrier-criterion-reconstruction.md"
+      "review/carrier-criterion-reconstruction.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق الحامل المتصل ومعيار القصد",
-    "dependent_review": "review/carrier-criterion-reconstruction.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09244",
@@ -61406,41 +61413,47 @@
     "locator": "document:09499",
     "para_id": "1560C874",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "11 فيلزم كثرة ولا كثرة (وهذا يخالف م1).",
-        "new": "١١ لنفرض صورتين متمايزتين في تحققهما، أو مرجعين عينيين ثبت لأحدهما محمول في جهة وسلب عن الآخر في عينها. نعيّن القضية ف: الطرفان عين أحدهما الآخر من جهة الموضوع. فإما ف وإما سلب ف (قبلي ناقص ١ ق٣)، وفرض الخارج عنهما يلزم منه إثبات أحد الطرفين وسلبه. إن ثبتت ف انتقل المحمول المميّز من أحد الطرفين إلى الآخر بالهوية، فثبت وسُلب عنه في عين الجهة. وإن سُلبت ف ثبت التمايز في جهة الموضوع الذي ثبت فيه المحمول. ويشمل الخلف كلّ تمييز في حقيقة الصورة المتحققة نفسها، كما يشمل المرجع العيني عند ثبوت الفرق فيه؛ وتعيين الموضوع والجهة من مادة الحمل (م١–م٥، ق٢)."
+        "new": "11 فثبتت جهة فاصلة في حكم الهوية بين الصورتين من غير افتراض صفة ماهوية زائدة"
       }
     ],
     "evidence": [
       "document:09499",
       "review/connections-one-to-five-audit.md",
-      "review/recorded-change-audit.md"
+      "review/recorded-change-audit.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق شاهد التغير والحمل والقصد والتمييز",
-    "dependent_review": "review/recorded-change-audit.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09616",
     "para_id": "0524CC8E",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "118 إذن كل وجود متحقق إذا تعدد عن غيره فهو متمايز بالذات، أي بجهة تعينه الوجودية في جهة التحقق مع بقاء مفهوم موجود متواطئاً في الحكم (بالاستناد إلى الخطوات 114 إلى 117).",
-        "new": "١١٨ إذا تحقق الفرق في عين الصورة المدركة، كان حمل الفرق في جهة تحقق تلك الصورة، وإذا تحقق في المرجع العيني كان حمله في جهة تحقق المرجع. وفي كلٍّ منهما يمتنع اتحاد الطرفين مع ثبوت المحمول المميّز لأحدهما وسلبه عن الآخر في عين الجهة بخلف ١١. ومفهوم موجود المشترك يصدق على الطرفين، فيمتنع استلزامه تعيين أحدهما وحده مع ثبوته في الآخر. فاختلاف المتحققين يرجع إلى جهة تعينهما الوجودية، مع حفظ وحدة مفهوم موجود في الحكم (١١، ١١٤–١١٧، ت٤–ت٧)."
+        "new": "118 إذن الصور الإدراكية المتعددة إذا كانت متغايرة كوقوعات فهي متمايزة في تحققها بهذا القدر مع بقاء مفهوم موجود واحدا في جهة الحمل ولا ينقل هذا التمايز إلى المراجع إلا بشاهد فاصل عليها"
       }
     ],
     "evidence": [
       "document:09616",
       "review/connections-one-to-five-audit.md",
-      "review/recorded-change-audit.md"
+      "review/recorded-change-audit.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق شاهد التغير والحمل والقصد والتمييز",
-    "dependent_review": "review/recorded-change-audit.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:15469",
@@ -63742,41 +63755,47 @@
     "locator": "document:09263",
     "para_id": "6954D51D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ط: أن التغير تعاقب صورتين بلا محل: لنفرض تعاقباً بلا محل (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن يكون تغيراً واحداً أو واقعتين (حصر)، فإن واقعتين فلا تغير واحد وإن تغيراً واحداً فإمّا أن توجد جهة حمل محفوظة أو لا توجد (حصر)، فإن وجدت ثبت المحل وإن لا توجد ارتفعت وحدة التغير (بالاستناد إلى ت4) (وهذا يخالف م1).",
-        "new": "اعتراض ط: أن التغير تعاقب صورتين بلا محل. الجواب: إذا ثبت اتحاد موضوع الحملين في التعاقب، ثبت المحل بحسب ١٥–٢٠؛ فإن سلبه مع ثبوت الاتحاد يثبت موضوع الحملين ويسلبه. ويثبت حفظ الحامل في سلسلة الوصلات عند اشتراك كل وصلة في حامل ووحدة الحامل المباشر لكل حال بحسب ١٩؛ إذ يوجب تبدله في وصلة اجتماع حاملين للحال الواحدة مع فرض وحدتهما. وترتيب الصورتين في جهة محفوظة يثبت الانتقال بحسب ت٥."
+        "new": "اعتراض ط: التغير تعاقب صورتين بلا محل. الجواب: إذا لم تسند الصورتان إلى عين موضوع فهما تعاقب واقعتين ولا يثبت تغير واحد لشيء بعينه. وإذا أسندتا إلى عين الموضوع ثبت المحل بنفس هذا الإسناد"
       }
     ],
     "evidence": [
       "document:09263",
       "review/carrier-criterion-reconstruction.md",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09274",
     "para_id": "44172D31",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ر: العلاقة أو النسبة تتغير بلا محل: لنفرض نسبة متغيرة بلا محل (هذا هو فرض الخلف لنقيض المطلوب) فالنسبة المتغيرة إمّا لها طرفا تغير في جهة التعقل أو لا (حصر)، فإن لا طرفان فلا نسبة تغير معقولة (بالاستناد إلى م4) وإن لها طرفان فإمّا يحمل تغيرها على طرف أو جهة محفوظة أو لا يحمل (حصر)، فإن يحمل ثبت محل بحسب رتبة النسبة وإن لا يحمل ارتفعت وحدة تغيرها (بالاستناد إلى ت4).",
-        "new": "اعتراض ر: العلاقة أو النسبة تتغير بلا محل. الجواب: تحقق النسبة يقتضي ثبوت طرفيها في رتبة تحققها بحسب م٤. إذا حصلت في الرتبة الثانية بعد سلبها في الأولى، نعيّن القضية ف: ثبت طرفاها في الرتبة الأولى. فإما ف أو سلبها (قبلي ناقص ١، ق٣). في الأول يحفظ الطرفان مع تغير النسبة، ويمتنع سلب ثبوتهما في عين الرتبة التي ثبتا فيها. وفي الثاني يسلب ثبوت أحدهما في الأولى؛ فإن فُرض ثبوتهما فيها من مجرد تحقق النسبة في الثانية لزم ثبوتهما وسلب ثبوت أحدهما في الأولى. ويُستخرج حكم الحامل من تعيين نسبة الحمل في الرتبتين بحسب ١٥–٢٠ (م١ وم٤)."
+        "new": "اعتراض ر: العلاقة أو النسبة تتغير بلا محل. الجواب: يطلب أولا تعيين ما الذي يسند إليه تغير النسبة. إن كانت النسبة نفسها موضوعا محفوظا للحكم فهي محل بهذا المعنى وإن كان طرف أو نظام محفوظ هو الموضوع ثبت المحل فيه وإن لم يحفظ أي موضوع لم يثبت تغير واحد بعينه"
       }
     ],
     "evidence": [
       "document:09274",
       "review/carrier-criterion-reconstruction.md",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09364",
@@ -63839,22 +63858,25 @@
     "locator": "document:09415",
     "para_id": "7F6FD4CA",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض س: يقال الطرفية يصنعها الحكم نفسه، الجواب: الحكم يتوقف على ما عليه الحكم، وما عليه الحكم سابق رُتبة على الحكم، والشرط متقدم على المشروط رُتبة لا زماناً، فإن جعل الحكم صانعاً للطرف من حيث الطرفية التي يقوم بها الحكم لزم دور والتسلسل في ما به القوام، ويلزم التسلسل هنا لأن توقف قوام الحكم على الطرفية التي هو نفسه يصنعها يجعله مفتقراً إلى ما يفتقر إليه في سلسلة لا تقف عند حد وهو محال (بالاستناد إلى القضية 5، القضية 19).",
-        "new": "اعتراض س: يقال الطرفية يصنعها الحكم نفسه. الجواب: الحكم يتوقف على ما عليه الحكم وما عليه الحكم سابق رتبة على الحكم والشرط متقدم على المشروط رتبة لا زمانا. فإن جعل الحكم صانعا للطرف من حيث الطرفية التي يقوم بها الحكم توقفت الطرفية على الحكم وتوقف الحكم على الطرفية في الجهة نفسها فيلزم سبق الطرفية لنفسها بالتعدي وهو الدور القوامي الممنوع في القضية 5 القسم الأول. ويتعدى الدليل إلى المجموع الذي يقوم به الحكم أو يتقوم بالحكم بحسب الجهة المعينة: إذا ثبت تقدم المعيار على الحكم وتقدم الحكم على المجموع المقوم للمعيار تقدم المعيار على المجموع ففرض تقدم المجموع على المعيار ينتج تقدمه على نفسه (م6، البرهان الثالث 11، ق5 وق19)."
+        "new": "اعتراض س: يقال الطرفية يصنعها الحكم نفسه. الجواب: الحكم يتوقف في عين جهة الحكم على طرف صالح له. فإذا جعل الحكم نفسه منشئا للطرفية التي يتوقف عليها في الجهة نفسها لزم دور قوامي صارم بحسب القضية 5. وأما مادة سابقة تعين الطرف قبل تمام الحكم فلا يمنعها هذا الرد"
       }
     ],
     "evidence": [
       "document:09415",
       "review/carrier-criterion-reconstruction.md",
       "formal/Q5DerivativeBoundary.lean",
-      "review/q5-cycle-cleanup.md"
+      "review/q5-cycle-cleanup.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "كشف فرع الواسطة المشتقة وسحب منع التسلسل المطلق من الدورات القوامية المحلية",
-    "dependent_review": "review/q5-cycle-cleanup.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:15454",
@@ -64030,39 +64052,45 @@
     "locator": "document:09250",
     "para_id": "6C057247",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "35 إن استمرت بلا نهاية لزم تسلسل في تمام قوام متعين حاصل (وهذا يخالف م9).",
-        "new": "35 إن استمرت بلا نهاية لزم تسلسل في تمام قوام متعين حاصل (وهذا يخالف م9). ويثبت من امتناع التسلسل في مادة القوام الفعلية انتهاء النزول من كل متحقق إلى أصل فعلي لا يسبقه متحقق في جهة القوام المعينة: لنفرض خلو جميع أصوله القوامية من هذا الوصف، فإن لكل أصل واقع في سلسلة استمداده أصلاً قبله، فيدخل السابق في سلسلة الاستمداد نفسها بتعدي السبق. فيستمر النزول في السلسلة دون أصل، وهو خلف م٩. ويجري ذلك لكل طرف من طرفي التغير على حدة (قبلي ٢، المبرهنة ٨؛ ق٥؛ م٧ وم٩)."
+        "new": "35 السلسلة غير المنتهية في أسباب المحل لا تسلب كونه موضوعا فعليا للحمل ما دام عين الموضوع محفوظا في الإسناد"
       }
     ],
     "evidence": [
       "document:09250",
-      "review/terminal-constitution-audit.md"
+      "review/terminal-constitution-audit.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق النزول إلى الأصل",
-    "dependent_review": "review/terminal-constitution-audit.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09251",
     "para_id": "27FDF0A0",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "36 إن انتهت إلى محل غير الصورتين ثبت المطلوب (بالاستناد إلى ت4، ت6).",
-        "new": "36 إن انتهت إلى محل غير الصورتين ثبت المطلوب (بالاستناد إلى ت4، ت6). وإذا ثبت أن طرفي الانتقال من مواد قوام متعين واحد، وأن لهذا المتعين أصلاً قوامياً واحداً، اتحد أصل الطرفين: فإن لكل طرف أصلاً بمقتضى ٣٥، وكل أصل لطرف سابق للمتعين بتركيب السبق. فلو تغاير أصلا الطرفين ثبت للمتعين أصلان مع فرض وحدتهما، وهو خلف. فيثبت الاشتراك في الأصل القوامي في هذه المادة، ويُعرف حمل الصور عليه بحسب جهة الحمل المثبتة له (١٥–١٩، ٣٥، م٧ وم٩)."
+        "new": "36 فتبعية المحل لغيره في جهة أخرى لا تفتح فرعا يزيل محليته في جهة الحمل"
       }
     ],
     "evidence": [
       "document:09251",
-      "review/terminal-constitution-audit.md"
+      "review/terminal-constitution-audit.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق النزول إلى الأصل",
-    "dependent_review": "review/terminal-constitution-audit.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09387",
@@ -64106,12 +64134,12 @@
     "locator": "document:09209",
     "para_id": "10C624E7",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت4",
-        "new": "ت٤* المحل في جهة الحمل هو موضوع يصدق عليه حمل الصورة المرفوعة في رتبة رفعها وحمل الصورة الحاصلة في رتبة حصولها. ويُضبط صدق الحدّ بالفصل في وجود موضوع واحد له هذان الحملان: إمّا أن يثبت هذا الموضوع وإمّا أن يُسلب (قبلي ناقص ١، ق٣). ففي فرض ثبوته مع نفي صدق الحدّ يثبت الموضوع بوجهي الحمل ويسلب عنه ما ثبت له. وفي فرض سلبه مع صدق الحدّ يثبت موضوع ذو الحملين بمادة الحدّ ويسلب بعين الفرض. فتمتنع مخالفة صدق الحدّ لثبوت موضوعه في جهة الحمل. ويُبحث عن ثبوت هذا الموضوع في القسم الثاني (م١، م٥ وم٦، ت١–ت٣)."
+        "new": "ت4* المحل من جهة هذه المبرهنة هو عين الموضوع المحفوظ الذي يسند إليه رفع الصورة وحصول الصورة في حكم تغير واحد ولا يدل هذا الحد على نحو وجوده الخاص ولا على استقلاله القوامي"
       },
       {
         "run": 2,
@@ -64126,145 +64154,169 @@
     ],
     "evidence": [
       "document:09209",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09230",
     "para_id": "2CA7465E",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "15 رفع ص1 وحصول ص2 إمّا يحملان على واحد محفوظ من جهة وحدة التغير أو لا يحملان (حصر) (بالاستناد إلى م2).",
-        "new": "١٥ نعيّن القضية ف: يوجد موضوع بعينه تحمل عليه ص١ في رتبة الرفع وص٢ في رتبة الحصول. فإمّا ف وإمّا سلبها (قبلي ناقص ١، ق٣). ولنفرض صورة خارجة عن الطرفين؛ يلزم ثبوت أحدهما بالفصل وسلبه بفرض الخروج، وهو خلف في عين جهة الحمل (خطوة الحصر ونفي الخارج، ١٤، ت٤، م١)."
+        "new": "15 رفع ص1 وحصول ص2 إما أن يسندا إلى عين س أو إلى موضوعين مختلفين حصر بحسب ت3"
       }
     ],
     "evidence": [
       "document:09230",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09231",
     "para_id": "2843567F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "16 إن حملا على واحد محفوظ ثبت المحل (بالاستناد إلى ت4).",
-        "new": "١٦ (أ) إن ثبتت ف ثبت المحل في جهة الحمل بت٤. وإذا تعيّن لكل صورة حامل مباشر واحد في رتبة حملها، امتنع تغاير حاملي الصورتين مع ثبوت ف؛ إذ الحامل المشترك يحمل الأولى، فيتحد بحاملها بالوحدة المفروضة، ويحمل الثانية، فيتحد بحاملها بعين المادة، فيتحد حاملاهما (خطوة، ١٥، ت٤، م١)."
+        "new": "16 إن أسندا إلى عين س ثبت المحل بحسب ت4"
       }
     ],
     "evidence": [
       "document:09231",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09232",
     "para_id": "3A5A1184",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "17 إن لم يحملا على واحد محفوظ فإمّا أن تبقى وحدة غ أو ترتفع (حصر) (بالاستناد إلى م2).",
-        "new": "١٧ (ب) إن سُلِبت ف، وثبت لكل صورة حامل مباشر معيّن، امتنع اتحاد الحاملين؛ فإن فرض اتحادهما يثبت موضوعًا تحمل عليه الصورتان في رتبتيهما، فتثبت ف مع سلبها (خلف فرض الاتحاد، ١٥–١٦، ت٤، م١)."
+        "new": "17 وإن أسند الرفع إلى موضوع والحصول إلى موضوع آخر لم يثبت تغير واحد لذلك الموضوع بل ثبت حكمان أو واقعتان بين موضوعين"
       }
     ],
     "evidence": [
       "document:09232",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09233",
     "para_id": "2C5EC474",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "18 إن ارتفعت فلا تغير واحد (وهذا يخالف ت3).",
-        "new": "١٨ ففي مادة ١٦–١٧ يكافئ اتحاد الحاملين ثبوت موضوع يحمل الصورتين مع ثبوت الحمل المباشر ووحدة حامل كل صورة. وفرض صدق أحد طرفي هذا التكافؤ مع سلب الآخر يلزم منه ثبوت ف وسلبها، أو اتحاد الحاملين وسلب اتحادهما في عين جهة الحمل (نتيجة، ١٥–١٧، م١)."
+        "new": "18 وهذا يخالف فرض غ تغيرا واحدا متعينا في عين جهة الإسناد بحسب ت3"
       }
     ],
     "evidence": [
       "document:09233",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09235",
     "para_id": "7970B459",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "20 إذن كل تغير متعين يستلزم محلاً من جهة الحمل ووحدة التغير (بالاستناد إلى الخطوات 15 إلى 19).",
-        "new": "٢٠ ويُستخرج المحل من اتحاد موضوع الحملين: لنفرض اتحادهما مع سلب ف، ينطبق الحمل الأول على عين الموضوع الذي ينطبق عليه الثاني، فتثبت ف بشاهد الموضوع الواحد وتسلب بفرض الخلف. ويثبت تغاير حاملي الصورتين في فرض سلب ف مع ثبوت الحاملين المعينين. فالانتقال من اتحاد موضوع الحملين إلى ثبوت المحل، ومن ثبوت المحل إلى اتحادهما عند وحدة الحامل المباشر لكل صورة، حاصلان بخلف الفرعين (١٥–١٩، ت٤، م١). ويُعمَّم وجه الهوية على الجهة الشخصية التي ثبت تعيّن حاملها تعيّنًا وحيدًا: لنفرض جهتين متعينتين ج١ وج٢ وحامليهما أ وب، مع اتحاد الجهتين. فإمّا أ عين ب وإمّا غيره (قبلي ناقص ١، ق٣). وفي فرض المغايرة ينتقل صدق حمل ج١ على أ إلى ج٢ بالهوية، فيثبت لج٢ حاملان متغايران مع فرض وحدانية حاملها، وهو خلف. وفي فرض الهوية يثبت المطلوب. ويثبت عكس معيار الاستلزام على مجموع الجهات: فلو استلزم اتحاد كل جهتين اتحاد حامليهما، امتنع تعدد حامل الجهة الشخصية نفسها بأخذها مرتين. فمناط هذا الوجه ثبوت وحدانية الحامل المباشر للجهة بعينها (١٥–١٩، م١). ويُستعمل هنا ما ثبت في القضية ٧، ١٧، والقضية ١٥، ت٥–ت٦: تَبدُّل الطرف المعيّن لنسبة القيام يوجب تبدّل نفس نسبة القيام المعيّنة بطرفها. لنفرض أن نسبة قيام واحدة مأخوذة بتمام طرفيها تقوم مقام نسبتين إلى حاملين متباينين. فإمّا أن يتحد طرفا الحمل المأخوذان في عين تلك النسبة وإمّا أن يتغايرا (قبلي ناقص ١، ق٣). في فرض الاتحاد يمتنع تغايرهما بالفرض، وفي فرض التغاير تتغاير نسبتا القيام من جهة الطرف المعيّن، فيثبت اتحاد عين النسبتين وسلبه (ق١٥، ت٦؛ ق٧، ١٧؛ م١). ومن ثبوت القيام على أ وتغاير أ وب يمتنع كون عين نسبة القيام المعيّنة بأ هي عين نسبة القيام المعيّنة بب. ويتعلق هذا الخلف بعين نسبة القيام المأخوذة بطرفها، ويثبت المحل في تغير الصورة عند حفظ ذلك الطرف في الحملين بحسب ١٩."
+        "new": "20 إذن كل تغير متعين بهذا الحد يستلزم محلا من جهة الحمل من غير انتقال من وحدة النسبة وحدها إلى هوية حامل"
       }
     ],
     "evidence": [
       "document:09235",
       "review/carrier-content-bridge-repair.md",
       "review/author-aspect-matter.md",
-      "review/author-root-premise-audit.md"
+      "review/author-root-premise-audit.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق أصول الاختصاص والكلية",
-    "dependent_review": "review/author-root-premise-audit.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09252",
     "para_id": "5404F414",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "37 إذن لا يقوم تغير متعين بفعل متعين آخر على وجه لا ينتهي إلى محل حامل من جهة القوام (بالاستناد إلى الخطوات 30 إلى 36).",
-        "new": "٣٧ يثبت من ٣٥ انتهاء التوقف القوامي الفعلي إلى أصل لا سابق له في تلك الجهة، ومن ٣٦ اشتراك الطرفين في الأصل عند ثبوت وحدته في المتعين الجامع، ومن ٢٠ ثبوت المحل من اتحاد موضوع الحملين. ولو سُلب شيء من هذه النتائج مع ثبوت مادته المعينة عاد الخلف في موضع اشتقاقه (نتيجة، ٢٠ و٣٠–٣٦، م٧ وم٩)."
+        "new": "37 إذن تمام البرهان في المحل يحصل عند عين موضوع الإسناد وتبقى مسألة قوام ذلك الموضوع لبحث آخر"
       }
     ],
     "evidence": [
       "document:09252",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09253",
     "para_id": "42AA570C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "38 بضم 13 و20 و23 و29 و37 ثبت أن كل تغير متعين في أنحاء الوجود من حيث يمكن تعقله انتقال من صورة إلى صورة ويستلزم محلاً تحمل عليه الصور المتبدلة من جهة الحمل والقوام بالخلف.",
-        "new": "٣٨ ثبت الانتقال من الصورة المرفوعة إلى الصورة الحاصلة بحسب ١٣. ويثبت الحامل من اتحاد موضوع الحملين بحسب ٢٠، وثبوته في رتبتيهما من صدق الحملين العينيين بحسب ٢٢، وتغايره عن الصورتين بحسب ٢٩. وينتهي النزول في القوام الفعلي إلى أصل بحسب ٣٥–٣٧. لكل من جهتي الحمل والقوام مادة تعينها المذكورة في موضعها (نتيجة، ١٣ و٢٠ و٢٢ و٢٩ و٣٥–٣٧)."
+        "new": "38 بضم 13 و20 و23 و29 و37 ثبت أن كل تغير متعين من حيث إسناده إلى موضوع محفوظ انتقال من صورة إلى صورة وله محل هو عين موضوع الحمل المحفوظ"
       }
     ],
     "evidence": [
       "document:09253",
-      "review/carrier-content-bridge-repair.md"
+      "review/carrier-content-bridge-repair.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "إصلاح الاستناد والحمل وتعيين المضمون",
-    "dependent_review": "review/carrier-content-bridge-repair.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09301",
@@ -64324,20 +64376,23 @@
     "locator": "document:09323",
     "para_id": "454788EA",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت18* غير الذهني النسقي هو ما لا يستنفد تعينه بتشخص فعل ذهني بعينه ولا بقيام صورة ذهنية بما هي قائمة في الذهن، ويصلح لوحدة الموضوع عبر الأفعال (وسيثبت في برهان الكشف والتخيل بالحصر والخلف).",
-        "new": "ت١٨* التعيين القصدي هو اختصاص القصد بمتعلق معين في جهة أخذه. ومادة القيام المجرد هي ثبوت قيام الصورة في الذهن وثبوت حصول أسباب حدوثها من حيث حصولها السببي، دون أخذ جهة اختصاص القصد بطرفه في نفس هذا الوصف. ويُثبت في البرهان الرابع عدم كفاية هذا الوصف وحده لتعيين المتعلق على وجه عام؛ ويُحفظ تعين الصورة وقوانينها ونسب الإسناد في رتبتها (ق٦، ت٨ وت١٢؛ ق١٦، ٢٥–٣٧)."
+        "new": "ت18* التعيين القصدي هو اختصاص القصد بمتعلق معين في جهة أخذه ومادة القيام المجرد هي ثبوت قيام الصورة في الذهن وثبوت حصول أسباب حدوثها من حيث حصولها السببي دون أخذ جهة اختصاص القصد بطرفه في نفس هذا الوصف ويثبت في البرهان الرابع عدم كفاية هذا الوصف وحده لتعيين المتعلق على وجه عام مع حفظ تعين الصورة وقوانينها ونسب الإسناد في رتبتها"
       }
     ],
     "evidence": [
       "document:09323",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09365",
@@ -64591,12 +64646,12 @@
     "locator": "document:09399",
     "para_id": "01CBB798",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "26 ",
-        "new": "٢٦ إذن لا يستلزم ثبوت المتخيل في رتبة القصد انطباقه الخارجي بمجرده، بخلف ٢٣–٢٤ وثبوت السلب في ٢٥. ولا ينقل الثبوت الذهني إلى ثبوت غير ذهني إلا بدليل الكشف بحسب نوعه (ت١٩، ق٨، البرهان الثالث)."
+        "new": "26 إذن لا يستلزم ثبوت المتخيل في رتبة القصد انطباقه الخارجي بمجرده ولا ينتقل الثبوت الذهني إلى منشأ غير ذهني إلا بدليل كشف يتوقف صدقه عليه في مورده"
       },
       {
         "run": 2,
@@ -64611,10 +64666,13 @@
     ],
     "evidence": [
       "document:09399",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09418",
@@ -64639,12 +64697,12 @@
     "locator": "document:09255",
     "para_id": "6232921F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أ",
-        "new": "اعتراض أ: الصيرورة المحضة بلا محل. الجواب: يثبت في ت٣ و١–١٣ حكم الانتقال من اختلاف الحصول في جهة محفوظة. وفي ١٥–٢٠ يفصل وجود موضوع الحملين وسلبه؛ فإن ثبت اتحاد موضوع الحملين ثبت المحل بت٤، وإن ثبتت لكل صورة جهة حمل مباشر واحدة مع سلب المحل امتنع اتحاد الحاملين بالخلف المبين في ١٧. ويُعرف ثبوت موضوع الحمل العيني في رتبتيه من مادة الحمل نفسه بحسب ٢٢."
+        "new": "اعتراض أ: الصيرورة المحضة بلا محل. الجواب: إن أريد صيرورة لا يسند فيها رفع وحصول إلى عين موضوع فهي خارج حد التغير المتعين المبحوث هنا ولا ينفي الوصل إمكان بحثها من جهة الوجود الأعم. وإن أسند التغير إلى شيء محفوظ في طرفيه فهذا الشيء هو المحل بحد ت4"
       },
       {
         "run": 2,
@@ -64654,21 +64712,24 @@
     ],
     "evidence": [
       "document:09255",
-      "review/carrier-content-bridge-followup.md"
+      "review/carrier-content-bridge-followup.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استدراك فروع الحصر والاعتراضات في الوصلين ٣ و٤",
-    "dependent_review": "review/carrier-content-bridge-followup.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09256",
     "para_id": "491C9C82",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ب: أن الأشياء حزم تغيرات بلا قلب ثابت: لنفرض حزمة تغيرات بلا جهة وحدة (هذا هو فرض الخلف لنقيض المطلوب) فالحزمة إمّا واحدة أو لا حزمة (حصر)، فإن لا حزمة فلا موضوع للاعتراض وإن واحدة فوحدتها إمّا بنفس الكثرة بما هي كثرة أو بجهة جامعة (حصر)، فإن بنفس الكثرة لزم كون الكثرة بما هي كثرة وحدة من ",
-        "new": "اعتراض ب: أن الأشياء حزم تغيرات بلا قلب ثابت. الجواب: إذا كانت الحزمة واحدة بجهة جامعة امتنع سلب جهتها الجامعة مع ثبوتها في عين الاعتبار (ت٧). ويستخرج المحل من ثبوت الحملين على عين الموضوع بحسب ١٥–٢٠، ويثبت اتحاد الحامل عبر الوصلات المتصلة التي تشترك كل وصلة منها في حامل مع وحدة حامل كل حال بحسب ١٩. فالوحدة المنسوبة إلى الحزمة ووحدة حامل صورها تُختبران بمادة كل حمل (ت٤ وت٧، ١٩–٢٠)."
+        "new": "اعتراض ب: الأشياء حزم تغيرات بلا قلب ثابت. الجواب: لا يطلب البرهان قلبا وراء الحزمة. إن حفظت الحزمة نفسها موضوعا لإسناد حالين متبدلين فهي المحل المنطقي للحمل في هذا الوصل وإن لم تحفظ هويتها لم يثبت تغير واحد لتلك الحزمة"
       },
       {
         "run": 2,
@@ -64683,29 +64744,35 @@
     ],
     "evidence": [
       "document:09256",
-      "review/carrier-content-bridge-followup.md"
+      "review/carrier-content-bridge-followup.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استدراك فروع الحصر والاعتراضات في الوصلين ٣ و٤",
-    "dependent_review": "review/carrier-content-bridge-followup.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09258",
     "para_id": "2F89FE45",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض د: أن المبرهنة تستعمل القضية 0.5 لإثبات المحل: لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن تكون القضية 0.5 مستعملة لإثبات طرفي نسبة الانتقال أو لإثبات المحل (حصر)، فإن الأول هو موضعها في 7 إلى 9 (بالاستناد إلى م4) وإن الثاني غير واقع لأن المحل ثبت من وحدة التغير في 15 إلى 20 (بالاستناد إلى ت4).",
-        "new": "اعتراض د: أن المبرهنة تستعمل القضية ٠٫٥ لإثبات المحل. الجواب: مادة القضية ٠٫٥ لزوم طرفي النسبة المتمايزين بحسب م٤، وهي مستعملة في ٧–٩. وأما استخراج المحل في ١٥–٢٠ فمادته ثبوت الحملين على عين الموضوع؛ إذ يلزم من سلب المحل عند اتحاد موضوعهما ثبوت موضوع الحملين وسلبه في عين الجهة (ت٤، ١٧–٢٠)."
+        "new": "اعتراض د: المبرهنة تستعمل القضية 0.5 لإثبات المحل. الجواب: القضية 0.5 تستعمل لإثبات طرفي نسبة الانتقال فقط. المحل يثبت من اتحاد موضوع الإسناد في الرفع والحصول بحسب ت3 وت4"
       }
     ],
     "evidence": [
       "document:09258",
-      "review/carrier-content-bridge-followup.md"
+      "review/carrier-content-bridge-followup.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استدراك فروع الحصر والاعتراضات في الوصلين ٣ و٤",
-    "dependent_review": "review/carrier-content-bridge-followup.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09354",
@@ -64968,12 +65035,12 @@
     "locator": "document:09194",
     "para_id": "69A956C9",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "تنبيهات قبل البرهان:",
-        "new": "تنبيهات قبل البرهان: موضوع المبرهنة التغير في أنحاء الوجود. الصورة حال متعين من جهة حمله رفعًا أو حصولًا، والانتقال ترتب الرفع والحصول في جهة محفوظة. المحل هو ما عليه حمل الصورتين بحسب ت٤؛ فيُعيَّن موضوع الحمل في كل رتبة، وتُحفظ جهة الترتيب والتمييز بين الصورتين من جهة ت٣ وت٥. وتثبت القضية ٠٫٥ طرفي نسبة الانتقال المتميزين بحسب جهة النسبة، ويثبت اتحاد الحامل من مادة ١٥–٢٠، وثبوته في الطرفين بحسب ٢٢، ومغايرته عن الصورتين بحسب ٢٩. ويبحث القسم الثاني في مادة الحمل والقوام دون تخصيص المحل بالجسم أو المادة الزمانية."
+        "new": "تنبيهات قبل البرهان: موضوع هذه المبرهنة حكم التغير المتعين من حيث إسناد رفع صورة وثبوت صورة إلى عين موضوع محفوظ في جهة واحدة. وحدة التغير هنا ليست مجرد وحدة نسبة بين طرفين بل وحدة إسناد إلى الموضوع نفسه؛ فإن اختلف موضوع الرفع عن موضوع الحصول ثبتت واقعتان أو إسنادان ولم يثبت تغير واحد لذلك الموضوع. المحل هو هذا الموضوع المحفوظ من جهة الحمل ولا يلزم منه جسم محسوس ولا جوهر ساكن ولا مادة زمانية ولا أصل قوامي نهائي. والصورة حال متعين من جهة الحمل رفعا أو حصولا. والقضية 0.5 تثبت طرفي نسبة الانتقال ولا تستخرج المحل. ولا يتناول البرهان السيلان الذاتي للوجود من جهة الوجود الأعم ولا نحو وجود القابل الخاص ولا دوام التجدد"
       },
       {
         "run": 2,
@@ -64998,97 +65065,112 @@
     ],
     "evidence": [
       "document:09194",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09264",
     "para_id": "7680AAAD",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ي: أن رفع صورة وحصول صورة يكفيان بلا حامل: لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فالرفع والحصول إمّا على واحد محفوظ أو في جهتين (حصر)، فإن على واحد محفوظ ثبت الحامل وإن في جهتين فلا وحدة للتغير (بالاستناد إلى ت4، ت3).",
-        "new": "اعتراض ي: أن رفع صورة وحصول صورة يكفيان بلا حامل. الجواب: إذا ثبت لكل صورة حامل مباشر معين ووحيد، فإما يتحد الحاملان وإما يتغايران (قبلي ناقص ١، ق٣). في الأول يثبت المحل بحسب ١٦، وفي الثاني يمتنع وجود حامل مشترك مع حفظ وحدة كل حامل؛ لأن ثبوته يوجب اتحاده بكل منهما، فيتحد الحاملان مع فرض تغايرهما (١٥–٢٠، م١)."
+        "new": "اعتراض ي: رفع صورة وحصول صورة يكفيان بلا حامل. الجواب: يكفيان لوصف واقعتين. أما دعوى تغير واحد لموضوع بعينه فتتضمن أن الرفع والحصول محمولان على عين ذلك الموضوع وهو المحل المقصود"
       }
     ],
     "evidence": [
       "document:09264",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09267",
     "para_id": "13AB6B69",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض م: التغير الجوهري يرفع المحل: لنفرض تغيراً جوهرياً يرفع كل محل (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن تحفظ وحدة التغير أو لا تحفظ (حصر)، فإن لا تحفظ فلا تغير واحد وإن تحفظ فإمّا بجهة حمل باقية من جهة القبول أو بلا جهة (حصر)، فإن بجهة ثبت المحل وإن بلا جهة لزم وحدة بلا جهة وحدة (بالاستناد إلى ت4، ت7) (وهذا يخالف م1).",
-        "new": "اعتراض م: أن التغير الجوهري يرفع المحل. الجواب: لنفرض حاملًا مشتركًا للصورتين في رتبتي حملهما، مع فرض كونه عين الصورة الجوهرية المرفوعة. يثبت الحامل في رتبة حصول الثانية بمقتضى ٢٢، ويسلب منها بمقتضى كونه عين المرفوعة. فيلزم ثبوته وسلبه في عين الرتبة. وبالمادة نفسها يمتنع اتحاده بالصورة الحاصلة عند ثبوته قبل حصولها (٢٤–٢٩، م١)."
+        "new": "اعتراض م: التغير الجوهري يرفع المحل. الجواب: إن حفظت هوية ما ينسب إليه التغير من جهة القبول ثبت الموضوع المحفوظ في تلك الجهة وإن سلب كل موضوع محفوظ صار الكلام في تعاقب موجودين لا في تغير واحد لشيء واحد. ولا يثبت هنا بقاء جوهر محسوس أو مادة مخصوصة"
       }
     ],
     "evidence": [
       "document:09267",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09270",
     "para_id": "53D5B406",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ع: المحل فعل متعين آخر: لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فذلك الفعل إمّا يحتاج جهة وحدة وحمل أو لا (حصر)، فإن لا يحتاج فهو متعين بلا ما به تعينه وإن يحتاج فإمّا دور أو تسلسل أو انتهاء إلى حامل (حصر)، والأولان باطلان والثالث مطلوب (بالاستناد إلى ت7، م9).",
-        "new": "اعتراض ع: المحل فعل متعين آخر. الجواب: كل متحقق يقع في سلسلة قوام صارم حسنة التأسيس ينتهي إلى أصل فعلي سابق عليه أو عينه بحسب ٣٥. وإذا ثبت أن الأصل يحمل الصورتين في رتبتيهما، ثبت حكم المحل له بت٤، ويثبت حفظه ومغايرته عن الصورتين بمادة ٢٢–٢٩ (٣٥–٣٧، م٩)."
+        "new": "اعتراض ع: المحل فعل متعين آخر. الجواب: يجوز أن يكون موضوع الحمل متقوما بفعل أو بغيره؛ فالمطلوب هنا محليته في إسناد التغير لا استقلاله القوامي ولا كونه نهاية سلسلة الأسباب"
       }
     ],
     "evidence": [
       "document:09270",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09275",
     "para_id": "482D858B",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ش: الحزمة من الصفات تكفي بلا حامل: لنفرض حزمة صفات تتبدل بلا حامل (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن تبقى الحزمة واحدة عبر التبدل أو لا تبقى (حصر)، فإن لا تبقى فلا تغير واحد وإن تبقى فوحدتها إمّا بصفة منها أو بجهة جامعة (حصر)، فإن بصفة عادت الصفة حاملة أو احتاجت حاملاً وإن بجهة جامعة ثبت المحل بالحد (بالاستناد إلى ت4) (وهذا يخالف م1).",
-        "new": "اعتراض ش: الحزمة من الصفات تكفي بلا حامل. الجواب: إذا ثبت تعيّن الحزمة في جهة واحدة، امتنع سلب جهة تعينها مع ثبوتها بحسب ت٧. وتعين المحمولات في تلك الجهة لا يُسقط تعيين موضوع كل حمل منها؛ وإذا اتحد موضوع الحملين المتعاقبين ثبت الحامل بت٤، وإذا ثبت حامل مباشر وحيد لكل حال واشتراك كل وصلة في حامل ثبت الحامل عبر الوصلات بحسب ١٩ (ت٤ وت٧، ١٥–٢٠)."
+        "new": "اعتراض ش: الحزمة من الصفات تكفي بلا حامل. الجواب: لا يوجب الوصل حاملا وراء كل حزمة. إذا حفظت الحزمة هويتها موضوعا لتبدل صفاتها فهي نفسها المحل في جهة الحمل وإذا لم تحفظ فلا يصح إسناد التغير الواحد إليها"
       }
     ],
     "evidence": [
       "document:09275",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09288",
     "para_id": "76D6100C",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "موضوع البرهان كل تغير متعين من حيث يمكن تعقله والحكم به في أنحاء الوجود ولا يتناول السيلان الذاتي من جهة الوجود الأعم ولا تحقيق وجود القابل الخاص، والقضية 0.5 تثبت طرفي النسبة العقلية لا المحل، والمحل يثبت من وحدة التغير، والصورة حال متعين محمول رفعاً أو حصولاً، والحال طرف الثبوت والرفع بحسب ",
-        "new": "تنبيه: تتعلق جهة الانتقال بترتيب الرفع والحصول (ت٣ وت٥)، وتتعلق جهة الحمل بموضوع الصورتين (ت٤). يثبت اتحاد الحاملين المعينين من اشتراكهما في حامل عند وحدة كل حامل مباشر، ويثبت الاشتراك من اتحاد موضوع الحملين (١٥–٢٠). وإذا ثبت الحمل العيني في الطرفين ثبت الموضوع فيهما بحسب ٢٢، ويغاير الحامل الصورتين من جهة الحمل بخلف ٢٤–٢٩. وانتهاء سلسلة القوام إلى أصل فعلي ثابت بحسب ٣٥–٣٧."
+        "new": "موضوع البرهان كل تغير متعين من حيث يصح إسناده والحكم به. وحدة التغير تعني حفظ عين موضوع الإسناد بين رفع الصورة وحصول الصورة ولا تعني مجرد وحدة نسبة بين طرفين. المحل هو هذا الموضوع المحفوظ من جهة الحمل ولا يثبت الوصل نحو وجوده الخاص ولا استقلاله القوامي ولا كونه جسما أو جوهرا أو مادة مخصوصة. الصورة حال محمولة رفعا أو حصولا والانتقال ترتيب الرتبتين في جهة التغير. القضية 0.5 تثبت طرفي النسبة ولا تثبت المحل. الدور القوامي الصارم يرد بقدر القضية 5 ولا يحتاج البرهان إلى منع مطلق التسلسل. الصيرورة التي لا تحفظ موضوعا في جهة الإسناد ليست تغيرا واحدا بالحد المبحوث هنا وتبقى جهة الوجود الأعم لموضعها اللاحق"
       },
       {
         "run": 2,
@@ -65113,29 +65195,35 @@
     ],
     "evidence": [
       "document:09288",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09290",
     "para_id": "284ECF8F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "كل تغير متعين واقع في أنحاء الوجود من حيث يمكن تعقله انتقال من صورة مرفوعة إلى صورة حاصلة ويستلزم محلاً تحمل عليه الصورتان لأن نفي الصورة يرفع تعين التغير، ونفي الانتقال يحوله إلى بنية ثابتة، ونفي المحل يرفع وحدة التغير، وجعل المحل عين إحدى الصورتين يوجب حصولاً قبل حصول أو بقاء المرفوع بما هو مرفوع، وجعله فعلاً متعيناً آخر بلا انتهاء يوجب دوراً أو تسلسلاً في القوام.",
-        "new": "ثبت أن التغير المتعين انتقال من صورة مرفوعة إلى صورة حاصلة بحسب ١–١٣. وثبت أن اتحاد موضوع الحملين يستلزم المحل بحسب ١٥–٢٠، وأن الحامل العيني يثبت في طرفيه بمادة ٢٢، ويغاير الصورتين في جهة الحمل بحسب ٢٤–٢٩. وانتهى النزول القوامي الفعلي إلى أصل في جهة القوام بحسب ٣٥–٣٧."
+        "new": "وإذن كل تغير متعين من حيث يسند إلى موضوع محفوظ هو انتقال من صورة مرفوعة إلى صورة حاصلة على عين ذلك الموضوع والمحل المثبت هنا هو موضوع الحمل نفسه لا جوهرا زائدا ولا أصلا قواميا نهائيا"
       }
     ],
     "evidence": [
       "document:09290",
-      "review/bridge-material-hierarchy.md"
+      "review/bridge-material-hierarchy.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "تحقيق مراتب مادة التعيين والحمل",
-    "dependent_review": "review/bridge-material-hierarchy.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09407",
@@ -65682,12 +65770,12 @@
     "locator": "document:09292",
     "para_id": "78DC1347",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "في أن الوجود ذاتيّ للماهية: أي أن الماهية لا تُثبَت موضوعًا في أي رتبة إلا وهي موجودة في تلك الرتبة، وأن الاعتبار لا ينفك عن الوجود الذهني، وأن التصور الكاشف عن غير الذهني لا يتحقق بلا منشأ انتزاع غير ذهني على نحوٍ ما، وأن للمتخيل بما هو متعلَّق قصدي وجودًا غير ذهنيًّا مستترًا",
-        "new": "في أن الوجود ذاتيّ للماهية: أي أن الماهية لا تُثبَت موضوعًا في أي رتبة إلا وهي موجودة في تلك الرتبة، وأن الاعتبار لا ينفك عن الوجود الذهني، وأن التصور الكاشف عن غير الذهني لا يتحقق بلا منشأ انتزاع غير ذهني على نحوٍ ما، وأن مجرد قيام الصورة الذهنية أو مجرد تحقق أسباب حدوثها من حيث هي أسباب للحدوث لا يكفي لتعيين متعلقها القصدي، ولا يستلزم ثبوت المتخيل انطباقه الخارجي."
+        "new": "في أن الوجود ذاتي للماهية بمعنى أن الماهية لا تثبت موضوعا في رتبة حكم إلا بثبوت رتبي فيها وأن الاعتبار لا ينفك عن الوجود الذهني وأن دعوى الكشف عن غير الذهني إذا قامت على شاهد يتوقف صدقه على منشأ غير ذهني ثبت المنشأ في مورده وأن مجرد قيام الصورة الذهنية أو مجرد تحقق أسباب حدوثها لا يكفي على وجه عام لتعيين متعلقها القصدي ولا يستلزم ثبوت المتخيل انطباقه الخارجي"
       },
       {
         "run": 2,
@@ -65697,29 +65785,35 @@
     ],
     "evidence": [
       "document:09292",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09324",
     "para_id": "1E3B103D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت19* المستتر هو ثبوت غير ذهني نسقي لا يلزم منه الظهور الخارجي، وسيثبت بعد ثبوت غير الذهني النسقي (وبالاستناد إلى القضية 8 التي فرقت بين الثبوت الذهني والانطباق الخارجي).",
-        "new": "ت١٩* عدم لزوم الانطباق الخارجي هو سلب الملازمة العامة من ثبوت المتعلق في القصد إلى انطباقه العيني، مع حفظ ثبوته في رتبة القصد. ويثبت ذلك بشاهد ثبوت المفهوم الممتنع موضوعًا للحكم مع امتناع انطباقه (ق٨، ٢–٨ و١٤–١٧)."
+        "new": "ت19* عدم لزوم الانطباق الخارجي هو سلب الملازمة العامة من ثبوت المتعلق في القصد إلى انطباقه العيني مع حفظ ثبوته في رتبة القصد ولا يساوي ذلك سلب الانطباق في كل مورد"
       }
     ],
     "evidence": [
       "document:09324",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09353",
@@ -65782,20 +65876,23 @@
     "locator": "document:09373",
     "para_id": "2A0F2695",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "البرهان الرابع: المتخيل بما هو متعلق قصدي له ثبوت غير ذهني مستتر:",
-        "new": "البرهان الرابع: عدم كفاية مجرد القيام والحدوث السببي لتعيين المتعلق القصدي، وعدم لزوم انطباقه الخارجي:"
+        "new": "البرهان الرابع: عدم كفاية مجرد القيام والحدوث السببي لتعيين المتعلق القصدي وعدم لزوم انطباقه الخارجي"
       }
     ],
     "evidence": [
       "document:09373",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:09374",
@@ -67006,20 +67103,28 @@
     "locator": "document:24099",
     "para_id": "169C4009",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "connections_1_5_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "في أن الوجود ذاتيّ للماهية: أي أن الماهية لا تُثبَت موضوعًا في أي رتبة إلا وهي موجودة في تلك الرتبة، وأن الاعتبار لا ينفك عن الوجود الذهني، وأن التصور الكاشف عن غير الذهني لا يتحقق بلا منشأ انتزاع غير ذهني على نحوٍ ما، وأن للمتخيل بما هو متعلَّق قصدي وجودًا غير ذهنيًّا مستترًا.",
-        "new": "في أن الوجود ذاتيّ للماهية: أي أن الماهية لا تُثبَت موضوعًا في أي رتبة إلا وهي موجودة في تلك الرتبة، وأن الاعتبار لا ينفك عن الوجود الذهني، وأن التصور الكاشف عن غير الذهني لا يتحقق بلا منشأ انتزاع غير ذهني على نحوٍ ما، وأن مجرد قيام الصورة الذهنية أو مجرد تحقق أسباب حدوثها من حيث هي أسباب للحدوث لا يكفي لتعيين متعلقها القصدي، ولا يستلزم ثبوت المتخيل انطباقه الخارجي."
+        "new": "في أن الوجود ذاتي للماهية بمعنى أن الماهية لا تثبت موضوعا في رتبة حكم إلا بثبوت رتبي فيها وأن الاعتبار لا ينفك عن الوجود الذهني وأن دعوى الكشف عن غير الذهني إذا قامت على شاهد يتوقف صدقه على منشأ غير ذهني ثبت المنشأ في مورده وأن مجرد قيام الصورة الذهنية أو مجرد تحقق أسباب حدوثها لا يكفي على وجه عام لتعيين متعلقها القصدي ولا يستلزم ثبوت المتخيل انطباقه الخارجي"
+      },
+      {
+        "run": 2,
+        "old": "381",
+        "new": ""
       }
     ],
     "evidence": [
       "document:24099",
-      "review/wasl4-author-revision.md"
+      "review/wasl4-author-revision.md",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
     ],
-    "inference_effect": "استثناء المؤلف الصريح في الوصل ٤ وحده وتحرير تكراره في الوصل ١٠",
-    "dependent_review": "review/wasl4-author-revision.md"
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02216",
@@ -89961,6 +90066,1648 @@
     ],
     "inference_effect": "اغلاق الحصر في الجهة المعرفة مع منع نقل حكم الاثبات الى نفي عيني اوسع",
     "dependent_review": "review/q5-q23-internal-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09540",
+    "para_id": "50ABB0B0",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "49 عينية هذه المرتبة تفترض هذهية المرتبة قبل بيانها أو تدور وتتسلسل، ويلزم التسلسل أيضاً لأن توقف هذهية المرتبة على نفسها يقتضي افتقارها إلى شروط غير متناهية وهو محال (بالاستناد إلى الخطوات 28 إلى 30، م9).",
+        "new": "49 قول هذه المرتبة إن استعمل الهوية الفردية فقد سلم جهة التعيين وإن استعمل وصفا عاما لم يبين لماذا هذه المرتبة دون غيرها"
+      }
+    ],
+    "evidence": [
+      "document:09540",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09634",
+    "para_id": "4C8FFC22",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "محال؛ بيان الاستحالة: أنّ المفهوم والمصداق واحد ذاتاً، وإنّما الفارق كون",
+        "new": "والمصداق من حيث هو مصداق جهة تحقق فردي"
+      }
+    ],
+    "evidence": [
+      "document:09634",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09613",
+    "para_id": "2AC88DCC",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "115 جهة التعين ليست ماهية منتزعة فقط لأن التدرج العيني قبل الانتزاع يحتاج ما به تدرجه (بالاستناد إلى القسم الثالث).",
+        "new": "115 جهة الفصل لا يلزم أن تكون ماهية منتزعة أو صفة نوعية زائدة بل يكفي ما يميز هذا الوقوع عن ذاك في عين جهة الهوية"
+      }
+    ],
+    "evidence": [
+      "document:09613",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09245",
+    "para_id": "2DF53FC7",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 لنفرض ان المحل فعل متعين آخر أو تغير متعين آخر بلا انتهاء إلى محل حامل من جهة القوام فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "30 لا يلزم من ثبوت المحل من جهة الحمل أن يكون مستقلا قواميا أو أن يكون آخر سلسلة التفسير"
+      }
+    ],
+    "evidence": [
+      "document:09245",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09249",
+    "para_id": "587718F6",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 إن رجعت إلى غ أو إلى نفسها لزم دور والتسلسل في ما به القوام، ويلزم التسلسل هنا لأن توقف قوام الشيء على ما يفتقر بدوره إلى قوام قبله يفتح سلسلة من التوقفات لا تنتهي وهو محال (وهذا يخالف م9).",
+        "new": "34 الدور القوامي الصارم في عين الجهة يرد بالقضية 5 ولا يحتاج البرهان الحالي إلى نفي كل تسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09249",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09451",
+    "para_id": "2497520E",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكذلك هذا رداً على إعتراضات م",
+        "new": "وكذلك لا يصح جعل السؤال عن تحقق الشيء هو بعينه سؤالا عن تحقق مفهوم التحقق بوصفه موضوعا جديدا من غير تعيين جهة الحكم"
+      },
+      {
+        "run": 2,
+        "old": "ن تقول أن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الوجود الموجودات ثم يبني عليها كمن يقول انه يلزم ان الوجود ليس موجود ولا معدوم فكأنهم يسألون هل تحقق الشيئ هو نفس متحقق؟",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09451",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09497",
+    "para_id": "2984BEC4",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 الكثرة العينية إما لها جهة تعين أو لا جهة لها (حصر) (بالاستناد إلى م2، م4).",
+        "new": "9 نعين المحمول هـ على الصور بقولنا هـ س إذا وفقط إذا كان س عين أ"
+      }
+    ],
+    "evidence": [
+      "document:09497",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09533",
+    "para_id": "581CDC42",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "43 الخصوص إن كان متعيناً ثبتت جهة التعين، وإن لم يتعين دار وتسلسل، ويلزم التسلسل لأن عدم تعينه يجعله مفتقراً إلى غيره في سلسلة لا تقف عند حد وهو محال (بالاستناد إلى الخطوات 28 إلى 30، م9).",
+        "new": "43 الخصوص إن كان معينا فهو جهة فصل وإن لم يكن معينا لم يربط الإطلاق بهذه المرتبة دون غيرها"
+      }
+    ],
+    "evidence": [
+      "document:09533",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09452",
+    "para_id": "7208022B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "فيقال لهم الوجود ليس موضوعًا للحكم حتى يُقال فيه موجود أو معدوم،",
+        "new": "يفصل إذن بين تحقق الموضوع الذي يصحح الحكم وبين الحكم على مفهوم الوجود إذا أخذ موضوعا لقضية مستقلة"
+      },
+      {
+        "run": 2,
+        "old": "بل هو تحقّق الموضوع الذي به يصح الحكم",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09452",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09528",
+    "para_id": "70D27553",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 نصيب هذه المرتبة يحتاج جهة بها هو هذا النصيب، فإن جعل نفسه من حيث هو هذا دار وتسلسل، ويلزم التسلسل لأن توقفه على نفسه يجعله محتاجاً إلى علة قبله بلا نهاية وهو محال (بالاستناد إلى م9)، وإن وقف عند تعين وجودي ثبت المطلوب، وإن استمر تسلسل (بالاستناد إلى ت10، ت13).",
+        "new": "38 نصيب هذه المرتبة إن كان معينا فقد ثبت به الفرق وإن كان لفظ نصيب عاما لم يميز ولا يحتاج الحكم إلى نفي تسلسل وراء ذلك"
+      }
+    ],
+    "evidence": [
+      "document:09528",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09493",
+    "para_id": "56183BF4",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 لنفرض مرتبتين وجوديتين عينيتين (أ)(ب).",
+        "new": "5 لنفرض صورتين إدراكيتين متحققتين أ وب وقد ثبت تغاير وقوعهما"
+      }
+    ],
+    "evidence": [
+      "document:09493",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09257",
+    "para_id": "69AD119F",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ج: أن المحل وهم ذهني: لنفرض أن المحل وهم ذهني (هذا هو فرض الخلف لنقيض المطلوب) فهذه الدعوى إمّا حكم أو لفظ بلا حكم (حصر)، فإن لفظ بلا حكم فلا نقض وإن حكم فإمّا تحمل الوهم على محل أو لا تحمل (حصر)، فإن تحمل فقد أثبت مورداً للحمل (بالاستناد إلى م6) وإن لا تحمل فلا حكم بمحل موهوم (بالاستناد إلى ت4).",
+        "new": "اعتراض ج: المحل وهم ذهني. الجواب: البرهان يثبت وظيفة الموضوع المحفوظ في إسناد التغير. فإن كان الحكم ذهنيا ثبت المحل في رتبة ذلك الحكم ولا ينتقل منه وحده إلى جوهر خارجي أو حامل مستقل في العين"
+      }
+    ],
+    "evidence": [
+      "document:09257",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09450",
+    "para_id": "5156B89A",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وهذا قد يكون ردًّا على ",
+        "new": "ولا يلزم من حمل موجود على الأشياء حمله على جهة الوجود نفسها. فإذا أخذ مفهوم الوجود موضوعا في قضية جديدة كان لذلك الحكم موضوعه ومحموله وجهته ولا يتولد من مجرد هذا الانتقال تسلسل في عين البرهان"
+      },
+      {
+        "run": 2,
+        "old": "اعتراض أ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ن يكون كلُّ موجودٍ بوجوده، فيحتاج وجودُ الوجودِ لوجودٍ آخر، فيلزم التسلسل، وإن توقّف في نفسه لزم الدور، لأن يكون وجودُ الوجودِ بوجودِ نفسه",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09450",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09622",
+    "para_id": "6FCA7B40",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض هـ: العينية بين الوحدة والامتياز. الجواب: لنفرضها (هذا هو فرض الخلف لنقيض المطلوب)، فهي إما إطلاقية فلا تميز، أو رتبية فتحتاج ما به الرتبة، أو شدية فتدور أو تتسلسل، أو تلازمية فتطلب رابطاً (حصر) (بالاستناد إلى القسم الخامس).",
+        "new": "اعتراض هـ: العينية بين الوحدة والامتياز. الجواب: إذا قيل حقيقة واحدة ذات رتب متعددة فالوحدة في الحقيقة لا تمحو الفرق العددي بين الرتب متى ثبت تعددها والفرق لا يحتاج كيانا زائدا بل يكفي تعين كل رتبة في حكم الهوية"
+      }
+    ],
+    "evidence": [
+      "document:09622",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09192",
+    "para_id": "39F607C6",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كلُّ تغيُّرٍ واقعٍ في",
+        "new": "كل تغير متعين من حيث يصح إسناده والحكم به في أنحاء الوجود هو انتقال من صورة مرفوعة إلى صورة حاصلة على موضوع محفوظ في عين جهة التغير وهذا الموضوع هو المحل المقصود في هذه المبرهنة"
+      },
+      {
+        "run": 2,
+        "old": " انحاء",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الوجود إنما هو انتقالٌ مِن صورةٍ إلى صورة، ويستلزمُ ضرورةً محلًّا",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "تُحمَل عليه الصُّورُ المتبدّلة",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09192",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09638",
+    "para_id": "1A7EF764",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كثيرة، فإن اعتبر",
+        "new": "فالخصوصيات الفردية تبقى في جهة التعيين"
+      },
+      {
+        "run": 2,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "في صدقه خصوصيّة هذا المصداق لم يصدق على ذلك",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09638",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09632",
+    "para_id": "5CCCDB57",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لو صدق هذا لكان حقائق مختلفة متباينة بتمام الذوات؛ ولازمُهُ كون مفهوم الوجود",
+        "new": "وحدة مفهوم موجود لا تستلزم وحدة المصاديق ولا تغايرها"
+      }
+    ],
+    "evidence": [
+      "document:09632",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09514",
+    "para_id": "5B2E4142",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 البديل في جهة التحقق إما إطلاق الوجود اللا بشرط، أو هذه المرتبة بما هي هذه، أو شدة مخصوصة، أو نصيب وجودي معين، أو تلازم بين الإطلاق والخصوص، أو لا جهة (حصر).",
+        "new": "24 كل بديل إما عام يصدق عليهما معا فلا يميز أو مخصوص بأحدهما فيكون نفس تخصيصه جهة فصل أو لا يثبت في المورد فلا يدخل في تعيينه"
+      }
+    ],
+    "evidence": [
+      "document:09514",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09551",
+    "para_id": "4CD09706",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "59 التعين المخصوص يحتاج ما به خصوصه، فإن هو نفسه من حيث هو مخصوص دار وتسلسل، ويلزم التسلسل لأن توقف الخصوص على نفسه يجعله محتاجاً إلى شرط قبله بلا نهاية وهو محال (بالاستناد إلى م9)، وإن هو تعين أخص تسلسل، وإن وقف عند جهة تعين ثبت المطلوب (بالاستناد إلى ت9، ت10).",
+        "new": "59 التعين المخصوص إن كان ثابتا فهو نفس الجهة الفاصلة المطلوبة وإن لم يثبت لم يميز ولا يفتح عدم ثبوته حكما على مطلق التسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09551",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09626",
+    "para_id": "2D87583C",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ط: النصيب الوجودي. الجواب: لنفرضه مميزاً (هذا هو فرض الخلف لنقيض المطلوب)، فالنصيب المطلق لا يميز، وهذا النصيب إن كان معيناً ثبتت جهة تعينه، وإن عين نفسه دار وتسلسل، ويلزم التسلسل لأن تعين الشيء بنفسه يفتح سلسلة من الحاجة لا نهاية لها وهو محال (بالاستناد إلى م9)، وإن طلب أخص تسلسل (بالاستناد إلى القسم التاسع).",
+        "new": "اعتراض ط: النصيب الوجودي. الجواب: النصيب المطلق لا يميز وهذا النصيب إذا ثبت مخصوصا بمورده كان نفس التخصيص جهة الفصل المطلوبة ولا يحتاج البرهان إلى دعوى امتناع كل تسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09626",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09479",
+    "para_id": "5BD03711",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت7* التمايز الذاتي الوجودي هو رجوع اختلاف ",
+        "new": "ت7* التمايز الذاتي المقصود للصور هو تغاير الصور المتحققة نفسها من جهة وقوعها وعددها ولا يتضمن وحده تغاير مراجعها القصدية أو الخارجية"
+      },
+      {
+        "run": 2,
+        "old": "المتحققات",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " المتحققة إلى جهة تعين كل تحقق بما هو هذا، وهذا التعريف لم يثبت بهذا اللفظ وسيثبت بالخلف: لنفرض وجودين متمايزين ولا يرجع اختلافهما إلى جهة تعين كل تحقق (هذا هو فرض الخلف لنقيض المطلوب)، فإما يبقى اختلافهما أو يرتفع (حصر)، فإن بقي احتاج مميزاً خارجاً عن جهة التعين وسنبطل أقسامه (بالاستناد إلى م4)، وإن ارتفع فلا تمايز، فيلزم تمايز ولا تمايز (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09479",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09636",
+    "para_id": "0BFC48AE",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كان الواحد بما هو واحد كثيراً بما هو كثير؛ وهو محال.",
+        "new": "ولا يلزم أن يتضمن المفهوم خصوصية كل فرد"
+      }
+    ],
+    "evidence": [
+      "document:09636",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09637",
+    "para_id": "687CE58B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وأيضاً، لو انتزع المفهوم الواحد بما هو واحد من المصاديق الكثيرة بما هي",
+        "new": "كما لا يلزم من اختلاف الأفراد اختلاف معنى المفهوم"
+      }
+    ],
+    "evidence": [
+      "document:09637",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09208",
+    "para_id": "58BE1F5D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت3",
+        "new": "ت3* التغير المتعين في محل هذه المبرهنة حكم واحد يسند رفع صورة وثبوت صورة إلى عين موضوع محفوظ في جهة واحدة مع ترتيب الرفع والثبوت. فإن اختلف موضوعا الإسناد لم يثبت تغير واحد لذلك الموضوع بل واقعتان أو حكمان متغايران"
+      },
+      {
+        "run": 2,
+        "old": "*",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " التغير المتعين هو حصول صورة بعد سلب حصولها بالإضافة في جهة محفوظة، وهذا التعريف لم يثبت ههنا وسيثبت بالخلف: لنفرض حصول صورة بعد سلب حصولها بالإضافة في جهة محفوظة مع رفع كونه تغيراً متعيناً فإمّا أن يكون هذا ملاك التغير المتعين أو لا يكون حصر (م2) فإن كان ملاكه فقد ثبت الملاك ورفع حكمه في أخذ واحد (م1) وإن لا يكون ملاكه فإمّا أن يطلب زماناً طبيعياً أو محلاً خارجياً أو اختلاف تحقق صورة في جهة محفوظة حصر فإن طلب زماناً أو محلاً فقد زاد قيداً خارجاً عن حد التغير من حيث تعقله وإن طلب اختلاف تحقق صورة في جهة محفوظة ثبت ت3 بالخلف (م3).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09208",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09639",
+    "para_id": "13E56E67",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المصداق؛ وإن اعتبر فيه خصوصيّة ذاك لم يصدق على هذا؛ وإن اعتبر فيه",
+        "new": "والقدر المشترك يبقى في جهة الحمل"
+      }
+    ],
+    "evidence": [
+      "document:09639",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09644",
+    "para_id": "15768EEB",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ا",
+        "new": "ويستعمل الوصل القادم هذا الفرق في مقامه"
+      },
+      {
+        "run": 2,
+        "old": "لرد",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " في الوصل القادم.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09644",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09628",
+    "para_id": "036B4FB1",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ك: وحدة مفهوم موجود. الجواب: لنفرض امتناعها مع التمايز العيني (هذا هو فرض الخلف لنقيض المطلوب)، فالوحدة المطلوبة للمفهوم جهة صدق محفوظة لا وحدة عددية خارجية (بالاستناد إلى القسم الحادي عشر).",
+        "new": "اعتراض ك: قد تتعدد الصور لموضوع واحد فلا يلزم تغاير المرجع. الجواب: صحيح ولذلك يثبت الوصل بعد التحرير تمايز الصور كوقوعات ويثبت تغاير المراجع فقط إذا قام محمول أو جهة فاصلة على المراجع أنفسها"
+      }
+    ],
+    "evidence": [
+      "document:09628",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09272",
+    "para_id": "61906A8A",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ص: الدور والتسلسل في القوام جائز: لنفرض دوراً وتسلسلاً في القوام (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن يكون من جهة واحدة أو بجهتين (حصر)، فإن من جهة واحدة لزم توقف الشيء على ما يتوقف عليه في نفس ",
+        "new": "اعتراض ص: الدور والتسلسل في القوام جائز. الجواب: الدور الصارم في عين جهة القوام يرد بالقضية 5 أما التسلسل المجرد فليس مادة هذا البرهان. ثبوت المحل هنا تابع لوحدة موضوع الإسناد ولو كان لذلك الموضوع قوام آخر يبحث في موضعه"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، ويلزم التسلسل أيضاً لأن افتقار القوام إلى ما يفتقر إليه يفتح سلسلة من التوقفات لا تنتهي وهو محال (وهذا يخالف م9) وإن بجهتين سقط الدور (بالاستناد إلى م5).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09272",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09641",
+    "para_id": "37B5595E",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الخصوصيّتين",
+        "new": "وإذا تعددت الصور مع وحدة المرجع لم يثبت من تعددها تغاير ذلك المرجع"
+      },
+      {
+        "run": 2,
+        "old": " وإنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "انتزع من القدر المشترك بينهما لم يكن منتزعاً من الكثير بما",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09641",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09513",
+    "para_id": "44C881F4",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 لنفرض أن جهة تعين (أ) ليست جهة تعين وجودية مخصوصة فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "23 لنختبر الألفاظ التي يراد جعلها بديلا عن جهة الفصل بين متحققين متغايرين"
+      }
+    ],
+    "evidence": [
+      "document:09513",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09633",
+    "para_id": "3A077E95",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وهو مفهوم واحد  منتزعاً من مصاديق متباينة بما هي متباينة؛ وهو",
+        "new": "المفهوم من حيث هو مفهوم جهة دلالية مشتركة"
+      }
+    ],
+    "evidence": [
+      "document:09633",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09583",
+    "para_id": "0B074C63",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "88 قوة هذه المرتبة تحتاج ما به هذه القوة هذه، فإن دار وتسلسل، ويلزم التسلسل لأن دوران القوة على نفسها يفتح سلسلة احتياج لا تنتهي وهو محال (بالاستناد إلى م9) بطل، وإن تسلسل لم يحصل، وإن وقف ثبتت جهة تعين (بالاستناد إلى ت9، ت10).",
+        "new": "88 قوة هذه المرتبة إن كانت مخصوصة بها فقد دخل في الوصف ما يميزها وإن كانت قوة مطلقة مشتركة لم تميزها عن غيرها"
+      }
+    ],
+    "evidence": [
+      "document:09583",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09500",
+    "para_id": "3F8760F4",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن كل كثرة وجودية عينية تحتاج جهة تعين وجودية (بالاستناد إلى الخطوات 5 إلى 11).",
+        "new": "12 إذن كل صورتين متغايرتين كوقوعين لهما جهة تعين بهذا الحد"
+      }
+    ],
+    "evidence": [
+      "document:09500",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09534",
+    "para_id": "663AA910",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "44 الرابط الثالث إما متعين أو غير متعين، فإن تعين ثبتت جهة تعين، وإن لم يتعين طلب رابطاً آخر فتسلسل (بالاستناد إلى ت10، ت11).",
+        "new": "44 الرابط الثالث إن ثبت مخصوصا بالمورد صار جهة فصل وإن بقي عاما لم ينتج تخصيصا ولا يلزم من عدم كفايته منع سلسلة روابط أخرى"
+      }
+    ],
+    "evidence": [
+      "document:09534",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09615",
+    "para_id": "43DF2D2D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "117 العينية الصدرية، والوجود عين التعين، والقوام الذاتي، والكثرة الإشراقية، واللا بشرط الحقائقي، والشدة، والنور، والنصيب، واللاخارجية كلها ترجع إلى جهة تعين وجودية أو ترفع الكثرة (بالاستناد إلى القسم الخامس إلى العاشر).",
+        "new": "117 تغاير الصور من جهة وقوعها لا يستلزم تغاير مراجعها القصدية أو الخارجية وتغاير المرجعين يحتاج جهة فاصلة ثابتة على مستوى المرجعين أنفسهما"
+      }
+    ],
+    "evidence": [
+      "document:09615",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09643",
+    "para_id": "36DFE966",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "علی الجمیع، هذا خلف",
+        "new": "ويمنع هذا الفصل نقل التمايز من أحدهما إلى الآخر بلا شاهد"
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09643",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09247",
+    "para_id": "7542DBFC",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "32 إن لا يحتاج لزم متعين بلا ما به تعينه ووحدته (بالاستناد إلى ت7) (وهذا يخالف م1).",
+        "new": "32 المحل يثبت هنا من اتحاد موضوع الإسناد ولا يتوقف ثبوته على إثبات أصل قوامي نهائي"
+      }
+    ],
+    "evidence": [
+      "document:09247",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09212",
+    "para_id": "3F3B415D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت7",
+        "new": "ت7* جهة وحدة التغير هي حفظ عين موضوع الإسناد مع حفظ جهة الرفع والحصول في الحكم الواحد. مجرد وحدة العلاقة أو الاتصال بين طرفين متغايرين لا تكفي لإثبات هذه الوحدة"
+      },
+      {
+        "run": 2,
+        "old": "* ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "جهة وحدة التغير هي ما به يصدق ان الرفع والحصول تغير واحد، وهذا التعريف لم يثبت ههنا وسيثبت بالخلف: لنفرض تغيراً واحداً بلا جهة وحدة فإمّا أن تبقى وحدته أو ترتفع حصر (م2) فإن ارتفعت فلا تغير واحد وإن بقيت بلا جهة وحدة لزم واحد ولا ما به وحدته في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "نفسها (م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09212",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09471",
+    "para_id": "5C233D34",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م9 التسلسل والدور محال ",
+        "new": "م9 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وأما التسلسل فلا يمنع لمجرد لا نهايته وإنما يمتنع اتخاذ سلسلة بلا أصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09471",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24096",
+    "para_id": "42644B4E",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كلُّ تغيُّرٍ واقعٍ في انحاء الوجود إنما هو انتقالٌ مِن صورةٍ إلى صورة، ويستلزمُ ضرورةً محلًّا تُحمَل عليه الصُّورُ المتبدّلة.",
+        "new": "كل تغير متعين من حيث يصح إسناده والحكم به في أنحاء الوجود هو انتقال من صورة مرفوعة إلى صورة حاصلة على موضوع محفوظ في عين جهة التغير وهذا الموضوع هو المحل المقصود في هذه المبرهنة"
+      },
+      {
+        "run": 2,
+        "old": "375",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:24096",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09621",
+    "para_id": "63D7FB24",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض د: القوام الذاتي يسقط الدور والتسلسل، ويلزم التسلسل هنا لأن توقف القوام الذاتي على نفسه يجعله محتاجاً لشروط متعاقبة لا تنتهي وهو محال (بالاستناد إلى م9). الجواب: لنفرضه (هذا هو فرض الخلف لنقيض المطلوب)، فالقوام الذاتي يسقط الحاجة إلى علة خارجية ولا يسقط جهة كون هذه المرتبة هذه وإلا ارتفعت هذهيتها (بالاستناد إلى القسم السابع).",
+        "new": "اعتراض د: القوام الذاتي يسقط الحاجة إلى علة خارجية. الجواب: نعم ولا يثبت من ذلك وحده اتحاد الوقوعين أو اختلافهما. إذا ادعيت كثرة حقيقية ثبت الفرق بهوية كل وقوع أو بمحمول فاصل ولا يلزم صفة زائدة ولا منع مطلق التسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09621",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09482",
+    "para_id": "4D38F06E",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10* التسلسل التعيني هو احتياج كل جهة تعين إلى جهة تعين قبلها بلا انتهاء، وهذا التعريف لم يثبت بهذا اللفظ وسيثبت بالخلف: لنفرض تعيناً حاصلاً مع سلسلة لا تنتهي من جهات التعين (هذا هو فرض الخلف لنقيض المطلوب)، فإما يحصل عند حد أو لا يحصل (حصر)، فإن حصل عند حد انقطع التسلسل، وإن لا يحصل فلا تعين حاصل (وهذا يخالف م9)، فيلزم تعين ولا تعين (وهذا يخالف م1).",
+        "new": "ت10* التسلسل التعيني غير المنتهي لا يبطل لمجرد لا نهايته وإنما لا يصلح وحده شهادة منجزة على تعين فرد بعينه إذا لم يعط في شيء من مراحله فرقا فعليا يخص ذلك الفرد ومن ادعى أنه تمام ما به القوام المنجز مع سلب كل أصل دخل تحت القضية 5"
+      }
+    ],
+    "evidence": [
+      "document:09482",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09481",
+    "para_id": "14384197",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت9* الدور التعيني هو توقف تعين مرتبة على أمر لا يتعين إلا بتلك المرتبة، وهذا التعريف لم يثبت بهذا اللفظ وسيثبت بالخلف: لنفرض تعين (ر) موقوفاً على (ج) و(ج) لا تتعين إلا بـ (ر) (هذا هو فرض الخلف لنقيض المطلوب)، فإما يحصل أحدهما قبل الآخر أو لا يحصل (حصر)، فإن حصل قبله ارتفع الدور، وإن لا يحصل بقي كل واحد طالباً لما لا يحصل إلا به (وهذا يخالف م9)، فيلزم تعين ولا تعين (وهذا يخالف م1).",
+        "new": "ت9* الدور التعيني هو جعل تعين أ متوقفا على ب وجعل تعين ب متوقفا على أ في عين جهة القوام وهو دور صارم يرد بقدر القضية 5"
+      }
+    ],
+    "evidence": [
+      "document:09481",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09494",
+    "para_id": "7AC0DDD2",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 إما أن تكونا واحدة من كل جهة تحقق أو كثيرتين في جهة تحقق (حصر) (بالاستناد إلى م2).",
+        "new": "6 إما أن تكون أ عين ب في وقوعها أو لا تكون عينها حصر"
+      }
+    ],
+    "evidence": [
+      "document:09494",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09595",
+    "para_id": "5BBCFE7D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "100 هذا النصيب إن كان معيناً ثبتت جهة تعين، وإن جعل تعينه بنفسه دار وتسلسل، ويلزم التسلسل لأن تعين الشيء بنفسه يتوقف على شروط لا نهائية وهو محال (بالاستناد إلى م9)، وإن طلب نصيباً أخص تسلسل (بالاستناد إلى ت10، ت13).",
+        "new": "100 هذا النصيب إن كان معينا فقد ثبتت جهة الفصل وإن كان نصيبا عاما لم يميز ولا يلزم من عدم كفايته نفي كل سلسلة تفسيرية"
+      }
+    ],
+    "evidence": [
+      "document:09595",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09612",
+    "para_id": "20279D41",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "114 كل كثرة وجودية عينية تحتاج جهة تعين (بالاستناد إلى القسم الثاني).",
+        "new": "114 كل صورتين متحققتين إذا ثبت تغاير وقوعهما فلهما جهة فاصلة في حكم الهوية"
+      }
+    ],
+    "evidence": [
+      "document:09612",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09614",
+    "para_id": "6AF49403",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "116 كل حصر داخل جهة التحقق يرجع إلى إطلاق لا يميز، أو خصوص يثبت التعين، أو دور، أو تسلسل، أو رابط يطلب تعيناً (بالاستناد إلى القسم الرابع).",
+        "new": "116 الألفاظ العامة كالإطلاق والشدة والنصيب والتلازم لا تميز بمجرد عمومها وإذا أخذت مخصوصة بمورد فقد دخل فيها التخصيص الذي يقوم مقام جهة الفصل"
+      }
+    ],
+    "evidence": [
+      "document:09614",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09640",
+    "para_id": "63C92C4C",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الخصوصيّتان معاً لم يصدق على شيءٍ منهما وإن لم يعتبر شيء من",
+        "new": "إذا ثبت محمول عيني على مرجع وسلب عن آخر ثبت تغاير المرجعين"
+      }
+    ],
+    "evidence": [
+      "document:09640",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09204",
+    "para_id": "00205B2F",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م9 التسلسل والدور محال ",
+        "new": "م9 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وأما التسلسل فلا يمنع لمجرد لا نهايته وإنما تمتنع دعوى كونه تمام ما به القوام المنجز مع سلب كل أصل"
+      },
+      {
+        "run": 2,
+        "old": "(ا",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لقضية 5",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": ").",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09204",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09271",
+    "para_id": "48683A46",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ف: التسلسل في الحوامل جائز: لنفرض تسلسلاً بلا انتهاء في ما به حمل هذا التغير (هذا هو فرض الخلف لنقيض المطلوب) فإمّا أن يتم حمل هذا التغير الآن أو لا يتم (حصر)، فإن تم فقد انتهى ما به القوام وإن لا يتم فلا تغير متعين قائم بالفعل (وهذا يخالف م9، م1).",
+        "new": "اعتراض ف: التسلسل في الحوامل جائز. الجواب: جواز سلسلة قوامية لا يزيل الموضوع المباشر الذي يحمل عليه الرفع والحصول. القضية 5 تمنع جعل سلسلة بلا أصل تمام شهادة قوام منجزة عند تحقق شروطها ولا يستعمل هذا الوصل منعا مطلقا لكل تسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09271",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:24105",
+    "para_id": "03F2D33D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن الأشياء التي ندركها أي الصور بالضرورة متمايزة في حقيقتها أي كلها مختلفة في وجودها أي والا لم تدرك.",
+        "new": "في أن الصور الإدراكية المتعددة متمايزة من جهة تحققها بوصفها صورا أو أفعالا متشخصة ولا يلزم من تعدد الصور تعدد مراجعها العينية ويثبت تغاير المرجعين عند قيام جهة فاصلة محفوظة في نفس المرجعين"
+      },
+      {
+        "run": 2,
+        "old": "388",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:24105",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09461",
+    "para_id": "44D35545",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "محل البرهان جهة التحقق لا جهة المفهوم، ومفهوم موجود متواطئ في الحكم وهذا مقرر لا نزاع فيه، ومنشأ صدق الحكاية الوجودية ليس فرداً لكلي طبيعي ماهوي",
+        "new": "تنبيهات قبل البرهان: المقصود بالأشياء هنا الصور أو الوقوعات الإدراكية نفسها من حيث تحققها لا كل ما تشير إليه من مراجع. تغاير صورتين كوقوعين يثبت تغايرهما العددي في جهة الوقوع ويعطي جهة فصل بالهوية من غير افتراض ماهية زائدة. أما المرجع القصدي أو الخارجي فيجوز أن تتعدد الصور مع وحدته ولا يثبت تغايره إلا بمحمول أو جهة فاصلة ثابتة في المرجعين أنفسهما. مفهوم موجود يمكن أن يبقى متواطئا في الحكم مع كثرة الوقوعات. وألفاظ الشدة والنصيب والرتبة إذا كانت عامة لا تميز وإذا كانت مخصوصة فقد دخل فيها نفس التخصيص المطلوب. ولا يستعمل في هذا الوصل منع مطلق التسلسل"
+      },
+      {
+        "run": 2,
+        "old": " وبالمقابل ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ما به صدق حمل موجود على المتحقق، وجهة التعين الوجودية ليست ماهية منتزعة ولا قالباً ذهنياً ولا قيداً زائداً",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وأنما ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "ما به صدق قولنا هذه المرتبة هذه وتلك تلك في نفس التحقق، والتشكيك الخاصي إذا قال بوحدة الحقيقة وكثرة المراتب فقد قبل جهة وحدة وجهة كثرة في نفس تقرير الحكم، والعينية المدعاة بينهما تفحص من جهة التعيين لا من جهة التركيب، والذاتية هنا قوام رتبي لا علة زمانية، والدور هنا دور تعيني لا دور زماني، والتلازم لا يغني عن جهة الربط لأن الحكم بالتلازم حكم له جهة، واللا بشرط الحقائقي إذا أخذ إطلاقاً لم يخصص وإذا أخذ رُتبة مخصوصة احتاج ما به هذه الرتبة هذه، والشدة والضعف والكمال والنقص والنصيب الوجودي ألفاظ رتبية إن كانت مطلقة لم تميز وإن كانت مخصوصة ثبت المطلوب، وإن جعلت نفسها مفسرة لنفسها عاد الدور التعيني.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09461",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09229",
+    "para_id": "0C9AE09B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 لنفرض التغير المتعين غ الذي ثبت أنه انتقال من صورة مرفوعة ص1 إلى صورة حاصلة ص2 (بالاستناد إلى الخطوة 13).",
+        "new": "14 لنفرض التغير المتعين غ الذي ثبت أنه انتقال من صورة مرفوعة ص1 إلى صورة حاصلة ص2 وله موضوع س محفوظ في عين إسناد التغير بحسب ت3"
+      }
+    ],
+    "evidence": [
+      "document:09229",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09478",
+    "para_id": "481B5672",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت6* جهة التعين الوجودية هي ما به تكون هذه المرتبة الوجودية هذه في جهة التحقق، وهذا التعريف لم يثبت بهذا اللفظ وسيثبت بالخلف: لنفرض مرتبة وجودية هذه بلا جهة بها تكون هذه (هذا هو فرض الخلف لنقيض المطلوب)، فإما تبقى هذه أو لا تبقى (حصر)، فإن بقيت ثبتت جهة التعين (بالاستناد إلى م4)، وإن لا تبقى فلا هذهية عينية، فيلزم هذهية ولا هذهية (وهذا يخالف م1).",
+        "new": "ت6* جهة التعين في هذا الوصل هي ما يميز متحققا معينا عن غيره في حكم الهوية أو في محمول ثابت لأحدهما مسلوب عن الآخر ولا يلزم من هذا الحد كون الجهة ماهية زائدة أو وصفا نوعيا"
+      }
+    ],
+    "evidence": [
+      "document:09478",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09498",
+    "para_id": "64972484",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 إن لا جهة لها ارتفع التمييز لأن كل تمييز يحتاج جهة تعيين (بالاستناد إلى م4).",
+        "new": "10 يصدق هـ على أ ويسلب عن ب وإلا كان ب عين أ وخالف 8"
+      }
+    ],
+    "evidence": [
+      "document:09498",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09495",
+    "para_id": "540ACDDB",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إن كانتا واحدة من كل جهة فلا كثرة عينية (وهذا يخالف م1).",
+        "new": "7 إن كانت أ عين ب خالف ذلك فرض تغاير الوقوعين"
+      }
+    ],
+    "evidence": [
+      "document:09495",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09523",
+    "para_id": "1F70D826",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 هذه الشدة بما هي هذه تدور وتتسلسل، ويلزم التسلسل لأن افتقار الشدة إلى نفسها في التعين يفتح سلسلة من التوقفات لا تنتهي وهو محال (بالاستناد إلى م9).",
+        "new": "33 هذه الشدة إن كانت شدة هذه المرتبة بعينها فقد دخل التخصيص في الوصف وهو جهة الفصل وإن كانت شدة مطلقة لم تميز"
+      }
+    ],
+    "evidence": [
+      "document:09523",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09496",
+    "para_id": "3D881B1B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 إن كانتا كثيرتين في جهة تحقق فالكثرة العينية ثابتة (بالاستناد إلى الخطوة 6).",
+        "new": "8 فثبت أن أ ليست عين ب من جهة وقوع الصورتين"
+      }
+    ],
+    "evidence": [
+      "document:09496",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09458",
+    "para_id": "6FA0D85D",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "في أن الأشياء التي ندركها أي الصور بالضرورة متمايزة في حقيقتها أي كلها مختلفة في وجودها أي والا لم تدرك",
+        "new": "في أن الصور الإدراكية المتعددة متمايزة من جهة تحققها بوصفها صورا أو أفعالا متشخصة ولا يلزم من تعدد الصور تعدد مراجعها العينية ويثبت تغاير المرجعين عند قيام جهة فاصلة محفوظة في نفس المرجعين"
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09458",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09629",
+    "para_id": "6A1B3321",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ل: التلازم بدل الدور والتسلسل، ويلزم التسلسل لأن التلازم الدائري يفتح سلسلة لا نهائية من التوقفات وهو محال (بالاستناد إلى م9). الجواب: لنفرضه (هذا هو فرض الخلف لنقيض المطلوب)، فالتلازم حكم يحتاج رابطاً، والرابط إما مطلق فلا يخصص، أو خصوص فيثبت التعين، أو رابط آخر فيتسلسل (حصر) (بالاستناد إلى القسم الرابع).",
+        "new": "اعتراض ل: التلازم بدل جهة الفصل. الجواب: التلازم العام لا يميز موردا بعينه وإذا كان الربط مخصوصا بهذه المرتبة فقد دخل في نفس وصفه ما يخصها ولا يحتاج ذلك إلى منع سلسلة روابط أخرى"
+      }
+    ],
+    "evidence": [
+      "document:09629",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09246",
+    "para_id": "349C8FBC",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 ذلك الفعل أو التغير المتعين إمّا يحتاج جهة وحدة وحمل لصيرورته متعيناً أو لا يحتاج (حصر) (بالاستناد إلى م2).",
+        "new": "31 إن كان المحل متقوما بغيره فذلك بحث في ما به قوام المحل لا في كونه موضوعا محفوظا للحمل في هذا التغير"
+      }
+    ],
+    "evidence": [
+      "document:09246",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09248",
+    "para_id": "20FE57B2",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 إن يحتاج فجهة حمله إمّا ترجع إلى غ أو إلى نفسه أو تستمر بلا نهاية أو تنتهي إلى محل غير الصورتين من جهة الحمل (حصر) (بالاستناد إلى م2).",
+        "new": "33 فإن قدمت بعد ذلك شهادة قوام منجزة للمحل جرى عليها حكم القضية 5 بقدر شروطها"
+      }
+    ],
+    "evidence": [
+      "document:09248",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09427",
+    "para_id": "7867FE71",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ظ: يقال الكلام كله اصطلاحي، الجواب: الاصطلاح لا يعمل مقدمة منتجة قبل البرهان،",
+        "new": "اعتراض ظ: يقال الكلام كله اصطلاحي. الجواب: الاصطلاح يحدد اللفظ ولا ينتج المضمون وحده. وكل تعريف يعمل بقدر ما يثبت مضمونه من مواد الحكم والطرفية والصدق. وإذا وقع توقف متبادل صارم في عين جهة القوام رد بالقضية 5 ولا يستعمل هنا منع مطلق التسلسل"
+      },
+      {
+        "run": 2,
+        "old": " وبالمقابل ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "ت وضع ثم يثبت نقيضه بالخلف إلى حكم بلا موضوع أو نسبة بلا طرف أو عدم محض ذو طرفية أو دور والتسلسل في القوام، ويلزم التسلسل هنا لأن افتقار القوام إلى ما يفتقر إليه يفتح سلسلة لا نهائية من التوقفات وهو محال (بالاستناد إلى القضية 5)، وبعد ذلك يعمل كحد مبرهن.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09427",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09642",
+    "para_id": "43324B5B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "هو كثير،",
+        "new": "فتفصل جهة الصورة عن جهة المرجع"
+      },
+      {
+        "run": 2,
+        "old": " عوضا عن ذلك ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "بما هو واحد، كالكلّيّ المنتزع من ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "المشتركة بين الأفراد الصادق",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:09642",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09432",
+    "para_id": "51A7EE7B",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة",
+        "new": "تنبيهات: الثبوت التقويمي يثبت من الطرفية في الحكم والماهية من حيث الموضوعية ثابتة في رتبة الحكم والاعتبار ثابت بحسب جهة أخذه ومنشأ الكشف غير الذهني لا يثبت إلا بشاهد يتوقف صدقه عليه. وفي القصد يمتنع تشخص المتعلق المشترك بعين كل فعل ولا يكفي مجرد وصف القيام والحدوث السببي لتعيين الطرف على وجه عام مع حفظ جهة الاختصاص وقوانينها ونسبها ولا يلزم من الثبوت القصدي الانطباق الخارجي"
+      }
+    ],
+    "evidence": [
+      "document:09432",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09635",
+    "para_id": "4AC894AB",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الوجود ذهنيّاً أو خارجيّاً، فلو انتزع الواحد بما هو واحد من الكثير بما هو كثير،",
+        "new": "فيصح صدق مفهوم واحد على أفراد متعددة"
+      }
+    ],
+    "evidence": [
+      "document:09635",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:09520",
+    "para_id": "6C98A66F",
+    "status": "approved",
+    "kind": "connections_1_5_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 إن كانت تتعين بنفسها فقد توقف تعينها على كونها هذه وهي لم تثبت بعد، فيلزم دور وتسلسل تعيني، ويلزم التسلسل أيضاً لأن توقف تعين الشيء على نفسه يجعله مفتقراً إلى شرط قبله بلا نهاية وهو محال (بالاستناد إلى م9).",
+        "new": "30 إن قيل هذه المرتبة تتعين بنفسها فالمراد إما هويتها الفردية فهذه عين جهة التعيين المطلوبة أو وصف عام يعود على المراتب فلا يميزها ولا يلزم من ذلك تسلسل"
+      }
+    ],
+    "evidence": [
+      "document:09520",
+      "formal/ConnectionsOneToFiveFinalClosure.lean",
+      "review/connections-one-to-five-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصول 1 الى 5 مع فصل موضوع التغير عن مجرد العلاقة وفصل الصور عن مراجعها",
+    "dependent_review": "review/connections-one-to-five-final-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
