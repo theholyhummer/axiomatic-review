@@ -23014,3 +23014,124 @@ theorem no_origin_refutes_binding_entitlement
 #print axioms no_origin_refutes_binding_entitlement
 
 end WaslFasl.PreliminariesTwoBindingClosure
+
+
+namespace WaslFasl.PropositionHalfClosure
+
+open WaslFasl.MentalRelation
+open WaslFasl.PreliminariesMinusOneAudit.DefenceRoutes
+
+/-- An arbitrary indexed family of argument materials.  No finiteness or
+decidable equality on the index type is assumed. -/
+def IndexedBundle {I : Type} (A : I → Type) : Type :=
+  (i : I) → A i
+
+/-- The binary functional reading used in Q0.5.  The first role carries one
+designated input and the second role carries the complete indexed material.
+Keeping the designated input also inside the bundle is representational
+redundancy only; it loses no input and adds no new truth condition. -/
+def IndexedBinaryReading {I : Type} (A : I → Type) (pivot : I)
+    (relation : IndexedBundle A → Prop) :
+    A pivot → IndexedBundle A → Prop :=
+  fun first bundle => bundle pivot = first ∧ relation bundle
+
+theorem indexed_binary_reading_preserves_application
+    {I : Type} (A : I → Type) (pivot : I)
+    (relation : IndexedBundle A → Prop) (args : IndexedBundle A) :
+    IndexedBinaryReading A pivot relation (args pivot) args ↔ relation args := by
+  constructor
+  · intro h
+    exact h.2
+  · intro h
+    exact ⟨rfl, h⟩
+
+theorem indexed_binary_reading_preserves_universal_application
+    {I : Type} (A : I → Type) (pivot : I)
+    (relation : IndexedBundle A → Prop) :
+    (∀ args : IndexedBundle A, relation args) ↔
+      (∀ args : IndexedBundle A,
+        IndexedBinaryReading A pivot relation (args pivot) args) := by
+  constructor
+  · intro all args
+    exact ⟨rfl, all args⟩
+  · intro all args
+    exact (all args).2
+
+theorem indexed_binary_reading_preserves_existential_application
+    {I : Type} (A : I → Type) (pivot : I)
+    (relation : IndexedBundle A → Prop) :
+    (∃ args : IndexedBundle A, relation args) ↔
+      (∃ args : IndexedBundle A,
+        IndexedBinaryReading A pivot relation (args pivot) args) := by
+  constructor
+  · rintro ⟨args, h⟩
+    exact ⟨args, rfl, h⟩
+  · rintro ⟨args, h⟩
+    exact ⟨args, h.2⟩
+
+/-- A mental relation with any indexed collection of inputs is presented by
+the two functional roles of T5: the designated material and the complete
+remaining justificatory presentation.  The latter retains the whole indexed
+bundle and the relation-form, so this construction applies equally to finite
+and infinite index types and does not collapse higher arity to the first two
+inputs. -/
+def indexedRelationTaking
+    {I : Type} (A : I → Type) (pivot : I)
+    {Act Respect : Type} (act : Act) (respect : Respect)
+    (relation : IndexedBundle A → Prop) (args : IndexedBundle A) :
+    Taking Act
+      (Sum (A pivot) (IndexedBundle A × (IndexedBundle A → Prop))) Respect :=
+  ⟨act, respect,
+    .connects (.inl (args pivot)) (.inr ⟨args, relation⟩)⟩
+
+theorem indexed_relation_has_constitutive_two_roles
+    {I : Type} (A : I → Type) (pivot : I)
+    {Act Respect : Type} (act : Act) (respect : Respect)
+    (relation : IndexedBundle A → Prop) (args : IndexedBundle A) :
+    let taking := indexedRelationTaking A pivot act respect relation args
+    IsConnection taking ∧
+      RoleDistinctness taking ∧
+      (∃ first second,
+        ActualInTaking taking first ∧ ActualInTaking taking second) := by
+  let taking := indexedRelationTaking A pivot act respect relation args
+  have connected : IsConnection taking := by
+    refine ⟨Sum.inl (args pivot), Sum.inr ⟨args, relation⟩, ?_⟩
+    rfl
+  have constituted := constituted_mental_connection taking connected
+  exact ⟨connected, constituted.2.1, constituted.2.2.1⟩
+
+/-- M2 at 03597 is an object-calculus theorem of the already established
+prior logic.  It is recorded here without asserting Lean-level excluded
+middle as a metatheoretic axiom. -/
+theorem m2_object_split (p : Prop) :
+    PredicateSequent.{0} [] [p ∨ ¬ p] :=
+  .propositional (lk_split Not Or p)
+
+/-- Combined closure of the arity issue in Q0.5: the application is unchanged
+by the two-role reading and the resulting taking has two realized,
+role-distinct endpoints in the same act and respect. -/
+theorem proposition_half_indexed_closure
+    {I : Type} (A : I → Type) (pivot : I)
+    {Act Respect : Type} (act : Act) (respect : Respect)
+    (relation : IndexedBundle A → Prop) (args : IndexedBundle A) :
+    IndexedBinaryReading A pivot relation (args pivot) args ↔
+      (relation args ∧
+        let taking := indexedRelationTaking A pivot act respect relation args
+        IsConnection taking ∧ RoleDistinctness taking ∧
+          (∃ first second,
+            ActualInTaking taking first ∧ ActualInTaking taking second)) := by
+  constructor
+  · intro represented
+    refine ⟨represented.2, ?_⟩
+    exact indexed_relation_has_constitutive_two_roles A pivot act respect relation args
+  · intro closed
+    exact ⟨rfl, closed.1⟩
+
+#print axioms indexed_binary_reading_preserves_application
+#print axioms indexed_binary_reading_preserves_universal_application
+#print axioms indexed_binary_reading_preserves_existential_application
+#print axioms indexed_relation_has_constitutive_two_roles
+#print axioms m2_object_split
+#print axioms proposition_half_indexed_closure
+
+end WaslFasl.PropositionHalfClosure
