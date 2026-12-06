@@ -23440,8 +23440,8 @@ theorem generated_support_reaches_terminal_basis
     ∃ bearer, basis bearer :=
   WaslFasl.PriorTwo.generated_has_basis generated
 
-#print axioms distinct_bearers_give_distinct_objective_occurrences
-#print axioms distinct_bearers_do_not_multiply_the_common_referent
+#print axioms WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences
+#print axioms WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent
 #print axioms local_support_does_not_force_terminal_bearer
 #print axioms well_founded_support_reaches_terminal_bearer
 #print axioms generated_support_reaches_terminal_basis
