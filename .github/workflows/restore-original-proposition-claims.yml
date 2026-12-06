@@ -7,6 +7,7 @@ on:
       - 'review/proposition-original-claim-restoration.md'
       - 'scripts/apply_proposition_original_claim_restoration.py'
       - 'scripts/check_original_claim_scope.py'
+      - 'review/proposition-proof-internal-restoration.json'
       - 'review/proposition-logical-finalization-candidates.json'
       - 'review/q23-identity-boundary-candidates.json'
       - 'review/q23-conclusive-prose-candidates.json'
@@ -48,8 +49,14 @@ jobs:
             sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
             cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
             python3 scripts/apply_proposition_original_claim_restoration.py
+            python3 scripts/apply_candidate_batch.py \
+              --candidates review/proposition-proof-internal-restoration.json \
+              --dependent-review review/proposition-original-claim-restoration.md \
+              --inference-effect "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد" \
+              --evidence formal/BookProofs.lean \
+              --verification review/proposition-proof-internal-restoration-verification.json
             python3 scripts/check_original_claim_scope.py edits/r2-reviewed.docx
-            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/proposition-original-claim-restoration-verification.json
+            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/proposition-original-claim-restoration-verification.json review/proposition-proof-internal-restoration-verification.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Restore unrestricted original proposition claims in Word"
             if git push origin HEAD:refs/heads/main; then exit 0; fi
