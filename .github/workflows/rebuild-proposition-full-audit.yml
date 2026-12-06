@@ -1,0 +1,81 @@
+name: Verify proposition-wide audit on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'review/proposition-full-audit-candidates.json'
+      - 'review/proposition-full-audit.md'
+      - 'scripts/apply_proposition_full_audit.py'
+      - 'formal/BookProofs.lean'
+      - 'formal/scope.tsv'
+      - '.github/workflows/rebuild-proposition-full-audit.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify and apply proposition audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            if python3 - <<'PY'
+          import json
+          from pathlib import Path
+          ledger=json.loads(Path("edits/approved.json").read_text())
+          ids={x["para_id"] for x in json.loads(Path("review/proposition-full-audit-candidates.json").read_text())}
+          done={x.get("para_id") for x in ledger if x.get("dependent_review")=="review/proposition-full-audit.md"}
+          raise SystemExit(0 if ids <= done else 1)
+          PY
+            then
+              echo "Proposition-wide Word revision already applied"
+              exit 0
+            fi
+            python3 scripts/apply_proposition_full_audit.py | tee review/proposition-full-audit-verification.txt
+            python3 - <<'PY'
+          from zipfile import ZipFile
+          import json
+          from pathlib import Path
+          with ZipFile("edits/r2-reviewed.docx") as z:
+              assert z.testzip() is None
+              assert "word/document.xml" in z.namelist()
+          candidates=json.loads(Path("review/proposition-full-audit-candidates.json").read_text())
+          ledger=json.loads(Path("edits/approved.json").read_text())
+          latest={x["para_id"]:x for x in ledger}
+          assert all(latest[c["para_id"]].get("dependent_review")=="review/proposition-full-audit.md" for c in candidates)
+          print("Verified package and",len(candidates),"audited ledger anchors")
+          PY
+            git add -- formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/proposition-full-audit-verification.txt
+            git commit -m "Apply proposition-wide dependency repairs to Word"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "main advanced; rechecking proposition audit on latest main"
+          done
+          exit 1
