@@ -44,7 +44,7 @@ jobs:
           from pathlib import Path
           import subprocess
           pages=Path('/tmp/qa/book.txt').read_text().split('\f')
-          needles=['تمام مواد تسويغه','القوة التأسيسية هنا قوة الاستلزام']
+          needles=['كل حق قبول فعلي مستعمل في إلزام برهاني','الإلزام البرهاني من مواد معينة']
           hits=sorted({i+1 for i,p in enumerate(pages) for n in needles if n in p})
           assert hits,hits
           selected=sorted({q for p in hits for q in (p,p+1) if q<=len(pages)})
@@ -55,7 +55,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: qabli-two-theorem-eight-sync-qa
+          name: qabli-two-theorem-eight-unrestricted-qa
           path: |
             /tmp/qa/m8-*.png
             /tmp/qa/pages.txt
