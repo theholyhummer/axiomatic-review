@@ -84,6 +84,12 @@ def plain_label(p,structural):
             prop(rp,'sz',RORDER,val='32');prop(rp,'szCs',RORDER,val='32')
             prop(rp,'b',RORDER,val='0');prop(rp,'bCs',RORDER,val='0')
             prop(rp,'color',RORDER,val='000000')
+def regular_weight(p):
+    for r in p.findall(W+'r'):
+        if not text(r).strip() or r.find(W+'fldChar') is not None or r.find(W+'footnoteReference') is not None:continue
+        rp=props(r,'rPr')
+        prop(rp,'b',RORDER,val='0')
+        prop(rp,'bCs',RORDER,val='0')
 def align_original(p):
     pp=props(p,'pPr')
     prop(pp,'bidi',PORDER,val='1')
@@ -208,7 +214,7 @@ def document(raw,src):
                 # A standalone note explicitly authored as a source-level unit
                 # is distinct from an inner note or proof label.
                 standalone=original_heading and t in ('ملحوظة','تنبيه هام')
-                if standalone:plain_label(p,True);aligned.append((k,t))
+                if standalone:\n                    plain_label(p,True)\n                    if t=='تنبيه هام':regular_weight(p)\n                    aligned.append((k,t))
                 else:
                     if st.startswith('heading'):demoted.append((k,t))
                     plain_label(p,False)
