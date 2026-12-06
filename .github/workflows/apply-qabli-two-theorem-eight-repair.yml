@@ -1,0 +1,74 @@
+name: Apply Qabli Two theorem eight repair
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'review/preliminaries-two-theorem-eight-word-candidates.json'
+      - 'scripts/apply_qabli_two_theorem_eight_repair.py'
+      - '.github/workflows/apply-qabli-two-theorem-eight-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify formal book
+        run: sh formal/check.sh
+      - name: Install render dependencies
+        run: sudo apt-get update && sudo apt-get install -y libreoffice-writer poppler-utils fonts-noto-core
+      - name: Apply exact Word repair
+        run: python3 scripts/apply_qabli_two_theorem_eight_repair.py
+      - name: Render and isolate repaired theorem page
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lo /tmp/qa
+          HOME=/tmp/lo libreoffice --headless --convert-to pdf --outdir /tmp/qa edits/r2-reviewed.docx
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          pdf=Path('/tmp/qa/r2-reviewed.pdf')
+          txt=subprocess.check_output(['pdftotext','-layout',str(pdf),'-'],text=True)
+          pages=txt.split('\f')
+          needle='كل حق قبول فعلي مستعمل في إلزام برهاني'
+          hits=[i+1 for i,p in enumerate(pages) if needle in p]
+          assert hits,hits
+          page=hits[-1]
+          Path('/tmp/qa/page.txt').write_text(str(page))
+          subprocess.check_call(['pdftoppm','-f',str(page),'-l',str(page),'-png','-r','150',str(pdf),'/tmp/qa/qabli2'])
+          print('page',page,'hits',hits)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qabli-two-theorem-eight-qa
+          path: |
+            /tmp/qa/qabli2-*.png
+            /tmp/qa/page.txt
+          if-no-files-found: error
+      - name: Commit repaired manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/approved.json edits/r2-reviewed.docx
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply verified Qabli Two theorem eight repair"
+            git push origin HEAD:refs/heads/main
+          fi
