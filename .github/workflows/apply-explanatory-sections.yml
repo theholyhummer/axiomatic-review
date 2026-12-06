@@ -15,6 +15,7 @@ on:
       - 'scripts/apply_preliminaries_objection_detail.py'
       - 'scripts/apply_additional_footnotes.py'
       - 'scripts/check_notice_weight.py'
+      - 'scripts/set_notice_regular_weight.py'
       - 'formal/scope.tsv'
       - 'scripts/test_proof_heading_styles.py'
       - 'scripts/test_terminology_and_objections.py'
@@ -47,7 +48,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check Python syntax before generating Word
-        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py scripts/apply_preliminaries_objection_detail.py scripts/apply_additional_footnotes.py scripts/check_notice_weight.py
+        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py scripts/apply_preliminaries_objection_detail.py scripts/apply_additional_footnotes.py scripts/check_notice_weight.py scripts/set_notice_regular_weight.py
       - name: Install pinned Lean
         shell: bash
         run: |
