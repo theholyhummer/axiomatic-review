@@ -138,6 +138,27 @@ def add_title_to_review(raw, *, legacy=False, old_markers=False, isolated_marker
 
 def main():
     """One-time migration, and reproducible refreshes from the original ledger."""
+    # The deployed reviewed Word can be newer than the historical title migration
+    # because the explanatory/preliminaries pipeline preserves and extends it.
+    # If the full-page cover structure is already deployed, a cover refresh must
+    # be strictly local: replace only the embedded JPEG and preserve every other
+    # package part byte-for-byte.
+    from apply_cover import MEDIA, NEW as COVER_XML, fragment as cover_fragment, PREVIOUS_IMAGE, EXPECTED_IMAGE, patch_cover
+    if SOURCE.exists():
+        with ZipFile(SOURCE) as deployed:
+            if MEDIA in deployed.namelist() and cover_fragment(deployed.read(DOC)) == COVER_XML:
+                current_cover = hashlib.sha256(deployed.read(MEDIA)).hexdigest()
+                if current_cover in (PREVIOUS_IMAGE, EXPECTED_IMAGE):
+                    before = {k: hashlib.sha256(deployed.read(k)).hexdigest() for k in deployed.namelist() if k != MEDIA}
+                    before_names = deployed.namelist()
+                    patch_cover(SOURCE)
+                    with ZipFile(SOURCE) as refreshed:
+                        assert refreshed.namelist() == before_names
+                        assert hashlib.sha256(refreshed.read(MEDIA)).hexdigest() == EXPECTED_IMAGE
+                        assert all(hashlib.sha256(refreshed.read(k)).hexdigest() == v for k,v in before.items())
+                    print('Verified cover-only refresh on deployed reviewed Word; all non-cover parts preserved byte-for-byte.')
+                    print('Review SHA256:',hashlib.sha256(SOURCE.read_bytes()).hexdigest())
+                    return
     from apply_verified_edits import apply_edits
     import json
     from normalize_proof_prose import normalize_proof_prose
