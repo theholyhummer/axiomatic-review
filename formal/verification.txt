@@ -190,6 +190,8 @@ BookProofs.lean
 'PreliminariesOneAudit.eliminateNamePreservesOldClaim' does not depend on any axioms
 'PreliminariesOneAudit.same_determination_law_with_and_without_external_match' does not depend on any axioms
 'PreliminariesOneAudit.no_cycle_in_actual_proof_order' does not depend on any axioms
+'WaslFasl.PriorTwo.Q5.strict_transitive_actual_regress_countermodel' does not depend on any axioms
+'WaslFasl.PriorTwo.Q5.well_founded_actual_dependence_reaches_basis' does not depend on any axioms
 'WaslFasl.PriorTwo.regress_acyclic' does not depend on any axioms
 'WaslFasl.PriorTwo.regress_has_infinite_predecessor_path' does not depend on any axioms
 'WaslFasl.PriorTwo.regress_countermodel' does not depend on any axioms
@@ -628,6 +630,8 @@ BookProofs.lean
 'WaslFasl.ModelAdequacyAudit.complete_representation_transfers_the_roots_necessity_and_independence' does not depend on any axioms
 'WaslFasl.ConstitutiveConditionAudit.a_strict_constitutive_condition_cannot_have_the_same_referent' does not depend on any axioms
 'WaslFasl.ConstitutiveConditionAudit.promoting_mutual_presence_entailment_to_strict_priority_is_inconsistent' does not depend on any axioms
+'WaslFasl.Q25Acquisition.preserved_prior_content_is_preparatory_not_complete' does not depend on any axioms
+'WaslFasl.Q25Acquisition.q25_preparatory_datum_excludes_prior_complete_form' does not depend on any axioms
 'WaslFasl.ChapterOne.PropositionZero.Reconstruction.exhaustive_division' does not depend on any axioms
 'WaslFasl.ChapterOne.PropositionZero.Reconstruction.affirmative_result' does not depend on any axioms
 'WaslFasl.ChapterOne.PropositionZero.Reconstruction.negative_result' does not depend on any axioms
@@ -642,6 +646,25 @@ BookProofs.lean
 'WaslFasl.PreliminariesTwoBindingClosure.binding_entitlement_has_reaching_origin' does not depend on any axioms
 'WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements' does not depend on any axioms
 'WaslFasl.PreliminariesTwoBindingClosure.no_origin_refutes_binding_entitlement' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_application' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_universal_application' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_existential_application' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.indexed_relation_has_constitutive_two_roles' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.m2_object_split' does not depend on any axioms
+'WaslFasl.PropositionHalfClosure.proposition_half_indexed_closure' does not depend on any axioms
+'WaslFasl.PriorTwo.Q5.Final.unconditional_regress_elimination_is_false' does not depend on any axioms
+'WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim' does not depend on any axioms
+'WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_give_distinct_objective_occurrences' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.local_support_does_not_force_terminal_bearer' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q9Final.exact_same_subject_representation_gives_both_poles' does not depend on any axioms
+'WaslFasl.ChapterOneEarlyPropositions.Q9Final.omission_alone_does_not_give_absence_witness' does not depend on any axioms
 QabliOneSemanticClosure.lean
 'WaslFasl.QabliOneSemanticClosure.previous_language_excludes_own_name' does not depend on any axioms
 'WaslFasl.QabliOneSemanticClosure.erase_strictly_earlier_author' does not depend on any axioms
@@ -660,4 +683,4 @@ QabliTwoFoundationRepair.lean
 'WaslFasl.QabliTwoFoundationRepair.theorem_eight_repaired' does not depend on any axioms
 'WaslFasl.QabliTwoFoundationRepair.no_direct_ground_refutes_material_binding' does not depend on any axioms
 'WaslFasl.QabliTwoFoundationRepair.mere_actuality_reading_has_countermodel' does not depend on any axioms
-2962 Lean source declarations audited with no axiom dependencies
+3002 Lean source declarations audited with no axiom dependencies
