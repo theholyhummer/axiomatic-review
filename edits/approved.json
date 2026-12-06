@@ -98190,12 +98190,12 @@
     "locator": "document:11761",
     "para_id": "669D6D21",
     "status": "approved",
-    "kind": "connections_11_13_repair",
+    "kind": "connections_11_15_universal_audit",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض د: الحكم يخرج الظهور إلى الفعل: ",
-        "new": "اعتراض د: الحكم يخرج الظهور الى الفعل. الجواب: الحكم الخاص يتوقف على طرف ظاهر ومنضبط بحسب 7 الى 18. فلو جعل نفس الحكم مخرجا لعين الظهور الذي هو شرط انعقاده لزم توقف متبادل صارم بين الحكم وشرطه في عين الجهة فترده القضية 5. اما فعل العقل السابق رتبة في التلقي والتمييز والتركيب وضبط الجهة فلا يتوقف على تمام الحكم بل هو ما به يتهيأ طرفه"
+        "new": "اعتراض د الحكم يخرج الظهور الى الفعل. الجواب الحكم الخاص يتوقف بحسب ت1 وت2 على طرف ظاهر صالح للاسناد. فان جعل عين الحكم مقوما للطرف من الجهة التي يتوقف فيها عليه ثبت توقف كل واحد منهما على الاخر في عين جهة القوام وهو دور صارم ترده القضية 5 من غير حاجة الى منع مطلق التسلسل"
       },
       {
         "run": 2,
@@ -98215,8 +98215,8 @@
       "formal/ConnectionsElevenThirteenRepair.lean",
       "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
-    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98478,12 +98478,12 @@
     "locator": "document:11620",
     "para_id": "1AE89814",
     "status": "approved",
-    "kind": "connections_11_13_repair",
+    "kind": "connections_11_15_universal_audit",
     "runs": [
       {
         "run": 1,
         "old": "م5 لا اختصاص بلا مخصص في ",
-        "new": "م5 لا اختصاص بلا مميز في عين الجهة. لنفرض تحقق فعل مخصوص لس دون ص مع تماثل جميع المواد العاملة في الجهة وعدم فرق بين الموردين. فان صدق اختصاص س فقد ثبت فرق في تحقق الفعل نفسه او في شرط من شروطه وهو المميز. وان لم يثبت فرق لم ينعقد اختصاص س دون ص. فثبوت الاختصاص مع سلب كل مميز يجمع ثبوت الفرق وسلبه في عين الجهة وهذا يخالف م1 والقضية 2"
+        "new": "م5 اذا اختلف حكمان مخصوصان مع حفظ موضوع المقارنة وجهتها ثبتت جهة تمييز في مادة الحكم والا ثبت الفرق وسلب ما به الفرق. هذا شرط تمييز حكمي بحسب القضية 2 ولا يثبت بذاته علة فاعلية ولا مخصصا وجوديا"
       },
       {
         "run": 2,
@@ -98513,8 +98513,8 @@
       "formal/ConnectionsElevenThirteenRepair.lean",
       "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
-    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98614,12 +98614,12 @@
     "locator": "document:11623",
     "para_id": "23C3F82E",
     "status": "approved",
-    "kind": "connections_11_13_repair",
+    "kind": "connections_11_15_universal_audit",
     "runs": [
       {
         "run": 1,
         "old": "م8 التسلسل والدور محال ",
-        "new": "م8 الدور القوامي الصارم في عين الجهة محال واذا ادعي ان سلسلة بلا اصل هي تمام ما به القوام المنجز جرى عليها حكم القضية 5 اما مطلق الامتداد فلا يبطل لمجرد لا نهايته"
+        "new": "م8 ما يدخل في تمام فعل ادراكي من جهة قوام ذلك الفعل لا يكون متاخرا عنه في عين جهة القوام. فاذا فرض تمام الفعل قبل ما به تمامه ثبت المتقوم قبل مقومه في الجهة نفسها بحسب تعريف الرتبة"
       },
       {
         "run": 2,
@@ -98639,8 +98639,8 @@
       "formal/ConnectionsElevenThirteenRepair.lean",
       "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
-    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
