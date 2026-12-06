@@ -6,6 +6,10 @@
 
 `WaslFasl.EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one` يثبت ان وجود شرط معين لكل مجال لا يستلزم شرطا واحدا لجميع المجالات ولذلك يبقى الانتقال من وظيفة التقرير المحلية الى شرط انطولوجي كلي محتاجا مادة مستقلة
 
+## شهادة الاستقلال الجامعة للسبعة
+
+بعد الدفعات اللاحقة صار المرجع الحاكم للوصول صفر و10 و11 و14 و14.7 و15 و16 هو [remaining-seven-universal-independence-final.md](remaining-seven-universal-independence-final.md) مع صورنة بلا تبعيات مسلمات في formal/RemainingSevenUniversalIndependence.lean. تحفظ الشهادة العناوين الاصلية ولا تستبدلها بصور اخص.
+
 ## الوصل صفر
 
 `WaslFasl.EarlyConnections.a_reflexive_relation_does_not_supply_strict_constitutive_priority` يفصل الانعكاس الحضوري عن التقدم القوامي الصارم ومواد الظهور الموجودة تفصل حضور العرض عن ثبوت نسبته الخارجية ولذلك لا يثبت العموم المطلوب من هذه الجسور وحدها
