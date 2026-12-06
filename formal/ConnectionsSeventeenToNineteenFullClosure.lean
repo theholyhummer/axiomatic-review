@@ -9,25 +9,25 @@ abbrev BroadMotionOccurrence (Existence : Type) := ActualityOccurrence Existence
 
 theorem distinct_existences_give_distinct_broad_motion_occurrences
     {Existence : Type} {a b : Existence} (different : a ≠ b) :
-    BroadMotionOccurrence.mk a ≠ BroadMotionOccurrence.mk b := by
+    ActualityOccurrence.mk a ≠ ActualityOccurrence.mk b := by
   intro same
   exact different (congrArg ActualityOccurrence.existence same)
 
 theorem sharing_a_motion_kind_does_not_identify_motion_occurrences
     {Existence Kind : Type} {a b : Existence} (different : a ≠ b)
     (kind : BroadMotionOccurrence Existence → Kind) :
-    BroadMotionOccurrence.mk a ≠ BroadMotionOccurrence.mk b :=
+    ActualityOccurrence.mk a ≠ ActualityOccurrence.mk b :=
   distinct_existences_give_distinct_broad_motion_occurrences different
 
 theorem broad_motion_realization_is_the_same_existence_occurrence
     {Existence : Type} (e : Existence) :
-    (BroadMotionOccurrence.mk e).existence = e :=
+    (ActualityOccurrence.mk e).existence = e :=
   rfl
 
 theorem common_predication_is_not_used_to_identify_two_subjects
     {Existence : Type} (e : Existence) :
     ∃ m : BroadMotionOccurrence Existence, m.existence = e :=
-  ⟨BroadMotionOccurrence.mk e, rfl⟩
+  ⟨ActualityOccurrence.mk e, rfl⟩
 
 def NonnegableInOwnRespect (p : Prop) : Prop := ¬ ¬ p
 
