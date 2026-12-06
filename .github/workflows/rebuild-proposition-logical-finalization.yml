@@ -1,12 +1,7 @@
 name: Apply proposition logical finalization
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'review/proposition-logical-finalization-candidates.json'
-      - 'scripts/apply_candidate_batch.py'
-      - 'formal/BookProofs.lean'
-      - '.github/workflows/rebuild-proposition-logical-finalization.yml'
+  workflow_dispatch:
+
 permissions:
   contents: write
 jobs:

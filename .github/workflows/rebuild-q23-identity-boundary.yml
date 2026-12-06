@@ -1,13 +1,7 @@
 name: Apply Q23 identity boundary audit
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'formal/BookProofs.lean'
-      - 'review/q23-identity-boundary-candidates.json'
-      - 'review/q23-identity-boundary-audit.md'
-      - 'scripts/apply_candidate_batch.py'
-      - '.github/workflows/rebuild-q23-identity-boundary.yml'
+  workflow_dispatch:
+
 permissions:
   contents: write
 jobs:

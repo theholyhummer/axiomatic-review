@@ -1,13 +1,7 @@
 name: Verify full Q22 Q23 audit on main
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'formal/BookProofs.lean'
-      - 'review/q22-q23-full-audit-candidates.json'
-      - 'review/q22-q23-full-audit.md'
-      - 'scripts/apply_q22_q23_full_audit.py'
-      - '.github/workflows/rebuild-q22-q23-full-audit.yml'
+  workflow_dispatch:
+
 permissions:
   contents: write
 jobs:
