@@ -1,0 +1,63 @@
+name: Verify full Q22 Q23 audit on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/BookProofs.lean'
+      - 'review/q22-q23-full-audit-candidates.json'
+      - 'review/q22-q23-full-audit.md'
+      - 'scripts/apply_q22_q23_full_audit.py'
+      - '.github/workflows/rebuild-q22-q23-full-audit.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify and apply Q22 Q23 audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            if python3 - <<'PY'
+          import json
+          from pathlib import Path
+          ledger=json.loads(Path("edits/approved.json").read_text())
+          ids={x["para_id"] for x in json.loads(Path("review/q22-q23-full-audit-candidates.json").read_text())}
+          done={x.get("para_id") for x in ledger if x.get("dependent_review")=="review/q22-q23-full-audit.md"}
+          raise SystemExit(0 if ids <= done else 1)
+          PY
+            then
+              echo "Q22 Q23 audit already applied"
+              exit 0
+            fi
+            python3 scripts/apply_q22_q23_full_audit.py | tee review/q22-q23-full-audit-verification.txt
+            git add -- formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/q22-q23-full-audit-verification.txt
+            git commit -m "Apply full Q22 Q23 logical audit to Word"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+            echo "main advanced; retrying on latest main"
+          done
+          exit 1
