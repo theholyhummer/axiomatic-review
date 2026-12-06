@@ -39,9 +39,17 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
             vals[edge]=e.get(W+'val')
         if chapter25:
             assert set(vals.values())=={'nil'},(min(ids),max(ids),vals)
+            for tc in tbl.iter(W+'tc'):
+                cb=tc.find(W+'tcPr/'+W+'tcBorders');assert cb is not None,(min(ids),'missing tcBorders')
+                cvals={E.QName(x).localname:x.get(W+'val') for x in cb if E.QName(x).localname in ('top','left','bottom','right','insideH','insideV','start','end')}
+                assert cvals and all(v=='nil' for v in cvals.values()),(min(ids),cvals)
             borderless+=1
         else:
             assert set(vals.values())=={'single'},(min(ids),max(ids),vals)
+            for tc in tbl.iter(W+'tc'):
+                cb=tc.find(W+'tcPr/'+W+'tcBorders');assert cb is not None,(min(ids),'missing tcBorders')
+                cvals={E.QName(x).localname:x.get(W+'val') for x in cb if E.QName(x).localname in ('top','left','bottom','right')}
+                assert set(cvals)=={'top','left','bottom','right'} and set(cvals.values())=={'single'},(min(ids),cvals)
             ordinary+=1
     assert borderless==6,('expected six chapter 2.5 parallel tables',borderless)
     assert ordinary>0
