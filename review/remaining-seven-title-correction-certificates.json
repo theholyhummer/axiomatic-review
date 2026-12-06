@@ -1,5 +1,15 @@
 {
-  "closed": [
+  "theorems": [
+    "WaslFasl.RemainingSevenFinalClosure.W0.corrected_scope",
+    "WaslFasl.RemainingSevenFinalClosure.W11.corrected_scope",
+    "WaslFasl.RemainingSevenFinalClosure.W14.corrected_scope_preserves_motion_core_and_causal_boundary",
+    "WaslFasl.RemainingSevenFinalClosure.W147.corrected_scope",
+    "WaslFasl.RemainingSevenFinalClosure.W15.corrected_scope",
+    "WaslFasl.RemainingSevenFinalClosure.W16.corrected_internal_scope",
+    "WaslFasl.RemainingSevenFinalClosure.W16.external_ground_is_outside_internal_hylomorphic_exhaustion"
+  ],
+  "word_records": 90,
+  "invalidated_closures": [
     {
       "name": "الوصل صفر",
       "row": "| الوصل صفر | `document:08531` | — | — | **مفتوح على الدلالة العينية الكلية مع حفظ العنوان**: متن الوصل نفسه يثبت في 27 و47 و68 أن مجرد المفهوم أو الحضور لا يثبت الخارج العيني وأن الكشف العيني يحتاج حملا صادقا على خارج عيني. `AppearanceExternality.appearance_alone_does_not_force_externality` يحفظ الظهور مع سلب الخارج بينما `true_judgment_still_reaches_external` يحفظ طريق الحكم الصادق. [الشهادة النهائية](remaining-seven-universal-independence-final.md) |"
@@ -25,14 +35,5 @@
       "row": "| الوصل 16 | `document:18649` | — | — | **مفتوح في الشق الوجودي لنفي العلة المغايرة مع حفظ العنوان**: الشق الحدي الداخلي يفحص الصورة والهيولى اما `DistinctExternalGround.external_ground_survives_exclusion_of_form_and_hyle` فيحفظ علة مغايرة بعد سلب الصورة والهيولى بوصفهما العلة. لذلك يبقى الشق الوجودي تابعا لاصل نفي المغاير نفسه في 14. [الشهادة النهائية](remaining-seven-universal-independence-final.md) |"
     }
   ],
-  "theorems": [
-    "WaslFasl.RemainingSevenFinalClosure.W0.corrected_scope",
-    "WaslFasl.RemainingSevenFinalClosure.W11.corrected_scope",
-    "WaslFasl.RemainingSevenFinalClosure.W14.corrected_scope_preserves_motion_core_and_causal_boundary",
-    "WaslFasl.RemainingSevenFinalClosure.W147.corrected_scope",
-    "WaslFasl.RemainingSevenFinalClosure.W15.corrected_scope",
-    "WaslFasl.RemainingSevenFinalClosure.W16.corrected_internal_scope",
-    "WaslFasl.RemainingSevenFinalClosure.W16.external_ground_is_outside_internal_hylomorphic_exhaustion"
-  ],
-  "word_records": 90
+  "status": "invalidated_as_closure_after_restoring_original_universal_claims"
 }
