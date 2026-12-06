@@ -1366,3 +1366,8 @@ WaslFasl.QabliOneSemanticClosure.failure_is_prior_condition_violation	291F2B75 7
 WaslFasl.QabliOneSemanticClosure.deletion_is_contextual_expansion	35229A96 08C8512D	نشر الاستعمالات السابقة مع حفظ السياق والاشتقاق
 WaslFasl.QabliOneSemanticClosure.d3_no_boundary_is_assumed	7C017890 5F7B2DB6 139593A2 6C4D72A2 7233A74F 42A688A5 09D50107 4B953046	إغلاق د٣ على الشواهد الفعلية دون فرض مفتوح
 WaslFasl.QabliOneSemanticClosure.erase_strictly_earlier_author	3C013542 2578E2AB 35229A96 08C8512D	نشر كل استعمال دون رتبة الإدخال إلى شهادة أسبق مع حفظ السياق
+WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_application	6C677CB7 003D1730	يحفظ العرض الثنائي قيمة تطبيق العلاقة على اسرة مفهرسة اعتباطية من المواد بلا فرض تناهي او اختزال للمادة بعد الموضع الاول
+WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_universal_application and indexed_binary_reading_preserves_existential_application	6C677CB7 1492E046 003D1730	حفظ التطبيق الكلي والوجودي عبر العرض ذي الماخذ المعين والحزمة المفهرسة الكاملة يثبت عدم سقوط مادة بتغيير صورة العرض
+WaslFasl.PropositionHalfClosure.indexed_relation_has_constitutive_two_roles	4FE1AC04 6C677CB7 1540379A 1492E046 003D1730	كل علاقة على اسرة مفهرسة ذات ماخذ معين تعرض في فعل واحد بدور ما عليه الربط ودور الماخذ المركب مع تحقق الدورين وتميزهما الوظيفي ولو اتحد بعض المحتوى
+WaslFasl.PropositionHalfClosure.m2_object_split	38EC51D2	الثالث المرفوع في م٢ مشتق داخل حساب الكتاب نفسه بقاعدة الفصل السابقة ولا يضاف بوصفه مسلمة ميتامنطقية في Lean
+WaslFasl.PropositionHalfClosure.proposition_half_indexed_closure	4FE1AC04 6C677CB7 1540379A 1492E046 003D1730	يجمع حفظ التطبيق في الاسرة المفهرسة مع تحقق الربط وتميز الدورين والطرفين في عين الاخذ فيغلق عموم ق٠٫٥ من جهة عدد المدخلات
