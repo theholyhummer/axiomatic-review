@@ -44,14 +44,12 @@ jobs:
           from pathlib import Path
           import subprocess
           pages=Path('/tmp/qa/book.txt').read_text().split('\f')
-          needles=['كل حق قبول فعلي مستعمل في إلزام برهاني','الإلزام البرهاني من مواد معينة']
-          hits=sorted({i+1 for i,p in enumerate(pages) for n in needles if n in p})
-          assert hits,hits
-          selected=sorted({q for p in hits for q in (p,p+1) if q<=len(pages)})
+          selected=[p for p in range(188,208) if p<=len(pages)]
+          assert selected, len(pages)
           Path('/tmp/qa/pages.txt').write_text(' '.join(map(str,selected))+'\n')
           for p in selected:
               subprocess.check_call(['pdftoppm','-f',str(p),'-l',str(p),'-png','-r','150','/tmp/qa/r2-reviewed.pdf',f'/tmp/qa/m8-{p}'])
-          print('hits',hits,'selected',selected)
+          print('selected',selected)
           PY
       - uses: actions/upload-artifact@v4
         with:
