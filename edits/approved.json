@@ -92775,12 +92775,12 @@
     "locator": "document:10954",
     "para_id": "03A53DAC",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "في أن الهيولي شرط سابق ",
-        "new": "في أن الهيولى شرط سابق لوجود الشيء وأن وجود الموجود مشروط بها"
+        "new": "في ان الهيولى شرط سابق لوجود الشيء اي ان وجود الموجود مشروط بها"
       },
       {
         "run": 2,
@@ -92822,9 +92822,9 @@
       "formal/RemainingSevenFinalClosure.lean",
       "review/remaining-seven-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "استعادة منطوق الوصل 10 الكلي مع ابقاء تشخيص استقلال جسره في سجل التحقيق",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:09649",
