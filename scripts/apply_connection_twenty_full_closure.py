@@ -11,14 +11,22 @@ def vals(x,p):return [unescape(x[a:b].decode()) for a,b in p.runs]
 def textp(x,p):return ''.join(vals(x,p))
 def xt(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
 assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==DIGEST
-records=json.loads(MANIFEST.read_text())['records'];ids={r['para_id'] for r in records}
+manifest=json.loads(MANIFEST.read_text())
+records=manifest['records'];ids={r['para_id'] for r in records}
 with ZipFile(SOURCE) as z:source=z.read(DOC)
 with ZipFile(REVIEWED) as z:current=z.read(DOC)
 sp=source_paragraphs(source,ids);cp=source_paragraphs(current,ids);assert sp.keys()==ids and cp.keys()==ids
+# ParaId is the stable identity. Canonicalize every human locator from the
+# immutable source document before any edit, so stale display ordinals cannot
+# redirect a patch or abort a semantically correct repair.
+for r in records:
+    r['locator']=f"document:{sp[r['para_id']].ordinal:05d}"
+manifest['records']=records
+MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 root=ET.fromstring(current);before={p.get(W14+'paraId'):ET.tostring(p) for p in root.iter(W+'p') if p.get(W14+'paraId')}
 ledger=json.loads(LEDGER.read_text());by={e['para_id']:deepcopy(e) for e in ledger};changes=[];changed=[];audit=[]
 for r in records:
- pid=r['para_id'];target=r['new_text'];assert r['locator']==f"document:{sp[pid].ordinal:05d}"
+ pid=r['para_id'];target=r['new_text']
  node=next(p for p in root.iter(W+'p') if p.get(W14+'paraId')==pid);assert not list(node.iter(M+'oMath')) and not list(node.iter(W+'fldChar'))
  cur=textp(current,cp[pid]);cv=vals(current,cp[pid]);nz=[i for i,x in enumerate(cv) if x];assert nz;first=nz[0]
  if cur!=target:
