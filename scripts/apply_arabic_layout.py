@@ -39,7 +39,8 @@ def p(pid,content,align='right',before=0,after=0,extra='',sect='',rtl=True):
 def cell(width,body):
     return f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>{body}</w:tc>'
 def index(raw):
-    start=match_para(raw,'700C6001'); end=match_para(raw,'700C600B')
+    note_pid=f'{0x700C6000+len(ENTRIES)+2:08X}'
+    start=match_para(raw,'700C6001'); end=match_para(raw,note_pid)
     section=re.search(rb'<w:sectPr\b[^>]*>.*?</w:sectPr>',end[0],re.S)[0].decode()
     assert 'rIdRunningFooterBlank' in section
     # Retain the independent front-matter section and the exact destination bookmarks.
@@ -49,7 +50,7 @@ def index(raw):
         number='<w:fldSimple w:instr=" PAGEREF FrontIndex'+key+' \\h " w:dirty="true">'+tx('1' if key=='Terms' else '—',18,rtl=False)+'</w:fldSimple>'
         table+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(8100,p(f'700C60{i:02X}',link(key,label),'right',100,100))+cell(1400,p(f'700C61{i:02X}',number,'left',100,100,rtl=False))+'</w:tr>'
     table+='</w:tbl>'
-    note=p('700C600B',tx('ملحوظة: ',15,True)+tx('يوجد ',15)+link('Detailed','الفهرس التفصيلي',15)+tx(' في نهاية الكتاب.',15),'right',480,0,sect=section)
+    note=p(note_pid,tx('ملحوظة: ',15,True)+tx('يوجد ',15)+link('Detailed','الفهرس التفصيلي',15)+tx(' في نهاية الكتاب.',15),'right',480,0,sect=section)
     return raw[:start.start()]+(title+table+note).encode()+raw[end.end():]
 def note_props(raw,cover=False):
     pat=rb'<w:footnotePr\b[^>]*>.*?</w:footnotePr>'
