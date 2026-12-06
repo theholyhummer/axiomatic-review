@@ -40,6 +40,8 @@ def patch(path):
     for x in entries:
         p=ps[x['id']]
         assert plain(p)==x['text'] and p.find(W+'pPr/'+W+'pStyle').get(W+'val')=='Normal'
+        if x.get('required_phrase'):
+            assert x['required_phrase'] in plain(p),(x['id'],'required allusion missing')
         i=body.index(p)
         assert body[i+1].get(W14+'paraId')==x['before']
     if not added and not updated:
