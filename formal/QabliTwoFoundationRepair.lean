@@ -56,10 +56,8 @@ theorem no_direct_ground_refutes_material_binding
       exact False.elim (allSources input member))
   exact forcedFalse
 
-/-- The stronger former reading is excluded by the existing infinite strict
-transfer model: actual rights and effective transfer at every rank do not yield
-a nontransferred ground. -/
-theorem former_unrestricted_reading_has_countermodel :
+/-- The weaker reading by mere actuality plus operative local transfer is excluded by the existing infinite strict transfer model: actual rights and effective transfer at every rank do not yield a nontransferred ground. -/
+theorem mere_actuality_reading_has_countermodel :
     actualRight 0 ∧
     (∀ target, actualRight target →
       (∃ source, earlierTransfer source target ∧ actualRight source) ∨
@@ -71,6 +69,6 @@ theorem former_unrestricted_reading_has_countermodel :
 
 #print axioms theorem_eight_repaired
 #print axioms no_direct_ground_refutes_material_binding
-#print axioms former_unrestricted_reading_has_countermodel
+#print axioms mere_actuality_reading_has_countermodel
 
 end WaslFasl.QabliTwoFoundationRepair
