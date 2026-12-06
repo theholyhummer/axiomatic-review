@@ -91825,21 +91825,23 @@
     "locator": "document:10903",
     "para_id": "68F0EE45",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "31 لنفرض دوام الإمكان المنتزع بواسطة جهة القبول (فرض).",
-        "new": "31 لنفرض دوام الإمكان المنتزع من جهة القبول في المجال المبحوث (فرض، ت6)."
+        "new": "31 لنفرض دوام الإمكان المنتزع بواسطة جهة القبول في مجال الوجود الممكن المتغير"
       }
     ],
     "evidence": [
       "document:10903",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -91919,12 +91921,12 @@
     "locator": "document:10370",
     "para_id": "44590C55",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت5* الهيولى الأولى اسم لموضوع تعلقات الإمكان (وهو التعريف 1 في الباب الثاني) من جهة القبول الأول الذي لا يُحمل في جهة القبول نفسها على قابل أسبق، وإثباته بالخلف: لنفرض جهة قبول لا تنتهي إلى حامل أول (هذا هو فرض الخلف لنقيض المطلوب)، فإما أن يُحمل رفع الحال وحصوله على واحد محفوظ فيثبت الحامل، وإما لا يُحملان على واحد فتبطل وحدة التغير (حصر)، وإن جُعل كل حامل محمولاً على حامل أسبق بلا انتهاء لم يتم حامل معين مع فرض تغير معين ",
-        "new": "ت5* الهيولى هنا اسم لموضوع القبول في تغير معين من جهة حمل الرفع والحصول ولا يثبت بهذا الحد أنه أول مطلقًا او واحد بالعدد مع موضوعات قبول أخرى"
+        "new": "ت5* الهيولى الأولى اسم لموضوع تعلقات الإمكان من جهة القبول الأول الذي لا يكون في عين جهة القبول محمولا على قابل أول آخر. ووجودها ثابت من مادة القبول الأول المبرهنة سابقا. وإذا عرضت دعوى سلسلة قوامية بلا أصل فلا يردها مجرد لا نهايتها وإنما يجري حكم القضية 5 عند ادعائها تمام ما به القوام المنجز بلا أصل"
       },
       {
         "run": 2,
@@ -91945,22 +91947,24 @@
     "evidence": [
       "document:10370",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10374",
     "para_id": "3F25BFAF",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "البرهان",
-        "new": "تحقيق دعوى الوحدة العددية السابقة:"
+        "new": "البرهان:"
       },
       {
         "run": 2,
@@ -91971,10 +91975,12 @@
     "evidence": [
       "document:10374",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92096,12 +92102,12 @@
     "locator": "document:10354",
     "para_id": "5860BF92",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "لا يوجد إلّا هيولى",
-        "new": "وحدة معنى القبول لا تستلزم وحدة الهيولى بالعدد وتعدد الحوامل ممكن ما لم يقم جسر هوية مستقل"
+        "new": "لا يوجد إلّا هيولى أولى واحدة"
       },
       {
         "run": 2,
@@ -92117,10 +92123,12 @@
     "evidence": [
       "document:10354",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92221,21 +92229,23 @@
     "locator": "document:10909",
     "para_id": "75030EB8",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "37 قيامها بالمركب السابق بما هو مركب إما بصورته، أو بمجموعه، أو بنسبته، أو بجهته المادية (حصر).",
-        "new": "37 هذا الفرض يحقق وجود حامل للقبول في كل مرحلة، ولا يناقض دوام جهة القبول (بالاستناد إلى الخطوتين 32 و36)."
+        "new": "37 إذن جهة القبول في جميع المراحل ترجع من جهة موضوعها الأول إلى ه نفسها لا إلى حوامل أولى متعاقبة"
       }
     ],
     "evidence": [
       "document:10909",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92273,21 +92283,23 @@
     "locator": "document:10908",
     "para_id": "430369EA",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "36 قيامها بالعدم المحض يجعل العدم طرفاً ومنشأ تعيين وقد بطل (بالاستناد إلى القضية العدم).",
-        "new": "36 ولنفرض ثانيا أن لكل مرحلة موضوع قبول مع جواز اختلافه عن موضوع مرحلة أخرى (فرض فرعي)."
+        "new": "36 كل موضوع يصدق عليه حد الهيولى الأولى في أي مرحلة هو عين ه بالاستناد إلى وحدة العدد في الوصل 8.5"
       }
     ],
     "evidence": [
       "document:10908",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92346,21 +92358,23 @@
     "locator": "document:10905",
     "para_id": "3F348F0F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "33 جهة القبول إما تقوم بنفس الإمكان، أو بالصورة، أو بالعدم المحض، أو بالمركب السابق بما هو مركب، أو بالقابل الأول، أو بسلسلة قابلات بلا أول (حصر).",
-        "new": "33 كل جهة قبول في مرحلة تحتاج موضوعا تقوم به في تلك المرحلة، ولا يثبت من هذا وحده أن موضوعات المراحل كلها فرد واحد بالعدد (بالاستناد إلى ت3 والخطوة 32)."
+        "new": "33 موضوع القبول الأول في كل مرحلة يصدق عليه حد الهيولى الأولى بحسب ت3 لأن المقصود جهة القبول الأول السابقة على التعيينات الصورية اللاحقة"
       }
     ],
     "evidence": [
       "document:10905",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92460,12 +92474,12 @@
     "locator": "document:10940",
     "para_id": "296AC00B",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "القسم الأول أثبت أن الإمكان المنتزع بواسطة جهة القبول دائم بدوام مجال الوجود الممكن المتغير، والقسم الثاني أثبت أن هذا الإمكان منتزع من الهيولى بواسطة الوجود بمعنى أن الهيولى موضوع القبول الأول والوجود الممكن المتغير مجال ظهور جهة القبول التي منها ينتزع الإمكان، والقسم الثالث أثبت أن دوام هذا الإمكان يستلزم دوام الهيولى، والقسم الرابع أبطل المصادرة والاشتراك اللفظي ونقص الحصر والعلية الفاعلية. ف",
-        "new": "القسم الأول يثبت دوام الإمكان بقدر دوام مجال الوجود الممكن المتغير، والقسم الثاني يربط هذا الإمكان بجهة قبول في المورد، والقسم الثالث يثبت وجود موضوع قبول في كل مرحلة (بالاستناد إلى الخطوات 31 إلى 47). ولا يثبت من ذلك هوية عددية لحامل واحد عبر جميع المراحل إلا بجسر هوية مستقل (بالاستناد إلى الخطوتين 42 و48). ولا تثبت علية فاعلية بين الوجود والإمكان وموضوع القبول (بالاستناد إلى الخطوات 62 إلى 65)."
+        "new": "القسم الأول يثبت دوام الإمكان بقدر دوام مجال الوجود الممكن المتغير والقسم الثاني يثبت أن هذا الإمكان ينتزع بواسطة جهة القبول في مورد الوجود المتغير والقسم الثالث يضم إلى ذلك وحدة الهيولى الأولى بالعدد من الوصل 8.5 فيثبت دوام عين الهيولى نفسها عبر المجال والقسم الرابع يبطل المصادرة والاشتراك اللفظي والعلية الفاعلية"
       },
       {
         "run": 2,
@@ -92491,10 +92505,12 @@
     "evidence": [
       "document:10940",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92676,21 +92692,23 @@
     "locator": "document:10907",
     "para_id": "4C71C0EF",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "35 قيامها بالصورة يجعل الطرف المرفوع أو الحاصل حاملاً لما به يقبل رفعه وحصول غيره، والصورة طرف في التغير لا موضوع القبول الأول (بالاستناد إلى التعريف 2 الوصل 3).",
-        "new": "35 عندئذ يثبت بقاء ب في جميع المراحل بقدر ذلك الجسر (بالاستناد إلى الخطوة 34)."
+        "new": "35 نعين هذه الهيولى الواحدة ه"
       }
     ],
     "evidence": [
       "document:10907",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92768,21 +92786,23 @@
     "locator": "document:10912",
     "para_id": "0E033FAC",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "40 قيامها بالقابل الأول يثبت الهيولى الأولى (بالاستناد إلى ت3).",
-        "new": "40 إذا ثبتت هوية الحامل بدليل مستقل جاز حمل الدوام عليها، وإلا بقي الكم موزعا على المراحل (بالاستناد إلى الخطوات 34 إلى 39)."
+        "new": "40 إذن دوام جهة القبول في المجال يثبت دوام عين الهيولى الأولى الواحدة لا مجرد دوام وظيفة القبول"
       }
     ],
     "evidence": [
       "document:10912",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92841,12 +92861,12 @@
     "locator": "document:10949",
     "para_id": "292C99D1",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ح: يقال التغير لا يستلزم دوام الهيولى",
-        "new": "اعتراض ح: يقال التغير لا يستلزم دوام حامل واحد. الجواب: صحيح؛ المثبت دوام وظيفة القبول ووجود موضوع لها بحسب كل مرحلة، أما وحدة الحامل العددية فتحتاج جسر هوية مستقل (بالاستناد إلى الخطوات 31 إلى 48)."
+        "new": "اعتراض ح يقال التغير لا يستلزم دوام حامل واحد الجواب مجرد التغير لا يستلزم ذلك لكن البرهان هنا لا يقف عند التغير بل يضم ان كل مرحلة ترد إلى موضوع القبول الأول وان الوصل 8.5 يثبت وحدة هذا الموضوع الأول بالعدد فيلزم أن يكون عين الحامل الأول محفوظا عبر المراحل"
       },
       {
         "run": 2,
@@ -92872,10 +92892,12 @@
     "evidence": [
       "document:10949",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -92955,21 +92977,23 @@
     "locator": "document:10906",
     "para_id": "5E610E62",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "34 قيامها بنفس الإمكان يجعل النسبة موضوع نفسها، فيلزم الدور والتسلسل في ما به القوام، ويلزم التسلسل هنا لأن توقف قوام النسبة على نفسها يفتح سلسلة من التوقفات لا تنتهي وهو محال (بالاستناد إلى م2، م5).",
-        "new": "34 لنفرض أولا أن جسر هوية مستقل يثبت أن موضوع القبول في كل مرحلة هو عين ب (فرض فرعي)."
+        "new": "34 الوصل 8.5 يثبت أنه لا توجد إلا هيولى أولى واحدة بالعدد"
       }
     ],
     "evidence": [
       "document:10906",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93085,33 +93109,35 @@
     "locator": "document:10911",
     "para_id": "11B5FEF9",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "39 قيامها بسلسلة قابلات بلا أول يمنع تمام حامل معين مع فرض تغير معين (بالاستناد إلى م5، الوصل 3).",
-        "new": "39 فلا يستخرج من دوام المجال وحده نفي سلسلة الحوامل أو إثبات حامل أول أو واحد (بالاستناد إلى الخطوة 38)."
+        "new": "39 ولو فرض في مرحلة موضوع قبول أول ه2 مغايرا له ثبتت هيوليان أوليان مختلفتان بالعدد وهذا يناقض الوصل 8.5"
       }
     ],
     "evidence": [
       "document:10911",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10376",
     "para_id": "3706265B",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "2 ",
-        "new": "2 هذا الفرض متسق من حيث أصل المفهوم ما لم يثبت أن كل مميز بين الحاملين ممتنع (بالاستناد إلى م7)."
+        "new": "2  يلزم وجود ه1 وه2 بحيث ه1 غير ه2 من جهة القبول الأول (بالاستناد إلى الخطوة 1، ت7)."
       },
       {
         "run": 2,
@@ -93132,10 +93158,12 @@
     "evidence": [
       "document:10376",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93204,21 +93232,23 @@
     "locator": "document:10913",
     "para_id": "2DAE5937",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "41 إذن دوام جهة القبول يستلزم دوام موضوع القبول الأول وهو الهيولى (بالاستناد إلى الخطوات 33 إلى 40).",
-        "new": "41 إذن دوام جهة القبول يستلزم وجود موضوع قبول في كل مرحلة، ولا يستلزم وحده دوام موضوع واحد بالعدد (بالاستناد إلى الخطوات 31 إلى 40)."
+        "new": "41 دوام الهيولى هنا دوام عددي للحامل الأول نفسه مع جواز تبدل الصور والمركبات والموضوعات القريبة"
       }
     ],
     "evidence": [
       "document:10913",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93298,12 +93328,12 @@
     "locator": "document:10461",
     "para_id": "3D07FABC",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "13 ",
-        "new": "13 هذه الأمثلة الأربعة لا تثبت مميزا قبليا في الصور المفحوصة، لكنها لا تنفي إمكان مميز آخر، فلا ينتج منها بطلان كثرة الحامل (بالاستناد إلى الخطوات 8 إلى 12 وم3)."
+        "new": "13  فبطلت كثرة الحامل قبل المميز مع حفظ وحدة جهة القبول الأول."
       },
       {
         "run": 2,
@@ -93324,10 +93354,12 @@
     "evidence": [
       "document:10461",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93365,12 +93397,12 @@
     "locator": "document:10375",
     "para_id": "26376ABA",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "1",
-        "new": "1 لنفرض تعدد موضوعي قبول ه1 وه2 مع اشتراكهما في معنى القبول (فرض اختبار)."
+        "new": "1  لنفرض نقيض المطلوب وهو تعدد الهيولى الأولى من حيث القبول الأول فرض خلف (هذا هو فرض الخلف لنقيض المطلوب)."
       },
       {
         "run": 2,
@@ -93396,22 +93428,24 @@
     "evidence": [
       "document:10375",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10371",
     "para_id": "273AF51E",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت6* القبول الأول اسم لجهة حمل الرفع والحصول قبل كل مميز صوري ومقداري ووضعي، وإثبات ضبطه بالخلف: لنفرض قبولاً أول متعيناً بصورة أو مقدار أو وضع قبله (هذا هو فرض الخلف لنقيض المطلوب)، فإن كان المميز قبله لم يكن لاحقاً بالتعين الصوري أو المقداري أو الوضعي، وإن كان بعده لم يميز قبله (حصر)، وإن كان معه من ",
-        "new": "ت6* القبول الاول هنا أول بالنسبة إلى الصورة المقبولة في هذا التغير أي سابق عليها في جهة الاستعداد ولا يعني اولية مطلقة في سلسلة القوام"
+        "new": "ت6* القبول الأول اسم لجهة حمل الرفع والحصول قبل كل مميز صوري ومقداري ووضعي، وإثبات ضبطه بالخلف: لنفرض قبولاً أول متعيناً بصورة أو مقدار أو وضع قبله (هذا هو فرض الخلف لنقيض المطلوب)، فإن كان المميز قبله لم يكن لاحقاً بالتعين الصوري أو المقداري أو الوضعي، وإن كان بعده لم يميز قبله (حصر)، وإن كان معه من الجهة نفسها صار القبول متعيناً بما يتوقف عليه القبول وبذلك يثبت الدور (وهذا يخالف م1)."
       },
       {
         "run": 2,
@@ -93442,10 +93476,12 @@
     "evidence": [
       "document:10371",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93493,54 +93529,58 @@
     "locator": "document:10910",
     "para_id": "1158AB72",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "38 إن قبل بصورته لزم بقاء الصورة المرفوعة حاملة لرفع نفسها، وإن قبل بمجموعه لزم بقاء المركب بما هو ذلك المركب مع زوال ما به هو ذلك المركب، وإن قبل بنسبته لزم بقاء نسبة مع ارتفاع طرفها، وإن قبل بجهته المادية ثبت القابل الأول (بالاستناد إلى م1، م2، الوصل 3).",
-        "new": "38 إذن الدوام الوظيفي لجهة القبول يجتمع مع وحدة الحامل العددية عند جسر الهوية، ويجتمع مع تعدده بحسب المراحل عند سلب ذلك الجسر (بالاستناد إلى الخطوات 34 إلى 37)."
+        "new": "38 تبدل الصورة أو المقدار أو الوضع أو المركب لا يكثر ه لأن هذه جهات لاحقة على القبول الأول وقد ابطل الوصل 8.5 جعلها مميزا بين هيوليين أوليين"
       }
     ],
     "evidence": [
       "document:10910",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10904",
     "para_id": "7DF1C58C",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "32 دوام هذا الإمكان يقتضي دوام جهة القبول التي بها يصح الانتزاع (بالاستناد إلى ت6، م3).",
-        "new": "32 في كل مرحلة يصدق فيها هذا الإمكان يلزم منشأ قبول يخص ذلك المورد (بالاستناد إلى ت6 وت3)."
+        "new": "32 في كل مرحلة من هذا المجال تثبت جهة قبول لها موضوع تقوم به بحسب ت6 وت3"
       }
     ],
     "evidence": [
       "document:10904",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10849",
     "para_id": "781F33A3",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "أن الإمكان دائم في مجال الوجود الممكن المتغير (القسم الأول)، ثم بما أن الإمكان منتزع من الهيولى بواسطة الوجود (القسم الثاني)، فالهيولى دائمة بدوام ذلك المجال (القسم الثالث)، من غير علية فاعلية بين الوجود والإمكان والهيولى",
-        "new": "في ان دوام مجال الوجود الممكن المتغير يستلزم تحقق جهة قبول وموضوع لها في كل مرحلة ولا يستلزم وحده بقاء حامل واحد بالعدد عبر جميع المراحل"
+        "new": "أن الإمكان دائم في مجال الوجود الممكن المتغير ثم بما أن الإمكان منتزع من الهيولى بواسطة الوجود فالهيولى الأولى الواحدة بالعدد دائمة بدوام ذلك المجال من غير علية فاعلية بين الوجود والإمكان والهيولى"
       },
       {
         "run": 2,
@@ -93551,10 +93591,12 @@
     "evidence": [
       "document:10849",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93784,12 +93826,12 @@
     "locator": "document:10359",
     "para_id": "128E62CD",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "م3 كل جهة امتياز مفروضة في هذا الباب إما ذاتية، أو عرضية، أو صورية، أو مقدار، أو وضع، أو عدد محض، أو تشكيك، أو نسبة، أو شرط خارج، أو آنية بسيطة مدعاة، ولا قسم وراء ذلك، وإثباته بالخلف: لنفرض مميزاً خارجاً عن هذه الأقسام (هذا هو فرض الخلف لنقيض المطلوب)، فهو إما راجع إلى ما به الشيء هو هو فيكون ذاتياً، وإما قائم بموضوع فيكون عرضياً، وإما حالّ محصّل فيكون صورة، وإما كمّ فيكون مقداراً، وإما جهة ترتيب أو أين فيكون وضعاً، وإما اثنينية بلا مضمون زائد فيكون عدداً محضاً، وإما تفاوت في جهة مشتركة فيكون تشكيكاً، وإما إضافة إلى غير فيكون نسبة، وإما توقف على خارج فيكون شرطاً خارجاً، وإما هوية مفروضة بلا حد مانع ولا جهة زائدة فيكون الآنية المدعاة، وإن لم يدخل في شيء منها كان عدماً محضاً (حصر)، والعدم المحض لا يميز ",
-        "new": "م3 الاوصاف الذاتية والعرضية والصورية والمقدارية والوضعية والعددية والتشكيكية والنسبية والشروط الخارجية والانية البسيطة جهات امتياز مفحوصة في هذا الباب ولا يدعى بهذا السرد استيعاب كل مميز ممكن"
+        "new": "م3 كل جهة امتياز مفروضة في هذا الباب إما ذاتية، أو عرضية، أو صورية، أو مقدار، أو وضع، أو عدد محض، أو تشكيك، أو نسبة، أو شرط خارج، أو آنية بسيطة مدعاة، ولا قسم وراء ذلك، وإثباته بالخلف: لنفرض مميزاً خارجاً عن هذه الأقسام (هذا هو فرض الخلف لنقيض المطلوب)، فهو إما راجع إلى ما به الشيء هو هو فيكون ذاتياً، وإما قائم بموضوع فيكون عرضياً، وإما حالّ محصّل فيكون صورة، وإما كمّ فيكون مقداراً، وإما جهة ترتيب أو أين فيكون وضعاً، وإما اثنينية بلا مضمون زائد فيكون عدداً محضاً، وإما تفاوت في جهة مشتركة فيكون تشكيكاً، وإما إضافة إلى غير فيكون نسبة، وإما توقف على خارج فيكون شرطاً خارجاً، وإما هوية مفروضة بلا حد مانع ولا جهة زائدة فيكون الآنية المدعاة، وإن لم يدخل في شيء منها كان عدماً محضاً (حصر)، والعدم المحض لا يميز وبذلك يثبت المحال (وهذا يخالف م1)."
       },
       {
         "run": 2,
@@ -93810,31 +93852,35 @@
     "evidence": [
       "document:10359",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10916",
     "para_id": "750F9243",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "44 دوام جهة القبول يثبت دوام موضوع القبول الأول (بالاستناد إلى الخطوة 41).",
-        "new": "44 وإذا لم يثبت جسر الهوية بقي الثابت وجود موضوع قبول بحسب كل مرحلة، من غير انتقال إلى هوية عددية واحدة (بالاستناد إلى الخطوات 31 إلى 41)."
+        "new": "44 وبحسب الوصل 8.5 كل موضوع قبول أول هو عين ه"
       }
     ],
     "evidence": [
       "document:10916",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -93944,12 +93990,12 @@
     "locator": "document:10479",
     "para_id": "37AC5B06",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ف: الهيولى الواحدة تجعل انتقال الصورة من جسم إلى كل جسم، ",
-        "new": "اعتراض ف: الهيولى الواحدة تجعل انتقال الصورة من جسم إلى كل جسم. الجواب: فرض الهيولى الواحدة غير مثبت في النتيجة المصححة، فلا يلزم هذا المحذور منها (بالاستناد إلى الخطوة 73)."
+        "new": "اعتراض ف: الهيولى الواحدة تجعل انتقال الصورة من جسم إلى كل جسم، الجواب: لنفرض وحدة القبول الأول توجب عموم الانتقال بلا شرط مركبي (هذا هو فرض الخلف لنقيض المطلوب)، فإما الانتقال تابع للقبول الأول وحده أو تابع للمركب والصورة والشروط (حصر)، فإن كان للأول وحده بطلت خصوصية المركبات المشاهدة، وإن كان للثاني ثبت أن التخصيص بعد الصورة لا في الهيولى الأولى."
       },
       {
         "run": 2,
@@ -93970,31 +94016,35 @@
     "evidence": [
       "document:10479",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10919",
     "para_id": "1725547F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "47 فبطل نقيض المطلوب.",
-        "new": "47 الثابت بلا جسر هوية هو الكم المرحلي: لكل مرحلة من المجال موضوع تقوم به جهة القبول (بالاستناد إلى الخطوات 31 إلى 41)."
+        "new": "47 وهذا يناقض الوحدة العددية المبرهنة في الوصل 8.5"
       }
     ],
     "evidence": [
       "document:10919",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94386,12 +94436,12 @@
     "locator": "document:10483",
     "para_id": "70729A5D",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ش: الآنية البسيطة تكثر بلا حد مانع، ",
-        "new": "اعتراض ش: الآنية البسيطة تكثر بلا حد مانع. الجواب: إذا كانت الآنية جهة هوية فعلية تميز حاملين فهي مميز صالح، ولا يجوز إبطالها لمجرد خروجها عن القائمة؛ يلزم فحصها بمادتها الخاصة (بالاستناد إلى م2 وم3)."
+        "new": "اعتراض ش: الآنية البسيطة تكثر بلا حد مانع، الجواب: لنفرض آنية بسيطة مميزة غير مانعة (هذا هو فرض الخلف لنقيض المطلوب)، فإن كانت عين القبول لم تكثر، وإن كانت زائدة صارت جهة داخلة في الحصر، وإن كانت لا عين القبول ولا زائدة ولا نسبة ولا عدم فقد ارتفع النقيضان عن مورد الحكم، وإن كانت وجوداً عينياً رجعت إلى مميز وجودي داخل في الحصر (حصر)."
       },
       {
         "run": 2,
@@ -94412,10 +94462,12 @@
     "evidence": [
       "document:10483",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94598,12 +94650,12 @@
     "locator": "document:10445",
     "para_id": "4DDF2ED5",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "71 ",
-        "new": "71 لذلك لا يكتمل الخلف على فرض التعدد من المواد الحالية (بالاستناد إلى الخطوة 70)."
+        "new": "71  وهذا تناقض (وهذا يخالف م1)."
       },
       {
         "run": 2,
@@ -94624,10 +94676,12 @@
     "evidence": [
       "document:10445",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94665,12 +94719,12 @@
     "locator": "document:10484",
     "para_id": "7798D16D",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ت: البرهان ",
-        "new": "اعتراض ت: البرهان التباس بين مفهوم القبول ومصداقه. الجواب: الاعتراض يصيب كل انتقال من وحدة المفهوم إلى وحدة الحامل، ولذلك سحب هذا الانتقال. يبقى فقط أن كل فرض تعدد يحتاج جهة فصل إذا أريد إثباته (بالاستناد إلى م2 وم7 والخطوة 73)."
+        "new": "اعتراض ت: البرهان إلتباس بين مفهوم القبول ومصداقه، الجواب: لنفرض الإلتباس واقعاً (هذا هو فرض الخلف لنقيض المطلوب)، فإما إذن أُخذت من وحدة المفهوم أو من بطلان المميز بين حاملين مفروضين (حصر)، فإن أُخذت من وحدة المفهوم لزم الإلتباس، وإن أُخذت من بطلان المميز لم يلزم، والبرهان أخذ الثاني بفرض ه1 وه2 ثم إبطال ما به الفرق."
       },
       {
         "run": 2,
@@ -94731,22 +94785,24 @@
     "evidence": [
       "document:10484",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10443",
     "para_id": "3F99E893",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "69 ",
-        "new": "69 فرض التعدد الحقيقي يقتضي جهة امتياز ما بين الحاملين (بالاستناد إلى م2)."
+        "new": "69  فرض التعدد يقتضي جهة امتياز (بالاستناد إلى الخطوات 1 إلى 3، م2)."
       },
       {
         "run": 2,
@@ -94767,22 +94823,24 @@
     "evidence": [
       "document:10443",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10477",
     "para_id": "5420E5E7",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض س: الواحد بلا تعين عدم، ",
-        "new": "اعتراض س: الواحد بلا تعين عدم. الجواب: الوحدة العددية ليست نتيجة الوصل (بالاستناد إلى الخطوة 73). وكل موضوع قبول مفروض يجب أن يكون متعينا بقدر كونه مورد الإسناد، ولا يلزم من ذلك أن يكون واحدا مع غيره أو مغايرا له."
+        "new": "اعتراض س: الواحد بلا تعين عدم، الجواب: لنفرض وحدة القبول الأول عدماً لأنها بلا تعين نوعي (هذا هو فرض الخلف لنقيض المطلوب)، فإما كل تعين نوعي أو يكفي تعين قبولي (حصر)، فإن كان كل تعين نوعياً صارت الهيولى صورة، وإن كفى تعين قبولي ثبت موضوع القبول، وإن سُلب كل تعين لم يُحمل عليه رفع ولا حصول وقد ثبت الحمل في الوصل 3."
       },
       {
         "run": 2,
@@ -94803,10 +94861,12 @@
     "evidence": [
       "document:10477",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94855,12 +94915,12 @@
     "locator": "document:10453",
     "para_id": "36016E24",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "5 ",
-        "new": "5 البرهان المفحوص اختبر جهات كثيرة، لكنه لا يملك من مواده الحالية شهادة استيعاب لكل جهة امتياز (بالاستناد إلى م3 والخطوة 68)."
+        "new": "5  البرهان بالفعل بدأ بفرض ه1 وه2 وسأل عن مميزهما فليس انتقالاً من مفهوم إلى مصداق."
       },
       {
         "run": 2,
@@ -94881,10 +94941,12 @@
     "evidence": [
       "document:10453",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -94912,12 +94974,12 @@
     "locator": "document:10475",
     "para_id": "5F6CA2C8",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض م: فساد جسم يدل على فساد هيولى خاصة، ",
-        "new": "اعتراض م: فساد جسم يدل على فساد هيولى خاصة. الجواب: فساد المركب لا يحسم هوية موضوع القبول عبر الموارد؛ يلزم شاهد استمرار أو انقطاع على مستوى الموضوع نفسه (بالاستناد إلى الوصل 9، شرط جسر الهوية)."
+        "new": "اعتراض م: فساد جسم يدل على فساد هيولى خاصة، الجواب: لنفرض فساد المركب فساداً للهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما الفاسد الصورة والمركب أو القبول الأول (حصر)، فإن كان الصورة والمركب ثبت فساد المركب، وإن كان القبول الأول زال موضوع التعاقب فلم يبق تغير من صورة إلى صورة مع أن التغير ثابت بوصل 3."
       },
       {
         "run": 2,
@@ -94938,22 +95000,24 @@
     "evidence": [
       "document:10475",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10476",
     "para_id": "65ADB5B6",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ن: الحس يدرك مواد كثيرة، ",
-        "new": "اعتراض ن: الحس يدرك مواد كثيرة. الجواب: الحس يدرك مركبات متعينة، ونقل كثرتها إلى موضوعات القبول يحتاج جهة فصل مستقلة على مستوى تلك الموضوعات (بالاستناد إلى الوصل 5، الخطوة 117)."
+        "new": "اعتراض ن: الحس يدرك مواد كثيرة، الجواب: لنفرض الحس يدرك كثرة الهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما يدرك القبول الأول مجرداً أو يدرك المركبات المتصورة (حصر)، فإن أدرك القبول الأول مجرداً أدرك غير محسوس، وإن أدرك المركبات فالمدرك بعد الصورة لا قبلها."
       },
       {
         "run": 2,
@@ -94974,10 +95038,12 @@
     "evidence": [
       "document:10476",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95087,12 +95153,12 @@
     "locator": "document:10455",
     "para_id": "29F8B3F9",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "7 ",
-        "new": "7 لنفرض مصاديق كثيرة للقبول مع وحدة المفهوم لاختبار اتساق هذا الفرض (فرض اختبار)."
+        "new": "7  لنفرض مع ذلك مصاديق كثيرة للقبول الأول مع وحدة المفهوم فرض خلف (هذا هو فرض الخلف لنقيض المطلوب)."
       },
       {
         "run": 2,
@@ -95113,10 +95179,12 @@
     "evidence": [
       "document:10455",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95144,12 +95212,12 @@
     "locator": "document:10452",
     "para_id": "5F50B375",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "4 ",
-        "new": "4 وإذا أريد طريق إبطال المميزات فلا ينتج الوحدة إلا بعد إثبات أن قائمة المميزات مستوعبة لكل مميز ممكن، وهو غير ثابت في م3 (بالاستناد إلى م3 والخطوات 68 إلى 73)."
+        "new": "4  إن كان إلى فرض ه1 وه2 ثم حصر المميز القبلي وإبطاله كانت إذن من بطلان التمييز في الحامل لا من وحدة المفهوم (بالاستناد إلى الخطوات 1 إلى 73)."
       },
       {
         "run": 2,
@@ -95180,22 +95248,24 @@
     "evidence": [
       "document:10452",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10471",
     "para_id": "621DBBDC",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ط: الإمكانات متعددة فيلزم تعدد موضوعها، ",
-        "new": "اعتراض ط: الإمكانات متعددة فيلزم تعدد موضوعها. الجواب: تعدد النسب لا يستلزم تعدد موضوعاتها بالعدد، كما لا يستلزم وحدتها؛ يحتاج الحكم جسر تغاير أو هوية مستقل (بالاستناد إلى ت4 وم7)."
+        "new": "اعتراض ط: الإمكانات متعددة فيلزم تعدد موضوعها، الجواب: لنفرض تعدد الإمكانات يوجب تعدد الموضوع الأول (هذا هو فرض الخلف لنقيض المطلوب)، فإما الإمكان نفس الموضوع أو نسبة إلى الموضوع (حصر)، فإن كان نفسه صارت النسبة حاملاً، وإن كانت نسبة احتاجت طرفاً قبلها فلا تميزه."
       },
       {
         "run": 2,
@@ -95216,10 +95286,12 @@
     "evidence": [
       "document:10471",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95404,12 +95476,12 @@
     "locator": "document:10446",
     "para_id": "06147108",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "72 ",
-        "new": "72 لا يبطل فرض تعدد موضوعات القبول بمجرد إبطال الجهات المفحوصة (بالاستناد إلى الخطوات 68 إلى 71)."
+        "new": "72  فبطل فرض تعدد الهيولى الأولى من جهة القبول الأول (بالاستناد إلى الخطوات 1 إلى 71)."
       },
       {
         "run": 2,
@@ -95430,22 +95502,24 @@
     "evidence": [
       "document:10446",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10472",
     "para_id": "29BCCAE1",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ي: الفاعل يكثرها بلا مميز، ",
-        "new": "اعتراض ي: الفاعل يكثرها بلا مميز. الجواب: إذا كان أثر الفاعل نفسه منشأ تغاير ثابت فقد صار جهة فصل، وإذا لم يعط فرقا في الحاملين لم يثبت التعدد (بالاستناد إلى م2)."
+        "new": "اعتراض ي: الفاعل يكثرها بلا مميز، الجواب: لنفرض تعددها بلا مميز من جهة الفاعل (هذا هو فرض الخلف لنقيض المطلوب)، فإما الاثنينية محفوظة بلا ما به اثنينية أو بأمر من الفاعل (حصر)، فإن حُفظت بلا مميز (وهذا يخالف م2)، وإن كانت بأمر فهو المميز ويرجع إلى الأقسام المحصورة."
       },
       {
         "run": 2,
@@ -95466,10 +95540,12 @@
     "evidence": [
       "document:10472",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95528,12 +95604,12 @@
     "locator": "document:10478",
     "para_id": "0D20A025",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ع: الامتياز بسلب بعض الصور عن بعض الهيولى، ",
-        "new": "اعتراض ع: الامتياز بسلب بعض الصور عن بعض الهيولى. الجواب: إذا ثبت السلب في الحامل قبل الصورة كان جهة فصل معتبرة، وإذا كان تابعا لصورة لاحقة لم يثبت التغاير القبلي (بالاستناد إلى م2 وم6)."
+        "new": "اعتراض ع: الامتياز بسلب بعض الصور عن بعض الهيولى، الجواب: لنفرض السلب مميزاً قبلياً (هذا هو فرض الخلف لنقيض المطلوب)، فإما السلب يقوم بموضوع متعين أو لا يقوم (حصر)، فإن قام احتاج الموضوع قبل السلب، وإن لم يقم لم يكن سلباً عن شيء، وإن تعلق بصورة لاحقة عاد إلى التمييز بالصورة."
       },
       {
         "run": 2,
@@ -95554,10 +95630,12 @@
     "evidence": [
       "document:10478",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95600,12 +95678,12 @@
     "locator": "document:10447",
     "para_id": "2C4162B7",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "73 ",
-        "new": "73 النتيجة: وحدة معنى القبول لا تثبت وحدة الحامل بالعدد، والوحدة العددية تحتاج جسر هوية أو حصر مميزات مستوعبا مستقلا (بالاستناد إلى م7 والخطوات 68 إلى 72)."
+        "new": "73  ثبت أن الهيولى الأولى واحدة من جهة القبول الأول، وأن كل تعدد قبلي لها قبل الصورة والمقدار والوضع والنسبة الخارجية محال."
       },
       {
         "run": 2,
@@ -95626,10 +95704,12 @@
     "evidence": [
       "document:10447",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95657,12 +95737,12 @@
     "locator": "document:10918",
     "para_id": "35479B80",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "46 فيلزم ثبوت موضوع القبول الأول وسلبه في ",
-        "new": "46 لذلك يجتمع دوام وظيفة القبول مع تعاقب موضوعات متعددة ما لم يثبت جسر هوية مستقل (بالاستناد إلى الخطوات 44 و45)."
+        "new": "46 فيثبت في تلك المرحلة موضوع قبول أول مغاير له مع ثبوت ه هيولى أولى فيلزم تعدد الهيولى الأولى"
       },
       {
         "run": 2,
@@ -95678,31 +95758,35 @@
     "evidence": [
       "document:10918",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10914",
     "para_id": "14A16182",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "42 لنفرض نقيض المطلوب: يدوم الإمكان المنتزع من جهة القبول ولا تدوم الهيولى فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "42 لنفرض أن جسر هوية مستقلا يثبت أن موضوع القبول في جميع المراحل هو عين ب (فرض فرعي)."
+        "new": "42 لنفرض نقيض المطلوب فيدوم مجال الوجود الممكن المتغير ولا تدوم عين الهيولى الأولى"
       }
     ],
     "evidence": [
       "document:10914",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95834,12 +95918,12 @@
     "locator": "document:10464",
     "para_id": "70DC4F52",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ب: لكل صورة هيولى تخصها قبل حلولها، ",
-        "new": "اعتراض ب: لكل صورة هيولى تخصها قبل حلولها. الجواب: هذا ممكن إذا قام دليل مستقل على تغاير موضوعات القبول؛ والوصل لا ينفيه بعد سحب دعوى الوحدة العددية (بالاستناد إلى الخطوات 68 إلى 73)."
+        "new": "اعتراض ب: لكل صورة هيولى تخصها قبل حلولها، الجواب: لنفرض الاختصاص قبلياً (هذا هو فرض الخلف لنقيض المطلوب)، فإما الاختصاص قبل الصورة أو بعدها (حصر)، فإن كان قبلها احتاج مميزاً قبلياً وقد بطلت المميزات، وإن كان بعدها كان في المركب لا في الهيولى الأولى، وبذلك يثبت اختصاص قبلي وبعدي في الجهة نفسها."
       },
       {
         "run": 2,
@@ -95880,22 +95964,24 @@
     "evidence": [
       "document:10464",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10486",
     "para_id": "3F15C3AF",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "المراد بوحدة الهيولى الأولى وحدة جهة القبول الأول قبل الصورة والمقدار والوضع والعدد والنسبة الخارجية، والمراد بنفي التعين نفي التعين النوعي والحد الذاتي المانع لا نفي التعين القبولي الأدنى، والهيولى موضوع تعلقات الإمكان ولا تقوم مقام الإمكان لأن الإمكان نسبة وتعلق والهيولى موضوع التعلق، والصورة حال محمول رفعاً أو حصولاً والهيولى محل الحمل، والعدم المحض لا يُحمل عليه رفع ولا حصول، والتعدد اللاحق بالصورة أو بالمقدار أو بالوضع يثبت في المركب وفي المادة المتعينة ولا يثبت في الهيولى الأولى من حيث القبول الأول، والتشكيك في القبول الأول يحتاج تفاوتاً مؤثراً وكل تفاوت مؤثر حد مانع أو مرجح ذاتي وقد بطل، والتعدد العددي المحض يثبت لفظ الاثنينية مع سلب ما به الاثنينية، والاختصاص بلا مميز يسلب معنى الاختصاص، وكل حجة تستند إلى جسم أو مكان أو زمان أو مقدار أو حس تستند إلى لاحق بالصورة فلا تمس القبول الأول، وكل حجة تستند إلى إمكانات كثيرة تستند إلى نسب لاحقة لا إلى موضوعها الأول، وكل حجة تستند إلى مميز مجهول تدخل تحت الحصر أو تصير عدماً محضاً فلا تصلح للتمييز، ولفظ الآنية البسيطة غير المانعة لا يعمل قبل رده إلى عين القبول أو زيادة أو نسبة أو وجود مخصوص أو عدم محض وكل واحد قد بطل، والبرهان لا ينتقل من وحدة مفهوم القبول إلى وحدة الحامل",
-        "new": "تنبيه: الوصل لا يثبت وحدة الهيولى أو موضوع القبول بالعدد. ما ثبت هو إبطال جهات امتياز معينة تحت فروضها، مع بقاء احتمال مميز خارج القائمة لأن م3 غير مستوعب (بالاستناد إلى م3 والخطوات 68 إلى 73). كما أن وحدة مفهوم القبول لا تنتج وحدة الحامل (بالاستناد إلى م7). وتعدد الحوامل أو وحدتهم يحتاج شاهدا مستقلا على مستوى الهوية أو الفصل."
+        "new": "المراد بوحدة الهيولى الأولى وحدة جهة القبول الأول قبل الصورة والمقدار والوضع والعدد والنسبة الخارجية، والمراد بنفي التعين نفي التعين النوعي والحد الذاتي المانع لا نفي التعين القبولي الأدنى، والهيولى موضوع تعلقات الإمكان ولا تقوم مقام الإمكان لأن الإمكان نسبة وتعلق والهيولى موضوع التعلق، والصورة حال محمول رفعاً أو حصولاً والهيولى محل الحمل، والعدم المحض لا يُحمل عليه رفع ولا حصول، والتعدد اللاحق بالصورة أو بالمقدار أو بالوضع يثبت في المركب وفي المادة المتعينة ولا يثبت في الهيولى الأولى من حيث القبول الأول، والتشكيك في القبول الأول يحتاج تفاوتاً مؤثراً وكل تفاوت مؤثر حد مانع أو مرجح ذاتي وقد بطل، والتعدد العددي المحض يثبت لفظ الاثنينية مع سلب ما به الاثنينية، والاختصاص بلا مميز يسلب معنى الاختصاص، وكل حجة تستند إلى جسم أو مكان أو زمان أو مقدار أو حس تستند إلى لاحق بالصورة فلا تمس القبول الأول، وكل حجة تستند إلى إمكانات كثيرة تستند إلى نسب لاحقة لا إلى موضوعها الأول، وكل حجة تستند إلى مميز مجهول تدخل تحت الحصر أو تصير عدماً محضاً فلا تصلح للتمييز، ولفظ الآنية البسيطة غير المانعة لا يعمل قبل رده إلى عين القبول أو زيادة أو نسبة أو وجود مخصوص أو عدم محض وكل واحد قد بطل، والبرهان لا ينتقل من وحدة مفهوم القبول إلى وحدة الحامل وفي الواقع يفرض حاملين ثم يطلب مميزهما القبلي ويحصره ويبطل أقسامه، وثبوت الهيولى بهذا الوصل ثبوت موضوع القبول الأول في رتبة البرهان على التغير والقابلية ولا يُستعمل هنا الوصل لاحق ولا حكم لاحق ولا تنبيه لاحق كمقدمة في البرهان."
       },
       {
         "run": 2,
@@ -95916,22 +96002,24 @@
     "evidence": [
       "document:10486",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10481",
     "para_id": "50461012",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ق: اختلاف الاستعدادات يدل على هيولات كثيرة، ",
-        "new": "اعتراض ق: اختلاف الاستعدادات يدل على هيولات كثيرة. الجواب: إذا كان اختلاف الاستعدادات قائما في موضوعات القبول نفسها قبل الصورة فهو شاهد تغاير، وإذا كان تابعا للصورة أو الشرط الخارجي لم يحسم العدد (بالاستناد إلى م2 وم6)."
+        "new": "اعتراض ق: اختلاف الاستعدادات يدل على هيولات كثيرة، الجواب: لنفرض اختلاف الاستعدادات قبل الصورة (هذا هو فرض الخلف لنقيض المطلوب)، فإما الاختلاف بحد ذاتي في القبول أو بلواحق الصورة (حصر)، فإن كان بحد ذاتي خالف الوصل 8، وإن كان بلواحق الصورة لم يثبت قبلها."
       },
       {
         "run": 2,
@@ -95952,10 +96040,12 @@
     "evidence": [
       "document:10481",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -95983,12 +96073,12 @@
     "locator": "document:10473",
     "para_id": "4ABFD90D",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ك: يوجد مميز مجهول، ",
-        "new": "اعتراض ك: يوجد مميز مجهول. الجواب: هذا الاحتمال هو سبب عدم اكتمال حصر م3؛ لا يجوز إبطاله بمجرد عدم إدراجه في القائمة، وتبقى الوحدة العددية غير مثبتة (بالاستناد إلى م3 والخطوات 68 إلى 73)."
+        "new": "اعتراض ك: يوجد مميز مجهول، الجواب: لنفرض مميزاً مجهولاً (هذا هو فرض الخلف لنقيض المطلوب)، فهو إما داخل في الأقسام المحصورة أو خارج عنها (حصر)، فإن دخل فقد بطل حكمه، وإن خرج فإما عدم محض أو لفظ بلا جهة (حصر)، فإن كان عدماً لم يميز، وإن كان لفظاً بلا جهة لم يصلح مميزاً."
       },
       {
         "run": 2,
@@ -96009,10 +96099,12 @@
     "evidence": [
       "document:10473",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96258,12 +96350,12 @@
     "locator": "document:10450",
     "para_id": "0A8B9C93",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "2 ",
-        "new": "2 منشأ دعوى الوحدة إما وحدة المفهوم وحدها، أو إبطال جميع المميزات الممكنة بحصر مستوعب (حصر تحليلي)."
+        "new": "2  الاستناد إما إلى كلية المفهوم وحدها أو إلى فرض حاملين ثم طلب ما به امتيازهما (حصر)."
       },
       {
         "run": 2,
@@ -96284,10 +96376,12 @@
     "evidence": [
       "document:10450",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96315,12 +96409,12 @@
     "locator": "document:10454",
     "para_id": "6FEB1E5C",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "6 ",
-        "new": "6 إذن اعتراض الانتقال من فحص بعض المميزات إلى الوحدة العددية قائم، ولذلك سحبت الوحدة العددية من النتيجة (بالاستناد إلى الخطوات 2 إلى 5)."
+        "new": "6  إذن دعوى الإلتباس تبطل موردها لأنها تنسب إلى البرهان مقدمة لم يستعملها."
       },
       {
         "run": 2,
@@ -96351,10 +96445,12 @@
     "evidence": [
       "document:10454",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96382,12 +96478,12 @@
     "locator": "document:10466",
     "para_id": "65AE2ED0",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض د: لا تناهي القبول يقتضي كثرة الحامل، ",
-        "new": "اعتراض د: لا تناهي القبول يقتضي كثرة الحامل. الجواب: عدد التعلقات لا يثبت بذاته وحدة الحامل ولا كثرته، وكلا الانتقالين يحتاج جسر هوية أو فصل مستقل (بالاستناد إلى الوصل 8، النتيجة المصححة، والخطوة 73)."
+        "new": "اعتراض د: لا تناهي القبول يقتضي كثرة الحامل، الجواب: لنفرض كثرة التعلقات تقتضي كثرة الحامل الأول (هذا هو فرض الخلف لنقيض المطلوب)، فإما الكثرة من التعلقات أو من الحامل (حصر)، فإن كانت من التعلقات فهي نسب لاحقة لا تميز الحامل قبلها، وإن كانت من الحامل احتاجت مميزاً قبلياً وقد بطل."
       },
       {
         "run": 2,
@@ -96408,22 +96504,24 @@
     "evidence": [
       "document:10466",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10451",
     "para_id": "29027BB6",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "3 ",
-        "new": "3 وحدة المفهوم وحدها لا تنتج وحدة الحامل بالعدد (بالاستناد إلى م7)."
+        "new": "3  إن كان إلى كلية المفهوم وحدها لزم الاعتراض."
       },
       {
         "run": 2,
@@ -96444,22 +96542,24 @@
     "evidence": [
       "document:10451",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10467",
     "para_id": "6646CFB4",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض هـ: الإشارة هذا وهذه تكثر الهيولى، ",
-        "new": "اعتراض هـ: الإشارة هذا وهذه تكثر الهيولى. الجواب: إذا كانت الإشارة كاشفة عن جهة فصل ثابتة في الحاملين فهي شاهد تغاير مستقل، وإذا كانت مجرد تسمية فلا تنتج التعدد (بالاستناد إلى م2)."
+        "new": "اعتراض هـ: الإشارة هذا وهذه تكثر الهيولى، الجواب: لنفرض الإشارة تميز الهيولى الأولى قبل الصورة (هذا هو فرض الخلف لنقيض المطلوب)، فإما حسية أو عقلية (حصر)، فإن كانت حسية احتاجت وضعاً ومقداراً وقد بطلا قبل الصورة، وإن كانت عقلية احتاجت جهة تمييز عقلية وقد حُصرت وبطلت."
       },
       {
         "run": 2,
@@ -96480,10 +96580,12 @@
     "evidence": [
       "document:10467",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96542,12 +96644,12 @@
     "locator": "document:10463",
     "para_id": "665BF53F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض أ",
-        "new": "اعتراض أ: تعدد الأجسام يثبت تعدد الهيولى الأولى. الجواب: تعدد الأجسام لا يثبت وحده تعدد موضوعات القبول قبل الصورة، كما لا يثبت وحدتها؛ تغاير الحوامل يحتاج جهة فصل على مستوى الحوامل أنفسها (بالاستناد إلى الوصل 5، الخطوة 117، وم2)."
+        "new": "اعتراض أ: تعدد الأجسام يثبت تعدد الهيولى الأولى، الجواب: لنفرض أن تعدد الأجسام يثبت تعدد الهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما تعدد الأجسام بالصورة والمقدار والوضع أو بلاها (حصر)، فإن كان بها فهي لاحقة للقبول الأول فلا تميز ما قبله (وهذا يخالف م6)، وإن كان بلاها لم يبق جسم متعين وبذلك يثبت جسم ولا جسم."
       },
       {
         "run": 2,
@@ -96583,10 +96685,12 @@
     "evidence": [
       "document:10463",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96645,12 +96749,12 @@
     "locator": "document:10482",
     "para_id": "2AE363A6",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ر: خصوص الصورة يحتاج خصوصاً سابقاً في الهيولى، ",
-        "new": "اعتراض ر: خصوص الصورة يحتاج خصوصا سابقا في الهيولى. الجواب: لا يلزم من خصوص الصورة خصوص سابق في موضوع القبول بلا دليل تخصيص، كما لا يستحيل ذلك إذا أقيم الدليل؛ النتيجة العددية تبقى معلقة على الشاهد (بالاستناد إلى م2 والخطوة 73)."
+        "new": "اعتراض ر: خصوص الصورة يحتاج خصوصاً سابقاً في الهيولى، الجواب: لنفرض خصوص الصورة يحتاج تميزاً في الهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما الخصوص من القبول الأول أو من الصورة والشروط اللاحقة (حصر)، فإن كان من القبول الأول ثبت حد مانع فيه، وإن كان من الصورة والشروط ثبتت الخصوصية بعد القبول الأول."
       },
       {
         "run": 2,
@@ -96671,10 +96775,12 @@
     "evidence": [
       "document:10482",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -96795,12 +96901,12 @@
     "locator": "document:10474",
     "para_id": "3CF6B438",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ل: جوهرية الهيولى تقتضي تعددها كالجواهر، ",
-        "new": "اعتراض ل: جوهرية الهيولى تقتضي تعددها كالجواهر. الجواب: الجوهرية ليست مقدمة عاملة في النتيجة المصححة، وتعدد الحوامل أو وحدتهم يحتاج جهة تعيين مستقلة (بالاستناد إلى الوصل 7، الحد الوظيفي، وم2)."
+        "new": "اعتراض ل: جوهرية الهيولى تقتضي تعددها كالجواهر، الجواب: لنفرض جوهريتها تقتضي تعددها (هذا هو فرض الخلف لنقيض المطلوب)، فإما الجهة الجوهرية عين ما به التعدد أو تحتاج مميزاً زائداً (حصر)، فإن كانت عين ما به التعدد تعددت الجهة الواحدة بلا مميز، وإن احتاجت مميزاً زائداً رجع إلى الأقسام المحصورة."
       },
       {
         "run": 2,
@@ -96841,43 +96947,47 @@
     "evidence": [
       "document:10474",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10864",
     "para_id": "5A05E985",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "ت3 الهيولى الأولى موضوع تعلقات الإمكان من جهة القبول الأول لا نفس الإمكان ولا صورة ولا عدم محض وواحدة من جهة القبول الأول (لازمة الوصل 7 ووصل 8.5).",
-        "new": "ت3: موضوع القبول هو الحامل الذي تقوم به جهة القبول في المورد المعين، ولا يثبت من هذا الحد أن حوامل المراحل كلها فرد واحد بالعدد (بالاستناد إلى الوصل 7، الخطوة 23، والوصل 8.5، الخطوة 73)."
+        "new": "ت3 الهيولى الأولى موضوع تعلقات الإمكان من جهة القبول الأول لا نفس الإمكان ولا صورة ولا عدما محضا وهي واحدة بالعدد بحسب الوصل 8.5"
       }
     ],
     "evidence": [
       "document:10864",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10480",
     "para_id": "6A2CB5C4",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ص: تعدد المواد قول مشهور، ",
-        "new": "اعتراض ص: تعدد المواد قول مشهور. الجواب: الشهرة لا تثبت التعدد ولا الوحدة؛ كلا الحكمين يحتاج جهة فصل أو هوية مبرهنة (بالاستناد إلى م2 وم7 والخطوة 73)."
+        "new": "اعتراض ص: تعدد المواد قول مشهور، الجواب: لنفرض الشهرة تثبت تعدد الهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما تفيد برهاناً أو لفظاً (حصر)، فإن أفادت برهاناً رجع إلى أحد أقسام المميز وقد بطل، وإن أفادت لفظاً لم تثبت حكماً."
       },
       {
         "run": 2,
@@ -96898,10 +97008,12 @@
     "evidence": [
       "document:10480",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97091,12 +97203,12 @@
     "locator": "document:10465",
     "para_id": "4EDBEA09",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ج: وحدة الهيولى الأولى توجب وحدة الأجسام، ",
-        "new": "اعتراض ج: وحدة الهيولى الأولى توجب وحدة الأجسام. الجواب: الوحدة العددية للهيولى ليست نتيجة مثبتة هنا، فلا يعمل هذا الاعتراض على النتيجة المصححة (بالاستناد إلى الخطوة 73)."
+        "new": "اعتراض ج: وحدة الهيولى الأولى توجب وحدة الأجسام، الجواب: لنفرض أن وحدة القبول الأول توجب وحدة المركبات (هذا هو فرض الخلف لنقيض المطلوب)، فإما تميز المركبات من القبول الأول أو من الصورة والمقدار والوضع (حصر)، فإن كان من القبول الأول ثبت تميز بلا مميز قبلي، وإن كان من الصورة والمقدار والوضع ثبت تعدد المركبات مع وحدة القبول الأول."
       },
       {
         "run": 2,
@@ -97117,22 +97229,24 @@
     "evidence": [
       "document:10465",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10456",
     "para_id": "451D175F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "8 ",
-        "new": "8 نفحص أربعة أمثلة لجهة التعدد: الامتداد المكاني، والمواد الجسمية، والآنيات المبهمة، ومجرد التحقق الكثير؛ ولا يدعى استيعاب جميع صور التعدد (بالاستناد إلى م3)."
+        "new": "8  الكثرة إما بامتداد مكاني، أو بمواد جسمية، أو بأنيات مبهمة، أو بمجرد تحقق كثير (حصر)."
       },
       {
         "run": 2,
@@ -97153,10 +97267,12 @@
     "evidence": [
       "document:10456",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97210,21 +97326,23 @@
     "locator": "document:10951",
     "para_id": "6B66AC5D",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "الوجود في هذا الوصل هو مجال الوجود الممكن المتغير لا الوجود بما هو وجود ولا الواجب ولا المجرد، والإمكان مأخوذ من القضية 9 ولا يحد بلفظ مشتمل على الهيولى، والانتزاع هنا بواسطة جهة القبول لا بمجرد مفهوم منطقي، والهيولى تثبت موضوعاً لمنشأ الانتزاع لا معروضاً لنسبة ذهنية مجردة، والقول بأن الإمكان منتزع من الهيولى بواسطة الوجود معناه أن الوجود الممكن المتغير مورد انكشاف جهة القبول لا علة فاعلية لها، والمركب السابق موضوع قريب للتغير مع حفظ صورته ولا يكون قابلاً أولاً لتبدل ما به قوامه، والدوام دوام لزوم رتبي في مجال القبول لا دوام زماني مطلق ولا يلزم منه دوام جسم أو صورة أو مقدار أو وضع، وكل نقل للكلام إلى واجب أو مجرد أو وجود بما هو وجود نقل عن موضوع الوصل، وكل جعل للهيولى علة للوجود أو للوجود علة للهيولى لا علاقة له بهنا.",
-        "new": "تنبيه: الوجود في هذا الوصل هو مجال الوجود الممكن المتغير، والإمكان مأخوذ من جهة القبول في ذلك المجال. موضوع القبول يثبت بحسب كل مرحلة من حيث قيام جهة القبول به (بالاستناد إلى ت3 وت6 والخطوات 31 إلى 47). ولا يلزم من دوام المجال دوام جسم أو صورة أو حامل واحد بالعدد؛ الوحدة العددية نتيجة مشروطة بجسر هوية مستقل (بالاستناد إلى الخطوتين 42 و48)."
+        "new": "تنبيه الوجود في هذا الوصل هو مجال الوجود الممكن المتغير والإمكان مأخوذ من جهة القبول في ذلك المجال وموضوع القبول الأول هو الهيولى الأولى الواحدة بالعدد بحسب الوصل 8.5 فدوام المجال مع دوام جهة القبول يثبت دوام عين الهيولى الأولى ولا يلزم من ذلك دوام صورة أو مركب بعينه"
       }
     ],
     "evidence": [
       "document:10951",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97252,12 +97370,12 @@
     "locator": "document:10444",
     "para_id": "0E7C33E2",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "70 ",
-        "new": "70 لا ينتج من الخطوتين 68 و69 تناقض، لأن احتمال مميز خارج الجهات المفحوصة باق ما دام حصر م3 غير مستوعب (بالاستناد إلى م3 والخطوتين 68 و69)."
+        "new": "70  يلزم تعدد بلا جهة امتياز وثبوت غيرية مع سلب ما به الغيرية في الجهة نفسها (بالاستناد إلى الخطوة 68، الخطوة 69)."
       },
       {
         "run": 2,
@@ -97288,22 +97406,24 @@
     "evidence": [
       "document:10444",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10469",
     "para_id": "6D1BD41D",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ز: اختلاف القابليات يكثر الهيولى، ",
-        "new": "اعتراض ز: اختلاف القابليات يكثر الهيولى. الجواب: إذا ثبت اختلاف في نفس موضوعات القبول كان جهة فصل معتبرة، وإذا كان الاختلاف تابعا للصور اللاحقة لم يثبت تغاير قبلي؛ فلا حكم عددي بلا تعيين جهة الاختلاف (بالاستناد إلى م2 وم6)."
+        "new": "اعتراض ز: اختلاف القابليات يكثر الهيولى، الجواب: لنفرض اختلاف القابليات في الهيولى الأولى (هذا هو فرض الخلف لنقيض المطلوب)، فإما اختلاف بحد مانع، أو بصورة لاحقة، أو بعدد محض (حصر)، فإن كان بحد مانع خالف الوصل 8، وإن كان بصورة تأخر عن القبول الأول، وإن كان بعدد محض (وهذا يخالف م2)."
       },
       {
         "run": 2,
@@ -97324,10 +97444,12 @@
     "evidence": [
       "document:10469",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97397,33 +97519,35 @@
     "locator": "document:10917",
     "para_id": "716B1D15",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "45 سلب دوام الهيولى يسلب موضوع القبول الأول (بالاستناد إلى ت3).",
-        "new": "45 سلب حامل بعينه في مرحلة لا يسلب أصل جهة القبول إذا قام موضوع قبول آخر في تلك المرحلة (بالاستناد إلى ت3 والخطوة 44)."
+        "new": "45 سلب دوام ه يقتضي مرحلة يكون موضوع قبولها الأول غير ه"
       }
     ],
     "evidence": [
       "document:10917",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10442",
     "para_id": "7EE8AF4C",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "68 ",
-        "new": "68 بطلت جهات الامتياز المفحوصة في الخطوات السابقة تحت فروضها الخاصة، ولم يثبت استيعابها لكل مميز ممكن (بالاستناد إلى الخطوات 10 و17 و23 و29 و35 و40 و48 و53 و58 و67، وم3)."
+        "new": "68  بطلت جميع جهات الامتياز الممكنة بين ه1 وه2 من حيث القبول الأول (بالاستناد إلى الخطوات 10، 17، 23، 29، 35، 40، 48، 53، 58، 67)."
       },
       {
         "run": 2,
@@ -97444,22 +97568,24 @@
     "evidence": [
       "document:10442",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10378",
     "para_id": "78A27C09",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "4 ",
-        "new": "4 نفحص جهات الامتياز المذكورة في م3 تباعا؛ وهذه قائمة فروع مفحوصة لا حصر لكل مميز ممكن (بالاستناد إلى م3)."
+        "new": "4  جهة الامتياز إما ذاتية، أو عرضية، أو صورية، أو مقدار، أو وضع، أو عدد محض، أو تشكيك، أو نسبة، أو شرط خارج، أو آنية بسيطة غير مانعة (حصر) (بالاستناد إلى الخطوة 3، م3)."
       },
       {
         "run": 2,
@@ -97480,10 +97606,12 @@
     "evidence": [
       "document:10378",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97661,42 +97789,46 @@
     "locator": "document:10915",
     "para_id": "0E26797E",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "43 دوام الإمكان يثبت دوام جهة القبول (بالاستناد إلى الخطوات 31 و32).",
-        "new": "43 عند ثبوت هذا الجسر يثبت بقاء ب في جميع المراحل التي يشملها (بالاستناد إلى الخطوة 42)."
+        "new": "43 بما أن كل مرحلة من المجال لها جهة قبول ثبت لها موضوع قبول أول بحسب 32 و33"
       }
     ],
     "evidence": [
       "document:10915",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10920",
     "para_id": "58C243E4",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "48 ثبت أن الهيولى دائمة بدوام الإمكان المنتزع من جهة القبول في مجال الوجود الممكن المتغير (بالاستناد إلى الخطوات 42 إلى 47).",
-        "new": "48 وإذا ثبت جسر الهوية أضيفت نتيجة أقوى مشروطة به: يوجد حامل واحد بعينه عبر المراحل التي يشملها الجسر (بالاستناد إلى الخطوتين 42 و43)."
+        "new": "48 فبطل نقيض المطلوب وثبت أن عين الهيولى الأولى الواحدة دائمة بدوام مجال الوجود الممكن المتغير"
       }
     ],
     "evidence": [
       "document:10920",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -97811,12 +97943,12 @@
     "locator": "document:10468",
     "para_id": "459B2D0B",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض و: المكان والزمان يكثران الهيولى، ",
-        "new": "اعتراض و: المكان والزمان يكثران الهيولى. الجواب: المكان والزمان قد يميزان المركبات المتعينة، ولا يثبت من ذلك وحده تغاير موضوع القبول قبل تلك القيود ولا وحدته (بالاستناد إلى م6 والخطوة 73)."
+        "new": "اعتراض و: المكان والزمان يكثران الهيولى، الجواب: لنفرض المكان أو الزمان مميزاً للقبول الأول (هذا هو فرض الخلف لنقيض المطلوب)، فإما يكون قبل المتحيز والمتغير أو بعدهما (حصر)، فإن كان قبلهما ثبت مكان بلا متمكن وزمان بلا متغير، وإن كان بعدهما لم يميز القبول الأول قبلهما."
       },
       {
         "run": 2,
@@ -97837,22 +97969,24 @@
     "evidence": [
       "document:10468",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:10470",
     "para_id": "5FA5438F",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "connections_85_9_12_closure",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض ح: التشكيك في القبول يثبت مراتب للهيولى، ",
-        "new": "اعتراض ح: التشكيك في القبول يثبت مراتب للهيولى. الجواب: إذا كان التفاوت ثابتا في الحوامل أنفسها فهو جهة تمييز، ولا يرده الوصل بمجرد لفظ التشكيك؛ المطلوب تعيين مورده ورتبته (بالاستناد إلى م2)."
+        "new": "اعتراض ح: التشكيك في القبول يثبت مراتب للهيولى، الجواب: لنفرض مراتب قبلية في القبول (هذا هو فرض الخلف لنقيض المطلوب)، فإما الشدة والضعف يميزان بتقريب بعض التعلقات وتبعيد بعضها أو لا يميزان (حصر)، فإن ميزا ثبت حد مانع أو مرجح ذاتي، وإن لم يميزا ثبت تشكيك بلا تفاوت."
       },
       {
         "run": 2,
@@ -97873,10 +98007,12 @@
     "evidence": [
       "document:10470",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -103793,6 +103929,37 @@
         "new": "1 لنفرض أن إعادة استخراج الضرورة من امتناع المثال المضاد تتوقف على حصر ح مولّد للشاهد (فرض الخلف لنقيض المطلوب)."
       }
     ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:10860",
+    "para_id": "54117F81",
+    "status": "approved",
+    "kind": "connections_85_9_12_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م5 التسلسل والدور في ما به القوام محال ",
+        "new": "م5 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وأما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وإنما يمتنع اتخاذ سلسلة بلا أصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:10860",
+      "formal/ConnectionsEightFiveToTwelveClosure.lean",
+      "review/connections-eight-five-to-twelve-closure.md"
+    ],
+    "inference_effect": "اغلاق 8.5 و9 و12 على المنطوق الاصلي مع حفظ الكم",
+    "dependent_review": "review/connections-eight-five-to-twelve-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
