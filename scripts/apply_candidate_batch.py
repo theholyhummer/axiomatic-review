@@ -43,7 +43,7 @@ def main():
     rawparas={p.attrib[W14+"paraId"]:p for p in rawroot.iter(W+"p") if W14+"paraId" in p.attrib}
     oldparas={p.attrib[W14+"paraId"]:p for p in oldroot.iter(W+"p") if W14+"paraId" in p.attrib}
     by_id={x["para_id"]:deepcopy(x) for x in ledger}; assert len(by_id)==len(ledger)
-    replacements={}; changes=[]; records=[]
+    replacements={}; changes=[]; records=[]; active_ids=set(); already_ids=set()
     for c in candidates:
         pid=c["para_id"]; src=anchors[pid]; cur=current[pid]
         assert c["locator"]==f"document:{src.ordinal:05d}"
@@ -52,8 +52,13 @@ def main():
         srcvals=[decode(raw[a:b]) for a,b in src.runs]
         assert norm("".join(srcvals))==norm(c["source_text"]),(pid,"source mismatch")
         curvals=[decode(old[a:b]) for a,b in cur.runs]
-        assert norm("".join(curvals))==norm(c["prior_review_text"]),(pid,"current mismatch","".join(curvals))
-        new=c["new_text"]; nonempty=[i for i,x in enumerate(srcvals) if x]; assert nonempty,pid
+        curtext="".join(curvals); new=c["new_text"]
+        if norm(curtext)==norm(new):
+            already_ids.add(pid); records.append({"locator":c["locator"],"para_id":pid,"status":"already_current"})
+            continue
+        assert norm(curtext)==norm(c["prior_review_text"]),(pid,"current mismatch",curtext)
+        active_ids.add(pid)
+        nonempty=[i for i,x in enumerate(srcvals) if x]; assert nonempty,pid
         first=nonempty[0]
         entry=deepcopy(by_id.get(pid,{}))
         if entry: assert "remove_paragraph_sha256" not in entry,pid
@@ -72,8 +77,14 @@ def main():
         for i,(a,b) in enumerate(cur.runs):
             target=new if i==curfirst else ""
             if curvals[i]!=target: changes.append((a,b,escape(target).encode()))
-        records.append({"locator":c["locator"],"para_id":pid})
+        records.append({"locator":c["locator"],"para_id":pid,"status":"changed"})
     newledger=[replacements.pop(x["para_id"],x) for x in ledger]+list(replacements.values())
+    if not active_ids:
+        report={"candidates":args.candidates,"dependent_review":args.dependent_review,"changed":0,
+                "already_current":len(already_ids),"records":records}
+        (ROOT/args.verification).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print("Verified candidate batch: 0 paragraphs changed;",len(already_ids),"already current")
+        return
     out=[]; cursor=0
     for a,b,repl in sorted(changes):
         assert a>=cursor; out.extend((old[cursor:a],repl)); cursor=b
@@ -83,7 +94,7 @@ def main():
         return [(p.attrib[W14+"paraId"],ET.tostring(p,encoding="utf-8")) for p in root.iter(W+"p") if W14+"paraId" in p.attrib]
     pa,pb=paragraphs(oldroot),paragraphs(newroot)
     assert [x for x,_ in pa]==[x for x,_ in pb]
-    changed={i for (i,a),(j,b) in zip(pa,pb) if a!=b}; assert changed==ids,(changed^ids)
+    changed={i for (i,a),(j,b) in zip(pa,pb) if a!=b}; assert changed==active_ids,(changed^active_ids)
     assert [ET.tostring(x) for x in oldroot.iter(M+"oMath")]==[ET.tostring(x) for x in newroot.iter(M+"oMath")]
     np={p.attrib[W14+"paraId"]:p for p in newroot.iter(W+"p") if W14+"paraId" in p.attrib}
     for c in candidates: assert text_of(np[c["para_id"]])==c["new_text"],c["locator"]
@@ -97,7 +108,8 @@ def main():
         assert all(a.read(n)==b.read(n) for n in a.namelist() if n!=DOC)
     LEDGER.write_text(json.dumps(newledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     os.replace(tmp,REVIEWED)
-    report={"candidates":args.candidates,"dependent_review":args.dependent_review,"changed":len(changed),"records":records}
+    report={"candidates":args.candidates,"dependent_review":args.dependent_review,"changed":len(changed),
+            "already_current":len(already_ids),"records":records}
     (ROOT/args.verification).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Verified candidate batch:",len(changed),"paragraphs")
 
