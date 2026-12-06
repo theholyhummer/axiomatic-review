@@ -23757,3 +23757,59 @@ theorem finite_mediation_preserves_cycle_obstruction {Node : Type}
 
 end WaslFasl.PropositionAudit.RegressRepair
 
+
+namespace WaslFasl.PropositionAudit.Q23FullBoundary
+
+open WaslFasl.ChapterOneClosing
+
+/-- The book's own abstract grounding model contains an invariant subject
+with no represented constitutive ground.  Hence an absolute proposition
+excluding every intrinsically necessary subject is stronger than the model
+and cannot be recovered from the earlier Q23 materials alone. -/
+theorem intrinsic_subject_is_consistent_with_the_audited_grounding_model :
+    ∃ item, HoldsByItself item :=
+  ⟨.foundation, ranked_model_has_an_intrinsic_subject_and_concrete_identity.1⟩
+
+theorem absolute_intrinsic_nonexistence_is_not_a_consequence :
+    ¬ (∀ item, ¬ HoldsByItself item) := by
+  intro universal
+  exact universal .foundation
+    ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+
+/-- An accomplished proof certificate differs from an arbitrary ontic chain:
+its inductive generation exposes a basis. -/
+theorem accomplished_certificate_has_a_basis
+    {Node : Type} {basis : Node → Prop} {transfer : Node → Node → Prop}
+    {target : Node}
+    (certificate : WaslFasl.PriorTwo.Generated basis transfer target) :
+    ∃ source, basis source :=
+  WaslFasl.PropositionAudit.RegressRepair.generated_evidence_has_basis certificate
+
+/-- Strict local ontic dependence remains compatible with a groundless
+infinite regress.  No contradiction follows until well-foundedness or an
+actual generation certificate is supplied. -/
+theorem local_strict_dependence_does_not_exclude_groundless_regress :
+    ∃ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      (∀ a b c, prior a b → prior b c → prior a c) ∧
+      (∀ a, ¬ prior a a) ∧
+      actual 0 ∧
+      (∀ x, actual x → ∃ y, prior y x ∧ actual y) ∧
+      ¬ (∃ root, actual root ∧ ∀ y, ¬ prior y root) :=
+  WaslFasl.PriorTwo.Q5.strict_transitive_actual_regress_countermodel
+
+/-- Direct reciprocal dependence is already excluded by strictness and
+transitivity; no appeal to an infinite-regress principle is needed. -/
+theorem reciprocal_grounding_is_impossible
+    {Node : Type} (prior : Node → Node → Prop)
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a) {a b : Node}
+    (ab : prior a b) : ¬ prior b a :=
+  fun ba => irreflexive a (transitive a b a ab ba)
+
+#print axioms intrinsic_subject_is_consistent_with_the_audited_grounding_model
+#print axioms absolute_intrinsic_nonexistence_is_not_a_consequence
+#print axioms accomplished_certificate_has_a_basis
+#print axioms local_strict_dependence_does_not_exclude_groundless_regress
+#print axioms reciprocal_grounding_is_impossible
+
+end WaslFasl.PropositionAudit.Q23FullBoundary
