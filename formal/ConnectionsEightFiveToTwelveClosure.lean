@@ -1,5 +1,4 @@
-import Q5Q23InternalClosure
-import ConnectionsElevenToFifteenAudit
+import BookProofs
 
 namespace WaslFasl.ConnectionsEightFiveToTwelveClosure
 
