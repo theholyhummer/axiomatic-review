@@ -30811,12 +30811,12 @@
     "locator": "document:03970",
     "para_id": "7F13C660",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "22 إذن المعطى ليس علماً بالفعل ولا صورة إدراكية تامة (بالاستناد إلى الخطوة 15، الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21) بالخلف.",
-        "new": "٢٢ ثبت امتناع كون المعطى بما هو معطى علمًا بالفعل أو صورة إدراكيّة تامّة، إذ يتقوّم تمام الصورة بحصول التعيّن عند المدرك، ويستحيل ثبوت هذا التمام مع رفع عين حصول الإدراك (نتيجة، ١٥–٢١)."
+        "new": "٢٢ المطلوب: امتناع كون المعطى علمًا بالفعل أو صورة إدراكيّة تامّة. ومن موادّ الخلف أنّ فرض هوية المعطى وعين العلم الناتج عن هذا الفعل يجمع حصول العلم قبل تمام فعله وافتقاره إليه في عين الرتبة. (١٥–٢١؛ موضع التحقيق)."
       }
     ],
     "evidence": [
@@ -30830,21 +30830,23 @@
       "formal/BookProofs.lean#preexisting_content_can_be_received_by_a_new_act",
       "review/scope-diagnostics-relocated.md",
       "document:03970",
-      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality"
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.complete_form_cannot_precede_its_actuality",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
-    "dependent_review": "review/q25-acquisition.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:03975",
     "para_id": "774C6844",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "26 إن كانت متميزة في جهة الإدراك قبل تمام الأخذ فقد حصلت صورة س إدراكياً قبل الأخذ ومع فرض أنها تحصل بالأخذ يلزم حصولها قبل الأخذ وحصولها بالأخذ في ",
-        "new": "٢٦ في الشق الأول ينتج تمام الصورة عند الآخذ قبل حصول فعل أخذها ثبوت تمام النسبة الإدراكية له في رتبة رفعها؛ فيلزم ثبوتها وسلبها (١٧ و٢٠، م١)."
+        "new": "٢٦ لنفرض تمام الصورة المأخوذة في جهة الإدراك قبل تمام فعل الأخذ. إن كانت عين الصورة الحاصلة بهذا الفعل لزم حصولها عند انتفاء ما به حصولها؛ وإن كانت مغايرةً لها وجب تعيين وجه الأخذ ونسبة مضمونها إلى الصورة الحاصلة، كما يقتضيه ت١٤. (فرض وفرز جهتي الهوية، ٢٠ و٢٤ و٢٥)."
       },
       {
         "run": 2,
@@ -30867,21 +30869,23 @@
       "review/scope-diagnostics-relocated.md",
       "document:03975",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
-      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
-    "dependent_review": "review/q25-acquisition.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:03978",
     "para_id": "50CF1CC4",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "29 إذن الصورة الإدراكية لا تؤخذ من المعطى بما هي صورة تامة ",
-        "new": "٢٩ ثبت امتناع أخذ الصورة الإدراكيّة من المعطى بما هي صورة تامّة؛ ويحصل تمام تعيّن المتعلّق عند الآخذ بفعل الإدراك المتعلّق بالمعطى المهيّئ (نتيجة، ٢٣–٢٨)."
+        "new": "٢٩ المطلوب: الصورة الإدراكيّة تحصل في جهة الإدراك على جهة معطى مهيّئ، ويمتنع أخذها من المعطى بما هي صورة تامّة. (موضع التحقيق، ٢٣–٢٨)."
       },
       {
         "run": 2,
@@ -30904,10 +30908,12 @@
       "review/scope-diagnostics-relocated.md",
       "document:03978",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.identity_preserves_actuality_for_the_perceiver",
-      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form"
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.preserving_object_determination_cannot_supply_an_absent_form",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
-    "dependent_review": "review/q25-acquisition.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04043",
@@ -30942,12 +30948,12 @@
     "locator": "document:04044",
     "para_id": "5F465D2E",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "84 كونه عدماً محضاً باطل (بالاستناد إلى الخطوة 13)، وكونه خالياً من كل تعين باطل (بالاستناد إلى الخطوة 8)، وكونه علماً أو صورة تامة باطل (بالاستناد إلى الخطوة 22)، وكون الصورة الإدراكية مأخوذة منه بما هي تامة باطل (بالاستناد إلى الخطوة 29)، وإسقاطه بالكلية باطل (بالاستناد إلى الخطوة 35)، وكون الربط ينشئ طرفيه بلا تميز سابق باطل (بالاستناد إلى الخطوة 43)، وكون الطبيعي صورة إدراكية بذاته باطل (بالاستناد إلى الخطوة 53)، وكون الوعي بلا طرف ناقضاً باطل (بالاستناد إلى الخطوة 59)، وكون الاستجابة حكماً بلا ثبوت ذهني باطل (بالاستناد إلى الخطوة 69)، وكون المقايسة أو الانطباع أو التفعيل صورة تامة باطل (بالاستناد إلى الخطوة 82).",
-        "new": "٨٤ في ج يلزم ثبوت الصلاحية من كونه معطًى لهذا التعلّق بحسب ٨ و١٤ و٣٥ وسلبها من فرض ج. وفي د يلزم عين ثبوت الصلاحية بالمستند نفسه وسلبها من فرض د. وفي أ يثبت تمام الصورة عند الآخذ قبل حصول تعيّنه الإدراكي، فيثبت عين التعيّن من تمام الصورة بحسب ١٧ ويسلب من فرض سبق المعطى على حصول الإدراك في ١٩، وهو خلف ٢٠ و٢٦ و٢٧. فلو سلب ب مع حفظ الحصر ٨٣ لزم أحد الفروع الثلاثة المردودة، فيلزم أحد التناقضات المعينة فيها. فيثبت ب بتمام الحصر ورد كل شعبة مخالفة (٨٣، م١ وم٢)."
+        "new": "٨٤ انتفاء كلّ تعيّن يسلب جهة اختصاص التعلّق، فثبت القدر الإعداديّ بحسب ٨ و١٣. وتُفحص في ٢٦ هوية الصورة الحاصلة ومأخذ تعيّنها في جهة الإدراك. (٨ و١٣ و٢٠ و٢٦)."
       }
     ],
     "evidence": [
@@ -30963,21 +30969,23 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.no_ready_act_before_its_occurrence",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation",
-      "review/explicit-division.md"
+      "review/explicit-division.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/explicit-division.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04045",
     "para_id": "779505C8",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "85 إذن المعطى مناسبة تهيئة ذات تعين إعدادي تثبت صلاحية التعلق وترفع المانعية، والصورة الإدراكية من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك، وهذا لازم عن الحصر والخلف المركب (بالاستناد إلى الخطوة 83، الخطوة 84، ت13، ت11).",
-        "new": "٨٥ إذن المعطى مناسبة تهيئة ذات تعيّن إعدادي تثبت صلاحية التعلّق وترفع المانعيّة، وتمام الصورة الإدراكيّة يحصل من فعل الإدراك من حيث تحقّق تعيّن المتعلَّق عند المدرك. ويمتنع ثبوت تمام الصورة في المعطى بما هو معطى، بمقتضى استيعاب الحصر وإبطال شقوقه المخالفة (نتيجة، ١٤ و٢٢ و٢٩ و٣٥ و٨٣ و٨٤)."
+        "new": "٨٥ المطلوب: المعطى مناسبة تهيئة ذات تعيّن إعداديّ تثبت صلاحية التعلّق وترفع المانعيّة، والصورة الإدراكيّة من فعل الإدراك من حيث إنشاء التحديد في جهة الإدراك. (موضع التحقيق، ٨٣ و٨٤ وت١٣ وت١١)."
       }
     ],
     "evidence": [
@@ -30990,10 +30998,12 @@
       "review/scope-diagnostics-relocated.md",
       "document:04045",
       "formal/BookProofs.lean#WaslFasl.Q25Acquisition.fourfold_exhaustion",
-      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation"
+      "formal/BookProofs.lean#WaslFasl.Q25Acquisition.exhaustive_reductio_selects_preparation",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "إعادة بناء ق٢٫٥ من حد العلم والحصر الرباعي مع حفظ مطلوب القضية",
-    "dependent_review": "review/q25-acquisition.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04133",
@@ -31348,12 +31358,12 @@
     "locator": "document:04392",
     "para_id": "3160EB7F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "27 إذن جميع أقسام تحقق م0 مع فرض التسلسل بلا أصل باطلة (بالاستناد إلى الخطوة 12، الخطوة 13، الخطوة 17، الخطوة 25، الخطوة 26).",
-        "new": "٢٧ حد النتيجة هنا مشروط بجهة التعيين: ما ثبت تعينه من أصول الإعطاء ونقلاته المستوفاة لا يثبت من شبكة خالية من أصل واصل إليه. وأما مجرد وجود سلسلة فعلية لكل فرد فيها سابق فعلي فلا يناقض التعدي ولا اللاتعاكس؛ والشاهد في ١٧ يحقق ذلك. فلا ينتقل الحكم من استحالة الدور إلى استحالة كل نزول غير منته إلا بدليل تأسيس مستقل (١٧ و٢٣–٢٥)."
+        "new": "٢٧ المطلوب إبطال جميع أقسام تحقّق م٠ مع فرض التسلسل بلا أصل. وموادّ الردّ امتناع تحقّق المشروط بلا شرط، وامتناع الإعطاء مع انتفاء جهته، وثبوت الأصل في فرع د. (موضع التحقيق، ١٣ و١٧ و٢٥ و٢٦)."
       }
     ],
     "evidence": [
@@ -31368,21 +31378,23 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.unconditional_regress_elimination_is_false",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
-      "review/q5-regress-obstruction.md"
+      "review/q5-regress-obstruction.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٥ بفصل امتناع الدور عن دعوى منع التسلسل المطلقة وتعيين شرطي الاغلاق المبرهنين",
-    "dependent_review": "review/q5-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04395",
     "para_id": "6D40DFB0",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "30 إذن التسلسل القبلي القوامي بلا أصل غير موقوف محال بالخلف (بالاستناد إلى الخطوة 8، الخطوة 29).",
-        "new": "٣٠ النتيجة الدقيقة: التعدي واللاتعاكس والفعلية ووجود سابق فعلي لكل مرتبة لا تستلزم وحدها بطلان التسلسل بلا أصل، كما يحقق شاهد ١٧. ويثبت الوصول إلى أصل إذا كانت علاقة التوقف الفعلي حسنة التأسيس مع استيعاب كل متحقق بين كونه أصلًا أو ذا سابق فعلي؛ فيستخرج الأصل بالاستقراء على حسن التأسيس. ويثبت كذلك إذا كان تحقق المطلوب معطى بشهادة توليد من أصول وقواعد نقل مستوفاة؛ فيستخرج الأصل بالاستقراء على شهادة التوليد. هذان هما حدّا الإغلاق المبرهنان، ولا يستعمل الحكم المطلق من غير أحدهما (١٧ و٢٤ و٢٥، قبلي ٢، المبرهنة ٨)."
+        "new": "٣٠ المطلوب: التسلسل القبليّ القواميّ بلا أصل غير موقوف محال. ومدار الخلف على أصل جهة الإعطاء في كلّ فرع من القسمة، مع امتناع الدور القواميّ واستيفاء ما به قيام المشروط. (موضع التحقيق، ٨ و١٧ و٢٤–٢٩)."
       }
     ],
     "evidence": [
@@ -31405,10 +31417,12 @@
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.unconditional_regress_elimination_is_false",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.corrected_regress_claim",
       "formal/BookProofs.lean#WaslFasl.PriorTwo.Q5.Final.generated_actuality_has_basis",
-      "review/q5-regress-obstruction.md"
+      "review/q5-regress-obstruction.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٥ بفصل امتناع الدور عن دعوى منع التسلسل المطلقة وتعيين شرطي الاغلاق المبرهنين",
-    "dependent_review": "review/q5-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04388",
@@ -31467,12 +31481,12 @@
     "locator": "document:04390",
     "para_id": "37AAD9B7",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "25 إذن لا يتحقق م0 من مجموع الوسائط بما هي وسائط بلا أصل (بالاستناد إلى الخطوة 18، الخطوة 19، الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24).",
-        "new": "٢٥ لنفرض تعيّن تحقق م٠ من أصول الإعطاء ومعادلاته التامة مع خلوّ جهة استناده من أصل. نفصل في تحقق الاشتقاق المؤسس وسلبه، ولا ثالث لأن فرض ارتفاعهما يسلب عين الفصل المثبت في قبلي ناقص ١، ق٣. إن ثبت الاشتقاق بلغ أصلًا باستقراء شجرته، فيثبت الأصل ويسلب بفرض الخلف. وإن سلب الاشتقاق انتفى م٠ عن تقاطع المجالات الحافظة الذي يساوي مجال الاشتقاقات المؤسسة ويحقق معادلات النقل التامة في الاتجاهين. ويثبت فيه م٠ بمادة فرض تعيّنه من تمام المعادلات. فيثبت م٠ ويسلب في عين التقويم، وهو خلف. فامتنع تعيّن م٠ بمواد الإعطاء المحض بلا أصل، ولو كانت النقلات غير متناهية أو كثيرة المقدمات (١٧ و٢١–٢٤، قبلي ٢، المبرهنة ٨، ١٥–١٨)."
+        "new": "٢٥ المطلوب امتناع تحقّق م٠ من مجموع الوسائط بما هي وسائط بلا أصل. فإن ثبتت للمجموع جهة الإعطاء من غير سابق تحقق الأصل في هذا الفرع، ويُبحث افتقار المجموع في جهة الإعطاء نفسها وفق ١٧ و٢١–٢٤. (موضع التحقيق)."
       }
     ],
     "evidence": [
@@ -31490,10 +31504,12 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
       "review/foundation-cut-reconstruction.md",
-      "review/explicit-division.md"
+      "review/explicit-division.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/explicit-division.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04493",
@@ -31563,12 +31579,12 @@
     "locator": "document:04498",
     "para_id": "0F0A7A63",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "39 إذن كل حكم صادق يحتاج خارجاً برهانياً (بالاستناد إلى الخطوة 33، الخطوة 34، الخطوة 35، الخطوة 36، الخطوة 37، الخطوة 38).",
-        "new": "٣٩ قضية الخارج البرهاني: كلّ حكم صادق يحتاج خارجًا برهانيًّا بحسب ت١١. لنفرض أن شرط تصحيحه سابق على صادقيته في رتبة القوام الصارم، وأن الشرط نفسه متقوّم بصادقية ذلك الحكم. يلزم تقدّم الصادقية على نفسها بتعدّي التقدّم الصارم، وهو خلف ق٥ (٣٤–٣٨، ت١١، ق٥، القسم الأول، ٣–٥)."
+        "new": "٣٩ المطلوب: كلّ حكم صادق يحتاج خارجًا برهانيًّا. ومادّة الخلف هي امتناع جعل وقوع الحكم وحده تمام معيار صدقه عند اختلاف جهة التصحيح، وتعيين الخارج البرهانيّ بحسب ت١١. (موضع التحقيق، ٣٤–٣٨)."
       }
     ],
     "evidence": [
@@ -31580,10 +31596,12 @@
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "review/scope-diagnostics-relocated.md",
       "document:04498",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04499",
@@ -31653,12 +31671,12 @@
     "locator": "document:04502",
     "para_id": "071D1274",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "43 إذن الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهاني (بالاستناد إلى الخطوة 40، الخطوة 41، الخطوة 42).",
-        "new": "٤٣ النتيجة الدقيقة: يثبت لكل حكم صادق معيار فصل لا يتقوم بصحة الحكم المفرد نفسه بحسب ٣٣–٣٩. ويثبت المرجع العيني والكشف عنه في مورد ٤٢ فقط عند قيام شاهد مستوف تستلزم صحته عينية المتعلق وصحة الحمل عليه. أما استقلال المعيار عن الحكم المفرد فلا يستلزم وحده استقلاله عن مجموع الوعي ولا وجود مرجع عيني من غير ذلك الشاهد (٤٠–٤٢ وت١١ وت١٢)."
+        "new": "٤٣ المطلوب: الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهانيّ. ويُستخرج في ٤٢ المرجع العينيّ وصحّة الحمل عليه من الشاهد الذي استوفى دلالته. (موضع التحقيق، ٤٠–٤٢ وت١٢)."
       }
     ],
     "evidence": [
@@ -31679,10 +31697,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
-    "dependent_review": "review/q6-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04688",
@@ -31813,12 +31833,12 @@
     "locator": "document:04740",
     "para_id": "5C6E4A89",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "34 إذن المنشأ العيني جهات متعددة بالعدد متحدة بالسنخ الانتزاعي لا جزئيات صرفة ولا كلي واحد بالعدد (بالاستناد إلى الخطوة 31، الخطوة 32، الخطوة 33، ت15).",
-        "new": "٣٤ النتيجة الدقيقة: إذا ثبت لكل حمل عيني تحقق مفهرس بحامله فتغاير الحاملين يوجب تغاير التحققين المفهرسين. ويبقى المعنى الكلي في رتبة المفهوم واحدا صالحا للحمل على كثيرين. ولا يثبت من تعدد الحوامل وحده اتحاد التحققات العينية في سنخ واحد ولا تعدد عين الكلي؛ فذلك يحتاج علاقة تشابه او تكافؤ عينية مستقلة (١٧ و٢٩ وت١٣–ت١٥)."
+        "new": "٣٤ المطلوب: المنشأ العينيّ جهات متعددة بالعدد متحدة بالسنخ الانتزاعيّ، وتُفحص وحدة المنشأ وكثرته بحسب حقيقة الحمل والانتزاع. (موضع التحقيق، ٣١–٣٣ وت١٥)."
       }
     ],
     "evidence": [
@@ -31841,10 +31861,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04814",
@@ -31885,12 +31907,12 @@
     "locator": "document:04815",
     "para_id": "52C5B904",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "10 إذن معيار الفصل غير متقوم بفعل الوعي الحاكم (بالاستناد إلى الخطوة 6، الخطوة 7، الخطوة 8، الخطوة 9).",
-        "new": "١٠ قضية استقلال معيار الفصل عن فعل الوعي الحاكم. إذن لا يكفي وقوع الحكم وحده في التصحيح، لأنّ فرض كفايته يوجب صدق الحكم عند إخفاقه مع ثبوت سلب صدقه (٦–٩ وم١)."
+        "new": "١٠ المطلوب: معيار الفصل غير متقوّم بفعل الوعي الحاكم. ومادّة الخلف في ٨ و٩ اختلاف التصحيح مع وقوع فعل الحكم. (موضع التحقيق، ٦–٩)."
       }
     ],
     "evidence": [
@@ -31899,10 +31921,12 @@
       "formal/BookProofs.lean#criterion_partly_depends_on_judgment_without_being_fixed_by_it",
       "review/scope-diagnostics-relocated.md",
       "document:04815",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04818",
@@ -32033,12 +32057,12 @@
     "locator": "document:04842",
     "para_id": "415468D4",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "37 إذن معيار الصدق في أحكام التحقق يستلزم ضرورة موجوداً أنطولوجياً خارج الوعي الكلي (بالاستناد إلى الخطوة 28، الخطوة 33، الخطوة 36، م2).",
-        "new": "٣٧ النتيجة الدقيقة: وجود معيار صدق يثبت استقلاله عن فعل الحكم المفرد ولا يثبت بمجرده استقلاله عن مجموع الوعي. ويثبت الاستقلال عن الوعي الكلي إذا حفظ عين المعيار في مورد معتبر مع رفع الكلي كما في ٣٦، أو يرد تعين الحكم من تمام مادة الوعي إذا اختلف الصدق بين موردين يحفظان عين تلك المادة كما في ٢٨. ومن دون أحد هذين الشاهدين يجامع المعيار قاعدة داخلية متقومة بالوعي الكلي، فلا يستخرج الخارج الأنطولوجي من مجرد معيارية الصدق (١٣–١٦ و٢٨ و٣٦ وت١٢)."
+        "new": "٣٧ المطلوب: معيار الصدق في أحكام التحقّق يستلزم بالضرورة موجودًا أنطولوجيًّا خارج الوعي الكلّيّ. (موضع التحقيق، ٢٨ و٣٣–٣٦ وم٢)."
       }
     ],
     "evidence": [
@@ -32060,10 +32084,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.report_independence_does_not_force_total_awareness_independence",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_criterion_with_absent_total_awareness_refutes_constitution",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_total_material_with_different_verdict_refutes_determination",
-      "review/foundation-cut-reconstruction.md"
+      "review/foundation-cut-reconstruction.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
-    "dependent_review": "review/q74-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04932",
@@ -32128,12 +32154,12 @@
     "locator": "document:04943",
     "para_id": "0D1AB480",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "32 إذن على كل تقدير يوجد جوهر (بالاستناد إلى الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24، الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28، الخطوة 29، الخطوة 30، الخطوة 31).",
-        "new": "٣٢ اذا ثبت ابتداء مورد عيني بحسب شاهد ق٦ ٤٢ ثم كان قائما بنفسه فهو جوهر بالحد. وان كان قائما بموضوع ثبت الجوهر الحامل عند تحقق شرط الانتهاء في ٢٩. فلا يثبت الجوهر من مجرد المعيارية ولا من سلسلة قيام محلية غير مؤسسة (٢١–٣١ وق٥ ١٧ و٣٠)."
+        "new": "٣٢ المطلوب: على كلّ تقدير يوجد جوهر. ومادّة الحصر قيام الموجود بنفسه أو بغيره، وفي فرع العرض يُستخرج حامله من جهة قوامه. (موضع التحقيق، ٢١–٣١ وق٥)."
       }
     ],
     "evidence": [
@@ -32154,10 +32180,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:05012",
@@ -32222,12 +32250,12 @@
     "locator": "document:05026",
     "para_id": "76CFA376",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "19 إذن قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير (بالاستناد إلى الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18).",
-        "new": "١٩ النتيجة الدقيقة: قيام العرض يثبت موضوعا مباشرا. وانتهاء القيام الى جوهر حامل اخير نتيجة مشروطة باحد شرطي الاغلاق في ١٨ ولا يلزم من الموضوع المباشر وحده (١٤–١٨ وق٥ ١٧ و٣٠)."
+        "new": "١٩ المطلوب: قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير. ويُعيَّن الموضوع المباشر من نسبة القيام، والحامل الأخير من جهة انتهاء ما به القوام. (موضع التحقيق، ١٤–١٨ وق٥)."
       }
     ],
     "evidence": [
@@ -32248,10 +32276,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:05131",
@@ -33128,12 +33158,12 @@
     "locator": "document:04833",
     "para_id": "34890601",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "28 إذن معيار الصدق يستلزم تحققاً أنطولوجياً خارج الوعي (بالاستناد إلى الخطوة 26، الخطوة 27).",
-        "new": "٢٨ حد الواقعية في هذه القضية شرطي. إذا ثبت معيار الفصل في مورد معتبر مع رفع الوعي الكلي، انتقض فرض تقوم المعيار بالكلي لأن التقوم يوجب ارتفاعه مع ارتفاع مقومه بينما الشاهد يحفظه؛ فيثبت استقلال أصل تحققه في ذلك المورد بحسب ت١٢. ومسلك ثان يرد تعين حكم الصدق من تمام مادة الوعي: إذا وجد موردان محفوظ فيهما عين تلك المادة واختلف حكم الصدق، امتنع وجود دالة من المادة وحدها تعين الحكم في جميع الموارد. أما استقلال المعيار عن فعل الحكم المفرد في ١٠ فلا يستلزم وحده أيا من هذين الشاهدين (١٥ و٢٥–٢٧ وق٦ ٤١ وت١٢)."
+        "new": "٢٨ المطلوب: معيار الصدق يستلزم تحقّقًا أنطولوجيًّا خارج الوعي. ويُعيَّن في هذا الانتقال مناط الفصل من حيث أصل تحقّقه وعلاقته بالوعي الكلّيّ. (موضع التحقيق، ٢٦ و٢٧ وق٦، ٤٢)."
       }
     ],
     "evidence": [
@@ -33152,10 +33182,12 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.report_independence_does_not_force_total_awareness_independence",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_criterion_with_absent_total_awareness_refutes_constitution",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_total_material_with_different_verdict_refutes_determination",
-      "review/foundation-cut-reconstruction.md"
+      "review/foundation-cut-reconstruction.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
-    "dependent_review": "review/q74-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04836",
@@ -33231,12 +33263,12 @@
     "locator": "document:04840",
     "para_id": "74EE97D5",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "35 كلا المحالين باطلان بـ م1 وم3 (بالاستناد إلى م1، م3).",
-        "new": "٣٥ لنفرض أن المعيار سابق قوامًا على الحكم الصادق الذي يصححه. فإن تقوّم بعين ذلك الحكم لزم تقدّم المعيار على نفسه بتعدي القوام الصارم. ولنفرض مجموعًا من الوعي يقوم أصل تحققه بهذا الحكم الصادق، وأن المعيار متقوّم بذلك المجموع. يلزم تقدّم المعيار على الحكم، وتقدّم الحكم على المجموع، وتقدّم المجموع على المعيار؛ فيتقدم المعيار على نفسه بالتعدي، وهو خلف. فيمتنع إرجاع المعيار إلى مجموع يستمد أصل قوامه من الحكم الذي يصححه في عين الجهة (ق٦، ٤١؛ ق٥، القسم الأول، ٣–٥؛ ت٥)."
+        "new": "٣٥ محلّ الخلف هو فرض تقوّم المعيار بالوعي الكلّيّ، ويُسبر فيه مناط الفصل من جهة وقوع الحكم ومن جهة أصل القاعدة التي يصحّ بها الحكم. (موضع التحقيق، ١٠ و٣٤)."
       }
     ],
     "evidence": [
@@ -33247,21 +33279,23 @@
       "review/scope-diagnostics-relocated.md",
       "document:04840",
       "review/listed-revision.md",
-      "review/foundation-cut-reconstruction.md"
+      "review/foundation-cut-reconstruction.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/foundation-cut-reconstruction.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04841",
     "para_id": "0043BA72",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "36 إذن فرض الخلف باطل (بالاستناد إلى الخطوة 11، الخطوة 34، الخطوة 35).",
-        "new": "٣٦ وفي جهة الوعي الكلّي، لنفرض تحقق المعيار في مورد رفع مجموع الوعي. فإن قيل بتقوّمه بالمجموع لزم ارتفاع عين المعيار في المورد نفسه بمقتضى ت٥، مع ثبوته فيه من الفرض. فينتفي التقوّم في هذا المورد ويثبت استقلال أصل التحقق بحسب ت١٢ (١٥ و٢٥ و٣٥ وت٥ وم١)."
+        "new": "٣٦ يُعيَّن في الحصر مناط تحقّق معيار الفصل بالنسبة إلى الوعي الحاكم والوعي الكلّيّ، ويُختبر أصل التقوّم المفروض في كلّ شقّ. (موضع التحقيق، ٣٤ و٣٥)."
       }
     ],
     "evidence": [
@@ -33270,10 +33304,12 @@
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "review/scope-diagnostics-relocated.md",
       "document:04841",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04883",
@@ -38626,12 +38662,12 @@
     "locator": "document:06355",
     "para_id": "03DA81B9",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "الجواب: إن كان التوقف من ",
-        "new": "الجواب: إن ثبت التقدم القوامي الصارم في الاتجاهين لزم سبق النفس بتعديهما. وأما ملازمتا الثبوت فقد تجتمعان مع اتجاه قوامي واحد كما في تقويم هذا الاعتراض؛ فلا ينتج الدور من مجرد ثبوتهما. وفرض الشرطية مع ثبوت المشروط عند رفع شرطه يرد بإعمال الملازمة على ذلك المورد (٧–١٣ و٢٦، ق٥)."
+        "new": "الجواب: إن ثبت توقّف كلّ طرف على الآخر في عين جهة القوام الصارم لزم من تركيب السبقين سبق الشيء نفسه، فيردّ ببرهان الدور في ق٥. وأمّا اجتماع ملازمتي الثبوت فليكن حضورهما في مورد واحد وارتفاعهما في مورد آخر؛ فتصدق الملازمتان، ويُفرض في القوام اتجاه واحد، فيبطل استنتاج اتجاهين قواميّين من ملازمتي الثبوت وحدهما. وهذا الشاهد مغاير لشاهد ١٧ الذي يثبت الشرطيّة مع انتفاء عكس الملازمة. (٧–١٣ وق٥ وق٢٠)."
       },
       {
         "run": 2,
@@ -38672,10 +38708,12 @@
       "review/scope-diagnostics-relocated.md",
       "formal/BookProofs.lean#WaslFasl.ScopeConsistencyRepair.mutual_presence_with_one_way_grounding",
       "document:06355",
-      "review/ten-twenty-joint.md"
+      "review/ten-twenty-joint.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير متن القضايا ١٠–٢٠ ورد الاعتراضات بحسب جهة الملازمة",
-    "dependent_review": "review/ten-twenty-joint.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06357",
@@ -41630,14 +41668,8 @@
     "locator": "document:06716",
     "para_id": "15702E65",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "حتى بعد التسليم ببرهان الإمكان على سبيل المثال أو أي برهان سواء حدوث أو غيره فمحال إثبات واجب وجود بالذات كما بينا في قضية 23 (بالطبع هو يعتمد على البرهان بشكل كامل)",
-        "new": "امتناع إثبات واجب الوجود بالذات ولو سُلِّم ببرهان الإمكان أو الحدوث أو غيرهما."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:06681",
       "document:06686",
@@ -41646,10 +41678,13 @@
       "formal/BookProofs.lean#reflexive_exclusion_does_not_entail_a_necessary_witness",
       "review/original-claim-scope-repair.md",
       "document:06716",
-      "review/q23-conclusive-prose.md"
+      "review/q23-conclusive-prose.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/q23-conclusive-prose.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06717",
@@ -41900,12 +41935,12 @@
     "locator": "document:06731",
     "para_id": "2DB8473A",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "27 المطلوب: كل دليل مطلقاً إذا قصد إثبات وجود الله وقع في قفل القضية 23 فلا ينتج إلا أحد أمور أربعة: مفهوم بلا عين، أو ثبوت موجود بلا ألوهية، أو صفة نسبية بلا وجوب ذاتي، أو وجوب مأخوذ في الوسط أو النتيجة (بالاستناد إلى 17 و20 و21 و22 و23 و24 و25 و26 وت12 وت13 وت14 وت15).",
-        "new": "٢٧ قضية فحص الانتقال البرهاني: ثبوت مفهوم أو موجود أو علة أو محرك أو محدث أو نظام أو غاية يثبت ذلك المحمول بقدره (ت١٢ وت١٤). والانتقال منه إلى موضوع عيني واجب بالذات يحتاج شاهدًا عينيًا محفوظ المرجع وكبرى تستلزم الوجوب في المجال نفسه (ت١٤ وت١٥ و٣١–٣٥). فلا تكفي نتيجة ١٧ أو ٢٤ ولا عنوان أعم وحده لإنتاج الوجوب الذاتي (٢١–٢٤ و٣٢–٣٥)."
+        "new": "٢٧ المطلوب: كلّ دليل مطلقًا إذا قصد إثبات وجود الله وقع في قفل القضية ٢٣، فلا ينتج إلّا مفهومًا بلا عين، أو ثبوت موجود بلا ألوهيّة، أو صفة نسبية بلا وجوب ذاتيّ، أو وجوبًا مأخوذًا في الوسط أو النتيجة. (ت١٢–ت١٥ و١٧ و٢٠–٢٦)."
       }
     ],
     "evidence": [
@@ -41917,10 +41952,12 @@
       "document:06731",
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06732",
@@ -42125,12 +42162,12 @@
     "locator": "document:06740",
     "para_id": "435F4D62",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "36 إذن كل انتقال أخير يثبت وجود الله إمّا يصادر على الموضوع أو يصادر على المحمول أو يبدل الموضوع أو يبدل ",
-        "new": "٣٦ معيار الفحص الكلي: إذا انتقل دليل من شاهد أو محمول أعم إلى الوجوب الذاتي عُيّن الشاهد والمرجع والكبرى والجهة عند نفس الانتقال (٣١–٣٥). فإن وُجد تقويم يحفظ مواد الانتقال ويسلب النتيجة بطل ذلك الاستلزام بعينه (٣٥). وإذا ثبت شاهد مستقل وكبرى صحيحة عليه لم يرد الانتقال لمجرد كونه انتقالًا أخيرًا (٣٥ و٣٩)."
+        "new": "٣٦ المطلوب في الانتقال الأخير: حصر كلّ إثبات لوجود الله في المصادرة على الموضوع أو المحمول، أو تبديل الموضوع أو الجهة، أو إنتاج ضرورة بشرط الموضوع، أو إثبات مفهوم بلا مصداق. (موضع التحقيق، ٣١–٣٥)."
       },
       {
         "run": 2,
@@ -42153,10 +42190,12 @@
       "review/q23-author-text.md",
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06741",
@@ -42255,12 +42294,12 @@
     "locator": "document:06744",
     "para_id": "5F55AC32",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "40 تقرير نفي الله برهانياً: الله المقصود في الدعوى الإلهية هو موضوع عيني تام واجب الوجود بذاته (بالاستناد إلى ت3 وت14)، وثبوت هذا الموضوع لا يحصل إلا بحكم مثبت أو ببداهة حكمية أو بحضور بلا حكم (حصر بالاستناد إلى ت4 وت12)، فإن كان بحكم مثبت فقد بطل بعموم 37، وإن كان ببداهة حكمية فهي حكم فتدخل تحت ت8 ثم تحت 31 إلى 36، وإن كان بحضور بلا حكم لم يثبت قضية الله موجود (بالاستناد إلى ت4)، فثبوت الله البرهاني والبدهي ممتنع، فيلزم أن قضية الله موجود لا تثبت لا بدليله ولا ببداهته (بالاستناد إلى 37 و38 و39)، ومن جعل غير الثابت ثابتاً جمع بين ثبوت ولا ثبوت في جهة واحدة وهذا مخالف لم1.",
-        "new": "٤٠ نتيجة القسم: لا ينتج من امتناع سلب الفعلية في موردها ولا من عنوان أعم وحده موضوع عيني واجب بالذات (٢١–٢٤ و٣٢–٣٥). ويجوز من حيث الصورة أن يجتمع شاهد عيني مستقل مع كبرى صحيحة فتنتج الوجوب إذا ثبتت مادتهما في عين المجال (٣٥ و٣٩). لذلك هذا القسم يرد طرق الانتقال غير المستوفاة ولا يثبت استحالة كل برهان ممكن على مدلول الوجوب (٣٥–٣٩)."
+        "new": "٤٠ المطلوب: امتناع ثبوت الله برهانيًّا وبدهيًّا. والمقصود بالله الموضوع العينيّ التامّ واجب الوجود بذاته، وتُفحص مادّة إثباته في الحكم والبداهة الحكميّة والحضور. (موضع التحقيق، ت٣ وت٤ وت١٢ وت١٤ و٣١–٣٩)."
       }
     ],
     "evidence": [
@@ -42276,10 +42315,12 @@
       "review/q23-author-text.md",
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06746",
@@ -43118,14 +43159,8 @@
     "locator": "document:06894",
     "para_id": "55D0938C",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "50 إذن يستحيل مطلقًا تحقق ذات عينيه يكون وجودها عين ذاتها (بالاستناد إلى ت24، الخطوة 49).",
-        "new": "٥٠ النتيجة الدقيقة: اختلاف الوصفين لا يثبت تغاير المرجعين العينيين. وتبطل الهوية العددية فقط في المورد الذي ثبت فيه وصف فاصل عيني بين عين المرجعين ثم فرض اتحادهما (٢٩–٣٦ و٤٨–٤٩ وم١). أما اختلاف وصف الذات عن وصف الفعلية مع وحدة المرجع فيحفظه تقويم ٣١ ولا ينتج منه تناقض (٣١–٣٣)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:06871",
       "document:06880",
@@ -43135,10 +43170,13 @@
       "document:06894",
       "review/listed-revision.md",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06895",
@@ -43891,37 +43929,28 @@
     "locator": "document:07302",
     "para_id": "3784A586",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "134 المطلوب يستحيل تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوتين 132، 133).",
-        "new": "١٣٤ إذا ثبت افتقار أصل تحقق س إلى مغاير مع فرض وجوبه بالذات ثبت الافتقار وسلبه في عين الجهة، وهو خلف (١٣٢ وت٢٥). وتتناول ١٣٥–١٣٩ مادة الشعبة المقابلة."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07300",
       "document:07301",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07302",
       "review/q23-conclusive-prose.md",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07303",
     "para_id": "76CEE5BC",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "135 لنفرض س موضوعا عينيا واجب الوجود بالذات (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "١٣٥ لنفرض س موضوعا متحققا. نفصل في وجود مقوم مغاير لأصل تحققه وسلب وجوده. وفي كل شعبة نفصل في ثبوت س في جميع موارد الجهة المعتبرة وسلب ذلك الثبوت (ت٣ وت٢٥، قبلي ناقص ١، ق٣)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07302",
       "document:07154",
@@ -43929,10 +43958,13 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07303",
       "review/q23-conclusive-prose.md",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07304",
@@ -44008,14 +44040,8 @@
     "locator": "document:07307",
     "para_id": "1AB66ABF",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "139 إن كان وجوده عين ذاته خالف نتيجة القسم الثالث في الخطوة 50 (بالاستناد إلى القضية 23 القسم الثالث، الخطوة 50).",
-        "new": "١٣٩ محل البحث في الفرع الثالث من ١٣٦ هو أصل التحقق عند انتفاء المقوم المغاير. فإذا ثبتت له جهة افتقار أعيد إلى ١٣٤، وإذا ثبت شاهد سلبه في مورد معتبر أعيد إلى ت٣. وتبقى مادة إثبات أحد هذين الأمرين هي محل تحقيق هذا الفرع في القسم الخامس، ١٨٣–١٩٠."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07300",
       "document:07301",
@@ -44024,21 +44050,24 @@
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07307",
       "review/q23-conclusive-prose.md",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07308",
     "para_id": "6329DA55",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "140 فيلزم ذات عينية تكون عين وجودها ويستحيل أن تكون عين وجودها من عين الموضوع والمحمول والجهة (بالاستناد إلى الخطوتين 135، 139)، وهذا يخالف م1 (وهذا يخالف م1).",
-        "new": "١٤٠ النتيجة الدقيقة للفصل ١٣٥–١٣٩: يرد الفرعان اللذان يثبتان المقوم المغاير مع الوجوب الذاتي (١٣٢ و١٣٤). ويرد فرع سلب الثبوت في بعض الموارد مع فرض الضرورة الذاتية (ت٣ و١٣٧). ويبقى فرع انتفاء المقوم المغاير مع ثبوت الموضوع في جميع الموارد من غير تناقض من هذه المواد وحدها (١٣٦–١٣٩). لذلك لا يثبت هنا استحالة الهوية الوجودية ولا نفي الأصل القائم بنفسه إلا بمادة مستقلة ترد هذا الفرع بعينه."
+        "new": "١٤٠ المطلوب: استحالة تحقّق ذات عينيّة تكون عين وجودها، باستيعاب وجهي الهوية والمغايرة في أصل القوام. (موضع التحقيق، ١٣٢–١٣٩ وم١)."
       }
     ],
     "evidence": [
@@ -44053,10 +44082,12 @@
       "review/q23-conclusive-prose.md",
       "review/q23-model-relocation.md",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07312",
@@ -44086,14 +44117,8 @@
     "locator": "document:07349",
     "para_id": "6BBE1B0D",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "181 إذن الصدرائية والمشائية والأشاعرة والماتريدية والمعتزلة والأثرية والتيمية وسائر الصيغ التي تحفظ دعوى موضوع عيني واجب بالذات لا تخرج بمجرد اختلاف اصطلاحها عن الحصر الصوري بين عينية ما به التحقق ومغايرته (بالاستناد إلى الخطوات 173 إلى 180، ولا سيما 176 إلى 180).",
-        "new": "١٨١ تنضبط الفروع التفسيرية بثلاث جهات مستقلة: القوام والحمل والهوية. ثبوت المقوم المغاير مع الوجوب الذاتي يرد بت٢٥ (١٣٢–١٣٤). وثبوت وصف فاصل عيني بين مرجعين ثم فرض اتحادهما يرد بم١ (القسم الثالث، ٢٩–٣٦). أما اتحاد المرجع مع اختلاف الوصف وانتفاء المقوم المغاير فلا يرد من هذين المسلكين وحدهما (١٣٥–١٤٠)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07303",
       "document:07308",
@@ -44101,10 +44126,13 @@
       "document:07349",
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07351",
@@ -44176,14 +44204,8 @@
     "locator": "document:07354",
     "para_id": "6706E9E4",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "186 لا ثالث (بالاستناد إلى ت24، م2).",
-        "new": "١٨٦ إذا اتحد المرجعان فلا يثبت من الاتحاد وحده تقدم قوامي إلى النفس؛ فإن ادعي تقدم صارم في عين الهوية عاد خلف ١٣٨ (١٣٨). وإن سلب هذا التقدم بقي فرع الأصل غير المتقوم بمغاير تحت ١٣٩–١٤٠ (١٣٩–١٤٠)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07303",
       "document:07306",
@@ -44191,10 +44213,13 @@
       "document:07354",
       "review/q23-model-relocation.md",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07355",
@@ -44447,12 +44472,12 @@
     "locator": "document:07444",
     "para_id": "2CB8E6FE",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "16 إذن ما به تحقق س عين س (بالاستناد إلى الخطوات 10 إلى 15).",
-        "new": "١٦ لنفرض سابقًا قواميًّا صارمًا على س في أصل تحققه. نفصل في هويته لس وسلبها، والهوية وسلبها نقيضان في عين المرجعين؛ فمن فرض خارج عنهما ثبت أحدهما بمقتضى الفصل وسلبه بفرض الخروج (ت٢٧، قبلي ناقص ١، ق٣). أ. إن كان عينه لزم تقدم س على نفسه في أصل تحققه، وهو محال (ق٥، المسألة ٤). ب. وإن كان مغايرًا له ثبت افتقار أصل تحقق س إلى مغاير مع سلب هذا الافتقار في فرض الوجوب الذاتي، وهو خلف (١١–١٥). إذن يمتنع وجود سابق قوامي صارم لس في فرض الوجوب بالذات (أ، ب، م١)."
+        "new": "١٦ المطلوب: ما به تحقّق س عين س في فرض الوجوب الذاتيّ. ويُردّ فرض افتقار أصل تحقّقه إلى مغاير بإعمال نفي الافتقار في العلاقة المفروضة. (موضع التحقيق، ١٠–١٥)."
       }
     ],
     "evidence": [
@@ -44464,10 +44489,12 @@
       "document:07444",
       "review/q23-author-text.md",
       "review/q23-conclusive-prose.md",
-      "review/q23-prior-repair.md"
+      "review/q23-prior-repair.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح انتقال نفي السابق القوامي وبرهان الاستلزام المحلي",
-    "dependent_review": "review/q23-prior-repair.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07445",
@@ -44569,12 +44596,12 @@
     "locator": "document:07449",
     "para_id": "5C5A6E94",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "21 إذن يمتنع تحقق موضوع عيني واجب الوجود بالذات (بالاستناد إلى الخطوات 2 إلى 20).",
-        "new": "٢١ النتيجة من ٢–٢٠ أن فرض الوجوب الذاتي يستبعد تقوّم أصل تحقق س بسابق قوامي مغاير (١١–٢٠ وت٢٨). ولا ينتج من ذلك انتفاء س نفسه؛ بل تبقى صورة الأصل القائم بنفسه غير المتقوم بمغاير خارج محل هذا الخلف (٢٠)."
+        "new": "٢١ المطلوب: يمتنع تحقّق موضوع عينيّ واجب الوجود بالذات. (موضع التحقيق، ٢–٢٠)."
       }
     ],
     "evidence": [
@@ -44588,10 +44615,12 @@
       "review/q23-conclusive-prose.md",
       "review/q23-model-relocation.md",
       "formal/BookProofs.lean",
-      "review/q23-intrinsic-root-objection-audit.md"
+      "review/q23-intrinsic-root-objection-audit.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "سحب نفي الاصل القائم بنفسه من ق٢٣ وتصحيح الاعتراضات التابعة ورد اعتراض ق٢٤ ر محليا",
-    "dependent_review": "review/q23-intrinsic-root-objection-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07594",
@@ -44619,12 +44648,12 @@
     "locator": "document:07597",
     "para_id": "3356082A",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "169 المصداق العيني الواجب بطل في 2 إلى 21 (بالاستناد إلى الخطوات 2 إلى 21).",
-        "new": "١٦٩ قضية حد النتيجة: المسالك التي تجعل المفهوم المنتزع عين الفاعل أو تجعل الحمل منشئًا لمصداقه أو تجعل نفس الصدور العلي عين مطابق الموجودية ترد بالجهات التي ثبتت في ٣٢–٦٧ و١٦٠–١٦٥. ولا ينتج من هذه الردود وحدها امتناع كل مصداق عيني واجب بالذات؛ فدعوى النفي المطلق تحتاج برهانًا مستقلًا على كل أصل عيني ممكن."
+        "new": "١٦٩ المطلوب في ٢–٢١ إبطال المصداق العينيّ الواجب بالذات، باستيعاب وجوه القوام والهوية. (موضع التحقيق)."
       }
     ],
     "evidence": [
@@ -44637,10 +44666,12 @@
       "review/q23-author-text.md",
       "review/q23-conclusive-prose.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07610",
@@ -44669,23 +44700,20 @@
     "locator": "document:07611",
     "para_id": "268F8806",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "183 لنفرض مع ذلك واجب الوجود بالذات متحققا عينا (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "١٨٣ لنفرض س موضوعا واجبا بالذات؛ فإما أن يقوم أصل تحققه بمغاير أو ينتفي ذلك. الأول يرد بخلف ١٣٤، والثاني هو محل النظر الآتي. وفرض الخارج عن الفصل يقتضي ثبوت أحد النقيضين وسلبه (م١، قبلي ناقص ١، ق٣)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07610",
       "formal/BookProofs.lean#ranked_model_has_an_intrinsic_subject_and_concrete_identity",
       "document:07611",
       "review/q23-conclusive-prose.md",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07612",
@@ -44846,14 +44874,8 @@
     "locator": "document:07618",
     "para_id": "3922CFAA",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "190 إذن فرض 183 باطل (بالاستناد إلى الخطوات 183 إلى 189).",
-        "new": "١٩٠ النتيجة الدقيقة لمسلك تعدد الاصول: إذا اختلف اثر بين موردين وكان له قوام كاف مستوف من اصول ونقلات محفوظة فان كل مادة اصلية كافية لذلك الاثر تحتوي اصلا واحدا على الاقل يثبت في مورد الاثر ويرتفع في مورد غيابه. ومن ثم يمتنع تفسير اختلاف الاثر بمجموعة اصول كلها ثابتة بين الموردين. ولا يلزم من هذا ان كل اصل يتغير ولا ان اصلا معينا س يتغير؛ فقد يجتمع اصل ثابت مستقل مع اصل اخر متغير هو الذي يحمل فرق الاثر. فابطال ضرورة س بعينه يحتاج دليلا مستقلا يربط عين س بالقوام المتغير او يثبت ان س وحده مادة كافية لا تقبل اصلا مغايرا متغيرا (١٨٩ وق٩ ٥٤ وم١)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07445",
       "document:07449",
@@ -44883,21 +44905,24 @@
       "review/q9-deletion-word.md",
       "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.Final.fixed_origin_can_coexist_with_variable_origin",
       "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.Final.varying_effect_reaches_some_variable_origin",
-      "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.variation_reaches_variable_origin"
+      "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.variation_reaches_variable_origin",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٢٣ بفصل وجود اصل متغير في كل مادة كافية عن دعوى تغير كل اصل او تغير اصل ثابت معين بعينه",
-    "dependent_review": "review/q23-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07619",
     "para_id": "078576CA",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "191 إذن يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14 (بالاستناد إلى الخطوات 1 إلى 190).",
-        "new": "١٩١ القضية الجامعة لهذا المسلك: اختلاف الاثر في قوام كاف مستوف يمنع ثبات جميع اصوله ويستخرج اصلا متغيرا من كل مادة اصلية كافية له. اما امتناع اصل عيني ثابت مستقل او امتناع واجب الوجود بالذات فلا ينتج من هذا المسلك وحده لان الاصل الثابت قد يجتمع مع اصل مغاير متغير. وكل دعوى اقوى تبقى متوقفة على برهان مستقل يرد هذا الاجتماع في عين الاصل المقصود."
+        "new": "١٩١ المطلوب: يمتنع تحقّق واجب الوجود بالذات عينا بكلّ صورة تحفظ معنى ت٣ وت١٤. (موضع التحقيق، ١–١٩٠؛ تتمّة فحص الفروع محفوظة في سجلّ المراجعة)."
       }
     ],
     "evidence": [
@@ -44980,10 +45005,12 @@
       "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.Final.varying_effect_reaches_some_variable_origin",
       "formal/BookProofs.lean#WaslFasl.MultipleRootReconstruction.variation_reaches_variable_origin",
       "review/foundation-cut-reconstruction.md",
-      "review/nine-twenty-three-division.md"
+      "review/nine-twenty-three-division.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح ق٢٣ بفصل وجود اصل متغير في كل مادة كافية عن دعوى تغير كل اصل او تغير اصل ثابت معين بعينه",
-    "dependent_review": "review/q23-final-resolution.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07682",
@@ -45929,14 +45956,8 @@
     "locator": "document:07563",
     "para_id": "5A34C846",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "135 وإن لم يكن واجبا لم تثبت النتيجة المعرفة في ت14 (بالاستناد إلى ت14).",
-        "new": "١٣٥ نفصل في دخول شرط الصدور في لوازم أصل تحقق س وسلب دخوله. ولو فرض خارج عن الشقين لزم ثبوت أحدهما وسلبه (م١، قبلي ناقص ١، ق٣). فإذا ثبت دخوله وثبت شاهد غيابه في مورد معتبر عاد خلف ١٣٢. وإذا سلب دخوله اختبرت كفاية مجموع مواد الصدور بحسب ق٢٠ و١٣٣."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07562",
       "document:07303",
@@ -45950,10 +45971,13 @@
       "formal/BookProofs.lean#a_missing_effect_can_leave_all_established_source_requirements_satisfied",
       "document:07563",
       "review/q23-conclusive-prose.md",
-      "review/q23-model-relocation.md"
+      "review/q23-model-relocation.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "فصل تقويمات الاعتراض عن المتن وحفظ مادة التحقيق",
-    "dependent_review": "review/q23-model-relocation.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07564",
@@ -73708,14 +73732,8 @@
     "locator": "document:07626",
     "para_id": "1C04C80E",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "اعتراض و: يقال الممكنات منشأ انتزاع مفهوم الواجب والواجب مصداقه وعلة الممكنات فلا دور لاختلاف الجهة. لنفرض اختلاف الجهتين (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون الفاعل نفس المفهوم أو المصداق (حصر). إن كان المصداق ارتفع الدور الخاص في الانتزاع والفاعلية لاختلاف الطرفين (بالاستناد إلى ت33) وعاد المصداق إلى 2 إلى 21. وإن كان نفس المفهوم عاد الدور أو التسلسل في 38 إلى 43 (بالاستناد إلى الخطوات 38 إلى 43). فلا تتوقف النتيجة الجامعة على دعوى الدور بين مفهوم ومصداق مختلفين.",
-        "new": "اعتراض و: يقال الممكنات منشأ انتزاع مفهوم الواجب والواجب مصداقه وعلة الممكنات فلا دور لاختلاف الجهة. الجواب: إذا كان الفاعل مصداقًا عينيًا مغايرًا للمفهوم ارتفع الدور الخاص بين الانتزاع والفاعلية لاختلاف الطرفين (ت٣٣). وإذا كان ذلك المصداق واجبًا لم تعط ٢–٢٠ إلا استقلاله عن المقوم المغاير (٢–٢٠). وإذا جعل نفس المفهوم بما هو منتزع فاعلًا لمنشأ انتزاعه عاد اختبار اتحاد الجهة في ٣٩–٤٣ (٣٩–٤٣)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07626",
       "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
@@ -73725,10 +73743,13 @@
       "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
       "review/proposition-full-audit.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07631",
@@ -73838,14 +73859,8 @@
     "locator": "document:07673",
     "para_id": "587F37F7",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "اعتراض اذ: يقال الدور غير وارد لأن الممكنات علة الانتزاع فقط والواجب علة الوجود فقط. لنفرض اختلاف العليتين (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون الفاعل المصداق أو المفهوم (حصر). إن كان المصداق ارتفع الدور بين المختلفين وبقي المصداق الواجب تحت 2 إلى 21. وإن كان المفهوم عاد الدور أو التسلسل بحسب 38 إلى 43. فاختلاف العليتين يرفع اعتراض الدور الخاص ولا يرفع النتيجة الجامعة (بالاستناد إلى الخطوات 2 إلى 21 و38 إلى 43).",
-        "new": "اعتراض اذ: يقال الدور غير وارد لأن الممكنات علة الانتزاع فقط والواجب علة الوجود فقط. الجواب: إذا كان الفاعل المصداق ارتفع الدور بين الجهتين المختلفتين (ت٣٣). وإذا كان المصداق واجبًا بقي حكمه محتاجًا إلى دليله الخاص ولم تنفه ٢–٢٠ (٢–٢٠). وإذا جعل نفس المفهوم فاعلًا اختبر اتحاد جهة الانتزاع والفعل في ٣٩–٤٣ (٣٩–٤٣)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07673",
       "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
@@ -73855,10 +73870,13 @@
       "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
       "review/proposition-full-audit.md",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07684",
@@ -73920,41 +73938,35 @@
     "locator": "document:06899",
     "para_id": "320721C7",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "القسم الثالث: في الاستحاله المطلقه لكون ذات عينيه نفس الوجود أو الوجود المحض أو الوجود المطلق.",
-        "new": "القسم الثالث: في حدود دعاوى اتحاد الذات والوجود والوجود المحض والوجود المطلق وتمييز المفهوم من المرجع العيني."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:06899",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06900",
     "para_id": "56A7AD41",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "55 المطلوب الأول: يستحيل مطلقًا كون ذات عينيه س هي نفس الوجود المحدد في ت0 (بالاستناد إلى القضية 21، القضية 22 السابقتين، ت24).",
-        "new": "٥٥ المطلوب الأول: اختبار دعوى أن ذاتًا عينية س هي نفس الوجود المحدد في ت٠. إذا أريد نفس المفهوم الكلي فله حكمه المفهومي، وإذا أريد مرجع الفعلية المتعين فحكم الهوية يتوقف على تعيين المرجعين والوصف الفاصل بينهما (القسم الأول، ٢١–٢٢، وت١٦، و٣١–٣٦)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:06900",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:06903",
@@ -74085,32 +74097,29 @@
     "locator": "document:07132",
     "para_id": "771618A9",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "في نفي واجب الوجود بالخارج.",
-        "new": "في حدود افتقار واجب الوجود إلى مقوم مغاير وحدود الاستدلال من الهوية والمغايرة."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07132",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07144",
     "para_id": "6E21577F",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "على الرغم من أن هذه الأدوات مثبتة ومبنية على قضايا وقضايا تعود إلى أسس، أي في حال اعترض عليها يجب العودة إلى القضايا التي يوافق عليها التيمي ",
-        "new": "اصل التحليل في هذا القسم لا يتوقف على اصطلاح الحمل الأولي أو الشائع. إذا ثبت موضوع عيني واجب بالذات ثم ثبت افتقار أصل تحققه إلى مقوم مغاير اجتمع الافتقار مع نفيه من جهة الوجوب الذاتي (ت٠ وت٢٢ وت٢٣ وت٢٥). أما انتفاء المقوم المغاير فلا يثبت منه نفي الموضوع؛ بل يترك صورة الأصل القائم بنفسه بلا مقوم مغاير (ت٢٥ و١٣٥–١٣٩)."
+        "new": "على الرغم من أن هذه الأدوات مثبتة ومبنية على قضايا وقضايا تعود إلى أسس، أي في حال اعترض عليها يجب العودة إلى القضايا التي يوافق عليها التيمي كالأسس التي تبنى منها ورد على إعتراض الكليات إلخ بها، إلا أن أصل الإلزام في هذا القسم لا يتوقف عليها أصلا بعد تعديل النتيجة الجامعة. فالمقدمات المؤسسة للحصر الأنطولوجي هي ت0 وت22 وت24 وت25، ومعها حفظ الموضوع والهوية بحسب ت8 وت16. وهذه لا تفترض أن الوجود كلي قائم خارج الذهن، ولا تفترض أن للذات ماهية حدية مغايرة، ولا تفترض قبول الحمل الأولي أو الشائع بوصفهما أصل البرهان."
       },
       {
         "run": 2,
@@ -74126,21 +74135,24 @@
     "evidence": [
       "document:07144",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07145",
     "para_id": "34D0D84D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "فإذا قال التيمي إن الله ذات عينية موجودة بنفسها واجبة بنفسها، فقد حفظ موضوعا عينيا متحققا، وحفظ معنى الفعلية والتحصل الذي هو القدر الأدنى من ت0. وعندئذ يسأل البرهان عن ما به تحقق هذه الذات، بحسب ت22. وما به تحققها إما عينها أو مغاير لها عينا، بحسب ت24. فإن كان مغايرا امتنع أن يكون أصل تحقق الواجب بالذات متقوما به، بحسب ت25. فيتعين أن يكون ما به تحققها عينها. وهذه النتيجة تحصل قبل استعمال ت5 وت6 وت7 وت11، فلا يتوقف إلزام التيمي على قبول الجهاز الحملي المشائي",
-        "new": "إذا قيل إن موضوعًا عينيًا متحققًا واجب بنفسه فقد ثبت محل للفعلية والتحصل بقدر ت٠ (ت٠). فإذا ثبت له مقوم مغاير في أصل تحققه ناقض ذلك الوجوب الذاتي في عين جهة القوام (ت٢٢ وت٢٣ وت٢٥). وإذا لم يثبت مقوم مغاير بقي الموضوع في صورة الأصل القائم بنفسه ولا يستخرج من نفي المغاير طرف عيني جديد ولا تناقض (ت٢٢ وت٢٥ و١٣٥–١٣٩)."
+        "new": "فإذا قال التيمي إن الله ذات عينية موجودة بنفسها واجبة بنفسها، فقد حفظ موضوعا عينيا متحققا، وحفظ معنى الفعلية والتحصل الذي هو القدر الأدنى من ت0. وعندئذ يسأل البرهان عن ما به تحقق هذه الذات، بحسب ت22. وما به تحققها إما عينها أو مغاير لها عينا، بحسب ت24. فإن كان مغايرا امتنع أن يكون أصل تحقق الواجب بالذات متقوما به، بحسب ت25. فيتعين أن يكون ما به تحققها عينها. وهذه النتيجة تحصل قبل استعمال ت5 وت6 وت7 وت11، فلا يتوقف إلزام التيمي على قبول الجهاز الحملي المشائي أساساً."
       },
       {
         "run": 2,
@@ -74156,41 +74168,41 @@
     "evidence": [
       "document:07145",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07146",
     "para_id": "14B47E31",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "وأما ت5 وت6 وت6م وت7 وت11، فوظيفتها في النص تفسيرية وفرعية، تستعمل عند من يقرر الوجود بالحمل، أو الانتزاع، أو الاعتبار، أو الاتحاد المصداقي، أو يحاول جعل المحمول الشائع مخرجا من الحصر. فإذا رفض التيمي هذه الصياغات لم يسقط أصل البرهان، وإنما خرج من تلك الفروع الاصطلاحية فقط، وبقي تحت الحصر الأسبق المتعلق بنفس تحقق الذات. وكذلك ت26 بعد التعديل لا يكون أصلا لازما لإنتاج النتيجة الجامعة، بل حصرًا استيعابيا للصيغ التي يمكن أن يعاد بها تقرير نفي العينية.",
-        "new": "ت٥ وت٦ وت٦م وت٧ وت١١ تستعمل عند فحص صيغ الحمل والانتزاع والاتحاد المصداقي. وظيفتها تمييز المفهوم والوصف والمرجع، ولا تحول اختلاف الوصفين وحده إلى مغايرة عددية بين المرجعين (القسم الثالث، ٣١–٣٦). وحصر ت٢٦ يصنف صيغ نفي العينية ولا يثبت بنفسه نفي الموضوع العيني."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07146",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07147",
     "para_id": "013B54FD",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "تنبيه في عموم القسم: هذا القسم لا يختص بأي مدرسة فلسفية أو كلامية، ",
-        "new": "تنبيه في عموم القسم: اختلاف الاصطلاحات والمدارس لا يغير وظيفة الحصر. كل تقرير يثبت افتقار أصل تحقق موضوع واجب بالذات إلى مقوم مغاير يدخل في فرع الافتقار المردود بت٢٥ (ت٢٥). وكل تقرير يثبت أصلًا قائمًا بنفسه بلا مقوم مغاير يقع في الفرع الثالث من ١٣٦ ولا يرد بمجرد الحصر (١٣٥–١٣٩). وصيغ الحمل والانتزاع والهوية تفحص بحسب معناها الفعلي من غير نسبة دعوى إلى مذهب لم يثبت التزامه بها."
+        "new": "تنبيه في عموم القسم: هذا القسم لا يختص بأي مدرسة فلسفية أو كلامية، هنا يشمل جميع المذاهب والأقوال التي تثبت موضوعا واجب الوجود بالذات، سواء قيل إن وجوده عين ذاته، أو زائد عليها، أو قائم بها، أو لازم لها، أو منتزع منها، أو اعتباري بالنسبة إليها، أو قيل إن ذاته متحققة بنفسها من غير وجود زائد، أو قيل إن وجوده خاص به، أو مشكك، أو صرف، أو غير مشارك لوجود غيره، أو قيل إن حقيقته مجهولة الكنه، أو لا ماهية لها، أو لا حد لها، أو لا جنس لها ولا فصل، أو قيل إن نسبة الذات إلى الوجود لا توصف بالعين والغير، أو قيل إن الوجود معلوم والذات مجهولة، أو الذات معلومة والوجود مجهول، أو في حال كان لفظ الوجود لا يجري عليه بمعناه الجاري على غيره، أو قيل إن الثبوت له أخص أو أعم من الوجود، أو قيل إن الواجب موجود بنفسه لا بوجود، أو موجود بوجود يخصه، أو إن ذاته تقتضي وجودها، أو توجب وجودها، أو إن وجوده قديم أزلي لازم غير معلول، أو إن الضرورة الذاتية تغني عن البحث في عينية الوجود>"
       },
       {
         "run": 2,
@@ -74236,30 +74248,30 @@
     "evidence": [
       "document:07147",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07345",
     "para_id": "72AD1AB2",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "177 إن كان عينا بطل بالقسم الثالث (بالاستناد إلى القضية 23 القسم الثالث، الخطوة 50، أو 64، أو 73، أو 82 بحسب عين الصيغة).",
-        "new": "١٧٧ إن كان ما به التحقق عين المرجع انتقل البحث إلى اختبار الهوية في القسم الثالث. ولا يبطل هذا الفرع إلا إذا ثبت وصف فاصل عيني بين المرجعين ثم فرض اتحادهما (القسم الثالث، ٢٩–٣٦ و٥٠)."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07345",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07346",
@@ -74285,12 +74297,12 @@
     "locator": "document:07350",
     "para_id": "7720AAB2",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "182 ",
-        "new": "١٨٢ الحصيلة التي تختبرها الخطوات التالية هي مقدار ما ينتجه حصر القوام والهوية بعد حفظ موضوع عيني واجب بالذات؛ فلا يفترض نفي الموضوع في ابتداء هذا الاختبار."
+        "new": "182 ما توصلنا إليه لنفرض وجود واجب بالذات (هذا هو فرض الخلف لنقيض المطلوب)."
       },
       {
         "run": 2,
@@ -74306,50 +74318,47 @@
     "evidence": [
       "document:07350",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07356",
     "para_id": "4B9DF2C9",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "188 إذن يمتنع تحقق واجب الوجود بالذات (بالاستناد إلى الخطوات 182 إلى 187).",
-        "new": "١٨٨ النتيجة: يثبت من ١٨٢–١٨٧ امتناع جمع الوجوب الذاتي مع الافتقار إلى مقوم مغاير في أصل التحقق، وتثبت حدود مسالك الهوية والحمل والانتزاع بحسب موادها (١٨٣–١٨٧). ولا يثبت من هذه الخطوات امتناع أصل عيني قائم بنفسه لا يتقوم بمغاير؛ فهذا هو الفرع الباقي في ١٤٠."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07356",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07357",
     "para_id": "0577D5C0",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "ملحق الاعتراضات.",
-        "new": "ملحق الاعتراضات على حدود الحصر ومسالك القوام والهوية."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07357",
       "formal/BookProofs.lean",
-      "review/q23-identity-boundary-audit.md"
+      "review/q23-identity-boundary-audit.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تصحيح حدود الهوية والقوام في ق٢٣ وسحب النفي المطلق للفرع غير المتقوم بمغاير",
-    "dependent_review": "review/q23-identity-boundary-audit.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07372",
@@ -74375,12 +74384,12 @@
     "locator": "document:06725",
     "para_id": "5E5ED1A7",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "original_claim_scope_restoration",
     "runs": [
       {
         "run": 1,
         "old": "امتناع جعل اي دليل ",
-        "new": "حدود الانتقال من أدلة الإمكان أو الحدوث أو الحركة أو النظام أو الغاية إلى موضوع عيني واجب الوجود بالذات."
+        "new": "امتناع جعل اي دليل سواء الامكان او الحدوث او الحركة او النظام او الغاية مثبتا لوجود الله من نتيجة (17) و(24)."
       },
       {
         "run": 2,
@@ -74401,49 +74410,46 @@
     "evidence": [
       "document:06725",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07384",
     "para_id": "08A6DC62",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "القضية 23 القسم الخامس: في استلزام نفي واجب الوجود بالذات بكل صوره بعد استنفاد المفهوم والمصداق والانتزاع وما به التحقق والصدور.",
-        "new": "القضية ٢٣ القسم الخامس: في حدود مسالك المفهوم والمصداق والانتزاع وما به التحقق والصدور عند دعوى واجب الوجود بالذات."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07384",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:07697",
     "para_id": "51094424",
     "status": "approved",
-    "kind": "proof_revision",
-    "runs": [
-      {
-        "run": 1,
-        "old": "النتيجة: يمتنع تحقق واجب الوجود بالذات عينا بكل صورة تحفظ معنى ت3 وت14، ويمتنع جعل المفهوم المنتزع بما هو مفهوم فاعلا عينيا، ويمتنع جعل الحمل الشائع منشئا للمصداق الذي يتوقف عليه، ويمتنع جعل نسبة الصدور العلي نفسها عين مطابق الموجودية من غير تبديل في المحمول والجهة، وتعود صيغ نفس الوجود والوجود المحض والوجود المطلق ومجهول الكنه وسلب الماهية والوجود الخاص والاقتضاء والتقرر والفاعلية جميعا إلى فروع الحصر السابقة (بالاستناد إلى الخطوات 1 إلى 191).",
-        "new": "النتيجة: يثبت رد جعل المفهوم المنتزع بما هو مفهوم فاعلًا عينيًا عند اتحاد جهة القوام (ت٣١). ويثبت رد جعل الحمل الشائع منشئًا للمصداق الذي يتوقف عليه صدقه (ت٣٢ وت٣٥). ويثبت تغاير نسبة الصدور العلي عن حمل الموجودية من عين جهة الحكم (ت٣٤). ولا تثبت من هذه المواد استحالة كل موضوع عيني واجب بالذات؛ فالمصداق السابق على هذه المسالك يبقى محتاجًا إلى دليل مستقل، وغاية ٢–٢٠ نفي تقوّمه بمغاير لا نفيه. وتعود صيغ نفس الوجود والوجود المحض والوجود المطلق ومجهول الكنه وسلب الماهية والوجود الخاص والاقتضاء والتقرر والفاعلية إلى الفروع السابقة بقدر ما تحفظ عين محمولها وجهتها."
-      }
-    ],
+    "kind": "original_claim_scope_restoration",
+    "runs": [],
     "evidence": [
       "document:07697",
       "formal/BookProofs.lean",
-      "review/proposition-logical-finalization.md"
+      "review/proposition-logical-finalization.md",
+      "review/scope-diagnostics-relocated.md",
+      "review/proposition-original-claim-restoration.json"
     ],
-    "inference_effect": "تثبيت الحدود المنطقية النهائية للقضايا بعد التدقيق الشامل للاعتراضات والتبعيات",
-    "dependent_review": "review/proposition-logical-finalization.md"
+    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
+    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "formatting_policy": "regular-proof-prose-v1"
   }
 ]
