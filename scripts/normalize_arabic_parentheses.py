@@ -222,14 +222,23 @@ def signature(raw):
                     if n.tag==NS+'rtl':prop.remove(n)
                 if not len(prop) and not prop.attrib and not (prop.text or '').strip():run.remove(prop)
     # Compare XML semantically rather than through ElementTree serialization.
-    # Namespace-prefix allocation and empty-element spelling are lexical details;
-    # tag names, attributes, text, tails and child order are the protected state.
+    # Namespace-prefix allocation, empty-element spelling and indentation-only
+    # whitespace are lexical details. Text-bearing Word/math elements remain
+    # byte-for-byte significant in the structural signature.
+    text_sensitive={NS+'t',NS+'instrText',NS+'delText',M+'t'}
+    def content(value,tag,tail=False):
+        if value is None:return ''
+        if tail:
+            return '' if not value.strip() else value
+        if tag not in text_sensitive and not value.strip():
+            return ''
+        return value
     def freeze(node):
         return (
             node.tag,
             tuple(sorted(node.attrib.items())),
-            node.text or '',
-            node.tail or '',
+            content(node.text,node.tag),
+            content(node.tail,node.tag,True),
             tuple(freeze(child) for child in list(node)),
         )
     return freeze(root)
