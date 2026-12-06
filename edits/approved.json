@@ -60440,15 +60440,18 @@
       {
         "run": 1,
         "old": "51 إذا كان المبدأ خارجاً مضافاً فصحته إما تثبت قبل الحمل أو بعد الحمل أو معه بلا تقدم رتبي (حصر).",
-        "new": "٥١ نفصل في تحقق شرط منع الجمع حال صحة الحكم وسلب تحققه فيها. فإن تحقق الشرط ثبتت ملازمته لصحة الحكم في تلك الرتبة، وإن سلب مع فرض تحقق تقريرين متناقضين صحيحين دخل في خلف ٣٦. ولا ثالث، إذ فرض الخارج يسلب طرفي الفصل المبرهن في قبلي ناقص ١، ق٣ (٤٩ و٥٠)."
+        "new": "51 إذا جعل المبدأ عنصرا قواميا مضافا بعد تمام الحكم فصحته إما تثبت قبل الحكم أو بعده أو معه من غير رتبة حصر"
       }
     ],
     "evidence": [
       "document:21803",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21804",
@@ -60459,15 +60462,18 @@
       {
         "run": 1,
         "old": "52 إن ثبتت بعد الحمل صار ثبوت المحمول متوقفاً على ما يتأخر عنه، فيلزم الدور والتسلسل، ويلزم التسلسل أيضاً لأن ما كان علة لنفسه افتقر إلى تقدمه على نفسه وهو محال، فاحتاج إلى علة أخرى وتلك إلى أخرى بغير نهاية لاستحالة استناد الشيء إلى نفسه. (بالاستناد إلى م3).",
-        "new": "٥٢ لنفرض أن صحة التقرير التامة متقدمة رتبة على تحقق شرط منع الجمع الذي تتوقف عليه من جهة صحتها. فيكون تمام الصحة متوقفًا على الشرط ومتحققًا مع فرض عدم تمامه في رتبة تحققها، فيلزم تمام الصحة وسلبه من جهة شرطها بعينه (٤٩–٥١، ت٩ وت٢٣، ق١٩)."
+        "new": "52 إن ثبت بعد الحكم مع كون صحة الحكم متوقفة عليه انعقد الحكم صحيحا قبل تمام شرط صحته ثم طلب الشرط بعد تمام المشروط وهذا يخالف معنى الشرط الرتبي ولا يحتاج الرد إلى نفي كل سبب خارجي لنشوء البنية"
       }
     ],
     "evidence": [
       "document:21804",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21805",
@@ -60478,15 +60484,18 @@
       {
         "run": 1,
         "old": "53 إن ثبتت معه بلا تقدم رتبي فقد ثبت شرط الحكم بلا تقدم رتبي مع كون الشرط لازماً له (وهذا يخالف ت9، م3).",
-        "new": "٥٣ اجتماع الشرط والحكم في زمان واحد يحفظ الشرطية الرتبية ما دام تحقق الصحة يستلزم الشرط. وأما فرض تمام الصحة مع سلب الشرط في عين رتبة الحكم فيرجع إلى خلف ٣٧ و٣٨، لأن التلازم في رتبة الصحة ثابت في عين المورد (٤٩–٥٢، ت٩)."
+        "new": "53 إن ثبت معه بلا تقدم رتبي فقد ثبت شرط تتوقف عليه الصحة مع سلب رتبته السابقة في جهة الشرطية"
       }
     ],
     "evidence": [
       "document:21805",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21806",
@@ -60497,15 +60506,18 @@
       {
         "run": 1,
         "old": "54 إن ثبتت قبله رتبة ثبت أنه بنيوي سابق رتبة لا عارض خارجي (بالاستناد إلى ت23).",
-        "new": "٥٤ فيكون منع الجمع لازمًا لصحة الحكم من جهة التقدير، ويكون سابقًا رتبة بهذا الاعتبار عند أخذ التوقف الصارم في ت٢٣. فحصول معرفة الناظر بالشرط بعد الحكم غير حدوث الشرط في رتبة صحة الحكم؛ وتعلّق العلم به لا يغير مادة لزومه (٤٩–٥٣، ق١٩، ت٢٣)."
+        "new": "54 إن ثبت قبله رتبة ثبت أنه داخل في بنية شرط صحة الحكم لا عارض يلحقها بعد تمامها بحسب ت23"
       }
     ],
     "evidence": [
       "document:21806",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21807",
@@ -60516,15 +60528,18 @@
       {
         "run": 1,
         "old": "55 فالفرض باطل (بالاستناد إلى الخطوة 48، الخطوة 52، الخطوة 53).",
-        "new": "٥٥ ففرض تمام صحة الحكم مع رفع الشرط البنيوي في رتبة صحته مردود؛ لأن رفع الشرط مع حفظ الزوج المتقابل الصحيح يرد إلى ٣٦، وثبوت الشرط في رتبة الصحة يثبت عين الملازمة التي سلبها الفرض (٤٨–٥٤)."
+        "new": "55 فالفرض الذي يجعله شرطا مضافا بعد تمام الحكم باطل"
       }
     ],
     "evidence": [
       "document:21807",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21808",
@@ -60535,15 +60550,18 @@
       {
         "run": 1,
         "old": "56 فيثبت أن مبدأ التناقض ثابت في بنية الفعل العقلي من جهة صحة الحمل لا بموجب خارجي مضاف (بالاستناد إلى الخطوة 55).",
-        "new": "٥٦ فيثبت أن مبدأ التناقض ثابت في بنية الفعل العقلي من جهة صحة الحمل، وأن إلحاق تقرير عن المبدأ بالحكم بعد حصوله لا ينشئ صحة سابقة كانت حاصلة بالفعل؛ إذ شرطها حاصل بحسب ٣٩ و٥٤ (٤٩–٥٥، ت٢٠ وت٢١)."
+        "new": "56 فيثبت أن مبدأ التناقض شرط بنيوي سابق رتبة في صحة فعل الحكم ولا يحتاج الحكم بعد تمامه إلى موجب معياري خارجي يضيف هذا الشرط. ولا ينتج من ذلك نفي علة خارجية لنشوء العقل أو لتكوّن بنيته من جهة وجودية اخرى"
       }
     ],
     "evidence": [
       "document:21808",
-      "review/judgment-structure.md"
+      "review/judgment-structure.md",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/judgment-structure.md"
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:21831",
@@ -109432,6 +109450,132 @@
     ],
     "inference_effect": "اغلاق الوصول 17 و18 و19 مع فصل الوقوع عن النوع والعينية الشائعة عن اشتراك المحمول والاطلاق الجهوي عن ضرورة كل الجهات",
     "dependent_review": "review/connections-seventeen-to-nineteen-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21859",
+    "para_id": "266E5950",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "105 فيثبت أن الامتناع والهوية قانونان بنيويان مفروضان على فعل الحكم بطبيعة اشتغالهما في النمط العقلي من حيث الشرطية الرتبية لا من حيث وجود مستقل ولا عرض مقولي (بالاستناد إلى الخطوة 104).",
+        "new": "105 فيثبت أن الامتناع والهوية قانونان بنيويان مفروضان على فعل الحكم بطبيعة اشتغالهما في النمط العقلي من حيث الشرطية الرتبية لا بمعنى وجودين مستقلين ولا عرضين مقوليين ولا شرطين يضافان بعد تمام الحكم ولا يبحث هذا في سبب نشوء العقل خارج هذه الجهة"
+      }
+    ],
+    "evidence": [
+      "document:21859",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21867",
+    "para_id": "7B804AD7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "112 مبدأ التناقض ثابت في بنية الفعل العقلي من جهة صحة الحمل لا بموجب خارجي مضاف (بالاستناد إلى الخطوة 56).",
+        "new": "112 مبدأ التناقض ثابت في بنية الفعل العقلي من جهة صحة الحمل لا بموجب معياري يضاف بعد تمام الحكم"
+      }
+    ],
+    "evidence": [
+      "document:21867",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21874",
+    "para_id": "28F6EC48",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "119 الامتناع والهوية قانونان بنيويان مفروضان على فعل الحكم في النمط العقلي من حيث الشرطية الرتبية (بالاستناد إلى الخطوة 105).",
+        "new": "119 الامتناع والهوية قانونان بنيويان مفروضان على فعل الحكم في النمط العقلي من حيث الشرطية الرتبية وهذا لا يتضمن حكما على العلة الوجودية التي قد يفسر بها نشوء النمط العقلي نفسه"
+      }
+    ],
+    "evidence": [
+      "document:21874",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21748",
+    "para_id": "12A6AE62",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت23* نظام التقدير السابق رتبة هو شرط بنيوي يتوقف عليه فعل الحكم من حيث صحته ولا يتوقف هو على حصول الحكم من حيث المعيارية واثباته بالخلف: لنفرض شرطاً بنيوياً لصحة الحكم متوقفاً على نفس الحكم من حيث المعيارية (هذا هو فرض الخلف لنقيض المطلوب)، فإن الحكم يتوقف عليه وهو يتوقف على الحكم فيلزم الدور والتسلسل، ويلزم التسلسل أيضاً لأن توقف الشيء على ما يتوقف عليه يوجب تراجع العلل بلا نهاية لاستحالة استناد الشيء إلى نفسه. (وهذا يخالف م3)، وإن لم يتوقف على الحكم ثبت سبقه الرتبي (بالاستناد إلى م6) (حصر)، وإن ثبت الشرط وسلب لزم التناقض (وهذا يخالف م1).",
+        "new": "ت23* نظام التقدير السابق رتبة هو شرط بنيوي يتوقف عليه فعل الحكم من حيث صحته ولا يكون نفس فعل الحكم منشئا له في جهة المعيارية. والمراد بكونه غير مضاف من خارج أنه ليس عنصرا قواميا زائدا يلحق الحكم بعد انعقاده لكي يصححه. هذا الحد لا يحكم في علة نشوء العقل أو مصدر تكوين بنيته من جهة وجودية اخرى"
+      }
+    ],
+    "evidence": [
+      "document:21748",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21852",
+    "para_id": "08477D1C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "98 فيثبت أن الشرط البنيوي لصحة الحكم سابق رتبة على فعل الحكم من حيث التقدير لا من حيث زمان الوجود (بالاستناد إلى الخطوة 97).",
+        "new": "98 فيثبت أن الشرط البنيوي لصحة الحكم سابق رتبة على فعل الحكم من حيث التقدير ولا يتوقف على اكتمال الحكم الذي يصححه"
+      }
+    ],
+    "evidence": [
+      "document:21852",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21800",
+    "para_id": "24DA8E10",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "48 لنفرض أن نفي التناقض شرط خارجي مضاف إلى الفعل الذهني وليس بنيوياً فيه (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "48 لنفرض أن نفي التناقض ليس من بنية صحة الحكم بل شرط قوامي مضاف بعد تمام الفعل الذهني نفسه"
+      }
+    ],
+    "evidence": [
+      "document:21800",
+      "formal/ConnectionTwentyEightFullClosure.lean",
+      "review/connection-twenty-eight-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 28 بفصل الشرط البنيوي لصحة الحكم عن سؤال العلة الوجودية لنشوء النمط",
+    "dependent_review": "review/connection-twenty-eight-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
