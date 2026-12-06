@@ -62,9 +62,9 @@ def patch(path=REVIEWED):
  with ZipFile(path) as z:current=z.read(DOC)
  lv=apply_edits(source,ledger);sp=source_paragraphs(source,ids);cp=source_paragraphs(current,ids);lp=source_paragraphs(lv,ids)
  root=ET.fromstring(current);before={p.get(W14+'paraId'):ET.tostring(p) for p in root.iter(W+'p') if p.get(W14+'paraId')}
- changes=[];changed=[];audit=[]
+ changes=[];changed=[];audit=[];resolved={}
  for r in rec:
-  pid=r['para_id'];sv=vals(source,sp[pid]);target=source_target(sv,bool(r.get('toc_title'))) if r.get('restore_source') else r['new_text'];assert r['locator']==f"document:{sp[pid].ordinal:05d}",pid
+  pid=r['para_id'];sv=vals(source,sp[pid]);target=source_target(sv,bool(r.get('toc_title'))) if r.get('restore_source') else r['new_text'];resolved[pid]=target;assert r['locator']==f"document:{sp[pid].ordinal:05d}",pid
   node=next(p for p in root.iter(W+'p') if p.get(W14+'paraId')==pid);assert not list(node.iter(M+'oMath')),pid
   cur=ptext(current,cp[pid]);expected=ptext(lv,lp[pid])
   assert norm(cur)==norm(expected),(pid,'current target differs from approved ledger',cur,expected)
@@ -88,13 +88,13 @@ def patch(path=REVIEWED):
  assert list(before)==list(after);cs=set(changed);assert all(before[k]==after[k] for k in before if k not in cs)
  texts={p.get(W14+'paraId'):''.join(t.text or '' for t in p.iter(W+'t')) for p in rr.iter(W+'p') if p.get(W14+'paraId')}
  for r in rec:
-  txt=texts[r['para_id']]
+  txt=texts[r['para_id']];target=resolved[r['para_id']]
   if r.get('toc_title'):
-   assert norm(txt).startswith(norm(r['new_text'])),(r['para_id'],txt)
+   assert norm(txt).startswith(norm(target)),(r['para_id'],txt)
    page=[x for x in vals(source,sp[r['para_id']]) if re.fullmatch(r'\d+',x.strip())]
    if page:assert page[-1] in txt,(r['para_id'],'TOC page result lost',page[-1],txt)
   else:
-   assert txt==r['new_text'],(r['para_id'],txt,r['new_text'])
+   assert txt==target,(r['para_id'],txt,target)
  for tag in (M+'oMath',W+'bookmarkStart',W+'bookmarkEnd',W+'sectPr',W+'fldChar',W+'instrText'):
   assert [ET.tostring(x) for x in root.iter(tag)]==[ET.tostring(x) for x in rr.iter(tag)],tag
  newledger=[];seen=set()
