@@ -93463,22 +93463,18 @@
     "locator": "document:24139",
     "para_id": "38678A96",
     "status": "approved",
-    "kind": "connections_5_10_closure",
-    "runs": [
-      {
-        "run": 1,
-        "old": "في أن الهيولي شرط سابق لوجود الشيئ أي الوجود (وجود الموجود) مشروط بها.",
-        "new": "في ان الهيولى شرط رتبي لتمام التحقق من جهة قبول الصورة او الحد او الحركة في المتغير ولا يثبت أنها شرط لاصل وجود كل موجود"
-      }
-    ],
+    "kind": "universal_claim_restoration",
+    "runs": [],
     "evidence": [
       "document:24139",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
-    "formatting_policy": "regular-proof-prose-v1"
+    "inference_effect": "استعادة منطوق الوصل 10 الكلي مع ابقاء تشخيص استقلال جسره في سجل التحقيق",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:10961",
