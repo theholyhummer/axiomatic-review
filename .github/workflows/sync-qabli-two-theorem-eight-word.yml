@@ -44,7 +44,7 @@ jobs:
           from pathlib import Path
           import subprocess
           pages=Path('/tmp/qa/book.txt').read_text().split('\f')
-          selected=[p for p in range(188,208) if p<=len(pages)]
+          selected=[p for p in range(190,212) if p<=len(pages)]
           assert selected, len(pages)
           Path('/tmp/qa/pages.txt').write_text(' '.join(map(str,selected))+'\n')
           for p in selected:
