@@ -10625,6 +10625,40 @@ theorem same_content_can_be_preserved_without_prior_complete_form :
   intro prior
   exact Bool.noConfusion prior.2
 
+
+
+/-- Preserving the very same prior content does not make that prior token the
+complete cognitive form of a later acquisition.  The missing ingredient is
+actuality for the perceiver, not content identity. -/
+theorem preserved_prior_content_is_preparatory_not_complete
+    {Token Content : Type} (content : Token → Content)
+    (actualForPerceiver : Token → Prop)
+    {prior acquired : Token}
+    (sameContent : content prior = content acquired)
+    (priorNotActual : ¬ actualForPerceiver prior)
+    (acquiredComplete : CompleteForm True (actualForPerceiver acquired)) :
+    content prior = content acquired ∧
+      ¬ CompleteForm True (actualForPerceiver prior) ∧
+      CompleteForm True (actualForPerceiver acquired) := by
+  exact ⟨sameContent,
+    complete_form_cannot_precede_its_actuality priorNotActual,
+    acquiredComplete⟩
+
+/-- The original Q2.5 conclusion at the functional level: whenever the datum
+is available as preparation while the perceiver-specific actuality is still
+absent, the datum can supply preparation and determination without already
+being the complete acquired image. -/
+theorem q25_preparatory_datum_excludes_prior_complete_form
+    {Preparation Determined Actual : Prop}
+    (preparation : Preparation) (determined : Determined)
+    (notActual : ¬ Actual) :
+    Preparation ∧ Determined ∧ ¬ CompleteForm Determined Actual := by
+  exact ⟨preparation, determined,
+    complete_form_cannot_precede_its_actuality notActual⟩
+
+#print axioms preserved_prior_content_is_preparatory_not_complete
+#print axioms q25_preparatory_datum_excludes_prior_complete_form
+
 end WaslFasl.Q25Acquisition
 
 namespace WaslFasl.ConclusiveRevisionAudit
