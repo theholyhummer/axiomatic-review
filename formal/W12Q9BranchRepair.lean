@@ -34,8 +34,12 @@ theorem q9_possibility_survives_without_intrinsic_essence_possibility :
     (∃ (holds : Bool → Prop),
       holds true ∧ (¬ ∀ state, holds state) ∧ (¬ ∀ state, ¬ holds state)) ∧
     ModalRank.judgmentalSecondIntention ≠ ModalRank.essence := by
-  refine ⟨WaslFasl.ConnectionsElevenToFifteenAudit.W12.q9_possibility_survives_as_judgmental_second_intention, ?_⟩
-  exact q9_second_intention_is_not_essence_rank
+  refine ⟨?_, q9_second_intention_is_not_essence_rank⟩
+  refine ⟨fun state => state = true, rfl, ?_, ?_⟩
+  · intro all
+    exact Bool.noConfusion (all false)
+  · intro none
+    exact none true rfl
 
 #print axioms modal_rank_exhaustive
 #print axioms q9_second_intention_is_not_essence_rank
