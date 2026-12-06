@@ -1,13 +1,7 @@
 name: Verify final Q5 revision on main
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'review/q5-final-candidates.json'
-      - 'review/q5-final-lean.txt'
-      - 'review/q5-final-resolution.md'
-      - 'scripts/apply_q5_final.py'
-      - '.github/workflows/rebuild-q5-final.yml'
+  workflow_dispatch:
+
 permissions:
   contents: write
 jobs:

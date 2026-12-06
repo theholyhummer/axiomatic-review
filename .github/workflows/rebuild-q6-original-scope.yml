@@ -1,0 +1,62 @@
+name: Restore and verify Q6 original claim scope
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'review/q6-original-scope-candidates.json'
+      - 'review/q6-original-scope-closure.md'
+      - '.github/workflows/rebuild-q6-original-scope.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify and restore Q6 claim
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+            sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            if python3 - <<'PY'
+          import json
+          from pathlib import Path
+          ids={x["para_id"] for x in json.loads(Path("review/q6-original-scope-candidates.json").read_text())}
+          ledger=json.loads(Path("edits/approved.json").read_text())
+          done={x.get("para_id") for x in ledger if x.get("dependent_review")=="review/q6-original-scope-closure.md"}
+          raise SystemExit(0 if ids <= done else 1)
+          PY
+            then exit 0; fi
+            python3 scripts/apply_candidate_batch.py \
+              --candidates review/q6-original-scope-candidates.json \
+              --dependent-review review/q6-original-scope-closure.md \
+              --inference-effect "استرداد منطوق ق6 الاصلي وتعيين الخارج البرهاني بحد ت11 وت12 دون تحميله دعوى المصداق العيني" \
+              --evidence formal/Q6ClaimScope.lean \
+              --verification review/q6-original-scope-verification.json
+            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/q6-original-scope-verification.json
+            git commit -m "Restore Q6 original probative-exteriority claim"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
