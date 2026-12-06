@@ -5,13 +5,16 @@ on:
     paths:
       - 'formal/ConnectionsFiveToTenClosure.lean'
       - 'formal/ConnectionsFiveToTenFullCoverage.lean'
-      - 'formal/scope.tsv'
       - 'review/connections-five-to-ten-closure.json'
       - 'review/connections-five-to-ten-closure.md'
       - 'scripts/apply_connections_five_to_ten.py'
       - 'scripts/check_connections_five_to_ten_full_gate.py'
       - '.github/workflows/close-connections-five-to-ten.yml'
   workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 jobs:
