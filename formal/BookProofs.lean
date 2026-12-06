@@ -23378,3 +23378,72 @@ theorem determinate_reference_needs_externality_bridge :
 #print axioms determinate_reference_needs_externality_bridge
 
 end WaslFasl.ChapterOneEarlyPropositions.Q6Final
+
+namespace WaslFasl.ChapterOneEarlyPropositions.Q7Final
+
+/--
+If each objective occurrence is indexed by its bearer, distinct bearers force
+distinct occurrences.  The conclusion is about the bearer-indexed occurrence,
+not about numerical multiplication of the conceptual universal.
+-/
+theorem distinct_bearers_give_distinct_objective_occurrences
+    {Bearer Occurrence : Type} (owner : Occurrence → Bearer)
+    (a b : Bearer) (i j : Occurrence) (different : a ≠ b)
+    (ownsI : owner i = a) (ownsJ : owner j = b) : i ≠ j :=
+  WaslFasl.FirstTenAudit.distinct_bearers_require_distinct_bearer_indexed_instances
+    owner a b i j different ownsI ownsJ
+
+/--
+Different objective bearers can still be related to one and the same
+conceptual referent.  Multiplicity of predication relations therefore does
+not by itself prove numerical multiplicity or an objective universal token.
+-/
+theorem distinct_bearers_do_not_multiply_the_common_referent :
+    ∃ ref : Bool → Unit, false ≠ true ∧ ref false = ref true :=
+  WaslFasl.ConnectionsOneToFiveAudit.different_appearances_without_distinct_referents
+
+end WaslFasl.ChapterOneEarlyPropositions.Q7Final
+
+namespace WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal
+
+/--
+Mere local possession of a predecessor does not imply a terminal bearer.
+The Q5 actual-regress model supplies the exact counterexample.
+-/
+theorem local_support_does_not_force_terminal_bearer :
+    ∃ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      (∀ a b c, prior a b → prior b c → prior a c) ∧
+      (∀ a, ¬ prior a a) ∧
+      actual 0 ∧
+      (∀ x, actual x → ∃ y, prior y x ∧ actual y) ∧
+      ¬ (∃ root, actual root ∧ ∀ y, ¬ prior y root) :=
+  WaslFasl.PriorTwo.Q5.strict_transitive_actual_regress_countermodel
+
+/-- A terminal bearer follows under the exact well-founded support condition. -/
+theorem well_founded_support_reaches_terminal_bearer
+    {Object : Type} (supports : Object → Object → Prop) (actual : Object → Prop)
+    (wf : WellFounded supports)
+    (division : ∀ x, actual x →
+      (∀ y, ¬ supports y x) ∨ ∃ y, supports y x ∧ actual y) :
+    ∀ x, actual x → ∃ bearer, actual bearer ∧ ∀ y, ¬ supports y bearer :=
+  WaslFasl.PriorTwo.Q5.well_founded_actual_dependence_reaches_basis
+    supports actual wf division
+
+/--
+An explicit generation certificate also reaches a terminal basis without a
+global finiteness assumption on the ambient support graph.
+-/
+theorem generated_support_reaches_terminal_basis
+    {Object : Type} {basis : Object → Prop} {supports : Object → Object → Prop}
+    {target : Object}
+    (generated : WaslFasl.PriorTwo.Generated basis supports target) :
+    ∃ bearer, basis bearer :=
+  WaslFasl.PriorTwo.generated_has_basis generated
+
+#print axioms distinct_bearers_give_distinct_objective_occurrences
+#print axioms distinct_bearers_do_not_multiply_the_common_referent
+#print axioms local_support_does_not_force_terminal_bearer
+#print axioms well_founded_support_reaches_terminal_bearer
+#print axioms generated_support_reaches_terminal_basis
+
+end WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal
