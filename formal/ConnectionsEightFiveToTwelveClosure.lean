@@ -20,8 +20,11 @@ structure Audit (Matter : Type) where
     ∀ k a b, firstMatter a → firstMatter b →
       ¬ distinguishes k a b
 
+def UniqueFirst {Matter : Type} (firstMatter : Matter → Prop) : Prop :=
+  ∃ m, firstMatter m ∧ ∀ y, firstMatter y → y = m
+
 theorem exactly_one_first_matter {Matter : Type} (audit : Audit Matter) :
-    ∃! m, audit.firstMatter m := by
+    UniqueFirst audit.firstMatter := by
   obtain ⟨m, hm⟩ := audit.existsFirst
   refine ⟨m, hm, ?_⟩
   intro y hy
@@ -41,7 +44,7 @@ theorem one_numerical_first_matter_persists_through_all_stages
     {Stage Matter : Type}
     (firstMatter : Matter → Prop)
     (stageFirstMatter : Stage → Matter)
-    (uniqueFirst : ∃! m, firstMatter m)
+    (uniqueFirst : W85.UniqueFirst firstMatter)
     (everyStage : ∀ s, firstMatter (stageFirstMatter s)) :
     ∃ m, firstMatter m ∧ ∀ s, stageFirstMatter s = m := by
   obtain ⟨m, hm, hunique⟩ := uniqueFirst
