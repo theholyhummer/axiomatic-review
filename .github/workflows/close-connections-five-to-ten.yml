@@ -4,10 +4,12 @@ on:
     branches: [main]
     paths:
       - 'formal/ConnectionsFiveToTenClosure.lean'
+      - 'formal/ConnectionsFiveToTenFullCoverage.lean'
       - 'formal/scope.tsv'
       - 'review/connections-five-to-ten-closure.json'
       - 'review/connections-five-to-ten-closure.md'
       - 'scripts/apply_connections_five_to_ten.py'
+      - 'scripts/check_connections_five_to_ten_full_gate.py'
       - '.github/workflows/close-connections-five-to-ten.yml'
   workflow_dispatch:
 permissions:
@@ -44,7 +46,8 @@ jobs:
             sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
             cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
             python3 scripts/apply_connections_five_to_ten.py
-            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/connections-five-to-ten-closure-verification.json review/open-issues.md review/accepted-edits.md review/CONTINUATION.md
+            python3 scripts/check_connections_five_to_ten_full_gate.py
+            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/connections-five-to-ten-closure-verification.json review/connections-five-to-ten-full-gate-verification.json review/open-issues.md review/accepted-edits.md review/CONTINUATION.md
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Apply verified closure of connections 5 to 10"
             if git push origin HEAD:refs/heads/main; then exit 0; fi
