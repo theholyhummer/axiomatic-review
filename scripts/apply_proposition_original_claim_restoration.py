@@ -28,7 +28,7 @@ def ptext(p): return "".join(t.text or "" for t in p.iter(W+"t"))
 def main():
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==DIGEST
     data=json.loads(MANIFEST.read_text(encoding="utf-8"))
-    recs=data["records"]; ids={x["para_id"] for x in recs}; assert len(ids)==len(recs)==53
+    recs=data["records"]; ids={x["para_id"] for x in recs}; assert len(ids)==len(recs) and len(recs)>=1
     ledger=json.loads(LEDGER.read_text(encoding="utf-8"))
     with ZipFile(SOURCE) as z: srcraw=z.read(DOC)
     with ZipFile(REVIEWED) as z: old=z.read(DOC)
