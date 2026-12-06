@@ -4,6 +4,7 @@ namespace WaslFasl.QabliOneSemanticClosure
 
 open WaslFasl.PreliminariesOneRankedSource
 open WaslFasl.PreliminariesOneMaterialWitnesses
+open WaslFasl.PreliminariesOneLocalPriority
 open WaslFasl.PreliminariesOneExactEvidence
 
 /-- The current name cannot be used as an earlier name at its own rank.
