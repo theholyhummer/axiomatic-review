@@ -92753,12 +92753,12 @@
     "locator": "document:10954",
     "para_id": "03A53DAC",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "universal_claim_restoration",
     "runs": [
       {
         "run": 1,
         "old": "في أن الهيولي شرط سابق ",
-        "new": "في ان الهيولى شرط رتبي لتمام التحقق من جهة قبول الصورة او الحد او الحركة في المتغير ولا يثبت بهذا الوصل أنها شرط لاصل وجود كل موجود"
+        "new": "في ان الهيولى شرط سابق لوجود الشيء اي ان وجود الموجود مشروط بها"
       },
       {
         "run": 2,
@@ -92794,11 +92794,13 @@
     "evidence": [
       "document:10954",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/RemainingSevenUniversalIndependence.lean",
+      "review/remaining-seven-universal-independence-final.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
-    "formatting_policy": "regular-proof-prose-v1"
+    "inference_effect": "استعادة منطوق الوصل 10 الكلي مع ابقاء تشخيص استقلال جسره في سجل التحقيق",
+    "dependent_review": "review/remaining-seven-universal-independence-final.md",
+    "formatting_policy": "heading3-original-claim-v1"
   },
   {
     "locator": "document:09649",
