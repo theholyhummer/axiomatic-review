@@ -18930,7 +18930,7 @@
       {
         "run": 1,
         "old": "15 فيثبت ح0 ويسلب ح0 من جهة كونه حق قبول مؤسساً في الشبكة نفسها (بالاستناد إلى الخطوتين 1 و14).",
-        "new": "١٥ لنفرض استلزام حق ح٠ من جميع الأصول ومواد النقل المثبتة، مع سلب كل أصل يمكن بلوغه من ح٠ في شبكة استناده (فرض خلف). نعين مجالًا لكل حق يتصل بأصل غير منقول إما بنفسه وإما بعلاقات النقل. كل أصل داخل هذا المجال ابتداءً. وكل نقلة ذات مقدمات غير خالية، إذا حصلت جميع مقدماتها في المجال، حصلت نتيجتها فيه: يؤخذ مصدر من مقدماتها ويضم طريق أصله إلى وصلة النقل. يصح هذا مهما بلغ عدد المقدمات، لأن فرض حصول جميعها يستوعب المصدر المختار. فيكون المجال حافظًا للأصول مغلقًا تحت كل قواعد النقل المفروضة، وينتفي ح٠ منه بفرض الخلف. فيلزم ثبوت ح٠ في كل مجال حافظ للمواد وانتفاؤه في هذا المجال بعينه (تناقض، تعريف أ وتعريف ن، ٨–١٤)."
+        "new": "١٥ لنفرض خلو شبكة استناد ح٠ من كل اصل غير منقول متصل به. نعين مجالا يضم بالضبط كل حق يتصل باصل غير منقول بنفسه او بطريق من وصلات النقل. يحفظ هذا المجال كل اصل ابتداء. ويحفظ كل نقلة ذات مصادر غير خالية: اذا حصلت جميع مصادرها في المجال اخذ مصدر منها ووصل طريق اصله بوصلة النقلة الى نتيجتها فتدخل النتيجة في المجال. وبما ان ح٠ مستعمل في الزام برهاني من مواد هذه الشبكة فبحسب المبرهنة ١ وقبلي الانتقال يثبت ح٠ في كل مجال يحفظ مواد الدليل وقواعد انتقالها في عين الجهة. لكن فرض الخلو يجعل ح٠ خارج المجال المعين. فيثبت ح٠ فيه ويسلب عنه في عين الجهة وهو محال."
       }
     ],
     "evidence": [
@@ -18946,10 +18946,14 @@
       "document:02625",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
-      "review/preliminaries-two-three-rebuild.md"
+      "review/preliminaries-two-three-rebuild.md",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02610",
+      "document:02629"
     ],
-    "inference_effect": "حذف المبرهنة ٤ المستقلة وحفظ مستندات النقل وإثبات شمول تمام القوام",
-    "dependent_review": "review/preliminaries-two-three-rebuild.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -18989,7 +18993,7 @@
       {
         "run": 1,
         "old": "17 فيسقط فرض خلو الشبكة من أ (بالاستناد إلى قبلي -1 ت3).",
-        "new": "١٧ إذا كان ح٠ مستلزمًا من مجموع الأصول ومواد النقل الداخلة في إلزامه، بطل فرض خلو شبكة استناده من أصل متصل به، بتطبيق ١٥ و١٦ دون افتراض تناهي الشبكة أو حسن تأسيس ترتيبها. ويُعرف حق الإلزام من جهة استلزامه، ويُعرف وقوع القبول من جهة حصوله؛ فلا يُجعل حصول الثاني شاهدًا على تمام مادة الأول (نتيجة، ٢ و١٥ و١٦)."
+        "new": "١٧ فيسقط فرض خلو شبكة استناد ح٠ من اصل متصل به. والفرق بين وقوع الحق وكونه ملزما من مادته محفوظ: الوقوع يثبت ح في الملف الفعلي اما الالزام البرهاني فيثبت لزوم ح في كل ملف يحفظ مواد الدليل وقواعد نقلها في عين الجهة. ولهذا لا يكون التسلسل الذي يحقق الحقوق محليا بلا اصل ناقضا للمبرهنة ما دام يقبل ملفا حافظا للوصلات يسلب الحق."
       }
     ],
     "evidence": [
@@ -19002,10 +19006,15 @@
       "formal/BookProofs.lean#well_founded_actual_right_has_reaching_nontransferred_right",
       "document:02627",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02610",
+      "document:02629"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02628",
@@ -19016,7 +19025,7 @@
       {
         "run": 1,
         "old": "18 فيثبت وجود أ واحد على الأقل في كل شبكة تسويغ تؤسس حق قبول فعلياً (بالاستناد إلى الخطوات 1 إلى 17).",
-        "new": "١٨ لنفرض أن ح٠ يتعيّن من الأصول ومعادلات النقل التامّة مع خلوّ جهة استناده من أصل. نأخذ مجموعة ق تضم ح٠ وتخلو من الأصول ولكل نقلة نتيجتها فيها مقدّمة فيها، فيحفظ خارج ق الأصول والنقل. وتقاطع جميع المجالات الحافظة حل تام للمعادلات بحسب حفظه الأصول والنقل وانغلاق مجال نتائج النقلات المستوفية لمقدماتها فيه. وهو عين مجال الاشتقاقات المؤسسة: مجال الاشتقاقات حافظ، فيندرج التقاطع فيه؛ وكل اشتقاق مؤسس محفوظ في كل مجال حافظ بالاستقراء على شجرته، فيندرج مجال الاشتقاقات في التقاطع. فالتعيّن في كل حل تام يكافئ وجود الاشتقاق المؤسس بعينه. ولنفرض حقًا يخرج عن الفصل بين وجود هذا الاشتقاق وسلبه، فيثبت الفصل من قبلي ناقص ١، ق٣، ويلزم اندراجه في أحد الطرفين مع سلبهما، وهو خلف. فإذا تعيّن الحق في كل حل تام ثبت اشتقاقه في التقاطع، ومن ١٥ يبلغ أصلًا؛ وإن سلب اشتقاقه كان التقاطع نفسه شاهدًا على رفع تعيّنه. ولما خلا خارج ق من ح٠ خلا منه التقاطع فثبت ح٠ فيه بفرض التعين وانتفى فيه بفرض خلوّ جهة استناده من أصل (١٥–١٧، تعريف أ ون)."
+        "new": "١٨ ويثبت اتصال الاصل بح٠ من نفس جهة اللزوم. قبلي الانتقال يثبت تكافؤ ثبوت الحكم في كل مجال حافظ للمواد مع وجود اشتقاق متولد من تلك المواد والقواعد. وفي اشتقاق ح٠ ان كان البناء مباشرا كان ح٠ نفسه اصلا. وان كان بنقلة فلكل نقلة مصدر غير خال بحسب تعريف ن فيؤخذ مصدر منها ويستخرج بالاستقراء اصل متصل به ثم تضم وصلة المصدر الى النتيجة. فلا يفترض تناهي الشبكة ولا حسن تاسيس ترتيبها ولا اختيار مسار قبل قيام الاشتقاق."
       }
     ],
     "evidence": [
@@ -19034,10 +19043,13 @@
       "review/foundation-cut-reconstruction.md",
       "review/recovery-audit.md",
       "review/explicit-division.md",
-      "review/preliminaries-two-three-rebuild.md"
+      "review/preliminaries-two-three-rebuild.md",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02629"
     ],
-    "inference_effect": "حذف المبرهنة ٤ المستقلة وحفظ مستندات النقل وإثبات شمول تمام القوام",
-    "dependent_review": "review/preliminaries-two-three-rebuild.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19049,7 +19061,7 @@
       {
         "run": 1,
         "old": "19 فثبتت التأسيسية في محل هذا الباب (بالاستناد إلى المبرهنة 3، المبرهنة 5، المبرهنة 6، المبرهنة 7).",
-        "new": "١٩ المبرهنة الثامنة: كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزماً من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل. وثبت في ١٥–١٨ امتناع خلو شبكة حق مستلزم من الأصول ومواد النقل من أصل متصل به، إذ يلزم ثبوت الحق في كل مجال حافظ للمواد وانتفاؤه في المجال المغلق المنشأ في ١٥ (المبرهنات ٤–٧، ١٥–١٨)."
+        "new": "١٩ فثبتت المبرهنة الثامنة: كل حق قبول فعلي مستعمل في الزام برهاني يستلزم في شبكة تسويغه اصلا غير منقول واحدا على الاقل. مادة البرهان معنى الالزام البرهاني في المبرهنة ١ واستتباع قبلي الانتقال وحد ا ون وعدم خلو مصادر نقلة ن. ومن هذه المواد يرد فرض الخلو بمجال الحقوق المتصلة بالاصول ويستخرج اصل متصل بعين الحق من اشتقاقه."
       }
     ],
     "evidence": [
@@ -19065,10 +19077,14 @@
       "review/listed-revision.md",
       "review/preliminaries-two-theorem-eight-repair.md",
       "formal/QabliTwoFoundationRepair.lean",
-      "review/preliminaries-four-transition-general-manuscript.md"
+      "review/preliminaries-four-transition-general-manuscript.md",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02610",
+      "document:02625"
     ],
-    "inference_effect": "تقييد المبرهنة ٨ بعين شرط الاستلزام الذي يستعمله برهانها وحذف التعميم المنقوض من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19282,7 +19298,7 @@
       {
         "run": 1,
         "old": "اعتراض اف: إذن يمكن وجود دور أو تسلسل مع أصل. الجواب: نعم من حيث البنية المجردة؛ الممنوع هو جعلهما المصدر الكامل لحق القبول مع سلب كل أصل غير منقول. وهذا هو المحمول الذي تحتاجه التأسيسية المثبتة.",
-        "new": "اعتراض اف: إذن يمكن وجود دور أو تسلسل مع أصل. الجواب: نعم من حيث البنية المجردة. المبرهنتان ٥ و٦ تمنعان كفاية الدور المحض والتسلسل النقلي المحض لتوليد الحق من الوصلات وحدها. والمبرهنة ٨ المصححة تثبت أصلا غير منقول للحق الذي يستلزم من تمام مواد تسويغه وقواعد نقله في عين الجهة. فلا يستنتج الأصل من مجرد شكل الرسم ولا من مجرد فعلية الحق."
+        "new": "اعتراض اف: اذن يمكن وجود دور او تسلسل مع اصل. الجواب: نعم من حيث البنية المجردة. المبرهنتان ٥ و٦ تمنعان كفاية الدور المحض والتسلسل النقلي المحض لتوليد الحق من الوصلات وحدها. والمبرهنة ٨ تثبت ان الحق المستعمل في الزام برهاني لا يبقى في شبكة خالية من اصل لان ملف الحقوق المتصلة بالاصول يحفظ النقلات ويسلب كل حق لا يصل اليه اصل فيسقط عنه وصف الالزام من تلك المادة."
       }
     ],
     "evidence": [
@@ -19296,10 +19312,12 @@
       "formal/QabliTwoFoundationRepair.lean",
       "document:02610",
       "document:02625",
-      "document:02629"
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19311,7 +19329,7 @@
       {
         "run": 1,
         "old": "اعتراض أر:",
-        "new": "اعتراض أر: الخلاصة قد تكون صحيحة فقط إذا وجد إلزام فعلي أصلا. الجواب: موضوع المبرهنة ٨ حق قبول فعلي مستعمل في إلزام برهاني مع ثبوت استلزام حقه من تمام مواد تسويغه وقواعد نقلها في عين الجهة. والمبرهنة ٢ تثبت حقا فعليا لنفي ملزم لكل ح لكنها لا تثبت وحدها شرط الاستلزام المذكور ولا سلب النقل عنه. فإن لم يثبت الشرط لم يدخل المورد تحت المبرهنة ٨ وإن ثبت جرى عليه برهان الأصل."
+        "new": "اعتراض ار: الخلاصة قد تكون صحيحة فقط اذا وجد الزام فعلي اصلا. الجواب: موضوع المبرهنة ٨ حق فعلي مستعمل في الزام برهاني. فان لم يوجد الزام من هذا القبيل لم يوجد مورد للمبرهنة. وان وجد فالمبرهنة ١ تعطي حق القبول ومعنى الالزام البرهاني يقتضي لزوم الحق من مادته في عين الجهة فيجري برهان الاصل من غير شرط زائد على موضوع المبرهنة."
       },
       {
         "run": 2,
@@ -19332,10 +19350,12 @@
       "formal/QabliTwoFoundationRepair.lean",
       "document:02610",
       "document:02625",
-      "document:02629"
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19789,7 +19809,7 @@
       {
         "run": 1,
         "old": "النتيجة المركزية لقبلي 2 هي: كل إلزام عقلي فعلي يملك حق قبول، وكل حق قبول إمّا منقول أو غير منقول، والنقل لا يولّد حق قبول من غير حق سابق، والدور المحض لا ينشئ الحق الذي يدور فيه، والتسلسل النقلي المحض لا ينشئ حقاً من مجرد تأجيل المصدر، والوقف بلا حق قبول لا يلزم، فيلزم وجود أصل غير منقول في كل شبكة تسويغ فعلي.",
-        "new": "المطلوب المركزي لقبلي ٢: كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزما من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلا غير منقول واحدا على الأقل. ومواد البرهان حق القبول وقواعد النقل والأصول المباشرة وشرط استلزام الحق من تمام هذه المادة في عين الجهة. ويثبت الأصل في المبرهنة ٨ الخطوات ١٥ إلى ١٩ من إغلاق مجال المتصلين بالأصول تحت النقل ورد خلوه من الحق المستلزم."
+        "new": "المطلوب المركزي لقبلي ٢: كل حق قبول فعلي مستعمل في الزام برهاني يستلزم في شبكة تسويغه اصلا غير منقول واحدا على الاقل. معنى الالزام البرهاني هنا لزوم حق النتيجة من مواد الدليل وقواعد انتقالها في عين الجهة كما في المبرهنة ١ وقبلي الانتقال. ويثبت الاصل في المبرهنة ٨ الخطوات ١٥ الى ١٩ من ان مجال الحقوق المتصلة بالاصول حافظ للمواد والنقل ومن تكافؤ اللزوم مع الاشتقاق."
       }
     ],
     "evidence": [
@@ -19807,10 +19827,12 @@
       "review/preliminaries-two-theorem-eight-repair.md",
       "formal/QabliTwoFoundationRepair.lean",
       "document:02625",
-      "document:02629"
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19919,7 +19941,7 @@
       {
         "run": 1,
         "old": "اعتراض أص",
-        "new": "اعتراض أص: لماذا يسمى هذا تأسيسية. الجواب: لأن المبرهنة ٨ تقرر للحق الفعلي المستعمل في الإلزام البرهاني متى استلزم من تمام مواد تسويغه وقواعد نقلها في عين الجهة وجود أصل غير منقول في شبكة تسويغه. ومعنى الأصل من حد أ ووجه اللزوم من إغلاق مجال المتصلين بالأصول تحت النقل في الخطوات ١٥ إلى ١٩."
+        "new": "اعتراض اص: لماذا يسمى هذا تاسيسية. الجواب: لان المبرهنة ٨ تقرر لكل حق فعلي مستعمل في الالزام البرهاني وجود اصل غير منقول متصل به في شبكة تسويغه. معنى الالزام من المبرهنة ١ وقبلي الانتقال ومعنى الاصل من حد ا والاتصال من شبكة ن نفسها."
       },
       {
         "run": 2,
@@ -19934,10 +19956,12 @@
       "document:02629",
       "review/preliminaries-two-theorem-eight-repair.md",
       "formal/QabliTwoFoundationRepair.lean",
-      "document:02625"
+      "document:02625",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -19949,7 +19973,7 @@
       {
         "run": 1,
         "old": "امتناع الدور والتسلسل في هذا الباب لم يوضع مسلمة. المبرهنة 5 أثبتت عدم كفاية الدور المحض، والمبرهنة 6 أثبتت عدم كفاية التسلسل النقلي المحض، ثم استعملتهما المبرهنة 8 لإثبات لزوم الأصل غير المنقول.",
-        "new": "المبرهنة ٥ تثبت عدم كفاية الدور المحض والمبرهنة ٦ تثبت عدم كفاية التسلسل النقلي المحض. وتستعمل المبرهنة ٨ هذا القدر داخل برهان أعم على الحق المستلزم من تمام مواد تسويغه وقواعد نقله في عين الجهة. فإذا فرض خلو شبكة أسلافه من أصل كان مجال المتصلين بالأصول حافظا للأصول مغلقا تحت النقل وسالبا للحق فيلزم ثبوته وسلبه في المجال نفسه. ولا يفترض هذا البرهان تناهي الشبكة أو حسن تأسيسها العام."
+        "new": "المبرهنة ٥ تثبت عدم كفاية الدور المحض والمبرهنة ٦ تثبت عدم كفاية التسلسل النقلي المحض. وتثبت المبرهنة ٨ الحكم الاعم من معنى الالزام نفسه: اذا خلا طريق الحق الملزم من اصل كان مجال الحقوق المتصلة بالاصول حافظا لكل اصل ومغلقا تحت النقل وسالبا للحق. فيلزم ثبوت الحق فيه بحكم الالزام وانتفاؤه بحسب تعريف المجال. ولا يفترض البرهان تناهي الشبكة او حسن تاسيسها العام."
       }
     ],
     "evidence": [
@@ -19963,10 +19987,12 @@
       "formal/QabliTwoFoundationRepair.lean",
       "document:02610",
       "document:02625",
-      "document:02629"
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -69331,16 +69357,21 @@
       {
         "run": 1,
         "old": "كل حق قبول فعلي مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل.",
-        "new": "كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزماً من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل."
+        "new": "كل حق قبول فعلي مستعمل في الزام برهاني يستلزم في شبكة تسويغه اصلا غير منقول واحدا على الاقل."
       }
     ],
     "evidence": [
       "review/preliminaries-two-theorem-eight-repair.md",
       "formal/QabliTwoFoundationRepair.lean",
-      "review/preliminaries-four-transition-general-manuscript.md"
+      "review/preliminaries-four-transition-general-manuscript.md",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02610",
+      "document:02625",
+      "document:02629"
     ],
-    "inference_effect": "تقييد المبرهنة ٨ بعين شرط الاستلزام الذي يستعمله برهانها وحذف التعميم المنقوض من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -69352,7 +69383,7 @@
       {
         "run": 1,
         "old": "تنويه في معنى التأسيسية هنا: المحمول المراد إثباته هو: كل حق قبول فعلي مستعمل في إلزام برهاني إمّا غير منقول في سلسلة ذلك الإلزام، وإمّا منقول عن حق قبول أسبق، والنقل المحض لا يولّد حق القبول من غير حق قبول سابق، ولذلك لا يكون الدور المحض ولا التسلسل المحض ولا الوقف بلا موجب مصدراً كافياً لحق قبول فعلي. فوجود حق قبول فعلي يستلزم في شبكة تسويغه أصلاً واحداً على الأقل لا يستمد حقه بواسطة النقل من قضية أسبق في تلك الشبكة.",
-        "new": "المطلوب المركزي: كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزما من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلا غير منقول واحدا على الأقل."
+        "new": "المطلوب المركزي: كل حق قبول فعلي مستعمل في الزام برهاني يستلزم في شبكة تسويغه اصلا غير منقول واحدا على الاقل. والمراد بالاستعمال في الالزام البرهاني لزوم حق النتيجة من مواد الدليل وقواعد انتقالها في عين الجهة كما يضبط في المبرهنة ١ وقبلي الانتقال."
       }
     ],
     "evidence": [
@@ -69360,10 +69391,12 @@
       "formal/QabliTwoFoundationRepair.lean",
       "document:02610",
       "document:02625",
-      "document:02629"
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -69375,7 +69408,7 @@
       {
         "run": 1,
         "old": "المذهب المثبت هنا لا يقول إن كل قضية مبرهنة مباشرة، ولا إن كل سلسلة معرفية قصيرة، ولا إن كل أصل قضية خارجية بديهية. المحمول الوحيد هو امتناع قيام الإلزام الفعلي على النقل المحض وحده من غير حق قبول غير منقول.",
-        "new": "تنبيه في مقدار النتيجة: المبرهنة ٨ لا تعمم وجود أصل غير منقول على كل حق فعلي بمجرد تحققه أو استعماله بل على الحق الذي يستلزم من تمام مواد تسويغه وقواعد نقله في عين الجهة. والتمييز لازم لأن شبكة النقل اللامتناهية قد تحقق حقوقا فعلية محليا بلا أصل مع بقاء ملف آخر حافظ للوصولات يسلب الحق. فالقوة التأسيسية هنا قوة الاستلزام من تمام المادة لا مجرد الفعلية."
+        "new": "تنبيه في مقدار النتيجة: المبرهنة ٨ لا تعمم وجود اصل غير منقول على كل حق فعلي بمجرد تحققه بل على كل حق فعلي مستعمل في الزام برهاني. والفرق جوهري لان شبكة النقل اللامتناهية قد تحقق حقوقا فعلية محليا بلا اصل مع قبول ملف اخر يحفظ الوصلات ويسلب الحق. هذا الملف يرد وصف الالزام من تلك المادة ولا يرد فعلية الحق في الملف الاول."
       }
     ],
     "evidence": [
@@ -69383,10 +69416,35 @@
       "formal/QabliTwoFoundationRepair.lean",
       "document:02610",
       "document:02625",
+      "document:02629",
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements"
+    ],
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:02518",
+    "para_id": "2A3AF1C2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل دعوى تلزم المخاطب بشيء تستعمل حق قبول، وإلا سقط عنها وصف الإلزام.",
+        "new": "كل دعوى تلزم المخاطب بشيء تستعمل حق قبول والا سقط عنها وصف الالزام. وفي الالزام البرهاني من مواد معينة يكون حق النتيجة لازما عن تلك المواد في عين الجهة اي يثبت في كل تقدير يحفظ مواد الدليل وقواعد انتقالها والا كان التقدير الحافظ الذي يسلب النتيجة شاهدا على قصور تلك المواد عن الالزام."
+      }
+    ],
+    "evidence": [
+      "review/preliminaries-two-binding-closure.md",
+      "formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements",
+      "document:02610",
+      "document:02625",
       "document:02629"
     ],
-    "inference_effect": "مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال",
-    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "inference_effect": "استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى",
+    "dependent_review": "review/preliminaries-two-binding-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
