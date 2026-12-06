@@ -77,7 +77,7 @@ theorem deletion_is_contextual_expansion {Claim Rule Token : Type}
     ∀ (ctx : Claim → Prop) c,
       RankedUse (fun x => base x ∨ ctx x)
         premise result inputs output rank bound c →
-      PriorProof (fun x => base x ∨ ctx x) premise result c :=
+      WaslFasl.ArityAndErasureAudit.PriorProof (fun x => base x ∨ ctx x) premise result c :=
   erase_strictly_earlier bound certificates
 
 /-- D3 is witnessed on the actual eight proofs: each is clean, has no open
