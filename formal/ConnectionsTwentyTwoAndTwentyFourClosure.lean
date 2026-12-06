@@ -55,20 +55,22 @@ theorem type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable
     {Limit Readiness : Type}
     (l1 l2 : Limit) (r1 r2 : Readiness)
     (sameLimit : l1 = l2) (sameReadiness : r1 = r2) :
-    (l1, r1 : TypeQuiddityKey Limit Readiness) =
-      (l2, r2 : TypeQuiddityKey Limit Readiness) := by
+    ((l1, r1) : TypeQuiddityKey Limit Readiness) =
+      ((l2, r2) : TypeQuiddityKey Limit Readiness) := by
   cases sameLimit
   cases sameReadiness
   rfl
 
-theorem an_appearance_limit_alone_is_not_the_full_type_quiddity_key
+theorem an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key
     {Limit Readiness : Type}
-    (l : Limit) (r : Readiness) :
-    TypeQuiddityKey Limit Readiness :=
-  (l, r)
+    (l : Limit) (r1 r2 : Readiness) (different : r1 ≠ r2) :
+    ((l, r1) : TypeQuiddityKey Limit Readiness) ≠
+      ((l, r2) : TypeQuiddityKey Limit Readiness) := by
+  intro same
+  exact different (congrArg Prod.snd same)
 
 #print axioms type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable
-#print axioms an_appearance_limit_alone_is_not_the_full_type_quiddity_key
+#print axioms an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key
 
 end W24
 
