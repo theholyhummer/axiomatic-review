@@ -33,6 +33,16 @@ MANUAL={
     '791B3BEB': [(1,10)],
     '1A26E59C': [(1,6)],
     '6635F017': [(1,6)],
+    '013C0899': [
+        (1,134),(3,11),(5,9),(11,25),(13,20),(23,25),
+        (25,60),(27,41),(31,39),(33,35),(35,39),(41,60),(44,50),(52,60),(55,57),(57,60),
+        (60,74),(62,64),(64,67),(67,73),
+        (78,81),(85,92),
+        (94,104),(96,100),(102,104),
+        (104,118),(106,108),(108,112),(112,114),(114,118),
+        (118,126),(119,125),(121,123),
+        (126,134),(128,130),(130,134),
+    ],
 }
 
 def norm(s:str)->str:
@@ -187,10 +197,10 @@ def infer_scopes(lines, group_pid):
                 if a in refs or not refs:
                     if j+1<len(lines) and conclusionish(lines[j+1]['text']):
                         intervals.append((a,lines[j+1]['n']));closed.add(a);break
+        # Unresolved strong assumptions stay visually unscoped unless their
+        # discharge is explicit or has been manually read above.  A terminal
+        # conclusion alone is not enough to guess a Fitch boundary.
         if a in closed:continue
-        # common reductio shape: strong assumption + final derived conclusion
-        if conclusionish(lines[-1]['text']) and lines[-1]['n']>a:
-            intervals.append((a,lines[-1]['n']));closed.add(a)
 
     # local assumptions are only drawn if an explicit discharge matched them.
     intervals=sorted(set(intervals),key=lambda z:(z[0],-z[1]))
