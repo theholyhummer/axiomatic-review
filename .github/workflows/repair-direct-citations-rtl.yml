@@ -1,0 +1,61 @@
+name: Verify direct citations and RTL manuscript
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-direct-citations-rtl.yml'
+      - 'review/direct-citation-repair-candidates.json'
+      - 'scripts/apply_direct_citation_repair.py'
+      - 'scripts/screen_direct_citations.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reviewed-word-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0}
+      - name: Install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install lxml
+      - name: Verify and apply
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --hard origin/main
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/normalize_arabic_parentheses.py --test
+          sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          python3 scripts/apply_direct_citation_repair.py | tee review/direct-citation-repair-verification.txt
+          python3 scripts/screen_direct_citations.py | tee -a review/direct-citation-repair-verification.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('review/CONTINUATION.md')
+          s=p.read_text()
+          line='تحرير استنادات موضع الصورة: طُبقت 19 فقرة في وورد بعد فحص النواة ومطابقة المراسي، وفُحص اتجاه الأقواس في الحزمة وجُردت مواضع الاشتباه في الكتاب كله. لم يثبت الفحص الدلالي الشامل أو العرض البصري. [التقرير](direct-citation-repair.md).'
+          p.write_text(line+'\n\n'+s)
+          p=Path('review/accepted-edits.md')
+          p.write_text(p.read_text()+'\n\n## تحرير استنادات موضع الصورة\n\n'+line+'\n')
+          PY
+          git add -- edits/approved.json edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md review/accepted-edits.md review/direct-citation-repair-verification.txt review/direct-citation-rtl-audit.json review/direct-citation-screen.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Apply verified direct citations and RTL screening"
+          git push origin HEAD:refs/heads/main
