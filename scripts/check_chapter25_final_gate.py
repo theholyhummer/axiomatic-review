@@ -5,7 +5,7 @@ from zipfile import ZipFile
 from lxml import etree as E
 import json
 
-from apply_chapter25_full_closure import OPENING, CORE
+from apply_chapter25_full_closure import OPENING, CORE, P5_WRONG_CONTEXT
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/paragraphs.jsonl'
@@ -37,7 +37,10 @@ def txt(p):
 
 def check(path=ROOT/'edits/r2-reviewed.docx'):
     rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
-    source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'}
+    source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'
+            and not (P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1])}
+    removed={o['index']:o for o in rows if P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1]
+             and o.get('part')=='word/document.xml'}
     with ZipFile(path) as z:
         root=E.fromstring(z.read(DOC))
     by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
@@ -50,7 +53,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
         assert txt(by[pid])==value,(n,pid,txt(by[pid])[:180])
 
     objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
-    assert len(objections)==363,len(objections)
+    assert len(objections)==307,len(objections)
     local=duplicate_refs=0
     failures=[]
     for o in objections:
@@ -63,7 +66,14 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
         else:
             failures.append((o['index'],o['para_id'],t[:220]))
     assert not failures,failures[:20]
-    assert local+duplicate_refs==363
+    assert local+duplicate_refs==307
+
+    wrong_context_absent=[]
+    for n,o in removed.items():
+        if o.get('para_id') in by:
+            wrong_context_absent.append((n,o.get('para_id'),txt(by[o.get('para_id')])[:120]))
+    assert not wrong_context_absent,wrong_context_absent[:20]
+    assert len(removed)==304,len(removed)
 
     # Formal scope must cover every objection and every core target.
     scope=SCOPE.read_text(encoding='utf-8')
@@ -111,6 +121,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
       'cross_scope_duplicate_references':duplicate_refs,
       'formal_theorems':len(THEOREMS),
       'formal_objection_coverage':len(objections),
+      'removed_wrong_context_paragraphs':len(removed),
       'borderless_parallel_tables':target_tables,
       'table_paragraph_ids':len(table_pids),
       'status':'verified'
