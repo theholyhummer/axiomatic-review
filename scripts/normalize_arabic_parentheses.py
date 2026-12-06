@@ -243,8 +243,23 @@ def signature(raw):
         )
     return freeze(root)
 
+def first_signature_difference(a,b,path='root'):
+    if a[0]!=b[0]:return f'{path}: tag {a[0]!r} != {b[0]!r}'
+    if a[1]!=b[1]:return f'{path}/{a[0]}: attrs {a[1]!r} != {b[1]!r}'
+    if a[2]!=b[2]:return f'{path}/{a[0]}: text {a[2]!r} != {b[2]!r}'
+    if a[3]!=b[3]:return f'{path}/{a[0]}: tail {a[3]!r} != {b[3]!r}'
+    ca,cb=a[4],b[4]
+    if len(ca)!=len(cb):return f'{path}/{a[0]}: child-count {len(ca)} != {len(cb)}'
+    for i,(x,y) in enumerate(zip(ca,cb)):
+        d=first_signature_difference(x,y,f'{path}/{a[0]}[{i}]')
+        if d:return d
+    return None
+
 def verify(old,new):
-    assert signature(isolate_mixed_symbols(old))==signature(new), 'Non-directional Word XML changed'
+    a_sig=signature(isolate_mixed_symbols(old))
+    b_sig=signature(new)
+    if a_sig!=b_sig:
+        raise AssertionError('Non-directional Word XML changed: '+(first_signature_difference(a_sig,b_sig) or 'unknown structural difference'))
     assert transform(new)==new,'RTL transformation is not idempotent'
     a,b=ET.fromstring(old),ET.fromstring(new)
     assert [ET.tostring(x) for x in a.iter(M+'oMath')]==[ET.tostring(x) for x in b.iter(M+'oMath')]
