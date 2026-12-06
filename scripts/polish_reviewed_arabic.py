@@ -228,7 +228,11 @@ def patch(path,report_path=None):
                     # Idempotence is mandatory.
                     again={'changed_paragraphs':0,'changed_ids':[],'protected':0,
                            'residual_words':[],'misplaced_citations':[],'unbalanced_parentheses':[]}
-                    assert transform(new,again)==new,item.filename
+                    second=transform(new,again)
+                    if second!=new:
+                        rep['second_pass_changed_ids']=again['changed_ids']
+                        print('NON_IDEMPOTENT',item.filename,again['changed_ids'][:200])
+                        raise AssertionError((item.filename,'second-pass changes',again['changed_ids'][:200]))
                     reports[item.filename]=rep
                 else:
                     new=raw
