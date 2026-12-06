@@ -130,6 +130,10 @@ def patch(path):
     patch_intro_polish(path)
     from apply_preliminaries_one_exact_evidence import patch as patch_exact_evidence
     patch_exact_evidence(path)
+    from apply_preliminaries_objection_detail import patch as patch_preliminaries_objections
+    patch_preliminaries_objections(path)
+    from apply_additional_footnotes import patch as patch_additional_footnotes
+    patch_additional_footnotes(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
     from split_qabli_headings import patch as patch_qabli_headings
