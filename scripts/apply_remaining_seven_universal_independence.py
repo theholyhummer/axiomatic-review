@@ -26,15 +26,15 @@ def patch(path=REVIEWED):
   pid=r['para_id'];target=r['new_text'];assert r['locator']==f"document:{sp[pid].ordinal:05d}",pid
   node=next(p for p in root.iter(W+'p') if p.get(W14+'paraId')==pid);assert not list(node.iter(M+'oMath')),pid
   cur=ptext(current,cp[pid]);expected=ptext(lv,lp[pid])
-  if cur!=target:
-   assert norm(cur)==norm(expected),(pid,'current target differs from approved ledger',cur,expected)
-   cv=vals(current,cp[pid]);nz=[i for i,x in enumerate(cv) if x];assert nz;first=nz[0]
+  assert norm(cur)==norm(expected),(pid,'current target differs from approved ledger',cur,expected)
+  sv=vals(source,sp[pid]);cv=vals(current,cp[pid]);assert len(sv)==len(cv),(pid,'run-count drift')
+  desired=desired_values(sv,target,bool(r.get('toc_title')))
+  if cv!=desired:
    for i,(a,b) in enumerate(cp[pid].runs):
-    new=escape(target if i==first else '').encode('utf-8')
+    new=escape(desired[i]).encode('utf-8')
     if current[a:b]!=new:changes.append((a,b,new))
    changed.append(pid)
-  sv=vals(source,sp[pid]);sn=[i for i,x in enumerate(sv) if x];first=sn[0]
-  runs=[{'run':i+1,'old':x,'new':target if i==first else ''} for i,x in enumerate(sv) if x and x!=(target if i==first else '')]
+  runs=[{'run':i+1,'old':x,'new':desired[i]} for i,x in enumerate(sv) if x!=desired[i]]
   e=by.get(pid,{})
   e.update({'locator':r['locator'],'para_id':pid,'status':'approved','kind':'universal_claim_restoration','runs':runs,
    'evidence':list(dict.fromkeys([*(e.get('evidence') or []),r['locator'],'formal/RemainingSevenUniversalIndependence.lean','review/remaining-seven-universal-independence-final.md'])),
@@ -46,7 +46,14 @@ def patch(path=REVIEWED):
  rr=ET.fromstring(out);after={p.get(W14+'paraId'):ET.tostring(p) for p in rr.iter(W+'p') if p.get(W14+'paraId')}
  assert list(before)==list(after);cs=set(changed);assert all(before[k]==after[k] for k in before if k not in cs)
  texts={p.get(W14+'paraId'):''.join(t.text or '' for t in p.iter(W+'t')) for p in rr.iter(W+'p') if p.get(W14+'paraId')}
- assert all(texts[r['para_id']]==r['new_text'] for r in rec)
+ for r in rec:
+  txt=texts[r['para_id']]
+  if r.get('toc_title'):
+   assert norm(txt).startswith(norm(r['new_text'])),(r['para_id'],txt)
+   page=[x for x in vals(source,sp[r['para_id']]) if re.fullmatch(r'\\d+',x.strip())]
+   if page:assert page[-1] in txt,(r['para_id'],'TOC page result lost',page[-1],txt)
+  else:
+   assert txt==r['new_text'],(r['para_id'],txt,r['new_text'])
  for tag in (M+'oMath',W+'bookmarkStart',W+'bookmarkEnd',W+'sectPr',W+'fldChar',W+'instrText'):
   assert [ET.tostring(x) for x in root.iter(tag)]==[ET.tostring(x) for x in rr.iter(tag)],tag
  newledger=[];seen=set()
