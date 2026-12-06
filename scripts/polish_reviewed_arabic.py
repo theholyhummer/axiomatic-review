@@ -84,13 +84,13 @@ def polish_text(s):
     for a,b in PHRASES:
         s=re.sub(a,b,s)
     # Frequent conjunctional particles in this manuscript.
-    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])فان(?=\\s)', 'فإن', s)
-    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])وان(?=\\s)', 'وإن', s)
-    s=re.sub(r'(?<![\\w\\u0600-\\u06ff])ان(?=\\s+(?:كان|كانت|لم|قيل|ثبت|أريد|اريد|وجد|وجدت|صح|صحح|بطل|بطلت|تعذر|تعين|ظهر|حصل|وقع|فرض))', 'إن', s)
+    s=re.sub(r'(?<![\w\u0600-\u06ff])فان(?=\s)', 'فإن', s)
+    s=re.sub(r'(?<![\w\u0600-\u06ff])وان(?=\s)', 'وإن', s)
+    s=re.sub(r'(?<![\w\u0600-\u06ff])ان(?=\s+(?:كان|كانت|لم|قيل|ثبت|أريد|اريد|وجد|وجدت|صح|صحح|بطل|بطلت|تعذر|تعين|ظهر|حصل|وقع|فرض))', 'إن', s)
     # Repair logically reversed Arabic evidential parentheses only when their
     # content carries an unmistakable proof/citation cue.
     cue=r'(?:بالاستناد|استنادا|وهذا|هذا هو|حصر|فرض|المسلمة|القضية|الوصل|التعريف|الخطوة|الخطوات|المبرهنة)'
-    s=re.sub(r'\\)\\s*('+cue+r'[^()]{0,700})\\(', lambda m:'('+m.group(1).strip()+')', s)
+    s=re.sub(r'\)\s*('+cue+r'[^()]{0,700})\(', lambda m:'('+m.group(1).strip()+')', s)
     s=s.replace(',', '،').replace(';','؛')
     s=re.sub(r'\s+([،؛:.؟!])',r'\1',s)
     s=re.sub(r'([،؛:؟!])(?=[\u0600-\u06ff0-9٠-٩])',r'\1 ',s)
