@@ -109,8 +109,14 @@ def patch(path=REVIEWED):
     with ZipFile(SOURCE) as z:source=z.read(DOC)
     with ZipFile(path) as z:current=z.read(DOC)
     obs=observations(current)
+    existing_exact=sum(MARK in o['answer'] for o in obs if o.get('answer'))
+    existing_diff=sum(DIFF_MARK in plain(p) for p in ET.fromstring(current).iter(W+'p'))
     plans=exact_plan(obs)
-    assert len(plans)>=50,('cross-scope exact duplicates unexpectedly low',len(plans))
+    if not plans and existing_exact>=50 and existing_diff>=2:
+        REPORT.write_text(json.dumps({'exact_duplicate_references':existing_exact,'different_angle_notes':existing_diff,'changed':0,'records':[]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('Cross-scope objection audit already present:',existing_exact,'exact references;',existing_diff,'different-angle notes.')
+        return
+    assert len(plans)>=50,('cross-scope exact duplicates unexpectedly low',len(plans),existing_exact)
     current_by={o['pid']:o for o in obs}
     for pid,(prev_answer,prev_scope,note) in MANUAL.items():
         node=next((p for p in ET.fromstring(current).iter(W+'p') if p.get(W14+'paraId')==pid),None)
