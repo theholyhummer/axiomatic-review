@@ -15,9 +15,11 @@ theorem distinct_existences_give_distinct_broad_motion_occurrences
 
 theorem sharing_a_motion_kind_does_not_identify_motion_occurrences
     {Existence Kind : Type} {a b : Existence} (different : a ≠ b)
-    (kind : BroadMotionOccurrence Existence → Kind) :
-    ActualityOccurrence.mk a ≠ ActualityOccurrence.mk b :=
-  distinct_existences_give_distinct_broad_motion_occurrences different
+    (kind : BroadMotionOccurrence Existence → Kind)
+    (sameKind : kind (ActualityOccurrence.mk a) = kind (ActualityOccurrence.mk b)) :
+    ActualityOccurrence.mk a ≠ ActualityOccurrence.mk b := by
+  have _ := sameKind
+  exact distinct_existences_give_distinct_broad_motion_occurrences different
 
 theorem broad_motion_realization_is_the_same_existence_occurrence
     {Existence : Type} (e : Existence) :
