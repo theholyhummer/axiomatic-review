@@ -32075,7 +32075,7 @@
       {
         "run": 1,
         "old": "26 إذن ثبوت الاستعصاء المعياري غير متقوم بفعل الوعي الكلي (بالاستناد إلى الخطوة 24، الخطوة 25).",
-        "new": "٢٦ ما ثبت له أثر الفصل فله مادّة تعمل في التقويم، وقد عيّنت ١٧ جهة الاستعصاء على الحكم المفرد. وثبوت الأثر وحده يجامع قيام مادّته بقاعدة في الوعي الكلّيّ، كما في ١٣ (نتيجة، ١٣ و١٧ و٢٤ و٢٥)."
+        "new": "26 معيار الصدق سابق رتبة على فعل الحكم الصادق من جهة التصحيح لأن صدق الفعل يتوقف عليه بحسب م4 وم5 وت5"
       }
     ],
     "evidence": [
@@ -32083,17 +32083,28 @@
       "document:04822",
       "document:04829",
       "document:04830",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "document:04831",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04842",
     "para_id": "415468D4",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 إذن معيار الصدق في أحكام التحقق يستلزم ضرورة موجوداً أنطولوجياً خارج الوعي الكلي (بالاستناد إلى الخطوة 28، الخطوة 33، الخطوة 36، م2).",
+        "new": "37 إذن معيار الصدق في أحكام التحقق يستلزم موجودا أنطولوجيا خارج الوعي الكلي في جهة المعيارية مع بقاء فعل الحكم والوعي طريقا إلى إدراك الحكم لا مقوما لمعياره"
+      }
+    ],
     "evidence": [
       "document:04782",
       "document:04818",
@@ -32114,10 +32125,13 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_criterion_with_absent_total_awareness_refutes_constitution",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_total_material_with_different_verdict_refutes_determination",
       "review/foundation-cut-reconstruction.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -32153,7 +32167,7 @@
       {
         "run": 1,
         "old": "29 إن لم تنتهِ لم يتم قيام العرض الفعلي لأن تمام ما به قيامه لم يحصل؛ التسلسل والدور في توقف القيام محال (القضية 5)، فيلزم عرض قائم بالفعل ولا عرض قائم بالفعل (وهذا يخالف ت14، م1).",
-        "new": "٢٩ يثبت الحامل الاخير في صورتين مبرهنتين. الاولى اذا كانت علاقة القيام الفعلي حسنة التاسيس وكان كل موضوع فعلي اما قائما بنفسه او له موضوع فعلي سابق فتستخرج النهاية بالاستقراء على حسن التاسيس. والثانية اذا قدم قيام العرض بشهادة توليد فعلية من قائم بنفسه ونقلات قيام مستوفاة فيستخرج الاصل بالاستقراء على الشهادة. والقائمة المستوعبة المنتهية تحقق الصورة الاولى. اما حفظ كل قيام محلي مع سابق فعلي لكل حلقة فلا يكفي وشاهد ق٥ ١٧ يحقق ذلك بلا حامل اخير (ق٥ ١٧ و٢٤ و٣٠)."
+        "new": "29 وإن كان قائما بموضوع آخر فتمام قيام العرض الفعلي إما أن يقدم شهادة قوام منجزة تصل العرض بموضوعاته إلى أصل أو لا يقدمها حصر"
       }
     ],
     "evidence": [
@@ -32174,17 +32188,27 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04943",
     "para_id": "0D1AB480",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "32 إذن على كل تقدير يوجد جوهر (بالاستناد إلى الخطوة 21، الخطوة 22، الخطوة 23، الخطوة 24، الخطوة 25، الخطوة 26، الخطوة 27، الخطوة 28، الخطوة 29، الخطوة 30، الخطوة 31).",
+        "new": "32 إذن على كل تقدير يثبت للعرض المتحقق فعلا حامل ينتهي في تمام قيامه إلى قائم بنفسه وهو الجوهر"
+      }
+    ],
     "evidence": [
       "document:04932",
       "document:04933",
@@ -32204,10 +32228,13 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
       "review/chapter-one-foundations.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -32242,7 +32269,7 @@
       {
         "run": 1,
         "old": "18 هذا تسلسل في تمام ما به القوام وهو محال (وهذا يخالف م2).",
-        "new": "١٨ الموضوع المباشر يثبت من نفس نسبة قيام العرض. اما الحامل الاخير فيثبت اذا كانت علاقة القيام الفعلي حسنة التاسيس مع استيعاب كل موضوع بين القائم بنفسه والسابق الفعلي او اذا قدم القيام بشهادة توليد فعلية من قائم بنفسه. وفي غياب هذين الشرطين يحقق شاهد ق٥ ١٧ قياما محليا متتابعا بلا حامل اخير فلا يجوز استخراج النهاية من الفعلية وحدها (١٥–١٧ وق٧ ونصف ٢٩)."
+        "new": "18 هذا الأصل قائم بنفسه فهو جوهر حامل أخير بحسب ت1 وت8 ولا يتوقف الحكم على منع كل تسلسل لا نهائي خارج شهادة تمام القيام"
       }
     ],
     "evidence": [
@@ -32264,17 +32291,27 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:05026",
     "para_id": "76CFA376",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 إذن قيام العرض بموضوع مباشر يستلزم انتهاء قيامه إلى جوهر حامل أخير (بالاستناد إلى الخطوة 14، الخطوة 15، الخطوة 16، الخطوة 17، الخطوة 18).",
+        "new": "19 إذن قيام العرض بموضوع مباشر يستلزم عند تمام قيامه الفعلي انتهاء شهادة القيام إلى جوهر حامل أخير"
+      }
+    ],
     "evidence": [
       "document:05012",
       "document:05021",
@@ -32294,10 +32331,13 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
       "review/chapter-one-foundations.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -33159,24 +33199,35 @@
       {
         "run": 1,
         "old": "27 الثبوت غير المتقوم بفعل الوعي الحاكم هو التحقق الأنطولوجي الخارج عن الوعي بحسب ت12 (بالاستناد إلى ت12).",
-        "new": "٢٧ يُفصل اللاتقوّم بالحكم المفرد من عدم التقوّم بأيّ شرط من الوعي الكلّيّ. وربط الثاني باسم «الخارج الأنطولوجيّ» في ت١٢ يعيّن المراد إذا ثبتت جهته، وتقدّم أنّ الأوّل يجامع عمل قاعدة في الوعي الكلّيّ (خطوة، ١٣ و١٦ و٢٦، ت١٢)."
+        "new": "27 فعل الحكم نفسه داخل في الوعي الكلي الذي يضم أفعال الحكم التي يتكون منها ذلك الوعي فيكون الفعل سابقا رتبة على تمامه من جهة التركيب"
       }
     ],
     "evidence": [
       "document:04818",
       "document:04821",
       "document:04831",
-      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant"
+      "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
+      "document:04832",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04833",
     "para_id": "34890601",
     "status": "approved",
-    "kind": "original_claim_scope_restoration",
-    "runs": [],
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إذن معيار الصدق يستلزم تحققاً أنطولوجياً خارج الوعي (بالاستناد إلى الخطوة 26، الخطوة 27).",
+        "new": "28 وبحسب فرض 25 يكون الوعي الكلي سابقا رتبة على المعيار من جهة القوام"
+      }
+    ],
     "evidence": [
       "document:04818",
       "document:04831",
@@ -33194,10 +33245,13 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_criterion_with_absent_total_awareness_refutes_constitution",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_total_material_with_different_verdict_refutes_determination",
       "review/foundation-cut-reconstruction.md",
-      "review/proposition-original-claim-restoration.json"
+      "review/proposition-original-claim-restoration.json",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "حفظ منطوق الدعوى وعمومها ونقل تشخيص قصور البرهان خارج المتن دون استبدال المطلوب بنتيجة اخص",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -33209,7 +33263,7 @@
       {
         "run": 1,
         "old": "31 إن كان له ثبوت غير متقوم بفعل الوعي فهو الموجود الأنطولوجي بحسب ت13 (بالاستناد إلى ت13).",
-        "new": "٣١ إذا ثبت القيد الخارجيّ بالقوّة التي فُرضت في ٢٨، صحّ حمل الاسم الوارد في ت١٣. ويُعرف ثبوت القيد بالبرهان على استقلال حامل المعيار عن مجموع الوعي (خطوة، ٢٧–٣٠، ت١٣)."
+        "new": "31 وهذا دور قوامي صارم ترده القضية 5"
       }
     ],
     "evidence": [
@@ -33217,10 +33271,15 @@
       "document:04833",
       "document:04834",
       "document:04835",
-      "formal/BookProofs.lean#actual_application_exhibits_external_instance"
+      "formal/BookProofs.lean#actual_application_exhibits_external_instance",
+      "document:04836",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04838",
@@ -33231,7 +33290,7 @@
       {
         "run": 1,
         "old": "33 إذن يصح حمل الموجود الأنطولوجي عليه في رتبة البحث (بالاستناد إلى الخطوة 29، الخطوة 30، الخطوة 31، الخطوة 32).",
-        "new": "٣٣ يصحّ حمل «الموجود الأنطولوجيّ» حيث ثبت الحامل العينيّ بحسب ٢٨ و٣١. وأمّا ثبوت المعيار من جهة القاعدة في ١٣، فأثره ثابت في عمل تلك القاعدة (نتيجة، ١٣ و٢٨ و٣١ و٣٢)."
+        "new": "33 إذن ثبوت المعيار غير متقوم بالوعي الكلي من جهة المعيارية وهذا هو التحقق الأنطولوجي الخارج عن الوعي بحسب ت12"
       }
     ],
     "evidence": [
@@ -33240,10 +33299,15 @@
       "document:04836",
       "document:04837",
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
-      "formal/BookProofs.lean#actual_application_exhibits_external_instance"
+      "formal/BookProofs.lean#actual_application_exhibits_external_instance",
+      "document:04838",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير انتقال البرهان في الباب الأول وتتبع أثره في المسائل التابعة",
-    "dependent_review": "review/chapter-one-foundations.md#مراجعة-القضايا-١-إلى-١٠"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04839",
@@ -33254,7 +33318,7 @@
       {
         "run": 1,
         "old": "34 فرض كون معيار الصدق بنية ذاتية محضة للوعي بلا تحقق أنطولوجي خارج الوعي يستلزم أحد محالين: إما تقوم المعيار بفعل الوعي وعدم تقومه به وإما صدور أثر الفصل والاستعصاء من العدم المحض (بالاستناد إلى الخطوة 15، الخطوة 21).",
-        "new": "٣٤ اعتراض القانون الداخلي: يفرض المعترض ثبوت أثر الفصل في ١٣ مع انتفاء المرجع المستقل عن الوعي الكلّي. فإن اقتصرت مادّة البرهان على هذا الأثر، استوفى التقويم مادّتها وسلب نتيجتها، فيبطل استخراج الاستقلال الكلّي من أثر الفصل وحده (١١ و١٣ و٢٦ و٣٣ وم١)."
+        "new": "34 أثر الفصل بين الصدق والبطلان ثابت للمعيار من الخطوات 3 إلى 10 فلا يكون هذا الخارج عدما محضا"
       }
     ],
     "evidence": [
@@ -33265,10 +33329,14 @@
       "formal/BookProofs.lean#fixed_report_can_have_internal_truth_determinant",
       "formal/BookProofs.lean#the_same_internal_profile_can_leave_external_truth_open",
       "document:04839",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04840",
@@ -33279,7 +33347,7 @@
       {
         "run": 1,
         "old": "35 كلا المحالين باطلان بـ م1 وم3 (بالاستناد إلى م1، م3).",
-        "new": "٣٥ لنفرض أن المعيار سابق في رتبة القوام الصارم على فعل الحكم الصادق. فإمّا أن يتقوّم بعين ذلك الحكم فيتقدّم الحكم عليه، أو يرتفع هذا التقوّم. في الشق الأول يلزم بتعدّي القوام الصارم تقدّم المعيار على نفسه، وهو خلف ق٥. فيتعين الشق الثاني بالنسبة إلى عين فعل الحكم (ق٦، ٤١؛ ق٥، القسم الأول، ٣–٥)."
+        "new": "35 ما له ثبوت معياري غير متقوم بالوعي الكلي ويعمل في فصل الصدق عن البطلان يصح حمل الموجود الأنطولوجي عليه بحسب ت13"
       }
     ],
     "evidence": [
@@ -33293,10 +33361,13 @@
       "review/foundation-cut-reconstruction.md",
       "review/proposition-original-claim-restoration.json",
       "formal/BookProofs.lean",
-      "review/proposition-original-claim-restoration.md"
+      "review/proposition-original-claim-restoration.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -33308,7 +33379,7 @@
       {
         "run": 1,
         "old": "36 إذن فرض الخلف باطل (بالاستناد إلى الخطوة 11، الخطوة 34، الخطوة 35).",
-        "new": "٣٦ وفي جهة الوعي الكلّي، لنفرض تحقق المعيار في مورد رفع مجموع الوعي. فإن قيل بتقوّمه بالمجموع لزم ارتفاع عين المعيار في المورد نفسه بمقتضى ت٥، مع ثبوته فيه من الفرض. فينتفي التقوّم في هذا المورد ويثبت استقلال أصل التحقق بحسب ت١٢ (١٥ و٢٥ و٣٥ وت٥ وم١)."
+        "new": "36 ففرض كون معيار الصدق بنية متقومة بتمام الوعي الكلي باطل بالدورة القوامية المتقدمة"
       }
     ],
     "evidence": [
@@ -33320,10 +33391,13 @@
       "review/listed-revision.md",
       "review/proposition-original-claim-restoration.json",
       "formal/BookProofs.lean",
-      "review/proposition-original-claim-restoration.md"
+      "review/proposition-original-claim-restoration.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "استعادة اصلاحات داخلية مبرهنة مع إبقاء منطوق القضايا وعمومها بلا تقييد",
-    "dependent_review": "review/proposition-original-claim-restoration.md",
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -45737,7 +45811,7 @@
       {
         "run": 1,
         "old": "30 إذن تنتهي إلى قائم بنفسه (بالاستناد إلى الخطوة 28، الخطوة 29، فرض الخلف لنقيض المطلوب).",
-        "new": "٣٠ يثبت من القيام موضوع العرض المباشر. ويثبت بلوغ قائم بنفسه حامل اخير عند تحقق احد شرطي ٢٩. اما مع الروابط المحلية وحدها فيبقى الموضوع المباشر ثابتا ولا يلزم الحامل الاخير (٢٨ و٢٩ وق٥ ١٧)."
+        "new": "30 إذا قدمت الشهادة استخرجت القضية 5 منها أصلا قائما لا يستمد قيامه من حلقة أسبق في تمام تلك الشهادة"
       }
     ],
     "evidence": [
@@ -45751,10 +45825,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:15843",
@@ -54229,7 +54307,7 @@
       {
         "run": 1,
         "old": "ت12",
-        "new": "ت١٢* التحقق الخارج عن فعل الحكم: ثبوت جهة لا يتقوّم ثبوتها المعياري بعين ذلك الفعل. والتحقق الأنطولوجي الخارج عن الوعي الكلي: ثبوت جهة في نفس الأمر لا يتقوّم أصل تحققها بالوعي الكلي. يثبت اللاتقوّم في كل من الجهتين عند تحقق الثابت في مورد معتبر مع رفع المقوّم المفروض؛ إذ يلزم على فرض التقوّم ارتفاع الثابت بت٥ مع حفظ ثبوته في المورد (م١ وت٥). ويختلف محل الرفع في الحدّين."
+        "new": "ت12* التحقق الأنطولوجي الخارج عن الوعي هو ثبوت جهة معيارية لا يكون الوعي الكلي بما يشتمل عليه من أفعال الحكم تمام ما به قوامها في جهة المعيارية. فإذا كان معيار الصدق سابقا رتبة على فعل الحكم وكان فعل الحكم داخلا في تمام الوعي الكلي امتنع أن يعود الوعي الكلي مقوما لذلك المعيار لأن ذلك يغلق دورة قوامية في عين الجهة"
       },
       {
         "run": 2,
@@ -54246,10 +54324,14 @@
       "document:04803",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04804",
@@ -54260,7 +54342,7 @@
       {
         "run": 1,
         "old": "ت13",
-        "new": "ت١٣* الموجود الأنطولوجي الخارج عن الوعي الكلي: ما تحقّق في نفس الأمر واستقلّ أصل تحقّقه عن الوعي الكلي بحسب ت١٢. وتعيين الحدّ يضبط المحمول، وتحقّق المصداق يثبت من عين مادّة تطبيقه: فرض التقوّم مع حفظ الثبوت عند رفع الكلي يوجب ثبوت الموضوع وسلبه في عين الجهة (ت٥ وت١٢ وم١)."
+        "new": "ت13* الموجود الأنطولوجي في هذا البحث هو ما له ثبوت معياري لا يكون تمام الوعي الكلي مقوما له في جهة التصحيح مع ثبوت أثره في فصل الصدق عن البطلان"
       },
       {
         "run": 2,
@@ -54277,10 +54359,14 @@
       "document:04804",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04819",
@@ -54312,17 +54398,21 @@
       {
         "run": 1,
         "old": "25 إن كان متقوماً بفعل الوعي الكلي عاد المعيار قابلاً للتبدل به لأنَّ المتقوم بالفعل يتبع جهة قوامه (بالاستناد إلى ت5)، فيلزم قبوله التبدل وقد ثبت عدم قبوله (بالاستناد إلى الخطوة 16)، (وهذا يخالف م1).",
-        "new": "٢٥ التقوّم بالوعي الكلي يستلزم ارتفاع المتقوّم بارتفاعه في عين جهة القوام. ولو حُفظ المعيار في مورد رفع الكلي لثبت المعيار وسُلب فيه بعينه. وأما ثبات المعيار مع تبدل التقرير المفرد في ١٣ فموضوعه التقرير، ويظل الفرق بين الموردين محفوظًا (ت٥، ١٥ و١٦، م١)."
+        "new": "25 لنفرض أن الوعي الكلي تمام ما به قوام معيار الصدق في هذا الحكم"
       }
     ],
     "evidence": [
       "document:04830",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.total_withdrawal_refutes_dependence",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.insufficient_act_can_remain_a_necessary_condition",
-      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence"
+      "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تحرير الانتقال في عين جهته مع حفظ المطلوب الأصلي، بحسب التحقيق وصورنته؛ لا يثبت هذا التحرير وحده عموم المطالب المفتوحة",
-    "dependent_review": "review/foundational-reconstruction-q75.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04845",
@@ -54738,7 +54828,7 @@
       {
         "run": 1,
         "old": "ت14 التعريف غير مثبت سابقاً وسيثبت بالخلف: التسلسل والدور محال (القضية 5)، والتسلسل القيامي الباطل هو توقف قيام موجود فعلي على موضوع ثم توقف ذلك الموضوع من جهة تمام القيام على موضوع آخر بلا نهاية وإثبات بطلانه: لنفرض عرضاً قائماً بالفعل ولا تمام لما به قيامه، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون قيامه تاماً الآن أو غير تام، (حصر). فإن كان تاماً فقد حصل منتهى ما به القيام، وإن لم يكن تاماً لم يكن قائماً بالفعل (بالاستناد إلى ت12، ت13) فيلزم قائم بالفعل ولا قائم بالفعل (وهذا يخالف م1).",
-        "new": "ت١٤* التسلسل القيامي هو امتداد قيام كل موضوع بموضوع قبله في عين جهة القوام بلا حامل اخير. مجرد تحقق الروابط المحلية لا يبطل هذه الصورة. ويثبت الحامل الاخير اذا كانت علاقة القيام الفعلي حسنة التاسيس مع استيعاب كل موضوع بين القائم بنفسه والسابق الفعلي او اذا كان القيام معطى بشهادة توليد فعلية من قائم بنفسه. والقائمة المستوعبة المنتهية حالة خاصة من الشرط الاول (ق٥ ١٧ و٢٤ و٣٠)."
+        "new": "ت14* التسلسل القيامي الباطل هنا سلسلة موضوعات يدعى أنها تستوفي تمام ما به قيام عرض متحقق بالفعل مع كون كل حلقة قائمة بما قبلها وسلب كل قائم بنفسه من تمام السلسلة. ولأن الدعوى دعوى تمام قيام فعلي منجز فهي شهادة قوام منجزة بالمعنى الذي تعمل فيه القضية 5 فتستخرج أصلا من تمام الشهادة ولا تبطل السلسلة لمجرد لا نهايتها"
       }
     ],
     "evidence": [
@@ -54749,10 +54839,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04921",
@@ -70180,7 +70274,7 @@
       {
         "run": 1,
         "old": "م5 التسلسل والدور محال ",
-        "new": "م٥ الدور القوامي الصارم محال. واما انتهاء التسلسل القيامي فيثبت عند حسن تأسيس علاقة القيام مع استيعاب الاصل والسابق او عند قيام شهادة توليد فعلية من حامل قائم بنفسه بحسب ق٥ ٣٠."
+        "new": "م5 الدور القوامي الصارم في عين الجهة محال بالقضية 5 والسلسلة القيامية لا ترد لمجرد لا نهايتها وإنما ترد إذا ادعي أنها تمام ما به قيام موجود متحقق بالفعل بشهادة قوام منجزة مع سلب كل أصل قائم بنفسه"
       },
       {
         "run": 2,
@@ -70204,10 +70298,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04990",
@@ -70218,7 +70316,7 @@
       {
         "run": 1,
         "old": "م2 التسلسل والدور محال ",
-        "new": "م٢ الدور القوامي الصارم محال. وانتهاء التسلسل القيامي يحتاج حسن التاسيس مع استيعاب الاصل والسابق او شهادة توليد فعلية من اصل بحسب ق٥ ٣٠."
+        "new": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية 5 ولا يرد امتداد سلسلة القيام لمجرد لا نهايتها وإنما يرد ادعاؤها تمام ما به قيام عرض متحقق بشهادة منجزة مع سلب كل أصل"
       },
       {
         "run": 2,
@@ -70242,10 +70340,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04993",
@@ -70302,7 +70404,7 @@
       {
         "run": 1,
         "old": "ت8* الجوهر الحامل الأخير: قائم بنفسه تنتهي إليه سلسلة قيام العرض، لنفرض انتهاءَ قيامِ العرضِ إلى ما ليسَ قائماً بنفسِهِ، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون قائماً بغيره فيتسلسل أو ينتهي إلى قائم بنفسه، (حصر). فإن كان قائماً بغيرِهِ طلبَ ما يقومُ بهِ، وإن لم ينتهِ لزمَ تسلسلٌ في تمامِ القيامِ (وهذا يخالف م2)، وإن انتهى إلى قائمٍ بنفسِهِ ثبتَ الجوهرُ الحاملُ الأخيرُ (بالاستناد إلى ت8).",
-        "new": "ت٨* الجوهر الحامل الاخير قائم بنفسه تنتهي اليه سلسلة قيام العرض متى ثبت انتهاء المسار. ويثبت الانتهاء في هذا الباب بحسن تاسيس علاقة القيام الفعلي مع استيعاب كل موضوع بين القائم بنفسه والسابق او بشهادة توليد فعلية من قائم بنفسه. ولا يدخل مجرد وجود موضوع سابق لكل حلقة في هذا الحد (م٢ وق٧ ونصف ٢٩)."
+        "new": "ت8* الجوهر الحامل الأخير هو القائم بنفسه الذي تستخرجه شهادة تمام قيام العرض الفعلي عند تتبع علاقة القيام. إذا كانت الشهادة منجزة استخرجت أصلا بالقضية 5 وإذا لم تكن منجزة لم تثبت دعوى تمام القيام ولا يحتاج الحد إلى منع كل سلسلة لا نهائية"
       }
     ],
     "evidence": [
@@ -70311,10 +70413,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:05006",
@@ -70325,7 +70431,7 @@
       {
         "run": 1,
         "old": "ت10* العرض القائم بالجوهر: العرض من حيث انتهاء قيامه إلى جوهر حامل أخير، لنفرض عرضاً لا ينتهي قيامُهُ إلى جوهرٍ، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يتسلسل أو يقوم بنفسه أو ينتهي إلى جوهر، (حصر). فإن كان لا يزالُ قائماً بغيرِهِ بلا نهايةٍ لزمَ تسلسلٌ في تمامِ القيامِ (وهذا يخالف م2)، وإن قامَ بنفسِهِ صارَ جوهراً، وإن انتهى إلى جوهرٍ ثبتَ الحدُّ (بالاستناد إلى ت10).",
-        "new": "ت١٠* العرض القائم بالجوهر هو العرض من حيث ثبوت مسار قيام ينتهي الى جوهر حامل اخير. وجود هذا المسار المنتهي مادة زائدة على مجرد قيام العرض بموضوع مباشر ويثبت بشروط ت٨ وق٧ ونصف ٢٩."
+        "new": "ت10* العرض القائم بالجوهر هو العرض من حيث انتهاء تمام شهادة قيامه الفعلي إلى قائم بنفسه. الموضوع المباشر قد يكون عرضا آخر أما الحامل الأخير فيثبت من أصل شهادة القوام المنجزة بحسب القضية 5"
       }
     ],
     "evidence": [
@@ -70334,10 +70440,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7Final.distinct_bearers_do_not_multiply_the_common_referent",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.well_founded_support_reaches_terminal_bearer",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal.generated_support_reaches_terminal_basis",
-      "review/chapter-one-foundations.md"
+      "review/chapter-one-foundations.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
-    "dependent_review": "review/q7-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:18895",
@@ -70821,7 +70931,7 @@
       {
         "run": 1,
         "old": "م6 التسلسل والدور محال ",
-        "new": "م٦ الدور القوامي الصارم محال. ولا يستعمل هنا منع التسلسل المطلق؛ ويثبت الوصول إلى أصل عند حسن تأسيس علاقة التوقف المستوفية أو بشهادة توليد فعلية بحسب ق٥ ٣٠."
+        "new": "م6 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وإذا ادعيت سلسلة بلا أصل أنها تمام ما به القوام المنجز جرى عليها حكم القسم الثاني من القضية 5 ولا يستعمل هنا منع كل ترتيب لا نهائي"
       },
       {
         "run": 2,
@@ -70844,10 +70954,14 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.report_independence_does_not_force_total_awareness_independence",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_criterion_with_absent_total_awareness_refutes_constitution",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q74Final.preserved_total_material_with_different_verdict_refutes_determination",
-      "review/foundation-cut-reconstruction.md"
+      "review/foundation-cut-reconstruction.md",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
     ],
-    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
-    "dependent_review": "review/q74-final-resolution.md"
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02933",
@@ -108176,6 +108290,204 @@
     ],
     "inference_effect": "اعادة بناء الوصل 23 على حصر وظائف الموضوع واغلاق الانفراد الهيولاني بلا جعل الهيولى موضوع قيام",
     "dependent_review": "review/connection-twenty-three-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:05024",
+    "para_id": "052C2475",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 إن لم ينته فقيام العرض الفعلي يتوقف على موضوع وقيام الموضوع على موضوع آخر بلا تمام في ما به القيام (بالاستناد إلى ت8).",
+        "new": "17 وإن كانت هناك شهادة قوام منجزة لتمام قيام العرض استخرجت القضية 5 منها أصلا لا يقوم في تمام تلك الشهادة بموضوع أسبق"
+      }
+    ],
+    "evidence": [
+      "document:05024",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04837",
+    "para_id": "70E0230A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "32 إن لم يكن له ثبوت عاد عدماً محضاً وقد بطل صدور الفصل والاستعصاء من العدم (بالاستناد إلى الخطوة 21، الخطوة 22).",
+        "new": "32 فبطل كون الوعي الكلي تمام ما به قوام معيار الصدق"
+      }
+    ],
+    "evidence": [
+      "document:04837",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04939",
+    "para_id": "04CDA4D3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إن كان قائماً بموضوع آخر فإما تنتهي سلسلة ما به القيام إلى قائم بنفسه أو لا تنتهي (حصر) (بالاستناد إلى م2).",
+        "new": "28 إن كان موضوع العرض قائما بنفسه فهو الجوهر الحامل بحسب ت11"
+      }
+    ],
+    "evidence": [
+      "document:04939",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04829",
+    "para_id": "3D877D1C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 هذا الثبوت إما متقوم بفعل الوعي الكلي أو غير متقوم به، (حصر) (بالاستناد إلى م2).",
+        "new": "24 هذا الثبوت إما أن يكون الوعي الكلي تمام ما به قوامه في جهة المعيارية أو لا يكون حصر"
+      }
+    ],
+    "evidence": [
+      "document:04829",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04835",
+    "para_id": "40BA2816",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 هذا التحقق إما له ثبوت غير متقوم بفعل الوعي أو لا ثبوت له، (حصر) (بالاستناد إلى م2).",
+        "new": "30 ومن 28 و29 يلزم سبق المعيار لنفسه في عين جهة القوام"
+      }
+    ],
+    "evidence": [
+      "document:04835",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:05023",
+    "para_id": "4EB4B261",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 إن انتهى إلى قائم بنفسه ثبت الجوهر الحامل الأخير (بالاستناد إلى ت8).",
+        "new": "16 إن كان قائما بنفسه ثبت الجوهر الحامل الأخير بحسب ت1 وت8"
+      }
+    ],
+    "evidence": [
+      "document:05023",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04942",
+    "para_id": "00C7D3F3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 القائم بنفسه جوهر (بالاستناد إلى ت11).",
+        "new": "31 وهذا الأصل القائم بنفسه جوهر بحسب ت11 وإذا لم تقدم شهادة تامة لم يثبت تمام قيام العرض المفروض بالفعل بحسب ت12 وت13 وت14"
+      }
+    ],
+    "evidence": [
+      "document:04942",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:05022",
+    "para_id": "38D49714",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 موضوع العرض إما ينتهي في قيامه إلى قائم بنفسه أو لا ينتهي، (حصر).",
+        "new": "15 موضوع العرض إما أن يكون قائما بنفسه أو أن يكون قيام العرض الفعلي مستوفى بشهادة قوام منجزة تمر بموضوعات قائمة بغيرها حصر"
+      }
+    ],
+    "evidence": [
+      "document:05022",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04834",
+    "para_id": "07B83446",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29 لنفرض أنَّ هذا التحقق لا يصح تسميته موجوداً أنطولوجياً في رتبة البحث، (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "29 من 26 و27 ينتج بالتعدي أن المعيار سابق رتبة على الوعي الكلي"
+      }
+    ],
+    "evidence": [
+      "document:04834",
+      "formal/Q7Q74FullClosure.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
