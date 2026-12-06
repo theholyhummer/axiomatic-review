@@ -134,6 +134,8 @@ def patch(path):
     patch_preliminaries_objections(path)
     from apply_additional_footnotes import patch as patch_additional_footnotes
     patch_additional_footnotes(path)
+    from apply_chapter25_full_closure import patch as patch_chapter25_closure
+    patch_chapter25_closure(path)
     from apply_cross_scope_objection_refs import patch as patch_cross_scope_objections
     patch_cross_scope_objections(path)
     from apply_obligations_final_closure import patch as patch_obligations_final_closure
@@ -152,6 +154,8 @@ def patch(path):
     patch_notice_weight(path)
     from bold_shared_explanatory_rows import patch as patch_shared_bold
     patch_shared_bold(path)
+    from apply_chapter25_borderless import patch as patch_chapter25_borderless
+    patch_chapter25_borderless(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
