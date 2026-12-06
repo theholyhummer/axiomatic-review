@@ -136,8 +136,9 @@ def main():
     p=ROOT/'review/open-issues.md'; text=p.read_text(encoding='utf-8')
     lines=text.splitlines()
     removed=[x for x in lines if x.startswith('| الوصل 10 |')]
-    assert len(removed)==1
-    p.write_text('\n'.join(x for x in lines if not x.startswith('| الوصل 10 |'))+'\n',encoding='utf-8')
+    assert len(removed) <= 1
+    if removed:
+        p.write_text('\n'.join(x for x in lines if not x.startswith('| الوصل 10 |'))+'\n',encoding='utf-8')
 
     p=ROOT/'review/accepted-edits.md'; text=p.read_text(encoding='utf-8').rstrip()
     marker='## اغلاق الوصول 5 الى 10'
