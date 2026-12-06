@@ -98324,12 +98324,12 @@
     "locator": "document:11462",
     "para_id": "77C647AA",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "35 اذن إمكان الوجود في هذا الباب باطل الأقسام ويبقى إمكان الظهور فقط (بالاستناد إلى الخطوات 27 إلى 34).",
-        "new": "35 لم يبطل الحصر الامكان الجهوي المثبت في القضية 9 بوصفه معقولا ثانيا منتزعا من مفهوم ملحوظ بالقياس الى الوجود والعدم. الذي بطل في 28 الى 34 هو جعله عين امكان الظهور او جهة قائمة في ذات الماهية او قوة وجودية خارجية او لفظا بلا جهة. لذلك لا تثبت من هذا القسم وحده كلية نفي امكان الوجود ما دام فرع المعقول الثاني محفوظا بمادته في القضية 9"
+        "new": "35 اذن فروع امكان الوجود القائم في ذات الماهية باطلة جميعا وفرع القضية 9 لا يناقض النتيجة لانه معقول ثان حكمي خارج عن دعوى الجهة الوجودية الذاتية وتبقى القوة الحقيقية التي يعمل بها هذا الوصل امكان الظهور بحسب الخطوات 27 الى 34"
       }
     ],
     "evidence": [
@@ -98339,8 +98339,8 @@
       "formal/W12Q9BranchRepair.lean",
       "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100606,12 +100606,12 @@
     "locator": "document:11573",
     "para_id": "3C1FC955",
     "status": "approved",
-    "kind": "connections_11_13_repair",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "وكل عبارة شرط الوجود في",
-        "new": "وكل عبارة شرط الوجود في الوصل 10 وما بعده تفصل بحسب الجهة فان كان المراد اصل وجود الذات فلا تجعل الهيولى شرطا له وان كان المراد تحقق القابل بما هو قابل للحد او الصورة او الحركة فشرطيتها في هذه الجهة هي التي برهنها القسم الثاني من الوصل 11 ثم يفصل هذا الوصل امكان الظهور عن امكان وجود الذات"
+        "new": "وعبارة شرط الوجود في الوصل 10 تبقى على منطوقها الاصلي الذي يجعل الهيولى شرطا سابقا لوجود الشيء ولا يحولها هذا التنبيه الى مجرد شرط للطرف المحكوم به. ما ثبت في جهة القبول نتيجة جزئية صحيحة ولا يغلق الدعوى الوجودية الكلية حتى يقوم جسرها المستقل"
       },
       {
         "run": 2,
@@ -100647,10 +100647,12 @@
     "evidence": [
       "document:11573",
       "formal/ConnectionsElevenThirteenRepair.lean",
-      "review/connections-eleven-thirteen-repair.md"
+      "review/connections-eleven-thirteen-repair.md",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
-    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100977,12 +100979,12 @@
     "locator": "document:11568",
     "para_id": "7D829C1D",
     "status": "approved",
-    "kind": "connections_11_13_repair",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "بناءً على ما تقرر في",
-        "new": "بناء على ما تقرر في الوصل 11 من افتراق الظهور عن اصل وجود الذات ومن كون الهيولى شرط تمام الظهور والتعين من جهة القبول والحد يضبط ما ورد في الوصول السابقة بحسب جهة الحكم ولا تحمل شرطية القبول على اصل وجود الذات"
+        "new": "هذا التنبيه يميز معنى اللفظ في موضع استعماله ولا ينسخ دعوى سابقة ولا يغير موضوعها او محمولها او كمها او مجالها او جهتها او قوتها. وكل دعوى سابقة تبقى على عنوانها ومنطوقها حتى يثبت عين ذلك المنطوق ببرهانه"
       },
       {
         "run": 2,
@@ -101008,10 +101010,12 @@
     "evidence": [
       "document:11568",
       "formal/ConnectionsElevenThirteenRepair.lean",
-      "review/connections-eleven-thirteen-repair.md"
+      "review/connections-eleven-thirteen-repair.md",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
-    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -102551,6 +102555,1085 @@
     ],
     "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
     "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11575",
+    "para_id": "63F7A92B",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض أن استعمال ",
+        "new": "1 لنفرض ان توضيح معنى لفظ في استعمال محلي يجيز استبدال دعوى سابقة بدعوى تختلف عنها في احد عناصر منطوقها"
+      },
+      {
+        "run": 2,
+        "old": "الوصول",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " السابقة لا يصح إلا بعد حسم اللفظ من البداية بكونه وجوداً أو ظهوراً (فرض خلف)",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11575",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11591",
+    "para_id": "22640C93",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17",
+        "new": "17 الوصل 8.5 يبقى على دعوى وحدة الهيولى الاولى بالعدد كما صرح عنوانه ولا يجوز استبدالها بوحدة جهة القبول او بوحدة موضوع اعتباري. ما ثبت من هذه الصور الاضعف يبقى نتيجة جزئية ولا يغلق دعوى الوحدة العددية"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 8.5 نتيجته وحدة الهيولى من جهة القبول الأول قبل المميز، وهذا محفوظ لأن الوحدة هناك وحدة موضوع القبول لا وحدة الموجودات العينية",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11591",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11587",
+    "para_id": "262A6ACB",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 لنفرض أن هذا القانون يغير نتائج الواصل السابقة (فرض خلف)",
+        "new": "13 لنفرض ان هذا التنبيه يغير نتائج الوصول 7 او8 او8.5 او10 او11"
+      }
+    ],
+    "evidence": [
+      "document:11587",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11594",
+    "para_id": "6FBEE540",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 إذن القانون لا يغير نتيجة",
+        "new": "20 اذن التنبيه لا يغير نتائج هذه الوصول ولا يغلق ما بقي منها بل يمنع الاشتراك في اللفظ عند فحص كل برهان على منطوقه"
+      },
+      {
+        "run": 2,
+        "old": " إنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يضبط جهة حملها",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11594",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11576",
+    "para_id": "2F21BF99",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 الحسم الابتدائي إما ببرهان سابق وإما بلا برهان (حصر)",
+        "new": "2 الاختلاف اما في مجرد تعيين مرجع لفظ مع حفظ الموضوع والمحمول والكم والمجال والجهة والقوة او في واحد من هذه العناصر حصر"
+      }
+    ],
+    "evidence": [
+      "document:11576",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11600",
+    "para_id": "2DA6D674",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26 لفظ الصورة قُيد بحال محمول رفعاً أو حصولاً لا بصورة نوعية تامة",
+        "new": "26 لفظ الصورة يعين هل المراد حال محمول او صورة نوعية او حد مخصوص بحسب تعريف الموضع ولا يسقط القيد من غير دليل"
+      }
+    ],
+    "evidence": [
+      "document:11600",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11602",
+    "para_id": "1DCC9C4D",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 فكل جهة خلل مسدودة بقيدها",
+        "new": "28 فكل اشتراك لفظي يعالج بتعيين المرجع والجهة مع حفظ منطوق القضية التي ورد فيها"
+      }
+    ],
+    "evidence": [
+      "document:11602",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11574",
+    "para_id": "2A7BA1B7",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "برهان صحة هذا القانون:",
+        "new": "برهان ان ضبط اللفظ لا يغير الدعوى"
+      }
+    ],
+    "evidence": [
+      "document:11574",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11578",
+    "para_id": "3028C570",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 وإن كان بلا برهان لزم ترجيح أحد الطرفين بلا مميز",
+        "new": "4 وان تغير الموضوع او المحمول او الكم او المجال او الجهة او القوة صارت الصيغة دعوى اخرى ولا تقوم دليلا على الدعوى الاصلية بمجرد الاشتراك في بعض الالفاظ"
+      }
+    ],
+    "evidence": [
+      "document:11578",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11580",
+    "para_id": "3D7EC992",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "6 وهذا محال بما ثبت من لزوم جهة التعيين في الحكم",
+        "new": "6 فاستبدالها بصيغة اخص او اضعف لا يحقق المطلوب وان صحت الصيغة الجديدة في نفسها"
+      }
+    ],
+    "evidence": [
+      "document:11580",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11592",
+    "para_id": "73431A8C",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18",
+        "new": "18 الوصل 10 يبقى على دعوى شرطية الهيولى لوجود الشيء بحسب عنوانه ولا يجوز تحويلها الى شرطية جهة القبول فقط. نتيجة جهة القبول محفوظة بقدرها ويحتاج العموم الوجودي جسره الخاص"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 10 نتيجته تُقرأ بعد هذا القانون شرطية صلوح الطرف المحكوم به، ثم يأتي",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 11 و12 فيضبطانها بظهور الموجود والحكم الوجودي لا بوجود الذات من حيث هي",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11592",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11584",
+    "para_id": "5B71A1F2",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "10 هذه المعاني تثبت بطرف حكم صالح للحمل من غير احتياج إلى إثبات وجود عيني مستقل ولا ظهور تام مخصوص",
+        "new": "10 اغلاق العنوان الاقوى يطلب برهان تلك القيود نفسها مع الموضوع والمحمول والكم والجهة المصرح بها"
+      }
+    ],
+    "evidence": [
+      "document:11584",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11590",
+    "para_id": "387CAF76",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16",
+        "new": "16 الوصل 8 يبقى على دعواه الاصلية في حد تعلقات قبول الهيولى ولا يحول هذا التنبيه مقدار نتيجته"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 8 نتيجته نفي الحد الذاتي المانع عن تعلقات قبول الهيولى، وهذا محفوظ قبل الحسم بين الوجود والظهور",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11590",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11593",
+    "para_id": "705E6112",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19",
+        "new": "19 الوصل 11 يبقى على دعواه الاصلية في شرط الظهور والشرط السلبي لجعل الموجود موجودا ولا يجوز ان يجعل هذا التنبيه الشق الظهوري بديلا عن الشق الوجودي"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 11 نتيجته ثابتة بنفسها وهي افتراق الظهور عن التشخص، وكون الهيولى شرطاً سلبياً للظهور والتشخص لا شرطاً لوجود الذات",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11593",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11585",
+    "para_id": "315EA625",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "11 فالمعنى المحايد كافٍ في إنتاج تلك النتائج",
+        "new": "11 فصحة المعنى المحايد لا تستلزم صحة كل دعوى اقوى تشتمل عليه"
+      }
+    ],
+    "evidence": [
+      "document:11585",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11606",
+    "para_id": "6CF7A142",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "إذن",
+        "new": "اذن"
+      }
+    ],
+    "evidence": [
+      "document:11606",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11598",
+    "para_id": "26086D40",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "24 لفظ الظهور قُيد بكونه ظهوراً أدنى مصححاً للموضوعية لا ظهوراً تاماً إلا ببرهان",
+        "new": "24 لفظ الظهور تعين رتبته من مستند الحكم بين ظهور ادنى وظهور تام ولا يستعمل احدهما بديلا عن الاخر"
+      }
+    ],
+    "evidence": [
+      "document:11598",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11569",
+    "para_id": "16ABF288",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل لفظ وجود أو ظهور ورد في مباحث القابلية والهيولى والإمكان قبل هذا الوصل لا يُحمل ابتداءً على وجود عيني مستقل ولا على ظهور تام مخصوص،",
+        "new": "لفظ الوجود او الظهور اذا احتمل في فقرة محلية اكثر من جهة تعين جهته من مستند تلك الفقرة وسياق البرهان. ضبط الاستعمال المحلي لا يبدل عنوان المبرهنة ولا يحمل الوجود العيني على الثبوت الحكمي ولا الثبوت الحكمي على الوجود العيني من غير رابط"
+      },
+      {
+        "run": 2,
+        "old": " وأنما ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يُحمل على طرف الحكم من حيث صلوح الموضوع لأن يتعلق به حكم وجودي أو عدمي بعد تحقق أدنى موضوعيته، وهذا القدر يصح في بداية البحث أن يُعبر عنه بلفظ الطرف المحكوم به، أو الوجود المحمول في الحكم، أو الظهور من جهة القبول، أو الثبوت الرتبي لموضوع الحكم، ولا يترجح واحد من هذه الوجوه قبل الحصر والبرهان لأن الترجيح بلا مميز حكم بلا معيار.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11569",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11586",
+    "para_id": "17189C21",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "12 إذن دعوى عدم صلاحيته باطلة",
+        "new": "12 اذن لا يستعمل المعنى المحايد بديلا عن برهان العنوان الاصلي"
+      }
+    ],
+    "evidence": [
+      "document:11586",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11604",
+    "para_id": "667BDF0C",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "30 وهذا محال",
+        "new": "30 لذلك لا تعتمد صيغة اخص او اضعف شهادة اغلاق لصيغة اقوى ولو نجح برهانها مستقلا"
+      }
+    ],
+    "evidence": [
+      "document:11604",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11583",
+    "para_id": "7886838D",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 ",
+        "new": "9 المعنى المحايد يثبت قدر الاشتراك الذي يدل عليه ولا يثبت من ذاته قيود العنوان الاقوى من وحدة عددية او شرط وجودي او عموم على جميع الموارد"
+      },
+      {
+        "run": 2,
+        "old": "الوصول ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "السابقة لا تحتاج إلا إلى محل يُحمل عليه الرفع والحصول، وقابلية لما لم يتعين بعد، وعدم حد ذاتي مانع، ومميز قبلي أو عدمه",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11583",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11597",
+    "para_id": "525BC7AF",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "23 لفظ الوجود قُيد بكونه محمولاً حكمياً أو ثبوتاً رتبياً لا وجوداً عينياً إلا ببرهان",
+        "new": "23 لفظ الوجود تعين جهته من مستند الحكم فان كان وجودا عينيا بقي عينيا وان كان حملا حكميا بقي حكميا ولا ينقل احدهما الى الاخر بلا رابط"
+      }
+    ],
+    "evidence": [
+      "document:11597",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11595",
+    "para_id": "096DAFE1",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 لنفرض بقاء خلل بعد هذا الضبط (فرض خلف)",
+        "new": "21 لنفرض بقاء اشتراك لفظي بعد هذا الضبط"
+      }
+    ],
+    "evidence": [
+      "document:11595",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11572",
+    "para_id": "4D93DA05",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكل لفظ هيولى ورد هناك يُحمل على موضوع تعلقات الإمكان من جهة القبول الأول، أعني ما يصح أن يكون محلاً لتعلق الحال رفعاً أو حصولاً في رُتبة الحكم، لا على موجود عيني منفك بالفعل ولا على ظهور تام مخصوص.",
+        "new": "ولفظ الهيولى يقرأ بحسب الدعوى التي ورد فيها من جهة القبول او الموضوع او الشرط الوجودي او غيرها ولا يجوز نقل نتيجة ثابتة في جهة القبول الى سلب عنوان اقوى سبق التصريح به"
+      }
+    ],
+    "evidence": [
+      "document:11572",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11589",
+    "para_id": "3EF42D5A",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15",
+        "new": "15 الوصل 7 يبقى على دعواه الاصلية في القابلية ولا يثبت منه هنا الا ما احيل اليه بلفظه وجهته"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 7 نتيجته أن القابلية ليست من أحكام الوجود بما هو وجود، وأنها جهة ما لم يتعين طرفه بعد في محل قابل، وهذا محفوظ بالمعنى المحايد",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11589",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11607",
+    "para_id": "6916511E",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "لا يقال في ",
+        "new": "تتعين الفاظ الوجود والظهور والامكان والصورة والهيولى في كل موضع بحسب مستند ذلك الموضع من غير اثر رجعي يغير عناوين المبرهنات السابقة. وتبقى دعاوى الوحدة العددية وشرط الوجود وسائر العمومات على مقاديرها الاصلية ويستعمل ما ثبت من جهات اخص نتائج جزئية داخل براهينها لا بدائل عن المطلوب الكلي"
+      },
+      {
+        "run": 2,
+        "old": "المبرهنات",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " السابقة إن الماهية تعلقت بالوجود من البداية، ولا يقال إنها تعلقت بالظهور التام من البداية،",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " لكن ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "يقال تعلقت بطرف حكم صالح للحمل محفوظ بالظهور الأدنى، ثم يثبت",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " 11 افتراق الظهور عن التشخص وشرطية الهيولى للظهور والتشخص لا لوجود الذات، ويثبت",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": " 12 أن الإمكان المحرر ليس إمكان وجود الذات ولا إمكان الظهور التام،",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": " وإنما ",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": "عدم تعين الحكم الوجودي أو العدمي لموضوع تحقق له الظهور الأدنى.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11607",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11570",
+    "para_id": "5D8417C2",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكل لفظ إمكان ورد هناك يُحمل ابتداءً على عدم تعين طرف الحكم لموضوع صالح للحمل، لا على إمكان وجود الذات من حيث هي، ولا على إمكان ظهور تام من حيث هو تام.",
+        "new": "ولفظ الامكان يميز بين امكان الظهور والحكم المودالي من المعقول الثاني واي دعوى امكان وجودي بحسب مستند كل موضع. ولا يحمل لفظ سابق على قسم اخص لمجرد ان الوصل 12 فصل هذه الاقسام لاحقا"
+      }
+    ],
+    "evidence": [
+      "document:11570",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11596",
+    "para_id": "5001064E",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "22 الخلل إما من لفظ الوجود، أو من لفظ الظهور، أو من لفظ الإمكان، أو من لفظ الصورة، أو من لفظ الهيولى (حصر بحسب موضوعات ",
+        "new": "22 الاشتراك اما في الوجود او الظهور او الامكان او الصورة او الهيولى حصر بحسب الفاظ هذا الموضع"
+      },
+      {
+        "run": 2,
+        "old": "الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ")",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11596",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11605",
+    "para_id": "3928CAC4",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 ",
+        "new": "31 وبذلك يثبت ان وظيفة هذا التنبيه رفع الاشتراك وحفظ حدود الاستعمال مع ابقاء كل دعوى سابقة على منطوقها حتى يثبت عينها"
+      },
+      {
+        "run": 2,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " أن استعمال الألفاظ السابقة صحيح، وأن القانون لا يبدل النتائج، وإنما يمنع القراءة الزائدة غير المبرهنة ويحفظ للوصل 12 حق الحصر النهائي.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11605",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11571",
+    "para_id": "2F904AD7",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكل لفظ صورة ورد هناك يُحمل على معنى",
+        "new": "ولفظ الصورة يقرأ بحسب تعريف الموضع الذي يعمل فيه فان كان حالا محمولا رفعا او حصولا بقي على ذلك وان كانت الدعوى في صورة نوعية او حد مخصوص لم يجز اسقاط القيد من غير برهان"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 3، أعني حالاً متعيناً محمولاً رفعاً أو حصولاً لا صورة نوعية تامة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11571",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11581",
+    "para_id": "4407C559",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 إذن لا يجب حسم اللفظ من البداية بين الوجود والظهور",
+        "new": "7 اذن ضبط اللفظ يعمل داخل الدعوى مع حفظ منطوقها ولا يبدل الدعوى السابقة"
+      }
+    ],
+    "evidence": [
+      "document:11581",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11588",
+    "para_id": "444FA831",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "14 التغيير إما في",
+        "new": "14 التغيير المدعى اما ان يحفظ منطوق كل وصل او يبدل احد عناصر منطوقه حصر"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 7، أو",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 8، أو",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " 8.5، أو",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": " 10، أو",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": " 11 (حصر)",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11588",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11579",
+    "para_id": "272B26DE",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 والترجيح بلا مميز اختصاص بلا مخصص وحكم بلا معيار",
+        "new": "5 الدعوى الاصلية تبقى مطلوبة بتمام عناصرها ما لم يثبت برهان يطابقها كلها"
+      }
+    ],
+    "evidence": [
+      "document:11579",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11599",
+    "para_id": "2C540093",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "25 لفظ الإمكان قُيد بعدم تعين طرف الحكم لموضوع صالح للحمل لا بإمكان وجود الذات ولا بإمكان الظهور التام",
+        "new": "25 لفظ الامكان يفصل بين قوة الظهور والحكم المودالي من المعقول الثاني واي دعوى وجودية بحسب مستندها ولا يستخرج من الاشتراك اللفظي اتحاد الجهات"
+      }
+    ],
+    "evidence": [
+      "document:11599",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11577",
+    "para_id": "3CC0166A",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 إن كان ببرهان سابق فقد صار نتيجة سابقة لا وضعاً ابتدائياً",
+        "new": "3 ان كان في تعيين المرجع فقط مع حفظ جميع عناصر المنطوق بقيت الدعوى نفسها وصار التوضيح تعيينا لاستعمالها لا تغييرا لها"
+      }
+    ],
+    "evidence": [
+      "document:11577",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11582",
+    "para_id": "792AC2F7",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 لنفرض أن المعنى المحايد غير صالح للعمل في ",
+        "new": "8 لنفرض ان معنى محايدا او مشتركا يكفي وحده لاغلاق دعوى سابقة اقوى منه"
+      },
+      {
+        "run": 2,
+        "old": "الوصول ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "السابقة (فرض خلف)",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11582",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11603",
+    "para_id": "4D94F4B0",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29 ففرض الخلل مع انسداد جهات الخلل جمع بين ثبوته وسلبه في ",
+        "new": "29 اذا ادى التعيين الى تغيير الموضوع او المحمول او الكم او المجال او الجهة او القوة فقد انتقل البحث الى دعوى اخرى ولم يثبت الاصل"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11603",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11601",
+    "para_id": "747DEBD1",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 لفظ الهيولى قُيد بموضوع تعلقات الإمكان من جهة القبول الأول لا بموجود عيني منفك ولا بنفس الإمكان",
+        "new": "27 لفظ الهيولى يعين هل المراد موضوع قبول او حامل او شرط وجودي بحسب عين الدعوى ولا ينقل الحكم بين هذه الجهات بلا رابط"
+      }
+    ],
+    "evidence": [
+      "document:11601",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11567",
+    "para_id": "40DD1BDC",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تنبيه قانون حاكم على ",
+        "new": "تنبيه في ضبط الالفاظ مع حفظ المطالب السابقة"
+      },
+      {
+        "run": 2,
+        "old": "الوصول",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " السابقة:",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11567",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
