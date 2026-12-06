@@ -1,0 +1,52 @@
+name: Audit connections 11 to 15 on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formal/ConnectionsElevenToFifteenAudit.lean'
+      - 'formal/scope.tsv'
+      - 'review/connections-eleven-to-fifteen-audit.json'
+      - 'review/connections-eleven-to-fifteen-audit.md'
+      - 'scripts/apply_connections_eleven_to_fifteen_audit.py'
+      - '.github/workflows/audit-connections-eleven-to-fifteen.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0}
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify and apply audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
+            cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+            python3 scripts/apply_connections_eleven_to_fifteen_audit.py
+            git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/connections-eleven-to-fifteen-audit-verification.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Apply verified connections 11 to 15 audit"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
