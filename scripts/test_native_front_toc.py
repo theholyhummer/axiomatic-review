@@ -8,7 +8,7 @@ NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns
 section='<w:sectPr><w:footerReference w:type="default" r:id="rIdRunningFooterBlank"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:bottom="1188" w:left="720" w:right="720" w:header="288" w:footer="288" w:gutter="0"/></w:sectPr>'
 base=para(1,run('الفهرس الابتدائي'),new_page=True)+para(2,run('دليل أبواب الكتاب'))
 for i,(_,key,label) in enumerate(ENTRIES[:-1],3):base+=para(i,link(key,label))
-base+=para(11,link('Detailed','الفهرس التفصيلي'),section=section)
+base+=para(len(ENTRIES)+2,link('Detailed','الفهرس التفصيلي'),section=section)
 targets=''
 for i,(pid,key,label) in enumerate(ENTRIES,1):
     targets+=f'<w:p w14:paraId="{pid}"><w:pPr/><w:bookmarkStart w:id="{i}" w:name="FrontIndex{key}"/>{run(label)}<w:bookmarkEnd w:id="{i}"/></w:p>'
@@ -20,10 +20,10 @@ def check(data):
     root=E.fromstring(data)
     assert not list(root.iter(W+'tbl'))
     assert sum((x.text or '').strip()==CODE.strip() for x in root.iter(W+'instrText'))==1
-    assert len([x for x in root.iter(W+'instrText') if (x.text or '').strip().startswith('TC "')])==9
+    assert len([x for x in root.iter(W+'instrText') if (x.text or '').strip().startswith('TC "')])==len(ENTRIES)-1
     assert len(list(root.iter(W+'sectPr')))==1
     assert txt(root.find(W+'body')[0])==TITLE
-    assert len([x for x in root.iter(W+'hyperlink') if x.get(W+'anchor','').startswith('FrontIndex')])==9
+    assert len([x for x in root.iter(W+'hyperlink') if x.get(W+'anchor','').startswith('FrontIndex')])==len(ENTRIES)-1
 for variant in [raw,legacy]:
     native=transform(variant,{})
     check(native)
