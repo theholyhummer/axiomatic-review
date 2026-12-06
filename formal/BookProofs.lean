@@ -23700,3 +23700,60 @@ theorem strict_order_allows_groundless_regress :
 #print axioms strict_order_allows_groundless_regress
 
 end WaslFasl.PropositionAudit.RegressRepair
+
+
+namespace WaslFasl.PropositionAudit.RegressRepair
+
+/-- Once necessity itself is fixed, the intrinsic/extrinsic division can be
+made on the independently decided question whether a numerically distinct
+constitutive ground exists.  No premise that every necessity has a further
+source is required. -/
+theorem necessity_divides_by_external_ground
+    {necessary externalGround : Prop} (h : necessary)
+    (decideGround : Decidable externalGround) :
+    (necessary ∧ ¬ externalGround) ∨ (necessary ∧ externalGround) := by
+  cases decideGround with
+  | isFalse absent => exact Or.inl ⟨h, absent⟩
+  | isTrue present => exact Or.inr ⟨h, present⟩
+
+/-- A completed generated certificate cannot exist when every possible basis
+is absent.  This is the exact epistemic replacement for treating an endless
+deferral as itself contradictory. -/
+theorem no_basis_no_generated_evidence {Node : Type}
+    {basis : Node → Prop} {transfer : Node → Node → Prop} {target : Node}
+    (noBasis : ∀ source, ¬ basis source) :
+    ¬ WaslFasl.PriorTwo.Generated basis transfer target := by
+  intro proof
+  obtain ⟨source, hs⟩ := generated_evidence_has_basis proof
+  exact noBasis source hs
+
+/-- Intrinsic status, read as absence of every numerically distinct
+constitutive ground, is already contradicted by the first such ground.
+Nothing about the length of the chain behind that ground is needed. -/
+theorem first_external_ground_refutes_intrinsic
+    {Subject : Type} {grounds : Subject → Subject → Prop}
+    {item ground : Subject}
+    (intrinsic : ¬ ∃ other, other ≠ item ∧ grounds other item)
+    (distinct : ground ≠ item) (edge : grounds ground item) : False :=
+  intrinsic ⟨ground, distinct, edge⟩
+
+/-- If an alleged mediating chain really supplies a finite dependency path
+back to its source, transitivity reduces it to the same forbidden reverse
+dependency.  If it supplies no such finite path, it is not a witness of that
+dependency. -/
+theorem finite_mediation_preserves_cycle_obstruction {Node : Type}
+    (prior : Node → Node → Prop)
+    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
+    (irreflexive : ∀ a, ¬ prior a a)
+    {source target : Node}
+    (forward : prior source target)
+    (back : FiniteRoute prior target source) : False :=
+  reverse_finite_route_is_impossible prior transitive irreflexive forward back
+
+#print axioms necessity_divides_by_external_ground
+#print axioms no_basis_no_generated_evidence
+#print axioms first_external_ground_refutes_intrinsic
+#print axioms finite_mediation_preserves_cycle_obstruction
+
+end WaslFasl.PropositionAudit.RegressRepair
+
