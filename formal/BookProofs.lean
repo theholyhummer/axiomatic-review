@@ -23857,3 +23857,40 @@ theorem terminal_bearer_requires_closure_condition :
 #print axioms terminal_bearer_requires_closure_condition
 
 end WaslFasl.PropositionAudit.Q75Boundary
+
+
+namespace WaslFasl.PropositionAudit.Q23IdentityBoundary
+
+open WaslFasl.ChapterOneClosing
+
+/-- Different descriptions may be coextensive at the same concrete referent
+while that referent remains an ungrounded intrinsic root.  Descriptive
+difference therefore does not by itself establish numerical difference. -/
+theorem co_referring_descriptions_are_compatible_with_an_intrinsic_root :
+    (∀ world,
+      ExistsAt world (ConcreteAct .foundation) ↔ ExistsAt world .foundation) ∧
+      HoldsByItself .foundation ∧
+      ¬ StrictGround (ConcreteAct .foundation) .foundation :=
+  WaslFasl.PropositionTwentyThreeRepair.coextension_of_concrete_act_and_subject_can_lack_grounding
+
+/-- Numerical identity is refuted only after a separator has been established
+for the very two references under comparison. -/
+theorem separator_refutes_identity
+    {A : Type} {P : A → Prop} {a b : A}
+    (ha : P a) (hb : ¬ P b) : a ≠ b := by
+  intro same
+  cases same
+  exact hb ha
+
+/-- Intrinsic necessity excludes an independently established distinct
+constitutive ground; it does not exclude the intrinsic subject itself. -/
+theorem intrinsic_root_excludes_distinct_ground_not_itself :
+    HoldsByItself (.foundation : Subject) ∧
+      ¬ ∃ other, other ≠ .foundation ∧ StrictGround other .foundation :=
+  WaslFasl.ChapterOneClosing.ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+
+#print axioms co_referring_descriptions_are_compatible_with_an_intrinsic_root
+#print axioms separator_refutes_identity
+#print axioms intrinsic_root_excludes_distinct_ground_not_itself
+
+end WaslFasl.PropositionAudit.Q23IdentityBoundary
