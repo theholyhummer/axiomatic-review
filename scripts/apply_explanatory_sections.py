@@ -136,6 +136,8 @@ def patch(path):
     patch_additional_footnotes(path)
     from apply_cross_scope_objection_refs import patch as patch_cross_scope_objections
     patch_cross_scope_objections(path)
+    from apply_obligations_final_closure import patch as patch_obligations_final_closure
+    patch_obligations_final_closure(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
     from split_qabli_headings import patch as patch_qabli_headings
