@@ -229,10 +229,38 @@ def verify_proposition_zero_transaction(queue):
     print("Verified exact 57-anchor transaction against immutable reviewed parent; all outside XML and package parts preserved.")
     print("Prior full source-only XML regeneration identical:", regenerated_before == old)
 
+def verify_remaining_seven_transaction(queue):
+    require(len(queue) == 1 and queue[0]["id"] == "w10-universal-hyle-final-20261207",
+            "Unexpected remaining-seven closure queue")
+    manifest = json.loads(read("review/remaining-seven-final-closure.json"))
+    records = manifest["records"]
+    require(len(records) == 90 and len({r["para_id"] for r in records}) == 90,
+            "Unexpected remaining-seven target set")
+    report = json.loads(read("review/remaining-seven-final-closure-verification.json"))
+    require(report.get("records") == 90 and report.get("changed") == 90,
+            "Remaining-seven Word application was not the complete transaction")
+    reviewed = word_paragraphs("edits/r2-reviewed.docx")
+    for r in records:
+        pid = r["para_id"]
+        require(reviewed.get(pid) == [r["new_text"]], "Remaining-seven Word text mismatch: " + pid)
+    ledger = json.loads(read("edits/approved.json"))
+    by = {e["para_id"]: e for e in ledger}
+    for r in records:
+        e = by.get(r["para_id"])
+        require(e is not None and e.get("kind") == "remaining_seven_final_closure",
+                "Missing approved ledger record: " + r["para_id"])
+        require("formal/RemainingSevenFinalClosure.lean" in (e.get("evidence") or []),
+                "Missing formal evidence in ledger: " + r["para_id"])
+    with ZipFile(ROOT / "source/r2.docx") as a, ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
+        require(a.testzip() is None and b.testzip() is None, "Bad Word package")
+        require(a.namelist() == b.namelist(), "Word package part list changed")
+    print("Verified exact remaining-seven 90-anchor transaction and approved ledger records.")
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--proposition-zero-transaction", action="store_true")
+    parser.add_argument("--remaining-seven-transaction", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -253,6 +281,8 @@ def main():
     reviewed = word_paragraphs("edits/r2-reviewed.docx")
     if args.proposition_zero_transaction:
         verify_proposition_zero_transaction(queue)
+    elif args.remaining_seven_transaction:
+        verify_remaining_seven_transaction(queue)
     else:
         from apply_verified_edits import apply_edits
         with ZipFile(ROOT / "source/r2.docx") as a, ZipFile(ROOT / "edits/r2-reviewed.docx") as b:
