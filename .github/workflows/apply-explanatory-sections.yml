@@ -10,6 +10,12 @@ on:
       - 'scripts/normalize_book_layout.py'
       - 'scripts/polish_preliminary_prose.py'
       - 'review/preliminary-prose-edits.json'
+      - 'review/preliminaries-objection-detail.json'
+      - 'review/additional-footnotes.json'
+      - 'scripts/apply_preliminaries_objection_detail.py'
+      - 'scripts/apply_additional_footnotes.py'
+      - 'scripts/check_notice_weight.py'
+      - 'formal/scope.tsv'
       - 'scripts/test_proof_heading_styles.py'
       - 'scripts/test_terminology_and_objections.py'
       - 'scripts/normalize_footnote_layout.py'
@@ -41,7 +47,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check Python syntax before generating Word
-        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py
+        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py scripts/apply_preliminaries_objection_detail.py scripts/apply_additional_footnotes.py scripts/check_notice_weight.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -71,6 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/apply_explanatory_sections.py | tee review/explanatory-sections-verification.txt
+          python3 scripts/check_notice_weight.py edits/r2-reviewed.docx
           python3 - <<'PY'
           from pathlib import Path
           p=Path('review/CONTINUATION.md')
@@ -82,6 +89,25 @@ jobs:
           p=Path('review/prior-logic.md')
           s=p.read_text().replace('حالة إدراج قبلي حجية المنطق: قبل الفحص البنيوي.', 'حالة إدراج قبلي حجية المنطق: نجح الفحص البنيوي وأدرج القبلي وجداوله قبل قبلي ناقص ١ في وورد، مع بقاء بند الاسترداد العام في موضعه.')
           p.write_text(s)
+          import json
+          objections=json.load(open('review/preliminaries-objection-detail-verification.json',encoding='utf-8'))
+          notes=json.load(open('review/additional-footnotes-verification.json',encoding='utf-8'))
+          state=(f"أُنجز تدقيق اعتراضات باب القبليات: حُررت {objections['records']} إجابة أصلية في قبلي ٢ و٣ "
+                 f"بعد مزامنتها مع الإغلاق الحالي للمبرهنة ٨، وأضيفت {notes['requested']} حاشية سفلية أصلية "
+                 f"({notes['introduction']} في المقدمة و{notes['preliminaries']} في القبليات)، ودُمج التكرار في سبع فقرات من المقدمة، "
+                 "وأزيل الوزن العريض عن عنوان «تنبيه هام» مع حفظ موضعه ونمط عنوانه. "
+                 "[التقرير](preliminaries-objection-detail.md)")
+          p=Path('review/CONTINUATION.md');s=p.read_text()
+          if state not in s:
+              h='## الحالة الحالية المعتمدة\n';assert h in s
+              s=s.replace(h,h+'\n'+state+'\n',1);p.write_text(s)
+          p=Path('review/accepted-edits.md');s=p.read_text()
+          heading='## تفصيل اعتراضات القبليات وهوامش المقدمة والقبليات'
+          if heading not in s:
+              s += ('\n'+heading+'\n\n'+state+'\n\n'
+                    'حُفظت الاعتراضات المستوفاة في قبلي ناقص ١ وقبلي حجية المنطق بلا إعادة كتابة، واقتصر تغيير المتن على المواضع التي ظهر فيها نقص أو استناد تاريخي أقدم. '
+                    '[الهوامش](additional-footnotes.md).\n')
+              p.write_text(s)
           PY
       - name: Resolve preliminary TOC page numbers from actual layout
         shell: bash
@@ -96,8 +122,17 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/CONTINUATION.md review/prior-logic.md formal/verification.txt
+          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/preliminaries-objection-detail-verification.json review/additional-footnotes-verification.json review/CONTINUATION.md review/accepted-edits.md review/prior-logic.md formal/verification.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             git push origin HEAD:refs/heads/main
           fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preliminaries-review-word-qa
+          path: |
+            edits/r2-reviewed.docx
+            review/preliminaries-objection-detail-verification.json
+            review/additional-footnotes-verification.json
