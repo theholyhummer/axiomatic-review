@@ -46,7 +46,7 @@ def main():
         assert not list(srcp[pid].iter(W+"fldChar")),pid
         srcvals=[decode(srcraw[x:y]) for x,y in a.runs]
         curvals=[decode(old[x:y]) for x,y in c.runs]
-        if r["basis"]=="canonical-source":
+        if r["basis"].startswith("canonical-source"):
             assert norm("".join(srcvals))==norm(target),(pid,"canonical target drift")
         if norm("".join(curvals))==norm(target):
             already.append(pid)
