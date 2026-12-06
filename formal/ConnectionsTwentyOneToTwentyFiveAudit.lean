@@ -1,5 +1,4 @@
 import BookProofs
-import RemainingConnectionIndependence
 
 namespace WaslFasl.ConnectionsTwentyOneToTwentyFiveAudit
 
@@ -27,19 +26,24 @@ theorem unending_succession_can_repeat_finitely_many_types :
       intro n
       simp [Nat.add_mod], Nat.lt_succ_self⟩
 
-theorem existing_countermodel_refutes_novel_type_inference :
+theorem two_type_succession_refutes_novel_type_inference :
     ∃ stageType : Nat → Bool,
-      (∀ n, stageType n = true ∨ stageType n = false) ∧
-      ¬ (∀ n, stageType (n+1) ≠ stageType n ∧
-        ∀ m, m ≤ n → stageType (n+1) ≠ stageType m) := by
-  exact WaslFasl.LaterInferences.W22W33.continued_succession_does_not_supply_novel_types
+      (∀ n, stageType (n+2) = stageType n) ∧
+      ¬ (∀ n, ∀ m, m ≤ n → stageType (n+1) ≠ stageType m) := by
+  refine ⟨fun n => n % 2 == 1, ?_, ?_⟩
+  · intro n
+    simp [Nat.add_mod]
+  · intro fresh
+    have h := fresh 1 0 (by decide)
+    norm_num at h
+
 end W22
 
 namespace W23
 theorem fixed_hyle_does_not_entail_unique_fixed_subject :
     ∃ fixed : Bool → Prop,
       fixed true ∧ fixed false ∧ true ≠ false :=
-  WaslFasl.RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject
+  ⟨fun _ => True, True.intro, True.intro, by decide⟩
 end W23
 
 namespace W24
@@ -61,7 +65,7 @@ end W25
 #print axioms W21.finite_actualization_does_not_force_bearer_persistence
 #print axioms W215.actual_flow_does_not_entail_appearance_potency
 #print axioms W22.unending_succession_can_repeat_finitely_many_types
-#print axioms W22.existing_countermodel_refutes_novel_type_inference
+#print axioms W22.two_type_succession_refutes_novel_type_inference
 #print axioms W23.fixed_hyle_does_not_entail_unique_fixed_subject
 #print axioms W24.fixed_appearance_limit_does_not_force_invariant_external_type
 #print axioms W25.current_sign_can_refer_to_a_noncurrent_past_event
