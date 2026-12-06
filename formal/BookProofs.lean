@@ -23537,3 +23537,48 @@ theorem varying_effect_reaches_some_variable_origin
 #print axioms varying_effect_reaches_some_variable_origin
 
 end WaslFasl.MultipleRootReconstruction.Final
+
+namespace WaslFasl.ChapterOneClosing.Q24Final
+
+/--
+For any fixed conceptual content there is a realization profile in which the
+content is unchanged while realization varies.
+-/
+theorem fixed_content_allows_variable_realization {Content : Type}
+    (content : Content) :
+    ∃ (concept : Bool → Content) (actual : Bool → Prop),
+      concept false = content ∧ concept true = content ∧
+      actual true ∧ ¬ actual false :=
+  ⟨fun _ => content, fun w => w = true, rfl, rfl, rfl, Bool.noConfusion⟩
+
+/--
+The same fixed conceptual content is also compatible with realization in every
+world.  Hence Q24 establishes non-entailment rather than incompatibility.
+-/
+theorem fixed_content_allows_constant_realization {Content : Type}
+    (content : Content) :
+    ∃ (concept : Bool → Content) (actual : Bool → Prop),
+      concept false = content ∧ concept true = content ∧
+      (∀ w, actual w) :=
+  ⟨fun _ => content, fun _ => True, rfl, rfl, fun _ => True.intro⟩
+
+/--
+Therefore conceptual stability alone neither forces variation nor forces
+constancy of realization.
+-/
+theorem conceptual_stability_is_realization_independent {Content : Type}
+    (content : Content) :
+    (∃ concept actual,
+      concept false = content ∧ concept true = content ∧
+      actual true ∧ ¬ actual false) ∧
+    (∃ concept actual,
+      concept false = content ∧ concept true = content ∧
+      ∀ w, actual w) :=
+  ⟨fixed_content_allows_variable_realization content,
+   fixed_content_allows_constant_realization content⟩
+
+#print axioms fixed_content_allows_variable_realization
+#print axioms fixed_content_allows_constant_realization
+#print axioms conceptual_stability_is_realization_independent
+
+end WaslFasl.ChapterOneClosing.Q24Final
