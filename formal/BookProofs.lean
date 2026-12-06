@@ -23507,7 +23507,7 @@ theorem fixed_origin_can_coexist_with_variable_origin :
     exact Or.inl rfl
   · exact Or.inr ⟨rfl, rfl⟩
   · intro h
-    rcases h with h | ⟨h, _⟩
+    rcases h with h | ⟨_, h⟩
     · cases h
     · cases h
 
@@ -23568,10 +23568,10 @@ constancy of realization.
 -/
 theorem conceptual_stability_is_realization_independent {Content : Type}
     (content : Content) :
-    (∃ concept actual,
+    (∃ (concept : Bool → Content) (actual : Bool → Prop),
       concept false = content ∧ concept true = content ∧
       actual true ∧ ¬ actual false) ∧
-    (∃ concept actual,
+    (∃ (concept : Bool → Content) (actual : Bool → Prop),
       concept false = content ∧ concept true = content ∧
       ∀ w, actual w) :=
   ⟨fixed_content_allows_variable_realization content,
