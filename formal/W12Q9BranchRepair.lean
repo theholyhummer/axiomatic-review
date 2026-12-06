@@ -95,9 +95,17 @@ theorem local_disambiguation_preserves_claim
     (hr : a.respect = b.respect)
     (ht : a.strength = b.strength) :
     a = b := by
-  cases a
-  cases b
-  simp_all
+  cases a with
+  | mk aSubject aPredicate aQuantifier aDomain aRespect aStrength =>
+    cases b with
+    | mk bSubject bPredicate bQuantifier bDomain bRespect bStrength =>
+      cases hs
+      cases hp
+      cases hq
+      cases hd
+      cases hr
+      cases ht
+      rfl
 
 #print axioms changed_subject_changes_claim
 #print axioms changed_predicate_changes_claim
