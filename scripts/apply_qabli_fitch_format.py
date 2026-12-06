@@ -17,6 +17,12 @@ qw=lambda t:q(W,t)
 START_PID='18849105'   # document:00374
 END_PID='6BD3321C'     # document:02952
 FONT='Traditional Arabic'
+SAMPLE_AFTER_PID='0B2E6C93'
+SAMPLE_IDS={
+    'title':'6F17C001','explain1':'6F17C002','explain2':'6F17C003',
+    'r1':'6F17C011','r2':'6F17C012','r3':'6F17C013',
+    'r4':'6F17C014','r5':'6F17C015','r6':'6F17C016',
+}
 
 ARABIC_DIGITS=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
 ARABIC_ALEF=str.maketrans({'إ':'ا','أ':'ا','آ':'ا','ٱ':'ا'})
@@ -314,6 +320,78 @@ def page_width(root):
     if pg is None or mar is None:return 9000
     return int(pg.get(qw('w'),'11906'))-int(mar.get(qw('left'),'1440'))-int(mar.get(qw('right'),'1440'))
 
+def sample_paragraph(text, ident, *, center=False, bold=False):
+    p=ET.Element(qw('p'))
+    p.set(q(W14,'paraId'),ident);p.set(q(W14,'textId'),'77777777')
+    ensure_p_format(p,'center' if center else 'right')
+    r=ET.SubElement(p,qw('r'));rp=ET.SubElement(r,qw('rPr'))
+    rf=ET.SubElement(rp,qw('rFonts'))
+    for k in ('ascii','hAnsi','eastAsia','cs'):rf.set(qw(k),FONT)
+    ET.SubElement(rp,qw('rtl'))
+    if bold:
+        ET.SubElement(rp,qw('b'));ET.SubElement(rp,qw('bCs'))
+    t=ET.SubElement(r,qw('t'));t.text=text;t.set(q(XML,'space'),'preserve')
+    return p
+
+def sample_table(width):
+    rows=[
+      ('١ ','مقدمة جذرية تبقى سارية في البرهان'),
+      ('٢ ','لنفرض أ فرضا موقتا'),
+      ('٣ ','ولنفرض ب داخل الفرض السابق'),
+      ('٤ ','تشتق النتيجة ج تحت الفرضين'),
+      ('٥ ','يطوى فرض ب ويستبقى ما ثبت من النطاق الداخلي'),
+      ('٦ ','يطوى فرض أ وتستخرج النتيجة خارج النطاقين'),
+    ]
+    intervals=[(2,6),(3,5)]
+    maxdepth=2;numw=520;railw=165;textw=max(5000,width-numw-railw*maxdepth)
+    tbl=ET.Element(qw('tbl'));pr=ET.SubElement(tbl,qw('tblPr'))
+    cap=ET.SubElement(pr,qw('tblCaption'));cap.set(qw('val'),'QabliFitchSample')
+    ET.SubElement(pr,qw('bidiVisual'))
+    tw=ET.SubElement(pr,qw('tblW'));tw.set(qw('w'),str(width));tw.set(qw('type'),'dxa')
+    jc=ET.SubElement(pr,qw('jc'));jc.set(qw('val'),'center')
+    lay=ET.SubElement(pr,qw('tblLayout'));lay.set(qw('type'),'fixed')
+    bs=ET.SubElement(pr,qw('tblBorders'))
+    for side in ('top','left','bottom','right','insideH','insideV'):
+        z=ET.SubElement(bs,qw(side));z.set(qw('val'),'nil')
+    grid=ET.SubElement(tbl,qw('tblGrid'))
+    for w in [numw,railw,railw,textw]:
+        z=ET.SubElement(grid,qw('gridCol'));z.set(qw('w'),str(w))
+    starts={2,3}
+    for n,(prefix,txt) in enumerate(rows,1):
+        active=sorted([(a,b) for a,b in intervals if a<=n<b])
+        d=len(active)
+        tr=ET.SubElement(tbl,qw('tr'));trpr=ET.SubElement(tr,qw('trPr'));ET.SubElement(trpr,qw('cantSplit'))
+        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,numw);tc.append(new_number_p(prefix,sample_paragraph('',SAMPLE_IDS['r1'])))
+        for level in range(d):
+            tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,railw);set_border(tc,'right');tc.append(empty_p())
+            if n in starts and active[level][0]==n and level==d-1:set_border(tc,'bottom')
+        span=maxdepth-d+1
+        tc=ET.SubElement(tr,qw('tc'));set_cell_width(tc,textw+(maxdepth-d)*railw);set_gridspan(tc,span)
+        if n in starts:set_border(tc,'bottom')
+        p=sample_paragraph(txt,SAMPLE_IDS[f'r{n}'])
+        tc.append(p)
+    return tbl
+
+def insert_fitch_sample(root,width):
+    existing={pid(p) for p in root.iter(qw('p')) if pid(p)}
+    sample_set=set(SAMPLE_IDS.values())
+    if existing & sample_set:
+        if not sample_set <= existing:
+            raise ValueError('Partial Fitch sample insertion detected')
+        return False
+    target=next((p for p in root.iter(qw('p')) if pid(p)==SAMPLE_AFTER_PID),None)
+    if target is None:raise ValueError('Fitch introduction anchor missing')
+    parent=target.getparent();at=parent.index(target)+1
+    items=[
+      sample_paragraph('Fitch sample',SAMPLE_IDS['title'],center=True,bold=True),
+      sample_paragraph('يبين هذا النموذج طريقة قراءة براهين القبليات بصيغة Fitch حيث يحدد الخط الراسي نطاق الفرض الموقت ويضع الخط الافقي تحت سطر افتتاحه حد بدء البرهان الفرعي ويظهر التداخل بزيادة خط راسي لكل فرض داخل فرض',SAMPLE_IDS['explain1']),
+      sample_table(width),
+      sample_paragraph('تكمن فائدة هذا العرض في ضبط تبعية كل خطوة ومنع استعمال الفرض بعد طيه وتمييز المقدمات الجذرية التي تبقى سارية من الفروض الموقتة التي تنتهي صلاحيتها بانتهاء نطاقها ولذلك تبقى المقدمة الجذرية بلا قضيب ويعود السطر بعد طي الفرض الى مستوى النطاق الاعلى',SAMPLE_IDS['explain2']),
+    ]
+    for item in items:
+        parent.insert(at,item);at+=1
+    return True
+
 def make_table(group, width, audit):
     lines=[]
     originals=[]
@@ -396,6 +474,8 @@ def main():
     with ZipFile(args.input) as z:
         raw=z.read('word/document.xml')
     root=ET.fromstring(raw)
+    width=page_width(root)
+    insert_fitch_sample(root,width)
     body=root.find(qw('body'))
     children=list(body)
     def child_has_pid(x,wanted):
@@ -408,7 +488,6 @@ def main():
     groups=collect_groups(body,start,end)
     source_step_text={pid(p):text_of(p) for g in groups for p in g}
     source_ids=list(source_step_text)
-    width=page_width(root)
     audit=[]
     # replace each group in-place, longest/last positions first
     for group in reversed(groups):
