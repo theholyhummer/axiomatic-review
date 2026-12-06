@@ -5,9 +5,9 @@ namespace WaslFasl.ConnectionsElevenToFifteenAudit
 namespace W11
 
 theorem local_acceptance_condition_does_not_entail_universal_existence_condition :
-    ∃ (exists capable hyle : Bool → Prop),
-      (∀ x, capable x → exists x → hyle x) ∧
-      exists false ∧ ¬ hyle false := by
+    ∃ (realized capable hyle : Bool → Prop),
+      (∀ x, capable x → realized x → hyle x) ∧
+      realized false ∧ ¬ hyle false := by
   refine ⟨fun _ => True, fun x => x = true, fun x => x = true, ?_, True.intro, ?_⟩
   · intro x capableX _
     exact capableX
@@ -102,8 +102,8 @@ end W145
 namespace W147
 
 theorem failed_proof_routes_do_not_entail_nonexistence :
-    ∃ (routeSucceeds exists : Prop),
-      ¬ routeSucceeds ∧ exists :=
+    ∃ (routeSucceeds realized : Prop),
+      ¬ routeSucceeds ∧ realized :=
   ⟨False, True, id, True.intro⟩
 
 end W147
