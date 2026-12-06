@@ -20,7 +20,7 @@ def check(data):
     root=E.fromstring(data)
     assert not list(root.iter(W+'tbl'))
     assert sum((x.text or '').strip()==CODE.strip() for x in root.iter(W+'instrText'))==1
-    assert len([x for x in root.iter(W+'instrText') if (x.text or '').strip().startswith('TC "')])==len(ENTRIES)-1
+    assert len([x for x in root.iter(W+'instrText') if (x.text or '').strip().startswith('TC "')])==len(ENTRIES)
     assert len(list(root.iter(W+'sectPr')))==1
     assert txt(root.find(W+'body')[0])==TITLE
     assert len([x for x in root.iter(W+'hyperlink') if x.get(W+'anchor','').startswith('FrontIndex')])==len(ENTRIES)-1
