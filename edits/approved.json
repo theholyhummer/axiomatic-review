@@ -69841,5 +69841,376 @@
     ],
     "inference_effect": "تصحيح ق٧ بفصل التحقق المفهرس عن وحدة الكلي وتصحيح ق٧ ونصف وق٧ وستة اعشار بشرطي انتهاء مسار القيام",
     "dependent_review": "review/q7-final-resolution.md"
+  },
+  {
+    "locator": "document:18895",
+    "para_id": "5BD047FE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "53 مفهوم الوصف لا يحقق عيناً بحسب (القضية 8) و(القضية 24) (وهذا يخالف ت7).",
+        "new": "مفهوم الوصف وحده لا يثبت عينا خارجية بحسب ق٨ وق٢٤؛ فثبات المحتوى التصوري مستقل من حيث الاستلزام عن ثبات المصداق. فإن احتاج هذا الفرع عينا خارجية وجب تقديم شاهد انطباق عيني مستقل ولا تكفي نفس صفة المفهوم (ق٨ وق٢٤)."
+      }
+    ],
+    "evidence": [
+      "document:18895",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:19024",
+    "para_id": "62CCE5B1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: إن كان المراد المفهوم فثباته في رتبة التصور لا يستلزم ثبات مصداق عيني بحسب ق٢٤. وإن كان المراد الحقيقة العينية فتعيينها يحتاج شاهد تحقق مستقل. وأما دعوى هوية المفهوم والمصداق فتفحص بمادة الوصل ٦ لا بق٢٤ لأن ق٢٤ يثبت استقلال جهة الثبات ولا يثبت نفي الهوية بنفسه (١٣٢ و١٣٣)."
+      },
+      {
+        "run": 2,
+        "old": " إن كان المراد المفهوم فثباته ذهني لا عيني بحسب (القضية 24) وإن كان المراد الحقيقة العينية فهي تجدد أخذ فعلية وجود متعين وإن جمعهما بالهوهوية خالف (الوصل 6) (حصر) (هذا هو فرض الخلف لنقيض المطلوب) (بالاستناد إلى الخطوة 132، الخطوة 133).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:19024",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:19173",
+    "para_id": "46B623FA",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "83 الرد العيني يجعل المفهوم عين المصداق وهذا يخالف (القضية 24) و(الوصل 6) (وهذا يخالف الخطوة 82).",
+        "new": "٨٣ الرد العيني يضيف دعوى هوية بين المفهوم والمصداق. ق٢٤ لا يثبت هذه الهوية ولا ينفيها بمجرده؛ فإن استوفت مقدمات الوصل ٦ في هذا المورد ردت الهوية بمادته الخاصة. فلا ينسب رد الهوية إلى ق٢٤ بل إلى دليل التمايز المستقل (٨٢ والوصل ٦)."
+      }
+    ],
+    "evidence": [
+      "document:19173",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:19210",
+    "para_id": "386D6EC6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: هذا نقل حكم المفهوم إلى المصداق و(القضية 24) تمنعه (هذا هو فرض الخلف لنقيض المطلوب)، و(الوصل 14) يثبت جهة التحقق الشائعة.",
+        "new": "الجواب: جعل الحركة مفهوما في الحمل الأولي لا يستلزم سلب مصداقها ولا يثبته؛ ق٢٤ يمنع استنتاج حكم المصداق من ثبات المفهوم وحده. وجهة تحقق الحركة الشائعة تثبت مستقلا في الوصل ١٤ (ق٢٤ والوصل ١٤)."
+      }
+    ],
+    "evidence": [
+      "document:19210",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:21387",
+    "para_id": "00769CAF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م7 ثبات التصور لا يثبت ثبات الوجود الخارجي وتغير الخارج لا يمنع انتزاع المفهوم (القضية 24).",
+        "new": "م٧ ثبات التصور لا يثبت ثبات الوجود الخارجي وق٢٤ يبين توافق ثبات المحتوى مع تغير الانطباق. أما انتزاع مفهوم مخصوص من متجدد مخصوص فيحتاج معيار الانتزاع والانطباق في نفس المورد ولا يستخرج من ق٢٤ وحده."
+      }
+    ],
+    "evidence": [
+      "document:21387",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:21702",
+    "para_id": "0A8C92B1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: ق٢٤ يثبت ان ثبات المحتوى التصوري متوافق مع اختلاف الانطباق الخارجي ولذلك فمجرد تغير الخارج لا يناقض بقاء المفهوم. أما دعوى انتزاع هذا النمط من الخارج المتغير فتحتاج شرط الانتزاع الخاص بهذا الوصل ولا تتبع من عدم التناقض وحده."
+      },
+      {
+        "run": 2,
+        "old": " تغير الخارج إما يمنع انتزاع المفهوم أو لا يمنع (حصر)، فإن منعه احتاج مفهوم التغير في إبطال المفهوم فيلزم استعمال وسلب، وإن لم يمنعه ثبت المطلوب بالقضية 24.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21702",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:21905",
+    "para_id": "611636FE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: إذا كان الشرط معيار صحة ثبت سبقه الرتبي بحسب مادة الباب. وإن ادعي له وجود خارجي مستقل فلا يثبته مجرد كونه شرطا تصوريا لأن ق٢٤ يمنع هذا الاستلزام فقط؛ ولا يحكم ق٢٤ باستحالة وجود مستقل إذا قدم له دليل عيني مستقل (٩٩ و١٠٥ وق٢٤)."
+      },
+      {
+        "run": 2,
+        "old": " الشرط إما معيار صحة أو وجود مستقل (حصر)، فإن كان معيار صحة ثبت السبق الرتبي، وإن كان وجوداً مستقلاً نقل حكم التصور إلى الوجود وقد مُنِعَ في القضية 24 (بالاستناد إلى الخطوة 99، الخطوة 105).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21905",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:21947",
+    "para_id": "4F32036D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "مبدأ التناقض في هذا الوصل يُؤْخَذ من جهة كونه شرط الامتناع في الحكم لا من جهة كونه عرضاً مقولياً ولا وجوداً ثالثاً في العقل، والامتناع حكم بلزوم سلب طرف متى كان إثباته يوجب اجتماع النقيضين في موضوع واحد وجهة واحدة واعتبار واحد، والتصور لا يحفظ ماهية ولا حداً إلا بامتناع نقيضه في جهة ذلك الحد، والمحمول لا يثبت إلا مع منع نقيضه في جهة الحمل، والنمط العقلي مادة عقلية لحفظ الماهية ولا تحفظ الماهية مع جواز نقيضها، ومبدأ التناقض داخل في بنية النمط العقلي من جهة صحة التمييز والحمل لا داخل في ذات العقل كعرض مقولي، والهوية الحكمية شرط موجب للحمل، والامتناع حفظ سلبي لهذه الهوية، وهما متلازمان في ",
+        "new": "مبدأ التناقض في هذا الوصل يؤخذ شرطا للامتناع في الحكم لا عرضا مقوليا ولا وجودا ثالثا. والهوية الحكمية والامتناع يعملان في جهة الحكم والسبق هنا رتبي بنيوي. وإذا ادعي للشرط وجود خارجي مستقل فلا ينتج هذا الوجود من وظيفته التصورية او الحكمية بحسب ق٢٤ بل يحتاج شاهدا عينيا مستقلا؛ وق٢٤ لا يحكم باستحالة ذلك الوجود من حيث هو وجود."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "لا بمعنى اتحاد لفظي",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " عوضا عن ذلك ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "بمعنى أن كل حمل يطلب موضوعاً واحداً ويطلب منع نقيض المحمول عنه في تلك ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "، والشرطية هنا رتبية لا زمانية، وبنيوية لا وجودية مستقلة، فمن جعل المبدأ لاحقاً للحمل جعله شرطاً بعد المشروط، ومن جعله مجرد لفظ رَفَعَ حكمه، ومن جعله عادة رَفَعَ معياره، ومن جعله عرضاً مقولياً ",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": "إلتباس",
+        "new": ""
+      },
+      {
+        "run": 9,
+        "old": " القيام العام بالعرض المقولي، ومن رَفَعَهُ في ال",
+        "new": ""
+      },
+      {
+        "run": 10,
+        "old": "اعتراض أ",
+        "new": ""
+      },
+      {
+        "run": 11,
+        "old": "ستعمل النفي والحكم والتمييز التي لا تقوم إلا به، ومن قال إن الامتناع سلبي فقط فقد غفل أن السلب هنا حفظ جهة الحكم من النقيض لا عدم محض، ومن قال إن الهوية تكفي فقد احتاج امتناع نقيض الهوية، ومن قال إن الامتناع يكفي فقد احتاج هوية موضوع يحمل عليه الامتناع، ومن جعل الشرط السابق وجوداً خارجياً نقل الشرط الرتبي إلى ثبات وجودي وقد مُنِعَ في القضية 24.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21947",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:22003",
+    "para_id": "54824FB7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت21* ثبات الماهية هنا هو ثبات الهوية الحدية في النمط العقلي لا ثبات الوجود الخارجي وإثباته بالخلف: لنفرض ثبات الماهية ثبات وجود خارجي (هذا هو فرض الخلف لنقيض المطلوب)، فإن كان الثبات تصورياً فقد نُقل التصور إلى الوجود وخالف القضية 24 (وهذا يخالف م10)، وإن كان وجودياً احتاج حملاً شائعاً زائداً على حد الماهية وخالف القضية 8.8 (وهذا يخالف م9)، وإن كان حدياً نمطياً ثبت المطلوب (بالاستناد إلى ت19*).",
+        "new": "ت٢١* ثبات الماهية هنا ثبات الهوية الحدية في النمط العقلي. هذا الثبات لا يستلزم ثبات الوجود الخارجي ولا سلبه بحسب ق٢٤؛ فالجهتان مستقلتان في الاستلزام. وإذا أريد إثبات وجود عيني لنفس الماهية احتاج حملا شائعا وشاهد انطباق زائدين على الحد بحسب ق٨٫٨. فالمقصود بالتعريف ضبط جهة الثبات الحدية لا نفي كل تحقق خارجي ممكن لها."
+      }
+    ],
+    "evidence": [
+      "document:22003",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:22186",
+    "para_id": "3909429A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: العلة هنا أصل تعقل حدي. نقل الحكم من هذه الوظيفة الحدية إلى وجود خارجي لا يثبت من ق٢٤ ولا من ق٨٫٨ بلا شاهد عيني زائد؛ وق٢٤ لا يجعل الوجود الخارجي نفسه محالا."
+      },
+      {
+        "run": 2,
+        "old": " العلة هنا أصل تعقل حدّي، فإن نقلت إلى الوجود الخارجي خالفت القضية 24 و8.8.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22186",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:22190",
+    "para_id": "7FA79D1A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: ق٢٤ يبين ان ثبات المفهوم لا يقتضي ثبات المصداق وأن ثبات المحتوى متوافق مع اختلاف الانطباق. أما استنباط مفهوم مخصوص من السيلان الخارجي فيحتاج مادة الانتزاع الخاصة بهذا الوصل. وانقلاب المحمول في حد واحد يبقى محكوما بوحدة الموضوع والجهة."
+      },
+      {
+        "run": 2,
+        "old": " التغير في الخارج لا يمنع استنباط المفهوم بحسب 24 وانقلاب المحمول في الحد يوجب اجتماع الإثبات والسلب في جهة واحدة.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22190",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:22196",
+    "para_id": "17FBC6B3",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: الحد يحفظ المفهوم في الذهن. ومن ق٢٤ لا يلزم من هذا الحفظ ثبات المصداق ولا تغيره؛ فإذا ثبت تغير المصداق بمادة الحركة لم يناقض ذلك ثبات المفهوم. فالتغير يؤخذ من دليله الخاص لا من ق٢٤."
+      },
+      {
+        "run": 2,
+        "old": " الحد يمنع انقلاب المفهوم في الذهن ولا يمنع تغير المصداق لأن ثبات التصور لا يثبت ثبات الوجود (القضية 24).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22196",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:22212",
+    "para_id": "70251ABF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: عدم ثبات المصداق اذا ثبت في هذا المورد لا يناقض ثبات المفهوم بحسب شاهد ق٢٤ على ثبات المحتوى مع اختلاف الانطباق. أما ثبوت عدم الاستقرار نفسه فيؤخذ من دليل العرض او الحركة ولا من ق٢٤ وحده."
+      },
+      {
+        "run": 2,
+        "old": " عدم ثبات المصداق لا يمنع ثبات المفهوم بحسب القضية 24، فإن رفع المفهوم منع الحكم على العرض نفسه.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22212",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+      "review/q24-consumers.md"
+    ],
+    "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
+    "dependent_review": "review/q24-consumers-final-resolution.md"
   }
 ]
