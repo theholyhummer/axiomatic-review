@@ -17,3 +17,5 @@
 الصورنة
 WaslFasl.ConnectionTwentyFullClosure.fixed_profile_is_agent_independent
 WaslFasl.ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change
+
+اعادة التحقق تجري بعد نجاح اغلاق الوصول 17 الى 19 حتى لا يحمل تشغيل سابق خطا linter تاريخيا من ملف اخر
