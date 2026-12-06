@@ -8,9 +8,9 @@ def check(path):
     with ZipFile(path) as z:root=ET.fromstring(z.read('word/document.xml'))
     found=[]
     for p in root.iter(W+'p'):
-        if p.get(W14+'paraId')!='500C5808':continue
-        found.append(p)
-    assert len(found)==1
+        value=' '.join(''.join(t.text or '' for t in p.iter(W+'t')).split())
+        if value=='تنبيه هام':found.append(p)
+    assert len(found)==1,('expected one تنبيه هام',len(found))
     p=found[0]
     st=p.find(W+'pPr/'+W+'pStyle');assert st is not None and st.get(W+'val')=='Heading3'
     text_runs=[r for r in p.findall(W+'r') if ''.join(t.text or '' for t in r.iter(W+'t')).strip()]
