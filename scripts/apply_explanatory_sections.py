@@ -144,6 +144,8 @@ def patch(path):
     patch_preliminary_prose(path)
     from apply_native_front_toc import patch as patch_native_front_toc
     patch_native_front_toc(path)
+    from set_notice_regular_weight import patch as patch_notice_weight
+    patch_notice_weight(path)
 
 if __name__=='__main__':
     source=ROOT/'source/r2.docx'
