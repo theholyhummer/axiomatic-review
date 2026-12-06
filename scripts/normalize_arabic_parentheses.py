@@ -35,7 +35,10 @@ def set_flag(block, outer, props, flag, following, enabled=True):
     if b'<w:'+prop+b'Change' in old:
         return block
     if old.endswith(b'/>') and b'</w:'+prop+b'>' not in old:
-        new=b'<w:'+prop+b'>'+tag+b'</w:'+prop+b'>'
+        # Preserve every attribute on a self-closing property container while
+        # expanding it to hold the direction flag. Dropping attributes here
+        # changes non-directional Word XML such as rsid metadata.
+        new=old[:-2]+b'>'+tag+b'</w:'+prop+b'>'
     else:
         start=old.index(b'>')+1
         inner=old[start:-len(b'</w:'+prop+b'>')]
@@ -261,6 +264,7 @@ def patch(path, report_path=None):
 def test():
     raw=('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
     '<w:p><w:pPr><w:bidi w:val="0"/><w:jc w:val="both"/></w:pPr><w:r><w:rPr><w:rtl w:val="0"/></w:rPr><w:t>12 الطرف المحفوظ </w:t></w:r><w:r><w:t>(</w:t></w:r><w:r><w:t>4</w:t></w:r><w:r><w:t>)</w:t></w:r><w:r><w:t> عين ما تناولته جهة تقرير ح (ت2)</w:t></w:r><w:r><w:t> (Lean)</w:t></w:r><m:oMath><m:r><m:t>P(x)</m:t></m:r></m:oMath></w:p>'
+    '<w:p><w:pPr w:rsidP="00ABCDEF"/><w:r><w:rPr w:rsidRPr="00112233"/><w:t>نص عربي (4)</w:t></w:r></w:p>'
     '<w:p><w:r><w:t>English (4)</w:t></w:r></w:p></w:body></w:document>').encode()
     new=transform(raw);verify(raw,new)
     root=ET.fromstring(new)
@@ -269,8 +273,11 @@ def test():
     runs=p.findall(NS+'r')
     assert all(r.find(NS+'rPr/'+NS+'rtl') is not None for r in runs[:5])
     assert runs[5].find(NS+'rPr') is None
-    assert list(root.iter(NS+'p'))[1].find(NS+'pPr') is None
-    print('Regression passed: numbered Arabic step, split citation parentheses, Latin token, inline equation, unchanged logical text and idempotence.')
+    attrp=list(root.iter(NS+'p'))[1]
+    assert attrp.find(NS+'pPr').get(NS+'rsidP')=='00ABCDEF'
+    assert attrp.find(NS+'r').find(NS+'rPr').get(NS+'rsidRPr')=='00112233'
+    assert list(root.iter(NS+'p'))[2].find(NS+'pPr') is None
+    print('Regression passed: numbered Arabic step, split citation parentheses, Latin token, inline equation, self-closing property attributes, unchanged logical text and idempotence.')
     mixed=('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
            '<w:p><w:r><w:t>لكل π يوجد T(</w:t></w:r><w:r><w:t>π</w:t></w:r>'
            '<w:r><w:t>) يثبت الضرورة (صياغة رمزية).</w:t></w:r></w:p>'
