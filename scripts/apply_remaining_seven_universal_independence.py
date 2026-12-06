@@ -27,7 +27,7 @@ def desired_values(source_values,target,toc=False):
 def restore_open_state():
  title=json.loads((ROOT/'review/remaining-seven-title-correction-certificates.json').read_text(encoding='utf-8'))
  w10=json.loads((ROOT/'review/remaining-seven-w10-certificate.json').read_text(encoding='utf-8'))[0]
- rows=[x['row'] for x in title['closed']]+[w10['issue_row']]
+ rows=[x['row'] for x in title['invalidated_closures']]+[w10['issue_row']]
  names=['الوصل صفر','الوصل 10','الوصل 11','الوصل 14','الوصل 14.7','الوصل 15','الوصل 16']
  s=OPEN.read_text(encoding='utf-8')
  kept=[]
