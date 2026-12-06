@@ -4,12 +4,15 @@ on:
     branches: [main]
     paths:
       - 'formal/ConnectionsOneToFiveFinalClosure.lean'
-      - 'formal/scope.tsv'
       - 'review/connections-one-to-five-final-closure.json'
       - 'review/connections-one-to-five-final-closure.md'
       - 'scripts/apply_connections_one_to_five_final_closure.py'
       - '.github/workflows/close-connections-one-to-five.yml'
   workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 jobs:
