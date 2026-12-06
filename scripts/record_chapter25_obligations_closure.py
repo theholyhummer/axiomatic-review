@@ -14,7 +14,8 @@ def main():
     c25=json.loads((ROOT/'review/chapter25-final-gate-verification.json').read_text(encoding='utf-8'))
     ob=json.loads((ROOT/'review/obligations-final-closure-verification.json').read_text(encoding='utf-8'))
     assert c25['status']=='verified'
-    assert c25['objections']==363 and c25['formal_objection_coverage']==363
+    assert c25['objections']==307 and c25['formal_objection_coverage']==307
+    assert c25['removed_wrong_context_paragraphs']==304
     assert c25['core_and_opening_exact']>=90
     assert c25['borderless_parallel_tables']>0
     assert ob['records']==12 and ob['insertions']==1
@@ -24,7 +25,8 @@ def main():
     proofs=int(m[-1])
 
     c25state=(f"أُغلق باب ٢ ونصف على صيغ الجسر المصححة بعد فحص {c25['objections']} اعتراضا "
-              f"وربطها جميعا بالنطاق الصوري، وتحقق {c25['borderless_parallel_tables']} جدولا متوازيا بلا حدود ظاهرة. "
+              f"وربطها جميعا بالنطاق الصوري، وحذف {c25['removed_wrong_context_paragraphs']} فقرة منقولة خطأ من برهان الواحد والكثير داخل التناقض الخامس، "
+              f"وتحقق {c25['borderless_parallel_tables']} جدولا متوازيا بلا حدود ظاهرة. "
               "سُحبت صيغ التناقض المطلقة التي كانت توحد جهات أو رتبًا متغايرة، وصارت النتائج شرطية على جسرها المصرح. "
               "[التقرير](chapter25-full-closure.md)")
     obstate=("أُغلق الملحق الجدلي في الإلزامات الثلاثة عشر على جهة الإلزام الداخلي: "
