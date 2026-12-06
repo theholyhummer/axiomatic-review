@@ -23813,3 +23813,47 @@ theorem reciprocal_grounding_is_impossible
 #print axioms reciprocal_grounding_is_impossible
 
 end WaslFasl.PropositionAudit.Q23FullBoundary
+
+
+namespace WaslFasl.PropositionAudit.Q75Boundary
+
+/-- Truthful non-essential predication on an external subject does not by
+itself quantify over a further accident-entity.  The missing bridge is the
+ontological reification of the predicative ground. -/
+theorem nonessential_predication_does_not_force_accident_entity :
+    ∃ (Subject Accident : Type)
+      (external : Subject → Prop) (predicate : Subject → Prop)
+      (accident : Accident → Prop) (inheres : Accident → Subject → Prop)
+      (subject : Subject),
+      external subject ∧ predicate subject ∧
+      ¬ ∃ a, accident a ∧ inheres a subject := by
+  refine ⟨Bool, Empty, fun _ => True, fun s => s = true,
+    fun _ => True, fun _ _ => True, true, True.intro, rfl, ?_⟩
+  rintro ⟨a, _, _⟩
+  exact nomatch a
+
+/-- Once an independently established accident entity inhering in the
+subject is supplied, the existential conclusion follows immediately. -/
+theorem established_inhering_accident_yields_accident_entity
+    {Subject Accident : Type}
+    (accident : Accident → Prop) (inheres : Accident → Subject → Prop)
+    (a : Accident) (subject : Subject)
+    (ha : accident a) (hi : inheres a subject) :
+    ∃ x, accident x ∧ inheres x subject :=
+  ⟨a, ha, hi⟩
+
+/-- Direct subjecthood is separate from a terminal bearer; the latter follows
+only under the already audited well-foundedness or generation conditions. -/
+theorem terminal_bearer_requires_closure_condition :
+    ∃ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      actual 0 ∧ (∀ x, actual x → ∃ y, prior y x ∧ actual y) ∧
+      ¬ ∃ root, actual root ∧ ∀ y, ¬ prior y root := by
+  obtain ⟨prior, actual, _, _, h0, step, noRoot⟩ :=
+    WaslFasl.PriorTwo.Q5.strict_transitive_actual_regress_countermodel
+  exact ⟨prior, actual, h0, step, noRoot⟩
+
+#print axioms nonessential_predication_does_not_force_accident_entity
+#print axioms established_inhering_accident_yields_accident_entity
+#print axioms terminal_bearer_requires_closure_condition
+
+end WaslFasl.PropositionAudit.Q75Boundary
