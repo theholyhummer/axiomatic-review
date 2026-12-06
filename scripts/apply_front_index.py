@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
-ENTRIES=(('68CE48BF','Terms','توضيح المصطلحات والرموز الأساسية'),('5502E895','Introduction','المقدمة'),('40BC3025','Chapter0','الباب صفر — القبليات'),('2533AD67','Chapter1','الباب الأول — الأسس والمبادئ'),('2DF4A8D8','Chapter2','الباب الثاني — المبرهنات'),('421FE9E6','Chapter25','الباب الثاني ونصف — التناقضات الناشئة عن فرض العلة'),('3E56F3E9','Appendix','الملحق الجدلي — الإلزامات ومباحث النبوة'),('7E455330','Chapter3','الباب الثالث — الأخلاق'),('55C48DBC','Detailed','الفهرس التفصيلي'))
+ENTRIES=(('68CE48BF','Terms','توضيح المصطلحات والرموز الأساسية'),('5502E895','Introduction','المقدمة'),('40BC3025','Chapter0','الباب صفر — القبليات'),('2533AD67','Chapter1','الباب الأول — الأسس والمبادئ'),('2DF4A8D8','Chapter2','الباب الثاني — المبرهنات'),('421FE9E6','Chapter25','الباب الثاني ونصف — التناقضات الناشئة عن فرض العلة'),('3E56F3E9','Appendix','الملحق الجدلي — الإلزامات ومباحث النبوة'),('7ABC034D','Chapter2Continuation','تكملة الباب الثاني — الوصول من 14.5 إلى 35'),('7E455330','Chapter3','الباب الثالث — الأخلاق'),('55C48DBC','Detailed','الفهرس التفصيلي'))
 MARK=b'w14:paraId="700C6001"'
 FONT='<w:rFonts w:ascii="Traditional Arabic" w:hAnsi="Traditional Arabic" w:cs="Traditional Arabic" w:eastAsia="Traditional Arabic"/>'
 HEADERS={f'word/header{i}.xml' for i in range(21,29)}
@@ -79,7 +79,7 @@ def front_document(raw):
     page+=para(2,run('دليل أبواب الكتاب',15,color='695951'),'center',after=420)
     for n,(_,key,label) in enumerate(ENTRIES[:-1],3):
         page+=para(n,link(key,label),before=100,after=120,border=True)
-    page+=para(11,run('ملحوظة: ',15,True,'531F24')+run('يرد ',15)+link('Detailed','الفهرس التفصيلي',15,'531F24',True)+run(' في نهاية الكتاب.',15),before=440,after=0,section=section)
+    page+=para(len(ENTRIES)+2,run('ملحوظة: ',15,True,'531F24')+run('يرد ',15)+link('Detailed','الفهرس التفصيلي',15,'531F24',True)+run(' في نهاية الكتاب.',15),before=440,after=0,section=section)
     raw=raw[:insert]+page.encode('utf-8')+raw[insert:]
     ET.fromstring(raw)
     return raw
@@ -89,8 +89,8 @@ def verify_front(before,after):
     a,b=[ET.fromstring(x) for x in (before,after)]
     body=b.find(W+'body'); children=list(body)
     added=[p for p in children if p.get(W14+'paraId','').startswith('700C60')]
-    assert len(added)==11
-    first=children.index(added[0]); last=children.index(added[-1]); assert last-first==10
+    assert len(added)==len(ENTRIES)+2
+    first=children.index(added[0]); last=children.index(added[-1]); assert last-first==len(ENTRIES)+1
     assert children[first-1].get(W14+'paraId')=='700B5014' and children[last+1].get(W14+'paraId')=='68CE48BF'
     links=[h.get(W+'anchor') for p in added for h in p.iter(W+'hyperlink')]
     assert links==['FrontIndex'+key for _,key,_ in ENTRIES]
@@ -110,7 +110,7 @@ def verify_front(before,after):
     for x in list(p):
         if x.tag in (W+'bookmarkStart',W+'bookmarkEnd') and x.get(W+'id')==names['FrontIndexDetailed']: p.remove(x)
     assert ET.tostring(sdt_a)==ET.tostring(sdt_b)
-    print('Verified preliminary index: 11 paragraphs, 9 clickable internal links, 9 exact destinations, preserved detailed TOC, original paragraphs, math and section numbering.')
+    print(f'Verified preliminary index: {len(ENTRIES)+2} paragraphs, {len(ENTRIES)} clickable internal links, {len(ENTRIES)} exact destinations, preserved detailed TOC, original paragraphs, math and section numbering.')
 
 def verify_package(before,after):
     assert before.namelist()==after.namelist() and after.testzip() is None
