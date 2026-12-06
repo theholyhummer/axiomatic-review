@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/preview-qabli-fitch-full.yml'
+      - 'scripts/apply_qabli_fitch_format.py'
 permissions:
   contents: read
 jobs:
