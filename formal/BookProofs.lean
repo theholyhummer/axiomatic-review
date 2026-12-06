@@ -23886,8 +23886,12 @@ theorem separator_refutes_identity
 constitutive ground; it does not exclude the intrinsic subject itself. -/
 theorem intrinsic_root_excludes_distinct_ground_not_itself :
     HoldsByItself (.foundation : Subject) ∧
-      ¬ ∃ other, other ≠ .foundation ∧ StrictGround other .foundation :=
-  WaslFasl.ChapterOneClosing.ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+      ¬ ∃ other, other ≠ .foundation ∧ StrictGround other .foundation := by
+  have root :=
+    WaslFasl.ChapterOneClosing.ranked_model_has_an_intrinsic_subject_and_concrete_identity.1
+  refine ⟨root, ?_⟩
+  rintro ⟨other, _, grounding⟩
+  exact root.2 ⟨other, grounding⟩
 
 #print axioms co_referring_descriptions_are_compatible_with_an_intrinsic_root
 #print axioms separator_refutes_identity
