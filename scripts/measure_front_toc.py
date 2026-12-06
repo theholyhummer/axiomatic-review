@@ -41,9 +41,9 @@ with tempfile.TemporaryDirectory() as profile:
                 label=clean(cells[0]);page=clean(cells[-1])
                 if label in labels and page:pages[labels[label]]=page
             if set(pages)==set(labels.values()):exact.append((ix,pages))
-        assert len(exact)==1,('Could not resolve the nine preliminary contents entries',[(i.getAnchor().getString()[:1000]) for i in matches])
+        assert len(exact)==1,('Could not resolve all preliminary contents entries',[(i.getAnchor().getString()[:1000]) for i in matches])
         ix,pages=exact[0]
-        # Confirm all nine internal bookmark destinations physically exist.
+        # Confirm all internal bookmark destinations physically exist.
         vc=doc.getCurrentController().getViewCursor();physical={}
         marks=doc.getBookmarks()
         for _,key,_ in ENTRIES:
