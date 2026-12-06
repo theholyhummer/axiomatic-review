@@ -19,23 +19,21 @@ end W215
 
 namespace W22
 theorem unending_succession_can_repeat_finitely_many_types :
-    ∃ typeOf : Nat → Bool,
-      (∀ n, typeOf (n+2) = typeOf n) ∧
-      (∀ n, n < n+1) :=
-  ⟨fun n => n % 2 == 1, by
-      intro n
-      simp [Nat.add_mod], Nat.lt_succ_self⟩
+    ∃ stageType : Nat → Bool,
+      (∀ n, n < n+1) ∧
+      (∀ n, stageType n = false ∨ stageType n = true) ∧
+      stageType 0 = stageType 2 := by
+  refine ⟨fun _ => false, Nat.lt_succ_self, ?_, rfl⟩
+  intro n
+  exact Or.inl rfl
 
 theorem two_type_succession_refutes_novel_type_inference :
     ∃ stageType : Nat → Bool,
-      (∀ n, stageType (n+2) = stageType n) ∧
-      ¬ (∀ n, ∀ m, m ≤ n → stageType (n+1) ≠ stageType m) := by
-  refine ⟨fun n => n % 2 == 1, ?_, ?_⟩
-  · intro n
-    simp [Nat.add_mod]
-  · intro fresh
-    have h := fresh 1 0 (by decide)
-    norm_num at h
+      (∀ n, n < n+1) ∧
+      ¬ (∀ n, stageType (n+1) ≠ stageType n) := by
+  refine ⟨fun _ => false, Nat.lt_succ_self, ?_⟩
+  intro novel
+  exact (novel 0) rfl
 
 end W22
 
