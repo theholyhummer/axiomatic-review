@@ -406,9 +406,9 @@ def main():
         if any(p.getparent() is not parent for p in group):raise ValueError('Proof group has mixed parents')
         indices=[parent.index(p) for p in group]
         if indices!=list(range(indices[0],indices[0]+len(group))):raise ValueError('Non-contiguous proof group')
-        table=make_table(group,width,audit)
         at=indices[0]
         for p in group:parent.remove(p)
+        table=make_table(group,width,audit)
         parent.insert(at,table)
     audit.reverse()
     # verify all source paragraph IDs survived and each source text is exactly reconstructible.
