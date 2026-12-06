@@ -32,11 +32,11 @@ for c in cand:
     entry.update({
       'locator':c['locator'],'para_id':pid,'status':'approved','kind':'proof_revision','runs':runs,
       'evidence':list(dict.fromkeys([*(entry.get('evidence') or []),
-        'review/preliminaries-two-theorem-eight-repair.md',
-        'formal/QabliTwoFoundationRepair.lean',
+        'review/preliminaries-two-binding-closure.md',
+        'formal/BookProofs.lean#WaslFasl.PreliminariesTwoBindingClosure.theorem_eight_for_binding_entitlements',
         'document:02610','document:02625','document:02629'])),
-      'inference_effect':'مزامنة جميع صيغ الدعوى المركزية مع م٨ المصححة وحذف التعميم من مجرد الفعلية والاستعمال',
-      'dependent_review':'review/preliminaries-two-theorem-eight-repair.md',
+      'inference_effect':'استرداد عموم م٨ برد شرط الاستلزام الى معنى الالزام البرهاني نفسه ومزامنة جميع مواضع الدعوى',
+      'dependent_review':'review/preliminaries-two-binding-closure.md',
       'formatting_policy':'regular-proof-prose-v1'})
     by[pid]=entry
     cv=vals(cx,cp[pid]); cnz=[i for i,x in enumerate(cv) if x]; assert cnz,pid
