@@ -19049,7 +19049,7 @@
       {
         "run": 1,
         "old": "19 فثبتت التأسيسية في محل هذا الباب (بالاستناد إلى المبرهنة 3، المبرهنة 5، المبرهنة 6، المبرهنة 7).",
-        "new": "١٩ المبرهنة الثامنة: كل حقّ قبول فعليّ مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلًا غير منقول واحدًا على الأقلّ. وثبت في ١٥–١٨ امتناع خلوّ شبكة حقٍّ مستلزَم من الأصول ومواد النقل من أصل متصل به، إذ يلزم ثبوت الحق في كل مجال حافظ للمواد وانتفاؤه في المجال المغلق المنشأ في ١٥ (المبرهنات ٤–٧، ١٥–١٨)."
+        "new": "١٩ المبرهنة الثامنة: كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزماً من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل. وثبت في ١٥–١٨ امتناع خلو شبكة حق مستلزم من الأصول ومواد النقل من أصل متصل به، إذ يلزم ثبوت الحق في كل مجال حافظ للمواد وانتفاؤه في المجال المغلق المنشأ في ١٥ (المبرهنات ٤–٧، ١٥–١٨)."
       }
     ],
     "evidence": [
@@ -19062,10 +19062,14 @@
       "document:02629",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.arbitrary_premise_closed_entailment_has_origin",
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.origin_free_network_cannot_force_right",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "review/preliminaries-two-theorem-eight-repair.md",
+      "formal/QabliTwoFoundationRepair.lean",
+      "review/preliminaries-four-transition-general-manuscript.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "تقييد المبرهنة ٨ بعين شرط الاستلزام الذي يستعمله برهانها وحذف التعميم المنقوض من مجرد الفعلية والاستعمال",
+    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:02701",
@@ -69289,6 +69293,27 @@
         "new": ""
       }
     ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:02610",
+    "para_id": "7CA6D1D7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "كل حق قبول فعلي مستعمل في إلزام برهاني يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل.",
+        "new": "كل حق قبول فعلي مستعمل في إلزام برهاني إذا كان حقه مستلزماً من تمام مواد تسويغه وقواعد نقلها في عين الجهة يستلزم في شبكة تسويغه أصلاً غير منقول واحداً على الأقل."
+      }
+    ],
+    "evidence": [
+      "review/preliminaries-two-theorem-eight-repair.md",
+      "formal/QabliTwoFoundationRepair.lean",
+      "review/preliminaries-four-transition-general-manuscript.md"
+    ],
+    "inference_effect": "تقييد المبرهنة ٨ بعين شرط الاستلزام الذي يستعمله برهانها وحذف التعميم المنقوض من مجرد الفعلية والاستعمال",
+    "dependent_review": "review/preliminaries-two-theorem-eight-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
