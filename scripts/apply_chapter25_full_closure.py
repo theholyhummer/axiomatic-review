@@ -108,6 +108,7 @@ CORE={
 14569:"10: النتيجة المبرهنة شرطية: الحدوث الحركي لا يناقض تمام العلة لكن اشتراط مخصص خارجي تام لكل طور مع منع كل مصدر داخلي او بدائي يوقع الحزمة في نقص التفسير (بالاستناد الى 4 الى 9).",
 14570:"11: كل اعتراض يفسر تعين الطور بعلاقة داخلية في المتصل يرد قيد الجسر ويجب فحص كفاية تفسيره بدل عده تخصيصا بلا مخصص ابتداء (بالاستناد الى 1 و5).",
 14571:"12: اسم الصورة بعد التحرير بارادوكس المخصص الخارجي للطور وهو برهان شرطي على حزمة الجسر لا على الحركة او العلية مطلقا (بالاستناد الى 9 و10).",
+14953:"الخلاصة المحررة: الحدوث الحركي المخصوص يجامع الوجوب بالغير عند تمام علته ولا ينتج تناقضا من ذلك. محل الالزام هو قيد مستقل يجعل كل تعين لطور محتاجا الى مخصص خارجي تام مغاير مع منع كل تفسير داخلي او بنيوي او بدائي للتعين. اذا ثبت هذا القيد ولم يوجد المخصص وقع نقص التفسير واذا رفض القيد وجب فحص التفسير البديل على كفايته. مسائل الواحد والكثير والتركيب لا تدخل في هذا البرهان ومحلها التناقض الرابع.",
 
 15006:"12 (اثبات): اذا سلم اصل العلية التامة للممكن الموجود ثبت ان وجود الممكن يحتاج جهة كافية تخرجه من تساوي ذاته الى الفعل (بالاستناد الى التعريف 3 والتعريف 5). هذه النتيجة مشروطة باصل العلية المذكور ولا تثبت من تعريف الامكان وحده.",
 15023:"12 (نفي): لا يثبت من خصوص العلية وحدها ان كل تعين خاص يحتاج مفسرا خارجيا مغايرا قبله. هذا الانتقال يحتاج قيدا مستقلا يجعل كل خصوصية مفتقرة الى خصوصية خارجية اسبق ويمنع التفسير البنيوي او البدائي ويشترط حسن تاسيس جهة التفسير.",
@@ -134,6 +135,7 @@ RANGES=[
 (14498,14954,"p5"),
 (14955,15424,"p6"),
 ]
+P5_WRONG_CONTEXT=(14647,14950)
 ANSWERS={
 "p1":"الجواب: محل الحكم قيد السبق المتبادل لا اسم المذهب. اذا ابقى الاعتراض سبق جهة التعيين على جهة التحقق وسبق جهة التحقق على جهة التعيين في علاقة صارمة واحدة بقي التناقض (القسم الثالث، 1 الى 4). اذا جعل الجهتين متلازمتين او متغايرتين بالوظيفة بلا سبق متبادل فقد رفض قيد الجسر فلا ينتج التناقض من اصل العلية وحده (القسم الثالث، 5 الى 8). لذلك يكون هذا الاعتراض ردا للصيغة المطلقة متى قدم نموذجا يحفظ التخصيص والتحقيق من دون الدورة الرتبية (القسم الثالث، 11 الى 13).",
 "p2":"الجواب: محل الحكم مساواة الثبوت العلاقي بالفعلية المولدة. اذا ابقى الاعتراض هذا الجسر لزم من ثبوت الطرف فعليته ثم اجتمعت مع نفي الفعلية من جهة الايجاد (القسم الثالث، 1 الى 5). اذا ميز الحضور العلاقي من الفعلية الخارجية فقد رد الجسر ولا تناقض في ثبوت الاول مع نفي الثاني (القسم الثالث، 4 الى 8). لذلك لا يرد اعتراض التمييز باعادة لفظ العلة بل يفحص صدق الجسر في المذهب المعين (القسم الثالث، 10 الى 12).",
@@ -167,6 +169,8 @@ def patch(path=REVIEWED):
         plans[byord[n]["para_id"]]={"ordinal":n,"new":t,"kind":"chapter25_core"}
     for lo,hi,key in RANGES:
         for o in rows:
+            if P5_WRONG_CONTEXT[0]<=o["index"]<=P5_WRONG_CONTEXT[1]:
+                continue
             if lo<=o["index"]<=hi and (o.get("text") or "").strip().startswith("اعتراض"):
                 cur=(o.get("text") or "").strip()
                 head=cur.split("الجواب",1)[0].rstrip()
@@ -201,10 +205,25 @@ def patch(path=REVIEWED):
           "formatting_policy":"regular-proof-prose-v1"})
         led[pid]=e
         audit.append({"locator":f"document:{sp[pid].ordinal:05d}","para_id":pid,"kind":p["kind"],"new_text":target})
+    # Remove the copied one/many block that belongs to paradox 4, not paradox 5.
+    removed_rows=[o for o in rows if P5_WRONG_CONTEXT[0]<=o["index"]<=P5_WRONG_CONTEXT[1]]
+    removed_ids={o["para_id"] for o in removed_rows}
+    assert len(removed_rows)==304 and not (removed_ids & ids)
+    removed_pos=source_paragraphs(current,removed_ids)
+    assert removed_pos.keys()==removed_ids
+    for pid,pos in removed_pos.items():
+        node=prior[pid]
+        assert not list(node.iter(M+"oMath")),(pid,"unexpected math in wrong-context block")
+        assert not list(node.iter(W+"bookmarkStart")) and not list(node.iter(W+"bookmarkEnd")),(pid,"unexpected bookmark")
+        assert not list(node.iter(W+"fldChar")) and not list(node.iter(W+"instrText")),(pid,"unexpected field")
+        changes.append((pos.start,pos.stop,b""))
+
     new=splice(current,changes); rr,ps=pars(new)
-    assert list(prior)==list(ps)
+    expected_order=[k for k in prior if k not in removed_ids]
+    assert list(ps)==expected_order
+    assert not (removed_ids & set(ps))
     assert all(plain(ps[pid])==p["new"] for pid,p in plans.items())
-    unchanged=set(prior)-set(changed)
+    unchanged=set(prior)-set(changed)-removed_ids
     assert all(ET.tostring(prior[k])==ET.tostring(ps[k]) for k in unchanged)
     for tag in (M+"oMath",W+"bookmarkStart",W+"bookmarkEnd",W+"sectPr",W+"fldChar",W+"instrText"):
         assert [ET.tostring(x) for x in root.iter(tag)]==[ET.tostring(x) for x in rr.iter(tag)],tag
@@ -224,10 +243,12 @@ def patch(path=REVIEWED):
     LEDGER.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     report={"core_records":sum(p["kind"]=="chapter25_core" for p in plans.values()),
             "objection_records":sum(p["kind"]=="chapter25_objection" for p in plans.values()),
+            "removed_wrong_context_paragraphs":len(removed_ids),
+            "removed_range":[P5_WRONG_CONTEXT[0],P5_WRONG_CONTEXT[1]],
             "changed":len(changed),"records":audit}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Verified chapter 2.5 closure:",report["core_records"],"core records;",
-          report["objection_records"],"objections;",len(changed),"Word paragraphs changed.")
+          report["objection_records"],"objections;",report["removed_wrong_context_paragraphs"],"wrong-context paragraphs removed;",len(changed),"Word paragraphs changed.")
     print("Preserved unrelated paragraphs, math, fields, bookmarks, sections and package parts.")
 
 if __name__=="__main__": patch()
