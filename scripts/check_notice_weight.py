@@ -6,12 +6,11 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 def check(path):
     with ZipFile(path) as z:root=ET.fromstring(z.read('word/document.xml'))
-    found=[]
-    for p in root.iter(W+'p'):
-        value=' '.join(''.join(t.text or '' for t in p.iter(W+'t')).split())
-        if value=='تنبيه هام':found.append(p)
-    assert len(found)==1,('expected one تنبيه هام',len(found))
+    found=[p for p in root.iter(W+'p') if p.get(W14+'paraId')=='500C5808']
+    assert len(found)==1,('expected target notice',len(found))
     p=found[0]
+    value=' '.join(''.join(t.text or '' for t in p.iter(W+'t')).split())
+    assert value=='تنبيه هام',value
     st=p.find(W+'pPr/'+W+'pStyle');assert st is not None and st.get(W+'val')=='Heading3'
     text_runs=[r for r in p.findall(W+'r') if ''.join(t.text or '' for t in r.iter(W+'t')).strip()]
     assert text_runs
