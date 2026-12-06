@@ -22,12 +22,12 @@ def pars(raw):
     assert len(ps)==len({p.get(W14+'paraId') for p in ps})
     return r,{p.get(W14+'paraId'):p for p in ps}
 def plain(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
-def paragraph(pid,text,heading=False,table=False):
+def paragraph(pid,text,heading=False,table=False,bold=False):
     style='Heading3' if heading else 'Normal'
     pr=f'<w:pStyle w:val="{style}"/>'+('<w:keepNext/><w:keepLines/>' if heading else '')+'<w:bidi/><w:snapToGrid w:val="0"/>'
     pr+='<w:spacing w:before="'+('100' if heading else '0')+'" w:after="'+('60' if table else '80')+'" w:line="280" w:lineRule="auto"/><w:jc w:val="'+('right' if heading or table else 'both')+'"/>'
     if not heading:pr+='<w:outlineLvl w:val="9"/>'
-    return (f'<w:p w14:paraId="{pid}" w14:textId="77777777"><w:pPr>'+pr+'</w:pPr>'+tx(text,16 if not heading else 18,heading)+'</w:p>').encode()
+    return (f'<w:p w14:paraId="{pid}" w14:textId="77777777"><w:pPr>'+pr+'</w:pPr>'+tx(text,16 if not heading else 18,heading or bold)+'</w:p>').encode()
 def splice(raw,changes):
     out=[];end=0
     for a,b,data in sorted(changes,key=lambda x:x[0]):
@@ -65,7 +65,7 @@ def _patch_explanations(path):
         edits=[]
         for j,(pid,t) in enumerate(zip(ids,vals)):
             new=f'{0x76E01000+i*16+j:08X}';expected[new]=t
-            edits.append((loc[pid].start-st,loc[pid].stop-st,paragraph(new,t,table=True)))
+            edits.append((loc[pid].start-st,loc[pid].stop-st,paragraph(new,t,table=True,bold=(j==0))))
         clone.append(splice(row,edits))
     patches.append((en,en,b''.join(clone)))
     # Actual Word footnotes, using the existing Arabic footnote style helpers.

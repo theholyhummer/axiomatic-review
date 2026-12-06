@@ -62,6 +62,8 @@ def theorem_title(p):
             theorem_caption(previous) and
             (style(p).lower().startswith('heading') or
              (style(p)=='Normal' and p.find(W+'pPr/'+W+'keepNext') is not None)))
+def inline_objection(t):
+    return bool(re.match(r'^(?:ال)?اعتراض\s+(?:[ابتثجحخدذرزسشصضطظعغفقكلمنهوي]|هـ|'+D+r'+)\s*[:：—–-]',t))
 def plain_label(p,structural):
     pp=props(p,'pPr')
     prop(pp,'pStyle',PORDER,val='Heading3' if structural else 'Normal')
@@ -110,7 +112,7 @@ def fix_table(t,term_table=False):
         if i==0 and term_table:
             if trpr is None:trpr=props(row,'trPr')
             if trpr.find(W+'tblHeader') is None:E.SubElement(trpr,W+'tblHeader')
-        for cell in row.findall(W+'tc'):
+        for j,cell in enumerate(row.findall(W+'tc')):
             cp=props(cell,'tcPr')
             for old in cp.findall(W+'tcBorders'):cp.remove(old)
             prop(cp,'shd',CORDER,val='clear',color='auto',fill='FFFFFF')
@@ -128,6 +130,11 @@ def fix_table(t,term_table=False):
                     if not text(r).strip():continue
                     rp=props(r,'rPr')
                     prop(rp,'color',RORDER,val='000000')
+                    if term_table and j==0:
+                        # The terminology column uses the same weight for all
+                        # authored and newly inserted labels, including Arabic.
+                        prop(rp,'b',RORDER,val='1')
+                        prop(rp,'bCs',RORDER,val='1')
                     if re.search(r'[\u0600-\u06ff]',text(r)):prop(rp,'rtl',RORDER,val='1')
 def serial(root):return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 def parse(raw):return E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True,resolve_entities=False))
@@ -189,7 +196,15 @@ def document(raw,src):
             elif in_manuscript and label(t):
                 if st!='heading3':promoted.append((k,t))
                 plain_label(p,True)
-            elif in_manuscript and inside(t) and (st.startswith('heading') or newlogic or (len(t)<70 and ':' not in t and t in ('البرهان','المسلمات','التعريفات','ملحق التقابل المنطقي','ملحق الاعتراضات','التمهيدات المنطقية','ملحوظات قبل البرهان','المطلوب','المسلمة'))):
+            elif in_manuscript and inline_objection(t):
+                if st.startswith('heading'):demoted.append((k,t))
+                plain_label(p,False)
+                # Objections containing their response are prose, not captions;
+                # do not chain a whole appendix into one unbreakable block.
+                pp=props(p,'pPr')
+                for tag in ('keepNext','keepLines'):
+                    for child in pp.findall(W+tag):pp.remove(child)
+            elif in_manuscript and inside(t) and (st.startswith('heading') or newlogic or k.startswith('76E3') or (len(t)<70 and ':' not in t and t in ('البرهان','المسلمات','التعريفات','ملحق التقابل المنطقي','ملحق الاعتراضات','التمهيدات المنطقية','ملحوظات قبل البرهان','المطلوب','المسلمة'))):
                 # A standalone note explicitly authored as a source-level unit
                 # is distinct from an inner note or proof label.
                 standalone=original_heading and t in ('ملحوظة','تنبيه هام')
@@ -248,6 +263,17 @@ def document(raw,src):
     reported=[p for p in body if p.tag==W+'p' and normalized(text(p))=='صحة القياس وتمام جدول اشكاله']
     if any(pid(p).startswith('76E1') for p in body):
         assert len(reported)==1 and style(reported[0])=='Normal', 'Reported theorem title must be plain body text'
+    for tbl in body.findall(W+'tbl'):
+        ids={pid(x) for x in tbl.iter(W+'p')}
+        if '3E01C129' not in ids and '76E01000' not in ids:continue
+        for row in tbl.findall(W+'tr'):
+            first=row.find(W+'tc')
+            if first is None:continue
+            for r in first.iter(W+'r'):
+                if not text(r).strip():continue
+                for tag in ('b','bCs'):
+                    v=r.find(W+'rPr/'+W+tag)
+                    assert v is not None and v.get(W+'val')=='1',(pid(r.getparent()),tag)
     report={'promoted':promoted,'demoted':demoted,'aligned':aligned,'tables':tables}
     return serial(root),report
 def styles(raw):

@@ -87,6 +87,26 @@ def patch(path):
             combined=text(prior[k])
             assert re.fullmatch(re.escape(expected[k])+r'\s*[:—–-]?\s+'+re.escape(expected[title_id]),combined), (k,combined)
             changes.append((k,xml.encode()))
+        # Upgrade the fourteen known objection separators in a deployed
+        # copy without changing their substantive text or paragraph IDs.
+        for k,newtext in expected.items():
+            if not newtext.startswith('اعتراض ') or ': ' not in newtext:continue
+            if k not in prior:continue
+            oldtext=text(prior[k])
+            if oldtext==newtext:continue
+            assert oldtext==newtext.replace(': ',' — ',1),(k,'unexpected objection text')
+            pos=source_paragraphs(old,{k})[k]
+            fragment=old[pos.start:pos.stop]
+            sep=' — '.encode()
+            assert sep in fragment,(k,'separator not in ordinary text run')
+            changed=fragment.replace(sep,b': ',1)
+            # Compare against the deployed paragraph using the document's full
+            # namespace bindings rather than reparsing isolated prefixes.
+            trial=old[:pos.start]+changed+old[pos.stop:]
+            rr=ET.fromstring(trial)
+            q=next(q for q in rr.iter(W+'p') if q.get(W14+'paraId')==k)
+            assert text(q)==newtext,k
+            changes.append((k,changed))
         if changes:
             loc=source_paragraphs(old,{k for k,_ in changes})
             for k,xml in sorted(changes,key=lambda item:loc[item[0]].start,reverse=True):
@@ -102,7 +122,7 @@ def patch(path):
                 for info in z.infolist():out.writestr(copy(info),old if info.filename==DOC else z.read(info.filename))
             with ZipFile(tmp) as z:assert z.testzip() is None
             tmp.replace(path)
-            print('Separated theorem numbers and titles:',len(changes))
+            print('Verified caption and objection separator migrations:',len(changes))
         else:assert all(k in prior and text(prior[k])==v for k,v in expected.items())
         print('Prior logic chapter matches source.')
         return
