@@ -58916,12 +58916,12 @@
     "locator": "document:05476",
     "para_id": "6283366A",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "29 الدور في ما به القوام محال هو والتسلسل (بالاستناد إلى م3).",
-        "new": "٢٩ يجتمع من ٢٨ السبقان المتعاكسان، فينتج من تعدّي السبق القوامي تقدم أحد الحكمين على نفسه، وقد ثبت امتناع ذلك في ق٥ (م٣)."
+        "new": "29 التوقف المتبادل المفروض في 27 يجعل تصور الامكان متوقفا على تصور الماهية الممكنة ويجعل تصور الماهية الممكنة متوقفا على تصور الامكان في عين جهة البيان فيثبت دور قوامي صارم ترده القضية 5 ولا يحتاج هذا الفرع الى منع كل تسلسل"
       }
     ],
     "evidence": [
@@ -58929,10 +58929,13 @@
       "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.quantified_theory_excludes_both_entailments",
       "formal/BookProofs.lean#WaslFasl.Q9QuantifiedReconstruction.mutual_strict_conceptual_priority_impossible",
       "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
-      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict"
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.removing_either_pole_removes_the_verdict",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "تحرير الملازمة المبيّنة في التحقيق المشترك مع حفظ عناوين القضايا ومطلوباتها",
-    "dependent_review": "review/q9-q23-quantified.md"
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:05477",
@@ -70030,12 +70033,12 @@
     "locator": "document:05434",
     "para_id": "2F5F3061",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "م3 التسلسل والدور محال (القضية 5).",
-        "new": "م٣ الدور القوامي الصارم محال. ولا يستعمل في هذه القضية منع التسلسل المطلق؛ وكل استخراج لاصل او نهاية يتقيد بشرط التاسيس او شهادة التوليد المحررين في ق٥ ٣٠."
+        "new": "م3 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها"
       }
     ],
     "evidence": [
@@ -70044,10 +70047,13 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.omission_alone_does_not_give_absence_witness",
       "formal/BookProofs.lean#WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness",
       "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
-      "review/nine-twenty-three-division.md"
+      "review/nine-twenty-three-division.md",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "تصحيح ق٩ بتعيين مجال الموارد المعتبرة لعين الموضوع وربط شاهد السلب بتمثيل تام لنفس المجال مع رد كفاية الحذف المفهومي",
-    "dependent_review": "review/q9-final-resolution.md"
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:04331",
@@ -98306,21 +98312,23 @@
     "locator": "document:11462",
     "para_id": "77C647AA",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "w12_q9_branch_repair",
     "runs": [
       {
         "run": 1,
         "old": "35 اذن إمكان الوجود في هذا الباب باطل الأقسام ويبقى إمكان الظهور فقط (بالاستناد إلى الخطوات 27 إلى 34).",
-        "new": "35 لم يبطل الحصر الامكان الجهوي المثبت في القضية 9 بوصفه معقولا ثانيا منتزعا من مفهوم ملحوظ بالقياس الى الوجود والعدم. الذي بطل في 28 الى 34 هو جعله عين امكان الظهور او جهة قائمة في ذات الماهية او قوة وجودية خارجية او لفظا بلا جهة. لذلك لا تثبت من هذا القسم وحده كلية نفي امكان الوجود ما دام فرع المعقول الثاني محفوظا بمادته في القضية 9"
+        "new": "35 اذن فروع امكان الوجود القائم في ذات الماهية باطلة جميعا وفرع القضية 9 لا يناقض النتيجة لانه معقول ثان حكمي خارج عن دعوى الجهة الوجودية الذاتية وتبقى القوة الحقيقية التي يعمل بها هذا الوصل امكان الظهور بحسب الخطوات 27 الى 34"
       }
     ],
     "evidence": [
       "document:11462",
       "formal/ConnectionsElevenToFifteenAudit.lean",
-      "review/connections-eleven-to-fifteen-audit.md"
+      "review/connections-eleven-to-fifteen-audit.md",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -101566,6 +101574,147 @@
     ],
     "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
     "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11431",
+    "para_id": "331B29D9",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 اذن الذي يصلح لهذا الوصل ابتداء هو إمكان الظهور وحده بعد نقض غيره بالحصر (بالاستناد إلى الخطوات 2 إلى 6).",
+        "new": "7 اذن محل البرهان هو نفي امكان وجود قائم في ذات الماهية واثبات ان القوة الحقيقية العاملة في هذا الوصل هي امكان الظهور مع حفظ امكان القضية 9 بوصفه حكما من المعقول الثاني لا قوة وجودية في الذات بحسب ت7 وت10 والقضية 9"
+      }
+    ],
+    "evidence": [
+      "document:11431",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11401",
+    "para_id": "4DE7672C",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الثاني أن إمكان الوجود في هذا الباب ينتقض في كل قسم فإما يرجع إلى إمكان الظهور فيوحد الإدراك والتحقق وإما يدخل في ذات الماهية فيدخل الوجود والعدم فيما أخذ بلا لحاظهما وإما يكون جهة خارجية فيصادر على المطلوب وإما يكون معقولاً ثانياً عاماً فيحتاج تعيين جهة وإما يكون لفظاً بلا جهة فلا ينعقد به حكم",
+        "new": "الثاني ان امكان الوجود في هذا الباب اذا اريد به جهة وجودية قائمة في ذات الماهية ينتقض في كل قسم فاما يرجع الى امكان الظهور فيوحد الادراك والتحقق واما يدخل في ذات الماهية فيدخل الوجود والعدم فيما اخذ بلا لحاظهما واما يكون جهة خارجية وجودية فتحتاج اثباتا مستقلا واما يكون معقولا ثانيا بالمعنى المثبت في القضية 9 فهذا حكم على مفهوم ملحوظ بالقياس الى الوجود والعدم لا جهة وجودية قائمة في ذات الماهية واما يكون لفظا بلا جهة فلا ينعقد به حكم"
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11401",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11549",
+    "para_id": "0887CC20",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "112 الباقي هو إمكان الظهور وحده وهو نسبة حكمية إدراكية معناها عدم امتناع الانتقال من عدم الظهور المضاف إلى فعل الظهور (بالاستناد إلى القسمين الأول والثالث).",
+        "new": "112 القوة التي يعمل بها هذا الوصل هي امكان الظهور وهو نسبة حكمية ادراكية معناها عدم امتناع الانتقال من عدم الظهور المضاف الى فعل الظهور ولا ينازعها حكم الامكان في القضية 9 لان ذلك الحكم لاحق على تصور المفهوم ومقايسته الى الوجود والعدم ولا يقوم في ذات الماهية"
+      }
+    ],
+    "evidence": [
+      "document:11549",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11460",
+    "para_id": "61BC6B40",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 إن كان معقولاً ثانياً بالقياس إلى الوجود والعدم فإما يعمل في جهة الظهور أو جهة الوجود أو يعمل بلا جهة (حصر) فإن عمل في الظهور رجع إلى إمكان الظهور وإن عمل في الوجود احتاج برهاناً على تحقق ",
+        "new": "33 ان كان معقولا ثانيا بالمعنى المثبت في القضية 9 فهو حكم ينتزعه العقل من مفهوم ملحوظ بالقياس الى الوجود والعدم وقد ثبت هناك انه لا ينتزع من نفس الماهية من حيث هي وحدها ولا يدخل في حدها ولا يوجد خارجا مستقلا ولذلك يبقى هذا الامكان محفوظا كحكم جهوي ولا يثبت امكان وجود قائما في مرتبة ذات الماهية"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الوجودية وإن عمل بلا جهة بطل الحكم (بالاستناد إلى ت11، ت7).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11460",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11455",
+    "para_id": "5F348FD4",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 إمكان الوجود إما عين إمكان الظهور أو جهة في ذات الماهية من حيث هي أو جهة خارجية وجودية أو معقول ثان بالقياس إلى الوجود والعدم أو لفظ بلا جهة (حصر).",
+        "new": "28 دعوى امكان الوجود في مرتبة ذات الماهية اما ان تجعل الامكان عين امكان الظهور او جهة داخلة في ذات الماهية من حيث هي او جهة خارجية وجودية تقوم مقام القوة الوجودية او معقولا ثانيا بالمعنى المثبت في القضية 9 او لفظا بلا جهة حصر بحسب ت7 وت10 وت17 وت23 والقضية 9"
+      }
+    ],
+    "evidence": [
+      "document:11455",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11548",
+    "para_id": "79568DB8",
+    "status": "approved",
+    "kind": "w12_q9_branch_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "111 إمكان الوجود منقوض في هذا الباب بجميع أقسامه (بالاستناد إلى القسم الرابع).",
+        "new": "111 امكان الوجود بوصفه جهة وجودية قائمة في ذات الماهية منقوض في القسم الرابع وامكان القضية 9 محفوظ بوصفه معقولا ثانيا حكميا لا جهة وجودية ذاتية"
+      }
+    ],
+    "evidence": [
+      "document:11548",
+      "formal/W12Q9BranchRepair.lean",
+      "review/w12-q9-branch-repair.md"
+    ],
+    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
+    "dependent_review": "review/w12-q9-branch-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
