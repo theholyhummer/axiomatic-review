@@ -1,0 +1,48 @@
+namespace WaslFasl.ChapterOneEarlyPropositions.Q6Final
+
+/--
+A truth determinant may be independent of the bare report while remaining
+entirely internal to the represented state.  Hence independence from the
+single judgment does not by itself produce an objective external instance.
+-/
+theorem self_independent_criterion_does_not_force_external_reference :
+    ∃ (report criterion external : Bool → Prop),
+      (∀ s, report s) ∧
+      criterion true ∧ ¬ criterion false ∧
+      ¬ (∀ s, report s → criterion s) ∧
+      (∀ s, ¬ external s) := by
+  refine ⟨fun _ => True, fun s => s = true, fun _ => False, ?_, rfl, ?_, ?_, ?_⟩
+  · intro s
+    exact True.intro
+  · exact by decide
+  · intro fixed
+    exact Bool.noConfusion (fixed false True.intro)
+  · intro s
+    exact id
+
+/--
+Objective external reference follows when an objective witness is supplied in
+the same application.  This is the exact positive bridge missing from the
+strong reading of Q6.
+-/
+theorem objective_reference_from_explicit_witness {Subject : Type}
+    {external predicate : Subject → Prop} {subject : Subject}
+    (actual : external subject) (correct : predicate subject) :
+    ∃ object, external object ∧ predicate object :=
+  actual_application_exhibits_external_instance actual correct
+
+/--
+A determinate intentional target alone still does not imply an external token.
+This records the boundary between intentional determinacy and objective
+externality used in the corrected manuscript.
+-/
+theorem determinate_reference_needs_externality_bridge :
+    ∃ (designate : Unit → Prop) (external : Unit → Prop),
+      designate () ∧ ¬ (∃ object, external object ∧ designate object) :=
+  determinate_target_does_not_imply_external_instance
+
+#print axioms self_independent_criterion_does_not_force_external_reference
+#print axioms objective_reference_from_explicit_witness
+#print axioms determinate_reference_needs_externality_bridge
+
+end WaslFasl.ChapterOneEarlyPropositions.Q6Final
