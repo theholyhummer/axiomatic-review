@@ -4,11 +4,10 @@ namespace WaslFasl.PreliminariesTwoBindingClosure
 open WaslFasl.PreliminariesTwoAudit
 open WaslFasl.PreliminariesTwoDeletionAudit
 
-universe bindingNode bindingRule
 
 /-- The transfer presentation used in Qabli transition: one rule occurrence
 carries exactly all of the warrant sources used jointly in that transfer. -/
-def TransferRule {Node : Type bindingNode} {Rule : Type bindingRule}
+def TransferRule {Node : Type} {Rule : Type}
     (source : Rule → Node → Prop) (target : Rule → Node)
     (premises : Node → Prop) (result : Node) : Prop :=
   ∃ rule, target rule = result ∧ ∀ node, premises node ↔ source rule node
@@ -16,7 +15,7 @@ def TransferRule {Node : Type bindingNode} {Rule : Type bindingRule}
 /-- The joint warrant tree is exactly a derivation in the pre-foundational
 transition calculus. No foundational conclusion is used in this conversion. -/
 theorem joint_derivation_to_transition
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     {ground : Node → Prop} {source : Rule → Node → Prop}
     {target : Rule → Node} {item : Node}
     (proof : JointDerivation ground source target item) :
@@ -34,7 +33,7 @@ theorem joint_derivation_to_transition
 /-- Conversely every transition-calculus derivation over the same presented
 transfer rules retains every source position and is a joint warrant tree. -/
 theorem transition_to_joint_derivation
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     {ground : Node → Prop} {source : Rule → Node → Prop}
     {target : Rule → Node} {item : Node}
     (proof : WaslFasl.PreliminariesFourTransition.General.Derivation
@@ -53,7 +52,7 @@ theorem transition_to_joint_derivation
 /-- Semantic consequence in the complete warrant material and derivability in
 Qabli transition are extensionally the same statement for the transfer network. -/
 theorem joint_consequence_iff_transition_derivation
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     {ground : Node → Prop} {source : Rule → Node → Prop}
     {target : Rule → Node} {item : Node} :
     JointConsequence ground source target item ↔
@@ -72,7 +71,7 @@ when it is actual and is forced by the complete direct-or-transferred material
 of that same respect. Direct material is exactly actual right without an
 incoming transfer in the indexed warrant network. -/
 def BindingEntitlement
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     (right : Node → Prop) (source : Rule → Node → Prop)
     (target : Rule → Node) (item : Node) : Prop :=
   right item ∧
@@ -84,7 +83,7 @@ def BindingEntitlement
 cannot be sustained by nonempty transfer rules alone. It reaches an actual
 nontransferred right in the same indexed justificatory network. -/
 theorem binding_entitlement_has_reaching_origin
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     {right : Node → Prop} {source : Rule → Node → Prop}
     {target : Rule → Node} {item : Node}
     (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
@@ -98,7 +97,7 @@ theorem binding_entitlement_has_reaching_origin
 original phrase "used in a demonstrative obligation", now represented by the
 prior semantics of binding use rather than by mere actual acceptance. -/
 theorem theorem_eight_for_binding_entitlements
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     (right : Node → Prop) (source : Rule → Node → Prop)
     (target : Rule → Node)
     (nonemptyTransfer : ∀ rule, ∃ input, source rule input) :
@@ -112,7 +111,7 @@ theorem theorem_eight_for_binding_entitlements
 demonstrative binding itself. This is the reductio form used against the
 infinite-regress and coherentist branches. -/
 theorem no_origin_refutes_binding_entitlement
-    {Node : Type bindingNode} {Rule : Type bindingRule}
+    {Node : Type} {Rule : Type}
     {right : Node → Prop} {source : Rule → Node → Prop}
     {target : Rule → Node} {item : Node}
     (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
