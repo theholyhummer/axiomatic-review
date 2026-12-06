@@ -85,13 +85,12 @@ for c in candidates:
         "evidence": list(dict.fromkeys([
             *(entry.get("evidence") or []),
             c["locator"],
-            "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q24 consumerFinal.exact_same_subject_representation_gives_both_poles",
-            "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q24 consumerFinal.omission_alone_does_not_give_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
-            "review/nine-twenty-three-division.md",
+            "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_variable_realization",
+            "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.fixed_content_allows_constant_realization",
+            "formal/BookProofs.lean#WaslFasl.ChapterOneClosing.Q24Final.conceptual_stability_is_realization_independent",
+            "review/q24-consumers.md",
         ])),
-        "inference_effect": "تصحيح ق٩ بتعيين مجال الموارد المعتبرة لعين الموضوع وربط شاهد السلب بتمثيل تام لنفس المجال مع رد كفاية الحذف المفهومي",
+        "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
         "dependent_review": "review/q24-consumers-final-resolution.md",
     })
     replacements[pid] = entry
