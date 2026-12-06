@@ -6,13 +6,13 @@
 
 | حد المؤلف | المراسي | المطابق الصوري الكامل |
 | --- | --- | --- |
-| اللغة السابقة | 01938 و01947–01949 و01962 | شرط `rank t < bound` في `RankedUse.used` مع `own_token_at_own_rank_is_excluded` و`erase_strictly_earlier`: الاسم الجاري لا يدخل في رتبته وكل ورود استدلالي سابق لا يبقى إلا بشهادة رتبة أدنى قابلة للنشر |
+| اللغة السابقة | 01938 و01947–01949 و01962 | شرط `rank t < bound` في `RankedUse.used` مع `own_token_at_own_rank_is_excluded` و`QabliOneSemanticClosure.erase_strictly_earlier_author`: الاسم الجاري لا يدخل في رتبته وكل ورود استدلالي سابق لا يبقى إلا بشهادة رتبة أدنى قابلة للنشر |
 | مادة ت | 01972–01979 | `LocalDerivations` و`EstablishedMaterials` و`nullary_material_is_established`: المخرج العديم للمقدمات المحلية يسترد اشتقاقه في الحساب السابق ولا يؤخذ من الاسم |
 | شاهد الاستيعاب | 01654–01678 و01981–01991 | `CoverageLaw` و`coverage_refutes_outside` و`coverage_and_all_refutations_give_material`: الاستيعاب مقدمة مستقلة ورد الفروع لا ينشئه |
 | شاهد الفشل | 01590–01611 و01993–02002 | `FailureLaw` و`actual_failure_of_condition`: الفشل خرق شرط لازم معين في الجهة نفسها |
 | الاستقلال البرهاني | 01952–01959 و02004–02014 و02233–02244 | `RecoversActualSources` و`EvidenceRole` و`m21_actual_four_role_forest`: المآخذ الفعلية الأربعة المادة والحصر والفشل والرد تفحص في مواضع استعمالها وتسترد إلى الأصول |
-| الحذف | 02016–02026 | `erase_strictly_earlier` و`erase_ranked_uses_in_every_context`: نشر الاسم وقواعده استقراء على شجرة الاشتقاق مع حفظ جميع المقدمات |
-| المحافظة | 02028–02037 | `Preserves` و`conservativity_in_every_context` و`exact_local_priority`: القضايا القديمة بعد التوسعة هي بعينها القابلة للاسترداد في كل سياق محلي |
+| الحذف | 02016–02026 | `QabliOneSemanticClosure.erase_strictly_earlier_author` و`erase_ranked_uses_in_every_context`: نشر الاسم وقواعده استقراء على شجرة الاشتقاق مع حفظ جميع المقدمات |
+| المحافظة | 02028–02037 | `Preserves` و`conservativity_in_every_context`: القضايا القديمة بعد التوسعة هي بعينها القابلة للاسترداد في كل سياق محلي |
 | النجمي | 02039–02049 | `ExpandedMaterial.star`: سبق المادة واسترداد مصادرها والمحافظة بعد قيام شهادات النقل من غير جعل المحافظة مقدمة لسبق المادة |
 
 هذه المطابقة تزيل الإشكال الذي كان باقيا في سجل المسائل: صيغة `.language` وحدها لم تكن حد اللغة السابقة كله، وصيغة `.independence` وحدها لم تكن فحص م٢١ كله. الحد الكامل في الحالتين هو مجموع البنية والتصريحات المبينة أعلاه.
