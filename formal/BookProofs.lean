@@ -23485,3 +23485,55 @@ theorem omission_alone_does_not_give_absence_witness :
 #print axioms omission_alone_does_not_give_absence_witness
 
 end WaslFasl.ChapterOneEarlyPropositions.Q9Final
+
+namespace WaslFasl.MultipleRootReconstruction.Final
+
+/--
+A varying effect is compatible with one fixed independent origin together
+with a different varying origin.  Therefore the existence of a variable
+origin does not entail that every origin varies or that a designated fixed
+origin varies.
+-/
+theorem fixed_origin_can_coexist_with_variable_origin :
+    ∃ (actual : Bool → Bool → Prop) (fixed varying : Bool),
+      fixed ≠ varying ∧
+      (∀ w, actual w fixed) ∧
+      actual true varying ∧
+      ¬ actual false varying := by
+  refine ⟨fun w root => root = false ∨ (root = true ∧ w = true),
+    false, true, ?_, ?_, ?_, ?_⟩
+  · decide
+  · intro w
+    exact Or.inl rfl
+  · exact Or.inr ⟨rfl, rfl⟩
+  · intro h
+    rcases h with h | ⟨h, _⟩
+    · cases h
+    · cases h
+
+/--
+The exact positive conclusion already available from a complete
+well-founded sufficient account is existential: some origin in the account
+must vary whenever the effect varies.
+-/
+theorem varying_effect_reaches_some_variable_origin
+    {World Fact : Type} (actual : World → Fact → Prop)
+    (prior : Fact → Fact → Prop) (ranked : WellFounded prior)
+    (origin : Fact → Prop) (first second : World)
+    (decideSecond : DecidablePred (actual second))
+    (decideGap : ∀ inputs : Fact → Prop,
+      Decidable (∃ p, inputs p ∧ ¬ actual second p))
+    (exhaustive : ∀ fact, actual first fact →
+      origin fact ∨ ∃ inputs : Fact → Prop,
+        (∀ p, inputs p → prior p fact ∧ actual first p) ∧
+        ((∀ p, inputs p → actual second p) → actual second fact))
+    (fact : Fact) (holds : actual first fact) (absent : ¬ actual second fact) :
+    ∃ root, origin root ∧ actual first root ∧ ¬ actual second root :=
+  WaslFasl.MultipleRootReconstruction.variation_reaches_variable_origin
+    actual prior ranked origin first second decideSecond decideGap exhaustive
+    fact holds absent
+
+#print axioms fixed_origin_can_coexist_with_variable_origin
+#print axioms varying_effect_reaches_some_variable_origin
+
+end WaslFasl.MultipleRootReconstruction.Final
