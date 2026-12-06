@@ -1,0 +1,67 @@
+namespace WaslFasl.PreliminariesFourTransition.General.FinalClosure
+
+universe u v w
+
+/--
+An actual demonstrative transition in this chapter is evidence-bearing:
+it has explicit initial materials, an explicit rule family, an actual derivation,
+and certificates that the initial materials and every applicable rule preserve
+the entitlement predicate.  This packages the meaning already used in T3 and
+Theorem 2; it does not represent an arbitrary philosophical relation.
+-/
+structure DemonstrativeTransition (J : Type u) where
+  base : J → Prop
+  rule : (J → Prop) → J → Prop
+  entitled : J → Prop
+  target : J
+  baseEntitled : ∀ j, base j → entitled j
+  ruleSound : ∀ S j, rule S j → (∀ a, S a → entitled a) → entitled j
+  proof : Derivation base rule target
+
+def DemonstrativeTransition.closed {J : Type u}
+    (d : DemonstrativeTransition J) : Closed d.base d.rule d.entitled :=
+  ⟨d.baseEntitled,d.ruleSound⟩
+
+/--
+The exact beginning required by the target is the reachable local boundary.
+All its initial materials are entitled, the localized derivation exists, and
+the target is entitled.  No selected first source and no excluded middle are
+used.
+-/
+theorem demonstrated_boundary_is_exact_and_entitled {J : Type u}
+    (d : DemonstrativeTransition J) :
+    (∀ a, Boundary.LocalBase d.base d.rule d.target a → d.entitled a) ∧
+      Derivation (Boundary.LocalBase d.base d.rule d.target)
+        (Boundary.LocalRule d.rule d.target) d.target ∧
+      d.entitled d.target :=
+  Boundary.boundary_entitlement d.closed d.proof
+
+/-- Localization at the target preserves and reflects the actual derivation. -/
+theorem demonstrated_start_is_exact {J : Type u}
+    (d : DemonstrativeTransition J) :
+    Derivation d.base d.rule d.target ↔
+      Derivation (Boundary.LocalBase d.base d.rule d.target)
+        (Boundary.LocalRule d.rule d.target) d.target :=
+  Boundary.exact_local_boundary d.base d.rule d.target
+
+/--
+Dependency order is strict on occurrence addresses; therefore the ordering used
+inside an actual derivation cannot cycle back to the same proof occurrence.
+-/
+theorem demonstrated_occurrence_order_has_no_cycle {J : Type u}
+    (a : List J) : ¬ Path (@AddressEdge J) a a :=
+  address_no_cycle a
+
+/--
+Completion by all facets is exact once those facets are exactly the content of
+the original target in the same domain.  The equivalence is uniform in every
+context, so completion is neither a syntactic name match nor an extra axiom.
+-/
+theorem demonstrated_target_completion_is_exact {V : Type v} {I : Type w}
+    (D : V → Prop) (original : V → Prop) (facets : I → V → Prop)
+    (faithful : ∀ x, D x → (original x ↔ Audit.Joint facets x)) :
+    ∀ G : (V → Prop) → Prop,
+      EntailsAll D G original ↔ ∀ i, EntailsAll D G (facets i) :=
+  (Audit.exact_completion_in_all_contexts D original facets).mp faithful
+
+end WaslFasl.PreliminariesFourTransition.General.FinalClosure
