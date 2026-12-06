@@ -86,7 +86,8 @@ theorem true_judgment_reaches_external (x : Bool) :
 theorem appearance_alone_does_not_force_externality :
     ∃ x, Appears x ∧ ¬ External x := by
   refine ⟨false, True.intro, ?_⟩
-  decide
+  intro h
+  nomatch h
 
 theorem corrected_scope :
     (∀ x, TrueJudgment x → External x) ∧
@@ -115,14 +116,16 @@ def Prior (a b : Bool) : Prop := a = false ∧ b = true
 
 theorem prior_irreflexive : ∀ a, ¬ Prior a a := by
   intro a h
-  cases a <;> simp [Prior] at h
+  cases a with
+  | false => nomatch h.2
+  | true => nomatch h.1
 
 theorem prior_transitive :
     ∀ a b c, Prior a b → Prior b c → Prior a c := by
   intro a b c hab hbc
   cases b with
-  | false => cases hab.2
-  | true => cases hbc.1
+  | false => nomatch hab.2
+  | true => nomatch hbc.1
 
 theorem distinct_actual_ground_model :
     (∀ a, Actual a) ∧ (∀ a, ¬ Prior a a) ∧
