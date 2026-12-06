@@ -14,6 +14,7 @@ from copy import copy
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape, unescape
 import json,re,sys,hashlib
+from xml.parsers import expat
 
 ROOT=Path(__file__).resolve().parents[1]
 DOC='word/document.xml'
@@ -80,6 +81,8 @@ def polish_text(s):
     # Move only punctuation that already separates the proposition from its citation.
     pat=r'([.،؛])\s*(\('+CITE_START+r'[^)]*\))'
     s=re.sub(pat,lambda m:' '+m.group(2)+m.group(1),s)
+    # Normalize an inline author answer boundary without leaving ",." or duplicate punctuation.
+    s=re.sub(r'\s*[،؛,:]\s*الجواب\s*[.:]?\s*', '. الجواب: ', s)
     s=re.sub(r'\s+الجواب\s*[.]\s*', '. الجواب: ', s)
     s=re.sub(r'\s+الجواب\s*:\s*', '. الجواب: ', s)
     s=re.sub(r'(?<![.؟!])\s+الجواب\s+(?=[\u0600-\u06ff])', '. الجواب: ', s)
@@ -106,12 +109,44 @@ def meta(raw):
     return out
 
 def spans(raw,selected):
-    # Reuse the repository's byte-accurate Word text parser.
-    from apply_verified_edits import source_paragraphs
-    return source_paragraphs(raw,selected)
+    """Return byte spans of every w:t belonging to selected paragraph IDs.
 
-def vals(raw,p):
-    return [unescape(raw[a:b].decode('utf-8')) for a,b in p.runs]
+    This parser is intentionally independent of the source-manuscript paragraph
+    parser: reviewed Word can contain hyperlinks, bookmarks, content controls
+    and other nested run containers, so the closing w:p need not be the next
+    byte token at the expat paragraph-end callback.
+    """
+    parser=expat.ParserCreate(namespace_separator=' ')
+    pstack=[]
+    tstack=[]
+    out={pid:[] for pid in selected}
+    def start(tag,attrs):
+        if tag=='http://schemas.openxmlformats.org/wordprocessingml/2006/main p':
+            pstack.append(attrs.get('http://schemas.microsoft.com/office/word/2010/wordml paraId'))
+            return
+        if tag=='http://schemas.openxmlformats.org/wordprocessingml/2006/main t' and pstack:
+            pid=pstack[-1]
+            if pid in out:
+                at=parser.CurrentByteIndex
+                begin=raw.index(b'>',at)+1
+                tstack.append((pid,begin))
+            else:
+                tstack.append((None,None))
+    def end(tag):
+        if tag=='http://schemas.openxmlformats.org/wordprocessingml/2006/main t':
+            pid,begin=tstack.pop()
+            if pid is not None:
+                out[pid].append((begin,parser.CurrentByteIndex))
+            return
+        if tag=='http://schemas.openxmlformats.org/wordprocessingml/2006/main p':
+            pstack.pop()
+    parser.StartElementHandler=start
+    parser.EndElementHandler=end
+    parser.Parse(raw,True)
+    return {pid:runs for pid,runs in out.items() if runs}
+
+def vals(raw,runs):
+    return [unescape(raw[a:b].decode('utf-8')) for a,b in runs]
 
 def prose_terminal(style,text):
     t=text.strip()
@@ -133,12 +168,12 @@ def transform(raw,report):
     md=meta(raw)
     ps=spans(raw,set(md))
     changes=[]
-    for pid,p in ps.items():
+    for pid,runs in ps.items():
         style,whole,protected=md[pid]
         if protected or pid.startswith(('700B50','700C60','700C61')):
             report['protected']+=1
             continue
-        oldvals=vals(raw,p)
+        oldvals=vals(raw,runs)
         newvals=[polish_text(x) for x in oldvals]
         joined=''.join(newvals)
         if prose_terminal(style,joined):
@@ -149,7 +184,7 @@ def transform(raw,report):
         if oldvals!=newvals:
             report['changed_paragraphs']+=1
             report['changed_ids'].append(pid)
-            for (a,b),old,new in zip(p.runs,oldvals,newvals):
+            for (a,b),old,new in zip(runs,oldvals,newvals):
                 if old!=new:
                     changes.append((a,b,escape(new).encode('utf-8')))
         # Residual mechanical issues after the intended transformation.
