@@ -72462,5 +72462,1348 @@
     ],
     "inference_effect": "سحب نفي الاصل القائم بنفسه من ق٢٣ وتصحيح الاعتراضات التابعة ورد اعتراض ق٢٤ ر محليا",
     "dependent_review": "review/q23-intrinsic-root-objection-audit.md"
+  },
+  {
+    "locator": "document:03915",
+    "para_id": "17F78185",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ت: يقال كل جهة امتياز تحتاج جهة أخرى فيلزم التسلسل. الجواب: لنفرض كل جهة تحتاج جهة أخرى في جهة التمييز (هذا هو فرض الخلف لنقيض المطلوب). فإما أن تكون ",
+        "new": "اعتراض ت: يقال كل جهة امتياز تحتاج جهة اخرى فيلزم التسلسل. الجواب: نعين رتبة الاعتراض. جهة الامتياز المستعملة هي حيثية الفرق المثبتة في عين المقارنة. فان طلب المعترض جهة اخرى لتعيينها فاما ان يكون طلبه حكما على الجهة الاولى بعد ثبوتها فيبقى التمييز الاول منجزا ويفتح بحثا اعلى رتبة واما ان يجعل عدم الجهة الثانية سالبا لتعين الاولى فيجمع ثبوت تعينها بحسب ت7 وسلبه في عين الرتبة. فثبوت جهة الامتياز في هذا البرهان لا يتوقف على منع تسلسل مطلق."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الأولى متعينة بوجهها أو غير متعينة (حصر). فإن تعينت فقد كفت في رتبتها (بالاستناد إلى ت7)، وإن لم تتعين لم تكن جهة (بالاستناد إلى ت7)، فالتسلسل ناشئ من جعل التعين محتاجاً إلى تعين آخر في نفس ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "وهو جمع بين التعين وعدم التعين (وهذا يخالف م1). فالتسلسل محال (بالاستناد إلى م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:03915",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:05079",
+    "para_id": "631E0F19",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "المقصود بالموضوع في قيام العرض هو الموضوع المباشر الذي يقوم به العرض أولاً، والمقصود بالجوهر هو الحامل الأخير الذي ينتهي إليه تمام القيام، وقد يتحد الموضوع المباشر والجوهر في مورد وقد يتمايزان رتبة إذا قام عرض بعرض، والقيام العام يشمل الحمل والحكم والقوام، ولا يثبت العرض المقولي بمجرد لفظ القيام، والعرض المقولي يثبت عند قيام موجود خارجي بغيره من حيث وجوده، وقيام العرض بموضوع لا يغني عن الجوهر لأن الموضوع إن كان قائماً بغيره احتاج انتهاء القيام إلى قائم بنفسه، وقيام العرض بالجوهر لا يلغي الموضوع المباشر لأن العرض يحتاج ما يقوم به أولاً، وهذه القضية تمنع استعمال لفظ قائم في الأبواب اللاحقة على أنه عرض مقولي بمجرد العبارة، فمن قال السيلان قائم بموضوع محفوظ فقد استعمل القيام العام في فرض التوقف على موضوع قار ولا يثبت عرضاً إلا بتصريح القيام المقولي الخارجي، وكل اعتراض يرجع إلى واحد من ثلاثة: إلتباس الموضوع المباشر بالجوهر الحامل، أو جعل القيام العام عرضاً مقولياً، أو قبول تسلسل في تمام ما به القيام، وكلها تنتهي إلى اجتماع الإثبات والسلب أو الدور والتسلسل في ما به القوام.",
+        "new": "الموضوع المباشر هو ما يقوم به العرض اولا في علاقة القيام المعينة. والحامل الاخير هو القائم بنفسه الذي يبلغ اليه مسار القيام عند ثبوت انتهاء المسار. يستخرج الاول من عين علاقة القيام ويستخرج الثاني من حسن تاسيس المسار المستوفي او من شهادة توليد فعلية من قائم بنفسه بحسب ق5 24 و30 وق7.5 29. ويتميز القيام المقولي من القيام العام بالحمل والحكم والقوام. فمادة القضية تحفظ موضوع العرض المباشر وتربط الجوهر بشرط الانتهاء المبرهن."
+      }
+    ],
+    "evidence": [
+      "document:05079",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:05086",
+    "para_id": "2219D78E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القضايا اللاحقة مثلا ق9 تعتمد على أصلين سابقين يجب التصريح بهما في صدرها: الأول كاشفية الحكم الصادق عن مرجع خارج برهاني وقد ثبت في القضية 6، والثاني كاشفية الكلي الذهني عن منشأ انطباق خارجي عند صدق حمله وقد ثبت في القضية 7، ومن هنا يصح أن يقال: ابتداءً من القضية 9 نعتمد أصل الكاشفية المثبت سابقاً لا بوصفه فرضاً جديداً فكل معنى ذهني إذا دخل في حكم صادق فصدقه يحتاج منشأ صدق غير متقوم بمجرد فعل الذهن، وكل كلي أو معقول ثانٍ إذا صح حمله أو انتزاعه فله منشأ انتزاع أو منشأ انطباق بحسب مرتبته، وعلى هذا فالإمكان وإن كان منتزعاً ذهنياً لا يكون اختراعاً محضاً لأن صدق انتزاعه من مفهوم أو من وجود يحتاج منشأ فصل يميز الممكن عن الواجب والممتنع، فيكون الاعتماد هنا هكذا: القضية 6 تثبت أصل المرجع الصدقي، والقضية 7 تثبت أن الكليات تكشف عن منشأ انطباقها، والقضية 9 تطبق ذلك على الإمكان فتثبت أنه معقول ثانٍ منتزع من مفهوم أو من وجود بواسطة لا جزء ماهية ولا موجود خارجي مستقل ولا مصنوع ذهني بلا منشأ",
+        "new": "ابتداء من ق9 يستعمل من ق6 وق7 قدران محددان. ق6 يفصل معيار صدق الحكم عن فعل الحكم المفرد ويثبت المرجع العيني في المورد الذي يقوم فيه شاهد عيني مستوف. وق7 يثبت تغاير التحققات المفهرسة بتغاير الحوامل عند فرض حمل عيني صادق مع بقاء المفهوم الكلي واحدا. لذلك لا ينتقل من مجرد معنى ذهني الى مرجع خارجي ولا من وحدة الكلي الى مصداق عيني. وق9 يضيف شاهد التحقق وتمثيل مجال الموارد لعين الموضوع ثم يستخرج حكم الامكان من تلك المادة."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05086",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:05087",
+    "para_id": "546F2379",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ولابرهن هذا ولكن قبل هذا ساوضح أن قضيه 7 اثبتت ان الكلي اذا صدق حمله على الخارج كشف عن منشا انطباق خارجي اما البرهان الذي سنضعه وهو القضية 8 وظيفته ليست نفس قضيه 7 ",
+        "new": "وظيفة ق8 ضبط الفرق بين ثبوت المفهوم في الذهن وانطباقه الخارجي وبين الحمل والسلب والانتزاع بحسب جهة كل واحد منها. ومن ثم يكون تمهيدا لق9 في تعيين نوع الشاهد اللازم لكل حكم: الحمل الخارجي يطلب انطباقا في مورده والسلب يطلب مجالا معينا والانتزاع يطلب منشأ انتزاع بحسب دليله. ولا تقوم من هذه الفروق قاعدة عامة تجعل كل مفهوم ذهني دالا بذاته على موجود خارجي."
+      },
+      {
+        "run": 2,
+        "old": "ولكن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ضبط حد اعم: المفهوم اعم من الكلي المنطبق وان مجرد الثبوت الذهني لا يستلزم الانطباق الخارجي فالمناسب جعله تمهيدا او تنبيها ملحقا لا قضيه مستقله الا اذا احتجته قبل قضيه الامكان لصياغه اصل عام هو: ليس كل مفهوم منطبقا وكل حكم صادق بمفهوم يحتاج منشا صدق بحسب نوع الحكم فان كان حملا احتاج منشا انطباق وان كان سلبا احتاج مجال سلب وان كان انتزاعا احتاج منشا انتزاع ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "بمعنى",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " قضيه 7 في الكلي وحمله وقضيه المفهوم في عموم المفاهيم وتمييز الثبوت الذهني عن الانطباق وعن السلب والانتزاع.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:05087",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06526",
+    "para_id": "08E44580",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 التسلسل والدور محال (القضية 5).",
+        "new": "م3 الدور القوامي الصارم محال بحسب ق5 المسالة 4. واستخراج نهاية لمسار قوامي ممتد مشروط بحسن التاسيس او بشهادة توليد فعلية بحسب ق5 24 و30."
+      }
+    ],
+    "evidence": [
+      "document:06526",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06621",
+    "para_id": "522FD7CC",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب: لنفرضِ الامتناعَ عقليّاً فقط (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكونَ حكماً في جهةِ السلبِ والإيجابِ أو لا يكونَ (حصر). فإن كان حكماً جرى عليهِ البرهانُ من جهةِ الحكمِ (بالاستناد إلى ت4، ت8، ت12)، وإن لم يكن حكماً لم يثبتْ اعتراضاً، وإن جُعلَ عارضاً عينيّاً احتاجَ موضوعاً عينيّاً قبلَ إثباتِهِ فعادَ إلى تبديلِ ",
+        "new": "الجواب: نعين جهة الامتناع. اذا كان الامتناع حكما عقليا فمحل القضية هو الحكم المودالي نفسه وتعمل ت4 وت8 وت12 في موضوعه ومحموله وجهته. واذا جعل عارضا عينيا فقد انتقل الاعتراض الى دعوى اخرى تحتاج شاهدا على موضوع عيني قبل حمل العارض عليه. فلا يستخرج الموضوع العيني من نفس المحمول الذي يراد اسناده اليه. وبهذا يفصل الحكم العقلي من الدعوى العينية من غير استعمال منع تسلسل مطلق."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "أو الدور والتسلسل، ويلزم التسلسل أيضاً لأن توقف إثبات الموضوع العيني على العارض ثم توقف العارض عليه في سلسلة غير منتهية يمنع تمام الإثبات، والتسلسل محال (بالاستناد إلى م3) (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06621",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06650",
+    "para_id": "1B930DA0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التسلسل والدور محال (القضية 5).",
+        "new": "م3 الدور القوامي الصارم والدور في ما به الاثبات محالان عند اتحاد الجهة. اما انتهاء مسار قوامي ممتد فيثبت بحسن التاسيس او بشهادة توليد فعلية بحسب ق5 24 و30 ولا يستعمل منع التسلسل المطلق مقدمة في هذه القضية."
+      }
+    ],
+    "evidence": [
+      "document:06650",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06655",
+    "para_id": "25D501E2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت3: واجب الوجود هو ما ثبتت له ضرورة الوجود بموضوع تام وجهة تامّة، إمّا بذاته وإمّا بغيره. وإثباته بالخُلف: لنفرض واجبَ وجود لم تثبت له ضرورة الوجود بموضوع تام وجهة تامّة، فإمّا أن يصحّ سلب الوجود عنه في تلك ",
+        "new": "ت3 واجب الوجود هو موضوع تام ثبتت له ضرورة التحقق في جميع موارد الجهة المعتبرة. ويقال بالذات اذا ثبتت الضرورة مع استقلال اصل تحققه عن مقوم عيني مغاير في جهة القوام المبحوثة ويقال بالغير اذا ثبت تقوم اصل تحققه بمغاير في تلك الجهة. وبعد ثبوت الضرورة يفصل في وجود المقوم المغاير وسلبه فيتحقق كل فرع بمادته ولا يستخرج موجب الذاتية من مجرد سلب علة مخصوصة."
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "، أو لا يصحّ. فإن صحّ السلب، لم يكن واجب الوجود، لأنّ الواجب ما يمتنع عدمه في جهة الوجوب. وإن لم يصحّ السلب، ثبتت ضرورة الوجود، لأنّ بطلان السلب في جهة تامّة هو ثبوت الضرورة فيها. فيلزم، على الفرض الأوّل، واجب وجود ولا واجب وجود في جهة واحدة، وهو مخالف لم1. وعلى الفرض الثاني يثبت المطلوب. ثم إن كانت الضرورة قائمة بنفس الذات من غير توقّف على علّة خارجة، فهو واجب بذاته. وإن كانت قائمة بعلّة تامّة موجبة، فهو واجب بغيره. وإن لم تكن بذاته ولا بغيره، ثبتت ضرورة بلا منشأ ضرورة، وارتفعت جهة الضرورة مع ثبوتها، فيلزم ارتفاع النقيضين أو الدور في ما به القوام، وهذا مخالف لم2 وم3. وبذلك يثبت أنّ واجب الوجود هو ما ثبتت له ضرورة الوجود بموضوع تام وجهة تامّة، إمّا بذاته وإمّا بغيره.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06655",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06685",
+    "para_id": "08B2A742",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 الوجوب يطلب موضوعاً تاماً وجهة ضرورة تامة إما بالذات وإما بالغير (حصر) (بالاستناد إلى ت3).",
+        "new": "20 فرض الوجوب بالذات في 19 يطلب موضوعا عينيا معينا تثبت ضرورة تحققه في جميع موارد الجهة المعتبرة مع استقلال اصل تحققه عن مقوم عيني مغاير بحسب ت3. وهذه المادة اشد من امتناع سلب الفعلية عن نفسها في مورد تحققها."
+      }
+    ],
+    "evidence": [
+      "document:06685",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06719",
+    "para_id": "62BA4187",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة أخرى وهي في وصل 14 و14.7 سيتم برهنة إيجابية بإستحالة وجود الله بدلا من إستحالة إثباته.",
+        "new": "ملحوظة: يبحث الوصلان 14 و14.7 جهة اخرى تتعلق بالدعوى الوجودية الموجبة ولا تدخل نتيجتهما في مادة هذا القسم ولا يستند اليهما هذا البرهان."
+      }
+    ],
+    "evidence": [
+      "document:06719",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06721",
+    "para_id": "23B0225E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وسبنبرهن بناءا على قضية 23 هذا:",
+        "new": "ويستكمل هذا الباب بفحص الصور التي تجعل نتيجة ق23 مادة لانتقال وجودي اخر مع حفظ استقلال دليل كل انتقال."
+      }
+    ],
+    "evidence": [
+      "document:06721",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06758",
+    "para_id": "3E72AEDB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ب: يقال الحصر يفكك الأدلة الكلاسيكية: الجواب: لنفرض أن الدمج المرحلي ينجو من القفل (فرض خلف)، إذا بلغ ",
+        "new": "اعتراض ب: يقال الحصر يفكك الادلة المركبة. الجواب: الدليل المنجز له بنية اشتقاقية يعين فيها التطبيق الذي تدخل به النتيجة المطلوبة بحسب ت13. وقد تحمل المراحل السابقة شاهدا عينيا وكبرى كلية ثم يجتمعان في التطبيق الاخير من غير مصادرة كما في 35 و39. فمحل الفحص هو مادة ذلك التطبيق واتحاد مرجعه وعموم كبراه. واذا احيل الاثبات الى انتقالات لا تكون منها شهادة منجزة للمطلوب لم يحصل بذلك برهان للمطلوب."
+      },
+      {
+        "run": 2,
+        "old": "الوجوب بالذات ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "فله أول موضع ظهر فيه الوجوب (بالاستناد إلى ت13)، وهذا الموضع إمّا صادر أو بدل ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "أو احتاج إلى وسط آخر أو تسلسل (بالاستناد إلى 39)، فليس التفكيك فصلاً اعتبارياً لكن تعيين موضع دخول المحمول المطلوب.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06758",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06761",
+    "para_id": "1C6E90E7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض هـ: يقال إذا لم يكن بالغير فهو بالذات: الجواب: لنفرض أن نفي الغير يثبت الذات (فرض خلف)، نفي الغير إمّا سلب علة مخصوصة أو سلب كل علة أو إثبات اقتضاء ذاتي (حصر)، فإن كان سلب علة مخصوصة لم يثبت سلب الكل، وإن كان سلب كل علة فهو سلب لا إثبات ضرورة، وإن كان إثبات اقتضاء ذاتي فقد أخذ معنى الوجوب (بالاستناد إلى ت3 وت9 وم3).",
+        "new": "اعتراض هـ: يقال اذا لم يكن بالغير فهو بالذات. الجواب: نفي الغير اما سلب علة مخصوصة او سلب كل مقوم مغاير في جهة اصل التحقق او اقامة موجب ذاتي مستوف. الاول لا يثبت سلب الجميع والثاني يحقق شرط الاستقلال القوامي بعد ثبوت الضرورة ولا ينشئ الضرورة وحده والثالث يثبت فرع الذاتية بمادته بحسب ت3 وت9."
+      }
+    ],
+    "evidence": [
+      "document:06761",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06762",
+    "para_id": "58B9A8F6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض و: يقال البداهة الفطرية تثبت الله بلا وسط: الجواب: لنفرض بداهة فطرية مثبتة (فرض خلف)، هي إمّا حكم أو لا حكم (حصر بالاستناد إلى ت4)، فإن لم تكن حكماً لم تثبت قضية الله موجود، وإن كانت حكماً دخلت تحت ت8 ثم تحت 31 إلى 36، فإن كان موضوعها مفهوماً لم تثبت عيناً، وإن كان عينياً صادرت على المطلوب (بالاستناد إلى ت5 وت6 وت11 وم3).",
+        "new": "اعتراض و: يقال البداهة الفطرية تثبت الله بلا وسط. الجواب: نعين البداهة المدعاة. ان كانت حكما دخلت تحت شروط تعيين الموضوع والمحمول والجهة في ت4 وت8 ثم يفحص هل موضوعها مفهوم ام فرد عيني وهل مادة الحكم كافية للوجوب. وان بقيت حضورا بلا حكم لم تكن قضية وجودية مثبتة. فالمحك هو مادة الحكم وشاهده لا عدد الوسائط."
+      }
+    ],
+    "evidence": [
+      "document:06762",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06814",
+    "para_id": "031F3F1A",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "(م3) الدَّور والتَّسلسل في ما به القوام وفي ما به الإثبات محال (بالاستناد إلى قضية 5).",
+        "new": "م3 الدور القوامي الصارم والدور في ما به الاثبات محالان عند اتحاد الجهة. وبلوغ اصل او نهاية في مسار ممتد يحتاج حسن التاسيس او شهادة توليد منجزة بحسب ق5 24 و30."
+      }
+    ],
+    "evidence": [
+      "document:06814",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:06828",
+    "para_id": "76D3F247",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10 لا يدخل في البرهان",
+        "new": "ت10 يفصل القيمة القضوية من جهة الايجاب والسلب عن الجهة المودالية التي يوصف بها الحكم. وتبرهن مادة كل تعريف معلم بنجمة قبل اول استعمال له في هذا القسم."
+      },
+      {
+        "run": 2,
+        "old": " أعني السابق",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " وسيعوض عنه بحصر يفصل القيمه القضويه عن الجهه الموداليه وكل تعريف معلم بنجمه لم يثبت سابقًا وسيثبت بالخلف قبل استعماله.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:06828",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07151",
+    "para_id": "7AD4E2BD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 الدور والتسلسل في ما به القوام وفي ما به الإثبات محال (بالاستناد إلى القضية 5).",
+        "new": "م3 الدور في ما به القوام والدور في ما به الاثبات محالان عند اتحاد طرفي التوقف وجهته. اما خلو المسار من نهاية فلا يجعل المسار محالا من غير حسن تاسيس او شهادة توليد منجزة بحسب ق5 17 و24 و30."
+      }
+    ],
+    "evidence": [
+      "document:07151",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07192",
+    "para_id": "3B9CAEB8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "31 إن توقف كل منهما على الآخر لزم الدور في ما به التحقق، وإن دفع الدور بإحالة كل توقف إلى سابق غير متناه لزم التسلسل في ما به القوام، والدور والتسلسل كلاهما محالان (بالاستناد إلى م3).",
+        "new": "31 اذا توقف كل من الطرفين على الاخر في عين جهة التحقق ثبت الدور في ما به القوام. واذا ادخلت وسائط وكانت هناك شهادة منجزة تصل التوقف من احد الطرفين الى الاخر ثم تعيده اليه اختزلت بالتعدي الى الدور نفسه. واذا لم توجد شهادة تصل الطرفين لم يثبت من تلك الوسائط التوقف المتبادل الذي يحتاجه الاعتراض."
+      }
+    ],
+    "evidence": [
+      "document:07192",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07325",
+    "para_id": "3472D2E6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "157 لنفرض الواجب ذاته توجب وجوده (هذا هو فرض الخلف لنقيض المطلوب) (يمكن صياغته في تقارير مشائية وكلامية). فإن كانت الذات متحققة قبل الإيجاب ثبت ما به تحقق سابق (بالاستناد إلى ت22). وإن توقف تحققها على الوجود الذي توجبه دار ما به التحقق، وإن دفع الدور بإحالة الإيجاب والتحقق إلى وسائط غير متناهية لزم التسلسل في ما به القوام، والدور والتسلسل محالان (بالاستناد إلى م3).",
+        "new": "157 لنفرض الواجب ذاته توجب وجوده. اذا كانت الذات متحققة قبل فعل الايجاب ثبت تحققها بغير هذا الفعل. واذا كان تحققها متوقفا على الوجود الذي توجبه وقع التوقف المتبادل في عين جهة اصل التحقق. واذا ادخلت وسائط فان كانت شهادة القوام المنجزة تصل من الوجود الموجب الى الذات وتعود من الذات اليه اختزلت بالتعدي الى الدورة نفسها وان لم تصل لم تثبت بها دعوى كون الذات موجبة لاصل تحققها."
+      }
+    ],
+    "evidence": [
+      "document:07325",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07388",
+    "para_id": "55DA6B10",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 الدَّور والتَّسلسل في ما به القوام وفي ما به الإثبات محالان (بالاستناد إلى القضية 5).",
+        "new": "م3 الدور القوامي الصارم والدور في ما به الاثبات محالان في الجهة الواحدة. وانتهاء المسار القوامي حكم زائد يثبت بحسن التاسيس او بشهادة توليد فعلية وفق ق5 24 و30."
+      }
+    ],
+    "evidence": [
+      "document:07388",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07401",
+    "para_id": "1CBFA9C7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت13 الانتقال الأخير هو الموضع الذي لا تكون النتيجة الإلهية ثابتة قبله وتكون ثابتة به في البرهان المتناهي (بالاستناد إلى ت4، ت8، م1، م3).",
+        "new": "ت13 الانتقال الاخير هو التطبيق الذي تدخل به النتيجة المطلوبة في اشتقاق منجز. ويعين من بنية شهادة الاشتقاق نفسها ولو حملت المراحل السابقة شواهد وكبريات متعددة. فالعمل هنا على دليل منجز لا على دعوى امتناع سلسلة غير منتهية."
+      }
+    ],
+    "evidence": [
+      "document:07401",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07402",
+    "para_id": "7FE0E79E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت14 النتيجة الإلهية موضوع عيني تام تكون ضرورة وجوده من ذاته (بالاستناد إلى ت3، ت5، ت8، ت9، م1، م3).",
+        "new": "ت14 النتيجة الالهية في هذا القسم موضوع عيني معين ثبتت له ضرورة التحقق من ذاته بالمعنى المحرر في ت3. وكل انتقال اليها يثبت شاهد الموضوع وضرورة التحقق وجهة الذاتية بحسب موضعه."
+      }
+    ],
+    "evidence": [
+      "document:07402",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07417",
+    "para_id": "7C692BB0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ملحوظة: كل تعريف معلم بنجمة لم يثبت سابقا وسيثبت بالخلف قبل استعماله، ويشار إليه بعد ثبوته بحرف ت من غير النجمة.",
+        "new": "ملحوظة: كل تعريف معلم بنجمة تبرهن مادته بالخلف قبل اول استعمال له ثم يشار اليه بحرف ت من غير النجمة."
+      }
+    ],
+    "evidence": [
+      "document:07417",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07424",
+    "para_id": "5860CF06",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت31* المفهوم المنتزع بما هو مفهوم منتزع لا يكون من عين جهة كونه مفهوما فاعلا عينيا. وهذا سيتم إثباته بالخلف: لنفرض م مفهوما منتزعا وهو من عين جهة مفهومه فاعل عيني (هذا هو فرض الخلف لنقيض المطلوب). بحسب ت29 يتوقف م بما هو منتزع على منشأ الانتزاع (بالاستناد إلى ت29). وبحسب ت30 الفاعل العيني متحقق عينا من جهة الفعل (بالاستناد إلى ت30). فإما أن تكون عينيته عين جهة كونه مفهوما أو جهة أخرى (حصر). فإن كانت عينها اجتمع فيه التبعية الذهنية للمنشأ والتقدم العيني عليه إذا كان هو فاعله من عين الجهة، فيلزم التقدم والتأخر في عين جهة القوام، فإن كان كل طرف متوقفا على الآخر لزم الدور وإن أحيل التوقف إلى وسائط لا تنتهي لزم التسلسل في ما به القوام (وهذا يخالف م3). وإن كانت العينية جهة أخرى صار الفاعل المصداق العيني لا المفهوم بما هو مفهوم. فثبت ت31.",
+        "new": "ت31* المفهوم المنتزع بما هو مفهوما منتزعا لا يكون من عين جهة انتزاعه فاعلا عينيا لمنشا انتزاعه. لنفرض اتحاد جهة الانتزاع وجهة الفعل في هذه الدعوى. بحسب ت29 يتقدم منشأ الانتزاع على المفهوم في جهة الانتزاع وبحسب ت30 يتقدم الفاعل العيني على اثره في جهة الفعل. فإذا جعل المفهوم نفسه فاعلا لمنشا انتزاعه من عين الجهة ثبت تقدم كل طرف على الاخر في علاقة قوام واحدة وهو الدور الممنوع. واذا اختلفت الجهتان ثبت اختلاف النسبتين ولم يلزم من الانتزاع وحده كون المفهوم فاعلا. فثبت ت31."
+      }
+    ],
+    "evidence": [
+      "document:07424",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07425",
+    "para_id": "14F3035B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت32* الحمل الشائع لا ينشئ المصداق الذي يتوقف عليه صدقه. وهذا سيتم إثباته بالخلف: لنفرض حمل م على س بالحمل الشائع هو نفسه ما به ثبوت المصداق الذي يصح به الحمل (هذا هو فرض الخلف لنقيض المطلوب). الحمل الشائع متوقف على انطباق المحمول على متحقق (بالاستناد إلى ت6، ت11)، وبحسب الفرض تحقق المصداق متوقف على الحمل. فيتوقف الحمل على المصداق ويتوقف المصداق على الحمل في عين جهة التصحيح، فيلزم الدور في ما به الإثبات. وإن جعل كل تصحيح متوقفا على حمل أسبق بلا انتهاء لزم التسلسل في ما به الإثبات (وهذا يخالف م3). فثبت ت32.",
+        "new": "ت32* الحمل الشائع لا ينشئ المصداق الذي يتوقف عليه صدقه. لنفرض ان نفس الحمل هو ما به ثبوت المصداق الذي يصح به الحمل. الحمل الشائع يتوقف في جهة صدقه على انطباق المحمول على متحقق بحسب ت6 وت11 وبحسب الفرض تحقق ذلك المصداق متوقف على نفس الحمل فيلزم التوقف المتبادل في جهة التصحيح. واذا احيل ثبوت المصداق الى دليل مستقل منجز خرج عن فرض ان الحمل نفسه منشئه. فثبت ت32."
+      }
+    ],
+    "evidence": [
+      "document:07425",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07426",
+    "para_id": "49D47C4C",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت33* كون س منشأ انتزاع م لا يساوي بنفسه كون س تمام مصداق م ولا كون م علة عينية لس. وهذا سيتم إثباته بالخلف: لنفرض كل منشأ انتزاع هو بنفس جهة الانتزاع تمام مصداق المنتزع وعلته العينية كذلك (هذا هو فرض الخلف لنقيض المطلوب). كون س منشأ انتزاع م يثبت تقدم س في جهة الانتزاع (بالاستناد إلى ت29)، وكون م علته العينية يثبت تقدم م في جهة الفعل (بالاستناد إلى ت30). فإما أن تكون جهتا الانتزاع والفعل واحدة أو مختلفتين (حصر). إن كانتا واحدة لزم تقدم س على م وتقدم م على س في عين جهة القوام، فيلزم الدور، وإن أحيلت الرتبتان إلى وسائط لا تنتهي لزم التسلسل (وهذا يخالف م3). وإن اختلفتا ثبت اختلاف النسبتين ولم تلزم هوية منشأ الانتزاع بالمصداق أو العلة (بالاستناد إلى ت15). فثبت ت33.",
+        "new": "ت33* كون س منشأ انتزاع م لا يساوي بنفسه كون س تمام مصداق م ولا كون م علة عينية لس. كون س منشأ انتزاع م يثبت تقدم س في جهة الانتزاع بحسب ت29 وكون م علة عينية لس يثبت تقدم م في جهة الفعل بحسب ت30. فان وحدت الجهتان ثبت التقدم المتبادل في علاقة قوام واحدة فوقع الدور وان اختلفتا ثبت اختلاف النسبتين ولم تلزم هوية منشأ الانتزاع بالمصداق او العلة. فثبت ت33."
+      }
+    ],
+    "evidence": [
+      "document:07426",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07428",
+    "para_id": "64E32EE6",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت35* قول س مصداق م في الحمل الشائع يقرر انطباق م على س ولا يصلح من عين هذه الجهة وسطا مستقلا لإثبات نفس الانطباق. وهذا سيتم إثباته بالخلف: لنفرض كون س مصداق م وسطا مستقلا لإثبات أن م يصدق على س من عين الجهة (هذا هو فرض الخلف لنقيض المطلوب). مصداقية س لم هي اتحاد المصداق في جهة الصدق (بالاستناد إلى ت6، ت6م). فإما أن تكون المصداقية ثابتة قبل الاستدلال أو تثبت بنفس النتيجة (حصر). إن كانت ثابتة قبل الاستدلال فقد ثبت عين جهة الانطباق المطلوب إثباتها. وإن ثبتت بنفس النتيجة توقف صدق م على مصداقيته وتوقفت مصداقيته على صدق م، فيلزم الدور في ما به الإثبات، وإن أرجئ كل واحد إلى تصحيح أسبق بلا نهاية لزم التسلسل (وهذا يخالف م3). فثبت ت35.",
+        "new": "ت35* قول س مصداق م في الحمل الشائع يقرر انطباق م على س ولا يصلح من عين جهة المصداقية وسطا مستقلا لاثبات نفس الانطباق. فان كانت المصداقية ثابتة قبل الاستدلال فقد ثبتت جهة الانطباق المطلوبة وان كانت تثبت بنفس النتيجة توقف صدق م على مصداقيته وتوقفت المصداقية على صدقه في عين جهة التصحيح فوقع الدور. واذا قدم دليل مستقل للمصداقية صار ذلك الدليل هو مادة الاثبات لا نفس قول المصداقية. فثبت ت35."
+      }
+    ],
+    "evidence": [
+      "document:07428",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07467",
+    "para_id": "5DFF5F2B",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 إما أن يتوقف كل طرف على الآخر أو يجعل بينهما وسط أو وسائط (حصر).",
+        "new": "39 اذا جعل نفس المفهوم المنتزع فاعلا عينيا لمنشا انتزاعه نفصل في جهة الانتزاع وجهة الفعل. اما ان تكونا عين جهة القوام المبحوثة او جهتين متميزتين."
+      }
+    ],
+    "evidence": [
+      "document:07467",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07468",
+    "para_id": "28F2D38F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 إن توقف كل طرف على الآخر لزم الدور في ما به القوام (بالاستناد إلى الخطوة 38)، وهذا يخالف م3.",
+        "new": "40 اذا كانت الجهة واحدة ثبت من ت29 تقدم منشأ الانتزاع على المفهوم ومن ت30 تقدم المفهوم بما هو الفاعل على منشأ الانتزاع في العلاقة نفسها فيلزم الدور القوامي الصارم."
+      }
+    ],
+    "evidence": [
+      "document:07468",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07469",
+    "para_id": "06AACDC0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 وإن جعل بينهما وسط أو وسائط فإما أن تنتهي إلى طرف متحقق لا يتوقف على نفس المنتزع أو لا تنتهي (حصر).",
+        "new": "41 اذا ادخلت وسائط في الجهة نفسها فالمعتبر شهادة قوام منجزة تصل احد الطرفين بالاخر. فان وجد مسار منجز في الاتجاه العكسي اختزل بالتعدي الى التوقف المتبادل نفسه."
+      }
+    ],
+    "evidence": [
+      "document:07469",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07470",
+    "para_id": "61A3E616",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "42 إن انتهت صار الفاعل العيني في جهة الانتهاء هو الطرف المتحقق لا نفس المنتزع بما هو منتزع (بالاستناد إلى ت30، ت31، الخطوة 41).",
+        "new": "42 اذا لم توجد شهادة منجزة تصل الطرفين لم يثبت من ذكر الوسائط ان نفس المفهوم المنتزع فاعل عيني لمنشا انتزاعه. واذا كانت جهة الفعل مغايرة لجهة الانتزاع انتقل الحكم الى ت33."
+      }
+    ],
+    "evidence": [
+      "document:07470",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07471",
+    "para_id": "67BEC1B1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "43 وإن لم تنته لزم التسلسل في ما به القوام (بالاستناد إلى الخطوة 41)، وهذا يخالف م3.",
+        "new": "43 اذن لا يثبت من كون المفهوم منتزعا كونه من عين جهة الانتزاع فاعلا عينيا لمنشا انتزاعه. فرع اتحاد الجهة يرد بالدور وفرع اختلافها يثبت تغاير النسبتين."
+      }
+    ],
+    "evidence": [
+      "document:07471",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07484",
+    "para_id": "2C6434C5",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "56 فيلزم الدور في ما به الإثبات (بالاستناد إلى الخطوة 55)، وهذا يخالف م3.",
+        "new": "56 فيلزم الدور في ما به الاثبات لان تحقق المصداق صار متوقفا على الحمل والحمل متوقفا على المصداق في عين جهة التصحيح."
+      }
+    ],
+    "evidence": [
+      "document:07484",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07485",
+    "para_id": "1B4938D8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "57 وإن أدخل وسط لتصحيح الحمل فإما أن ينتهي إلى مصداق متحقق قبل الحمل أو لا ينتهي (حصر).",
+        "new": "57 وان قدم وسط لتصحيح الحمل فاما ان يعطي شهادة منجزة لمصداق متحقق قبل الحمل او يبقى مجرد احالة لا تثبت المصداق."
+      }
+    ],
+    "evidence": [
+      "document:07485",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07486",
+    "para_id": "631670B0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "58 إن انتهى عاد 53 و54 (بالاستناد إلى الخطوتين 53 و54).",
+        "new": "58 اذا اعطى الوسط شهادة منجزة لمصداق سابق عاد الحكم الى 53 و54 وصار ذلك الشاهد هو مادة الاثبات المستقلة."
+      }
+    ],
+    "evidence": [
+      "document:07486",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07487",
+    "para_id": "6EEDEEF2",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "59 وإن لم ينته لزم التسلسل في ما به الإثبات (بالاستناد إلى الخطوة 57)، وهذا يخالف م3.",
+        "new": "59 واذا لم يعط الوسط شهادة منجزة للمصداق لم يثبت به شرط الحمل الشائع. فذكر انتقالات اضافية من غير شهادة لا ينشئ المصداق."
+      }
+    ],
+    "evidence": [
+      "document:07487",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07491",
+    "para_id": "659FB183",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "63 إن كان نفس قول الذات مصداق المحمول فقد جعلت المصداقية نفسها جوابا عن سؤال مناط المصداقية (بالاستناد إلى ت35)، فيتوقف التصحيح على عين ما يراد تصحيحه، فإن أعيد مرة أخرى لزم الدور وإن أحيل إلى تصحيحات غير متناهية لزم التسلسل في ما به الإثبات (وهذا يخالف م3).",
+        "new": "63 ان كان نفس قول الذات مصداق المحمول جوابا مستقلا عن سؤال مناط المصداقية فقد جعلت جهة الانطباق نفسها دليلا على نفسها فوقع الدور في ما به الاثبات. وان قدم مصحح مستقل فذلك المصحح هو المادة التي تختبر في 64 الى 67."
+      }
+    ],
+    "evidence": [
+      "document:07491",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07577",
+    "para_id": "7F697A5E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "149 لنفرض ما به تحقق الواجب سلسلة غير متناهية من المتقومات (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "149 لنفرض ان ما به تحقق الموضوع الواجب يحال الى سلسلة من المتقومات المغايرة. مادام المراد ان السلسلة تقوم اصل تحقق س فلا بد ان تعين علاقة قوام تدخل منها السلسلة على س."
+      }
+    ],
+    "evidence": [
+      "document:07577",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07578",
+    "para_id": "0C886069",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "150 السلسلة إما تنتهي إلى ما به تحقق لا يتوقف على مغاير أو لا تنتهي (حصر).",
+        "new": "150 نفصل في اول علاقة قوام متجهة الى س: اما ان يكون طرفها عين س او مغايرا له او لا تثبت علاقة قوام الى س."
+      }
+    ],
+    "evidence": [
+      "document:07578",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07579",
+    "para_id": "66E76426",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "151 إن انتهت عاد الطرف الأخير إلى الهوية أو المغايرة (بالاستناد إلى ت27).",
+        "new": "151 ان كان الطرف عين س لزم سبق س لنفسه في اصل تحققه وهو ممتنع بحسب ق5 المسالة 4."
+      }
+    ],
+    "evidence": [
+      "document:07579",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07580",
+    "para_id": "55F9F4FF",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "152 إن كان مغايرا عاد ت28 وإن كان عين الموضوع عاد 18 إلى 21 (بالاستناد إلى ت28، الخطوات 18 إلى 21).",
+        "new": "152 وان كان مغايرا ثبت مقوم عيني مغاير لاصل تحقق س فيرد اجتماع ذلك مع فرض الوجوب بالذات بحسب ت25 وت28. وطول ما وراء هذا الطرف لا يغير هذا الرد."
+      }
+    ],
+    "evidence": [
+      "document:07580",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07581",
+    "para_id": "7138C9C1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "153 وإن لم تنته لزم التسلسل في ما به القوام (بالاستناد إلى الخطوة 150)، وهذا يخالف م3.",
+        "new": "153 وان لم تثبت علاقة قوام تصل السلسلة بس لم تكن السلسلة مادة لاصل تحقق س فلا تفتح فرعا في حصر ما به تحققه."
+      }
+    ],
+    "evidence": [
+      "document:07581",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07582",
+    "para_id": "2AA0D944",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "154 إذن التسلسل لا يفتح مخرجا من الحصر (بالاستناد إلى الخطوات 149 إلى 153).",
+        "new": "154 اذن امتداد سلسلة المتقومات لا يفتح مخرجا من حصر الهوية والمغايرة في اول علاقة قوام لاصل تحقق الموضوع."
+      }
+    ],
+    "evidence": [
+      "document:07582",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07593",
+    "para_id": "74409AD1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "165 إذن قول الممكن موجود من حيث صدوره عن الجاعل لا يجعل نفس الصدور مصداق الموجودية إلا بإثبات اتحاد جديد بين الحكمين، فإن جعل الاتحاد عين الدعوى دار التصحيح وإن أحيل إلى سلسلة اتحادات غير منتهية تسلسل الإثبات (بالاستناد إلى ت32، ت34، ت35، م3).",
+        "new": "165 اذن قول الممكن موجود من حيث صدوره عن الجاعل لا يجعل نفس الصدور مصداق الموجودية. فان جعل الصدور عين المحمول تبدل الحكم بحسب ت34 وان جعل مطابقته عين الدعوى عادت جهة الانطباق دليلا على نفسها بحسب ت35 وان جعل الصدور علة لتحقق الموضوع بقيت العلية مغايرة لمحمول الموجودية بحسب ت15 وت34."
+      }
+    ],
+    "evidence": [
+      "document:07593",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07606",
+    "para_id": "37F00AFD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "178 التسلسل في ما به التحقق بطل في 149 إلى 154 (بالاستناد إلى الخطوات 149 إلى 154).",
+        "new": "178 استعمال سلسلة من المتقومات لا يخرج من حصر ما به التحقق في 149 الى 154 لان اول علاقة قوام الى الموضوع اما تعود اليه او تتجه الى مغاير او لا تثبت علاقة تقومه بالسلسلة."
+      }
+    ],
+    "evidence": [
+      "document:07606",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07626",
+    "para_id": "1C04C80E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض و: يقال الممكنات منشأ انتزاع مفهوم الواجب والواجب مصداقه وعلة الممكنات فلا دور لاختلاف الجهة. لنفرض اختلاف الجهتين (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون الفاعل نفس المفهوم أو المصداق (حصر). إن كان المصداق ارتفع الدور الخاص في الانتزاع والفاعلية لاختلاف الطرفين (بالاستناد إلى ت33) وعاد المصداق إلى 2 إلى 21. وإن كان نفس المفهوم عاد الدور أو التسلسل في 38 إلى 43 (بالاستناد إلى الخطوات 38 إلى 43). فلا تتوقف النتيجة الجامعة على دعوى الدور بين مفهوم ومصداق مختلفين.",
+        "new": "اعتراض و: يقال الممكنات منشأ انتزاع مفهوم الواجب والواجب مصداقه وعلة الممكنات فلا دور لاختلاف الجهة. الجواب: اذا كان الفاعل مصداقا عينيا مغايرا للمفهوم ارتفع الدور الخاص بين الانتزاع والفاعلية لاختلاف الطرفين وعاد حكم المصداق الى 2 الى 21. واذا جعل نفس المفهوم بما هو منتزع فاعلا لمنشا انتزاعه ففرع اتحاد الجهة يرد في 39 الى 43 وفرع اختلافها يثبت تغاير النسبتين بحسب ت33. فلا تتوقف النتيجة على دعوى دور بين مفهوم ومصداق مختلفين."
+      }
+    ],
+    "evidence": [
+      "document:07626",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07631",
+    "para_id": "287F2C2E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ك: يقال تصحيح مبدأ الحمل لا يساوي إثبات المصداق. لنفرض التصحيح وحده (هذا هو فرض الخلف لنقيض المطلوب). المصحح إما نفس كون الذات مصداقا أو جهة أخرى (حصر). الأول نفس المصداقية التي يطلب بيان مناطها فيعود ت35 والدور أو التسلسل (بالاستناد إلى ت35، م3). والثاني يثبت حيثية تفسيرية مغايرة فيعود 64 إلى 66 (بالاستناد إلى الخطوات 64 إلى 66).",
+        "new": "اعتراض ك: يقال تصحيح مبدا الحمل لا يساوي اثبات المصداق. الجواب: هذا التفريق مقبول. فان كان المصحح نفس كون الذات مصداقا عاد ت35 لان جهة الانطباق صارت دليلا على نفسها. وان كان جهة اخرى مستقلة ثبتت مادة تفسيرية مغايرة وتفحص في 64 الى 67. فلا يستخرج المصداق من اسم التصحيح وحده."
+      }
+    ],
+    "evidence": [
+      "document:07631",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07657",
+    "para_id": "67C807DE",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض اط: يقال الموجودية في الممكن من حيث صدوره عن الجاعل ولذلك يختلف مناطها عن الواجب. لنفرض صدور الممكن عن الجاعل (هذا هو فرض الخلف لنقيض المطلوب). الصدور إما عين حمل الموجود على الممكن أو حكم مغاير (حصر). إن كان عينه خالف ت34 (وهذا ضد ت34). وإن كان مغايرا ثبت أن الصدور حيثية تعليلية مغايرة لحكم الموجودية (بالاستناد إلى ت15، ت34). فإن جعلت المغايرة نفسها مناط اتحاد الحكمين عاد الدور أو التسلسل في التصحيح بحسب ت32 وت35 (بالاستناد إلى ت32، ت35، م3).",
+        "new": "اعتراض اط: يقال الموجودية في الممكن من حيث صدوره عن الجاعل ولذلك يختلف مناطها عن الواجب. الجواب: الصدور اما عين حمل الموجود على الممكن او حكم مغاير. الاول يبدل الحكم بحسب ت34 والثاني يثبت حيثية تعليلية مغايرة لحكم الموجودية بحسب ت15 وت34. فاختلاف علة التحقق لا يجعل نسبة الصدور عين المحمول الوجودي."
+      }
+    ],
+    "evidence": [
+      "document:07657",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07660",
+    "para_id": "2FA1FCC8",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ال: يقال الواجب هو المحكي عنه بالوجود ولذلك يكون مصداقا له بلا مزيد. لنفرض كون المحكي عنه عين المصحح لانطباق الحكاية (هذا هو فرض الخلف لنقيض المطلوب). إما أن تكون الحكاية ثابتة قبل تقرير المصداقية أو بها (حصر). إن كانت ثابتة قبلها فقد ثبت الانطباق. وإن ثبتت بالمصداقية عادت المصداقية دليلا على نفسها، فيلزم الدور، وإن أجل كل انطباق إلى انطباق أسبق بلا نهاية لزم التسلسل في ما به الإثبات (بالاستناد إلى ت35، م3).",
+        "new": "اعتراض ال: يقال الواجب هو المحكي عنه بالوجود ولذلك يكون مصداقا له بلا مزيد. الجواب: ان كانت الحكاية ثابتة قبل تقرير المصداقية فقد ثبت الانطباق بمادتها السابقة. وان اريد اثبات الحكاية بنفس قول المصداقية عادت جهة الانطباق دليلا على نفسها بحسب ت35. وان قدم جسر مستقل بين المرجع والمحمول فذلك الجسر هو مادة الاثبات ويختبر بموضوعه وجهته."
+      }
+    ],
+    "evidence": [
+      "document:07660",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07664",
+    "para_id": "139E5878",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض اع: يقال قول الذات مصداق الوجود ليس دورا لأنه تعريف للمصداق. لنفرضه تعريفا (هذا هو فرض الخلف لنقيض المطلوب). التعريف إما يشرح لفظ مصداق أو يثبت أن س داخلة تحته (حصر). إن شرح اللفظ لم يثبت انطباقه على س. وإن أثبت دخول س فقد أثبت عين المصداقية محل السؤال، فيعود ت35. فإن جعل التعريف نفسه دليل الدخول دار الإثبات وإن أحيل إلى تعريفات لا تنتهي تسلسل (بالاستناد إلى ت35، م3).",
+        "new": "اعتراض اع: يقال قول الذات مصداق الوجود ليس دورا لانه تعريف للمصداق. الجواب: ان كان التعريف شرحا للفظ المصداق لم يثبت انطباقه على س. وان كان يثبت دخول س تحت المحمول فقد اثبت عين المصداقية محل السؤال. فان جعل نفس التعريف دليلا على الدخول كانت النتيجة مادة دليلها وان قدم دليل مستقل خرج عن هذا الفرض."
+      }
+    ],
+    "evidence": [
+      "document:07664",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07673",
+    "para_id": "587F37F7",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض اذ: يقال الدور غير وارد لأن الممكنات علة الانتزاع فقط والواجب علة الوجود فقط. لنفرض اختلاف العليتين (هذا هو فرض الخلف لنقيض المطلوب). إما أن يكون الفاعل المصداق أو المفهوم (حصر). إن كان المصداق ارتفع الدور بين المختلفين وبقي المصداق الواجب تحت 2 إلى 21. وإن كان المفهوم عاد الدور أو التسلسل بحسب 38 إلى 43. فاختلاف العليتين يرفع اعتراض الدور الخاص ولا يرفع النتيجة الجامعة (بالاستناد إلى الخطوات 2 إلى 21 و38 إلى 43).",
+        "new": "اعتراض اذ: يقال الدور غير وارد لان الممكنات علة الانتزاع فقط والواجب علة الوجود فقط. الجواب: اذا كان الفاعل المصداق ارتفع الدور بين الجهتين المختلفتين وبقي المصداق الواجب تحت 2 الى 21. واذا جعل نفس المفهوم فاعلا اختبر اتحاد جهة الانتزاع والفعل في 39 الى 43. فاختلاف العليتين يرفع اعتراض الدور الخاص ولا يثبت من ذاته المصداق الواجب."
+      }
+    ],
+    "evidence": [
+      "document:07673",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
+  },
+  {
+    "locator": "document:07684",
+    "para_id": "1E7C5346",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "إذا كان المصداق العيني مفروضا قبل الحمل سقط الدور الحملي وبقي حكم المصداق نفسه. وإذا جعل الحمل طريقا لإنشاء المصداق لزم الدور أو التسلسل في ما به الإثبات (بالاستناد إلى ت32، م3).",
+        "new": "اذا كان المصداق العيني مفروضا قبل الحمل سقط الدور الحملي وبقي حكم المصداق نفسه. واذا جعل الحمل نفسه طريقا لانشاء المصداق الذي يتوقف عليه صدقه وقع التوقف المتبادل في جهة التصحيح بحسب ت32. واذا قدم دليل مستقل للمصداقية صار ذلك الدليل مادة الاثبات."
+      }
+    ],
+    "evidence": [
+      "document:07684",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.strict_order_allows_groundless_regress",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.finite_mediation_preserves_cycle_obstruction",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.no_basis_no_generated_evidence",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.first_external_ground_refutes_intrinsic",
+      "formal/BookProofs.lean#WaslFasl.PropositionAudit.RegressRepair.necessity_divides_by_external_ground",
+      "review/proposition-full-audit.md"
+    ],
+    "inference_effect": "تصحيح تبعيات القضايا بعد ق٥ وق٦ وفصل الدور الصارم من التسلسل المطلق والشهادة المنجزة من الاحالة غير المنجزة",
+    "dependent_review": "review/proposition-full-audit.md"
   }
 ]
