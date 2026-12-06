@@ -49528,7 +49528,7 @@
       {
         "run": 1,
         "old": "ت17* جهة الربط القبلية هي شرط تعين به يصير التحديد ممكناً ويصير للمضمون شرط صدق بين جهة الوعي وجهة ما يتوجه إليه الحكم وإثباتها بالخلف: لنفرض جهة ربط قبلية بلا شرط تعين أو بلا جعل للتحديد ممكناً أو بلا شرط صدق (هذا هو فرض الخلف لنقيض المطلوب) فإما أن تجعل التحديد وشرط الصدق ممكنين وإما لا تجعل (حصر) فإن جعلت ثبتت شرطيتها (بالاستناد إلى ت16) وإن لم تجعل سلب عنها حدها (وهذا يخالف ت6) فيلزم جهة ربط ولا جهة ربط (وهذا يخالف م1).",
-        "new": "ت١٧ جهة الربط القبليّة هي ما يقوم به تعيّن التعلّق من حيث تمييز المضمون، وما به تعيّن شرط صدق التقرير من حيث انطباقه. إذا رُفع الأوّل، ارتفع التمييز الذي يباشره التقرير في ٦، وإذا رُفع الثاني، امتنع تقويم التقرير مع حفظ صيغته على اختبار م٨. التمييز من حيث تناول المضمون، والتقويم من حيث صحة تناوله (ت١٦ وم٨، وق٦، ٤٠–٤٣)."
+        "new": "ت17* جهة الربط القبلية هي جهة تعيين واحدة ر يثبت بها في أخذ البحث إمكان التحديد وشرط الصدق بين جهة الوعي وجهة ما يتوجه إليه الحكم. تعين ر سابق على اختبار التجربة والوعي والقول ولا يستبدل في كل واحد منها بشرط آخر. وإثبات حدها بالخلف أن رفع جهة التعيين مع إبقاء تحديد مضمون وشرط صدقه يثبت التحديد وشرطه مع سلب ما به تعينهما في الجهة نفسها"
       }
     ],
     "evidence": [
@@ -49536,10 +49536,14 @@
       "document:08188",
       "document:04499",
       "document:04502",
-      "formal/BookProofs.lean#a_rule_and_its_exercise_can_be_jointly_present_with_distinct_roles"
+      "formal/BookProofs.lean#a_rule_and_its_exercise_can_be_jointly_present_with_distinct_roles",
+      "document:08189",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
     ],
-    "inference_effect": "ضبط الشرط الأنطولوجي بوظائف التعيين وشاهد وقوعها وتقييد الدور بعين علاقة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:08190",
@@ -49697,7 +49701,7 @@
       {
         "run": 1,
         "old": "42 كل واحد منها يثبت حده ويسلبه في ",
-        "new": "٤٢ في كلّ فرع، يختصّ الخلف بموضعه: التجربة من حيث موردها المعيّن، والوعي من حيث ما يتعيّن فيه، والقول من حيث تحديده وشرط صدقه. ونفي تعيين كلّ فرع ينفي العمل المحقّق في ذلك الفرع بعينه (خطوة، ٣٣–٤١ وم١)."
+        "new": "42 في التجربة يرتفع ما به تعين المورد وفي الوعي يرتفع ما به قابلية التقرير وفي القول يرتفع ما به تحديد المضمون وشرط الصدق فتثبت حقيقة كل واحد مع سلب شرط حدها"
       },
       {
         "run": 2,
@@ -49716,10 +49720,14 @@
       "document:08236",
       "document:08238",
       "document:08239",
-      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one"
+      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one",
+      "document:08240",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
     ],
-    "inference_effect": "ضبط الشرط الأنطولوجي بوظائف التعيين وشاهد وقوعها وتقييد الدور بعين علاقة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:08241",
@@ -49730,16 +49738,20 @@
       {
         "run": 1,
         "old": "43 ففرض 32 باطل بالخلف.",
-        "new": "٤٣ يردّ ٤٢ فرض ٣٢ في كلّ مورد. ولو استُخرج من هذا دليل وحدة المعيّن بالعدد، لزم اتّحاد معيّنين في تقويم يوافق كلّ مورد فيه معيّنه الخاصّ مع اختلاف الموردين (نتيجة، ٣٢–٤٢)."
+        "new": "43 هذا يجمع ثبوت المحدد وسلب ما به تحديده في عين الأخذ فيخالف م1"
       }
     ],
     "evidence": [
       "document:08230",
       "document:08240",
-      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one"
+      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one",
+      "document:08241",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
     ],
-    "inference_effect": "ضبط الشرط الأنطولوجي بوظائف التعيين وشاهد وقوعها وتقييد الدور بعين علاقة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:08242",
@@ -49750,17 +49762,21 @@
       {
         "run": 1,
         "old": "44 يثبت أن جهة الربط القبلية شرط إمكان للتجربة والوعي والقول.",
-        "new": "٤٤ جهة الربط شرط إمكان للتجربة والوعي والقول، ويتحقّق اعتبارها في كلّ بحسب الوظيفة المعيّنة في ٤٢ (نتيجة، ٣٣–٤٣)."
+        "new": "44 فثبت أن عين جهة الربط القبلية ر شرط واحد لإمكان التجربة والوعي والقول من جهة صلاحها للتحديد والتقرير الصدقي ولا ينتقل البرهان من وجود شرط لكل مجال إلى دعوى شرط مشترك بل يبدأ بر نفسها ثم يختبر رفعها في المجالات الثلاثة"
       }
     ],
     "evidence": [
       "document:08231",
       "document:08240",
       "document:08241",
-      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one"
+      "formal/BookProofs.lean#each_domain_can_have_a_determinate_condition_without_sharing_one",
+      "document:08242",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
     ],
-    "inference_effect": "ضبط الشرط الأنطولوجي بوظائف التعيين وشاهد وقوعها وتقييد الدور بعين علاقة القوام",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:08247",
@@ -108488,6 +108504,216 @@
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08233",
+    "para_id": "53F9966F",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "35 إن كانت كذلك احتاجت ظهوراً وتحديداً وموردية حكم (بالاستناد إلى ت4، ت16، ت3).",
+        "new": "35 عين التعيين الذي يعمل هنا هو ر لان ر هي جهة الربط التي بها يصير التحديد ممكنا في أخذ البحث بحسب ت17 لا شرطا جديدا يختار للتجربة"
+      }
+    ],
+    "evidence": [
+      "document:08233",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08232",
+    "para_id": "7A777612",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 إن لم تكن كذلك سلب عنها حد التجربة في بابنا (وهذا يخالف ت19).",
+        "new": "34 صلاح المعطى لان يكون مورد حكم يطلب تعيينه وتمييز هذا عن ليس هذا بحسب ت16"
+      }
+    ],
+    "evidence": [
+      "document:08232",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08236",
+    "para_id": "10A9B89D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 إن كان كذلك احتاج جهة تعيين لما يحضر فيه (بالاستناد إلى ت5).",
+        "new": "38 القول القضوي إسناد يلتزم اثباتا او نفيا ويطلب معنى محددا وشرط صدق بحسب ت14 وت15"
+      }
+    ],
+    "evidence": [
+      "document:08236",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08230",
+    "para_id": "55FDE2CB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "32 لنفرض أن جهة الربط القبلية ليست شرط إمكان للتجربة والوعي والقول فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "32 نعين ر عين جهة الربط القبلية المثبتة في ت17 ثم لنفرض أن ر لا تكون شرط إمكان للتجربة والوعي والقول جميعا فرض خلف"
+      }
+    ],
+    "evidence": [
+      "document:08230",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08231",
+    "para_id": "07F26E20",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 التجربة إما ظهور معطى قابل للحكم أو لا (حصر) (بالاستناد إلى ت19).",
+        "new": "33 التجربة في هذا الباب ظهور معطى صالح لان يقع مورد حكم بحسب ت19"
+      }
+    ],
+    "evidence": [
+      "document:08231",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08239",
+    "para_id": "00584357",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "41 رفع شرطية جهة الربط عن هذه الثلاثة يجعل التجربة بلا مورد محدد أو الوعي بلا تعيين أو القول بلا معنى محدد (بالاستناد إلى الخطوة 32، الخطوة 33، الخطوة 34، الخطوة 35، الخطوة 36، الخطوة 37، الخطوة 38، الخطوة 39، الخطوة 40).",
+        "new": "41 لنرفع ر مع إبقاء واحد من التجربة او الوعي او القول بما هو داخل في هذا الباب"
+      }
+    ],
+    "evidence": [
+      "document:08239",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08237",
+    "para_id": "5A1C2C23",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 القول إما قول قضوي أو لا (حصر) (بالاستناد إلى ت14).",
+        "new": "39 تحديد معنى القول وشرط صدقه يقومان بعين ر بحسب ت16 وت17 ولا يثبت للقول شرط مغاير عنها"
+      }
+    ],
+    "evidence": [
+      "document:08237",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08234",
+    "para_id": "290D10F1",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "36 الوعي إما ثبوت قابل للتقرير أو لا (حصر) (بالاستناد إلى ت20).",
+        "new": "36 الوعي هنا ثبوت ما به يصير المعطى قابلا للتقرير بحسب ت20"
+      }
+    ],
+    "evidence": [
+      "document:08234",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08238",
+    "para_id": "05D61109",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 القول القضوي يحتاج معنى قضوياً وتحديداً وشرط صدق (بالاستناد إلى ت14، ت15، ت16، ت17).",
+        "new": "40 إذن التجربة والوعي والقول ترجع في جهة صلاحها للتحديد والتقرير الصدقي إلى عين جهة الربط ر لا إلى ثلاثة شروط موزعة"
+      }
+    ],
+    "evidence": [
+      "document:08238",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08235",
+    "para_id": "754FC79D",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "37 إن لم يكن كذلك سلب عنه حد الوعي في باب الحكم (وهذا يخالف ت20).",
+        "new": "37 قابلية التقرير تطلب موضوعا متعينا وجهة تقرير وشرط صدق فتعمل فيها عين ر المثبتة قبل هذا التقسيم بحسب ت17"
+      }
+    ],
+    "evidence": [
+      "document:08235",
+      "formal/ConnectionMinusOneFullClosure.lean",
+      "review/connection-minus-one-full-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل ناقص 1 بتثبيت عين جهة الربط قبل تكميم المجالات",
+    "dependent_review": "review/connection-minus-one-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
