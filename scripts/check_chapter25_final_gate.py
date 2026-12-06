@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Final gate for chapter 2.5 logical repair and borderless parallel tables."""
+from pathlib import Path
+from zipfile import ZipFile
+from lxml import etree as E
+import json
+
+from apply_chapter25_full_closure import OPENING, CORE
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/'data/paragraphs.jsonl'
+SCOPE=ROOT/'formal/scope.tsv'
+DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+BORDERS=('top','left','bottom','right','insideH','insideV','start','end')
+RANGES=[
+ (12896,13391,'محل الحكم قيد السبق المتبادل'),
+ (13392,13799,'محل الحكم مساواة الثبوت العلاقي'),
+ (13800,14206,'محل الحكم اتحاد علاقة'),
+ (14207,14497,'محل الحكم جسر رجوع'),
+ (14498,14954,'محل الحكم اشتراط مخصص خارجي'),
+ (14955,15424,'محل الحكم عموم المفسر الخارجي'),
+]
+THEOREMS=[
+ 'reciprocal_strict_priority_is_impossible',
+ 'relational_presence_and_generated_absence_conflict_only_with_bridge',
+ 'simultaneity_and_dependence_conflict_only_when_identified',
+ 'one_many_conflict_requires_intrinsic_differentiation_bridge',
+ 'phase_paradox_requires_extrinsic_determiner_bridge',
+ 'specificity_regress_requires_strict_external_ground',
+ 'objection_is_decisive_when_it_denies_the_bridge',
+]
+
+def txt(p):
+    return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
+
+def check(path=ROOT/'edits/r2-reviewed.docx'):
+    rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
+    source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'}
+    with ZipFile(path) as z:
+        root=E.fromstring(z.read(DOC))
+    by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
+
+    # Every rewritten core/opening paragraph must be exact in the generated Word.
+    expected={**OPENING,**CORE}
+    for n,value in expected.items():
+        pid=source[n]['para_id']
+        assert pid in by,(n,pid)
+        assert txt(by[pid])==value,(n,pid,txt(by[pid])[:180])
+
+    objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
+    assert len(objections)==363,len(objections)
+    local=duplicate_refs=0
+    failures=[]
+    for o in objections:
+        t=txt(by[o['para_id']])
+        marker=next(m for lo,hi,m in RANGES if lo<=o['index']<=hi)
+        if marker in t and 'الجواب:' in t:
+            local+=1
+        elif 'سبق هذا الاعتراض بعينه في' in t and 'الجواب:' in t:
+            duplicate_refs+=1
+        else:
+            failures.append((o['index'],o['para_id'],t[:220]))
+    assert not failures,failures[:20]
+    assert local+duplicate_refs==363
+
+    # Formal scope must cover every objection and every core target.
+    scope=SCOPE.read_text(encoding='utf-8')
+    scope_lines='\n'.join(x for x in scope.splitlines() if x.startswith('WaslFasl.ChapterTwoHalfClosure.'))
+    for name in THEOREMS:
+        assert f'WaslFasl.ChapterTwoHalfClosure.{name}' in scope_lines,name
+    for o in objections:
+        assert o['para_id'] in scope_lines,(o['index'],o['para_id'])
+    for n in expected:
+        assert source[n]['para_id'] in scope_lines,(n,source[n]['para_id'])
+
+    # All and only chapter-2.5 parallel tables are checked here for invisible borders.
+    table_pids={o['para_id'] for o in source.values()
+                if any('/w:tbl[' in x for x in (o.get('containers') or []))}
+    target_tables=0
+    border_fail=[]
+    for tbl in root.iter(W+'tbl'):
+        pids={p.get(W14+'paraId') for p in tbl.iter(W+'p') if p.get(W14+'paraId')}
+        if not (pids & table_pids):
+            continue
+        target_tables+=1
+        tb=tbl.find(W+'tblPr/'+W+'tblBorders')
+        if tb is None:
+            border_fail.append(('table',next(iter(pids & table_pids),''),'missing tblBorders'))
+        else:
+            vals={E.QName(x).localname:x.get(W+'val') for x in tb if E.QName(x).localname in BORDERS}
+            if any(vals.get(n)!='nil' for n in BORDERS):
+                border_fail.append(('table',next(iter(pids & table_pids),''),vals))
+        for tc in tbl.iter(W+'tc'):
+            cb=tc.find(W+'tcPr/'+W+'tcBorders')
+            if cb is None:
+                border_fail.append(('cell',next(iter(pids & table_pids),''),'missing tcBorders'))
+                break
+            vals={E.QName(x).localname:x.get(W+'val') for x in cb if E.QName(x).localname in BORDERS}
+            if any(vals.get(n)!='nil' for n in BORDERS):
+                border_fail.append(('cell',next(iter(pids & table_pids),''),vals))
+                break
+    assert target_tables>0
+    assert not border_fail,border_fail[:20]
+
+    report={
+      'core_and_opening_exact':len(expected),
+      'objections':len(objections),
+      'local_bridge_replies':local,
+      'cross_scope_duplicate_references':duplicate_refs,
+      'formal_theorems':len(THEOREMS),
+      'formal_objection_coverage':len(objections),
+      'borderless_parallel_tables':target_tables,
+      'table_paragraph_ids':len(table_pids),
+      'status':'verified'
+    }
+    (ROOT/'review/chapter25-final-gate-verification.json').write_text(
+      json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Verified chapter 2.5 final gate:',json.dumps(report,ensure_ascii=False))
+
+if __name__=='__main__':
+    import sys
+    check(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'edits/r2-reviewed.docx')
