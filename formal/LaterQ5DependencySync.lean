@@ -19,8 +19,10 @@ theorem baseless_complete_constitutive_ground_is_impossible
     {Node : Type} {basis : Node → Prop} {transfer : Node → Node → Prop}
     {target : Node}
     (noBasis : ∀ source, ¬ basis source) :
-    ¬ WaslFasl.InternalQ5Q23Closure.Q5.CompleteConstitutiveGround basis transfer target :=
-  WaslFasl.InternalQ5Q23Closure.Q5.baseless_constitutive_regress_cannot_be_complete noBasis
+    ¬ WaslFasl.PriorTwo.Generated basis transfer target := by
+  intro generated
+  obtain ⟨source, hs⟩ := WaslFasl.PriorTwo.generated_has_basis generated
+  exact noBasis source hs
 
 #print axioms strict_cycle_contradicts_irreflexivity
 #print axioms irreflexivity_allows_an_unending_chain
