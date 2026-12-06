@@ -1,0 +1,49 @@
+namespace WaslFasl.PriorTwo.Q5.Final
+
+/--
+The absolute regress conclusion does not follow from transitivity,
+irreflexivity, actuality, and an actual predecessor for every actual item.
+This is the exact negation of the over-strong reading of Q5 section two.
+-/
+theorem unconditional_regress_elimination_is_false :
+    ¬ (∀ (prior : Nat → Nat → Prop) (actual : Nat → Prop),
+      (∀ a b c, prior a b → prior b c → prior a c) →
+      (∀ a, ¬ prior a a) →
+      actual 0 →
+      (∀ x, actual x → ∃ y, prior y x ∧ actual y) →
+      ∃ root, actual root ∧ ∀ y, ¬ prior y root) := by
+  intro universal
+  obtain ⟨prior,actual,transitive,irreflexive,actualZero,predecessor,noBasis⟩ :=
+    strict_transitive_actual_regress_countermodel
+  exact noBasis (universal prior actual transitive irreflexive actualZero predecessor)
+
+/--
+The exact constitutive replacement: when actual dependence is well-founded
+and every actual item is exhaustively either a basis or has an actual
+predecessor, every actual item reaches an actual basis.
+-/
+theorem corrected_regress_claim
+    {Node : Type} (prior : Node → Node → Prop) (actual : Node → Prop)
+    (wf : WellFounded prior)
+    (division : ∀ x, actual x →
+      (∀ y, ¬ prior y x) ∨ ∃ y, prior y x ∧ actual y) :
+    ∀ x, actual x → ∃ root, actual root ∧ ∀ y, ¬ prior y root :=
+  well_founded_actual_dependence_reaches_basis prior actual wf division
+
+/--
+A second exact closure is available when actuality is supplied by an explicit
+generation certificate: induction on the certificate reaches a basis without
+any global finiteness assumption on the ambient graph.
+-/
+theorem generated_actuality_has_basis
+    {Node : Type} {basis : Node → Prop} {transfer : Node → Node → Prop}
+    {target : Node}
+    (generated : WaslFasl.PriorTwo.Generated basis transfer target) :
+    ∃ source, basis source :=
+  WaslFasl.PriorTwo.generated_has_basis generated
+
+#print axioms unconditional_regress_elimination_is_false
+#print axioms corrected_regress_claim
+#print axioms generated_actuality_has_basis
+
+end WaslFasl.PriorTwo.Q5.Final
