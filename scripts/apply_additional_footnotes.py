@@ -2,7 +2,8 @@
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
-import json
+import json,re
+from xml.sax.saxutils import escape
 from xml.etree import ElementTree as ET
 from apply_verified_edits import source_paragraphs
 from apply_arabic_layout import NOTE_PR,note_ref,ref,tx
@@ -24,21 +25,30 @@ def patch(path):
   for p in note.iter(W+'p'):
    pid=p.get(W14+'paraId')
    if pid and pid.startswith('76E03'):existing[pid]=(nid,note)
- used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')};nextid=max(used)+1;dc=[];pieces=[];added=0;records=[]
+ used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')};nextid=max(used)+1;dc=[];dcfn=[];pieces=[];added=0;records=[]
  for i,n in enumerate(data):
   pid=n['anchor'];npid=f'{0x76E03000+i:08X}'
   if npid in existing:
-   nid,note=existing[npid];assert plain(note).strip()==n['text'];assert len([x for x in byid[pid].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid])==1;records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'existing'});continue
+   nid,note=existing[npid];assert len([x for x in byid[pid].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid])==1
+   if plain(note).strip()!=n['text']:
+    fnloc=source_paragraphs(oldfn,{npid})[npid];segment=oldfn[fnloc.start:fnloc.stop]
+    texts=list(re.finditer(rb'<w:t(?:\\s[^>]*)?>(.*?)</w:t>',segment,re.S))
+    assert len(texts)==1,(npid,len(texts))
+    a=fnloc.start+texts[0].start(1);b=fnloc.start+texts[0].end(1)
+    dcfn.append((a,b,escape(n['text']).encode('utf-8')))
+    records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'updated'})
+   else:records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'existing'})
+   continue
   assert not list(byid[pid].iter(W+'footnoteReference')),(pid,'anchor already has another footnote')
   nid=nextid;nextid+=1;pos=loc[pid].stop-len(b'</w:p>');dc.append((pos,pos,ref(nid)));pieces.append((f'<w:footnote w:id="{nid}"><w:p w14:paraId="{npid}" w14:textId="77777777">'+NOTE_PR+note_ref().decode()+tx(n['text'],12)+'</w:p></w:footnote>').encode());added+=1;records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'added'})
- new=splice(old,dc);newfn=oldfn.replace(b'</w:footnotes>',b''.join(pieces)+b'</w:footnotes>');nr=ET.fromstring(new);fr=ET.fromstring(newfn);nb={p.get(W14+'paraId'):p for p in nr.iter(W+'p') if p.get(W14+'paraId')};notes={int(n.get(W+'id')):n for n in fr.findall(W+'footnote') if int(n.get(W+'id'))>0}
+ new=splice(old,dc);newfn=splice(oldfn,dcfn);newfn=newfn.replace(b'</w:footnotes>',b''.join(pieces)+b'</w:footnotes>');nr=ET.fromstring(new);fr=ET.fromstring(newfn);nb={p.get(W14+'paraId'):p for p in nr.iter(W+'p') if p.get(W14+'paraId')};notes={int(n.get(W+'id')):n for n in fr.findall(W+'footnote') if int(n.get(W+'id'))>0}
  for rec,n in zip(records,data):
   nid=rec['note_id'];assert plain(notes[nid]).strip()==n['text'];assert len([x for x in nb[n['anchor']].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid])==1;assert len(list(notes[nid].iter(W+'footnoteRef')))==1
  assert {k:plain(v) for k,v in byid.items()}=={k:plain(v) for k,v in nb.items()}
  for on in fnroot.findall(W+'footnote'):
   oid=int(on.get(W+'id'))
   if oid>0:assert plain(on).strip()==plain(notes[oid]).strip()
- if dc or pieces:
+ if dc or dcfn or pieces:
   tmp=path.with_suffix('.additional-footnotes.tmp')
   with ZipFile(path) as zin,ZipFile(tmp,'w') as zout:
    zout.comment=zin.comment
