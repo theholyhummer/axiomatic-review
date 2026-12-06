@@ -98,7 +98,7 @@ def align_original(p):
     for r in p.findall(W+'r'):
         if re.search(r'[\u0600-\u06ff]',text(r)):
             prop(props(r,'rPr'),'rtl',RORDER,val='1')
-def fix_table(t,term_table=False):
+def fix_table(t,term_table=False,borderless=False):
     tp=props(t,'tblPr')
     prop(tp,'bidiVisual',TORDER,val='1')
     prop(tp,'jc',TORDER,val='center')
@@ -108,7 +108,10 @@ def fix_table(t,term_table=False):
     prop(tp,'shd',TORDER,val='clear',color='auto',fill='FFFFFF')
     borders=prop(tp,'tblBorders',TORDER)
     for edge in ('top','left','bottom','right','insideH','insideV'):
-        attrs={'val':'single','sz':'4' if edge=='insideH' else '6','color':'000000','space':'0'} if edge in ('top','bottom','insideH') else {'val':'nil'}
+        if borderless:
+            attrs={'val':'nil'}
+        else:
+            attrs={'val':'single','sz':'4','color':'000000','space':'0'}
         E.SubElement(borders,W+edge,{W+k:v for k,v in attrs.items()})
     mar=prop(tp,'tblCellMar',TORDER)
     for edge,w in [('top','65'),('left','90'),('bottom','65'),('right','90')]:
@@ -160,12 +163,14 @@ def originals():
 def document(raw,src):
     root=parse(raw); before=content_signature(root)
     body=root.find(W+'body')
-    in_manuscript=False;in_terms=False;ended=False
+    in_manuscript=False;in_terms=False;in_chapter25=False;ended=False
     promoted=[];demoted=[];aligned=[];tables=[]
     for p in body:
         if p.tag==W+'p':
             t=normalized(text(p));k=pid(p);st=style(p).lower()
             if t=='القبليات' or k=='72E7700E':in_manuscript=True
+            if k=='421FE9E6':in_chapter25=True
+            if k=='3E56F3E9':in_chapter25=False
             if in_manuscript and (st.startswith('toc') or t in ('الفهرس التفصيلي','الفهرس النهائي')):ended=True
             if ended or not t:continue
             original=src.get(k,{})
@@ -237,7 +242,7 @@ def document(raw,src):
             if any(x.startswith(('700C60','700C61')) for x in ids):continue
             if any(style(x).lower().startswith('toc') for x in p.iter(W+'p')):continue
             if max((len(r.findall(W+'tc')) for r in p.findall(W+'tr')),default=0)<2:continue
-            fix_table(p,terms);tables.append((next((pid(x) for x in p.iter(W+'p') if pid(x)),''),len(p.findall(W+'tr'))))
+            fix_table(p,terms,borderless=in_chapter25);tables.append((next((pid(x) for x in p.iter(W+'p') if pid(x)),''),len(p.findall(W+'tr')),in_chapter25))
     assert content_signature(root)==before,'Content, fields, math or table structure changed'
     # Explicit verification of the reported problematic label and actual headings.
     if any(pid(p).startswith('76E1') for p in body):
