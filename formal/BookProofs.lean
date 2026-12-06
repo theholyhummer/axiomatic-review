@@ -22766,3 +22766,100 @@ theorem no_certificate_no_certified_result (pos neg : Prop)
   fun h => h.elim hpos hneg
 
 end WaslFasl.PreliminariesFourTransition.General.Division
+
+namespace WaslFasl.PreliminariesOneExactEvidence
+open WaslFasl.ArityAndErasureAudit
+open WaslFasl.PreliminariesOneMaterialWitnesses
+
+-- Unlike a proposition asserting existence of some proof, this is the
+-- actual presented proof structure. An earlier leaf carries a checked old
+-- derivation; the separate assumed leaf marks an unproved use of the target.
+-- Every premise position of an inference is retained, without a finite bound.
+inductive Trace {J R : Type} (base : J → Prop)
+    (premise : R → J → Prop) (result : R → J) (target : J) : J → Type where
+  | earlier {j : J} : PriorProof base premise result j →
+      Trace base premise result target j
+  | assumed : Trace base premise result target target
+  | inferred (r : R) :
+      (∀ a, premise r a → Trace base premise result target a) →
+      Trace base premise result target (result r)
+
+def Clean {J R : Type} {base : J → Prop}
+    {premise : R → J → Prop} {result : R → J} {target : J} {j : J} :
+    Trace base premise result target j → Prop
+  | .earlier _ => True
+  | .assumed => False
+  | .inferred r children => ∀ a (ha : premise r a), Clean (children a ha)
+
+def OpenUse {J R : Type} {base : J → Prop}
+    {premise : R → J → Prop} {result : R → J} {target : J} {j : J} :
+    Trace base premise result target j → Prop
+  | .earlier _ => False
+  | .assumed => True
+  | .inferred r children => ∃ a, ∃ ha : premise r a, OpenUse (children a ha)
+
+-- Exhaustion holds on the very presented proof, not a replacement proof.
+-- No decision procedure for arbitrary truth or for infinite families is used.
+theorem clean_iff_no_open_use {J R : Type} {base : J → Prop}
+    {premise : R → J → Prop} {result : R → J} {target j : J}
+    (tree : Trace base premise result target j) :
+    Clean tree ↔ ¬ OpenUse tree := by
+  induction tree with
+  | earlier _ =>
+    exact ⟨fun _ h => h,fun _ => True.intro⟩
+  | assumed =>
+    exact ⟨fun h _ => h,fun h => h True.intro⟩
+  | inferred r children ih =>
+    constructor
+    · intro clean opened
+      obtain ⟨a,ha,h⟩ := opened
+      exact (ih a ha).mp (clean a ha) h
+    · intro no a ha
+      exact (ih a ha).mpr (fun h => no ⟨a,ha,h⟩)
+
+theorem recover_prior_from_clean_trace {J R : Type} {base : J → Prop}
+    {premise : R → J → Prop} {result : R → J} {target j : J}
+    (tree : Trace base premise result target j) (clean : Clean tree) :
+    PriorProof base premise result j := by
+  induction tree with
+  | earlier d => exact d
+  | assumed => exact False.elim clean
+  | inferred r children ih =>
+    exact .inferred r (fun a ha => ih a ha (clean a ha))
+
+-- All four families in t5 are kept, including shared occurrences and
+-- arbitrarily many premises. The theorem excludes the actual open use
+-- of the target and reconstructs every conclusion in the earlier calculus.
+theorem m21_actual_four_role_forest {J R : Type} {base : J → Prop}
+    {premise : R → J → Prop} {result : R → J} {target : J}
+    {I : Type} (role : I → EvidenceRole) (claim : I → J)
+    (trees : ∀ i, Trace base premise result target (claim i))
+    (independent :
+      (∀ i, role i = .material → Clean (trees i)) ∧
+      (∀ i, role i = .coverage → Clean (trees i)) ∧
+      (∀ i, role i = .failure → Clean (trees i)) ∧
+      (∀ i, role i = .refutation → Clean (trees i))) :
+    (¬ ∃ i, OpenUse (trees i)) ∧
+      (∀ i, PriorProof base premise result (claim i)) := by
+  have all := (all_roles_iff_each_actual_source I role
+    (fun i => Clean (trees i))).mpr independent
+  exact ⟨fun h => by
+    obtain ⟨i,opened⟩ := h
+    exact (clean_iff_no_open_use (trees i)).mp (all i) opened,
+    fun i => recover_prior_from_clean_trace (trees i) (all i)⟩
+
+-- The eight earlier derivations already exist as kernel-checked proofs.
+-- They are inserted as earlier proof witnesses, never as assumed target leaves.
+def actualEight (target : Prop) (kind : MaterialKind) :
+    Trace MaterialBasis ordinaryPremise ordinaryResult target (ExpandedMaterial kind) :=
+  .earlier (every_named_material_has_prior_derivation kind)
+
+theorem d3_actual_eight_have_no_open_assumption (target : Prop) :
+    ∀ kind, Clean (actualEight target kind) ∧
+      ¬ OpenUse (actualEight target kind) ∧ ExpandedMaterial kind := by
+  intro kind
+  have clean : Clean (actualEight target kind) := True.intro
+  exact ⟨clean,(clean_iff_no_open_use _).mp clean,
+    material_prior_sound (recover_prior_from_clean_trace _ clean)⟩
+
+end WaslFasl.PreliminariesOneExactEvidence

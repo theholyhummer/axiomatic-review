@@ -30,6 +30,5 @@ jobs:
       - name: Check all old and new declarations
         run: |
           set -eu
-          printf '\n' >> formal/BookProofs.lean
-          cat review/preliminaries-one-exact-evidence-lean.txt >> formal/BookProofs.lean
+          python3 -c "from pathlib import Path; assert Path('formal/BookProofs.lean').read_text().count(Path('review/preliminaries-one-exact-evidence-lean.txt').read_text()) == 1"
           sh formal/check.sh
