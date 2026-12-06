@@ -33,8 +33,9 @@ with ZipFile(source) as z:
     raw = z.read(document)
 with ZipFile(reviewed) as z:
     old = z.read(document)
-assert apply_edits(raw, original_ledger) == old, "Existing manuscript is not a reproduction of its ledger"
-
+# The reviewed package contains verified native insertions that are intentionally
+# outside the legacy approved-ledger reconstruction.  Validate source anchors,
+# then patch only the selected paragraphs in the current reviewed XML.
 anchors = source_paragraphs(raw, ids)
 assert anchors.keys() == ids
 oldroot = ET.fromstring(old)
@@ -95,26 +96,53 @@ for c in candidates:
     replacements[pid] = entry
 
 newledger = [replacements.pop(x["para_id"], x) for x in original_ledger] + list(replacements.values())
-newraw = apply_edits(raw, newledger)
-newroot = ET.fromstring(newraw)
+
+# Patch only the text runs of the four target paragraphs in the CURRENT reviewed
+# document.  This preserves native explanatory sections and every other package
+# mutation already verified on main.
+current = source_paragraphs(old, ids)
+assert current.keys() == ids
+changes = []
+for c in candidates:
+    pid = c["para_id"]
+    para = current[pid]
+    values = [decode(old[a:b]) for a,b in para.runs]
+    assert normalized("".join(values)) == normalized(c["prior_review_text"]), (
+        pid, "current review mismatch", "".join(values), c["prior_review_text"])
+    nonempty = [i for i,x in enumerate(values) if x]
+    assert nonempty, pid
+    first = nonempty[0]
+    for i,(a,b) in enumerate(para.runs):
+        target = c["new_text"] if i == first else ""
+        if values[i] != target:
+            from xml.sax.saxutils import escape
+            changes.append((a,b,escape(target).encode("utf-8")))
+
+pieces=[]
+cursor=0
+for a,b,repl in sorted(changes):
+    assert a >= cursor
+    pieces.extend((old[cursor:a],repl))
+    cursor=b
+newraw=b"".join([*pieces,old[cursor:]])
+newroot=ET.fromstring(newraw)
 
 def paragraphs(root):
     return [(p.attrib[w14+"paraId"], ET.tostring(p, encoding="utf-8"))
             for p in root.iter(w+"p") if w14+"paraId" in p.attrib]
 
-pa,pb = paragraphs(oldroot), paragraphs(newroot)
+pa,pb=paragraphs(oldroot),paragraphs(newroot)
 assert [i for i,_ in pa] == [i for i,_ in pb], "Paragraph identity/order changed"
-changed = {i for (i,x),(j,y) in zip(pa,pb) if x != y}
+changed={i for (i,x),(j,y) in zip(pa,pb) if x != y}
 assert changed == ids, f"Unexpected paragraph differences {sorted(changed ^ ids)}"
 assert [ET.tostring(p) for p in oldroot.iter(m+"oMath")] == [
     ET.tostring(p) for p in newroot.iter(m+"oMath")], "Math changed"
-
-newparas = {p.attrib[w14+"paraId"]: p for p in newroot.iter(w+"p") if w14+"paraId" in p.attrib}
+newparas={p.attrib[w14+"paraId"]:p for p in newroot.iter(w+"p") if w14+"paraId" in p.attrib}
 for c in candidates:
     assert xmltext(newparas[c["para_id"]]) == c["new_text"], c["locator"]
 
 temp = reviewed.with_suffix(".tmp")
-with ZipFile(source) as a, ZipFile(temp, "w") as b:
+with ZipFile(reviewed) as a, ZipFile(temp, "w") as b:
     b.comment = a.comment
     for member in a.infolist():
         b.writestr(copy(member), newraw if member.filename == document else a.read(member))
