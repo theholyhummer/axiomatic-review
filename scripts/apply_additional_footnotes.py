@@ -25,17 +25,18 @@ def patch(path):
   for p in note.iter(W+'p'):
    pid=p.get(W14+'paraId')
    if pid and pid.startswith('76E03'):existing[pid]=(nid,note)
- used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')};nextid=max(used)+1;dc=[];dcfn=[];pieces=[];added=0;records=[]
+ used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')};nextid=max(used)+1;dc=[];dcfn=[];pieces=[];added=0;records=[];updated_ids=set()
  for i,n in enumerate(data):
   pid=n['anchor'];npid=f'{0x76E03000+i:08X}'
   if npid in existing:
    nid,note=existing[npid];assert len([x for x in byid[pid].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid])==1
    if plain(note).strip()!=n['text']:
-    fnloc=source_paragraphs(oldfn,{npid})[npid];segment=oldfn[fnloc.start:fnloc.stop]
-    texts=list(re.finditer(rb'<w:t(?:\\s[^>]*)?>(.*?)</w:t>',segment,re.S))
-    assert len(texts)==1,(npid,len(texts))
-    a=fnloc.start+texts[0].start(1);b=fnloc.start+texts[0].end(1)
-    dcfn.append((a,b,escape(n['text']).encode('utf-8')))
+    matches=[m for m in re.finditer(rb'<w:footnote\\b[^>]*>.*?</w:footnote>',oldfn,re.S)
+             if (f'w14:paraId="{npid}"'.encode() in m[0])]
+    assert len(matches)==1,(npid,len(matches))
+    fresh=(f'<w:footnote w:id="{nid}"><w:p w14:paraId="{npid}" w14:textId="77777777">'+NOTE_PR+
+           note_ref().decode()+tx(n['text'],12)+'</w:p></w:footnote>').encode()
+    dcfn.append((matches[0].start(),matches[0].end(),fresh));updated_ids.add(nid)
     records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'updated'})
    else:records.append({'anchor':pid,'note_id':nid,'section':n['section'],'status':'existing'})
    continue
@@ -47,7 +48,7 @@ def patch(path):
  assert {k:plain(v) for k,v in byid.items()}=={k:plain(v) for k,v in nb.items()}
  for on in fnroot.findall(W+'footnote'):
   oid=int(on.get(W+'id'))
-  if oid>0:assert plain(on).strip()==plain(notes[oid]).strip()
+  if oid>0 and oid not in updated_ids:assert plain(on).strip()==plain(notes[oid]).strip()
  if dc or dcfn or pieces:
   tmp=path.with_suffix('.additional-footnotes.tmp')
   with ZipFile(path) as zin,ZipFile(tmp,'w') as zout:
