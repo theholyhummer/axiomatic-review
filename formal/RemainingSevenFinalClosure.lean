@@ -115,17 +115,14 @@ def Prior (a b : Bool) : Prop := a = false ∧ b = true
 
 theorem prior_irreflexive : ∀ a, ¬ Prior a a := by
   intro a h
-  rcases h with ⟨ha, hb⟩
-  cases ha
-  contradiction
+  cases a <;> simp [Prior] at h
 
 theorem prior_transitive :
     ∀ a b c, Prior a b → Prior b c → Prior a c := by
   intro a b c hab hbc
-  rcases hab with ⟨ha, hb⟩
-  rcases hbc with ⟨hb', hc⟩
-  cases hb
-  contradiction
+  cases b with
+  | false => cases hab.2
+  | true => cases hbc.1
 
 theorem distinct_actual_ground_model :
     (∀ a, Actual a) ∧ (∀ a, ¬ Prior a a) ∧
