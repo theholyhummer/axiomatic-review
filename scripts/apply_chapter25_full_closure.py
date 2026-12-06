@@ -209,8 +209,9 @@ def patch(path=REVIEWED):
     removed_rows=[o for o in rows if P5_WRONG_CONTEXT[0]<=o["index"]<=P5_WRONG_CONTEXT[1]]
     removed_ids={o["para_id"] for o in removed_rows}
     assert len(removed_rows)==304 and not (removed_ids & ids)
-    removed_pos=source_paragraphs(current,removed_ids)
-    assert removed_pos.keys()==removed_ids
+    present_removed=removed_ids & set(prior)
+    removed_pos=source_paragraphs(current,present_removed) if present_removed else {}
+    assert removed_pos.keys()==present_removed
     for pid,pos in removed_pos.items():
         node=prior[pid]
         assert not list(node.iter(M+"oMath")),(pid,"unexpected math in wrong-context block")
@@ -244,6 +245,7 @@ def patch(path=REVIEWED):
     report={"core_records":sum(p["kind"]=="chapter25_core" for p in plans.values()),
             "objection_records":sum(p["kind"]=="chapter25_objection" for p in plans.values()),
             "removed_wrong_context_paragraphs":len(removed_ids),
+            "removed_this_run":len(present_removed),
             "removed_range":[P5_WRONG_CONTEXT[0],P5_WRONG_CONTEXT[1]],
             "changed":len(changed),"records":audit}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
