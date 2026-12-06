@@ -51,7 +51,7 @@ jobs:
             cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
             python3 scripts/apply_remaining_seven_final_closure.py
             cp review/remaining-seven-w10-certificate.json review/closure-queue.json
-            python3 scripts/close_verified_issues.py
+            python3 scripts/close_verified_issues.py --remaining-seven-transaction
             python3 scripts/finalize_remaining_seven_title_corrections.py
             git add formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/open-issues.md review/accepted-edits.md review/CONTINUATION.md review/closure-certificates.json review/closure-queue.json review/closure-verification.txt review/remaining-seven-final-closure-verification.json review/remaining-seven-title-correction-certificates.json
             if git diff --cached --quiet; then exit 0; fi
