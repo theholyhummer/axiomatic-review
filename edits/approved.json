@@ -98324,12 +98324,12 @@
     "locator": "document:11462",
     "para_id": "77C647AA",
     "status": "approved",
-    "kind": "w12_q9_branch_repair",
+    "kind": "connections_11_15_universal_audit",
     "runs": [
       {
         "run": 1,
         "old": "35 اذن إمكان الوجود في هذا الباب باطل الأقسام ويبقى إمكان الظهور فقط (بالاستناد إلى الخطوات 27 إلى 34).",
-        "new": "35 اذن فروع امكان الوجود القائم في ذات الماهية باطلة جميعا وفرع القضية 9 لا يناقض النتيجة لانه معقول ثان حكمي خارج عن دعوى الجهة الوجودية الذاتية وتبقى القوة الحقيقية التي يعمل بها هذا الوصل امكان الظهور بحسب الخطوات 27 الى 34"
+        "new": "35 لم يبطل الحصر الامكان الجهوي المثبت في القضية 9 بوصفه معقولا ثانيا منتزعا من مفهوم ملحوظ بالقياس الى الوجود والعدم. الذي بطل في 28 الى 34 هو جعله عين امكان الظهور او جهة قائمة في ذات الماهية او قوة وجودية خارجية او لفظا بلا جهة. لذلك لا تثبت من هذا القسم وحده كلية نفي امكان الوجود ما دام فرع المعقول الثاني محفوظا بمادته في القضية 9"
       }
     ],
     "evidence": [
@@ -98339,8 +98339,8 @@
       "formal/W12Q9BranchRepair.lean",
       "review/w12-q9-branch-repair.md"
     ],
-    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
-    "dependent_review": "review/w12-q9-branch-repair.md",
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98373,7 +98373,7 @@
       {
         "run": 1,
         "old": "الجواب:",
-        "new": "الجواب الهيولى بما هي حامل لقوة ظهور موجبة تثبت تعين طرف الفعل ورتبة القوة بحسب ت2 وت3 وم9 ولا يثبت من مجرد ذلك وقوع فعل الظهور بالفعل. فالاتجاه من الحركة الاخص الى الهيولى محفوظ واما الاتجاه من الهيولى الى وقوع الحركة الاخص فيحتاج مقدمة مستقلة تثبت ان كل قوة ظهور موجبة تدخل فعلا في انتقالها. ما لم تثبت هذه المقدمة يبقى هذا الاتجاه من الدعوى الكلية غير مبرهن ولا يغير ذلك عنوان الوصل ولا كمه"
+        "new": "الجواب: الاعتراض صحيح اذا اريد بالحركة الاخص وقوع الفعل المخصوص بالفعل من مجرد الاستعداد. والمقصود في ت7 ووفق الوصل 13 هو اصل الحركة الاخص اي نسبة انتقال رتبي من استعداد قائم بالهيولى الى فعل مخصوص متعين طرفا له. هذه النسبة تثبت مع القوة ولو لم يقع الطرف بعد. فالاتجاه من الهيولى الى اصل الحركة الاخص ثابت من تعريف الاستعداد الموجب ولا يستخرج منه وقوع كل فعل مخصوص بالفعل"
       },
       {
         "run": 2,
@@ -102061,6 +102061,496 @@
     ],
     "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
     "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18518",
+    "para_id": "76E50B05",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "28 من القسم الأول: ثبوت الحركة الأخص يستلزم ثبوت الهيولى (بالاستناد إلى الخطوة 12).",
+        "new": "28 من القسم الاول ثبوت اصل الحركة الاخص يستلزم الهيولى لان نسبة الاستعداد الموجبة تحتاج القابل بحسب الخطوة 12"
+      }
+    ],
+    "evidence": [
+      "document:18518",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18515",
+    "para_id": "43D325EC",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "26 إذن فرض هيولى بما هي هيولى مع انتفاء الحركة الأخص يثبت القوة الموجبة وينفي ما به تَعَقُّل القوة في ",
+        "new": "26 اذن فرض هيولى بما هي هيولى مع انتفاء كل نسبة انتقال رتبي الى فعل مخصوص يجمع ثبوت القوة الموجبة وسلب ما به كونها استعدادا موجها في الجهة نفسها فيقع التناقض بحسب م1 وم9"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "نفسها فيقع التناقض (وهذا يخالف م1، م9).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18515",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18490",
+    "para_id": "2A6540E6",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "2 الحركة الأخص إما انتقال ظهور من قوة الظهور إلى فِعْل الظهور أو ظهور بلا قوة أو قوة بلا فِعْل أو لفظ بلا جهة (حصر) (بالاستناد إلى ت7).",
+        "new": "2 الحركة الاخص اما نسبة انتقال رتبي من استعداد قائم بالقابل الى فعل مخصوص متعين طرفا للاستعداد او نسبة بلا استعداد او استعداد بلا طرف متعين او لفظ بلا جهة حصر بحسب ت7"
+      }
+    ],
+    "evidence": [
+      "document:18490",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18505",
+    "para_id": "4BCA26A5",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 القوة الموجبة إما مضافة إلى فِعْل ظهور متميز رتبة أو غير مضافة أو مضافة إلى عدم محض أو لفظ (حصر).",
+        "new": "16 القوة الموجبة اما مضافة الى فعل مخصوص متعين طرفا لها او غير مضافة الى طرف او مضافة الى عدم محض او لفظ حصر"
+      }
+    ],
+    "evidence": [
+      "document:18505",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18487",
+    "para_id": "07514D57",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت11* التضايف الثلاثي هو لزوم الهيولى والحركة الأخص والحركة الأعم في جهة التحقق الرتبي. وإثباته بالخلف: لنفرض ثبوت أحدها مع انتفاء الآخرين (هذا هو فرض الخلف لنقيض المطلوب) فإما تثبت قوة موجبة بلا قائم أو قائم بلا قوة أو حركة أخص بلا قوة وفِعْل أو حركة أعم بلا جهة أخذ تحقق أو لفظاً (حصر)، وكلها محالات (بالاستناد إلى م1 وم8 وم9 وم5) ",
+        "new": "ت11* التضايف الثلاثي هو لزوم الهيولى والحركة الاخص والحركة الاعم في جهة التحقق الرتبي. جهة الهيولى والحركة الاخص تؤخذ بحسب ت2 وت3 وت7 كنسبة استعداد قائمة بقابل الى طرف فعل متعين من غير اشتراط حصول ذلك الطرف بالفعل. وجهة الحركة الاعم هي جهة تحقق هذه النسبة وما يتحقق من افرادها بالحمل الشائع. ولا يثبت من هذا التعريف وحده ان كل حركة اعم مطلقة تستلزم الهيولى بل ذلك تابع لعموم الوصل 14 والوصل 10"
+      },
+      {
+        "run": 2,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " حد التضايف الثلاثي.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18487",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18508",
+    "para_id": "00BBF89F",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 إذن ثبوت الهيولى بهذا المعنى يثبت الحركة الأخص.",
+        "new": "19 اذن ثبوت الهيولى بهذا المعنى يثبت اصل الحركة الاخص بوصفه نسبة انتقال رتبي الى طرف متعين ولا يثبت من هذه الخطوة وقوع فرد الحركة المخصوصة بالفعل"
+      }
+    ],
+    "evidence": [
+      "document:18508",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18491",
+    "para_id": "09776F88",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "3 إن كانت انتقال ظهور ثبتت قوة ظهور في رتبة سابقة وثبت فِعْل ظهور في رتبة لاحقة (بالاستناد إلى ت7).",
+        "new": "3 ان كانت نسبة الانتقال الرتبي ثبت استعداد قائم بالقابل وثبت فعل مخصوص متعين طرفا للاستعداد من غير لزوم حصول الفعل بالفعل حال القوة بحسب ت7 والوصل 13 ت10 وت11"
+      }
+    ],
+    "evidence": [
+      "document:18491",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18638",
+    "para_id": "628058D3",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: اصل الحركة الاخص لا يثبت بلا قوة سابقة لان موضوعه نسبة استعداد قائمة بالقابل الى طرف فعل متعين بحسب ت7. واما الفعل الحاصل بلا استعداد سابق فيكون فعلا متحققا ولا يثبت بمجرده انه فرد من الحركة الاخص المعرفة هنا"
+      },
+      {
+        "run": 2,
+        "old": " الحركة الأخص إما فِعْل بلا قوة أو قوة وفِعْل أو لفظ (حصر)؛ فإن كان فِعْل بلا قوة صار ظهوراً فعلياً لا حركة أخص، وإن كان قوة وفِعْل ثبت المطلوب، وإن كان لفظاً فلا حكم.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18638",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18483",
+    "para_id": "7F9C6BBE",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت7 الحركة الأخص انتقال الظهور من قوة الظهور إلى فِعْل الظهور أي ثبوت القوة في رتبة سابقة وثبوت حد الظهور بالفعل في رتبة لاحقة على وجه قيام اللاحق بالسبق من لازمة الوصل 14 التي تتضمن التعريف الحركة الأخص الذي تعود",
+        "new": "ت7 الحركة الاخص في هذا الوصل هي نسبة انتقال رتبي تخص القابل من استعداد قائم به الى فعل مخصوص متعين طرفا للاستعداد بحسب الوصل 13 ت11 ولا يشترط في ثبوت اصل هذه النسبة حصول الفعل المخصوص بالفعل حال الاستعداد واذا حصل الفعل تحقق فرد الحركة المخصوصة وانقضى استعدادها الخاص مع بقاء اصل القابلية"
+      },
+      {
+        "run": 2,
+        "old": " للباب الثاني",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "ا",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "لتعريف 4.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18483",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18516",
+    "para_id": "70EFAFB5",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "27 ",
+        "new": "27 اذن كلما ثبتت الهيولى بما هي قابل لقوة ظهور موجبة ثبت اصل الحركة الاخص بوصفه نسبة الاستعداد الى فعل مخصوص متعين طرفا لها ولا يلزم من ذلك ان كل استعداد مخصوص قد خرج بالفعل"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " كلما ثبتت الهيولى بما هي قابل لقوة الظهور ثبتت الحركة الأخص.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18516",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18506",
+    "para_id": "253955A5",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 إن كانت مضافة إلى فِعْل ظهور متميز رتبة ثبت قبل القوة وبعد الفِعْل من حيث القوام (بالاستناد إلى م9، م10).",
+        "new": "17 ان كانت مضافة الى فعل مخصوص متعين طرفا ثبتت نسبة الاستعداد الى ذلك الطرف في رتبة القوة ولا يلزم من تعين الطرف وقوعه بالفعل بحسب الوصل 13 م9 وت10"
+      }
+    ],
+    "evidence": [
+      "document:18506",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18524",
+    "para_id": "439C071C",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "34 ثبوتهما بلا لزوم يجعل كل واحد قابلاً للانفكاك وقد بطل الانفكاك من الطرفين.",
+        "new": "34 ثبوتهما بلا لزوم يجعل كل واحد قابلا للانفكاك وقد بطل انفكاك الحركة عن حامل قوتها وبطل انفكاك الهيولى بما هي حامل قوة موجبة عن نسبة تلك القوة الى طرفها"
+      }
+    ],
+    "evidence": [
+      "document:18524",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18523",
+    "para_id": "10DB2EB8",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "33 ثبوت الهيولى بلا حركة أخص مبطل بالقسم الثاني.",
+        "new": "33 ثبوت الهيولى بلا اصل حركة اخص مبطل بالقسم الثاني ولا يستعمل في هذا الابطال فرض حصول الفعل الطرفي بالفعل"
+      }
+    ],
+    "evidence": [
+      "document:18523",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18497",
+    "para_id": "7378054B",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "9 إن كانت قوة بلا فِعْل لم تكن حركة أخص لأنَّ الحركة الأخص تقتضي فِعْل الظهور اللاحق (بالاستناد إلى ت7).",
+        "new": "9 ان كان استعدادا بلا طرف متعين لم تكن نسبة استعداد تامة ولا حركة اخص بحسب م9 وت7 ولا يلزم من هذا الحكم ان يكون الطرف حاصلا بالفعل"
+      }
+    ],
+    "evidence": [
+      "document:18497",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18507",
+    "para_id": "23975C48",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 ثبوت القوة رتبة وثبوت فِعْل الظهور رتبة هو الحركة الأخص (بالاستناد إلى ت7).",
+        "new": "18 ثبوت القابل والاستعداد والطرف المتعين ونسبة الاستعداد اليه هو اصل الحركة الاخص بحسب ت7 ولا يتوقف اصل النسبة على حصول الفعل بالفعل"
+      }
+    ],
+    "evidence": [
+      "document:18507",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18646",
+    "para_id": "06A07232",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التضايف هنا تضايف في جهة التحقق الرتبي لا تضايف في الوجود المطلق ولا في الوجوب المطلق ولا في الزمان بالضرورة، والهيولى من حيث موجوديتها تدخل تحت ت1 ومن حيث هي هيولى تدخل تحت جهة الظهور والقوة الموجبة، والحركة الأعم لا تجعل الوجود قوة ولا تجعل السيلان تعاقب آنات",
+        "new": "التضايف في هذا الوصل يميز بين اصل الحركة الاخص بوصفه نسبة استعداد الى طرف فعل متعين وبين تحقق فرد الحركة عند حصول ذلك الفعل. الهيولى بما هي حامل قوة موجبة لا تنفك عن اصل هذه النسبة ولا يلزم من ذلك وقوع كل فعل مخصوص بالفعل. والحركة الاعم تؤخذ من جهة تحقق نسبة الحركة الاخص وما يتحقق من افرادها بالحمل الشائع. ويبقى تعميم اتجاه الحركة الاعم المطلقة الى الهيولى تابعا لبرهان الوصل 14 والوصل 10 على منطوقهما الكلي ولا يثبت من مجرد هذا التضايف الموضعي. والسريان اعتبار الربط بين اللوازم لا ثالث قائم بنفسه ولا مقوم ماهوي"
+      },
+      {
+        "run": 2,
+        "old": " لكن ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تؤخذ هنا من جهة تحقق الانتقال في الحركة الأخص، والسريان اسم اعتبار الربط بين اللوازم لا ثالث قائم بنفسه ولا مقوم ماهوي، والدور القبلي مندفع بتمييز الوجود والظهور؛ فظهور الشيء يطلب تحقق الشيء من جهة الموضوعية ولا يحقق وجوده، وما يحتاج إلى العقل بالفعل هو فِعْل الظهور لا تحقق المتعلق عيناً، والتضايف لا يثبت واجب الوجود لأنَّ القضية 23 تمنع الانتقال من امتناع الانفكاك في جهة إلى واجب الوجود، وقسمة الجوهر والعرض محفوظة لأنَّ هذا الوصل يقرر جهة الحمل والظهور والقابلية لا حد ماهوي جديداً للجوهر أو العرض.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18646",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18526",
+    "para_id": "1B04FDE5",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "36 إذن التضايف بين الحركة الأخص والهيولى ثابت في جهة التحقق الرتبي (بالاستناد إلى ت9).",
+        "new": "36 اذن التضايف بين اصل الحركة الاخص والهيولى ثابت في جهة التحقق الرتبي بحسب ت9 مع حفظ الفرق بين تعين طرف الفعل ووقوعه بالفعل"
+      }
+    ],
+    "evidence": [
+      "document:18526",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18519",
+    "para_id": "4BE4C670",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "29 من القسم الثاني: ثبوت الهيولى بما هي هيولى يستلزم ثبوت الحركة الأخص (بالاستناد إلى الخطوة 27).",
+        "new": "29 من القسم الثاني ثبوت الهيولى بما هي هيولى يستلزم اصل الحركة الاخص بوصفه نسبة انتقال رتبي الى طرف فعل متعين بحسب الخطوة 27"
+      }
+    ],
+    "evidence": [
+      "document:18519",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18636",
+    "para_id": "578EDE4B",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: نفصل بين اصل الحركة الاخص وبين فرد الحركة المنجز. اصل الحركة الاخص هو نسبة الاستعداد الى فعل مخصوص متعين طرفا فيثبت قبل حصول الفعل بحسب ت7 والوصل 13. واما فرد الحركة المنجز فيتحقق عند حصول الفعل نفسه. فامكان بقاء الطرف غير حاصل لا ينفي اصل الحركة ولا يحول القوة الى فعل"
+      },
+      {
+        "run": 2,
+        "old": " الحركة الأخص إما قوة فقط أو فِعْل فقط أو انتقال من قوة إلى فِعْل أو لفظ (حصر)؛ فإن كانت قوة فقط بطلت الحركة، وإن كانت فِعْلاً فقط بطلت جهة القوة، وإن كانت انتقالاً ثبت الفِعْل اللاحق، وإن كانت لفظاً فلا حكم.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18636",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18502",
+    "para_id": "784318EE",
+    "status": "approved",
+    "kind": "connections_11_15_universal_audit",
+    "runs": [
+      {
+        "run": 1,
+        "old": "13 لنفرض هيولى ثابتة بما هي هيولى مع انتفاء الحركة الأخص (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "13 لنفرض هيولى ثابتة بما هي هيولى مع انتفاء اصل الحركة الاخص بمعنى نسبة الانتقال الرتبي المعرفة في ت7"
+      }
+    ],
+    "evidence": [
+      "document:18502",
+      "formal/ConnectionsElevenToFifteenAudit.lean",
+      "review/connections-eleven-to-fifteen-audit.md"
+    ],
+    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
+    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
