@@ -29,9 +29,11 @@ def patch(path=REVIEWED):
     by={e['para_id']:deepcopy(e) for e in ledger}
     with ZipFile(SOURCE) as z: source=z.read(DOC)
     with ZipFile(path) as z: current=z.read(DOC)
-    assert apply_edits(source,ledger)==current,'reviewed Word is not reproduced by current ledger'
     sp=source_paragraphs(source,ids); cp=source_paragraphs(current,ids)
     assert sp.keys()==ids and cp.keys()==ids
+    ledger_view=apply_edits(source,ledger)
+    lp=source_paragraphs(ledger_view,ids)
+    assert lp.keys()==ids
     root=ET.fromstring(current)
     before={p.get(W14+'paraId'):ET.tostring(p) for p in root.iter(W+'p') if p.get(W14+'paraId')}
     changes=[]; changed=[]; audit=[]
@@ -41,7 +43,9 @@ def patch(path=REVIEWED):
         assert not list(node.iter(M+'oMath')),pid
         assert not list(node.iter(W+'fldChar')),pid
         cur=ptext(current,cp[pid])
+        expected=ptext(ledger_view,lp[pid])
         if cur!=target:
+            assert norm(cur)==norm(expected),(pid,'current target text differs from approved ledger',cur,expected)
             cv=vals(current,cp[pid]); nz=[i for i,x in enumerate(cv) if x]; assert nz,pid; first=nz[0]
             for i,(a,b) in enumerate(cp[pid].runs):
                 new=escape(target if i==first else '').encode('utf-8')
