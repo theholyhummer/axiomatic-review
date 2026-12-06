@@ -123,7 +123,10 @@ def fix_table(t,term_table=False,borderless=False):
             if trpr.find(W+'tblHeader') is None:E.SubElement(trpr,W+'tblHeader')
         for j,cell in enumerate(row.findall(W+'tc')):
             cp=props(cell,'tcPr')
-            for old in cp.findall(W+'tcBorders'):cp.remove(old)
+            cb=prop(cp,'tcBorders',CORDER)
+            for edge in ('top','left','bottom','right'):
+                attrs={'val':'nil'} if borderless else {'val':'single','sz':'4','color':'000000','space':'0'}
+                E.SubElement(cb,W+edge,{W+k:v for k,v in attrs.items()})
             prop(cp,'shd',CORDER,val='clear',color='auto',fill='FFFFFF')
             prop(cp,'vAlign',CORDER,val='top')
             for p in cell.findall(W+'p'):
