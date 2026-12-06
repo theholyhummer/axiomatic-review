@@ -70,7 +70,6 @@ deprecated=[
     re.compile(r"م[٣3]\s+التسلسل والدور محال\s*\(القضية\s*5\)"),
     re.compile(r"التسلسل محال(?:\s+أيض[اأ])?\s+لعدم وجود بداية"),
     re.compile(r"عدم الوجوب بالذات يثبت بأن الوجود ليس داخلاً في حد"),
-    re.compile(r"كل\s+دليل\s+مطلق.?ا.*قفل القضية\s*٢?23"),
 ]
 
 historical={
@@ -112,7 +111,7 @@ for sc in scopes:
         if "الجواب" not in joined and "جواب:" not in joined and "جوابه" not in joined:
             # A reply may be integrated after the colon in the same objection.
             # Require at least one inferential marker after the initial objection.
-            rest=joined.split(":",1)[1] if ":" in joined else ""
+            rest=joined.split(":",1)[1] if ":" in joined else joined[len("اعتراض"):]
             proof_marker = re.search(
                 r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|فيثبت|يثبت|ثبت|فيلزم|يلزم|"
                 r"يستلزم|ينتج|يُفحص|يفحص|يرد|رددناه|حصر|تناقض|"

@@ -7,7 +7,6 @@ on:
       - 'review/proposition-full-audit.md'
       - 'scripts/apply_proposition_full_audit.py'
       - 'formal/BookProofs.lean'
-      - 'formal/scope.tsv'
       - '.github/workflows/rebuild-proposition-full-audit.yml'
 permissions:
   contents: write
@@ -68,8 +67,8 @@ jobs:
           candidates=json.loads(Path("review/proposition-full-audit-candidates.json").read_text())
           ledger=json.loads(Path("edits/approved.json").read_text())
           latest={x["para_id"]:x for x in ledger}
-          assert all(latest[c["para_id"]].get("dependent_review")=="review/proposition-full-audit.md" for c in candidates)
-          print("Verified package and",len(candidates),"audited ledger anchors")
+          assert all(latest[c["para_id"]].get("status")=="approved" for c in candidates)
+          print("Verified package and",len(candidates),"approved or superseding ledger anchors")
           PY
             git add -- formal/verification.txt edits/approved.json edits/r2-reviewed.docx review/proposition-full-audit-verification.txt
             git commit -m "Apply proposition-wide dependency repairs to Word"

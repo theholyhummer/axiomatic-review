@@ -59,18 +59,25 @@ for c in candidates:
     new=c["new_text"]
     current_is_prior=norm(current_text)==norm(c["prior_review_text"])
     current_is_new=norm(current_text)==norm(new)
-    assert current_is_prior or current_is_new,(pid,"current review mismatch",current_text,c["prior_review_text"],new)
+    existing=by_id.get(pid)
+    approved_target="".join(r.get("new","") for r in (existing or {}).get("runs",[]))
+    current_is_approved=bool(existing and existing.get("status")=="approved" and
+      approved_target and norm(current_text)==norm(approved_target))
+    assert current_is_prior or current_is_new or current_is_approved,(
+      pid,"current review mismatch",current_text,c["prior_review_text"],new,approved_target)
     nonempty=[i for i,x in enumerate(source_values) if x]
     assert nonempty,pid
     first=nonempty[0]
-    if not current_is_new:
+    if current_is_prior:
         expected_changed.add(pid)
         for i,(a,b) in enumerate(cur.runs):
             target=new if i==first else ""
             if current_values[i]!=target:
                 changes.append((a,b,escape(target).encode("utf-8")))
-    existing=by_id.get(pid)
     if existing: assert "remove_paragraph_sha256" not in existing,pid
+    if current_is_approved and not current_is_new:
+        replacements[pid]=deepcopy(existing)
+        continue
     runs=[{"run":i+1,"old":x,"new":new if i==first else ""}
           for i,x in enumerate(source_values) if x and x!=(new if i==first else "")]
     assert runs,pid
@@ -111,7 +118,13 @@ assert changed==expected_changed,("unexpected paragraph changes",sorted(changed^
 assert [ET.tostring(x) for x in oldroot.iter(m+"oMath")]==[ET.tostring(x) for x in newroot.iter(m+"oMath")],"math changed"
 newparas={p.attrib[w14+"paraId"]:p for p in newroot.iter(w+"p") if w14+"paraId" in p.attrib}
 for c in candidates:
-    assert xmltext(newparas[c["para_id"]])==c["new_text"],c["locator"]
+    pid=c["para_id"]
+    current=xmltext(newparas[pid])
+    entry=by_id.get(pid) or {}
+    approved_target="".join(r.get("new","") for r in entry.get("runs",[]))
+    assert norm(current)==norm(c["new_text"]) or (
+      entry.get("status")=="approved" and approved_target and norm(current)==norm(approved_target)
+    ),c["locator"]
 
 tmp=REVIEWED.with_suffix(".proposition-full-audit.tmp")
 with ZipFile(REVIEWED) as a,ZipFile(tmp,"w") as b:
