@@ -61,13 +61,16 @@ proof_steps=[]
 with PROOF.open(encoding="utf-8") as f:
     proof_steps=list(csv.DictReader(f,delimiter="\t"))
 
+# Reject obsolete proof bridges, not the restored original proposition claims.
+# The claim-restoration gate deliberately preserves phrases such as
+# "مرجع خارج برهاني", the unrestricted substance conclusion, and Q23's
+# unrestricted conclusion.  Treating those claims themselves as deprecated
+# made this audit contradict the claim lock in AGENTS.md.
 deprecated=[
     re.compile(r"م[٣3]\s+التسلسل والدور محال\s*\(القضية\s*5\)"),
-    re.compile(r"مرجع خارج برهاني"),
-    re.compile(r"على كل تقدير يوجد جوهر"),
+    re.compile(r"التسلسل محال(?:\s+أيض[اأ])?\s+لعدم وجود بداية"),
     re.compile(r"عدم الوجوب بالذات يثبت بأن الوجود ليس داخلاً في حد"),
     re.compile(r"كل\s+دليل\s+مطلق.?ا.*قفل القضية\s*٢?23"),
-    re.compile(r"يمتنع تحقق واجب الوجود بالذات عينا بكل صورة"),
 ]
 
 historical={
