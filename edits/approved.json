@@ -99669,7 +99669,7 @@
     "locator": "document:20235",
     "para_id": "4FC8395B",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -99690,10 +99690,12 @@
     "evidence": [
       "document:20235",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -99721,21 +99723,23 @@
     "locator": "document:20208",
     "para_id": "16936A6F",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "64 إذن اللا تناهي بالنوع هو تعاقب غير واقف عند نوع أخير من جهة بقاء القابليّة (بالاستناد إلى الخطوة 59 إلى 63).",
-        "new": "64 اذا عرف اللا تناهي بالنوع بعدم الوقوف عند نوع اخير فلابد من اثبات ان استمرار التعاقب يولد نوعا جديدا لا مجرد مورد جديد. هذا الجسر لم يثبت من بقاء القابلية وحدها"
+        "new": "64 اللا تناهي بالنوع في هذا الوصل عدم وقوف تعاقب أنواع الظهور عند نوع أخير من جهة بقاء أصل القابلية ولا يعني أن كل انتقال يولد نوعا لم يسبق ولا أن عدد الأنواع المتحققة بالفعل لا متناه"
       }
     ],
     "evidence": [
       "document:20208",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -99805,7 +99809,7 @@
     "locator": "document:20445",
     "para_id": "61C913F3",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -99826,17 +99830,19 @@
     "evidence": [
       "document:20445",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20260",
     "para_id": "2E116587",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -99862,22 +99868,24 @@
     "evidence": [
       "document:20260",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20596",
     "para_id": "2133C2F8",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "الكاشفية ذكرت هنا تصريحاً لأنَّ الاعتراض هنا يختلف عن الأبواب السابقة، فهناك كان بناء القابلية جارياً على أصل العقل الكاشف المثبت في الباب الأول 6 والباب الأول 7 والباب الأول 8 من غير حاجة إلى إعادة ذكره، وهنا دخلت شبهة دقيقة تجعل النوعية أثراً في جهة التعقل فقط وتفصلها عن منشأ الصدق في المادة الخارجية، فاقتضى الموضع التنبيه على أنَّ الحكم الصادق على الخارج لا يقوم بمجرد فعل العقل. ومع ذلك لا يلزم من كل مفهوم انطباق خارجي فعلي. والثبات هنا لازم عن ثبوت حد نوعي واستعداد نوعي محفوظين، وليس",
-        "new": "تنبيه اثبات حد نوعي في رتبة الحكم لا يكفي وحده لاثبات بقاء ماهية نوعية عينية عبر الرتب. الحكم الصادق على مادة خارجية يحتاج منشأ صدق لكن تعيين ذلك المنشأ كجوهر نوعي ثابت يحتاج حفظ حامل النوع واستمراره وهو مما يتاثر بفرع بقاء القابل المفتوح في الوصل 21. ولا يستعمل الدور دليلا على نفي كل تسلسل"
+        "new": "تنبيه الثبات في القسم الثاني مقيد في نفس عنوان الوصل بقدر ثبوت الحد والاستعداد النوعي فالبرهان لا ينتقل من مجرد حد ظهور آني إلى ماهية نوعية عينية ثابتة بلا شرط وإنما إذا حفظت للمادة النوعية عين جهة الحد النوعي والاستعداد النوعي ثبت ما به هي هذا النوع بقدر هذين القيدين بحسب 37 و38 وإذا تبدل الحد أو الاستعداد خرج المورد عن شرط الثبات المأخوذ ولا يكون ذلك نقضا للعنوان كما أن بقاء حامل القبول صار ثابتا مستقلا بالوصل 21 ولا يستعمل الدور دليلا على نفي كل تسلسل"
       },
       {
         "run": 2,
@@ -99898,10 +99906,12 @@
     "evidence": [
       "document:20596",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -99957,28 +99967,30 @@
     "locator": "document:20157",
     "para_id": "5F208421",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "14 ثبوت أفعال لا متناهية بالفعل في جهة واحدة إمَّا جملة حاضرة أو غير جملة حاضرة (حصر).",
-        "new": "14 فرض عدد غير متناه من الظهورات الفعلية في جهة واحدة لا ينقسم حصرا الى جملة متناهية حاضرة او غير جملة. امكان مجموعة فعلية غير متناهية قسم مستقل من جهة العدد ويحتاج برهان استحالة مخصوصا"
+        "new": "14 دعوى التناهي بالفعل في ت9 حكم كل ظهور فعلي من حيث كونه طرفا متعينا محدودا بحده ولا تحكم بعدد جميع الظهورات المأخوذة في مجال آخر"
       }
     ],
     "evidence": [
       "document:20157",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20532",
     "para_id": "597E4EAC",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -99989,10 +100001,12 @@
     "evidence": [
       "document:20532",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100030,70 +100044,76 @@
     "locator": "document:20200",
     "para_id": "09A84126",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "56 عدم نوع بعده بلا جهة يثبت حدّ توقّف بلا ما به توقّف (وهذا يخالف م4).",
-        "new": "56 عدم نوع جديد بعد مرحلة ما لا يساوي عدم جهة للتعاقب اذ يمكن ان يبقى التمييز الموردي مع تكرر نوع سابق"
+        "new": "56 عدم ظهور اسم نوع جديد بعد مرحلة ما لا يساوي الوقوف عند نوع أخير إذا بقي التعاقب ممكنا فالجدة النوعية العددية ليست جزءا من حد ت12"
       }
     ],
     "evidence": [
       "document:20200",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20225",
     "para_id": "518BFD38",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "81 وجود نوع أخير أُبطل في (بالاستناد إلى الخطوة 44 إلى 58).",
-        "new": "81 وجود نوع اخير لم يبطل ما دام فرع تكرر موارد من انواع متناهية باق في 45 الى 58"
+        "new": "81 رفع أصل القابلية يخالف الوصل 21 وجعل النوع الأخير حدا ذاتيا مانعا يخالف الوصل 8"
       }
     ],
     "evidence": [
       "document:20225",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20192",
     "para_id": "4A473102",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "48 إن كان في الهيولى الأولى خالف عدم الحدّ الذاتي المانع (الوصل 8) (وهذا يخالف ت3 من الوصل 21).",
-        "new": "48 حد نوع مخصوص في الهيولى او المادة لا يثبت نوعا جديدا بعد كل فعل ولا يمنع دوران التعاقب بين انواع متناهية"
+        "new": "48 حد نوع مخصوص يقيد مادة نوعية في مورده ولا يضع حدا ذاتيا نهائيا لأصل قبول الهيولى بحسب الوصل 8"
       }
     ],
     "evidence": [
       "document:20192",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20261",
     "para_id": "3BB5142C",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -100119,10 +100139,12 @@
     "evidence": [
       "document:20261",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100150,49 +100172,53 @@
     "locator": "document:20195",
     "para_id": "3508AA81",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "51 انتهاء الشروط كلها إمَّا حكم بلا جهة أو رفع لكل قابليّة أو فرض شرط أخير بلا مميّز (حصر).",
-        "new": "51 انتهاء كل الشروط ليس القسم الوحيد المقابل لدوام التعاقب فبقاء شروط متجددة مع تكرر انواع متناهية قسم مستقل"
+        "new": "51 بقاء شروط متجددة مع تكرر أنواع متناهية يثبت استمرار التعاقب ولا يعطي نوعا أخيرا يوقفه ولذلك يدخل في معنى ت12 ولا يخرج عنه"
       }
     ],
     "evidence": [
       "document:20195",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20189",
     "para_id": "7ED18C4F",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "45 الوقوف إمَّا لرفع أصل القابليّة أو لحدّ نوعي أخير مانع أو لانتهاء الشروط كلها أو لأنَّ الفعل الأخير استنفد القابليّة أو لعدم نوع بعده بلا جهة أو لفظ (حصر).",
-        "new": "45 الوقوف عند نوع اخير او عند عدد متناه من الانواع يمكن ان يقع مع استمرار افراد جديدة من الانواع نفسها. لذلك الحصر يحتاج فرعا مستقلا لتعاقب غير منته بموارد متجددة وانواع متناهية"
+        "new": "45 النوع الاخير في ت12 هو نوع يقف عنده تعاقب الظهور فلا يبقى بعده انتقال نوعي ممكن من جهة أصل القابلية أما تكرر عدد متناه من أسماء الأنواع مع استمرار التعاقب فلا يثبت نوعا أخيرا بهذا المعنى"
       }
     ],
     "evidence": [
       "document:20189",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20570",
     "para_id": "1F7E5D06",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -100208,17 +100234,19 @@
     "evidence": [
       "document:20570",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20124",
     "para_id": "5B844BA2",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -100239,10 +100267,12 @@
     "evidence": [
       "document:20124",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100270,28 +100300,30 @@
     "locator": "document:20198",
     "para_id": "36F9740F",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "54 شرط أخير بلا مميّز يثبت تعيّناً بلا مميّز (وهذا يخالف م4).",
-        "new": "54 شرط اخير بلا مميز ليس مطلوب الفرع اذا استمر التعاقب بشروط متجددة تعيد نوعا سابقا"
+        "new": "54 إن أريد بالنوع الأخير نوع تنتهي عنده إمكانات التعاقب خالف بقاء أصل القابلية والوصل 8 وإن أريد مجرد اسم من مجموعة متناهية تتكرر فلا يثبت به الوقوف المقصود في ت12"
       }
     ],
     "evidence": [
       "document:20198",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20505",
     "para_id": "40828628",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -100302,31 +100334,35 @@
     "evidence": [
       "document:20505",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20193",
     "para_id": "282FF3B8",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "49 إن كان في المادة النوعية منع ما لا يساوق نوعها ولم يمنع أصل التعاقب في جهة القابليّة العامة (الوصل 21).",
-        "new": "49 المادة النوعية تمنع ما لا يساوق نوعها بحسب فرضها لكنها لا تثبت ان القابلية العامة تولد نوعا لم يسبق عند كل انتقال"
+        "new": "49 المادة النوعية تعين قبول نوع مخصوص ولا يلزم من ذلك توليد اسم نوع جديد في كل انتقال لأن لا التناهي بالنوع في ت12 حكم عدم الوقوف لا حكم الجدة العددية"
       }
     ],
     "evidence": [
       "document:20193",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100396,21 +100432,23 @@
     "locator": "document:20199",
     "para_id": "1AE621B8",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "55 استنفاد الفعل الأخير للقابليّة يجعل فعلاً محدوداً مستنفداً للمطلق (الوصل 21).",
-        "new": "55 استنفاد الفعل الاخير للقابلية غير لازم في نموذج التعاقب المتكرر لان القابلية يمكن ان تبقى مع تكرر انواع متناهية"
+        "new": "55 الفعل الأخير بالفرض إن استنفد أصل القابلية خالف الوصل 21 وإن لم يستنفدها بقي إمكان التعاقب فلم يكن أخيرا بالمعنى المقصود"
       }
     ],
     "evidence": [
       "document:20199",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100461,21 +100499,23 @@
     "locator": "document:20227",
     "para_id": "4046FE7E",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "83 انعدام كل نوع بعد مقدار مع بقاء أصل القابليّة يثبت قابليّة بلا ما تقبل (الوصل 7) (وهذا يخالف م3).",
-        "new": "83 انعدام كل فرد من نوع بعد مقدار لا يمنع عودة فرد اخر من النوع نفسه ولا يحول بقاء القابلية الى نوع جديد"
+        "new": "83 تكرر نوع واحد أو أنواع متناهية مع استمرار الانتقال لا يحقق فرض الوقوف عند نوع أخير بل يحقق التعاقب غير المنقطع بوسوم نوعية قد تتكرر"
       }
     ],
     "evidence": [
       "document:20227",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100539,147 +100579,161 @@
     "locator": "document:20158",
     "para_id": "7D79BF26",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "15 إن كانت جملة حاضرة فقد تعيّنت من جهة واحدة وصارت محاطة بجهة الحكم (بالاستناد إلى القضية 17، م14).",
-        "new": "15 كون الافراد ماخوذة في جهة حكم واحدة يثبت انضباط مجال الحكم ولا يثبت تناهي عدد افراده"
+        "new": "15 لذلك فرض كثرة فعلية غير متناهية من جهة العدد لا يثبت ولا ينقض محمول هذا القسم ما دام كل ظهور فردي مأخوذ بالفعل ذا حد تعين"
       }
     ],
     "evidence": [
       "document:20158",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20194",
     "para_id": "52A59317",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "50 إن كان في شرط مخصوص منع ظهوراً مخصوصاً ولا يرفع أصل القابليّة (الوصل 20) (الوصل 21).",
-        "new": "50 الشرط المخصوص يميز ظهورا مخصوصا ولا يلزم من تبدل الشروط لا تناهي عدد الانواع لان شروطا كثيرة يمكن ان تعيد انواعاً متناهية"
+        "new": "50 الشرط المخصوص يميز ظهورا مخصوصا وقد تتكرر أنواع الشروط أو الظهورات ولا يقدح التكرر في المطلوب ما دام التعاقب لا يقف عند نوع أخير"
       }
     ],
     "evidence": [
       "document:20194",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20226",
     "para_id": "027E3F17",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "82 رجوّع كل الأنواع إلى نوع واحد يرفع اختلاف الظهورات النوعيّة الثابت بوصل 21 (وهذا يخالف م1، م4).",
-        "new": "82 رجوع جميع الموارد الى نوع واحد لا يرفع اختلاف الموارد ولا يناقض وحده اختلاف ظهورات جزئية. لا يرد هذا الفرع الا اذا ثبت اختلاف نوعي مستقل لا مجرد اختلاف عددي"
+        "new": "82 سلب إمكان التعاقب مع بقاء أصل القابلية يجمع ثبوت الصلوح للتعاقب وسلبه في الجهة نفسها"
       }
     ],
     "evidence": [
       "document:20226",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20167",
     "para_id": "15E85BD7",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "24 بما قبله فقط يجعل تمام هذا الظهور متوقفاً على غيره السابق من حيث تعيّنه الذاتي وهو دور وتسلسل لأن توقف الشيء على غيره فيما به قوامه يجعله محتاجاً لغيره فلا يتقوم بذاته فيلزم التسلسل أيضاً لاستحالته (وهذا يخالف م12 وم13).",
-        "new": "24 التمييز بما قبله قد يجعل رتبة هذا الظهور نسبية الى سابقه ولا يثبت من ذلك توقفه القوامي على السابق ولا دور ولا تسلسل ما لم تثبت علاقة القوام نفسها"
+        "new": "24 التمييز بما قبله يثبت رتبة هذا الظهور في التعاقب ولا يستعمل وحده علاقة قوام ولا منع تسلسل"
       }
     ],
     "evidence": [
       "document:20167",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20159",
     "para_id": "42A71ADA",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "16 إن لم تكن جملة حاضرة لم تثبت لا متناهية بالفعل في جهة الفعل (بالاستناد إلى م14).",
-        "new": "16 عدم كون الافراد جملة متناهية حاضرة لا يسلب فعليتها من ذاته ولذلك لا يرد الفرع العددي من م14 وحدها"
+        "new": "16 محل الخلف في هذا القسم ظهور فعلي بلا طرف متعين أو بطرف بلا حد يميزه في عين جهة ظهوره"
       }
     ],
     "evidence": [
       "document:20159",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20197",
     "para_id": "1A5B2DD1",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "53 رفع كل قابليّة أُبطل في (بالاستناد إلى الخطوة 46).",
-        "new": "53 رفع كل قابلية يرد فرض بقاء القابلية لكنه لا يرد تكرر افراد من انواع متناهية مع بقاء القابلية"
+        "new": "53 بقاء أصل القابلية في عين الهيولى بحسب الوصل 21 يحفظ إمكان استمرار التعاقب بعد كل ظهور ولا يقتضي اجتماع الظهورات أو الأنواع بالفعل"
       }
     ],
     "evidence": [
       "document:20197",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20202",
     "para_id": "7AD8F36D",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "58 إذن لا يثبت نوع أخير يقف عنده تعاقب الظهور مع بقاء أصل القابليّة (بالاستناد إلى الخطوة 44 إلى 57).",
-        "new": "58 اذن لم يثبت من 44 الى 57 عدم وجود نوع اخير او عدم تناهي عدد الانواع لان فرع التعاقب غير المنتهي بموارد متجددة وانواع متناهية باق"
+        "new": "58 إذن لا يثبت نوع أخير يوقف تعاقب الظهور مع بقاء أصل القابلية وعليه يثبت اللا تناهي بالنوع بالمعنى المحدد في ت12 من غير دعوى أنواع لا متناهية حاصلة بالفعل"
       }
     ],
     "evidence": [
       "document:20202",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100722,42 +100776,46 @@
     "locator": "document:20229",
     "para_id": "737E61D1",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "85 إذن الحركة الأخصّ لا متناهية بالنوع من جهة تعاقب الظهور بالقوّة (بالاستناد إلى الخطوة 79 إلى 84).",
-        "new": "85 لم تثبت كلية لا تناهي الحركة الاخص بالنوع من جهة تعاقب الظهور بالقوة لان دوام التعاقب يجتمع صوريًا مع عدد متناه من الانواع. يبقى العنوان الكلي محتاجا برهان تجدد النوع نفسه"
+        "new": "85 إذن الحركة الأخص لا متناهية بالنوع من جهة عدم وقوف تعاقب الظهور عند نوع أخير مع بقاء أصل القابلية بحسب ت12"
       }
     ],
     "evidence": [
       "document:20229",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:20160",
     "para_id": "1FBDF563",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
         "old": "17 فيلزم فعليّة لا متناهية ولا فعليّة لا متناهية (وهذا يخالف الخطوة 14 إلى 16، م1).",
-        "new": "17 اذن لم يثبت من 14 الى 16 امتناع كثرة فعلية غير متناهية من جهة العدد ويبقى هذا الشق من دعوى التناهي الفعلي محتاجا دليلا مستقلا"
+        "new": "17 إذن التناهي بالفعل المطلوب يثبت لكل ظهور فردي بحد تعينه ولا يحتاج برهانه إلى دعوى تناهي عدد جميع الظهورات الحاضرة"
       }
     ],
     "evidence": [
       "document:20160",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100785,7 +100843,7 @@
     "locator": "document:20237",
     "para_id": "6094B080",
     "status": "approved",
-    "kind": "connections_21_25_audit",
+    "kind": "connections_22_24_closure",
     "runs": [
       {
         "run": 1,
@@ -100806,10 +100864,12 @@
     "evidence": [
       "document:20237",
       "formal/ConnectionsTwentyOneToTwentyFiveAudit.lean",
-      "review/connections-twenty-one-to-twenty-five-audit.md"
+      "review/connections-twenty-one-to-twenty-five-audit.md",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
     ],
-    "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
-    "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -104392,6 +104452,264 @@
     ],
     "inference_effect": "استعادة منطوق الوصل 8 واغلاق الوصل 21 بجسر دوام عين الهيولى من الوصل 9",
     "dependent_review": "review/connections-eight-and-twenty-one-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20272",
+    "para_id": "3411EB79",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التناهي بالفعل في هذا الوصل حكم كل ظهور من حيث كونه فعلاً طرفياً متعيّناً في حركة أخصّ، واللا تناهي بالقوّة حكم أصل القابليّة من حيث بقاء صلوحها للتعاقب، واللا تناهي بالنوع حكم عدم وقوف التعاقب عند نوع أخير مع بقاء أصل القابليّة. والظهور المبهم ليس فعلاً طرفياً حتى يتعيّن، والأفعال اللامتناهية لا تجتمع بالفعل في جهة واحدة، والتعاقب لا يطلب اجتماع أفراده بالفعل. وحصول كل فعل يرفع استعداد نفسه ولا يرفع أصل القابليّة، والسريان المستمرّ دوام ملازمة مع بقاء ملزومها لا دوام فعل واحد. والمادة النوعيّة تحدّ قبولاً نوعياً مخصوصاً ولا تحدّ أصل القابليّة العامة، والشرط ينظّم كيفيّة ظهور مخصوص ولا يضع حدّاً أخيراً لكل ظهور. والقول بنوع أخير يحتاج جهة حدّ مانع فإن جُعل في الهيولى خالف الوصل 8 وإن جُعل في نوع مخصوص لم يرفع أصل التعاقب وإن جُعل بلا جهة كان حكماً بلا جهة. وكل اعتراض يرجع إلى واحد من ثمانية: جعل اللامتناهي بالقوّة لا متناهياً بالفعل، أو جعل الظهور فعلاً بلا تعيّن، أو جعل الحركة انتقالاً بلا طرف، أو جعل التناهي الفردي مانعاً للتعاقب، أو جعل الفعل الخاصّ مستنفداً لأصل القابليّة، أو جعل نوع أخير بلا حدّ مانع، أو جعل التعاقب تسلسلاً في القوام، أو ",
+        "new": "التناهي بالفعل في هذا الوصل حكم كل ظهور فردي من حيث كونه فعلا طرفيا متعينا محدودا بحده ولا يتضمن حكما بعدد جميع الظهورات في مجال آخر واللا تناهي بالقوة حكم بقاء أصل القابلية للتعاقب واللا تناهي بالنوع حكم عدم وقوف هذا التعاقب عند نوع أخير مع بقاء القابلية ولا يعني عدد أنواع لا متناهيا متحققا بالفعل ولا نوعا جديدا في كل انتقال وتكرر نوع أو أنواع متناهية مع استمرار التعاقب لا ينقض هذا الحد لأن المردود هو الوقوف لا التكرر"
+      },
+      {
+        "run": 2,
+        "old": "إلتباس",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " محلّ التعيين بين فرد الظهور وأصل القابليّة؛ وهذه الأقسام تنتهي إلى اجتماع النقيضين، أو نسبة بلا طرف، أو حكم بلا جهة، أو تسلسل في ما به القوام، أو تبديل محلّ التعيين.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20272",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20224",
+    "para_id": "3E976860",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "80 التناهي بالنوع إمَّا بوجود نوع أخير أو برجوّع كل الأنواع إلى نوع واحد أو بانعدام كل نوع بعد مقدار أو بلفظ (حصر).",
+        "new": "80 هذا الوقوف إما برفع أصل القابلية بعد النوع الأخير أو بجعل ذلك النوع حدا ذاتيا مانعا لما بعده أو بسلب إمكان التعاقب مع بقاء القابلية أو بلفظ"
+      }
+    ],
+    "evidence": [
+      "document:20224",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20223",
+    "para_id": "6B5F3594",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "79 لنفرض أنَّ الحركة الأخصّ متناهية بالنوع مع بقاء القابليّة ودوام أصل الحركة (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "79 لنفرض أن الحركة الأخص متناهية بالنوع مع بقاء القابلية ودوام أصل الحركة بمعنى أن التعاقب يقف عند نوع أخير"
+      }
+    ],
+    "evidence": [
+      "document:20223",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20252",
+    "para_id": "314C8F1E",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ت: يقال عدم النوع الأخير لا يثبت لا تناهياً (هذا هو فرض الخلف لنقيض المطلوب). ",
+        "new": "اعتراض ت: يقال عدم النوع الأخير لا يثبت لا تناهيا. الجواب: هذا هو حد اللا تناهي بالنوع في ت12 بعد ضم بقاء أصل القابلية واستمرار التعاقب فلا يستعمل هنا معنى عددي آخر للفظ"
+      },
+      {
+        "run": 2,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " إمَّا يبقى أصل القابليّة للتعاقب أو لا يبقى (حصر)، فإن بقي ومعه لا نوع أخير ثبت اللا تناهي بالقوّة (بالاستناد إلى ت11*)، وإن لم يبق خالف الوصل 13 و21 (وهذا يخالف ت5، ت7).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20252",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20263",
+    "para_id": "0000EA0F",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أهـ:",
+        "new": "اعتراض أهـ: يقال القابلية الباقية بعد كل فعل هي نفسها وقد تتكرر الأنواع. الجواب: وحدة أصل القابلية وتكرر النوع لا يمنعان استمرار التعاقب وعدم الوقوف عند نوع أخير وهو محل ت12"
+      },
+      {
+        "run": 2,
+        "old": " يقال القابليّة الباقية بعد كل فعل هي نفسها فلا تعطي كثرة نوعيّة (هذا هو فرض الخلف لنقيض المطلوب). ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " وحدة أصل القابليّة لا تمنع اختلاف التعلّقات النوعيّة كما ثبت في الوصل 21 (بالاستناد إلى ت9، م9)، فإن منعت بطل اختلاف الأنواع (وهذا يخالف م4).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20263",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20259",
+    "para_id": "18641E3F",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أأ",
+        "new": "اعتراض أأ: يقال الممكنات النوعية قد تكون متناهية من جهة عدد أسمائها. الجواب: هذا لا يثبت نوعا أخيرا يوقف التعاقب بحسب ت12 فإن ادعي حد ذاتي يمنع كل ما بعد مجموعة مخصوصة جرى عليه الوصل 8 وإن استمر التعاقب بقي المطلوب"
+      },
+      {
+        "run": 2,
+        "old": ":",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " يقال الممكنات النوعيّة قد تكون متناهية (هذا هو فرض الخلف لنقيض المطلوب). ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " إن كان التناهي بحدّ ذاتي في أصل القابليّة خالف عدم الحدّ المانع (وهذا يخالف الخطوة 48)، وإن كان بتقييد نوعي مخصوص لم يرفع أصل القابليّة (بالاستناد إلى الخطوة 49)، وإن كان بلا جهة فهو حكم بلا جهة (وهذا يخالف م2).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20259",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20245",
+    "para_id": "50788D27",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض س: يقال القابليّة الباقية بعد كل فعل لا تعطي نوعاً جديداً (هذا هو فرض الخلف لنقيض المطلوب). ",
+        "new": "اعتراض س: يقال القابلية الباقية بعد كل فعل لا تعطي نوعا جديدا. الجواب: المطلوب في ت12 عدم الوقوف عند نوع أخير لا توليد اسم نوع جديد في كل انتقال فبقاء القابلية مع استمرار التعاقب كاف لمحل هذا الحكم"
+      },
+      {
+        "run": 2,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " إمَّا لا تعطي أي صلوح فتبطل القابليّة (وهذا يخالف ت5)، أو تعطي صلوحاً غير محصور بالفعل ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "وبذلك يثبت",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " اللا تناهي بالقوّة (حصر) (بالاستناد إلى ت11*).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20245",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:20265",
+    "para_id": "5A258AA9",
+    "status": "approved",
+    "kind": "connections_22_24_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أز:",
+        "new": "اعتراض أز: يقال عدم الوقوف عند نوع أخير يحتاج إحصاء كل الأنواع. الجواب: لا يحتاج ذلك إلى إحصائها بل إلى بقاء أصل القابلية واستمرار مأذونية التعاقب بعد كل حد حاصل بحسب ت11 وت12"
+      },
+      {
+        "run": 2,
+        "old": " يقال عدم الوقوف عند نوع أخير يحتاج إثبات كل الأنواع (هذا هو فرض الخلف لنقيض المطلوب). ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " المطلوب نفي الحدّ الأخير من جهة بقاء القابليّة لا إحصاء كل نوع (بالاستناد إلى ت12*)، ومن طلب الإحصاء نقل اللا تناهي بالقوّة إلى لا تناهٍ بالفعل (وهذا يخالف ت10*).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20265",
+      "formal/ConnectionsTwentyTwoAndTwentyFourClosure.lean",
+      "review/connections-twenty-two-and-twenty-four-closure.md"
+    ],
+    "inference_effect": "اغلاق الوصل 22 على ت9 وت12 واغلاق الوصل 24 على شرط الحد والاستعداد النوعي",
+    "dependent_review": "review/connections-twenty-two-and-twenty-four-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
