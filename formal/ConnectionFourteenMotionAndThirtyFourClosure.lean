@@ -54,8 +54,8 @@ structure MeasuredTime (Flow Measure : Type) where
   measure : Measure
 
 theorem real_time_is_flow {Flow : Type} (flow : Flow) :
-    RealTime Flow :=
-  flow
+    (flow : RealTime Flow) = flow :=
+  rfl
 
 theorem measurement_preserves_underlying_flow
     {Flow Measure : Type} (m : MeasuredTime Flow Measure) :
