@@ -128,6 +128,8 @@ def patch(path):
     patch_intro_allusions(path)
     from apply_intro_polish import patch as patch_intro_polish
     patch_intro_polish(path)
+    from apply_preliminaries_one_exact_evidence import patch as patch_exact_evidence
+    patch_exact_evidence(path)
     from normalize_book_layout import patch as patch_book_layout
     patch_book_layout(path)
     from split_qabli_headings import patch as patch_qabli_headings
