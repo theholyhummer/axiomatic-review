@@ -31597,7 +31597,7 @@
       {
         "run": 1,
         "old": "43 إذن الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهاني (بالاستناد إلى الخطوة 40، الخطوة 41، الخطوة 42).",
-        "new": "٤٣ قضية الكشف: الذهن من حيث الحكم الصادق كاشف عن مرجع خارج برهانيّ. وفي مورد ٤٢، لنفرض انتفاء المرجع العيني أو انتفاء صحة الحمل عليه مع ثبوت الشاهد المستوفي. يثبت المرجع وصحة الحمل بإعمال الملازمة في عين الشاهد، فيجتمع ثبوت المنفي وسلبه (٤٢ وت١٢ وم١)."
+        "new": "٤٣ النتيجة الدقيقة: يثبت لكل حكم صادق معيار فصل لا يتقوم بصحة الحكم المفرد نفسه بحسب ٣٣–٣٩. ويثبت المرجع العيني والكشف عنه في مورد ٤٢ فقط عند قيام شاهد مستوف تستلزم صحته عينية المتعلق وصحة الحمل عليه. أما استقلال المعيار عن الحكم المفرد فلا يستلزم وحده استقلاله عن مجموع الوعي ولا وجود مرجع عيني من غير ذلك الشاهد (٤٠–٤٢ وت١١ وت١٢)."
       }
     ],
     "evidence": [
@@ -31614,10 +31614,14 @@
       "formal/BookProofs.lean#calibrated_actual_application_exhibits_external_condition",
       "review/scope-diagnostics-relocated.md",
       "document:04502",
-      "review/listed-revision.md"
+      "review/listed-revision.md",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "تحرير القضايا بصوت المؤلف وإظهار نتائج الملازمات المحققة وتعيين الاعتراضات",
-    "dependent_review": "review/listed-revision.md"
+    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
+    "dependent_review": "review/q6-final-resolution.md"
   },
   {
     "locator": "document:04688",
@@ -61766,15 +61770,19 @@
       {
         "run": 1,
         "old": "اعتراض ي: يقال التغذية الراجعة تمنع الدور. الجواب: التغذية الراجعة علاقة بين فرض وأثر وتعديل، وكل واحد منها يحتاج تعييناً ومعيار انتقال فلا تكون مجرد دعوى تثبت نفسها (بالاستناد إلى ت7، ت11). والتسلسل محال لعدم وجود بداية، فالدور والتسلسل محال (القضية 5).",
-        "new": "اعتراض ي: يقال التغذية الراجعة تمنع الدور. الجواب: نعين اتجاه القوام في كل نقلة. فإن ثبت تقدم الشرط على صحة الحكم وتقدم الصحة على عين شرطها لزم تقدم الشرط على نفسه (٤١، ق٥، القسم الأول). وإن انتفى أحد التقدمين انتفى هذا الدور، ولو بقيت حلقة من التلازم أو تعديل التقارير. وفي فرض تعين المعيار من شبكة النقل يستخرج الأصل بانتفاء القطع النسبي (ق٥، ٢٣ و٣٠)، وفرض تعينه مع وجود ذلك القطع يوجب ثبوته وسلبه في الحل الأدنى."
+        "new": "اعتراض ي: التغذية الراجعة لا ترد الفصل. نعين اتجاه القوام في كل نقلة. فإن تقدم شرط الصحة على الحكم وتقدم الحكم على عين شرطه لزم سبق الشرط لنفسه فيبطل الدور الصارم. وإن انتفى احد التقدمين انتفى مورد الدور ولو بقيت حلقة تعديل. ولا يستنتج من مجرد امتداد الحلقة بطلان تسلسلها؛ واستخراج اصل منها يحتاج شرط التاسيس او شهادة توليد فعلية كما حرر في ق٥ ٣٠."
       }
     ],
     "evidence": [
       "document:04526",
-      "review/first-ten-objections.md"
+      "review/first-ten-objections.md",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge",
+      "review/chapter-one-foundations.md"
     ],
-    "inference_effect": "رد الاعتراض بحسب مادة القوام والقطع النسبي ومعيار التصحيح",
-    "dependent_review": "review/first-ten-objections.md"
+    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
+    "dependent_review": "review/q6-final-resolution.md"
   },
   {
     "locator": "document:04749",
@@ -70212,5 +70220,59 @@
     ],
     "inference_effect": "تصحيح مستهلكات ق٢٤ بفصل عدم الاستلزام عن الاستحالة وفصل توافق تغير الانطباق مع ثبات المفهوم عن دعوى الانتزاع المخصوص",
     "dependent_review": "review/q24-consumers-final-resolution.md"
+  },
+  {
+    "locator": "document:04436",
+    "para_id": "3214F156",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "هناك في الخارج يصلح أن يكون مرجعًا للكشف والصدق",
+        "new": "كل حكم صادق يحتاج معيار فصل خارجا عن تقوم الحكم المفرد بنفسه وعينية المرجع تحتاج شاهدا عينيّا في موردها."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04436",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
+    "dependent_review": "review/q6-final-resolution.md"
+  },
+  {
+    "locator": "document:04437",
+    "para_id": "687B3E3E",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "والذهن كاشف عن هذا الخارج",
+        "new": "والذهن كاشف عن المرجع العيني حيث يثبت شاهد مستوف يقتضي عينية المتعلق وصحة الحمل عليه."
+      },
+      {
+        "run": 2,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04437",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.self_independent_criterion_does_not_force_external_reference",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.objective_reference_from_explicit_witness",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q6Final.determinate_reference_needs_externality_bridge",
+      "review/chapter-one-foundations.md"
+    ],
+    "inference_effect": "تصحيح ق٦ بفصل استقلال معيار الصدق عن الحكم المفرد من دعوى المرجع العيني المطلقة وتعيين جسر الشاهد العيني",
+    "dependent_review": "review/q6-final-resolution.md"
   }
 ]
