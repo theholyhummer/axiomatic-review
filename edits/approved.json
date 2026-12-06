@@ -46921,12 +46921,12 @@
     "locator": "document:18451",
     "para_id": "57C2FC5D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "النفي في هذه المبرهنة حكم امتناعي على فرض موجب ولا يثبت عدما محصلا في الخارج:",
-        "new": "يُردّ فرض التوقّف المتبادل بين عين المطابق والتصديق به في ١٢٨–١٣٠. ويُفصَل ذلك من نفي كلّ مصداق وفق ١٣٢–١٣٤."
+        "new": "كل موجود متحقق له شرط هيولاني سابق رتبة وواجب الوجود بالذات بحسب ت22 يمتنع ان يكون مناط اصل وجوده متوقفا على جهة خارجة عن هويته في عين جهة التحقق"
       }
     ],
     "evidence": [
@@ -46934,21 +46934,25 @@
       "document:18077",
       "document:18079",
       "document:18081",
-      "formal/BookProofs.lean#truthmaker_of_a_fact_can_precede_recognition_of_that_fact"
+      "formal/BookProofs.lean#truthmaker_of_a_fact_can_precede_recognition_of_that_fact",
+      "document:18451",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "إثبات مقدار النفي في تنبيهات الوصل ١٤٫٧",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:18457",
     "para_id": "4B3A4CA3",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "عدم قابلية صرف الوجود للتقطيع لا تثبت وجوده",
-        "new": "عدم قابلية صرف الوجود للتقطيع يتعلّق بجهة الإسناد والتحليل. وثبوت المصداق في عين جهة الوجوب يحكم عليه بمادة ت٢٢؛ وقد اختُبرت كفاية العنوان والهوية وحدهما في ١٢٢–١٣٤، وعمل اللزوم بين الكبرى والشاهد في ق٢٣، الثاني، ٣٥–٣٩."
+        "new": "اذن نفي الوجوب بالذات هنا جامع بين ابطال طرق الاثبات في الاقسام السابقة وبين استحالة المصداق المتحقق بسبب الشرط القبلي العام المثبت في الوصل 10"
       },
       {
         "run": 2,
@@ -46972,10 +46976,14 @@
       "document:18081",
       "document:06739",
       "document:06743",
-      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject"
+      "formal/BookProofs.lean#compose_a_rule_with_an_independently_obtained_subject",
+      "document:18457",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "ضبط التنبيه في علية العنوان واللزوم",
-    "dependent_review": "review/local-proof-closure.md"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:19486",
@@ -50915,12 +50923,12 @@
     "locator": "document:08705",
     "para_id": "7BA71916",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "41 إذن كل حكم صادق على ظاهر أو فكرة يدل دلالة برهانية على خارج برهاني (بالاستناد إلى الخطوة 38، الخطوة 39، الخطوة 40، ت15).",
-        "new": "٤١ دلالة الحكم الصادق هنا إلى معيار يفصل الصدق من البطلان، وقد يكون المعيار صدق حكم على موضوع ذهنيّ باعتبار ٣٣. فلو عُمّمت منه عينيّة الموضوع الخارجيّ، لبطل هذا المورد مع ثبوت حكمه (خطوة، ٣٣ و٣٨–٤٠ وم٥)."
+        "new": "41 هذا المعيار هو الخارج البرهاني بحسب ت11 والدلالة البرهانية هي لزوم هذا المرجع عند ثبوت الحكم الصادق بحسب ت15"
       }
     ],
     "evidence": [
@@ -50929,42 +50937,50 @@
       "document:08703",
       "document:08704",
       "document:08637",
-      "formal/BookProofs.lean#a_true_judgment_can_take_its_criterion_from_a_nonexternal_object"
+      "formal/BookProofs.lean#a_true_judgment_can_take_its_criterion_from_a_nonexternal_object",
+      "document:08705",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "تحقيق الهوية في عين القيام وفصل معيار الصدق عن المرجع العيني",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:08708",
     "para_id": "15A1010D",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "44 إن تميز بشيء غير نفس الحكم فقد ثبت الخارج البرهاني (بالاستناد إلى ت11).",
-        "new": "٤٤ يثبت في ٤٣ معيار فصل بمعنى ت١١، ويُحفَظ موردُ ٣٣ ذهنيًّا، وإنّ كان المعيار متغاير الوظيفة مع نفس التقرير (خطوة، ٣٣ و٤٣ وت١١)."
+        "new": "44 ومن صدق تقرير حضوره يلزم معيار فصل غير متقوم بنفس التقرير بحسب 40"
       }
     ],
     "evidence": [
       "document:08696",
       "document:08707",
       "document:08652",
-      "formal/BookProofs.lean#a_true_judgment_can_take_its_criterion_from_a_nonexternal_object"
+      "formal/BookProofs.lean#a_true_judgment_can_take_its_criterion_from_a_nonexternal_object",
+      "document:08708",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "تحقيق الهوية في عين القيام وفصل معيار الصدق عن المرجع العيني",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:08711",
     "para_id": "512266BE",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "47 ",
-        "new": "٤٧ يُفحص الظاهر من حيث حضوره ومن حيث حمل حكم صادق عليه. في الأولى، يحفظه تقويم ق٦ مع اختلاف انطباق الحمل الخارجيّ، وفي الثانية، يعمل معيار الصدق بحسب موضوع القضية. يتحقّق الخارج البرهانيّ بالمعيار، وتأتي دلالة الحمل الصادق على خارج عينيّ في ٥٩–٦٨ (نتيجة، ٣٨–٤٦، وق٦، ٤٠–٤٣)."
+        "new": "47 اذن كل ظاهر لنا يدل على الخارج البرهاني من جهة صدق تقرير حضوره نفسه ولا يلزم من ذلك ان يكون نفس الظاهر مصداقا عينيا خارجيا مغايرا للذهن فاثبات الخارج العيني الخاص يبقى بحسب الحمل او السلب او الانتزاع الصادق في الاقسام اللاحقة"
       },
       {
         "run": 2,
@@ -50994,10 +51010,14 @@
       "document:04502",
       "document:08725",
       "document:08734",
-      "formal/BookProofs.lean#presentation_can_be_constant_while_external_attribution_varies"
+      "formal/BookProofs.lean#presentation_can_be_constant_while_external_attribution_varies",
+      "document:08711",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "تحقيق الهوية في عين القيام وفصل معيار الصدق عن المرجع العيني",
-    "dependent_review": "review/early-connections.md"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:08728",
@@ -61150,22 +61170,24 @@
     "locator": "document:12351",
     "para_id": "3E468A10",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "188 إذن الوجود لا يحتاج خالقاً ولا علة مطلقة ولا علة وجودية ولا علة فياضية رتبية ولا مفيضاً ولا وجوداً رابطاً ولا واجباً يتصل به (بالاستناد إلى الخطوات 180 إلى 187).",
-        "new": "188 إذن تحليل الوجود بما هو جهة فعلية يبين ما لا يدخل في حده ولا يثبت من ذاته نفي علة وجودية مغايرة ثبتت بدليل مستقل (بالاستناد إلى الخطوات 180 إلى 187)"
+        "new": "188 بطلت اقسام العلة الوجودية المحصورة في 179 الى 187 وبضم هذا الرد الى حصر م14 ورد الفروع غير الوجودية في القسم الاول ثبت ان الوجود بما هو جهة الفعلية والتحصل لا يحتاج خالقا ولا علة مطلقة ولا علة وجودية ولا علة فياضية رتبية ولا مفيضا ولا وجودا رابطا ولا واجبا يتصل به"
       }
     ],
     "evidence": [
       "document:12351",
       "review/connection-fourteen.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -66273,12 +66295,12 @@
     "locator": "document:10963",
     "para_id": "1E1AE6B3",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م7 كل حكم صادق يحتاج معيار صدق غير متقوم بمجرد فعل الذهن (الذي هو حكم لان التعريف 11 يقرر ان التعريف 9 هو هذا)، وهذا ثابت (بالاستناد إلى القضية 6، الخطوة رقم 54 والتي ثبت فيها أن: صدق الحكم يحتاج معيار فصل غير متقوم بنفس الحكم).",
-        "new": "7 الهيولى الأولى واحدة بالعدد من جهة القبول الأول (بالاستناد إلى الوصل 8.5 النتيجة الجامعة)"
+        "new": "7 الهيولى الاولى واحدة بالعدد من جهة القبول الاول بحسب الوصل 8.5 فلا تتعدد بتعدد الاشياء او قوى ظهورها"
       }
     ],
     "evidence": [
@@ -66287,10 +66309,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -92081,12 +92105,12 @@
     "locator": "document:10960",
     "para_id": "348C58C9",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م4 لا حكم بلا ما عليه الحكم من (بالاستناد إلى القضية -2، التعريف 4 والتي ثبت فيها أن: الإثبات بلا ما يثبت عليه إثبات وغير إثبات، والنفي بلا ما ينفى عنه نفي وغير نفي).",
-        "new": "4 قوة الظهور هي صلوح الشيء لأن يقع طرفا في رتبة الإدراك من غير دعوى وقوع الظهور بالفعل (تعريف نجمي مبرهن هنا) ولنفرض شيئا صالحا للتصور ولا قوة ظهور له فإن أمكن تصوره ثبت صلوحه لأن يقع طرفا في الإدراك وإن امتنع تصوره خرج عن حد الشيء فثبتت قوة الظهور لكل شيء بالخلف (بالاستناد إلى الخطوة 3 والباب الأول التعريف 9)"
+        "new": "4 قوة الظهور جهة قبول موجبة متعينة بامكان ظهور س وليست عدما محضا ولا نفس فعل الظهور بحسب حد القابلية في الوصل 7 وحد قوة الظهور في الوصل 12"
       }
     ],
     "evidence": [
@@ -92094,10 +92118,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -92191,12 +92217,12 @@
     "locator": "document:10958",
     "para_id": "6B67985F",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م2 ارتفاع الإثبات والسلب عن محل مأخوذ للحكم محال (بالاستناد إلى التعريف 13، الخطوة رقم 6 والتي ثبت فيها أن: يمتنع خلو الحكم عن تقرير ثبوت نسبة وعن تقرير رفع ثبوت نسبة معاً).",
-        "new": "2 الموجود المتحقق المأخوذ في محل هذا الوصل شيء بالمعنى العام للشيء من حيث يصح أخذه موضوعا للحكم والتصور (بالاستناد إلى الباب الأول التعريف 5)"
+        "new": "2 س بما هو موجود متعين يصلح ان يؤخذ شيئا وموضوعا للحكم وكل شيء صالح للتصور بحسب الباب الاول التعريف 5"
       }
     ],
     "evidence": [
@@ -92204,10 +92230,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -92322,12 +92350,12 @@
     "locator": "document:10959",
     "para_id": "004D679B",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م3 لا نسبة بلا طرفين متمايزين، وهذا ثابت في (القضية 0.5).",
-        "new": "3 كل شيء بهذا المعنى صالح للتصور من حيث حد الشيء نفسه (بالاستناد إلى الباب الأول التعريف 5)"
+        "new": "3 صلوح س للتصور يثبت له قوة ظهور بمعنى الصلوح لان يقع طرفا في رتبة الادراك من غير دعوى وقوع الظهور بالفعل لان سلب هذا الصلوح مع حفظ كونه شيئا يرفع حد الشيء"
       }
     ],
     "evidence": [
@@ -92335,10 +92363,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -92376,22 +92406,24 @@
     "locator": "document:10956",
     "para_id": "04536244",
     "status": "approved",
-    "kind": "connections_5_10_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "المسلمات:",
-        "new": "مقدمات البرهان:"
+        "new": "البرهان الكلي في شرطية الهيولى لوجود الشيء"
       }
     ],
     "evidence": [
       "document:10956",
       "formal/ConnectionsFiveToTenClosure.lean",
-      "review/connections-five-to-ten-closure.md"
+      "review/connections-five-to-ten-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق الوصول 5 الى 10 مع ضبط الكم والنطاق وشرط القبول",
-    "dependent_review": "review/connections-five-to-ten-closure.md",
-    "formatting_policy": "regular-proof-prose-v1"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:10238",
@@ -92443,12 +92475,12 @@
     "locator": "document:10965",
     "para_id": "6F57EA04",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م9كل دعوى كشف عن غير فعل الذهن تحتاج متعلقاً إحالياً",
-        "new": "9 تمام الحصر يقع على سلسلة الجسر نفسها إما أن يخرج المتحقق عن حد الشيء أو يثبت شيئا بلا صلوح للتصور أو يثبت الصلوح بلا قوة ظهور أو يثبت قوة موجبة بلا قائم أو يثبت قائما أول للقبول ليس هيولى أو يثبت هيولى أولى مغايرة للواحدة العددية وكل شق يرد على الترتيب بالخطوات 2 و3 و4 و5 و6 و7 فلا تبقى صورة تحقق س مع سلب الشرط الهيولاني خارجة عن الحصر"
+        "new": "9 الشرط الرتبي هو ما يرتفع المشروط بما هو مأخوذ في الجهة عند رفعه والقضية 19 تثبت تقدمه رتبة لا زمانا فموضوع القبول الاول شرط سابق رتبة لتحقق الشيء من هذه الجهة"
       },
       {
         "run": 2,
@@ -92466,10 +92498,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -92646,12 +92680,12 @@
     "locator": "document:10962",
     "para_id": "6089B613",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م6 الشرط متقدم على المشروط رُتبة لا زماناً، وهذا ثابت في (القضية 19).",
-        "new": "6 القائم الأول بجهة القبول يسمى الهيولى الأولى لأن الهيولى هي موضوع القبول الأول لا نفس الإمكان ولا الصورة ولا العدم (بالاستناد إلى الوصل 7 ولازمته والوصل 8.5)"
+        "new": "6 تحليل موضوع القبول ينتهي في تمام ما به القوام المنجز الى موضوع القبول الاول وهو الهيولى الاولى بحسب لازمة الوصل 7 والقضية 5 ولا يجعل هذا الحكم كل سلسلة مجردة ممنوعة"
       }
     ],
     "evidence": [
@@ -92659,10 +92693,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -93126,12 +93162,12 @@
     "locator": "document:10964",
     "para_id": "091114CE",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م8 كل حمل شائع صادق يحتاج جهة تحقق أو منشأ انطباق بحسب رُتبته",
-        "new": "8 إذا كان وجود س يستلزم قوة ظهوره وكانت قوة ظهوره تستلزم قائما أول هو الهيولى الواحدة فقد صار وجود س ممتنعا مع سلب هذا الشرط (بالاستناد إلى الخطوات 2 إلى 7) وكل ما يرتفع المشروط عند رفعه فهو شرط له ومتقدم عليه رتبة لا زمانا (بالاستناد إلى القضية 19)"
+        "new": "8 اذن كل س متحقق يستلزم في تحليل قوة ظهوره موضوع القبول الاول الواحد ورفع هذا الموضوع يرفع تمام جهة القبول التي لزم بها صلوح س للظهور"
       },
       {
         "run": 2,
@@ -93149,10 +93185,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -93373,7 +93411,7 @@
     "locator": "document:10957",
     "para_id": "0DED8081",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
@@ -93386,10 +93424,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -93508,12 +93548,12 @@
     "locator": "document:10961",
     "para_id": "0736E8B2",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م5 العدم المحض لا يكون طرفاً ولا موضوع فعل، وهذا ثابت في (القضية 14 القسم الأول).",
-        "new": "5 كل قوة ظهور موجبة مضافة إلى شيء تحتاج قائما تحمل عليه هذه القوة (تعريف نجمي مبرهن هنا) ولنفرض قوة موجبة بلا قائم فإن كانت قوة ذلك الشيء فقد ثبت قيامها به من جهة الإضافة وإن لم تكن قائمة بشيء لم تكن قوة له فثبت لزوم القائم بالخلف"
+        "new": "5 كل جهة قبول موجبة تحتاج موضوعا تقوم به لان القابلية بلا قابل جهة قائمة بلا ما تقوم به وقد ابطل الوصل 7 ذلك والحامل المباشر ان كان قابلا بغيره رد تحليل جهة القبول الى ما يحمل تمام القابلية"
       }
     ],
     "evidence": [
@@ -93521,10 +93561,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -93829,12 +93871,12 @@
     "locator": "document:10966",
     "para_id": "1C7A820E",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "م10 كل متعلق قصدي إذا أُخذ موضوعاً واحداً لأحكام متعددة يحتاج وحدة موضوعية في جهة القصد",
-        "new": "10 إذن كل موجود مأخوذ شيئا في هذا النسق مشروط في وجوده بالهيولى الأولى شرطا رتبيا سابقا لا زمانيا لأن تحقق الشيء يستلزم قوة ظهوره وقوة الظهور تستلزم موضوع القبول الأول والموضوع الأول واحد بالعدد (بالاستناد إلى الخطوات 1 إلى 9 والقضية 19)"
+        "new": "10 اذن الهيولى الاولى شرط سابق لوجود كل شيء متحقق في هذا النسق لان التحقق يثبت الشيئية والشيئية تثبت صلوح التصور وصلوح التصور يثبت قوة ظهور موجبة وقوة الظهور تحتاج موضوع قبول ينتهي الى الهيولى الاولى الواحدة وكل فرع ينقطع فيه هذا الجسر يرفع احد الحدود المثبتة قبله"
       },
       {
         "run": 2,
@@ -93852,10 +93894,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -93976,12 +94020,12 @@
     "locator": "document:10967",
     "para_id": "69AC305C",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "التعريفات",
-        "new": "ملحق في الثبوت الرتبي والاعتبار والكشف لا يدخل في برهان شرط الهيولى السابق"
+        "new": "ملحق في الثبوت الرتبي والاعتبار والكشف لا يدخل في اصل برهان شرط الهيولى السابق"
       },
       {
         "run": 2,
@@ -93994,10 +94038,12 @@
       "formal/ConnectionsFiveToTenClosure.lean",
       "review/connections-five-to-ten-closure.md",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -102987,12 +103033,12 @@
     "locator": "document:18646",
     "para_id": "06A07232",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "التضايف هنا تضايف في جهة التحقق الرتبي لا تضايف في الوجود المطلق ولا في الوجوب المطلق ولا في الزمان بالضرورة، والهيولى من حيث موجوديتها تدخل تحت ت1 ومن حيث هي هيولى تدخل تحت جهة الظهور والقوة الموجبة، والحركة الأعم لا تجعل الوجود قوة ولا تجعل السيلان تعاقب آنات",
-        "new": "التضايف في هذا الوصل يميز بين اصل الحركة الاخص بوصفه نسبة استعداد الى طرف فعل متعين وبين تحقق فرد الحركة عند حصول ذلك الفعل. الهيولى بما هي حامل قوة موجبة لا تنفك عن اصل هذه النسبة ولا يلزم من ذلك وقوع كل فعل مخصوص بالفعل. والحركة الاعم تؤخذ من جهة تحقق نسبة الحركة الاخص وما يتحقق من افرادها بالحمل الشائع. ويبقى تعميم اتجاه الحركة الاعم المطلقة الى الهيولى تابعا لبرهان الوصل 14 والوصل 10 على منطوقهما الكلي ولا يثبت من مجرد هذا التضايف الموضعي. والسريان اعتبار الربط بين اللوازم لا ثالث قائم بنفسه ولا مقوم ماهوي"
+        "new": "التضايف هنا في جهة التحقق الرتبي لا في وحدة الماهية ولا في الزمان فالهيولى بما هي موضوع القبول الاول تستلزم القوة الموجبة والحركة الاخص والحركة الاخص تستلزم الهيولى وتحقق الانتقال بالحمل الشائع والحركة الاعم بما هي تحقق فعلي تدخل تحت عموم شرط الهيولى في الوصل 10 ومن ثم تستلزم الحركة الاخص ولا يثبت من هذا وجوب وجود اي طرف"
       },
       {
         "run": 2,
@@ -103008,11 +103054,13 @@
     "evidence": [
       "document:18646",
       "formal/ConnectionsElevenToFifteenAudit.lean",
-      "review/connections-eleven-to-fifteen-audit.md"
+      "review/connections-eleven-to-fifteen-audit.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
-    "formatting_policy": "regular-proof-prose-v1"
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:18526",
@@ -113374,12 +113422,12 @@
     "locator": "document:18796",
     "para_id": "16485431",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "هذا الوصل لا يستعمل عبارة باب التغير ولا يحيل إلا إلى الباب الأول والباب الثاني بأرقام القضايا و",
-        "new": "هذا الوصل يثبت نفي التعليل بالصورة والهيولى في جهة القوام والحصر العامل فيه حصر داخلي هيولاني صوري واللزوم بالذات هنا نتيجة سقوط هذين المقومين داخل هذا الحصر ولا يدخل السيلان في حد الماهية ولا يحوله إلى جنس وفصل ولا يستعمل هذا الوصل نفي علة مغايرة خارجية مقدمة في النتيجة"
+        "new": "هذا الوصل يثبت ان السيلان لازم بالذات في جهة القوام فلا يعلل بالصورة لان الصورة من جهة ظهورها الفعلي تتوقف عليه ولا بالهيولى لان الهيولى قوة قبول لا تفعل السيلان الا بعد الصورة ولا بعلة مغايرة من اقسام العلة التي استوفى الوصل 14 حصرها وردها وبذلك يغلق التعليل الحدي والوجودي مع بقاء السيلان جهة فعلية وتحصل بالحمل الشائع لا جزء حد ماهوي"
       },
       {
         "run": 2,
@@ -113445,10 +113493,12 @@
     "evidence": [
       "document:18796",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -113638,12 +113688,12 @@
     "locator": "document:18752",
     "para_id": "4EDED25A",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "65 ",
-        "new": "65 إذن السيلان لا يعلل بالصورة ولا بالهيولى لا حدا ولا وجودا ويثبت لزومه الذاتي في الحصر الداخلي المبحوث"
+        "new": "65 اذن السيلان لازم بالذات في جهة القوام ولا يعلل بالصورة ولا بالهيولى ولا بعلة وجودية مغايرة من اقسام الحصر العامل في الوصل 14"
       },
       {
         "run": 2,
@@ -113659,10 +113709,12 @@
     "evidence": [
       "document:18752",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -113770,12 +113822,12 @@
     "locator": "document:18788",
     "para_id": "72367543",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "الجواب:",
-        "new": "الجواب: العلة المفارقة مغايرة للمقومات الداخلية ولذلك لا تدخل في حصر الصورة والهيولى ولا يناقض فرضها النتيجة المثبتة هنا"
+        "new": "الجواب العلة المفارقة ان كانت علة وجودية او مفيضا او واجبا او وجودا رابطا دخلت حصر م14 وقد ردت فروعه وان كانت معرفية لم تعلل اصل السيلان وان كانت لفظا بلا جهة فلا حكم"
       },
       {
         "run": 2,
@@ -113796,10 +113848,12 @@
     "evidence": [
       "document:18788",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -113874,21 +113928,23 @@
     "locator": "document:18751",
     "para_id": "0C610F0B",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "64 اللزوم هنا لا يجعل السيلان جزء حد ماهوي لأن الوجود لا يدخل في حد الماهية (بالاستناد إلى الباب الأول القضية 8.8).",
-        "new": "64 اللزوم هنا لا يجعل السيلان جزء حد ماهوي ولا ينفي علة مغايرة خارجة عن المقومات الداخلية (بالاستناد إلى القضية 8.8 والخطوة 55)"
+        "new": "64 اللزوم هنا لا يجعل السيلان جزء حد ماهوي لان الوجود لا يدخل في حد الماهية لكنه ينفي التعليل القوامي الداخلي والخارجي بقدر حصر الوصل 14"
       }
     ],
     "evidence": [
       "document:18751",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -113916,21 +113972,23 @@
     "locator": "document:18744",
     "para_id": "1D89CEA3",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "57 إذن ما يتوقف عليه السيلان في جهة القوام إما صورة أو هيولى (حصر) (بالاستناد إلى الخطوة 52، الخطوة 53، الخطوة 54، الخطوة 55، الخطوة 56).",
-        "new": "57 ولنفرض صورة داخلية خارجة عن الحصر فهي إما صورة أو ليست صورة فإن كانت صورة اندرجت في الفرع الأول وإن لم تكن صورة وكانت مقوما داخليا اندرجت في الهيولى بحسب م6 فيثبت اندراجها مع فرض خروجها وهو تناقض"
+        "new": "57 اذن ما يتوقف عليه السيلان في جهة القوام اما صورة او هيولى او واحد من اقسام العلة الخارجية المحصورة في الوصل 14 وقد ردت جميعا"
       }
     ],
     "evidence": [
       "document:18744",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114029,21 +114087,23 @@
     "locator": "document:12167",
     "para_id": "3441DD4A",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "13 المدعى إما (أ) علة وجودية أو (ب) علة معرفية أو (ج) شرط قابلية أو (د) علة فياضية رتبية أو (هـ) وجود رابط أو (و) واجب أو (ز) مخصص رتبي أو (ح) لفظ (حصر، بالاستناد إلى م14).",
-        "new": "13 الدعوى إما متعلقة بعلة وجودية مغايرة أو بعلة معرفية أو بشرط قابلية أو بعلة فياضية رتبية أو بوجود رابط أو بواجب أو بمخصص رتبي أو بلفظ (حصر بالاستناد إلى م14)"
+        "new": "13 بحسب م14 كل دعوى من هذا النوع ترجع الى علة وجودية او علة معرفية او شرط قابلية او علة فياضية رتبية او وجود رابط او واجب او مخصص رتبي او رابط نسبة او لفظ بلا جهة وهذا حصر لاقسام العلة المستعملة في الكتاب"
       }
     ],
     "evidence": [
       "document:12167",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114176,21 +114236,23 @@
     "locator": "document:12427",
     "para_id": "157D5FCD",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "259 إذن الموجود بما هو متحقق لا يحتاج خالقاً ولا علة مطلقة ولا علة وجودية ولا علة فياضية رتبية ولا مفيضاً ولا واجباً ولا اتصالاً بواجب ولا رابطاً محققاً ولا وجوداً رابطاً (بالاستناد إلى الخطوات 251 إلى 258).",
-        "new": "259 إذن الموجود بما هو متحقق لا يحتاج لإثبات تحققه إلى إدخال خالق أو مفيض أو واجب في حد مفهوم الموجود ولا ينتج من هذا الحصر نفي علة وجودية مغايرة بدليل مستقل (بالاستناد إلى الخطوات 251 إلى 258)"
+        "new": "259 اذن المتحققات المتحققة بما هي متحققة لا تحتاج خالقا ولا علة ولا فيضا ولا واجبا ولا وجودا رابطا بحسب حصر العلة العامل في هذا الوصل لان كل فرع من فروع الحصر قد رد في موضعه"
       }
     ],
     "evidence": [
       "document:12427",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114218,21 +114280,23 @@
     "locator": "document:12168",
     "para_id": "5DD33B98",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "14 (أ) العلة الوجودية للحركة إما علة لنفس أخذ الفعلية أو لزائد على الوجود (حصر). فإن كانت لنفس أخذ الفعلية رجعت إلى علة الوجود وستبطل في قسم الوجود، وإن كانت لزائد فالزائد إما مستقل أو قائم بغيره أو رابط (حصر). فإن استقل صار وجوداً آخر، وإن قام احتاج حاملاً، وإن كان رابطاً احتاج طرفين (بالاستناد إلى م3، م27).",
-        "new": "14 إن كانت العلة الوجودية متحققا مغايرا بالفعل فقد ثبت افتقار بين متغايرين ولا ينتج منه دور في عين الطرف ولا يبطل من حد الحركة وحده وإن عاد التوقف إلى عين الحركة في عين الجهة وقع الدور القوامي الصارم وإن ادعي تمام سلسلة قوام منجزة بلا أصل جرى حكم القضية 5"
+        "new": "14 العلة الوجودية هي الفرع الذي يدعي اعطاء نفس الفعلية والتحصل ويستوفى ردها في القسم الثاني الخطوات 178 الى 188 فلا يعمل هنا ردها قبل موضعها"
       }
     ],
     "evidence": [
       "document:12168",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114548,12 +114612,12 @@
     "locator": "document:18786",
     "para_id": "6A721480",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "الجواب:",
-        "new": "الجواب: التفسير إما حد داخلي أو جهة حمل شائع أو علة مغايرة خارج المقومات (حصر) فالحد الداخلي حصر في صورة وهيولى وبطل (بالاستناد إلى الخطوتين 23 و46) وجهة الحمل الشائع ثابتة في الوصل 14 وأما العلة المغايرة فبحث سببي مستقل لا ينفيه هذا الوصل"
+        "new": "الجواب التفسير القوامي اما بصورة او هيولى او بعلة من اقسام م14 فالصورة والهيولى بطلا هنا واقسام العلة الخارجية بطلت في الوصل 14 وجهة الحمل الشائع تبين نحو الثبوت ولا تضيف علة جديدة"
       },
       {
         "run": 2,
@@ -114574,10 +114638,12 @@
     "evidence": [
       "document:18786",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114605,21 +114671,23 @@
     "locator": "document:12381",
     "para_id": "169383DB",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "216 إذن الوجود بما هو جهة الفعلية والتحصل لا يحتاج خالقاً ولا علة ولا مفيضاً ولا واجباً ولا وجوداً رابطاً ولا اتصالاً بواجب (بالاستناد إلى الخطوات 211 إلى 215).",
-        "new": "216 إذن الوجود بما هو جهة الفعلية والتحصل لا يتضمن في حده خالقا ولا مفيضا ولا واجبا ولا وجودا رابطا ولا اتصالا بواجب ولا ينتج من هذا التحليل وحده نفي علة مغايرة مستقلة (بالاستناد إلى الخطوات 211 إلى 215)"
+        "new": "216 بضم حصر اقسام العلة ورد العلة الوجودية ورد العلة المعرفية وشرط القابلية والفيضان والوجود الرابط والواجب والمخصص والرابط ثبت ان جهة الفعلية والتحصل لا تتقوم بعلة من اقسام العلة المعرفة في هذا الباب"
       }
     ],
     "evidence": [
       "document:12381",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114668,42 +114736,46 @@
     "locator": "document:18749",
     "para_id": "18728B7B",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "62 إذن السيلان لازم بالذات في جهة القوام.",
-        "new": "62 إذن السيلان لازم بالذات بالنسبة إلى المقومات الداخلية للحصر الهيولاني الصوري"
+        "new": "62 اذن السيلان لازم بالذات في جهة القوام"
       }
     ],
     "evidence": [
       "document:18749",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
     "locator": "document:12419",
     "para_id": "5394A954",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "251 (أ) جهة تحققه ترجع إلى الوجود بما هو جهة الفعلية وقد نُفِيت علته وخالقه وواجبه واتصاله بواجب في قسم الوجود (بالاستناد إلى القسم الثاني).",
-        "new": "251 جهة تحقق الموجود ترجع إلى الوجود بما هو جهة الفعلية والتحصل ولا يستخرج من نفس هذا الرجوع نفي علة مغايرة لأن جهة الحمل غير جهة القوام السببي (بالاستناد إلى القسم الثاني)"
+        "new": "251 جهة تحقق الموجود هي فعلية الموجود نفسه بالحمل الشائع وكل دعوى تعليل لاصل هذه الفعلية تدخل حصر م14 وقد استوفي رد اقسامه في القسمين الاول والثاني"
       }
     ],
     "evidence": [
       "document:12419",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114812,12 +114884,12 @@
     "locator": "document:18742",
     "para_id": "2C9A4D81",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "55 العلة المفصولة ترجع إلى العلة الوجودية التي حصرها ",
-        "new": "55 أما العلة المغايرة الخارجة عن المقومات الداخلية فليست فرعا من هذا الحصر ولا ينفيها هذا القسم"
+        "new": "55 العلة المفصولة ان ادعت تعليل اصل فعلية السيلان فهي علة وجودية من اقسام م14 وقد ردها الوصل 14 في القسم الثاني وان كانت معرفية او شرط قابلية او رابطا رجعت الى الفروع التي فصلها م14"
       },
       {
         "run": 2,
@@ -114833,10 +114905,12 @@
     "evidence": [
       "document:18742",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -114864,21 +114938,23 @@
     "locator": "document:12176",
     "para_id": "01F99AB9",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "22 إذن الحركة الأعم لا تحتاج خالقاً ولا علة مطلقة ولا سبباً ولا مفيضاً ولا علة فياضية رتبية ولا وجوداً رابطاً ولا واجباً ولا اتصالاً بواجب (بالاستناد إلى بطلان الخيارات من 14 إلى 21).",
-        "new": "22 إذن هذا الحصر لا يثبت نفي كل علة مغايرة للحركة بل يثبت أن العلة المعرفية وشرط القابلية والوجود الرابط والوجوب لا تستخرج من نفس حد الحركة الأعم ويبقى فرض العلة الوجودية المغايرة دعوى قوام مستقلة تحتاج دليلا مستقلا (بالاستناد إلى الخطوات 14 إلى 21)"
+        "new": "22 بقي الفرع الوجودي وحده مؤجلا الى القسم الثاني وبعد رده هناك تنغلق جميع اقسام م14 فلا تبقى دعوى علة للحركة الاعم خارجة عن الحصر"
       }
     ],
     "evidence": [
       "document:12176",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -115099,21 +115175,23 @@
     "locator": "document:12166",
     "para_id": "1CBDB127",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "12 لنفرض الحركة الأعم تحتاج خالقاً أو علة أو سبباً أو مفيضاً أو واجباً أو اتصالاً بواجب (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "12 لنفحص دعوى استخراج نفي كل خالق أو علة أو سبب أو مفيض أو واجب من نفس حد الحركة الأعم (فرض فحص)"
+        "new": "12 لنفرض دعوى خالق او علة او سبب او مفيض او واجب او وجود رابط للحركة الاعم بحسب معنى العلة العامل في هذا الوصل فرض خلف"
       }
     ],
     "evidence": [
       "document:12166",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -115141,21 +115219,23 @@
     "locator": "document:18747",
     "para_id": "4EEA4C8B",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "60 إذن السيلان لا يتوقف على غيره في جهة القوام (بالاستناد إلى الخطوة 57، الخطوة 58، الخطوة 59).",
-        "new": "60 إذن السيلان لا يتوقف على مقوم داخلي في الحصر الهيولاني الصوري (بالاستناد إلى الخطوات 57 إلى 59)"
+        "new": "60 اذن السيلان لا يتوقف على غيره في جهة القوام بعد رد الصورة والهيولى واقسام العلة الخارجية المحصورة"
       }
     ],
     "evidence": [
       "document:18747",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -115183,21 +115263,23 @@
     "locator": "document:18743",
     "para_id": "369C1978",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "remaining_universal_claims_final_closure",
     "runs": [
       {
         "run": 1,
         "old": "56 اللفظ بلا جهة لا حكم به.",
-        "new": "56 إذن كل فرع داخلي في الحصر الهيولاني الصوري قد استوفي ورد (بالاستناد إلى الخطوات 51 إلى 55)"
+        "new": "56 اذن الخارج عن المقومات الداخلية لا يفتح علة جديدة خارج حصر الوصل 14 واللفظ بلا جهة لا حكم به"
       }
     ],
     "evidence": [
       "document:18743",
       "formal/RemainingSevenFinalClosure.lean",
-      "review/remaining-seven-final-closure.md"
+      "review/remaining-seven-final-closure.md",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
   },
   {
@@ -115605,5 +115687,763 @@
     "inference_effect": "استعادة المنطوق الكلي الاصلي ومنع اعتبار نتيجة اخص شهادة اغلاق له",
     "dependent_review": "review/remaining-seven-universal-independence-final.md",
     "formatting_policy": "heading3-original-claim-v1"
+  },
+  {
+    "locator": "document:18452",
+    "para_id": "6E5869ED",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "تمييز جهة الاخذ عن جهة التحقق محفوظ وكل دعوى صفات واقعية تحتاج منشأ صدق خارج مجرد التحليل الذهني:",
+        "new": "الهيولى الاولى جهة قبول اول سابقة على المتحقق وليست نفس هويته بالفعل لانها بالقوة من جهة القبول والمتـحقق مأخوذ بالفعل من جهة التحقق"
+      }
+    ],
+    "evidence": [
+      "document:18452",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11277",
+    "para_id": "4E0AA8AD",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "129 الهيولى شرط ظهور عقلي تام إذا أُخذ الشيء من جهة ظهوره للعقل بما هو متضمن قبولاً أو حركة في تمام معقوله بحسب (بالاستناد إلى القسم الثالث، القسم الرابع).",
+        "new": "129 ومن اقسام هذا الوصل ثبت ان الهيولى شرط ظهور عقلي تام حين يؤخذ المعقول بما يتضمن جهة قبول او حركة في تمام معقوله"
+      }
+    ],
+    "evidence": [
+      "document:11277",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11280",
+    "para_id": "0B5DE21E",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "132 دخول الهيولى في تمام ظهور الحركة للعقل دخول تبعي إشاري لأن رفعها يرفع تمام معقول الحركة بما هي حركة بحسب (بالاستناد إلى القسم الخامس).",
+        "new": "132 دخول الهيولى في تمام ظهور الحركة للعقل دخول تبعي اشاري لان رفعها يرفع تمام معقول الحركة بما هي حركة ولا يجعلها جزء حد ماهوي"
+      }
+    ],
+    "evidence": [
+      "document:11280",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08709",
+    "para_id": "5CB1FC9A",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "45 إن لم يتميز لم يكن صدقاً فيلزم صدق ولا صدق (وهذا يخالف م1، م5).",
+        "new": "45 وبحسب ت11 هذا المعيار خارج برهاني فيثبت الخارج البرهاني مع فرض سلب الدلالة عليه"
+      }
+    ],
+    "evidence": [
+      "document:08709",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18613",
+    "para_id": "5121A6A0",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "115 ",
+        "new": "115 اذن الهيولى والحركة الاخص والحركة الاعم متضايفة في جهة التحقق الرتبي فكل واحد منها يستلزم الاخرين بحسب الجسور المثبتة في الاقسام الاول والثاني والرابع والسابع والسريان اسم لاعتبار هذا اللزوم لا موجود ثالث"
+      },
+      {
+        "run": 2,
+        "old": "إذن",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " الهيولى والحركة الأخص والحركة الأعم لا تنفك في جهة التحقق الرتبي المبحوثة؛ فمتى ثبتت الحركة الأخص ثبتت الهيولى وثبتت الحركة الأعم من جهة تحقق الانتقال، ومتى ثبتت الهيولى بما هي هيولى ثبتت قوة الظهور وثبتت الحركة الأخص وثبتت الحركة الأعم من جهة تحقق هذه القوة، ومتى ثبتت الحركة الأعم مقترنة بالحركة الأخص ثبتت الهيولى والحركة الأخص، والسريان اسم لاعتبار هذا اللزوم لا موجود ثالث.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18613",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12173",
+    "para_id": "1F06C9F0",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "19 (و) الواجب إما موضوع تام وجهة ضرورة تامة أو امتناع سلب في جهة (حصر). فإنَّ الأول غير ثابت هنا والثاني تمنع القضية 23 انتقاله إلى واجب (وهذا يخالف م13).",
+        "new": "19 الواجب ان جعل اعطاءه للفعلية علة صار من العلة الوجودية وان لم يعط الفعلية لم يكن علة وجودية للحركة ومجرد امتناع السلب لا ينشئ فعلية الحركة"
+      }
+    ],
+    "evidence": [
+      "document:12173",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18454",
+    "para_id": "6F50FFF1",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التعريفات",
+        "new": "اذن لا مصداق متحقق يصدق عليه واجب الوجود بالذات بعد ضم الجسر الوجودي في الوصل 10 الى تحرير ت22 ولا يعتمد هذا النفي على مجرد فشل طرق الاثبات"
+      },
+      {
+        "run": 2,
+        "old": ":",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "النجمية لا تقطع الخارج",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " عوضا عن ذلك ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "تضبط شروط الحكم على الخارج ومن نفى هذه الشروط جعل اعتراضه لفظا بلا جهة صدق:",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18454",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08702",
+    "para_id": "6FC837EA",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "38 لنفرض ظاهراً أو فكرة وقع عليهما حكم صادق فرض.",
+        "new": "38 لنفرض ظاهرا ا تحقق ظهوره لنا في رتبة الادراك"
+      }
+    ],
+    "evidence": [
+      "document:08702",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11282",
+    "para_id": "598D4294",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "134 العقل محل فعل الإدراك والهيولى جهة تمام متعلق المعقول في مورد الحركة والقبول بحسب (بالاستناد إلى القسم السابع).",
+        "new": "134 العقل محل فعل الادراك والهيولى موضوع القبول الاول السابق رتبة للشيء ومحل تمام متعلق المعقول في موارد القبول والحركة فلا يتحد محل الفعل الادراكي بموضوع الشرط الوجودي"
+      }
+    ],
+    "evidence": [
+      "document:11282",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12172",
+    "para_id": "4754E5F5",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "18 (هـ) الوجود الرابط يرجع إلى تحقق أو نسبة أو مفهوم أو واجب أو لفظ (بالاستناد إلى ت14).",
+        "new": "18 الوجود الرابط ان كان تحققاً رجع الى العلة الوجودية وان كان نسبة احتاج طرفين وان كان مفهوما لم يحقق عينا وان كان واجبا رجع الى فرع الواجب"
+      }
+    ],
+    "evidence": [
+      "document:12172",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11279",
+    "para_id": "37C49391",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "131 الهيولى لا تكون شرطاً في مورد لا يؤخذ من جهة تحقق قابل ولا من جهة معقول يتضمن قبولاً أو حركة بحسب (بالاستناد إلى القسم الثالث).",
+        "new": "131 عدم دخول القبول او الحركة في تمام معقول مخصوص يسلب شرط الظهور من هذه الجهة فقط ولا يسلب شرط الوجود العام الثابت في الوصل 10"
+      }
+    ],
+    "evidence": [
+      "document:11279",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08701",
+    "para_id": "182C1FAF",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "القسم الرابع في دلالة الظاهر أو الفكرة على الخارج البرهاني لا على الخارج العيني بمجرد الحضور:",
+        "new": "القسم الرابع في دلالة كل ظاهر على الخارج البرهاني من جهة صدق تقرير حضوره لا في اثبات مصداق عيني مغاير بمجرد الحضور"
+      }
+    ],
+    "evidence": [
+      "document:08701",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08707",
+    "para_id": "76542875",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "43 صدق الحكم إما يتميز عن بطلانه بشيء غير نفس الحكم أو لا يتميز (حصر) (بالاستناد إلى م3).",
+        "new": "43 من تحقق ظهوره يصدق تقرير حضوره في رتبة الادراك بحسب 38 و39"
+      }
+    ],
+    "evidence": [
+      "document:08707",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18583",
+    "para_id": "1BDAB1FB",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "89 من جهة الوجود بما هو تحقق فقد ثبتت في الوصل 14 ولا يلزم منها هيولى لأنَّ الهيولى تخص الظهور والحركة الأخص.",
+        "new": "89 من جهة الوجود بما هو تحقق فالحركة الاعم واقعة فعلية لمتحقق وبحسب الوصل 10 كل متحقق مشروط بالهيولى الاولى فتلزم الهيولى من هذه الجهة ايضا"
+      }
+    ],
+    "evidence": [
+      "document:18583",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11281",
+    "para_id": "2BB85478",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "133 دخولها في حد الحركة دخول ماهوي باطل لأن الدخول الماهوي هو الدخول في ما به الشيء هو هو بحسب (بالاستناد إلى الباب الأول التعريف 3) والهيولى بلا تعين نوعي بالفعل بحسب (بالاستناد إلى لازمة الوصل 7 الثانية، القسم الخامس).",
+        "new": "133 دخول الهيولى في حد الحركة دخولا ماهويا باطل مع بقاء شرطيتها الوجودية الرتبية وشرطيتها الظهورية بحسب الجهة"
+      }
+    ],
+    "evidence": [
+      "document:11281",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18455",
+    "para_id": "1177AE8C",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "التحليل الهوهوي يحفظ الهوية ولا يثبت مصداقا واجبا:",
+        "new": "الطرق الثلاثة في هذا الوصل تبقى حصر طرق العنوان والمحمول والكشف وتغلق محاولات اثبات الوجوب بينما الجسر من الوصل 10 يغلق فرض المصداق نفسه"
+      }
+    ],
+    "evidence": [
+      "document:18455",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08703",
+    "para_id": "6F1606D0",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "39 كل حكم صادق يحتاج معيار فصل غير متقوم بنفس فعل الحكم (بالاستناد إلى م5).",
+        "new": "39 تحقق ظهور ا يجعل التقرير هذا الظاهر حاضر في رتبة الادراك تقريرا صادقا بقدر نفس واقعة الظهور لان سلب حضوره مع فرض ظهوره يجمع الظهور وسلبه في الجهة نفسها"
+      }
+    ],
+    "evidence": [
+      "document:08703",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12174",
+    "para_id": "627DBF2C",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "20 (ز) المخصص الرتبي إن كان جهة تعين لحركة مخصوصة فهو فرق بين الحركات، وإن كان علة تحقق رجع إلى العلة الوجودية (بالاستناد إلى ت16).",
+        "new": "20 المخصص الرتبي ان اعطى التحقق رجع الى العلة الوجودية وان عين حركة مخصوصة بعد تحقق اصل الفعلية كان مخصصا لا علة لاصل الحركة"
+      }
+    ],
+    "evidence": [
+      "document:12174",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18611",
+    "para_id": "2E86337D",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "113 من 93 ثبت أنَّ الحركة الأعم لا تلزم الهيولى إلا في ",
+        "new": "113 من 89 الى 93 ثبت ان الحركة الاعم بما هي تحقق فعلي تستلزم الهيولى ومن الهيولى تلزم الحركة الاخص"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "المقانة للحركة الأخص (بالاستناد إلى الخطوة 93).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18611",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18587",
+    "para_id": "4DC2B33D",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "93 إذن لا انفكاك في ",
+        "new": "93 اذن الحركة الاعم لا تنفك عن الهيولى والحركة الاخص لان تحققها يندرج في عموم الوصل 10 والهيولى تستلزم الحركة الاخص بحسب القسم الثاني"
+      },
+      {
+        "run": 2,
+        "old": "الجهة ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "المبحوثة ولا تعميم على كل جهة بلا رابط (بالاستناد إلى م7).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18587",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18450",
+    "para_id": "52245AFA",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وصل 14 لا يستعمل دليلا هنا",
+        "new": "وصل 10 يستعمل هنا بوصفه جسرا وجوديا مستقلا فقد ثبت فيه ان كل موجود متحقق مشروط بالهيولى الاولى شرطا سابقا رتبة"
+      },
+      {
+        "run": 2,
+        "old": " ولكن ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "تنبيها للفصل بين بحث الوجود كجهة فعلية وبحث واجب الوجود بالذات كعنوان ومحمول ودعوى وجودية:",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18450",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12170",
+    "para_id": "6531CB64",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "16 (ج) شرط القابلية يرجع إلى الحركة الأخص لا إلى الحركة الأعم (بالاستناد إلى الوصل 11).",
+        "new": "16 شرط القابلية يتعلق بالحركة الاخص وجهة القبول ولا يعطي فعلية الحركة الاعم بما هي فعلية بحسب الوصل 11"
+      }
+    ],
+    "evidence": [
+      "document:12170",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18453",
+    "para_id": "50E4A9C0",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "البساطة تنفي التركيب الخارجي ولا تثبت امتناع السلب الا بحكم او ثبوت او لزوم:",
+        "new": "فلو فرض موجود متحقق واجبا بالذات لثبت له من الوصل 10 شرط سابق في اصل التحقق وثبت له من ت22 سلب كل شرط خارج عن الهوية في تلك الجهة فيجتمع التوقف وسلب التوقف"
+      }
+    ],
+    "evidence": [
+      "document:18453",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18456",
+    "para_id": "376FFD36",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م1اصل انضباط للحكم والخلف ولا يتحول الى ذات واجبة الا بدعوى وجودية تعود الى القسم الثالث:",
+        "new": "البساطة وصرف الوجود والهوية لا ترفع الشرط الهيولاني السابق لان رفعه يحتاج ابطال جسر الوصل 10 لا مجرد اعادة وصف الموضوع"
+      }
+    ],
+    "evidence": [
+      "document:18456",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08704",
+    "para_id": "3B104EAD",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "40 هذا المعيار هو الخارج البرهاني (بالاستناد إلى ت11).",
+        "new": "40 كل تقرير صادق يحتاج معيار فصل غير متقوم بنفس فعل التقرير يميز صدقه من بطلانه بحسب م5 والقضية 6"
+      }
+    ],
+    "evidence": [
+      "document:08704",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11276",
+    "para_id": "57CC2740",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "128 الهيولى شرط وجود للشيء إذا أُخذ من جهة تحققه القابل للحد أو الصورة أو الحركة أو القبول بحسب (بالاستناد إلى القسم الثاني).",
+        "new": "128 من الوصل 10 ثبت ان الهيولى شرط سابق لوجود كل شيء متحقق شرطا رتبيا لا زمانيا"
+      }
+    ],
+    "evidence": [
+      "document:11276",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12175",
+    "para_id": "0D1BE3AA",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "21 (ح) اللفظ بلا جهة لا حكم به (وهذا يخالف م6).",
+        "new": "21 رابط النسبة يفترض طرفيه ولا يحقق اصل فعليتهما واللفظ بلا جهة لا حكم به"
+      }
+    ],
+    "evidence": [
+      "document:12175",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08710",
+    "para_id": "33349895",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "46 إذن اكتفاء الظاهر بمجرد ثبوته في الصدق باطل بالخلف (بالاستناد إلى الخطوة 42، الخطوة 43، الخطوة 44، الخطوة 45).",
+        "new": "46 يلزم دلالة ولا دلالة في الجهة نفسها فيبطل الخلف"
+      }
+    ],
+    "evidence": [
+      "document:08710",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:11278",
+    "para_id": "09F5DA4E",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "130 الهيولى قد تجمع الشرطيتين في مورد واحد إذا اجتمع الأخذ التحققي القابل والأخذ التعقلي التام المتضمن للقبول أو الحركة بحسب (بالاستناد إلى القسم التاسع).",
+        "new": "130 الشرطان متغايرا الجهة فشرط الوجود يتبع القوام التحققي المثبت في الوصل 10 وشرط الظهور يتبع تمام المعقول المثبت هنا وقد يجتمعان في مورد واحد من غير اتحاد الجهتين"
+      }
+    ],
+    "evidence": [
+      "document:11278",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12169",
+    "para_id": "0BA21CA6",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "15 (ب) العلة المعرفية تحقق ظهور الحركة لا عينها (بالاستناد إلى م11).",
+        "new": "15 العلة المعرفية تحقق ظهور الحركة لا عين الحركة فلا تكون علة وجودية لها بحسب م11"
+      }
+    ],
+    "evidence": [
+      "document:12169",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:18584",
+    "para_id": "2FEAAA66",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "90 من جهة اقترانها بالحركة الأخص لا تنفك عن الهيولى كما ثبت في هذا الوصل.",
+        "new": "90 والهيولى بما هي هيولى تثبت قوة ظهور موجبة ومن القسم الثاني تستلزم الحركة الاخص"
+      }
+    ],
+    "evidence": [
+      "document:18584",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:08706",
+    "para_id": "547A63D1",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "42 لنفرض أن الظاهر بما هو حاضر في الذهن يكفي وحده لصدق الحكم عليه بلا معيار فصل فرض خلف (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "42 لنفرض ظاهرا تحقق ظهوره ولا يدل على خارج برهاني فرض خلف"
+      }
+    ],
+    "evidence": [
+      "document:08706",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:12171",
+    "para_id": "4254B948",
+    "status": "approved",
+    "kind": "remaining_universal_claims_final_closure",
+    "runs": [
+      {
+        "run": 1,
+        "old": "17 (د) الفياضية الرتبية ترجع إلى تحقق أو ظهور أو قابلية أو واجب أو نسبة (بالاستناد إلى ت13).",
+        "new": "17 العلة الفياضية الرتبية ان اعطت التحقق رجعت الى العلة الوجودية وان اعطت الظهور رجعت الى المعرفية وان اعطت القبول رجعت الى شرط القابلية وان جعلت واجبا او نسبة رجعت الى فرعيهما"
+      }
+    ],
+    "evidence": [
+      "document:12171",
+      "formal/RemainingUniversalClaimsClosure.lean",
+      "review/remaining-universal-claims-final-closure.md"
+    ],
+    "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
+    "dependent_review": "review/remaining-universal-claims-final-closure.md",
+    "formatting_policy": "preserve-existing-paragraph-format-v1"
   }
 ]
