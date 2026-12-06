@@ -2216,7 +2216,7 @@
     "locator": "document:00649",
     "para_id": "1D381B33",
     "status": "approved",
-    "kind": "citation",
+    "kind": "proof_revision",
     "evidence": [
       "document:00526",
       "document:00546",
@@ -2224,17 +2224,20 @@
       "document:00624",
       "document:00631",
       "document:00638",
-      "document:00639"
+      "document:00639",
+      "document:00649",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "يحفظ الاستناد إلى نتيجة التطابق الموضعية ويعين مراتب النتائج الثلاث داخل الوحدة",
-    "dependent_review": "review/preliminaries-minus-one.md",
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
     "runs": [
       {
         "run": 1,
         "old": "10 فثبت قبلي 1 (بالاستناد إلى ت3، ت4، ت6، قبلي -1، قبلي صفر).",
-        "new": "10 فثبتت النتيجة المحلية «قبلي 1» في قبلي −1، وهي رجوع كل دليل للضرورة إلى الخلف (بالاستناد إلى ت3 وت4 وت6، وقانون التحويل في الخطوة 20 من البرهان المركزي، ونتيجة «قبلي صفر» المحلية في خطوتها 7)."
+        "new": "10 فثبتت النتيجة المحلية «قبلي 1» في قبلي −1، وهي رجوع كل دليل للضرورة إلى الخلف (الخطوة 8)."
       }
-    ]
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00699",
@@ -15442,7 +15445,7 @@
       {
         "run": 1,
         "old": "11 فثبت ق4 (بالاستناد إلى ق2).",
-        "new": "11 ثبتت الدرجة القوية في حساب المتتاليات الكلاسيكي من غير حصر ح وبقي موضع الالتزام المنطقي ظاهرا في ابقاء تال عند نقل النفي في قضية ١ بند ٤ وهو غير تعيين فرد قبل البرهنة (نتيجة من ٢ و٨ الى ١٠ وق٢ ١٥)"
+        "new": "11 ثبتت الدرجة القوية في حساب المتتاليات الكلاسيكي من غير حصر ح (الخطوة 10)، وبقي موضع الالتزام المنطقي ظاهرًا في إبقاء تالٍ عند نقل النفي (قضية 1، البند 4)، وهو غير تعيين فرد قبل البرهنة (ق2، الخطوة 15)."
       }
     ],
     "evidence": [
@@ -15455,10 +15458,13 @@
       "document:00650",
       "document:00657",
       "document:00660",
-      "formal/BookProofs.lean#lk_necessity_from_no_failure"
+      "formal/BookProofs.lean#lk_necessity_from_no_failure",
+      "document:00661",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تعيين مأخذ موجب ق٢ في إحالة الدرجة القوية مع حفظ سائر مطالب ق٤",
-    "dependent_review": "review/preliminaries-minus-one.md#بناء-الخطوة-٨-بالقطع-والرجوع"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00683",
@@ -25068,16 +25074,19 @@
       {
         "run": 1,
         "old": "2 إما أن يظهر ح في ق2، أو لا يظهر (حصر).",
-        "new": "2 نفصل بين كون ح مولّدًا لشاهد في خطوات بعينها وبين أن يكون كل طريق إلى الإثبات العام موقوفًا على قوة منطقية تعادل فصل طرفي الحكم. الأول يفحص بتتبع مادة الشاهد، والثاني بتعيين موضع إثبات الموجب (تقسيم جهة الاعتماد المدّعى، 1، وتعيين ح، ق2 الخطوة 15)."
+        "new": "2 نفصل بين كون ح مولّدًا لشاهد في خطوات بعينها وبين أن يكون كل طريق إلى الإثبات العام موقوفًا على قوة منطقية تعادل فصل طرفي الحكم (تقسيم جهة الاعتماد المدّعى في الخطوة 1). الأول يُفحص بتتبّع مادة الشاهد، والثاني بتعيين موضع إثبات الموجب (ق2، الخطوة 15)."
       }
     ],
     "evidence": [
       "document:00428",
       "document:00588",
-      "document:00651"
+      "document:00651",
+      "document:00652",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00653",
@@ -25088,14 +25097,17 @@
       {
         "run": 1,
         "old": "3 ق2 يأخذ س اعتباطيا (بالاستناد إلى ق2).",
-        "new": "3 في ق2 يؤخذ س اعتباطيًا داخل ج، وثبوت العضوية وحده هو المقدمة المتعلقة بتعيين المورد (خطوة، ق2 الخطوة 3)."
+        "new": "3 في ق2 يؤخذ س اعتباطيًا داخل ج، وثبوت العضوية وحده هو المقدمة المتعلقة بتعيين المورد (ق2، الخطوة 3)."
       }
     ],
     "evidence": [
-      "document:00576"
+      "document:00576",
+      "document:00653",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00654",
@@ -25106,15 +25118,18 @@
       {
         "run": 1,
         "old": "4 ثم يفرض نقيض ق في س (بالاستناد إلى ق2).",
-        "new": "4 ثم يضم رفع ق القاطع فرضًا إلى هذا المورد بجهته، وهو الفرض الذي يولّد فرع شاهد الفشل في الاختبار (خطوة، ق2 الخطوتان 4 و5)."
+        "new": "4 ثم يضم رفع ق القاطع فرضًا إلى هذا المورد بجهته (ق2، الخطوة 4)، وهو الفرض الذي يولّد فرع شاهد الفشل في الاختبار (ق2، الخطوة 5)."
       }
     ],
     "evidence": [
       "document:00577",
-      "document:00578"
+      "document:00578",
+      "document:00654",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00655",
@@ -25125,16 +25140,19 @@
       {
         "run": 1,
         "old": "5 ثم يستخرج شاهد الفشل الممنوع (بالاستناد إلى ق2).",
-        "new": "5 شاهد الفشل المثبت تحت هذا الفرض يعارض امتناع الشاهد الثابت في ق2 الخطوة 1، فموضع استخراج الشاهد تابع لإضافة الفرض مع العضوية (خطوة، ق2 الخطوات 1 و5 و6)."
+        "new": "5 شاهد الفشل المثبت تحت هذا الفرض يعارض امتناع الشاهد (ق2، الخطوة 6)، وموضع استخراج الشاهد تابع لإضافة الفرض مع العضوية (ق2، الخطوة 5)."
       }
     ],
     "evidence": [
       "document:00574",
       "document:00578",
-      "document:00579"
+      "document:00579",
+      "document:00655",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00656",
@@ -25145,15 +25163,18 @@
       {
         "run": 1,
         "old": "6 ثم يرد الفرض بالخلف (بالاستناد إلى ق2).",
-        "new": "6 فيرد فرض الرفع من تناقض ثبوت الشاهد وسلبه، ويثبت نفي النفي لكل مورد بطريق الأخذ الاعتباطي (نتيجة، ق2 الخطوتان 7 و9)."
+        "new": "6 فيرد فرض الرفع من تناقض ثبوت الشاهد وسلبه (ق2، الخطوة 7)، ويثبت نفي النفي لكل مورد بطريق الأخذ الاعتباطي (ق2، الخطوة 9)."
       }
     ],
     "evidence": [
       "document:00580",
-      "document:00582"
+      "document:00582",
+      "document:00656",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00657",
@@ -25164,7 +25185,7 @@
       {
         "run": 1,
         "old": "7 ثم يثبت ق في س (بالاستناد إلى ق2).",
-        "new": "7 هذا الرد جرى من الفرض نفسه وبمادة منع الشاهد، وحصر ح المتعلق بالتعيين المسبق زائد على هذا المسار، لأن الشاهد فيه مستخرج بعد إضافة الرفع (خطوة، 3 إلى 6، وق2 الخطوة 15)."
+        "new": "7 هذا الرد جرى من الفرض نفسه وبمادة منع الشاهد (الخطوة 6)، وحصر ح المتعلق بالتعيين المسبق زائد على هذا المسار، لأن الشاهد فيه مستخرج بعد إضافة الرفع (ق2، الخطوة 15)."
       }
     ],
     "evidence": [
@@ -25172,10 +25193,13 @@
       "document:00653",
       "document:00654",
       "document:00655",
-      "document:00656"
+      "document:00656",
+      "document:00657",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#إعادة-بناء-برهان-ق٢"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00658",
@@ -25186,7 +25210,7 @@
       {
         "run": 1,
         "old": "8 ثم يعمم على س (بالاستناد إلى ق2).",
-        "new": "8 يقوم رد الرفع على العضوية ومنع الشاهد ويقوم استخراج الموجب في حساب التوالي على القطعين المشتقين في قضية ١ واعمالهما في ق٢ ٨/٣ وفي فروع الاستقرار يقوم على الدليل الخاص بكل محمول (خطوة من ٣ الى ٧ وق٢ ٧ و٨)"
+        "new": "8 يقوم رد الرفع على العضوية ومنع الشاهد (ق2، الخطوة 7)، ويقوم استخراج الموجب في حساب التوالي على القطعين المشتقين في قضية 1 وإعمالهما في المورد (ق2، 8/3)، وفي فروع الاستقرار يقوم على الدليل الخاص بكل محمول (ق2، الخطوة 8)."
       }
     ],
     "evidence": [
@@ -25197,10 +25221,13 @@
       "document:00586",
       "document:00588",
       "document:00650",
-      "formal/BookProofs.lean#lk_necessity_from_no_failure"
+      "formal/BookProofs.lean#lk_necessity_from_no_failure",
+      "document:00658",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "استعادة ق4 عند ثبوت الاستقرار بيقين مستقل من مولد الشاهد",
-    "dependent_review": "review/preliminaries-minus-one.md#بناء-الخطوة-٨-بالقطع-والرجوع"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00659",
@@ -25211,7 +25238,7 @@
       {
         "run": 1,
         "old": "9 فلا يظهر ح في أي انتقال (بالاستناد إلى الخطوات 3 إلى 8).",
-        "new": "9 بناء الشاهد في 4 و5 يستوفي مساره من عضوية المورد وفرض الرفع وحدهما. فإذا ادُّعي أن تمام هذا البناء المعين يفتقر إلى شاهد مسبق يولده ح، بطل ذلك ببقاء نفس اشتقاقه من هاتين المقدمتين بعد إسقاط أي استعمال لح. وعموم موجب ق من القطع على نفي النفي بحسب ٨ (خطوة، 4 إلى 8، وق2 الخطوتان 4 و5)."
+        "new": "9 بناء الشاهد يستوفي مساره من عضوية المورد وفرض الرفع وحدهما (الخطوتان 4 و5). فإذا ادُّعي أن تمام هذا البناء المعين يفتقر إلى شاهد مسبق يولّده ح، بطل ذلك ببقاء اشتقاقه من هاتين المقدمتين بعد إسقاط أي استعمال لح (ق2، الخطوة 15). وعموم موجب ق من القطع على نفي النفي (الخطوة 8)."
       }
     ],
     "evidence": [
@@ -25221,10 +25248,13 @@
       "document:00655",
       "document:00656",
       "document:00657",
-      "formal/BookProofs.lean#lk_necessity_from_no_failure"
+      "formal/BookProofs.lean#lk_necessity_from_no_failure",
+      "document:00659",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#بناء-الخطوة-٨-بالقطع-والرجوع"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00660",
@@ -25235,17 +25265,20 @@
       {
         "run": 1,
         "old": "10 وهذا يخالف فرض الخطوة 1 (تناقض مع الخطوة 1).",
-        "new": "10 لو افتقر اشتقاق الدرجة القوية في هذا الحساب الى مولد للشاهد لتعطل بحذف ذلك المولد وقد اكتمل اشتقاقها باستعمال المورد الاعتباطي وبناء الشاهد تحت فرض الرفع ثم القطع والتعميم فبطل فرض الافتقار في ١ (نتيجة من ١ و٣ الى ٩ وق٢ ٨/٣ و٩)"
+        "new": "10 لو افتقر اشتقاق الدرجة القوية في هذا الحساب إلى مولّد للشاهد لتعطّل بحذف ذلك المولّد (الفرض في الخطوة 1)، وقد اكتمل بناء الشاهد باستعمال المورد الاعتباطي وفرض الرفع (الخطوة 9)، واكتمل اشتقاق الدرجة القوية بالقطع والتعميم (ق2، 8/3، والخطوة 9)، فبطل فرض الافتقار (الخطوات 1 و8 و9)."
       }
     ],
     "evidence": [
       "document:00657",
       "document:00658",
       "document:00659",
-      "formal/BookProofs.lean#lk_necessity_from_no_failure"
+      "formal/BookProofs.lean#lk_necessity_from_no_failure",
+      "document:00660",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "تدقيق الانتقال ومأخذه المباشر في قبلي −١ ق٢ وتوابعه مع حفظ منطوق الدعوى",
-    "dependent_review": "review/preliminaries-minus-one.md#بناء-الخطوة-٨-بالقطع-والرجوع"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00434",
@@ -26301,7 +26334,7 @@
       {
         "run": 1,
         "old": "2 إما أن تكون الصورتان: فرض نقيض المطلوب، ثم المحال، ثم رد الفرض، ثم المطلوب، أو تختلفان (حصر).",
-        "new": "2 محل المقابلة خاتمة البرهان المركزي من د المعطى. وفيها يفحص حفظ د في سياق فرض نقيض النتيجة، ثم استخراج المحال من د والنقيض، ثم رد الفرض واستبقاء النتيجة من د بعينه (تحرير محل الاختبار، ١ والبرهان المركزي ٧ إلى ١٥ وت٣ الخطوتان ٣ و٤)."
+        "new": "2 محل المقابلة خاتمة البرهان المركزي من د المعطى (الخطوة 1). وفيها يفحص حفظ د في سياق فرض نقيض النتيجة (البرهان المركزي، الخطوتان 5 و10)، ثم استخراج المحال من د والنقيض (البرهان المركزي، الخطوات 11 و12 و13)، ثم رد الفرض واستبقاء النتيجة من د بعينه (البرهان المركزي، الخطوتان 14 و15)، على مقتضى قاعدة الحذف واستبقاء الموجب (ت3، الخطوتان 3 و4)."
       }
     ],
     "evidence": [
@@ -26313,10 +26346,13 @@
       "document:00614",
       "document:00618",
       "document:00619",
-      "formal/BookProofs.lean#converted_proof_meets_t6"
+      "formal/BookProofs.lean#converted_proof_meets_t6",
+      "document:00633",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "ضبط الصورة التي تجري عليها مقارنة ت٣ بالبرهان المركزي",
-    "dependent_review": "review/preliminaries-minus-one.md#مقابلة-التحويل-والتأسيسية-والدور"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00636",
@@ -26327,7 +26363,7 @@
       {
         "run": 1,
         "old": "5 فيتعين التطابق (بالاستناد إلى الخطوتين 3 و4).",
-        "new": "5 د محفوظ قبل فتح الفرض في الخطوة ٥ وبعد إضافته في ١٠، ومن اجتماعه مع النقيض حصل المحال في ١٣، ووقع رد الفرض مع استبقاء د في ١٤ و١٥. فتطابقت مادة هذه الخاتمة وقاعدتها مع ت٣ (نتيجة، ٢ إلى ٤ وت٣ الخطوتان ٣ و٤ والبرهان المركزي ٥ و١٠ إلى ١٥)."
+        "new": "5 د محفوظ قبل فتح الفرض وبعد إضافته (البرهان المركزي، الخطوتان 5 و10)، ومن اجتماعه مع النقيض حصل المحال (البرهان المركزي، الخطوات 11 و12 و13)، ووقع رد الفرض مع استبقاء د (البرهان المركزي، الخطوتان 14 و15). فتطابقت مادة هذه الخاتمة وقاعدتها مع ت3 (الخطوتان 3 و4)."
       }
     ],
     "evidence": [
@@ -26341,10 +26377,13 @@
       "document:00633",
       "document:00634",
       "document:00635",
-      "formal/BookProofs.lean#converted_proof_meets_t6"
+      "formal/BookProofs.lean#converted_proof_meets_t6",
+      "document:00636",
+      "review/direct-citation-repair.md"
     ],
-    "inference_effect": "مطابقة ت٣ لعمليات التحويل الفعلية عند رد دعوى الاشتراك في الخاتمة",
-    "dependent_review": "review/preliminaries-minus-one.md#مقابلة-التحويل-والتأسيسية-والدور"
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:00380",
@@ -103634,6 +103673,126 @@
     ],
     "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
     "dependent_review": "review/w12-q9-branch-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00638",
+    "para_id": "497DEF45",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00638",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "7 فثبت قبلي صفر (بالاستناد إلى ت3، قبلي -1).",
+        "new": "7 فثبت قبلي صفر (الخطوتان 5 و6)."
+      }
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00640",
+    "para_id": "632C4026",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00640",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض د إثباتا لضرورة ق في ج (بالاستناد إلى ت4).",
+        "new": "1 لنفرض د إثباتًا لضرورة ق في ج (ت4)."
+      }
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00643",
+    "para_id": "59848A86",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00643",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "4 قبلي -1 يثبت لكل د من النوع نفسه تحويلا يحفظ النتيجة إلى صورة الخلف المحددة في ت3 (بالاستناد إلى قبلي -1، ت3).",
+        "new": "4 لكل د من النوع نفسه تحويل يحفظ النتيجة (البرهان المركزي، الخطوة 20) إلى صورة الخلف المحددة (قبلي صفر، الخطوة 7)."
+      }
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00644",
+    "para_id": "4CC322CD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00644",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "5 إذن د يرجع إلى الخلف (بالاستناد إلى ت6، قبلي -1).",
+        "new": "5 إذن د يرجع إلى الخلف (الخطوتان 3 و4)."
+      }
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00647",
+    "para_id": "393FE7C0",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00647",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "8 فكل إثبات للضرورة يرجع إلى الخلف (بالاستناد إلى الخطوات 1 إلى 7).",
+        "new": "8 فكل إثبات للضرورة يرجع إلى الخلف (الخطوتان 1 و7)."
+      }
+    ],
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:00651",
+    "para_id": "791B3BEB",
+    "status": "approved",
+    "kind": "proof_revision",
+    "evidence": [
+      "document:00651",
+      "review/direct-citation-repair.md"
+    ],
+    "inference_effect": "ضبط الإملاء والترقيم ووضع مستند كل انتقال في موضعه مع حفظ البرهان",
+    "dependent_review": "review/direct-citation-repair.md",
+    "runs": [
+      {
+        "run": 1,
+        "old": "1 لنفرض أن إعادة استخراج الضرورة من امتناع المثال المضاد تتوقف على حصر ح مولد للشاهد (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "1 لنفرض أن إعادة استخراج الضرورة من امتناع المثال المضاد تتوقف على حصر ح مولّد للشاهد (فرض الخلف لنقيض المطلوب)."
+      }
+    ],
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
