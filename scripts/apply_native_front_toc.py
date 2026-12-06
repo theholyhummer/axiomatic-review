@@ -39,16 +39,24 @@ def pack(raw,root,pages):
     by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
     # The deployed Arabic layout has two body paragraphs enclosing an
     # eight-row table. Fresh and already-native layouts use plain paragraphs.
-    oldtitle=by['700C6001'];last=by[f'{0x700C6000+len(LABELS)+2:08X}']
-    assert oldtitle.getparent() is body and last.getparent() is body
-    start=body.index(oldtitle);stop=body.index(last)
-    assert stop>start
+    oldtitle=by['700C6001']
+    assert oldtitle.getparent() is body
+    start=body.index(oldtitle)
+    target=by['68CE48BF'];assert target.getparent() is body
+    target_i=body.index(target);assert target_i>start
+    candidates=[p for p in list(body)[start+1:target_i]
+                if p.tag==W+'p' and p.find(W+'pPr/'+W+'sectPr') is not None]
+    assert len(candidates)==1,('front section carrier',len(candidates))
+    last=candidates[0];stop=body.index(last);assert stop>start
+    expected_last=f'{0x700C6000+len(LABELS)+2:08X}'
+    last.set(W14+'paraId',expected_last)
+    by[expected_last]=last
     existing=list(body)[start:stop+1]
     middle=existing[1:-1]
     if len(middle)==1 and middle[0].tag==W+'tbl':
         tbl=middle[0]
         rows=tbl.findall(W+'tr')
-        assert len(rows)==len(LABELS)-1,('legacy table rows',len(rows))
+        assert len(rows) in (len(LABELS)-2,len(LABELS)-1),('legacy table rows',len(rows))
         for i,(tr,(_,key,_)) in enumerate(zip(rows,LABELS[:-1]),3):
             cells=tr.findall(W+'tc')
             assert len(cells)==2
@@ -82,9 +90,18 @@ def pack(raw,root,pages):
     for k,attrs in [('spacing',{'before':'0','after':'0','line':'20','lineRule':'exact'}),('rPr',{})]:
         x=E.Element(W+k,{W+a:v for a,v in attrs.items()});pp.insert(len(pp)-1,x)
         if k=='rPr':E.SubElement(x,W+'sz',{W+'val':'2'});E.SubElement(x,W+'szCs',{W+'val':'2'})
-    # Mark the actual destinations, not a fabricated table of page numbers.
+    # Mark the actual destinations, migrating any newly introduced destination
+    # into an already deployed front index without touching paragraph text.
+    used={int(x.get(W+'id')) for x in root.iter(W+'bookmarkStart')}
+    next_bid=max(used,default=0)+1
     for pid,key,label in LABELS:
         p=by[pid];marks=[x for x in p.iter(W+'bookmarkStart') if x.get(W+'name')=='FrontIndex'+key]
+        if not marks:
+            bid=str(next_bid);next_bid+=1
+            begin=E.Element(W+'bookmarkStart',{W+'id':bid,W+'name':'FrontIndex'+key})
+            endmark=E.Element(W+'bookmarkEnd',{W+'id':bid})
+            pp=p.find(W+'pPr');at=p.index(pp)+1 if pp is not None else 0
+            p.insert(at,begin);p.append(endmark);marks=[begin]
         assert len(marks)==1,(pid,key)
         code=' TC "'+label+r'" \f F \l 1 '
         old=[x for x in p.iter(W+'instrText') if (x.text or '').strip()==code.strip()]
@@ -99,9 +116,15 @@ def write(path,pages):
     path=Path(path);tmp=path.with_suffix('.fronttoc.tmp')
     with ZipFile(path) as z:
         raw=z.read(DOC);root=E.fromstring(raw)
-        # For an already native index keep cached values until real pagination.
-        if not pages and any((x.text or '').strip()==CODE.strip() for x in root.iter(W+'instrText')):
-            print('Native preliminary TOC already present; cached results retained.');return
+        # Retain a deployed native index only when it already carries every
+        # current entry and destination. Older cached indexes are migrated.
+        tc=[x for x in root.iter(W+'instrText')
+            if (x.text or '').strip().startswith('TC "') and r'\f F' in (x.text or '')]
+        names={x.get(W+'name') for x in root.iter(W+'bookmarkStart')}
+        complete=(len(tc)==len(LABELS) and
+                  all('FrontIndex'+key in names for _,key,_ in LABELS))
+        if not pages and any((x.text or '').strip()==CODE.strip() for x in root.iter(W+'instrText')) and complete:
+            print('Native preliminary TOC already present and complete; cached results retained.');return
         old=E.fromstring(raw)
         new=pack(raw,root,pages)
         r=E.fromstring(new)
@@ -117,7 +140,17 @@ def write(path,pages):
         def original_tables(doc):
             return [E.tostring(t,with_tail=False) for t in doc.iter(W+'tbl') if not any((p.get(W14+'paraId') or '').startswith(('700C60','700C61')) for p in t.iter(W+'p'))]
         assert original_tables(old)==original_tables(r),'unrelated table changed'
-        for tag in (W+'bookmarkStart',W+'bookmarkEnd',W+'footnoteReference','{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath'):
+        old_starts=list(old.iter(W+'bookmarkStart'));new_starts=list(r.iter(W+'bookmarkStart'))
+        old_names={x.get(W+'name') for x in old_starts};new_names={x.get(W+'name') for x in new_starts}
+        required={'FrontIndex'+key for _,key,_ in LABELS}
+        assert old_names<=new_names and required<=new_names
+        assert new_names-old_names<=required
+        old_end_ids={x.get(W+'id') for x in old.iter(W+'bookmarkEnd')}
+        new_end_ids={x.get(W+'id') for x in r.iter(W+'bookmarkEnd')}
+        assert old_end_ids<=new_end_ids
+        for x in new_starts:
+            if x.get(W+'name') in required:assert x.get(W+'id') in new_end_ids
+        for tag in (W+'footnoteReference','{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath'):
             assert [E.tostring(x,with_tail=False) for x in old.iter(tag)]==[E.tostring(x,with_tail=False) for x in r.iter(tag)],tag
         settings=E.fromstring(z.read(SETTINGS));uf=settings.find(W+'updateFields')
         if uf is None:
