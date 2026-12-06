@@ -22863,3 +22863,154 @@ theorem d3_actual_eight_have_no_open_assumption (target : Prop) :
     material_prior_sound (recover_prior_from_clean_trace _ clean)⟩
 
 end WaslFasl.PreliminariesOneExactEvidence
+
+namespace WaslFasl.PreliminariesTwoBindingClosure
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit
+
+
+/-- The transfer presentation used in Qabli transition: one rule occurrence
+carries exactly all of the warrant sources used jointly in that transfer. -/
+def TransferRule {Node : Type} {Rule : Type}
+    (source : Rule → Node → Prop) (target : Rule → Node)
+    (premises : Node → Prop) (result : Node) : Prop :=
+  ∃ rule, target rule = result ∧ ∀ node, premises node ↔ source rule node
+
+/-- The joint warrant tree is exactly a derivation in the pre-foundational
+transition calculus. No foundational conclusion is used in this conversion. -/
+theorem joint_derivation_to_transition
+    {Node : Type} {Rule : Type}
+    {ground : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (proof : JointDerivation ground source target item) :
+    WaslFasl.PreliminariesFourTransition.General.Derivation
+      ground (TransferRule source target) item := by
+  induction proof with
+  | grounded basis =>
+      exact .initial basis
+  | transferred rule _ inherited =>
+      apply WaslFasl.PreliminariesFourTransition.General.Derivation.transition
+        (S := source rule)
+      · exact ⟨rule, rfl, fun _ => Iff.rfl⟩
+      · exact inherited
+
+/-- Conversely every transition-calculus derivation over the same presented
+transfer rules retains every source position and is a joint warrant tree. -/
+theorem transition_to_joint_derivation
+    {Node : Type} {Rule : Type}
+    {ground : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (proof : WaslFasl.PreliminariesFourTransition.General.Derivation
+      ground (TransferRule source target) item) :
+    JointDerivation ground source target item := by
+  exact WaslFasl.PreliminariesFourTransition.General.sound
+    (P := JointDerivation ground source target)
+    ⟨(fun _ basis => .grounded basis),
+      (fun premises result presented inherited => by
+        obtain ⟨rule, same, positions⟩ := presented
+        subst result
+        exact .transferred rule
+          (fun node member => inherited node ((positions node).mpr member)))⟩
+    proof
+
+/-- Semantic consequence in the complete warrant material and derivability in
+Qabli transition are extensionally the same statement for the transfer network. -/
+theorem joint_consequence_iff_transition_derivation
+    {Node : Type} {Rule : Type}
+    {ground : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node} :
+    JointConsequence ground source target item ↔
+      WaslFasl.PreliminariesFourTransition.General.Derivation
+        ground (TransferRule source target) item := by
+  constructor
+  · intro consequence
+    exact joint_derivation_to_transition
+      (joint_consequence_iff_derivation.mp consequence)
+  · intro derivation
+    exact joint_consequence_iff_derivation.mpr
+      (transition_to_joint_derivation derivation)
+
+/-- A right is used as demonstratively binding in its justificatory respect
+when it is actual and is forced by the complete direct-or-transferred material
+of that same respect. Direct material is exactly actual right without an
+incoming transfer in the indexed warrant network. -/
+def BindingEntitlement
+    {Node : Type} {Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node) (item : Node) : Prop :=
+  right item ∧
+    JointConsequence
+      (NonTransferredRight (JointLink source target) right)
+      source target item
+
+/-- The reductio can be displayed directly with the null profile. If every
+direct right is denied, that profile preserves all direct material vacuously.
+It also preserves every transfer rule because each transfer has an actual
+source position, so its all-sources antecedent is false in the null profile.
+Binding consequence would then force the target right in the null profile. -/
+theorem binding_entitlement_refutes_no_direct_right
+    {Node Rule : Type}
+    {right : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (binding : BindingEntitlement right source target item) :
+    ¬ (∀ node, ¬ NonTransferredRight (JointLink source target) right node) := by
+  intro noDirect
+  have targetInNull : False := binding.2 (fun _ => False)
+    (fun node direct => False.elim (noDirect node direct))
+    (fun rule allInputs => by
+      obtain ⟨input, member⟩ := nonemptyTransfer rule
+      exact False.elim (allInputs input member))
+  exact targetInNull
+
+/-- This is the bridge used by Qabli Two M8: a demonstratively binding right
+cannot be sustained by nonempty transfer rules alone. It reaches an actual
+nontransferred right in the same indexed justificatory network. -/
+theorem binding_entitlement_has_reaching_origin
+    {Node : Type} {Rule : Type}
+    {right : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (binding : BindingEntitlement right source target item) :
+    Rooted right (JointLink source target) item := by
+  obtain ⟨basis, direct, path⟩ :=
+    joint_consequence_has_reaching_ground nonemptyTransfer binding.2
+  exact ⟨basis, direct, path⟩
+
+/-- The original central conclusion of Qabli Two, restricted only by the
+original phrase "used in a demonstrative obligation", now represented by the
+prior semantics of binding use rather than by mere actual acceptance. -/
+theorem theorem_eight_for_binding_entitlements
+    {Node : Type} {Rule : Type}
+    (right : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node)
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input) :
+    CentralConclusion right
+      (BindingEntitlement right source target)
+      (JointLink source target) := by
+  intro item binding _
+  exact binding_entitlement_has_reaching_origin nonemptyTransfer binding
+
+/-- Negating the root while retaining the same complete material negates
+demonstrative binding itself. This is the reductio form used against the
+infinite-regress and coherentist branches. -/
+theorem no_origin_refutes_binding_entitlement
+    {Node : Type} {Rule : Type}
+    {right : Node → Prop} {source : Rule → Node → Prop}
+    {target : Rule → Node} {item : Node}
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (noOrigin : ¬ Rooted right (JointLink source target) item) :
+    ¬ BindingEntitlement right source target item := by
+  intro binding
+  exact noOrigin (binding_entitlement_has_reaching_origin nonemptyTransfer binding)
+
+#print axioms joint_derivation_to_transition
+#print axioms transition_to_joint_derivation
+#print axioms joint_consequence_iff_transition_derivation
+#print axioms binding_entitlement_refutes_no_direct_right
+#print axioms binding_entitlement_has_reaching_origin
+#print axioms theorem_eight_for_binding_entitlements
+#print axioms no_origin_refutes_binding_entitlement
+
+end WaslFasl.PreliminariesTwoBindingClosure
