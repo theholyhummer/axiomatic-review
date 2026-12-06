@@ -98178,12 +98178,12 @@
     "locator": "document:11761",
     "para_id": "669D6D21",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "connections_11_13_repair",
     "runs": [
       {
         "run": 1,
         "old": "اعتراض د: الحكم يخرج الظهور إلى الفعل: ",
-        "new": "اعتراض د الحكم يخرج الظهور الى الفعل. الجواب الحكم الخاص يتوقف بحسب ت1 وت2 على طرف ظاهر صالح للاسناد. فان جعل عين الحكم مقوما للطرف من الجهة التي يتوقف فيها عليه ثبت توقف كل واحد منهما على الاخر في عين جهة القوام وهو دور صارم ترده القضية 5 من غير حاجة الى منع مطلق التسلسل"
+        "new": "اعتراض د: الحكم يخرج الظهور الى الفعل. الجواب: الحكم الخاص يتوقف على طرف ظاهر ومنضبط بحسب 7 الى 18. فلو جعل نفس الحكم مخرجا لعين الظهور الذي هو شرط انعقاده لزم توقف متبادل صارم بين الحكم وشرطه في عين الجهة فترده القضية 5. اما فعل العقل السابق رتبة في التلقي والتمييز والتركيب وضبط الجهة فلا يتوقف على تمام الحكم بل هو ما به يتهيأ طرفه"
       },
       {
         "run": 2,
@@ -98199,10 +98199,12 @@
     "evidence": [
       "document:11761",
       "formal/ConnectionsElevenToFifteenAudit.lean",
-      "review/connections-eleven-to-fifteen-audit.md"
+      "review/connections-eleven-to-fifteen-audit.md",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98464,12 +98466,12 @@
     "locator": "document:11620",
     "para_id": "1AE89814",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "connections_11_13_repair",
     "runs": [
       {
         "run": 1,
         "old": "م5 لا اختصاص بلا مخصص في ",
-        "new": "م5 اذا اختلف حكمان مخصوصان مع حفظ موضوع المقارنة وجهتها ثبتت جهة تمييز في مادة الحكم والا ثبت الفرق وسلب ما به الفرق. هذا شرط تمييز حكمي بحسب القضية 2 ولا يثبت بذاته علة فاعلية ولا مخصصا وجوديا"
+        "new": "م5 لا اختصاص بلا مميز في عين الجهة. لنفرض تحقق فعل مخصوص لس دون ص مع تماثل جميع المواد العاملة في الجهة وعدم فرق بين الموردين. فان صدق اختصاص س فقد ثبت فرق في تحقق الفعل نفسه او في شرط من شروطه وهو المميز. وان لم يثبت فرق لم ينعقد اختصاص س دون ص. فثبوت الاختصاص مع سلب كل مميز يجمع ثبوت الفرق وسلبه في عين الجهة وهذا يخالف م1 والقضية 2"
       },
       {
         "run": 2,
@@ -98495,10 +98497,12 @@
     "evidence": [
       "document:11620",
       "formal/ConnectionsElevenToFifteenAudit.lean",
-      "review/connections-eleven-to-fifteen-audit.md"
+      "review/connections-eleven-to-fifteen-audit.md",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -98598,12 +98602,12 @@
     "locator": "document:11623",
     "para_id": "23C3F82E",
     "status": "approved",
-    "kind": "connections_11_15_universal_audit",
+    "kind": "connections_11_13_repair",
     "runs": [
       {
         "run": 1,
         "old": "م8 التسلسل والدور محال ",
-        "new": "م8 ما يدخل في تمام فعل ادراكي من جهة قوام ذلك الفعل لا يكون متاخرا عنه في عين جهة القوام. فاذا فرض تمام الفعل قبل ما به تمامه ثبت المتقوم قبل مقومه في الجهة نفسها بحسب تعريف الرتبة"
+        "new": "م8 الدور القوامي الصارم في عين الجهة محال واذا ادعي ان سلسلة بلا اصل هي تمام ما به القوام المنجز جرى عليها حكم القضية 5 اما مطلق الامتداد فلا يبطل لمجرد لا نهايته"
       },
       {
         "run": 2,
@@ -98619,10 +98623,12 @@
     "evidence": [
       "document:11623",
       "formal/ConnectionsElevenToFifteenAudit.lean",
-      "review/connections-eleven-to-fifteen-audit.md"
+      "review/connections-eleven-to-fifteen-audit.md",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
     ],
-    "inference_effect": "اصلاح الانتقالات مع حفظ الدعوى الكلية وتسجيل الفروع التي بقيت غير مبرهنة من غير تقييد",
-    "dependent_review": "review/connections-eleven-to-fifteen-audit.md",
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -100562,6 +100568,449 @@
     ],
     "inference_effect": "حفظ العناوين الكلية مع كشف الجسور الناقصة في الوصول 21 الى 25",
     "dependent_review": "review/connections-twenty-one-to-twenty-five-audit.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11573",
+    "para_id": "3C1FC955",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "وكل عبارة شرط الوجود في",
+        "new": "وكل عبارة شرط الوجود في الوصل 10 وما بعده تفصل بحسب الجهة فان كان المراد اصل وجود الذات فلا تجعل الهيولى شرطا له وان كان المراد تحقق القابل بما هو قابل للحد او الصورة او الحركة فشرطيتها في هذه الجهة هي التي برهنها القسم الثاني من الوصل 11 ثم يفصل هذا الوصل امكان الظهور عن امكان وجود الذات"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 10 وما بعده تُقرأ أولاً شرطيةً للطرف المحكوم به من جهة صلوح الحكم، ثم يحقق",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " 11 أن الهيولى شرط ظهور وتشخص لا شرط وجود الذات، ثم يحقق هذا الوصل أن الإمكان المحرر لا يدور على وجود الذات ولا على الظهور التام،",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": " وبالمقابل ",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": "على عدم تعين الحكم الوجودي أو العدمي لموضوع تحقق له الظهور الأدنى.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11573",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11944",
+    "para_id": "03E9D371",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "هناك دوما",
+        "new": "كل قابل بما هو قابل تبقى له قابلية ظهور ما دام قائما بجهة القبول ويبقى اصل الحركة بالاخـص بدوام تلك القابلية مع تعاقب الحركات المخصوصة"
+      },
+      {
+        "run": 2,
+        "old": " قابلية",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "ظهور / إنكشاف",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " دائم ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "أي حركة التي تختص بالقابل",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": " وضبط إسم الحركة لحركة أخص",
+        "new": ""
+      },
+      {
+        "run": 8,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11944",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11561",
+    "para_id": "5EE067C6",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الهيولي لم تعد شرط للتشخص أي وجود الموجود ",
+        "new": "الهيولى ليست شرطا لاصل وجود الذات من حيث هي موجودة وانما هي شرط لتمام ظهور ما يشتمل معقوله على القبول او الحركة وشرط لتعينه من جهة القبول والحد بحسب نتيجة الوصل 11"
+      },
+      {
+        "run": 2,
+        "old": "لكنها",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " أصبحت شرط لإظهاره فقط لأن إنتفاء كونها تشخصه لا ينفي كونه ضرورية لإظهاره من لازمة ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " ",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": "(لازمة الوصل / المُبرهنة ",
+        "new": ""
+      },
+      {
+        "run": 6,
+        "old": "11",
+        "new": ""
+      },
+      {
+        "run": 7,
+        "old": ")",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11561",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11231",
+    "para_id": "60C70253",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "89 الدور والتسلسل، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5)، إما بين الهيولى وصورة حدية لها أو بين ظهور الحركة الإجمالي وبرهان الهيولى أو بين ظهور الحركة التام والهيولى (حصر).",
+        "new": "89 دعوى الدور هنا اما بين الهيولى وصورة حدية لها على جهة توقف كل منهما في ظهورها التام على الاخرى في عين الجهة او بين الظهور الاجمالي للحركة وبرهان الهيولى او بين الظهور التام للحركة والهيولى ويختبر كل فرع بحسب اتحاد جهة التوقف لا بحسب مجرد طول السلسلة"
+      }
+    ],
+    "evidence": [
+      "document:11231",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11754",
+    "para_id": "5A6444E4",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض أ",
+        "new": "اعتراض ا: العقل اذا كان علة الظهور والظهور قائما بالعقل فهل يلزم ان يكون علة لنفسه. الجواب: نفصل جهة التوقف. وجود العقل لا يتوقف على فعل الظهور بحسب ت6 وت16. وفعل التمييز اذا جعل متوقفا على عين الظهور التام الذي لا يحصل الا به وقع توقف متبادل صارم في عين جهة القوام فترده القضية 5. اما توقف الظهور التام على فعل العقل فهو عين النتيجة المثبتة في 29 الى 38 ولا ينعكس منه توقف وجود العقل على الظهور"
+      },
+      {
+        "run": 2,
+        "old": ": العقل إذا كان علة الظهور والظهور قائم بالعقل لزم أن يكون علة لنفسه: ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": " لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فإما يتوقف وجود العقل على الظهور أو يتوقف فعل التمييز على الظهور الذي يخرجه أو يتوقف الظهور على فعل العقل (حصر) فالأول خارج الدعوى والثاني دور والتسلسل باطل لأن توالي التوقفات يستدعي حلقة لا متناهية بلا منتهى فتستحيل العلية ويستحيل تحقق أي منها (بالاستناد إلى م5) والثالث هو المطلوب.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11754",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:12061",
+    "para_id": "3DF2CC54",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ح: دوام أصل الحركة يلزم منه أفعال غير متناهية بالفعل: ",
+        "new": "اعتراض ح: دوام اصل الحركة يلزم منه افعال غير متناهية بالفعل. الجواب: اصل الحركة في ت12 وت14 صلوح رتبي لانتقال القابل من استعداد الى فعل مخصوص عند تعينه ولا يساوي حصول جميع الافعال. فانتقال كل استعداد مخصوص الى فعله لا يوجب اجتماع الافعال ولا يستخرج من دوام الاصل لا تناهي فعلي من غير مقدمة مستقلة"
+      },
+      {
+        "run": 2,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فإن ثبوت أصل القابلية يستلزم اجتماع كل الأفعال بالفعل (وهذا يخالف م11). وإن كان أصل الصلوح لا الفعل ثبت الدوام بلا اجتماع أفعال (بالاستناد إلى ت14).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:12061",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11235",
+    "para_id": "4FD34A99",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "93 اذن لا دور ولا تسلسل، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5)، في ظهور الهيولى التبعي اللزومي.",
+        "new": "93 اذن لا يثبت دور قوامي صارم في ظهور الهيولى التبعي اللزومي لان البرهان يثبتها بحذف البدائل من تحليل القبول ولا يجعل ظهور صورة حدية شرطا لظهورها في عين الجهة ولا يحتاج هذا الحكم الى منع كل تسلسل"
+      }
+    ],
+    "evidence": [
+      "document:11235",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11225",
+    "para_id": "5AE2AD77",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "83 لنفرض أن ظهور الهيولى في هذا البرهان يوجب دوراً وتسلسلاً، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5)، لأنها لا تظهر إلا بصورة والصورة لا تظهر إلا بها. (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "83 لنفرض ان ظهور الهيولى في هذا البرهان يتوقف قواميا على صورة حدية يتوقف ظهورها في عين الجهة على ظهور الهيولى نفسها فهذا توقف متبادل صارم في عين جهة القوام وهو الدور الممنوع في القضية 5 اما امتداد وسائط لا يدعى انه تمام قوام الظهور فلا يدخل في هذا الخلف"
+      }
+    ],
+    "evidence": [
+      "document:11225",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11300",
+    "para_id": "7941EAD6",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض ن: ظهور الهيولى يوجب دوراً وتسلسلاً، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5): ",
+        "new": "اعتراض ن: ظهور الهيولى يوجب دورا في الظهور. الجواب: لنفرض ان ظهورها التام يتوقف على صورة حدية يتوقف ظهورها في عين الجهة على ظهور الهيولى نفسها فهذا دور قوامي صارم ترده القضية 5. وظهورها في هذا البرهان اما بصورة حدية او بلا ظهور او بظهور تبعي لزومي حصر. الاول يعطيها تعينا نوعيا بالفعل فيخالف ت14 والثاني يبطل الحكم عليها بحسب ت4 وم4 والثالث يثبتها من تحليل القبول وحذف البدائل ولا يعيدها شرطا لنفس ظهورها في عين الجهة"
+      },
+      {
+        "run": 2,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لنفرض الدور والتسلسل، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5). (هذا هو فرض الخلف لنقيض المطلوب). فإن ظهورها إما بصورة حدية أو بلا ظهور أو بظهور تبعي لزومي (حصر). فالأول يعطيها تعيناً نوعياً بالفعل بحسب (وهذا يخالف ت14). والثاني يبطل الحكم عليها بحسب (بالاستناد إلى ت4، م4). والثالث يثبتها بحذف البدائل بلا دور ولا تسلسل، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11300",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11230",
+    "para_id": "28019BE9",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "88 لنفرض الدور والتسلسل، لأن توقف تمام الظهور على ما يتوقف تمام ظهوره عليه يقتضي التسلسل أيضاً وهو محال (بالاستناد إلى م5)، بعد هذا. (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "88 لنفرض التوقف المتبادل الصارم في عين جهة الظهور بين الهيولى وما يتوقف ظهورها عليه فهذا هو فرض الخلف في هذا الفرع بحسب القضية 5 ولا يتوقف البرهان على منع مطلق كل سلسلة"
+      }
+    ],
+    "evidence": [
+      "document:11230",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:12057",
+    "para_id": "5678B5E1",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "اعتراض د: القابلية الدائمة تجعل القابل غير محدود مطلقاً: ",
+        "new": "اعتراض د: القابلية الدائمة تجعل القابل غير محدود مطلقا. الجواب: الدوام المثبت في ت14 دوام اصل القابلية ما دام القابل قائما من جهة القبول. فاذا ثبت حد يرفع كل قبول في عين الجهة ارتفعت صفة القابل نفسها فيخالف م4 وم8. ولا ينتج من دوام اصل القابلية اجتماع افعال غير متناهية بالفعل"
+      },
+      {
+        "run": 2,
+        "old": "الجواب:",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب) فإن سلب الحد المانع عن القبول صار إثبات أفعال غير متناهية بالفعل (وهذا يخالف م11). وأن المراد سلب الحد المانع في جهة القبول ثبت (بالاستناد إلى ت8).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:12057",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11568",
+    "para_id": "7D829C1D",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "بناءً على ما تقرر في",
+        "new": "بناء على ما تقرر في الوصل 11 من افتراق الظهور عن اصل وجود الذات ومن كون الهيولى شرط تمام الظهور والتعين من جهة القبول والحد يضبط ما ورد في الوصول السابقة بحسب جهة الحكم ولا تحمل شرطية القبول على اصل وجود الذات"
+      },
+      {
+        "run": 2,
+        "old": " الوصل",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " 11 من افتراق الظهور عن التشخص، ومن كون الهيولى شرطاً سلبياً للظهور والتشخص من جهة القبول والحد لا شرطاً لوجود الذات من حيث هي، يُضبط ما ورد في ",
+        "new": ""
+      },
+      {
+        "run": 4,
+        "old": "الوصول",
+        "new": ""
+      },
+      {
+        "run": 5,
+        "old": " السابقة هكذا:",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11568",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:11955",
+    "para_id": "7686A7AF",
+    "status": "approved",
+    "kind": "connections_11_13_repair",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م9 الفعل المخصوص طرف تعين للنسبة الاستعدادية ولا يلزم فعله الخارجي حال الاستعداد وإثباته بالخلف: لنفرض أن طرف الاستعداد يجب أن يكون فعلاً خارجياً حاصلاً حال الاستعداد (هذا هو فرض الخلف لنقيض المطلوب) فإن الاستعداد لا يبقى استعداداً",
+        "new": "م9 الفعل المخصوص طرف تعين للنسبة الاستعدادية ولا يلزم فعله الخارجي حال الاستعداد. لان الاستعداد من حيث هو قوة يثبت الفعل طرفا لما ليس حاصلا بعد في عين الجهة بحسب ت6. فلو لزم حصول الفعل بالفعل من مجرد ثبوت الاستعداد اجتمع كونه غير حاصل من جهة القوة وحاصلا بالفعل من الجهة نفسها وهو خلف م1. ويكفي في طرفية الفعل تعينه في النسبة بحسب الوصل 12.5"
+      },
+      {
+        "run": 2,
+        "old": " عوضا عن ذلك ",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": "يصير فعلاً حاصلاً وإن لم يحصل الفعل الخارجي بطل كل استعداد (حصر) فيلزم استعداد ولا استعداد (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:11955",
+      "formal/ConnectionsElevenThirteenRepair.lean",
+      "review/connections-eleven-thirteen-repair.md"
+    ],
+    "inference_effect": "تصحيح جهة القبول والظهور والدور القوامي ومبدأ التمييز مع حفظ عموم الدعاوى",
+    "dependent_review": "review/connections-eleven-thirteen-repair.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
