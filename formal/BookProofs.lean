@@ -23447,3 +23447,41 @@ theorem generated_support_reaches_terminal_basis
 #print axioms generated_support_reaches_terminal_basis
 
 end WaslFasl.ChapterOneEarlyPropositions.Q7BearerFinal
+
+namespace WaslFasl.ChapterOneEarlyPropositions.Q9Final
+
+open WaslFasl.Q9QuantifiedReconstruction
+
+/--
+Exact representation of the admissible same-subject world domain gives an
+absence witness for that very subject.  Together with the actual world this
+supplies the two poles required by the modal conclusion.
+-/
+theorem exact_same_subject_representation_gives_both_poles
+    {Atom Individual Witness World Subject : Type}
+    (values : Witness → Atom → Prop)
+    (theory : Subject → Witness → Formula Atom Individual → Prop)
+    (present : World → Subject → Prop)
+    (pure : ∀ s i f, theory s i f → Pure f)
+    (representation : ∀ s r,
+      (∃ w, present w s ↔ r) ↔ ∃ i, Models (values i) r (theory s i))
+    (world : World) (subject : Subject) (actual : present world subject) :
+    (∃ w, present w subject) ∧ (∃ w, ¬ present w subject) := by
+  refine ⟨⟨world, actual⟩, ?_⟩
+  exact WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness
+    values theory present pure representation world subject
+
+/--
+Syntactic omission or conceptual non-occurrence alone cannot supply the
+negative pole: a condition can be absent from a definition and nevertheless
+hold in every state.
+-/
+theorem omission_alone_does_not_give_absence_witness :
+    ∃ (occursInDefinition : Prop) (holds : Bool → Prop),
+      ¬ occursInDefinition ∧ ∀ state, holds state :=
+  WaslFasl.ChapterOneEarlyPropositions.an_omitted_condition_can_still_hold_in_every_state
+
+#print axioms exact_same_subject_representation_gives_both_poles
+#print axioms omission_alone_does_not_give_absence_witness
+
+end WaslFasl.ChapterOneEarlyPropositions.Q9Final
