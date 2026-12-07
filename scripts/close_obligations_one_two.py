@@ -148,7 +148,9 @@ theorem total_profile_excludes_same_profile_alternative
     (m6 : ∀ w, ¬ effect w → ∃ i, determinant i ∧ ¬ holds w i)
     (same : SameProfile holds determinant actual alternative) :
     effect alternative := by
-  by_contra no
+  classical
+  apply Classical.byContradiction
+  intro no
   obtain ⟨i,hi,hmiss⟩ := m6 alternative no
   exact hmiss ((same i hi).mp (allActual i hi))
 
