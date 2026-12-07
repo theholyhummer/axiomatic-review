@@ -14,7 +14,6 @@ def key(heading):
     return h.replace("،",".")
 known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
- "24":["its second part depends on open W21 bearer persistence"],
  "26":["depends centrally on open W12 and W21 bridges"],
  "27.5":["depends on open W26 plus reopened Q7 terminal-bearer bridge"],
  "29":["depends on open W26 and reopened Q7 terminal-bearer bridge"],
@@ -31,6 +30,7 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "24":["ConnectionsTwentyTwoAndTwentyFourClosure.W24.type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable","ConnectionsTwentyTwoAndTwentyFourClosure.W24.an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key"],
  "12":["W12FullPremiseRepair.only_viable_existential_potency_is_appearance","W12FullPremiseRepair.intrinsic_existence_potency_is_blocked","W12FullPremiseRepair.external_existence_potency_is_blocked"],
  "21":["W21FullPremiseRepair.persistent_first_matter_from_w85_w9","W21FullPremiseRepair.achieved_act_removes_specific_readiness_not_base_capacity"],
  "22":["W22FullPremiseRepair.retained_first_matter_has_continuation_at_every_stage","W22FullPremiseRepair.retained_capacity_excludes_final_stop"],
