@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 3 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 0 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -26,11 +26,11 @@
 | 12.4 | 100 | 100 | 0 | 0 | 0 | positive_closed |  |
 | 12.5 | 82 | 82 | 0 | 0 | 0 | positive_closed |  |
 | 13 | 71 | 71 | 0 | 0 | 0 | positive_closed |  |
-| 14 | 354 | 354 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
+| 14 | 354 | 354 | 0 | 0 | 0 | positive_closed |  |
 | 14.5 | 114 | 114 | 0 | 0 | 0 | positive_closed |  |
-| 14.7 | 387 | 387 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
+| 14.7 | 387 | 387 | 0 | 0 | 0 | positive_closed |  |
 | 15 | 115 | 115 | 0 | 0 | 0 | positive_closed |  |
-| 16 | 75 | 75 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground ; open original Q5 regress claim is reference-reachable inside this scope |
+| 16 | 75 | 75 | 0 | 0 | 0 | positive_closed |  |
 | 17 | 149 | 149 | 0 | 0 | 0 | positive_closed |  |
 | 18 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
 | 19 | 152 | 152 | 0 | 0 | 0 | positive_closed |  |

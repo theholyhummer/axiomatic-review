@@ -368,12 +368,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W14BareActualityRepair.complete_actuality_refutes_uniform_existential_need",
+        "W14BareActualityRepair.a_distinct_actual_cause_can_exist_without_uniform_need"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "14.5",
@@ -404,12 +404,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W147JudgmentScopeRepair.no_positive_necessity_judgment_survives",
+        "W147JudgmentScopeRepair.negative_judgment_does_not_entail_positive_nonbeing"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "15",
@@ -440,12 +440,13 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W16ExplanatoryNeedRepair.form_cannot_constitutively_explain_flow",
+        "W16ExplanatoryNeedRepair.hyle_cannot_constitutively_explain_flow",
+        "W16ExplanatoryNeedRepair.intrinsic_flow_has_no_required_hylomorphic_or_bare_actuality_explanation"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "17",
@@ -848,9 +849,9 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 3,
+    "blocked_or_dependency_open": 0,
     "coverage_incomplete_without_known_blocker": 0,
-    "positive_closed": 44,
+    "positive_closed": 47,
     "positive_core_coverage_incomplete": 0,
     "coverage_complete_semantic_verdict_required": 0
   }
