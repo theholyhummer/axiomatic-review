@@ -800,11 +800,13 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on open W14"
+      "blockers": [],
+      "positive_evidence": [
+        "W33FullPremiseRepair.w33_full_title",
+        "W33FullPremiseRepair.distinct_flows_give_distinct_resource_essences",
+        "W33FullPremiseRepair.endless_succession_does_not_force_infinitely_many_types"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "34",
@@ -845,10 +847,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 10,
+    "blocked_or_dependency_open": 9,
     "coverage_incomplete_without_known_blocker": 0,
     "positive_closed": 20,
-    "positive_core_coverage_incomplete": 17,
+    "positive_core_coverage_incomplete": 18,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
