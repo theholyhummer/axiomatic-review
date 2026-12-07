@@ -2,31 +2,31 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 32 فجوة تغطية بلا مانع معروف مستقل 12 تغطية كاملة تحتاج حكما دلاليا موجبـا 3
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 33 فجوة تغطية بلا مانع معروف مستقل 11 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | -2 | 130 | 9 | 121 | 0 | 0 | coverage_incomplete |  |
 | -1 | 128 | 14 | 114 | 0 | 0 | blocked_or_dependency_open | EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one ; uses the reopened Q7.4 total-awareness independence bridge |
 | 0 | 139 | 17 | 122 | 0 | 1 | blocked_or_dependency_open | UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality ; open original Q5 regress claim is reference-reachable inside this scope |
-| 1 | 50 | 10 | 40 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
+| 1 | 50 | 10 | 40 | 0 | 0 | coverage_incomplete |  |
 | 2 | 110 | 19 | 91 | 0 | 0 | coverage_incomplete |  |
 | 3 | 38 | 10 | 28 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
-| 4 | 71 | 25 | 46 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
-| 5 | 118 | 118 | 0 | 0 | 0 | coverage_complete_semantic_verdict_required |  |
+| 4 | 71 | 25 | 46 | 0 | 0 | coverage_incomplete |  |
+| 5 | 118 | 118 | 0 | 0 | 0 | positive_closed |  |
 | 6 | 115 | 115 | 0 | 0 | 0 | blocked_or_dependency_open | W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground |
 | 6.5 | 25 | 25 | 0 | 0 | 0 | blocked_or_dependency_open | depends on the open W6 truth-to-ground bridge |
-| 7 | 105 | 105 | 0 | 0 | 0 | coverage_complete_semantic_verdict_required |  |
-| 8 | 65 | 65 | 0 | 0 | 0 | coverage_complete_semantic_verdict_required |  |
+| 7 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
+| 8 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
 | 8.5 | 321 | 321 | 0 | 0 | 0 | blocked_or_dependency_open | W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first |
 | 9 | 65 | 65 | 0 | 0 | 0 | blocked_or_dependency_open | depends on numerical uniqueness from open W8.5 |
 | 10 | 71 | 71 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle ; open original Q5 regress claim is reference-reachable inside this scope |
 | 11 | 167 | 10 | 157 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge |
-| 12 | 152 | 37 | 115 | 0 | 0 | coverage_incomplete |  |
+| 12 | 152 | 37 | 115 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency ; W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency |
 | 12.4 | 100 | 2 | 98 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 12.5 | 82 | 2 | 80 | 0 | 0 | coverage_incomplete |  |
-| 13 | 71 | 1 | 70 | 1 | 0 | coverage_incomplete |  |
-| 14 | 354 | 20 | 334 | 1 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent |
+| 13 | 71 | 1 | 70 | 0 | 0 | coverage_incomplete |  |
+| 14 | 354 | 20 | 334 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
 | 14.5 | 114 | 7 | 107 | 0 | 0 | coverage_incomplete |  |
 | 14.7 | 387 | 23 | 364 | 0 | 1 | blocked_or_dependency_open | UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
 | 15 | 115 | 25 | 90 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge ; open original Q5 regress claim is reference-reachable inside this scope |
@@ -37,7 +37,7 @@
 | 20 | 116 | 2 | 114 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 21 | 101 | 2 | 99 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
 | 21.5 | 99 | 1 | 98 | 0 | 0 | coverage_incomplete |  |
-| 22 | 85 | 4 | 81 | 1 | 0 | coverage_incomplete |  |
+| 22 | 85 | 4 | 81 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 23 | 62 | 5 | 57 | 0 | 0 | blocked_or_dependency_open | RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject |
 | 24 | 62 | 1 | 61 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 25 | 88 | 3 | 85 | 0 | 0 | blocked_or_dependency_open | ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent |
@@ -51,5 +51,5 @@
 | 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 32 | 129 | 0 | 129 | 0 | 1 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
 | 33 | 134 | 1 | 133 | 0 | 1 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
-| 34 | 104 | 0 | 104 | 0 | 0 | coverage_incomplete |  |
+| 34 | 104 | 0 | 104 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow |
 | 35 | 47 | 0 | 47 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |

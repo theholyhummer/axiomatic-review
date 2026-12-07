@@ -12,6 +12,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -29,6 +30,7 @@
         "EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one",
         "uses the reopened Q7.4 total-awareness independence bridge"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -46,6 +48,7 @@
         "UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -59,10 +62,9 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
-      ],
-      "status": "blocked_or_dependency_open"
+      "blockers": [],
+      "positive_evidence": [],
+      "status": "coverage_incomplete"
     },
     {
       "connection": "2",
@@ -76,6 +78,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -92,6 +95,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -105,10 +109,9 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
-      ],
-      "status": "blocked_or_dependency_open"
+      "blockers": [],
+      "positive_evidence": [],
+      "status": "coverage_incomplete"
     },
     {
       "connection": "5",
@@ -122,7 +125,11 @@
       "stale_regress": 0,
       "coverage_complete": true,
       "blockers": [],
-      "status": "coverage_complete_semantic_verdict_required"
+      "positive_evidence": [
+        "ConnectionsOneToFiveFinalClosure.W5.distinct_occurrences_have_separator",
+        "ConnectionsOneToFiveFinalClosure.W5.distinct_appearances_can_share_one_referent"
+      ],
+      "status": "positive_closed"
     },
     {
       "connection": "6",
@@ -138,6 +145,7 @@
       "blockers": [
         "W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -154,6 +162,7 @@
       "blockers": [
         "depends on the open W6 truth-to-ground bridge"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -168,7 +177,10 @@
       "stale_regress": 0,
       "coverage_complete": true,
       "blockers": [],
-      "status": "coverage_complete_semantic_verdict_required"
+      "positive_evidence": [
+        "ConnectionsFiveToTenFullCoverage.W7.capacity_does_not_entail_target_actuality"
+      ],
+      "status": "positive_closed"
     },
     {
       "connection": "8",
@@ -182,7 +194,10 @@
       "stale_regress": 0,
       "coverage_complete": true,
       "blockers": [],
-      "status": "coverage_complete_semantic_verdict_required"
+      "positive_evidence": [
+        "ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit"
+      ],
+      "status": "positive_closed"
     },
     {
       "connection": "8.5",
@@ -198,6 +213,7 @@
       "blockers": [
         "W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -214,6 +230,7 @@
       "blockers": [
         "depends on numerical uniqueness from open W8.5"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -231,6 +248,7 @@
         "UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -247,6 +265,7 @@
       "blockers": [
         "UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -260,8 +279,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [],
-      "status": "coverage_incomplete"
+      "blockers": [
+        "W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency",
+        "W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"
+      ],
+      "positive_evidence": [],
+      "status": "blocked_or_dependency_open"
     },
     {
       "connection": "12.4",
@@ -277,6 +300,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -291,6 +315,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -301,10 +326,11 @@
       "proof_steps": 71,
       "formal_mapped": 1,
       "missing_formal": 70,
-      "missing_reply": 1,
+      "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -315,12 +341,14 @@
       "proof_steps": 354,
       "formal_mapped": 20,
       "missing_formal": 334,
-      "missing_reply": 1,
+      "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent"
+        "UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent",
+        "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -335,6 +363,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -352,6 +381,7 @@
         "UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -369,6 +399,7 @@
         "UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -386,6 +417,7 @@
         "UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -400,6 +432,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -416,6 +449,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -430,6 +464,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -446,6 +481,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -463,6 +499,7 @@
         "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -477,6 +514,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -487,11 +525,14 @@
       "proof_steps": 85,
       "formal_mapped": 4,
       "missing_formal": 81,
-      "missing_reply": 1,
+      "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [],
-      "status": "coverage_incomplete"
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "positive_evidence": [],
+      "status": "blocked_or_dependency_open"
     },
     {
       "connection": "23",
@@ -507,6 +548,7 @@
       "blockers": [
         "RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -523,6 +565,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -539,6 +582,7 @@
       "blockers": [
         "ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -555,6 +599,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -569,6 +614,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
+      "positive_evidence": [],
       "status": "coverage_incomplete"
     },
     {
@@ -585,6 +631,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -602,6 +649,7 @@
         "RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -619,6 +667,7 @@
         "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -635,6 +684,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -651,6 +701,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -667,6 +718,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -683,6 +735,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -699,6 +752,7 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     },
     {
@@ -712,8 +766,11 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [],
-      "status": "coverage_incomplete"
+      "blockers": [
+        "W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow"
+      ],
+      "positive_evidence": [],
+      "status": "blocked_or_dependency_open"
     },
     {
       "connection": "35",
@@ -729,13 +786,16 @@
       "blockers": [
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
+      "positive_evidence": [],
       "status": "blocked_or_dependency_open"
     }
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 32,
-    "coverage_incomplete_without_known_blocker": 12,
-    "coverage_complete_semantic_verdict_required": 3
+    "blocked_or_dependency_open": 33,
+    "coverage_incomplete_without_known_blocker": 11,
+    "positive_closed": 3,
+    "positive_core_coverage_incomplete": 0,
+    "coverage_complete_semantic_verdict_required": 0
   }
 }
