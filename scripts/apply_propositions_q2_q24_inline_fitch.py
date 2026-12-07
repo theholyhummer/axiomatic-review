@@ -213,12 +213,12 @@ def set_p_format(p,depth,start_scope,end_scope):
     bd=pr.find(qw('pBdr'))
     if bd is not None:pr.remove(bd)
     if depth>0:
+        # Canonical inline Fitch rail: vertical scope rail only.
+        # Horizontal paragraph borders create boxed cells and are forbidden.
         bd=ET.SubElement(pr,qw('pBdr'))
-        right=ET.SubElement(bd,qw('right'));right.set(qw('val'),'single');right.set(qw('sz'),'5');right.set(qw('space'),'4');right.set(qw('color'),'666666')
-        if start_scope:
-            top=ET.SubElement(bd,qw('top'));top.set(qw('val'),'single');top.set(qw('sz'),'5');top.set(qw('space'),'2');top.set(qw('color'),'666666')
-        if end_scope:
-            bottom=ET.SubElement(bd,qw('bottom'));bottom.set(qw('val'),'single');bottom.set(qw('sz'),'5');bottom.set(qw('space'),'2');bottom.set(qw('color'),'666666')
+        right=ET.SubElement(bd,qw('right'))
+        right.set(qw('val'),'single');right.set(qw('sz'),'4')
+        right.set(qw('space'),'7');right.set(qw('color'),'777777')
 def numbered(p):return qf.step_num(text_of(p)) is not None
 def groups(body,start,end):
     out=[];g=[]
@@ -395,6 +395,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'scope_continuity_violations':0,'scope_map_verified':True,'nesting_repairs':nesting_repairs,'inline_scopes_suppressed':inline_scopes_suppressed,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation with parent continuity','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'scope_continuity_violations':0,'scope_map_verified':True,'nesting_repairs':nesting_repairs,'inline_scopes_suppressed':inline_scopes_suppressed,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'vertical paragraph right rails only plus indentation with parent continuity; no horizontal scope borders','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
