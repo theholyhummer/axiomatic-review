@@ -1,3 +1,5 @@
+> **منسوخ بالحكم الحالي**: اغلق شق التسلسل في ق5 بعد اشتقاق الاصل من تمام القوام المنجز في `formal/Q5CompleteGroundRepair.lean` من غير فرض حسن تاسيس جديد والحالة الحاكمة في `review/open-issues.md` و`review/all-connections-strict-status.json`
+
 # اعادة التدقيق الصارم لجذر القضية 5
 
 ## المنطوق
