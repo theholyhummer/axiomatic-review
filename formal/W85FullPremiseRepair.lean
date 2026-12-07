@@ -64,8 +64,10 @@ theorem dependent_first_divider_impossible
 theorem intrinsic_limit_impossible
     {Form : Type}
     (m : WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter Form) :
-    ¬ IntrinsicLimit m :=
-  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit m
+    ¬ IntrinsicLimit m := by
+  intro blocked
+  obtain ⟨form, admissible, rejected⟩ := blocked
+  exact rejected (m.acceptsEveryAdmissible form admissible)
 
 theorem distinction_evidence_impossible
     {Matter Divider Form : Type}
