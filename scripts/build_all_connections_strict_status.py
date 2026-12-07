@@ -14,8 +14,6 @@ def key(heading):
     return h.replace("،",".")
 known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
- "21":["depends on reopened Q7 terminal-bearer bridge"],
- "22":["its persistence-to-nontermination branch depends on open W21 bearer persistence"],
  "24":["its second part depends on open W21 bearer persistence"],
  "26":["depends centrally on open W12 and W21 bridges"],
  "27.5":["depends on open W26 plus reopened Q7 terminal-bearer bridge"],
@@ -34,6 +32,8 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "21":["W21FullPremiseRepair.persistent_first_matter_from_w85_w9","W21FullPremiseRepair.achieved_act_removes_specific_readiness_not_base_capacity"],
+ "22":["W22FullPremiseRepair.retained_first_matter_has_continuation_at_every_stage","W22FullPremiseRepair.retained_capacity_excludes_final_stop"],
  "20":["ConnectionTwentyFullClosure.fixed_profile_is_agent_independent","ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change"],
  "25":["ConnectionTwentyFiveFullClosure.every_current_cognition_has_an_immediate_vehicle","ConnectionTwentyFiveFullClosure.past_reference_does_not_remove_current_immediate_object"],
  "-1":["ConnectionMinusOneFullClosure.one_fixed_condition_has_universal_scope","ConnectionMinusOneFullClosure.distributed_witness_countermodel_does_not_refute_fixed_witness"],
@@ -73,7 +73,7 @@ for x in COV["scopes"]:
     if q.get("unqualified_q5_sources") and q.get("tainted_count",0) and k not in positive:
         blockers.append("open original Q5 regress claim is reference-reachable inside this scope")
     terminal_hits=deps.get("Q7.5",[])+deps.get("Q7.6",[])
-    if any(("ينتهي" in h.get("text","") and ("جوهر" in h.get("text","") or "حامل" in h.get("text",""))) or
+    if k not in positive and any(("ينتهي" in h.get("text","") and ("جوهر" in h.get("text","") or "حامل" in h.get("text",""))) or
            "حامل اخير" in h.get("text","") or "حامل أخير" in h.get("text","")
            for h in terminal_hits):
         blockers.append("uses the reopened Q7.5/Q7.6 terminal-bearer bridge")
