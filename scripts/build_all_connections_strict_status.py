@@ -14,12 +14,11 @@ def key(heading):
     h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
     return h.replace("،",".")
 known={
- 
- "14":["UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent"],
- "14.7":["UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent"],
- "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "14":["W14BareActualityRepair.complete_actuality_refutes_uniform_existential_need","W14BareActualityRepair.a_distinct_actual_cause_can_exist_without_uniform_need"],
+ "14.7":["W147JudgmentScopeRepair.no_positive_necessity_judgment_survives","W147JudgmentScopeRepair.negative_judgment_does_not_entail_positive_nonbeing"],
+ "16":["W16ExplanatoryNeedRepair.form_cannot_constitutively_explain_flow","W16ExplanatoryNeedRepair.hyle_cannot_constitutively_explain_flow","W16ExplanatoryNeedRepair.intrinsic_flow_has_no_required_hylomorphic_or_bare_actuality_explanation"],
  "29":["W29FullPremiseRepair.w29_full_title","W29FullPremiseRepair.terminal_bearer_is_not_used_in_w29_core"],
  "0":["W0FullPremiseRepair.w0_full_title","W0FullPremiseRepair.mental_and_external_personal_identity_is_impossible"],
  "10":["W10FullPremiseRepair.hyle_is_acceptance_condition_at_every_stage","W10FullPremiseRepair.one_numerical_hyle_conditions_the_whole_variable_domain"],
