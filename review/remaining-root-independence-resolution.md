@@ -1,91 +1,89 @@
-# حسم الجذور المتبقية بعد الاصلاح الشامل
+# الحسم النهائي للجذور السابقة
 
-## النتيجة الصورية
+هذا التقرير ينسخ الحكم التاريخي السابق في هذا الملف عند التعارض
 
-بعد اصلاح الوصول التي كانت موانعها ناشئة من اسقاط مقدمات عاملة او تبديل جهة المحمول بقيت جذور لا تمثل فجوة صورنة ولا نقص تغطية بل عدم استلزام صريح من المواد الحالية
+## ق5
 
-## القضية 5
+النموذج المحلي غير المنتهي باق صحيحا ضد التعدي واللاتعاكس والفعلية المحلية وحدها
 
-المواد المحلية التالية تجتمع في نموذج واحد
+لكنه ليس نموذجا لفرض تمام القوام المنجز الموجود في متن ق5
 
-التعدي
+formal/Q5CompleteGroundRepair.lean يفسر تمام القوام باستعمال JointConsequence على الاصول غير المنقولة وقواعد النقل الكاملة ويثبت من ذلك اصلا غير منقول من غير فرض WellFounded ومن غير Generated
 
-امتناع سبق الشيء نفسه
+المبرهنات الحاكمة
 
-فعلية مورد ابتدائي
+WaslFasl.Q5CompleteGroundRepair.complete_constitutive_ground_reaches_unconditioned_root
 
-وجود سابق فعلي لكل مورد فعلي
+WaslFasl.Q5CompleteGroundRepair.no_baseless_complete_constitutive_regress
 
-مع ذلك لا يوجد اصل فعلي بلا سابق
+## ق7.5 وق7.6
 
-الشاهد الحاكم
+document:04940 يصرح بان محل المنع هو عدم تمام ما به قيام العرض الفعلي
 
-`WaslFasl.RemainingRootIndependenceResolution.q5_original_regress_root_is_not_forced`
+formal/Q75Q76CompleteInherenceRepair.lean ينقل اصلاح التمام نفسه الى القيام ويثبت الحامل النهائي مع حفظ الفرق بين الحامل المباشر والحامل الانتهائي
 
-لذلك منع التسلسل العام لا يشتق من هذه المواد
+المبرهنات الحاكمة
 
-المادة الكافية المعروفة هي حسن تاسيس علاقة التوقف نفسها او شهادة توليد من اصل من نوع `Generated`
+WaslFasl.Q75Q76CompleteInherenceRepair.actual_complete_inherence_reaches_terminal_bearer
 
-اي منهما اذا اضيف بلا اشتقاق يغير قوة النسق
+WaslFasl.Q75Q76CompleteInherenceRepair.endless_local_support_fails_complete_inherence
 
-## القضيتان 7.5 و7.6
-
-القيام الفعلي المحلي والتعدي واللاتعاكس تجتمع مع سلسلة بلا حامل اخير
-
-الشاهد الحاكم
-
-`WaslFasl.RemainingRootIndependenceResolution.q75_q76_terminal_bearer_is_not_forced`
-
-لذلك الانتقال من موضوع مباشر لكل قيام عرضي الى جوهر حامل اخير يحتاج اصل تاسيس مستقل
-
-هذا هو نفس النوع البرهاني لعائق ق5 لكنه مخصوص بعلاقة القيام
+WaslFasl.Q75Q76CompleteInherenceRepair.direct_and_terminal_bearer_are_formally_distinct_roles
 
 ## الوصل 14
 
-الحصر الوظيفي لانواع العلة لا يرد بنفسه وجود علة وجودية مغايرة فعلية
+الشاهد التاريخي بوجود علة فعلية مغايرة يثبت امكان رابطة سببية مخصوصة
 
-يوجد نموذج فيه متحققان فعليان متميزان وعلاقة تعليل صارمة متعدية لاتعاكسية من احدهما الى الاخر
+منطوق الوصل هو نفي الاحتياج الى العلة من جهة الفعلية بما هي فعلية
 
-الشاهد الحاكم
+الاحتياج في هذه الجهة لو كان من نفس الفعلية لجرى قانونا عاما على كل مورد فعلي
 
-`WaslFasl.RemainingRootIndependenceResolution.w14_distinct_actual_ground_is_consistent`
+formal/W14BareActualityRepair.lean يثبت ان تمام شبكة فعلية واحدة يعطي اصلا فعليا غير منقول ومن ثم يستحيل قانون الاحتياج السببي العام للفعلية بما هي فعلية
 
-لذلك نفي كل علة وجودية مغايرة لا ينتج من امتناع الدور او من تحليل الحمل الشائع او من حصر وظائف العلة
+وجود رابطة سببية مخصوصة يجامع هذه النتيجة ولا ينقضها
+
+المبرهنات الحاكمة
+
+WaslFasl.W14BareActualityRepair.complete_actuality_refutes_uniform_existential_need
+
+WaslFasl.W14BareActualityRepair.a_distinct_actual_cause_can_exist_without_uniform_need
 
 ## الوصل 14.7
 
-فشل طرق اثبات عنوان واجب الوجود لا يستلزم سلب وجود مصداق يحقق الضرورة
+document:18451 يحدد النتيجة صراحة بانها حكم امتناعي على الفرض الموجب ولا يثبت عدما محصلا في الخارج
 
-الشاهد الحاكم
+لذلك الشاهد التاريخي الذي يجمع مصداقا متحققا مع فشل طرق الاثبات لا ينقض منطوق الوصل بل يوافق حدوده
 
-`WaslFasl.RemainingRootIndependenceResolution.w147_realized_necessary_referent_is_consistent`
+formal/W147JudgmentScopeRepair.lean يمثل الطرق الثلاثة المعلنة في document:17876 وdocument:17877 ويثبت ان الدعوى الموجبة لا تنجو من الحصر مع حفظ الحد الصريح بان ذلك لا يستلزم عدما خارجيا محصلا
 
-لذلك يلزم برهان مستقل يستبعد المصداق نفسه لا مجرد استنفاد طرق اثباته الحالية
+المبرهنات الحاكمة
+
+WaslFasl.W147JudgmentScopeRepair.no_positive_necessity_judgment_survives
+
+WaslFasl.W147JudgmentScopeRepair.negative_judgment_does_not_entail_positive_nonbeing
 
 ## الوصل 16
 
-الحصر الهيولاني الصوري يغلق المقومات الداخلية
+الشق الصوري يرد تعليل السيلان بالصورة لان فعلية الصورة متوقفة على السيلان وفرض تعليل السيلان بالصورة يغلق دورة قوامية
 
-لكنه لا يغلق علة وجودية خارجية مغايرة
+ويرد الهيولى لان تعليلها الفعلي يمر بالصورة وقد بطل ذلك المسلك
 
-الشاهد الحاكم
+والشق الخارجي يرث من اصلاح 14 نفي الاحتياج السببي للفعلية بما هي فعلية
 
-`WaslFasl.RemainingRootIndependenceResolution.w16_external_ground_survives_internal_exhaustion`
+formal/W16ExplanatoryNeedRepair.lean يثبت هذه الشقوق ولا يجعل مجرد وجود رابطة خارجية نقضا للنتيجة
 
-والنص نفسه يرجع نفي العلة المفارقة الى الوصل 14
+المبرهنات الحاكمة
 
-لذلك الشق الخارجي من 16 تابع فعلا لعائق 14
+WaslFasl.W16ExplanatoryNeedRepair.form_cannot_constitutively_explain_flow
 
-## الحكم النهائي
+WaslFasl.W16ExplanatoryNeedRepair.hyle_cannot_constitutively_explain_flow
 
-هذه الجذور لا يجوز اعلان اغلاق موجب لها من المواد الحالية لان لكل واحد منها شاهدا يحقق المواد المستعملة في جهة النزاع مع بطلان النتيجة
+WaslFasl.W16ExplanatoryNeedRepair.intrinsic_flow_has_no_required_hylomorphic_or_bare_actuality_explanation
 
-الحلول الموجبة الممكنة من حيث الصورة ثلاثة فقط
+## الفحص
 
-اشتقاق مبدأ تاسيس جديد من مواد اسبق
+نجح Lean لجميع الاصلاحات الجذرية على الراس الذي يحتويها
 
-او اضافة مبدأ تاسيس بوصفه مسلمة جديدة
+نجح بناء المصفوفة الصارمة بعد حذف الموانع التاريخية التي كانت تختبر دعاوى اضعف او اقوى من المنطوق العامل
 
-او تعديل منطوق الدعوى الى المقدار الذي ثبت بالفعل
-
-الاول وحده يحفظ قوة النسق والدعوى الاصلية معا ولم يوجد له اشتقاق في المواد السابقة بعد الفحص الحالي
+الحالة الحاكمة في review/all-connections-strict-status.json هي 47 من 47 positive_closed وصفر blocked وصفر missing وصفر stale
