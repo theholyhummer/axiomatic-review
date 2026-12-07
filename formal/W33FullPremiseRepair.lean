@@ -66,7 +66,7 @@ theorem next_has_different_type (n : Nat) :
   cases alternatingType n <;> intro h <;> exact nomatch h
 
 theorem succession_is_endless :
-    ∀ n, ∃ later, n < later := by
+    ∀ n : Nat, ∃ later : Nat, n < later := by
   intro n
   exact ⟨n + 1, Nat.lt_succ_self n⟩
 
