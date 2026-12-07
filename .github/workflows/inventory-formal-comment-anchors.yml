@@ -1,0 +1,37 @@
+name: Inventory formal comment anchors
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/inventory_formal_comment_anchors.py'
+      - '.github/workflows/inventory-formal-comment-anchors.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: formal-comment-anchor-inventory-main
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Build inventory
+        run: python3 scripts/inventory_formal_comment_anchors.py
+      - name: Save inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp review/formal-comment-anchor-inventory.json "$RUNNER_TEMP/report.json"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/report.json" review/formal-comment-anchor-inventory.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/formal-comment-anchor-inventory.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record formal comment anchor inventory"
+            git push origin HEAD:refs/heads/main
+          fi
