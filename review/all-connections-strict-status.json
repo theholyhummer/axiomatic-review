@@ -747,8 +747,11 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
-      "positive_evidence": [],
-      "status": "coverage_incomplete"
+      "positive_evidence": [
+        "W31FullPremiseRepair.w31_full_title",
+        "W31FullPremiseRepair.internal_analysis_presupposes_structural_system"
+      ],
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "31.5",
@@ -761,12 +764,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on open W31",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W315FullPremiseRepair.w315_full_title",
+        "W315FullPremiseRepair.role_prior_has_no_two_cycle"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "32",
@@ -842,10 +845,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 11,
-    "coverage_incomplete_without_known_blocker": 1,
+    "blocked_or_dependency_open": 10,
+    "coverage_incomplete_without_known_blocker": 0,
     "positive_closed": 20,
-    "positive_core_coverage_incomplete": 15,
+    "positive_core_coverage_incomplete": 17,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
