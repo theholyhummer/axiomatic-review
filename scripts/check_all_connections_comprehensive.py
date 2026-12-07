@@ -147,3 +147,5 @@ if report["failures"]:
 # audit trigger on main
 
 # strict q7 re-audit verification trigger
+
+# rerun after strict Lean integrity success
