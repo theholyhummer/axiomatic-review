@@ -28,11 +28,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionMinusOneFullClosure.one_fixed_condition_has_universal_scope",
+        "ConnectionMinusOneFullClosure.distributed_witness_countermodel_does_not_refute_fixed_witness"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "0",
@@ -510,12 +511,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionTwentyFullClosure.fixed_profile_is_agent_independent",
+        "ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "21",
@@ -618,11 +619,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionTwentyFiveFullClosure.every_current_cognition_has_an_immediate_vehicle",
+        "ConnectionTwentyFiveFullClosure.past_reference_does_not_remove_current_immediate_object"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "26",
@@ -835,10 +837,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 22,
+    "blocked_or_dependency_open": 19,
     "coverage_incomplete_without_known_blocker": 1,
     "positive_closed": 10,
-    "positive_core_coverage_incomplete": 14,
+    "positive_core_coverage_incomplete": 17,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
