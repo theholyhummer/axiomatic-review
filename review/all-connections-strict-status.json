@@ -452,17 +452,17 @@
       "start": 18798,
       "end": 19045,
       "proof_steps": 149,
-      "formal_mapped": 0,
-      "missing_formal": 149,
+      "formal_mapped": 149,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionsSeventeenToNineteenFullClosure.distinct_existences_give_distinct_broad_motion_occurrences",
         "ConnectionsSeventeenToNineteenFullClosure.sharing_a_motion_kind_does_not_identify_motion_occurrences"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "18",
@@ -489,17 +489,17 @@
       "start": 19233,
       "end": 19488,
       "proof_steps": 152,
-      "formal_mapped": 1,
-      "missing_formal": 151,
+      "formal_mapped": 152,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionsSeventeenToNineteenFullClosure.actuality_is_nonnegable_in_its_own_asserted_respect",
         "ConnectionsSeventeenToNineteenFullClosure.own_respect_nonnegability_does_not_assert_all_respects"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "20",
@@ -543,16 +543,16 @@
       "start": 19929,
       "end": 20108,
       "proof_steps": 99,
-      "formal_mapped": 1,
-      "missing_formal": 98,
+      "formal_mapped": 99,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionTwentyOneHalfFullClosure.appearance_potency_and_existential_actuality_are_compatible"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "22",
@@ -637,11 +637,13 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends centrally on open W12 and W21 bridges"
+      "blockers": [],
+      "positive_evidence": [
+        "W26FullPremiseRepair.w26_full_title",
+        "W26FullPremiseRepair.disclosure_cannot_be_absolutely_removed",
+        "W26FullPremiseRepair.appearance_unity_preserves_distinct_flows"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "27",
@@ -670,7 +672,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W26 plus reopened Q7 terminal-bearer bridge"
+        "depends on reopened Q7 terminal-bearer bridge"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -681,17 +683,17 @@
       "start": 21715,
       "end": 21966,
       "proof_steps": 119,
-      "formal_mapped": 11,
-      "missing_formal": 108,
+      "formal_mapped": 119,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W28W32W35StrictClosure.W28.noncontradiction_is_a_structural_condition_of_any_asserted_content",
         "W28W32W35StrictClosure.W28.structural_status_does_not_require_denial_of_external_origin"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "29",
@@ -705,7 +707,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W26 and reopened Q7 terminal-bearer bridge",
+        "depends on reopened Q7 terminal-bearer bridge",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
       "positive_evidence": [],
@@ -722,11 +724,9 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on open W26"
-      ],
+      "blockers": [],
       "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "coverage_incomplete"
     },
     {
       "connection": "31",
@@ -757,7 +757,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W26 W30 and W31",
+        "depends on open W30 and W31",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -793,7 +793,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W14 W22 and W26"
+        "depends on open W14"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -837,10 +837,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 15,
-    "coverage_incomplete_without_known_blocker": 1,
-    "positive_closed": 16,
-    "positive_core_coverage_incomplete": 15,
+    "blocked_or_dependency_open": 13,
+    "coverage_incomplete_without_known_blocker": 2,
+    "positive_closed": 20,
+    "positive_core_coverage_incomplete": 12,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
