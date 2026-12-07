@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 33 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 30 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -44,12 +44,12 @@
 | 26 | 180 | 0 | 180 | 0 | 1 | blocked_or_dependency_open | depends centrally on open W12 W21 and W23 bridges ; open original Q5 regress claim is reference-reachable inside this scope |
 | 27 | 118 | 0 | 118 | 0 | 0 | blocked_or_dependency_open | depends centrally on the open W23 fixed-subject bridge |
 | 27.5 | 195 | 0 | 195 | 0 | 1 | blocked_or_dependency_open | depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge ; open original Q5 regress claim is reference-reachable inside this scope |
-| 28 | 119 | 11 | 108 | 0 | 1 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
+| 28 | 119 | 11 | 108 | 0 | 1 | positive_core_coverage_incomplete |  |
 | 29 | 192 | 0 | 192 | 0 | 1 | blocked_or_dependency_open | depends on open W6 W23 W26 and reopened Q7 terminal-bearer bridge ; open original Q5 regress claim is reference-reachable inside this scope ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
 | 30 | 91 | 0 | 91 | 0 | 1 | blocked_or_dependency_open | depends on open W6 and W26 ; open original Q5 regress claim is reference-reachable inside this scope |
 | 31 | 110 | 0 | 110 | 0 | 1 | blocked_or_dependency_open | depends on open W30 for its pattern/necessity construction ; open original Q5 regress claim is reference-reachable inside this scope |
 | 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W26 W30 and W31 ; open original Q5 regress claim is reference-reachable inside this scope |
-| 32 | 129 | 0 | 129 | 0 | 1 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
+| 32 | 129 | 0 | 129 | 0 | 1 | positive_core_coverage_incomplete |  |
 | 33 | 134 | 1 | 133 | 0 | 1 | blocked_or_dependency_open | depends on open W6 W14 W22 and W26 ; open original Q5 regress claim is reference-reachable inside this scope |
 | 34 | 104 | 0 | 104 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow |
-| 35 | 47 | 0 | 47 | 0 | 0 | blocked_or_dependency_open | open original Q5 regress claim is reference-reachable inside this scope |
+| 35 | 47 | 0 | 47 | 0 | 0 | positive_core_coverage_incomplete |  |

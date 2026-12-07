@@ -685,11 +685,12 @@
       "missing_reply": 0,
       "stale_regress": 1,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W28W32W35StrictClosure.W28.noncontradiction_is_a_structural_condition_of_any_asserted_content",
+        "W28W32W35StrictClosure.W28.structural_status_does_not_require_denial_of_external_origin"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "29",
@@ -775,11 +776,12 @@
       "missing_reply": 0,
       "stale_regress": 1,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W28W32W35StrictClosure.W32.intellectual_appearance_need_not_require_sense",
+        "W28W32W35StrictClosure.W32.sensory_occurrence_alone_does_not_entail_intellectual_discrimination"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "33",
@@ -827,19 +829,20 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W28W32W35StrictClosure.W35.practical_success_does_not_entail_theoretical_truth",
+        "W28W32W35StrictClosure.W35.one_successful_rule_can_leave_two_interpretations_underdetermined"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     }
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 33,
+    "blocked_or_dependency_open": 30,
     "coverage_incomplete_without_known_blocker": 0,
     "positive_closed": 3,
-    "positive_core_coverage_incomplete": 11,
+    "positive_core_coverage_incomplete": 14,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
