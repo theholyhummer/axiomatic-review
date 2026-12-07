@@ -1,0 +1,108 @@
+name: Close obligations one and two
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/close-obligations-one-two.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: close-obligations-one-two-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-commit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply closure migration
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/close_obligations_one_two.py
+          python3 scripts/close_obligations_one_two.py
+
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+
+      - name: Verify source ledger Word and Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/check_corpus.py source/r2.docx data
+          python3 - <<'PY'
+          import json,sys
+          from zipfile import ZipFile
+          sys.path.insert(0,'scripts')
+          from apply_verified_edits import DOCUMENT,apply_edits
+          edits=json.loads(open('edits/approved.json',encoding='utf-8').read())
+          with ZipFile('source/r2.docx') as z:
+              revised=apply_edits(z.read(DOCUMENT),edits)
+          assert revised and b'w:document' in revised
+          print('Verified approved ledger against preserved source Word XML.')
+          PY
+          python3 scripts/compile_review_ledger.py .
+          sh formal/check.sh | tee review/obligations-first-five-reassessment-verification.txt
+
+      - name: Verify edited Word anchors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          w14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          expected={
+            '66B2F7E6':'النسبة بما هي نسبة تتقوم بطرفين',
+            '18892F73':'الإعادة العددية بعد الانعدام التام ممتنعة',
+            '0B61F2B7':'فكون الجهة مباشرة لا يفتح قسما رابعا',
+            '3A90F1F2':'وجود العلاقة من حيث هو علاقة ممكن',
+            '34E25652':'ينتج الخلق اللاحق مثلا جديدا لا عين الشخص',
+            '1B65E3D1':'لا يحتاج البرهان إلى منع كل سلسلة غير منتهية',
+            '688F796B':'ولنجمع في ج كل جهة فعلية',
+            '3CBEDD8D':'ملف تخصيص فعلي ج',
+            '4C99E481':'وسائر ما يتوقف عليه تعين الفعل ملفا تاما',
+          }
+          with ZipFile('edits/r2-reviewed.docx') as z:
+              root=ET.fromstring(z.read('word/document.xml'))
+          found={}
+          for p in root.iter(w+'p'):
+              pid=p.get(w14+'paraId')
+              if pid in expected:
+                  found[pid]=''.join(t.text or '' for t in p.iter(w+'t'))
+          assert set(expected)<=set(found), set(expected)-set(found)
+          for pid,needle in expected.items():
+              assert needle in found[pid], (pid,found[pid])
+          print('Verified final closure anchors for obligations 1 and 2.')
+          PY
+
+      - name: Commit verified closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add --             edits/approved.json edits/r2-reviewed.docx             formal/ObligationsFirstFiveReassessment.lean formal/scope.tsv             review/obligations-full-closure-scope.tsv             review/obligations-first-five-reassessment.md             review/open-issues.md review/REVISION-PLAN.md review/CONTINUATION.md review/accepted-edits.md             review/proof-steps.tsv review/scope-inventory.tsv             review/obligations-first-five-reassessment-verification.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Close obligations 1 and 2 at original scope"
+          git push origin HEAD:refs/heads/main
