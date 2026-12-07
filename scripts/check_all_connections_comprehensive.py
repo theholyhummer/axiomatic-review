@@ -119,6 +119,14 @@ report["summary"]={
 }
 OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps(report["summary"],ensure_ascii=False))
+for f in report["failures"]:
+    print(json.dumps({
+      "scope":f["scope"],"heading":f["heading"],
+      "missing_formal_count":len(f["missing_formal_anchors"]),
+      "missing_formal_first":f["missing_formal_anchors"][:20],
+      "missing_reply":f["missing_reply"],
+      "stale_regress_formulas":f["stale_regress_formulas"]
+    },ensure_ascii=False))
 if report["failures"]:
     sys.exit(2)
 
