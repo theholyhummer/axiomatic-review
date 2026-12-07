@@ -113,7 +113,13 @@ def references(s):
     t=norm(s)
     out=set()
     for m in re.finditer(r'الخطو(?:ة|تين|ات)\s+([0-9]+(?:\s*(?:،|,|و|الى|إلى|–|-)\s*[0-9]+)*)',t):
-        out.update(int(x) for x in re.findall(r'\d+',m.group(1)))
+        chunk=m.group(1)
+        vals=[int(x) for x in re.findall(r'\d+',chunk)]
+        out.update(vals)
+        if len(vals)==2 and re.search(r'(?:الى|إلى|–|-)',chunk):
+            a,b=vals
+            if a<=b and b-a<=300:
+                out.update(range(a,b+1))
     for m in re.finditer(r'(?:فرض|نفي|سلب)\s+(?:في\s+)?(?:الخطوة\s+)?([0-9]+)',t):
         out.add(int(m.group(1)))
     # bare references in compact source annotations such as "(فرض، 12)"
@@ -165,7 +171,7 @@ def candidate_lines(lines):
         elif kind=='local':
             anns=self_annotations(s)
             plain_root=(
-              parent is None and
+              n==lines[0]['n'] and parent is None and
               any(a=='فرض' or a.startswith('فرض لتعيين') or a.startswith('فرض مورد') or a.startswith('فرض مادة الرجوع') for a in anns)
             )
             ck='root' if plain_root else 'local'
@@ -207,6 +213,19 @@ def conclusionish(s):
 
 def interval_cross(a,b,c,d):
     return (a<c<b<d) or (c<a<d<b)
+
+def dependency_closure(lines):
+    deps={}
+    known={}
+    nums={x['n'] for x in lines}
+    for x in lines:
+        direct={r for r in references(x['text']) if r in nums and r<x['n']}
+        full=set(direct)
+        for r in direct:
+            full.update(known.get(r,set()))
+        known[x['n']]=full
+        deps[x['n']]=full
+    return deps
 
 def infer_scopes(lines, group_pid):
     byn={x['n']:x for x in lines}
@@ -287,9 +306,26 @@ def infer_scopes(lines, group_pid):
                 ends[c['n']]=d['n'];reasons[c['n']]=f'next-independent-block@{d["n"]}'
                 break
 
-    # 6. Strong assumptions can close at the final synthesis when no explicit
-    #    discharge wording is present.
+    # 6. Dependency-driven closure for later local/test assumptions.
+    # A later explicit assumption is not silently promoted to a root premise.
+    depmap=dependency_closure(lines)
     final=lines[-1]
+    for c in temp:
+        if c['n'] in ends:continue
+        a=c['n']
+        dependent=[x['n'] for x in lines if x['n']>a and a in depmap.get(x['n'],set())]
+        if not dependent:continue
+        last=max(dependent)
+        after=[x for x in lines if x['n']>last]
+        exit_line=next((x for x in after if conclusionish(x['text']) or x['partition'] or
+                        any(d['n']==x['n'] for d in temp)),None)
+        if exit_line is not None:
+            ends[a]=exit_line['n'];reasons[a]=f'dependency-exit@{exit_line["n"]}'
+        elif last<final['n']:
+            ends[a]=last+1;reasons[a]=f'dependency-last@{last}'
+ 
+    # 7. Strong assumptions can close at the final synthesis when no explicit
+    #    discharge wording is present.
     for c in temp:
         if c['n'] in ends:continue
         if c['kind']=='strong' and final['n']>c['n'] and conclusionish(final['text']):
@@ -329,6 +365,11 @@ def infer_scopes(lines, group_pid):
       'unresolved':[c['n'] for c in unresolved],
       'reasons':{str(k):v for k,v in sorted(reasons.items())},
       'crossing':crossing,
+      'structural_markers':[
+          x['n'] for x in lines
+          if starts_assumption(x['text']) or assumption_annotation_kind(x['text']) is not None
+             or x['partition'] or close_info(x['text'])[0] or contradiction(x['text'])
+      ],
     }
 
 def set_border(tc, side, val='single', sz='9', color='000000'):
@@ -535,6 +576,10 @@ def make_table(group,width,audit):
     audit.append({
       'first_anchor':pid(group[0]),'last_anchor':pid(group[-1]),'steps':len(group),
       'intervals':[list(x) for x in intervals],'max_depth':maxdepth,'scope_meta':meta,
+      'active_scopes_by_line':[
+          {'n':x['n'],'active':[[a,b] for a,b in intervals if a<=x['n']<b]}
+          for x in lines
+      ],
       'diagnostic_lines':[{'n':x['n'],'text':x['text']} for x in lines]
           if meta['unresolved'] or meta['crossing'] else [],
       'original_text_sha256':hashlib.sha256('\n'.join(originals).encode()).hexdigest()
@@ -587,6 +632,11 @@ def main():
     intervals=sum(len(x['intervals']) for x in audit)
     unresolved=sum(len(x['scope_meta']['unresolved']) for x in audit)
     crossing=sum(len(x['scope_meta']['crossing']) for x in audit)
+    suspicious_zero=[
+      x['first_anchor'] for x in audit
+      if not x['intervals'] and x['scope_meta'].get('structural_markers')
+      and any(n not in x['scope_meta'].get('roots',[]) for n in x['scope_meta']['structural_markers'])
+    ]
     report={
       'input':str(args.input),'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
       'range':{'start_para_id':START_PID,'end_para_id':END_PID},
@@ -596,18 +646,21 @@ def main():
       'groups_with_scopes':sum(bool(x['intervals']) for x in audit),
       'max_depth':max([x['max_depth'] for x in audit] or [0]),
       'unresolved_temporary_assumptions':unresolved,'crossing_scope_pairs':crossing,
+      'suspicious_zero_scope_groups':suspicious_zero,
+      'lines_inside_one_or_more_scopes':sum(
+          sum(1 for row in x['active_scopes_by_line'] if row['active']) for x in audit),
       'literal_step_text_preserved':True,'non_document_parts_preserved':True,
       'sample_inserted':False,'groups':audit,
     }
     args.audit.parent.mkdir(parents=True,exist_ok=True)
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    if unresolved or crossing:
+    if unresolved or crossing or suspicious_zero:
         bad=[{'first_anchor':x['first_anchor'],
               'unresolved':x['scope_meta']['unresolved'],
               'crossing':x['scope_meta']['crossing']} for x in audit
              if x['scope_meta']['unresolved'] or x['scope_meta']['crossing']]
         print(json.dumps({'completeness_failure':bad},ensure_ascii=False))
-        raise ValueError(f'Fitch completeness failure unresolved={unresolved} crossing={crossing}')
+        raise ValueError(f'Fitch completeness failure unresolved={unresolved} crossing={crossing} suspicious_zero={len(suspicious_zero)}')
 
     outxml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
     args.output.parent.mkdir(parents=True,exist_ok=True)
