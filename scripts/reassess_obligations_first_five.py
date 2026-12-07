@@ -158,9 +158,9 @@ theorem obligation4_internal_denial_is_inconsistent
   decisive b (internal b) (consequence b)
 
 theorem obligation5_attribute_nonselfstanding_conflicts_with_denial
-    {A : Type} (standsByItself : A → Prop) (attribute : A)
-    (standingBySubject : ¬ standsByItself attribute)
-    (deniesAllNonIndependence : ¬ (¬ standsByItself attribute)) :
+    {A : Type} (standsByItself : A → Prop) (attr : A)
+    (standingBySubject : ¬ standsByItself attr)
+    (deniesAllNonIndependence : ¬ (¬ standsByItself attr)) :
     False :=
   deniesAllNonIndependence standingBySubject
 
