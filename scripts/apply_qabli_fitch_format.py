@@ -533,6 +533,8 @@ def make_table(group,width,audit):
     audit.append({
       'first_anchor':pid(group[0]),'last_anchor':pid(group[-1]),'steps':len(group),
       'intervals':[list(x) for x in intervals],'max_depth':maxdepth,'scope_meta':meta,
+      'diagnostic_lines':[{'n':x['n'],'text':x['text']} for x in lines]
+          if meta['unresolved'] or meta['crossing'] else [],
       'original_text_sha256':hashlib.sha256('\n'.join(originals).encode()).hexdigest()
     })
     return tbl
