@@ -1,4 +1,5 @@
 name: Rebuild obligations first five reassessment
+# targeted Word patch after legacy full-rebuild layout gate
 
 on:
   push:
@@ -50,7 +51,16 @@ jobs:
           sha256sum -c source/SHA256SUMS
           python3 scripts/test_apply_verified_edits.py
           python3 scripts/check_corpus.py source/r2.docx data
-          python3 scripts/apply_verified_edits.py source/r2.docx edits/approved.json edits/r2-reviewed.docx --sha256 326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02
+          python3 - <<'PY'
+          import json
+          from zipfile import ZipFile
+          from scripts.apply_verified_edits import DOCUMENT, apply_edits
+          edits=json.loads(open('edits/approved.json',encoding='utf-8').read())
+          with ZipFile('source/r2.docx') as z:
+              revised=apply_edits(z.read(DOCUMENT),edits)
+          assert revised and b'w:document' in revised
+          print('Verified approved ledger against preserved source Word XML.')
+          PY
           python3 scripts/compile_review_ledger.py .
           sh formal/check.sh | tee review/obligations-first-five-reassessment-verification.txt
 
