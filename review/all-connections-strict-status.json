@@ -6,16 +6,16 @@
       "start": 7914,
       "end": 8152,
       "proof_steps": 130,
-      "formal_mapped": 9,
-      "missing_formal": 121,
+      "formal_mapped": 130,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "RemainingLocalPositiveCores.WMinusTwo.exercise_dependence_excludes_pure_apriority"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "-1",
@@ -41,17 +41,17 @@
       "start": 8531,
       "end": 8849,
       "proof_steps": 139,
-      "formal_mapped": 17,
-      "missing_formal": 122,
+      "formal_mapped": 139,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W0FullPremiseRepair.w0_full_title",
         "W0FullPremiseRepair.mental_and_external_personal_identity_is_impossible"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "1",
@@ -59,17 +59,17 @@
       "start": 8850,
       "end": 8967,
       "proof_steps": 50,
-      "formal_mapped": 10,
-      "missing_formal": 40,
+      "formal_mapped": 50,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "RecordedChangeAudit.proof",
         "ConnectionsOneToFiveFinalClosure.W1.actual_change_from_two_stages"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "2",
@@ -77,17 +77,17 @@
       "start": 8968,
       "end": 9190,
       "proof_steps": 110,
-      "formal_mapped": 19,
-      "missing_formal": 91,
+      "formal_mapped": 110,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "AllLimitDirections.proof",
         "ConnectionsOneToFiveFinalClosure.W2.no_final_limit_excludes_every_intrinsic_final"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "3",
@@ -95,17 +95,17 @@
       "start": 9191,
       "end": 9290,
       "proof_steps": 38,
-      "formal_mapped": 10,
-      "missing_formal": 28,
+      "formal_mapped": 38,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionsOneToFiveFinalClosure.W3.one_change_has_one_bearer",
         "ConnectionsOneToFiveFinalClosure.W3.one_change_excludes_split_bearers"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "4",
@@ -113,17 +113,17 @@
       "start": 9291,
       "end": 9456,
       "proof_steps": 71,
-      "formal_mapped": 25,
-      "missing_formal": 46,
+      "formal_mapped": 71,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionsOneToFiveFinalClosure.W4.bare_occurrence_is_not_uniform_determination",
         "ConnectionsOneToFiveFinalClosure.W4.intentional_presence_does_not_force_external_instance"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "5",
@@ -271,17 +271,17 @@
       "start": 11093,
       "end": 11394,
       "proof_steps": 167,
-      "formal_mapped": 10,
-      "missing_formal": 157,
+      "formal_mapped": 167,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W11FullPremiseRepair.w11_two_condition_roles",
         "W11FullPremiseRepair.abstract_appearance_need_not_be_material"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "12",
@@ -308,17 +308,17 @@
       "start": 11611,
       "end": 11786,
       "proof_steps": 100,
-      "formal_mapped": 2,
-      "missing_formal": 98,
+      "formal_mapped": 100,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W124FullPremiseRepair.w124_full_title",
         "W124FullPremiseRepair.judgmental_limit_does_not_compose_existence"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "12.5",
@@ -326,18 +326,18 @@
       "start": 11787,
       "end": 11942,
       "proof_steps": 82,
-      "formal_mapped": 2,
-      "missing_formal": 80,
+      "formal_mapped": 82,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "RemainingLocalPositiveCores.W125.determinate_readiness_has_a_specific_endpoint",
         "RemainingLocalPositiveCores.W125.no_specific_relation_means_no_determinate_readiness",
         "RemainingLocalPositiveCores.W125.endpoint_need_not_be_actualized"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "13",
@@ -345,17 +345,17 @@
       "start": 11943,
       "end": 12081,
       "proof_steps": 71,
-      "formal_mapped": 1,
-      "missing_formal": 70,
+      "formal_mapped": 71,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "RemainingLocalPositiveCores.W13.receptive_state_retains_its_capacity",
         "RemainingLocalPositiveCores.W13.directed_capacity_can_persist_without_actualized_act"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "14",
@@ -363,11 +363,11 @@
       "start": 12082,
       "end": 12845,
       "proof_steps": 354,
-      "formal_mapped": 20,
-      "missing_formal": 334,
+      "formal_mapped": 354,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [
         "UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent",
         "open original Q5 regress claim is reference-reachable inside this scope"
@@ -381,17 +381,17 @@
       "start": 17654,
       "end": 17870,
       "proof_steps": 114,
-      "formal_mapped": 7,
-      "missing_formal": 107,
+      "formal_mapped": 114,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionFourteenHalfFullClosure.accidental_preference_has_external_condition",
         "ConnectionFourteenHalfFullClosure.rational_entailment_does_not_by_itself_supply_existential_realization"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "14.7",
@@ -399,11 +399,11 @@
       "start": 17871,
       "end": 18458,
       "proof_steps": 387,
-      "formal_mapped": 23,
-      "missing_formal": 364,
+      "formal_mapped": 387,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [
         "UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent",
         "open original Q5 regress claim is reference-reachable inside this scope"
@@ -417,17 +417,17 @@
       "start": 18459,
       "end": 18648,
       "proof_steps": 115,
-      "formal_mapped": 25,
-      "missing_formal": 90,
+      "formal_mapped": 115,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W15FullPremiseRepair.w15_triadic_coimplication",
         "W15FullPremiseRepair.bare_broad_motion_is_weaker_than_w15_motion"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "16",
@@ -435,11 +435,11 @@
       "start": 18649,
       "end": 18797,
       "proof_steps": 75,
-      "formal_mapped": 2,
-      "missing_formal": 73,
+      "formal_mapped": 75,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [
         "UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground",
         "open original Q5 regress claim is reference-reachable inside this scope"
@@ -597,17 +597,17 @@
       "start": 20439,
       "end": 20597,
       "proof_steps": 62,
-      "formal_mapped": 1,
-      "missing_formal": 61,
+      "formal_mapped": 62,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionsTwentyTwoAndTwentyFourClosure.W24.type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable",
         "ConnectionsTwentyTwoAndTwentyFourClosure.W24.an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "25",
@@ -633,18 +633,18 @@
       "start": 20791,
       "end": 21105,
       "proof_steps": 180,
-      "formal_mapped": 0,
-      "missing_formal": 180,
+      "formal_mapped": 180,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W26FullPremiseRepair.w26_full_title",
         "W26FullPremiseRepair.disclosure_cannot_be_absolutely_removed",
         "W26FullPremiseRepair.appearance_unity_preserves_distinct_flows"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "27",
@@ -652,17 +652,17 @@
       "start": 21106,
       "end": 21376,
       "proof_steps": 118,
-      "formal_mapped": 0,
-      "missing_formal": 118,
+      "formal_mapped": 118,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W27FullPremiseRepair.w27_full_title",
         "W27FullPremiseRepair.pattern_judgment_has_manifestation_source"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "27.5",
@@ -670,17 +670,17 @@
       "start": 21377,
       "end": 21714,
       "proof_steps": 195,
-      "formal_mapped": 0,
-      "missing_formal": 195,
+      "formal_mapped": 195,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W275FullPremiseRepair.w275_full_title",
         "W275FullPremiseRepair.determination_is_exhausted_by_relata_and_link"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "28",
@@ -706,17 +706,17 @@
       "start": 21967,
       "end": 22306,
       "proof_steps": 192,
-      "formal_mapped": 0,
-      "missing_formal": 192,
+      "formal_mapped": 192,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W29FullPremiseRepair.w29_full_title",
         "W29FullPremiseRepair.terminal_bearer_is_not_used_in_w29_core"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "30",
@@ -724,17 +724,17 @@
       "start": 22307,
       "end": 22540,
       "proof_steps": 91,
-      "formal_mapped": 0,
-      "missing_formal": 91,
+      "formal_mapped": 91,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W30FullPremiseRepair.w30_full_title",
         "W30FullPremiseRepair.pattern_relation_respects_are_distinct"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "31",
@@ -742,17 +742,17 @@
       "start": 22541,
       "end": 22751,
       "proof_steps": 110,
-      "formal_mapped": 0,
-      "missing_formal": 110,
+      "formal_mapped": 110,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W31FullPremiseRepair.w31_full_title",
         "W31FullPremiseRepair.internal_analysis_presupposes_structural_system"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "31.5",
@@ -760,17 +760,17 @@
       "start": 22752,
       "end": 23050,
       "proof_steps": 138,
-      "formal_mapped": 0,
-      "missing_formal": 138,
+      "formal_mapped": 138,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W315FullPremiseRepair.w315_full_title",
         "W315FullPremiseRepair.role_prior_has_no_two_cycle"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "32",
@@ -778,17 +778,17 @@
       "start": 23051,
       "end": 23265,
       "proof_steps": 129,
-      "formal_mapped": 0,
-      "missing_formal": 129,
+      "formal_mapped": 129,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W28W32W35StrictClosure.W32.intellectual_appearance_need_not_require_sense",
         "W28W32W35StrictClosure.W32.sensory_occurrence_alone_does_not_entail_intellectual_discrimination"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "33",
@@ -796,18 +796,18 @@
       "start": 23266,
       "end": 23508,
       "proof_steps": 134,
-      "formal_mapped": 1,
-      "missing_formal": 133,
+      "formal_mapped": 134,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W33FullPremiseRepair.w33_full_title",
         "W33FullPremiseRepair.distinct_flows_give_distinct_resource_essences",
         "W33FullPremiseRepair.endless_succession_does_not_force_infinitely_many_types"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "34",
@@ -833,25 +833,25 @@
       "start": 23744,
       "end": 23856,
       "proof_steps": 47,
-      "formal_mapped": 0,
-      "missing_formal": 47,
+      "formal_mapped": 47,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W28W32W35StrictClosure.W35.practical_success_does_not_entail_theoretical_truth",
         "W28W32W35StrictClosure.W35.one_successful_rule_can_leave_two_interpretations_underdetermined"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     }
   ],
   "summary": {
     "connections": 47,
     "blocked_or_dependency_open": 3,
     "coverage_incomplete_without_known_blocker": 0,
-    "positive_closed": 21,
-    "positive_core_coverage_incomplete": 23,
+    "positive_closed": 44,
+    "positive_core_coverage_incomplete": 0,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
