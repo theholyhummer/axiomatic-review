@@ -100,11 +100,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionsOneToFiveFinalClosure.W3.one_change_has_one_bearer",
+        "ConnectionsOneToFiveFinalClosure.W3.one_change_excludes_split_bearers"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "4",
@@ -309,6 +310,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "depends on the open W11/W12 bridges used in its cognitive-cause construction",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -471,6 +473,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -506,6 +509,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -523,6 +527,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W8.5/W9 numerical-first-hyle bridge and reopened Q7 terminal-bearer bridge",
         "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
@@ -558,6 +563,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "its persistence-to-nontermination branch depends on open W21 bearer persistence",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -592,6 +598,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "its second part depends on open W21 bearer persistence and W23 fixed-subject bridge",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -626,6 +633,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends centrally on open W12 W21 and W23 bridges",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -660,6 +668,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -677,7 +686,6 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
-        "RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -695,6 +703,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W6 W23 W26 and reopened Q7 terminal-bearer bridge",
         "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
@@ -713,6 +722,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W6 and W26",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -730,6 +740,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W30 for its pattern/necessity construction",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -747,6 +758,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W26 W30 and W31",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -781,6 +793,7 @@
       "stale_regress": 1,
       "coverage_complete": false,
       "blockers": [
+        "depends on open W6 W14 W22 and W26",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -823,10 +836,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 34,
+    "blocked_or_dependency_open": 33,
     "coverage_incomplete_without_known_blocker": 0,
     "positive_closed": 3,
-    "positive_core_coverage_incomplete": 10,
+    "positive_core_coverage_incomplete": 11,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
