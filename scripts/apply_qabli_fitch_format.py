@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-from __future__ import sys
-import annotations
+from __future__ import annotations
+import sys
 from copy import copy, deepcopy
 from pathlib import Path
 from zipfile import ZipFile
