@@ -23,7 +23,7 @@ theorem hyle_has_special_motion {Act : Type} (h : Hyle Act) :
   ⟨{ act := h.endpoint, reachesEndpoint := rfl }⟩
 
 theorem special_motion_has_hyle
-    {Act : Type} {h : Hyle Act} (m : SpecialMotion h) :
+    {Act : Type} {h : Hyle Act} (_m : SpecialMotion h) :
     ∃ bearer : Hyle Act, bearer = h :=
   ⟨h, rfl⟩
 
@@ -43,9 +43,9 @@ that every object satisfying an unrelated broad-motion predicate is hylian. -/
 theorem w15_triadic_coimplication
     {Act : Type} (h : Hyle Act) :
     Nonempty (SpecialMotion h) ∧
-    (∀ m : SpecialMotion h,
+    (∀ _ : SpecialMotion h,
       Nonempty (BroadMotionInSpecialRespect h)) ∧
-    (∀ b : BroadMotionInSpecialRespect h,
+    (∀ _ : BroadMotionInSpecialRespect h,
       ∃ bearer : Hyle Act, bearer = h) := by
   refine ⟨hyle_has_special_motion h, ?_, ?_⟩
   · intro m
