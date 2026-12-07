@@ -194,7 +194,6 @@ def main():
         rec=local[0];rec['chapter_section']=label;audit.append(rec)
         converted.append({'section':label,'first_anchor':pid(group[0]),'steps':len(group)})
     audit.reverse();converted.reverse()
-    validate_scope_report(audit)
 
     # Every original target-range paragraph survives exactly once with identical visible text.
     after_map={}
@@ -220,6 +219,16 @@ def main():
           'unresolved':sum(len(x['scope_meta']['unresolved']) for x in recs),
           'crossing':sum(len(x['scope_meta']['crossing']) for x in recs),
         }
+    unresolved=sum(len(x.get('scope_meta',{}).get('unresolved',[])) for x in audit)
+    crossing=sum(len(x.get('scope_meta',{}).get('crossing',[])) for x in audit)
+    suspicious=[
+      x['first_anchor'] for x in audit
+      if not x.get('intervals') and (
+        x.get('scope_meta',{}).get('temporary')
+        or any((z.get('implicit_branch') or z.get('embedded_open')) and z.get('kind')!='root'
+               for z in x.get('scope_meta',{}).get('candidates',[]))
+      )
+    ]
     report={
       'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
       'range':{'start_para_id':START_PID,'end_para_id_exclusive':END_PID},
@@ -231,10 +240,17 @@ def main():
       'temporary_assumptions':sum(len(x['scope_meta']['temporary']) for x in audit),
       'scope_intervals':sum(len(x['intervals']) for x in audit),
       'max_depth':max([x['max_depth'] for x in audit] or [0]),
-      'unresolved_temporary_assumptions':0,'crossing_scope_pairs':0,
+      'unresolved_temporary_assumptions':unresolved,'crossing_scope_pairs':crossing,
+      'suspicious_zero_scope_groups':suspicious,
       'literal_source_paragraph_text_preserved':True,
       'section_stats':by_section,'groups':audit
     }
+    args.audit.parent.mkdir(parents=True,exist_ok=True)
+    args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+    if unresolved or crossing or suspicious:
+        print(json.dumps({'completeness_failure':{
+          'unresolved':unresolved,'crossing':crossing,'suspicious_zero':suspicious}},ensure_ascii=False))
+        raise ValueError(f'Fitch completeness failure unresolved={unresolved} crossing={crossing} suspicious_zero={suspicious}')
     outxml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w') as zout:
