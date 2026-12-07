@@ -118,6 +118,18 @@ jobs:
                               assert b is not None and b.get(W+'val') in ('0','false','off'), ('proof run lacks explicit regular weight',p.get(W14+'paraId'),txt[:80],tag)
               assert checked>0
               by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
+              for k in a.get('definition_proofs_formatted',[]):
+                  p=by[k]
+                  pr=p.find(W+'pPr')
+                  assert pr is not None and pr.find(W+'bidi') is not None
+                  jc=pr.find(W+'jc'); assert jc is not None and jc.get(W+'val')=='right'
+                  for r in p.iter(W+'r'):
+                      txt=''.join((t.text or '') for t in r.iter(W+'t')).strip()
+                      if not txt: continue
+                      rp=r.find(W+'rPr'); assert rp is not None
+                      for tag in ('b','bCs'):
+                          b=rp.find(W+tag)
+                          assert b is not None and b.get(W+'val') in ('0','false','off'), ('definition proof lacks explicit regular weight',k,tag)
               manifest=json.load(open('review/chapter-one-q2-q12-explanations.json',encoding='utf-8'))
               for s in manifest['sections']:
                   p=by[s['id']]
