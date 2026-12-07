@@ -39,8 +39,7 @@ condition of existence for every realized item. -/
 theorem w10_universal_hyle_blocker :
     ∃ (existsAt appears hyle : Bool → Prop),
       (∀ x, appears x → hyle x) ∧ existsAt false ∧ ¬ hyle false :=
-  WaslFasl.RemainingConnectionIndependence
-    .wasl10_appearance_condition_does_not_entail_hyle_as_existence_condition
+  WaslFasl.RemainingConnectionIndependence.wasl10_appearance_condition_does_not_entail_hyle_as_existence_condition
 
 /-- W14 can coexist with a distinct actual external ground. -/
 theorem w14_distinct_ground_blocker :
@@ -54,8 +53,7 @@ theorem w14_distinct_ground_blocker :
 theorem w28_external_source_blocker :
     ∃ externalSource : Prop,
       externalSource ∧ ∀ p : Prop, ¬ (p ∧ ¬ p) :=
-  WaslFasl.RemainingConnectionIndependence
-    .wasl28_structural_noncontradiction_is_compatible_with_external_source
+  WaslFasl.RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source
 
 #print axioms grounding_regress_blocker
 #print axioms terminal_bearer_blocker
