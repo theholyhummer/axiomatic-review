@@ -22,12 +22,16 @@ theorem truth_condition_is_injective
     {a b : ConstitutiveTemporalProfile Rank Actuality Relation}
     (same : TruthCondition a = TruthCondition b) :
     a = b := by
+  have hr : a.rank = b.rank :=
+    congrArg (fun x : Rank × Actuality × Relation => x.1) same
+  have ha : a.actuality = b.actuality :=
+    congrArg (fun x : Rank × Actuality × Relation => x.2.1) same
+  have hl : a.relation = b.relation :=
+    congrArg (fun x : Rank × Actuality × Relation => x.2.2) same
   cases a with
   | mk ar aa al =>
       cases b with
       | mk br ba bl =>
-          simp [TruthCondition] at same
-          rcases same with ⟨hr, ha, hl⟩
           cases hr
           cases ha
           cases hl
