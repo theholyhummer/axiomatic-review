@@ -45866,12 +45866,12 @@
     "locator": "document:18486",
     "para_id": "702F9E9C",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "later_q5_dependency_sync",
     "runs": [
       {
         "run": 1,
         "old": "ت10* السريان هو اعتبار نسبة الربط الجامعة بين الهيولى وقوة الظهور وفِعْل الظهور والحركة الأخص والحركة الأعم من جهة اللزوم الرتبي لا جزء ماهية طرف ولا ثالث قائم بنفسه. وإثباته بالخلف: لنفرض السريان ثالثاً قائماً بنفسه (هذا هو فرض الخلف لنقيض المطلوب)، فإما يقوم بلا طرفين أو يقوم بطرفين أو يكون اعتبار ربط أو لفظاً (حصر)؛ فإن قام بلا طرفين كان ربطاً بلا مربوط، وإن قام بطرفين احتاج رابطاً بينه وبين كل طرف فيتسلسل (بالاستناد إلى م4 وم13)، وإن كان اعتبار ربط ثبت الحد، وإن كان لفظاً فلا حكم؛ فالسريان اعتبار ربط لا موجود ثالث.",
-        "new": "ت10 السريان اعتبار نسبة الربط الجامعة بين الهيولى وقوة الظهور وفعل الظهور والحركة الأخص والحركة الأعم من جهة اللزوم الرتبي في مورد اقتران الحركة الأعم بالحركة الأخص ولا هو جزء ماهية طرف ولا ثالث قائم بنفسه"
+        "new": "ت10 السريان هو اعتبار نسبة الربط الجامعة بين الهيولى وقوة الظهور وفعل الظهور والحركة الاخص والحركة الاعم من جهة اللزوم الرتبي لا جزء ماهية طرف ولا ثالث قائم بنفسه. لنفرض السريان ثالثا قائما بنفسه. فاما يقوم بلا طرفين او بطرفين او يكون اعتبار ربط او لفظا حصر. القائم بلا طرفين ليس ربطا. والقائم بطرفين يحتاج جهة ربط بينه وبين طرفيه فان كانت نفس الاعتبار رجع المطلوب وان كانت موجودا ثالثا اخر تكررت السلسلة وحكمها تابع لشروط القضية 5 لا لمجرد لا نهايتها. واعتبار الربط يثبت الحد واللفظ لا حكم له"
       }
     ],
     "evidence": [
@@ -45886,9 +45886,9 @@
       "formal/RemainingSevenFinalClosure.lean",
       "review/remaining-seven-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:18559",
@@ -61146,12 +61146,12 @@
     "locator": "document:12343",
     "para_id": "3C06CCE1",
     "status": "approved",
-    "kind": "remaining_seven_final_closure",
+    "kind": "later_q5_dependency_sync",
     "runs": [
       {
         "run": 1,
         "old": "180 (أ) الموجود موجود بالوجود فيلزم سبق الوجود على علة الوجود في ما به القوام والتسلسل والدور محال (وهذا يخالف م3).",
-        "new": "180 إن كانت العلة موجودا مغايرا بالفعل فقد ثبت أصل فعلي مغاير ولا يلزم من فعلية المعلول سبق المعلول على علته ولا دور الذات على نفسها وهذه الصورة لا تبطل بمجرد حد الوجود (بالاستناد إلى القضية 5 في ضبط الدور القوامي)"
+        "new": "180 (ا) الموجود اذا جعل علة لاصل الفعلية فاما ان تكون جهة فعليته عين جهة فعلية المعلول او مغايرة. في الاول اذا عاد التوقف الى عين الطرف ثبت الدور الصارم وفي الثاني ثبت افتقار بين متغايرين ولا يبطله مجرد اشتراكهما في الوجود ولا مجرد امتداد السلسلة. وان ادعي تمام القوام المنجز بسلسلة بلا اصل جرى حكم القضية 5 ويبقى الاصل الفعلي المغاير فرعا يحتاج برهانا مستقلا"
       }
     ],
     "evidence": [
@@ -61162,9 +61162,9 @@
       "formal/RemainingSevenFinalClosure.lean",
       "review/remaining-seven-final-closure.md"
     ],
-    "inference_effect": "اغلاق البند على النتيجة الجامعة المبرهنة او اثبات جسر الهيولى الكلي في الوصل 10",
-    "dependent_review": "review/remaining-seven-final-closure.md",
-    "formatting_policy": "preserve-existing-paragraph-format-v1"
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
   },
   {
     "locator": "document:12351",
@@ -102372,12 +102372,12 @@
     "locator": "document:12263",
     "para_id": "3644AFCD",
     "status": "approved",
-    "kind": "proof_revision",
+    "kind": "later_q5_dependency_sync",
     "runs": [
       {
         "run": 1,
         "old": "105 الموجود موجود بالوجود فيدور والتسلسل محال (وهذا يخالف م3).",
-        "new": "105 كذلك قوة الظهور لا تناقض الفعلية الوجودية لانها جهة اخرى"
+        "new": "105 الموجود من حيث هو موجود لا يفسر فعلية غيره بمجرد اشتراكهما في الوجود. فان جعلت جهة فعلية المعلول متوقفة على عين فعلية العلة المغايرة ثبت افتقار بين متغايرين لا دورا بذاته. الدور يثبت عند رجوع التوقف الى عين الطرف في عين الجهة والسلسلة لا تبطل لمجرد لا نهايتها وان ادعي تمام القوام المنجز بلا اصل جرى حكم القضية 5"
       }
     ],
     "evidence": [
@@ -102387,8 +102387,8 @@
       "formal/ConnectionFourteenMotionAndThirtyFourClosure.lean",
       "review/connection-fourteen-motion-thirty-four-closure.md"
     ],
-    "inference_effect": "فصل نواة الحركة في الوصل 14 عن السببية واغلاق الوصل 34 على هذه النواة",
-    "dependent_review": "review/connection-fourteen-motion-thirty-four-closure.md",
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -116445,5 +116445,310 @@
     "inference_effect": "اغلاق الدعوى الكلية الاصلية على تعريفات الكتاب وحصرها الكامل من غير تغيير العنوان او الكم او الجهة",
     "dependent_review": "review/remaining-universal-claims-final-closure.md",
     "formatting_policy": "preserve-existing-paragraph-format-v1"
+  },
+  {
+    "locator": "document:20796",
+    "para_id": "302DE8A3",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 التسلسل والدور محال ",
+        "new": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:20796",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:08640",
+    "para_id": "122E4D8D",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م8 التسلسل والدور محال ",
+        "new": "م8 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:08640",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21382",
+    "para_id": "3691F9A9",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 التسلسل والدور محال ",
+        "new": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21382",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:23059",
+    "para_id": "7F649D34",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م4 التسلسل والدور محال ",
+        "new": "م4 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:23059",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:18406",
+    "para_id": "5BF11307",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "الجواب:",
+        "new": "الجواب: لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب)، المعية إما بعد تمام الطرفين أو في رتبة القوام (حصر)، بعد تمام الطرفين لا تفسر قول الذات لا تتحقق إلا بالصفات م10، في رتبة القوام توقف تقومي م9، توقف الذات على الصفة والصفة على الذات والدور القوامي الصارم في عين الجهة محال م7، إذن المعية لا تحفظ الواجب قائماً بنفسه مع صفات لازمة لتحققه، إذا قيل المعية بلا توقف فرفع أحد المتلازمين إما يرفع الآخر أو لا (حصر)، إن رفعه ثبت التوقف في جهة القوام، إن لم يرفعه بطلت اللزومية، إذن لفظ المعية لا يفتح قسماً ثالثاً."
+      },
+      {
+        "run": 2,
+        "old": " لنفرض ذلك (هذا هو فرض الخلف لنقيض المطلوب)، المعية إما بعد تمام الطرفين أو في رتبة القوام (حصر)، بعد تمام الطرفين لا تفسر قول الذات لا تتحقق إلا بالصفات م10، في رتبة القوام توقف تقومي م9، توقف الذات على الصفة والصفة على الذات والتسلسل والدور محال م7، إذن المعية لا تحفظ الواجب قائماً بنفسه مع صفات لازمة لتحققه، إذا قيل المعية بلا توقف فرفع أحد المتلازمين إما يرفع الآخر أو لا (حصر)، إن رفعه ثبت التوقف في جهة القوام، إن لم يرفعه بطلت اللزومية، إذن لفظ المعية لا يفتح قسماً ثالثاً.",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:18406",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21721",
+    "para_id": "2CEC284A",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م3 التسلسل والدور محال ",
+        "new": "م3 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21721",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:23287",
+    "para_id": "068542B9",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م18 التسلسل والدور محال ",
+        "new": "م18 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:23287",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:21972",
+    "para_id": "37AF4D87",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م2 التسلسل والدور محال ",
+        "new": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:21972",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:22552",
+    "para_id": "4D4BA782",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م4 التسلسل والدور محال ",
+        "new": "م4 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22552",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:22314",
+    "para_id": "06669671",
+    "status": "approved",
+    "kind": "later_q5_dependency_sync",
+    "runs": [
+      {
+        "run": 1,
+        "old": "م4 التسلسل والدور محال ",
+        "new": "م4 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5"
+      },
+      {
+        "run": 2,
+        "old": "(القضية 5)",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": ".",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:22314",
+      "formal/LaterQ5DependencySync.lean",
+      "review/later-q5-dependency-sync.md"
+    ],
+    "inference_effect": "فصل الدور القوامي الصارم عن مجرد لا تناهي السلسلة مع حفظ الدعوى الكلية",
+    "dependent_review": "review/later-q5-dependency-sync.md",
+    "formatting_policy": "regular-proof-prose-v1"
   }
 ]
