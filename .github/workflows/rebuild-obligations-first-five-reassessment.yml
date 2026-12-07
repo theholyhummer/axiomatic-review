@@ -1,5 +1,5 @@
 name: Rebuild obligations first five reassessment
-# targeted Word patch after legacy full-rebuild layout gate
+# targeted Word patch with source-ledger validation
 
 on:
   push:
@@ -53,8 +53,10 @@ jobs:
           python3 scripts/check_corpus.py source/r2.docx data
           python3 - <<'PY'
           import json
+          import sys
           from zipfile import ZipFile
-          from scripts.apply_verified_edits import DOCUMENT, apply_edits
+          sys.path.insert(0,'scripts')
+          from apply_verified_edits import DOCUMENT, apply_edits
           edits=json.loads(open('edits/approved.json',encoding='utf-8').read())
           with ZipFile('source/r2.docx') as z:
               revised=apply_edits(z.read(DOCUMENT),edits)
