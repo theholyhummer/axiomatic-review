@@ -1,0 +1,102 @@
+name: Apply introduction editorial revision
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-introduction.yml'
+      - 'review/intro-allusions.json'
+      - 'review/intro-polish.json'
+      - 'scripts/apply_intro_allusions.py'
+      - 'scripts/apply_intro_polish.py'
+
+concurrency:
+  group: axiomatic-review-introduction-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  apply-introduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check introduction patch syntax
+        run: python3 -m py_compile scripts/apply_intro_allusions.py scripts/apply_intro_polish.py scripts/apply_explanatory_sections.py scripts/apply_verified_edits.py scripts/apply_arabic_layout.py
+
+      - name: Apply anchored introduction revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 - <<'PY'
+          from pathlib import Path
+          from apply_intro_allusions import patch as patch_allusions
+          from apply_intro_polish import patch as patch_polish
+          path=Path('edits/r2-reviewed.docx')
+          patch_allusions(path)
+          patch_polish(path)
+          PY
+          unzip -t edits/r2-reviewed.docx >/dev/null
+
+      - name: Verify requested introduction flow edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          import json
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          path=Path('edits/r2-reviewed.docx')
+          with ZipFile(path) as z:
+              root=ET.fromstring(z.read('word/document.xml'))
+          ps={p.get(W14+'paraId'):''.join(t.text or '' for t in p.iter(W+'t'))
+              for p in root.iter(W+'p') if p.get(W14+'paraId')}
+          allusions={x['id']:x['text'] for x in json.load(open('review/intro-allusions.json',encoding='utf-8'))}
+          for k in ('76E60004','76E60005','76E60006'):
+              assert ps[k]==allusions[k],k
+          polish={x['id']:x['text'] for x in json.load(open('review/intro-polish.json',encoding='utf-8'))['records']}
+          for k in ('220B465D','2DE3C97F','3CFBC4BD','04C65026','2B721E1B','71FDBBD8','000CC95A','095EE405','185E5887','49FE65F5','50ED6031','7797A281'):
+              assert ps[k]==polish[k],k
+          assert 'نفيس' not in ps['76E60004']
+          assert 'العلموية' in ps['76E60006'] and 'الوصل ٣٥' in ps['76E60006']
+          print('Verified requested introduction flow anchors:',15)
+          PY
+
+      - name: Commit verified introduction Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/intro-polish-verification.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply verified introduction flow revision"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/main; then
+                exit 0
+              fi
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+            done
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: introduction-review-word
+          path: |
+            edits/r2-reviewed.docx
+            review/intro-polish-verification.json
