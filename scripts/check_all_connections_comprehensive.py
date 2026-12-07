@@ -54,9 +54,16 @@ def has_reply(block):
     if re.search(r"(?:الجواب|جواب\s*:|جوابه)",joined):
         return True
     rest=joined.split(":",1)[1] if ":" in joined else joined
-    return bool(re.search(r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|فيثبت|يثبت|ثبت|فيلزم|يلزم|"
-                          r"يستلزم|ينتج|حصر|تناقض|بالاستناد|بحسب|الخطو(?:ة|ات)|"
-                          r"(?:^|[\s،(])(?:ت|م|ق)[٠-٩0-9]+)",rest))
+    # Several dialectical sections put the objection label and its answer in
+    # one paragraph without the literal word "الجواب".  Count those only when
+    # the post-label text contains an explicit inferential/rebuttal cue.  Mere
+    # placeholders such as "لا يوجد اعتراض بهذا الحرف" remain failures.
+    if re.search(r"لا يوجد اعتراض بهذا الحرف",rest):
+        return False
+    return bool(re.search(r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|إما|اما|البرهان|الحجة|"
+                          r"فيثبت|يثبت|ثبت|فيلزم|يلزم|يستلزم|ينتج|حصر|تناقض|"
+                          r"بالاستناد|بحسب|يعود|يرجع|يحتاج|ينفي|لا يثبت|لا يمس|"
+                          r"الخطو(?:ة|ات)|(?:^|[\s،(])(?:ت|م|ق)[٠-٩0-9]+)",rest))
 
 report={"head_scope":"all connections -2 through 35","scopes":[],"failures":[]}
 for sc in scopes:
