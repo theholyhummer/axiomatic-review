@@ -51,10 +51,13 @@ MANUAL={
    (126,134),(128,130),(130,134),
  ],
  '79AE52A5':[(12,17),(18,23)],
- '7BEBA78D':[(1,29),(6,10),(12,19),(20,29)],
- '7C5872FA':[(1,6)],
- '2E74B083':[(17,26),(19,23)],
+ '7BEBA78D':[(1,29),(6,10),(12,19),(14,15),(15,19),(20,29),(22,23),(23,29)],
+ '7C5872FA':[(1,6),(2,3),(3,4),(4,5),(5,6)],
+ '2E74B083':[(11,16),(13,16),(17,26),(19,23),(23,26),(28,38),(38,53),(53,61)],
  '485417F9':[(28,34),(30,33)],
+ '5B6324DC':[(1,8),(3,4),(4,8)],
+ '4804FDF1':[(1,6),(3,4),(4,5)],
+ '27821ECF':[(1,9),(5,6),(6,8)],
  '76E3001C':[(2,7),(7,10)],
  '76E3004F':[(7,8)],
  '3767696F':[(3,5)],
@@ -69,6 +72,11 @@ ROOT_OVERRIDES={
  '76E30034':{6},
  '76E3005B':{4},
  '141556D5':{11},
+}
+
+MANUAL_AUTHORITATIVE={
+ '2E74B083','5B6324DC','4804FDF1','27821ECF','7C5872FA','7BEBA78D',
+ '013C0899','3767696F','61B8080F','76E30013','76E3001C','76E3004F'
 }
 
 
@@ -126,7 +134,7 @@ def embedded_assumption_start(s):
 def implicit_branch_start(s):
     t=norm(body_text(s)).strip()
     pats=(
-      'ان كان ','وان كان ','فان كان ','ان لم ','وان لم ','فان لم ',
+      'ان ','وان ','فان ','ان كان ','وان كان ','فان كان ','ان لم ','وان لم ','فان لم ',
       'اذا كان ','واذا كان ','فاذا كان ','في شق ','وفي شق ',
       'في القسم ','وفي القسم ','في الفرع ','وفي الفرع '
     )
@@ -179,7 +187,7 @@ def candidate_lines(lines):
         kind=assumption_annotation_kind(s)
         verb=starts_assumption(s)
         embedded=embedded_assumption_start(s)
-        implicit=implicit_branch_start(s)
+        implicit=implicit_branch_start(s) and not x['partition']
         refs=references(s)
         prevparts=[p for p in partitions if p<n]
         parent=None
@@ -197,7 +205,7 @@ def candidate_lines(lines):
           or 'القسم الاول' in t or 'القسم الأول' in t
           or 'القسم الثاني' in t or 'الشق الاول' in t or 'الشق الثاني' in t
         )
-        if not (verb or embedded or implicit or kind is not None):
+        if not (verb or embedded or kind is not None or (implicit and parent is not None)):
             continue
         if branch:
             ck='branch'
@@ -271,6 +279,23 @@ def infer_scopes(lines, group_pid):
             c['kind']='root'
     temp=[c for c in cands if c['kind']!='root']
     roots=[c['n'] for c in cands if c['kind']=='root']
+    if group_pid in MANUAL_AUTHORITATIVE:
+        intervals=sorted([tuple(x) for x in MANUAL.get(group_pid,[])],key=lambda z:(z[0],-z[1]))
+        starts={a for a,b in intervals}
+        unresolved=[c['n'] for c in temp if c['n'] not in starts]
+        crossing=[]
+        for i,(a,b) in enumerate(intervals):
+            for c,d in intervals[i+1:]:
+                if interval_cross(a,b,c,d):crossing.append(((a,b),(c,d)))
+        return intervals,{
+          'candidates':cands,'temporary':[c['n'] for c in temp],'roots':roots,
+          'unresolved':unresolved,
+          'reasons':{str(a):'manual-authoritative' for a,b in intervals},
+          'crossing':crossing,
+          'structural_markers':[x['n'] for x in lines if starts_assumption(x['text'])
+             or embedded_assumption_start(x['text']) or assumption_annotation_kind(x['text']) is not None
+             or x['partition'] or close_info(x['text'])[0] or contradiction(x['text'])],
+        }
     ends={}
     reasons={}
 
