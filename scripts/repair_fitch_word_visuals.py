@@ -38,14 +38,14 @@ def set_side(tc,side,val='single',sz='10',color='000000'):
     e=ET.SubElement(b,qw(side))
     e.set(qw('val'),val);e.set(qw('sz'),sz);e.set(qw('color'),color)
 
-def set_center_bidi(p):
+def set_align_bidi(p,align):
     pr=p.find(qw('pPr'))
     if pr is None:
         pr=ET.Element(qw('pPr'));p.insert(0,pr)
     if pr.find(qw('bidi')) is None:ET.SubElement(pr,qw('bidi'))
     jc=pr.find(qw('jc'))
     if jc is None:jc=ET.SubElement(pr,qw('jc'))
-    jc.set(qw('val'),'center')
+    jc.set(qw('val'),align)
 
 def is_fitch(tbl):
     cap=tbl.find('./w:tblPr/w:tblCaption',NS)
@@ -88,10 +88,12 @@ def normalize_table(tbl):
         for tc in cells[1:-1]:
             remove_side(tc,'left')
 
-        for p in num.iter(qw('p')):set_center_bidi(p)
+        for p in num.iter(qw('p')):set_align_bidi(p,'center')
         for tc in cells[1:-1]:
-            for p in tc.iter(qw('p')):set_center_bidi(p)
-        for p in stmt.iter(qw('p')):set_center_bidi(p)
+            for p in tc.iter(qw('p')):set_align_bidi(p,'center')
+        # Arabic proof statements must sit against the logical right edge
+        # of their current Fitch scope, not float in the middle of the page.
+        for p in stmt.iter(qw('p')):set_align_bidi(p,'right')
 
     if [text_of(tr) for tr in rows] != original:
         raise ValueError('visible text changed in Fitch table')
@@ -142,7 +144,7 @@ def main():
             for p in stmt.iter(qw('p')):
                 pr=p.find(qw('pPr'))
                 jc=pr.find(qw('jc')) if pr is not None else None
-                if jc is None or jc.get(qw('val'))!='center':bad_alignment+=1
+                if jc is None or jc.get(qw('val'))!='right':bad_alignment+=1
 
     if after_text!=before_text:raise ValueError('Fitch text sequence changed')
     if bad_statement_vertical or bad_alignment or bad_table_borders:
@@ -167,7 +169,7 @@ def main():
       'fitch_rows':rows,
       'visible_text_preserved':True,
       'statement_vertical_borders':0,
-      'statement_alignment':'center',
+      'statement_alignment':'right',
       'table_outer_borders':0,
       'root_rail':'left border of number cell under bidiVisual',
     }
