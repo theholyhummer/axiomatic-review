@@ -1,0 +1,55 @@
+name: Temporary complete Qabli Fitch rebuild
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/temp-qabli-fitch-rebuild.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build complete Fitch conversion
+        run: |
+          set -euo pipefail
+          python -m pip install lxml
+          mkdir -p temp/qabli-fitch-rebuild
+          python scripts/apply_qabli_fitch_format.py edits/r2-reviewed.docx temp/qabli-fitch-rebuild/r2-reviewed.docx --audit temp/qabli-fitch-rebuild/qabli-fitch-audit.json
+      - name: Render Word for visual QA
+        run: |
+          set -euo pipefail
+          if ! command -v libreoffice >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libreoffice-writer poppler-utils
+          fi
+          mkdir -p temp/qabli-fitch-rebuild/render
+          libreoffice --headless --convert-to pdf --outdir temp/qabli-fitch-rebuild/render temp/qabli-fitch-rebuild/r2-reviewed.docx
+          pdfinfo temp/qabli-fitch-rebuild/render/r2-reviewed.pdf > temp/qabli-fitch-rebuild/render/pdfinfo.txt
+          pdftotext -layout temp/qabli-fitch-rebuild/render/r2-reviewed.pdf temp/qabli-fitch-rebuild/render/r2-reviewed.txt
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, json
+          text=Path('temp/qabli-fitch-rebuild/render/r2-reviewed.txt').read_text(errors='ignore')
+          pages=text.split('\f')
+          labels=['قبلي -1','قبلي 0','قبلي 1','قبلي 2','قبلي 3']
+          hits={}
+          for lab in labels:
+              hits[lab]=[i+1 for i,p in enumerate(pages) if lab in p][:3]
+          Path('temp/qabli-fitch-rebuild/render/heading-pages.json').write_text(json.dumps(hits,ensure_ascii=False,indent=2))
+          wanted={1}
+          for xs in hits.values():
+              for p in xs:
+                  wanted.update([max(1,p-1),p,p+1])
+          for p in sorted(wanted):
+              subprocess.run(['pdftoppm','-f',str(p),'-singlefile','-png','-r','110',
+                              'temp/qabli-fitch-rebuild/render/r2-reviewed.pdf',
+                              f'temp/qabli-fitch-rebuild/render/page-{p:04d}'],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qabli-fitch-complete-rebuild
+          path: temp/qabli-fitch-rebuild
+          retention-days: 3
