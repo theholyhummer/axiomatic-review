@@ -79,6 +79,8 @@ jobs:
           M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
           a=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           assert a['unresolved']==0 and a['crossing']==0
+          assert a.get('scope_map_verified') is True
+          assert a.get('scope_continuity_violations')==0
           assert a['tables_created']==0 and a['remaining_fitch_tables_in_range']==0 and a['visible_text_preserved']
           assert a['bold_removed_from_proof_body']
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
@@ -140,7 +142,18 @@ jobs:
                       if rp is None: continue
                       for tag in ('b','bCs'):
                           b=rp.find(W+tag)
-                          assert b is not None and b.get(W+'val') in ('0','false','off'), ('explanatory heading lacks explicit regular weight',s['id'],tag)
+                          assert b is not None and b.get(W+'val') in ('1','true','on'), ('explanatory heading lacks explicit bold weight',s['id'],tag)
+                  for i,_ in enumerate(s['paras'],1):
+                      bid=f"{int(s['id'],16)+i:08X}"
+                      bp=by[bid]
+                      assert bp.find(W+'pPr/'+W+'pStyle').get(W+'val')=='Normal'
+                      for r in bp.iter(W+'r'):
+                          rtxt=''.join((t.text or '') for t in r.iter(W+'t')).strip()
+                          if not rtxt: continue
+                          rp=r.find(W+'rPr'); assert rp is not None
+                          for tag in ('b','bCs'):
+                              b=rp.find(W+tag)
+                              assert b is not None and b.get(W+'val') in ('0','false','off'), ('explanatory body must be regular',bid,tag)
               refs=[x.get(W+'id') for x in root.iter(W+'footnoteReference')]
               fn=ET.fromstring(z.read('word/footnotes.xml'))
               ids=[x.get(W+'id') for x in fn.findall(W+'footnote') if int(x.get(W+'id'))>0]
@@ -166,13 +179,14 @@ jobs:
           f=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           s=(
-            "## دفعة الشروح والحواشي وFitch الداخلي للقضايا ٢ إلى ٢٤\n\n"
+            "## تصحيح نطاقات Fitch وبولد الشروح في الباب الاول\n\n"
             f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في القضايا ٢ إلى ١٢. "
-            f"فك المولد جداول Fitch القديمة داخل القضايا ٢ إلى ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها بلا جداول وبلا bold في متن البرهان. "
-            "نجح unresolved=0 وcrossing=0 وحفظ النص المرئي الحرفي والخطوات والمراسي. نجح فحص Lean الكامل والفحص البنيوي وأنتج رندر PDF وصور الصفحات للفحص البصري.\n\n"
+            f"فك المولد جداول Fitch القديمة داخل الباب الاول حتى القضية ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها. "
+            f"نجح scope_map_verified مع {f.get('nesting_repairs',0)} اصلاح تعشيش و{f.get('inline_scopes_suppressed',0)} فرض inline بلا قضيب فقري وصفر continuity violations. "
+            "ثبت العنوان التفسيري bold صريحا وثبت متن الشرح regular صريحا ومنع تسرب bold. نجح فحص Lean والفحص البنيوي والرندر.\n\n"
           )
           p=Path('review/CONTINUATION.md');t=p.read_text(encoding='utf-8')
-          marker='## دفعة الشروح والحواشي وFitch الداخلي للقضايا ٢ إلى ٢٤'
+          marker='## تصحيح نطاقات Fitch وبولد الشروح في الباب الاول'
           if marker not in t:
               p.write_text(s+t,encoding='utf-8')
           Path('review/chapter-one-q2-q24-word.sha256.txt').write_text(
@@ -208,3 +222,13 @@ jobs:
             review/chapter-one-q2-q24-inline-fitch-audit.json
             review/q2-q24-render/
           if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chapter-one-q24-inline-fitch-word-only
+          path: |
+            edits/r2-reviewed.docx
+            review/chapter-one-q2-q12-explanations-verification.json
+            review/chapter-one-q2-q24-inline-fitch-audit.json
+          if-no-files-found: error
