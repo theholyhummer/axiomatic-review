@@ -1,35 +1,76 @@
-name: Draft Fitch connections 10 through 20
+name: Apply Fitch connections 10 through 20
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/draft-wasl-ten-to-twenty-fitch.yml'
-      - 'scripts/draft_wasl_ten_to_twenty_fitch.py'
+      - 'scripts/apply_wasl_ten_to_twenty_fitch.py'
+      - 'review/wasl-ten-to-twenty-explanatory.json'
+      - 'scripts/normalize_book_layout.py'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: axiomatic-review-fitch-draft-10-20
+  group: axiomatic-review-fitch-10-20
   cancel-in-progress: true
 jobs:
-  draft:
+  apply:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
       - name: Install XML support
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-lxml
-      - name: Generate isolated Fitch candidate and inventory
+      - name: Apply Fitch styling notes and footnotes
         run: |
           set -euo pipefail
-          mkdir -p /tmp/fitch-draft
-          python3 -m py_compile scripts/draft_wasl_ten_to_twenty_fitch.py
-          python3 scripts/draft_wasl_ten_to_twenty_fitch.py edits/r2-reviewed.docx /tmp/fitch-draft/r2-wasl-10-20-fitch-draft.docx --report /tmp/fitch-draft/scope-inventory.json
+          mkdir -p /tmp/fitch-final
+          python3 -m py_compile scripts/apply_wasl_ten_to_twenty_fitch.py
+          python3 scripts/apply_wasl_ten_to_twenty_fitch.py edits/r2-reviewed.docx /tmp/fitch-final/r2-reviewed.docx --report /tmp/fitch-final/wasl-ten-to-twenty-fitch-verification.json
+      - name: Postcheck all earlier Fitch scopes
+        run: |
+          set -euo pipefail
+          python3 scripts/repair_early_fitch.py /tmp/fitch-final/r2-reviewed.docx /tmp/fitch-final/pre-ten-postcheck.docx --report /tmp/fitch-final/pre-ten-fitch-postcheck.json
+          python3 - <<'PY'
+          import json
+          final=json.load(open('/tmp/fitch-final/wasl-ten-to-twenty-fitch-verification.json',encoding='utf-8'))
+          early=json.load(open('/tmp/fitch-final/pre-ten-fitch-postcheck.json',encoding='utf-8'))
+          assert final['status']=='verified_structural_fitch_applied'
+          assert final['structural_scope_map_verified'] is True
+          assert final['blocked_groups']==[]
+          assert final['pre_existing_text_math_anchors_and_order_preserved'] is True
+          assert final['non_target_body_xml_preserved'] is True
+          assert early['proof_text_and_anchors_preserved'] is True
+          assert early['structural_geometry_verified'] is True
+          print({
+            'final_steps':final['numbered_steps_checked'],
+            'new_rail_rows':final['new_rail_rows'],
+            'guidance_units':len(final['guidance']),
+            'precheck_blocked_groups':len(early['blocked_groups']),
+            'precheck_unreviewed_rows':len(early['unreviewed_numbered_rows']),
+            'precheck_markers':len(early['markers_requiring_independent_classification']),
+          })
+          PY
+      - name: Commit verified Word and audits
+        run: |
+          set -euo pipefail
+          cp /tmp/fitch-final/r2-reviewed.docx edits/r2-reviewed.docx
+          cp /tmp/fitch-final/wasl-ten-to-twenty-fitch-verification.json review/wasl-ten-to-twenty-fitch-verification.json
+          cp /tmp/fitch-final/pre-ten-fitch-postcheck.json review/pre-ten-fitch-postcheck.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/wasl-ten-to-twenty-fitch-verification.json review/pre-ten-fitch-postcheck.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Fitch styling and guidance for connections 10-20"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wasl-10-20-fitch-draft-and-audit
-          path: /tmp/fitch-draft/
+          name: wasl-10-20-fitch-final-and-audits
+          path: /tmp/fitch-final/
           if-no-files-found: error
