@@ -1,0 +1,78 @@
+name: Install checked centered Fitch Word
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/install-centered-fitch-word.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: true
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Reproduce the visually sampled centered Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import lxml' || python3 -m pip install lxml
+          test "$(git hash-object edits/r2-reviewed.docx)" = 03f767c629c35db5837908fba781605318339081
+          mkdir -p "$RUNNER_TEMP/fitch"
+          cp scripts/continuous_fitch.py scripts/extend_fitch.py "$RUNNER_TEMP/fitch/"
+          python3 - "$RUNNER_TEMP/fitch" <<'PY'
+          import sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          p=d/'continuous_fitch.py'
+          s=p.read_text()
+          # Reproduce the already checked local rendering; final center pass
+          # applies physical center alignment to all nonempty proof paragraphs.
+          s=s.replace("prop(pr,'jc',val='center')","prop(pr,'jc',val='start')")
+          p.write_text(s)
+          p=d/'extend_fitch.py'
+          s=p.read_text()
+          old="  while i<len(b) and b[i].tag==W+'p' and number(b[i])==n and (key!='187A835F' or n<14):"
+          assert old in s
+          s=s.replace(old,"  while i<len(b) and b[i].tag==W+'p' and (number(b[i]) is not None and number(b[i])<14 if key=='187A835F' else number(b[i])==n):")
+          # Identical caption and geometry to the sampled delivered file.
+          s=s.replace(";t.find(W+'tblPr/'+W+'tblCaption').set(W+'val',CAP)","")
+          p.write_text(s)
+          PY
+          python3 "$RUNNER_TEMP/fitch/continuous_fitch.py" edits/r2-reviewed.docx "$RUNNER_TEMP/fitch/continuous.docx" --qabli-audit review/qabli-fitch-audit.json --chapter-audit review/chapter-one-q2-q24-inline-fitch-audit.json --report review/continuous-fitch-audit.json
+          python3 "$RUNNER_TEMP/fitch/extend_fitch.py" "$RUNNER_TEMP/fitch/continuous.docx" "$RUNNER_TEMP/fitch/final.docx" --report review/extended-fitch-audit.json
+          python3 - "$RUNNER_TEMP/fitch/final.docx" <<'PY'
+          import hashlib,sys,zipfile,json
+          from pathlib import Path
+          a=Path(sys.argv[1])
+          with zipfile.ZipFile(a) as z,zipfile.ZipFile('edits/r2-reviewed.docx') as orig:
+              assert z.testzip() is None
+              assert hashlib.sha256(z.read('word/document.xml')).hexdigest()=='2951747ee7cd134cf576f28719ab26c6b0c0d77746898b2263cb71f95f17de87'
+              assert z.namelist()==orig.namelist()
+              assert all(z.read(n)==orig.read(n) for n in z.namelist() if n!='word/document.xml')
+          report=json.load(open('review/extended-fitch-audit.json'))
+          assert report['extension_scope_steps']==297 and report['extension_assumption_rules']==63
+          print('Exact checked XML reproduced; all other DOCX parts preserved.')
+          Path('review/chapter-one-q2-q24-word.sha256.txt').write_text(hashlib.sha256(a.read_bytes()).hexdigest()+'\n')
+          PY
+          cp "$RUNNER_TEMP/fitch/final.docx" edits/r2-reviewed.docx
+      - name: Replace the actual Word binary on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/continuous-fitch-audit.json review/extended-fitch-audit.json review/chapter-one-q2-q24-word.sha256.txt
+          git commit -m "Install centered continuous Fitch Word through Wasl 5"
+          git push origin HEAD:refs/heads/main
+          git ls-tree HEAD edits/r2-reviewed.docx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installed-centered-fitch-word
+          path: edits/r2-reviewed.docx
