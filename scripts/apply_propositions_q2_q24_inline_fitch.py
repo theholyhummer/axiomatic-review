@@ -11,7 +11,7 @@ spec=importlib.util.spec_from_file_location("qf",HERE/"apply_qabli_fitch_format.
 qf=importlib.util.module_from_spec(spec);spec.loader.exec_module(qf)
 W=qf.W;W14=qf.W14;M=qf.M;NS=qf.NS
 q=qf.q;qw=qf.qw
-START_PID="6A83B5B5"     # q2
+START_PID="2533AD67"     # chapter one / proposition chapter start
 END_PID="7B4EF168"       # first new central proposition after q24
 SECTIONS=[
 ("القضية 2","6A83B5B5"),("القضية 2.5","664C52E6"),("القضية 3","40916570"),("القضية 4","51048D67"),
@@ -169,6 +169,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'unwrapped_fitch_tables':removed,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
