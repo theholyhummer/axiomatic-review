@@ -1,0 +1,48 @@
+name: Apply direct Fitch to first five Qabli propositions
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-qabli-first-five-fitch.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Apply exact inspected first-five formatting
+        run: |
+          set -euo pipefail
+          python -m pip install lxml
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('edits/r2-reviewed.docx')
+          expected='ec299a81f49db634b2ce5ba1bc553aeeae9a420766956b46bfb68ee0482f680c'
+          got=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert got==expected,(got,expected)
+          PY
+          mkdir -p temp/first-five-fitch
+          python scripts/refine_qabli_first_five_fitch.py edits/r2-reviewed.docx temp/first-five-fitch/r2-reviewed.docx
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('temp/first-five-fitch/r2-reviewed.docx')
+          expected='78794940f3524d4d6ec81a8c29220aaba8b5a7c144c24abd4b4a088134ba3f6b'
+          got=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert got==expected,(got,expected)
+          PY
+          cp temp/first-five-fitch/r2-reviewed.docx edits/r2-reviewed.docx
+      - name: Commit and remove one-off workflow
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/apply-qabli-first-five-fitch.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx .github/workflows/apply-qabli-first-five-fitch.yml
+          git commit -m "Refine first five Qabli propositions as direct RTL Fitch proofs"
+          git push
