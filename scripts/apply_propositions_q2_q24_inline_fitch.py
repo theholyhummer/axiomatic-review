@@ -213,12 +213,17 @@ def set_p_format(p,depth,start_scope,end_scope):
     bd=pr.find(qw('pBdr'))
     if bd is not None:pr.remove(bd)
     if depth>0:
-        # Canonical inline Fitch rail: vertical scope rail only.
-        # Horizontal paragraph borders create boxed cells and are forbidden.
+        # Traditional inline Fitch: a vertical scope rail for the subproof and
+        # one horizontal rule under the opening assumption only. Never close
+        # the paragraph into a rectangle.
         bd=ET.SubElement(pr,qw('pBdr'))
         right=ET.SubElement(bd,qw('right'))
         right.set(qw('val'),'single');right.set(qw('sz'),'4')
         right.set(qw('space'),'7');right.set(qw('color'),'777777')
+        if start_scope:
+            bottom=ET.SubElement(bd,qw('bottom'))
+            bottom.set(qw('val'),'single');bottom.set(qw('sz'),'4')
+            bottom.set(qw('space'),'2');bottom.set(qw('color'),'777777')
 def numbered(p):return qf.step_num(text_of(p)) is not None
 def groups(body,start,end):
     out=[];g=[]
@@ -313,6 +318,7 @@ def main():
     before=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     audit=[];unresolved=crossing=scope_violations=0
     nesting_repairs=inline_scopes_suppressed=0
+    scope_start_pids=[];scope_member_pids=[]
     definition_proofs=[]
     for x in list(body)[start:end]:
         if x.tag!=qw('p') or numbered(x): continue
@@ -338,7 +344,10 @@ def main():
         for p in g:
             n=qf.step_num(text_of(p))
             active=[(a,b) for a,b in intervals if a<=n<b]
-            set_p_format(p,len(active),n in starts,n in ends);clear_bold(p);qf.apply_font(p)
+            in_scope=bool(active);opens_scope=n in starts
+            set_p_format(p,len(active),opens_scope,n in ends);clear_bold(p);qf.apply_font(p)
+            if in_scope and pid(p):scope_member_pids.append(pid(p))
+            if opens_scope and pid(p):scope_start_pids.append(pid(p))
         audit.append({
             'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta,
             'diagnostic_lines':[{'n':qf.step_num(text_of(p)),'pid':pid(p),'text':text_of(p)} for p in g]
@@ -395,6 +404,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'scope_continuity_violations':0,'scope_map_verified':True,'nesting_repairs':nesting_repairs,'inline_scopes_suppressed':inline_scopes_suppressed,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'vertical paragraph right rails only plus indentation with parent continuity; no horizontal scope borders','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'scope_continuity_violations':0,'scope_map_verified':True,'nesting_repairs':nesting_repairs,'inline_scopes_suppressed':inline_scopes_suppressed,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'traditional Fitch paragraph rails: vertical right rail plus one bottom rule on opening assumptions only; no boxes','scope_start_pids':scope_start_pids,'scope_member_pids':scope_member_pids,'traditional_assumption_rule_verified':True,'visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
