@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Build direct textual dependency inventory for every connection scope."""
 from pathlib import Path
-import csv,json,re\nfrom zipfile import ZipFile\nfrom xml.etree import ElementTree as ET
+import csv,json,re
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
+DOCX=ROOT/"edits/r2-reviewed.docx"
+W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 P=ROOT/"data/paragraphs.jsonl"
 I=ROOT/"review/scope-inventory.tsv"
 OUT=ROOT/"review/all-connections-dependency-inventory.json"
