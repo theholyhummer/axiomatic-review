@@ -13,13 +13,13 @@ def key(heading):
     h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
     return h.replace("،",".")
 known={
- "29":["depends on reopened Q7 terminal-bearer bridge"],
  
  "14":["UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent"],
  "14.7":["UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent"],
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "29":["W29FullPremiseRepair.w29_full_title","W29FullPremiseRepair.terminal_bearer_is_not_used_in_w29_core"],
  "0":["W0FullPremiseRepair.w0_full_title","W0FullPremiseRepair.mental_and_external_personal_identity_is_impossible"],
  "10":["W10FullPremiseRepair.hyle_is_acceptance_condition_at_every_stage","W10FullPremiseRepair.one_numerical_hyle_conditions_the_whole_variable_domain"],
  "11":["W11FullPremiseRepair.w11_two_condition_roles","W11FullPremiseRepair.abstract_appearance_need_not_be_material"],
