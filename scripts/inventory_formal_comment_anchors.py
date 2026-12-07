@@ -34,38 +34,21 @@ pid_re=re.compile(r"(?<![0-9A-F])([0-9A-F]{8})(?![0-9A-F])")
 records=[]
 for path in sorted(FORMAL.glob("*.lean")):
     lines=path.read_text(encoding="utf-8").splitlines()
-    comment=[]
-    block=False
-    for n,line in enumerate(lines,1):
-        stripped=line.strip()
-        if stripped.startswith("/-"):
-            block=True
-            comment.append(line)
-            if "-/" in stripped[2:]:block=False
-            continue
-        if block:
-            comment.append(line)
-            if "-/" in line:block=False
-            continue
-        if stripped.startswith("--"):
-            comment.append(line)
-            continue
+    for i,line in enumerate(lines):
         m=decl_re.match(line)
-        if m:
-            pids=[]
-            for cl in comment[-20:]:
-                pids.extend(pid_re.findall(cl))
-            pids=list(dict.fromkeys(x for x in pids if x in by_pid))
-            if pids:
-                records.append({"file":str(path.relative_to(ROOT)),"line":n,"declaration":m.group(1),
-                                "paragraph_ids":pids,
-                                "proof_step_ids":[x for x in pids if x in proof_pid]})
-            comment=[]
-        elif stripped:
-            if len(comment)>20:comment=comment[-20:]
-            # retain comment over attributes/opening namespace lines but not code
-            if not stripped.startswith(("@","namespace ","end ","open ","variable ","section ","private ")):
-                comment=[]
+        if not m:
+            continue
+        window=lines[max(0,i-14):i]
+        # Only tokens occurring on comment lines are evidence here.
+        comment_lines=[x for x in window if "--" in x or "/-" in x or "-/" in x or x.lstrip().startswith("*")]
+        pids=[]
+        for cl in comment_lines:
+            pids.extend(pid_re.findall(cl))
+        pids=list(dict.fromkeys(x for x in pids if x in by_pid))
+        if pids:
+            records.append({"file":str(path.relative_to(ROOT)),"line":i+1,"declaration":m.group(1),
+                            "paragraph_ids":pids,
+                            "proof_step_ids":[x for x in pids if x in proof_pid]})
 
 comment_pids={p for r in records for p in r["proof_step_ids"]}
 unmapped_proof={p for p in proof_pid if p not in mapped}
