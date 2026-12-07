@@ -141,7 +141,7 @@ def targets():
     assert objections==307,objections
     return out
 
-def exact_runs(p,replacement):
+def exact_runs(xml,p,replacement):
     result=[]; first=True
     for i,(a,b) in enumerate(p.runs,1):
         if a>=b:
@@ -167,7 +167,7 @@ def update_ledger(ts):
           "para_id":item["para_id"],
           "status":"approved",
           "kind":item["kind"],
-          "runs":exact_runs(source_positions[item["para_id"]],item["text"]),
+          "runs":exact_runs(xml,source_positions[item["para_id"]],item["text"]),
           "evidence":[
              f"document:{n}",
              "formal/ChapterTwoHalfClosure.lean",
