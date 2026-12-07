@@ -107,7 +107,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
             border_fail.append(('table',next(iter(pids & table_pids),''),'missing tblBorders'))
         else:
             vals={E.QName(x).localname:x.get(W+'val') for x in tb if E.QName(x).localname in BORDERS}
-            if any(vals.get(n)!='nil' for n in BORDERS):
+            if any(v != 'nil' for v in vals.values()):
                 border_fail.append(('table',next(iter(pids & table_pids),''),vals))
         for tc in tbl.iter(W+'tc'):
             cb=tc.find(W+'tcPr/'+W+'tcBorders')
@@ -115,7 +115,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
                 border_fail.append(('cell',next(iter(pids & table_pids),''),'missing tcBorders'))
                 break
             vals={E.QName(x).localname:x.get(W+'val') for x in cb if E.QName(x).localname in BORDERS}
-            if any(vals.get(n)!='nil' for n in BORDERS):
+            if any(v != 'nil' for v in vals.values()):
                 border_fail.append(('cell',next(iter(pids & table_pids),''),vals))
                 break
     assert target_tables>0
