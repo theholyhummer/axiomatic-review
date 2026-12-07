@@ -126,7 +126,13 @@ def process(root,manifest):
         if all(exists):
             anchor=by[s['before']];i=b.index(anchor)
             assert [p.get(P) for p in list(b)[i-len(items):i]]==[pid for pid,_,_ in items]
-            for pid,text,h in items:assert f.txt(by[pid])==text
+            for j,(pid,text,h) in enumerate(items):
+                p=by[pid];actual=f.txt(p)
+                if actual!=text and not h and 'previous_paras' in s and actual==s['previous_paras'][j-1]:
+                    nodes=list(p.iter(W+'t'))
+                    assert len(nodes)==1 and not list(p.iter(M+'oMath')) and not list(p.iter(W+'fldChar'))
+                    nodes[0].text=text
+                assert f.txt(p)==text,(pid,'unexpected notice text')
         else:
             i=b.index(by[s['before']])
             for pid,text,h in items:

@@ -5,6 +5,8 @@ on:
     paths:
       - 'review/wasl-ten-explanatory-fitch.json'
       - 'scripts/apply_wasl_ten.py'
+      - 'scripts/repair_early_fitch.py'
+      - 'review/early-fitch-repair.json'
       - '.github/workflows/apply-wasl-ten.yml'
   workflow_dispatch:
 concurrency:
@@ -44,6 +46,8 @@ jobs:
           python3 -m py_compile scripts/apply_wasl_ten.py scripts/continuous_fitch.py
           python3 scripts/apply_wasl_ten.py edits/r2-reviewed.docx /tmp/wasl-ten.docx --report review/wasl-ten-explanatory-fitch-verification.json
           mv /tmp/wasl-ten.docx edits/r2-reviewed.docx
+          python3 scripts/repair_early_fitch.py edits/r2-reviewed.docx /tmp/early-fitch-repaired.docx --report review/early-fitch-repair-verification.json
+          mv /tmp/early-fitch-repaired.docx edits/r2-reviewed.docx
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -54,13 +58,32 @@ jobs:
           if not old.startswith(marker):
               p.write_text(marker+'\n\nأضيفت '+str(len(report['notices']))+' إشارة تفسيرية مستقلة من الوصل ناقص ٢ إلى ١٠ شاملة ٦٫٥ و٨٫٥. حُفظ متن البرهان ومراسيه وصيغه وأجزاء الحزمة. عولجت '+str(report['new_scope_rows'])+' خطوة في نطاقات Fitch الجديدة و'+str(report['assumption_rules'])+' افتتاح فرض. تحقق Lean الكامل والفحص البنيوي للمجالات المصرح بها؛ لا يمثل هذا تدقيقًا دلاليًا جديدًا لكل الفروع. البصمة '+report['sha256']+'.\n\n'+old)
           PY
-      - name: Commit verified Word to main
+      - name: Record current corrective pass and exact final Word hash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('review/early-fitch-repair-verification.json').read_text())
+          p=Path('review/CONTINUATION.md');old=p.read_text()
+          marker='## إعادة فحص قبلي ناقص ١ وأوائل الوصول'
+          if not old.startswith(marker):
+              p.write_text(marker+'\n\nتطبيق تصحيحي على نسخة وورد الفعلية. مجموعات مطابقة '+str(len(r['reviewed_groups']))+'؛ مجموعات تغيرت مراسيها '+str(len(r['blocked_groups']))+'؛ خطوات تحتاج مراجعة مستقلة '+str(len(r['unreviewed_numbered_rows']))+'؛ البصمة '+r['sha256']+'. الاعتماد الدلالي والبصري الشامل مفتوح.\n\n'+old)
+          Path('review/chapter-one-q2-q24-word.sha256.txt').write_text(r['sha256']+'\n')
+          PY
+      - name: Commit corrective Word and open audit to main
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add edits/r2-reviewed.docx review/wasl-ten-explanatory-fitch-verification.json review/CONTINUATION.md formal/verification.txt
+          git add review/early-fitch-repair-verification.json review/chapter-one-q2-q24-word.sha256.txt edits/r2-reviewed.docx review/wasl-ten-explanatory-fitch-verification.json review/CONTINUATION.md formal/verification.txt
           if ! git diff --cached --quiet; then
-            git commit -m 'Apply verified explanatory notices and continuous Fitch through Wasl 10'
+            git commit -m '[wasl10-format] Repair early Fitch scope omissions and explanatory notices'
             git push origin HEAD:refs/heads/main
           fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-fitch-corrective-word
+          path: |
+            edits/r2-reviewed.docx
+            review/early-fitch-repair-verification.json
