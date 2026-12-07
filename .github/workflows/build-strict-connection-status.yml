@@ -1,0 +1,42 @@
+name: Build strict connection status
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_all_connections_strict_status.py'
+      - 'review/all-connections-comprehensive-audit-verification.json'
+      - 'review/all-connections-dependency-inventory.json'
+      - 'review/q5-connection-dependency-trace.json'
+      - '.github/workflows/build-strict-connection-status.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: strict-connection-status-main
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Build matrix
+        run: python3 scripts/build_all_connections_strict_status.py
+      - name: Save matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp review/all-connections-strict-status.json "$RUNNER_TEMP/status.json"
+          cp review/all-connections-strict-status.md "$RUNNER_TEMP/status.md"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/status.json" review/all-connections-strict-status.json
+          cp "$RUNNER_TEMP/status.md" review/all-connections-strict-status.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/all-connections-strict-status.json review/all-connections-strict-status.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Record strict status matrix for all connections"
+            git push origin HEAD:refs/heads/main
+          fi
