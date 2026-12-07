@@ -2,13 +2,13 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 9 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 4 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | -2 | 130 | 9 | 121 | 0 | 0 | positive_core_coverage_incomplete |  |
 | -1 | 128 | 128 | 0 | 0 | 0 | positive_closed |  |
-| 0 | 139 | 17 | 122 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality ; open original Q5 regress claim is reference-reachable inside this scope |
+| 0 | 139 | 17 | 122 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 1 | 50 | 10 | 40 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 2 | 110 | 19 | 91 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 3 | 38 | 10 | 28 | 0 | 0 | positive_core_coverage_incomplete |  |
@@ -20,16 +20,16 @@
 | 8 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
 | 8.5 | 321 | 321 | 0 | 0 | 0 | positive_closed |  |
 | 9 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
-| 10 | 71 | 71 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle ; open original Q5 regress claim is reference-reachable inside this scope |
-| 11 | 167 | 10 | 157 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge |
+| 10 | 71 | 71 | 0 | 0 | 0 | positive_closed |  |
+| 11 | 167 | 10 | 157 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 12 | 152 | 152 | 0 | 0 | 0 | positive_closed |  |
-| 12.4 | 100 | 2 | 98 | 0 | 0 | blocked_or_dependency_open | depends on the open W11/W12 bridges used in its cognitive-cause construction ; open original Q5 regress claim is reference-reachable inside this scope |
+| 12.4 | 100 | 2 | 98 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 12.5 | 82 | 2 | 80 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 13 | 71 | 1 | 70 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 14 | 354 | 20 | 334 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
 | 14.5 | 114 | 7 | 107 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 14.7 | 387 | 23 | 364 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent ; open original Q5 regress claim is reference-reachable inside this scope |
-| 15 | 115 | 25 | 90 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge ; open original Q5 regress claim is reference-reachable inside this scope |
+| 15 | 115 | 25 | 90 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 16 | 75 | 2 | 73 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground ; open original Q5 regress claim is reference-reachable inside this scope |
 | 17 | 149 | 149 | 0 | 0 | 0 | positive_closed |  |
 | 18 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
