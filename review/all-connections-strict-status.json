@@ -1,0 +1,767 @@
+{
+  "rows": [
+    {
+      "connection": "-2",
+      "heading": "الوصل / المُبرهنة -2",
+      "start": 7914,
+      "end": 8152,
+      "proof_steps": 130,
+      "formal_mapped": 9,
+      "missing_formal": 121,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "-1",
+      "heading": "الوصل / المُبرهنة -1",
+      "start": 8153,
+      "end": 8530,
+      "proof_steps": 128,
+      "formal_mapped": 14,
+      "missing_formal": 114,
+      "missing_reply": 9,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one",
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.4"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "0",
+      "heading": "الوصل / المُبرهنة 0",
+      "start": 8531,
+      "end": 8849,
+      "proof_steps": 139,
+      "formal_mapped": 17,
+      "missing_formal": 122,
+      "missing_reply": 1,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality",
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "1",
+      "heading": "الوصل / المُبرهنة 1",
+      "start": 8850,
+      "end": 8967,
+      "proof_steps": 50,
+      "formal_mapped": 10,
+      "missing_formal": 40,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "2",
+      "heading": "الوصل / المبرهنة 2",
+      "start": 8968,
+      "end": 9190,
+      "proof_steps": 110,
+      "formal_mapped": 19,
+      "missing_formal": 91,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "3",
+      "heading": "الوصل / المُبرهنة 3",
+      "start": 9191,
+      "end": 9290,
+      "proof_steps": 38,
+      "formal_mapped": 10,
+      "missing_formal": 28,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "4",
+      "heading": "الوصل / المُبرهنة 4",
+      "start": 9291,
+      "end": 9456,
+      "proof_steps": 71,
+      "formal_mapped": 25,
+      "missing_formal": 46,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "5",
+      "heading": "الوصل / المُبرهنة 5",
+      "start": 9457,
+      "end": 9647,
+      "proof_steps": 118,
+      "formal_mapped": 118,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "6",
+      "heading": "الوصل / المُبرهنة 6",
+      "start": 9648,
+      "end": 9850,
+      "proof_steps": 115,
+      "formal_mapped": 115,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [],
+      "status": "coverage_complete_semantic_verdict_required"
+    },
+    {
+      "connection": "6.5",
+      "heading": "الوصل / المُبرهنة 6.5",
+      "start": 9851,
+      "end": 9910,
+      "proof_steps": 25,
+      "formal_mapped": 25,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "7",
+      "heading": "الوصل / المُبرهنة 7",
+      "start": 9911,
+      "end": 10212,
+      "proof_steps": 105,
+      "formal_mapped": 105,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "8",
+      "heading": "الوصل / المُبرهنة 8",
+      "start": 10213,
+      "end": 10352,
+      "proof_steps": 65,
+      "formal_mapped": 65,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "8.5",
+      "heading": "الوصل / المُبرهنة 8.5",
+      "start": 10353,
+      "end": 10847,
+      "proof_steps": 321,
+      "formal_mapped": 321,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [],
+      "status": "coverage_complete_semantic_verdict_required"
+    },
+    {
+      "connection": "9",
+      "heading": "الوصل / المُبرهنة 9",
+      "start": 10848,
+      "end": 10952,
+      "proof_steps": 65,
+      "formal_mapped": 65,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "10",
+      "heading": "الوصل / المُبرهنة 10",
+      "start": 10953,
+      "end": 11092,
+      "proof_steps": 71,
+      "formal_mapped": 71,
+      "missing_formal": 0,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": true,
+      "blockers": [
+        "UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle",
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "11",
+      "heading": "الوصل / المُبرهنة 11",
+      "start": 11093,
+      "end": 11394,
+      "proof_steps": 167,
+      "formal_mapped": 10,
+      "missing_formal": 157,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "12",
+      "heading": "الوصل / المُبرهنة 12",
+      "start": 11395,
+      "end": 11610,
+      "proof_steps": 152,
+      "formal_mapped": 37,
+      "missing_formal": 115,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "12.4",
+      "heading": "الوصل / المُبرهنة 12.4",
+      "start": 11611,
+      "end": 11786,
+      "proof_steps": 100,
+      "formal_mapped": 2,
+      "missing_formal": 98,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "12.5",
+      "heading": "الوصل / المُبرهنة 12.5",
+      "start": 11787,
+      "end": 11942,
+      "proof_steps": 82,
+      "formal_mapped": 2,
+      "missing_formal": 80,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "13",
+      "heading": "الوصل / المُبرهنة 13",
+      "start": 11943,
+      "end": 12081,
+      "proof_steps": 71,
+      "formal_mapped": 1,
+      "missing_formal": 70,
+      "missing_reply": 1,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "14",
+      "heading": "الوصل / المُبرهنة 14",
+      "start": 12082,
+      "end": 12845,
+      "proof_steps": 354,
+      "formal_mapped": 20,
+      "missing_formal": 334,
+      "missing_reply": 1,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent",
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "14.5",
+      "heading": "الوصل / المُبرهنة 14.5",
+      "start": 17654,
+      "end": 17870,
+      "proof_steps": 114,
+      "formal_mapped": 7,
+      "missing_formal": 107,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "14.7",
+      "heading": "الوصل / المُبرهنة 14،7",
+      "start": 17871,
+      "end": 18458,
+      "proof_steps": 387,
+      "formal_mapped": 23,
+      "missing_formal": 364,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent",
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "15",
+      "heading": "الوصل / المُبرهنة 15",
+      "start": 18459,
+      "end": 18648,
+      "proof_steps": 115,
+      "formal_mapped": 25,
+      "missing_formal": 90,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge",
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "16",
+      "heading": "الوصل / المُبرهنة 16",
+      "start": 18649,
+      "end": 18797,
+      "proof_steps": 75,
+      "formal_mapped": 2,
+      "missing_formal": 73,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground",
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "17",
+      "heading": "الوصل / المُبرهنة 17",
+      "start": 18798,
+      "end": 19045,
+      "proof_steps": 149,
+      "formal_mapped": 0,
+      "missing_formal": 149,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "18",
+      "heading": "الوصل / المُبرهنة 18",
+      "start": 19046,
+      "end": 19232,
+      "proof_steps": 105,
+      "formal_mapped": 0,
+      "missing_formal": 105,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "19",
+      "heading": "الوصل / المُبرهنة 19",
+      "start": 19233,
+      "end": 19488,
+      "proof_steps": 152,
+      "formal_mapped": 1,
+      "missing_formal": 151,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "20",
+      "heading": "الوصل / المُبرهنة 20",
+      "start": 19489,
+      "end": 19727,
+      "proof_steps": 116,
+      "formal_mapped": 2,
+      "missing_formal": 114,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "21",
+      "heading": "الوصل / المُبرهنة 21",
+      "start": 19728,
+      "end": 19928,
+      "proof_steps": 101,
+      "formal_mapped": 2,
+      "missing_formal": 99,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "21.5",
+      "heading": "الوصل / المُبرهنة 21.5",
+      "start": 19929,
+      "end": 20108,
+      "proof_steps": 99,
+      "formal_mapped": 1,
+      "missing_formal": 98,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "22",
+      "heading": "الوصل / المُبرهنة 22",
+      "start": 20109,
+      "end": 20273,
+      "proof_steps": 85,
+      "formal_mapped": 4,
+      "missing_formal": 81,
+      "missing_reply": 1,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "23",
+      "heading": "الوصل / المُبرهنة 23",
+      "start": 20274,
+      "end": 20438,
+      "proof_steps": 62,
+      "formal_mapped": 5,
+      "missing_formal": 57,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject",
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "24",
+      "heading": "الوصل / المُبرهنة 24",
+      "start": 20439,
+      "end": 20597,
+      "proof_steps": 62,
+      "formal_mapped": 1,
+      "missing_formal": 61,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "25",
+      "heading": "الوصل / المُبرهنة 25",
+      "start": 20598,
+      "end": 20790,
+      "proof_steps": 88,
+      "formal_mapped": 3,
+      "missing_formal": 85,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "26",
+      "heading": "الوصل / المُبرهنة 26",
+      "start": 20791,
+      "end": 21105,
+      "proof_steps": 180,
+      "formal_mapped": 0,
+      "missing_formal": 180,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "27",
+      "heading": "الوصل / المُبرهنة 27",
+      "start": 21106,
+      "end": 21376,
+      "proof_steps": 118,
+      "formal_mapped": 0,
+      "missing_formal": 118,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "27.5",
+      "heading": "الوصل / المُبرهنة 27.5",
+      "start": 21377,
+      "end": 21714,
+      "proof_steps": 195,
+      "formal_mapped": 0,
+      "missing_formal": 195,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "28",
+      "heading": "الوصل / المُبرهنة 28",
+      "start": 21715,
+      "end": 21966,
+      "proof_steps": 119,
+      "formal_mapped": 11,
+      "missing_formal": 108,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source",
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "29",
+      "heading": "الوصل / المُبرهنة 29",
+      "start": 21967,
+      "end": 22306,
+      "proof_steps": 192,
+      "formal_mapped": 0,
+      "missing_formal": 192,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope",
+        "direct dependency on reopened Q7.5/Q7.6"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "30",
+      "heading": "الوصل / المُبرهنة 30",
+      "start": 22307,
+      "end": 22540,
+      "proof_steps": 91,
+      "formal_mapped": 0,
+      "missing_formal": 91,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "31",
+      "heading": "الوصل / المُبرهنة 31",
+      "start": 22541,
+      "end": 22751,
+      "proof_steps": 110,
+      "formal_mapped": 0,
+      "missing_formal": 110,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "31.5",
+      "heading": "الوصل / المُبرهنة 31.5",
+      "start": 22752,
+      "end": 23050,
+      "proof_steps": 138,
+      "formal_mapped": 0,
+      "missing_formal": 138,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "32",
+      "heading": "الوصل / المُبرهنة 32",
+      "start": 23051,
+      "end": 23265,
+      "proof_steps": 129,
+      "formal_mapped": 0,
+      "missing_formal": 129,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "33",
+      "heading": "الوصل / المُبرهنة 33",
+      "start": 23266,
+      "end": 23508,
+      "proof_steps": 134,
+      "formal_mapped": 1,
+      "missing_formal": 133,
+      "missing_reply": 0,
+      "stale_regress": 1,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    },
+    {
+      "connection": "34",
+      "heading": "الوصل / المُبرهنة 34",
+      "start": 23509,
+      "end": 23743,
+      "proof_steps": 104,
+      "formal_mapped": 0,
+      "missing_formal": 104,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [],
+      "status": "coverage_incomplete"
+    },
+    {
+      "connection": "35",
+      "heading": "الوصل / المبرهنة 35",
+      "start": 23744,
+      "end": 23856,
+      "proof_steps": 47,
+      "formal_mapped": 0,
+      "missing_formal": 47,
+      "missing_reply": 0,
+      "stale_regress": 0,
+      "coverage_complete": false,
+      "blockers": [
+        "open original Q5 regress claim is reference-reachable inside this scope"
+      ],
+      "status": "blocked_or_dependency_open"
+    }
+  ],
+  "summary": {
+    "connections": 47,
+    "blocked_or_dependency_open": 39,
+    "coverage_incomplete_without_known_blocker": 6,
+    "coverage_complete_semantic_verdict_required": 2
+  }
+}
