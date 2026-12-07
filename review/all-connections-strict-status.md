@@ -45,11 +45,11 @@
 | 27 | 118 | 0 | 118 | 0 | 0 | blocked_or_dependency_open | depends centrally on the open W23 fixed-subject bridge |
 | 27.5 | 195 | 0 | 195 | 0 | 0 | blocked_or_dependency_open | depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge |
 | 28 | 119 | 11 | 108 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on open W6 W23 W26 and reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
-| 30 | 91 | 0 | 91 | 0 | 0 | blocked_or_dependency_open | depends on open W6 and W26 |
+| 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on open W23 W26 and reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
+| 30 | 91 | 0 | 91 | 0 | 0 | blocked_or_dependency_open | depends on open W26 |
 | 31 | 110 | 0 | 110 | 0 | 0 | blocked_or_dependency_open | depends on open W30 for its pattern/necessity construction |
 | 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W26 W30 and W31 ; open original Q5 regress claim is reference-reachable inside this scope |
 | 32 | 129 | 0 | 129 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 33 | 134 | 1 | 133 | 0 | 0 | blocked_or_dependency_open | depends on open W6 W14 W22 and W26 |
+| 33 | 134 | 1 | 133 | 0 | 0 | blocked_or_dependency_open | depends on open W14 W22 and W26 |
 | 34 | 104 | 0 | 104 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow |
 | 35 | 47 | 0 | 47 | 0 | 0 | positive_core_coverage_incomplete |  |
