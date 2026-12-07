@@ -44,7 +44,7 @@ def text_format(p):
  pr=p.find(W+'pPr')
  if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
  for x in pr.findall(W+'pBdr'):pr.remove(x)
- prop(pr,'bidi',val=1);prop(pr,'jc',val='start');prop(pr,'ind',left=0,right=0,firstLine=0);prop(pr,'spacing',before=0,after=0,line=280,lineRule='auto');prop(pr,'contextualSpacing',val=0);order(pr,PO)
+ prop(pr,'bidi',val=1);prop(pr,'jc',val='center');prop(pr,'ind',left=0,right=0,firstLine=0);prop(pr,'spacing',before=0,after=0,line=280,lineRule='auto');prop(pr,'contextualSpacing',val=0);order(pr,PO)
 def signature(r):return [(p.get(P),txt(p)) for p in r.iter(W+'p') if p.get(P) or txt(p)]
 def repair_qabli(root,qa):
  qmap={g['first_anchor']:g['intervals'] for g in qa['groups']} if isinstance(qa,dict) else dict(qa);seen=set();rows=opens=0

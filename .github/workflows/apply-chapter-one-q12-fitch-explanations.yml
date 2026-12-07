@@ -17,6 +17,7 @@ on:
       - 'scripts/normalize_book_layout.py'
       - 'scripts/normalize_footnote_layout.py'
       - 'scripts/continuous_fitch.py'
+      - 'scripts/extend_fitch.py'
       - 'review/qabli-fitch-audit.json'
   workflow_dispatch:
 concurrency:
@@ -37,7 +38,7 @@ jobs:
       - name: Check generator syntax
         run: |
           set -euo pipefail
-          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py scripts/continuous_fitch.py
+          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py scripts/continuous_fitch.py scripts/extend_fitch.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -188,6 +189,12 @@ jobs:
           set -euo pipefail
           python3 scripts/continuous_fitch.py edits/r2-reviewed.docx /tmp/continuous-fitch.docx --qabli-audit review/qabli-fitch-audit.json --chapter-audit review/chapter-one-q2-q24-inline-fitch-audit.json --report review/continuous-fitch-audit.json
           mv /tmp/continuous-fitch.docx edits/r2-reviewed.docx
+      - name: Center proof paragraphs and extend Fitch through Wasl 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/extend_fitch.py edits/r2-reviewed.docx /tmp/extended-fitch.docx --report review/extended-fitch-audit.json
+          mv /tmp/extended-fitch.docx edits/r2-reviewed.docx
       - name: Render full manuscript for visual QA artifact
         shell: bash
         run: |
@@ -227,7 +234,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
+          git add review/extended-fitch-audit.json review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply continuous open Fitch rails through proposition 24"
             for attempt in 1 2 3; do
@@ -250,6 +257,7 @@ jobs:
             review/chapter-one-q2-q12-explanations-verification.json
             review/chapter-one-q2-q24-inline-fitch-audit.json
             review/continuous-fitch-audit.json
+            review/extended-fitch-audit.json
             review/q2-q24-render/
           if-no-files-found: warn
 
@@ -262,4 +270,5 @@ jobs:
             review/chapter-one-q2-q12-explanations-verification.json
             review/chapter-one-q2-q24-inline-fitch-audit.json
             review/continuous-fitch-audit.json
+            review/extended-fitch-audit.json
           if-no-files-found: error
