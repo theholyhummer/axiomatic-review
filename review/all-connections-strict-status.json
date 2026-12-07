@@ -23,17 +23,17 @@
       "start": 8153,
       "end": 8530,
       "proof_steps": 128,
-      "formal_mapped": 14,
-      "missing_formal": 114,
+      "formal_mapped": 128,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionMinusOneFullClosure.one_fixed_condition_has_universal_scope",
         "ConnectionMinusOneFullClosure.distributed_witness_countermodel_does_not_refute_fixed_witness"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "0",
@@ -288,18 +288,18 @@
       "start": 11395,
       "end": 11610,
       "proof_steps": 152,
-      "formal_mapped": 37,
-      "missing_formal": 115,
+      "formal_mapped": 152,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W12FullPremiseRepair.only_viable_existential_potency_is_appearance",
         "W12FullPremiseRepair.intrinsic_existence_potency_is_blocked",
         "W12FullPremiseRepair.external_existence_potency_is_blocked"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "12.4",
@@ -507,17 +507,17 @@
       "start": 19489,
       "end": 19727,
       "proof_steps": 116,
-      "formal_mapped": 2,
-      "missing_formal": 114,
+      "formal_mapped": 116,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionTwentyFullClosure.fixed_profile_is_agent_independent",
         "ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "21",
@@ -525,17 +525,17 @@
       "start": 19728,
       "end": 19928,
       "proof_steps": 101,
-      "formal_mapped": 2,
-      "missing_formal": 99,
+      "formal_mapped": 101,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W21FullPremiseRepair.persistent_first_matter_from_w85_w9",
         "W21FullPremiseRepair.achieved_act_removes_specific_readiness_not_base_capacity"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "21.5",
@@ -560,17 +560,17 @@
       "start": 20109,
       "end": 20273,
       "proof_steps": 85,
-      "formal_mapped": 4,
-      "missing_formal": 81,
+      "formal_mapped": 85,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "W22FullPremiseRepair.retained_first_matter_has_continuation_at_every_stage",
         "W22FullPremiseRepair.retained_capacity_excludes_final_stop"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "23",
@@ -601,12 +601,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "its second part depends on open W21 bearer persistence",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionsTwentyTwoAndTwentyFourClosure.W24.type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable",
+        "ConnectionsTwentyTwoAndTwentyFourClosure.W24.an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "25",
@@ -614,17 +614,17 @@
       "start": 20598,
       "end": 20790,
       "proof_steps": 88,
-      "formal_mapped": 3,
-      "missing_formal": 85,
+      "formal_mapped": 88,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
+      "coverage_complete": true,
       "blockers": [],
       "positive_evidence": [
         "ConnectionTwentyFiveFullClosure.every_current_cognition_has_an_immediate_vehicle",
         "ConnectionTwentyFiveFullClosure.past_reference_does_not_remove_current_immediate_object"
       ],
-      "status": "positive_core_coverage_incomplete"
+      "status": "positive_closed"
     },
     {
       "connection": "26",
@@ -837,10 +837,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 16,
+    "blocked_or_dependency_open": 15,
     "coverage_incomplete_without_known_blocker": 1,
-    "positive_closed": 10,
-    "positive_core_coverage_incomplete": 20,
+    "positive_closed": 16,
+    "positive_core_coverage_incomplete": 15,
     "coverage_complete_semantic_verdict_required": 0
   }
 }

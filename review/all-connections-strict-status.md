@@ -2,12 +2,12 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 16 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 15 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | -2 | 130 | 9 | 121 | 0 | 0 | positive_core_coverage_incomplete |  |
-| -1 | 128 | 14 | 114 | 0 | 0 | positive_core_coverage_incomplete |  |
+| -1 | 128 | 128 | 0 | 0 | 0 | positive_closed |  |
 | 0 | 139 | 17 | 122 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality ; open original Q5 regress claim is reference-reachable inside this scope |
 | 1 | 50 | 10 | 40 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 2 | 110 | 19 | 91 | 0 | 0 | positive_core_coverage_incomplete |  |
@@ -22,7 +22,7 @@
 | 9 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
 | 10 | 71 | 71 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle ; open original Q5 regress claim is reference-reachable inside this scope |
 | 11 | 167 | 10 | 157 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge |
-| 12 | 152 | 37 | 115 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 12 | 152 | 152 | 0 | 0 | 0 | positive_closed |  |
 | 12.4 | 100 | 2 | 98 | 0 | 0 | blocked_or_dependency_open | depends on the open W11/W12 bridges used in its cognitive-cause construction ; open original Q5 regress claim is reference-reachable inside this scope |
 | 12.5 | 82 | 2 | 80 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 13 | 71 | 1 | 70 | 0 | 0 | positive_core_coverage_incomplete |  |
@@ -34,13 +34,13 @@
 | 17 | 149 | 0 | 149 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 18 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
 | 19 | 152 | 1 | 151 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 20 | 116 | 2 | 114 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 21 | 101 | 2 | 99 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 20 | 116 | 116 | 0 | 0 | 0 | positive_closed |  |
+| 21 | 101 | 101 | 0 | 0 | 0 | positive_closed |  |
 | 21.5 | 99 | 1 | 98 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 22 | 85 | 4 | 81 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 22 | 85 | 85 | 0 | 0 | 0 | positive_closed |  |
 | 23 | 62 | 62 | 0 | 0 | 0 | positive_closed |  |
-| 24 | 62 | 1 | 61 | 0 | 0 | blocked_or_dependency_open | its second part depends on open W21 bearer persistence ; open original Q5 regress claim is reference-reachable inside this scope |
-| 25 | 88 | 3 | 85 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 24 | 62 | 1 | 61 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 25 | 88 | 88 | 0 | 0 | 0 | positive_closed |  |
 | 26 | 180 | 0 | 180 | 0 | 0 | blocked_or_dependency_open | depends centrally on open W12 and W21 bridges |
 | 27 | 118 | 0 | 118 | 0 | 0 | coverage_incomplete |  |
 | 27.5 | 195 | 0 | 195 | 0 | 0 | blocked_or_dependency_open | depends on open W26 plus reopened Q7 terminal-bearer bridge |
