@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-from __future__ import annotations
+from __future__ import sys
+import annotations
 from copy import copy, deepcopy
 from pathlib import Path
 from zipfile import ZipFile
@@ -665,102 +666,13 @@ def make_table(group,width,audit):
     return tbl
 
 def main():
-    ap=argparse.ArgumentParser()
-    ap.add_argument('input',type=Path)
-    ap.add_argument('output',type=Path)
-    ap.add_argument('--audit',type=Path,required=True)
-    args=ap.parse_args()
-    if args.input.resolve()==args.output.resolve():raise SystemExit('input and output must differ')
-    with ZipFile(args.input) as z:raw=z.read('word/document.xml')
-    root=ET.fromstring(raw)
-    old_tables,restored=unwrap_existing(root)
-    width=page_width(root)
-    body=root.find(qw('body'));children=list(body)
-    def has_pid(x,wanted):return any(pid(p)==wanted for p in x.iter(qw('p')))
-    start=next(i for i,x in enumerate(children) if has_pid(x,START_PID))
-    end=next(i for i,x in enumerate(children) if has_pid(x,END_PID))+1
-    groups=collect_groups(body,start,end)
-    source_step_text={pid(p):text_of(p) for g in groups for p in g}
-    if None in source_step_text:raise ValueError('missing paragraph id in source steps')
-    audit=[]
-    for group in reversed(groups):
-        first=group[0];parent=first.getparent()
-        if any(p.getparent() is not parent for p in group):raise ValueError('mixed proof parents')
-        indices=[parent.index(p) for p in group]
-        if indices!=list(range(indices[0],indices[0]+len(group))):raise ValueError('noncontiguous proof group')
-        at=indices[0]
-        for p in group:parent.remove(p)
-        parent.insert(at,make_table(group,width,audit))
-    audit.reverse()
+    """Compatibility CLI.
 
-    seen={}
-    for tbl in root.xpath('//w:tbl[w:tblPr/w:tblCaption[@w:val="QabliFitch"]]',namespaces=NS):
-        for tr in tbl.findall(qw('tr')):
-            cells=tr.findall(qw('tc'))
-            if not cells:continue
-            numtxt=''.join(text_of(p) for p in cells[0].iter(qw('p')))
-            srcps=[p for tc in cells[1:] for p in tc.iter(qw('p')) if pid(p) in source_step_text]
-            if len(srcps)!=1:raise ValueError('each Fitch row must contain one source paragraph')
-            p=srcps[0];seen[pid(p)]=numtxt+text_of(p)
-    if set(seen)!=set(source_step_text):raise ValueError('source paragraph identity changed')
-    bad={k:(source_step_text[k],seen[k]) for k in source_step_text if source_step_text[k]!=seen[k]}
-    if bad:raise ValueError(f'literal text changed in {len(bad)} steps')
-
-    temporary=sum(len(x['scope_meta']['temporary']) for x in audit)
-    intervals=sum(len(x['intervals']) for x in audit)
-    unresolved=sum(len(x['scope_meta']['unresolved']) for x in audit)
-    crossing=sum(len(x['scope_meta']['crossing']) for x in audit)
-    suspicious_zero=[
-      x['first_anchor'] for x in audit
-      if not x['intervals'] and (
-        x['scope_meta'].get('temporary')
-        or any(c.get('implicit_branch') or c.get('embedded_open')
-               for c in x['scope_meta'].get('candidates',[])
-               if c.get('kind')!='root')
-      )
-    ]
-    report={
-      'input':str(args.input),'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
-      'range':{'start_para_id':START_PID,'end_para_id':END_PID},
-      'unwrapped_previous_fitch_tables':old_tables,'restored_previous_steps':restored,
-      'proof_groups':len(groups),'formatted_steps':len(source_step_text),
-      'temporary_assumptions':temporary,'scope_intervals':intervals,
-      'groups_with_scopes':sum(bool(x['intervals']) for x in audit),
-      'max_depth':max([x['max_depth'] for x in audit] or [0]),
-      'unresolved_temporary_assumptions':unresolved,'crossing_scope_pairs':crossing,
-      'suspicious_zero_scope_groups':suspicious_zero,
-      'lines_inside_one_or_more_scopes':sum(
-          sum(1 for row in x['active_scopes_by_line'] if row['active']) for x in audit),
-      'literal_step_text_preserved':True,'non_document_parts_preserved':True,
-      'sample_inserted':False,'groups':audit,
-    }
-    args.audit.parent.mkdir(parents=True,exist_ok=True)
-    args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    if unresolved or crossing or suspicious_zero:
-        bad=[{'first_anchor':x['first_anchor'],
-              'unresolved':x['scope_meta']['unresolved'],
-              'crossing':x['scope_meta']['crossing']} for x in audit
-             if x['scope_meta']['unresolved'] or x['scope_meta']['crossing']]
-        print(json.dumps({'completeness_failure':bad},ensure_ascii=False))
-        raise ValueError(f'Fitch completeness failure unresolved={unresolved} crossing={crossing} suspicious_zero={len(suspicious_zero)}')
-
-    outxml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    tmp=args.output.with_suffix(args.output.suffix+'.tmp')
-    with ZipFile(args.input) as zin,ZipFile(tmp,'w') as zout:
-        zout.comment=zin.comment
-        for m in zin.infolist():
-            zout.writestr(copy(m),outxml if m.filename=='word/document.xml' else zin.read(m.filename))
-    with ZipFile(args.input) as a,ZipFile(tmp) as b:
-        if b.testzip() is not None:raise ValueError('corrupt output')
-        if a.namelist()!=b.namelist():raise ValueError('package membership changed')
-        for n in a.namelist():
-            if n!='word/document.xml' and a.read(n)!=b.read(n):
-                raise ValueError(f'unexpected package change {n}')
-    os.replace(tmp,args.output)
-    report['output']=str(args.output)
-    report['output_sha256']=hashlib.sha256(args.output.read_bytes()).hexdigest()
-    args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({k:v for k,v in report.items() if k!='groups'},ensure_ascii=False))
+    This module remains the shared Fitch scope analyzer.  Direct execution no
+    longer creates QabliFitch tables; it delegates to the canonical inline
+    paragraph formatter for the proposition chapter.
+    """
+    target=Path(__file__).with_name("apply_propositions_q2_q24_inline_fitch.py")
+    os.execv(sys.executable,[sys.executable,str(target),*sys.argv[1:]])
 
 if __name__=='__main__':main()
