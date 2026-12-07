@@ -52,7 +52,12 @@ q5_direct_sources={p["id"] for p in paras if q5rx.search(text_of(p))}
 def q5_kind(text):
     has_reg="تسلسل" in text
     has_cycle="دور" in text
-    if has_reg and re.search(r"(?:تمام|منجز|شهادة|متولد|متولدة|Generated|حسن\s*التاسيس|حسن\s*التأسيس)",text):
+    if has_reg and re.search(r"(?:لا يستعمل[^.،؛]{0,50}التسلسل|لا يرد[^.،؛]{0,80}مجرد لا نهايت|"
+                             r"لا يمنع[^.،؛]{0,80}سلسلة بلا اول|عند ادعائها تمام|"
+                             r"تمام ما به القوام المنجز|شهادة|متولد|متولدة|Generated|"
+                             r"حسن\s*التاسيس|حسن\s*التأسيس)",text):
+        if has_cycle and re.search(r"(?:الدور|توقف متبادل|سبق الشيء لنفسه)",text):
+            return "cycle_only_with_regress_disclaimer"
         return "qualified_regress"
     if has_reg and has_cycle:return "unqualified_cycle_and_regress"
     if has_reg:return "unqualified_regress"
