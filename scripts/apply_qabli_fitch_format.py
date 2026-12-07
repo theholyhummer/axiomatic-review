@@ -166,7 +166,7 @@ def candidate_lines(lines):
             anns=self_annotations(s)
             plain_root=(
               parent is None and
-              any(a=='فرض' or a.startswith('فرض لتعيين') or a.startswith('فرض مورد') for a in anns)
+              any(a=='فرض' or a.startswith('فرض لتعيين') or a.startswith('فرض مورد') or a.startswith('فرض مادة الرجوع') for a in anns)
             )
             ck='root' if plain_root else 'local'
         elif n==lines[0]['n']:
