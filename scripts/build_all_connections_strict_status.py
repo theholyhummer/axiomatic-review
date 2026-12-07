@@ -13,6 +13,8 @@ def key(heading):
     h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
     return h.replace("،",".")
 known={
+ "6":["W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"],
+ "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
  "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
