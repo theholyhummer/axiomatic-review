@@ -13,6 +13,7 @@ def key(heading):
     h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
     return h.replace("،",".")
 known={
+ "27":["depends centrally on the open W23 fixed-subject bridge"],
  "6":["W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"],
  "6.5":["depends on the open W6 truth-to-ground bridge"],
  "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
@@ -32,6 +33,16 @@ known={
  "28":["RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source"],
 }
 positive={
+ "-2":["RemainingLocalPositiveCores.WMinusTwo.exercise_dependence_excludes_pure_apriority"],
+ "1":["RecordedChangeAudit.proof","ConnectionsOneToFiveFinalClosure.W1.actual_change_from_two_stages"],
+ "2":["AllLimitDirections.proof","ConnectionsOneToFiveFinalClosure.W2.no_final_limit_excludes_every_intrinsic_final"],
+ "4":["ConnectionsOneToFiveFinalClosure.W4.bare_occurrence_is_not_uniform_determination","ConnectionsOneToFiveFinalClosure.W4.intentional_presence_does_not_force_external_instance"],
+ "12.5":["RemainingLocalPositiveCores.W125.determinate_readiness_has_a_specific_endpoint","RemainingLocalPositiveCores.W125.no_specific_relation_means_no_determinate_readiness","RemainingLocalPositiveCores.W125.endpoint_need_not_be_actualized"],
+ "13":["RemainingLocalPositiveCores.W13.receptive_state_retains_its_capacity","RemainingLocalPositiveCores.W13.directed_capacity_can_persist_without_actualized_act"],
+ "14.5":["ConnectionFourteenHalfFullClosure.accidental_preference_has_external_condition","ConnectionFourteenHalfFullClosure.rational_entailment_does_not_by_itself_supply_existential_realization"],
+ "17":["ConnectionsSeventeenToNineteenFullClosure.distinct_existences_give_distinct_broad_motion_occurrences","ConnectionsSeventeenToNineteenFullClosure.sharing_a_motion_kind_does_not_identify_motion_occurrences"],
+ "19":["ConnectionsSeventeenToNineteenFullClosure.actuality_is_nonnegable_in_its_own_asserted_respect","ConnectionsSeventeenToNineteenFullClosure.own_respect_nonnegability_does_not_assert_all_respects"],
+ "21.5":["ConnectionTwentyOneHalfFullClosure.appearance_potency_and_existential_actuality_are_compatible"],
  "5":["ConnectionsOneToFiveFinalClosure.W5.distinct_occurrences_have_separator","ConnectionsOneToFiveFinalClosure.W5.distinct_appearances_can_share_one_referent"],
  "7":["ConnectionsFiveToTenFullCoverage.W7.capacity_does_not_entail_target_actuality"],
  "8":["ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit"],
