@@ -63,7 +63,7 @@ def patch(path):
     raw,expected,heads=render()
     def check(doc):
         rr=ET.fromstring(doc);ps={p.get(W14+'paraId'):p for p in rr.iter(W+'p') if W14+'paraId' in p.attrib}
-        body=[p.get(W14+'paraId') for p in rr.find(W+'body')]
+        body=[p.get(W14+'paraId') for p in rr.find(W+'body').iter(W+'p') if p.get(W14+'paraId')]
         i=body.index(START);j=body.index(ANCHOR)
         assert body[i:j]==list(expected), (i,j)
         for k,t in expected.items():
