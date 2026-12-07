@@ -31,6 +31,11 @@ AXIOM1_OLD_JUST=[
 ]
 AXIOM1_NEW_REF=" (بالاستناد إلى قبلي ناقص 2 بند 1)."
 
+# Hand-read scope in definition 11: line 3 is the first branch under the division at 2;
+# line 17 states a self-contained reductio assumption and contradiction in one line.
+qf.MANUAL['66718BF8']=[(3,17),(17,18)]
+qf.MANUAL_AUTHORITATIVE.add('66718BF8')
+
 def text_of(x):
     return ''.join((e.text or '') for e in x.iter() if e.tag in (qw('t'),q(M,'t')))
 
