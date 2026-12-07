@@ -208,11 +208,15 @@ def main():
             while tr is not None and tr.tag!=qw('tr') and tr is not body:
                 tr=tr.getparent()
             if tr is not None and tr.tag==qw('tr'):
-                cells=tr.findall(qw('tc'))
-                if cells:
-                    prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
-                    if prefix and not visible.startswith(prefix):
-                        visible=prefix+visible
+                tbl=tr.getparent()
+                while tbl is not None and tbl.tag!=qw('tbl') and tbl is not body:
+                    tbl=tbl.getparent()
+                if tbl is not None and tbl.tag==qw('tbl') and table_caption(tbl)==CAPTION:
+                    cells=tr.findall(qw('tc'))
+                    if cells:
+                        prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
+                        if prefix and not visible.startswith(prefix):
+                            visible=prefix+visible
             after_map[k]=visible
     for k,t in original_range:
         if k not in after_map or after_map[k]!=t:
