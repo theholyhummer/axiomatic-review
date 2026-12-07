@@ -81,18 +81,26 @@ theorem total_grounding_closes_constitutive_cycle
     .tail (.tail (.single first) second) third
   exact noConstitutiveCycle .criterion cycle
 
-/-- Q7.4 in its target form: if the actual true judgment belongs to the exact
-total-awareness state and Q5 excludes constitutive cycles in that one relation,
-then total awareness cannot constitute the truth criterion. -/
+/-- Q7.4 in its target form.  The disputed total-awareness grounding is a
+parameter of the very same constitutive relation as the correction edge and
+the exact-total constituent edge.  Q5 acyclicity for that relation therefore
+refutes the grounding parameter itself. -/
 theorem criterion_not_constituted_by_exact_total_awareness
     {Act : Type} (state : Act → Prop) (actualJudgment : Act)
     (member : state actualJudgment)
-    (q5NoCycleWhenTotalGroundsCriterion :
-      Acyclic (ConstitutiveStep state actualJudgment True)) :
-    ¬ True := by
+    (totalConstitutesCriterion : Prop)
+    (q5NoCycle :
+      Acyclic
+        (ConstitutiveStep state actualJudgment totalConstitutesCriterion)) :
+    ¬ totalConstitutesCriterion := by
   intro totalGroundsCriterion
-  exact total_grounding_closes_constitutive_cycle
-    state actualJudgment member q5NoCycleWhenTotalGroundsCriterion
+  let r := ConstitutiveStep state actualJudgment totalConstitutesCriterion
+  have first : r (.criterion) (.judgment actualJudgment) := rfl
+  have second : r (.judgment actualJudgment) (.total) := member
+  have third : r (.total) (.criterion) := totalGroundsCriterion
+  have cycle : Path r (.criterion) (.criterion) :=
+    .tail (.tail (.single first) second) third
+  exact q5NoCycle .criterion cycle
 
 #print axioms removing_actual_judgment_changes_exact_total
 #print axioms criterion_precedes_actual_judgment
