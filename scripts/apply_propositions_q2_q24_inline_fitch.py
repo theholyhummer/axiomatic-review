@@ -25,6 +25,7 @@ SECTIONS=[
 ("القضية 23 القسم الخامس","2E9AFB5B"),("القضية 24","24448206"),
 ]
 LOCAL_MANUAL={
+"66718BF8":[(3,17),(17,18)],
 "29369F20":[],
 "1836405E":[(1,14),(6,7),(7,8),(8,9),(15,22),(17,18),(18,22),(20,21),(21,22),(23,27),(25,26),(26,27),(28,32),(30,31),(31,32),(33,39),(35,36),(37,38),(38,39),(41,42),(44,48),(46,47),(47,48),(49,53),(51,52),(52,53)],
 "273D7F5B":[(5,6),(6,7),(11,12),(21,25),(23,24),(24,25),(26,30),(28,29),(29,30),(31,34),(32,33),(33,34),(37,38),(38,39)],
@@ -149,6 +150,16 @@ def main():
     body=root.find(qw('body'));start=top_index(body,START_PID);end=top_index(body,END_PID)
     before=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     audit=[];unresolved=crossing=0
+    definition_proofs=[]
+    for x in list(body)[start:end]:
+        if x.tag!=qw('p') or numbered(x): continue
+        t=text_of(x).strip()
+        nt=qf.norm(t)
+        is_definition=(t.startswith("ت") or t.startswith("تعريف ") or t.startswith("التعريف "))
+        has_proof=("إثباته:" in t or "اثباته:" in nt or "وبرهانه" in t or "لنفرض" in t or "لنفترض" in t)
+        if is_definition and has_proof:
+            set_p_format(x,0,False,False);clear_bold(x);qf.apply_font(x)
+            definition_proofs.append(pid(x))
     for g in groups(body,start,end):
         lines=[]
         for p in g:
@@ -175,6 +186,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
