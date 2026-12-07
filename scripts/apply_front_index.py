@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
-ENTRIES=(('68CE48BF','Terms','توضيح المصطلحات والرموز الأساسية'),('5502E895','Introduction','المقدمة'),('40BC3025','Chapter0','الباب صفر — القبليات'),('2533AD67','Chapter1','الباب الأول — الأسس والمبادئ'),('2DF4A8D8','Chapter2','الباب الثاني — المبرهنات'),('421FE9E6','Chapter25','الباب الثاني ونصف — التناقضات الناشئة عن فرض العلة'),('3E56F3E9','Appendix','الملحق الجدلي — الإلزامات ومباحث النبوة'),('7ABC034D','Chapter2Continuation','تكملة الباب الثاني — الوصول من 14.5 إلى 35'),('7E455330','Chapter3','الباب الثالث — الأخلاق'),('55C48DBC','Detailed','الفهرس التفصيلي'))
+ENTRIES=(('68CE48BF','Terms','توضيح المصطلحات والرموز الأساسية'),('5502E895','Introduction','المقدمة'),('40BC3025','Chapter0','الباب صفر — القبليات'),('2533AD67','Chapter1','الباب الأول — الأسس والمبادئ'),('2DF4A8D8','Chapter2','الباب الثاني — المبرهنات'),('421FE9E6','Chapter25','الباب الثاني ونصف — تناقضات حزم العلية المقيدة'),('3E56F3E9','Appendix','الملحق الجدلي — الإلزامات ومباحث النبوة'),('7ABC034D','Chapter2Continuation','تكملة الباب الثاني — الوصول من 14.5 إلى 35'),('7E455330','Chapter3','الباب الثالث — الأخلاق'),('55C48DBC','Detailed','الفهرس التفصيلي'))
 MARK=b'w14:paraId="700C6001"'
 FONT='<w:rFonts w:ascii="Traditional Arabic" w:hAnsi="Traditional Arabic" w:cs="Traditional Arabic" w:eastAsia="Traditional Arabic"/>'
 HEADERS={f'word/header{i}.xml' for i in range(21,29)}
