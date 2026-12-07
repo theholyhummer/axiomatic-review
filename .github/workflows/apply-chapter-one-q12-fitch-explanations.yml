@@ -115,7 +115,7 @@ jobs:
                           if rp is None: continue
                           for tag in ('b','bCs'):
                               b=rp.find(W+tag)
-                              assert b is None or b.get(W+'val') in ('0','false','off'), ('bold proof body',p.get(W14+'paraId'),txt[:80])
+                              assert b is not None and b.get(W+'val') in ('0','false','off'), ('proof run lacks explicit regular weight',p.get(W14+'paraId'),txt[:80],tag)
               assert checked>0
               by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
               manifest=json.load(open('review/chapter-one-q2-q12-explanations.json',encoding='utf-8'))
@@ -128,7 +128,7 @@ jobs:
                       if rp is None: continue
                       for tag in ('b','bCs'):
                           b=rp.find(W+tag)
-                          assert b is None or b.get(W+'val') in ('0','false','off'), ('bold explanatory heading',s['id'])
+                          assert b is not None and b.get(W+'val') in ('0','false','off'), ('explanatory heading lacks explicit regular weight',s['id'],tag)
               refs=[x.get(W+'id') for x in root.iter(W+'footnoteReference')]
               fn=ET.fromstring(z.read('word/footnotes.xml'))
               ids=[x.get(W+'id') for x in fn.findall(W+'footnote') if int(x.get(W+'id'))>0]
