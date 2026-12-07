@@ -16,7 +16,6 @@ known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
  "29":["depends on reopened Q7 terminal-bearer bridge"],
  
- "33":["depends on open W14"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
  "11":["UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"],
@@ -26,6 +25,7 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "33":["W33FullPremiseRepair.w33_full_title","W33FullPremiseRepair.distinct_flows_give_distinct_resource_essences","W33FullPremiseRepair.endless_succession_does_not_force_infinitely_many_types"],
  "31":["W31FullPremiseRepair.w31_full_title","W31FullPremiseRepair.internal_analysis_presupposes_structural_system"],
  "31.5":["W315FullPremiseRepair.w315_full_title","W315FullPremiseRepair.role_prior_has_no_two_cycle"],
  "27":["W27FullPremiseRepair.w27_full_title","W27FullPremiseRepair.pattern_judgment_has_manifestation_source"],
