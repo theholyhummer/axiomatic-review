@@ -173,12 +173,28 @@ def main():
             n=qf.step_num(text_of(p))
             active=[(a,b) for a,b in intervals if a<=n<b]
             set_p_format(p,len(active),n in starts,n in ends);clear_bold(p);qf.apply_font(p)
-        audit.append({'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta})
+        audit.append({
+            'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta,
+            'diagnostic_lines':[{'n':qf.step_num(text_of(p)),'pid':pid(p),'text':text_of(p)} for p in g]
+        })
     after=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     if before!=after:raise ValueError('visible text or paragraph order changed')
     if unresolved or crossing:
         args.audit.parent.mkdir(parents=True,exist_ok=True)
-        args.audit.write_text(json.dumps({'unresolved':unresolved,'crossing':crossing,'groups':audit},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        failure={'unresolved':unresolved,'crossing':crossing,'groups':audit}
+        args.audit.write_text(json.dumps(failure,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        bad=[]
+        for x in audit:
+            m=x['scope_meta']
+            if m.get('unresolved') or m.get('crossing'):
+                bad.append({
+                  'first_anchor':x['first_anchor'],'steps':x['steps'],
+                  'unresolved':m.get('unresolved',[]),'crossing':m.get('crossing',[]),
+                  'temporary':m.get('temporary',[]),'roots':m.get('roots',[]),
+                  'intervals':x.get('intervals',[]),
+                  'lines':x.get('diagnostic_lines',[])
+                })
+        print('INLINE_FITCH_SCOPE_DIAGNOSTIC '+json.dumps(bad,ensure_ascii=False,separators=(',',':')))
         raise ValueError(f'inline Fitch scope failure unresolved={unresolved} crossing={crossing}')
     # Reject every remaining Fitch table whose source paragraph lies in the
     # protected chapter range.  This is an internal invariant, independent of
