@@ -86,11 +86,13 @@ theorem generalization_norm_role_is_independent_of_source_and_act :
       generalizes n u ∧
       ¬ (∃ s, corrects s u) ∧
       ¬ (∃ a, forms a u) := by
-  exact ⟨Empty, Empty, Unit, Unit,
+  refine ⟨Empty, Empty, Unit, Unit,
     fun _ _ => False, fun _ _ => False, fun _ _ => True,
-    (), (), True.intro,
-    by rintro ⟨s, _⟩; exact nomatch s,
-    by rintro ⟨a, _⟩; exact nomatch a⟩
+    (), (), True.intro, ?_, ?_⟩
+  · rintro ⟨s, _⟩
+    exact nomatch s
+  · rintro ⟨a, _⟩
+    exact nomatch a
 
 /-- The three roles can be ordered by different dependency respects without
 forming a cycle in one and the same relation. -/
