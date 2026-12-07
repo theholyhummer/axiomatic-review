@@ -81,7 +81,8 @@ def unwrap_fitch_in_range(root):
             cells=tr.findall(qw('tc'))
             if not cells:continue
             src=[p for p in tr.iter(qw('p')) if pid(p)]
-            if len(src)!=1:continue
+            if len(src)!=1:
+                raise ValueError(f'cannot losslessly unwrap Fitch row: source paragraphs={len(src)} caption={caption(tbl)!r}')
             p=src[0];p.getparent().remove(p)
             prefix=''
             if len(cells)>=2:prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
@@ -179,13 +180,23 @@ def main():
         args.audit.parent.mkdir(parents=True,exist_ok=True)
         args.audit.write_text(json.dumps({'unresolved':unresolved,'crossing':crossing,'groups':audit},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         raise ValueError(f'inline Fitch scope failure unresolved={unresolved} crossing={crossing}')
-    if any(is_fitch(t) for t in root.iter(qw('tbl')) if any(pid(p) and START_PID!=pid(p) for p in t.iter(qw('p')))):
-        # Do not globally reject older Fitch tables outside this target range.
-        pass
+    # Reject every remaining Fitch table whose source paragraph lies in the
+    # protected chapter range.  This is an internal invariant, independent of
+    # the workflow-level DOCX gate.
+    allids=[pid(p) for p in root.iter(qw('p')) if pid(p)]
+    sp=allids.index(START_PID);ep=allids.index(END_PID)
+    remaining=[]
+    for tbl in root.iter(qw('tbl')):
+        if not is_fitch(tbl): continue
+        positions=[allids.index(pid(p)) for p in tbl.iter(qw('p')) if pid(p) in allids]
+        if any(sp<=z<ep for z in positions):
+            remaining.append(caption(tbl))
+    if remaining:
+        raise ValueError(f'Fitch tables remain in protected chapter range: {remaining}')
     xml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
