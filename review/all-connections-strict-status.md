@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 24 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 22 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -32,7 +32,7 @@
 | 15 | 115 | 25 | 90 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge ; open original Q5 regress claim is reference-reachable inside this scope |
 | 16 | 75 | 2 | 73 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground ; open original Q5 regress claim is reference-reachable inside this scope |
 | 17 | 149 | 0 | 149 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 18 | 105 | 0 | 105 | 0 | 0 | blocked_or_dependency_open | W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence ; open original Q5 regress claim is reference-reachable inside this scope |
+| 18 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
 | 19 | 152 | 1 | 151 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 20 | 116 | 2 | 114 | 0 | 0 | blocked_or_dependency_open | W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent ; open original Q5 regress claim is reference-reachable inside this scope |
 | 21 | 101 | 2 | 99 | 0 | 0 | blocked_or_dependency_open | depends on reopened Q7 terminal-bearer bridge ; open original Q5 regress claim is reference-reachable inside this scope ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
@@ -51,5 +51,5 @@
 | 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W26 W30 and W31 ; open original Q5 regress claim is reference-reachable inside this scope |
 | 32 | 129 | 0 | 129 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 33 | 134 | 1 | 133 | 0 | 0 | blocked_or_dependency_open | depends on open W14 W22 and W26 |
-| 34 | 104 | 0 | 104 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow |
+| 34 | 104 | 104 | 0 | 0 | 0 | positive_closed |  |
 | 35 | 47 | 0 | 47 | 0 | 0 | positive_core_coverage_incomplete |  |

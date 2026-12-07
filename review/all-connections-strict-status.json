@@ -468,17 +468,18 @@
       "start": 19046,
       "end": 19232,
       "proof_steps": 105,
-      "formal_mapped": 0,
-      "missing_formal": 105,
+      "formal_mapped": 105,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
-      "blockers": [
-        "W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "coverage_complete": true,
+      "blockers": [],
+      "positive_evidence": [
+        "W18FullPremiseRepair.broad_motion_exhibits_same_existence_occurrence",
+        "W18FullPremiseRepair.w14_motion_exhibits_same_existence_occurrence",
+        "W18FullPremiseRepair.truth_predicate_countermodel_violates_w18_realization_bridge"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "19",
@@ -801,16 +802,17 @@
       "start": 23509,
       "end": 23743,
       "proof_steps": 104,
-      "formal_mapped": 0,
-      "missing_formal": 104,
+      "formal_mapped": 104,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
-      "blockers": [
-        "W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow"
+      "coverage_complete": true,
+      "blockers": [],
+      "positive_evidence": [
+        "W34FullPremiseRepair.real_time_is_flow_from_same_constitutive_truth_condition",
+        "W34FullPremiseRepair.arbitrary_time_assignment_countermodel_fails_same_truth_condition"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "35",
@@ -833,9 +835,9 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 24,
+    "blocked_or_dependency_open": 22,
     "coverage_incomplete_without_known_blocker": 1,
-    "positive_closed": 8,
+    "positive_closed": 10,
     "positive_core_coverage_incomplete": 14,
     "coverage_complete_semantic_verdict_required": 0
   }
