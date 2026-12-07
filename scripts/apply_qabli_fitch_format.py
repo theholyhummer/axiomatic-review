@@ -53,6 +53,8 @@ MANUAL={
  '79AE52A5':[(12,17),(18,23)],
  '7BEBA78D':[(1,29),(6,10),(12,19),(20,29)],
  '7C5872FA':[(1,6)],
+ '2E74B083':[(17,26),(19,23)],
+ '485417F9':[(28,34),(30,33)],
 }
 
 def norm(s:str)->str:
@@ -162,7 +164,7 @@ def candidate_lines(lines):
             anns=self_annotations(s)
             plain_root=(
               parent is None and not refs and
-              any(a=='فرض' or a.startswith('فرض لتعيين') for a in anns)
+              any(a=='فرض' or a.startswith('فرض ') for a in anns)
             )
             ck='root' if plain_root else 'local'
         elif n==lines[0]['n']:
