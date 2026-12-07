@@ -14,7 +14,6 @@ def key(heading):
     return h.replace("،",".")
 known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
- "20":["W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent"],
  "21":["depends on reopened Q7 terminal-bearer bridge"],
  "22":["its persistence-to-nontermination branch depends on open W21 bearer persistence"],
  "24":["its second part depends on open W21 bearer persistence"],
@@ -26,7 +25,6 @@ known={
  "31.5":["depends on open W26 W30 and W31"],
  "33":["depends on open W14 W22 and W26"],
  "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
- "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
  "11":["UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"],
@@ -34,9 +32,11 @@ known={
  "14.7":["UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent"],
  "15":["UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge"],
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
- "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
 }
 positive={
+ "20":["ConnectionTwentyFullClosure.fixed_profile_is_agent_independent","ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change"],
+ "25":["ConnectionTwentyFiveFullClosure.every_current_cognition_has_an_immediate_vehicle","ConnectionTwentyFiveFullClosure.past_reference_does_not_remove_current_immediate_object"],
+ "-1":["ConnectionMinusOneFullClosure.one_fixed_condition_has_universal_scope","ConnectionMinusOneFullClosure.distributed_witness_countermodel_does_not_refute_fixed_witness"],
  "18":["W18FullPremiseRepair.broad_motion_exhibits_same_existence_occurrence","W18FullPremiseRepair.w14_motion_exhibits_same_existence_occurrence","W18FullPremiseRepair.truth_predicate_countermodel_violates_w18_realization_bridge"],
  "34":["W34FullPremiseRepair.real_time_is_flow_from_same_constitutive_truth_condition","W34FullPremiseRepair.arbitrary_time_assignment_countermodel_fails_same_truth_condition"],
  "23":["W23FullPremiseRepair.only_flow_fixed_role_is_the_unique_first_appearance_condition","W23FullPremiseRepair.bare_fixed_countermodel_does_not_meet_w23_roles"],
