@@ -196,15 +196,27 @@ def main():
     audit.reverse();converted.reverse()
 
     # Every original target-range paragraph survives exactly once with identical visible text.
+    source_ids={a for a,_ in original_range}
     after_map={}
     for x in body:
         for p in x.iter(qw('p')):
             k=pid(p)
-            if k and any(k==a for a,_ in original_range):
-                if k in after_map:raise ValueError(f'duplicate source paragraph {k}')
-                after_map[k]=text_of(p)
+            if not k or k not in source_ids:continue
+            if k in after_map:raise ValueError(f'duplicate source paragraph {k}')
+            visible=text_of(p)
+            tr=p.getparent()
+            while tr is not None and tr.tag!=qw('tr') and tr is not body:
+                tr=tr.getparent()
+            if tr is not None and tr.tag==qw('tr'):
+                cells=tr.findall(qw('tc'))
+                if cells:
+                    prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
+                    if prefix and not visible.startswith(prefix):
+                        visible=prefix+visible
+            after_map[k]=visible
     for k,t in original_range:
-        if k not in after_map or after_map[k]!=t:raise ValueError(f'source text changed or lost {k}')
+        if k not in after_map or after_map[k]!=t:
+            raise ValueError(f'source text changed or lost {k}: {after_map.get(k)!r} != {t!r}')
 
     by_section={}
     for name,_ in SECTIONS:
