@@ -57,9 +57,8 @@ theorem intrinsic_flow_has_no_required_hylomorphic_or_bare_actuality_explanation
       actual source target := by
   exact ⟨form_cannot_constitutively_explain_flow f,
     hyle_cannot_constitutively_explain_flow f,
-    WaslFasl.W14BareActualityRepair.
-      complete_actuality_refutes_uniform_existential_need
-        actual source target nonemptyTransfer complete⟩
+    WaslFasl.W14BareActualityRepair.complete_actuality_refutes_uniform_existential_need
+      actual source target nonemptyTransfer complete⟩
 
 /-- A distinct external causal edge can coexist with this result because the
 result concerns explanatory need in the bare-actuality respect.  Hence the old
@@ -72,8 +71,7 @@ theorem one_external_edge_does_not_establish_required_external_explanation :
         WaslFasl.W14BareActualityRepair.blockerActual cause ∧
         WaslFasl.W14BareActualityRepair.blockerLink cause item) := by
   exact ⟨⟨rfl, rfl⟩,
-    WaslFasl.W14BareActualityRepair.
-      a_distinct_actual_cause_can_exist_without_uniform_need.2.2.2⟩
+    WaslFasl.W14BareActualityRepair.a_distinct_actual_cause_can_exist_without_uniform_need.2.2.2⟩
 
 #print axioms form_cannot_constitutively_explain_flow
 #print axioms hyle_cannot_constitutively_explain_flow
