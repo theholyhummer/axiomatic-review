@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# full-premise scope refresh: positive closures plus explicit blocked-scope independence mappings
+# full-premise scope refresh: all positive and independence mappings after self-contained root witnesses
 """Comprehensive audit gate for every connection in the second book."""
 from pathlib import Path
 from zipfile import ZipFile
