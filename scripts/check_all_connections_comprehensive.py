@@ -153,3 +153,5 @@ if report["failures"]:
 # rerun after strict Lean integrity success
 
 # w23 full-premise coverage refresh
+
+# w18 w34 full-premise coverage refresh
