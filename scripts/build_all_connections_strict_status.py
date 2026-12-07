@@ -16,7 +16,7 @@ known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
  "18":["W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence"],
  "20":["W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent"],
- "21":["depends on open W8.5/W9 numerical-first-hyle bridge and reopened Q7 terminal-bearer bridge"],
+ "21":["depends on reopened Q7 terminal-bearer bridge"],
  "22":["its persistence-to-nontermination branch depends on open W21 bearer persistence"],
  "24":["its second part depends on open W21 bearer persistence and W23 fixed-subject bridge"],
  "26":["depends centrally on open W12 W21 and W23 bridges"],
@@ -27,8 +27,6 @@ known={
  "31":["depends on open W30 for its pattern/necessity construction"],
  "31.5":["depends on open W26 W30 and W31"],
  "33":["depends on open W14 W22 and W26"],
- "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
- "9":["depends on numerical uniqueness from open W8.5"],
  "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
  "34":["W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow"],
  "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
@@ -43,6 +41,8 @@ known={
  "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
 }
 positive={
+ "8.5":["W85FullPremiseRepair.exactly_one_first_matter_from_full_premises","W85FullPremiseRepair.old_existence_countermodel_does_not_meet_full_classification"],
+ "9":["ConnectionsEightFiveToTwelveClosure.W9.one_numerical_first_matter_persists_through_all_stages"],
  "6":["W6FullPremiseRepair.every_true_resource_has_its_correction_source","W6FullPremiseRepair.distributed_correction_does_not_force_one_numerical_source"],
  "6.5":["ConnectionsFiveToTenFullCoverage.W65.distributed_support_does_not_collapse_to_one_ground"],
  "-2":["RemainingLocalPositiveCores.WMinusTwo.exercise_dependence_excludes_pure_apriority"],
