@@ -154,7 +154,7 @@ def RevealedMessage (m : Bool) : Prop := m = true
 
 theorem existential_revelation_does_not_select_a_message :
     (∃ m : Bool, RevealedMessage m) ∧ ¬ RevealedMessage false := by
-  exact ⟨⟨true,rfl⟩,by decide⟩
+  exact ⟨⟨true,rfl⟩,fun h => Bool.noConfusion h⟩
 
 end O11
 
