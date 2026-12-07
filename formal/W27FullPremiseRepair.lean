@@ -96,7 +96,7 @@ theorem w27_full_title
         WaslFasl.W26FullPremiseRepair.AppearanceLaw
           s.w26 p i.appearance) ∧
     (∀ i, s.items i → IncludedByPattern s i) ∧
-    (∀ i, ∃ x : Flow, i.flow = x) := by
+    (∀ i : FlowAppearance Flow Pattern Appearance, ∃ x : Flow, i.flow = x) := by
   refine ⟨?_, ?_, ?_⟩
   · intro i hi
     exact every_scientific_item_has_pattern s i hi
