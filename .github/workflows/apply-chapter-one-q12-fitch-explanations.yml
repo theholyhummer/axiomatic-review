@@ -54,13 +54,13 @@ jobs:
           python3 scripts/apply_chapter_one_q2_q12_explanations.py             edits/r2-reviewed.docx             review/chapter-one-q2-q12-explanations-verification.json
           python3 scripts/normalize_book_layout.py edits/r2-reviewed.docx
           python3 scripts/normalize_footnote_layout.py edits/r2-reviewed.docx
-      - name: Apply Fitch from proposition 2 through proposition 12
+      - name: Apply inline Fitch from proposition 2 through proposition 24
         run: |
           set -euo pipefail
-          python3 scripts/apply_chapter_one_q12_fitch.py             edits/r2-reviewed.docx /tmp/q12-fitch.docx             --audit review/chapter-one-q12-fitch-audit.json
-          mv /tmp/q12-fitch.docx edits/r2-reviewed.docx
-          python3 scripts/repair_fitch_word_visuals.py             edits/r2-reviewed.docx /tmp/q12-fitch-visual.docx             --audit review/chapter-one-q12-fitch-visual-verification.json
-          mv /tmp/q12-fitch-visual.docx edits/r2-reviewed.docx
+          python3 scripts/apply_propositions_q2_q24_inline_fitch.py \
+            edits/r2-reviewed.docx /tmp/q2-q24-inline.docx \
+            --audit review/chapter-one-q2-q24-inline-fitch-audit.json
+          mv /tmp/q2-q24-inline.docx edits/r2-reviewed.docx
       - name: Final structural checks
         shell: bash
         run: |
@@ -71,10 +71,12 @@ jobs:
           from pathlib import Path
           W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
           W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
-          a=json.load(open('review/chapter-one-q12-fitch-audit.json',encoding='utf-8'))
-          assert a['unresolved_temporary_assumptions']==0
-          assert a['crossing_scope_pairs']==0
-          assert a['literal_source_paragraph_text_preserved']
+          a=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
+          assert a['unresolved']==0
+          assert a['crossing']==0
+          assert a['tables_created']==0
+          assert a['visible_text_preserved']
+          assert a['bold_removed_from_proof_body']
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           assert e['preexisting_visible_text_preserved'] and e['math_preserved']
           with zipfile.ZipFile('edits/r2-reviewed.docx') as z:
@@ -107,13 +109,13 @@ jobs:
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
-          f=json.load(open('review/chapter-one-q12-fitch-audit.json',encoding='utf-8'))
+          f=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           s=(
             "## دفعة شروح وحواشي وFitch للقضايا ٢ إلى ١٢\n\n"
             f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في النطاق من القضية ٢ إلى القضية ١٢ مع عدم تكرار الشروح السابقة للقضيتين ٢ و٢٫٥. "
-            f"حُوِّلت {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة في هذا النطاق إلى Fitch RTL، "
-            f"وسُجلت {f['temporary_assumptions']} فروض موقتة و{f['scope_intervals']} مجالات مع unresolved=0 وcrossing=0، "
+            f"نسقت {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة من القضية ٢ إلى ٢٤ بنمط Fitch داخل الفقرات بلا جداول، "
+            f"مع unresolved=0 وcrossing=0، "
             "وحُفظ النص المرئي الحرفي للخطوات. نجح فحص Lean الكامل والفحص البنيوي، وأنتج التشغيل رندر PDF وصور جميع الصفحات للمعاينة البصرية.\n\n"
           )
           p=Path('review/CONTINUATION.md');t=p.read_text(encoding='utf-8')
@@ -149,7 +151,6 @@ jobs:
           path: |
             edits/r2-reviewed.docx
             review/chapter-one-q2-q12-explanations-verification.json
-            review/chapter-one-q12-fitch-audit.json
-            review/chapter-one-q12-fitch-visual-verification.json
+            review/chapter-one-q2-q24-inline-fitch-audit.json
             review/q2-q12-render/
           if-no-files-found: warn
