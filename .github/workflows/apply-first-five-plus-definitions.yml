@@ -1,0 +1,49 @@
+name: Apply first five plus definitions and axiom one link
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-first-five-plus-definitions.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Apply exact inspected candidate
+        run: |
+          set -euo pipefail
+          python -m pip install lxml
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('edits/r2-reviewed.docx')
+          expected='78794940f3524d4d6ec81a8c29220aaba8b5a7c144c24abd4b4a088134ba3f6b'
+          got=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert got==expected,(got,expected)
+          PY
+          mkdir -p temp/apply-first-five-plus-definitions
+          python scripts/refine_qabli_first_five_fitch.py edits/r2-reviewed.docx temp/apply-first-five-plus-definitions/r2-reviewed.docx
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('temp/apply-first-five-plus-definitions/r2-reviewed.docx')
+          expected='c11227f898702e7ac9c83aa4e46a24bce19310d368caf6898fe6ef4a6d08825b'
+          got=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert got==expected,(got,expected)
+          PY
+          cp temp/apply-first-five-plus-definitions/r2-reviewed.docx edits/r2-reviewed.docx
+      - name: Commit and clean one-off QA workflows
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/apply-first-five-plus-definitions.yml
+          rm -f .github/workflows/qa-first-five-plus-definitions.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx .github/workflows
+          git commit -m "Apply Fitch formatting to first five Qabli propositions and early definitions"
+          git push
