@@ -1,4 +1,4 @@
-import QabliTwoFoundationRepair
+import BookProofs
 
 namespace WaslFasl.Q5CompleteGroundRepair
 
@@ -10,14 +10,16 @@ The target is actual and is forced by the direct nontransferred grounds plus
 the complete nonempty constitutive transfer rules of the same network.
 This is the same least-model / all-preserving-models semantics already proved
 for Qabli Two and does not assume well-foundedness of the ambient graph. -/
-abbrev CompleteConstitutiveGround
+def CompleteConstitutiveGround
     {Node Rule : Type}
     (actual : Node → Prop)
     (source : Rule → Node → Prop)
     (target : Rule → Node)
     (item : Node) : Prop :=
-  WaslFasl.QabliTwoFoundationRepair.MateriallyBinding
-    actual source target item
+  actual item ∧
+    JointConsequence
+      (NonTransferredRight (JointLink source target) actual)
+      source target item
 
 /-- Any actual item whose stated constitutive network is complete in the
 above sense has a nontransferred constitutive root reaching it.  No finiteness
@@ -33,9 +35,10 @@ theorem complete_constitutive_ground_reaches_unconditioned_root
     ∃ root,
       NonTransferredRight (JointLink source target) actual root ∧
       Reaches (JointLink source target) root item := by
-  exact
-    WaslFasl.QabliTwoFoundationRepair.theorem_eight_repaired
-      actual source target nonemptyTransfer item complete complete.1
+  obtain ⟨root, direct, path⟩ :=
+    WaslFasl.PreliminariesTwoAudit.joint_consequence_has_reaching_ground
+      nonemptyTransfer complete.2
+  exact ⟨root, direct, path⟩
 
 /-- Therefore a baseless infinite local-transfer model cannot at the same time
 satisfy the manuscript's stronger claim that the same series is the complete
