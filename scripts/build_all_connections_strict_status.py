@@ -14,11 +14,9 @@ def key(heading):
     return h.replace("،",".")
 known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
- "27.5":["depends on reopened Q7 terminal-bearer bridge"],
  "29":["depends on reopened Q7 terminal-bearer bridge"],
  
- "31":["depends on open W30 for its pattern/necessity construction"],
- "31.5":["depends on open W30 and W31"],
+ "31.5":["depends on open W31"],
  "33":["depends on open W14"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
@@ -29,6 +27,9 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "27":["W27FullPremiseRepair.w27_full_title","W27FullPremiseRepair.pattern_judgment_has_manifestation_source"],
+ "27.5":["W275FullPremiseRepair.w275_full_title","W275FullPremiseRepair.determination_is_exhausted_by_relata_and_link"],
+ "30":["W30FullPremiseRepair.w30_full_title","W30FullPremiseRepair.pattern_relation_respects_are_distinct"],
  "26":["W26FullPremiseRepair.w26_full_title","W26FullPremiseRepair.disclosure_cannot_be_absolutely_removed","W26FullPremiseRepair.appearance_unity_preserves_distinct_flows"],
  "24":["ConnectionsTwentyTwoAndTwentyFourClosure.W24.type_quiddity_is_stable_to_the_extent_limit_and_readiness_are_stable","ConnectionsTwentyTwoAndTwentyFourClosure.W24.an_appearance_limit_alone_does_not_determine_the_full_type_quiddity_key"],
  "12":["W12FullPremiseRepair.only_viable_existential_potency_is_appearance","W12FullPremiseRepair.intrinsic_existence_potency_is_blocked","W12FullPremiseRepair.external_existence_potency_is_blocked"],
