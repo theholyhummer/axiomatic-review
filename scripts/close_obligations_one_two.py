@@ -144,14 +144,12 @@ theorem total_profile_excludes_same_profile_alternative
     {W I : Type} (holds : W → I → Prop) (effect : W → Prop)
     (determinant : I → Prop) (actual alternative : W)
     (allActual : ∀ i, determinant i → holds actual i)
-    (m6 : ∀ w, ¬ effect w → ∃ i, determinant i ∧ ¬ holds w i)
+    (m6 : ∀ w, (∀ i, determinant i → holds w i) → effect w)
     (same : SameProfile holds determinant actual alternative) :
     effect alternative := by
-  classical
-  apply Classical.byContradiction
-  intro no
-  obtain ⟨i,hi,hmiss⟩ := m6 alternative no
-  exact hmiss ((same i hi).mp (allActual i hi))
+  apply m6 alternative
+  intro i hi
+  exact (same i hi).mp (allActual i hi)
 
 theorem obligation2_completed_totality_can_be_nonwellfounded :
     (∀ w t x, WaslFasl.CompletedRegressIndependence.occurs w t x →
