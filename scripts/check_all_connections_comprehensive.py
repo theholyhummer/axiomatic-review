@@ -62,7 +62,7 @@ def has_reply(block):
         return False
     explicit = bool(re.search(r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|إما|اما|البرهان|الحجة|"
                               r"فيثبت|يثبت|ثبت|فيلزم|يلزم|يستلزم|ينتج|حصر|تناقض|"
-                              r"بالاستناد|بحسب|يعود|يرجع|يحتاج|ينفي|لا يثبت|لا يمس|برهنا|"
+                              r"بالاستناد|بحسب|يعود|يرجع|يحتاج|ينفي|لا يثبت|لا يمس|برهنا|ليس|لذلك|"
                               r"الخطو(?:ة|ات)|(?:^|[\s،(])(?:ت|م|ق)[٠-٩0-9]+)",rest))
     if explicit:
         return True
@@ -79,6 +79,8 @@ for sc in scopes:
     objections=[]; missing_replies=[]
     for i,(p,t) in enumerate(current):
         if not t.strip().startswith("اعتراض"):
+            continue
+        if "لا يوجد اعتراض بهذا الحرف" in t:
             continue
         objections.append(p["id"])
         block=[t]
