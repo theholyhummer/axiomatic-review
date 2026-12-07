@@ -147,24 +147,24 @@ def definition_proof_tables(root):
     start,_=find_top_child_by_pid(body,QABLI_START)
     end,_=find_top_child_by_pid(body,QABLI_CENTRAL)
     targets=[]
-    in_definition=False
     awaiting=False
     last_heading=''
     for x in list(body)[start:end]:
         if x.tag==qw('p'):
             t=text_of(x).strip()
             if t.startswith('التعريف') or t.startswith('تعريف '):
-                in_definition=True;awaiting=False;last_heading=t
-            elif t.startswith('القضية') or t.startswith('قبلي '):
-                in_definition=False;awaiting=False
-            elif in_definition and t.startswith('إثبات انضباط'):
                 awaiting=True
+                last_heading=t
+            elif t.startswith('القضية') or t.startswith('قبلي '):
+                awaiting=False
+            elif awaiting and (t.startswith('اعتراض') or t.startswith('تنويه') or t.startswith('ملحوظة')) and not t.startswith('إثبات'):
+                # Commentary after a completed definition means there is no
+                # numbered proof table still waiting for this heading.
+                pass
         elif x.tag==qw('tbl') and awaiting:
             if is_qabli_fitch(x):
                 targets.append((x,last_heading))
-                awaiting=False
-            else:
-                awaiting=False
+            awaiting=False
     return targets
 
 def append_text_to_paragraph(p, text):
