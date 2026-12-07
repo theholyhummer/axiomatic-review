@@ -79,7 +79,7 @@ jobs:
           M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
           a=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           assert a['unresolved']==0 and a['crossing']==0
-          assert a['tables_created']==0 and a['visible_text_preserved']
+          assert a['tables_created']==0 and a['remaining_fitch_tables_in_range']==0 and a['visible_text_preserved']
           assert a['bold_removed_from_proof_body']
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           assert e['preexisting_visible_text_preserved'] and e['math_preserved']
