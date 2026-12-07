@@ -1,0 +1,54 @@
+name: QA first five definitions and axiom one
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-first-five-definitions-axiom1.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build candidate
+        run: |
+          set -euo pipefail
+          python -m pip install lxml
+          mkdir -p temp/qa-first-five
+          python scripts/refine_qabli_first_five_definitions_axiom1.py edits/r2-reviewed.docx temp/qa-first-five/r2-reviewed.docx --audit temp/qa-first-five/audit.json
+      - name: Render and locate pages
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer poppler-utils
+          mkdir -p temp/qa-first-five/render
+          libreoffice --headless --convert-to pdf --outdir temp/qa-first-five/render temp/qa-first-five/r2-reviewed.docx
+          pdftotext -layout temp/qa-first-five/render/r2-reviewed.pdf temp/qa-first-five/render/r2-reviewed.txt
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          pages=Path('temp/qa-first-five/render/r2-reviewed.txt').read_text(errors='ignore').split('\f')
+          needles=[
+            'القضية صفر 1','القضية صفر 5','التعريف 1','التعريف 2',
+            'المسلمة األولى','المسلمة الأولى','امتناع اجتماع النقيضين'
+          ]
+          hits={}
+          wanted=set()
+          for q in needles:
+            xs=[i+1 for i,p in enumerate(pages) if q in p]
+            hits[q]=xs[:10]
+            for x in xs[:3]:
+              wanted.update([max(1,x-1),x,x+1])
+          Path('temp/qa-first-five/render/page-hits.json').write_text(json.dumps(hits,ensure_ascii=False,indent=2))
+          for p in sorted(wanted):
+            subprocess.run(['pdftoppm','-f',str(p),'-singlefile','-png','-r','150',
+                            'temp/qa-first-five/render/r2-reviewed.pdf',
+                            f'temp/qa-first-five/render/page-{p:04d}'],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-first-five-definitions-axiom1
+          path: temp/qa-first-five
+          retention-days: 3
