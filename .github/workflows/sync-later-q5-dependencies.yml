@@ -10,6 +10,9 @@ on:
       - '.github/workflows/sync-later-q5-dependencies.yml'
   workflow_dispatch:
 permissions: {contents: write}
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -34,7 +37,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
             git fetch origin main
             git reset --hard origin/main
             sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
