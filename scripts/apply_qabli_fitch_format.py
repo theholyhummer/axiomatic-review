@@ -52,6 +52,7 @@ MANUAL={
  ],
  '79AE52A5':[(12,17),(18,23)],
  '7BEBA78D':[(1,29),(6,10),(12,19),(20,29)],
+ '7C5872FA':[(1,6)],
 }
 
 def norm(s:str)->str:
@@ -491,11 +492,6 @@ def make_table(group,width,audit):
         originals.append(s)
     gp=pid(group[0]) or ''
     intervals,meta=infer_scopes(lines,gp)
-    if meta['unresolved']:
-        raise ValueError(f'unresolved temporary assumptions {gp}: {meta["unresolved"]}')
-    if meta['crossing']:
-        raise ValueError(f'crossing scopes {gp}: {meta["crossing"]}')
-
     maxdepth=max([sum(1 for a,b in intervals if a<=x['n']<b) for x in lines] or [0])
     numw=760;railw=175;textw=max(5000,width-numw-railw*maxdepth)
     tbl=ET.Element(qw('tbl'));pr=ET.SubElement(tbl,qw('tblPr'))
@@ -585,7 +581,26 @@ def main():
     intervals=sum(len(x['intervals']) for x in audit)
     unresolved=sum(len(x['scope_meta']['unresolved']) for x in audit)
     crossing=sum(len(x['scope_meta']['crossing']) for x in audit)
+    report={
+      'input':str(args.input),'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
+      'range':{'start_para_id':START_PID,'end_para_id':END_PID},
+      'unwrapped_previous_fitch_tables':old_tables,'restored_previous_steps':restored,
+      'proof_groups':len(groups),'formatted_steps':len(source_step_text),
+      'temporary_assumptions':temporary,'scope_intervals':intervals,
+      'groups_with_scopes':sum(bool(x['intervals']) for x in audit),
+      'max_depth':max([x['max_depth'] for x in audit] or [0]),
+      'unresolved_temporary_assumptions':unresolved,'crossing_scope_pairs':crossing,
+      'literal_step_text_preserved':True,'non_document_parts_preserved':True,
+      'sample_inserted':False,'groups':audit,
+    }
+    args.audit.parent.mkdir(parents=True,exist_ok=True)
+    args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if unresolved or crossing:
+        bad=[{'first_anchor':x['first_anchor'],
+              'unresolved':x['scope_meta']['unresolved'],
+              'crossing':x['scope_meta']['crossing']} for x in audit
+             if x['scope_meta']['unresolved'] or x['scope_meta']['crossing']]
+        print(json.dumps({'completeness_failure':bad},ensure_ascii=False))
         raise ValueError(f'Fitch completeness failure unresolved={unresolved} crossing={crossing}')
 
     outxml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -602,20 +617,8 @@ def main():
             if n!='word/document.xml' and a.read(n)!=b.read(n):
                 raise ValueError(f'unexpected package change {n}')
     os.replace(tmp,args.output)
-    report={
-      'input':str(args.input),'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
-      'output':str(args.output),'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest(),
-      'range':{'start_para_id':START_PID,'end_para_id':END_PID},
-      'unwrapped_previous_fitch_tables':old_tables,'restored_previous_steps':restored,
-      'proof_groups':len(groups),'formatted_steps':len(source_step_text),
-      'temporary_assumptions':temporary,'scope_intervals':intervals,
-      'groups_with_scopes':sum(bool(x['intervals']) for x in audit),
-      'max_depth':max([x['max_depth'] for x in audit] or [0]),
-      'unresolved_temporary_assumptions':unresolved,'crossing_scope_pairs':crossing,
-      'literal_step_text_preserved':True,'non_document_parts_preserved':True,
-      'sample_inserted':False,'groups':audit,
-    }
-    args.audit.parent.mkdir(parents=True,exist_ok=True)
+    report['output']=str(args.output)
+    report['output_sha256']=hashlib.sha256(args.output.read_bytes()).hexdigest()
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='groups'},ensure_ascii=False))
 
