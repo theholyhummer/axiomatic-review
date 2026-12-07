@@ -14,6 +14,31 @@ inductive Route
   | mindDisclosure
   deriving DecidableEq
 
+theorem identity_alone_supplies_no_general_necessity_rule :
+    ¬ (∀ p : Prop, p) := by
+  intro everyProp
+  exact everyProp False
+
+theorem external_truth_condition_cannot_be_intrinsic
+    (externalCondition : Prop) :
+    ¬ (externalCondition ∧ ¬ externalCondition) :=
+  fun h => h.2 h.1
+
+theorem self_grounding_is_excluded_by_irreflexivity
+    {Node : Type} (prior : Node → Node → Prop)
+    (irreflexive : ∀ x, ¬ prior x x) (x : Node) :
+    ¬ prior x x :=
+  irreflexive x
+
+theorem mental_presence_does_not_generally_entail_external_realization :
+    ¬ (∀ (appears external : Bool → Prop),
+      (∀ x, appears x) → ∀ x, external x) := by
+  intro collapse
+  have allAppear : ∀ x : Bool, True := fun _ => True.intro
+  have externalFalse : (fun x : Bool => x = true) false :=
+    collapse (fun _ => True) (fun x => x = true) allAppear false
+  exact Bool.noConfusion externalFalse
+
 structure ExhaustiveNecessityAudit (Proof : Type) where
   route : Proof → Route
   validatesPositiveNecessity : Proof → Prop
@@ -61,6 +86,10 @@ theorem negative_judgment_does_not_entail_positive_nonbeing :
   intro collapse
   exact (collapse True False ⟨True.intro, id⟩) True.intro
 
+#print axioms identity_alone_supplies_no_general_necessity_rule
+#print axioms external_truth_condition_cannot_be_intrinsic
+#print axioms self_grounding_is_excluded_by_irreflexivity
+#print axioms mental_presence_does_not_generally_entail_external_realization
 #print axioms no_positive_necessity_judgment_survives
 #print axioms realized_referent_does_not_refute_negative_judgment
 #print axioms negative_judgment_does_not_entail_positive_nonbeing
