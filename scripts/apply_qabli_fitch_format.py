@@ -330,6 +330,9 @@ def sample_paragraph(text, ident, *, center=False, bold=False):
     ET.SubElement(rp,qw('rtl'))
     if bold:
         ET.SubElement(rp,qw('b'));ET.SubElement(rp,qw('bCs'))
+    else:
+        b=ET.SubElement(rp,qw('b'));b.set(qw('val'),'0')
+        bcs=ET.SubElement(rp,qw('bCs'));bcs.set(qw('val'),'0')
     t=ET.SubElement(r,qw('t'));t.text=text;t.set(q(XML,'space'),'preserve')
     return p
 
