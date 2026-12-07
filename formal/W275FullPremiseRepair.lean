@@ -1,5 +1,4 @@
-import W26FullPremiseRepair
-import W27FullPremiseRepair
+import BookProofs
 
 namespace WaslFasl.W275FullPremiseRepair
 
