@@ -43,8 +43,7 @@ theorem same_first_matter_persists_as_appearance_condition
     (everyStage : ∀ s, firstMatter (stageFirstMatter s)) :
     ∃ hyle, AppearanceCondition firstMatter hyle ∧
       ∀ s, stageFirstMatter s = hyle :=
-  WaslFasl.ConnectionsEightFiveToTwelveClosure.W9.
-    one_numerical_first_matter_persists_through_all_stages
+  WaslFasl.ConnectionsEightFiveToTwelveClosure.W9.one_numerical_first_matter_persists_through_all_stages
       firstMatter stageFirstMatter uniqueFirst everyStage
 
 inductive FunctionalRole where
@@ -73,7 +72,13 @@ theorem functional_roles_exhaustive (r : FunctionalRole) :
     r = .standingBearer ∨ r = .firstAppearanceCondition ∨
     r = .judgmentSubject ∨ r = .truthGround ∨
     r = .concept ∨ r = .word := by
-  cases r <;> simp
+  cases r with
+  | standingBearer => exact Or.inl rfl
+  | firstAppearanceCondition => exact Or.inr (Or.inl rfl)
+  | judgmentSubject => exact Or.inr (Or.inr (Or.inl rfl))
+  | truthGround => exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+  | concept => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+  | word => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
 
 /-- The full W23 split.  A candidate in the standing-bearer branch is
 impossible by the motion-occurrence analysis.  A candidate in the first
