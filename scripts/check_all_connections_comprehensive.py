@@ -151,3 +151,5 @@ if report["failures"]:
 # strict q7 re-audit verification trigger
 
 # rerun after strict Lean integrity success
+
+# w23 full-premise coverage refresh
