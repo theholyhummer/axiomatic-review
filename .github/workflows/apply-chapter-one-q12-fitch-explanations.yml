@@ -112,6 +112,9 @@ jobs:
                       assert pr is not None and pr.find(W+'bidi') is not None
                       jc=pr.find(W+'jc')
                       assert jc is not None and jc.get(W+'val')=='right'
+                      pbd=pr.find(W+'pBdr')
+                      if pbd is not None:
+                          assert pbd.find(W+'top') is None and pbd.find(W+'bottom') is None, ('boxed Fitch border forbidden',p.get(W14+'paraId'),txt[:80])
                       for r in p.iter(W+'r'):
                           rp=r.find(W+'rPr')
                           if rp is None: continue
