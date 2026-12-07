@@ -38,3 +38,5 @@ summary={
  "unclassified":len(bad),
 }
 print(json.dumps(summary,ensure_ascii=False))
+
+# final verification trigger after synchronized repairs
