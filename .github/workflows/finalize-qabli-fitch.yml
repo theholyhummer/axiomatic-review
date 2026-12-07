@@ -1,0 +1,123 @@
+name: Finalize full Qabli Fitch formatting
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/finalize-qabli-fitch.yml'
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install XML dependency
+        run: python -m pip install lxml
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Full kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee "$RUNNER_TEMP/verification.txt"
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+      - name: Apply exact visually verified Fitch output
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_input="aeaf5edfa2eecab0a37def1c5bd9bfec3c7c01878e1c1d2011fd87a4ac5c1fef"
+          expected_output="de432bd8285e3533cb47fca93b1169e3c931614fd34e28866a14f265e8a804f5"
+          test "$(sha256sum edits/r2-reviewed.docx | awk '{print $1}')" = "$expected_input"
+          mkdir -p temp/qabli-fitch-final
+          python scripts/apply_qabli_fitch_format.py \
+            edits/r2-reviewed.docx \
+            temp/qabli-fitch-final/r2-reviewed.docx \
+            --audit review/qabli-fitch-audit.json | tee review/qabli-fitch-verification.txt
+          test "$(sha256sum temp/qabli-fitch-final/r2-reviewed.docx | awk '{print $1}')" = "$expected_output"
+          mv temp/qabli-fitch-final/r2-reviewed.docx edits/r2-reviewed.docx
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          audit=json.loads(Path("review/qabli-fitch-audit.json").read_text())
+          assert audit["proof_groups"]==174
+          assert audit["formatted_steps"]==1748
+          assert audit["groups_with_scopes"]==136
+          assert audit["scope_intervals"]==197
+          assert audit["max_depth"]==5
+          assert audit["literal_step_text_preserved"] is True
+          assert audit["non_document_parts_preserved"] is True
+          assert audit["input_sha256"]=="aeaf5edfa2eecab0a37def1c5bd9bfec3c7c01878e1c1d2011fd87a4ac5c1fef"
+          assert audit["output_sha256"]=="de432bd8285e3533cb47fca93b1169e3c931614fd34e28866a14f265e8a804f5"
+          verification=Path("formal/verification.txt").read_text()
+          m=re.search(r"(\d+) Lean source declarations audited",verification)
+          proofs=m.group(1) if m else "جميع"
+          report=f"""# تنسيق Fitch الكامل لباب القبليات
+
+طُبق تنسيق Fitch العربي من اليمين إلى اليسار على باب القبليات كاملًا في النسخة المراجعة المعتمدة مع حفظ نص كل خطوة حرفيًا وعدم إنشاء معادلات جديدة أو أعمدة قواعد أو رموز جانبية
+
+أضيف في المقدمة عند موضع ذكر Fitch وSuppes قسم Fitch sample يشرح الخط الرأسي ونطاق الفرض المؤقت والخط الأفقي عند افتتاح البرهان الفرعي والتداخل وطي الفرض وتمييز المقدمة الجذرية من الفرض المؤقت
+
+شمل التوليد {audit['proof_groups']} مجموعة برهانية و{audit['formatted_steps']} خطوة مرقمة و{audit['scope_intervals']} نطاق فرض متعين في {audit['groups_with_scopes']} مجموعة وبلغ أقصى تداخل {audit['max_depth']}
+
+تحقق الفحص الحرفي من حفظ نص جميع الخطوات وتحقق فحص الحزمة من بقاء جميع أجزاء Word غير document.xml كما هي وبصمة الملف النهائي {audit['output_sha256']}
+
+اجتاز فحص Lean الكامل {proofs} تصريحا بحسب سجل formal/verification.txt
+"""
+          Path("review/qabli-fitch-format.md").write_text(report,encoding="utf-8")
+          note=(f"حالة تنسيق Fitch المعتمدة: طُبق على باب القبليات كاملًا في edits/r2-reviewed.docx "
+                f"مع Fitch sample في المقدمة وحفظ {audit['formatted_steps']} خطوة حرفيًا وتمثيل "
+                f"{audit['scope_intervals']} نطاق فرض متعين وأقصى تداخل {audit['max_depth']} "
+                f"وبصمة وورد النهائية {audit['output_sha256']} وحُذفت نسخ المعاينة المؤقتة\n\n")
+          p=Path("review/CONTINUATION.md")
+          s=p.read_text()
+          if not s.startswith("حالة تنسيق Fitch المعتمدة:"):
+              p.write_text(note+s)
+          p=Path("review/accepted-edits.md")
+          entry=(f"\n## تنسيق Fitch الكامل لباب القبليات\n\n"
+                 f"اعتمد التنسيق البنيوي في Word على {audit['proof_groups']} مجموعة و"
+                 f"{audit['formatted_steps']} خطوة مع {audit['scope_intervals']} نطاق فرض متعين "
+                 f"وأقصى تداخل {audit['max_depth']} وحفظ النص الحرفي وأجزاء الحزمة "
+                 f"وبصمة خرج {audit['output_sha256']}. [التقرير](qabli-fitch-format.md).\n")
+          old=p.read_text()
+          if "## تنسيق Fitch الكامل لباب القبليات" not in old:
+              p.write_text(old+entry)
+          PY
+      - name: Remove all temporary Fitch copies and preview workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm -f --ignore-unmatch \
+            temp/qabli-fitch-preview.docx \
+            temp/qabli-fitch-preview-audit.json \
+            temp/qabli-fitch-v2.docx \
+            temp/qabli-fitch-v2-audit.json \
+            .github/workflows/temp-qabli-fitch-preview.yml \
+            .github/workflows/preview-qabli-fitch-full.yml \
+            .github/workflows/finalize-qabli-fitch.yml
+          rm -rf temp/qabli-fitch-final
+          test -z "$(git ls-files 'temp/qabli-fitch*')"
+      - name: Save final Fitch manuscript on main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- edits/r2-reviewed.docx formal/verification.txt review/qabli-fitch-audit.json review/qabli-fitch-verification.txt review/qabli-fitch-format.md review/CONTINUATION.md review/accepted-edits.md
+          git commit -m "Apply full Qabli Fitch formatting to reviewed manuscript"
+          git push origin HEAD:refs/heads/main
