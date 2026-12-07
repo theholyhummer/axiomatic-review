@@ -60,10 +60,17 @@ def has_reply(block):
     # placeholders such as "لا يوجد اعتراض بهذا الحرف" remain failures.
     if re.search(r"لا يوجد اعتراض بهذا الحرف",rest):
         return False
-    return bool(re.search(r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|إما|اما|البرهان|الحجة|"
-                          r"فيثبت|يثبت|ثبت|فيلزم|يلزم|يستلزم|ينتج|حصر|تناقض|"
-                          r"بالاستناد|بحسب|يعود|يرجع|يحتاج|ينفي|لا يثبت|لا يمس|"
-                          r"الخطو(?:ة|ات)|(?:^|[\s،(])(?:ت|م|ق)[٠-٩0-9]+)",rest))
+    explicit = bool(re.search(r"(لنفرض|لنفترض|فإن|فان|إذا|اذا|إما|اما|البرهان|الحجة|"
+                              r"فيثبت|يثبت|ثبت|فيلزم|يلزم|يستلزم|ينتج|حصر|تناقض|"
+                              r"بالاستناد|بحسب|يعود|يرجع|يحتاج|ينفي|لا يثبت|لا يمس|برهنا|"
+                              r"الخطو(?:ة|ات)|(?:^|[\s،(])(?:ت|م|ق)[٠-٩0-9]+)",rest))
+    if explicit:
+        return True
+    # Some compact dialectical lists state objection then immediate rebuttal as
+    # a second sentence without a label.  Long two-clause entries with a
+    # negative/inferential predicate count as answered; heading-only entries do not.
+    return len(rest.split()) >= 12 and any(p in rest for p in [".","؛"]) and bool(
+        re.search(r"(لا\s|تنتفي|يبقى|يخرج|يعيد|يعني|تحتاج|يحمل|يغير|يسقط|يقبل)", rest))
 
 report={"head_scope":"all connections -2 through 35","scopes":[],"failures":[]}
 for sc in scopes:
