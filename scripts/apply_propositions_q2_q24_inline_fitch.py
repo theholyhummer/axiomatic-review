@@ -271,6 +271,22 @@ def main():
             'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta,
             'diagnostic_lines':[{'n':qf.step_num(text_of(p)),'pid':pid(p),'text':text_of(p)} for p in g]
         })
+    # Final canonical pass over every numbered proof paragraph in the protected
+    # chapter range. Some isolated numbered lines are intentionally outside a
+    # consecutive Fitch group; they still must be RTL/right and explicitly
+    # regular weight. Preserve any scope border/indent already assigned above.
+    canonical_numbered=0
+    for x in list(body)[start:end]:
+        for p in x.iter(qw('p')):
+            if not numbered(p): continue
+            pr=p.find(qw('pPr'))
+            if pr is None:pr=ET.Element(qw('pPr'));p.insert(0,pr)
+            if pr.find(qw('bidi')) is None:ET.SubElement(pr,qw('bidi'))
+            jc=pr.find(qw('jc'))
+            if jc is None:jc=ET.SubElement(pr,qw('jc'))
+            jc.set(qw('val'),'right')
+            clear_bold(p);qf.apply_font(p)
+            canonical_numbered+=1
     after=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     if before!=after:raise ValueError('visible text or paragraph order changed')
     if unresolved or crossing:
@@ -307,6 +323,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
