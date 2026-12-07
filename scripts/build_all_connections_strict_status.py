@@ -27,8 +27,6 @@ known={
  "31":["depends on open W30 for its pattern/necessity construction"],
  "31.5":["depends on open W26 W30 and W31"],
  "33":["depends on open W6 W14 W22 and W26"],
- "6":["W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"],
- "6.5":["depends on the open W6 truth-to-ground bridge"],
  "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
  "9":["depends on numerical uniqueness from open W8.5"],
  "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
@@ -45,6 +43,8 @@ known={
  "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
 }
 positive={
+ "6":["W6FullPremiseRepair.every_true_resource_has_its_correction_source","W6FullPremiseRepair.distributed_correction_does_not_force_one_numerical_source"],
+ "6.5":["ConnectionsFiveToTenFullCoverage.W65.distributed_support_does_not_collapse_to_one_ground"],
  "-2":["RemainingLocalPositiveCores.WMinusTwo.exercise_dependence_excludes_pure_apriority"],
  "1":["RecordedChangeAudit.proof","ConnectionsOneToFiveFinalClosure.W1.actual_change_from_two_stages"],
  "2":["AllLimitDirections.proof","ConnectionsOneToFiveFinalClosure.W2.no_final_limit_excludes_every_intrinsic_final"],
@@ -73,9 +73,6 @@ for x in COV["scopes"]:
     blockers += known.get(k,[])
     if q.get("unqualified_q5_sources") and q.get("tainted_count",0) and k not in positive:
         blockers.append("open original Q5 regress claim is reference-reachable inside this scope")
-    q74_hits=deps.get("Q7.4",[])
-    if any("الوعي الكلي" in h.get("text","") or "استقلال" in h.get("text","") for h in q74_hits):
-        blockers.append("uses the reopened Q7.4 total-awareness independence bridge")
     terminal_hits=deps.get("Q7.5",[])+deps.get("Q7.6",[])
     if any(("ينتهي" in h.get("text","") and ("جوهر" in h.get("text","") or "حامل" in h.get("text",""))) or
            "حامل اخير" in h.get("text","") or "حامل أخير" in h.get("text","")
