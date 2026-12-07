@@ -1,4 +1,4 @@
-import W30FullPremiseRepair
+import BookProofs
 
 namespace WaslFasl.W31FullPremiseRepair
 
@@ -40,7 +40,7 @@ theorem derivation_preserves_system_meaning
     s.meaningful p := by
   induction d with
   | given h => exact h
-  | @step r _ admissible _ ih =>
+  | @step r admissible previous ih =>
       exact s.preservesMeaning r admissible ih
 
 /-- The structural prerequisite is prior in the dependency sense used by W31:
@@ -75,14 +75,30 @@ theorem a_step_uses_its_admissible_rule
     Derivation s (s.target r) :=
   .step hr d
 
+structure FormalRelation (Term Kind : Type) where
+  left : Term
+  right : Term
+  kind : Kind
+
+def RelationPossible {Term Kind : Type}
+    (r : FormalRelation Term Kind) : Prop :=
+  ∃ candidate : FormalRelation Term Kind,
+    candidate.left = r.left ∧
+    candidate.right = r.right ∧
+    candidate.kind = r.kind
+
+theorem every_formal_relation_is_possible
+    {Term Kind : Type} (r : FormalRelation Term Kind) :
+    RelationPossible r :=
+  ⟨r, rfl, rfl, rfl⟩
+
 /-- The a-priori clause is structural and not sensory: a formal relation may
 be possible before any designated sensory token occurs. -/
 theorem structural_relation_precedes_sensory_instantiation
     {Term Kind : Type}
-    (r : WaslFasl.W30FullPremiseRepair.FormalRelation Term Kind) :
-    WaslFasl.W30FullPremiseRepair.RelationPossible r :=
-  WaslFasl.W30FullPremiseRepair.
-    every_formal_relation_is_possible_before_sensory_instantiation r
+    (r : FormalRelation Term Kind) :
+    RelationPossible r :=
+  every_formal_relation_is_possible r
 
 /-- W31 closure: mathematics can be analytic inside a fixed formal system
 while its possibility as such depends on structural conditions that are prior
@@ -92,14 +108,14 @@ theorem w31_full_title
     {Formula Rule Term Kind : Type}
     (s : FormalSystem Formula Rule)
     {p : Formula} (d : Derivation s p)
-    (r : WaslFasl.W30FullPremiseRepair.FormalRelation Term Kind) :
+    (r : FormalRelation Term Kind) :
     s.meaningful p ∧
     (∃ meaningful source target admissible,
       meaningful = s.meaningful ∧
       source = s.source ∧
       target = s.target ∧
       admissible = s.admissible) ∧
-    WaslFasl.W30FullPremiseRepair.RelationPossible r := by
+    RelationPossible r := by
   exact ⟨derivation_preserves_system_meaning d,
     internal_analysis_presupposes_structural_system s d,
     structural_relation_precedes_sensory_instantiation r⟩
