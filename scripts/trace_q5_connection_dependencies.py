@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trace uses of the original Q5 claim through connection proof references."""
 from pathlib import Path
-import csv,json,re
+import csv,json,re\nfrom zipfile import ZipFile\nfrom xml.etree import ElementTree as ET
 from collections import defaultdict,deque
 ROOT=Path(__file__).resolve().parents[1]
 PAR=ROOT/"data/paragraphs.jsonl"
@@ -11,6 +11,16 @@ UNITS=ROOT/"data/units.jsonl"
 OUT=ROOT/"review/q5-connection-dependency-trace.json"
 
 paras=[json.loads(x) for x in PAR.read_text(encoding="utf-8").splitlines() if x.strip()]
+with ZipFile(DOCX) as z:
+    root=ET.fromstring(z.read("word/document.xml"))
+word={}
+for p in root.iter(W+"p"):
+    pid=p.get(W14+"paraId")
+    if pid:
+        word[pid]="".join(t.text or "" for t in p.iter(W+"t"))
+def text_of(p):
+    return word.get(p["para_id"],p["text"])
+
 byid={x["id"]:x for x in paras}
 refs=[json.loads(x) for x in REF.read_text(encoding="utf-8").splitlines() if x.strip()]
 units=[json.loads(x) for x in UNITS.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -32,7 +42,7 @@ q5_direct_sources.discard(None)
 
 # Include explicit phrases that the resolver may leave as a local mention.
 q5rx=re.compile(r"(?:القضية|ق)\s*[٥5](?![٠-٩0-9])")
-q5_direct_sources.update(p["id"] for p in paras if q5rx.search(p["text"]))
+q5_direct_sources={p["id"] for p in paras if q5rx.search(text_of(p))}
 
 def q5_kind(text):
     has_reg="تسلسل" in text
@@ -62,11 +72,11 @@ for sc in connections:
     for d in direct:
         dep=descendants(d,scope_ids)
         ordered=sorted(dep,key=lambda x:byid[x]["index"])
-        rows.append({"locator":d,"para_id":byid[d]["para_id"],"text":byid[d]["text"],
-                     "kind":q5_kind(byid[d]["text"]),"downstream_count":len(dep),
+        rows.append({"locator":d,"para_id":byid[d]["para_id"],"text":text_of(byid[d]),
+                     "kind":q5_kind(text_of(byid[d])),"downstream_count":len(dep),
                      "downstream":ordered,
-                     "downstream_regress":[{"locator":x,"text":byid[x]["text"]} for x in ordered if "تسلسل" in byid[x]["text"]],
-                     "downstream_cycle":[{"locator":x,"text":byid[x]["text"]} for x in ordered if "دور" in byid[x]["text"]]})
+                     "downstream_regress":[{"locator":x,"text":text_of(byid[x])} for x in ordered if "تسلسل" in text_of(byid[x])],
+                     "downstream_cycle":[{"locator":x,"text":byid[x]["text"]} for x in ordered if "دور" in text_of(byid[x])]})
     # Results and last numbered steps in scope for reachability diagnostics.
     scope_units=[u for u in units if u.get("scope")==sc["scope"]]
     result_locs=[u.get("start") for u in scope_units if u.get("kind")=="result" and u.get("start")]
