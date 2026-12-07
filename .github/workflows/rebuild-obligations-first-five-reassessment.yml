@@ -1,0 +1,104 @@
+name: Rebuild obligations first five reassessment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rebuild-obligations-first-five-reassessment.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obligations-first-five-reassessment-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply governing reassessment
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/reassess_obligations_first_five.py
+          python3 scripts/reassess_obligations_first_five.py
+
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+
+      - name: Rebuild Word and verify corpus and Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/test_apply_verified_edits.py
+          python3 scripts/check_corpus.py source/r2.docx data
+          python3 scripts/apply_verified_edits.py source/r2.docx edits/approved.json edits/r2-reviewed.docx --sha256 326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02
+          python3 scripts/compile_review_ledger.py .
+          sh formal/check.sh | tee review/obligations-first-five-reassessment-verification.txt
+
+      - name: Verify reviewed Word anchors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          w14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          expected={
+            '18892F73':'موضع التحقيق',
+            '34E25652':'المطلوب النهائي',
+            '1B65E3D1':'غير حسن التأسيس',
+            '4C99E481':'المطلوب النهائي',
+            '46E480F1':'فرض المحل الجدلي في ب',
+            '1DF69541':'النقص الرتبي لازم من ب',
+            '7D245C2E':'ب يستلزم م',
+            '76F13CAE':'الجواب إما يحفظ ب أو يغير ب',
+            '39FEE971':'لا يوجد جواب داخلي يحفظ ب ثم ينفي م',
+            '31328699':'ت3 يثبت أن الصفة قائمة بالذات لا بنفسها',
+            '7A627784':'التناقض المباشر بين ت3 ود6',
+          }
+          with ZipFile('edits/r2-reviewed.docx') as z:
+              root=ET.fromstring(z.read('word/document.xml'))
+          found={}
+          for para in root.iter(w+'p'):
+              pid=para.get(w14+'paraId')
+              if pid in expected:
+                  found[pid]=''.join(t.text or '' for t in para.iter(w+'t'))
+          assert set(expected)<=set(found), set(expected)-set(found)
+          for pid,needle in expected.items():
+              assert needle in found[pid], (pid,found[pid])
+          print('Verified 11 obligation reassessment anchors in reviewed Word.')
+          PY
+
+      - name: Commit verified reassessment
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add --             edits/approved.json edits/r2-reviewed.docx             formal/ObligationsFirstFiveReassessment.lean formal/scope.tsv             review/obligations-full-closure-scope.tsv             review/obligations-first-five-reassessment.md             review/open-issues.md review/REVISION-PLAN.md review/CONTINUATION.md review/accepted-edits.md             review/proof-steps.tsv review/scope-inventory.tsv             review/obligations-first-five-reassessment-verification.txt
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply verified obligations 1-5 reassessment"
+          git push origin HEAD:refs/heads/main
