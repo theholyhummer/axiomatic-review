@@ -1,3 +1,4 @@
+# final-main verification trigger after report sync
 # root-closure final audit trigger 2026-12-07
 #!/usr/bin/env python3
 # final repaired-state verification after 44 strict closures
