@@ -18,7 +18,7 @@ ANCHOR='58E6B043'
 def plain(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
 def visible_equivalent(root,p,expected):
     if equivalent(plain(p),expected):return True
-    m=re.fullmatch(r'([٠-٩0-9]+)\\s+(.+)',expected)
+    m=re.fullmatch(r'([٠-٩0-9]+)\s+(.+)',expected)
     if not m or not equivalent(plain(p),m.group(2)):return False
     parent={c:q for q in root.iter() for c in q}
     node=p
