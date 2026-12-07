@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Build one strict, non-overclaiming status matrix for all connection scopes."""
+from pathlib import Path
+import json,re
+ROOT=Path(__file__).resolve().parents[1]
+COV=json.loads((ROOT/"review/all-connections-comprehensive-audit-verification.json").read_text(encoding="utf-8"))
+DEP=json.loads((ROOT/"review/all-connections-dependency-inventory.json").read_text(encoding="utf-8"))
+Q5=json.loads((ROOT/"review/q5-connection-dependency-trace.json").read_text(encoding="utf-8"))
+OUTJ=ROOT/"review/all-connections-strict-status.json"
+OUTM=ROOT/"review/all-connections-strict-status.md"
+
+def key(heading):
+    h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
+    return h.replace("،",".")
+known={
+ "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
+ "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
+ "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
+ "11":["UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"],
+ "14":["UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent"],
+ "14.7":["UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent"],
+ "15":["UniversalClaimRootBlockers.w15_broad_motion_to_hyle_requires_the_w10_bridge"],
+ "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
+ "23":["RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject"],
+ "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
+ "28":["RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source"],
+}
+dep_by={key(x["heading"]):x for x in DEP["scopes"]}
+q5_by={key(x["heading"]):x for x in Q5["connections"]}
+rows=[]
+for x in COV["scopes"]:
+    k=key(x["heading"]);d=dep_by.get(k,{});q=q5_by.get(k,{})
+    deps=d.get("dependencies",{})
+    blockers=[]
+    blockers += known.get(k,[])
+    if q.get("unqualified_q5_sources") and q.get("tainted_count",0):
+        blockers.append("open original Q5 regress claim is reference-reachable inside this scope")
+    if "Q7.4" in deps:
+        blockers.append("direct dependency on reopened Q7.4")
+    if "Q7.5" in deps or "Q7.6" in deps:
+        blockers.append("direct dependency on reopened Q7.5/Q7.6")
+    coverage_complete=not x["missing_formal_anchors"] and not x["missing_reply"] and not x["stale_regress_formulas"]
+    if blockers:
+        status="blocked_or_dependency_open"
+    elif not coverage_complete:
+        status="coverage_incomplete"
+    else:
+        status="coverage_complete_semantic_verdict_required"
+    rows.append({
+      "connection":k,"heading":x["heading"],"start":x["start"],"end":x["end"],
+      "proof_steps":x["proof_step_anchors"],"formal_mapped":x["formal_scope_mapped"],
+      "missing_formal":len(x["missing_formal_anchors"]),
+      "missing_reply":len(x["missing_reply"]),
+      "stale_regress":len(x["stale_regress_formulas"]),
+      "coverage_complete":coverage_complete,"blockers":blockers,"status":status,
+    })
+report={"rows":rows,"summary":{
+ "connections":len(rows),
+ "blocked_or_dependency_open":sum(r["status"]=="blocked_or_dependency_open" for r in rows),
+ "coverage_incomplete_without_known_blocker":sum(r["status"]=="coverage_incomplete" for r in rows),
+ "coverage_complete_semantic_verdict_required":sum(r["status"]=="coverage_complete_semantic_verdict_required" for r in rows),
+}}
+OUTJ.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+lines=["# الحالة الصارمة لجميع الوصول","",
+"هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط",
+"",
+f"العدد {report['summary']['connections']} المحجوب بجسر مفتوح او نموذج مضاد {report['summary']['blocked_or_dependency_open']} فجوة تغطية بلا مانع معروف مستقل {report['summary']['coverage_incomplete_without_known_blocker']} تغطية كاملة تحتاج حكما دلاليا موجبـا {report['summary']['coverage_complete_semantic_verdict_required']}",
+"",
+"| الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |",
+"| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |"]
+for r in rows:
+    lines.append(f"| {r['connection']} | {r['proof_steps']} | {r['formal_mapped']} | {r['missing_formal']} | {r['missing_reply']} | {r['stale_regress']} | {r['status']} | {' ; '.join(r['blockers'])} |")
+OUTM.write_text("\n".join(lines)+"\n",encoding="utf-8")
+print(json.dumps(report["summary"],ensure_ascii=False))
