@@ -14,7 +14,6 @@ def key(heading):
     return h.replace("،",".")
 known={
  "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
- "18":["W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence"],
  "20":["W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent"],
  "21":["depends on reopened Q7 terminal-bearer bridge"],
  "22":["its persistence-to-nontermination branch depends on open W21 bearer persistence"],
@@ -27,7 +26,6 @@ known={
  "31.5":["depends on open W26 W30 and W31"],
  "33":["depends on open W14 W22 and W26"],
  "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
- "34":["W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow"],
  "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
@@ -39,6 +37,8 @@ known={
  "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
 }
 positive={
+ "18":["W18FullPremiseRepair.broad_motion_exhibits_same_existence_occurrence","W18FullPremiseRepair.w14_motion_exhibits_same_existence_occurrence","W18FullPremiseRepair.truth_predicate_countermodel_violates_w18_realization_bridge"],
+ "34":["W34FullPremiseRepair.real_time_is_flow_from_same_constitutive_truth_condition","W34FullPremiseRepair.arbitrary_time_assignment_countermodel_fails_same_truth_condition"],
  "23":["W23FullPremiseRepair.only_flow_fixed_role_is_the_unique_first_appearance_condition","W23FullPremiseRepair.bare_fixed_countermodel_does_not_meet_w23_roles"],
  "8.5":["W85FullPremiseRepair.exactly_one_first_matter_from_full_premises","W85FullPremiseRepair.old_existence_countermodel_does_not_meet_full_classification"],
  "9":["ConnectionsEightFiveToTwelveClosure.W9.one_numerical_first_matter_persists_through_all_stages"],
