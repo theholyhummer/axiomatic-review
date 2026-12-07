@@ -25,6 +25,68 @@ SECTIONS=[
  ("القضية 10","2CF5F24B"),("القضية 11","322C0953"),("القضية 12","6912DBC3"),
 ]
 
+# Hand-read scope map for the proposition groups that the generic detector
+# cannot close without crossing scopes.  Intervals are half-open [start,end):
+# the result that discharges an assumption is outside that assumption.
+LOCAL_MANUAL={
+ "29369F20":[],
+ "1836405E":[
+   (1,14),(6,7),(7,8),(8,9),
+   (15,22),(17,18),(18,22),(20,21),(21,22),
+   (23,27),(25,26),(26,27),
+   (28,32),(30,31),(31,32),
+   (33,39),(35,36),(37,38),(38,39),
+   (41,42),
+   (44,48),(46,47),(47,48),
+   (49,53),(51,52),(52,53),
+ ],
+ "273D7F5B":[
+   (5,6),(6,7),(11,12),
+   (21,25),(23,24),(24,25),
+   (26,30),(28,29),(29,30),
+   (31,34),(32,33),(33,34),
+   (37,38),(38,39),
+ ],
+ "0F3025AA":[
+   (6,7),
+   (8,12),(10,11),(11,12),
+   (13,18),(15,16),(16,18),
+   (23,24),(24,32),(27,29),(29,32),
+   (36,39),(37,38),
+ ],
+ "4B557B64":[
+   (3,8),(9,13),(15,20),(21,26),(27,31),(32,36),
+   (37,42),
+   (43,49),(45,48),(46,47),(47,48),
+   (50,56),(55,56),
+   (57,62),(60,62),
+   (63,68),(66,68),
+ ],
+ "5F5EC324":[
+   (5,6),(6,13),(7,10),(10,13),
+   (14,20),(16,17),(17,20),(18,19),(19,20),
+   (21,25),(26,30),(31,35),(36,39),
+ ],
+ "64A4D37E":[(4,8),(9,16),(22,25)],
+}
+LOCAL_ROOT_OVERRIDES={
+ "29369F20":{1,2,3},
+ "273D7F5B":{8,35},
+ "0F3025AA":{28,33},
+ "64A4D37E":{3},
+}
+# The printed text of q9 contains two consecutive lines numbered 33.
+# The later citations and logical sequence treat the second as step 34.
+# This override changes analysis numbering only; the displayed source prefix
+# is preserved verbatim.
+ANALYSIS_NUMBER_OVERRIDE={"6F41AD3D":34}
+
+for _gp,_intervals in LOCAL_MANUAL.items():
+    qf.MANUAL[_gp]=list(_intervals)
+    qf.MANUAL_AUTHORITATIVE.add(_gp)
+for _gp,_roots in LOCAL_ROOT_OVERRIDES.items():
+    qf.ROOT_OVERRIDES.setdefault(_gp,set()).update(_roots)
+
 def text_of(x):
     return ''.join((e.text or '') for e in x.iter() if e.tag in (qw('t'),q(M,'t')))
 def pid(p): return p.get(q(W14,'paraId'))
@@ -154,6 +216,15 @@ def main():
     if args.input.resolve()==args.output.resolve():raise SystemExit('input and output must differ')
     with ZipFile(args.input) as z:raw=z.read('word/document.xml')
     root=ET.fromstring(raw)
+    # Install the q9 analysis-only numbering correction before group detection
+    # and before qf.make_table calls infer_scopes.
+    _original_step_num=qf.step_num
+    _override_text={}
+    for _p in root.iter(qw('p')):
+        _k=pid(_p)
+        if _k in ANALYSIS_NUMBER_OVERRIDE:
+            _override_text[text_of(_p)]=ANALYSIS_NUMBER_OVERRIDE[_k]
+    qf.step_num=lambda s:_override_text.get(s,_original_step_num(s))
     old_tables,restored=unwrap_target_tables(root)
     body=root.find(qw('body'));width=qf.page_width(root)
     children=list(body)
@@ -249,6 +320,9 @@ def main():
       'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
       'range':{'start_para_id':START_PID,'end_para_id_exclusive':END_PID},
       'sections':[x[0] for x in SECTIONS],
+      'analysis_only_number_overrides':ANALYSIS_NUMBER_OVERRIDE,
+      'manual_scope_groups':sorted(LOCAL_MANUAL),
+      'root_scope_overrides':{k:sorted(v) for k,v in LOCAL_ROOT_OVERRIDES.items()},
       'unwrapped_previous_target_tables':old_tables,'restored_previous_steps':restored,
       'converted_step_groups':converted,
       'definition_proofs_wrapped':wrapped,
