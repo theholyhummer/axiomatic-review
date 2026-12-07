@@ -1,0 +1,61 @@
+name: Comprehensive audit of all connections
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check_all_connections_comprehensive.py'
+      - '.github/workflows/audit-all-connections-comprehensive.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: all-connections-comprehensive-main
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Full Lean verification
+        run: sh formal/check.sh > "$RUNNER_TEMP/lean-verification.txt"
+      - name: Audit every connection
+        id: audit
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/check_all_connections_comprehensive.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Save audit report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$RUNNER_TEMP/lean-verification.txt" formal/verification.txt
+          git add formal/verification.txt review/all-connections-comprehensive-audit-verification.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record comprehensive audit of all connections"
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Enforce complete coverage
+        shell: bash
+        run: |
+          test "${{ steps.audit.outputs.code }}" = "0"
