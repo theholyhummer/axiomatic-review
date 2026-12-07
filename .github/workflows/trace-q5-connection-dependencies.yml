@@ -1,0 +1,37 @@
+name: Trace Q5 connection dependencies
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/trace_q5_connection_dependencies.py'
+      - '.github/workflows/trace-q5-connection-dependencies.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trace-q5-connection-dependencies-main
+  cancel-in-progress: false
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Trace dependencies
+        run: python3 scripts/trace_q5_connection_dependencies.py
+      - name: Save report
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp review/q5-connection-dependency-trace.json "$RUNNER_TEMP/report.json"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/report.json" review/q5-connection-dependency-trace.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/q5-connection-dependency-trace.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Q5 dependency trace across connections"
+            git push origin HEAD:refs/heads/main
+          fi
