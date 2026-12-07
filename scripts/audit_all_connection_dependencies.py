@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """Build direct textual dependency inventory for every connection scope."""
 from pathlib import Path
-import csv,json,re
+import csv,json,re\nfrom zipfile import ZipFile\nfrom xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/"data/paragraphs.jsonl"
 I=ROOT/"review/scope-inventory.tsv"
 OUT=ROOT/"review/all-connections-dependency-inventory.json"
 paras=[json.loads(x) for x in P.read_text(encoding="utf-8").splitlines() if x.strip()]
+with ZipFile(DOCX) as z:
+    root=ET.fromstring(z.read("word/document.xml"))
+word={}
+for p in root.iter(W+"p"):
+    pid=p.get(W14+"paraId")
+    if pid:
+        word[pid]="".join(t.text or "" for t in p.iter(W+"t"))
+def text_of(p):
+    return word.get(p["para_id"],p["text"])
+
 with I.open(encoding="utf-8") as f: inv=list(csv.DictReader(f,delimiter="\t"))
 conn=[r for r in inv if (r["heading"] or "").startswith("الوصل /")]
 patterns={
@@ -26,10 +36,10 @@ for s in conn:
     block=[p for p in paras if start<=p["index"]<=end]
     deps={}
     for key,rx in patterns.items():
-        hits=[{"locator":p["id"],"para_id":p["para_id"],"text":p["text"]} for p in block if rx.search(p["text"])]
+        hits=[{"locator":p["id"],"para_id":p["para_id"],"text":text_of(p)} for p in block if rx.search(text_of(p))]
         if hits:deps[key]=hits
     # first substantive paragraphs after heading
-    title=[p["text"] for p in block[:8] if p["text"].strip()]
+    title=[text_of(p) for p in block[:8] if text_of(p).strip()]
     rows.append({"scope":s["scope"],"heading":s["heading"],"start":s["start"],"end":s["end"],
                  "opening":title,"dependencies":deps})
 report={"scopes":rows,
