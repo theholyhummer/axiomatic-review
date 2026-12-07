@@ -8,6 +8,11 @@ on:
       - 'review/chapter-one-q2-q12-explanations.json'
       - 'scripts/apply_chapter_one_q2_q12_explanations.py'
       - 'scripts/apply_propositions_q2_q24_inline_fitch.py'
+      - 'scripts/apply_qabli_fitch_format.py'
+      - 'scripts/apply_chapter_one_q12_fitch.py'
+      - 'scripts/apply_first_five_chapter_fitch.py'
+      - 'scripts/format_main_first5_fitch.py'
+      - 'scripts/repair_fitch_word_visuals.py'
       - 'scripts/normalize_book_layout.py'
       - 'scripts/normalize_footnote_layout.py'
   workflow_dispatch:
