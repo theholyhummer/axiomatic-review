@@ -4,9 +4,12 @@ import ConnectionsEightFiveToTwelveClosure
 
 namespace WaslFasl.W21FullPremiseRepair
 
-abbrev FirstMatterRole := WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter
-abbrev InfiniteInPossibility := WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.InfiniteInPossibility
-abbrev UniqueFirst := WaslFasl.ConnectionsEightFiveToTwelveClosure.W85.UniqueFirst
+abbrev FirstMatterRole (Form : Type) :=
+  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter Form
+abbrev InfiniteInPossibility {Form : Type} (m : FirstMatterRole Form) : Prop :=
+  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.InfiniteInPossibility m
+abbrev UniqueFirst {Matter : Type} (firstMatter : Matter → Prop) : Prop :=
+  WaslFasl.ConnectionsEightFiveToTwelveClosure.W85.UniqueFirst firstMatter
 
 /-- W21 from the repaired W8.5/W9 material.  The bearer is the numerically
 unique first matter present at every stage; its basal capacity follows from
