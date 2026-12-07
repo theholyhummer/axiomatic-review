@@ -1,0 +1,93 @@
+name: Close obligation seven
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/close-obligation-seven.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: close-obligation-seven-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-commit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply obligation seven closure
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/close_obligation_seven.py
+          python3 scripts/close_obligation_seven.py
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Verify closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/check_corpus.py source/r2.docx data
+          python3 - <<'PY'
+          import json,sys
+          from zipfile import ZipFile
+          sys.path.insert(0,'scripts')
+          from apply_verified_edits import DOCUMENT,apply_edits
+          edits=json.loads(open('edits/approved.json',encoding='utf-8').read())
+          with ZipFile('source/r2.docx') as z:
+              revised=apply_edits(z.read(DOCUMENT),edits)
+          assert revised
+          PY
+          python3 scripts/compile_review_ledger.py .
+          sh formal/check.sh | tee review/obligation-seven-verification.txt
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          w14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          expected={
+            '27304C7D':'قانون التركيب',
+            '73761D8A':'الإرادة التخصيصية المحددة في م10',
+            '11BDBFD3':'تسلسل جهات التعيين لا ينشئ عضوا غير معين',
+            '3774AF0F':'العالم غير الواجب التعيين',
+            '126CAF23':'قضية ج',
+            '24030092':'الوسائط التي يفسر بها تعين د',
+            '1E3B57E0':'لا يحتاج هذا الحصر إلى منع التسلسل المطلق',
+            '4A4CADA1':'العالم كله أزليا وواجبا',
+          }
+          with ZipFile('edits/r2-reviewed.docx') as z:root=ET.fromstring(z.read('word/document.xml'))
+          found={}
+          for p in root.iter(w+'p'):
+              pid=p.get(w14+'paraId')
+              if pid in expected:found[pid]=''.join(t.text or '' for t in p.iter(w+'t'))
+          assert set(expected)<=set(found),set(expected)-set(found)
+          for pid,needle in expected.items():assert needle in found[pid],(pid,found[pid])
+          PY
+      - name: Commit verified closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- edits/approved.json edits/r2-reviewed.docx formal/ObligationSevenClosure.lean formal/scope.tsv review/obligation-seven-closure.md review/obligations-full-closure-scope.tsv review/open-issues.md review/REVISION-PLAN.md review/CONTINUATION.md review/accepted-edits.md review/proof-steps.tsv review/scope-inventory.tsv review/obligation-seven-verification.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Close obligation 7 at original scope"
+          git push origin HEAD:refs/heads/main
