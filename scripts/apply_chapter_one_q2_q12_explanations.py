@@ -49,6 +49,24 @@ def new_run(text,size=32,bold=False,force_normal=False):
     if text[:1].isspace() or text[-1:].isspace():t.set(q(XML,'space'),'preserve')
     return r
 
+def normalize_explanatory_heading(p):
+    pr=p.find(qw('pPr'))
+    if pr is None:pr=ET.Element(qw('pPr'));p.insert(0,pr)
+    st=pr.find(qw('pStyle'))
+    if st is None:st=ET.SubElement(pr,qw('pStyle'))
+    st.set(qw('val'),'Heading3')
+    if pr.find(qw('bidi')) is None:ET.SubElement(pr,qw('bidi'))
+    jc=pr.find(qw('jc'))
+    if jc is None:jc=ET.SubElement(pr,qw('jc'))
+    jc.set(qw('val'),'center')
+    for r in p.iter(qw('r')):
+        rp=r.find(qw('rPr'))
+        if rp is None:rp=ET.Element(qw('rPr'));r.insert(0,rp)
+        for tag in ('b','bCs'):
+            e=rp.find(qw(tag))
+            if e is None:e=ET.SubElement(rp,qw(tag))
+            e.set(qw('val'),'0')
+
 def paragraph(para_id,text,heading=False):
     p=ET.Element(qw('p'),{q(W14,'paraId'):para_id,q(W14,'textId'):'77777777'})
     pr=ET.SubElement(p,qw('pPr'))
@@ -101,6 +119,7 @@ def patch(path:Path,report_path:Path|None=None):
         sid=s['id']
         if sid in before:
             if txt(before[sid])!=s['title']:raise ValueError(f'existing section mismatch {sid}')
+            normalize_explanatory_heading(before[sid])
             continue
         anchor=before.get(s['before'])
         if anchor is None:raise ValueError(f'missing section anchor {s["before"]}')
@@ -147,6 +166,13 @@ def patch(path:Path,report_path:Path|None=None):
         ppr=after[s['id']].find(qw('pPr'))
         if ppr.find(qw('pStyle')).get(qw('val'))!='Heading3':raise ValueError('section heading style')
         if ppr.find(qw('jc')).get(qw('val'))!='center':raise ValueError('section heading alignment')
+        for r in after[s['id']].iter(qw('r')):
+            rp=r.find(qw('rPr'))
+            if rp is None: continue
+            for tag in ('b','bCs'):
+                b=rp.find(qw(tag))
+                if b is not None and b.get(qw('val')) not in ('0','false','off'):
+                    raise ValueError('section heading unexpectedly bold')
     if [ET.tostring(x) for x in root.iter(q(M,'oMath'))]!=before_math:raise ValueError('math changed')
     # Every positive footnote id must have exactly one in-document reference.
     ids={x.get(qw('id')) for x in fnroot.findall(qw('footnote')) if int(x.get(qw('id')))>0}
