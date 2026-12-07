@@ -529,13 +529,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on reopened Q7 terminal-bearer bridge",
-        "open original Q5 regress claim is reference-reachable inside this scope",
-        "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
+      "blockers": [],
+      "positive_evidence": [
+        "W21FullPremiseRepair.persistent_first_matter_from_w85_w9",
+        "W21FullPremiseRepair.achieved_act_removes_specific_readiness_not_base_capacity"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "21.5",
@@ -565,12 +564,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "its persistence-to-nontermination branch depends on open W21 bearer persistence",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+      "blockers": [],
+      "positive_evidence": [
+        "W22FullPremiseRepair.retained_first_matter_has_continuation_at_every_stage",
+        "W22FullPremiseRepair.retained_capacity_excludes_final_stop"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "23",
@@ -837,10 +836,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 19,
+    "blocked_or_dependency_open": 17,
     "coverage_incomplete_without_known_blocker": 1,
     "positive_closed": 10,
-    "positive_core_coverage_incomplete": 17,
+    "positive_core_coverage_incomplete": 19,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
