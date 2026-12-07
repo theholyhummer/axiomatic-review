@@ -8,8 +8,8 @@ namespace WaslFasl.W18W20StrictReaudit
 independent bridge identifies their occurrences.  Abbreviating the two types
 is therefore not itself a proof of the manuscript identity claim. -/
 theorem broad_motion_does_not_logically_entail_same_existence_occurrence :
-    ∃ (broadMotion exists : Bool → Prop),
-      broadMotion true ∧ ¬ exists true := by
+    ∃ (broadMotion existsAt : Bool → Prop),
+      broadMotion true ∧ ¬ existsAt true := by
   refine ⟨fun x => x = true, fun _ => False, rfl, ?_⟩
   exact id
 
