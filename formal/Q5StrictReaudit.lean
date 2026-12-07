@@ -21,13 +21,13 @@ theorem local_actual_dependence_does_not_entail_a_root :
 intermediary can actually possess what is transmitted while being neither an
 independent source nor a sheer non-possessor. -/
 theorem mediated_intermediary_is_a_third_case (carrier : Nat) :
-    WaslFasl.PriorTwo.possessesAt 0 carrier ∧
+    WaslFasl.PriorTwo.Q5.possessesAt 0 carrier ∧
       ¬ WaslFasl.PriorTwo.NonTransferred
-        (WaslFasl.PriorTwo.possessesAt 0)
+        (WaslFasl.PriorTwo.Q5.possessesAt 0)
         WaslFasl.PriorTwo.regressEdge carrier ∧
       ∃ state,
-        WaslFasl.PriorTwo.possessesAt state (carrier + 1) ∧
-        ¬ WaslFasl.PriorTwo.possessesAt state carrier :=
+        WaslFasl.PriorTwo.Q5.possessesAt state (carrier + 1) ∧
+        ¬ WaslFasl.PriorTwo.Q5.possessesAt state carrier :=
   WaslFasl.PriorTwo.Q5.intermediary_possession_is_a_third_case carrier
 
 /-- The exact sufficient repair already available in the formal corpus is
