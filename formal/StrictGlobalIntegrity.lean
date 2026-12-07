@@ -1,6 +1,6 @@
 import Q5StrictReaudit
 import Q7StrictReaudit
-import UniversalClaimRootBlockers
+import RemainingSevenUniversalIndependence
 import RemainingConnectionIndependence
 
 namespace WaslFasl.StrictGlobalIntegrity
@@ -48,7 +48,7 @@ theorem w14_distinct_ground_blocker :
     WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Actual true ∧
     false ≠ true ∧
     WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Ground false true :=
-  WaslFasl.UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent
+  WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.distinct_actual_ground_model
 
 /-- W28 structural noncontradiction is compatible with an external source. -/
 theorem w28_external_source_blocker :
