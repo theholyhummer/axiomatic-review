@@ -2,20 +2,20 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 30 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 28 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | -2 | 130 | 9 | 121 | 0 | 0 | positive_core_coverage_incomplete |  |
-| -1 | 128 | 14 | 114 | 0 | 0 | blocked_or_dependency_open | EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one ; uses the reopened Q7.4 total-awareness independence bridge |
+| -1 | 128 | 14 | 114 | 0 | 0 | blocked_or_dependency_open | EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one |
 | 0 | 139 | 17 | 122 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality ; open original Q5 regress claim is reference-reachable inside this scope |
 | 1 | 50 | 10 | 40 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 2 | 110 | 19 | 91 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 3 | 38 | 10 | 28 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 4 | 71 | 25 | 46 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 5 | 118 | 118 | 0 | 0 | 0 | positive_closed |  |
-| 6 | 115 | 115 | 0 | 0 | 0 | blocked_or_dependency_open | W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground |
-| 6.5 | 25 | 25 | 0 | 0 | 0 | blocked_or_dependency_open | depends on the open W6 truth-to-ground bridge |
+| 6 | 115 | 115 | 0 | 0 | 0 | positive_closed |  |
+| 6.5 | 25 | 25 | 0 | 0 | 0 | positive_closed |  |
 | 7 | 105 | 105 | 0 | 0 | 0 | positive_closed |  |
 | 8 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
 | 8.5 | 321 | 321 | 0 | 0 | 0 | blocked_or_dependency_open | W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first |

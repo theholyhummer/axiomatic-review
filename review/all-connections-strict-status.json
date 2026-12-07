@@ -29,8 +29,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one",
-        "uses the reopened Q7.4 total-awareness independence bridge"
+        "EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -154,11 +153,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"
+      "blockers": [],
+      "positive_evidence": [
+        "W6FullPremiseRepair.every_true_resource_has_its_correction_source",
+        "W6FullPremiseRepair.distributed_correction_does_not_force_one_numerical_source"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "6.5",
@@ -171,11 +171,11 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "depends on the open W6 truth-to-ground bridge"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionsFiveToTenFullCoverage.W65.distributed_support_does_not_collapse_to_one_ground"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "7",
@@ -833,9 +833,9 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 30,
+    "blocked_or_dependency_open": 28,
     "coverage_incomplete_without_known_blocker": 0,
-    "positive_closed": 3,
+    "positive_closed": 5,
     "positive_core_coverage_incomplete": 14,
     "coverage_complete_semantic_verdict_required": 0
   }
