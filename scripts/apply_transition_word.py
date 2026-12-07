@@ -16,6 +16,18 @@ W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 START='76E30000'
 ANCHOR='58E6B043'
 def plain(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
+def visible_equivalent(root,p,expected):
+    if equivalent(plain(p),expected):return True
+    m=re.fullmatch(r'([٠-٩0-9]+)\\s+(.+)',expected)
+    if not m or not equivalent(plain(p),m.group(2)):return False
+    parent={c:q for q in root.iter() for c in q}
+    node=p
+    while node is not None and node.tag!=W+'tr':node=parent.get(node)
+    if node is None:return False
+    cells=node.findall(W+'tc')
+    if not cells:return False
+    number=''.join(t.text or '' for t in cells[0].iter(W+'t')).strip()
+    return number==m.group(1)
 def render():
     expected={};blocks=[];heading_ids=set()
     def para(t,heading=False,keep=False,identifier=None):
@@ -55,7 +67,7 @@ def patch(path):
         i=body.index(START);j=body.index(ANCHOR)
         assert body[i:j]==list(expected), (i,j)
         for k,t in expected.items():
-            assert equivalent(plain(ps[k]),t),k
+            assert visible_equivalent(rr,ps[k],t),k
             actual_style=ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')
             # Accept the old style during migration only. The final layout pass
             # enforces Normal and explicit non-bold weight for every such title.
@@ -67,8 +79,8 @@ def patch(path):
         changes=[]
         for k,item in migration.items():
             assert expected[k]==item['new'],k
-            if equivalent(plain(prior[k]),item['new']):continue
-            assert plain(prior[k])==item['old'],k
+            if visible_equivalent(r,prior[k],item['new']):continue
+            assert visible_equivalent(r,prior[k],item['old']),k
             changes.append(k)
         if not changes:
             check(old);print('Transition chapter matches source, objection and Heading3 explanation.');return
