@@ -159,6 +159,8 @@ def update_ledger(ts):
     by={e["locator"]:e for e in edits}
     with ZipFile(SOURCE) as z:
         xml=z.read(DOCUMENT)
+    source_positions=source_paragraphs(xml,{item["para_id"] for item in ts.values()})
+    assert set(source_positions)=={item["para_id"] for item in ts.values()}
     for n,item in ts.items():
         by[f"document:{n}"]={
           "locator":f"document:{n}",
