@@ -65,6 +65,27 @@ def normalize_explanatory_heading(p):
         for tag in ('b','bCs'):
             e=rp.find(qw(tag))
             if e is None:e=ET.SubElement(rp,qw(tag))
+            e.set(qw('val'),'1')
+
+def normalize_explanatory_body(p):
+    pr=p.find(qw('pPr'))
+    if pr is None:pr=ET.Element(qw('pPr'));p.insert(0,pr)
+    st=pr.find(qw('pStyle'))
+    if st is None:st=ET.SubElement(pr,qw('pStyle'))
+    st.set(qw('val'),'Normal')
+    if pr.find(qw('bidi')) is None:ET.SubElement(pr,qw('bidi'))
+    jc=pr.find(qw('jc'))
+    if jc is None:jc=ET.SubElement(pr,qw('jc'))
+    jc.set(qw('val'),'both')
+    ol=pr.find(qw('outlineLvl'))
+    if ol is None:ol=ET.SubElement(pr,qw('outlineLvl'))
+    ol.set(qw('val'),'9')
+    for r in p.iter(qw('r')):
+        rp=r.find(qw('rPr'))
+        if rp is None:rp=ET.Element(qw('rPr'));r.insert(0,rp)
+        for tag in ('b','bCs'):
+            e=rp.find(qw(tag))
+            if e is None:e=ET.SubElement(rp,qw(tag))
             e.set(qw('val'),'0')
 
 def paragraph(para_id,text,heading=False):
@@ -79,7 +100,7 @@ def paragraph(para_id,text,heading=False):
     jc=ET.SubElement(pr,qw('jc'));jc.set(qw('val'),'center' if heading else 'both')
     if not heading:
         ol=ET.SubElement(pr,qw('outlineLvl'));ol.set(qw('val'),'9')
-    p.append(new_run(text,36 if heading else 32,bold=False,force_normal=heading))
+    p.append(new_run(text,36 if heading else 32,bold=heading,force_normal=not heading))
     return p
 
 def note_ref_run(nid):
@@ -120,6 +141,11 @@ def patch(path:Path,report_path:Path|None=None):
         if sid in before:
             if txt(before[sid])!=s['title']:raise ValueError(f'existing section mismatch {sid}')
             normalize_explanatory_heading(before[sid])
+            for i,t in enumerate(s['paras'],1):
+                bid=f'{int(sid,16)+i:08X}'
+                bp=before.get(bid)
+                if bp is None or txt(bp)!=t:raise ValueError(f'existing explanatory body mismatch {bid}')
+                normalize_explanatory_body(bp)
             continue
         anchor=before.get(s['before'])
         if anchor is None:raise ValueError(f'missing section anchor {s["before"]}')
@@ -167,12 +193,27 @@ def patch(path:Path,report_path:Path|None=None):
         if ppr.find(qw('pStyle')).get(qw('val'))!='Heading3':raise ValueError('section heading style')
         if ppr.find(qw('jc')).get(qw('val'))!='center':raise ValueError('section heading alignment')
         for r in after[s['id']].iter(qw('r')):
+            if not txt(r).strip(): continue
             rp=r.find(qw('rPr'))
-            if rp is None: continue
+            if rp is None: raise ValueError('section heading run properties missing')
             for tag in ('b','bCs'):
                 b=rp.find(qw(tag))
-                if b is not None and b.get(qw('val')) not in ('0','false','off'):
-                    raise ValueError('section heading unexpectedly bold')
+                if b is None or b.get(qw('val')) not in ('1','true','on'):
+                    raise ValueError('section heading must be bold')
+        for i,t in enumerate(s['paras'],1):
+            bid=f'{int(s["id"],16)+i:08X}'
+            bp=after[bid]
+            if txt(bp)!=t:raise ValueError(f'explanatory body mismatch {bid}')
+            ppr=bp.find(qw('pPr'))
+            if ppr.find(qw('pStyle')).get(qw('val'))!='Normal':raise ValueError('explanatory body style')
+            for r in bp.iter(qw('r')):
+                if not txt(r).strip(): continue
+                rp=r.find(qw('rPr'))
+                if rp is None:raise ValueError('explanatory body run properties missing')
+                for tag in ('b','bCs'):
+                    b=rp.find(qw(tag))
+                    if b is None or b.get(qw('val')) not in ('0','false','off'):
+                        raise ValueError('explanatory body must be regular')
     if [ET.tostring(x) for x in root.iter(q(M,'oMath'))]!=before_math:raise ValueError('math changed')
     # Every positive footnote id must have exactly one in-document reference.
     ids={x.get(qw('id')) for x in fnroot.findall(qw('footnote')) if int(x.get(qw('id')))>0}
@@ -207,7 +248,8 @@ def patch(path:Path,report_path:Path|None=None):
       'preexisting_visible_text_preserved':True,
       'preexisting_paragraph_order_preserved':True,
       'math_preserved':True,
-      'headings':'Heading3 centered RTL visually nonbold',
+      'headings':'Heading3 centered RTL explicit bold',
+      'explanatory_body':'Normal RTL explicit regular weight',
       'footnotes':'native OOXML RTL'
     }
     if report_path:
