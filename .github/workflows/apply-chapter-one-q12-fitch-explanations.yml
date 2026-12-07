@@ -117,6 +117,12 @@ jobs:
                   p=by[s['id']]
                   assert p.find(W+'pPr/'+W+'pStyle').get(W+'val')=='Heading3'
                   assert p.find(W+'pPr/'+W+'jc').get(W+'val')=='center'
+                  for r in p.iter(W+'r'):
+                      rp=r.find(W+'rPr')
+                      if rp is None: continue
+                      for tag in ('b','bCs'):
+                          b=rp.find(W+tag)
+                          assert b is None or b.get(W+'val') in ('0','false','off'), ('bold explanatory heading',s['id'])
               refs=[x.get(W+'id') for x in root.iter(W+'footnoteReference')]
               fn=ET.fromstring(z.read('word/footnotes.xml'))
               ids=[x.get(W+'id') for x in fn.findall(W+'footnote') if int(x.get(W+'id'))>0]
