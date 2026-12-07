@@ -289,7 +289,7 @@
           "locator": "document:08813",
           "para_id": "0505A900",
           "text": "اعتراض وردّه: إن قيل: ما مناط التمييز بين الجوهر والعرض، مع أن المدرك أولًا أعراض، ومع أن إثبات العرض يحتاج موضوعًا، وإثبات الموضوع يحتاج تمييز العرض، فيلزم الدور أو استبهام المناط؟ فالجواب: بالاستناد إلى ما ثبت في (الباب الأول، التعريف 1) أن التمييز فرق حكمي في جهة التمييز، وبالاستناد إلى (الباب الأول، التعريف 3) أن الماهية ما به الشيء هو هو، وبالاستناد إلى (الباب الأول، التعريف 3.5) أن التحديد تعيّن طرف بجهة تمنع اختلاطه بما ليس هو، وبالاستناد إلى (الباب الأول، التعريف 8) أن الحكم إسناد بإيجاب أو سلب، وبالاستناد إلى (الباب الأول، القضية 6) أن الحكم الصادق يحتاج معيار فصل غير متقوّم بنفس فعل الحكم، وبالاستناد إلى (الباب الأول، القضية 7) أن الحمل الصادق على خارج عيني يحتاج منشأ انطباق عيني، وبالاستناد إلى (الباب الأول، القضية 7.5) أن الموجود من جهة القيام إما قائم بنفسه لا في موضوع، وهو الجوهر، وإما قائم بموضوع، وهو العرض، وأن التسلسل القيامي في تمام قيام العرض باطل، وبالاستناد إلى (الباب الأول، القضية 8) أن ثبوت المفهوم لا يستلزم الانطباق الخارجي بمجرده، وأن الكاشفية تابعة لنوع الحكم الصادق، لا لمجرد الثبوت المفهومي. فنقول بالخلف: لنفرض أن تمييز العرض عن الجوهر متوقف على معرفة تفصيلية بالجوهر، وأن معرفة الجوهر متوقفة على معرفة تفصيلية بالعرض في الجهة نفسها، فإما أن يكون المراد معرفة حد القيام إجمالًا، أو معرفة المصداق الخارجي تفصيلًا. فإن كان المراد حد القيام إجمالًا، فقد ثبت في القضية 7.5 أن العرض هو القائم بموضوع، والجوهر هو القائم بنفسه لا في موضوع، فلا دور؛ لأن الحد القيامي سابق رتبة على تطبيق المصداق. وإن كان المراد المصداق التفصيلي، فقد صار إثبات أصل الفرق بين القائم بنفسه والقائم بموضوع موقوفًا على معرفة جميع مصاديقه، وهذا يرفع إمكان كل تقسيم قبل استقراء تمام أفراده، فيلزم تقسيم ولا تقسيم. وأما إن قيل: لا يعرف العرض إلا بعد الجوهر، ولا يعرف الجوهر إلا بعد العرض من الجهة نفسها، فقد توقف كل واحد منهما على نفسه بالواسطة فيما به القوام، فيلزم الدور القوامي، وهو محال بالباب الأول، القضية 5. وأما إن قيل: لا مناط أصلًا للفرق بين القائم بنفسه والقائم بموضوع، فقد صار القائم بنفسه والقائم بموضوع غير متميزين مع فرض تمييزهما، فيلزم اجتماع النقيضين. فالمناط ثابت، وهو جهة القيام، لا الحس المجرد ولا معرفة الكنة التام.",
-          "kind": "qualified_regress",
+          "kind": "unqualified_cycle_and_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
@@ -297,12 +297,13 @@
         }
       ],
       "unqualified_q5_sources": [
-        "document:08640"
+        "document:08640",
+        "document:08813"
       ],
       "tainted_result_locators": [],
       "last_step": "document:08846",
       "last_step_tainted": false,
-      "tainted_count": 1
+      "tainted_count": 2
     },
     {
       "scope": "scope:document:08850",
@@ -312,20 +313,18 @@
           "locator": "document:08936",
           "para_id": "057BA3F7",
           "text": "اعتراض ي: يقال الظهور والحكم متوقفان كل منهما على الآخر. الجواب: إن كان الظهور طرفا صالحا للحكم فهو سابق رتبة على الحكم بحسب القضية -2. فإن توقف نفس الظهور في جهة طرفيته على ذلك الحكم لزم توقف متبادل في الجهة نفسها ثم سبق الشيء لنفسه بالتعدي فيبطل الدور القوامي. وإن كان الظهور نفسه حكما عاد اعتراض ط. ولا يستعمل هنا منع التسلسل المطلق (بالاستناد إلى م3، م4، القضية 5 القسم الأول).",
-          "kind": "unqualified_cycle_and_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
           "downstream_cycle": []
         }
       ],
-      "unqualified_q5_sources": [
-        "document:08936"
-      ],
+      "unqualified_q5_sources": [],
       "tainted_result_locators": [],
       "last_step": "document:08925",
       "last_step_tainted": false,
-      "tainted_count": 1
+      "tainted_count": 0
     },
     {
       "scope": "scope:document:08968",
@@ -335,7 +334,7 @@
           "locator": "document:08977",
           "para_id": "2B83AA02",
           "text": "م6: إذا وردت دعوى دور أو تسلسل قوامي فحكمها بقدر القضية 5؛ يمتنع الدور القوامي الصارم في عين الجهة (بالاستناد إلى القضية 5، القسم الأول)، وتمتنع دعوى أن سلسلة بلا أصل هي تمام ما به القوام المنجز عند تحقق شروط الشهادة (بالاستناد إلى القضية 5، القسم الثاني، الخطوات 22 إلى 30). ولا يثبت بذلك منع كل ترتيب لا نهائي.",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
@@ -356,7 +355,7 @@
           "locator": "document:09204",
           "para_id": "00205B2F",
           "text": "م9: الدور القوامي الصارم في عين الجهة محال (بالاستناد إلى القضية 5، القسم الأول). وأما التسلسل فلا يمنع لمجرد لا نهايته، وإنما تمتنع دعوى كونه تمام ما به القوام المنجز مع سلب كل أصل عند تحقق شروط القضية 5 (بالاستناد إلى القضية 5، القسم الثاني).",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 6,
           "downstream": [
             "document:09249",
@@ -517,20 +516,18 @@
           "locator": "document:09427",
           "para_id": "7867FE71",
           "text": "اعتراض ظ: يقال الكلام كله اصطلاحي. الجواب: الاصطلاح يحدد اللفظ ولا ينتج المضمون وحده. وكل تعريف يعمل بقدر ما يثبت مضمونه من مواد الحكم والطرفية والصدق. وإذا وقع توقف متبادل صارم في عين جهة القوام رد بالقضية 5 (بالاستناد إلى القضية 5، القسم الأول)، ولا يستعمل هنا منع مطلق التسلسل.",
-          "kind": "unqualified_regress",
+          "kind": "qualified_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
           "downstream_cycle": []
         }
       ],
-      "unqualified_q5_sources": [
-        "document:09427"
-      ],
+      "unqualified_q5_sources": [],
       "tainted_result_locators": [],
       "last_step": "document:09399",
       "last_step_tainted": false,
-      "tainted_count": 1
+      "tainted_count": 0
     },
     {
       "scope": "scope:document:09457",
@@ -540,7 +537,7 @@
           "locator": "document:09471",
           "para_id": "5C233D34",
           "text": "م9: الدور القوامي الصارم في عين الجهة محال (بالاستناد إلى القضية 5، القسم الأول). وأما التسلسل فلا يمنع لمجرد لا نهايته، وإنما يمتنع اتخاذ سلسلة بلا أصل تمام ما به القوام المنجز عند تحقق شروط القضية 5 (بالاستناد إلى القضية 5، القسم الثاني).",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 29,
           "downstream": [
             "document:09481",
@@ -946,7 +943,7 @@
           "locator": "document:11090",
           "para_id": "4F469AA1",
           "text": "اعتراض غ في الملحق: يقال الكلام اصطلاحي. الجواب: الاصطلاح لا ينتج المضمون وحده. وكل توقف متبادل صارم في عين جهة القوام يرد بالقضية 5 (بالاستناد إلى القضية 5، القسم الأول). ولا يستعمل هنا منع مطلق التسلسل.",
-          "kind": "unqualified_regress",
+          "kind": "qualified_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
@@ -954,13 +951,12 @@
         }
       ],
       "unqualified_q5_sources": [
-        "document:11077",
-        "document:11090"
+        "document:11077"
       ],
       "tainted_result_locators": [],
       "last_step": "document:11061",
       "last_step_tainted": false,
-      "tainted_count": 2
+      "tainted_count": 1
     },
     {
       "scope": "scope:document:11093",
@@ -1385,7 +1381,7 @@
           "locator": "document:12610",
           "para_id": "44610B40",
           "text": "وبيانه: الحدوث يساوق السبق بالعدم الحقيقي والعدم الحقيقي نفي لا نسبة له. واما التجدد فمحله اختلاف في فعل التحقق نفسه. ولو جعلت الفعلية ب بعد عدم الفعلية ا فاما ان يكون عدم ا مؤثرا في ب او لا. الاول يجعل العدم فاعلا. وفي الثاني لا يلزم من مجرد سلب تاثير العدم نفي كل فاعل مغاير فان فرض فاعل مغاير اختبر قوامه مستقلا. فان عاد التوقف الى عين الطرف في الجهة نفسها وقع الدور الصارم وان امتد في سلسلة فلا تبطل لمجرد لا نهايتها وان ادعي تمام القوام المنجز بلا اصل جرى حكم القضية 5. لذلك يبقى نفي الفاعل المغاير جزءا من المطلوب الكلي ولا يثبت بمجرد منع الدور او التسلسل",
-          "kind": "qualified_regress",
+          "kind": "unqualified_cycle_and_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
@@ -1402,11 +1398,13 @@
           "downstream_cycle": []
         }
       ],
-      "unqualified_q5_sources": [],
+      "unqualified_q5_sources": [
+        "document:12610"
+      ],
       "tainted_result_locators": [],
       "last_step": "document:12822",
       "last_step_tainted": false,
-      "tainted_count": 0
+      "tainted_count": 1
     },
     {
       "scope": "scope:document:17654",
@@ -1442,7 +1440,7 @@
           "locator": "document:17886",
           "para_id": "60237F89",
           "text": "م7 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما التسلسل فلا يرد الا اذا ادعي انه تمام ما به القوام المنجز مع سلب كل اصل بحسب شروط القضية 5",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 26,
           "downstream": [
             "document:17925",
@@ -1914,7 +1912,7 @@
           "locator": "document:18658",
           "para_id": "3AA52682",
           "text": "م1 الدور القوامي الصارم في عين الجهة محال بالقضية 5 القسم الاول. واما التسلسل غير المنتهي فلا يبطل لمجرد لا نهايته وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية 5",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 5,
           "downstream": [
             "document:18663",
@@ -2031,7 +2029,7 @@
           "locator": "document:19062",
           "para_id": "6932B024",
           "text": "م13 الدور القوامي الصارم في عين الجهة محال بالقضية 5 والتسلسل غير المنتهي يحكم عليه فقط عند تحقق شرط تمام ما به القوام المنجز",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 3,
           "downstream": [
             "document:19143",
@@ -2096,7 +2094,7 @@
           "locator": "document:19503",
           "para_id": "6EBABBF9",
           "text": "م10 الدور القوامي الصارم في عين الجهة محال بالقضية 5. والسلسلة بلا اصل تمتنع اذا ادعي انها تمام ما به القوام المنجز وفق شروط القضية 5 ولا يستخرج نفي التسلسل من نفي الدور وحده",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 28,
           "downstream": [
             "document:19559",
@@ -2157,7 +2155,7 @@
           "locator": "document:19504",
           "para_id": "0CCA38D8",
           "text": "م10 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وإذا ادعيت سلسلة بلا أصل أنها تمام ما به القوام المنجز جرى عليها حكم القضية 5 ولا يستعمل في هذا الوصل منع كل تسلسل ولا نقل الدور بين جهتين مختلفتين",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 28,
           "downstream": [
             "document:19525",
@@ -2292,7 +2290,7 @@
           "locator": "document:19940",
           "para_id": "38C564B2",
           "text": "م8 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وم9 التسلسل غير المنتهي لا يبطل لمجرد لا نهايته وانما يمتنع اذا ادعي انه تمام ما به القوام المنجز مع سلب كل اصل",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 4,
           "downstream": [
             "document:20027",
@@ -2318,7 +2316,7 @@
           "locator": "document:20124",
           "para_id": "5B844BA2",
           "text": "م12 الدور القوامي الصارم في عين الجهة محال بالقضية 5 وم13 السلسلة بلا اصل تمتنع اذا ادعي انها تمام ما به القوام المنجز وفق شروط القضية 5 ولا يستخرج نفي التسلسل من نفي الدور وحده",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 11,
           "downstream": [
             "document:20167",
@@ -2362,7 +2360,7 @@
           "locator": "document:20235",
           "para_id": "4FC8395B",
           "text": "اعتراض هـ تمام فعل بما بعده لا يرد لمجرد لفظ التسلسل. ان كان ما بعده شرطا قواميا لتمام السابق وجب تحديد علاقة القوام ثم تطبيق القضية 5 بحسب شروطها وان كان مجرد رتبة لاحقة فلا محال من الامتداد",
-          "kind": "qualified_regress",
+          "kind": "unqualified_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
@@ -2372,18 +2370,21 @@
           "locator": "document:20260",
           "para_id": "2E116587",
           "text": "اعتراض اب التعاقب بلا نهاية ليس تسلسلا قواميا من ذاته ولذلك لا يرد بالقضية 5 ما لم يجعل تمام كل سابق متوقفا على السلسلة اللاحقة",
-          "kind": "qualified_regress",
+          "kind": "unqualified_regress",
           "downstream_count": 0,
           "downstream": [],
           "downstream_regress": [],
           "downstream_cycle": []
         }
       ],
-      "unqualified_q5_sources": [],
+      "unqualified_q5_sources": [
+        "document:20235",
+        "document:20260"
+      ],
       "tainted_result_locators": [],
       "last_step": "document:20229",
       "last_step_tainted": false,
-      "tainted_count": 0
+      "tainted_count": 2
     },
     {
       "scope": "scope:document:20274",
@@ -2421,7 +2422,7 @@
           "locator": "document:20445",
           "para_id": "61C913F3",
           "text": "م3 الدور القوامي الصارم في عين الجهة محال بالقضية 5 والتسلسل غير المنتهي يحكم عليه مستقلا عند تحقق شرط تمام ما به القوام المنجز",
-          "kind": "qualified_regress",
+          "kind": "cycle_only_with_regress_disclaimer",
           "downstream_count": 6,
           "downstream": [
             "document:20492",
