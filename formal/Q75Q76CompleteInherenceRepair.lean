@@ -40,9 +40,8 @@ theorem actual_complete_inherence_reaches_terminal_bearer
       TerminalBearer actual source target bearer ∧
       Reaches (JointLink source target) bearer accident := by
   exact
-    WaslFasl.Q5CompleteGroundRepair.
-      complete_constitutive_ground_reaches_unconditioned_root
-        actual source target nonemptyTransfer complete
+    WaslFasl.Q5CompleteGroundRepair.complete_constitutive_ground_reaches_unconditioned_root
+      actual source target nonemptyTransfer complete
 
 /-- The old endless local-support countermodel is not a countermodel to the
 completed-inherence premise used in Q7.5/Q7.6: if every actual node has an
