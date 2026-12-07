@@ -48,8 +48,7 @@ theorem no_specific_relation_means_no_determinate_readiness
 theorem endpoint_need_not_be_actualized :
     ∃ (designates : Bool → Bool → Prop) (actualized : Bool → Prop),
       designates true true ∧ ¬ actualized true :=
-  WaslFasl.ConnectionsElevenToFifteenAudit.W13
-    .endpoint_determination_can_hold_without_endpoint_occurrence
+  WaslFasl.ConnectionsElevenToFifteenAudit.W13.endpoint_determination_can_hold_without_endpoint_occurrence
 
 end W125
 
@@ -72,8 +71,7 @@ actual motion. -/
 theorem directed_capacity_can_persist_without_actualized_act :
     ∃ (potency actualized : Bool → Prop),
       potency true ∧ ¬ actualized true :=
-  WaslFasl.ConnectionsElevenToFifteenAudit.W13
-    .directed_potency_does_not_entail_actualized_act
+  WaslFasl.ConnectionsElevenToFifteenAudit.W13.directed_potency_does_not_entail_actualized_act
 
 end W13
 
