@@ -47,9 +47,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cp review/all-connections-comprehensive-audit-verification.json "$RUNNER_TEMP/audit-report.json"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/lean-verification.txt" formal/verification.txt
+          cp "$RUNNER_TEMP/audit-report.json" review/all-connections-comprehensive-audit-verification.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "$RUNNER_TEMP/lean-verification.txt" formal/verification.txt
           git add formal/verification.txt review/all-connections-comprehensive-audit-verification.json
           if ! git diff --cached --quiet; then
             git commit -m "Record comprehensive audit of all connections"
