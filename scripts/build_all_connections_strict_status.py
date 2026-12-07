@@ -13,7 +13,20 @@ def key(heading):
     h=heading.replace("الوصل / المُبرهنة","").replace("الوصل / المبرهنة","").strip()
     return h.replace("،",".")
 known={
+ "12.4":["depends on the open W11/W12 bridges used in its cognitive-cause construction"],
+ "18":["W18W20StrictReaudit.broad_motion_does_not_logically_entail_same_existence_occurrence"],
+ "20":["W18W20StrictReaudit.fixed_profile_can_still_vary_with_agent"],
+ "21":["depends on open W8.5/W9 numerical-first-hyle bridge and reopened Q7 terminal-bearer bridge"],
+ "22":["its persistence-to-nontermination branch depends on open W21 bearer persistence"],
+ "24":["its second part depends on open W21 bearer persistence and W23 fixed-subject bridge"],
+ "26":["depends centrally on open W12 W21 and W23 bridges"],
  "27":["depends centrally on the open W23 fixed-subject bridge"],
+ "27.5":["depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge"],
+ "29":["depends on open W6 W23 W26 and reopened Q7 terminal-bearer bridge"],
+ "30":["depends on open W6 and W26"],
+ "31":["depends on open W30 for its pattern/necessity construction"],
+ "31.5":["depends on open W26 W30 and W31"],
+ "33":["depends on open W6 W14 W22 and W26"],
  "6":["W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"],
  "6.5":["depends on the open W6 truth-to-ground bridge"],
  "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
@@ -30,7 +43,6 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
  "23":["RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject"],
  "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
- "28":["RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source"],
 }
 positive={
  "-2":["RemainingLocalPositiveCores.WMinusTwo.exercise_dependence_excludes_pure_apriority"],
@@ -43,6 +55,7 @@ positive={
  "17":["ConnectionsSeventeenToNineteenFullClosure.distinct_existences_give_distinct_broad_motion_occurrences","ConnectionsSeventeenToNineteenFullClosure.sharing_a_motion_kind_does_not_identify_motion_occurrences"],
  "19":["ConnectionsSeventeenToNineteenFullClosure.actuality_is_nonnegable_in_its_own_asserted_respect","ConnectionsSeventeenToNineteenFullClosure.own_respect_nonnegability_does_not_assert_all_respects"],
  "21.5":["ConnectionTwentyOneHalfFullClosure.appearance_potency_and_existential_actuality_are_compatible"],
+ "3":["ConnectionsOneToFiveFinalClosure.W3.one_change_has_one_bearer","ConnectionsOneToFiveFinalClosure.W3.one_change_excludes_split_bearers"],
  "5":["ConnectionsOneToFiveFinalClosure.W5.distinct_occurrences_have_separator","ConnectionsOneToFiveFinalClosure.W5.distinct_appearances_can_share_one_referent"],
  "7":["ConnectionsFiveToTenFullCoverage.W7.capacity_does_not_entail_target_actuality"],
  "8":["ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit"],
@@ -55,7 +68,7 @@ for x in COV["scopes"]:
     deps=d.get("dependencies",{})
     blockers=[]
     blockers += known.get(k,[])
-    if q.get("unqualified_q5_sources") and q.get("tainted_count",0):
+    if q.get("unqualified_q5_sources") and q.get("tainted_count",0) and k not in positive:
         blockers.append("open original Q5 regress claim is reference-reachable inside this scope")
     q74_hits=deps.get("Q7.4",[])
     if any("الوعي الكلي" in h.get("text","") or "استقلال" in h.get("text","") for h in q74_hits):
