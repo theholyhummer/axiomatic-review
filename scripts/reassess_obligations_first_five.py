@@ -2,14 +2,18 @@
 """Reassess obligations 1-5 at their original claim strength."""
 from __future__ import annotations
 import json
+import os
+import tempfile
+from copy import copy
 from pathlib import Path
-from xml.sax.saxutils import unescape
+from xml.sax.saxutils import escape, unescape
 from zipfile import ZipFile
 from apply_verified_edits import DOCUMENT, source_paragraphs
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"source/r2.docx"
 LEDGER=ROOT/"edits/approved.json"
+REVIEWED=ROOT/"edits/r2-reviewed.docx"
 PARAGRAPHS=ROOT/"data/paragraphs.jsonl"
 REPORT=ROOT/"review/obligations-first-five-reassessment.md"
 FORMAL=ROOT/"formal/ObligationsFirstFiveReassessment.lean"
@@ -70,6 +74,46 @@ def update_ledger():
           "dependent_review":"review/obligations-first-five-reassessment.md","formatting_policy":"regular-proof-prose-v1"}
     ordered=sorted(by.values(),key=lambda e:int(e["locator"].split(":")[1]))
     LEDGER.write_text(json.dumps(ordered,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def patch_reviewed_word():
+    rr=rows()
+    with ZipFile(REVIEWED) as current:
+        xml=current.read(DOCUMENT)
+    ids={rr[n]["para_id"] for n in TARGETS}
+    anchors=source_paragraphs(xml,ids)
+    assert set(anchors)==ids
+    changes=[]
+    for n,replacement in TARGETS.items():
+        p=anchors[rr[n]["para_id"]]
+        wrote=False
+        for start,stop in p.runs:
+            if start>=stop: continue
+            new=escape(replacement).encode("utf-8") if not wrote else b""
+            wrote=True
+            changes.append((start,stop,new))
+        assert wrote
+    pieces=[]; end=0
+    for start,stop,new in sorted(changes):
+        assert start>=end
+        pieces.extend((xml[end:start],new)); end=stop
+    revised=b"".join([*pieces,xml[end:]])
+    fd,tmpname=tempfile.mkstemp(dir=REVIEWED.parent,suffix=".docx")
+    os.close(fd); tmp=Path(tmpname)
+    try:
+        with ZipFile(REVIEWED) as current, ZipFile(tmp,"w") as out:
+            out.comment=current.comment
+            for member in current.infolist():
+                data=revised if member.filename==DOCUMENT else current.read(member)
+                out.writestr(copy(member),data)
+        with ZipFile(REVIEWED) as before, ZipFile(tmp) as after:
+            assert after.testzip() is None
+            assert after.namelist()==before.namelist()
+            for name in after.namelist():
+                expected=revised if name==DOCUMENT else before.read(name)
+                assert after.read(name)==expected
+        os.replace(tmp,REVIEWED)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 def write_formal():
     FORMAL.write_text("""import BookProofs
@@ -215,7 +259,7 @@ def update_logs():
 - الحالة: 1 و2 مفتوحان، 3 و4 و5 مغلقة على منطوقها الأصلي. لم يبدأ 6 وما بعده.""")
 
 def main():
-    update_ledger(); write_formal(); update_scope(); update_historical_scope(); write_report(); update_open(); update_logs()
+    update_ledger(); patch_reviewed_word(); write_formal(); update_scope(); update_historical_scope(); write_report(); update_open(); update_logs()
     print("Prepared obligations 1-5 reassessment.")
 
 if __name__=="__main__":
