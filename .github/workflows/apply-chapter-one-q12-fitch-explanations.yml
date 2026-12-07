@@ -1,13 +1,15 @@
-name: Apply proposition 2-12 explanations and Fitch
+name: Apply q2-q24 explanations and inline Fitch
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/apply-chapter-one-q12-fitch-explanations.yml'
+      - 'AGENTS.md'
       - 'review/chapter-one-q2-q12-explanations.json'
       - 'scripts/apply_chapter_one_q2_q12_explanations.py'
-      - 'scripts/apply_chapter_one_q12_fitch.py'
-      - 'AGENTS.md'
+      - 'scripts/apply_propositions_q2_q24_inline_fitch.py'
+      - 'scripts/normalize_book_layout.py'
+      - 'scripts/normalize_footnote_layout.py'
   workflow_dispatch:
 concurrency:
   group: axiomatic-review-word-main
@@ -27,7 +29,7 @@ jobs:
       - name: Check generator syntax
         run: |
           set -euo pipefail
-          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_chapter_one_q12_fitch.py             scripts/repair_fitch_word_visuals.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py
+          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -48,40 +50,67 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-lxml libreoffice-writer python3-uno poppler-utils fonts-noto-core
-      - name: Add explanatory sections and native footnotes
+      - name: Add q2-q12 explanatory sections and native footnotes
         run: |
           set -euo pipefail
           python3 scripts/apply_chapter_one_q2_q12_explanations.py             edits/r2-reviewed.docx             review/chapter-one-q2-q12-explanations-verification.json
           python3 scripts/normalize_book_layout.py edits/r2-reviewed.docx
           python3 scripts/normalize_footnote_layout.py edits/r2-reviewed.docx
-      - name: Apply inline Fitch from proposition 2 through proposition 24
+      - name: Apply inline Fitch q2-q24
         run: |
           set -euo pipefail
-          python3 scripts/apply_propositions_q2_q24_inline_fitch.py \
-            edits/r2-reviewed.docx /tmp/q2-q24-inline.docx \
-            --audit review/chapter-one-q2-q24-inline-fitch-audit.json
+          python3 scripts/apply_propositions_q2_q24_inline_fitch.py             edits/r2-reviewed.docx /tmp/q2-q24-inline.docx             --audit review/chapter-one-q2-q24-inline-fitch-audit.json
           mv /tmp/q2-q24-inline.docx edits/r2-reviewed.docx
       - name: Final structural checks
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json,zipfile
+          import json,re,zipfile
           from lxml import etree as ET
-          from pathlib import Path
           W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
           W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
           a=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
-          assert a['unresolved']==0
-          assert a['crossing']==0
-          assert a['tables_created']==0
-          assert a['visible_text_preserved']
+          assert a['unresolved']==0 and a['crossing']==0
+          assert a['tables_created']==0 and a['visible_text_preserved']
           assert a['bold_removed_from_proof_body']
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           assert e['preexisting_visible_text_preserved'] and e['math_preserved']
           with zipfile.ZipFile('edits/r2-reviewed.docx') as z:
               assert z.testzip() is None
               root=ET.fromstring(z.read('word/document.xml'))
+              body=root.find(W+'body')
+              children=list(body)
+              def has_pid(x,pid):
+                  return any(p.get(W14+'paraId')==pid for p in x.iter(W+'p'))
+              start=next(i for i,x in enumerate(children) if has_pid(x,'6A83B5B5'))
+              end=next(i for i,x in enumerate(children) if has_pid(x,'7B4EF168'))
+              # No Fitch table may remain anywhere inside q2-q24.
+              for x in children[start:end]:
+                  for tbl in x.iter(W+'tbl'):
+                      cap=tbl.find('./'+W+'tblPr/'+W+'tblCaption')
+                      val=cap.get(W+'val') if cap is not None else ''
+                      assert 'Fitch' not in val, ('Fitch table remains',val)
+              # Every numbered proof paragraph in the target range is RTL/right and nonbold.
+              numbered=re.compile(r'^\s*[0-9٠-٩]+[.)،:]?\s')
+              checked=0
+              for x in children[start:end]:
+                  for p in x.iter(W+'p'):
+                      txt=''.join((t.text or '') for t in p.iter(W+'t'))
+                      if not numbered.match(txt): continue
+                      checked+=1
+                      pr=p.find(W+'pPr')
+                      assert pr is not None and pr.find(W+'bidi') is not None
+                      jc=pr.find(W+'jc')
+                      assert jc is not None and jc.get(W+'val')=='right'
+                      for r in p.iter(W+'r'):
+                          rp=r.find(W+'rPr')
+                          if rp is None: continue
+                          for tag in ('b','bCs'):
+                              b=rp.find(W+tag)
+                              assert b is None or b.get(W+'val') in ('0','false','off'), ('bold proof body',p.get(W14+'paraId'),txt[:80])
+              assert checked>0
               by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
               manifest=json.load(open('review/chapter-one-q2-q12-explanations.json',encoding='utf-8'))
               for s in manifest['sections']:
@@ -92,16 +121,17 @@ jobs:
               fn=ET.fromstring(z.read('word/footnotes.xml'))
               ids=[x.get(W+'id') for x in fn.findall(W+'footnote') if int(x.get(W+'id'))>0]
               assert sorted(refs)==sorted(ids) and len(refs)==len(set(refs))
-          print('Q2_Q12_STRUCTURAL_GATE_OK')
+          print('Q2_Q24_INLINE_FITCH_GATE_OK')
           PY
       - name: Render full manuscript for visual QA artifact
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p review/q2-q12-render
-          libreoffice --headless --convert-to pdf --outdir review/q2-q12-render edits/r2-reviewed.docx
-          pdfinfo review/q2-q12-render/r2-reviewed.pdf | tee review/q2-q12-render/pdfinfo.txt
-          pdftoppm -png -r 110 review/q2-q12-render/r2-reviewed.pdf review/q2-q12-render/page >/dev/null 2>&1
+          rm -rf review/q2-q24-render
+          mkdir -p review/q2-q24-render
+          libreoffice --headless --convert-to pdf --outdir review/q2-q24-render edits/r2-reviewed.docx
+          pdfinfo review/q2-q24-render/r2-reviewed.pdf | tee review/q2-q24-render/pdfinfo.txt
+          pdftoppm -png -r 110 review/q2-q24-render/r2-reviewed.pdf review/q2-q24-render/page >/dev/null 2>&1
       - name: Record generation state
         shell: bash
         run: |
@@ -112,16 +142,16 @@ jobs:
           f=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           s=(
-            "## دفعة شروح وحواشي وFitch للقضايا ٢ إلى ١٢\n\n"
-            f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في النطاق من القضية ٢ إلى القضية ١٢ مع عدم تكرار الشروح السابقة للقضيتين ٢ و٢٫٥. "
-            f"نسقت {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة من القضية ٢ إلى ٢٤ بنمط Fitch داخل الفقرات بلا جداول، "
-            f"مع unresolved=0 وcrossing=0، "
-            "وحُفظ النص المرئي الحرفي للخطوات. نجح فحص Lean الكامل والفحص البنيوي، وأنتج التشغيل رندر PDF وصور جميع الصفحات للمعاينة البصرية.\n\n"
+            "## دفعة الشروح والحواشي وFitch الداخلي للقضايا ٢ إلى ٢٤\n\n"
+            f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في القضايا ٢ إلى ١٢. "
+            f"فك المولد جداول Fitch القديمة داخل القضايا ٢ إلى ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها بلا جداول وبلا bold في متن البرهان. "
+            "نجح unresolved=0 وcrossing=0 وحفظ النص المرئي الحرفي والخطوات والمراسي. نجح فحص Lean الكامل والفحص البنيوي وأنتج رندر PDF وصور الصفحات للفحص البصري.\n\n"
           )
           p=Path('review/CONTINUATION.md');t=p.read_text(encoding='utf-8')
-          if '## دفعة شروح وحواشي وFitch للقضايا ٢ إلى ١٢' not in t:
+          marker='## دفعة الشروح والحواشي وFitch الداخلي للقضايا ٢ إلى ٢٤'
+          if marker not in t:
               p.write_text(s+t,encoding='utf-8')
-          Path('review/chapter-one-q2-q12-word.sha256.txt').write_text(
+          Path('review/chapter-one-q2-q24-word.sha256.txt').write_text(
               hashlib.sha256(Path('edits/r2-reviewed.docx').read_bytes()).hexdigest()+'\n',encoding='utf-8')
           PY
       - name: Commit verified Word and reports
@@ -130,9 +160,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q12-fitch-audit.json             review/chapter-one-q12-fitch-visual-verification.json             review/chapter-one-q2-q12-word.sha256.txt
+          git add             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Apply verified q2-q12 explanations footnotes and Fitch"
+            git commit -m "Apply verified inline Fitch through proposition 24"
             for attempt in 1 2 3; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
@@ -147,10 +177,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: q2-q12-fitch-word-qa
+          name: q2-q24-inline-fitch-word-qa
           path: |
             edits/r2-reviewed.docx
             review/chapter-one-q2-q12-explanations-verification.json
             review/chapter-one-q2-q24-inline-fitch-audit.json
-            review/q2-q12-render/
+            review/q2-q24-render/
           if-no-files-found: warn
