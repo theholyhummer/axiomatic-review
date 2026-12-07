@@ -576,16 +576,17 @@
       "start": 20274,
       "end": 20438,
       "proof_steps": 62,
-      "formal_mapped": 5,
-      "missing_formal": 57,
+      "formal_mapped": 62,
+      "missing_formal": 0,
       "missing_reply": 0,
       "stale_regress": 0,
-      "coverage_complete": false,
-      "blockers": [
-        "RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject"
+      "coverage_complete": true,
+      "blockers": [],
+      "positive_evidence": [
+        "W23FullPremiseRepair.only_flow_fixed_role_is_the_unique_first_appearance_condition",
+        "W23FullPremiseRepair.bare_fixed_countermodel_does_not_meet_w23_roles"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "24",
@@ -599,7 +600,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "its second part depends on open W21 bearer persistence and W23 fixed-subject bridge",
+        "its second part depends on open W21 bearer persistence",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -634,7 +635,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends centrally on open W12 W21 and W23 bridges"
+        "depends centrally on open W12 and W21 bridges"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -650,11 +651,9 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends centrally on the open W23 fixed-subject bridge"
-      ],
+      "blockers": [],
       "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "coverage_incomplete"
     },
     {
       "connection": "27.5",
@@ -668,7 +667,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge"
+        "depends on open W26 plus reopened Q7 terminal-bearer bridge"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -703,7 +702,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W23 W26 and reopened Q7 terminal-bearer bridge",
+        "depends on open W26 and reopened Q7 terminal-bearer bridge",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
       "positive_evidence": [],
@@ -834,9 +833,9 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 26,
-    "coverage_incomplete_without_known_blocker": 0,
-    "positive_closed": 7,
+    "blocked_or_dependency_open": 24,
+    "coverage_incomplete_without_known_blocker": 1,
+    "positive_closed": 8,
     "positive_core_coverage_incomplete": 14,
     "coverage_complete_semantic_verdict_required": 0
   }

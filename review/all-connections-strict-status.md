@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 26 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 24 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -38,14 +38,14 @@
 | 21 | 101 | 2 | 99 | 0 | 0 | blocked_or_dependency_open | depends on reopened Q7 terminal-bearer bridge ; open original Q5 regress claim is reference-reachable inside this scope ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
 | 21.5 | 99 | 1 | 98 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 22 | 85 | 4 | 81 | 0 | 0 | blocked_or_dependency_open | its persistence-to-nontermination branch depends on open W21 bearer persistence ; open original Q5 regress claim is reference-reachable inside this scope |
-| 23 | 62 | 5 | 57 | 0 | 0 | blocked_or_dependency_open | RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject |
-| 24 | 62 | 1 | 61 | 0 | 0 | blocked_or_dependency_open | its second part depends on open W21 bearer persistence and W23 fixed-subject bridge ; open original Q5 regress claim is reference-reachable inside this scope |
+| 23 | 62 | 62 | 0 | 0 | 0 | positive_closed |  |
+| 24 | 62 | 1 | 61 | 0 | 0 | blocked_or_dependency_open | its second part depends on open W21 bearer persistence ; open original Q5 regress claim is reference-reachable inside this scope |
 | 25 | 88 | 3 | 85 | 0 | 0 | blocked_or_dependency_open | ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent |
-| 26 | 180 | 0 | 180 | 0 | 0 | blocked_or_dependency_open | depends centrally on open W12 W21 and W23 bridges |
-| 27 | 118 | 0 | 118 | 0 | 0 | blocked_or_dependency_open | depends centrally on the open W23 fixed-subject bridge |
-| 27.5 | 195 | 0 | 195 | 0 | 0 | blocked_or_dependency_open | depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge |
+| 26 | 180 | 0 | 180 | 0 | 0 | blocked_or_dependency_open | depends centrally on open W12 and W21 bridges |
+| 27 | 118 | 0 | 118 | 0 | 0 | coverage_incomplete |  |
+| 27.5 | 195 | 0 | 195 | 0 | 0 | blocked_or_dependency_open | depends on open W26 plus reopened Q7 terminal-bearer bridge |
 | 28 | 119 | 11 | 108 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on open W23 W26 and reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
+| 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on open W26 and reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
 | 30 | 91 | 0 | 91 | 0 | 0 | blocked_or_dependency_open | depends on open W26 |
 | 31 | 110 | 0 | 110 | 0 | 0 | blocked_or_dependency_open | depends on open W30 for its pattern/necessity construction |
 | 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W26 W30 and W31 ; open original Q5 regress claim is reference-reachable inside this scope |
