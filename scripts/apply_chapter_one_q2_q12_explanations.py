@@ -35,16 +35,16 @@ def set_prop(parent,tag,**attrs):
     for k,v in attrs.items():e.set(qw(k),str(v))
     return e
 
-def new_run(text,size=32,bold=False):
+def new_run(text,size=32,bold=False,force_normal=False):
     r=ET.Element(qw('r'));rp=ET.SubElement(r,qw('rPr'))
     fonts=ET.SubElement(rp,qw('rFonts'))
     for k in ('ascii','hAnsi','eastAsia','cs'):fonts.set(qw(k),'Traditional Arabic')
     ET.SubElement(rp,qw('rtl'))
     for tag in ('sz','szCs'):
         e=ET.SubElement(rp,qw(tag));e.set(qw('val'),str(size))
-    if bold:
+    if bold or force_normal:
         for tag in ('b','bCs'):
-            e=ET.SubElement(rp,qw(tag));e.set(qw('val'),'1')
+            e=ET.SubElement(rp,qw(tag));e.set(qw('val'),'1' if bold else '0')
     t=ET.SubElement(r,qw('t'));t.text=text
     if text[:1].isspace() or text[-1:].isspace():t.set(q(XML,'space'),'preserve')
     return r
@@ -61,7 +61,7 @@ def paragraph(para_id,text,heading=False):
     jc=ET.SubElement(pr,qw('jc'));jc.set(qw('val'),'center' if heading else 'both')
     if not heading:
         ol=ET.SubElement(pr,qw('outlineLvl'));ol.set(qw('val'),'9')
-    p.append(new_run(text,36 if heading else 32,bold=heading))
+    p.append(new_run(text,36 if heading else 32,bold=False,force_normal=heading))
     return p
 
 def note_ref_run(nid):
@@ -181,7 +181,7 @@ def patch(path:Path,report_path:Path|None=None):
       'preexisting_visible_text_preserved':True,
       'preexisting_paragraph_order_preserved':True,
       'math_preserved':True,
-      'headings':'Heading3 centered RTL',
+      'headings':'Heading3 centered RTL visually nonbold',
       'footnotes':'native OOXML RTL'
     }
     if report_path:
