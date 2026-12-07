@@ -1,7 +1,11 @@
 {
   "source_commit": "d60786f46f0ad8f48f7e32ed803200cedf6fde80",
-  "scope": "قبلي ناقص ١ والوصول ناقص ٢ إلى ٥",
+  "scope": "قبلي ناقص ٢ وناقص ١ والوصول ناقص ٢ إلى ٥",
   "ranges": [
+    [
+      "77A20001",
+      "18849105"
+    ],
     [
       "18849105",
       "0CC05974"
@@ -12,6 +16,35 @@
     ]
   ],
   "groups": [
+    {
+      "unit": "qabli -2",
+      "first": "77A20003",
+      "last": "77A20006",
+      "steps": [
+        [
+          "77A20003",
+          1
+        ],
+        [
+          "77A20004",
+          2
+        ],
+        [
+          "77A20005",
+          3
+        ],
+        [
+          "77A20006",
+          4
+        ]
+      ],
+      "intervals": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
     {
       "unit": "qabli -1",
       "first": "1D3B2888",
@@ -377,25 +410,29 @@
         ],
         [
           "117F36E2",
-          5
+          4
         ],
         [
           "58692DC7",
-          6
+          5
         ],
         [
           "560E158A",
-          7
+          6
         ],
         [
           "755D3EB3",
-          8
+          7
         ]
       ],
       "intervals": [
         [
           2,
           7
+        ],
+        [
+          4,
+          6
         ]
       ]
     },
@@ -6418,5 +6455,5 @@
     "76E900E2",
     "76E900E3"
   ],
-  "note": "Explicit corrections reviewed against source anchors; compare every anchor to the current Word before use. Unmatched or unclassified rows remain open; this manifest is not a certificate of logical or visual closure."
+  "note": "Explicit corrections reviewed against current source anchors where updated. Qabli -2 uses a conservative visible scope only for the explicit contradiction assumption in step 2; assumptions discharged inside a single paragraph are not expanded into artificial multi-row rails. Unmatched or unclassified rows remain open; this manifest is not a certificate of logical or visual closure."
 }
