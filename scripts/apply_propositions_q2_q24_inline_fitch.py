@@ -231,6 +231,74 @@ def groups(body,start,end):
             if g:out.append(g);g=[]
     if g:out.append(g)
     return out
+
+def repair_chapter_scope_map(lines,intervals,meta):
+    """Repair paragraph-level scope nesting before any Word borders are drawn.
+
+    A parent temporary assumption may not terminate merely because a case branch
+    starts underneath a partition that is already inside that parent.  Also,
+    assumptions whose entire discharge is internal to one source paragraph do
+    not receive a fake one-line paragraph rail.
+    """
+    candidates={c['n']:c for c in meta.get('candidates',[])}
+    suppressed=[]
+    kept=[]
+    for a,b in intervals:
+        kind=candidates.get(a,{}).get('kind')
+        if b<=a+1 and kind in ('strong','local'):
+            suppressed.append((a,b))
+            continue
+        kept.append((a,b))
+    intervals=kept
+    repairs=[]
+    changed=True
+    while changed:
+        changed=False
+        bypart={}
+        for c in meta.get('candidates',[]):
+            if c.get('kind')=='branch' and c.get('partition') is not None:
+                bypart.setdefault(c['partition'],[]).append(c['n'])
+        for p,starts in bypart.items():
+            child_spans=[(a,b) for a,b in intervals if a in starts]
+            if not child_spans:
+                continue
+            child_end=max(b for a,b in child_spans)
+            out=[]
+            for a,b in intervals:
+                nb=b
+                if a<p<b and b<child_end:
+                    nb=child_end
+                    repairs.append({'parent_start':a,'partition':p,'old_end':b,'new_end':nb})
+                    changed=True
+                out.append((a,nb))
+            intervals=out
+    intervals=sorted(dict.fromkeys(intervals),key=lambda z:(z[0],-z[1]))
+    crossing=[]
+    for i,(a,b) in enumerate(intervals):
+        for c,d in intervals[i+1:]:
+            if qf.interval_cross(a,b,c,d):
+                crossing.append(((a,b),(c,d)))
+    violations=[]
+    bypart={}
+    for c in meta.get('candidates',[]):
+        if c.get('kind')=='branch' and c.get('partition') is not None:
+            bypart.setdefault(c['partition'],[]).append(c['n'])
+    for p,starts in bypart.items():
+        child_spans=[(a,b) for a,b in intervals if a in starts]
+        if not child_spans:
+            continue
+        child_end=max(b for a,b in child_spans)
+        for a,b in intervals:
+            if a<p<b and b<child_end:
+                violations.append({'parent_start':a,'partition':p,'parent_end':b,'required_end':child_end})
+    meta=dict(meta)
+    meta['crossing']=crossing
+    meta['inline_scopes_suppressed']=[list(x) for x in suppressed]
+    meta['nesting_repairs']=repairs
+    meta['continuity_violations']=violations
+    meta['scope_map_verified']=not crossing and not violations
+    return intervals,meta
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--audit',type=Path,required=True);args=ap.parse_args()
     with ZipFile(args.input) as z:raw=z.read('word/document.xml')
@@ -243,7 +311,8 @@ def main():
     removed=unwrap_fitch_in_range(root)
     body=root.find(qw('body'));start=top_index(body,START_PID);end=top_index(body,END_PID)
     before=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
-    audit=[];unresolved=crossing=0
+    audit=[];unresolved=crossing=scope_violations=0
+    nesting_repairs=inline_scopes_suppressed=0
     definition_proofs=[]
     for x in list(body)[start:end]:
         if x.tag!=qw('p') or numbered(x): continue
@@ -260,7 +329,11 @@ def main():
             s=text_of(p)
             lines.append({'n':qf.step_num(s),'text':s,'partition':qf.is_partition(s),'p':p})
         intervals,meta=qf.infer_scopes(lines,pid(g[0]) or '')
+        intervals,meta=repair_chapter_scope_map(lines,intervals,meta)
         unresolved+=len(meta['unresolved']);crossing+=len(meta['crossing'])
+        scope_violations+=len(meta.get('continuity_violations',[]))
+        nesting_repairs+=len(meta.get('nesting_repairs',[]))
+        inline_scopes_suppressed+=len(meta.get('inline_scopes_suppressed',[]))
         starts={a for a,b in intervals};ends={b-1 for a,b in intervals}
         for p in g:
             n=qf.step_num(text_of(p))
@@ -288,9 +361,9 @@ def main():
             canonical_numbered+=1
     after=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     if before!=after:raise ValueError('visible text or paragraph order changed')
-    if unresolved or crossing:
+    if unresolved or crossing or scope_violations:
         args.audit.parent.mkdir(parents=True,exist_ok=True)
-        failure={'unresolved':unresolved,'crossing':crossing,'groups':audit}
+        failure={'unresolved':unresolved,'crossing':crossing,'scope_violations':scope_violations,'groups':audit}
         args.audit.write_text(json.dumps(failure,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         bad=[]
         for x in audit:
@@ -304,7 +377,7 @@ def main():
                   'lines':x.get('diagnostic_lines',[])
                 })
         print('INLINE_FITCH_SCOPE_DIAGNOSTIC '+json.dumps(bad,ensure_ascii=False,separators=(',',':')))
-        raise ValueError(f'inline Fitch scope failure unresolved={unresolved} crossing={crossing}')
+        raise ValueError(f'inline Fitch scope failure unresolved={unresolved} crossing={crossing} continuity={scope_violations}')
     # Reject every remaining Fitch table whose source paragraph lies in the
     # protected chapter range.  This is an internal invariant, independent of
     # the workflow-level DOCX gate.
@@ -322,6 +395,6 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
         for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
-    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    report={'range':'chapter-one-start-through-q24','unwrapped_fitch_tables':removed,'definition_proofs_formatted':definition_proofs,'canonical_numbered_paragraphs':canonical_numbered,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'scope_continuity_violations':0,'scope_map_verified':True,'nesting_repairs':nesting_repairs,'inline_scopes_suppressed':inline_scopes_suppressed,'tables_created':0,'remaining_fitch_tables_in_range':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation with parent continuity','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
     args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
