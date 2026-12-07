@@ -61,9 +61,12 @@ for sc in connections:
     rows=[]
     for d in direct:
         dep=descendants(d,scope_ids)
+        ordered=sorted(dep,key=lambda x:byid[x]["index"])
         rows.append({"locator":d,"para_id":byid[d]["para_id"],"text":byid[d]["text"],
                      "kind":q5_kind(byid[d]["text"]),"downstream_count":len(dep),
-                     "downstream":sorted(dep,key=lambda x:byid[x]["index"])})
+                     "downstream":ordered,
+                     "downstream_regress":[{"locator":x,"text":byid[x]["text"]} for x in ordered if "تسلسل" in byid[x]["text"]],
+                     "downstream_cycle":[{"locator":x,"text":byid[x]["text"]} for x in ordered if "دور" in byid[x]["text"]]})
     # Results and last numbered steps in scope for reachability diagnostics.
     scope_units=[u for u in units if u.get("scope")==sc["scope"]]
     result_locs=[u.get("start") for u in scope_units if u.get("kind")=="result" and u.get("start")]
