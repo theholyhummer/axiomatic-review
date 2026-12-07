@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 4 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 3 فجوة تغطية بلا مانع معروف مستقل 0 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -45,7 +45,7 @@
 | 27 | 118 | 0 | 118 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 27.5 | 195 | 0 | 195 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 28 | 119 | 119 | 0 | 0 | 0 | positive_closed |  |
-| 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
+| 29 | 192 | 0 | 192 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 30 | 91 | 0 | 91 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 31 | 110 | 0 | 110 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 31.5 | 138 | 0 | 138 | 0 | 0 | positive_core_coverage_incomplete |  |

@@ -711,12 +711,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on reopened Q7 terminal-bearer bridge",
-        "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
+      "blockers": [],
+      "positive_evidence": [
+        "W29FullPremiseRepair.w29_full_title",
+        "W29FullPremiseRepair.terminal_bearer_is_not_used_in_w29_core"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "30",
@@ -848,10 +848,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 4,
+    "blocked_or_dependency_open": 3,
     "coverage_incomplete_without_known_blocker": 0,
     "positive_closed": 21,
-    "positive_core_coverage_incomplete": 22,
+    "positive_core_coverage_incomplete": 23,
     "coverage_complete_semantic_verdict_required": 0
   }
 }
