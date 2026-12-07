@@ -121,3 +121,5 @@ OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf
 print(json.dumps(report["summary"],ensure_ascii=False))
 if report["failures"]:
     sys.exit(2)
+
+# audit trigger on main
