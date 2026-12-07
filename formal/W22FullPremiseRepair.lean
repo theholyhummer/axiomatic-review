@@ -5,9 +5,12 @@ import W21FullPremiseRepair
 
 namespace WaslFasl.W22FullPremiseRepair
 
-abbrev FirstMatterRole := WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter
-abbrev InfiniteInPossibility := WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.InfiniteInPossibility
-abbrev UniqueFirst := WaslFasl.ConnectionsEightFiveToTwelveClosure.W85.UniqueFirst
+abbrev FirstMatterRole (Form : Type) :=
+  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter Form
+abbrev InfiniteInPossibility {Form : Type} (m : FirstMatterRole Form) : Prop :=
+  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.InfiniteInPossibility m
+abbrev UniqueFirst {Matter : Type} (firstMatter : Matter → Prop) : Prop :=
+  WaslFasl.ConnectionsEightFiveToTwelveClosure.W85.UniqueFirst firstMatter
 
 def CanContinue {Stage Matter Form : Type}
     (carrier : Stage → Matter) (role : Matter → FirstMatterRole Form)
