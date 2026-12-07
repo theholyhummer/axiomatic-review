@@ -37,7 +37,7 @@
 
 [التقرير الحاكم](obligations-first-five-reassessment.md)
 
-اغلق الالزام 6 على مطلوبه الجدلي الاصلي بتقرير obligation-six-closure.md واغلقت الالزامات 8 الى13 بتقرير obligations-eight-to-thirteen-closure.md واكتمل باب الالزامات الثلاثة عشر.
+اغلقت الالزامات 1 الى 5 على مطالبها الحاكمة في obligations-first-five-reassessment.md واغلق الالزام 6 في obligation-six-closure.md واغلق الالزام 7 في obligation-seven-closure.md واغلقت الالزامات 8 الى 13 في obligations-eight-to-thirteen-closure.md وبذلك اكتمل باب الالزامات الثلاثة عشر ولا يبقى منه بند في سجل المتبقيات.
 
 إعادة بناء مشتركة لقبلي ٢ و٣: [النص البديل المفحوص](preliminaries-two-three-material-rebuild.md). استغنى الاشتقاق عن المبرهنتين ٤ و٨ القديمتين، وثبت الإغلاق من أصغر تمام حافظ للمصادر. بقي مبدأ كفاية مادة الدليل زيادة موضوعية غير مشتقة من النسق؛ لا يغيّر نجاح الفحص حكم السجل على القبليين الأصليين.
 
