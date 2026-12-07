@@ -45,10 +45,10 @@ theorem w9_persistence_supplies_w21_bearer
     ∃ m, firstMatter m ∧
       (∀ s, carrier s = m) ∧
       InfiniteInPossibility (role m) := by
-  obtain ⟨m, hm, hall⟩ :=
-    WaslFasl.ConnectionsEightFiveToTwelveClosure.W9.
-      one_numerical_first_matter_persists_through_all_stages
-        firstMatter carrier unique atEveryStage
+  obtain ⟨m, hm, hunique⟩ := unique
+  have hall : ∀ s, carrier s = m := by
+    intro s
+    exact hunique (carrier s) (atEveryStage s)
   exact ⟨m, hm, hall,
     WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.
       first_matter_has_no_intrinsic_blocking_limit (role m)⟩
