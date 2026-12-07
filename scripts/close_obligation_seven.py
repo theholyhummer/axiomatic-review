@@ -100,7 +100,6 @@ theorem sufficiency_composes {P W F : Prop}
 
 theorem prior_complete_determination_excludes_first_selection
     {P W F : Prop}
-    (profile : P)
     (willDetermined : P → W)
     (effectDetermined : W → F)
     (unsettledBeforeWill : ¬ (P → F)) : False :=
@@ -115,7 +114,6 @@ theorem strict_determination_cycle_impossible
 
 theorem sufficient_nonwilling_source_conflicts_with_contingency
     {Essence Determination : Prop}
-    (essence : Essence)
     (sufficient : Essence → Determination)
     (contingentRelativeToEssence : ¬ (Essence → Determination)) : False :=
   contingentRelativeToEssence sufficient
