@@ -131,3 +131,5 @@ if report["failures"]:
     sys.exit(2)
 
 # audit trigger on main
+
+# strict q7 re-audit verification trigger
