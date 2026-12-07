@@ -66,18 +66,14 @@ jobs:
           verification=Path("formal/verification.txt").read_text()
           m=re.search(r"(\d+) Lean source declarations audited",verification)
           proofs=m.group(1) if m else "جميع"
-          report=f"""# تنسيق Fitch الكامل لباب القبليات
-
-طُبق تنسيق Fitch العربي من اليمين إلى اليسار على باب القبليات كاملًا في النسخة المراجعة المعتمدة مع حفظ نص كل خطوة حرفيًا وعدم إنشاء معادلات جديدة أو أعمدة قواعد أو رموز جانبية
-
-أضيف في المقدمة عند موضع ذكر Fitch وSuppes قسم Fitch sample يشرح الخط الرأسي ونطاق الفرض المؤقت والخط الأفقي عند افتتاح البرهان الفرعي والتداخل وطي الفرض وتمييز المقدمة الجذرية من الفرض المؤقت
-
-شمل التوليد {audit['proof_groups']} مجموعة برهانية و{audit['formatted_steps']} خطوة مرقمة و{audit['scope_intervals']} نطاق فرض متعين في {audit['groups_with_scopes']} مجموعة وبلغ أقصى تداخل {audit['max_depth']}
-
-تحقق الفحص الحرفي من حفظ نص جميع الخطوات وتحقق فحص الحزمة من بقاء جميع أجزاء Word غير document.xml كما هي وبصمة الملف النهائي {audit['output_sha256']}
-
-اجتاز فحص Lean الكامل {proofs} تصريحا بحسب سجل formal/verification.txt
-"""
+          report=(
+              "# تنسيق Fitch الكامل لباب القبليات\n\n"
+              "طُبق تنسيق Fitch العربي من اليمين إلى اليسار على باب القبليات كاملًا في النسخة المراجعة المعتمدة مع حفظ نص كل خطوة حرفيًا وعدم إنشاء معادلات جديدة أو أعمدة قواعد أو رموز جانبية\n\n"
+              "أضيف في المقدمة عند موضع ذكر Fitch وSuppes قسم Fitch sample يشرح الخط الرأسي ونطاق الفرض المؤقت والخط الأفقي عند افتتاح البرهان الفرعي والتداخل وطي الفرض وتمييز المقدمة الجذرية من الفرض المؤقت\n\n"
+              f"شمل التوليد {audit['proof_groups']} مجموعة برهانية و{audit['formatted_steps']} خطوة مرقمة و{audit['scope_intervals']} نطاق فرض متعين في {audit['groups_with_scopes']} مجموعة وبلغ أقصى تداخل {audit['max_depth']}\n\n"
+              f"تحقق الفحص الحرفي من حفظ نص جميع الخطوات وتحقق فحص الحزمة من بقاء جميع أجزاء Word غير document.xml كما هي وبصمة الملف النهائي {audit['output_sha256']}\n\n"
+              f"اجتاز فحص Lean الكامل {proofs} تصريحا بحسب سجل formal/verification.txt\n"
+          )
           Path("review/qabli-fitch-format.md").write_text(report,encoding="utf-8")
           note=(f"حالة تنسيق Fitch المعتمدة: طُبق على باب القبليات كاملًا في edits/r2-reviewed.docx "
                 f"مع Fitch sample في المقدمة وحفظ {audit['formatted_steps']} خطوة حرفيًا وتمثيل "
