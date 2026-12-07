@@ -73,7 +73,9 @@ theorem succession_is_endless :
 theorem endless_succession_does_not_force_infinitely_many_types :
     ∀ n, alternatingType n = false ∨ alternatingType n = true := by
   intro n
-  cases alternatingType n <;> simp
+  cases h : alternatingType n with
+  | false => exact Or.inl h
+  | true => exact Or.inr h
 
 /-- If the stronger premise really says that every later stage introduces a
 type novel relative to the whole prior prefix then type-nontermination follows
