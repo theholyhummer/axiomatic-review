@@ -657,8 +657,11 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
-      "positive_evidence": [],
-      "status": "coverage_incomplete"
+      "positive_evidence": [
+        "W27FullPremiseRepair.w27_full_title",
+        "W27FullPremiseRepair.pattern_judgment_has_manifestation_source"
+      ],
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "27.5",
@@ -671,11 +674,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on reopened Q7 terminal-bearer bridge"
+      "blockers": [],
+      "positive_evidence": [
+        "W275FullPremiseRepair.w275_full_title",
+        "W275FullPremiseRepair.determination_is_exhausted_by_relata_and_link"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "28",
@@ -725,8 +729,11 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
-      "positive_evidence": [],
-      "status": "coverage_incomplete"
+      "positive_evidence": [
+        "W30FullPremiseRepair.w30_full_title",
+        "W30FullPremiseRepair.pattern_relation_respects_are_distinct"
+      ],
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "31",
@@ -739,11 +746,9 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "depends on open W30 for its pattern/necessity construction"
-      ],
+      "blockers": [],
       "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "coverage_incomplete"
     },
     {
       "connection": "31.5",
@@ -757,7 +762,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W30 and W31",
+        "depends on open W31",
         "open original Q5 regress claim is reference-reachable inside this scope"
       ],
       "positive_evidence": [],
@@ -837,10 +842,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 13,
-    "coverage_incomplete_without_known_blocker": 2,
+    "blocked_or_dependency_open": 11,
+    "coverage_incomplete_without_known_blocker": 1,
     "positive_closed": 20,
-    "positive_core_coverage_incomplete": 12,
+    "positive_core_coverage_incomplete": 15,
     "coverage_complete_semantic_verdict_required": 0
   }
 }

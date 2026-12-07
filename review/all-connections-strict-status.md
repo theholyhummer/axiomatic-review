@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 13 فجوة تغطية بلا مانع معروف مستقل 2 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 11 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -42,13 +42,13 @@
 | 24 | 62 | 1 | 61 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 25 | 88 | 88 | 0 | 0 | 0 | positive_closed |  |
 | 26 | 180 | 0 | 180 | 0 | 0 | positive_core_coverage_incomplete |  |
-| 27 | 118 | 0 | 118 | 0 | 0 | coverage_incomplete |  |
-| 27.5 | 195 | 0 | 195 | 0 | 0 | blocked_or_dependency_open | depends on reopened Q7 terminal-bearer bridge |
+| 27 | 118 | 0 | 118 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 27.5 | 195 | 0 | 195 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 28 | 119 | 119 | 0 | 0 | 0 | positive_closed |  |
 | 29 | 192 | 0 | 192 | 0 | 0 | blocked_or_dependency_open | depends on reopened Q7 terminal-bearer bridge ; uses the reopened Q7.5/Q7.6 terminal-bearer bridge |
-| 30 | 91 | 0 | 91 | 0 | 0 | coverage_incomplete |  |
-| 31 | 110 | 0 | 110 | 0 | 0 | blocked_or_dependency_open | depends on open W30 for its pattern/necessity construction |
-| 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W30 and W31 ; open original Q5 regress claim is reference-reachable inside this scope |
+| 30 | 91 | 0 | 91 | 0 | 0 | positive_core_coverage_incomplete |  |
+| 31 | 110 | 0 | 110 | 0 | 0 | coverage_incomplete |  |
+| 31.5 | 138 | 0 | 138 | 0 | 0 | blocked_or_dependency_open | depends on open W31 ; open original Q5 regress claim is reference-reachable inside this scope |
 | 32 | 129 | 0 | 129 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 33 | 134 | 1 | 133 | 0 | 0 | blocked_or_dependency_open | depends on open W14 |
 | 34 | 104 | 104 | 0 | 0 | 0 | positive_closed |  |
