@@ -17,6 +17,8 @@ known={
  "6.5":["depends on the open W6 truth-to-ground bridge"],
  "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
  "9":["depends on numerical uniqueness from open W8.5"],
+ "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
+ "34":["W12W34StrictReaudit.a_time_assignment_need_not_be_identical_to_flow"],
  "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
@@ -28,6 +30,11 @@ known={
  "23":["RemainingConnectionIndependence.wasl23_fixed_hyle_does_not_entail_unique_fixed_subject"],
  "25":["ConnectionTwentyFiveFullClosure.current_vehicle_can_refer_to_a_distinct_referent"],
  "28":["RemainingConnectionIndependence.wasl28_structural_noncontradiction_is_compatible_with_external_source"],
+}
+positive={
+ "5":["ConnectionsOneToFiveFinalClosure.W5.distinct_occurrences_have_separator","ConnectionsOneToFiveFinalClosure.W5.distinct_appearances_can_share_one_referent"],
+ "7":["ConnectionsFiveToTenFullCoverage.W7.capacity_does_not_entail_target_actuality"],
+ "8":["ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit"],
 }
 dep_by={key(x["heading"]):x for x in DEP["scopes"]}
 q5_by={key(x["heading"]):x for x in Q5["connections"]}
@@ -48,8 +55,13 @@ for x in COV["scopes"]:
            for h in terminal_hits):
         blockers.append("uses the reopened Q7.5/Q7.6 terminal-bearer bridge")
     coverage_complete=not x["missing_formal_anchors"] and not x["missing_reply"] and not x["stale_regress_formulas"]
+    positive_evidence=positive.get(k,[])
     if blockers:
         status="blocked_or_dependency_open"
+    elif positive_evidence and coverage_complete:
+        status="positive_closed"
+    elif positive_evidence:
+        status="positive_core_coverage_incomplete"
     elif not coverage_complete:
         status="coverage_incomplete"
     else:
@@ -60,12 +72,14 @@ for x in COV["scopes"]:
       "missing_formal":len(x["missing_formal_anchors"]),
       "missing_reply":len(x["missing_reply"]),
       "stale_regress":len(x["stale_regress_formulas"]),
-      "coverage_complete":coverage_complete,"blockers":blockers,"status":status,
+      "coverage_complete":coverage_complete,"blockers":blockers,"positive_evidence":positive_evidence,"status":status,
     })
 report={"rows":rows,"summary":{
  "connections":len(rows),
  "blocked_or_dependency_open":sum(r["status"]=="blocked_or_dependency_open" for r in rows),
  "coverage_incomplete_without_known_blocker":sum(r["status"]=="coverage_incomplete" for r in rows),
+ "positive_closed":sum(r["status"]=="positive_closed" for r in rows),
+ "positive_core_coverage_incomplete":sum(r["status"]=="positive_core_coverage_incomplete" for r in rows),
  "coverage_complete_semantic_verdict_required":sum(r["status"]=="coverage_complete_semantic_verdict_required" for r in rows),
 }}
 OUTJ.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
