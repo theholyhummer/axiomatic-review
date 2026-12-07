@@ -21,8 +21,8 @@ theorem structural_status_does_not_require_denial_of_external_origin
       WaslFasl.ConnectionTwentyEightFullClosure.ExternalOrigin origin principle) :
     WaslFasl.ConnectionTwentyEightFullClosure.StructuralRequirement valid principle ∧
     WaslFasl.ConnectionTwentyEightFullClosure.ExternalOrigin origin principle :=
-  WaslFasl.ConnectionTwentyEightFullClosure
-    .structural_requirement_does_not_deny_external_origin structural external
+  WaslFasl.ConnectionTwentyEightFullClosure.structural_requirement_does_not_deny_external_origin
+    structural external
 
 end W28
 
