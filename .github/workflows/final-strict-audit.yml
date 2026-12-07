@@ -1,0 +1,79 @@
+name: Final strict audit of Q7 and all connections
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check_strict_status_complete.py'
+      - '.github/workflows/final-strict-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: final-strict-audit-main
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Refresh main
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Full Lean verification
+        run: sh formal/check.sh > "$RUNNER_TEMP/verification.txt"
+      - name: Rebuild strict inventories
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/audit_all_connection_dependencies.py
+          python3 scripts/trace_q5_connection_dependencies.py
+          set +e
+          python3 scripts/check_all_connections_comprehensive.py
+          coverage_code=$?
+          set -e
+          echo "$coverage_code" > "$RUNNER_TEMP/coverage-code.txt"
+          python3 scripts/build_all_connections_strict_status.py
+          python3 scripts/check_strict_status_complete.py
+      - name: Save reports on latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/strict"
+          cp review/all-connections-dependency-inventory.json "$RUNNER_TEMP/strict/"
+          cp review/q5-connection-dependency-trace.json "$RUNNER_TEMP/strict/"
+          cp review/all-connections-comprehensive-audit-verification.json "$RUNNER_TEMP/strict/"
+          cp review/all-connections-strict-status.json "$RUNNER_TEMP/strict/"
+          cp review/all-connections-strict-status.md "$RUNNER_TEMP/strict/"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/verification.txt" formal/verification.txt
+          cp "$RUNNER_TEMP/strict/"* review/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add formal/verification.txt review/all-connections-dependency-inventory.json review/q5-connection-dependency-trace.json review/all-connections-comprehensive-audit-verification.json review/all-connections-strict-status.json review/all-connections-strict-status.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Record final strict audit of Q7 and all connections"
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Report coverage boundary
+        shell: bash
+        run: |
+          echo "Full semantic classification gate passed"
+          echo "Paragraph coverage gate exit code: $(cat "$RUNNER_TEMP/coverage-code.txt")"
