@@ -65,8 +65,7 @@ theorem intrinsic_limit_impossible
     {Form : Type}
     (m : WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.FirstMatter Form) :
     ¬ IntrinsicLimit m :=
-  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.
-    first_matter_has_no_intrinsic_blocking_limit m
+  WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit m
 
 theorem distinction_evidence_impossible
     {Matter Divider Form : Type}
