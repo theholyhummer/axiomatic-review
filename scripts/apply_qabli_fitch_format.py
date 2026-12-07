@@ -44,7 +44,7 @@ MANUAL={
    (1,134),(3,11),(5,9),(11,25),(13,20),(23,25),
    (25,60),(27,41),(31,39),(33,35),(35,39),(41,60),(44,50),(52,60),(55,57),(57,60),
    (60,74),(62,64),(64,67),(67,73),
-   (78,81),(85,92),
+   (75,94),(78,81),(85,92),
    (94,104),(96,100),(102,104),
    (104,118),(106,108),(108,112),(112,114),(114,118),
    (118,126),(119,125),(121,123),
@@ -57,7 +57,20 @@ MANUAL={
  '485417F9':[(28,34),(30,33)],
  '76E3001C':[(2,7),(7,10)],
  '76E3004F':[(7,8)],
+ '3767696F':[(3,5)],
+ '61B8080F':[(11,13)],
+ '76E30013':[(1,4)],
 }
+
+ROOT_OVERRIDES={
+ '013C0899':{76},
+ '76E30013':{5},
+ '76E3001C':{11,12},
+ '76E30034':{6},
+ '76E3005B':{4},
+ '141556D5':{11},
+}
+
 
 def norm(s:str)->str:
     return s.translate(ARABIC_DIGITS).translate(ARABIC_ALEF)
@@ -101,6 +114,23 @@ def starts_assumption(s):
       'لنفرض ','ولنفرض ','فلنفرض ','لنفترض ','ولنفترض ','فلنفترض ',
       'افترض ','افرض ','على فرض '
     ))
+
+def embedded_assumption_start(s):
+    t=norm(body_text(s)).strip()
+    return bool(
+      re.search(r'(?:^|[.،؛]\s*)(?:يضاف|نضيف|اضف|أضف)[^.،؛]{0,80}\b(?:الفرض|فرض)\b',t)
+      or re.search(r'افتح\s+اشتقاقا\s+بفرض',t)
+      or re.search(r'اضف\s+اليه\s+مؤقتا\s+فرض',t)
+    )
+
+def implicit_branch_start(s):
+    t=norm(body_text(s)).strip()
+    pats=(
+      'ان كان ','وان كان ','فان كان ','ان لم ','وان لم ','فان لم ',
+      'اذا كان ','واذا كان ','فاذا كان ','في شق ','وفي شق ',
+      'في القسم ','وفي القسم ','في الفرع ','وفي الفرع '
+    )
+    return t.startswith(pats)
 
 def is_partition(s):
     t=norm(body_text(s)).strip()
@@ -148,41 +178,47 @@ def candidate_lines(lines):
         n=x['n']; s=x['text']; t=norm(body_text(s)).strip()
         kind=assumption_annotation_kind(s)
         verb=starts_assumption(s)
-        if not verb and kind is None:
-            continue
+        embedded=embedded_assumption_start(s)
+        implicit=implicit_branch_start(s)
         refs=references(s)
         prevparts=[p for p in partitions if p<n]
         parent=None
         for p in reversed(prevparts):
             if p in refs:
                 parent=p;break
-        if parent is None and prevparts and n-prevparts[-1]<=2 and verb:
-            # Immediate assumption after an explicit case split.
-            parent=prevparts[-1]
+        if parent is None and prevparts:
+            # An implicit case line belongs to the nearest live division.
+            if implicit:
+                parent=prevparts[-1]
+            elif n-prevparts[-1]<=2 and verb:
+                parent=prevparts[-1]
         branch=(
-          parent is not None
+          parent is not None and (implicit or verb or kind is not None)
           or 'القسم الاول' in t or 'القسم الأول' in t
           or 'القسم الثاني' in t or 'الشق الاول' in t or 'الشق الثاني' in t
         )
+        if not (verb or embedded or implicit or kind is not None):
+            continue
         if branch:
             ck='branch'
         elif kind=='strong':
             ck='strong'
         elif kind=='local':
-            anns=self_annotations(s)
-            plain_root=(
-              n==lines[0]['n'] and parent is None and
-              any(a=='فرض' or a.startswith('فرض لتعيين') or a.startswith('فرض مورد') or a.startswith('فرض مادة الرجوع') for a in anns)
-            )
+            # Parentless inline "(فرض)" clauses do not open a visual scope
+            # unless the line actually opens/adds an assumption.  This avoids
+            # turning explanatory conditional clauses into fake subproofs.
+            plain_root=(parent is None and not (verb or embedded))
+            if n==lines[0]['n'] and parent is None:
+                plain_root=True
             ck='root' if plain_root else 'local'
-        elif n==lines[0]['n']:
+        elif n==lines[0]['n'] and not embedded:
             ck='root'
         else:
             ck='local'
-        # A first line explicitly marked as proof by contradiction is temporary.
         if n==lines[0]['n'] and kind=='strong':
             ck='strong'
-        out.append({'n':n,'kind':ck,'partition':parent,'refs':refs})
+        out.append({'n':n,'kind':ck,'partition':parent,'refs':refs,
+                    'implicit_branch':implicit,'embedded_open':embedded})
     return out
 
 def close_info(s):
@@ -230,6 +266,9 @@ def dependency_closure(lines):
 def infer_scopes(lines, group_pid):
     byn={x['n']:x for x in lines}
     cands=candidate_lines(lines)
+    for c in cands:
+        if c['n'] in ROOT_OVERRIDES.get(group_pid,set()):
+            c['kind']='root'
     temp=[c for c in cands if c['kind']!='root']
     roots=[c['n'] for c in cands if c['kind']=='root']
     ends={}
@@ -263,10 +302,18 @@ def infer_scopes(lines, group_pid):
         if ss:
             last=ss[-1]
             if last['n'] not in ends:
-                # The first synthesis/conclusion after the last case is outside the case.
+                # The synthesis must actually depend on the division or on
+                # more than one sibling branch; mere proximity is insufficient.
+                starts={c['n'] for c in ss}
                 later=[x for x in lines if x['n']>last['n']]
-                syn=next((x for x in later if conclusionish(x['text']) and
-                          (p in references(x['text']) or x['n']-last['n']<=8)),None)
+                syn=None
+                for x in later:
+                    rr=set(references(x['text']))
+                    if p in rr or len(rr & starts)>=2:
+                        syn=x;break
+                if syn is None:
+                    syn=next((x for x in later if conclusionish(x['text']) and
+                              any(r<last['n'] for r in references(x['text']))),None)
                 if syn is not None:
                     ends[last['n']]=syn['n'];reasons[last['n']]=f'case-synthesis@{syn["n"]}'
 
@@ -634,8 +681,12 @@ def main():
     crossing=sum(len(x['scope_meta']['crossing']) for x in audit)
     suspicious_zero=[
       x['first_anchor'] for x in audit
-      if not x['intervals'] and x['scope_meta'].get('structural_markers')
-      and any(n not in x['scope_meta'].get('roots',[]) for n in x['scope_meta']['structural_markers'])
+      if not x['intervals'] and (
+        x['scope_meta'].get('temporary')
+        or any(c.get('implicit_branch') or c.get('embedded_open')
+               for c in x['scope_meta'].get('candidates',[])
+               if c.get('kind')!='root')
+      )
     ]
     report={
       'input':str(args.input),'input_sha256':hashlib.sha256(args.input.read_bytes()).hexdigest(),
