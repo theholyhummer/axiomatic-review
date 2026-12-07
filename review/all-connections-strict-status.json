@@ -293,12 +293,13 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": false,
-      "blockers": [
-        "W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency",
-        "W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"
+      "blockers": [],
+      "positive_evidence": [
+        "W12FullPremiseRepair.only_viable_existential_potency_is_appearance",
+        "W12FullPremiseRepair.intrinsic_existence_potency_is_blocked",
+        "W12FullPremiseRepair.external_existence_potency_is_blocked"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_core_coverage_incomplete"
     },
     {
       "connection": "12.4",
@@ -836,10 +837,10 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 17,
+    "blocked_or_dependency_open": 16,
     "coverage_incomplete_without_known_blocker": 1,
     "positive_closed": 10,
-    "positive_core_coverage_incomplete": 19,
+    "positive_core_coverage_incomplete": 20,
     "coverage_complete_semantic_verdict_required": 0
   }
 }

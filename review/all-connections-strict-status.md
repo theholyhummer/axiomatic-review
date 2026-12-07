@@ -2,7 +2,7 @@
 
 هذه المصفوفة لا تعد النموذج المضاد اغلاقا موجبا ولا تعد نجاح Lean لنتيجة شرطية اثباتا للجسر المشروط
 
-العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 17 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
+العدد 47 المحجوب بجسر مفتوح او نموذج مضاد 16 فجوة تغطية بلا مانع معروف مستقل 1 تغطية كاملة تحتاج حكما دلاليا موجبـا 0
 
 | الوصل | الخطوات | مصور | غير مصور | رد | ق5 قديم | الحكم | الموانع |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -22,7 +22,7 @@
 | 9 | 65 | 65 | 0 | 0 | 0 | positive_closed |  |
 | 10 | 71 | 71 | 0 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle ; open original Q5 regress claim is reference-reachable inside this scope |
 | 11 | 167 | 10 | 157 | 0 | 0 | blocked_or_dependency_open | UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge |
-| 12 | 152 | 37 | 115 | 0 | 0 | blocked_or_dependency_open | W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency ; W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency |
+| 12 | 152 | 37 | 115 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 12.4 | 100 | 2 | 98 | 0 | 0 | blocked_or_dependency_open | depends on the open W11/W12 bridges used in its cognitive-cause construction ; open original Q5 regress claim is reference-reachable inside this scope |
 | 12.5 | 82 | 2 | 80 | 0 | 0 | positive_core_coverage_incomplete |  |
 | 13 | 71 | 1 | 70 | 0 | 0 | positive_core_coverage_incomplete |  |
