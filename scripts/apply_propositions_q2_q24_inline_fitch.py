@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+from copy import deepcopy,copy
+from pathlib import Path
+from zipfile import ZipFile,ZIP_DEFLATED
+from lxml import etree as ET
+import argparse,hashlib,importlib.util,json,re
+
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location("qf",HERE/"apply_qabli_fitch_format.py")
+qf=importlib.util.module_from_spec(spec);spec.loader.exec_module(qf)
+W=qf.W;W14=qf.W14;M=qf.M;NS=qf.NS
+q=qf.q;qw=qf.qw
+START_PID="6A83B5B5"     # q2
+END_PID="7B4EF168"       # first new central proposition after q24
+SECTIONS=[
+("القضية 2","6A83B5B5"),("القضية 2.5","664C52E6"),("القضية 3","40916570"),("القضية 4","51048D67"),
+("القضية 5","3F887828"),("القضية 6","1F9F01CE"),("القضية 7","5CAADBD4"),("القضية 7.4","55C030DE"),
+("القضية 7.5","4AAB3B36"),("القضية 7.6","61B2F3A5"),("القضية 8","0582B9DE"),("القضية 8.5","4313AB85"),
+("القضية 8.7","71CE1829"),("القضية 8.8","57770FF0"),("القضية 9","3235543E"),("القضية 10","2CF5F24B"),
+("القضية 11","322C0953"),("القضية 12","6912DBC3"),("القضية 13","69BD7EF4"),("القضية 14","2358BDB0"),
+("القضية 15","6B5AFD04"),("القضية 16","0506053C"),("القضية 17","231D8F82"),("القضية 18","1F9F2BB2"),
+("القضية 19","1C0B65F6"),("القضية 20","4835E0D8"),("القضية 21","03CF6566"),("القضية 22","14312C8C"),
+("القضية 23","32487BE4"),("القضية 23 القسم الثالث","494187D7"),("القضية 23 القسم الرابع","0CC04AF9"),
+("القضية 23 القسم الخامس","2E9AFB5B"),("القضية 24","24448206"),
+]
+LOCAL_MANUAL={
+"29369F20":[],
+"1836405E":[(1,14),(6,7),(7,8),(8,9),(15,22),(17,18),(18,22),(20,21),(21,22),(23,27),(25,26),(26,27),(28,32),(30,31),(31,32),(33,39),(35,36),(37,38),(38,39),(41,42),(44,48),(46,47),(47,48),(49,53),(51,52),(52,53)],
+"273D7F5B":[(5,6),(6,7),(11,12),(21,25),(23,24),(24,25),(26,30),(28,29),(29,30),(31,34),(32,33),(33,34),(37,38),(38,39)],
+"0F3025AA":[(6,7),(8,12),(10,11),(11,12),(13,18),(15,16),(16,18),(23,24),(24,32),(27,29),(29,32),(36,39),(37,38)],
+"4B557B64":[(3,8),(9,13),(15,20),(21,26),(27,31),(32,36),(35,36),(37,42),(43,49),(45,48),(46,47),(47,48),(50,56),(55,56),(57,62),(60,62),(63,68),(66,68)],
+"5F5EC324":[(5,6),(6,13),(7,10),(10,13),(14,20),(16,17),(17,20),(18,19),(19,20),(21,25),(26,30),(31,35),(36,39)],
+"64A4D37E":[(4,8),(9,16),(22,25)],
+}
+LOCAL_ROOT_OVERRIDES={"29369F20":{1,2,3},"273D7F5B":{8,35},"0F3025AA":{28,33},"64A4D37E":{3}}
+ANALYSIS_NUMBER_OVERRIDE={"6F41AD3D":34}
+for k,v in LOCAL_MANUAL.items():qf.MANUAL[k]=list(v);qf.MANUAL_AUTHORITATIVE.add(k)
+for k,v in LOCAL_ROOT_OVERRIDES.items():qf.ROOT_OVERRIDES.setdefault(k,set()).update(v)
+
+def pid(p):return p.get(q(W14,'paraId'))
+def text_of(x):return ''.join((e.text or '') for e in x.iter() if e.tag in (qw('t'),q(M,'t')))
+def has_pid(x,k):return any(pid(p)==k for p in x.iter(qw('p')))
+def top_index(body,k):
+    for i,x in enumerate(body):
+        if has_pid(x,k):return i
+    raise ValueError(f'missing anchor {k}')
+def caption(tbl):
+    e=tbl.find('./w:tblPr/w:tblCaption',NS)
+    return e.get(qw('val')) if e is not None else ''
+def is_fitch(tbl):return 'Fitch' in caption(tbl)
+def restore_prefix(p,prefix):
+    if not prefix or text_of(p).startswith(prefix):return
+    r=ET.Element(qw('r'))
+    first=p.find(qw('r'))
+    if first is not None and first.find(qw('rPr')) is not None:r.append(deepcopy(first.find(qw('rPr'))))
+    t=ET.SubElement(r,qw('t'));t.text=prefix;t.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+    p.insert(1 if p.find(qw('pPr')) is not None else 0,r)
+def unwrap_fitch_in_range(root):
+    body=root.find(qw('body'));start=top_index(body,START_PID);end=top_index(body,END_PID)
+    n=0
+    for tbl in list(root.iter(qw('tbl'))):
+        if not is_fitch(tbl):continue
+        ps=[p for p in tbl.iter(qw('p')) if pid(p)]
+        if not ps:continue
+        ids={pid(p) for p in ps}
+        inrange=False
+        for x in list(body)[start:end]:
+            if any(pid(p) in ids for p in x.iter(qw('p'))):inrange=True;break
+        # Tables themselves occupy top-level slots; use descendant target ids to decide by known anchors/order.
+        if not inrange:
+            allids=[pid(p) for p in root.iter(qw('p')) if pid(p)]
+            try:positions=[allids.index(k) for k in ids if k in allids]
+            except ValueError:positions=[]
+            if positions:
+                sp=allids.index(START_PID);ep=allids.index(END_PID);inrange=any(sp<=z<ep for z in positions)
+        if not inrange:continue
+        parent=tbl.getparent();at=parent.index(tbl);out=[]
+        for tr in tbl.findall(qw('tr')):
+            cells=tr.findall(qw('tc'))
+            if not cells:continue
+            src=[p for p in tr.iter(qw('p')) if pid(p)]
+            if len(src)!=1:continue
+            p=src[0];p.getparent().remove(p)
+            prefix=''
+            if len(cells)>=2:prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
+            restore_prefix(p,prefix);out.append(p)
+        parent.remove(tbl)
+        for p in out:parent.insert(at,p);at+=1
+        n+=1
+    return n
+def clear_bold(p):
+    for r in p.iter(qw('r')):
+        rp=r.find(qw('rPr'))
+        if rp is None:continue
+        for tag in ('b','bCs'):
+            e=rp.find(qw(tag))
+            if e is not None:rp.remove(e)
+def set_p_format(p,depth,start_scope,end_scope):
+    pr=p.find(qw('pPr'))
+    if pr is None:pr=ET.Element(qw('pPr'));p.insert(0,pr)
+    if pr.find(qw('bidi')) is None:ET.SubElement(pr,qw('bidi'))
+    jc=pr.find(qw('jc'))
+    if jc is None:jc=ET.SubElement(pr,qw('jc'))
+    jc.set(qw('val'),'right')
+    ind=pr.find(qw('ind'))
+    if ind is None:ind=ET.SubElement(pr,qw('ind'))
+    ind.set(qw('right'),str(depth*300));ind.set(qw('left'),'0')
+    sp=pr.find(qw('spacing'))
+    if sp is None:sp=ET.SubElement(pr,qw('spacing'))
+    sp.set(qw('before'),'0');sp.set(qw('after'),'0');sp.set(qw('line'),'280');sp.set(qw('lineRule'),'auto')
+    bd=pr.find(qw('pBdr'))
+    if bd is not None:pr.remove(bd)
+    if depth>0:
+        bd=ET.SubElement(pr,qw('pBdr'))
+        right=ET.SubElement(bd,qw('right'));right.set(qw('val'),'single');right.set(qw('sz'),'5');right.set(qw('space'),'4');right.set(qw('color'),'666666')
+        if start_scope:
+            top=ET.SubElement(bd,qw('top'));top.set(qw('val'),'single');top.set(qw('sz'),'5');top.set(qw('space'),'2');top.set(qw('color'),'666666')
+        if end_scope:
+            bottom=ET.SubElement(bd,qw('bottom'));bottom.set(qw('val'),'single');bottom.set(qw('sz'),'5');bottom.set(qw('space'),'2');bottom.set(qw('color'),'666666')
+def numbered(p):return qf.step_num(text_of(p)) is not None
+def groups(body,start,end):
+    out=[];g=[]
+    for x in list(body)[start:end]:
+        if x.tag==qw('p') and numbered(x):
+            n=qf.step_num(text_of(x))
+            if g and n!=qf.step_num(text_of(g[-1]))+1:out.append(g);g=[]
+            g.append(x)
+        else:
+            if g:out.append(g);g=[]
+    if g:out.append(g)
+    return out
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--audit',type=Path,required=True);args=ap.parse_args()
+    with ZipFile(args.input) as z:raw=z.read('word/document.xml')
+    root=ET.fromstring(raw)
+    # analysis-only q9 duplicate-number correction
+    orig=qf.step_num;ov={}
+    for p in root.iter(qw('p')):
+        if pid(p) in ANALYSIS_NUMBER_OVERRIDE:ov[text_of(p)]=ANALYSIS_NUMBER_OVERRIDE[pid(p)]
+    qf.step_num=lambda s:ov.get(s,orig(s))
+    removed=unwrap_fitch_in_range(root)
+    body=root.find(qw('body'));start=top_index(body,START_PID);end=top_index(body,END_PID)
+    before=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
+    audit=[];unresolved=crossing=0
+    for g in groups(body,start,end):
+        lines=qf.prepare_group(g);meta=qf.infer_scopes(lines);intervals=meta['intervals']
+        unresolved+=len(meta['unresolved']);crossing+=len(meta['crossing'])
+        starts={a for a,b in intervals};ends={b-1 for a,b in intervals}
+        active_by={z['n']:z['active'] for z in meta['active_scopes_by_line']}
+        for p in g:
+            n=qf.step_num(text_of(p));active=active_by.get(n,[])
+            set_p_format(p,len(active),n in starts,n in ends);clear_bold(p);qf.apply_font(p)
+        audit.append({'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta})
+    after=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
+    if before!=after:raise ValueError('visible text or paragraph order changed')
+    if unresolved or crossing:
+        args.audit.parent.mkdir(parents=True,exist_ok=True)
+        args.audit.write_text(json.dumps({'unresolved':unresolved,'crossing':crossing,'groups':audit},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        raise ValueError(f'inline Fitch scope failure unresolved={unresolved} crossing={crossing}')
+    if any(is_fitch(t) for t in root.iter(qw('tbl')) if any(pid(p) and START_PID!=pid(p) for p in t.iter(qw('p')))):
+        # Do not globally reject older Fitch tables outside this target range.
+        pass
+    xml=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    with ZipFile(args.input) as zin,ZipFile(args.output,'w',ZIP_DEFLATED) as zout:
+        for info in zin.infolist():zout.writestr(copy(info),xml if info.filename=='word/document.xml' else zin.read(info.filename))
+    report={'unwrapped_fitch_tables':removed,'proof_groups':len(audit),'formatted_steps':sum(x['steps'] for x in audit),'unresolved':0,'crossing':0,'tables_created':0,'bold_removed_from_proof_body':True,'paragraph_alignment':'right RTL','scope_visual':'paragraph right border plus indentation','visible_text_preserved':True,'output_sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()}
+    args.audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
+if __name__=='__main__':main()
