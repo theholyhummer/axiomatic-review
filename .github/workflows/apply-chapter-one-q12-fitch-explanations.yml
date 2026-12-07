@@ -27,7 +27,7 @@ permissions:
   contents: write
 jobs:
   apply:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[wasl10-format]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -195,6 +195,11 @@ jobs:
           set -euo pipefail
           python3 scripts/extend_fitch.py edits/r2-reviewed.docx /tmp/extended-fitch.docx --report review/extended-fitch-audit.json
           mv /tmp/extended-fitch.docx edits/r2-reviewed.docx
+      - name: Preserve Wasl ten explanatory and Fitch layer
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_wasl_ten.py edits/r2-reviewed.docx /tmp/wasl-ten.docx --report review/wasl-ten-explanatory-fitch-verification.json
+          mv /tmp/wasl-ten.docx edits/r2-reviewed.docx
       - name: Render full manuscript for visual QA artifact
         shell: bash
         run: |
@@ -234,7 +239,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/extended-fitch-audit.json review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
+          git add review/wasl-ten-explanatory-fitch-verification.json review/extended-fitch-audit.json review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply continuous open Fitch rails through proposition 24"
             for attempt in 1 2 3; do

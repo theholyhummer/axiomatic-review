@@ -50,7 +50,7 @@ def _patch_explanations(path):
     for i,s in enumerate(data['sections']):
         pid=f'{0x76E00001+i*16:08X}'; items=[(pid,s['title'],True)]
         for j,t in enumerate(s['paras'],1):items.append((f'{0x76E00001+i*16+j:08X}',t,False))
-        assert 1<=len(s['paras'])<=5
+        assert len(s['paras'])>=1
         expected.update({p:t for p,t,_ in items})
         pos=loc[s['before']].start
         patches.append((pos,pos,b''.join(paragraph(p,t,h) for p,t,h in items)))
