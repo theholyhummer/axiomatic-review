@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# full-premise scope refresh: W-1 W12 W20 W21 W22 W25
 """Comprehensive audit gate for every connection in the second book."""
 from pathlib import Path
 from zipfile import ZipFile
