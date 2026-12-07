@@ -143,7 +143,6 @@ def SameProfile {W I : Type} (holds : W → I → Prop)
 theorem total_profile_excludes_same_profile_alternative
     {W I : Type} (holds : W → I → Prop) (effect : W → Prop)
     (determinant : I → Prop) (actual alternative : W)
-    (actualEffect : effect actual)
     (allActual : ∀ i, determinant i → holds actual i)
     (m6 : ∀ w, ¬ effect w → ∃ i, determinant i ∧ ¬ holds w i)
     (same : SameProfile holds determinant actual alternative) :
