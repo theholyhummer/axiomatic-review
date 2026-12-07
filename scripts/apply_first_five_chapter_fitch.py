@@ -13,7 +13,9 @@ qf=importlib.util.module_from_spec(spec);spec.loader.exec_module(qf)
 W=qf.W; W14=qf.W14; M=qf.M; NS=qf.NS
 q=qf.q; qw=qf.qw
 
-# First five actual propositions in chapter order.
+# Chapter prelude plus the first five actual propositions in chapter order.
+CHAPTER_START="2533AD67"
+FIRST_FIVE_END="6A83B5B5"  # heading of القضية 2; exclusive
 SECTIONS=[
  ("القضية -2","2BAF6E24","463A885C"),
  ("القضية -1","463A885C","4AFFBD32"),
@@ -68,38 +70,70 @@ def add_root_rail(tbl):
     if cap is not None:
         cap.set(qw('val'),'ChapterFitch')
 
+def nearest_section_label(index, bounds):
+    label="تعريفات وتمهيدات الباب الأول"
+    for title,start,end in bounds:
+        if start<=index<end:
+            return title
+    return label
+
+def table_looks_numbered(tbl):
+    rows=tbl.findall(qw('tr'))
+    if len(rows)<2:return False
+    hits=0
+    for tr in rows[:min(6,len(rows))]:
+        cells=tr.findall(qw('tc'))
+        if not cells:continue
+        first=text_of(cells[0]).strip()
+        if re.search(r'[0-9٠-٩]',first):hits+=1
+    return hits>=2
+
 def replace_groups(root):
     body=root.find(qw('body'))
     width=qf.page_width(root)
     audit=[]
     converted=[]
-    # Process sections in reverse so top-level indices remain stable.
-    for title,start_anchor,end_anchor in reversed(SECTIONS):
-        start=top_index(body,start_anchor)
-        end=top_index(body,end_anchor)
-        groups=collect_plain_step_groups(body,start,end)
-        for group in reversed(groups):
-            parent=group[0].getparent()
-            if parent is not body: continue
-            idx=[parent.index(p) for p in group]
-            if idx!=list(range(idx[0],idx[0]+len(group))):continue
-            before=[text_of(p) for p in group]
-            at=idx[0]
-            for p in group:parent.remove(p)
-            local=[]
-            tbl=qf.make_table(group,width,local)
-            add_root_rail(tbl)
-            parent.insert(at,tbl)
-            if len(local)!=1:raise ValueError("unexpected audit group count")
-            after=[]
-            for tr in tbl.findall(qw('tr')):
-                cells=tr.findall(qw('tc'))
-                if not cells:continue
-                after.append(''.join(text_of(tc) for tc in cells))
-            if after!=before:
-                raise ValueError(f"text changed in {title} group {pid(group[0])}")
-            rec=local[0];rec['chapter_section']=title
-            audit.append(rec);converted.append((title,pid(group[0]),len(group)))
+    section_bounds=[(title,top_index(body,a),top_index(body,b)) for title,a,b in SECTIONS]
+    start=top_index(body,CHAPTER_START)
+    end=top_index(body,FIRST_FIVE_END)
+
+    # First ensure already-tabulated numbered proof blocks in the range visibly carry the root Fitch rail.
+    for i,x in enumerate(list(body)[start:end],start):
+        if x.tag==qw('tbl') and table_looks_numbered(x):
+            add_root_rail(x)
+            cap=x.find('./w:tblPr/w:tblCaption',NS)
+            if cap is None:
+                pr=x.find(qw('tblPr'))
+                if pr is None:pr=ET.Element(qw('tblPr'));x.insert(0,pr)
+                cap=ET.SubElement(pr,qw('tblCaption'))
+            cap.set(qw('val'),'ChapterFitch')
+            cap.set(qw('descr'),f'Visible Fitch root rail; {nearest_section_label(i,section_bounds)} existing table')
+
+    # Convert every remaining plain numbered proof block from the start of chapter through proposition 1.
+    groups=collect_plain_step_groups(body,start,end)
+    for group in reversed(groups):
+        parent=group[0].getparent()
+        if parent is not body:continue
+        idx=[parent.index(p) for p in group]
+        if idx!=list(range(idx[0],idx[0]+len(group))):continue
+        label=nearest_section_label(idx[0],section_bounds)
+        before=[text_of(p) for p in group]
+        at=idx[0]
+        for p in group:parent.remove(p)
+        local=[]
+        tbl=qf.make_table(group,width,local)
+        add_root_rail(tbl)
+        parent.insert(at,tbl)
+        if len(local)!=1:raise ValueError("unexpected audit group count")
+        after=[]
+        for tr in tbl.findall(qw('tr')):
+            cells=tr.findall(qw('tc'))
+            if not cells:continue
+            after.append(''.join(text_of(tc) for tc in cells))
+        if after!=before:
+            raise ValueError(f"text changed in {label} group {pid(group[0])}")
+        rec=local[0];rec['chapter_section']=label
+        audit.append(rec);converted.append((label,pid(group[0]),len(group)))
     audit.reverse();converted.reverse()
     return audit,converted
 
@@ -139,25 +173,17 @@ def wrap_definition_paragraph(body,p,width,label):
 def wrap_definition_proofs(root):
     body=root.find(qw('body'));width=qf.page_width(root)
     wrapped=[]
-    for title,start_anchor,end_anchor in SECTIONS:
-        start=top_index(body,start_anchor);end=top_index(body,end_anchor)
-        in_defs=False
-        for x in list(body)[start:end]:
-            if x.tag!=qw('p'):continue
-            t=text_of(x).strip()
-            if t=="التعريفات:":
-                in_defs=True;continue
-            if t.startswith("البرهان"):
-                # The first explicit main proof heading terminates definition declarations.
-                if in_defs:in_defs=False
-            if not in_defs:continue
-            # Only definitions that contain their own proof need Fitch treatment.
-            if ("إثباته:" in t or "اثباته:" in qf.norm(t) or
-                ("لنفرض" in t and (t.startswith("ت") or t.startswith("التعريف")))):
-                anchor=pid(x)
-                if wrap_definition_paragraph(body,x,width,f"{title} definition {anchor}"):
-                    wrapped.append((title,anchor,t[:100]))
-                    # recompute bounds next outer iteration only; current snapshot is enough.
+    start=top_index(body,CHAPTER_START);end=top_index(body,FIRST_FIVE_END)
+    for x in list(body)[start:end]:
+        if x.tag!=qw('p'):continue
+        t=text_of(x).strip()
+        # Inline definition proofs are not numbered blocks, so give them a visible Fitch spine as a unit.
+        is_definition=(t.startswith("ت") or t.startswith("تعريف ") or t.startswith("التعريف "))
+        has_proof=("إثباته:" in t or "اثباته:" in qf.norm(t) or "وبرهانه" in t or "لنفرض" in t)
+        if is_definition and has_proof:
+            anchor=pid(x)
+            if wrap_definition_paragraph(body,x,width,f"chapter definition proof {anchor}"):
+                wrapped.append((anchor,t[:120]))
     return wrapped
 
 def replace_paragraph_text_exact(p,new_text):
