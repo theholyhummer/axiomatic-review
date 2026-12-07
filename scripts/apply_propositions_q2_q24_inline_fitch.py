@@ -90,12 +90,18 @@ def unwrap_fitch_in_range(root):
         n+=1
     return n
 def clear_bold(p):
+    # Force regular weight directly on every visible proof run.  Removing a
+    # direct bold property is insufficient because paragraph/character styles
+    # can still inherit bold.
     for r in p.iter(qw('r')):
+        if not text_of(r).strip(): continue
         rp=r.find(qw('rPr'))
-        if rp is None:continue
+        if rp is None:
+            rp=ET.Element(qw('rPr'));r.insert(0,rp)
         for tag in ('b','bCs'):
             e=rp.find(qw(tag))
-            if e is not None:rp.remove(e)
+            if e is None:e=ET.SubElement(rp,qw(tag))
+            e.set(qw('val'),'0')
 def set_p_format(p,depth,start_scope,end_scope):
     pr=p.find(qw('pPr'))
     if pr is None:pr=ET.Element(qw('pPr'));p.insert(0,pr)
