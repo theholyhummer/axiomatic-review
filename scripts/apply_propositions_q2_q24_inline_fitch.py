@@ -190,7 +190,6 @@ def clear_bold(p):
     # direct bold property is insufficient because paragraph/character styles
     # can still inherit bold.
     for r in p.iter(qw('r')):
-        if not text_of(r).strip(): continue
         rp=r.find(qw('rPr'))
         if rp is None:
             rp=ET.Element(qw('rPr'));r.insert(0,rp)
