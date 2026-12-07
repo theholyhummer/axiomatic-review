@@ -1,6 +1,6 @@
 import Q5StrictReaudit
 import Q7StrictReaudit
-import UniversalClaimRootBlockers
+import RemainingSevenUniversalIndependence
 
 namespace WaslFasl.RemainingRootIndependenceResolution
 
@@ -32,7 +32,7 @@ theorem w14_distinct_actual_ground_is_consistent :
     WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Actual true ∧
     false ≠ true ∧
     WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Ground false true :=
-  WaslFasl.UniversalClaimRootBlockers.w14_distinct_actual_ground_remains_consistent
+  WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.distinct_actual_ground_model
 
 /-- W14.7's proof-route failures do not entail absence of a realized necessary
 referent. -/
@@ -41,7 +41,7 @@ theorem w147_realized_necessary_referent_is_consistent :
       WaslFasl.RemainingSevenUniversalIndependence.NecessaryReferent.Realized entity ∧
       WaslFasl.RemainingSevenUniversalIndependence.NecessaryReferent.Necessary entity ∧
       ¬ WaslFasl.RemainingSevenUniversalIndependence.NecessaryReferent.RouteSucceeds entity :=
-  WaslFasl.UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent
+  WaslFasl.RemainingSevenUniversalIndependence.NecessaryReferent.a_realized_necessary_referent_is_consistent_with_failed_routes
 
 /-- W16's elimination of internal form and hyle does not entail elimination of
 a distinct external existential ground. -/
@@ -49,7 +49,7 @@ theorem w16_external_ground_survives_internal_exhaustion :
     (∀ x, ¬ WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Form x) ∧
     (∀ x, ¬ WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Hyle x) ∧
     WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.Ground false true :=
-  WaslFasl.UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground
+  WaslFasl.RemainingSevenUniversalIndependence.DistinctExternalGround.external_ground_survives_exclusion_of_form_and_hyle
 
 #print axioms q5_original_regress_root_is_not_forced
 #print axioms q75_q76_terminal_bearer_is_not_forced
