@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build one strict, non-overclaiming status matrix for all connection scopes."""
+# final coverage refresh after complete 5744-anchor audit
 from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
