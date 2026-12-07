@@ -144,12 +144,16 @@ def main():
     before=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
     audit=[];unresolved=crossing=0
     for g in groups(body,start,end):
-        lines=qf.prepare_group(g);meta=qf.infer_scopes(lines);intervals=meta['intervals']
+        lines=[]
+        for p in g:
+            s=text_of(p)
+            lines.append({'n':qf.step_num(s),'text':s,'partition':qf.is_partition(s),'p':p})
+        intervals,meta=qf.infer_scopes(lines,pid(g[0]) or '')
         unresolved+=len(meta['unresolved']);crossing+=len(meta['crossing'])
         starts={a for a,b in intervals};ends={b-1 for a,b in intervals}
-        active_by={z['n']:z['active'] for z in meta['active_scopes_by_line']}
         for p in g:
-            n=qf.step_num(text_of(p));active=active_by.get(n,[])
+            n=qf.step_num(text_of(p))
+            active=[(a,b) for a,b in intervals if a<=n<b]
             set_p_format(p,len(active),n in starts,n in ends);clear_bold(p);qf.apply_font(p)
         audit.append({'first_anchor':pid(g[0]),'steps':len(g),'intervals':intervals,'scope_meta':meta})
     after=[(pid(p),text_of(p)) for x in list(body)[start:end] for p in x.iter(qw('p')) if pid(p)]
