@@ -1,0 +1,35 @@
+name: Draft Fitch connections 10 through 20
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/draft-wasl-ten-to-twenty-fitch.yml'
+      - 'scripts/draft_wasl_ten_to_twenty_fitch.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiomatic-review-fitch-draft-10-20
+  cancel-in-progress: true
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install XML support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-lxml
+      - name: Generate isolated Fitch candidate and inventory
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fitch-draft
+          python3 -m py_compile scripts/draft_wasl_ten_to_twenty_fitch.py
+          python3 scripts/draft_wasl_ten_to_twenty_fitch.py edits/r2-reviewed.docx /tmp/fitch-draft/r2-wasl-10-20-fitch-draft.docx --report /tmp/fitch-draft/scope-inventory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wasl-10-20-fitch-draft-and-audit
+          path: /tmp/fitch-draft/
+          if-no-files-found: error
