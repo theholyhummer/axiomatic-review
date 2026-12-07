@@ -14,7 +14,9 @@ def key(heading):
     return h.replace("،",".")
 known={
  "6":["W6W85StrictReaudit.truth_predicate_alone_does_not_supply_a_ground"],
+ "6.5":["depends on the open W6 truth-to-ground bridge"],
  "8.5":["W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"],
+ "9":["depends on numerical uniqueness from open W8.5"],
  "-1":["EarlyConnections.each_domain_can_have_a_determinate_condition_without_sharing_one"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
@@ -37,10 +39,14 @@ for x in COV["scopes"]:
     blockers += known.get(k,[])
     if q.get("unqualified_q5_sources") and q.get("tainted_count",0):
         blockers.append("open original Q5 regress claim is reference-reachable inside this scope")
-    if "Q7.4" in deps:
-        blockers.append("direct dependency on reopened Q7.4")
-    if "Q7.5" in deps or "Q7.6" in deps:
-        blockers.append("direct dependency on reopened Q7.5/Q7.6")
+    q74_hits=deps.get("Q7.4",[])
+    if any("الوعي الكلي" in h.get("text","") or "استقلال" in h.get("text","") for h in q74_hits):
+        blockers.append("uses the reopened Q7.4 total-awareness independence bridge")
+    terminal_hits=deps.get("Q7.5",[])+deps.get("Q7.6",[])
+    if any(("ينتهي" in h.get("text","") and ("جوهر" in h.get("text","") or "حامل" in h.get("text",""))) or
+           "حامل اخير" in h.get("text","") or "حامل أخير" in h.get("text","")
+           for h in terminal_hits):
+        blockers.append("uses the reopened Q7.5/Q7.6 terminal-bearer bridge")
     coverage_complete=not x["missing_formal_anchors"] and not x["missing_reply"] and not x["stale_regress_formulas"]
     if blockers:
         status="blocked_or_dependency_open"
