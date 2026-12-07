@@ -1,5 +1,5 @@
 name: Close obligation seven
-# rerun after exact paragraph-id repair
+# rerun after final paragraph-id repair
 
 on:
   push:
@@ -72,7 +72,7 @@ jobs:
             '126CAF23':'قضية ج',
             '07F36EF7':'الوسائط التي يفسر بها تعين د',
             '24030092':'ملف الجهات الفعلية التي يتوقف عليها د',
-            '1E3B57E0':'لا يحتاج هذا الحصر إلى منع التسلسل المطلق',
+            '2865D277':'لا يحتاج هذا الحصر إلى منع التسلسل المطلق',
             '4A4CADA1':'العالم كله أزليا وواجبا',
           }
           with ZipFile('edits/r2-reviewed.docx') as z:root=ET.fromstring(z.read('word/document.xml'))
