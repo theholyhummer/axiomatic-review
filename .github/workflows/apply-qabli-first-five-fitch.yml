@@ -1,4 +1,4 @@
-name: Apply direct Fitch to first five Qabli propositions
+name: Apply direct Fitch to first five Qabli propositions v2
 on:
   push:
     branches: [main]
@@ -45,4 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edits/r2-reviewed.docx .github/workflows/apply-qabli-first-five-fitch.yml
           git commit -m "Refine first five Qabli propositions as direct RTL Fitch proofs"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
