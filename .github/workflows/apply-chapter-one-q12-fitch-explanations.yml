@@ -16,6 +16,8 @@ on:
       - 'scripts/repair_fitch_word_visuals.py'
       - 'scripts/normalize_book_layout.py'
       - 'scripts/normalize_footnote_layout.py'
+      - 'scripts/continuous_fitch.py'
+      - 'review/qabli-fitch-audit.json'
   workflow_dispatch:
 concurrency:
   group: axiomatic-review-word-main
@@ -35,7 +37,7 @@ jobs:
       - name: Check generator syntax
         run: |
           set -euo pipefail
-          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py
+          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py scripts/continuous_fitch.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -180,6 +182,12 @@ jobs:
               assert sorted(refs)==sorted(ids) and len(refs)==len(set(refs))
           print('CHAPTER_ONE_Q24_INLINE_FITCH_GATE_OK')
           PY
+      - name: Build continuous open Fitch rails for the final Word
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/continuous_fitch.py edits/r2-reviewed.docx /tmp/continuous-fitch.docx --qabli-audit review/qabli-fitch-audit.json --chapter-audit review/chapter-one-q2-q24-inline-fitch-audit.json --report review/continuous-fitch-audit.json
+          mv /tmp/continuous-fitch.docx edits/r2-reviewed.docx
       - name: Render full manuscript for visual QA artifact
         shell: bash
         run: |
@@ -199,15 +207,15 @@ jobs:
           f=json.load(open('review/chapter-one-q2-q24-inline-fitch-audit.json',encoding='utf-8'))
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
           s=(
-            "## تصحيح نطاقات Fitch وبولد الشروح في الباب الاول\n\n"
+            "## هندسة القضبان المتصلة في Fitch\n\n"
             f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في القضايا ٢ إلى ١٢. "
-            f"فك المولد جداول Fitch القديمة داخل الباب الاول حتى القضية ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها. "
+            f"حلل المولد فقرات الباب الاول حتى القضية ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها. "
             f"نجح scope_map_verified مع {f.get('nesting_repairs',0)} اصلاح تعشيش و{f.get('inline_scopes_suppressed',0)} فرض inline بلا قضيب فقري وصفر continuity violations. "
-            "وصار رسم Fitch تقليديا بقضيب عمودي وخط افقي تحت سطر الافتراض وحده بلا مربعات. "
-            "ثبت العنوان التفسيري bold صريحا وثبت متن الشرح regular صريحا ومنع تسرب bold. نجح فحص Lean والفحص البنيوي والرندر.\n\n"
+            "طبقت مرحلة العرض النهائية قضبانا رأسية متصلة ومتوازية لكل نطاق فعال وخطا افقيا عند افتتاح الفرض وحده بلا اطارات. راجع تقرير continuous-fitch-audit.json. "
+            "ثبت العنوان التفسيري bold صريحا وثبت متن الشرح regular صريحا ومنع تسرب bold. نجح فحص Lean والفحص البنيوي وانشئ الرندر للفحص البصري.\n\n"
           )
           p=Path('review/CONTINUATION.md');t=p.read_text(encoding='utf-8')
-          marker='## تصحيح نطاقات Fitch وبولد الشروح في الباب الاول'
+          marker='## هندسة القضبان المتصلة في Fitch'
           if marker not in t:
               p.write_text(s+t,encoding='utf-8')
           Path('review/chapter-one-q2-q24-word.sha256.txt').write_text(
@@ -219,9 +227,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
+          git add review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Apply verified inline Fitch through proposition 24"
+            git commit -m "Apply continuous open Fitch rails through proposition 24"
             for attempt in 1 2 3; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
@@ -241,6 +249,7 @@ jobs:
             edits/r2-reviewed.docx
             review/chapter-one-q2-q12-explanations-verification.json
             review/chapter-one-q2-q24-inline-fitch-audit.json
+            review/continuous-fitch-audit.json
             review/q2-q24-render/
           if-no-files-found: warn
 
@@ -252,4 +261,5 @@ jobs:
             edits/r2-reviewed.docx
             review/chapter-one-q2-q12-explanations-verification.json
             review/chapter-one-q2-q24-inline-fitch-audit.json
+            review/continuous-fitch-audit.json
           if-no-files-found: error

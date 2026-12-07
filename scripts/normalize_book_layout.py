@@ -100,6 +100,10 @@ def align_original(p):
             prop(props(r,'rPr'),'rtl',RORDER,val='1')
 def fix_table(t,term_table=False,borderless=False):
     tp=props(t,'tblPr')
+    # Fitch geometry is maintained by its dedicated final renderer, never by table styling.
+    caption=tp.find(W+'tblCaption')
+    if caption is not None and caption.get(W+'val') in ('QabliFitch','MainFitchContinuous'):
+        return
     prop(tp,'bidiVisual',TORDER,val='1')
     prop(tp,'jc',TORDER,val='center')
     prop(tp,'tblInd',TORDER,w='0',type='dxa')
