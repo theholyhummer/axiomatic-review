@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# final repaired-state verification after 44 strict closures
 from pathlib import Path
 import json,sys
 ROOT=Path(__file__).resolve().parents[1]
