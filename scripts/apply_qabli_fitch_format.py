@@ -158,7 +158,12 @@ def candidate_lines(lines):
         elif kind=='strong':
             ck='strong'
         elif kind=='local':
-            ck='local'
+            anns=self_annotations(s)
+            plain_root=(
+              parent is None and not refs and
+              any(a=='فرض' or a.startswith('فرض لتعيين') for a in anns)
+            )
+            ck='root' if plain_root else 'local'
         elif n==lines[0]['n']:
             ck='root'
         else:
