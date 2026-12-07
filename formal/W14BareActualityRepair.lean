@@ -31,9 +31,8 @@ theorem complete_actuality_refutes_uniform_existential_need
     ¬ UniformExistentialNeed actual source target := by
   intro universalNeed
   obtain ⟨root, independent, _⟩ :=
-    WaslFasl.Q5CompleteGroundRepair.
-      complete_constitutive_ground_reaches_unconditioned_root
-        actual source target nonemptyTransfer complete
+    WaslFasl.Q5CompleteGroundRepair.complete_constitutive_ground_reaches_unconditioned_root
+      actual source target nonemptyTransfer complete
   obtain ⟨cause, _, edge⟩ := universalNeed root independent.1
   exact independent.2 cause edge
 
