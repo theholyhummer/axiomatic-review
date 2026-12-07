@@ -1,4 +1,4 @@
-name: Temporary complete Qabli Fitch rebuild v2
+name: Temporary complete Qabli Fitch rebuild v3
 on:
   push:
     branches: [main]
@@ -49,6 +49,7 @@ jobs:
                               f'temp/qabli-fitch-rebuild/render/page-{p:04d}'],check=True)
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: qabli-fitch-complete-rebuild
           path: temp/qabli-fitch-rebuild
