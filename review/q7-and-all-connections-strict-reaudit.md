@@ -1,3 +1,21 @@
+# تحديث حاكم بعد اغلاق الجذور
+
+هذا القسم ينسخ احكام الفتح التاريخية ادناه عند التعارض
+
+ق7.4 مغلقة في formal/Q74TotalAwarenessBridge.lean
+
+ق5 مغلقة في شق التسلسل بتمام القوام المنجز في formal/Q5CompleteGroundRepair.lean
+
+ق7.5 وق7.6 مغلقتان في formal/Q75Q76CompleteInherenceRepair.lean
+
+الوصل 14 مغلق على نفي الاحتياج السببي للفعلية بما هي فعلية في formal/W14BareActualityRepair.lean
+
+الوصل 14.7 مغلق على الحكم الامتناعي المصرح به في document:18451 في formal/W147JudgmentScopeRepair.lean
+
+الوصل 16 مغلق في formal/W16ExplanatoryNeedRepair.lean
+
+الحالة الصارمة بعد اعادة البناء 47 من 47 positive_closed وصفر blockers وصفر missing وصفر stale
+
 # اعادة التدقيق الصارم للقضية 7 ولجميع الوصول
 
 ## الحكم الحاكم
