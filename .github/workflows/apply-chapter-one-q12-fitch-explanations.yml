@@ -1,8 +1,9 @@
-name: Apply chapter-one explanations and inline Fitch through q24
+name: Enforce canonical Word formatting through q24
 on:
   push:
     branches: [main]
     paths:
+      - 'edits/r2-reviewed.docx'
       - '.github/workflows/apply-chapter-one-q12-fitch-explanations.yml'
       - 'AGENTS.md'
       - 'review/chapter-one-q2-q12-explanations.json'
