@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Trace uses of the original Q5 claim through connection proof references."""
 from pathlib import Path
-import csv,json,re\nfrom zipfile import ZipFile\nfrom xml.etree import ElementTree as ET
+import csv,json,re
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
 from collections import defaultdict,deque
 ROOT=Path(__file__).resolve().parents[1]
+DOCX=ROOT/"edits/r2-reviewed.docx"
+W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 PAR=ROOT/"data/paragraphs.jsonl"
 REF=ROOT/"data/dependencies/references.jsonl"
 INV=ROOT/"review/scope-inventory.tsv"
