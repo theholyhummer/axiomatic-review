@@ -1,0 +1,81 @@
+name: Repair chapter 2.5 governing logic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-chapter25-governing.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repair-chapter25-governing-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-commit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply governing chapter repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/repair_chapter25_governing.py scripts/check_chapter25_governing_repair.py
+          python3 scripts/repair_chapter25_governing.py
+
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          install_dir="$RUNNER_TEMP/lean"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$archive"
+          mkdir -p "$install_dir"
+          tar --zstd -xf "$archive" -C "$install_dir" --strip-components=1
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+
+      - name: Verify ledger corpus Lean and chapter gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c source/SHA256SUMS
+          python3 scripts/check_corpus.py source/r2.docx data
+          python3 - <<'PY'
+          import json,sys
+          from zipfile import ZipFile
+          sys.path.insert(0,'scripts')
+          from apply_verified_edits import DOCUMENT,apply_edits
+          edits=json.loads(open('edits/approved.json',encoding='utf-8').read())
+          with ZipFile('source/r2.docx') as z:
+              revised=apply_edits(z.read(DOCUMENT),edits)
+          assert revised and b'w:document' in revised
+          print('Verified approved ledger against preserved source Word XML.')
+          PY
+          python3 scripts/compile_review_ledger.py .
+          sh formal/check.sh | tee review/chapter25-governing-repair-lean.txt
+          python3 scripts/check_chapter25_final_gate.py edits/r2-reviewed.docx
+          python3 scripts/check_chapter25_governing_repair.py edits/r2-reviewed.docx
+
+      - name: Commit verified chapter repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add --             edits/approved.json edits/r2-reviewed.docx             review/chapter25-full-closure.md             review/chapter25-governing-repair-verification.json             review/chapter25-final-gate-verification.json             review/chapter25-governing-repair-lean.txt             review/CONTINUATION.md review/REVISION-PLAN.md review/accepted-edits.md             review/proof-steps.tsv review/scope-inventory.tsv
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Repair chapter 2.5 titles and objection logic"
+          git push origin HEAD:refs/heads/main
