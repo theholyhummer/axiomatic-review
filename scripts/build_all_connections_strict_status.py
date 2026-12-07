@@ -22,7 +22,6 @@ known={
  "31":["depends on open W30 for its pattern/necessity construction"],
  "31.5":["depends on open W26 W30 and W31"],
  "33":["depends on open W14 W22 and W26"],
- "12":["W12W34StrictReaudit.w12_classification_alone_allows_intrinsic_existence_potency","W12W34StrictReaudit.w12_classification_alone_allows_external_existence_potency"],
  "0":["UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality"],
  "10":["UniversalClaimRootBlockers.w10_realization_does_not_entail_first_hyle"],
  "11":["UniversalClaimRootBlockers.w11_existence_branch_requires_the_w10_bridge"],
@@ -32,6 +31,7 @@ known={
  "16":["UniversalClaimRootBlockers.w16_internal_hylomorphic_exclusion_does_not_exclude_external_ground"],
 }
 positive={
+ "12":["W12FullPremiseRepair.only_viable_existential_potency_is_appearance","W12FullPremiseRepair.intrinsic_existence_potency_is_blocked","W12FullPremiseRepair.external_existence_potency_is_blocked"],
  "21":["W21FullPremiseRepair.persistent_first_matter_from_w85_w9","W21FullPremiseRepair.achieved_act_removes_specific_readiness_not_base_capacity"],
  "22":["W22FullPremiseRepair.retained_first_matter_has_continuation_at_every_stage","W22FullPremiseRepair.retained_capacity_excludes_final_stop"],
  "20":["ConnectionTwentyFullClosure.fixed_profile_is_agent_independent","ConnectionTwentyFullClosure.agent_effect_must_be_mediated_by_profile_change"],
