@@ -55,6 +55,8 @@ MANUAL={
  '7C5872FA':[(1,6)],
  '2E74B083':[(17,26),(19,23)],
  '485417F9':[(28,34),(30,33)],
+ '76E3001C':[(2,7),(7,10)],
+ '76E3004F':[(7,8)],
 }
 
 def norm(s:str)->str:
@@ -125,7 +127,7 @@ def assumption_annotation_kind(s):
     strong_terms=(
       'فرض الخلف','هذا هو فرض الخلف','فرض الشق','فرض اختبار','فرض الاختبار',
       'فرض اختلال','فرض تحقق','فرض السلب','فرض النفي','فرض عدم','فرض مضاف',
-      'فرض مادة التناقض','فرض الفرع','فرض المعارض','نقيض المطلوب','خلف على'
+      'فرض مادة التناقض','فرض الفرع','فرض المعارض','فرض احد طرفي','فرض الطرف المقابل','نقيض المطلوب','خلف على'
     )
     if any(any(k in x for k in strong_terms) for x in anns):
         return 'strong'
@@ -163,8 +165,8 @@ def candidate_lines(lines):
         elif kind=='local':
             anns=self_annotations(s)
             plain_root=(
-              parent is None and not refs and
-              any(a=='فرض' or a.startswith('فرض ') for a in anns)
+              parent is None and
+              any(a=='فرض' or a.startswith('فرض لتعيين') or a.startswith('فرض مورد') for a in anns)
             )
             ck='root' if plain_root else 'local'
         elif n==lines[0]['n']:
