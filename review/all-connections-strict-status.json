@@ -222,11 +222,12 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "W6W85StrictReaudit.existence_of_first_matter_does_not_entail_unique_first"
+      "blockers": [],
+      "positive_evidence": [
+        "W85FullPremiseRepair.exactly_one_first_matter_from_full_premises",
+        "W85FullPremiseRepair.old_existence_countermodel_does_not_meet_full_classification"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "9",
@@ -239,11 +240,11 @@
       "missing_reply": 0,
       "stale_regress": 0,
       "coverage_complete": true,
-      "blockers": [
-        "depends on numerical uniqueness from open W8.5"
+      "blockers": [],
+      "positive_evidence": [
+        "ConnectionsEightFiveToTwelveClosure.W9.one_numerical_first_matter_persists_through_all_stages"
       ],
-      "positive_evidence": [],
-      "status": "blocked_or_dependency_open"
+      "status": "positive_closed"
     },
     {
       "connection": "10",
@@ -527,7 +528,7 @@
       "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W8.5/W9 numerical-first-hyle bridge and reopened Q7 terminal-bearer bridge",
+        "depends on reopened Q7 terminal-bearer bridge",
         "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
@@ -833,9 +834,9 @@
   ],
   "summary": {
     "connections": 47,
-    "blocked_or_dependency_open": 28,
+    "blocked_or_dependency_open": 26,
     "coverage_incomplete_without_known_blocker": 0,
-    "positive_closed": 5,
+    "positive_closed": 7,
     "positive_core_coverage_incomplete": 14,
     "coverage_complete_semantic_verdict_required": 0
   }
