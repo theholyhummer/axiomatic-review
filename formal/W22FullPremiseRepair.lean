@@ -34,8 +34,7 @@ theorem retained_first_matter_has_continuation_at_every_stage
   refine ⟨⟨m, hm, hall⟩, ?_⟩
   intro s
   exact
-    WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.
-      first_matter_has_no_intrinsic_blocking_limit (role (carrier s))
+    WaslFasl.W21FullPremiseRepair.first_role_has_unbounded_possibility (role (carrier s))
 
 def HasFinalStop {Stage Matter Form : Type}
     (carrier : Stage → Matter) (role : Matter → FirstMatterRole Form) : Prop :=
