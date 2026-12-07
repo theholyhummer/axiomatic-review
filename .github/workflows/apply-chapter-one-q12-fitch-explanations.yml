@@ -81,6 +81,8 @@ jobs:
           assert a['unresolved']==0 and a['crossing']==0
           assert a.get('scope_map_verified') is True
           assert a.get('scope_continuity_violations')==0
+          assert a.get('traditional_assumption_rule_verified') is True
+          assert a.get('scope_start_pids') and a.get('scope_member_pids')
           assert a['tables_created']==0 and a['remaining_fitch_tables_in_range']==0 and a['visible_text_preserved']
           assert a['bold_removed_from_proof_body']
           e=json.load(open('review/chapter-one-q2-q12-explanations-verification.json',encoding='utf-8'))
@@ -113,8 +115,23 @@ jobs:
                       jc=pr.find(W+'jc')
                       assert jc is not None and jc.get(W+'val')=='right'
                       pbd=pr.find(W+'pBdr')
+                      pidv=p.get(W14+'paraId')
+                      scope_starts=set(a.get('scope_start_pids',[]))
+                      scope_members=set(a.get('scope_member_pids',[]))
                       if pbd is not None:
-                          assert pbd.find(W+'top') is None and pbd.find(W+'bottom') is None, ('boxed Fitch border forbidden',p.get(W14+'paraId'),txt[:80])
+                          assert pbd.find(W+'top') is None, ('Fitch top border forbidden',pidv,txt[:80])
+                          assert pbd.find(W+'left') is None and pbd.find(W+'between') is None, ('Fitch box side forbidden',pidv,txt[:80])
+                          right=pbd.find(W+'right'); bottom=pbd.find(W+'bottom')
+                          if pidv in scope_members:
+                              assert right is not None, ('active Fitch scope lacks vertical rail',pidv,txt[:80])
+                          else:
+                              assert right is None, ('root line has stray Fitch rail',pidv,txt[:80])
+                          if pidv in scope_starts:
+                              assert bottom is not None, ('opening assumption lacks horizontal rule',pidv,txt[:80])
+                          else:
+                              assert bottom is None, ('horizontal Fitch rule outside opening assumption',pidv,txt[:80])
+                      else:
+                          assert pidv not in scope_members and pidv not in scope_starts, ('Fitch scope lacks paragraph border container',pidv,txt[:80])
                       for r in p.iter(W+'r'):
                           rp=r.find(W+'rPr')
                           if rp is None: continue
@@ -186,6 +203,7 @@ jobs:
             f"أضيفت {e['requested_sections']} وحدات تفسيرية مستقلة و{e['requested_footnotes']} حاشية وورد أصلية في القضايا ٢ إلى ١٢. "
             f"فك المولد جداول Fitch القديمة داخل الباب الاول حتى القضية ٢٤ ونسق {f['proof_groups']} مجموعة برهانية تضم {f['formatted_steps']} خطوة داخل الفقرات نفسها. "
             f"نجح scope_map_verified مع {f.get('nesting_repairs',0)} اصلاح تعشيش و{f.get('inline_scopes_suppressed',0)} فرض inline بلا قضيب فقري وصفر continuity violations. "
+            "وصار رسم Fitch تقليديا بقضيب عمودي وخط افقي تحت سطر الافتراض وحده بلا مربعات. "
             "ثبت العنوان التفسيري bold صريحا وثبت متن الشرح regular صريحا ومنع تسرب bold. نجح فحص Lean والفحص البنيوي والرندر.\n\n"
           )
           p=Path('review/CONTINUATION.md');t=p.read_text(encoding='utf-8')
