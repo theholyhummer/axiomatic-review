@@ -11,6 +11,13 @@ abbrev InfiniteInPossibility {Form : Type} (m : FirstMatterRole Form) : Prop :=
 abbrev UniqueFirst {Matter : Type} (firstMatter : Matter → Prop) : Prop :=
   WaslFasl.ConnectionsEightFiveToTwelveClosure.W85.UniqueFirst firstMatter
 
+theorem first_role_has_unbounded_possibility
+    {Form : Type} (m : FirstMatterRole Form) :
+    InfiniteInPossibility m := by
+  intro blocked
+  obtain ⟨form, admissible, rejected⟩ := blocked
+  exact rejected (m.acceptsEveryAdmissible form admissible)
+
 /-- W21 from the repaired W8.5/W9 material.  The bearer is the numerically
 unique first matter present at every stage; its basal capacity follows from
 the definition of first matter itself.  No terminal-bearer theorem from Q7 is
@@ -26,13 +33,11 @@ theorem persistent_first_matter_from_w85_w9
       ∀ s, carrier s = m ∧ InfiniteInPossibility (role (carrier s)) := by
   obtain ⟨m, hm, hunique⟩ := unique
   refine ⟨m, hm,
-    WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit
-      (role m), ?_⟩
+    first_role_has_unbounded_possibility (role m), ?_⟩
   intro s
   have hs : carrier s = m := hunique (carrier s) (atEveryStage s)
   exact ⟨hs,
-    WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.first_matter_has_no_intrinsic_blocking_limit
-      (role (carrier s))⟩
+    first_role_has_unbounded_possibility (role (carrier s))⟩
 
 /-- The same result factored through W9's persistence theorem explicitly. -/
 theorem w9_persistence_supplies_w21_bearer
@@ -50,8 +55,7 @@ theorem w9_persistence_supplies_w21_bearer
     intro s
     exact hunique (carrier s) (atEveryStage s)
   exact ⟨m, hm, hall,
-    WaslFasl.ConnectionsEightAndTwentyOneClosure.W8.
-      first_matter_has_no_intrinsic_blocking_limit (role m)⟩
+    first_role_has_unbounded_possibility (role m)⟩
 
 /-- Actualization of one determinate act can remove that act's specific
 readiness while the basal first-matter capacity remains. -/
