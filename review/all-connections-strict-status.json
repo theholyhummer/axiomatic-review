@@ -44,7 +44,7 @@
       "formal_mapped": 17,
       "missing_formal": 122,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
         "UniversalClaimRootBlockers.w0_appearance_does_not_entail_externality",
@@ -398,7 +398,7 @@
       "formal_mapped": 23,
       "missing_formal": 364,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
         "UniversalClaimRootBlockers.w147_realized_necessary_referent_remains_consistent",
@@ -630,11 +630,10 @@
       "formal_mapped": 0,
       "missing_formal": 180,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends centrally on open W12 W21 and W23 bridges",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+        "depends centrally on open W12 W21 and W23 bridges"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -665,11 +664,10 @@
       "formal_mapped": 0,
       "missing_formal": 195,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+        "depends on open W23 and W26 plus reopened Q7 terminal-bearer bridge"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -683,7 +681,7 @@
       "formal_mapped": 11,
       "missing_formal": 108,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
       "positive_evidence": [
@@ -701,11 +699,10 @@
       "formal_mapped": 0,
       "missing_formal": 192,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
         "depends on open W6 W23 W26 and reopened Q7 terminal-bearer bridge",
-        "open original Q5 regress claim is reference-reachable inside this scope",
         "uses the reopened Q7.5/Q7.6 terminal-bearer bridge"
       ],
       "positive_evidence": [],
@@ -720,11 +717,10 @@
       "formal_mapped": 0,
       "missing_formal": 91,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W6 and W26",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+        "depends on open W6 and W26"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -738,11 +734,10 @@
       "formal_mapped": 0,
       "missing_formal": 110,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W30 for its pattern/necessity construction",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+        "depends on open W30 for its pattern/necessity construction"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
@@ -774,7 +769,7 @@
       "formal_mapped": 0,
       "missing_formal": 129,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [],
       "positive_evidence": [
@@ -792,11 +787,10 @@
       "formal_mapped": 1,
       "missing_formal": 133,
       "missing_reply": 0,
-      "stale_regress": 1,
+      "stale_regress": 0,
       "coverage_complete": false,
       "blockers": [
-        "depends on open W6 W14 W22 and W26",
-        "open original Q5 regress claim is reference-reachable inside this scope"
+        "depends on open W6 W14 W22 and W26"
       ],
       "positive_evidence": [],
       "status": "blocked_or_dependency_open"
