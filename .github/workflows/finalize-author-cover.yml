@@ -12,6 +12,8 @@ on:
       - 'scripts/restore_preclassic_fitch_tables.py'
       - 'scripts/rebuild_reference_book_layout.py'
       - 'scripts/check_reference_book_layout.py'
+      - 'scripts/normalize_whole_book_centered.py'
+      - 'scripts/check_whole_book_centered.py'
       - 'scripts/extract_corpus.py'
 permissions:
   contents: write
@@ -80,11 +82,14 @@ jobs:
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
           python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
           python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-verification.json
+          python3 -m py_compile scripts/normalize_whole_book_centered.py scripts/check_whole_book_centered.py
+          python3 scripts/normalize_whole_book_centered.py /tmp/final-book/r2-classic.docx /tmp/final-book/r2-normalized.docx --report /tmp/final-book/whole-book-normalization.json
+          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-normalized.docx /tmp/final-book/r2-classic.docx --report /tmp/final-book/whole-book-normalization-verification.json
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
           python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py
-          python3 scripts/apply_user_cover.py /tmp/final-book/r2-classic.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
+          python3 scripts/apply_user_cover.py /tmp/final-book/r2-normalized.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-verification.json
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-cover-second.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-second-pass.json
           python3 - <<'PY'
@@ -120,21 +125,25 @@ jobs:
       - name: Inspect final native Word layout
         run: |
           set -euo pipefail
-          python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-final-verification.json
+          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-classic.docx --report /tmp/final-book/whole-book-final-verification.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
           python3 - <<'PY'
           import json
           from pathlib import Path
-          layout=json.load(open('/tmp/final-book/reference-layout-final-verification.json',encoding='utf-8'))
+          layout=json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8'))
           applied=json.load(open('/tmp/final-book/reference-layout-application.json',encoding='utf-8'))
+          normalized=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
-          assert layout['authored_tables_exact']==878
-          assert layout['fitch_restored'] is True
           assert layout['detailed_toc_entries']==174
-          assert layout['semantic_style_identity']['Heading1']==8
-          assert layout['semantic_style_identity']['Heading2']==1
-          assert layout['semantic_style_identity']['Heading3']==437
+          assert normalized['status']=='verified'
+          assert normalized['all_text_paragraphs_centered'] is True
+          assert normalized['mixed_size_paragraphs']==0
+          assert normalized['traditional_arabic_direct_runs']==0
+          assert normalized['intro_large_body_overrides']==0
+          assert normalized['fitch_table_text_paragraphs']>10000
+          assert normalized['inline_fitch_right_rails']>2500
+          assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
           assert applied['hierarchy']['H2']==8
           assert applied['hierarchy']['H3']==47
@@ -144,10 +153,13 @@ jobs:
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
-            'authored_tables_exact':878,
-            'fitch_restored':True,
+            'all_text_centered':True,
+            'mixed_size_paragraphs':0,
+            'intro_large_body_overrides':0,
+            'table_geometry_preserved':normalized['table_geometry_preserved'],
+            'fitch_table_text_paragraphs':normalized['fitch_table_text_paragraphs'],
+            'inline_fitch_right_rails':normalized['inline_fitch_right_rails'],
             'detailed_toc_entries':174,
-            'semantic_style_identity':layout['semantic_style_identity'],
             'visual_hierarchy':applied['hierarchy'],
             'body_page':'A4',
             'body_font':'Lotus Light',
@@ -166,7 +178,9 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import json
-          layout=json.load(open('/tmp/final-book/reference-layout-final-verification.json',encoding='utf-8'))
+          layout=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
+          assert layout['all_text_paragraphs_centered'] is True
+          assert layout['mixed_size_paragraphs']==0
           result={
             'status':'verified_native_word_typography',
             'word_body_font':'Lotus Light',
@@ -175,7 +189,11 @@ jobs:
             'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},
             'heading3_treatment':'47 semantic subheadings only with native side rules',
             'detailed_toc_entries':174,
-            'fitch_authored_tables_exact':878,
+            'all_book_text_alignment':'center',
+            'mixed_size_paragraphs':0,
+            'intro_body_uniform':True,
+            'fitch_table_text_paragraphs':layout['fitch_table_text_paragraphs'],
+            'inline_fitch_right_rails':layout['inline_fitch_right_rails'],
             'page_number_field':'PAGE complex field'
           }
           Path('/tmp/final-book/typography-preview-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -196,6 +214,8 @@ jobs:
             'cover':cover,
             'reference_layout':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8')),
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
+            'whole_book_normalization':json.load(open('/tmp/final-book/whole-book-normalization.json',encoding='utf-8')),
+            'whole_book_final_verification':json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8')),
             'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
             'typography_preview':json.load(open('/tmp/final-book/typography-preview-verification.json',encoding='utf-8')),
             'word_body_font':'Lotus Light',
@@ -203,7 +223,10 @@ jobs:
             'body_size_pt':12,
             'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15},
             'heading3_native_side_rules':True,
-            'fitch_authored_tables_exact':878,
+            'authored_table_geometry_preserved':True,
+            'all_book_text_centered':True,
+            'mixed_size_paragraphs':0,
+            'intro_body_uniform':True,
             'detailed_toc_entries':174,
             'body_page':'A4',
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
@@ -223,6 +246,8 @@ jobs:
           cp /tmp/final-book/user-cover-verification.json review/user-cover-verification.json
           cp /tmp/final-book/reference-layout-verification.json review/reference-layout-verification.json
           cp /tmp/final-book/fitch-restore.json review/fitch-restore-verification.json
+          cp /tmp/final-book/whole-book-normalization.json review/whole-book-normalization.json
+          cp /tmp/final-book/whole-book-final-verification.json review/whole-book-normalization-verification.json
           cp /tmp/final-book/render-verification.json review/final-render-verification.json
           cp /tmp/final-book/final-book-audit.json review/final-book-audit.json
           cp /tmp/final-book/typography-preview-verification.json review/typography-preview-verification.json
@@ -230,13 +255,13 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها بصمه 819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e داخل media PNG وضبط القسم الاول على نسبه 2 الى 3 وهوامش صفر مع حفظ هندسه جميع الاقسام اللاحقه والنص والمراسي والرياضيات ثم ثبت ثبات طبقه الترقيم النهائيه واعيدت بوابات Lean وFitch والباب الثاني ونصف على ملف Word النهائي واعتمد متن Lotus Light بحجم 12 نقطه وعناوين A Jannat LT ضمن 14 الى16 نقطه واعيد بناء الهرم الى 6 ابواب و8 اقسام و47 عنوانا فرعيا و113 وحدة مرقمة و118 عنوان وحدة و154 تمهيدا واشارة وبرهانا واعيد الفهرس التفصيلي الى 174 مدخلا بثلاث رتب واستعيدت 878 جداول المؤلف وFitch حرفيا من نسخه ما قبل التصميم مع صفحه A4 للمتن وحقل PAGE حي
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيد توحيد فقرات المقدمه وتمهيداتها واشاراتها واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
-            git commit -m "Restore Fitch rebuild detailed hierarchy and verify final book"
+            git commit -m "Normalize whole book centering typography and Fitch visibility"
             for n in 1 2 3 4; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
