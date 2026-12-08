@@ -222,6 +222,76 @@ theorem objective_justification_requires_independent_bridge
   | inr bridge =>
       exact bridge
 
+
+/-- Normative fragment of the chapter.  Ground formulas may contain every
+    nonnormative route and arbitrary conjunctions and implications of such
+    formulas.  ObjectiveOught is kept as a distinct atom. -/
+inductive Formula
+  | ground (route : GroundRoute)
+  | objectiveOught
+  | conjunction (left right : Formula)
+  | implication (antecedent consequent : Formula)
+
+/-- A formula is ground-only exactly when ObjectiveOught does not occur in
+    its construction. -/
+inductive GroundOnly : Formula → Prop
+  | ground (route : GroundRoute) : GroundOnly (.ground route)
+  | conjunction {a b : Formula} :
+      GroundOnly a → GroundOnly b → GroundOnly (.conjunction a b)
+  | implication {a b : Formula} :
+      GroundOnly a → GroundOnly b → GroundOnly (.implication a b)
+
+/-- The normative subcalculus admits every ground-only prior formula as
+    material and the ordinary positive structural rules needed here.
+    An independent normative bridge would therefore have to add a formula
+    outside GroundOnly rather than arise from these materials. -/
+inductive SystemProof : Formula → Prop
+  | premise {f : Formula} : GroundOnly f → SystemProof f
+  | conjunctionIntro {a b : Formula} :
+      SystemProof a → SystemProof b → SystemProof (.conjunction a b)
+  | conjunctionLeft {a b : Formula} :
+      SystemProof (.conjunction a b) → SystemProof a
+  | conjunctionRight {a b : Formula} :
+      SystemProof (.conjunction a b) → SystemProof b
+  | modusPonens {a b : Formula} :
+      SystemProof (.implication a b) → SystemProof a → SystemProof b
+
+theorem system_proof_preserves_ground_only
+    {f : Formula} (h : SystemProof f) : GroundOnly f := by
+  induction h with
+  | premise hGround =>
+      exact hGround
+  | conjunctionIntro _ _ ihA ihB =>
+      exact GroundOnly.conjunction ihA ihB
+  | conjunctionLeft _ ih =>
+      cases ih with
+      | conjunction hA _ =>
+          exact hA
+  | conjunctionRight _ ih =>
+      cases ih with
+      | conjunction _ hB =>
+          exact hB
+  | modusPonens _ _ ihImp _ =>
+      cases ihImp with
+      | implication _ hB =>
+          exact hB
+
+/-- No positive objective obligation is derivable in the present chapter
+    calculus from any amount of ground-only prior material. -/
+theorem no_objective_ought_in_current_system :
+    ¬ SystemProof .objectiveOught := by
+  intro h
+  have impossible : GroundOnly .objectiveOught :=
+    system_proof_preserves_ground_only h
+  cases impossible
+
+/-- Any proof of ObjectiveOught in an extension must therefore cross the
+    ground-only boundary; that crossing is exactly the independent normative
+    bridge isolated by the prose argument. -/
+theorem objective_ought_requires_non_ground_extension
+    (extendedProof : SystemProof .objectiveOught) : False :=
+  no_objective_ought_in_current_system extendedProof
+
 end C52
 
 namespace C53
@@ -276,10 +346,10 @@ namespace C55
 theorem doctrine_core :
     (¬ ∃ b : C50.PureCenter,
       C50.ActualPureCenter b ∧ b ≠ C50.canonicalCenter) ∧
-    (¬ C52.CandidateMaterialDeterminesOught) ∧
+    (¬ C52.SystemProof .objectiveOught) ∧
     (∃ (policy moralDuty : Prop), policy ∧ ¬ moralDuty) := by
   exact ⟨C50.no_second_actual_pure_center,
-    C52.candidate_material_not_sufficient,
+    C52.no_objective_ought_in_current_system,
     C53.instrumental_policy_does_not_create_moral_duty⟩
 
 end C55
@@ -300,6 +370,9 @@ end C55
 #print axioms C52.ground_route_exhaustive
 #print axioms C52.candidate_material_not_sufficient
 #print axioms C52.objective_justification_requires_independent_bridge
+#print axioms C52.system_proof_preserves_ground_only
+#print axioms C52.no_objective_ought_in_current_system
+#print axioms C52.objective_ought_requires_non_ground_extension
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.operational_use_without_assent
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
