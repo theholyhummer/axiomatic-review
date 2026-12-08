@@ -15,6 +15,9 @@ M2=ROOT/'review/wasl-twenty-to-thirtyfive-explanatory.json'
 SECTIONS=ROOT/'data/sections.jsonl'
 PARAS=ROOT/'data/paragraphs.jsonl'
 MAP={'9':13,'10':14,'11':15,'12':16,'12.4':17,'12.5':18,'13':19,'14':20,'14.5':21,'14.7':22,'15':23,'16':24,'17':25,'18':26,'19':27,'20':28,'21':29,'21.5':30,'22':31,'23':32,'24':33,'25':34,'26':35,'27':36,'27.5':37,'28':38,'29':39,'30':40,'31':41,'31.5':42,'32':43,'33':44,'34':45,'35':46}
+# Authorial guidance is dynamic rather than a repeated 1+1 template.
+# P = prelude only, C = clarification only, B = both, N = no added guidance.
+GUIDANCE={13:'B',14:'P',15:'N',16:'C',17:'P',18:'N',19:'C',20:'B',21:'N',22:'P',23:'C',24:'B',25:'N',26:'C',27:'P',28:'N',29:'C',30:'P',31:'B',32:'N',33:'C',34:'P',35:'B',36:'N',37:'C',38:'P',39:'N',40:'C',41:'P',42:'N',43:'B',44:'C',45:'P',46:'B'}
 
 def source_boundaries():
     sections=[json.loads(x) for x in SECTIONS.read_text(encoding='utf-8').splitlines() if x.strip()]
@@ -94,22 +97,27 @@ def main():
             assert parent is body,(pidv,parent.tag)
             body.remove(p);ids.pop(pidv,None)
         def place_guidance_end(legacy,s,title_src,body_src,prelude_paras):
-            canonical=MAP[str(legacy)];_,hi=bounds[str(legacy)]
+            canonical=MAP[str(legacy)];policy=GUIDANCE[canonical];_,hi=bounds[str(legacy)]
             tid=s['title_id'];bid=s.get('body_id') or f'{int(tid,16)+1:08X}'
             ctid=s.get('clarification_title_id') or f'{int(tid,16)+2:08X}'
             cbid=s.get('clarification_body_id') or f'{int(tid,16)+3:08X}'
             clar_paras=expanded_clarification(s,canonical)
             prelude_ids=[bid]+[f'{int(bid,16)+j:08X}' for j in range(1,len(prelude_paras))]
             clar_ids=[cbid]+[f'{int(cbid,16)+j:08X}' for j in range(1,len(clar_paras))]
+            # Remove every older generated guidance paragraph first.  Selected
+            # units are then reinserted in the exact connection boundary.
             for old in [tid,*prelude_ids,ctid,*clar_ids]:remove_direct_or_descendant(old)
-            at=direct_index_for_pid(hi)
-            hp=make_para_like(title_src,tid,'تمهيد',True);body.insert(at,hp);at+=1;ids[tid]=hp
-            for pidv,value in zip(prelude_ids,prelude_paras):
-                bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp
-            cp=make_para_like(title_src,ctid,'إشارة - توضيح',True);body.insert(at,cp);at+=1;ids[ctid]=cp
-            for pidv,value in zip(clar_ids,clar_paras):
-                bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp
-            return tid,prelude_ids,ctid,clar_ids,clar_paras,hi
+            at=direct_index_for_pid(hi);out_pre=[];out_clar=[]
+            out_tid=None;out_ctid=None
+            if policy in {'P','B'}:
+                hp=make_para_like(title_src,tid,'تمهيد',True);body.insert(at,hp);at+=1;ids[tid]=hp;out_tid=tid
+                for pidv,value in zip(prelude_ids,prelude_paras):
+                    bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp;out_pre.append(pidv)
+            if policy in {'C','B'}:
+                cp=make_para_like(title_src,ctid,'إشارة - توضيح',True);body.insert(at,cp);at+=1;ids[ctid]=cp;out_ctid=ctid
+                for pidv,value in zip(clar_ids,clar_paras):
+                    bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp;out_clar.append(pidv)
+            return out_tid,out_pre,out_ctid,out_clar,(clar_paras if policy in {'C','B'} else []),hi,policy
         # The established editorial convention places the complete guidance block
         # at the connection boundary after proof and objections, immediately
         # before the next connection heading.  Prelude and clarification remain
@@ -121,16 +129,16 @@ def main():
            'clarification_body_id':f'{base+2:08X}',
            'body':r['prelude_paras'][0],
            'clarification_paras':r['clarification_paras']}
-        tid,pids,ctid,cbids,paras,hi=place_guidance_end('9',s,title,prelude_body,list(r['prelude_paras']))
-        changed.append({'legacy':'9','canonical':13,'prelude_id':tid,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras),'whole_guidance_at_connection_end':True})
+        tid,pids,ctid,cbids,paras,hi,policy=place_guidance_end('9',s,title,prelude_body,list(r['prelude_paras']))
+        changed.append({'legacy':'9','canonical':13,'policy':policy,'prelude_id':tid,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras)})
         for s in later:
             legacy=str(s['wasl']);tid=s['title_id'];bid=s['body_id']
             title=ids[tid];prelude_body=ids[bid]
             assert text(title) in {'تمهيد واشارة','تمهيد وإشارة','تمهيد'}
             removed_notes.extend(remove_note_ref(prelude_body,fnroot))
             prelude_paras=list(s.get('prelude_paras') or [s['body']])
-            tid2,pids,ctid,cbids,paras,hi=place_guidance_end(legacy,s,title,prelude_body,prelude_paras)
-            changed.append({'legacy':legacy,'canonical':MAP[legacy],'prelude_id':tid2,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras),'whole_guidance_at_connection_end':True})
+            tid2,pids,ctid,cbids,paras,hi,policy=place_guidance_end(legacy,s,title,prelude_body,prelude_paras)
+            changed.append({'legacy':legacy,'canonical':MAP[legacy],'policy':policy,'prelude_id':tid2,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras)})
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
@@ -139,8 +147,12 @@ def main():
                 data=xml if info.filename==DOC else fnxml if info.filename==FN else z.read(info.filename)
                 out.writestr(copy(info),data)
     with ZipFile(a.output) as z:assert z.testzip() is None
-    report={'status':'split','canonical_connections':list(range(13,47)),'connections':len(changed),
-      'merged_titles_remaining':0,'separate_preludes':len(changed),'separate_clarifications':len(changed),'clarifications_at_connection_end':len(changed),'preludes_at_connection_end':len(changed),'whole_guidance_at_connection_end':len(changed),
+    report={'status':'dynamic_guidance','canonical_connections':list(range(13,47)),'connections':len(changed),
+      'merged_titles_remaining':0,
+      'prelude_connections':sum(x['policy'] in {'P','B'} for x in changed),
+      'clarification_connections':sum(x['policy'] in {'C','B'} for x in changed),
+      'both_connections':sum(x['policy']=='B' for x in changed),
+      'no_guidance_connections':sum(x['policy']=='N' for x in changed),
       'clarification_paragraphs':sum(x['clarification_paragraphs'] for x in changed),
       'removed_obsolete_guidance_footnotes':len(set(removed_notes)),'records':changed,
       'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
