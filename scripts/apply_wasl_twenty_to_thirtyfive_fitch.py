@@ -18,8 +18,8 @@ _original_repair=base.repair_scope_map
 def repair_scope_map(lines,intervals,meta):
     intervals,meta=_original_repair(lines,intervals,meta)
     numbers={x['n'] for x in lines}
-    texts=' '.join(x['text'] for x in lines[:6])
-    if 47 in numbers and 'نموذجا تجريبيا' in texts and 'الاعتبار عملي' in texts:
+    texts=' '.join(x['text'] for x in lines[:4])
+    if 47 in numbers and 'نموذجا تجريبيا' in texts:
         replacements={(10,41):(10,12),(22,46):(22,29),(29,46):(29,32)}
         changed=[]
         patched=[]
