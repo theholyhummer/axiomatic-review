@@ -21,6 +21,26 @@ def para_id(node):
     if node.tag==W+"p":return node.get(W14+"paraId")
     return None
 
+def style_id(node):
+    if node.tag!=W+"p":return None
+    x=node.find(W+"pPr/"+W+"pStyle")
+    return x.get(W+"val") if x is not None else None
+
+def page_break():
+    p=E.Element(W+"p");r=E.SubElement(p,W+"r");br=E.SubElement(r,W+"br");br.set(W+"type","page");return p
+
+def compact_toc(toc):
+    x=deepcopy(toc)
+    content=x.find(W+"sdtContent")
+    if content is None:return x
+    kept=0
+    for child in list(content):
+        if child.tag==W+"p" and kept<24:
+            kept+=1
+            continue
+        content.remove(child)
+    return x
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("input",type=Path);ap.add_argument("output",type=Path)
     a=ap.parse_args()
@@ -29,18 +49,17 @@ def main():
         cover=children[0]
         toc=next((x for x in children if is_toc(x)),None)
         assert toc is not None
+        toc_small=compact_toc(toc)
         paradox_idx=next(i for i,x in enumerate(children) if para_id(x)==PARADOX_PID)
         diagram=next((x for x in children[paradox_idx+1:paradox_idx+5] if x.tag==W+"sdt" and (lambda t:t is not None and t.get(W+"val")==DIAGRAM_TAG)(x.find(W+"sdtPr/"+W+"tag"))),None)
         assert diagram is not None
-        # Body sample: first normal text after the native TOC.
-        toc_idx=children.index(toc)
-        sample=[]
-        for x in children[toc_idx+1:]:
-            if x.tag==W+"sectPr":continue
-            sample.append(x)
-            if len(sample)>=28:break
+        # Explicit Heading3 sample plus a small amount of surrounding body text.
+        h3_idx=next(i for i,x in enumerate(children) if style_id(x)=="Heading3")
+        h3_sample=[]
+        for x in children[h3_idx:h3_idx+10]:
+            if x.tag!=W+"sectPr":h3_sample.append(x)
         terminal=next(x for x in reversed(children) if x.tag==W+"sectPr")
-        kept=[cover,toc]+sample+[children[paradox_idx],diagram,terminal]
+        kept=[cover,page_break(),toc_small,page_break()]+h3_sample+[page_break(),children[paradox_idx],diagram,terminal]
         newbody=E.Element(W+"body")
         for x in kept:newbody.append(deepcopy(x))
         root.replace(body,newbody)
@@ -73,5 +92,5 @@ def main():
                 elif info.filename==DOC_RELS:data=relxml
                 else:data=z.read(info.filename)
                 out.writestr(copy(info),data)
-    print({"preview_nodes":len(kept),"has_toc":True,"has_paradox_diagram":True,"pruned_media":len(removed_media)})
+    print({"preview_nodes":len(kept),"toc_rows":24,"has_heading3_sample":True,"has_paradox_diagram":True,"pruned_media":len(removed_media)})
 if __name__=="__main__":main()
