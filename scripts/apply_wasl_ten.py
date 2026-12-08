@@ -44,6 +44,18 @@ def paragraph(pid,text,heading):
     f.sub(rp,'color',val='000000');f.sub(rp,'sz',val=36 if heading else 32);f.sub(rp,'szCs',val=36 if heading else 32);f.sub(rp,'rtl',val=1)
     f.sub(r,'t').text=text
     return p
+def section_items(s):
+    base=int(s['id'],16)
+    if 'prelude_paras' in s:
+        items=[(s['id'],s['title'],True)]
+        items += [(f'{base+j:08X}',v,False) for j,v in enumerate(s['prelude_paras'],1)]
+        items.append((s['clarification_title_id'],s['clarification_title'],True))
+        # Preserve the original paragraph IDs for the clarification prose.
+        offset=1+len(s['prelude_paras'])
+        items += [(f'{base+offset+j:08X}',v,False) for j,v in enumerate(s['clarification_paras'])]
+        return items
+    return [(s['id'],s['title'],True)]+[(f'{base+j:08X}',v,False) for j,v in enumerate(s['paras'],1)]
+
 def active_edges(c):
     return {E.QName(x).localname for x in c.find(W+'tcPr/'+W+'tcBorders') if x.get(W+'val')=='single'}
 def process(root,manifest):
@@ -60,8 +72,7 @@ def process(root,manifest):
     allps={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
     new_ids=set()
     for s in manifest['sections']:
-        new_ids.add(s['id'])
-        new_ids.update(f'{int(s["id"],16)+j:08X}' for j in range(1,len(s['paras'])+1))
+        new_ids.update(pid for pid,_,_ in section_items(s))
     before=[x for x in f.signature(root) if x[0] not in new_ids]
     math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
     sections_before=[E.tostring(x) for x in root.iter(W+'sectPr')]
@@ -120,7 +131,7 @@ def process(root,manifest):
     inserted=[]
     by={p.get(P):p for p in b if p.tag==W+'p' and p.get(P)}
     for s in manifest['sections']:
-        items=[(s['id'],s['title'],True)]+[(f'{int(s["id"],16)+j:08X}',text,False) for j,text in enumerate(s['paras'],1)]
+        items=section_items(s)
         exists=[pid in by for pid,_,_ in items]
         assert all(exists) or not any(exists),(s['wasl'],'partial notice')
         if all(exists):
