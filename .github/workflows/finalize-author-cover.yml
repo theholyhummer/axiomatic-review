@@ -179,6 +179,12 @@ jobs:
           applied=json.load(open('/tmp/final-book/reference-layout-application.json',encoding='utf-8'))
           normalized=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
+          ethics=json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8'))
+          assert ethics['status']=='verified_derived_ethics_connections'
+          assert ethics['chapter_axioms']==0
+          assert ethics['fitch_scopes']>=10 and ethics['fitch_rows']>0,ethics
+          assert ethics['objection_bold_paragraphs']==0,ethics
+          assert ethics['guidance_complete'] is True,ethics
           assert layout['status']=='verified'
           assert layout['detailed_toc_entries']>=180,layout['detailed_toc_entries']
           assert normalized['status']=='verified'
