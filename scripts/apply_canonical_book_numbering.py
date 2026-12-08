@@ -398,6 +398,8 @@ def main():
 
     # Target-aware references preserve target paragraph identity even when
     # canonical syntax changes kind, such as old "مبرهنة 1" naming a connection.
+    local_theorem_first=current_by_pid[theorem_zero_pid]["index"]
+    local_theorem_last=current_by_pid[historic[theorem_old_ids[-1]]]["index"]
     global_def_pids=set(def_pid_new)
     # Major named-unit references are fully handled by full_patterns above
     # with label-only replacement including attached Arabic clitics. Keep the
@@ -406,6 +408,12 @@ def main():
     for ref in refs:
         kind=ref.get("kind")
         if kind not in graph_kinds:continue
+        loc=ref["source_paragraph"]
+        prow=para.get(loc,{})
+        if kind=="theorem" and legacy_theorem_mode and prow.get("part")==DOC and local_theorem_first<=prow.get("index",0)<=local_theorem_last:
+            # The dedicated local-theorem pass below owns this historical
+            # sequence and its intra-sequence references.
+            continue
         ids=list(ref.get("targets") or [])
         candidates=list(ref.get("candidates") or [])
         chosen=None
@@ -422,7 +430,7 @@ def main():
                 if mapped and len({target_new[x] for x in mapped})==1:chosen=mapped[0]
         if not chosen or chosen not in target_new:continue
         new=target_new[chosen];tk=target_kind.get(chosen)
-        loc=ref["source_paragraph"];raw=ref["raw"];a0,b0=ref["span"]
+        raw=ref["raw"];a0,b0=ref["span"]
         if kind=="short_proposition" and tk=="proposition":
             old=str(ref.get("label"))
             if old.startswith("-"):
