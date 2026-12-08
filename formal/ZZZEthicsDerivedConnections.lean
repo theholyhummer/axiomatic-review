@@ -11,16 +11,12 @@ namespace C47
 def TransferValid {W : Type} (materials conclusion : W → Prop) : Prop :=
   ∀ w, materials w → conclusion w
 
-theorem transfer_valid_iff_no_counterexample
-    {W : Type} (materials conclusion : W → Prop) :
-    TransferValid materials conclusion ↔
-      ¬ ∃ w, materials w ∧ ¬ conclusion w := by
-  constructor
-  · intro h ⟨w, hm, hn⟩
-    exact hn (h w hm)
-  · intro h w hm
-    by_contra hn
-    exact h ⟨w, hm, hn⟩
+theorem valid_transfer_has_no_counterexample
+    {W : Type} (materials conclusion : W → Prop)
+    (h : TransferValid materials conclusion) :
+    ¬ ∃ w, materials w ∧ ¬ conclusion w := by
+  rintro ⟨w, hm, hn⟩
+  exact hn (h w hm)
 
 theorem counterexample_refutes_transfer
     {W : Type} (materials conclusion : W → Prop)
@@ -473,7 +469,7 @@ theorem doctrine_core
 
 end C55
 
-#print axioms C47.transfer_valid_iff_no_counterexample
+#print axioms C47.valid_transfer_has_no_counterexample
 #print axioms C47.counterexample_refutes_transfer
 #print axioms C47.identity_transfer
 #print axioms C47.strengthened_material_can_close_transfer
