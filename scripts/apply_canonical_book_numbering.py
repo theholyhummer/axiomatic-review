@@ -47,6 +47,12 @@ ORDINALS={
 LEAF_LITERAL={W+"tab":"\t",W+"br":"\n",W+"cr":"\n",W+"noBreakHyphen":"‑",W+"softHyphen":"\u00ad"}
 NUM_RE=re.compile(r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")
 ORD_RE=re.compile(r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)")
+DIAC=r"[\u064b-\u065f\u0670]*"
+ANY_LABEL_RE=re.compile(
+    rf"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−ـ]\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?|"
+    rf"[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?|"
+    rf"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?){DIAC})"
+)
 
 def load_jsonl(path):
     with Path(path).open(encoding="utf-8") as f:
@@ -158,6 +164,12 @@ def replace_label_in_raw(raw,old,new):
     leading=token[:len(token)-len(token.lstrip())]
     return raw[:m.start()]+leading+ar(new)+raw[m.end():]
 
+def replace_any_label_in_raw(raw,new):
+    found=list(ANY_LABEL_RE.finditer(raw))
+    assert found,(raw,new)
+    m=found[-1]
+    return raw[:m.start()]+ar(new)+raw[m.end():],m.span()
+
 def old_para_ids():
     rows=load_jsonl(ROOT/"data/paragraphs.jsonl")
     return {r["id"]:r.get("para_id") for r in rows if r.get("part")=="word/document.xml"}
@@ -238,7 +250,9 @@ def main():
       "document:01398","document:01408","document:01422","document:01436","document:01448","document:01462",
       "document:01472","document:01484"
     ]
-    theorem_pid_new={historic[k]:i for i,k in enumerate(theorem_old_ids) if historic.get(k)}
+    theorem_zero_pid="1F41607B"
+    theorem_pid_new={theorem_zero_pid:0}
+    theorem_pid_new.update({historic[k]:i+1 for i,k in enumerate(theorem_old_ids) if historic.get(k)})
     first_theorem_row=current_by_pid.get(historic.get(theorem_old_ids[0]))
     legacy_theorem_mode=bool(first_theorem_row and re.match(
         r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*[-−]\s*[0-9٠-٩۰-۹]+",
@@ -250,6 +264,9 @@ def main():
             target_new[n["id"]]=def_pid_new[pid];target_kind[n["id"]]="global_definition"
         if pid in theorem_pid_new and n.get("kind")=="theorem":
             target_new[n["id"]]=theorem_pid_new[pid];target_kind[n["id"]]="preliminary_theorem"
+        if pid in {"66453E4D","6B23A47B"} and n.get("kind")=="corollary":
+            target_new[n["id"]]={"66453E4D":0,"6B23A47B":1}[pid]
+            target_kind[n["id"]]="connection7_corollary"
 
     edits=defaultdict(list)
     change_log=[]
@@ -273,17 +290,17 @@ def main():
 
     # Chapters: old 2.5 -> 3, old 3 -> 4. Apply to every explicit chapter mention.
     chapter_patterns=[
-      (re.compile(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*(?:[.,٫])\s*[٥5])"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث"),
-      (re.compile(r"(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع"),
+      (re.compile(rf"(?:الباب|باب){DIAC}\s+(?:الثاني{DIAC}\s+ونصف|[٢2]\s*ونصف|[٢2]\s*(?:[.,٫])\s*[٥5])"),lambda m:("الباب " if fold_word(m.group()).startswith("الباب") else "باب ")+"الثالث"),
+      (re.compile(rf"(?:الباب|باب){DIAC}\s+(?:الثالث{DIAC}|٣|3)(?![0-9٠-٩])"),lambda m:("الباب " if fold_word(m.group()).startswith("الباب") else "باب ")+"الرابع"),
     ]
 
     # Unambiguous full-name references across all document and note parts.
     full_patterns=[
-      ("preliminary",re.compile(r"قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("proposition",re.compile(r"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("connection",re.compile(r"(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("dialectical_obligation",re.compile(r"(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)")),
-      ("paradox",re.compile(r"(?:التناقض|تناقض)\s+(?P<label>صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?|[0-9٠-٩۰-۹]+)")),
+      ("preliminary",re.compile(rf"قبلي{DIAC}\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("proposition",re.compile(rf"(?:القضي[ةه]|قضي[ةه]){DIAC}\s*(?P<label>[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("connection",re.compile(rf"(?:الوصل|وصل){DIAC}\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه){DIAC}\s*)?(?P<label>[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("dialectical_obligation",re.compile(rf"(?:إلزام|الزام|الإلزام|الالزام){DIAC}\s*(?P<label>[0-9٠-٩۰-۹]+)")),
+      ("paradox",re.compile(rf"(?:التناقض|تناقض){DIAC}\s+(?P<label>(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?){DIAC}|[0-9٠-٩۰-۹]+)")),
     ]
     # Direct plural citations are not represented as named-unit nodes in the
     # dependency graph. Rewrite only compact numeric lists/ranges immediately
@@ -313,9 +330,10 @@ def main():
                     old=norm_label(m.group("label"))
                     if old not in mapping:continue
                     new=mapping[old]
-                    # Keep grammar outside the unit phrase but normalize the named-unit form.
-                    repl=canonical_prefix(kind,new)
-                    add(r["id"],m.start(),m.end(),repl,f"{kind}-full-reference")
+                    # Replace the label token only. This preserves attached
+                    # Arabic prepositions and grammatical/diacritic material.
+                    a,b=m.span("label")
+                    add(r["id"],a,b,ar(new),f"{kind}-full-reference")
             for kind,pat in plural_patterns:
                 mapping=series_maps[kind]
                 for pm in pat.finditer(text):
@@ -362,19 +380,27 @@ def main():
         star="*" if "*" in mr.group() else ""
         add(loc,mr.start(),mr.end(),f"تعريف {ar(new)}{star}","global-definition-heading")
 
-    # Negative-to-positive internal theorem sequence in historical preliminary zero.
-    for oldid,new in zip(theorem_old_ids,range(len(theorem_old_ids))):
+    # Canonical local theorem sequence by actual declaration order:
+    # existing theorem zero first, then historical -6..-1, then 1..20.
+    zero_row=current_by_pid.get(theorem_zero_pid)
+    assert zero_row,(theorem_zero_pid,"missing theorem zero")
+    zm=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?:صفر|[٠0])",zero_row["text"])
+    assert zm,(theorem_zero_pid,zero_row["text"][:100])
+    add(zero_row["id"],zm.start(),zm.end(),"المبرهنة ٠","preliminary-theorem-heading-zero")
+    for oldid,new in zip(theorem_old_ids,range(1,len(theorem_old_ids)+1)):
         row=current_by_pid.get(historic.get(oldid))
         assert row,(oldid,historic.get(oldid))
         mr=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*[-−]?[0-9٠-٩۰-۹]+",row["text"])
         assert mr,(oldid,row["text"][:100])
         add(row["id"],mr.start(),mr.end(),f"المبرهنة {ar(new)}","preliminary-theorem-heading")
 
-    # Target-aware shorthand / theorem / definition references.
+    # Target-aware references preserve target paragraph identity even when
+    # canonical syntax changes kind, such as old "مبرهنة 1" naming a connection.
     global_def_pids=set(def_pid_new)
+    graph_kinds={"short_proposition","theorem","definition","short_definition","preliminary","proposition","connection","paradox","corollary"}
     for ref in refs:
         kind=ref.get("kind")
-        if kind not in {"short_proposition","theorem","definition","short_definition"}:continue
+        if kind not in graph_kinds:continue
         ids=list(ref.get("targets") or [])
         candidates=list(ref.get("candidates") or [])
         chosen=None
@@ -385,36 +411,53 @@ def main():
             if mapped and len({target_new[x] for x in mapped})==1 and len(mapped)==len(candidates):
                 chosen=mapped[0]
             elif kind=="definition" and mapped:
-                # Full "definition N" convention denotes the chapter-one catalogue
-                # unless explicitly qualified to another scope.
                 globals_=[x for x in mapped if node_by_id[x].get("word_para_id") in global_def_pids]
                 if len(globals_)==1:chosen=globals_[0]
             elif kind=="short_definition":
-                # T12 duplicate diagnostic line is an alias of the same formal definition.
                 if mapped and len({target_new[x] for x in mapped})==1:chosen=mapped[0]
         if not chosen or chosen not in target_new:continue
-        old=str(ref.get("label"));new=target_new[chosen]
-        if old==str(new):continue
-        loc=ref["source_paragraph"];raw=ref["raw"]
-        try:newraw=replace_label_in_raw(raw,old,new)
+        new=target_new[chosen];tk=target_kind.get(chosen)
+        loc=ref["source_paragraph"];raw=ref["raw"];a0,b0=ref["span"]
+        if kind=="short_proposition" and tk=="proposition":
+            add(loc,a0,b0,f"القضية {ar(new)}","graph-reference:short-proposition-to-major")
+            continue
+        if kind=="theorem" and tk=="connection":
+            folded=fold_word(raw).lstrip()
+            if folded.startswith("بالمبرهنه") or folded.startswith("بمبرهنه"):
+                repl=f"بالوصل {ar(new)}"
+            elif folded.startswith("للمبرهنه") or folded.startswith("لمبرهنه"):
+                repl=f"للوصل {ar(new)}"
+            else:
+                repl=f"الوصل {ar(new)}"
+            add(loc,a0,b0,repl,"graph-reference:theorem-to-connection")
+            continue
+        if kind=="corollary" and tk=="connection7_corollary":
+            suffix=")" if raw.rstrip().endswith(")") else ""
+            repl=f"لازمة {ar(new)} من الوصل {ar(series_maps['connection']['7'])}{suffix}"
+            add(loc,a0,b0,repl,"graph-reference:corollary-qualified")
+            continue
+        # Major named units and mapped definition/theorem labels retain the
+        # surrounding syntax; only the address token changes.
+        try:
+            _,(ra,rb)=replace_any_label_in_raw(raw,new)
         except AssertionError:
             continue
-        a,b=ref["span"]
-        add(loc,a,b,newraw,f"graph-reference:{kind}")
+        add(loc,a0+ra,a0+rb,ar(new),f"graph-reference:{kind}")
 
     # Full theorem references inside the historical preliminary-zero range are local
     # to the renumbered theorem sequence even when the legacy graph marked them unresolved.
-    first=current_by_pid[historic[theorem_old_ids[0]]]["index"]
+    first=current_by_pid[theorem_zero_pid]["index"]
     last=current_by_pid[historic[theorem_old_ids[-1]]]["index"]
     old_theorem_labels=["-6","-5","-4","-3","-2","-1"]+[str(i) for i in range(1,21)]
-    theorem_map={old:i for i,old in enumerate(old_theorem_labels)}
+    theorem_map={"0":0,**{old:i+1 for i,old in enumerate(old_theorem_labels)}}
     if legacy_theorem_mode:
         for r in paragraphs:
             if r.get("part")!=DOC or not(first<=r.get("index",0)<=last):continue
-            for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
+            for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>صفر|[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
                 old=norm_label(m.group("label"))
                 if old in theorem_map:
-                    add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
+                    a,b=m.span("label")
+                    add(r["id"],a,b,ar(theorem_map[old]),"preliminary-theorem-reference")
 
     # Residual legacy named-unit forms.  The ordinary full-reference
     # patterns intentionally require a clean word boundary and the dependency
