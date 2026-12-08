@@ -24079,8 +24079,8 @@ theorem ontic_negation_with_explicit_bridge
     (bridge : Exists → Established)
     (notEstablished : ¬ Established) :
     ¬ Exists := by
-  intro exists
-  exact notEstablished (bridge exists)
+  intro hExists
+  exact notEstablished (bridge hExists)
 
 /-- The bridge is not itself delivered by the non-establishment premise. -/
 theorem bridge_is_additional_to_non_establishment :
