@@ -16,15 +16,26 @@ SYSTEMA='Systema axiomaticum'
 GERMAN='„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis allererst zur Wissenschaft, d. i. aus einem bloßen Aggregat derselben ein System macht, …“'
 ARABIC='«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»'
 REF='Immanuel Kant — Kritik der reinen Vernunft, A 832 / B 860'
-LABELS={
- 'القبليات (الباب 0)':('Traditional Arabic',17,False,True),
- 'الأسس والمبادئ (الباب 1)':('Traditional Arabic',17,False,True),
- 'المبرهنات (الباب 2)':('Traditional Arabic',17,False,True),
- 'التناقضات الناشئة عن فرض العلة (الباب 2.5)':('Traditional Arabic',17,False,True),
- 'الملحق الجدلي في الإلزامات ومباحث النبوة':('Traditional Arabic',17,False,True),
- 'الأخلاق (الباب 3)':('Amiri',17,False,True),
+TITLE_PID_SPECS={
+ '700B5002':('Qahiri',46,False,True,'center',None,None),
+ '700B5003':('Qahiri',20,False,True,'center',80,None),
+ '700B5004':('EB Garamond',13,True,False,'center',360,None),
+ '700B5005':('Traditional Arabic',17,False,True,'right',60,None),
+ '700B5006':('EB Garamond',16,False,False,'right',60,None),
+ '700B5007':('Traditional Arabic',17,False,True,'right',60,None),
+ '700B5008':('EB Garamond',16,False,False,'right',60,None),
+ '700B5009':('Traditional Arabic',17,False,True,'right',60,None),
+ '700B500A':('EB Garamond',16,False,False,'right',60,None),
+ '700B500B':('Traditional Arabic',17,False,True,'right',60,None),
+ '700B500C':('EB Garamond',16,False,False,'right',60,None),
+ '700B500D':('Traditional Arabic',17,False,True,'right',60,None),
+ '700B500E':('EB Garamond',16,False,False,'right',60,None),
+ '700B500F':('Amiri',17,False,True,'right',60,None),
+ '700B5010':('EB Garamond',16,False,False,'right',60,None),
+ '700B5011':('EB Garamond',13,True,False,'center',140,520),
+ '700B5012':('Traditional Arabic',14,False,True,'center',120,None),
+ '700B5013':('EB Garamond',11,False,False,'center',None,None),
 }
-ROMANS={'.I','.II','.III','.IV','.V','.VI','I.','II.','III.','IV.','V.','VI.'}
 
 def q(p,t):
     x=p.find(W+t)
@@ -60,17 +71,8 @@ def set_para(p,align='center',rtl=True,after=None,before=None):
     if before is not None:sp.set(W+'before',str(before))
     return pp
 
-def spec_for(t):
-    if t==TITLE:return ('Qahiri',46,False,True,'center',None,None)
-    if t==SUB:return ('Qahiri',20,False,True,'center',80,None)
-    if t==SYSTEMA:return ('EB Garamond',13,True,False,'center',360,None)
-    if t in LABELS:
-        f,s,i,rtl=LABELS[t];return (f,s,i,rtl,'right',60,None)
-    if t in ROMANS:return ('EB Garamond',16,False,False,'right',60,None)
-    if t==GERMAN:return ('EB Garamond',13,True,False,'center',140,520)
-    if t==ARABIC:return ('Traditional Arabic',14,False,True,'center',120,None)
-    if t==REF:return ('EB Garamond',11,False,False,'center',None,None)
-    return None
+def spec_for(pid,t=None):
+    return TITLE_PID_SPECS.get(pid)
 
 def patch(inp,out,report):
     with ZipFile(inp) as z:
@@ -81,7 +83,7 @@ def patch(inp,out,report):
             if not pid.startswith(TITLE_PREFIX):continue
             title_ids.append(pid)
             t=text(p)
-            spec=spec_for(t)
+            spec=spec_for(pid,t)
             if spec is None:
                 # spacer and trailing page break keep their generated geometry
                 continue
