@@ -149,7 +149,8 @@ def process(root,manifest):
             for pid,text,h in items:
                 assert pid not in allps
                 b.insert(i,paragraph(pid,text,h));i+=1
-        inserted.append({'wasl':s['wasl'],'before':s['before'],'paragraphs':len(s['paras']),'words':sum(len(t.split()) for t in s['paras']),'ids':[pid for pid,_,_ in items]})
+        prose=[value for _,value,heading in items if not heading]
+        inserted.append({'wasl':s['wasl'],'before':s['before'],'paragraphs':len(prose),'words':sum(len(t.split()) for t in prose),'ids':[pid for pid,_,_ in items]})
     assert [x for x in f.signature(root) if x[0] not in new_ids]==before,'authored text or anchor/order changed'
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     assert [E.tostring(x) for x in root.iter(W+'sectPr')]==sections_before
