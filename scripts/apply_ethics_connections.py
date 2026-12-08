@@ -3,48 +3,83 @@ from zipfile import ZipFile
 from lxml import etree as E
 from pathlib import Path
 from copy import copy
-import argparse,json,hashlib
+import argparse,json,hashlib,re,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import continuous_fitch as f
+import repair_early_fitch as early
 
 ROOT=Path(__file__).resolve().parents[1]
-W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W=f.W; P=f.P
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml'
-CHAPTER_PID='7E455330'
-SUBTITLE_PID='0983184C'
-END_PID='18BD28BE'
+CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 GEN_PREFIX='A47'
+CAP='EthicsFitch'
 DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
 
-def text(p):
-    return ''.join(x.text or '' for x in p.iter(W+'t')).strip()
+def txt(x): return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
+def pid(x): return x.get(P) if x.tag==W+'p' else None
+def ar(n): return str(n).translate(DIGITS)
+def style_of(p):
+    x=p.find(W+'pPr/'+W+'pStyle')
+    return x.get(W+'val') if x is not None else None
 
-def pid(p):
-    return p.get(W14+'paraId') if p.tag==W+'p' else None
-
-def pstyle(p,sid):
-    pp=E.SubElement(p,W+'pPr')
-    ps=E.SubElement(pp,W+'pStyle');ps.set(W+'val',sid)
-    return pp
-
-def paragraph(txt,sid,pid_value):
-    p=E.Element(W+'p');p.set(W14+'paraId',pid_value)
-    pstyle(p,sid)
-    r=E.SubElement(p,W+'r')
-    t=E.SubElement(r,W+'t')
-    if txt[:1].isspace() or txt[-1:].isspace():t.set(XML+'space','preserve')
-    t.text=txt
+def paragraph(text,pid_value,style='Normal',bold=False):
+    p=E.Element(W+'p',{P:pid_value,W14+'textId':'77777777'})
+    pr=f.sub(p,'pPr');f.sub(pr,'pStyle',val=style)
+    if style!='Normal':
+        f.sub(pr,'keepNext');f.sub(pr,'keepLines')
+    f.sub(pr,'bidi',val=1);f.sub(pr,'snapToGrid',val=0)
+    f.sub(pr,'spacing',before=90 if style!='Normal' else 0,after=55,line=280,lineRule='auto')
+    f.sub(pr,'jc',val='center')
+    if style=='Normal':f.sub(pr,'outlineLvl',val=9)
+    f.order(pr,f.PO)
+    r=f.sub(p,'r');rp=f.sub(r,'rPr')
+    f.sub(rp,'rFonts',ascii='Lotus Light' if style=='Normal' else 'A Jannat LT',
+          hAnsi='Lotus Light' if style=='Normal' else 'A Jannat LT',
+          cs='Lotus Light' if style=='Normal' else 'A Jannat LT')
+    for k in ('b','bCs'): f.sub(rp,k,val=1 if (bold or style!='Normal') else 0)
+    size=24 if style=='Normal' else 28
+    f.sub(rp,'sz',val=size);f.sub(rp,'szCs',val=size);f.sub(rp,'rtl',val=1)
+    t=f.sub(r,'t')
+    if text[:1].isspace() or text[-1:].isspace():t.set(XML+'space','preserve')
+    t.text=text
     return p
 
-def blank(pid_value):
-    p=E.Element(W+'p');p.set(W14+'paraId',pid_value);pstyle(p,'Normal');return p
+def active_edges(c):
+    b=c.find(W+'tcPr/'+W+'tcBorders')
+    return set() if b is None else {E.QName(x).localname for x in b if x.get(W+'val')=='single'}
 
-def ar(n):return str(n).translate(DIGITS)
+def build_fitch(body,proof_ps,scopes,width):
+    depth={};opening=set()
+    for p in proof_ps:
+        n=int(re.match(r'^([0-9٠-٩]+)',txt(p)).group(1).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
+        active=[(a,z) for a,z in scopes if a<=n<z]
+        if active: depth[pid(p)]=len(active)
+        if any(a==n for a,z in active):opening.add(pid(p))
+    runs=[];run=[]
+    for p in proof_ps:
+        if pid(p) in depth:run.append(p)
+        elif run:runs.append(run);run=[]
+    if run:runs.append(run)
+    rail_rows=0
+    for group in runs:
+        table=f.make_grid(body,group,depth,opening,width)
+        table.find(W+'tblPr/'+W+'tblCaption').set(W+'val',CAP)
+        for tr,p in zip(table.findall(W+'tr'),group):
+            early.center(p);early.weight(p,False)
+            cells=tr.findall(W+'tc')
+            assert len(cells)-1==depth[pid(p)]
+            for j,c in enumerate(cells):
+                want=({'right'} if j<len(cells)-1 else set()) | ({'bottom'} if pid(p) in opening and j>=len(cells)-2 else set())
+                assert active_edges(c)==want,(pid(p),j,active_edges(c),want)
+        rail_rows+=len(group)
+    return rail_rows,len(runs)
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('input',type=Path);ap.add_argument('output',type=Path)
-    ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True)
     a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     with ZipFile(a.input) as z:
@@ -53,56 +88,69 @@ def main():
         chapter=next(x for x in children if pid(x)==CHAPTER_PID)
         subtitle=next(x for x in children if pid(x)==SUBTITLE_PID)
         terminal=next(x for x in children if pid(x)==END_PID)
-        ci=body.index(chapter);si=body.index(subtitle);ei=body.index(terminal)
-        assert ci<si<ei,(ci,si,ei)
-        old_region=list(body)[si+1:ei]
-        old_text=[text(x) for x in old_region if x.tag==W+'p' and text(x)]
-        # Remove only the old ethics prose. The terminal paragraph carries the
-        # section boundary used by the running-head workflow and stays exact.
-        for x in old_region:body.remove(x)
-        used={p.get(W14+'paraId') for p in root.iter(W+'p') if p.get(W14+'paraId')}
+        ci,si,ei=body.index(chapter),body.index(subtitle),body.index(terminal)
+        assert ci<si<ei
+        # Replace the complete ethics body on every run. The terminal section marker remains untouched.
+        for x in list(body)[si+1:ei]: body.remove(x)
+        used={p.get(P) for p in root.iter(W+'p') if p.get(P)}
         counter=1
-        generated=[]
         def nextpid():
             nonlocal counter
             while True:
-                value=f'{GEN_PREFIX}{counter:05X}'
-                counter+=1
-                if value not in used:
-                    used.add(value);return value
-        def add(txt,sid='Normal'):
-            p=paragraph(txt,sid,nextpid());generated.append(p);return p
+                v=f'{GEN_PREFIX}{counter:05X}';counter+=1
+                if v not in used: used.add(v);return v
+        def add(text,style='Normal',bold=False):
+            p=paragraph(text,nextpid(),style,bold);body.insert(body.index(terminal),p);return p
+
+        sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar')
+        width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
+        records=[];total_steps=0;total_rails=0;total_objections=0;total_assumptions=0;fitch_tables=0
         add('تمهيد باب الاخلاق','Heading3')
-        add('يستكمل هذا الباب سلسلة الوصول السابقة ولا يعيد ما ثبت في الوصلين 32 و35. مادة الباب ثلاث رتب تحفظ حدودها: المعرفة من جهة حق القبول والكشف والوجود من جهة التحقق والعمل من جهة ترجيح الفعل بحسب غاية. وكل انتقال بين رتبتين يطلب جسرا مصرحا ولا يقوم مجرد سقوط دليل مقام نفي موضوعه.')
+        add('يبنى هذا الباب على النتائج الحالية للنسق بعد اعادة الترقيم ويحفظ استقلال رتبة المعرفة عن رتبة الوجود عن رتبة العمل ولا يستعمل سقوط طريق المعرفة دليلا على عدم الموضوع ولا يجعل المصلحة الفردية واجبا اخلاقيا.')
         for section in spec['sections']:
             add(section['title'],'Heading3')
             for conn in section['connections']:
                 add(f"الوصل {ar(conn['number'])}",'Heading3')
                 add(conn['title'],'Heading3')
-                for para in conn['paragraphs']:add(para,'Normal')
-                generated.append(blank(nextpid()))
-        insert_at=body.index(terminal)
-        for p in generated:
-            body.insert(insert_at,p);insert_at+=1
+                add('تمهيد','Heading3');add(conn['prelude'])
+                add('المسلمات','Heading3')
+                for m in conn['assumptions']:add(m)
+                add('البرهان','Heading3')
+                proof_ps=[]
+                for row in conn['proof']:
+                    p=add(f"{ar(row['n'])} {row['text']}")
+                    proof_ps.append(p)
+                rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in conn['fitch_scopes']],width)
+                total_rails+=rails;fitch_tables+=tables;total_steps+=len(proof_ps);total_assumptions+=len(conn['assumptions'])
+                add('الاعتراضات والردود','Heading3')
+                for o in conn['objections']:
+                    add(f"اعتراض {o['label']}: {o['text']}")
+                    add(f"الجواب: {o['reply']}")
+                total_objections+=len(conn['objections'])
+                add('إشارة - توضيح','Heading3');add(conn['clarification'])
+                if conn.get('appendix'):
+                    add('ملحق','Heading3')
+                    for x in conn['appendix']:add(x)
+                records.append({
+                    'connection':conn['number'],'status':conn['status'],'proof_steps':len(conn['proof']),
+                    'assumptions':len(conn['assumptions']),'objections':len(conn['objections']),
+                    'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables,
+                    'appendix_items':len(conn.get('appendix',[]))
+                })
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
             out.comment=z.comment
             for info in z.infolist():
                 out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
+    with ZipFile(a.output) as z: assert z.testzip() is None
     result={
-      'status':'applied',
-      'chapter_anchor':CHAPTER_PID,
-      'terminal_anchor_preserved':END_PID,
-      'old_nonempty_paragraphs_removed':len(old_text),
-      'generated_paragraphs':len(generated),
-      'sections':len(spec['sections']),
-      'connections':[c['number'] for s in spec['sections'] for c in s['connections']],
-      'unit_word':'الوصل',
-      'proposition_headings_added':0,
-      'ontological_bridge_connection':50,
-      'knowledge_to_existence_guard_connection':49,
+      'status':'applied_full_ethics_proofs','connections':[r['connection'] for r in records],
+      'connection_count':len(records),'proof_steps':total_steps,'explicit_assumptions':total_assumptions,
+      'objections':total_objections,'fitch_rows':total_rails,'fitch_tables':fitch_tables,
+      'records':records,'legacy_reference_guard':spec['forbidden_legacy_refs'],
+      'ontological_solipsism_status':'conditional_open_at_connection_50',
       'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()
     }
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps(result,ensure_ascii=False))
+    print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
 if __name__=='__main__':main()
