@@ -105,7 +105,7 @@ def tabbed_toc_ppr(p,level):
     tabs=ppr.find(W+"tabs")
     if tabs is not None:ppr.remove(tabs)
     tabs=E.SubElement(ppr,W+"tabs")
-    tab=E.SubElement(tabs,W+"tab");tab.set(W+"val","left");tab.set(W+"leader","dot");tab.set(W+"pos",str(CONTENT_W-180))
+    tab=E.SubElement(tabs,W+"tab");tab.set(W+"val","right");tab.set(W+"leader","dot");tab.set(W+"pos",str(CONTENT_W-180))
     return ppr
 
 def table_borders_nil(tblpr):
@@ -146,10 +146,10 @@ def diagram_sdt():
     for w in widths:g=E.SubElement(grid,W+"gridCol");g.set(W+"w",str(w))
     cells={
       (0,1):("٠",["اصاله الماهيه والوجود","مع فرض العله"]),
-      (1,0):("٢",["معيه المعلول","والبعديه الاعتماديه"]),
-      (1,2):("١",["حال المعلول","عند فعل العله"]),
-      (2,0):("٤",["الحدوث","مع تمام العله"]),
-      (2,2):("٣",["الكثره من واحد","مع بساطه المبدا"]),
+      (1,0):("١",["حال المعلول","عند فعل العله"]),
+      (1,2):("٢",["معيه المعلول","والبعديه الاعتماديه"]),
+      (2,0):("٣",["الكثره من واحد","مع بساطه المبدا"]),
+      (2,2):("٤",["الحدوث","مع تمام العله"]),
       (3,1):("٥",["نفي العليه التامه","من فرض العليه التامه"]),
     }
     heights=[1500,1900,1900,1500]
