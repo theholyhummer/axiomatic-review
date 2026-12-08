@@ -55,7 +55,8 @@ def main():
         actual=[int(re.search(r'[0-9٠-٩]+',txt(p)).group(0).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
                 for p in flat if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(p))]
         assert actual==numbers,(actual,numbers)
-        proof_total=material_total=def_total=obj_total=fitch_scope_total=fitch_row_total=0
+        proof_total=material_total=def_total=obj_total=fitch_scope_total=0
+        fitch_row_keys=set()
         objection_bold=0
         records=[]
         for sec in spec['sections']:
@@ -98,7 +99,7 @@ def main():
                     for k in range(a0,z0):
                         assert k in proof_by_num,(n,a0,z0,k)
                         assert table_caption(proof_by_num[k])==CAP,(n,k,'missing EthicsFitch carrier')
-                        fitch_row_total+=1
+                        fitch_row_keys.add((n,k))
                     fitch_scope_total+=1
                 assert len(conn['materials'])>=2,(n,'materials')
                 assert len(conn['definitions'])>=2,(n,'definitions')
@@ -117,13 +118,15 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         assert all(v=='proved_from_prior_materials_and_explicit_definitions' for v in statuses.values()),statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
+        fitch_row_total=len(fitch_row_keys)
+        fitch_table_total=sum(1 for x in region if x.tag==W+'tbl' and (lambda q:q.get(W+'val') if q is not None else None)(x.find(W+'tblPr/'+W+'tblCaption'))==CAP)
         assert fitch_scope_total==expected_scopes and fitch_scope_total>=8,(fitch_scope_total,expected_scopes)
-        assert fitch_row_total>0
+        assert fitch_row_total>0 and fitch_table_total>0,(fitch_row_total,fitch_table_total)
         assert objection_bold==0,objection_bold
         assert all(c.get('prelude_paras') and c.get('clarification_paras') for s in spec['sections'] for c in s['connections'])
     report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),
       'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,
-      'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'objection_bold_paragraphs':objection_bold,
+      'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'fitch_tables':fitch_table_total,'objection_bold_paragraphs':objection_bold,
       'guidance_complete':True,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'legacy_reference_hits':0,
       'ontological_solipsism':spec['ontological_solipsism_status'],
       'objective_moral_status':spec['objective_moral_nihilism_status'],

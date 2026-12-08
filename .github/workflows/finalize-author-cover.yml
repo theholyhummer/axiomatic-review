@@ -182,7 +182,7 @@ jobs:
           ethics=json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8'))
           assert ethics['status']=='verified_derived_ethics_connections'
           assert ethics['chapter_axioms']==0
-          assert ethics['fitch_scopes']>=10 and ethics['fitch_rows']>0,ethics
+          assert ethics['fitch_scopes']>=10 and ethics['fitch_rows']>0 and ethics['fitch_tables']>=9,ethics
           assert ethics['objection_bold_paragraphs']==0,ethics
           assert ethics['guidance_complete'] is True,ethics
           assert layout['status']=='verified'
