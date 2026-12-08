@@ -116,29 +116,47 @@ def main():
             for conn in section['connections']:
                 add(f"الوصل {ar(conn['number'])}",'Heading3')
                 add(conn['title'],'Heading3')
-                add('تمهيد','Heading3');add(conn['prelude'])
+                add('تمهيد','Heading3')
+                for x in conn.get('prelude_paras',[conn['prelude']]):add(x)
                 add('المسلمات','Heading3')
                 for m in conn['assumptions']:add(m)
-                add('البرهان','Heading3')
+                if conn.get('definitions'):
+                    add('التعريفات','Heading3')
+                    for d in conn['definitions']:add(d)
+                total_conn_steps=0;conn_rails=0;conn_tables=0
+                main_title='البرهان الاول' if conn.get('supplemental_proofs') else 'البرهان'
+                add(main_title,'Heading3')
                 proof_ps=[]
                 for row in conn['proof']:
                     p=add(f"{ar(row['n'])} {row['text']}")
                     proof_ps.append(p)
                 rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in conn['fitch_scopes']],width)
-                total_rails+=rails;fitch_tables+=tables;total_steps+=len(proof_ps);total_assumptions+=len(conn['assumptions'])
+                conn_rails+=rails;conn_tables+=tables;total_conn_steps+=len(proof_ps)
+                for extra in conn.get('supplemental_proofs',[]):
+                    add(extra['title'],'Heading3')
+                    extra_ps=[]
+                    for row in extra['steps']:
+                        p=add(f"{ar(row['n'])} {row['text']}")
+                        extra_ps.append(p)
+                    rails,tables=build_fitch(body,extra_ps,[tuple(x) for x in extra.get('fitch_scopes',[])],width)
+                    conn_rails+=rails;conn_tables+=tables;total_conn_steps+=len(extra_ps)
+                total_rails+=conn_rails;fitch_tables+=conn_tables;total_steps+=total_conn_steps;total_assumptions+=len(conn['assumptions'])
                 add('الاعتراضات والردود','Heading3')
                 for o in conn['objections']:
                     add(f"اعتراض {o['label']}: {o['text']}")
                     add(f"الجواب: {o['reply']}")
                 total_objections+=len(conn['objections'])
-                add('إشارة - توضيح','Heading3');add(conn['clarification'])
+                add('إشارة - توضيح','Heading3')
+                for x in conn.get('clarification_paras',[conn['clarification']]):add(x)
                 if conn.get('appendix'):
                     add('ملحق','Heading3')
                     for x in conn['appendix']:add(x)
                 records.append({
-                    'connection':conn['number'],'status':conn['status'],'proof_steps':len(conn['proof']),
-                    'assumptions':len(conn['assumptions']),'objections':len(conn['objections']),
-                    'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables,
+                    'connection':conn['number'],'status':conn['status'],'proof_steps':total_conn_steps,
+                    'main_proof_steps':len(conn['proof']),'supplemental_proofs':len(conn.get('supplemental_proofs',[])),
+                    'definitions':len(conn.get('definitions',[])),'assumptions':len(conn['assumptions']),'objections':len(conn['objections']),
+                    'fitch_scopes':conn['fitch_scopes'],'fitch_rows':conn_rails,'fitch_tables':conn_tables,
+                    'clarification_paragraphs':len(conn.get('clarification_paras',[conn['clarification']])),
                     'appendix_items':len(conn.get('appendix',[]))
                 })
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -152,7 +170,7 @@ def main():
       'connection_count':len(records),'proof_steps':total_steps,'explicit_assumptions':total_assumptions,
       'objections':total_objections,'fitch_rows':total_rails,'fitch_tables':fitch_tables,
       'records':records,'legacy_reference_guard':spec['forbidden_legacy_refs'],
-      'ontological_solipsism_status':'conditional_open_at_connection_50',
+      'ontological_solipsism_status':'closed_only_under_explicit_exhaustiveness_axiom_at_connection_50',
       'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()
     }
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
