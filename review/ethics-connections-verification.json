@@ -1,5 +1,5 @@
 {
-  "status": "verified_full_ethics_proofs",
+  "status": "verified_ethics_agents_rebuild",
   "connections": [
     47,
     48,
@@ -12,16 +12,24 @@
     55,
     56
   ],
-  "connection_count": 10,
-  "proof_steps": 206,
-  "explicit_assumptions": 37,
-  "objections": 36,
-  "fitch_tables": 13,
-  "fitch_rows": 136,
-  "fitch_opening_rows": 24,
+  "proof_steps": 366,
+  "explicit_assumptions": 60,
+  "definitions": 44,
+  "objections": 75,
+  "prelude_paragraphs": 20,
+  "clarification_paragraphs": 20,
+  "notes": 21,
+  "fitch_tables": 23,
+  "fitch_rows": 111,
+  "fitch_opening_rows": 23,
   "legacy_reference_hits": 0,
-  "merged_guidance_titles": 0,
-  "connection_50_ontological_status": "conditional_open",
+  "internal_headings_normal_nonbold": true,
+  "objection_appendix_heading": "ملحق اعتراضات",
+  "connection_50_status": "closed_nonentailment",
+  "connection_51_status": "open_ontic_uniqueness",
+  "connection_55_status": "closed_relative_open_exhaustiveness",
+  "ontological_solipsism": "not_derived",
+  "global_moral_nihilism": "not_derived_without_exhaustiveness",
   "terminal_section_anchor_preserved": true,
-  "sha256": "1ee89112309e07cb7ae1e174a64fc3478bb2943fbc9fe147fa095ccd7806acd4"
+  "sha256": "93c5576ab9bf7236365209d9ab2f50be1ee06a9ab9f593a52e8caba610622ae1"
 }
