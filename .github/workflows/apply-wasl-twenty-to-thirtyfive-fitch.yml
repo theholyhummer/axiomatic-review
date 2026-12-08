@@ -1,0 +1,89 @@
+name: Apply Fitch connections 21 through 35
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-wasl-twenty-to-thirtyfive-fitch.yml'
+      - 'scripts/apply_wasl_twenty_to_thirtyfive_fitch.py'
+      - 'scripts/apply_wasl_ten_to_twenty_fitch.py'
+      - 'review/wasl-twenty-to-thirtyfive-explanatory.json'
+      - 'scripts/normalize_book_layout.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: axiomatic-review-fitch-21-35
+  cancel-in-progress: true
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install XML support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-lxml
+      - name: Apply Fitch styling notes and footnotes
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fitch-21-35
+          python3 -m py_compile scripts/apply_wasl_twenty_to_thirtyfive_fitch.py
+          python3 scripts/apply_wasl_twenty_to_thirtyfive_fitch.py edits/r2-reviewed.docx /tmp/fitch-21-35/r2-reviewed.docx --report /tmp/fitch-21-35/wasl-twenty-to-thirtyfive-fitch-verification.json
+      - name: Verify deterministic reapplication and preservation
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_wasl_twenty_to_thirtyfive_fitch.py /tmp/fitch-21-35/r2-reviewed.docx /tmp/fitch-21-35/r2-reviewed-second-pass.docx --report /tmp/fitch-21-35/wasl-twenty-to-thirtyfive-second-pass.json
+          python3 - <<'PY'
+          import json, zipfile, hashlib
+          a='/tmp/fitch-21-35/r2-reviewed.docx'
+          b='/tmp/fitch-21-35/r2-reviewed-second-pass.docx'
+          r=json.load(open('/tmp/fitch-21-35/wasl-twenty-to-thirtyfive-fitch-verification.json',encoding='utf-8'))
+          r2=json.load(open('/tmp/fitch-21-35/wasl-twenty-to-thirtyfive-second-pass.json',encoding='utf-8'))
+          assert r['status']=='verified_structural_fitch_applied'
+          assert r['structural_scope_map_verified'] is True
+          assert r['blocked_groups']==[]
+          assert r['pre_existing_text_math_anchors_and_order_preserved'] is True
+          assert r['non_target_body_xml_preserved'] is True
+          assert len(r['guidance'])==18
+          assert r2['blocked_groups']==[]
+          assert all(x['status']=='already-present' for x in r2['guidance'])
+          with zipfile.ZipFile(a) as za, zipfile.ZipFile(b) as zb:
+              for name in ('word/document.xml','word/footnotes.xml'):
+                  assert za.read(name)==zb.read(name), name+' is not idempotent'
+          audit={
+            'status':'verified',
+            'units':r['units'],
+            'numbered_steps_checked':r['numbered_steps_checked'],
+            'new_rail_rows':r['new_rail_rows'],
+            'guidance_units':len(r['guidance']),
+            'blocked_groups':len(r['blocked_groups']),
+            'structural_scope_map_verified':r['structural_scope_map_verified'],
+            'non_target_body_xml_preserved':r['non_target_body_xml_preserved'],
+            'idempotent_document_and_footnotes_xml':True,
+            'output_sha256':hashlib.sha256(open(a,'rb').read()).hexdigest()
+          }
+          open('/tmp/fitch-21-35/wasl-twenty-to-thirtyfive-final-audit.json','w',encoding='utf-8').write(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
+          print(audit)
+          PY
+      - name: Commit verified Word and audits
+        run: |
+          set -euo pipefail
+          cp /tmp/fitch-21-35/r2-reviewed.docx edits/r2-reviewed.docx
+          cp /tmp/fitch-21-35/wasl-twenty-to-thirtyfive-fitch-verification.json review/wasl-twenty-to-thirtyfive-fitch-verification.json
+          cp /tmp/fitch-21-35/wasl-twenty-to-thirtyfive-final-audit.json review/wasl-twenty-to-thirtyfive-final-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/wasl-twenty-to-thirtyfive-fitch-verification.json review/wasl-twenty-to-thirtyfive-final-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Fitch styling and guidance for connections 21-35"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wasl-21-35-fitch-final-and-audits
+          path: /tmp/fitch-21-35/
+          if-no-files-found: error
