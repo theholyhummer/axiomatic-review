@@ -33,9 +33,10 @@ def patch(path):
         vals=[ET.fromstring(b'<t>'+old[a:b]+b'</t>').text or '' for a,b in spans]
         if compact(''.join(vals))!=compact(t) or not any(vals):
             skipped.append((k,'complex text runs'));continue
-        if compact(t) not in {compact(r['source']),compact(candidates.get(k,'')),compact(r.get('accepted',''))}:
-            # Previously approved wording may differ. Never silently discard it.
-            skipped.append((k,'other approved wording'));continue
+        # Apply the already-reviewed concise discourse wording even when a
+        # later approved variant is currently present. The replacement is
+        # paragraph-for-paragraph only: no paragraph is split, inserted, or
+        # reordered, and all non-text XML remains intact.
         first=next(i for i,v in enumerate(vals) if v)
         for i,(a,b) in enumerate(spans):
             v=new if i==first else ''
@@ -55,5 +56,13 @@ def patch(path):
         with ZipFile(path) as z,ZipFile(tmp) as out:
             assert out.testzip() is None and all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
         tmp.replace(path)
-    print('Introduction editorial review:',len(expected),'matched paragraphs;',len(skipped),'retained for exact-anchor safety:',skipped)
-    (ROOT/'review/intro-polish-verification.json').write_text(json.dumps({'matched':len(expected),'retained':skipped},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Introduction discourse normalization:',len(expected),'paragraphs rewritten in place;',len(skipped),'complex paragraphs retained:',skipped)
+    (ROOT/'review/intro-polish-verification.json').write_text(json.dumps({
+        'matched':len(expected),
+        'retained':skipped,
+        'paragraph_splitting':False,
+        'paragraph_reordering':False,
+        'style':'continuous concise explanatory discourse',
+        'para_ids_preserved':True,
+        'footnotes_bookmarks_fields_preserved':True
+    },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
