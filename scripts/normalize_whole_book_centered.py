@@ -10,7 +10,7 @@ W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
 DOC='word/document.xml';STYLES='word/styles.xml';FN='word/footnotes.xml';EN='word/endnotes.xml'
 BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=24;NOTE_SIZE=26
-FITCH_CAPS={'QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous'}
+FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous'}
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
 ASSUME=re.compile(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت|لنفرض|لنفترض|افترض|نفترض|يضاف .* فرض')
 NOTE=re.compile(r'^(?:تمهيد|إشارة|اشارة|توضيح|ملحوظة|ملاحظة|تنبيه|تنبيهات|التنبيه|تنويه|البرهان|برهان|إثبات|اثبات|إثباتها|اثباتها)')
