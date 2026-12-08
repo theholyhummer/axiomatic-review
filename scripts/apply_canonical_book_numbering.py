@@ -178,6 +178,10 @@ def main():
     current_by_pid={r.get("para_id"):r for r in paragraphs if r.get("para_id")}
     historic=old_para_ids()
     node_by_id={n["id"]:n for n in nodes}
+    # Ambiguous historical labels are rewritten only while the incoming corpus
+    # still exposes the legacy numbering layer. This makes the canonical pass
+    # byte-idempotent after the first successful application.
+    legacy_chapter_mode=any(str(s.get("physical_chapter"))=="2.5" for s in sections)
 
     # New labels by actual order. Repeated proposition sections share one label.
     series_maps={}
@@ -232,6 +236,11 @@ def main():
       "document:01472","document:01484"
     ]
     theorem_pid_new={historic[k]:i for i,k in enumerate(theorem_old_ids) if historic.get(k)}
+    first_theorem_row=current_by_pid.get(historic.get(theorem_old_ids[0]))
+    legacy_theorem_mode=bool(first_theorem_row and re.match(
+        r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*[-−]\s*[0-9٠-٩۰-۹]+",
+        first_theorem_row["text"]
+    ))
     for n in nodes:
         pid=n.get("word_para_id")
         if pid in def_pid_new and n.get("kind") in {"definition","short_definition"}:
@@ -273,8 +282,9 @@ def main():
     ]
     for r in paragraphs:
         text=r["text"]
-        for cp,fn in chapter_patterns:
-            for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
+        if legacy_chapter_mode:
+            for cp,fn in chapter_patterns:
+                for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
         for kind,pat in full_patterns:
             mapping=series_maps[kind]
             for m in pat.finditer(text):
@@ -347,12 +357,13 @@ def main():
     last=current_by_pid[historic[theorem_old_ids[-1]]]["index"]
     old_theorem_labels=["-6","-5","-4","-3","-2","-1"]+[str(i) for i in range(1,21)]
     theorem_map={old:i for i,old in enumerate(old_theorem_labels)}
-    for r in paragraphs:
-        if r.get("part")!=DOC or not(first<=r.get("index",0)<=last):continue
-        for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
-            old=norm_label(m.group("label"))
-            if old in theorem_map:
-                add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
+    if legacy_theorem_mode:
+        for r in paragraphs:
+            if r.get("part")!=DOC or not(first<=r.get("index",0)<=last):continue
+            for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
+                old=norm_label(m.group("label"))
+                if old in theorem_map:
+                    add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
 
     # TOC cached visible titles use the target heading mapping; page labels/bookmarks stay untouched.
     for item in toc:
