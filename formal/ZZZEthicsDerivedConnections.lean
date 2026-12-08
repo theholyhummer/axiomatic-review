@@ -46,6 +46,34 @@ theorem criterion_cannot_be_reverse_grounded
   WaslFasl.ConclusiveRevisionAudit.prior_criterion_excludes_reverse_grounding
     prior irrefl trans criterionPrior
 
+structure SensoryAssessment (A : Type) where
+  judgment : A
+  criterion : A
+
+def BareSensorySource {A : Type} (s : SensoryAssessment A) : Prop :=
+  s.criterion = s.judgment
+
+theorem bare_sensory_source_cannot_self_warrant
+    {A : Type} (prior : A → A → Prop)
+    (irrefl : ∀ x, ¬ prior x x)
+    (s : SensoryAssessment A)
+    (criterionPrior : prior s.criterion s.judgment) :
+    ¬ BareSensorySource s := by
+  intro h
+  exact (criterion_is_not_same_judgment prior irrefl criterionPrior) h
+
+def ObservationDetermines {W O R : Type}
+    (observe : W → O) (reference : W → R) : Prop :=
+  ∀ x y, observe x = observe y → reference x = reference y
+
+theorem same_observation_different_reference_refutes_determination
+    {W O R : Type} (observe : W → O) (reference : W → R)
+    {x y : W} (sameObservation : observe x = observe y)
+    (differentReference : reference x ≠ reference y) :
+    ¬ ObservationDetermines observe reference :=
+  C47.transport_requires_distinguishing_material
+    observe reference sameObservation differentReference
+
 theorem sensory_occurrence_alone_is_underdetermining :
     ∃ (sensePresent discriminatedMeaning : Bool → Prop),
       sensePresent true ∧ ¬ discriminatedMeaning true :=
@@ -75,6 +103,37 @@ theorem route_exhaustive (r : EvidenceRoute) :
   | sensory => exact Or.inr (Or.inr (Or.inl rfl))
   | mixed => exact Or.inr (Or.inr (Or.inr rfl))
 
+structure MediationProfile where
+  mediated : Bool
+  rationalMaterial : Bool
+  sensoryMaterial : Bool
+  materialWhenMediated :
+    mediated = true → rationalMaterial = true ∨ sensoryMaterial = true
+  noMaterialWhenDirect :
+    mediated = false → rationalMaterial = false ∧ sensoryMaterial = false
+
+def routeOf (p : MediationProfile) : EvidenceRoute :=
+  if p.mediated then
+    if p.rationalMaterial then
+      if p.sensoryMaterial then .mixed else .pureReason
+    else .sensory
+  else .direct
+
+theorem mediated_profile_has_material
+    (p : MediationProfile) (h : p.mediated = true) :
+    p.rationalMaterial = true ∨ p.sensoryMaterial = true :=
+  p.materialWhenMediated h
+
+theorem direct_profile_has_no_material
+    (p : MediationProfile) (h : p.mediated = false) :
+    p.rationalMaterial = false ∧ p.sensoryMaterial = false :=
+  p.noMaterialWhenDirect h
+
+theorem route_of_profile_exhaustive (p : MediationProfile) :
+    routeOf p = .direct ∨ routeOf p = .pureReason ∨
+    routeOf p = .sensory ∨ routeOf p = .mixed :=
+  route_exhaustive (routeOf p)
+
 theorem mind_concept_alone_does_not_force_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
   refine ⟨Unit, ⟨()⟩, ?_⟩
@@ -85,69 +144,96 @@ end C49
 
 namespace C50
 
-/-- The center qua center is represented only by its constitutive mark.
-    Anything excluded from this record cannot individuate the center in this
-    respect without first being shown to enter its constitution. -/
-structure Center (Mark : Type) where
-  constitutiveMark : Mark
+structure CenterProfile (Judgment Criterion Actuality : Type) where
+  judgment : Judgment
+  criterion : Criterion
+  actuality : Actuality
 
-def ConstitutiveDifferentiator {Mark : Type}
-    (a b : Center Mark) : Prop :=
-  a.constitutiveMark ≠ b.constitutiveMark
+def CompleteProfile {Judgment Criterion Actuality : Type}
+    (x : CenterProfile Judgment Criterion Actuality) :
+    Judgment × Criterion × Actuality :=
+  (x.judgment, x.criterion, x.actuality)
+
+theorem complete_profile_is_injective
+    {Judgment Criterion Actuality : Type}
+    {a b : CenterProfile Judgment Criterion Actuality}
+    (same : CompleteProfile a = CompleteProfile b) :
+    a = b := by
+  have hj : a.judgment = b.judgment :=
+    congrArg (fun x : Judgment × Criterion × Actuality => x.1) same
+  have hc : a.criterion = b.criterion :=
+    congrArg (fun x : Judgment × Criterion × Actuality => x.2.1) same
+  have ha : a.actuality = b.actuality :=
+    congrArg (fun x : Judgment × Criterion × Actuality => x.2.2) same
+  cases a with
+  | mk aj ac aa =>
+      cases b with
+      | mk bj bc ba =>
+          cases hj
+          cases hc
+          cases ha
+          rfl
+
+def ConstitutiveDifferentiator
+    {Judgment Criterion Actuality : Type}
+    (a b : CenterProfile Judgment Criterion Actuality) : Prop :=
+  CompleteProfile a ≠ CompleteProfile b
 
 theorem distinct_centers_have_internal_differentiator
-    {Mark : Type} {a b : Center Mark}
+    {Judgment Criterion Actuality : Type}
+    {a b : CenterProfile Judgment Criterion Actuality}
     (different : a ≠ b) :
     ConstitutiveDifferentiator a b := by
-  intro sameMark
-  apply different
-  cases a with
-  | mk am =>
-    cases b with
-    | mk bm =>
-      dsimp at sameMark
-      cases sameMark
-      rfl
+  intro same
+  exact different (complete_profile_is_injective same)
 
-/-- Pure centers retain no constitutive mark beyond the unit mark. -/
-abbrev PureCenter := Center Unit
+structure CenterPresentation
+    (Judgment Criterion Actuality Label : Type) where
+  center : CenterProfile Judgment Criterion Actuality
+  label : Label
 
-def ActualPureCenter (_c : PureCenter) : Prop :=
-  True
+theorem presentation_difference_preserves_center
+    {Judgment Criterion Actuality Label : Type}
+    (center : CenterProfile Judgment Criterion Actuality)
+    (left right : Label) :
+    (CenterPresentation.mk center left).center =
+      (CenterPresentation.mk center right).center :=
+  rfl
 
-theorem pure_center_unique (a b : PureCenter) : a = b := by
-  cases a with
-  | mk am =>
-    cases am
-    cases b with
-    | mk bm =>
-      cases bm
-      rfl
+def PureAt
+    {Judgment Criterion Actuality : Type}
+    (canonical candidate : CenterProfile Judgment Criterion Actuality) : Prop :=
+  CompleteProfile candidate = CompleteProfile canonical
 
-theorem actual_pure_centers_are_identical
-    {a b : PureCenter}
-    (_ha : ActualPureCenter a)
-    (_hb : ActualPureCenter b) : a = b :=
-  pure_center_unique a b
+theorem pure_centers_are_identical
+    {Judgment Criterion Actuality : Type}
+    {canonical a b : CenterProfile Judgment Criterion Actuality}
+    (ha : PureAt canonical a)
+    (hb : PureAt canonical b) :
+    a = b := by
+  apply complete_profile_is_injective
+  exact ha.trans hb.symm
 
-def canonicalCenter : PureCenter := ⟨()⟩
+theorem no_second_actual_pure_center
+    {Judgment Criterion Actuality : Type}
+    (canonical : CenterProfile Judgment Criterion Actuality) :
+    ¬ ∃ b : CenterProfile Judgment Criterion Actuality,
+      PureAt canonical b ∧ b ≠ canonical := by
+  rintro ⟨b, hb, different⟩
+  exact different
+    (pure_centers_are_identical hb (by
+      unfold PureAt
+      rfl))
 
-theorem canonical_center_is_actual :
-    ActualPureCenter canonicalCenter :=
-  True.intro
-
-theorem no_second_actual_pure_center :
-    ¬ ∃ b : PureCenter,
-      ActualPureCenter b ∧ b ≠ canonicalCenter := by
-  rintro ⟨b, _hb, different⟩
-  exact different (pure_center_unique b canonicalCenter)
-
-theorem external_reality_compatible_with_one_pure_center :
+theorem external_reality_compatible_with_one_pure_center
+    {Judgment Criterion Actuality : Type}
+    (canonical : CenterProfile Judgment Criterion Actuality) :
     ∃ (External : Bool → Prop),
       External true ∧ ¬ External false ∧
-      ¬ ∃ b : PureCenter,
-        ActualPureCenter b ∧ b ≠ canonicalCenter := by
-  refine ⟨fun x => x = true, rfl, ?_, no_second_actual_pure_center⟩
+      ¬ ∃ b : CenterProfile Judgment Criterion Actuality,
+        PureAt canonical b ∧ b ≠ canonical := by
+  refine ⟨fun x => x = true, rfl, ?_,
+    no_second_actual_pure_center canonical⟩
   intro h
   cases h
 
@@ -160,11 +246,14 @@ theorem empirical_practical_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   WaslFasl.W35FullPremiseRepair.w35_full_title
 
-theorem empirical_and_psychology_boundary :
+theorem empirical_and_psychology_boundary
+    {Judgment Criterion Actuality : Type}
+    (canonical : C50.CenterProfile Judgment Criterion Actuality) :
     (¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification) ∧
-    (¬ ∃ b : C50.PureCenter,
-      C50.ActualPureCenter b ∧ b ≠ C50.canonicalCenter) :=
-  ⟨empirical_practical_boundary.1, C50.no_second_actual_pure_center⟩
+    (¬ ∃ b : C50.CenterProfile Judgment Criterion Actuality,
+      C50.PureAt canonical b ∧ b ≠ canonical) :=
+  ⟨empirical_practical_boundary.1,
+    C50.no_second_actual_pure_center canonical⟩
 
 end C51
 
@@ -222,18 +311,12 @@ theorem objective_justification_requires_independent_bridge
   | inr bridge =>
       exact bridge
 
-
-/-- Normative fragment of the chapter.  Ground formulas may contain every
-    nonnormative route and arbitrary conjunctions and implications of such
-    formulas.  ObjectiveOught is kept as a distinct atom. -/
 inductive Formula
   | ground (route : GroundRoute)
   | objectiveOught
   | conjunction (left right : Formula)
   | implication (antecedent consequent : Formula)
 
-/-- A formula is ground-only exactly when ObjectiveOught does not occur in
-    its construction. -/
 inductive GroundOnly : Formula → Prop
   | ground (route : GroundRoute) : GroundOnly (.ground route)
   | conjunction {a b : Formula} :
@@ -241,10 +324,6 @@ inductive GroundOnly : Formula → Prop
   | implication {a b : Formula} :
       GroundOnly a → GroundOnly b → GroundOnly (.implication a b)
 
-/-- The normative subcalculus admits every ground-only prior formula as
-    material and the ordinary positive structural rules needed here.
-    An independent normative bridge would therefore have to add a formula
-    outside GroundOnly rather than arise from these materials. -/
 inductive SystemProof : Formula → Prop
   | premise {f : Formula} : GroundOnly f → SystemProof f
   | conjunctionIntro {a b : Formula} :
@@ -276,8 +355,6 @@ theorem system_proof_preserves_ground_only
       | implication _ hB =>
           exact hB
 
-/-- No positive objective obligation is derivable in the present chapter
-    calculus from any amount of ground-only prior material. -/
 theorem no_objective_ought_in_current_system :
     ¬ SystemProof .objectiveOught := by
   intro h
@@ -285,12 +362,27 @@ theorem no_objective_ought_in_current_system :
     system_proof_preserves_ground_only h
   cases impossible
 
-/-- Any proof of ObjectiveOught in an extension must therefore cross the
-    ground-only boundary; that crossing is exactly the independent normative
-    bridge isolated by the prose argument. -/
-theorem objective_ought_requires_non_ground_extension
-    (extendedProof : SystemProof .objectiveOught) : False :=
-  no_objective_ought_in_current_system extendedProof
+def GroundPreservingRule (rule : Formula → Formula) : Prop :=
+  ∀ {f}, GroundOnly f → GroundOnly (rule f)
+
+def NormativeBridgeRule (rule : Formula → Formula) : Prop :=
+  ∃ f, GroundOnly f ∧ rule f = .objectiveOught
+
+theorem ground_preserving_rule_is_not_normative_bridge
+    (rule : Formula → Formula)
+    (preserves : GroundPreservingRule rule) :
+    ¬ NormativeBridgeRule rule := by
+  rintro ⟨f, hf, hout⟩
+  have hground : GroundOnly (rule f) := preserves hf
+  rw [hout] at hground
+  cases hground
+
+theorem any_rule_yielding_ought_breaks_ground_preservation
+    (rule : Formula → Formula)
+    (bridge : NormativeBridgeRule rule) :
+    ¬ GroundPreservingRule rule := by
+  intro preserves
+  exact ground_preserving_rule_is_not_normative_bridge rule preserves bridge
 
 end C52
 
@@ -311,6 +403,11 @@ theorem operational_use_without_assent :
     ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
       policy input = input ∧ ¬ assent :=
   ⟨id, false, False, rfl, fun h => h⟩
+
+theorem instrumental_policy_does_not_entail_moral_duty :
+    ¬ (∀ policy moralDuty : Prop, policy → moralDuty) := by
+  intro h
+  exact h True False True.intro
 
 theorem instrumental_policy_does_not_create_moral_duty :
     ∃ (policy moralDuty : Prop), policy ∧ ¬ moralDuty :=
@@ -334,6 +431,23 @@ theorem law_custom_and_others_are_jointly_instrumental
     score f = f.law + f.custom + f.others + f.self :=
   rfl
 
+structure PracticalCase where
+  factors : PracticalFactors
+  moralDuty : Bool
+
+def FactorsDetermineDuty : Prop :=
+  ∀ a b : PracticalCase,
+    a.factors = b.factors → a.moralDuty = b.moralDuty
+
+theorem practical_factors_do_not_determine_moral_duty :
+    ¬ FactorsDetermineDuty := by
+  intro h
+  let f : PracticalFactors := ⟨0, 0, 0, 0⟩
+  let a : PracticalCase := ⟨f, true⟩
+  let b : PracticalCase := ⟨f, false⟩
+  have hd : a.moralDuty = b.moralDuty := h a b rfl
+  exact Bool.noConfusion hd
+
 theorem decision_can_remain_operational_under_suspended_assent :
     ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
       policy input = input ∧ ¬ assent :=
@@ -343,12 +457,14 @@ end C54
 
 namespace C55
 
-theorem doctrine_core :
-    (¬ ∃ b : C50.PureCenter,
-      C50.ActualPureCenter b ∧ b ≠ C50.canonicalCenter) ∧
+theorem doctrine_core
+    {Judgment Criterion Actuality : Type}
+    (canonical : C50.CenterProfile Judgment Criterion Actuality) :
+    (¬ ∃ b : C50.CenterProfile Judgment Criterion Actuality,
+      C50.PureAt canonical b ∧ b ≠ canonical) ∧
     (¬ C52.SystemProof .objectiveOught) ∧
     (∃ (policy moralDuty : Prop), policy ∧ ¬ moralDuty) := by
-  exact ⟨C50.no_second_actual_pure_center,
+  exact ⟨C50.no_second_actual_pure_center canonical,
     C52.no_objective_ought_in_current_system,
     C53.instrumental_policy_does_not_create_moral_duty⟩
 
@@ -357,12 +473,19 @@ end C55
 #print axioms C47.transport_requires_distinguishing_material
 #print axioms C48.criterion_is_not_same_judgment
 #print axioms C48.criterion_cannot_be_reverse_grounded
+#print axioms C48.bare_sensory_source_cannot_self_warrant
+#print axioms C48.same_observation_different_reference_refutes_determination
 #print axioms C48.sensory_occurrence_alone_is_underdetermining
 #print axioms C48.practical_success_does_not_supply_truth
 #print axioms C49.route_exhaustive
+#print axioms C49.mediated_profile_has_material
+#print axioms C49.direct_profile_has_no_material
+#print axioms C49.route_of_profile_exhaustive
 #print axioms C49.mind_concept_alone_does_not_force_plurality
+#print axioms C50.complete_profile_is_injective
 #print axioms C50.distinct_centers_have_internal_differentiator
-#print axioms C50.actual_pure_centers_are_identical
+#print axioms C50.presentation_difference_preserves_center
+#print axioms C50.pure_centers_are_identical
 #print axioms C50.no_second_actual_pure_center
 #print axioms C50.external_reality_compatible_with_one_pure_center
 #print axioms C51.empirical_practical_boundary
@@ -372,11 +495,14 @@ end C55
 #print axioms C52.objective_justification_requires_independent_bridge
 #print axioms C52.system_proof_preserves_ground_only
 #print axioms C52.no_objective_ought_in_current_system
-#print axioms C52.objective_ought_requires_non_ground_extension
+#print axioms C52.ground_preserving_rule_is_not_normative_bridge
+#print axioms C52.any_rule_yielding_ought_breaks_ground_preservation
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.operational_use_without_assent
+#print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 #print axioms C54.law_custom_and_others_are_jointly_instrumental
+#print axioms C54.practical_factors_do_not_determine_moral_duty
 #print axioms C54.decision_can_remain_operational_under_suspended_assent
 #print axioms C55.doctrine_core
 
