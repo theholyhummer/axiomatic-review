@@ -384,15 +384,17 @@ def main():
     # existing theorem zero first, then historical -6..-1, then 1..20.
     zero_row=current_by_pid.get(theorem_zero_pid)
     assert zero_row,(theorem_zero_pid,"missing theorem zero")
-    zm=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?:صفر|[٠0])",zero_row["text"])
+    zm=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>صفر|[٠0])",zero_row["text"])
     assert zm,(theorem_zero_pid,zero_row["text"][:100])
-    add(zero_row["id"],zm.start(),zm.end(),"المبرهنة ٠","preliminary-theorem-heading-zero")
+    za,zb=zm.span("label")
+    add(zero_row["id"],za,zb,"٠","preliminary-theorem-heading-zero")
     for oldid,new in zip(theorem_old_ids,range(1,len(theorem_old_ids)+1)):
         row=current_by_pid.get(historic.get(oldid))
         assert row,(oldid,historic.get(oldid))
-        mr=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*[-−]?[0-9٠-٩۰-۹]+",row["text"])
+        mr=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+)",row["text"])
         assert mr,(oldid,row["text"][:100])
-        add(row["id"],mr.start(),mr.end(),f"المبرهنة {ar(new)}","preliminary-theorem-heading")
+        a,b=mr.span("label")
+        add(row["id"],a,b,ar(new),"preliminary-theorem-heading")
 
     # Target-aware references preserve target paragraph identity even when
     # canonical syntax changes kind, such as old "مبرهنة 1" naming a connection.
