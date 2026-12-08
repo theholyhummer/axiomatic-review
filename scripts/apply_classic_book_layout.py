@@ -256,20 +256,28 @@ def patch_document(raw):
         if not in_table and not in_textbox and sid not in {"Heading1","Heading2","Heading3","TOCHeading","TOC1","TOC2","TOC3"}:
             if p.get(W14+"paraId") and not (p.get(W14+"paraId") or "").startswith(("700C60","700C61")):
                 para_base(p,"both",360,330,0,90)
-        for rp in p.iter(W+"rPr"):set_rfont(rp)
+        for rp in p.iter(W+"rPr"):
+            if next(rp.iterancestors(M+"oMath"),None) is None:
+                set_rfont(rp)
     # Detailed and preliminary TOCs.
     for p in root.iter(W+"p"):
         sid=style_id(p)
         if sid in {"TOC1","TOC2","TOC3"}:
             tabbed_toc_ppr(p,int(sid[-1]))
-            for rp in p.iter(W+"rPr"):set_rfont(rp,{1:29,2:28,3:27}[int(sid[-1])],sid=="TOC1")
+            for rp in p.iter(W+"rPr"):
+                if next(rp.iterancestors(M+"oMath"),None) is None:
+                    set_rfont(rp,{1:29,2:28,3:27}[int(sid[-1])],sid=="TOC1")
         elif sid=="TOCHeading":
             para_base(p,"center",0,380,420,360)
-            for rp in p.iter(W+"rPr"):set_rfont(rp,38,True)
+            for rp in p.iter(W+"rPr"):
+                if next(rp.iterancestors(M+"oMath"),None) is None:
+                    set_rfont(rp,38,True)
         elif (p.get(W14+"paraId") or "").startswith(("700C60","700C61")):
             # front linked index: keep two-column field semantics but match classic typography
             para_base(p,"right",0,305,0,55)
-            for rp in p.iter(W+"rPr"):set_rfont(rp,28,False)
+            for rp in p.iter(W+"rPr"):
+                if next(rp.iterancestors(M+"oMath"),None) is None:
+                    set_rfont(rp,28,False)
     # Scale authored tables to the narrower classical page while retaining their geometry.
     for tbl in root.iter(W+"tbl"):scale_table(tbl,CONTENT_W)
     # Decorative paradox map, editable as a native borderless Word table.
