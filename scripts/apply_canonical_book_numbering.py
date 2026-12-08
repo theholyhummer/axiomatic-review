@@ -214,6 +214,9 @@ def main():
                 target_new[n["id"]]=new;target_kind[n["id"]]=s["kind"]
 
     # Stable special sequences from the original source anchors.
+    # Only actual declaration paragraphs participate here. In particular
+    # document:03249 is explanatory prose referring to definition 12 and must
+    # never be renumbered as a second declaration.
     global_defs=[
       ("document:02987",0),("document:03013",1),("document:03022",2),("document:03046",3),
       ("document:03049",4),("document:03062",5),("document:03099",6),("document:03126",7),
