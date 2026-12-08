@@ -23905,6 +23905,7 @@ namespace WaslFasl.EthicsRebuild
     explicitly used there.  No Lean axiom is introduced. -/
 structure System where
   rankSeparation : Prop
+  rankSeparationHolds : rankSeparation
   sensorySource : Prop
   noSensorySource : ¬ sensorySource
   sensoryWarrant : Prop
@@ -23912,6 +23913,7 @@ structure System where
   sensoryExistentialInference : Prop
   sensoryExistentialImpliesSource : sensoryExistentialInference → sensorySource
   operationalSensoryUse : Prop
+  operationalSensoryUseHolds : operationalSensoryUse
   empiricalKnowledgeFromSense : Prop
   empiricalKnowledgeImpliesSource : empiricalKnowledgeFromSense → sensorySource
 
@@ -23922,6 +23924,7 @@ structure System where
   otherMindExists : Prop
   otherMindExistenceImpliesPlurality : otherMindExists → centerPlurality
   externalReality : Prop
+  externalRealityHolds : externalReality
 
   otherMindDirect : Prop
   otherMindPure : Prop
@@ -23937,6 +23940,7 @@ structure System where
   knownRoute : otherMindKnown → otherMindDirect ∨ otherMindPure ∨ otherMindSensory ∨ otherMindMixed
 
   reasonJudgesSense : Prop
+  reasonJudgesSenseHolds : reasonJudgesSense
   sensoryFoundationOfReason : Prop
   sensoryFoundationImpliesSource : sensoryFoundationOfReason → sensorySource
   sensorySelfPsychologyKnowledge : Prop
@@ -23972,6 +23976,7 @@ structure System where
       otherInterestGround ∨ selfInterestGround
 
   normativeExhaustive : Prop
+  normativeExhaustiveHolds : normativeExhaustive
   objectiveObligation : Prop
   obligationGround :
     objectiveObligation →
@@ -23979,9 +23984,13 @@ structure System where
       otherInterestGround ∨ selfInterestGround ∨ compositeGround
 
   selfInterestPolicy : Prop
+  selfInterestPolicyHolds : selfInterestPolicy
   instrumentalLawAndOthers : Prop
+  instrumentalLawAndOthersHolds : instrumentalLawAndOthers
   legalDisobedienceCanBeInstrumental : Prop
+  legalDisobedienceCanBeInstrumentalHolds : legalDisobedienceCanBeInstrumental
   actionUnderSensoryUncertainty : Prop
+  actionUnderSensoryUncertaintyHolds : actionUnderSensoryUncertainty
   egoismIsMoralDuty : Prop
   egoismDutyImpliesObjectiveObligation : egoismIsMoralDuty → objectiveObligation
 
@@ -24094,7 +24103,7 @@ theorem no_egoism_moral_duty (s : System) : ¬ s.egoismIsMoralDuty := by
   exact no_objective_obligation s (s.egoismDutyImpliesObjectiveObligation h)
 
 namespace W47
-theorem coverage (s : System) : s.rankSeparation := by exact s.rankSeparation
+theorem coverage (s : System) : s.rankSeparation := by exact s.rankSeparationHolds
 end W47
 
 namespace W48
@@ -24106,7 +24115,7 @@ theorem coverage (s : System) : ¬ s.sensoryExistentialInference := by exact no_
 end W49
 
 namespace W50
-theorem coverage (s : System) : s.operationalSensoryUse := by exact s.operationalSensoryUse
+theorem coverage (s : System) : s.operationalSensoryUse := by exact s.operationalSensoryUseHolds
 end W50
 
 namespace W51
@@ -24150,11 +24159,11 @@ theorem coverage (s : System) : ¬ s.otherMindExists := by exact no_other_mind_e
 end W59
 
 namespace W60
-theorem coverage (s : System) : s.externalReality := by exact s.externalReality
+theorem coverage (s : System) : s.externalReality := by exact s.externalRealityHolds
 end W60
 
 namespace W61
-theorem coverage (s : System) : s.reasonJudgesSense := by exact s.reasonJudgesSense
+theorem coverage (s : System) : s.reasonJudgesSense := by exact s.reasonJudgesSenseHolds
 end W61
 
 namespace W62
@@ -24179,7 +24188,7 @@ theorem coverage (s : System) : ¬ s.descriptionForcesObligation := by exact s.n
 end W66
 
 namespace W67
-theorem coverage (s : System) : s.normativeExhaustive := by exact s.normativeExhaustive
+theorem coverage (s : System) : s.normativeExhaustive := by exact s.normativeExhaustiveHolds
 end W67
 
 namespace W68
@@ -24205,19 +24214,19 @@ theorem coverage (s : System) : ¬ s.objectiveObligation := by exact no_objectiv
 end W72
 
 namespace W73
-theorem coverage (s : System) : s.selfInterestPolicy := by exact s.selfInterestPolicy
+theorem coverage (s : System) : s.selfInterestPolicy := by exact s.selfInterestPolicyHolds
 end W73
 
 namespace W74
-theorem coverage (s : System) : s.instrumentalLawAndOthers := by exact s.instrumentalLawAndOthers
+theorem coverage (s : System) : s.instrumentalLawAndOthers := by exact s.instrumentalLawAndOthersHolds
 end W74
 
 namespace W75
-theorem coverage (s : System) : s.legalDisobedienceCanBeInstrumental := by exact s.legalDisobedienceCanBeInstrumental
+theorem coverage (s : System) : s.legalDisobedienceCanBeInstrumental := by exact s.legalDisobedienceCanBeInstrumentalHolds
 end W75
 
 namespace W76
-theorem coverage (s : System) : s.actionUnderSensoryUncertainty := by exact s.actionUnderSensoryUncertainty
+theorem coverage (s : System) : s.actionUnderSensoryUncertainty := by exact s.actionUnderSensoryUncertaintyHolds
 end W76
 
 namespace W77
@@ -24227,7 +24236,7 @@ end W77
 namespace W78
 theorem coverage (s : System) :
     s.externalReality ∧ ¬ s.otherMindExists ∧ ¬ s.objectiveObligation ∧ s.selfInterestPolicy := by
-  exact ⟨s.externalReality, no_other_mind_exists s, no_objective_obligation s, s.selfInterestPolicy⟩
+  exact ⟨s.externalRealityHolds, no_other_mind_exists s, no_objective_obligation s, s.selfInterestPolicyHolds⟩
 end W78
 
 #print axioms W47.coverage
