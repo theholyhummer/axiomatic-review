@@ -12,6 +12,7 @@ DOC_RELS="word/_rels/document.xml.rels"
 R="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 PR="{http://schemas.openxmlformats.org/package/2006/relationships}"
 DIAGRAM_TAG="ClassicParadoxDiagram"
+HEADING3_TAG="ClassicHeading3Rule"
 PARADOX_PID="421FE9E6"
 
 def is_toc(node):
@@ -53,10 +54,14 @@ def main():
         paradox_idx=next(i for i,x in enumerate(children) if para_id(x)==PARADOX_PID)
         diagram=next((x for x in children[paradox_idx+1:paradox_idx+5] if x.tag==W+"sdt" and (lambda t:t is not None and t.get(W+"val")==DIAGRAM_TAG)(x.find(W+"sdtPr/"+W+"tag"))),None)
         assert diagram is not None
-        # Explicit Heading3 sample plus a small amount of surrounding body text.
-        h3_idx=next(i for i,x in enumerate(children) if style_id(x)=="Heading3")
+        # Keep the native ruled Heading3 ornament itself plus nearby body.
+        def tagged(node,value):
+            if node.tag!=W+"sdt":return False
+            t=node.find(W+"sdtPr/"+W+"tag")
+            return t is not None and t.get(W+"val")==value
+        h3_idx=next(i for i,x in enumerate(children) if tagged(x,HEADING3_TAG))
         h3_sample=[]
-        for x in children[h3_idx:h3_idx+10]:
+        for x in children[h3_idx:h3_idx+8]:
             if x.tag!=W+"sectPr":h3_sample.append(x)
         terminal=next(x for x in reversed(children) if x.tag==W+"sectPr")
         kept=[cover,page_break(),toc_small,page_break()]+h3_sample+[page_break(),children[paradox_idx],diagram,terminal]
