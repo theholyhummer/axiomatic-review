@@ -23900,48 +23900,59 @@ theorem intrinsic_root_excludes_distinct_ground_not_itself :
 end WaslFasl.PropositionAudit.Q23IdentityBoundary
 namespace WaslFasl.EthicsRebuild
 
-inductive OtherMindRoute where
-  | direct | pureReason | sensory | mixed
-  deriving DecidableEq
-
-inductive NormGround where
-  | fact | naturalEnd | pureReason | authority | otherInterest | selfInterest | composite
-  deriving DecidableEq
-
-/-- Formal image of the explicitly declared chapter postulates.  These are theorem
-    hypotheses, not Lean axioms; the Word chapter states each corresponding premise. -/
+/-- Formal image of the declared chapter postulates.  Every field below is either
+    a proposition stated in the Word chapter axioms or a definitional bridge
+    explicitly used there.  No Lean axiom is introduced. -/
 structure System where
   rankSeparation : Prop
+  sensorySource : Prop
+  noSensorySource : ¬ sensorySource
   sensoryWarrant : Prop
-  noSensoryWarrant : ¬ sensoryWarrant
+  sensoryWarrantImpliesSource : sensoryWarrant → sensorySource
   sensoryExistentialInference : Prop
-  noSensoryExistentialInference : ¬ sensoryExistentialInference
+  sensoryExistentialImpliesSource : sensoryExistentialInference → sensorySource
   operationalSensoryUse : Prop
   empiricalKnowledgeFromSense : Prop
-  empiricalRequiresSensoryWarrant : empiricalKnowledgeFromSense → sensoryWarrant
-  currentCenter : Prop
+  empiricalKnowledgeImpliesSource : empiricalKnowledgeFromSense → sensorySource
+
+  centerPlurality : Prop
+  constitutiveDifferentiator : Prop
+  pluralityRequiresDifferentiator : centerPlurality → constitutiveDifferentiator
+  noConstitutiveDifferentiator : ¬ constitutiveDifferentiator
+  otherMindExists : Prop
+  otherMindExistenceImpliesPlurality : otherMindExists → centerPlurality
+  externalReality : Prop
+
   otherMindDirect : Prop
   otherMindPure : Prop
   otherMindSensory : Prop
   otherMindMixed : Prop
-  noOtherMindDirect : ¬ otherMindDirect
-  noOtherMindPure : ¬ otherMindPure
-  noOtherMindSensory : ¬ otherMindSensory
+  directImpliesOtherMind : otherMindDirect → otherMindExists
+  pureMultiplicityEntailment : Prop
+  pureImpliesMultiplicityEntailment : otherMindPure → pureMultiplicityEntailment
+  noPureMultiplicityEntailment : ¬ pureMultiplicityEntailment
+  sensoryOtherMindImpliesExistential : otherMindSensory → sensoryExistentialInference
   mixedReduction : otherMindMixed → otherMindDirect ∨ otherMindPure ∨ otherMindSensory
   otherMindKnown : Prop
   knownRoute : otherMindKnown → otherMindDirect ∨ otherMindPure ∨ otherMindSensory ∨ otherMindMixed
-  otherMindExists : Prop
-  existenceToKnowledge : otherMindExists → otherMindKnown
-  externalReality : Prop
+
   reasonJudgesSense : Prop
   sensoryFoundationOfReason : Prop
-  noSensoryFoundationOfReason : ¬ sensoryFoundationOfReason
+  sensoryFoundationImpliesSource : sensoryFoundationOfReason → sensorySource
   sensorySelfPsychologyKnowledge : Prop
   selfPsychologyRequiresSensoryFoundation : sensorySelfPsychologyKnowledge → sensoryFoundationOfReason
   otherMindPsychologySubject : Prop
   psychologySubjectRequiresOtherMind : otherMindPsychologySubject → otherMindExists
+
   descriptionForcesObligation : Prop
+  formalReasonForcesObligation : Prop
+  authorityForcesObligation : Prop
+  interestForcesObligation : Prop
   noDescriptionForcesObligation : ¬ descriptionForcesObligation
+  noFormalReasonForcesObligation : ¬ formalReasonForcesObligation
+  noAuthorityForcesObligation : ¬ authorityForcesObligation
+  noInterestForcesObligation : ¬ interestForcesObligation
+
   factGround : Prop
   naturalEndGround : Prop
   pureReasonGround : Prop
@@ -23949,169 +23960,213 @@ structure System where
   otherInterestGround : Prop
   selfInterestGround : Prop
   compositeGround : Prop
-  noFactGround : ¬ factGround
-  noNaturalEndGround : ¬ naturalEndGround
-  noPureReasonGround : ¬ pureReasonGround
-  noAuthorityGround : ¬ authorityGround
-  noOtherInterestGround : ¬ otherInterestGround
-  noSelfInterestGround : ¬ selfInterestGround
+  factGroundImpliesDescriptionOught : factGround → descriptionForcesObligation
+  naturalEndGroundImpliesDescriptionOught : naturalEndGround → descriptionForcesObligation
+  pureReasonGroundImpliesFormalOught : pureReasonGround → formalReasonForcesObligation
+  authorityGroundImpliesAuthorityOught : authorityGround → authorityForcesObligation
+  otherInterestGroundImpliesInterestOught : otherInterestGround → interestForcesObligation
+  selfInterestGroundImpliesInterestOught : selfInterestGround → interestForcesObligation
   compositeRequiresPart :
     compositeGround →
       factGround ∨ naturalEndGround ∨ pureReasonGround ∨ authorityGround ∨
       otherInterestGround ∨ selfInterestGround
+
   normativeExhaustive : Prop
   objectiveObligation : Prop
   obligationGround :
     objectiveObligation →
       factGround ∨ naturalEndGround ∨ pureReasonGround ∨ authorityGround ∨
       otherInterestGround ∨ selfInterestGround ∨ compositeGround
+
   selfInterestPolicy : Prop
   instrumentalLawAndOthers : Prop
   legalDisobedienceCanBeInstrumental : Prop
   actionUnderSensoryUncertainty : Prop
   egoismIsMoralDuty : Prop
-  noEgoismIsMoralDuty : ¬ egoismIsMoralDuty
+  egoismDutyImpliesObjectiveObligation : egoismIsMoralDuty → objectiveObligation
+
+theorem no_sensory_warrant (s : System) : ¬ s.sensoryWarrant := by
+  intro h
+  exact s.noSensorySource (s.sensoryWarrantImpliesSource h)
+
+theorem no_sensory_existential_inference (s : System) : ¬ s.sensoryExistentialInference := by
+  intro h
+  exact s.noSensorySource (s.sensoryExistentialImpliesSource h)
+
+theorem no_empirical_knowledge_from_sense (s : System) : ¬ s.empiricalKnowledgeFromSense := by
+  intro h
+  exact s.noSensorySource (s.empiricalKnowledgeImpliesSource h)
+
+theorem no_center_plurality (s : System) : ¬ s.centerPlurality := by
+  intro h
+  exact s.noConstitutiveDifferentiator (s.pluralityRequiresDifferentiator h)
+
+theorem no_other_mind_exists (s : System) : ¬ s.otherMindExists := by
+  intro h
+  exact no_center_plurality s (s.otherMindExistenceImpliesPlurality h)
+
+theorem no_other_mind_direct (s : System) : ¬ s.otherMindDirect := by
+  intro h
+  exact no_other_mind_exists s (s.directImpliesOtherMind h)
+
+theorem no_other_mind_pure (s : System) : ¬ s.otherMindPure := by
+  intro h
+  exact s.noPureMultiplicityEntailment (s.pureImpliesMultiplicityEntailment h)
+
+theorem no_other_mind_sensory (s : System) : ¬ s.otherMindSensory := by
+  intro h
+  exact no_sensory_existential_inference s (s.sensoryOtherMindImpliesExistential h)
 
 theorem no_other_mind_mixed (s : System) : ¬ s.otherMindMixed := by
   intro h
   rcases s.mixedReduction h with hD | hP | hS
-  · exact s.noOtherMindDirect hD
-  · exact s.noOtherMindPure hP
-  · exact s.noOtherMindSensory hS
+  · exact no_other_mind_direct s hD
+  · exact no_other_mind_pure s hP
+  · exact no_other_mind_sensory s hS
 
 theorem no_other_mind_known (s : System) : ¬ s.otherMindKnown := by
   intro h
   rcases s.knownRoute h with hD | hP | hS | hM
-  · exact s.noOtherMindDirect hD
-  · exact s.noOtherMindPure hP
-  · exact s.noOtherMindSensory hS
+  · exact no_other_mind_direct s hD
+  · exact no_other_mind_pure s hP
+  · exact no_other_mind_sensory s hS
   · exact no_other_mind_mixed s hM
 
-theorem no_other_mind_exists (s : System) : ¬ s.otherMindExists := by
+theorem no_sensory_foundation_of_reason (s : System) : ¬ s.sensoryFoundationOfReason := by
   intro h
-  exact no_other_mind_known s (s.existenceToKnowledge h)
-
-theorem no_empirical_knowledge_from_sense (s : System) : ¬ s.empiricalKnowledgeFromSense := by
-  intro h
-  exact s.noSensoryWarrant (s.empiricalRequiresSensoryWarrant h)
+  exact s.noSensorySource (s.sensoryFoundationImpliesSource h)
 
 theorem no_self_psychology_from_sense (s : System) : ¬ s.sensorySelfPsychologyKnowledge := by
   intro h
-  exact s.noSensoryFoundationOfReason (s.selfPsychologyRequiresSensoryFoundation h)
+  exact no_sensory_foundation_of_reason s (s.selfPsychologyRequiresSensoryFoundation h)
 
 theorem no_other_mind_psychology_subject (s : System) : ¬ s.otherMindPsychologySubject := by
   intro h
   exact no_other_mind_exists s (s.psychologySubjectRequiresOtherMind h)
 
+theorem no_fact_ground (s : System) : ¬ s.factGround := by
+  intro h
+  exact s.noDescriptionForcesObligation (s.factGroundImpliesDescriptionOught h)
+
+theorem no_natural_end_ground (s : System) : ¬ s.naturalEndGround := by
+  intro h
+  exact s.noDescriptionForcesObligation (s.naturalEndGroundImpliesDescriptionOught h)
+
+theorem no_pure_reason_ground (s : System) : ¬ s.pureReasonGround := by
+  intro h
+  exact s.noFormalReasonForcesObligation (s.pureReasonGroundImpliesFormalOught h)
+
+theorem no_authority_ground (s : System) : ¬ s.authorityGround := by
+  intro h
+  exact s.noAuthorityForcesObligation (s.authorityGroundImpliesAuthorityOught h)
+
+theorem no_other_interest_ground (s : System) : ¬ s.otherInterestGround := by
+  intro h
+  exact s.noInterestForcesObligation (s.otherInterestGroundImpliesInterestOught h)
+
+theorem no_self_interest_ground (s : System) : ¬ s.selfInterestGround := by
+  intro h
+  exact s.noInterestForcesObligation (s.selfInterestGroundImpliesInterestOught h)
+
 theorem no_composite_normative_ground (s : System) : ¬ s.compositeGround := by
   intro h
   rcases s.compositeRequiresPart h with hF | hN | hP | hA | hO | hS
-  · exact s.noFactGround hF
-  · exact s.noNaturalEndGround hN
-  · exact s.noPureReasonGround hP
-  · exact s.noAuthorityGround hA
-  · exact s.noOtherInterestGround hO
-  · exact s.noSelfInterestGround hS
+  · exact no_fact_ground s hF
+  · exact no_natural_end_ground s hN
+  · exact no_pure_reason_ground s hP
+  · exact no_authority_ground s hA
+  · exact no_other_interest_ground s hO
+  · exact no_self_interest_ground s hS
 
 theorem no_objective_obligation (s : System) : ¬ s.objectiveObligation := by
   intro h
   rcases s.obligationGround h with hF | hN | hP | hA | hO | hS | hC
-  · exact s.noFactGround hF
-  · exact s.noNaturalEndGround hN
-  · exact s.noPureReasonGround hP
-  · exact s.noAuthorityGround hA
-  · exact s.noOtherInterestGround hO
-  · exact s.noSelfInterestGround hS
+  · exact no_fact_ground s hF
+  · exact no_natural_end_ground s hN
+  · exact no_pure_reason_ground s hP
+  · exact no_authority_ground s hA
+  · exact no_other_interest_ground s hO
+  · exact no_self_interest_ground s hS
   · exact no_composite_normative_ground s hC
 
+theorem no_egoism_moral_duty (s : System) : ¬ s.egoismIsMoralDuty := by
+  intro h
+  exact no_objective_obligation s (s.egoismDutyImpliesObjectiveObligation h)
+
 namespace W47
-theorem coverage (s : System) : s.rankSeparation := by
-  exact s.rankSeparation
+theorem coverage (s : System) : s.rankSeparation := by exact s.rankSeparation
 end W47
 
 namespace W48
-theorem coverage (s : System) : ¬ s.sensoryWarrant := by
-  exact s.noSensoryWarrant
+theorem coverage (s : System) : ¬ s.sensorySource := by exact s.noSensorySource
 end W48
 
 namespace W49
-theorem coverage (s : System) : ¬ s.sensoryExistentialInference := by
-  exact s.noSensoryExistentialInference
+theorem coverage (s : System) : ¬ s.sensoryExistentialInference := by exact no_sensory_existential_inference s
 end W49
 
 namespace W50
-theorem coverage (s : System) : s.operationalSensoryUse := by
-  exact s.operationalSensoryUse
+theorem coverage (s : System) : s.operationalSensoryUse := by exact s.operationalSensoryUse
 end W50
 
 namespace W51
-theorem coverage (s : System) : ¬ s.empiricalKnowledgeFromSense := by
-  exact no_empirical_knowledge_from_sense s
+theorem coverage (s : System) : ¬ s.empiricalKnowledgeFromSense := by exact no_empirical_knowledge_from_sense s
 end W51
 
 namespace W52
-theorem coverage (s : System) : s.currentCenter := by
-  exact s.currentCenter
+theorem coverage (s : System) : s.centerPlurality → s.constitutiveDifferentiator := by
+  exact s.pluralityRequiresDifferentiator
 end W52
 
 namespace W53
-theorem coverage (s : System) : ¬ s.otherMindKnown := by
-  exact no_other_mind_known s
+theorem coverage (s : System) :
+    s.otherMindKnown → s.otherMindDirect ∨ s.otherMindPure ∨ s.otherMindSensory ∨ s.otherMindMixed := by
+  exact s.knownRoute
 end W53
 
 namespace W54
-theorem coverage (s : System) : ¬ s.otherMindDirect := by
-  exact s.noOtherMindDirect
+theorem coverage (s : System) : ¬ s.otherMindDirect := by exact no_other_mind_direct s
 end W54
 
 namespace W55
-theorem coverage (s : System) : ¬ s.otherMindPure := by
-  exact s.noOtherMindPure
+theorem coverage (s : System) : ¬ s.otherMindPure := by exact no_other_mind_pure s
 end W55
 
 namespace W56
 theorem coverage (s : System) : ¬ s.otherMindSensory ∧ ¬ s.otherMindMixed := by
-  exact ⟨s.noOtherMindSensory, no_other_mind_mixed s⟩
+  exact ⟨no_other_mind_sensory s, no_other_mind_mixed s⟩
 end W56
 
 namespace W57
-theorem coverage (s : System) : ¬ s.otherMindKnown := by
-  exact no_other_mind_known s
+theorem coverage (s : System) : ¬ s.otherMindKnown := by exact no_other_mind_known s
 end W57
 
 namespace W58
-theorem coverage (s : System) : s.otherMindExists → s.otherMindKnown := by
-  exact s.existenceToKnowledge
+theorem coverage (s : System) : ¬ s.constitutiveDifferentiator := by exact s.noConstitutiveDifferentiator
 end W58
 
 namespace W59
-theorem coverage (s : System) : ¬ s.otherMindExists := by
-  exact no_other_mind_exists s
+theorem coverage (s : System) : ¬ s.otherMindExists := by exact no_other_mind_exists s
 end W59
 
 namespace W60
-theorem coverage (s : System) : s.externalReality := by
-  exact s.externalReality
+theorem coverage (s : System) : s.externalReality := by exact s.externalReality
 end W60
 
 namespace W61
-theorem coverage (s : System) : s.reasonJudgesSense := by
-  exact s.reasonJudgesSense
+theorem coverage (s : System) : s.reasonJudgesSense := by exact s.reasonJudgesSense
 end W61
 
 namespace W62
-theorem coverage (s : System) : ¬ s.sensoryFoundationOfReason := by
-  exact s.noSensoryFoundationOfReason
+theorem coverage (s : System) : ¬ s.sensoryFoundationOfReason := by exact no_sensory_foundation_of_reason s
 end W62
 
 namespace W63
-theorem coverage (s : System) : ¬ s.sensorySelfPsychologyKnowledge := by
-  exact no_self_psychology_from_sense s
+theorem coverage (s : System) : ¬ s.sensorySelfPsychologyKnowledge := by exact no_self_psychology_from_sense s
 end W63
 
 namespace W64
-theorem coverage (s : System) : ¬ s.otherMindPsychologySubject := by
-  exact no_other_mind_psychology_subject s
+theorem coverage (s : System) : ¬ s.otherMindPsychologySubject := by exact no_other_mind_psychology_subject s
 end W64
 
 namespace W65
@@ -24120,67 +24175,58 @@ theorem coverage (s : System) : ¬ s.empiricalKnowledgeFromSense ∧ ¬ s.otherM
 end W65
 
 namespace W66
-theorem coverage (s : System) : ¬ s.descriptionForcesObligation := by
-  exact s.noDescriptionForcesObligation
+theorem coverage (s : System) : ¬ s.descriptionForcesObligation := by exact s.noDescriptionForcesObligation
 end W66
 
 namespace W67
-theorem coverage (s : System) : s.normativeExhaustive := by
-  exact s.normativeExhaustive
+theorem coverage (s : System) : s.normativeExhaustive := by exact s.normativeExhaustive
 end W67
 
 namespace W68
 theorem coverage (s : System) : ¬ s.factGround ∧ ¬ s.naturalEndGround := by
-  exact ⟨s.noFactGround, s.noNaturalEndGround⟩
+  exact ⟨no_fact_ground s, no_natural_end_ground s⟩
 end W68
 
 namespace W69
-theorem coverage (s : System) : ¬ s.pureReasonGround := by
-  exact s.noPureReasonGround
+theorem coverage (s : System) : ¬ s.pureReasonGround := by exact no_pure_reason_ground s
 end W69
 
 namespace W70
-theorem coverage (s : System) : ¬ s.authorityGround := by
-  exact s.noAuthorityGround
+theorem coverage (s : System) : ¬ s.authorityGround := by exact no_authority_ground s
 end W70
 
 namespace W71
 theorem coverage (s : System) : ¬ s.otherInterestGround ∧ ¬ s.selfInterestGround := by
-  exact ⟨s.noOtherInterestGround, s.noSelfInterestGround⟩
+  exact ⟨no_other_interest_ground s, no_self_interest_ground s⟩
 end W71
 
 namespace W72
-theorem coverage (s : System) : ¬ s.objectiveObligation := by
-  exact no_objective_obligation s
+theorem coverage (s : System) : ¬ s.objectiveObligation := by exact no_objective_obligation s
 end W72
 
 namespace W73
-theorem coverage (s : System) : s.selfInterestPolicy := by
-  exact s.selfInterestPolicy
+theorem coverage (s : System) : s.selfInterestPolicy := by exact s.selfInterestPolicy
 end W73
 
 namespace W74
-theorem coverage (s : System) : s.instrumentalLawAndOthers := by
-  exact s.instrumentalLawAndOthers
+theorem coverage (s : System) : s.instrumentalLawAndOthers := by exact s.instrumentalLawAndOthers
 end W74
 
 namespace W75
-theorem coverage (s : System) : s.legalDisobedienceCanBeInstrumental := by
-  exact s.legalDisobedienceCanBeInstrumental
+theorem coverage (s : System) : s.legalDisobedienceCanBeInstrumental := by exact s.legalDisobedienceCanBeInstrumental
 end W75
 
 namespace W76
-theorem coverage (s : System) : s.actionUnderSensoryUncertainty := by
-  exact s.actionUnderSensoryUncertainty
+theorem coverage (s : System) : s.actionUnderSensoryUncertainty := by exact s.actionUnderSensoryUncertainty
 end W76
 
 namespace W77
-theorem coverage (s : System) : ¬ s.egoismIsMoralDuty := by
-  exact s.noEgoismIsMoralDuty
+theorem coverage (s : System) : ¬ s.egoismIsMoralDuty := by exact no_egoism_moral_duty s
 end W77
 
 namespace W78
-theorem coverage (s : System) : s.externalReality ∧ ¬ s.otherMindExists ∧ ¬ s.objectiveObligation ∧ s.selfInterestPolicy := by
+theorem coverage (s : System) :
+    s.externalReality ∧ ¬ s.otherMindExists ∧ ¬ s.objectiveObligation ∧ s.selfInterestPolicy := by
   exact ⟨s.externalReality, no_other_mind_exists s, no_objective_obligation s, s.selfInterestPolicy⟩
 end W78
 
@@ -24218,5 +24264,6 @@ end W78
 #print axioms W78.coverage
 
 end WaslFasl.EthicsRebuild
+
 
 
