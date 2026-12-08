@@ -100,6 +100,14 @@ def classify(body):
             if in_unit and not seen and re.match(r'^(?:تمهيد|تمهيد واشارة|تمهيد وإشارة)',t.strip()):pass
             elif in_unit and seen:in_unit=False;seen=False
     return heads,cls
+def direct_para(p,jc,before,after,line,keep=True,page_break=False):
+    ppr=p.find(W+'pPr')
+    if ppr is None:ppr=E.Element(W+'pPr');p.insert(0,ppr)
+    setv(ppr,'bidi',1);setv(ppr,'jc',jc);setv(ppr,'snapToGrid',0)
+    sp=q(ppr,'spacing');sp.set(W+'before',str(before));sp.set(W+'after',str(after));sp.set(W+'line',str(line));sp.set(W+'lineRule','auto')
+    ind=q(ppr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine','0')
+    setv(ppr,'keepNext',1 if keep else 0);setv(ppr,'pageBreakBefore',1 if page_break else 0)
+
 def set_direct(p,font,size,bold):
     for rp in p.iter(W+'rPr'):
         if any(E.QName(a).localname in {'oMath','oMathPara'} for a in rp.iterancestors()):continue
@@ -125,14 +133,23 @@ def apply_classes(body,heads,cls):
     c=Counter();wrap=[]
     for _,p,_,_ in heads:
         k=cls[id(p)];c[k]+=1
-        if k=='H1':set_style(p,'Heading1');set_direct(p,TITLE_FONT,H1_SIZE,True)
-        elif k=='H2':set_style(p,'Heading2');set_direct(p,TITLE_FONT,H2_SIZE,True)
-        elif k=='H3':set_style(p,'Heading3');set_direct(p,TITLE_FONT,H3_SIZE,True);wrap.append(p)
-        elif k=='UNIT':set_style(p,'UnitHeading');set_direct(p,TITLE_FONT,UNIT_SIZE,True)
-        elif k=='UNIT_TITLE':set_style(p,'UnitTitle');set_direct(p,TITLE_FONT,UNIT_TITLE_SIZE,True)
-        elif k=='NOTE':set_style(p,'ProofHeading');set_direct(p,TITLE_FONT,NOTE_SIZE,True)
+        # Preserve the original Word heading style identity used by the
+        # canonical parser. Visual hierarchy is direct formatting only.
+        if k=='H1':
+            direct_para(p,'center',420,190,330,True,True);set_direct(p,TITLE_FONT,H1_SIZE,True)
+        elif k=='H2':
+            direct_para(p,'center',300,150,315,True,False);set_direct(p,TITLE_FONT,H2_SIZE,True)
+        elif k=='H3':
+            direct_para(p,'center',180,80,300,True,False);set_direct(p,TITLE_FONT,H3_SIZE,True);wrap.append(p)
+        elif k=='UNIT':
+            direct_para(p,'center',210,50,290,True,False);set_direct(p,TITLE_FONT,UNIT_SIZE,True)
+        elif k=='UNIT_TITLE':
+            direct_para(p,'center',0,100,290,True,False);set_direct(p,TITLE_FONT,UNIT_TITLE_SIZE,True)
+        elif k=='NOTE':
+            direct_para(p,'right',120,35,270,True,False);set_direct(p,TITLE_FONT,NOTE_SIZE,True)
     for p in wrap:
-        if p.getparent() is body:i=body.index(p);body.remove(p);body.insert(i,ornament(p))
+        if p.getparent() is body:
+            i=body.index(p);body.remove(p);body.insert(i,ornament(p))
     return c
 def bookmark(p,name,bid):
     a=E.Element(W+'bookmarkStart');a.set(W+'id',str(bid));a.set(W+'name',name);b=E.Element(W+'bookmarkEnd');b.set(W+'id',str(bid));p.insert(1 if len(p) and p[0].tag==W+'pPr' else 0,a);p.append(b)
@@ -191,6 +208,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':12,'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},'fitch_authored_tables_untouched':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':12,'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])
