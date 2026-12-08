@@ -710,6 +710,19 @@ def main():
         "76E30000":"transition preliminary becomes 4"
       }
     }
+    edit_manifest=[
+      {
+        "part":part,
+        "locator":locator,
+        "start":a,
+        "end":b,
+        "old":old,
+        "new":repl,
+        "reason":reason,
+      }
+      for (part,locator),items in sorted(clean.items())
+      for a,b,repl,reason,old in sorted(items,key=lambda x:x[0])
+    ]
     report={
       "status":"applied",
       "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
@@ -718,6 +731,7 @@ def main():
       "replacement_operations":sum(len(v) for v in clean.values()),
       "major_series_counts":expected_counts,
       "local_numbered_proof_steps_changed":0,
+      "edit_manifest":edit_manifest,
       "mapping":mapping
     }
     args.report.parent.mkdir(parents=True,exist_ok=True)
