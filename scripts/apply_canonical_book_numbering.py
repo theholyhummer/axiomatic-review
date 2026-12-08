@@ -217,7 +217,7 @@ def main():
     if "transition" in series_maps["preliminary"]:
         series_maps["preliminary"]["4"]=series_maps["preliminary"]["transition"]
 
-    expected_counts={"preliminary":7,"proposition":36,"connection":47,"paradox":6,"dialectical_obligation":13}
+    expected_counts={"preliminary":7,"proposition":36,"connection":57,"paradox":6,"dialectical_obligation":13}
     canonical_sequences={}
     for k,n in expected_counts.items():
         actual=len(set(section_new[s["start"]] for s in sections if s["kind"]==k))
