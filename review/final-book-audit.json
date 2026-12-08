@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "75ec2f5a24494dd6bd1fa63eb036102d09c438a1f21455e3a2a2a11d98731d82",
-  "word_bytes": 24052425,
+  "word_sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868",
+  "word_bytes": 24060984,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -24,7 +24,7 @@
       "TOC1": 16,
       "TOC2": 8,
       "TOC3": 173,
-      "Heading3": 472
+      "Heading3": 475
     },
     "detailed_toc_entries": 187,
     "heading3_ornaments": 51,
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "90b113f05a96ee98f8482baa31add34c9f394b76e2b6252d9240e754507c5686"
+    "sha256": "3d6ae9ea5c7698da6b1ad6e883af3dcb17ea7d4dc2d7e7cb51b5326bd0d2baa9"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "01f905d8359c68c545de7ce87b20c89a503c97af04ed124b344b20529d1a4b88"
+    "sha256": "81eccf040818f836712333c70234aec7f1228f55862859278832bd9d1addea73"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -55,17 +55,22 @@
       55
     ],
     "connection_count": 9,
-    "proof_steps": 73,
-    "materials": 28,
-    "definitions": 36,
-    "objections": 18,
+    "proof_steps": 102,
+    "materials": 29,
+    "definitions": 37,
+    "objections": 35,
+    "fitch_scopes": 11,
+    "fitch_rows": 35,
+    "fitch_tables": 10,
+    "objection_bold_paragraphs": 0,
+    "guidance_complete": true,
     "chapter_axioms": 0,
     "foundation_mode": "derived_connections_no_chapter_postulates",
     "legacy_reference_hits": 0,
-    "ontological_solipsism": "derived_from_explicit_constitutive_center_definition_and_prior_identity_results",
+    "ontological_solipsism": "derived_from_complete_constitutive_profile_injectivity_and_explicit_purity_condition",
     "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "instrumental_without_moral_duty",
-    "sha256": "6c35cb75764eb62f78d9770f48ecabfa3d71ecafde7a59c19cc1f3e7cccd528c"
+    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -81,8 +86,8 @@
       55
     ],
     "scope_lines": 36,
-    "mapped_para_ids": 275,
-    "declarations_checked": 26,
+    "mapped_para_ids": 346,
+    "declarations_checked": 36,
     "chapter_axioms": 0,
     "semantic_basis": "prior materials plus explicit definitions",
     "open_connections": {},
@@ -171,7 +176,7 @@
       "45": "P",
       "46": "B"
     },
-    "sha256": "6c35cb75764eb62f78d9770f48ecabfa3d71ecafde7a59c19cc1f3e7cccd528c"
+    "sha256": "e097c939ac4ae6d808fd5ab80aaba8f2f075e95fbbe1d4b679d79ce0c5165cc4"
   },
   "intro_discourse": {
     "matched": 257,
@@ -187,15 +192,15 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "75ec2f5a24494dd6bd1fa63eb036102d09c438a1f21455e3a2a2a11d98731d82"
+    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 47938,
-    "body_paragraphs": 24973,
-    "title_paragraphs": 680,
+    "centered_paragraphs": 48045,
+    "body_paragraphs": 25041,
+    "title_paragraphs": 683,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 10973,
-    "inline_fitch_rows_visible": 3158,
+    "fitch_table_text_paragraphs_normalized": 11008,
+    "inline_fitch_rows_visible": 3152,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 12,
@@ -205,39 +210,39 @@
       "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "b27c65a12506e2cf0fdaa9295493ded96c4474bf379c3611eb36f1480ec62b86"
+    "sha256": "ec676e5971efd797f5cdb71e3ecb0b944fb207de81c98ebaee29dd84c21667de"
   },
   "whole_book_final_verification": {
     "status": "verified",
     "paragraph_text_and_ids_preserved": true,
     "math_preserved": true,
-    "table_geometry_preserved": 930,
+    "table_geometry_preserved": 940,
     "all_text_paragraphs_centered": true,
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3158,
+    "fitch_table_text_paragraphs": 11008,
+    "inline_fitch_right_rails": 3152,
     "notes_centered": {
       "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "75ec2f5a24494dd6bd1fa63eb036102d09c438a1f21455e3a2a2a11d98731d82"
+    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
   },
   "render": {
     "status": "verified_native_word_layout",
     "all_text_centered": true,
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
-    "table_geometry_preserved": 930,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3158,
+    "table_geometry_preserved": 940,
+    "fitch_table_text_paragraphs": 11008,
+    "inline_fitch_right_rails": 3152,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
       "H1": 6,
       "H2": 8,
-      "NOTE": 167,
+      "NOTE": 170,
       "UNIT": 122,
       "UNIT_TITLE": 127
     },
@@ -254,7 +259,7 @@
       "ProofHeading": 13
     },
     "exact_cover_verified": true,
-    "word_bytes": 24052425
+    "word_bytes": 24060984
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -274,8 +279,8 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3158,
+    "fitch_table_text_paragraphs": 11008,
+    "inline_fitch_right_rails": 3152,
     "page_number_field": "PAGE complex field"
   },
   "word_body_font": "Lotus Light",
