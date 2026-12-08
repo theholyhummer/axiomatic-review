@@ -192,7 +192,8 @@ def main():
         seq=[s for s in sections if s["kind"]==kind]
         seen={};nextn=0
         for s in seq:
-            old=str(s.get("label"))
+            raw_old=str(s.get("label"))
+            old=norm_label(raw_old) if kind=="paradox" else raw_old
             if kind=="proposition" and old in seen:
                 new=seen[old]
             else:
