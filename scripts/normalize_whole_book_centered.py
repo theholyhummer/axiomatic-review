@@ -13,7 +13,7 @@ BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=24;NOTE_SIZE=26
 FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous'}
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
 ASSUME=re.compile(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت|لنفرض|لنفترض|افترض|نفترض|يضاف .* فرض')
-NOTE=re.compile(r'^(?:تمهيد|إشارة|اشارة|توضيح|ملحوظة|ملاحظة|تنبيه|تنبيهات|التنبيه|تنويه|البرهان|برهان|إثبات|اثبات|إثباتها|اثباتها)')
+NOTE=re.compile(r'^(?:تمهيد|إشارة|اشارة|توضيح|ملحوظة|ملاحظة|تنبيه|تنبيهات|التنبيه|تنويه|المسلمات|البرهان|برهان|الاعتراضات والردود|ملحق|إثبات|اثبات|إثباتها|اثباتها)')
 
 def q(p,t):
     x=p.find(W+t)
