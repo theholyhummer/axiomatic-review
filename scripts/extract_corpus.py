@@ -144,6 +144,14 @@ def assigned_block(paragraph, blocks):
     return next((blocks[ancestor]["id"] for ancestor in paragraph.iterancestors() if ancestor in blocks), None)
 
 
+def decorative_layout_paragraph(paragraph):
+    for sdt in paragraph.iterancestors(W + "sdt"):
+        tag=sdt.find(W+"sdtPr/"+W+"tag")
+        if tag is not None and tag.get(W+"val")=="ClassicParadoxDiagram":
+            return True
+    return False
+
+
 def paragraph_record(paragraph, part, locators, tree, blocks, toc, math_count):
     math_objects, asset_objects = [], []
     texts, positions = [], 0
@@ -483,7 +491,7 @@ def main():
         for part in parts:
             root = parse(archive, part)
             tree = root.getroottree()
-            paragraphs = list(root.iter(W + "p"))
+            paragraphs = [p for p in root.iter(W + "p") if not decorative_layout_paragraph(p)]
             prefix = Path(part).stem
             locators = {p: f"{prefix}:{i:05d}" for i, p in enumerate(paragraphs, 1)}
             if part == "word/document.xml":
