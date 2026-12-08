@@ -421,7 +421,16 @@ def main():
         new=target_new[chosen];tk=target_kind.get(chosen)
         loc=ref["source_paragraph"];raw=ref["raw"];a0,b0=ref["span"]
         if kind=="short_proposition" and tk=="proposition":
-            add(loc,a0,b0,f"القضية {ar(new)}","graph-reference:short-proposition-to-major")
+            old=str(ref.get("label"))
+            if old.startswith("-"):
+                # A negative shorthand would collide with the new positive
+                # local shorthand namespace after renumbering, so spell out
+                # the major proposition explicitly.
+                add(loc,a0,b0,f"القضية {ar(new)}","graph-reference:negative-short-proposition-to-major")
+            else:
+                try:newraw=replace_label_in_raw(raw,old,new)
+                except AssertionError:continue
+                add(loc,a0,b0,newraw,"graph-reference:short-proposition-label")
             continue
         if kind=="theorem" and tk=="connection":
             folded=fold_word(raw).lstrip()
@@ -438,13 +447,23 @@ def main():
             repl=f"لازمة {ar(new)} من الوصل {ar(series_maps['connection']['7'])}{suffix}"
             add(loc,a0,b0,repl,"graph-reference:corollary-qualified")
             continue
-        # Major named units and mapped definition/theorem labels retain the
-        # surrounding syntax; only the address token changes.
+        # Major named units retain section qualifiers and surrounding
+        # syntax. Match the original unit label itself rather than the last
+        # numeric/ordinal token in the phrase, because proposition references
+        # can contain a later section number.
+        old=str(ref.get("label"))
         try:
-            _,(ra,rb)=replace_any_label_in_raw(raw,new)
+            newraw=replace_label_in_raw(raw,old,new)
         except AssertionError:
             continue
-        add(loc,a0+ra,a0+rb,ar(new),f"graph-reference:{kind}")
+        if newraw==raw:continue
+        # Emit only the smallest differing span when possible so generic and
+        # graph-based passes converge on one edit.
+        left=0
+        while left<min(len(raw),len(newraw)) and raw[left]==newraw[left]:left+=1
+        rr=len(raw);nn=len(newraw)
+        while rr>left and nn>left and raw[rr-1]==newraw[nn-1]:rr-=1;nn-=1
+        add(loc,a0+left,a0+rr,newraw[left:nn],f"graph-reference:{kind}")
 
     # Full theorem references inside the historical preliminary-zero range are local
     # to the renumbered theorem sequence even when the legacy graph marked them unresolved.
