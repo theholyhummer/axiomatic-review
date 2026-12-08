@@ -93,38 +93,44 @@ def main():
             # Generated guidance paragraphs are direct body children in this pass.
             assert parent is body,(pidv,parent.tag)
             body.remove(p);ids.pop(pidv,None)
-        def place_clarification(legacy,s,title_src,body_src):
+        def place_guidance_end(legacy,s,title_src,body_src,prelude_paras):
             canonical=MAP[str(legacy)];_,hi=bounds[str(legacy)]
-            ctid=s.get('clarification_title_id') or f'{int(s["title_id"],16)+2:08X}'
-            cbid=s.get('clarification_body_id') or f'{int(s["title_id"],16)+3:08X}'
-            paras=expanded_clarification(s,canonical)
-            pids=[cbid]+[f'{int(cbid,16)+j:08X}' for j in range(1,len(paras))]
-            for old in [ctid,*pids]:remove_direct_or_descendant(old)
+            tid=s['title_id'];bid=s.get('body_id') or f'{int(tid,16)+1:08X}'
+            ctid=s.get('clarification_title_id') or f'{int(tid,16)+2:08X}'
+            cbid=s.get('clarification_body_id') or f'{int(tid,16)+3:08X}'
+            clar_paras=expanded_clarification(s,canonical)
+            prelude_ids=[bid]+[f'{int(bid,16)+j:08X}' for j in range(1,len(prelude_paras))]
+            clar_ids=[cbid]+[f'{int(cbid,16)+j:08X}' for j in range(1,len(clar_paras))]
+            for old in [tid,*prelude_ids,ctid,*clar_ids]:remove_direct_or_descendant(old)
             at=direct_index_for_pid(hi)
-            hp=make_para_like(title_src,ctid,'إشارة - توضيح',True);body.insert(at,hp);at+=1;ids[ctid]=hp
-            for pidv,value in zip(pids,paras):
+            hp=make_para_like(title_src,tid,'تمهيد',True);body.insert(at,hp);at+=1;ids[tid]=hp
+            for pidv,value in zip(prelude_ids,prelude_paras):
                 bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp
-            return ctid,pids,paras,hi
-        # Canonical 13 = legacy 9. Keep its prelude after the heading and move
-        # the full two-paragraph clarification to the end of the connection.
-        r=records[0];title=ids[r['id']]
-        assert text(title) in {'إشارة - توضيح','تمهيد'}
-        replace_text(title,'تمهيد')
-        base=int(r['id'],16);prelude_body=ids[f'{base+1:08X}']
-        s={'title_id':r['id'],'clarification_title_id':r['clarification_title_id'],
-           'clarification_body_id':f'{base+2:08X}','body':r['prelude_paras'][0],
+            cp=make_para_like(title_src,ctid,'إشارة - توضيح',True);body.insert(at,cp);at+=1;ids[ctid]=cp
+            for pidv,value in zip(clar_ids,clar_paras):
+                bp=make_para_like(body_src,pidv,value,False);body.insert(at,bp);at+=1;ids[pidv]=bp
+            return tid,prelude_ids,ctid,clar_ids,clar_paras,hi
+        # The established editorial convention places the complete guidance block
+        # at the connection boundary after proof and objections, immediately
+        # before the next connection heading.  Prelude and clarification remain
+        # distinct headings, never a merged "تمهيد واشارة".
+        r=records[0];base=int(r['id'],16)
+        title=ids[r['id']];prelude_body=ids[f'{base+1:08X}']
+        s={'title_id':r['id'],'body_id':f'{base+1:08X}',
+           'clarification_title_id':r['clarification_title_id'],
+           'clarification_body_id':f'{base+2:08X}',
+           'body':r['prelude_paras'][0],
            'clarification_paras':r['clarification_paras']}
-        ctid,pids,paras,hi=place_clarification('9',s,title,prelude_body)
-        changed.append({'legacy':'9','canonical':13,'prelude_id':r['id'],'clarification_id':ctid,'clarification_body_ids':pids,'boundary':hi,'clarification_paragraphs':len(paras)})
-        # Canonical 14-46. The prelude remains immediately after the connection
-        # heading; clarification moves to the closing boundary after proof and objections.
+        tid,pids,ctid,cbids,paras,hi=place_guidance_end('9',s,title,prelude_body,list(r['prelude_paras']))
+        changed.append({'legacy':'9','canonical':13,'prelude_id':tid,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras),'whole_guidance_at_connection_end':True})
         for s in later:
-            legacy=str(s['wasl']);tid=s['title_id'];bid=s['body_id'];title=ids[tid];prelude_body=ids[bid]
+            legacy=str(s['wasl']);tid=s['title_id'];bid=s['body_id']
+            title=ids[tid];prelude_body=ids[bid]
             assert text(title) in {'تمهيد واشارة','تمهيد وإشارة','تمهيد'}
-            replace_text(title,'تمهيد')
             removed_notes.extend(remove_note_ref(prelude_body,fnroot))
-            ctid,pids,paras,hi=place_clarification(legacy,s,title,prelude_body)
-            changed.append({'legacy':legacy,'canonical':MAP[legacy],'prelude_id':tid,'clarification_id':ctid,'clarification_body_ids':pids,'boundary':hi,'clarification_paragraphs':len(paras)})
+            prelude_paras=list(s.get('prelude_paras') or [s['body']])
+            tid2,pids,ctid,cbids,paras,hi=place_guidance_end(legacy,s,title,prelude_body,prelude_paras)
+            changed.append({'legacy':legacy,'canonical':MAP[legacy],'prelude_id':tid2,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras),'whole_guidance_at_connection_end':True})
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
@@ -134,7 +140,7 @@ def main():
                 out.writestr(copy(info),data)
     with ZipFile(a.output) as z:assert z.testzip() is None
     report={'status':'split','canonical_connections':list(range(13,47)),'connections':len(changed),
-      'merged_titles_remaining':0,'separate_preludes':len(changed),'separate_clarifications':len(changed),'clarifications_at_connection_end':len(changed),
+      'merged_titles_remaining':0,'separate_preludes':len(changed),'separate_clarifications':len(changed),'clarifications_at_connection_end':len(changed),'preludes_at_connection_end':len(changed),'whole_guidance_at_connection_end':len(changed),
       'clarification_paragraphs':sum(x['clarification_paragraphs'] for x in changed),
       'removed_obsolete_guidance_footnotes':len(set(removed_notes)),'records':changed,
       'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
