@@ -15,6 +15,7 @@ XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 GEN_PREFIX='A47'
+SEM_PREFIX='E'
 CAP='EthicsFitch'
 DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
 
@@ -103,8 +104,17 @@ def main():
             while True:
                 v=f'{GEN_PREFIX}{counter:05X}';counter+=1
                 if v not in used: used.add(v);return v
-        def add(text,style='Normal',bold=False):
-            p=paragraph(text,nextpid(),style,bold);body.insert(body.index(terminal),p);return p
+        def semantic_pid(number,role,index):
+            assert 47 <= number <= 56
+            assert 0 <= role <= 8 and 0 <= index <= 0xFFFF
+            v=f"{SEM_PREFIX}{number:02d}{role:X}{index:04X}"
+            assert len(v)==8 and all(ch in "0123456789ABCDEF" for ch in v),v
+            if v in used:
+                raise AssertionError(("duplicate semantic paraId",v,number,role,index))
+            used.add(v)
+            return v
+        def add(text,style='Normal',bold=False,pid_value=None):
+            p=paragraph(text,pid_value or nextpid(),style,bold);body.insert(body.index(terminal),p);return p
 
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar')
         width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
@@ -114,50 +124,44 @@ def main():
         for section in spec['sections']:
             add(section['title'],'Heading3')
             for conn in section['connections']:
-                add(f"الوصل {ar(conn['number'])}",'Heading3')
-                add(conn['title'],'Heading3')
-                add('تمهيد','Heading3')
-                for x in conn.get('prelude_paras',[conn['prelude']]):add(x)
-                add('المسلمات','Heading3')
-                for m in conn['assumptions']:add(m)
+                num=conn['number']
+                add(f"الوصل {ar(num)}",'Heading3',pid_value=semantic_pid(num,0,1))
+                add(conn['title'],'Heading3',pid_value=semantic_pid(num,0,2))
+                add('تمهيد','Heading3',pid_value=semantic_pid(num,0,3))
+                preludes=conn.get('prelude_paras',[conn['prelude']])
+                for i,x in enumerate(preludes,1):add(x,pid_value=semantic_pid(num,8,i))
+                add('المسلمات','Heading3',pid_value=semantic_pid(num,0,4))
+                for i,m in enumerate(conn['assumptions'],1):add(m,pid_value=semantic_pid(num,1,i))
                 if conn.get('definitions'):
-                    add('التعريفات','Heading3')
-                    for d in conn['definitions']:add(d)
+                    add('التعريفات','Heading3',pid_value=semantic_pid(num,0,5))
+                    for i,d in enumerate(conn['definitions'],1):add(d,pid_value=semantic_pid(num,2,i))
                 total_conn_steps=0;conn_rails=0;conn_tables=0
-                main_title='البرهان الاول' if conn.get('supplemental_proofs') else 'البرهان'
-                add(main_title,'Heading3')
+                add('البرهان','Heading3',pid_value=semantic_pid(num,0,6))
                 proof_ps=[]
                 for row in conn['proof']:
-                    p=add(f"{ar(row['n'])} {row['text']}")
+                    p=add(f"{ar(row['n'])} {row['text']}",pid_value=semantic_pid(num,3,row['n']))
                     proof_ps.append(p)
                 rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in conn['fitch_scopes']],width)
                 conn_rails+=rails;conn_tables+=tables;total_conn_steps+=len(proof_ps)
-                for extra in conn.get('supplemental_proofs',[]):
-                    add(extra['title'],'Heading3')
-                    extra_ps=[]
-                    for row in extra['steps']:
-                        p=add(f"{ar(row['n'])} {row['text']}")
-                        extra_ps.append(p)
-                    rails,tables=build_fitch(body,extra_ps,[tuple(x) for x in extra.get('fitch_scopes',[])],width)
-                    conn_rails+=rails;conn_tables+=tables;total_conn_steps+=len(extra_ps)
                 total_rails+=conn_rails;fitch_tables+=conn_tables;total_steps+=total_conn_steps;total_assumptions+=len(conn['assumptions'])
-                add('الاعتراضات والردود','Heading3')
-                for o in conn['objections']:
-                    add(f"اعتراض {o['label']}: {o['text']}")
-                    add(f"الجواب: {o['reply']}")
+                add('ملحق الاعتراضات','Heading3',pid_value=semantic_pid(num,0,7))
+                for i,o in enumerate(conn['objections'],1):
+                    add(f"اعتراض {o['label']}: {o['text']}",pid_value=semantic_pid(num,4,i))
+                    add(f"الجواب: {o['reply']}",pid_value=semantic_pid(num,5,i))
                 total_objections+=len(conn['objections'])
-                add('إشارة - توضيح','Heading3')
-                for x in conn.get('clarification_paras',[conn['clarification']]):add(x)
-                if conn.get('appendix'):
-                    add('ملحق','Heading3')
-                    for x in conn['appendix']:add(x)
+                add('إشارة - توضيح','Heading3',pid_value=semantic_pid(num,0,8))
+                clarifications=conn.get('clarification_paras',[conn['clarification']])
+                for i,x in enumerate(clarifications,1):add(x,pid_value=semantic_pid(num,6,i))
+                notes=conn.get('notes',[])
+                if notes:
+                    add('ملحوظات وتنبيهات','Heading3',pid_value=semantic_pid(num,0,9))
+                    for i,x in enumerate(notes,1):add(x,pid_value=semantic_pid(num,7,i))
                 records.append({
-                    'connection':conn['number'],'status':conn['status'],'proof_steps':total_conn_steps,
-                    'main_proof_steps':len(conn['proof']),'supplemental_proofs':len(conn.get('supplemental_proofs',[])),
+                    'connection':num,'status':conn['status'],'proof_steps':total_conn_steps,
                     'definitions':len(conn.get('definitions',[])),'assumptions':len(conn['assumptions']),'objections':len(conn['objections']),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':conn_rails,'fitch_tables':conn_tables,
-                    'clarification_paragraphs':len(conn.get('clarification_paras',[conn['clarification']])),
-                    'appendix_items':len(conn.get('appendix',[]))
+                    'clarification_paragraphs':len(clarifications),'note_items':len(notes),
+                    'semantic_para_ids':True
                 })
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
@@ -170,7 +174,7 @@ def main():
       'connection_count':len(records),'proof_steps':total_steps,'explicit_assumptions':total_assumptions,
       'objections':total_objections,'fitch_rows':total_rails,'fitch_tables':fitch_tables,
       'records':records,'legacy_reference_guard':spec['forbidden_legacy_refs'],
-      'ontological_solipsism_status':'closed_only_under_explicit_exhaustiveness_axiom_at_connection_50',
+      'ontological_solipsism_status':spec.get('ontological_solipsism_status','not_established'),
       'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()
     }
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
