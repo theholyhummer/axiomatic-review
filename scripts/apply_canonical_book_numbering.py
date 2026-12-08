@@ -287,15 +287,16 @@ def main():
         if legacy_chapter_mode:
             for cp,fn in chapter_patterns:
                 for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
-        for kind,pat in full_patterns:
-            mapping=series_maps[kind]
-            for m in pat.finditer(text):
-                old=norm_label(m.group("label"))
-                if old not in mapping:continue
-                new=mapping[old]
-                # Keep grammar outside the unit phrase but normalize the named-unit form.
-                repl=canonical_prefix(kind,new)
-                add(r["id"],m.start(),m.end(),repl,f"{kind}-full-reference")
+        if r.get("role")!="toc":
+            for kind,pat in full_patterns:
+                mapping=series_maps[kind]
+                for m in pat.finditer(text):
+                    old=norm_label(m.group("label"))
+                    if old not in mapping:continue
+                    new=mapping[old]
+                    # Keep grammar outside the unit phrase but normalize the named-unit form.
+                    repl=canonical_prefix(kind,new)
+                    add(r["id"],m.start(),m.end(),repl,f"{kind}-full-reference")
 
     # Global definition declarations, including the formal T12 declaration.
     for oldid,new in global_defs:
@@ -367,12 +368,19 @@ def main():
                 if old in theorem_map:
                     add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
 
-    # TOC cached visible titles use the target heading mapping; page labels/bookmarks stay untouched.
+    # TOC cached visible titles are projected from the fully edited body
+    # heading so references inside a heading receive the same canonical labels.
+    # Page labels and bookmarks stay untouched.
     for item in toc:
         target=item.get("target")
         if target in canonical_title_by_target:
             row=para[item["toc"]];title=item.get("title") or ""
-            newtitle=canonical_title_by_target[target]
+            target_row=para[target]
+            projected=target_row["text"]
+            target_key=(target_row["part"],target)
+            for a,b,repl,reason,old in sorted(edits.get(target_key,[]),key=lambda x:x[0],reverse=True):
+                projected=projected[:a]+repl+projected[b:]
+            newtitle=projected
             if row["text"].startswith(title):
                 add(row["id"],0,len(title),newtitle,"toc-title")
         # chapter headings are handled by the global chapter phrase pass.
