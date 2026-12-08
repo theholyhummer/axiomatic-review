@@ -20,6 +20,12 @@ def main():
         assert z.read(L.ODD) and z.read(L.EVEN)
         assert any(x.get(W+"name")==L.MARK for x in settings.iter(W+"docVar"))
         tags=[x.get(W+"val") for x in root.iter(W+"tag")];assert tags.count(L.DIAGRAM_TAG)==1
+        h3_paras=[p for p in root.iter(W+"p") if L.style_id(p)=="Heading3"]
+        assert h3_paras
+        assert tags.count(L.HEADING3_TAG)==len(h3_paras),(tags.count(L.HEADING3_TAG),len(h3_paras))
+        for p in h3_paras:
+            sdt=next((x for x in p.iterancestors(W+"sdt") if x.find(W+"sdtPr/"+W+"tag") is not None and x.find(W+"sdtPr/"+W+"tag").get(W+"val")==L.HEADING3_TAG),None)
+            assert sdt is not None,p.get(W14+"paraId")
         target=next(p for p in root.iter(W+"p") if p.get(W14+"paraId")==L.DIAGRAM_AFTER_PID)
         body=root.find(W+"body");ti=body.index(target)
         nexts=list(body)[ti+1:ti+3];assert any(x.tag==W+"sdt" and x.find(W+"sdtPr/"+W+"tag") is not None and x.find(W+"sdtPr/"+W+"tag").get(W+"val")==L.DIAGRAM_TAG for x in nexts)
@@ -40,11 +46,11 @@ def main():
             assert any(t.get(W+"leader")=="dot" for t in tabs.findall(W+"tab"))
         # Verify key style font and dimensions.
         normal=next(x for x in styles.findall(W+"style") if x.get(W+"styleId")=="Normal")
-        rf=normal.find(".//"+W+"rFonts");assert rf is not None and rf.get(W+"cs")==L.FONT
+        rf=normal.find(".//"+W+"rFonts");assert rf is not None and rf.get(W+"cs")==L.BODY_FONT
         sz=normal.find(".//"+W+"sz");assert sz is not None and sz.get(W+"val")==str(L.BODY_SIZE)
         h3=next(x for x in styles.findall(W+"style") if x.get(W+"styleId")=="Heading3")
         h3rf=h3.find(".//"+W+"rFonts");h3sz=h3.find(".//"+W+"sz")
-        assert h3rf is not None and h3rf.get(W+"cs")==L.FONT
+        assert h3rf is not None and h3rf.get(W+"cs")==L.TITLE_FONT
         assert h3sz is not None and h3sz.get(W+"val")==str(L.H3_SIZE)
         assert any(x.get(W+"val")=="true" for x in settings.findall(W+"updateFields"))
         # Numbering begins once at the first numbered section and then flows
@@ -63,6 +69,6 @@ def main():
             assert "PAGE" in instr,instr
             types=[x.get(W+"fldCharType") for x in h.iter(W+"fldChar")]
             assert "begin" in types and "separate" in types and "end" in types,types
-    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.FONT,"body_size_pt":L.BODY_SIZE/2,"heading3_size_pt":L.H3_SIZE/2,"continuous_page_fields":True,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG,"overflow_tables":0}
+    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.BODY_FONT,"body_font":L.BODY_FONT,"title_font":L.TITLE_FONT,"body_size_pt":L.BODY_SIZE/2,"heading1_size_pt":L.H1_SIZE/2,"heading2_size_pt":L.H2_SIZE/2,"heading3_size_pt":L.H3_SIZE/2,"heading3_ruled_ornaments":len(h3_paras),"continuous_page_fields":True,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG,"overflow_tables":0}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
