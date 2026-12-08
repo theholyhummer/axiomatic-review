@@ -8,22 +8,22 @@ BEGIN='# ethics-rebuild-scope-begin'
 END='# ethics-rebuild-scope-end'
 
 DECLS={
-47:'WaslFasl.EthicsRebuild.W47.coverage and WaslFasl.EthicsRebuild.W47.transport_requires_the_stated_bridge',
-48:'WaslFasl.EthicsRebuild.W48.coverage and WaslFasl.EthicsRebuild.W48.denied_warrant_blocks_direct_sensory_entailment',
-49:'WaslFasl.EthicsRebuild.W49.coverage and WaslFasl.EthicsRebuild.W49.success_needs_a_truth_bridge',
-50:'WaslFasl.EthicsRebuild.W50.coverage and WaslFasl.EthicsRebuild.W50.exhaustive_routes_refute_other_mind_evidence',
-51:'WaslFasl.EthicsRebuild.W51.coverage and WaslFasl.EthicsRebuild.W51.ontic_negation_follows_from_an_independent_exhaustiveness_bridge',
-52:'WaslFasl.EthicsRebuild.W52.coverage and WaslFasl.EthicsRebuild.W52.unestablished_evidence_blocks_established_subject and WaslFasl.EthicsRebuild.W52.mutual_validation_alone_does_not_establish_either_side',
-53:'WaslFasl.EthicsRebuild.W53.coverage and WaslFasl.EthicsRebuild.W53.normative_bridge_transports_description',
-54:'WaslFasl.EthicsRebuild.W54.coverage and WaslFasl.EthicsRebuild.W54.all_reviewed_candidates_can_hold_without_obligation',
-55:'WaslFasl.EthicsRebuild.W55.coverage and WaslFasl.EthicsRebuild.W55.instrumental_choice_is_conditional_on_the_adopted_goal',
-56:'WaslFasl.EthicsRebuild.W56.coverage and WaslFasl.EthicsRebuild.W56.practical_self_interest_is_compatible_with_nonpsychological_truth',
+47:'WaslFasl.EthicsRebuild.W47.coverage and WaslFasl.EthicsRebuild.W47.stated_bridge_transports',
+48:'WaslFasl.EthicsRebuild.W48.coverage and WaslFasl.EthicsRebuild.W48.policy_can_use_appearance_without_truth_bridge and WaslFasl.EthicsRebuild.W48.success_reaches_truth_only_through_supplied_bridge',
+49:'WaslFasl.EthicsRebuild.W49.licensed_route_exhaustion and WaslFasl.EthicsRebuild.W49.mind_concept_does_not_force_another_mind_instance and WaslFasl.EthicsRebuild.W49.epistemic_solitude_from_exhausted_routes',
+50:'WaslFasl.EthicsRebuild.W50.coverage and WaslFasl.EthicsRebuild.W50.nonknowledge_does_not_entail_nonexistence and WaslFasl.EthicsRebuild.W50.ontic_negation_with_explicit_bridge',
+51:'WaslFasl.EthicsRebuild.W51.minimal_center_concept_allows_two_centers and WaslFasl.EthicsRebuild.W51.minimal_center_concept_does_not_force_uniqueness and WaslFasl.EthicsRebuild.W51.unity_of_current_center_does_not_quantify_all_centers',
+52:'WaslFasl.EthicsRebuild.W52.strict_mutual_foundation_is_impossible and WaslFasl.EthicsRebuild.W52.mutual_implication_is_compatible_with_truth and WaslFasl.EthicsRebuild.W52.self_study_is_compatible_with_no_sensory_validation',
+53:'WaslFasl.EthicsRebuild.W53.other_mind_claim_is_blocked_when_subject_is_unestablished and WaslFasl.EthicsRebuild.W53.behavioral_policy_is_compatible_with_no_other_mind_establishment and WaslFasl.EthicsRebuild.W53.self_study_survives_other_mind_non_establishment and WaslFasl.EthicsRebuild.W53.unestablished_other_mind_is_compatible_with_its_existence',
+54:'WaslFasl.EthicsRebuild.W54.description_alone_does_not_force_obligation and WaslFasl.EthicsRebuild.W54.description_is_compatible_with_obligation and WaslFasl.EthicsRebuild.W54.description_is_compatible_with_no_obligation and WaslFasl.EthicsRebuild.W54.normative_bridge_transports',
+55:'WaslFasl.EthicsRebuild.W55.all_examined_candidates_are_compatible_with_no_obligation and WaslFasl.EthicsRebuild.W55.examined_candidates_do_not_logically_exhaust_normative_sources and WaslFasl.EthicsRebuild.W55.failure_of_examined_candidates_does_not_force_global_moral_nihilism',
+56:'WaslFasl.EthicsRebuild.W56.instrumental_choice_is_goal_conditional and WaslFasl.EthicsRebuild.W56.self_interest_policy_is_compatible_with_no_moral_obligation and WaslFasl.EthicsRebuild.W56.legal_relevance_is_compatible_with_no_terminal_moral_value and WaslFasl.EthicsRebuild.W56.others_interest_is_compatible_with_no_terminal_moral_value and WaslFasl.EthicsRebuild.W56.self_interest_policy_is_compatible_with_external_reality_and_open_other_mind and WaslFasl.EthicsRebuild.W56.instrumental_self_interest_does_not_force_egoist_obligation',
 }
-
 def all_ids(row):
-    keys=['unit_pid','title_pid','prelude_heading_pid','prelude_pid','assumption_heading_pid','definition_heading_pid','proof_heading_pid','objection_heading_pid','notes_heading_pid','clarification_heading_pid']
-    out=[row[k] for k in keys]
-    for k in ['assumption_pids','definition_pids','proof_pids','objection_reply_pids','note_pids','clarification_pids']:out.extend(row[k])
+    out=[]
+    for k,v in row.items():
+        if k.endswith('_pid') and isinstance(v,str):out.append(v)
+        elif k.endswith('_pids') and isinstance(v,list):out.extend(v)
     return out
 
 def main():
@@ -34,7 +34,8 @@ def main():
         n=row['connection'];ids=all_ids(row)
         assert len(ids)==len(set(ids)),(n,'duplicate local ids')
         assert not (seen & set(ids)),(n,'duplicate cross-connection ids',seen & set(ids));seen.update(ids)
-        desc=f'باب الاخلاق الوصل {n}: المسلمات والتعريفات والبرهان وملحق الاعتراضات والردود والملحوظات والاشارة التوضيحية؛ حالة الوصل '+('مفتوح في الجسر الوجودي' if n==51 else 'مصور بحسب حد النتيجة المصرح')
+        status={50:'يغلق عدم الملازمة بين عدم المعرفة وعدم الوجود',51:'مفتوح في الوحدانية الوجودية للعقل',55:'مغلق نسبيا مع بقاء تمام حصر مصادر الوجوب مفتوحا'}.get(n,'مصور بحسب حد النتيجة المصرح')
+        desc=f'باب الاخلاق الوصل {n}: التمهيد والمسلمات والتعريفات والبرهان وملحق الاعتراضات والاشارة التوضيحية والملحوظات؛ '+status
         lines.append(DECLS[n]+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
     if BEGIN in old:
