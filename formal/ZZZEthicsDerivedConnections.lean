@@ -69,7 +69,11 @@ inductive EvidenceRoute
 
 theorem route_exhaustive (r : EvidenceRoute) :
     r = .direct ∨ r = .pureReason ∨ r = .sensory ∨ r = .mixed := by
-  cases r <;> simp
+  cases r with
+  | direct => exact Or.inl rfl
+  | pureReason => exact Or.inr (Or.inl rfl)
+  | sensory => exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
 
 theorem mind_concept_alone_does_not_force_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
@@ -81,38 +85,52 @@ end C49
 
 namespace C50
 
-abbrev Center (Judgment : Type) := Judgment → Prop
+/-- The center qua center is represented only by its constitutive mark.
+    Anything excluded from this record cannot individuate the center in this
+    respect without first being shown to enter its constitution. -/
+structure Center (Mark : Type) where
+  constitutiveMark : Mark
 
-def ConstitutiveDifferentiator {Judgment : Type}
-    (a b : Center Judgment) : Prop :=
-  ∃ j, a j ≠ b j
+def ConstitutiveDifferentiator {Mark : Type}
+    (a b : Center Mark) : Prop :=
+  a.constitutiveMark ≠ b.constitutiveMark
 
 theorem distinct_centers_have_internal_differentiator
-    {Judgment : Type} {a b : Center Judgment}
+    {Mark : Type} {a b : Center Mark}
     (different : a ≠ b) :
     ConstitutiveDifferentiator a b := by
-  classical
-  by_contra none
+  intro sameMark
   apply different
-  funext j
-  by_contra pointDifferent
-  exact none ⟨j, pointDifferent⟩
+  cases a with
+  | mk am =>
+    cases b with
+    | mk bm =>
+      dsimp at sameMark
+      cases sameMark
+      rfl
 
+/-- Pure centers retain no constitutive mark beyond the unit mark. -/
 abbrev PureCenter := Center Unit
 
-def ActualPureCenter (c : PureCenter) : Prop :=
-  c ()
+def ActualPureCenter (_c : PureCenter) : Prop :=
+  True
+
+theorem pure_center_unique (a b : PureCenter) : a = b := by
+  cases a with
+  | mk am =>
+    cases am
+    cases b with
+    | mk bm =>
+      cases bm
+      rfl
 
 theorem actual_pure_centers_are_identical
     {a b : PureCenter}
-    (ha : ActualPureCenter a)
-    (hb : ActualPureCenter b) : a = b := by
-  funext u
-  cases u
-  apply propext
-  exact ⟨fun _ => hb, fun _ => ha⟩
+    (_ha : ActualPureCenter a)
+    (_hb : ActualPureCenter b) : a = b :=
+  pure_center_unique a b
 
-def canonicalCenter : PureCenter := fun _ => True
+def canonicalCenter : PureCenter := ⟨()⟩
 
 theorem canonical_center_is_actual :
     ActualPureCenter canonicalCenter :=
@@ -121,9 +139,8 @@ theorem canonical_center_is_actual :
 theorem no_second_actual_pure_center :
     ¬ ∃ b : PureCenter,
       ActualPureCenter b ∧ b ≠ canonicalCenter := by
-  rintro ⟨b, hb, different⟩
-  exact different
-    (actual_pure_centers_are_identical hb canonical_center_is_actual)
+  rintro ⟨b, _hb, different⟩
+  exact different (pure_center_unique b canonicalCenter)
 
 theorem external_reality_compatible_with_one_pure_center :
     ∃ (External : Bool → Prop),
@@ -167,7 +184,14 @@ theorem ground_route_exhaustive (r : GroundRoute) :
     r = .fact ∨ r = .naturalEnd ∨ r = .pureReason ∨
     r = .authority ∨ r = .otherInterest ∨
     r = .selfInterest ∨ r = .composite := by
-  cases r <;> simp
+  cases r with
+  | fact => exact Or.inl rfl
+  | naturalEnd => exact Or.inr (Or.inl rfl)
+  | pureReason => exact Or.inr (Or.inr (Or.inl rfl))
+  | authority => exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+  | otherInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+  | selfInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+  | composite => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))))
 
 def routePresent (_ : Bool) (_ : GroundRoute) : Prop := True
 def ought (w : Bool) : Prop := w = true
