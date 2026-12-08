@@ -41,8 +41,12 @@ def main():
    assert text(x)==text(y),(i,'table text');assert geom(x)==geom(y),(i,cap(x),'table geometry')
   bad_align=[];bad_mixed=[];traditional=0;fitch_paras=0;bad_fitch=0;rails=0;intro_large=[];intro=False
   for p in root.iter(W+'p'):
-   t=text(p);sid=style(p);pr=p.find(W+'pPr');jc=pr.find(W+'jc') if pr is not None else None
-   if t and (jc is None or jc.get(W+'val')!='center'):bad_align.append((p.get(W14+'paraId'),sid,t[:100]))
+   t=text(p);sid=style(p);pid=p.get(W14+'paraId') or '';pr=p.find(W+'pPr');jc=pr.find(W+'jc') if pr is not None else None
+   # Inner title page intentionally has its own alignments and four font families.
+   # Whole-book Lotus/center rules start after this protected 700B5xxx block.
+   if pid.startswith('700B5'):
+    continue
+   if t and (jc is None or jc.get(W+'val')!='center'):bad_align.append((pid,sid,t[:100]))
    if sid=='Heading1' and t=='المقدمة':intro=True
    elif intro and sid=='Heading1' and t!='المقدمة':intro=False
    sizes=[];fonts=[]
