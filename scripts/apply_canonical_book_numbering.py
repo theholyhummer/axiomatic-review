@@ -262,10 +262,12 @@ def main():
 
     # Canonical declarations of all major units.
     canonical_title_by_target={}
+    declaration_spans={}
     for s in sections:
         if s["start"] not in section_new:continue
         loc=s["start"];new=section_new[loc];t=para[loc]["text"];a,b=prefix_span(t,s["kind"])
         repl=canonical_prefix(s["kind"],new)
+        declaration_spans[loc]=(a,b)
         add(loc,a,b,repl,"major-heading")
         canonical_title_by_target[loc]=t[:a]+repl+t[b:]
 
@@ -292,6 +294,9 @@ def main():
             for kind,pat in full_patterns:
                 mapping=series_maps[kind]
                 for m in pat.finditer(text):
+                    decl=declaration_spans.get(r["id"])
+                    if decl is not None and m.start()<decl[1] and m.end()>decl[0]:
+                        continue
                     old=norm_label(m.group("label"))
                     if old not in mapping:continue
                     new=mapping[old]
