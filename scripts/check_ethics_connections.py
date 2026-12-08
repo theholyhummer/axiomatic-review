@@ -88,7 +88,8 @@ def main():
                     rendered=str(row['n']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))+' '+row['text']
                     assert bt.count(rendered)==1,(n,row['n'])
                     p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
-                    assert re.search(r'\\([^()]+\\)\\s*                declared_starts={a0 for a0,_ in conn['fitch_scopes']}
+                    assert re.search(r'\\([^()]+\\)\\s*$', row['text']), (n,row['n'],'support must be terminal and parenthesized')
+                declared_starts={a0 for a0,_ in conn['fitch_scopes']}
                 textual_starts={row['n'] for row in conn['proof'] if row['text'].startswith('لنفرض')}
                 assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)
                 for a0,z0 in conn['fitch_scopes']:
