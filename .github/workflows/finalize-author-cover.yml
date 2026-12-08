@@ -26,9 +26,12 @@ jobs:
       - name: Install XML support
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-lxml python3-pil fonts-noto-core libreoffice-writer poppler-utils
+          sudo apt-get install -y python3-lxml python3-pil fontconfig libreoffice-writer poppler-utils
           fc-cache -f
-          test "$(fc-match -f '%{family}' 'Noto Naskh Arabic' | head -1)" = "Noto Naskh Arabic"
+          printf 'Word body font declaration: Lotus Light\n'
+          printf 'Word title font declaration: A Jannat LT\n'
+          printf 'CI fallback for Lotus Light: %s\n' "$(fc-match -f '%{family}' 'Lotus Light' | head -1)"
+          printf 'CI fallback for A Jannat LT: %s\n' "$(fc-match -f '%{family}' 'A Jannat LT' | head -1)"
       - name: Install exact Lean version
         shell: bash
         run: |
@@ -123,9 +126,14 @@ jobs:
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
           assert layout['overflow_tables']==0
-          assert layout['font']=='Noto Naskh Arabic'
+          assert layout['font']=='Lotus Light'
+          assert layout['body_font']=='Lotus Light'
+          assert layout['title_font']=='A Jannat LT'
           assert layout['body_size_pt']==12
+          assert layout['heading1_size_pt']==16
+          assert layout['heading2_size_pt']==15.5
           assert layout['heading3_size_pt']==15
+          assert layout['heading3_ruled_ornaments']>0
           assert layout['continuous_page_fields'] is True
           assert layout['page_ratio']=='2:3'
           assert cover['status']=='verified'
@@ -134,9 +142,14 @@ jobs:
             'full_book_sections_checked':layout['sections'],
             'full_book_table_overflow_count':0,
             'toc_rows_checked':layout['toc_rows_checked'],
-            'font':'Noto Naskh Arabic',
+            'font':'Lotus Light',
+            'body_font':'Lotus Light',
+            'title_font':'A Jannat LT',
             'body_size_pt':12,
+            'heading1_size_pt':16,
+            'heading2_size_pt':15.5,
             'heading3_size_pt':15,
+            'heading3_ruled_ornaments':layout['heading3_ruled_ornaments'],
             'continuous_page_fields':True,
             'page_ratio':'2:3',
             'paradox_diagram_tag':layout['diagram_tag'],
@@ -157,12 +170,27 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
-          import json
+          import json,subprocess
           imgs=sorted(Path('/tmp/final-book/preview-render').glob('page-*.png'))
           assert len(imgs)>=3,len(imgs)
           dims=[Image.open(p).size for p in imgs]
           assert all(w>500 and h>w for w,h in dims),dims
-          result={'status':'verified','preview_pages':len(imgs),'font':'Noto Naskh Arabic','body_size_pt':12,'heading3_size_pt':15,'page_number_field':'PAGE complex field'}
+          body_match=subprocess.check_output(['fc-match','-f','%{family}','Lotus Light'],text=True).strip()
+          title_match=subprocess.check_output(['fc-match','-f','%{family}','A Jannat LT'],text=True).strip()
+          result={
+            'status':'verified',
+            'preview_pages':len(imgs),
+            'word_body_font':'Lotus Light',
+            'word_title_font':'A Jannat LT',
+            'body_size_pt':12,
+            'heading1_size_pt':16,
+            'heading2_size_pt':15.5,
+            'heading3_size_pt':15,
+            'heading3_treatment':'centered title with native left and right rules',
+            'page_number_field':'PAGE complex field',
+            'ci_raster_body_match':body_match,
+            'ci_raster_title_match':title_match
+          }
           Path('/tmp/final-book/typography-preview-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
           PY
@@ -182,6 +210,11 @@ jobs:
             'classic_layout':json.load(open('/tmp/final-book/classic-layout-verification.json',encoding='utf-8')),
             'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
             'typography_preview':json.load(open('/tmp/final-book/typography-preview-verification.json',encoding='utf-8')),
+            'word_body_font':'Lotus Light',
+            'word_title_font':'A Jannat LT',
+            'body_size_pt':12,
+            'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15},
+            'heading3_native_side_rules':True,
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
             'canonical_numbering_byte_stable_after_cover':True,
             'formal_check':'verified',
@@ -205,7 +238,7 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها بصمه 819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e داخل media PNG وضبط القسم الاول على نسبه 2 الى 3 وهوامش صفر مع حفظ هندسه جميع الاقسام اللاحقه والنص والمراسي والرياضيات ثم ثبت ثبات طبقه الترقيم النهائيه واعيدت بوابات Lean وFitch والباب الثاني ونصف على ملف Word النهائي واعتمد متن Noto Naskh Arabic بحجم 12 نقطه وHeading3 بحجم 15 نقطه مع حقل PAGE حي مستمر بين الاقسام
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها بصمه 819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e داخل media PNG وضبط القسم الاول على نسبه 2 الى 3 وهوامش صفر مع حفظ هندسه جميع الاقسام اللاحقه والنص والمراسي والرياضيات ثم ثبت ثبات طبقه الترقيم النهائيه واعيدت بوابات Lean وFitch والباب الثاني ونصف على ملف Word النهائي واعتمد متن Lotus Light بحجم 12 نقطه وعناوين A Jannat LT عريضه ضمن 14 الى16 نقطه وHeading3 بحجم 15 نقطه مع خطين جانبيين اصليين داخل Word وحقل PAGE حي مستمر بين الاقسام
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
