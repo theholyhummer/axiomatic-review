@@ -23,6 +23,17 @@ def main():
         target=next(p for p in root.iter(W+"p") if p.get(W14+"paraId")==L.DIAGRAM_AFTER_PID)
         body=root.find(W+"body");ti=body.index(target)
         nexts=list(body)[ti+1:ti+3];assert any(x.tag==W+"sdt" and x.find(W+"sdtPr/"+W+"tag") is not None and x.find(W+"sdtPr/"+W+"tag").get(W+"val")==L.DIAGRAM_TAG for x in nexts)
+        overflow=[]
+        for tbl in root.iter(W+"tbl"):
+            grid=tbl.find(W+"tblGrid")
+            if grid is None:continue
+            widths=[]
+            for col in grid.findall(W+"gridCol"):
+                try:widths.append(int(col.get(W+"w")))
+                except:pass
+            if widths and sum(widths)>L.CONTENT_W+4:
+                overflow.append(sum(widths))
+        assert not overflow,overflow[:20]
         toc=[p for p in root.iter(W+"p") if L.style_id(p) in {"TOC1","TOC2","TOC3"}];assert toc
         for p in toc[:20]:
             tabs=p.find(W+"pPr/"+W+"tabs");assert tabs is not None
@@ -30,6 +41,6 @@ def main():
         # Verify key style font and dimensions.
         normal=next(x for x in styles.findall(W+"style") if x.get(W+"styleId")=="Normal")
         rf=normal.find(".//"+W+"rFonts");assert rf is not None and rf.get(W+"cs")==L.FONT
-    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.FONT,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG}
+    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.FONT,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG,"overflow_tables":0}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
