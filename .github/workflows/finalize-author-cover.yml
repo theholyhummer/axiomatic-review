@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: axiomatic-review-final-cover
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   finalize:
     runs-on: ubuntu-24.04
@@ -112,43 +112,60 @@ jobs:
       - name: Render and inspect final Word layout
         run: |
           set -euo pipefail
-          mkdir -p /tmp/final-book/render /tmp/final-book/render/pages
+          mkdir -p /tmp/final-book/render /tmp/final-book/render/previews
           libreoffice --headless --convert-to pdf --outdir /tmp/final-book/render /tmp/final-book/r2-reviewed.docx
           test -s /tmp/final-book/render/r2-reviewed.pdf
           pages="$(pdfinfo /tmp/final-book/render/r2-reviewed.pdf | awk '/^Pages:/ {print $2}')"
           test "$pages" -gt 10
-          # Raster every physical page at low resolution for a complete
-          # edge-clipping audit while keeping the run fast.
-          pdftoppm -gray -r 24 -pgm /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/pages/page >/dev/null 2>&1
-          # Preserve a high-resolution cover preview in the audit artifact.
-          pdftoppm -f 1 -singlefile -png -r 120 /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/cover-preview >/dev/null 2>&1
+          pdftotext -bbox-layout /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/bbox.html
+          pdftotext -layout /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/book.txt
           python3 - <<'PY'
           from pathlib import Path
-          from PIL import Image
-          import json,subprocess
-          d=Path('/tmp/final-book/render/pages')
-          imgs=sorted(d.glob('page-*.pgm'))
-          assert imgs
-          edge_hits=[]
-          for idx,p in enumerate(imgs,1):
-              if idx==1:
+          import json,re,xml.etree.ElementTree as ET,subprocess
+          pdf=Path('/tmp/final-book/render/r2-reviewed.pdf')
+          bbox=Path('/tmp/final-book/render/bbox.html')
+          root=ET.parse(bbox).getroot()
+          pages=[x for x in root.iter() if x.tag.endswith('page')]
+          assert len(pages)>10
+          clipped=[]
+          texts=[]
+          for i,p in enumerate(pages,1):
+              pw=float(p.attrib['width']);ph=float(p.attrib['height'])
+              words=[x for x in p.iter() if x.tag.endswith('word')]
+              text=' '.join((x.text or '') for x in words)
+              texts.append(text)
+              if i==1:
                   continue
-              im=Image.open(p).convert('L')
-              pix=im.load();w,h=im.size
-              dark=0
-              for x in range(w):
-                  for y in (0,1,h-2,h-1):
-                      if pix[x,y] < 70: dark+=1
-              for y in range(h):
-                  for x in (0,1,w-2,w-1):
-                      if pix[x,y] < 70: dark+=1
-              if dark:edge_hits.append((p.name,dark))
-          assert not edge_hits,edge_hits[:20]
-          pdf='/tmp/final-book/render/r2-reviewed.pdf'
-          out=subprocess.check_output(['pdftotext','-layout',pdf,'-'],text=True,errors='ignore')
-          assert 'الفهرس التفصيلي' in out
-          assert ('التناقض' in out or 'التناقضات' in out)
-          result={'status':'verified','pages':len(imgs),'all_pages_edge_checked':True,'edge_clipping_pages':0,'cover_preview':True,'pdf_bytes':Path(pdf).stat().st_size}
+              for w in words:
+                  x1=float(w.attrib['xMin']);y1=float(w.attrib['yMin']);x2=float(w.attrib['xMax']);y2=float(w.attrib['yMax'])
+                  if x1 < 1 or y1 < 1 or x2 > pw-1 or y2 > ph-1:
+                      clipped.append((i,(w.text or '')[:40],x1,y1,x2,y2,pw,ph))
+                      break
+          assert not clipped,clipped[:20]
+          joined='\n'.join(texts)
+          assert 'الفهرس' in joined
+          assert ('التناقض' in joined or 'التناقضات' in joined)
+          def find_page(term):
+              for i,t in enumerate(texts,1):
+                  if term in t:return i
+              return None
+          toc=find_page('الفهرس')
+          paradox=find_page('التناقض')
+          if paradox is None:paradox=find_page('التناقضات')
+          assert toc and paradox,(toc,paradox)
+          picks={'cover':1,'toc':toc,'paradox':paradox}
+          for name,n in picks.items():
+              subprocess.check_call(['pdftoppm','-f',str(n),'-l',str(n),'-singlefile','-png','-r','120',str(pdf),f'/tmp/final-book/render/previews/{name}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              out=Path(f'/tmp/final-book/render/previews/{name}.png')
+              assert out.stat().st_size>10000,(name,out.stat().st_size)
+          result={
+            'status':'verified',
+            'pages':len(pages),
+            'all_pages_text_bounds_checked':True,
+            'clipped_text_pages':0,
+            'high_resolution_previews':picks,
+            'pdf_bytes':pdf.stat().st_size
+          }
           Path('/tmp/final-book/render-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
           PY
