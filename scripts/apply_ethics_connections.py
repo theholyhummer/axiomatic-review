@@ -71,6 +71,10 @@ def build_fitch(body,proof_ps,scopes,width):
             early.center(p);early.weight(p,False)
             cells=tr.findall(W+'tc')
             assert len(cells)-1==depth[pid(p)]
+            # The opening horizontal rule must physically meet the innermost
+            # active rail, matching the established Fitch convention.
+            if pid(p) in opening:
+                f.cell_format(cells[-2],{'right','bottom'})
             for j,c in enumerate(cells):
                 want=({'right'} if j<len(cells)-1 else set()) | ({'bottom'} if pid(p) in opening and j>=len(cells)-2 else set())
                 assert active_edges(c)==want,(pid(p),j,active_edges(c),want)
