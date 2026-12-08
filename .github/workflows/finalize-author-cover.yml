@@ -26,6 +26,7 @@ on:
       - 'review/wasl-ten-to-twenty-explanatory.json'
       - 'review/wasl-twenty-to-thirtyfive-explanatory.json'
       - 'formal/BookProofs.lean'
+      - 'formal/ZEthicsIntegration.lean'
       - 'scripts/sync_ethics_scope.py'
       - 'scripts/check_ethics_formal_scope.py'
       - 'review/open-issues.md'
@@ -256,7 +257,7 @@ jobs:
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
-            'ethics_open_issue':'connection 51 ontological bridge remains open',
+            'ethics_open_issues':['connection 51 ontic uniqueness remains open','connection 55 exhaustive normative-source closure remains open'],
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
@@ -306,7 +307,7 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى56 من الصفر وفق AGENTS ببنية المسلمات ثم التعريفات ثم البرهان ثم ملحق الاعتراضات ثم الملحوظات والتنبيهات مع تمهيد واشارة - توضيح مستقلين وFitch على الفروض الموقتة وحدها واستعمال الترقيم الحالي القضية 10 والوصل 43 والوصل 46 وحفظ الوصل 51 مفتوحا في جسر الانفراد الوجودي لان عدم المعرفة لا يستلزم عدم الوجود وصورنت المواد في BookProofs وربطت بمراسي Word في formal/scope.tsv وفصلت التمهيد عن اشارة - توضيح في جميع الوصول 13 الى46 ووضعتهما في خاتمة كل وصل قبل الوصل اللاحق واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى56 من الصفر وفق AGENTS ببنية المسلمات ثم التعريفات ثم البرهان ثم ملحق اعتراضات ثم الملحوظات والتنبيهات مع تمهيد واشارة - توضيح مستقلين وFitch على الفروض الموقتة وحدها واستعمال الترقيم الحالي القضية 10 والوصل 43 والوصل 46 وحفظ الوصل 51 مفتوحا في جسر الانفراد الوجودي لان عدم المعرفة لا يستلزم عدم الوجود وصورنت المواد في BookProofs وربطت بمراسي Word في formal/scope.tsv وفصلت التمهيد عن اشارة - توضيح في جميع الوصول 13 الى46 ووضعتهما في خاتمة كل وصل قبل الوصل اللاحق واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
