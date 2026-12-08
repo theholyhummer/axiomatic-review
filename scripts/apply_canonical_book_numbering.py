@@ -24,6 +24,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import unicodedata
 from zipfile import ZipFile
 from lxml import etree as E
@@ -217,9 +218,56 @@ def main():
         series_maps["preliminary"]["4"]=series_maps["preliminary"]["transition"]
 
     expected_counts={"preliminary":7,"proposition":36,"connection":47,"paradox":6,"dialectical_obligation":13}
+    canonical_sequences={}
     for k,n in expected_counts.items():
         actual=len(set(section_new[s["start"]] for s in sections if s["kind"]==k))
         assert actual==n,(k,actual,n,series_maps[k])
+        vals=[]
+        for s in sections:
+            if s["kind"]!=k:continue
+            value=str(s.get("label"))
+            if not vals or value!=vals[-1]:
+                vals.append(value)
+        canonical_sequences[k]=vals
+
+    # Once the visible book already exposes the complete canonical zero-based
+    # series and the historical 2.5 chapter marker is gone, the transform is a
+    # byte-preserving identity. Re-resolving the already-renumbered text can
+    # discover references that were historically ambiguous and would create a
+    # spurious second-pass edit. Canonicalization is therefore a one-way
+    # normalization with an explicit fixed point.
+    canonical_input=(
+        not legacy_chapter_mode
+        and all(canonical_sequences[k]==list(map(str,range(n))) for k,n in expected_counts.items())
+    )
+    if canonical_input:
+        old_theorem_labels=["-6","-5","-4","-3","-2","-1"]+[str(i) for i in range(1,21)]
+        theorem_map={"0":0,**{old:i+1 for i,old in enumerate(old_theorem_labels)}}
+        mapping={
+          "policy":"zero based integer labels in actual reading order; local proof-step numbers are preserved",
+          "series":series_maps,
+          "chapters":{"2.5":"3","3":"4"},
+          "global_definitions":{"3.5":"4","4":"5","5":"6","6":"7","7":"8","8":"9","9":"10","10":"11","11":"12","12":"13","13":"14"},
+          "preliminary_internal_theorems":theorem_map,
+          "stable_anchor_notes":{"77A20001":"inserted preliminary becomes 0","76E30000":"transition preliminary becomes 4"},
+        }
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(args.input,args.output)
+        report={
+          "status":"already_canonical",
+          "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
+          "output_sha256":hashlib.sha256(args.output.read_bytes()).hexdigest(),
+          "paragraph_edits":0,
+          "replacement_operations":0,
+          "major_series_counts":expected_counts,
+          "local_numbered_proof_steps_changed":0,
+          "mapping":mapping,
+        }
+        args.report.parent.mkdir(parents=True,exist_ok=True)
+        json_dump(args.report,report)
+        json_dump(args.map_path,mapping)
+        print(json.dumps({k:v for k,v in report.items() if k!="mapping"},ensure_ascii=False))
+        return
 
     target_new={}
     target_kind={}
