@@ -69,7 +69,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/final-book
-          git show 175c407d67cf38b15428b2d0c474011a00c3381b:edits/r2-reviewed.docx > /tmp/final-book/preclassic.docx
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/16133393147/zip" \
+            -o /tmp/final-book/preclassic-artifact.zip
+          unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
           python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
