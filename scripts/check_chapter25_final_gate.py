@@ -48,15 +48,15 @@ def canonical_expected(text,mapping):
     if not mapping:
         return text
     edits=[]
-    num=r"(?:ناقص\\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
+    num=r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
     ordinal=r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)"
     specs=[
-      ('preliminary',re.compile(rf"قبلي\\s*(?P<label>{num}|الانتقال)")),
-      ('proposition',re.compile(rf"(?:القضي[ةه]|قضي[ةه])\\s*(?P<label>{num})")),
-      ('connection',re.compile(rf"(?:الوصل|وصل)\\s*(?:/\\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\\s*)?(?P<label>{num})")),
-      ('dialectical_obligation',re.compile(rf"(?:إلزام|الزام|الإلزام|الالزام)\\s*(?P<label>[0-9٠-٩۰-۹]+)")),
-      ('paradox',re.compile(rf"(?:التناقض|تناقض)\\s+(?P<label>{ordinal}|[0-9٠-٩۰-۹]+)")),
-      ('proposition',re.compile(rf"(?<!\\w)ق\\s*(?P<label>{num})(?!\\w)")),
+      ('preliminary',re.compile(rf"قبلي\s*(?P<label>{num}|الانتقال)")),
+      ('proposition',re.compile(rf"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>{num})")),
+      ('connection',re.compile(rf"(?:الوصل|وصل)\s*(?:/\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>{num})")),
+      ('dialectical_obligation',re.compile(rf"(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)")),
+      ('paradox',re.compile(rf"(?:التناقض|تناقض)\s+(?P<label>{ordinal}|[0-9٠-٩۰-۹]+)")),
+      ('proposition',re.compile(rf"(?<!\w)ق\s*(?P<label>{num})(?!\w)")),
     ]
     for kind,pat in specs:
         mp=mapping['series'][kind]
@@ -65,22 +65,21 @@ def canonical_expected(text,mapping):
             if old in mp:
                 edits.append((m.start('label'),m.end('label'),ar(mp[old])))
     gd=mapping.get('global_definitions',{})
-    for m in re.finditer(rf"(?:التعريف|تعريف)\\s*(?P<label>{num})",text):
+    for m in re.finditer(rf"(?:التعريف|تعريف)\s*(?P<label>{num})",text):
         old=norm_label(m.group('label'))
         if old in gd:
             edits.append((m.start('label'),m.end('label'),ar(gd[old])))
     th=mapping.get('preliminary_internal_theorems',{})
-    for m in re.finditer(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\\s*(?P<label>{ordinal}|{num})",text):
+    for m in re.finditer(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>{ordinal}|{num})",text):
         old=norm_label(m.group('label'))
         if old in th:
             edits.append((m.start('label'),m.end('label'),ar(th[old])))
-    # Chapter renumbering is textual and deterministic.
-    text=re.sub(r"(?:الباب|باب)\\s+(?:الثاني\\s+ونصف|[٢2]\\s*ونصف|[٢2]\\s*[.,٫]\\s*[٥5])",
-                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
-    text=re.sub(r"(?:الباب|باب)\\s+(?:الثالث|٣|3)(?![0-9٠-٩])",
-                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع",text)
     for a,b,repl in sorted(set(edits),reverse=True):
         text=text[:a]+repl+text[b:]
+    text=re.sub(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])",
+                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
+    text=re.sub(r"(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])",
+                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع",text)
     return text
 
 def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
