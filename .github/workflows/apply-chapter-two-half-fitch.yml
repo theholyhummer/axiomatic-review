@@ -71,7 +71,7 @@ jobs:
           candidate=outcome('/tmp/chapter25-fitch/r2-reviewed.docx')
           assert baseline==candidate,(baseline,candidate)
           gate={'status':'verified_preservation','obligation_paragraphs':len(before),'legacy_gate_outcome':baseline}
-          open('/tmp/chapter25-fitch/obligation-preservation-gate.json','w',encoding='utf-8').write(json.dumps(gate,ensure_ascii=False,indent=2)+'\\n')
+          open('/tmp/chapter25-fitch/obligation-preservation-gate.json','w',encoding='utf-8').write(json.dumps(gate,ensure_ascii=False,indent=2)+'\n')
           print(gate)
           PY
           python3 - <<'PY'
