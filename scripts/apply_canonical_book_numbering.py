@@ -273,17 +273,26 @@ def main():
 
     # Chapters: old 2.5 -> 3, old 3 -> 4. Apply to every explicit chapter mention.
     chapter_patterns=[
-      (re.compile(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|٢\s*ونصف|2\s*(?:[.,٫])\s*5)"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث"),
+      (re.compile(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*(?:[.,٫])\s*[٥5])"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث"),
       (re.compile(r"(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع"),
     ]
 
     # Unambiguous full-name references across all document and note parts.
     full_patterns=[
-      ("preliminary",re.compile(r"(?<!\w)قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("proposition",re.compile(r"(?<!\w)(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("connection",re.compile(r"(?<!\w)(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
-      ("dialectical_obligation",re.compile(r"(?<!\w)(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)")),
-      ("paradox",re.compile(r"(?<!\w)(?:التناقض|تناقض)\s+(?P<label>صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?|[0-9٠-٩۰-۹]+)")),
+      ("preliminary",re.compile(r"قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("proposition",re.compile(r"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("connection",re.compile(r"(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("dialectical_obligation",re.compile(r"(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)")),
+      ("paradox",re.compile(r"(?:التناقض|تناقض)\s+(?P<label>صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?|[0-9٠-٩۰-۹]+)")),
+    ]
+    # Direct plural citations are not represented as named-unit nodes in the
+    # dependency graph. Rewrite only compact numeric lists/ranges immediately
+    # governed by the plural unit noun.
+    pn=r"(?:[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
+    sep=r"(?:\\s*(?:و|أو|او|إلى|الى|حتى|[-–—]|،|,)\\s*)"
+    plural_patterns=[
+      ("connection",re.compile(rf"(?:الوصول)\\s+(?:من\\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
+      ("proposition",re.compile(rf"(?:القضايا|قضايا)\\s+(?:من\\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
     ]
     for r in paragraphs:
         text=r["text"]
@@ -303,6 +312,40 @@ def main():
                     # Keep grammar outside the unit phrase but normalize the named-unit form.
                     repl=canonical_prefix(kind,new)
                     add(r["id"],m.start(),m.end(),repl,f"{kind}-full-reference")
+            for kind,pat in plural_patterns:
+                mapping=series_maps[kind]
+                for pm in pat.finditer(text):
+                    body_start=pm.start("body")
+                    body=pm.group("body")
+                    for nm in NUM_RE.finditer(body):
+                        old=norm_label(nm.group())
+                        if old not in mapping:continue
+                        a=body_start+nm.start();b=body_start+nm.end()
+                        add(r["id"],a,b,ar(mapping[old]),f"{kind}-plural-reference")
+            # The one historical fractional global definition is an actual
+            # catalogue insertion and all its full-name citations move to 4.
+            for dm in re.finditer(r"(?:التعريف|تعريف)\\s*(?P<label>[٣3][.,،٫][٥5])",text):
+                a,b=dm.span("label")
+                add(r["id"],a,b,ar(4),"global-definition-3.5-reference")
+            # Three stale decimal-like labels were never named units. Resolve
+            # them by the project review evidence instead of inventing units.
+            for sm in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\\s*8[.,،٫]1",text):
+                repl=canonical_prefix("proposition",series_maps["proposition"]["8.5"])
+                add(r["id"],sm.start(),sm.end(),repl,"stale-8.1-to-reviewed-8.5")
+            old7=ar(series_maps["connection"]["7"])
+            for sm,repl in [
+                (re.search(r"لازمة\\s+(?:الوصل|وصل)\\s*7[.,،٫]1",text),f"لازمة الوصل {old7} في ثبوت محل القابلية"),
+                (re.search(r"لازمة\\s+(?:الوصل|وصل)\\s*7[.,،٫]2",text),f"لازمة الوصل {old7} في الحد الناقص للهيولى"),
+            ]:
+                if sm:add(r["id"],sm.start(),sm.end(),repl,"resolve-stale-connection-sublemma")
+            # One prose summary cites earlier connections by bare numbers under
+            # the governing plural noun; preserve its two semantic targets.
+            if "الوصول السابقة" in text:
+                for old in ("8.5","9"):
+                    new=series_maps["connection"].get(old)
+                    if new is None:continue
+                    for nm in re.finditer(rf"(?<![0-9٠-٩]){re.escape(old)}(?![0-9٠-٩])",text):
+                        add(r["id"],nm.start(),nm.end(),ar(new),"plural-prose-connection-reference")
 
     # Global definition declarations, including the formal T12 declaration.
     for oldid,new in global_defs:
