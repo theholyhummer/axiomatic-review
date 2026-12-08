@@ -63,7 +63,12 @@ def main():
       'mapped_para_ids':len(mapped),'proof_steps_mapped':proof_count,'assumptions_mapped':assumption_count,
       'definitions_mapped':definition_count,'objection_and_reply_paragraphs_mapped':objection_reply_count,
       'declarations_checked':len(declared),'bookproofs_core':True,'canonical_integration':True,
-      'open_connections':{},'doctrine_status':'proved under declared chapter postulates'}
+      'coverage_kind':'anchor_to_declaration_mapping_only',
+      'semantic_step_verification':False,
+      'open_connections':{'72':'independent normative bridge; local derivation pending verification',
+                          '77':'depends on W72 for denial of moral duty',
+                          '78':'depends on W72 for global normative denial'},
+      'doctrine_status':'semantic closure not certified by this structural gate'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
