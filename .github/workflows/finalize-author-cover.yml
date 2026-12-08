@@ -126,21 +126,29 @@ jobs:
           import json
           from pathlib import Path
           layout=json.load(open('/tmp/final-book/reference-layout-final-verification.json',encoding='utf-8'))
+          applied=json.load(open('/tmp/final-book/reference-layout-application.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
           assert layout['authored_tables_exact']==878
           assert layout['fitch_restored'] is True
           assert layout['detailed_toc_entries']==174
-          assert layout['hierarchy']['Heading1']==6
-          assert layout['hierarchy']['Heading2']==8
-          assert layout['hierarchy']['Heading3']==47
+          assert layout['semantic_style_identity']['Heading1']==8
+          assert layout['semantic_style_identity']['Heading2']==1
+          assert layout['semantic_style_identity']['Heading3']==437
+          assert applied['hierarchy']['H1']==6
+          assert applied['hierarchy']['H2']==8
+          assert applied['hierarchy']['H3']==47
+          assert applied['hierarchy']['UNIT']==113
+          assert applied['hierarchy']['UNIT_TITLE']==118
+          assert applied['hierarchy']['NOTE']==154
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
             'authored_tables_exact':878,
             'fitch_restored':True,
             'detailed_toc_entries':174,
-            'hierarchy':layout['hierarchy'],
+            'semantic_style_identity':layout['semantic_style_identity'],
+            'visual_hierarchy':applied['hierarchy'],
             'body_page':'A4',
             'body_font':'Lotus Light',
             'title_font':'A Jannat LT',
