@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "62dadd582d2eaa3128510edbb296af3daff97465267f96b4cd8d4983ab99d8c5",
-  "word_bytes": 24046698,
+  "word_sha256": "8be19d36ffb66292e9f10e42bd43695c0500c718f295e8aeafddac977631a7e0",
+  "word_bytes": 24065920,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -21,27 +21,27 @@
     "semantic_style_identity": {
       "Heading1": 8,
       "Heading2": 1,
-      "Heading3": 462,
       "TOC1": 16,
       "TOC2": 8,
-      "TOC3": 175
+      "TOC3": 175,
+      "Heading3": 556
     },
     "detailed_toc_entries": 189,
     "authored_tables_exact": 878,
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "4694bdf206b094050a7e7c5df3860ac063d22d57b544acf94b730e6d7640b293"
+    "sha256": "f7c36bf06a0c77a3bddbd4de4d998b185331eec052e56bf645cf085855daa4c6"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "2023467d975a2dd2b4736139966a95878ca599915b91b9230ba3a781ce54d880"
+    "sha256": "c0fd2458c910eae1ba1ff26fa0ccca5bc85a651ed526e8eaee50d60b680d6abf"
   },
   "ethics": {
-    "status": "verified",
+    "status": "verified_full_ethics_proofs",
     "connections": [
       47,
       48,
@@ -55,12 +55,61 @@
       56
     ],
     "connection_count": 10,
-    "proposition_headings": 0,
-    "section_headings": 5,
-    "knowledge_existence_bridge_kept_explicit": true,
-    "ontological_solipsism_not_smuggled_from_epistemic_failure": true,
+    "proof_steps": 206,
+    "explicit_assumptions": 37,
+    "objections": 36,
+    "fitch_tables": 13,
+    "fitch_rows": 136,
+    "fitch_opening_rows": 24,
+    "legacy_reference_hits": 0,
+    "merged_guidance_titles": 0,
+    "connection_50_ontological_status": "conditional_open",
     "terminal_section_anchor_preserved": true,
-    "sha256": "11f9fe45dcdca843d3af6b595fe521c7ed2a69a89ecd645611b8977ca59cc5c6"
+    "sha256": "1ee89112309e07cb7ae1e174a64fc3478bb2943fbc9fe147fa095ccd7806acd4"
+  },
+  "connection_guidance_split": {
+    "status": "verified",
+    "canonical_connections": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "connection_count": 34,
+    "merged_guidance_titles": 0,
+    "separate_preludes": 34,
+    "separate_clarifications": 34,
+    "sha256": "0f6ee5d4ec01150a9e1cf8b3ddb5e98389ec5afc0987f5afc47a9526f1a271d7"
   },
   "intro_discourse": {
     "matched": 257,
@@ -76,57 +125,57 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "62dadd582d2eaa3128510edbb296af3daff97465267f96b4cd8d4983ab99d8c5"
+    "sha256": "8be19d36ffb66292e9f10e42bd43695c0500c718f295e8aeafddac977631a7e0"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 47738,
-    "body_paragraphs": 24761,
-    "title_paragraphs": 672,
+    "centered_paragraphs": 48190,
+    "body_paragraphs": 25087,
+    "title_paragraphs": 766,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 10973,
-    "inline_fitch_rows_visible": 3138,
+    "fitch_table_text_paragraphs_normalized": 11109,
+    "inline_fitch_rows_visible": 3155,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 12,
     "title_font": "A Jannat LT",
     "all_main_document_alignment": "center",
     "footnotes_endnotes_centered": {
-      "word/footnotes.xml": 107,
+      "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "1e37ae9cf19f3f74ad00955b55baba5a2fa2adb3d132268e9ad3669231cd6c51"
+    "sha256": "00719ded9ffc8dcb67d21ffe2132a3d1c88439728f58940d9e5eb75281c282db"
   },
   "whole_book_final_verification": {
     "status": "verified",
     "paragraph_text_and_ids_preserved": true,
     "math_preserved": true,
-    "table_geometry_preserved": 931,
+    "table_geometry_preserved": 944,
     "all_text_paragraphs_centered": true,
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3138,
+    "fitch_table_text_paragraphs": 11109,
+    "inline_fitch_right_rails": 3155,
     "notes_centered": {
-      "word/footnotes.xml": 107,
+      "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "62dadd582d2eaa3128510edbb296af3daff97465267f96b4cd8d4983ab99d8c5"
+    "sha256": "8be19d36ffb66292e9f10e42bd43695c0500c718f295e8aeafddac977631a7e0"
   },
   "render": {
     "status": "verified_native_word_layout",
     "all_text_centered": true,
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
-    "table_geometry_preserved": 931,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3138,
+    "table_geometry_preserved": 944,
+    "fitch_table_text_paragraphs": 11109,
+    "inline_fitch_right_rails": 3155,
     "detailed_toc_entries": 189,
     "visual_hierarchy": {
       "H3": 52,
       "H1": 6,
       "H2": 8,
-      "NOTE": 154,
+      "NOTE": 248,
       "UNIT": 123,
       "UNIT_TITLE": 128
     },
@@ -143,7 +192,7 @@
       "ProofHeading": 13
     },
     "exact_cover_verified": true,
-    "word_bytes": 24046698
+    "word_bytes": 24065920
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -163,8 +212,8 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 10973,
-    "inline_fitch_right_rails": 3138,
+    "fitch_table_text_paragraphs": 11109,
+    "inline_fitch_right_rails": 3155,
     "page_number_field": "PAGE complex field"
   },
   "word_body_font": "Lotus Light",
