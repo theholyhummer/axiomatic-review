@@ -25,7 +25,7 @@ jobs:
       - name: Install XML support
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-lxml fonts-hosny-amiri libreoffice-writer poppler-utils
+          sudo apt-get install -y python3-lxml python3-pil fonts-hosny-amiri libreoffice-writer poppler-utils
           fc-cache -f
       - name: Install exact Lean version
         shell: bash
@@ -126,7 +126,9 @@ jobs:
           imgs=sorted(d.glob('page-*.png'))
           assert imgs
           edge_hits=[]
-          for p in imgs:
+          for idx,p in enumerate(imgs,1):
+              if idx==1:
+                  continue  # intentional full-bleed cover
               im=Image.open(p).convert('L')
               # Content may include the intended header rule but must not clip
               # into the outermost two pixels on any edge.
