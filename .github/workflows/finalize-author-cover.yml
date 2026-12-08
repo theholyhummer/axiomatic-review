@@ -176,7 +176,7 @@ jobs:
           normalized=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
-          assert layout['detailed_toc_entries']==189
+          assert layout['detailed_toc_entries']>=210,layout['detailed_toc_entries']
           assert normalized['status']=='verified'
           assert normalized['all_text_paragraphs_centered'] is True
           assert normalized['mixed_size_paragraphs']==0
@@ -187,10 +187,10 @@ jobs:
           assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
           assert applied['hierarchy']['H2']==8
-          assert applied['hierarchy']['H3']==52
-          assert applied['hierarchy']['UNIT']==123
-          assert applied['hierarchy']['UNIT_TITLE']==128
-          assert applied['hierarchy']['NOTE']>=150
+          assert applied['hierarchy']['H3']>=53,applied['hierarchy']
+          assert applied['hierarchy']['UNIT']>=145,applied['hierarchy']
+          assert applied['hierarchy']['UNIT_TITLE']>=150,applied['hierarchy']
+          assert applied['hierarchy']['NOTE']>=170,applied['hierarchy']
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
@@ -200,7 +200,7 @@ jobs:
             'table_geometry_preserved':normalized['table_geometry_preserved'],
             'fitch_table_text_paragraphs':normalized['fitch_table_text_paragraphs'],
             'inline_fitch_right_rails':normalized['inline_fitch_right_rails'],
-            'detailed_toc_entries':189,
+            'detailed_toc_entries':layout['detailed_toc_entries'],
             'visual_hierarchy':applied['hierarchy'],
             'body_page':'A4',
             'body_font':'Lotus Light',
@@ -228,8 +228,8 @@ jobs:
             'word_title_font':'A Jannat LT',
             'body_size_pt':12,
             'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},
-            'heading3_treatment':'52 semantic subheadings only with native side rules',
-            'detailed_toc_entries':189,
+            'heading3_treatment':'semantic subheadings only with native side rules',
+            'detailed_toc_entries':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8'))['detailed_toc_entries'],
             'all_book_text_alignment':'center',
             'mixed_size_paragraphs':0,
             'intro_body_uniform':True,
@@ -257,7 +257,8 @@ jobs:
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
-            'ethics_open_issues':['connection 51 ontic uniqueness remains open','connection 55 exhaustive normative-source closure remains open'],
+            'ethics_open_issues':[],
+            'ethics_doctrine_basis':'derived under explicit declared chapter postulates formalized as theorem hypotheses rather than Lean axioms',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
@@ -274,7 +275,7 @@ jobs:
             'all_book_text_centered':True,
             'mixed_size_paragraphs':0,
             'intro_body_uniform':True,
-            'detailed_toc_entries':189,
+            'detailed_toc_entries':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8'))['detailed_toc_entries'],
             'body_page':'A4',
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
             'canonical_numbering_byte_stable_after_cover':True,
@@ -307,13 +308,13 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى56 من الصفر وفق AGENTS ببنية المسلمات ثم التعريفات ثم البرهان ثم ملحق اعتراضات ثم الملحوظات والتنبيهات مع تمهيد واشارة - توضيح مستقلين وFitch على الفروض الموقتة وحدها واستعمال الترقيم الحالي القضية 10 والوصل 43 والوصل 46 وحفظ الوصل 51 مفتوحا في جسر الانفراد الوجودي لان عدم المعرفة لا يستلزم عدم الوجود وصورنت المواد في BookProofs وربطت بمراسي Word في formal/scope.tsv وفصلت التمهيد عن اشارة - توضيح في جميع الوصول 13 الى46 ووضعتهما في خاتمة كل وصل قبل الوصل اللاحق واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى78 بوصول كاملة مع 12 مسلمة بابية معلنة ومسلمات وتعريفات محلية وبراهين خلف وحصر وملحق اعتراضات وFitch على الفروض الموقتة وصورنت المسلمات كبنية فروض theorem hypotheses لا كـ Lean axioms واشتق منها نفي المصدرية المعرفية للحس والانفراد المعرفي والوجودي للعقل مع حفظ الواقعية الخارجية ونفي الالزام الاخلاقي الموضوعي والانانية العملية الاداتية واستعملت الاحالات القانونية الحالية فقط وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع فمنها تمهيد فقط ومنها اشارة توضيح فقط ومنها كلاهما ومنها بلا اضافة مع منع القالب الواحد المكرر
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
-            git commit -m "Rebuild ethics proofs under AGENTS and verify full Lean scope"
+            git commit -m "Expand ethics doctrine and make connection guidance dynamic"
             for n in 1 2 3 4; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
