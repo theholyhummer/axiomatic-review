@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868",
-  "word_bytes": 24060984,
+  "word_sha256": "c72afa3b701ef1966a3e6e7ee1a6aa750378d488d19e65a9d00d6cd169568242",
+  "word_bytes": 24070031,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "3d6ae9ea5c7698da6b1ad6e883af3dcb17ea7d4dc2d7e7cb51b5326bd0d2baa9"
+    "sha256": "20835383d50b1df696f8c1d32cd56ca75e327410b60e4928a312d775ac02d72f"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "81eccf040818f836712333c70234aec7f1228f55862859278832bd9d1addea73"
+    "sha256": "4da6456e6ad587f9c0b57fbbf4ca10aede4f1d9e170e7fae45d1ebd4bca8cf6a"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -55,12 +55,12 @@
       55
     ],
     "connection_count": 9,
-    "proof_steps": 102,
+    "proof_steps": 166,
     "materials": 29,
-    "definitions": 37,
-    "objections": 35,
+    "definitions": 40,
+    "objections": 48,
     "fitch_scopes": 11,
-    "fitch_rows": 35,
+    "fitch_rows": 36,
     "fitch_tables": 10,
     "objection_bold_paragraphs": 0,
     "guidance_complete": true,
@@ -70,7 +70,7 @@
     "ontological_solipsism": "derived_from_complete_constitutive_profile_injectivity_and_explicit_purity_condition",
     "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "instrumental_without_moral_duty",
-    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
+    "sha256": "c72afa3b701ef1966a3e6e7ee1a6aa750378d488d19e65a9d00d6cd169568242"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -86,7 +86,7 @@
       55
     ],
     "scope_lines": 36,
-    "mapped_para_ids": 346,
+    "mapped_para_ids": 439,
     "declarations_checked": 36,
     "chapter_axioms": 0,
     "semantic_basis": "prior materials plus explicit definitions",
@@ -176,7 +176,7 @@
       "45": "P",
       "46": "B"
     },
-    "sha256": "e097c939ac4ae6d808fd5ab80aaba8f2f075e95fbbe1d4b679d79ce0c5165cc4"
+    "sha256": "518dc1e53e1ada9fee10f9bfc6851d210f6f0f454e09d37698959cc4f9112c7f"
   },
   "intro_discourse": {
     "matched": 257,
@@ -192,15 +192,15 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
+    "sha256": "c72afa3b701ef1966a3e6e7ee1a6aa750378d488d19e65a9d00d6cd169568242"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48045,
-    "body_paragraphs": 25041,
+    "centered_paragraphs": 48140,
+    "body_paragraphs": 25134,
     "title_paragraphs": 683,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 11008,
-    "inline_fitch_rows_visible": 3152,
+    "fitch_table_text_paragraphs_normalized": 11009,
+    "inline_fitch_rows_visible": 3215,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 12,
@@ -210,7 +210,7 @@
       "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "ec676e5971efd797f5cdb71e3ecb0b944fb207de81c98ebaee29dd84c21667de"
+    "sha256": "1701111693b69ccd11e681ad6fae7f65f6184d4a1dd9c17b565fafa3860ae430"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -221,13 +221,13 @@
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 11008,
-    "inline_fitch_right_rails": 3152,
+    "fitch_table_text_paragraphs": 11009,
+    "inline_fitch_right_rails": 3215,
     "notes_centered": {
       "word/footnotes.xml": 74,
       "word/endnotes.xml": 0
     },
-    "sha256": "0517866c7042eb1f0247140130c06cbbf4a49e8eab82bacfc71ee2881fbd5868"
+    "sha256": "c72afa3b701ef1966a3e6e7ee1a6aa750378d488d19e65a9d00d6cd169568242"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -235,8 +235,8 @@
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
     "table_geometry_preserved": 940,
-    "fitch_table_text_paragraphs": 11008,
-    "inline_fitch_right_rails": 3152,
+    "fitch_table_text_paragraphs": 11009,
+    "inline_fitch_right_rails": 3215,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
@@ -259,7 +259,7 @@
       "ProofHeading": 13
     },
     "exact_cover_verified": true,
-    "word_bytes": 24060984
+    "word_bytes": 24070031
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -279,8 +279,8 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 11008,
-    "inline_fitch_right_rails": 3152,
+    "fitch_table_text_paragraphs": 11009,
+    "inline_fitch_right_rails": 3215,
     "page_number_field": "PAGE complex field"
   },
   "word_body_font": "Lotus Light",
