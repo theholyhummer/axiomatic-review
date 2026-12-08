@@ -1,0 +1,134 @@
+name: Canonical zero based book numbering
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/canonical-book-numbering.yml'
+      - 'scripts/apply_canonical_book_numbering.py'
+      - 'scripts/check_canonical_book_numbering.py'
+      - 'scripts/extract_corpus.py'
+      - 'scripts/build_dependencies.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: axiomatic-review-canonical-book-numbering
+  cancel-in-progress: true
+jobs:
+  renumber:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install XML support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-lxml
+      - name: Verify scripts and extract current reviewed book
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/extract_corpus.py scripts/build_dependencies.py scripts/apply_canonical_book_numbering.py scripts/check_canonical_book_numbering.py
+          rm -rf /tmp/book-numbering
+          mkdir -p /tmp/book-numbering/before /tmp/book-numbering/after /tmp/book-numbering/after2
+          python3 scripts/extract_corpus.py edits/r2-reviewed.docx /tmp/book-numbering/before
+          python3 scripts/build_dependencies.py --paragraphs /tmp/book-numbering/before/paragraphs.jsonl --units /tmp/book-numbering/before/units.jsonl --output /tmp/book-numbering/before/dependencies
+      - name: Apply canonical numbering to the whole book
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_canonical_book_numbering.py edits/r2-reviewed.docx /tmp/book-numbering/r2-reviewed.docx             --corpus /tmp/book-numbering/before             --dependencies /tmp/book-numbering/before/dependencies             --report /tmp/book-numbering/book-numbering-application.json             --map /tmp/book-numbering/book-renumbering-map.json
+          python3 scripts/extract_corpus.py /tmp/book-numbering/r2-reviewed.docx /tmp/book-numbering/after
+          python3 scripts/build_dependencies.py --paragraphs /tmp/book-numbering/after/paragraphs.jsonl --units /tmp/book-numbering/after/units.jsonl --output /tmp/book-numbering/after/dependencies
+      - name: Verify anchors steps references and structure
+        run: |
+          set -euo pipefail
+          python3 scripts/check_canonical_book_numbering.py             --before-docx edits/r2-reviewed.docx             --after-docx /tmp/book-numbering/r2-reviewed.docx             --before-corpus /tmp/book-numbering/before             --after-corpus /tmp/book-numbering/after             --before-dependencies /tmp/book-numbering/before/dependencies             --after-dependencies /tmp/book-numbering/after/dependencies             --mapping /tmp/book-numbering/book-renumbering-map.json             --report /tmp/book-numbering/book-numbering-verification.json
+      - name: Verify idempotence
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_canonical_book_numbering.py /tmp/book-numbering/r2-reviewed.docx /tmp/book-numbering/r2-reviewed-second.docx             --corpus /tmp/book-numbering/after             --dependencies /tmp/book-numbering/after/dependencies             --report /tmp/book-numbering/book-numbering-second-pass.json             --map /tmp/book-numbering/book-renumbering-map-second.json
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          a='/tmp/book-numbering/r2-reviewed.docx'
+          b='/tmp/book-numbering/r2-reviewed-second.docx'
+          with ZipFile(a) as x,ZipFile(b) as y:
+              assert x.namelist()==y.namelist()
+              for n in x.namelist():
+                  assert x.read(n)==y.read(n),n
+          print('canonical numbering is byte-idempotent across the Word package')
+          PY
+      - name: Verify formal book and existing structural gates
+        run: |
+          set -euo pipefail
+          sh formal/check.sh
+          python3 scripts/check_obligations_fitch_final.py /tmp/book-numbering/r2-reviewed.docx review/obligations-fitch-verification.json
+          python3 scripts/check_chapter25_final_gate.py /tmp/book-numbering/r2-reviewed.docx
+      - name: Build permanent mapping and continuation record
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          m=json.load(open('/tmp/book-numbering/book-renumbering-map.json',encoding='utf-8'))
+          v=json.load(open('/tmp/book-numbering/book-numbering-verification.json',encoding='utf-8'))
+          labels={
+            'preliminary':'القبليات',
+            'proposition':'القضايا',
+            'connection':'الوصول',
+            'paradox':'التناقضات',
+            'dialectical_obligation':'الالزامات'
+          }
+          out=['# خريطة اعادة ترقيم الكتاب','','القاعده المعتمده ترقيم الوحدات الاسميه باعداد صحيحه من الصفر بحسب ترتيب القراءه الفعلي مع حفظ ارقام خطوات البراهين المحليه والمراسي','','## الفصول','','- الباب صفر يبقى الباب صفر','- الباب الاول يبقى الباب الاول','- الباب الثاني يبقى الباب الثاني','- الباب الثاني ونصف يصير الباب الثالث','- الباب الثالث يصير الباب الرابع','']
+          for key in ('preliminary','proposition','connection','paradox','dialectical_obligation'):
+              out+=['## '+labels[key],'','| القديم | الجديد |','| --- | --- |']
+              for old,new in m['series'][key].items():
+                  out.append(f'| {old} | {new} |')
+              out.append('')
+          out+=['## تعريفات صدر الباب الاول','','| القديم | الجديد |','| --- | --- |']
+          for old,new in m['global_definitions'].items():out.append(f'| {old} | {new} |')
+          out+=['','## مبرهنات السلسله الداخليه ذات الارقام السالبه','','| القديم | الجديد |','| --- | --- |']
+          for old,new in m['preliminary_internal_theorems'].items():out.append(f'| {old} | {new} |')
+          out+=['','## تحقق الاعتماد','',f"- عدد ارقام خطوات البرهان المحليه المحفوظه {v['proof_step_labels_preserved']}",f"- عدد حواف الاحاله المحفوظه {v['reference_edges_preserved']}","- المراسي وترتيب الفقرات محفوظان","- البنيه غير النصيه في Word محفوظه","- لا تبقى تسميات وحدات سالبه او كسريه في النسخه المعتمده"]
+          Path('/tmp/book-numbering/book-renumbering-map.md').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          sha=hashlib.sha256(Path('/tmp/book-numbering/r2-reviewed.docx').read_bytes()).hexdigest()
+          Path('/tmp/book-numbering/final-sha256.txt').write_text(sha+'\n',encoding='utf-8')
+          PY
+          cat >> review/CONTINUATION.md <<'EOF'
+          
+          ## اعاده الترقيم الكلي للكتاب
+          
+          اعتمدت طبقه ترقيم نهائيه لكل الوحدات الاسميه بحسب ترتيب القراءه الفعلي باعداد صحيحه من الصفر من غير كسور ولا ارقام سالبه مع تحويل الباب الثاني ونصف الى الباب الثالث والباب الثالث السابق الى الباب الرابع وتوحيد عناوين القبلي والقضيه والوصل والتناقض والالزام وتعريفات صدر الباب الاول والسلسله الداخليه ذات الارقام السالبه وحفظ ارقام خطوات البرهان المحليه كما هي
+          
+          تحفظ خريطه القديم الى الجديد في review/book-renumbering-map.md و review/book-renumbering-map.json ويثبت review/book-numbering-verification.json بقاء المراسي وترتيب الفقرات وهوية مقاصد الاحالات المحلوله والبنيه غير النصيه في Word وتطبق scripts/apply_canonical_book_numbering.py هذه الطبقه في اخر التوليد ويمنع scripts/check_canonical_book_numbering.py اعتماد نسخه ترجع فيها التسميات السالبه او الكسريه
+          EOF
+      - name: Commit canonical book
+        run: |
+          set -euo pipefail
+          cp /tmp/book-numbering/r2-reviewed.docx edits/r2-reviewed.docx
+          cp /tmp/book-numbering/book-renumbering-map.json review/book-renumbering-map.json
+          cp /tmp/book-numbering/book-renumbering-map.md review/book-renumbering-map.md
+          cp /tmp/book-numbering/book-numbering-application.json review/book-numbering-application.json
+          cp /tmp/book-numbering/book-numbering-verification.json review/book-numbering-verification.json
+          cp /tmp/book-numbering/final-sha256.txt review/book-numbering-word.sha256.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx review/book-renumbering-map.json review/book-renumbering-map.md review/book-numbering-application.json review/book-numbering-verification.json review/book-numbering-word.sha256.txt review/CONTINUATION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Canonicalize whole book numbering from zero"
+            for n in 1 2 3 4; do
+              if git push origin HEAD:refs/heads/main; then exit 0; fi
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical-book-numbering-and-audits
+          path: /tmp/book-numbering/
+          if-no-files-found: error
