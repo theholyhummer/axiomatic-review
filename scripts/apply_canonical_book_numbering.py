@@ -289,10 +289,10 @@ def main():
     # dependency graph. Rewrite only compact numeric lists/ranges immediately
     # governed by the plural unit noun.
     pn=r"(?:[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
-    sep=r"(?:\\s*(?:و|أو|او|إلى|الى|حتى|[-–—]|،|,)\\s*)"
+    sep=r"(?:\s*(?:و|أو|او|إلى|الى|حتى|[-–—]|،|,)\s*)"
     plural_patterns=[
-      ("connection",re.compile(rf"(?:الوصول)\\s+(?:من\\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
-      ("proposition",re.compile(rf"(?:القضايا|قضايا)\\s+(?:من\\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
+      ("connection",re.compile(rf"(?:الوصول)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
+      ("proposition",re.compile(rf"(?:القضايا|قضايا)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
     ]
     for r in paragraphs:
         text=r["text"]
@@ -324,18 +324,18 @@ def main():
                         add(r["id"],a,b,ar(mapping[old]),f"{kind}-plural-reference")
             # The one historical fractional global definition is an actual
             # catalogue insertion and all its full-name citations move to 4.
-            for dm in re.finditer(r"(?:التعريف|تعريف)\\s*(?P<label>[٣3][.,،٫][٥5])",text):
+            for dm in re.finditer(r"(?:التعريف|تعريف)\s*(?P<label>[٣3][.,،٫][٥5])",text):
                 a,b=dm.span("label")
                 add(r["id"],a,b,ar(4),"global-definition-3.5-reference")
             # Three stale decimal-like labels were never named units. Resolve
             # them by the project review evidence instead of inventing units.
-            for sm in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\\s*8[.,،٫]1",text):
+            for sm in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\s*8[.,،٫]1",text):
                 repl=canonical_prefix("proposition",series_maps["proposition"]["8.5"])
                 add(r["id"],sm.start(),sm.end(),repl,"stale-8.1-to-reviewed-8.5")
             old7=ar(series_maps["connection"]["7"])
             for sm,repl in [
-                (re.search(r"لازمة\\s+(?:الوصل|وصل)\\s*7[.,،٫]1",text),f"لازمة الوصل {old7} في ثبوت محل القابلية"),
-                (re.search(r"لازمة\\s+(?:الوصل|وصل)\\s*7[.,،٫]2",text),f"لازمة الوصل {old7} في الحد الناقص للهيولى"),
+                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]1",text),f"لازمة الوصل {old7} في ثبوت محل القابلية"),
+                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]2",text),f"لازمة الوصل {old7} في الحد الناقص للهيولى"),
             ]:
                 if sm:add(r["id"],sm.start(),sm.end(),repl,"resolve-stale-connection-sublemma")
             # One prose summary cites earlier connections by bare numbers under
