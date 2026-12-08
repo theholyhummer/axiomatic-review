@@ -399,7 +399,10 @@ def main():
     # Target-aware references preserve target paragraph identity even when
     # canonical syntax changes kind, such as old "مبرهنة 1" naming a connection.
     global_def_pids=set(def_pid_new)
-    graph_kinds={"short_proposition","theorem","definition","short_definition","preliminary","proposition","connection","paradox","corollary"}
+    # Major named-unit references are fully handled by full_patterns above
+    # with label-only replacement including attached Arabic clitics. Keep the
+    # graph pass for forms whose target identity changes interpretation.
+    graph_kinds={"short_proposition","theorem","definition","short_definition","corollary"}
     for ref in refs:
         kind=ref.get("kind")
         if kind not in graph_kinds:continue
