@@ -154,7 +154,9 @@ def replace_label_in_raw(raw,old,new):
         if not uniq or (m.start(),m.end())!=(uniq[-1].start(),uniq[-1].end()):uniq.append(m)
     assert uniq,(raw,old,new)
     m=uniq[-1]
-    return raw[:m.start()]+ar(new)+raw[m.end():]
+    token=m.group()
+    leading=token[:len(token)-len(token.lstrip())]
+    return raw[:m.start()]+leading+ar(new)+raw[m.end():]
 
 def old_para_ids():
     rows=load_jsonl(ROOT/"data/paragraphs.jsonl")
