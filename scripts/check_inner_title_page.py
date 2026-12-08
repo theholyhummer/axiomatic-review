@@ -25,7 +25,7 @@ def main():
         for p in root.iter(W+'p'):
             pid=p.get(W14+'paraId') or ''
             if not pid.startswith(R.TITLE_PREFIX):continue
-            t=text(p);spec=R.spec_for(t)
+            t=text(p);spec=R.spec_for(pid,t)
             if spec is None:continue
             vals=run_font_size(p);assert vals,(pid,t)
             font,size,italic,rtl,align,after,before=spec
