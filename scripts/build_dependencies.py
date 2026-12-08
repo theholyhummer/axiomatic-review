@@ -505,7 +505,7 @@ class Graph:
                 if section_link and (part := PART_RE.match(text, tail_end + section_link.end())):
                     ref.section = label(part["label"])
                     tail_end = part.end()
-            if not ref.scope_ref and ref.kind in {"step", "short_axiom", "short_definition", "short_proposition"}:
+            if not ref.scope_ref and ref.kind in {"step", "corollary", "short_axiom", "short_definition", "short_proposition"}:
                 following = [n for n in refs if n.start >= ref.end and n.kind in {"definition", "theorem", *MAJOR_RE}]
                 gap_after = text[tail_end:following[0].start] if following else ""
                 if following and re.fullmatch(r"\s*(?:من|في)\s+(?:(?:ال)?برهان(?:\s+(?:الاصلي|الاول))?\s+)?(?:ل)?", gap_after):
