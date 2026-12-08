@@ -45,7 +45,7 @@ UNLINKED_CUE = re.compile(
 PART_RE = re.compile(rf"{PREFIX}القسم\s+(?P<label>{LABEL})(?!\w)")
 CHAP_RE = re.compile(rf"{PREFIX}الباب\s+(?P<label>{LABEL})(?!\w)")
 MAJOR_RE = {
-    "preliminary": re.compile(rf"{PREFIX}قبل(?:ي|يه)\s*(?P<label>{DIGITS})(?!\w)"),
+    "preliminary": re.compile(rf"{PREFIX}قبل(?:ي|يه)\s*(?P<label>(?:ناقص\s*[0-9]+|الانتقال|{DIGITS}))(?!\w)"),
     "proposition": re.compile(rf"{PREFIX}(?:القضيه|قضيه|لقضيه)\s*(?P<label>{DIGITS}){END_LABEL}"),
     "connection": re.compile(rf"{PREFIX}(?:الوصل|وصل|لوصل)\s*(?:/\s*(?:المبرهنه|مبرهنه)\s*)?(?P<label>{DIGITS}){END_LABEL}"),
     "paradox": re.compile(rf"{PREFIX}(?:التناقض|البارادوكس)\s+(?P<label>{LABEL})(?!\w)"),
@@ -89,6 +89,10 @@ def normalize(text: str) -> tuple[str, list[int]]:
 
 
 def label(value: str) -> str:
+    value=value.strip()
+    m=re.fullmatch(r"ناقص\s*([0-9]+)",value)
+    if m:return "-"+m.group(1)
+    if value=="الانتقال":return "transition"
     return ORDINALS.get(value, value.replace("،", ".").replace(",", "."))
 
 
@@ -211,12 +215,14 @@ class Graph:
                     chapter = "1"
                 elif title.startswith("الباب الثاني ونصف"):
                     chapter = "2.5"
-                elif title.startswith("الباب الثاني"):
-                    chapter = "2"
+                elif title.startswith("الباب الرابع"):
+                    chapter = "4"
                 elif title.startswith("الباب الثالث"):
                     chapter = "3"
+                elif title.startswith("الباب الثاني"):
+                    chapter = "2"
                 chapter_for_paragraph = chapter
-            if p["style"] == "Heading3" and chapter == "2.5" and MAJOR_RE["connection"].match(normalize(p["text"])[0].strip()):
+            if p["style"] == "Heading3" and chapter in {"2.5","3"} and MAJOR_RE["connection"].match(normalize(p["text"])[0].strip()):
                 chapter = chapter_for_paragraph = "2"
             offset = 0
             for raw_line in p["text"].splitlines(keepends=True):
@@ -533,7 +539,7 @@ class Graph:
             r"^\s*\(?[0-9]+[\s.)-]+(?:ملحوظه|تنبيه|تنويه|اشاره)\b", text
         ):
             role = "numbered_comment"
-        elif line.chapter == "2.5" and self.nodes[line.scope]["kind"] == "dialectical_argument":
+        elif line.chapter in {"2.5","3"} and self.nodes[line.scope]["kind"] == "dialectical_argument":
             role = "dialectical_appendix"
         return mode, role
 
