@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+from zipfile import ZipFile
+from lxml import etree as E
+from pathlib import Path
+from copy import copy
+import re, json, hashlib, argparse
+
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+DOC='word/document.xml';STYLES='word/styles.xml';FN='word/footnotes.xml';EN='word/endnotes.xml'
+BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=24;NOTE_SIZE=26
+FITCH_CAPS={'QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous'}
+NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
+ASSUME=re.compile(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت|لنفرض|لنفترض|افترض|نفترض|يضاف .* فرض')
+NOTE=re.compile(r'^(?:تمهيد|إشارة|اشارة|توضيح|ملحوظة|ملاحظة|تنبيه|تنبيهات|التنبيه|تنويه|البرهان|برهان|إثبات|اثبات|إثباتها|اثباتها)')
+
+def q(p,t):
+    x=p.find(W+t)
+    if x is None:x=E.SubElement(p,W+t)
+    return x
+def setv(p,t,v):x=q(p,t);x.set(W+'val',str(v));return x
+def text(p):return ''.join(x.text or '' for x in p.iter(W+'t')).strip()
+def style(p):
+    x=p.find(W+'pPr/'+W+'pStyle');return x.get(W+'val') if x is not None else None
+def in_math(x):return any(E.QName(a).localname in {'oMath','oMathPara'} for a in x.iterancestors())
+def cap(tbl):
+    x=tbl.find(W+'tblPr/'+W+'tblCaption');return x.get(W+'val') if x is not None else None
+def in_fitch(p):
+    for t in p.iterancestors(W+'tbl'):
+        return cap(t) in FITCH_CAPS
+    return False
+def in_any_table(p):return next(p.iterancestors(W+'tbl'),None) is not None
+
+def set_font(rpr,font,size,bold=None):
+    rf=q(rpr,'rFonts')
+    for k in ('ascii','hAnsi','cs','eastAsia'):rf.set(W+k,font)
+    setv(rpr,'sz',size);setv(rpr,'szCs',size);setv(rpr,'rtl',1)
+    if bold is not None:
+        setv(rpr,'b',1 if bold else 0);setv(rpr,'bCs',1 if bold else 0)
+    lang=q(rpr,'lang');lang.set(W+'val','ar-SA');lang.set(W+'bidi','ar-SA')
+
+def para_base(p,before=0,after=0,line=280,first=0):
+    pr=p.find(W+'pPr')
+    if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
+    setv(pr,'bidi',1);setv(pr,'jc','center');setv(pr,'snapToGrid',0)
+    ind=q(pr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine',str(first));ind.attrib.pop(W+'hanging',None)
+    sp=q(pr,'spacing');sp.set(W+'before',str(before));sp.set(W+'after',str(after));sp.set(W+'line',str(line));sp.set(W+'lineRule','auto')
+    return pr
+
+def clear_border(pr):
+    x=pr.find(W+'pBdr')
+    if x is not None:pr.remove(x)
+def fitch_border(pr,opening=False):
+    bd=pr.find(W+'pBdr')
+    if bd is None:bd=E.SubElement(pr,W+'pBdr')
+    for old in list(bd):bd.remove(old)
+    right=E.SubElement(bd,W+'right');right.set(W+'val','single');right.set(W+'sz','5');right.set(W+'space','2');right.set(W+'color','555555')
+    if opening:
+        bottom=E.SubElement(bd,W+'bottom');bottom.set(W+'val','single');bottom.set(W+'sz','5');bottom.set(W+'space','1');bottom.set(W+'color','555555')
+
+def title_role(p):
+    sid=style(p);t=text(p)
+    if sid=='Heading1':
+        if t=='المقدمة':return ('intro_title',TITLE_FONT,28,True,180,90,300)
+        return ('title',TITLE_FONT,32,True,340,170,320)
+    if sid=='Heading2':return ('title',TITLE_FONT,31,True,260,130,305)
+    if sid=='TOCHeading':return ('title',TITLE_FONT,32,True,260,180,310)
+    if sid in {'TOC1','TOC2','TOC3'}:
+        return ('toc',BODY_FONT,24,sid=='TOC1',0,35,275)
+    if sid=='Heading3':
+        if NOTE.match(t):return ('note',TITLE_FONT,26,True,90,30,270)
+        if re.match(r'^(?:قبلي\s+|القضي[ةه]\s+|(?:الوصل|وصل)\s+|(?:التناقض|تناقض)\s+|(?:إلزام|الزام|الإلزام|الالزام)\s+|(?:المبرهنة|مبرهنة)\s+)',t):return ('unit',TITLE_FONT,28,True,150,45,285)
+        return ('subhead',TITLE_FONT,30,True,150,65,290)
+    return None
+
+def current_large_body(p):
+    for r in p.iter(W+'r'):
+        rp=r.find(W+'rPr')
+        if rp is not None:
+            sz=rp.find(W+'sz')
+            if sz is not None:
+                try:
+                    if int(sz.get(W+'val'))>BODY_SIZE:return True
+                except:pass
+    return False
+
+def normalize_doc(raw):
+    root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
+    intro=False;intro_leads=0;fitch_inline=0;fitch_table_paras=0;centered=0;body_paras=0;title_paras=0
+    before=[(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
+    math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
+    for p in root.iter(W+'p'):
+        t=text(p);sid=style(p)
+        if sid=='Heading1' and t=='المقدمة':intro=True
+        elif intro and sid=='Heading1' and t!='المقدمة':intro=False
+        role=title_role(p);intro_note=False
+        if intro and role is None and t:
+            intro_note=bool(NOTE.match(t))
+            if current_large_body(p):intro_leads+=1
+        if role:
+            kind,font,size,bold,before_sp,after_sp,line=role
+            pr=para_base(p,before_sp,after_sp,line,0);clear_border(pr)
+            if kind=='intro_title':
+                bd=E.SubElement(pr,W+'pBdr');top=E.SubElement(bd,W+'top');top.set(W+'val','single');top.set(W+'sz','4');top.set(W+'space','3');top.set(W+'color','777777')
+            title_paras+=1
+            for r in p.iter(W+'r'):
+                rp=r.find(W+'rPr')
+                if rp is None:rp=E.Element(W+'rPr');r.insert(0,rp)
+                if not in_math(rp):set_font(rp,font,size,bold)
+            continue
+        pr=para_base(p,70 if intro_note else 0,25 if intro_note else 0,280,0);clear_border(pr)
+        font=TITLE_FONT if intro_note else BODY_FONT;size=NOTE_SIZE if intro_note else BODY_SIZE;bold=True if intro_note else None
+        if t:body_paras+=1
+        for r in p.iter(W+'r'):
+            rp=r.find(W+'rPr')
+            if rp is None:rp=E.Element(W+'rPr');r.insert(0,rp)
+            if not in_math(rp):set_font(rp,font,size,bold)
+        if in_fitch(p) and t:
+            fitch_table_paras+=1
+        elif t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3'} and not in_any_table(p):
+            if len(t)>=70 or re.search(r'بالاستناد|فرض|فثبت|نتيجة|خطوة|ملاحظة منهجية|لنفرض|لنفترض|المحال|الخلف',t):
+                fitch_border(pr,bool(ASSUME.search(t)));fitch_inline+=1
+        centered+=1
+    after=[(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
+    assert before==after
+    assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
+    report={'centered_paragraphs':centered,'body_paragraphs':body_paras,'title_paragraphs':title_paras,'intro_old_large_overrides_removed':intro_leads,'fitch_table_text_paragraphs_normalized':fitch_table_paras,'inline_fitch_rows_visible':fitch_inline}
+    return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),report
+
+def normalize_notes(raw,size=20):
+    root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True));n=0
+    for p in root.iter(W+'p'):
+        para_base(p,0,0,240,0)
+        for r in p.iter(W+'r'):
+            rp=r.find(W+'rPr')
+            if rp is None:rp=E.Element(W+'rPr');r.insert(0,rp)
+            if not in_math(rp):set_font(rp,BODY_FONT,size,None)
+        if text(p):n+=1
+    return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),n
+
+def normalize_styles(raw):
+    root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
+    specs={'Normal':(BODY_FONT,BODY_SIZE,False),'BodyText':(BODY_FONT,BODY_SIZE,False),'ListParagraph':(BODY_FONT,BODY_SIZE,False),'Heading1':(TITLE_FONT,32,True),'Heading2':(TITLE_FONT,31,True),'Heading3':(TITLE_FONT,30,True),'TOCHeading':(TITLE_FONT,32,True),'TOC1':(BODY_FONT,24,True),'TOC2':(BODY_FONT,24,False),'TOC3':(BODY_FONT,24,False),'FootnoteText':(BODY_FONT,20,False)}
+    for st in root.findall(W+'style'):
+        sid=st.get(W+'styleId')
+        if sid not in specs:continue
+        font,size,bold=specs[sid];ppr=q(st,'pPr');setv(ppr,'bidi',1);setv(ppr,'jc','center');ind=q(ppr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine','0');sp=q(ppr,'spacing');sp.set(W+'line','280');sp.set(W+'lineRule','auto');set_font(q(st,'rPr'),font,size,bold)
+    dd=q(root,'docDefaults');rpd=q(dd,'rPrDefault');set_font(q(rpd,'rPr'),BODY_FONT,BODY_SIZE,False);ppd=q(dd,'pPrDefault');ppr=q(ppd,'pPr');setv(ppr,'bidi',1);setv(ppr,'jc','center');ind=q(ppr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine','0')
+    return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
+    with ZipFile(a.input) as z:
+        doc,rep=normalize_doc(z.read(DOC));changes={DOC:doc,STYLES:normalize_styles(z.read(STYLES))};note_counts={}
+        for part in (FN,EN):
+            if part in z.namelist():changes[part],note_counts[part]=normalize_notes(z.read(part))
+        with ZipFile(a.output,'w') as o:
+            o.comment=z.comment
+            for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
+    with ZipFile(a.output) as z:assert z.testzip() is None
+    rep.update(status='normalized',body_font=BODY_FONT,body_size_pt=12,title_font=TITLE_FONT,all_main_document_alignment='center',footnotes_endnotes_centered=note_counts,sha256=hashlib.sha256(a.output.read_bytes()).hexdigest())
+    a.report.write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(rep,ensure_ascii=False))
+if __name__=='__main__':main()
