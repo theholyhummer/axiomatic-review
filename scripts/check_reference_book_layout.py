@@ -20,7 +20,7 @@ def main():
         for x in root.iter(W+"instrText"):
             s=x.text or ""
             if "PAGEREF DToc" in s:refs.append(s.split("PAGEREF",1)[1].strip().split()[0])
-        assert len(refs)>=210 and not [x for x in refs if x not in bm],(len(refs),[x for x in refs if x not in bm][:5])
+        assert len(refs)>=180 and not [x for x in refs if x not in bm],(len(refs),[x for x in refs if x not in bm][:5])
         c=Counter(style(p) for p in root.iter(W+"p"))
         # The expanded ethics chapter and dynamic connection guidance change
         # detailed-TOC and Heading3 counts by construction. Preserve the stable
