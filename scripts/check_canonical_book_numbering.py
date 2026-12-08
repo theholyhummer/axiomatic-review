@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse
 from collections import Counter,defaultdict
-import json,re
+import json,re,unicodedata
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
@@ -41,7 +41,10 @@ def edge_counter(corpus,deps):
         if len(ids)!=1 or ids[0] not in nodes:continue
         src=pars.get(r["source_paragraph"],{})
         spid=src.get("para_id");tpid=nodes[ids[0]].get("word_para_id")
-        if spid and tpid:out[(spid,tpid,r["kind"])]+=1
+        # Target identity is the invariant. Canonicalization may legitimately
+        # change the syntactic citation kind while preserving the same target,
+        # e.g. an old "مبرهنة 1" alias whose declaration is a connection.
+        if spid and tpid:out[(spid,tpid)]+=1
     return out
 
 def main():
@@ -97,6 +100,9 @@ def main():
     for old,label in defs:
         t=after_by_pid[opid[old]]["text"].lstrip()
         assert re.match(rf"(?:تعريف|التعريف)\s*{label.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))}(?:\*|\b|\s)",t),(old,label,t[:100])
+    theorem_zero_pid="1F41607B"
+    zero_text=after_by_pid[theorem_zero_pid]["text"].lstrip()
+    assert re.match(r"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*٠(?:\b|\s|:)",zero_text),(theorem_zero_pid,zero_text[:80])
     thids=[
       "document:01183","document:01194","document:01203","document:01214","document:01223","document:01233",
       "document:01249","document:01263","document:01275","document:01288","document:01303","document:01317",
@@ -104,28 +110,29 @@ def main():
       "document:01398","document:01408","document:01422","document:01436","document:01448","document:01462",
       "document:01472","document:01484"
     ]
-    for i,old in enumerate(thids):
+    for i,old in enumerate(thids,1):
         t=after_by_pid[opid[old]]["text"].lstrip()
         ai=str(i).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩"))
         assert re.match(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*{ai}(?:\b|\s|:)",t),(old,i,t[:80])
 
     alltext=texts(a.after_docx)
+    scantext="".join(ch for ch in alltext if not unicodedata.combining(ch) and ch!="ـ")
     forbidden={
       "negative preliminary":r"قبلي\s*(?:ناقص\s*[٠-٩0-9]+|[-−]\s*[٠-٩0-9]+)",
-      "fractional proposition":r"(?:القضية|قضية)\s*[-−]?[٠-٩0-9]+[.,،٫][٠-٩0-9]+",
-      "negative proposition":r"(?:القضية|قضية)\s*[-−]\s*[٠-٩0-9]+",
+      "fractional proposition":r"(?:القضي[ةه]|قضي[ةه])\s*[-−]?[٠-٩0-9]+[.,،٫][٠-٩0-9]+",
+      "negative proposition":r"(?:القضي[ةه]|قضي[ةه])\s*[-−]\s*[٠-٩0-9]+",
       "fractional connection":r"(?:الوصل|وصل)\s*(?:/\s*(?:المبرهنة|مبرهنة)\s*)?[-−]?[٠-٩0-9]+[.,،٫][٠-٩0-9]+",
       "negative connection":r"(?:الوصل|وصل)\s*(?:/\s*(?:المبرهنة|مبرهنة)\s*)?[-−]\s*[٠-٩0-9]+",
       "half chapter":r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*(?:ونصف|[.,٫]\s*[٥5]))",
       "fractional global definition":r"(?:التعريف|تعريف)\s*3[.,،٫]5",
-      "negative theorem":r"(?:المبرهنة|مبرهنة)\s*[-−]\s*[٠-٩0-9]+",
+      "negative theorem":r"(?:المبرهن[ةه]|مبرهن[ةه])\s*[-−]\s*[٠-٩0-9]+",
       "ordinal paradox":r"(?:التناقض|تناقض)\s+(?:الأول|الاول|الثاني|الثالث|الرابع|الخامس|السادس)",
       "fractional plural connection":r"(?:الوصول|الوصلين|الوصلان)\s+[^\n.;:]{0,120}[٠-٩0-9]+[.,،٫][٠-٩0-9]+",
       "negative plural connection":r"(?:الوصول|الوصلين|الوصلان)\s+[^\n.;:]{0,120}(?:ناقص\s*[٠-٩0-9]+|(?<![٠-٩0-9])[-−]\s*[٠-٩0-9]+)",
       "fractional plural proposition":r"(?:القضايا|قضايا|القضيتين|القضيتان)\s+[^\n.;:]{0,120}[٠-٩0-9]+[.,،٫][٠-٩0-9]+",
       "negative plural proposition":r"(?:القضايا|قضايا|القضيتين|القضيتان)\s+[^\n.;:]{0,120}(?:ناقص\s*[٠-٩0-9]+|(?<![٠-٩0-9])[-−]\s*[٠-٩0-9]+)",
     }
-    hits={k:len(re.findall(v,alltext)) for k,v in forbidden.items()}
+    hits={k:len(re.findall(v,scantext)) for k,v in forbidden.items()}
     assert not any(hits.values()),hits
 
     # Every source-target edge that was uniquely addressable before and still
@@ -150,6 +157,8 @@ def main():
       "proof_step_labels_preserved":sum(bsteps.values()),
       "reference_edges_preserved":sum(be.values()),
       "reference_edges_lost":0,
+      "reference_identity_key":"source_paraId -> target_paraId",
+      "canonical_local_theorems":27,
       "forbidden_old_numbering_hits":hits,
       "paragraph_anchor_order_preserved":True,
       "non_text_xml_preserved":True,
