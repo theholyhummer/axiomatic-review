@@ -522,6 +522,17 @@ def main():
         for a,b,repl,reason,old in items:
             k=(a,b)
             if k in uniq and uniq[k][0]!=repl:
+                prior=uniq[k]
+                compact=lambda s:re.sub(r"\\s+","",s)
+                if compact(prior[0])==compact(repl):
+                    # Multiple resolution paths may reach the same target while
+                    # inheriting different legacy spacing. Canonicalize only
+                    # this orthographic difference; numeric disagreement still
+                    # remains a hard failure.
+                    candidates=(prior[0],repl)
+                    canon=max(candidates,key=lambda s:(bool(re.search(r"\\D\\s+[٠-٩0-9]",s)),len(s)))
+                    uniq[k]=(canon,prior[1]+"+"+reason,old)
+                    continue
                 raise AssertionError(("conflicting replacements",key,k,uniq[k],(repl,reason,old)))
             uniq[k]=(repl,reason,old)
         ordered=sorted([(a,b,*v) for (a,b),v in uniq.items()],reverse=True)
