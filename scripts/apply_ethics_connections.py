@@ -129,8 +129,13 @@ def main():
                 oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
                 opids=[]
                 for i,o in enumerate(conn['objections'],1):
-                    opids.append(pid(add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")))
-                    opids.append(pid(add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")))
+                    objection=add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")
+                    reply=add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")
+                    # Objection annex is deliberately regular body text.  Keep
+                    # both the label and the answer free of direct bold even if
+                    # surrounding layout rules change later.
+                    early.weight(objection,False);early.weight(reply,False)
+                    opids.append(pid(objection));opids.append(pid(reply))
                 clarifications=conn.get('clarification_paras',[])
                 ch=None;cpids=[]
                 if clarifications:
