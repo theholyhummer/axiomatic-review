@@ -118,7 +118,8 @@ def main():
                 ah=add(prefix+':materials:h','المواد السابقة','Normal')
                 apids=[]
                 for i,m in enumerate(conn['materials'],1):apids.append(pid(add(f'{prefix}:material:{i}',m)))
-                dh=add(prefix+':definitions:h','التعريفات','Normal')
+                definition_heading=conn.get('definitions_heading','التعريفات')
+                dh=add(prefix+':definitions:h',definition_heading,'Normal')
                 dpids=[]
                 for i,d in enumerate(conn['definitions'],1):dpids.append(pid(add(f'{prefix}:d:{i}',d)))
                 ph=add(prefix+':proof:h','البرهان','Normal')

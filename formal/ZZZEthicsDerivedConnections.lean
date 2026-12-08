@@ -1,4 +1,5 @@
 import ZEthicsIntegration
+import W0FullPremiseRepair
 import W28W32W35StrictClosure
 
 set_option warningAsError true
@@ -7,167 +8,84 @@ namespace WaslFasl.EthicsDerivedConnections
 
 namespace C47
 
-def Determines {W M V : Type} (material : W → M) (verdict : W → V) : Prop :=
-  ∀ x y, material x = material y → verdict x = verdict y
+def TransferValid {W : Type} (materials conclusion : W → Prop) : Prop :=
+  ∀ w, materials w → conclusion w
 
-theorem transport_requires_distinguishing_material
-    {W M V : Type} (material : W → M) (verdict : W → V)
-    {x y : W} (same : material x = material y)
-    (different : verdict x ≠ verdict y) :
-    ¬ Determines material verdict := by
+theorem transfer_valid_iff_no_counterexample
+    {W : Type} (materials conclusion : W → Prop) :
+    TransferValid materials conclusion ↔
+      ¬ ∃ w, materials w ∧ ¬ conclusion w := by
+  constructor
+  · intro h ⟨w, hm, hn⟩
+    exact hn (h w hm)
+  · intro h w hm
+    by_contra hn
+    exact h ⟨w, hm, hn⟩
+
+theorem counterexample_refutes_transfer
+    {W : Type} (materials conclusion : W → Prop)
+    {w : W} (hm : materials w) (hn : ¬ conclusion w) :
+    ¬ TransferValid materials conclusion := by
   intro h
-  exact different (h x y same)
+  exact hn (h w hm)
 
+theorem identity_transfer
+    {W : Type} (claim : W → Prop) :
+    TransferValid claim claim := by
+  intro w h
+  exact h
 
-theorem successful_transfer_requires_distinguishing_material
-    {W S A T : Type}
-    (source : W → S) (added : W → A) (target : W → T)
-    (determines : ∀ x y,
-      source x = source y → added x = added y → target x = target y)
-    {x y : W}
-    (sameSource : source x = source y)
-    (differentTarget : target x ≠ target y) :
-    added x ≠ added y := by
-  intro sameAdded
-  exact differentTarget (determines x y sameSource sameAdded)
+theorem strengthened_material_can_close_transfer
+    {W : Type} (materials added conclusion : W → Prop)
+    (h : ∀ w, materials w → added w → conclusion w) :
+    TransferValid (fun w => materials w ∧ added w) conclusion := by
+  intro w hm
+  exact h w hm.1 hm.2
 
 end C47
 
 namespace C48
 
-def BareSelfWarrant {A : Type} (criterion judgment : A) : Prop :=
-  criterion = judgment
+def BareAppearanceEntailsNaturalExternality : Prop :=
+  ∀ (appears naturalExternal : Bool → Prop),
+    appears false → naturalExternal false
 
-theorem criterion_is_not_same_judgment
-    {A : Type} (prior : A → A → Prop)
-    (irrefl : ∀ x, ¬ prior x x)
-    {criterion judgment : A}
-    (criterionPrior : prior criterion judgment) :
-    ¬ BareSelfWarrant criterion judgment := by
-  intro same
-  change criterion = judgment at same
-  subst judgment
-  exact irrefl criterion criterionPrior
-
-theorem criterion_cannot_be_reverse_grounded
-    {A : Type} (prior : A → A → Prop)
-    (irrefl : ∀ x, ¬ prior x x)
-    (trans : ∀ x y z, prior x y → prior y z → prior x z)
-    {criterion judgment : A}
-    (criterionPrior : prior criterion judgment) :
-    ¬ prior judgment criterion :=
-  WaslFasl.ConclusiveRevisionAudit.prior_criterion_excludes_reverse_grounding
-    prior irrefl trans criterionPrior
-
-structure SensoryAssessment (A : Type) where
-  judgment : A
-  criterion : A
-
-def BareSensorySource {A : Type} (s : SensoryAssessment A) : Prop :=
-  s.criterion = s.judgment
-
-theorem bare_sensory_source_cannot_self_warrant
-    {A : Type} (prior : A → A → Prop)
-    (irrefl : ∀ x, ¬ prior x x)
-    (s : SensoryAssessment A)
-    (criterionPrior : prior s.criterion s.judgment) :
-    ¬ BareSensorySource s := by
+theorem bare_appearance_does_not_entail_natural_externality :
+    ¬ BareAppearanceEntailsNaturalExternality := by
   intro h
-  exact (criterion_is_not_same_judgment prior irrefl criterionPrior) h
+  obtain ⟨appears, naturalExternal, ha, hne⟩ :=
+    WaslFasl.W0FullPremiseRepair.bare_appearance_does_not_assert_natural_externality
+  exact hne (h appears naturalExternal ha)
 
-def ObservationDetermines {W O R : Type}
-    (observe : W → O) (reference : W → R) : Prop :=
-  ∀ x y, observe x = observe y → reference x = reference y
+theorem true_appearance_external_reference_uses_prior_criterion
+    {A : Type} (t : WaslFasl.W0FullPremiseRepair.TrueAppearanceJudgment A) :
+    ∃ reference,
+      t.prior reference t.judgment ∧
+      ¬ t.prior t.judgment reference :=
+  WaslFasl.W0FullPremiseRepair.true_appearance_judgment_indicates_probative_external t
 
-theorem same_observation_different_reference_refutes_determination
-    {W O R : Type} (observe : W → O) (reference : W → R)
-    {x y : W} (sameObservation : observe x = observe y)
-    (differentReference : reference x ≠ reference y) :
-    ¬ ObservationDetermines observe reference :=
-  C47.transport_requires_distinguishing_material
-    observe reference sameObservation differentReference
-
-theorem deterministic_processing_preserves_reference_underdetermination
-    {W O P R : Type}
-    (observe : W → O) (process : O → P) (reference : W → R)
-    {x y : W}
-    (sameObservation : observe x = observe y)
-    (differentReference : reference x ≠ reference y) :
-    ¬ ObservationDetermines (fun w => process (observe w)) reference := by
-  apply same_observation_different_reference_refutes_determination
-  · exact congrArg process sameObservation
-  · exact differentReference
-
-theorem reference_determination_requires_added_material
-    {W O A R : Type}
-    (observe : W → O) (added : W → A) (reference : W → R)
-    (determines : ∀ x y,
-      observe x = observe y → added x = added y → reference x = reference y)
-    {x y : W}
-    (sameObservation : observe x = observe y)
-    (differentReference : reference x ≠ reference y) :
-    added x ≠ added y :=
-  C47.successful_transfer_requires_distinguishing_material
-    observe added reference determines sameObservation differentReference
-
-def WarrantDetermines {W O J : Type}
-    (observe : W → O) (warrant : W → J) : Prop :=
-  ∀ x y, observe x = observe y → warrant x = warrant y
-
-theorem same_observation_different_warrant_refutes_bare_warrant
-    {W O J : Type}
-    (observe : W → O) (warrant : W → J)
-    {x y : W}
-    (sameObservation : observe x = observe y)
-    (differentWarrant : warrant x ≠ warrant y) :
-    ¬ WarrantDetermines observe warrant :=
-  C47.transport_requires_distinguishing_material
-    observe warrant sameObservation differentWarrant
-
-theorem deterministic_processing_preserves_warrant_underdetermination
-    {W O P J : Type}
-    (observe : W → O) (process : O → P) (warrant : W → J)
-    {x y : W}
-    (sameObservation : observe x = observe y)
-    (differentWarrant : warrant x ≠ warrant y) :
-    ¬ WarrantDetermines (fun w => process (observe w)) warrant := by
-  apply same_observation_different_warrant_refutes_bare_warrant
-  · exact congrArg process sameObservation
-  · exact differentWarrant
-
-theorem warrant_determination_requires_added_material
-    {W O A J : Type}
-    (observe : W → O) (added : W → A) (warrant : W → J)
-    (determines : ∀ x y,
-      observe x = observe y → added x = added y → warrant x = warrant y)
-    {x y : W}
-    (sameObservation : observe x = observe y)
-    (differentWarrant : warrant x ≠ warrant y) :
-    added x ≠ added y :=
-  C47.successful_transfer_requires_distinguishing_material
-    observe added warrant determines sameObservation differentWarrant
-
-theorem sensory_role_separation :
+theorem sensory_role_is_not_intellectual_appearance :
     WaslFasl.W32FullPremiseRepair.CognitiveRole.sensoryPreparation ≠
-      WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAppearance ∧
+      WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAppearance :=
+  WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_appearance
+
+theorem sensory_role_is_not_intellectual_alert :
     WaslFasl.W32FullPremiseRepair.CognitiveRole.sensoryPreparation ≠
       WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAlert :=
-  ⟨WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_appearance,
-   WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_alert⟩
+  WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_alert
 
-theorem sensory_occurrence_alone_is_underdetermining :
+theorem sensory_occurrence_alone_does_not_entail_discrimination :
     ∃ (sensePresent discriminatedMeaning : Bool → Prop),
       sensePresent true ∧ ¬ discriminatedMeaning true :=
   WaslFasl.W28W32W35StrictClosure.W32.sensory_occurrence_alone_does_not_entail_intellectual_discrimination
 
-theorem practical_use_does_not_supply_justification :
+theorem practical_use_does_not_entail_justification :
     ¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification :=
   WaslFasl.W35FullPremiseRepair.practical_use_does_not_entail_epistemic_justification
 
-theorem practical_success_does_not_supply_truth :
-    ∃ (practicallySuccessful theoreticallyTrue : Bool → Prop),
-      practicallySuccessful true ∧ ¬ theoreticallyTrue true :=
-  WaslFasl.W28W32W35StrictClosure.W35.practical_success_does_not_entail_theoretical_truth
+theorem practical_success_does_not_entail_truth :
+    ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
+  WaslFasl.W35FullPremiseRepair.practical_success_does_not_entail_theoretical_truth
 
 end C48
 
@@ -555,21 +473,18 @@ theorem doctrine_core
 
 end C55
 
-#print axioms C47.transport_requires_distinguishing_material
-#print axioms C47.successful_transfer_requires_distinguishing_material
-#print axioms C48.criterion_is_not_same_judgment
-#print axioms C48.deterministic_processing_preserves_reference_underdetermination
-#print axioms C48.reference_determination_requires_added_material
-#print axioms C48.same_observation_different_warrant_refutes_bare_warrant
-#print axioms C48.deterministic_processing_preserves_warrant_underdetermination
-#print axioms C48.warrant_determination_requires_added_material
-#print axioms C48.sensory_role_separation
-#print axioms C48.practical_use_does_not_supply_justification
-#print axioms C48.criterion_cannot_be_reverse_grounded
-#print axioms C48.bare_sensory_source_cannot_self_warrant
-#print axioms C48.same_observation_different_reference_refutes_determination
-#print axioms C48.sensory_occurrence_alone_is_underdetermining
-#print axioms C48.practical_success_does_not_supply_truth
+#print axioms C47.transfer_valid_iff_no_counterexample
+#print axioms C47.counterexample_refutes_transfer
+#print axioms C47.identity_transfer
+#print axioms C47.strengthened_material_can_close_transfer
+#print axioms C48.bare_appearance_does_not_entail_natural_externality
+#print axioms C48.true_appearance_external_reference_uses_prior_criterion
+#print axioms C48.sensory_role_is_not_intellectual_appearance
+#print axioms C48.sensory_role_is_not_intellectual_alert
+#print axioms C48.sensory_occurrence_alone_does_not_entail_discrimination
+#print axioms C48.practical_use_does_not_entail_justification
+#print axioms C48.practical_success_does_not_entail_truth
+
 #print axioms C49.route_exhaustive
 #print axioms C49.mediated_profile_has_material
 #print axioms C49.direct_profile_has_no_material
