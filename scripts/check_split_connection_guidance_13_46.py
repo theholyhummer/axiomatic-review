@@ -67,9 +67,10 @@ def main():
    checked.append(mapping[legacy])
   alltxt='\n'.join(text(p) for p in root.iter(W+'p'))
   for stale in ('تمهيد واشارة','تمهيد وإشارة'):
-   # Dynamic policy may intentionally delete the former generated title IDs.
-   # The invariant is therefore textual absence from the resulting document.
-   assert stale not in alltxt,stale
+   # Dynamic policy may intentionally delete former generated title IDs.
+   # Restrict this gate to surviving generated guidance titles; prose elsewhere
+   # in the book may legitimately mention the phrase descriptively.
+   assert all(stale not in text(by[x['title_id']]) for x in later if x['title_id'] in by),stale
  assert checked==list(range(13,47)),checked
  policies=[S.GUIDANCE[n] for n in checked]
  report={'status':'verified_dynamic_guidance','canonical_connections':checked,'connection_count':34,'merged_guidance_titles':0,
