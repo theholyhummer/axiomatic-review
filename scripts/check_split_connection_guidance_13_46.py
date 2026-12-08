@@ -67,8 +67,9 @@ def main():
    checked.append(mapping[legacy])
   alltxt='\n'.join(text(p) for p in root.iter(W+'p'))
   for stale in ('تمهيد واشارة','تمهيد وإشارة'):
-   # Scope requirement applies to generated connection guidance; source IDs above are the authoritative check.
-   assert all(stale not in text(by[x['title_id']]) for x in later)
+   # Dynamic policy may intentionally delete the former generated title IDs.
+   # The invariant is therefore textual absence from the resulting document.
+   assert stale not in alltxt,stale
  assert checked==list(range(13,47)),checked
  policies=[S.GUIDANCE[n] for n in checked]
  report={'status':'verified_dynamic_guidance','canonical_connections':checked,'connection_count':34,'merged_guidance_titles':0,
