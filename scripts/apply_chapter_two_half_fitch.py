@@ -90,6 +90,28 @@ def laminarize(lines,intervals,meta):
     meta['scope_map_verified']=not meta.get('invalid_endpoint') and not meta.get('unresolved') and not meta.get('continuity_violations')
     return kept,meta
 
+def cap_visual_depth(lines,intervals,meta,max_subdepth):
+    reasons=meta.get('reasons',{})
+    fallback={(x['start'],x['end']) for x in meta.get('fallback_closures',[])}
+    ranked=sorted(set(map(tuple,intervals)),key=lambda iv:(
+        1 if iv in fallback else 0,
+        -reason_priority(reasons.get(iv[0],'')),
+        iv[1]-iv[0],
+        iv[0],
+        iv[1]))
+    nums=[x['n'] for x in lines]
+    kept=[];dropped=[]
+    for iv in ranked:
+        test=kept+[iv]
+        depth=max((sum(1 for a,b in test if a<=n<b) for n in nums),default=0)
+        if depth<=max_subdepth:kept.append(iv)
+        else:dropped.append(iv)
+    kept=sorted(kept,key=lambda z:(z[0],-z[1]))
+    meta=dict(meta)
+    meta['suppressed_excess_visual_depth']=[list(x) for x in dropped]
+    meta['visual_subscope_depth_cap']=max_subdepth
+    return kept,meta
+
 def set_border(container,name,val='single',sz='8',space='2'):
     x=container.find(W+name)
     if x is None:x=E.SubElement(container,W+name)
@@ -157,8 +179,10 @@ def process(root,fnraw,manifest):
             if not meta.get('scope_map_verified'):
                 blocked.append({'unit':label,'anchor':ids[0],'issues':{k:meta.get(k,[]) for k in ('unresolved','crossing','invalid_endpoint','continuity_violations')}})
                 continue
-            # A root visual rail makes every linear proof recognizably Fitch
-            # without changing logical scope claims.
+            # Reserve one rail for the visible root and cap nested visual rails
+            # to the page width. Suppressed assumptions remain explicit in text.
+            max_total=max(2,(width//2)//240)
+            iv,meta=cap_visual_depth(lines,iv,meta,max_total-1)
             first,last=lines[0]['n'],lines[-1]['n']
             root_iv=(first,last+1)
             iv=sorted(set(map(tuple,iv))|{root_iv},key=lambda z:(z[0],-z[1]))
