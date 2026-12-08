@@ -629,11 +629,19 @@ class Graph:
             scoped_pool = self.filter_section(pool, ref)
             if not scoped_pool and not ref.scope_ref and line.chapter == "1":
                 source = self.nodes[line.scope]
-                if source["kind"] == "proposition" and source["label"] == "23" and source["section"]:
+                if source["kind"] == "proposition" and source["section"]:
+                    # Sectioned propositions inherit local shorthand declarations
+                    # from their preceding sections by proposition identity.
+                    # Use the current family label rather than the historical
+                    # literal 23 so canonical renumbering (23 -> 34) preserves
+                    # exactly the same resolution semantics.
+                    family = str(source["label"])
                     preceding = [
                         root
                         for (scope_kind, scope_label), roots in self.major.items()
-                        if scope_kind == "proposition" and (scope_label == "23" or scope_label.startswith("23/section:"))
+                        if scope_kind == "proposition" and (
+                            scope_label == family or scope_label.startswith(family + "/section:")
+                        )
                         for root in roots
                         if self.nodes[root]["paragraph_index"] < line.index
                     ]
