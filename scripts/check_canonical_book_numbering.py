@@ -25,12 +25,13 @@ def texts(docx):
     return "\n".join(out)
 
 def structure(raw):
-    root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
-    for t in root.iter(W+"t"):
-        t.text=""
-        t.attrib.pop(XML+"space",None)
-    for t in root.iter(M+"t"):pass
-    return E.tostring(root)
+    # Compare package XML byte-for-byte after erasing only Word text payloads
+    # and the xml:space metadata mechanically induced by text replacement.
+    # Parsing and reserializing the 40+ MB document can reorder namespace
+    # declarations and create false structural differences.
+    raw=re.sub(rb'(<w:t\\b[^>]*>).*?(</w:t>)',rb'\\1\\2',raw,flags=re.S)
+    raw=raw.replace(b' xml:space="preserve"',b'')
+    return raw
 
 def edge_counter(corpus,deps):
     pars={r["id"]:r for r in load(Path(corpus)/"paragraphs.jsonl")}
