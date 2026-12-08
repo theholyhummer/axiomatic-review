@@ -15,6 +15,8 @@ on:
       - 'scripts/normalize_whole_book_centered.py'
       - 'scripts/check_whole_book_centered.py'
       - 'scripts/apply_intro_polish.py'
+      - 'scripts/repair_inner_title_page.py'
+      - 'scripts/check_inner_title_page.py'
       - 'review/intro-polish.json'
       - 'review/intro-word-candidates.json'
       - 'scripts/extract_corpus.py'
@@ -101,12 +103,14 @@ jobs:
           PY
           python3 -m py_compile scripts/normalize_whole_book_centered.py scripts/check_whole_book_centered.py
           python3 scripts/normalize_whole_book_centered.py /tmp/final-book/r2-intro.docx /tmp/final-book/r2-normalized.docx --report /tmp/final-book/whole-book-normalization.json
-          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-normalized.docx /tmp/final-book/r2-intro.docx --report /tmp/final-book/whole-book-normalization-verification.json
+          python3 scripts/repair_inner_title_page.py /tmp/final-book/r2-normalized.docx /tmp/final-book/r2-title-fixed.docx --report /tmp/final-book/inner-title-repair.json
+          python3 scripts/check_inner_title_page.py /tmp/final-book/r2-title-fixed.docx --report /tmp/final-book/inner-title-verification.json
+          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-title-fixed.docx /tmp/final-book/r2-intro.docx --report /tmp/final-book/whole-book-normalization-verification.json
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
           python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py
-          python3 scripts/apply_user_cover.py /tmp/final-book/r2-normalized.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
+          python3 scripts/apply_user_cover.py /tmp/final-book/r2-title-fixed.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-verification.json
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-cover-second.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-second-pass.json
           python3 - <<'PY'
@@ -142,6 +146,7 @@ jobs:
       - name: Inspect final native Word layout
         run: |
           set -euo pipefail
+          python3 scripts/check_inner_title_page.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/inner-title-final-verification.json
           python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-intro.docx --report /tmp/final-book/whole-book-final-verification.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
           python3 - <<'PY'
@@ -232,6 +237,7 @@ jobs:
             'reference_layout':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8')),
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
+            'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
             'whole_book_normalization':json.load(open('/tmp/final-book/whole-book-normalization.json',encoding='utf-8')),
             'whole_book_final_verification':json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8')),
             'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
@@ -265,6 +271,7 @@ jobs:
           cp /tmp/final-book/reference-layout-verification.json review/reference-layout-verification.json
           cp /tmp/final-book/fitch-restore.json review/fitch-restore-verification.json
           cp /tmp/final-book/intro-discourse-verification.json review/intro-discourse-verification.json
+          cp /tmp/final-book/inner-title-final-verification.json review/inner-title-page-verification.json
           cp /tmp/final-book/whole-book-normalization.json review/whole-book-normalization.json
           cp /tmp/final-book/whole-book-final-verification.json review/whole-book-normalization-verification.json
           cp /tmp/final-book/render-verification.json review/final-render-verification.json
@@ -274,11 +281,11 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/intro-discourse-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
             git commit -m "Normalize whole book centering typography and Fitch visibility"
             for n in 1 2 3 4; do
