@@ -14,7 +14,7 @@ H3_TAG='ClassicHeading3Rule'; TOC_TAG='ClassicDetailedTOC'
 PROMOTE_H2={'القبليات','الأسس والمبادئ.','الأسس والمبادئ','التعريفات','قسم النبوة','محطة','الأخلاق','ملحق (يمكن تجاهله وليس له علاقة بباقي المتن)'}
 DEMOTE_H1={'محطة','الأخلاق'}
 UNIT_RE=re.compile(r'^(?:قبلي\s+[٠-٩0-9]+|القضي[ةه]\s+[٠-٩0-9]+|(?:الوصل|وصل)\s+[٠-٩0-9]+|(?:التناقض|تناقض)\s+[٠-٩0-9]+|(?:إلزام|الزام|الإلزام|الالزام)\s+[٠-٩0-9]+|(?:المبرهنة|مبرهنة)\s+[٠-٩0-9]+)')
-NOTE_RE=re.compile(r'^(?:تمهيد|إشارة|اشارة|ملحوظة|ملاحظة|تنبيه|تنويه|البرهان|برهان|إثبات|اثبات|إثباتها|اثباتها|تمهيد واشارة|تمهيد وإشارة|فَصِل|فَصل|فصل\s*/?\s*لازمة|لازمة)')
+NOTE_RE=re.compile(r'^(?:تمهيد|إشارة|اشارة|ملحوظة|ملاحظة|تنبيه|تنويه|المسلمات|البرهان|برهان|الاعتراضات والردود|ملحق|إثبات|اثبات|إثباتها|اثباتها|فَصِل|فَصل|فصل\\s*/?\\s*لازمة|لازمة)')
 ETHICS_SECTION_RE=re.compile(r'^القسم\s+(?:الاول|الأول|الثاني|الثالث|الرابع|الخامس)\s+في\s+')
 
 def q(parent,tag):
@@ -99,7 +99,7 @@ def classify(body):
             cls[id(p)]='UNIT_TITLE' if in_unit else 'H3'
             if in_unit:seen=True
         elif c=='NOTE':
-            if in_unit and not seen and re.match(r'^(?:تمهيد|تمهيد واشارة|تمهيد وإشارة)',t.strip()):pass
+            if in_unit and not seen and re.match(r'^تمهيد',t.strip()):pass
             elif in_unit and seen:in_unit=False;seen=False
     return heads,cls
 def direct_para(p,jc,before,after,line,keep=True,page_break=False):
