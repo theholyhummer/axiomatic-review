@@ -150,10 +150,14 @@ def decorative_layout_paragraph(paragraph):
         if tag is None:
             continue
         value=tag.get(W+"val")
-        if value=="ClassicParadoxDiagram":
+        if value in {"ClassicParadoxDiagram","ClassicDetailedTOC"}:
             return True
-        if value=="ClassicHeading3Rule" and paragraph.get(W14+"paraId") is None:
-            return True
+        if value=="ClassicHeading3Rule":
+            # Keep the actual centered heading paragraph; ignore only the
+            # empty side-rule cells used for the native Word ornament.
+            text="".join(t.text or "" for t in paragraph.iter(W+"t")).strip()
+            if not text:
+                return True
     return False
 
 
