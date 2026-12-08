@@ -417,6 +417,88 @@ def main():
                 if old in theorem_map:
                     add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
 
+    # Residual legacy named-unit forms.  The ordinary full-reference
+    # patterns intentionally require a clean word boundary and the dependency
+    # graph handles most clitic forms.  This final legacy-only pass changes
+    # only the numeric token of negative/fractional labels that cannot occur
+    # in the canonical layer, so attached Arabic clitics remain untouched.
+    def overlaps_existing(locator,a,b):
+        key=(para[locator]["part"],locator)
+        return any(xa<b and xb>a for xa,xb,*_ in edits.get(key,[]))
+
+    if legacy_chapter_mode:
+        residual_specs=[
+          ("preliminary",re.compile(r"قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|[-−]\s*[0-9٠-٩۰-۹]+)")),
+          ("proposition",re.compile(r"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+[.,،٫][0-9٠-٩۰-۹]+)")),
+          ("connection",re.compile(r"(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+[.,،٫][0-9٠-٩۰-۹]+)")),
+        ]
+        for row in paragraphs:
+            text=row["text"]
+            if row.get("role")=="toc":
+                continue
+            for kind,pat in residual_specs:
+                mapping=series_maps[kind]
+                for m in pat.finditer(text):
+                    old=norm_label(m.group("label"))
+                    if old not in mapping:
+                        continue
+                    a,b=m.span("label")
+                    if overlaps_existing(row["id"],a,b):
+                        continue
+                    add(row["id"],a,b,ar(mapping[old]),f"{kind}-residual-legacy-reference")
+
+            # Historical typo: 8.1 here names the proposition whose actual
+            # declaration is old 8.5, the chapter-one result on common
+            # predication.  Normalize by the target proposition identity.
+            for m in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[٨8][.,،٫][١1])",text):
+                a,b=m.span("label")
+                if not overlaps_existing(row["id"],a,b):
+                    add(row["id"],a,b,ar(series_maps["proposition"]["8.5"]),"proposition-legacy-alias-8.1-to-8.5")
+
+            # Historical 7.1/7.2 are not separate connections.  They denote
+            # the first and second corollaries inside old connection 7.
+            aliases=[
+              (re.compile(r"لازم[ةه]\s+(?:الوصل|وصل)\s*[٧7][.,،٫][١1]"),f"اللازمة {ar(0)} من الوصل {ar(series_maps['connection']['7'])}","connection7-corollary-0-reference"),
+              (re.compile(r"لازم[ةه]\s+(?:الوصل|وصل)\s*[٧7][.,،٫][٢2]"),f"اللازمة {ar(1)} من الوصل {ar(series_maps['connection']['7'])}","connection7-corollary-1-reference"),
+            ]
+            for pat,repl,reason in aliases:
+                for m in pat.finditer(text):
+                    if not overlaps_existing(row["id"],m.start(),m.end()):
+                        add(row["id"],m.start(),m.end(),repl,reason)
+
+            # Direct global-definition 3.5 references are a stable historical
+            # alias of the declaration absorbed as canonical definition 4.
+            for m in re.finditer(r"(?:(?:التعريف)|(?:تعريف))\s*(?P<label>[٣3][.,،٫][٥5])",text):
+                a,b=m.span("label")
+                if not overlaps_existing(row["id"],a,b):
+                    add(row["id"],a,b,ar(4),"global-definition-residual-3.5")
+
+            # Numeric chapter 2.5 occurs in prose as well as the chapter title.
+            for m in re.finditer(r"(?:(?:الباب)|(?:باب))\s+(?P<label>[٢2]\s*[.,٫]\s*[٥5])",text):
+                a,b=m.span()
+                if not overlaps_existing(row["id"],a,b):
+                    prefix="الباب" if m.group().startswith("الباب") else "باب"
+                    add(row["id"],a,b,f"{prefix} الثالث","chapter-residual-2.5")
+
+        # Canonicalize the two explicitly authored corollary headings in old
+        # connection 7 to their own zero-based local sequence.
+        conn7=next(s for s in sections if s["kind"]=="connection" and str(s.get("label"))=="7")
+        lo=int(conn7["start"].split(":")[1]);hi=int(conn7["end"].split(":")[1])
+        for row in paragraphs:
+            if row.get("part")!=DOC or not row["id"].startswith("document:"):
+                continue
+            idx=int(row["id"].split(":")[1])
+            if not (lo<=idx<=hi):
+                continue
+            mt=re.match(r"\s*فَ?صِل\s*/\s*لازم[ةه]\s*(?P<label>[١٢12])",row["text"])
+            if not mt:
+                continue
+            old=norm_label(mt.group("label"))
+            new={"1":0,"2":1}[old]
+            a,b=mt.span("label")
+            if not overlaps_existing(row["id"],a,b):
+                add(row["id"],a,b,ar(new),"connection7-local-corollary-heading")
+
     # TOC cached visible titles are projected from the fully edited body
     # heading so references inside a heading receive the same canonical labels.
     # Page labels and bookmarks stay untouched.
@@ -481,6 +563,10 @@ def main():
       "chapters":{"2.5":"3","3":"4"},
       "global_definitions":{"3.5":"4","4":"5","5":"6","6":"7","7":"8","8":"9","9":"10","10":"11","11":"12","12":"13","13":"14"},
       "preliminary_internal_theorems":theorem_map,
+      "legacy_reference_aliases":{
+        "proposition":{"8.1":"8.5 -> canonical 16"},
+        "connection":{"7.1":"corollary 0 of old 7 -> canonical connection 10","7.2":"corollary 1 of old 7 -> canonical connection 10"}
+      },
       "stable_anchor_notes":{
         "77A20001":"inserted preliminary becomes 0",
         "76E30000":"transition preliminary becomes 4"
