@@ -40,10 +40,10 @@ STEP = re.compile(r"^\s*[\(\[]?(?P<label>\d+)(?:[.)\]:-])?(?=\s+)\s+")
 ORDINAL = r"الاول[ىي]?ه?|الثانيه?|الثالثه?|الرابعه?|الخامسه?|السادسه?|السابعه?|الثامنه?|التاسعه?|العاشره?"
 ALPHA_LABEL = r"[ابتثجحخدذرزسشصضطظعغفقكلمنهوي]{1,3}"
 MAIN_HEADINGS = {
-    "preliminary": re.compile(rf"^قبلي\s*(?P<label>{NUMBER}){PUNCT}"),
+    "preliminary": re.compile(rf"^قبلي\s*(?P<label>(?:ناقص\s*\d+|الانتقال|{NUMBER})){PUNCT}"),
     "proposition": re.compile(rf"^(?:ال)?قضيه\s*(?P<label>{NUMBER}){PUNCT}"),
     "connection": re.compile(rf"^(?:ال)?وصل\s*(?:/\s*(?:ال)?مبرهنه\s*)?(?P<label>{NUMBER}){PUNCT}"),
-    "paradox": re.compile(rf"^(?:ال)?تناقض\s+(?P<label>{ORDINAL})\b"),
+    "paradox": re.compile(rf"^(?:ال)?تناقض\s+(?P<label>{NUMBER}|{ORDINAL})(?:\b|(?=\s))"),
     "dialectical_obligation": re.compile(rf"^الزام\s*(?P<label>{NUMBER}){PUNCT}"),
     "dialectical_appendix": re.compile(r"^ملحق\s*(?=$|\()"),
     "prophecy_section": re.compile(r"^قسم النبوه\s*$"),
@@ -239,7 +239,11 @@ def fold_with_offsets(text):
 def clean_label(label):
     if label is None:
         return None
-    return label.translate(str.maketrans("−،٫,", "-..."))
+    value=label.translate(str.maketrans("−،٫,", "-...")).strip()
+    m=re.fullmatch(r"ناقص\s*(\d+)",value)
+    if m:return "-"+m.group(1)
+    if value=="الانتقال":return "transition"
+    return value
 
 
 def capture_match(match):
@@ -256,10 +260,11 @@ def chapter_for(paragraph):
         return None
     prefixes = [
         ("الباب الثاني ونصف", "2.5"),
+        ("الباب الرابع", "4"),
+        ("الباب الثالث", "3"),
         ("الباب الثاني", "2"),
         ("الباب الاول", "1"),
         ("الباب صفر", "0"),
-        ("الباب الثالث", "3"),
         ("المقدمه", "intro"),
         ("محطه", "interlude"),
     ]
@@ -360,7 +365,7 @@ def build_index(rows):
             kind, label = primary or ("chapter_segment", None)
             if kind == "dialectical_appendix":
                 dialectical = True
-            if kind == "connection" and physical_chapter == "2.5":
+            if kind == "connection" and physical_chapter in {"2.5","3"}:
                 chapter = "2"
                 dialectical = False
             scope = {
