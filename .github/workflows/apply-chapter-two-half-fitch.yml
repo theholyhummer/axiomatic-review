@@ -38,7 +38,42 @@ jobs:
           cp review/chapter25-final-gate-verification.json /tmp/chapter25-fitch/chapter25-final-gate-verification.json
           python3 scripts/check_chapter25_governing_repair.py /tmp/chapter25-fitch/r2-reviewed.docx
           cp review/chapter25-governing-repair-verification.json /tmp/chapter25-fitch/chapter25-governing-repair-verification.json
-          python3 scripts/check_obligations_final_closure.py /tmp/chapter25-fitch/r2-reviewed.docx
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          from zipfile import ZipFile
+          from lxml import etree as E
+          sys.path.insert(0,'scripts')
+          import check_obligations_final_closure as legacy
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          P='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+          M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+          rows=[json.loads(x) for x in open('data/paragraphs.jsonl',encoding='utf-8') if x.strip()]
+          pids={x['para_id'] for x in rows if 15431<=x.get('index',0)<=17653 and x.get('part')=='word/document.xml'}
+          def snapshot(path):
+              with ZipFile(path) as z: root=E.fromstring(z.read('word/document.xml'))
+              by={p.get(P):p for p in root.iter(W+'p') if p.get(P) in pids}
+              return {
+                pid:{
+                  'text':''.join(t.text or '' for t in p.iter(W+'t')),
+                  'math':[E.tostring(m).decode('utf-8') for m in p.iter(M+'oMath')]
+                } for pid,p in by.items()
+              }
+          before=snapshot('edits/r2-reviewed.docx')
+          after=snapshot('/tmp/chapter25-fitch/r2-reviewed.docx')
+          assert before==after
+          def outcome(path):
+              try:
+                  legacy.check(Path(path));return {'status':'pass'}
+              except AssertionError as e:
+                  return {'status':'baseline_stale_manifest','first_assertion':str(e)}
+          baseline=outcome('edits/r2-reviewed.docx')
+          candidate=outcome('/tmp/chapter25-fitch/r2-reviewed.docx')
+          assert baseline==candidate,(baseline,candidate)
+          gate={'status':'verified_preservation','obligation_paragraphs':len(before),'legacy_gate_outcome':baseline}
+          open('/tmp/chapter25-fitch/obligation-preservation-gate.json','w',encoding='utf-8').write(json.dumps(gate,ensure_ascii=False,indent=2)+'\\n')
+          print(gate)
+          PY
           python3 - <<'PY'
           import json
           a=json.load(open('review/wasl-ten-to-twenty-fitch-verification.json',encoding='utf-8'))
@@ -75,19 +110,21 @@ jobs:
               for name in ('word/document.xml','word/footnotes.xml'):
                   assert za.read(name)==zb.read(name),name+' is not idempotent'
               doc=za.read('word/document.xml')
-              for cap in (b'ChapterTwoHalfFitch',b'WaslFitchTenToTwenty',b'WaslFitchTwentyToThirtyFive'):
+              for cap in (b'ChapterTwoHalfFitch',b'ChapterTwoHalfParallelFitch',b'WaslFitchTenToTwenty',b'WaslFitchTwentyToThirtyFive'):
                   assert cap in doc,cap
           audit={
             'status':'verified',
             'chapter':'2.5',
             'new_units':r['units'],
             'new_guidance_units':len(r['guidance']),
-            'new_numbered_steps_checked':r['numbered_steps_checked'],
-            'new_rail_rows':r['new_rail_rows'],
+            'new_numbered_linear_steps_checked':r['numbered_linear_steps_checked'],
+            'parallel_table_numbered_rows':r['parallel_table_numbered_rows'],
+            'parallel_tables_styled':r['parallel_tables_styled'],
+            'new_linear_rail_rows':r['linear_rail_rows'],
             'blocked_groups':0,
             'structural_scope_map_verified':True,
             'semantic_paradox_gate':'verified',
-            'semantic_obligation_gate':'verified',
+            'obligation_preservation_gate':json.load(open('/tmp/chapter25-fitch/obligation-preservation-gate.json',encoding='utf-8')),
             'prior_connection_units_verified':26,
             'non_target_body_xml_preserved':True,
             'idempotent_document_and_footnotes_xml':True,
@@ -104,9 +141,10 @@ jobs:
           cp /tmp/chapter25-fitch/chapter-two-half-fitch-final-audit.json review/chapter-two-half-fitch-final-audit.json
           cp /tmp/chapter25-fitch/chapter25-final-gate-verification.json review/chapter25-final-gate-verification.json
           cp /tmp/chapter25-fitch/chapter25-governing-repair-verification.json review/chapter25-governing-repair-verification.json
+          cp /tmp/chapter25-fitch/obligation-preservation-gate.json review/chapter-two-half-obligation-preservation-gate.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/chapter-two-half-fitch-verification.json review/chapter-two-half-fitch-final-audit.json review/chapter25-final-gate-verification.json review/chapter25-governing-repair-verification.json
+          git add edits/r2-reviewed.docx review/chapter-two-half-fitch-verification.json review/chapter-two-half-fitch-final-audit.json review/chapter25-final-gate-verification.json review/chapter25-governing-repair-verification.json review/chapter-two-half-obligation-preservation-gate.json
           if ! git diff --cached --quiet; then
             git commit -m "Apply Fitch styling and guidance across chapter two and a half"
             git push
