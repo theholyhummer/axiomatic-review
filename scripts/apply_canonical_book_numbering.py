@@ -288,11 +288,11 @@ def main():
     # Direct plural citations are not represented as named-unit nodes in the
     # dependency graph. Rewrite only compact numeric lists/ranges immediately
     # governed by the plural unit noun.
-    pn=r"(?:[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
+    pn=r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
     sep=r"(?:\s*(?:و|أو|او|إلى|الى|حتى|[-–—]|،|,)\s*)"
     plural_patterns=[
-      ("connection",re.compile(rf"(?:الوصول)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
-      ("proposition",re.compile(rf"(?:القضايا|قضايا)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
+      ("connection",re.compile(rf"(?:الوصول|الوصلين|الوصلان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
+      ("proposition",re.compile(rf"(?:القضايا|قضايا|القضيتين|القضيتان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
     ]
     for r in paragraphs:
         text=r["text"]
