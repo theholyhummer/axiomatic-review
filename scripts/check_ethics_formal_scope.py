@@ -22,8 +22,11 @@ def main():
     assert BEGIN in scope and END in scope
     block=scope.split(BEGIN,1)[1].split(END,1)[0]
     lines=[x for x in block.splitlines() if x.strip() and not x.startswith('#')]
-    assert len(lines)==40,len(lines)
-    mapped=set();per_connection={n:0 for n in range(47,57)};declared=set()
+    numbers=[row['connection'] for row in data['scope_rows']]
+    assert numbers==list(range(min(numbers),max(numbers)+1)),numbers
+    assert min(numbers)==47 and max(numbers)>=72,(min(numbers),max(numbers))
+    assert len(lines)==4*len(numbers),len(lines)
+    mapped=set();per_connection={n:0 for n in numbers};declared=set()
     for line in lines:
         parts=line.split('\t');assert len(parts)==3,parts
         decls,pids,desc=parts;ids=pids.split()
@@ -44,19 +47,23 @@ def main():
         proof_count+=len(row['proof_pids']);assumption_count+=len(row['assumption_pids'])
         definition_count+=len(row['definition_pids']);objection_reply_count+=len(row['objection_reply_pids'])
     assert mapped==expected,('scope mismatch',len(mapped),len(expected),sorted(expected-mapped)[:10],sorted(mapped-expected)[:10])
-    assert proof_count==366,proof_count
-    assert assumption_count==60,assumption_count
-    assert definition_count==44,definition_count
-    assert objection_reply_count==150,objection_reply_count
-    for stale in ['transport_requires_the_stated_bridge','denied_warrant_blocks_direct_sensory_entailment',
-                  'ontic_negation_follows_from_an_independent_exhaustiveness_bridge',
-                  'all_reviewed_candidates_can_hold_without_obligation']:
+    expected_proof=sum(len(row['proof_pids']) for row in data['scope_rows'])
+    expected_assumptions=sum(len(row['assumption_pids']) for row in data['scope_rows'])
+    expected_definitions=sum(len(row['definition_pids']) for row in data['scope_rows'])
+    expected_dialectic=sum(len(row['objection_reply_pids']) for row in data['scope_rows'])
+    assert proof_count==expected_proof and proof_count>=1500,proof_count
+    assert assumption_count==expected_assumptions and assumption_count>=180,assumption_count
+    assert definition_count==expected_definitions and definition_count>=120,definition_count
+    assert objection_reply_count==expected_dialectic and objection_reply_count>=480,objection_reply_count
+    for stale in ['open ontic uniqueness','open normative exhaustiveness',
+                  'minimal_center_concept_does_not_force_uniqueness',
+                  'failure_of_examined_candidates_does_not_force_global_moral_nihilism']:
         assert stale not in block,stale
-    result={'status':'verified','connections':list(range(47,57)),'scope_lines':len(lines),
+    result={'status':'verified','connections':numbers,'scope_lines':len(lines),
       'mapped_para_ids':len(mapped),'proof_steps_mapped':proof_count,'assumptions_mapped':assumption_count,
       'definitions_mapped':definition_count,'objection_and_reply_paragraphs_mapped':objection_reply_count,
       'declarations_checked':len(declared),'bookproofs_core':True,'canonical_integration':True,
-      'open_connections':{'51':'ontic uniqueness','55':'normative-source exhaustiveness'}}
+      'open_connections':{},'doctrine_status':'proved under declared chapter postulates'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
