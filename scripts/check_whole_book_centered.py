@@ -25,6 +25,10 @@ def nonmath_runs(p):
   rp=r.find(W+'rPr')
   if rp is None:continue
   if any(E.QName(a).localname in {'oMath','oMathPara'} for a in rp.iterancestors()):continue
+  rs=rp.find(W+'rStyle')
+  # Footnote markers are intentionally smaller superscripts and must not be
+  # counted as a second body-text size inside the paragraph.
+  if rs is not None and rs.get(W+'val')=='FootnoteReference':continue
   yield rp
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('before',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
