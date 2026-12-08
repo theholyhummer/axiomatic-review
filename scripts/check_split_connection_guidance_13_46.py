@@ -2,7 +2,9 @@
 from zipfile import ZipFile
 from lxml import etree as E
 from pathlib import Path
-import argparse,json,hashlib
+import argparse,json,hashlib,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import split_connection_guidance_13_46 as S
 ROOT=Path(__file__).resolve().parents[1]
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}';W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 DOC='word/document.xml'
@@ -14,25 +16,45 @@ def main():
  m0=json.loads((ROOT/'review/wasl-ten-explanatory-fitch.json').read_text(encoding='utf-8'))
  rec=[x for x in m0['sections'] if str(x['wasl'])=='9'][0]
  later=json.loads((ROOT/'review/wasl-ten-to-twenty-explanatory.json').read_text(encoding='utf-8'))['sections']+json.loads((ROOT/'review/wasl-twenty-to-thirtyfive-explanatory.json').read_text(encoding='utf-8'))['sections']
+ bounds=S.source_boundaries()
  with ZipFile(a.docx) as z:
   root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
-  bad=[];checked=[]
-  p=by[rec['id']];assert text(p)=='تمهيد'
-  cid=f'{int(rec["id"],16)+4:08X}';assert cid in by and text(by[cid])=='إشارة - توضيح'
-  checked.append(13)
-  mapping={'10':14,'11':15,'12':16,'12.4':17,'12.5':18,'13':19,'14':20,'14.5':21,'14.7':22,'15':23,'16':24,'17':25,'18':26,'19':27,'20':28,'21':29,'21.5':30,'22':31,'23':32,'24':33,'25':34,'26':35,'27':36,'27.5':37,'28':38,'29':39,'30':40,'31':41,'31.5':42,'32':43,'33':44,'34':45,'35':46}
+  bad=[];checked=[];clarification_paragraphs=0
+  def body_index_for_pid(value):
+   body=root.find(W+'body')
+   for i,x in enumerate(body):
+    if any(p.get(W14+'paraId')==value for p in x.iter(W+'p')):return i
+   raise AssertionError(('missing boundary',value))
+  def verify_end(legacy,tid,bid,ctid,cbids,paras):
+   body=root.find(W+'body');_,hi=bounds[str(legacy)];hi_i=body_index_for_pid(hi)
+   ids_expected=[ctid,*cbids]
+   actual=[]
+   j=hi_i-len(ids_expected)
+   for x in list(body)[j:hi_i]:
+    ps=[p for p in x.iter(W+'p') if p.get(W14+'paraId')]
+    assert len(ps)==1,(legacy,'clarification wrapper',len(ps))
+    actual.append(ps[0].get(W14+'paraId'))
+   assert actual==ids_expected,(legacy,actual,ids_expected)
+   assert text(by[ctid])=='إشارة - توضيح'
+   assert [text(by[x]) for x in cbids]==paras,(legacy,[text(by[x]) for x in cbids],paras)
+   assert len(paras)>=2,(legacy,'clarification too short')
+   # Prelude stays near the beginning and cannot be adjacent to the closing clarification.
+   assert text(by[tid])=='تمهيد';assert bid in by
+   assert body_index_for_pid(tid)<j,(legacy,'prelude not before proof')
+  base=int(rec['id'],16);s0={'title_id':rec['id'],'body':rec['prelude_paras'][0],'clarification_paras':rec['clarification_paras']}
+  cbids=[f'{base+2:08X}',f'{base+3:08X}'];verify_end('9',rec['id'],f'{base+1:08X}',rec['clarification_title_id'],cbids,rec['clarification_paras']);clarification_paragraphs+=len(cbids);checked.append(13)
+  mapping=S.MAP
   for s in later:
-   tid=s['title_id'];ctid=s.get('clarification_title_id') or f'{int(tid,16)+2:08X}';cbid=s.get('clarification_body_id') or f'{int(tid,16)+3:08X}'
-   assert tid in by and text(by[tid])=='تمهيد',(s['wasl'],tid,text(by.get(tid)))
-   assert ctid in by and text(by[ctid])=='إشارة - توضيح',(s['wasl'],ctid)
-   assert cbid in by,(s['wasl'],cbid)
-   assert not list(by[s['body_id']].iter(W+'footnoteReference')),(s['wasl'],'obsolete footnote ref')
-   checked.append(mapping[str(s['wasl'])])
+   legacy=str(s['wasl']);tid=s['title_id'];bid=s['body_id'];ctid=s.get('clarification_title_id') or f'{int(tid,16)+2:08X}';cbid=s.get('clarification_body_id') or f'{int(tid,16)+3:08X}'
+   paras=S.expanded_clarification(s,mapping[legacy]);cbids=[cbid]+[f'{int(cbid,16)+j:08X}' for j in range(1,len(paras))]
+   verify_end(legacy,tid,bid,ctid,cbids,paras);clarification_paragraphs+=len(paras)
+   assert not list(by[bid].iter(W+'footnoteReference')),(legacy,'obsolete footnote ref')
+   checked.append(mapping[legacy])
   alltxt='\n'.join(text(p) for p in root.iter(W+'p'))
   for stale in ('تمهيد واشارة','تمهيد وإشارة'):
    # Scope requirement applies to generated connection guidance; source IDs above are the authoritative check.
    assert all(stale not in text(by[x['title_id']]) for x in later)
  assert checked==list(range(13,47)),checked
- report={'status':'verified','canonical_connections':checked,'connection_count':34,'merged_guidance_titles':0,'separate_preludes':34,'separate_clarifications':34,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+ report={'status':'verified','canonical_connections':checked,'connection_count':34,'merged_guidance_titles':0,'separate_preludes':34,'separate_clarifications':34,'clarifications_at_connection_end':34,'clarification_paragraphs':clarification_paragraphs,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
