@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Apply the canonical zero-based integer numbering layer to the reviewed book.
+
+The pass is source-anchor preserving.  It changes visible labels and references
+only.  Local numbered proof steps, mathematical XML, paragraph IDs, bookmarks,
+fields, drawings, table/Fitch geometry and package structure are preserved.
+
+Major named series are renumbered by actual order of appearance.  Proposition
+23 sections remain one proposition.  The inserted preliminary at 77A20001 and
+the transition preliminary at 76E30000 participate in the actual preliminary
+order.  The historical chapter-one global definition 3.5 is absorbed into an
+integer sequence, and the negative local theorem series in the old preliminary
+zero is likewise converted to an integer sequence.
+
+Reference edits use full named-unit syntax when that syntax is unambiguous and
+the dependency graph for shorthand q/theorem/definition references.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from copy import copy
+import hashlib
+import json
+from pathlib import Path
+import re
+import unicodedata
+from zipfile import ZipFile
+from lxml import etree as E
+
+ROOT=Path(__file__).resolve().parents[1]
+W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
+XML="{http://www.w3.org/XML/1998/namespace}"
+DOC="word/document.xml"
+DIGIT_TRANS=str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩")
+FOLD_DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+ORDINALS={
+    "صفر":"0","الاول":"1","الاولي":"1","الاولى":"1","الاوليه":"1",
+    "الثاني":"2","الثانيه":"2","الثانية":"2",
+    "الثالث":"3","الثالثه":"3","الثالثة":"3",
+    "الرابع":"4","الرابعه":"4","الرابعة":"4",
+    "الخامس":"5","الخامسه":"5","الخامسة":"5",
+    "السادس":"6","السادسه":"6","السادسة":"6",
+}
+LEAF_LITERAL={W+"tab":"\t",W+"br":"\n",W+"cr":"\n",W+"noBreakHyphen":"‑",W+"softHyphen":"\u00ad"}
+NUM_RE=re.compile(r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")
+ORD_RE=re.compile(r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)")
+
+def load_jsonl(path):
+    with Path(path).open(encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+def ar(value):
+    return str(value).translate(DIGIT_TRANS)
+
+def fold_word(s):
+    out=[]
+    repl={"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ة":"ه","ى":"ي","−":"-","–":"-","—":"-","٫":".","،":".",",":"."}
+    for ch in s:
+        if unicodedata.combining(ch) or unicodedata.category(ch)=="Cf" or ch=="ـ":
+            continue
+        ch=ch.translate(FOLD_DIGITS)
+        out.append(repl.get(ch,ch))
+    return "".join(out)
+
+def norm_label(token):
+    s=fold_word(token).strip()
+    m=re.fullmatch(r"ناقص\s*([0-9]+)",s)
+    if m:return "-"+m.group(1)
+    if s=="الانتقال":return "transition"
+    s=s.replace(" ","")
+    if s in ORDINALS:return ORDINALS[s]
+    return s
+
+def json_dump(path,obj):
+    Path(path).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def visible_text(p):
+    out=[]
+    for n in p.iter():
+        if n is p or not isinstance(n.tag,str):continue
+        if next(n.iterancestors(W+"p"),None) is not p:continue
+        if n.tag in {W+"t",M+"t"}:out.append(n.text or "")
+        elif n.tag in LEAF_LITERAL:out.append(LEAF_LITERAL[n.tag])
+    return "".join(out)
+
+def visible_segments(p):
+    pos=0;segs=[]
+    for n in p.iter():
+        if n is p or not isinstance(n.tag,str):continue
+        if next(n.iterancestors(W+"p"),None) is not p:continue
+        if n.tag in {W+"t",M+"t"}:
+            s=n.text or "";segs.append((pos,pos+len(s),n,n.tag,s));pos+=len(s)
+        elif n.tag in LEAF_LITERAL:
+            s=LEAF_LITERAL[n.tag];segs.append((pos,pos+len(s),n,n.tag,s));pos+=len(s)
+    return segs
+
+def replace_span(p,start,end,replacement):
+    assert 0<=start<end<=len(visible_text(p)),(start,end,len(visible_text(p)))
+    segs=visible_segments(p)
+    touched=[s for s in segs if s[0]<end and s[1]>start]
+    assert touched,(start,end)
+    assert all(s[3]==W+"t" for s in touched),("replacement intersects non Word text",start,end,[s[3] for s in touched])
+    first=touched[0];last=touched[-1]
+    pre=first[4][:max(0,start-first[0])]
+    post=last[4][max(0,end-last[0]):]
+    for _,_,node,_,_ in touched:node.text=""
+    first[2].text=pre+replacement+(post if first[2] is last[2] else "")
+    if first[2] is not last[2]:last[2].text=post
+    for _,_,node,_,_ in touched:
+        if node.text and (node.text[:1].isspace() or node.text[-1:].isspace()):
+            node.set(XML+"space","preserve")
+
+def prefix_span(text,kind):
+    num=r"(?:ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
+    if kind=="preliminary":
+        pat=rf"^\s*قبلي\s*{num}"
+    elif kind=="proposition":
+        pat=rf"^\s*(?:القضي[ةه]|قضي[ةه])\s*{num}"
+    elif kind=="connection":
+        pat=rf"^\s*(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?{num}"
+    elif kind=="paradox":
+        pat=rf"^\s*(?:التناقض|تناقض)\s+(?:{num}|\S+)"
+    elif kind=="dialectical_obligation":
+        pat=rf"^\s*(?:إلزام|الزام|الإلزام|الالزام)\s*{num}"
+    else:raise KeyError(kind)
+    m=re.search(pat,text)
+    assert m,(kind,text[:180])
+    return m.span()
+
+def canonical_prefix(kind,new):
+    return {
+      "preliminary":f"قبلي {ar(new)}",
+      "proposition":f"القضية {ar(new)}",
+      "connection":f"الوصل {ar(new)}",
+      "paradox":f"التناقض {ar(new)}",
+      "dialectical_obligation":f"إلزام {ar(new)}",
+    }[kind]
+
+def replace_label_in_raw(raw,old,new):
+    old=str(old)
+    candidates=[]
+    for m in NUM_RE.finditer(raw):
+        if norm_label(m.group())==old:candidates.append(m)
+    for m in ORD_RE.finditer(raw):
+        if norm_label(m.group())==old:candidates.append(m)
+    if old=="transition":
+        candidates.extend(re.finditer(r"الانتقال",raw))
+    # de-duplicate overlaps and choose the last label token in named phrases.
+    uniq=[]
+    for m in sorted(candidates,key=lambda x:(x.start(),x.end())):
+        if not uniq or (m.start(),m.end())!=(uniq[-1].start(),uniq[-1].end()):uniq.append(m)
+    assert uniq,(raw,old,new)
+    m=uniq[-1]
+    return raw[:m.start()]+ar(new)+raw[m.end():]
+
+def old_para_ids():
+    rows=load_jsonl(ROOT/"data/paragraphs.jsonl")
+    return {r["id"]:r.get("para_id") for r in rows if r.get("part")=="word/document.xml"}
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("input",type=Path);ap.add_argument("output",type=Path)
+    ap.add_argument("--corpus",type=Path,required=True)
+    ap.add_argument("--dependencies",type=Path,required=True)
+    ap.add_argument("--report",type=Path,required=True)
+    ap.add_argument("--map",dest="map_path",type=Path,required=True)
+    args=ap.parse_args()
+
+    paragraphs=load_jsonl(args.corpus/"paragraphs.jsonl")
+    sections=load_jsonl(args.corpus/"sections.jsonl")
+    toc=load_jsonl(args.corpus/"toc.jsonl")
+    nodes=load_jsonl(args.dependencies/"nodes.jsonl")
+    refs=load_jsonl(args.dependencies/"references.jsonl")
+    para={r["id"]:r for r in paragraphs}
+    current_by_pid={r.get("para_id"):r for r in paragraphs if r.get("para_id")}
+    historic=old_para_ids()
+    node_by_id={n["id"]:n for n in nodes}
+
+    # New labels by actual order. Repeated proposition sections share one label.
+    series_maps={}
+    section_new={}
+    for kind in ("preliminary","proposition","connection","paradox","dialectical_obligation"):
+        seq=[s for s in sections if s["kind"]==kind]
+        seen={};nextn=0
+        for s in seq:
+            old=str(s.get("label"))
+            if kind=="proposition" and old in seen:
+                new=seen[old]
+            else:
+                new=nextn;nextn+=1;seen[old]=new
+            section_new[s["start"]]=new
+        series_maps[kind]=seen
+    # Historical project alias: inserted transition preliminary has been called قبلي 4.
+    if "transition" in series_maps["preliminary"]:
+        series_maps["preliminary"]["4"]=series_maps["preliminary"]["transition"]
+
+    expected_counts={"preliminary":7,"proposition":36,"connection":47,"paradox":6,"dialectical_obligation":13}
+    for k,n in expected_counts.items():
+        actual=len(set(section_new[s["start"]] for s in sections if s["kind"]==k))
+        assert actual==n,(k,actual,n,series_maps[k])
+
+    target_new={}
+    target_kind={}
+    for s in sections:
+        if s["start"] not in section_new:continue
+        new=section_new[s["start"]]
+        for n in nodes:
+            if n.get("paragraph")==s["start"] and n.get("kind") in {
+                "preliminary","proposition","connection","paradox","dialectical_argument"
+            }:
+                target_new[n["id"]]=new;target_kind[n["id"]]=s["kind"]
+
+    # Stable special sequences from the original source anchors.
+    global_defs=[
+      ("document:02987",0),("document:03013",1),("document:03022",2),("document:03046",3),
+      ("document:03049",4),("document:03062",5),("document:03099",6),("document:03126",7),
+      ("document:03136",8),("document:03139",9),("document:03150",10),("document:03167",11),
+      ("document:03171",12),("document:03210",13),("document:03249",13),("document:03250",14),
+    ]
+    def_pid_new={historic[k]:v for k,v in global_defs if historic.get(k)}
+    theorem_old_ids=[
+      "document:01183","document:01194","document:01203","document:01214","document:01223","document:01233",
+      "document:01249","document:01263","document:01275","document:01288","document:01303","document:01317",
+      "document:01328","document:01339","document:01351","document:01361","document:01372","document:01387",
+      "document:01398","document:01408","document:01422","document:01436","document:01448","document:01462",
+      "document:01472","document:01484"
+    ]
+    theorem_pid_new={historic[k]:i for i,k in enumerate(theorem_old_ids) if historic.get(k)}
+    for n in nodes:
+        pid=n.get("word_para_id")
+        if pid in def_pid_new and n.get("kind") in {"definition","short_definition"}:
+            target_new[n["id"]]=def_pid_new[pid];target_kind[n["id"]]="global_definition"
+        if pid in theorem_pid_new and n.get("kind")=="theorem":
+            target_new[n["id"]]=theorem_pid_new[pid];target_kind[n["id"]]="preliminary_theorem"
+
+    edits=defaultdict(list)
+    change_log=[]
+    def add(locator,start,end,repl,reason):
+        key=(para[locator]["part"],locator)
+        original=para[locator]["text"][start:end]
+        if original==repl:return
+        edits[key].append((start,end,repl,reason,original))
+        change_log.append({"part":key[0],"paragraph":locator,"para_id":para[locator].get("para_id"),"start":start,"end":end,"old":original,"new":repl,"reason":reason})
+
+    # Canonical declarations of all major units.
+    canonical_title_by_target={}
+    for s in sections:
+        if s["start"] not in section_new:continue
+        loc=s["start"];new=section_new[loc];t=para[loc]["text"];a,b=prefix_span(t,s["kind"])
+        repl=canonical_prefix(s["kind"],new)
+        add(loc,a,b,repl,"major-heading")
+        canonical_title_by_target[loc]=t[:a]+repl+t[b:]
+
+    # Chapters: old 2.5 -> 3, old 3 -> 4. Apply to every explicit chapter mention.
+    chapter_patterns=[
+      (re.compile(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|٢\s*ونصف|2\s*(?:[.,٫])\s*5)"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث"),
+      (re.compile(r"(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])"),lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع"),
+    ]
+
+    # Unambiguous full-name references across all document and note parts.
+    full_patterns=[
+      ("preliminary",re.compile(r"(?<!\w)قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("proposition",re.compile(r"(?<!\w)(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("connection",re.compile(r"(?<!\w)(?:الوصل|وصل)\s*(?:/\s*(?:المُبرهنة|المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")),
+      ("dialectical_obligation",re.compile(r"(?<!\w)(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)")),
+      ("paradox",re.compile(r"(?<!\w)(?:التناقض|تناقض)\s+(?P<label>صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?|[0-9٠-٩۰-۹]+)")),
+    ]
+    for r in paragraphs:
+        text=r["text"]
+        for cp,fn in chapter_patterns:
+            for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
+        for kind,pat in full_patterns:
+            mapping=series_maps[kind]
+            for m in pat.finditer(text):
+                old=norm_label(m.group("label"))
+                if old not in mapping:continue
+                new=mapping[old]
+                # Keep grammar outside the unit phrase but normalize the named-unit form.
+                repl=canonical_prefix(kind,new)
+                add(r["id"],m.start(),m.end(),repl,f"{kind}-full-reference")
+
+    # Global definition declarations, including the formal T12 declaration.
+    for oldid,new in global_defs:
+        pid=historic.get(oldid)
+        row=current_by_pid.get(pid)
+        if not row:continue
+        loc=row["id"];t=row["text"]
+        if oldid=="document:03249":
+            m=re.match(r"\s*ت\s*12",fold_word(t))
+            # use raw leading token span directly
+            mr=re.match(r"\s*ت\s*[١٢٣٤٥٦٧٨٩٠0-9]+",t)
+            assert mr,(oldid,t[:80])
+            add(loc,mr.start(),mr.end(),f"التعريف {ar(new)}","definition-comment-alias")
+            continue
+        if oldid=="document:03210":
+            mr=re.match(r"\s*ت\s*[١٢٣٤٥٦٧٨٩٠0-9]+\*?",t);assert mr,(oldid,t[:80])
+            star="*" if "*" in mr.group() else ""
+            add(loc,mr.start(),mr.end(),f"تعريف {ar(new)}{star}","global-definition-heading")
+            continue
+        mr=re.match(r"\s*(?:التعريف|تعريف)\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?\*?",t)
+        assert mr,(oldid,t[:100])
+        star="*" if "*" in mr.group() else ""
+        add(loc,mr.start(),mr.end(),f"تعريف {ar(new)}{star}","global-definition-heading")
+
+    # Negative-to-positive internal theorem sequence in historical preliminary zero.
+    for oldid,new in zip(theorem_old_ids,range(len(theorem_old_ids))):
+        row=current_by_pid.get(historic.get(oldid))
+        assert row,(oldid,historic.get(oldid))
+        mr=re.match(r"\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*[-−]?[0-9٠-٩۰-۹]+",row["text"])
+        assert mr,(oldid,row["text"][:100])
+        add(row["id"],mr.start(),mr.end(),f"المبرهنة {ar(new)}","preliminary-theorem-heading")
+
+    # Target-aware shorthand / theorem / definition references.
+    global_def_pids=set(def_pid_new)
+    for ref in refs:
+        kind=ref.get("kind")
+        if kind not in {"short_proposition","theorem","definition","short_definition"}:continue
+        ids=list(ref.get("targets") or [])
+        candidates=list(ref.get("candidates") or [])
+        chosen=None
+        if len(ids)==1:chosen=ids[0]
+        elif not ids and len(candidates)==1:chosen=candidates[0]
+        elif not ids and candidates:
+            mapped=[x for x in candidates if x in target_new]
+            if mapped and len({target_new[x] for x in mapped})==1 and len(mapped)==len(candidates):
+                chosen=mapped[0]
+            elif kind=="definition" and mapped:
+                # Full "definition N" convention denotes the chapter-one catalogue
+                # unless explicitly qualified to another scope.
+                globals_=[x for x in mapped if node_by_id[x].get("word_para_id") in global_def_pids]
+                if len(globals_)==1:chosen=globals_[0]
+            elif kind=="short_definition":
+                # T12 duplicate diagnostic line is an alias of the same formal definition.
+                if mapped and len({target_new[x] for x in mapped})==1:chosen=mapped[0]
+        if not chosen or chosen not in target_new:continue
+        old=str(ref.get("label"));new=target_new[chosen]
+        if old==str(new):continue
+        loc=ref["source_paragraph"];raw=ref["raw"]
+        try:newraw=replace_label_in_raw(raw,old,new)
+        except AssertionError:
+            continue
+        a,b=ref["span"]
+        add(loc,a,b,newraw,f"graph-reference:{kind}")
+
+    # Full theorem references inside the historical preliminary-zero range are local
+    # to the renumbered theorem sequence even when the legacy graph marked them unresolved.
+    first=current_by_pid[historic[theorem_old_ids[0]]]["index"]
+    last=current_by_pid[historic[theorem_old_ids[-1]]]["index"]
+    old_theorem_labels=["-6","-5","-4","-3","-2","-1"]+[str(i) for i in range(1,21)]
+    theorem_map={old:i for i,old in enumerate(old_theorem_labels)}
+    for r in paragraphs:
+        if r.get("part")!=DOC or not(first<=r.get("index",0)<=last):continue
+        for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
+            old=norm_label(m.group("label"))
+            if old in theorem_map:
+                add(r["id"],m.start(),m.end(),f"المبرهنة {ar(theorem_map[old])}","preliminary-theorem-reference")
+
+    # TOC cached visible titles use the target heading mapping; page labels/bookmarks stay untouched.
+    for item in toc:
+        target=item.get("target")
+        if target in canonical_title_by_target:
+            row=para[item["toc"]];title=item.get("title") or ""
+            newtitle=canonical_title_by_target[target]
+            if row["text"].startswith(title):
+                add(row["id"],0,len(title),newtitle,"toc-title")
+        # chapter headings are handled by the global chapter phrase pass.
+
+    # Merge duplicate edits and reject semantic conflicts/overlaps.
+    clean={}
+    for key,items in edits.items():
+        uniq={}
+        for a,b,repl,reason,old in items:
+            k=(a,b)
+            if k in uniq and uniq[k][0]!=repl:
+                raise AssertionError(("conflicting replacements",key,k,uniq[k],(repl,reason,old)))
+            uniq[k]=(repl,reason,old)
+        ordered=sorted([(a,b,*v) for (a,b),v in uniq.items()],reverse=True)
+        prev_start=None
+        for a,b,repl,reason,old in ordered:
+            if prev_start is not None and b>prev_start:
+                raise AssertionError(("overlapping replacements",key,(a,b,repl,reason),prev_start))
+            prev_start=a
+        clean[key]=ordered
+
+    with ZipFile(args.input) as src:
+        roots={}
+        for part in {k[0] for k in clean}:
+            roots[part]=E.fromstring(src.read(part),E.XMLParser(remove_blank_text=False,huge_tree=True,resolve_entities=False))
+        locator_nodes={}
+        for part,root in roots.items():
+            prefix=Path(part).stem
+            locator_nodes.update({(part,f"{prefix}:{i:05d}"):p for i,p in enumerate(root.iter(W+"p"),1)})
+        for key,items in clean.items():
+            p=locator_nodes[key]
+            # offsets are from the original current corpus; descending order preserves them.
+            for a,b,repl,reason,old in items:
+                now=visible_text(p)
+                assert now[a:b]==old,(key,a,b,old,now[a:b],reason)
+                replace_span(p,a,b,repl)
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        with ZipFile(args.output,"w") as out:
+            out.comment=src.comment
+            for info in src.infolist():
+                data=E.tostring(roots[info.filename],encoding="UTF-8",xml_declaration=True,standalone=True) if info.filename in roots else src.read(info.filename)
+                out.writestr(copy(info),data)
+    with ZipFile(args.output) as z:
+        assert z.testzip() is None
+
+    mapping={
+      "policy":"zero based integer labels in actual reading order; local proof-step numbers are preserved",
+      "series":series_maps,
+      "chapters":{"2.5":"3","3":"4"},
+      "global_definitions":{"3.5":"4","4":"5","5":"6","6":"7","7":"8","8":"9","9":"10","10":"11","11":"12","12":"13","13":"14"},
+      "preliminary_internal_theorems":theorem_map,
+      "stable_anchor_notes":{
+        "77A20001":"inserted preliminary becomes 0",
+        "76E30000":"transition preliminary becomes 4"
+      }
+    }
+    report={
+      "status":"applied",
+      "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
+      "output_sha256":hashlib.sha256(args.output.read_bytes()).hexdigest(),
+      "paragraph_edits":len(clean),
+      "replacement_operations":sum(len(v) for v in clean.values()),
+      "major_series_counts":expected_counts,
+      "local_numbered_proof_steps_changed":0,
+      "mapping":mapping
+    }
+    args.report.parent.mkdir(parents=True,exist_ok=True)
+    json_dump(args.report,report);json_dump(args.map_path,mapping)
+    print(json.dumps({k:v for k,v in report.items() if k!="mapping"},ensure_ascii=False))
+
+if __name__=="__main__":
+    main()
