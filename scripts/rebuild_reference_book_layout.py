@@ -15,6 +15,7 @@ PROMOTE_H2={'القبليات','الأسس والمبادئ.','الأسس وال
 DEMOTE_H1={'محطة','الأخلاق'}
 UNIT_RE=re.compile(r'^(?:قبلي\s+[٠-٩0-9]+|القضي[ةه]\s+[٠-٩0-9]+|(?:الوصل|وصل)\s+[٠-٩0-9]+|(?:التناقض|تناقض)\s+[٠-٩0-9]+|(?:إلزام|الزام|الإلزام|الالزام)\s+[٠-٩0-9]+|(?:المبرهنة|مبرهنة)\s+[٠-٩0-9]+)')
 NOTE_RE=re.compile(r'^(?:تمهيد|إشارة|اشارة|ملحوظة|ملاحظة|تنبيه|تنويه|البرهان|برهان|إثبات|اثبات|إثباتها|اثباتها|تمهيد واشارة|تمهيد وإشارة|فَصِل|فَصل|فصل\s*/?\s*لازمة|لازمة)')
+ETHICS_SECTION_RE=re.compile(r'^القسم\s+(?:الاول|الأول|الثاني|الثالث|الرابع|الخامس)\s+في\s+')
 
 def q(parent,tag):
     x=parent.find(W+tag)
@@ -85,13 +86,14 @@ def classify(body):
         if s=='Heading1':cls[id(p)]='H2' if t in DEMOTE_H1 else 'H1'
         elif s=='Heading2':cls[id(p)]='H2'
         elif t in PROMOTE_H2:cls[id(p)]='H2'
+        elif ETHICS_SECTION_RE.match(t):cls[id(p)]='H3'
         elif UNIT_RE.match(t):cls[id(p)]='UNIT'
         elif NOTE_RE.match(t):cls[id(p)]='NOTE'
         else:cls[id(p)]='UNRESOLVED'
     in_unit=False;seen=False
     for i,p,s,t in heads:
         c=cls[id(p)]
-        if c in {'H1','H2'}:in_unit=False;seen=False
+        if c in {'H1','H2','H3'}:in_unit=False;seen=False
         elif c=='UNIT':in_unit=True;seen=False
         elif c=='UNRESOLVED':
             cls[id(p)]='UNIT_TITLE' if in_unit else 'H3'
