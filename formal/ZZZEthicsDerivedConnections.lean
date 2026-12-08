@@ -191,7 +191,7 @@ theorem ground_route_exhaustive (r : GroundRoute) :
   | authority => exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
   | otherInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
   | selfInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
-  | composite => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))))
+  | composite => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
 
 def routePresent (_ : Bool) (_ : GroundRoute) : Prop := True
 def ought (w : Bool) : Prop := w = true
