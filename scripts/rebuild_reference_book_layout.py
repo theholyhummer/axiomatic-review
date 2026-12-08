@@ -161,9 +161,25 @@ def toc_p(level,title,bm):
     E.SubElement(E.SubElement(p,W+'r'),W+'tab')
     r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','begin');r=E.SubElement(p,W+'r');ins=E.SubElement(r,W+'instrText');ins.set('{http://www.w3.org/XML/1998/namespace}space','preserve');ins.text=f' PAGEREF {bm} \\h ';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','separate');r=E.SubElement(p,W+'r');set_rfont(E.SubElement(r,W+'rPr'),BODY_FONT,{1:26,2:25,3:24}[level],level==1);E.SubElement(r,W+'t').text='1';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','end');return p
 def rebuild_toc(body,heads,cls):
-    sdt=next(s for s in body.findall(W+'sdt') if any(style_id(p)=='TOCHeading' and text_of(p)=='الفهرس' for p in s.iter(W+'p')))
+    def is_detailed_toc(s):
+        tag=s.find(W+'sdtPr/'+W+'tag')
+        if tag is not None and tag.get(W+'val')==TOC_TAG:return True
+        return any(style_id(p)=='TOCHeading' and text_of(p) in {'الفهرس','الفهرس التفصيلي'} for p in s.iter(W+'p'))
+    sdt=next(s for s in body.findall(W+'sdt') if is_detailed_toc(s))
     pr=sdt.find(W+'sdtPr') or E.SubElement(sdt,W+'sdtPr');tag=pr.find(W+'tag') or E.SubElement(pr,W+'tag');tag.set(W+'val',TOC_TAG);content=sdt.find(W+'sdtContent')
     for x in list(content):content.remove(x)
+    # A rerun on an already formatted book must not duplicate the DToc
+    # bookmark names or leave stale page-reference anchors.
+    root=body.getroottree().getroot()
+    stale_ids=set()
+    for b in list(root.iter(W+'bookmarkStart')):
+        name=b.get(W+'name') or ''
+        if name.startswith('DToc'):
+            stale_ids.add(b.get(W+'id'))
+            b.getparent().remove(b)
+    if stale_ids:
+        for b in list(root.iter(W+'bookmarkEnd')):
+            if b.get(W+'id') in stale_ids:b.getparent().remove(b)
     hp=E.SubElement(content,W+'p');hpr=E.SubElement(hp,W+'pPr');E.SubElement(hpr,W+'pStyle').set(W+'val','TOCHeading');r=E.SubElement(hp,W+'r');set_rfont(E.SubElement(r,W+'rPr'),TITLE_FONT,32,True);E.SubElement(r,W+'t').text='الفهرس التفصيلي'
     mx=0;root=body.getroottree().getroot()
     for b in root.iter(W+'bookmarkStart'):
