@@ -16,6 +16,7 @@ import argparse,hashlib,json,re
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+REL_TYPE_BASE="http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 PR="{http://schemas.openxmlformats.org/package/2006/relationships}"
 CT="{http://schemas.openxmlformats.org/package/2006/content-types}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -306,8 +307,8 @@ def apply(input_path,output_path,report_path):
     with ZipFile(input_path) as z:
         docroot=patch_document(z.read(DOC))
         rels=E.fromstring(z.read(RELS));types=E.fromstring(z.read(TYPES));settings=E.fromstring(z.read(SETTINGS))
-        ensure_relation(rels,ODD_RID,"headerClassicOdd.xml",R+"header")
-        ensure_relation(rels,EVEN_RID,"headerClassicEven.xml",R+"header")
+        ensure_relation(rels,ODD_RID,"headerClassicOdd.xml",REL_TYPE_BASE+"header")
+        ensure_relation(rels,EVEN_RID,"headerClassicEven.xml",REL_TYPE_BASE+"header")
         ensure_override(types,"/"+ODD,"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml")
         ensure_override(types,"/"+EVEN,"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml")
         even=q(settings,"evenAndOddHeaders");even.set(W+"val","true")
