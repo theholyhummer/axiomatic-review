@@ -218,7 +218,7 @@ def main():
       ("document:02987",0),("document:03013",1),("document:03022",2),("document:03046",3),
       ("document:03049",4),("document:03062",5),("document:03099",6),("document:03126",7),
       ("document:03136",8),("document:03139",9),("document:03150",10),("document:03167",11),
-      ("document:03171",12),("document:03210",13),("document:03249",13),("document:03250",14),
+      ("document:03171",12),("document:03210",13),("document:03250",14),
     ]
     def_pid_new={historic[k]:v for k,v in global_defs if historic.get(k)}
     theorem_old_ids=[
@@ -288,13 +288,6 @@ def main():
         row=current_by_pid.get(pid)
         if not row:continue
         loc=row["id"];t=row["text"]
-        if oldid=="document:03249":
-            m=re.match(r"\s*ت\s*12",fold_word(t))
-            # use raw leading token span directly
-            mr=re.match(r"\s*ت\s*[١٢٣٤٥٦٧٨٩٠0-9]+",t)
-            assert mr,(oldid,t[:80])
-            add(loc,mr.start(),mr.end(),f"التعريف {ar(new)}","definition-comment-alias")
-            continue
         if oldid=="document:03210":
             mr=re.match(r"\s*ت\s*[١٢٣٤٥٦٧٨٩٠0-9]+\*?",t);assert mr,(oldid,t[:80])
             star="*" if "*" in mr.group() else ""
