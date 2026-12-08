@@ -39,7 +39,7 @@ def remove_note_ref(p,fnroot):
         if ref is not None:
             ids.append(ref.get(W+'id'));r.getparent().remove(r)
     for i in ids:
-        n=fnroot.find(W+f'footnote[@{W}id="{i}"]')
+        n=next((x for x in fnroot.findall(W+'footnote') if x.get(W+'id')==i),None)
         if n is not None:fnroot.remove(n)
     return ids
 def main():
