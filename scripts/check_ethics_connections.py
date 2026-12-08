@@ -40,7 +40,10 @@ def main():
         expected=[f"الوصل {ar(i)}" for i in range(47,57)]
         actual=[txt(p) for x in region for p in x.iter(W+'p') if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(p))]
         assert actual==expected,(actual,expected)
-        assert not re.search(r'القضي[ةه]\s+[٠-٩0-9]+',all_text)
+        # References to earlier propositions are permitted; only ethics unit
+        # headings themselves must remain connections rather than propositions.
+        proposition_heading=[t for t in all_text.splitlines() if re.fullmatch(r'القضي[ةه]\s+[٠-٩0-9]+',t.strip())]
+        assert not proposition_heading,proposition_heading
         records=[];proof_total=0;obj_total=0;asm_total=0
         # Every connection must contain full apparatus, not a short note.
         for sec in spec['sections']:
