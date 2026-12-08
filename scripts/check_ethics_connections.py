@@ -47,8 +47,13 @@ def main():
         for stale in spec['forbidden_legacy_refs']:
             assert stale not in all_text,(stale,[t for t in all_text.splitlines() if stale in t][:10])
         actual=[txt(p) for p in flat if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(p))]
-        expected=[f'الوصل {ar(n)}' for n in range(47,57)]
+        numbers=[conn['number'] for sec in spec['sections'] for conn in sec['connections']]
+        expected=[f'الوصل {ar(n)}' for n in numbers]
         assert actual==expected,(actual,expected)
+        assert numbers==list(range(min(numbers),max(numbers)+1)),numbers
+        assert min(numbers)==47 and max(numbers)>=72,(min(numbers),max(numbers))
+        for ax in spec.get('chapter_axioms',[]):
+            assert all_text.count(ax)==1,('missing chapter axiom',ax)
         badheads=[t for t in all_text.splitlines() if t in FORBIDDEN_HEADS]
         assert not badheads,badheads
 
@@ -60,16 +65,22 @@ def main():
                 idx=next(i for i,p in enumerate(flat) if txt(p)==heading)
                 next_idx=next((i for i in range(idx+1,len(flat)) if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(flat[i]))),len(flat))
                 block=flat[idx:next_idx];bt=[txt(p) for p in block]
-                ordered=['تمهيد','المسلمات','التعريفات','البرهان','ملحق اعتراضات','إشارة - توضيح','ملحوظات وتنبيهات']
+                ordered=['المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات']
+                if conn.get('prelude_paras'):ordered.insert(0,'تمهيد')
+                if conn.get('clarification_paras'):ordered.insert(-1,'إشارة - توضيح')
                 poss=[bt.index(x) for x in ordered]
                 assert poss==sorted(poss),(n,poss,ordered)
 
                 unit=next(p for p in block if txt(p)==heading)
                 title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3',(n,style(unit),style(title))
-                for h in ['تمهيد','إشارة - توضيح']:
-                    p=next(p for p in block if txt(p)==h)
-                    assert style(p)=='Heading3',(n,h,style(p))
+                for h,key in [('تمهيد','prelude_paras'),('إشارة - توضيح','clarification_paras')]:
+                    present=[p for p in block if txt(p)==h]
+                    if conn.get(key):
+                        assert len(present)==1,(n,h,len(present))
+                        assert style(present[0])=='Heading3',(n,h,style(present[0]))
+                    else:
+                        assert not present,(n,h,'unexpected fixed guidance')
                 for h in INTERNAL:
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal',(n,h,style(p))
@@ -77,7 +88,6 @@ def main():
 
                 preludes=conn.get('prelude_paras',[])
                 clarifications=conn.get('clarification_paras',[])
-                assert len(preludes)>=1 and len(clarifications)>=1,(n,'missing independent guidance')
                 for q in preludes:assert bt.count(q)==1,(n,'prelude',q)
                 for q in clarifications:assert bt.count(q)==1,(n,'clarification',q)
                 for m in conn['assumptions']:assert bt.count(m)==1,(n,'assumption',m)
@@ -97,7 +107,10 @@ def main():
                 assert found==expected_rows,(n,'proof order')
                 nums=[x['n'] for x in conn['proof']]
                 assert nums==list(range(1,len(nums)+1)),(n,'noncontinuous numbering',nums)
-                assert len(conn['proof'])>=34,(n,'proof below rebuilt standard',len(conn['proof']))
+                assert len(conn['proof'])>=48,(n,'proof below rebuilt standard',len(conn['proof']))
+                assert len(conn['assumptions'])>=6,(n,'assumptions below rebuilt standard')
+                assert len(conn['definitions'])>=4,(n,'definitions below rebuilt standard')
+                assert len(conn['objections'])>=8,(n,'objections below rebuilt standard')
 
                 for o in conn['objections']:
                     assert bt.count(f"اعتراض {o['label']}: {o['text']}")==1,(n,o['label'],'objection')
@@ -119,17 +132,20 @@ def main():
                   'assumptions':len(conn['assumptions']),'definitions':len(conn['definitions']),
                   'objections':len(conn['objections']),'fitch_scopes':conn['fitch_scopes']})
 
-        assert proof_total==366,proof_total
-        assert asm_total==60,asm_total
-        assert def_total==44,def_total
-        assert obj_total==75,obj_total
-        assert prelude_total==20 and clar_total==20,(prelude_total,clar_total)
-        assert spec['ontological_solipsism_status']=='open_not_derived_from_current_premises'
-        assert spec['objective_moral_nihilism_status']=='open_without_exhaustive_normative_source_proof'
+        expected_proof=sum(len(c['proof']) for s in spec['sections'] for c in s['connections'])
+        expected_asm=sum(len(c['assumptions']) for s in spec['sections'] for c in s['connections'])
+        expected_def=sum(len(c['definitions']) for s in spec['sections'] for c in s['connections'])
+        expected_obj=sum(len(c['objections']) for s in spec['sections'] for c in s['connections'])
+        assert proof_total==expected_proof and proof_total>=1500,proof_total
+        assert asm_total==expected_asm and asm_total>=180,asm_total
+        assert def_total==expected_def and def_total>=120,def_total
+        assert obj_total==expected_obj and obj_total>=240,obj_total
+        assert 0<prelude_total<len(records)*2,(prelude_total,len(records))
+        assert 0<clar_total<len(records)*2,(clar_total,len(records))
+        assert spec['ontological_solipsism_status']=='derived_from_declared_chapter_postulates'
+        assert spec['objective_moral_nihilism_status']=='derived_from_declared_chapter_postulates'
         statuses={r['connection']:r['status'] for r in records}
-        assert statuses[50]=='closed'
-        assert statuses[51]=='open_ontic_uniqueness'
-        assert statuses[55]=='closed_relative_open_exhaustiveness'
+        assert all(v=='closed_under_declared_chapter_postulates' for v in statuses.values()),statuses
 
         tables=[x for x in region if x.tag==W+'tbl' and f.cap(x)==CAP]
         rail_rows=opening_rows=0
@@ -150,17 +166,17 @@ def main():
             assert bad not in all_text,(bad,[x for x in all_text.splitlines() if bad in x][:5])
         assert pid(children[ei])==END_PID
 
-    report={'status':'verified_ethics_agents_rebuild','connections':list(range(47,57)),
+    report={'status':'verified_ethics_agents_rebuild','connections':numbers,
       'proof_steps':proof_total,'explicit_assumptions':asm_total,'definitions':def_total,
       'objections':obj_total,'prelude_paragraphs':prelude_total,'clarification_paragraphs':clar_total,
       'notes':note_total,'fitch_tables':len(tables),'fitch_rows':rail_rows,
       'fitch_opening_rows':opening_rows,'legacy_reference_hits':0,
       'internal_headings_normal_nonbold':True,'objection_appendix_heading':'ملحق اعتراضات',
-      'connection_50_status':'closed_nonentailment',
-      'connection_51_status':'open_ontic_uniqueness',
-      'connection_55_status':'closed_relative_open_exhaustiveness',
-      'ontological_solipsism':'not_derived',
-      'global_moral_nihilism':'not_derived_without_exhaustiveness',
+      'chapter_axioms':len(spec.get('chapter_axioms',[])),
+      'guidance_policy':'dynamic_optional',
+      'ontological_solipsism':'derived_under_declared_chapter_postulates',
+      'global_moral_nihilism':'derived_under_declared_chapter_postulates',
+      'practical_egoism':'instrumental_without_moral_ought',
       'terminal_section_anchor_preserved':True,
       'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
