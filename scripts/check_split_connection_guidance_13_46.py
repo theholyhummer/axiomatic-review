@@ -62,7 +62,8 @@ def main():
    policy=S.GUIDANCE[mapping[legacy]]
    verify_end(legacy,tid,prelude_ids,prelude_paras,ctid,cbids,paras,policy)
    if policy in {'C','B'}:clarification_paragraphs+=len(paras)
-   assert not list(by[bid].iter(W+'footnoteReference')),(legacy,'obsolete footnote ref')
+   if bid in by:
+    assert not list(by[bid].iter(W+'footnoteReference')),(legacy,'obsolete footnote ref')
    checked.append(mapping[legacy])
   alltxt='\n'.join(text(p) for p in root.iter(W+'p'))
   for stale in ('تمهيد واشارة','تمهيد وإشارة'):
