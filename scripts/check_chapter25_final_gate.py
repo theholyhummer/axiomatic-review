@@ -47,7 +47,6 @@ def txt(p):
 def canonical_expected(text,mapping):
     if not mapping:
         return text
-    edits=[]
     num=r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
     ordinal=r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)"
     specs=[
@@ -58,28 +57,28 @@ def canonical_expected(text,mapping):
       ('paradox',re.compile(rf"(?:التناقض|تناقض)\s+(?P<label>{ordinal}|[0-9٠-٩۰-۹]+)")),
       ('proposition',re.compile(rf"(?<!\w)ق\s*(?P<label>{num})(?!\w)")),
     ]
-    for kind,pat in specs:
-        mp=mapping['series'][kind]
-        for m in pat.finditer(text):
+    def project(pat,mp,s):
+        def repl(m):
             old=norm_label(m.group('label'))
-            if old in mp:
-                edits.append((m.start('label'),m.end('label'),ar(mp[old])))
-    gd=mapping.get('global_definitions',{})
-    for m in re.finditer(rf"(?:التعريف|تعريف)\s*(?P<label>{num})",text):
-        old=norm_label(m.group('label'))
-        if old in gd:
-            edits.append((m.start('label'),m.end('label'),ar(gd[old])))
-    th=mapping.get('preliminary_internal_theorems',{})
-    for m in re.finditer(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>{ordinal}|{num})",text):
-        old=norm_label(m.group('label'))
-        if old in th:
-            edits.append((m.start('label'),m.end('label'),ar(th[old])))
-    for a,b,repl in sorted(set(edits),reverse=True):
-        text=text[:a]+repl+text[b:]
-    text=re.sub(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])",
-                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
+            if old not in mp:
+                return m.group(0)
+            a,b=m.span('label')
+            a-=m.start();b-=m.start()
+            raw=m.group(0)
+            return raw[:a]+ar(mp[old])+raw[b:]
+        return pat.sub(repl,s)
+    for kind,pat in specs:
+        text=project(pat,mapping['series'][kind],text)
+    text=project(re.compile(rf"(?:التعريف|تعريف)\s*(?P<label>{num})"),
+                 mapping.get('global_definitions',{}),text)
+    text=project(re.compile(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>{ordinal}|{num})"),
+                 mapping.get('preliminary_internal_theorems',{}),text)
+    # Apply old chapter 3 -> 4 first so the newly generated chapter 3 from
+    # historical chapter 2.5 is never advanced a second time.
     text=re.sub(r"(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])",
                 lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع",text)
+    text=re.sub(r"(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])",
+                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
     return text
 
 def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
@@ -99,7 +98,10 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
         expected_value=canonical_expected(value,mapping)
-        assert txt(by[pid])==expected_value,(n,pid,txt(by[pid])[:180],expected_value[:180])
+        current=txt(by[pid])
+        if current!=expected_value:
+            k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
+            raise AssertionError((n,pid,k,current[max(0,k-80):k+160],expected_value[max(0,k-80):k+160]))
 
     objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
     assert len(objections)==307,len(objections)
