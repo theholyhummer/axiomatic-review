@@ -44,15 +44,15 @@ THEOREMS=[
 def txt(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
 
-def canonical_expected(text,mapping=None,application=None,locator=None):
-    if application is not None and locator is not None:
+def canonical_expected(text,mapping=None,application=None,para_id=None):
+    if application is not None and para_id is not None:
         ops=[
           x for x in application.get('edit_manifest',[])
-          if x.get('part')==DOC and x.get('locator')==locator
+          if x.get('part')==DOC and x.get('para_id')==para_id
         ]
         for op in sorted(ops,key=lambda x:x['start'],reverse=True):
             a,b=op['start'],op['end']
-            assert text[a:b]==op['old'],(locator,a,b,text[a:b],op['old'],op['reason'])
+            assert text[a:b]==op['old'],(para_id,a,b,text[a:b],op['old'],op['reason'],op.get('locator'))
             text=text[:a]+op['new']+text[b:]
         return text
     if not mapping:
@@ -108,7 +108,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
     for n,value in expected.items():
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
-        expected_value=canonical_expected(value,mapping,application,source[n]['id'])
+        expected_value=canonical_expected(value,mapping,application,pid)
         current=txt(by[pid])
         if current!=expected_value:
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
