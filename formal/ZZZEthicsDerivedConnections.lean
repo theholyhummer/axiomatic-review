@@ -87,10 +87,82 @@ theorem same_observation_different_reference_refutes_determination
   C47.transport_requires_distinguishing_material
     observe reference sameObservation differentReference
 
+theorem deterministic_processing_preserves_reference_underdetermination
+    {W O P R : Type}
+    (observe : W → O) (process : O → P) (reference : W → R)
+    {x y : W}
+    (sameObservation : observe x = observe y)
+    (differentReference : reference x ≠ reference y) :
+    ¬ ObservationDetermines (fun w => process (observe w)) reference := by
+  apply same_observation_different_reference_refutes_determination
+  · exact congrArg process sameObservation
+  · exact differentReference
+
+theorem reference_determination_requires_added_material
+    {W O A R : Type}
+    (observe : W → O) (added : W → A) (reference : W → R)
+    (determines : ∀ x y,
+      observe x = observe y → added x = added y → reference x = reference y)
+    {x y : W}
+    (sameObservation : observe x = observe y)
+    (differentReference : reference x ≠ reference y) :
+    added x ≠ added y :=
+  C47.successful_transfer_requires_distinguishing_material
+    observe added reference determines sameObservation differentReference
+
+def WarrantDetermines {W O J : Type}
+    (observe : W → O) (warrant : W → J) : Prop :=
+  ∀ x y, observe x = observe y → warrant x = warrant y
+
+theorem same_observation_different_warrant_refutes_bare_warrant
+    {W O J : Type}
+    (observe : W → O) (warrant : W → J)
+    {x y : W}
+    (sameObservation : observe x = observe y)
+    (differentWarrant : warrant x ≠ warrant y) :
+    ¬ WarrantDetermines observe warrant :=
+  C47.transport_requires_distinguishing_material
+    observe warrant sameObservation differentWarrant
+
+theorem deterministic_processing_preserves_warrant_underdetermination
+    {W O P J : Type}
+    (observe : W → O) (process : O → P) (warrant : W → J)
+    {x y : W}
+    (sameObservation : observe x = observe y)
+    (differentWarrant : warrant x ≠ warrant y) :
+    ¬ WarrantDetermines (fun w => process (observe w)) warrant := by
+  apply same_observation_different_warrant_refutes_bare_warrant
+  · exact congrArg process sameObservation
+  · exact differentWarrant
+
+theorem warrant_determination_requires_added_material
+    {W O A J : Type}
+    (observe : W → O) (added : W → A) (warrant : W → J)
+    (determines : ∀ x y,
+      observe x = observe y → added x = added y → warrant x = warrant y)
+    {x y : W}
+    (sameObservation : observe x = observe y)
+    (differentWarrant : warrant x ≠ warrant y) :
+    added x ≠ added y :=
+  C47.successful_transfer_requires_distinguishing_material
+    observe added warrant determines sameObservation differentWarrant
+
+theorem sensory_role_separation :
+    WaslFasl.W32FullPremiseRepair.CognitiveRole.sensoryPreparation ≠
+      WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAppearance ∧
+    WaslFasl.W32FullPremiseRepair.CognitiveRole.sensoryPreparation ≠
+      WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAlert :=
+  ⟨WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_appearance,
+   WaslFasl.W32FullPremiseRepair.sensory_role_is_not_intellectual_alert⟩
+
 theorem sensory_occurrence_alone_is_underdetermining :
     ∃ (sensePresent discriminatedMeaning : Bool → Prop),
       sensePresent true ∧ ¬ discriminatedMeaning true :=
   WaslFasl.W28W32W35StrictClosure.W32.sensory_occurrence_alone_does_not_entail_intellectual_discrimination
+
+theorem practical_use_does_not_supply_justification :
+    ¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification :=
+  WaslFasl.W35FullPremiseRepair.practical_use_does_not_entail_epistemic_justification
 
 theorem practical_success_does_not_supply_truth :
     ∃ (practicallySuccessful theoreticallyTrue : Bool → Prop),
@@ -486,6 +558,13 @@ end C55
 #print axioms C47.transport_requires_distinguishing_material
 #print axioms C47.successful_transfer_requires_distinguishing_material
 #print axioms C48.criterion_is_not_same_judgment
+#print axioms C48.deterministic_processing_preserves_reference_underdetermination
+#print axioms C48.reference_determination_requires_added_material
+#print axioms C48.same_observation_different_warrant_refutes_bare_warrant
+#print axioms C48.deterministic_processing_preserves_warrant_underdetermination
+#print axioms C48.warrant_determination_requires_added_material
+#print axioms C48.sensory_role_separation
+#print axioms C48.practical_use_does_not_supply_justification
 #print axioms C48.criterion_cannot_be_reverse_grounded
 #print axioms C48.bare_sensory_source_cannot_self_warrant
 #print axioms C48.same_observation_different_reference_refutes_determination
