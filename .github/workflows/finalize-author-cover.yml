@@ -51,8 +51,9 @@ jobs:
           fetch-depth: 0
       - name: Install XML support
         run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-lxml python3-pil fontconfig libreoffice-writer poppler-utils
+          export DEBIAN_FRONTEND=noninteractive
+          timeout 300 sudo apt-get update -o Acquire::Retries=3
+          timeout 600 sudo apt-get install -y python3-lxml python3-pil fontconfig libreoffice-writer poppler-utils
           fc-cache -f
           printf 'Word body font declaration: Lotus Light\n'
           printf 'Word title font declaration: A Jannat LT\n'
