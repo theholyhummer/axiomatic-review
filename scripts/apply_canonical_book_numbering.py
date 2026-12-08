@@ -294,12 +294,16 @@ def main():
       ("connection",re.compile(rf"(?:الوصول|الوصلين|الوصلان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
       ("proposition",re.compile(rf"(?:القضايا|قضايا|القضيتين|القضيتان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)")),
     ]
+    projected_toc_rows={item["toc"] for item in toc if item.get("target") in canonical_title_by_target}
+    plural_num_re=re.compile(
+        r"ناقص\s*[0-9٠-٩۰-۹]+|(?<![0-9٠-٩۰-۹])[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?"
+    )
     for r in paragraphs:
         text=r["text"]
         if legacy_chapter_mode:
             for cp,fn in chapter_patterns:
                 for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
-        if r.get("role")!="toc":
+        if r["id"] not in projected_toc_rows:
             for kind,pat in full_patterns:
                 mapping=series_maps[kind]
                 for m in pat.finditer(text):
@@ -317,7 +321,7 @@ def main():
                 for pm in pat.finditer(text):
                     body_start=pm.start("body")
                     body=pm.group("body")
-                    for nm in NUM_RE.finditer(body):
+                    for nm in plural_num_re.finditer(body):
                         old=norm_label(nm.group())
                         if old not in mapping:continue
                         a=body_start+nm.start();b=body_start+nm.end()
