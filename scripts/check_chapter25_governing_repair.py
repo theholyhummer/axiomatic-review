@@ -29,12 +29,12 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
     for n,item in ts.items():
         pid=item["para_id"]
         assert pid in by,(n,pid)
-        expected=canonical_expected(item["text"],mapping,application,source[n]["id"])
+        expected=canonical_expected(item["text"],mapping,application,pid)
         assert txt(by[pid])==expected,(n,pid,txt(by[pid])[:180],expected[:180])
 
     for n,title in TITLES.items():
         pid=source[n]["para_id"]
-        expected_title=canonical_expected(title,mapping,application,source[n]["id"])
+        expected_title=canonical_expected(title,mapping,application,pid)
         assert txt(by[pid])==expected_title,(n,expected_title,txt(by[pid]))
 
     objection_answers=[]
