@@ -144,28 +144,27 @@ def footnote_fragment(n,pid,text):
 def add_guidance(root,fnraw,ranges,manifest):
     body=root.find(W+'body');by={p.get(P):p for p in body if p.tag==W+'p' and p.get(P)}
     bylabel={label:(lo,hi) for label,lo,hi in ranges}
-    fnroot=E.fromstring(fnraw)
-    used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote') if int(n.get(W+'id'))>0}
-    nextid=max(used,default=0)+1
-    appended=[];report=[]
+    report=[]
     for s in manifest['sections']:
         label=str(s['wasl']);lo,_=bylabel[label]
-        title_id=s['title_id'];body_id=s['body_id']
+        items=[
+          (s['title_id'],s['title'],True),
+          (s['body_id'],s['body'],False),
+          (s['clarification_title_id'],s['clarification_title'],True),
+          (s['clarification_body_id'],s['clarification'],False),
+        ]
         current={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
-        if title_id in current or body_id in current:
-            assert title_id in current and body_id in current
-            assert f.txt(current[title_id])==s['title'] and f.txt(current[body_id])==s['body']
-            refs=list(current[body_id].iter(W+'footnoteReference'));assert len(refs)==1
-            nid=int(refs[0].get(W+'id'))
-            report.append({'wasl':label,'status':'already-present','footnote_id':nid})
+        exists=[pid in current for pid,_,_ in items]
+        if any(exists) and not all(exists):
+            raise ValueError(f'partial separated guidance for connection {label}: {exists}')
+        if all(exists):
+            for pid,value,_ in items:assert f.txt(current[pid])==value,(label,pid,f.txt(current[pid]),value)
+            report.append({'wasl':label,'status':'already-present-separated'})
             continue
         anchor=by[lo];at=body.index(anchor)+1
-        hp=paragraph(title_id,s['title'],True);bp=paragraph(body_id,s['body'],False)
-        nid=nextid;nextid+=1;add_footnote_ref(bp,nid)
-        body.insert(at,hp);body.insert(at+1,bp)
-        appended.append(footnote_fragment(nid,s['note_pid'],s['footnote']))
-        report.append({'wasl':label,'status':'inserted','title_id':title_id,'body_id':body_id,'footnote_id':nid})
-    if appended:fnraw=fnraw.replace(b'</w:footnotes>',b''.join(appended)+b'</w:footnotes>',1)
+        for pid,value,heading in items:
+            body.insert(at,paragraph(pid,value,heading));at+=1
+        report.append({'wasl':label,'status':'inserted-separated','prelude_id':s['title_id'],'clarification_id':s['clarification_title_id']})
     return fnraw,report
 
 def active_edges(c):
