@@ -110,50 +110,31 @@ jobs:
           python3 scripts/check_obligations_fitch_final.py /tmp/final-book/r2-reviewed.docx review/obligations-fitch-verification.json
           python3 scripts/check_chapter25_final_gate.py /tmp/final-book/r2-reviewed.docx --mapping review/book-renumbering-map.json --application-report review/book-numbering-application.json
           python3 scripts/check_chapter25_governing_repair.py /tmp/final-book/r2-reviewed.docx --mapping review/book-renumbering-map.json --application-report review/book-numbering-application.json
-      - name: Render and inspect representative final Word layout
+      - name: Inspect final native Word layout
         run: |
           set -euo pipefail
-          mkdir -p /tmp/final-book/render/previews
-          python3 scripts/build_classic_layout_preview.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/render/layout-preview.docx
-          libreoffice --headless --convert-to pdf --outdir /tmp/final-book/render /tmp/final-book/render/layout-preview.docx
-          test -s /tmp/final-book/render/layout-preview.pdf
-          pages="$(pdfinfo /tmp/final-book/render/layout-preview.pdf | awk '/^Pages:/ {print $2}')"
-          test "$pages" -gt 3
-          pdftotext -bbox-layout /tmp/final-book/render/layout-preview.pdf /tmp/final-book/render/preview-bbox.html
-          pdftotext -layout /tmp/final-book/render/layout-preview.pdf /tmp/final-book/render/preview.txt
-          pdftoppm -png -r 96 /tmp/final-book/render/layout-preview.pdf /tmp/final-book/render/previews/page >/dev/null 2>&1
+          python3 scripts/check_classic_book_layout.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/classic-layout-final-verification.json
+          python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
           python3 - <<'PY'
+          import json
           from pathlib import Path
-          from PIL import Image
-          import json,xml.etree.ElementTree as ET
-          pdf=Path('/tmp/final-book/render/layout-preview.pdf')
-          txt=Path('/tmp/final-book/render/preview.txt').read_text(encoding='utf-8',errors='ignore')
-          assert 'الفهرس' in txt
-          assert ('التناقض' in txt or 'التناقضات' in txt)
-          root=ET.parse('/tmp/final-book/render/preview-bbox.html').getroot()
-          pages=[x for x in root.iter() if x.tag.endswith('page')]
-          assert len(pages)>3
-          clipped=[]
-          for i,p in enumerate(pages,1):
-              if i==1:continue
-              pw=float(p.attrib['width']);ph=float(p.attrib['height'])
-              for w in (x for x in p.iter() if x.tag.endswith('word')):
-                  x1=float(w.attrib['xMin']);y1=float(w.attrib['yMin']);x2=float(w.attrib['xMax']);y2=float(w.attrib['yMax'])
-                  if x1<1 or y1<1 or x2>pw-1 or y2>ph-1:
-                      clipped.append((i,(w.text or '')[:30],x1,y1,x2,y2,pw,ph));break
-          assert not clipped,clipped[:20]
-          imgs=sorted(Path('/tmp/final-book/render/previews').glob('page-*.png'))
-          assert len(imgs)==len(pages),(len(imgs),len(pages))
-          for p in imgs:
-              im=Image.open(p)
-              assert im.width>300 and im.height>450 and p.stat().st_size>5000,(p.name,im.size,p.stat().st_size)
+          layout=json.load(open('/tmp/final-book/classic-layout-final-verification.json',encoding='utf-8'))
+          cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
+          assert layout['status']=='verified'
+          assert layout['overflow_tables']==0
+          assert layout['font']=='Amiri'
+          assert layout['page_ratio']=='2:3'
+          assert cover['status']=='verified'
           result={
-            'status':'verified',
-            'representative_pages':len(pages),
-            'cover_toc_body_paradox_rendered':True,
-            'representative_text_bounds_clipped':0,
-            'full_book_structural_geometry_checked':True,
-            'pdf_bytes':pdf.stat().st_size
+            'status':'verified_native_word_layout',
+            'full_book_sections_checked':layout['sections'],
+            'full_book_table_overflow_count':0,
+            'toc_rows_checked':layout['toc_rows_checked'],
+            'font':'Amiri',
+            'page_ratio':'2:3',
+            'paradox_diagram_tag':layout['diagram_tag'],
+            'exact_cover_verified':True,
+            'word_bytes':Path('/tmp/final-book/r2-reviewed.docx').stat().st_size
           }
           Path('/tmp/final-book/render-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
