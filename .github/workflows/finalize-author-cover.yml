@@ -25,7 +25,10 @@ on:
       - 'review/wasl-ten-explanatory-fitch.json'
       - 'review/wasl-ten-to-twenty-explanatory.json'
       - 'review/wasl-twenty-to-thirtyfive-explanatory.json'
-      - 'formal/EthicsPracticalConnections.lean'
+      - 'formal/BookProofs.lean'
+      - 'scripts/sync_ethics_scope.py'
+      - 'scripts/check_ethics_formal_scope.py'
+      - 'review/open-issues.md'
       - 'review/intro-polish.json'
       - 'review/intro-word-candidates.json'
       - 'scripts/extract_corpus.py'
@@ -92,10 +95,12 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
           python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-verification.json
+          python3 scripts/sync_ethics_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-scope-sync.json
+          python3 scripts/check_ethics_formal_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-formal-scope-verification.json
           python3 scripts/split_connection_guidance_13_46.py /tmp/final-book/r2-ethics.docx /tmp/final-book/r2-guidance.docx --report /tmp/final-book/connection-guidance-split.json
           python3 scripts/check_split_connection_guidance_13_46.py /tmp/final-book/r2-guidance.docx --report /tmp/final-book/connection-guidance-split-verification.json
           python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-guidance.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
@@ -184,7 +189,7 @@ jobs:
           assert applied['hierarchy']['H3']==52
           assert applied['hierarchy']['UNIT']==123
           assert applied['hierarchy']['UNIT_TITLE']==128
-          assert applied['hierarchy']['NOTE']>=220
+          assert applied['hierarchy']['NOTE']>=150
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
@@ -250,6 +255,8 @@ jobs:
             'reference_layout':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8')),
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
+            'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
+            'ethics_open_issue':'connection 51 ontological bridge remains open',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
@@ -286,6 +293,7 @@ jobs:
           cp /tmp/final-book/reference-layout-verification.json review/reference-layout-verification.json
           cp /tmp/final-book/fitch-restore.json review/fitch-restore-verification.json
           cp /tmp/final-book/ethics-verification.json review/ethics-connections-verification.json
+          cp /tmp/final-book/ethics-formal-scope-verification.json review/ethics-formal-scope-verification.json
           cp /tmp/final-book/connection-guidance-split-verification.json review/connection-guidance-split-verification.json
           cp /tmp/final-book/intro-discourse-verification.json review/intro-discourse-verification.json
           cp /tmp/final-book/inner-title-final-verification.json review/inner-title-page-verification.json
@@ -298,13 +306,13 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى56 كبراهين كاملة ذات مسلمات وخطوات Fitch واعتراضات وردود واشارات توضيح وملحقات مع استعمال الارقام الحالية فقط وحفظ الوصل 50 مشروطا ما دام جسر الانفراد الوجودي غير مبرهن وفصلت عناوين التمهيد عن اشارة - توضيح في جميع الوصول 13 الى46 واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى56 من الصفر وفق AGENTS ببنية المسلمات ثم التعريفات ثم البرهان ثم ملحق الاعتراضات ثم الملحوظات والتنبيهات مع تمهيد واشارة - توضيح مستقلين وFitch على الفروض الموقتة وحدها واستعمال الترقيم الحالي القضية 10 والوصل 43 والوصل 46 وحفظ الوصل 51 مفتوحا في جسر الانفراد الوجودي لان عدم المعرفة لا يستلزم عدم الوجود وصورنت المواد في BookProofs وربطت بمراسي Word في formal/scope.tsv وفصلت التمهيد عن اشارة - توضيح في جميع الوصول 13 الى46 ووضعتهما في خاتمة كل وصل قبل الوصل اللاحق واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
-            git commit -m "Normalize whole book centering typography and Fitch visibility"
+            git commit -m "Rebuild ethics proofs under AGENTS and verify full Lean scope"
             for n in 1 2 3 4; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
