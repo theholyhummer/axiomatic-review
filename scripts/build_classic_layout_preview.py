@@ -8,6 +8,9 @@ import argparse
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 DOC="word/document.xml"
+DOC_RELS="word/_rels/document.xml.rels"
+R="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+PR="{http://schemas.openxmlformats.org/package/2006/relationships}"
 DIAGRAM_TAG="ClassicParadoxDiagram"
 PARADOX_PID="421FE9E6"
 
@@ -42,10 +45,33 @@ def main():
         for x in kept:newbody.append(deepcopy(x))
         root.replace(body,newbody)
         xml=E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
+
+        # Prune image parts that were referenced only by removed body content.
+        # This keeps the preview tiny while preserving the exact cover and all
+        # relationships required by the retained Word nodes.
+        rels=E.fromstring(z.read(DOC_RELS))
+        used_rids=set()
+        for el in root.iter():
+            for attr,val in el.attrib.items():
+                if attr in {R+"id",R+"embed",R+"link"} and val:
+                    used_rids.add(val)
+        removed_media=set()
+        for rel in list(rels):
+            if rel.get("Type","").endswith("/image") and rel.get("Id") not in used_rids:
+                target=rel.get("Target","")
+                if target.startswith("media/"):
+                    removed_media.add("word/"+target)
+                rels.remove(rel)
+        relxml=E.tostring(rels,encoding="UTF-8",xml_declaration=True,standalone=True)
         a.output.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(a.output,"w") as out:
             out.comment=z.comment
             for info in z.infolist():
-                out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
-    print({"preview_nodes":len(kept),"has_toc":True,"has_paradox_diagram":True})
+                if info.filename in removed_media:
+                    continue
+                if info.filename==DOC:data=xml
+                elif info.filename==DOC_RELS:data=relxml
+                else:data=z.read(info.filename)
+                out.writestr(copy(info),data)
+    print({"preview_nodes":len(kept),"has_toc":True,"has_paradox_diagram":True,"pruned_media":len(removed_media)})
 if __name__=="__main__":main()
