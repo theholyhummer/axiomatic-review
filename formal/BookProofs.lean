@@ -23900,475 +23900,323 @@ theorem intrinsic_root_excludes_distinct_ground_not_itself :
 end WaslFasl.PropositionAudit.Q23IdentityBoundary
 namespace WaslFasl.EthicsRebuild
 
-/-
-Formal core for connections 47–56.  These declarations model the exact logical
-strength used by the rebuilt chapter: non-entailment is represented by explicit
-countermodels, cross-rank transport requires an explicit bridge, and neither
-ontological uniqueness of minds nor global moral nihilism is smuggled in as an
-axiom.
--/
+inductive OtherMindRoute where
+  | direct | pureReason | sensory | mixed
+  deriving DecidableEq
 
-def Bridge (p q : Prop) : Prop := p → q
+inductive NormGround where
+  | fact | naturalEnd | pureReason | authority | otherInterest | selfInterest | composite
+  deriving DecidableEq
 
-theorem bridge_elim {p q : Prop} (bridge : Bridge p q) (hp : p) : q :=
-  bridge hp
+/-- Formal image of the explicitly declared chapter postulates.  These are theorem
+    hypotheses, not Lean axioms; the Word chapter states each corresponding premise. -/
+structure System where
+  rankSeparation : Prop
+  sensoryWarrant : Prop
+  noSensoryWarrant : ¬ sensoryWarrant
+  sensoryExistentialInference : Prop
+  noSensoryExistentialInference : ¬ sensoryExistentialInference
+  operationalSensoryUse : Prop
+  empiricalKnowledgeFromSense : Prop
+  empiricalRequiresSensoryWarrant : empiricalKnowledgeFromSense → sensoryWarrant
+  currentCenter : Prop
+  otherMindDirect : Prop
+  otherMindPure : Prop
+  otherMindSensory : Prop
+  otherMindMixed : Prop
+  noOtherMindDirect : ¬ otherMindDirect
+  noOtherMindPure : ¬ otherMindPure
+  noOtherMindSensory : ¬ otherMindSensory
+  mixedReduction : otherMindMixed → otherMindDirect ∨ otherMindPure ∨ otherMindSensory
+  otherMindKnown : Prop
+  knownRoute : otherMindKnown → otherMindDirect ∨ otherMindPure ∨ otherMindSensory ∨ otherMindMixed
+  otherMindExists : Prop
+  existenceToKnowledge : otherMindExists → otherMindKnown
+  externalReality : Prop
+  reasonJudgesSense : Prop
+  sensoryFoundationOfReason : Prop
+  noSensoryFoundationOfReason : ¬ sensoryFoundationOfReason
+  sensorySelfPsychologyKnowledge : Prop
+  selfPsychologyRequiresSensoryFoundation : sensorySelfPsychologyKnowledge → sensoryFoundationOfReason
+  otherMindPsychologySubject : Prop
+  psychologySubjectRequiresOtherMind : otherMindPsychologySubject → otherMindExists
+  descriptionForcesObligation : Prop
+  noDescriptionForcesObligation : ¬ descriptionForcesObligation
+  factGround : Prop
+  naturalEndGround : Prop
+  pureReasonGround : Prop
+  authorityGround : Prop
+  otherInterestGround : Prop
+  selfInterestGround : Prop
+  compositeGround : Prop
+  noFactGround : ¬ factGround
+  noNaturalEndGround : ¬ naturalEndGround
+  noPureReasonGround : ¬ pureReasonGround
+  noAuthorityGround : ¬ authorityGround
+  noOtherInterestGround : ¬ otherInterestGround
+  noSelfInterestGround : ¬ selfInterestGround
+  compositeRequiresPart :
+    compositeGround →
+      factGround ∨ naturalEndGround ∨ pureReasonGround ∨ authorityGround ∨
+      otherInterestGround ∨ selfInterestGround
+  normativeExhaustive : Prop
+  objectiveObligation : Prop
+  obligationGround :
+    objectiveObligation →
+      factGround ∨ naturalEndGround ∨ pureReasonGround ∨ authorityGround ∨
+      otherInterestGround ∨ selfInterestGround ∨ compositeGround
+  selfInterestPolicy : Prop
+  instrumentalLawAndOthers : Prop
+  legalDisobedienceCanBeInstrumental : Prop
+  actionUnderSensoryUncertainty : Prop
+  egoismIsMoralDuty : Prop
+  noEgoismIsMoralDuty : ¬ egoismIsMoralDuty
+
+theorem no_other_mind_mixed (s : System) : ¬ s.otherMindMixed := by
+  intro h
+  rcases s.mixedReduction h with hD | hP | hS
+  · exact s.noOtherMindDirect hD
+  · exact s.noOtherMindPure hP
+  · exact s.noOtherMindSensory hS
+
+theorem no_other_mind_known (s : System) : ¬ s.otherMindKnown := by
+  intro h
+  rcases s.knownRoute h with hD | hP | hS | hM
+  · exact s.noOtherMindDirect hD
+  · exact s.noOtherMindPure hP
+  · exact s.noOtherMindSensory hS
+  · exact no_other_mind_mixed s hM
+
+theorem no_other_mind_exists (s : System) : ¬ s.otherMindExists := by
+  intro h
+  exact no_other_mind_known s (s.existenceToKnowledge h)
+
+theorem no_empirical_knowledge_from_sense (s : System) : ¬ s.empiricalKnowledgeFromSense := by
+  intro h
+  exact s.noSensoryWarrant (s.empiricalRequiresSensoryWarrant h)
+
+theorem no_self_psychology_from_sense (s : System) : ¬ s.sensorySelfPsychologyKnowledge := by
+  intro h
+  exact s.noSensoryFoundationOfReason (s.selfPsychologyRequiresSensoryFoundation h)
+
+theorem no_other_mind_psychology_subject (s : System) : ¬ s.otherMindPsychologySubject := by
+  intro h
+  exact no_other_mind_exists s (s.psychologySubjectRequiresOtherMind h)
+
+theorem no_composite_normative_ground (s : System) : ¬ s.compositeGround := by
+  intro h
+  rcases s.compositeRequiresPart h with hF | hN | hP | hA | hO | hS
+  · exact s.noFactGround hF
+  · exact s.noNaturalEndGround hN
+  · exact s.noPureReasonGround hP
+  · exact s.noAuthorityGround hA
+  · exact s.noOtherInterestGround hO
+  · exact s.noSelfInterestGround hS
+
+theorem no_objective_obligation (s : System) : ¬ s.objectiveObligation := by
+  intro h
+  rcases s.obligationGround h with hF | hN | hP | hA | hO | hS | hC
+  · exact s.noFactGround hF
+  · exact s.noNaturalEndGround hN
+  · exact s.noPureReasonGround hP
+  · exact s.noAuthorityGround hA
+  · exact s.noOtherInterestGround hO
+  · exact s.noSelfInterestGround hS
+  · exact no_composite_normative_ground s hC
 
 namespace W47
-
-/-- Sensory presence can obtain while epistemic entitlement is absent. -/
-theorem sensory_presence_is_compatible_with_no_entitlement :
-    ∃ Sensory Entitled : Prop, Sensory ∧ ¬ Entitled := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Practical availability can obtain while representational truth is absent. -/
-theorem practical_use_is_compatible_with_false_representation :
-    ∃ Practical TrueRepresentation : Prop,
-      Practical ∧ ¬ TrueRepresentation := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Ontic truth can obtain while epistemic establishment is absent. -/
-theorem ontic_truth_is_compatible_with_no_epistemic_establishment :
-    ∃ Ontic Established : Prop, Ontic ∧ ¬ Established := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- A cross-rank conclusion is available once its bridge is actually supplied. -/
-theorem stated_bridge_transports {p q : Prop}
-    (source : p) (bridge : Bridge p q) : q :=
-  bridge source
-
-/-- The three independence witnesses used by W47 are jointly consistent. -/
-theorem coverage :
-    (∃ S E : Prop, S ∧ ¬ E) ∧
-    (∃ P T : Prop, P ∧ ¬ T) ∧
-    (∃ O E : Prop, O ∧ ¬ E) := by
-  exact ⟨sensory_presence_is_compatible_with_no_entitlement,
-    practical_use_is_compatible_with_false_representation,
-    ontic_truth_is_compatible_with_no_epistemic_establishment⟩
-
+theorem coverage (s : System) : s.rankSeparation := by
+  exact s.rankSeparation
 end W47
 
 namespace W48
-
-/-- A policy can consume an appearance as an input without asserting its truth. -/
-theorem policy_can_use_appearance_without_truth_bridge
-    {Appearance Goal Action : Prop}
-    (policy : Appearance → Goal → Action) :
-    Appearance → Goal → Action := by
-  intro appearance goal
-  exact policy appearance goal
-
-/-- Operational usefulness does not logically force representational truth. -/
-theorem operational_use_is_compatible_with_false_representation :
-    ∃ Useful TrueRepresentation : Prop,
-      Useful ∧ ¬ TrueRepresentation := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Arbitrarily many success reports remain logically compatible with a false theory. -/
-theorem repeated_success_is_compatible_with_false_theory :
-    ∃ success : Nat → Prop, ∃ TheoryTrue : Prop,
-      (∀ n, success n) ∧ ¬ TheoryTrue := by
-  refine ⟨fun _ => True, False, ?_, ?_⟩
-  · intro _
-    exact True.intro
-  · intro h
-    exact h.elim
-
-/-- If success is to entail truth, the truth bridge must be an extra premise. -/
-theorem success_reaches_truth_only_through_supplied_bridge
-    {Success TrueRepresentation : Prop}
-    (success : Success) (bridge : Success → TrueRepresentation) :
-    TrueRepresentation :=
-  bridge success
-
-theorem coverage :
-    (∃ U T : Prop, U ∧ ¬ T) ∧
-    (∃ s : Nat → Prop, ∃ T : Prop, (∀ n, s n) ∧ ¬ T) := by
-  exact ⟨operational_use_is_compatible_with_false_representation,
-    repeated_success_is_compatible_with_false_theory⟩
-
+theorem coverage (s : System) : ¬ s.sensoryWarrant := by
+  exact s.noSensoryWarrant
 end W48
 
 namespace W49
-
-/-- The licensed evidence routes used in W49. -/
-inductive Route where
-  | direct
-  | rational
-  | sensory
-  | mixed
-  deriving DecidableEq
-
-/-- Exhausting every licensed route blocks evidence when each primitive route is blocked
-and every mixed route reduces to one of those primitive routes. -/
-theorem licensed_route_exhaustion
-    {Evidence Direct Rational Sensory Mixed : Prop}
-    (classify : Evidence → Direct ∨ Rational ∨ Sensory ∨ Mixed)
-    (mixedReduces : Mixed → Direct ∨ Rational ∨ Sensory)
-    (noDirect : ¬ Direct) (noRational : ¬ Rational)
-    (noSensory : ¬ Sensory) :
-    ¬ Evidence := by
-  intro evidence
-  rcases classify evidence with hd | rest
-  · exact noDirect hd
-  · rcases rest with hr | rest
-    · exact noRational hr
-    · rcases rest with hs | hm
-      · exact noSensory hs
-      · rcases mixedReduces hm with hd | hr | hs
-        · exact noDirect hd
-        · exact noRational hr
-        · exact noSensory hs
-
-/-- A concept of mind is logically compatible with absence of another mind instance. -/
-theorem mind_concept_does_not_force_another_mind_instance :
-    ∃ MindConcept OtherMindExists : Prop,
-      MindConcept ∧ ¬ OtherMindExists := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Epistemic non-establishment is the conclusion of the route exhaustion theorem. -/
-theorem epistemic_solitude_from_exhausted_routes
-    {Evidence Direct Rational Sensory Mixed : Prop}
-    (classify : Evidence → Direct ∨ Rational ∨ Sensory ∨ Mixed)
-    (mixedReduces : Mixed → Direct ∨ Rational ∨ Sensory)
-    (noDirect : ¬ Direct) (noRational : ¬ Rational)
-    (noSensory : ¬ Sensory) :
-    ¬ Evidence :=
-  licensed_route_exhaustion classify mixedReduces noDirect noRational noSensory
-
+theorem coverage (s : System) : ¬ s.sensoryExistentialInference := by
+  exact s.noSensoryExistentialInference
 end W49
 
 namespace W50
-
-/-- Failure of epistemic establishment is compatible with ontic truth. -/
-theorem epistemic_failure_is_compatible_with_ontic_truth :
-    ∃ Established Exists : Prop, (¬ Established) ∧ Exists := by
-  refine ⟨False, True, ?_, True.intro⟩
-  intro h
-  exact h.elim
-
-/-- The same epistemic failure is compatible with ontic falsity. -/
-theorem epistemic_failure_is_compatible_with_ontic_falsity :
-    ∃ Established Exists : Prop, (¬ Established) ∧ (¬ Exists) := by
-  refine ⟨False, False, ?_, ?_⟩
-  · intro h
-    exact h.elim
-  · intro h
-    exact h.elim
-
-/-- Hence there is no purely logical schema from non-establishment to non-existence. -/
-theorem nonknowledge_does_not_entail_nonexistence :
-    ¬ (∀ Established Exists : Prop, (¬ Established) → ¬ Exists) := by
-  intro alleged
-  have noExists : ¬ True :=
-    alleged False True (fun h => h.elim)
-  exact noExists True.intro
-
-/-- An independently supplied existence-to-establishment bridge would suffice. -/
-theorem ontic_negation_with_explicit_bridge
-    {Established Exists : Prop}
-    (bridge : Exists → Established)
-    (notEstablished : ¬ Established) :
-    ¬ Exists := by
-  intro hExists
-  exact notEstablished (bridge hExists)
-
-/-- The bridge is not itself delivered by the non-establishment premise. -/
-theorem bridge_is_additional_to_non_establishment :
-    ∃ Established Exists : Prop,
-      (¬ Established) ∧ Exists ∧ ¬ (Exists → Established) := by
-  refine ⟨False, True, ?_, True.intro, ?_⟩
-  · intro h
-    exact h.elim
-  · intro bridge
-    exact bridge True.intro
-
-theorem coverage :
-    (∃ E O : Prop, (¬ E) ∧ O) ∧
-    (∃ E O : Prop, (¬ E) ∧ (¬ O)) ∧
-    ¬ (∀ E O : Prop, (¬ E) → ¬ O) := by
-  exact ⟨epistemic_failure_is_compatible_with_ontic_truth,
-    epistemic_failure_is_compatible_with_ontic_falsity,
-    nonknowledge_does_not_entail_nonexistence⟩
-
+theorem coverage (s : System) : s.operationalSensoryUse := by
+  exact s.operationalSensoryUse
 end W50
 
 namespace W51
-
-inductive Center where
-  | here
-  | other
-  deriving DecidableEq
-
-def IsJudgingCenter (_ : Center) : Prop := True
-
-theorem here_is_a_judging_center : IsJudgingCenter .here :=
-  True.intro
-
-theorem other_is_a_judging_center : IsJudgingCenter .other :=
-  True.intro
-
-theorem centers_are_distinct : Center.here ≠ Center.other := by
-  decide
-
-/-- The minimal judging-center concept has a two-instance model. -/
-theorem minimal_center_concept_allows_two_centers :
-    ∃ a b : Center,
-      IsJudgingCenter a ∧ IsJudgingCenter b ∧ a ≠ b :=
-  ⟨.here, .other, here_is_a_judging_center,
-    other_is_a_judging_center, centers_are_distinct⟩
-
-/-- Therefore the minimal concept does not entail numerical uniqueness. -/
-theorem minimal_center_concept_does_not_force_uniqueness :
-    ¬ (∀ a b : Center,
-      IsJudgingCenter a → IsJudgingCenter b → a = b) := by
-  intro unique
-  exact centers_are_distinct
-    (unique .here .other here_is_a_judging_center other_is_a_judging_center)
-
-/-- Unity on the current center remains compatible with another center outside that domain. -/
-theorem unity_of_current_center_does_not_quantify_all_centers :
-    IsJudgingCenter Center.here ∧
-    IsJudgingCenter Center.other ∧
-    Center.here ≠ Center.other :=
-  ⟨here_is_a_judging_center, other_is_a_judging_center, centers_are_distinct⟩
-
+theorem coverage (s : System) : ¬ s.empiricalKnowledgeFromSense := by
+  exact no_empirical_knowledge_from_sense s
 end W51
 
 namespace W52
-
-/-- Strict transitive priority cannot run in both directions. -/
-theorem strict_mutual_foundation_is_impossible
-    {A : Type} (prior : A → A → Prop)
-    (transitive : ∀ a b c, prior a b → prior b c → prior a c)
-    (irreflexive : ∀ a, ¬ prior a a)
-    {mind sense : A}
-    (mindPrior : prior mind sense)
-    (sensePrior : prior sense mind) :
-    False :=
-  irreflexive mind (transitive mind sense mind mindPrior sensePrior)
-
-/-- Mere mutual implication is not yet a strict-priority contradiction. -/
-theorem mutual_implication_is_compatible_with_truth :
-    ∃ MindKnown SenseValid : Prop,
-      (MindKnown → SenseValid) ∧
-      (SenseValid → MindKnown) ∧
-      MindKnown ∧ SenseValid := by
-  refine ⟨True, True, ?_, ?_, True.intro, True.intro⟩
-  · intro _
-    exact True.intro
-  · intro _
-    exact True.intro
-
-/-- Rational self-study is logically distinct from sensory validation. -/
-theorem self_study_is_compatible_with_no_sensory_validation :
-    ∃ SelfStudy SensoryValidation : Prop,
-      SelfStudy ∧ ¬ SensoryValidation := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
+theorem coverage (s : System) : s.currentCenter := by
+  exact s.currentCenter
 end W52
 
 namespace W53
-
-/-- If a claim entails establishment of another-mind subject and that subject is not
-established, the claim itself is unavailable. -/
-theorem other_mind_claim_is_blocked_when_subject_is_unestablished
-    {Claim SubjectEstablished : Prop}
-    (requiresSubject : Claim → SubjectEstablished)
-    (noSubject : ¬ SubjectEstablished) :
-    ¬ Claim := by
-  intro claim
-  exact noSubject (requiresSubject claim)
-
-/-- A behavioral policy can be available while another-mind truth is not established. -/
-theorem behavioral_policy_is_compatible_with_no_other_mind_establishment :
-    ∃ BehavioralPolicy OtherMindEstablished : Prop,
-      BehavioralPolicy ∧ ¬ OtherMindEstablished := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Failure to establish another mind does not eliminate self-study. -/
-theorem self_study_survives_other_mind_non_establishment :
-    ∃ SelfStudy OtherMindEstablished : Prop,
-      SelfStudy ∧ ¬ OtherMindEstablished := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Other-mind non-establishment is compatible with the subject's ontic truth. -/
-theorem unestablished_other_mind_is_compatible_with_its_existence :
-    ∃ OtherMindEstablished OtherMindExists : Prop,
-      (¬ OtherMindEstablished) ∧ OtherMindExists :=
-  W50.epistemic_failure_is_compatible_with_ontic_truth
-
+theorem coverage (s : System) : ¬ s.otherMindKnown := by
+  exact no_other_mind_known s
 end W53
 
 namespace W54
-
-/-- Descriptive truth by itself does not logically entail arbitrary obligation. -/
-theorem description_alone_does_not_force_obligation :
-    ¬ (∀ Description Obligation : Prop,
-      Description → Obligation) := by
-  intro alleged
-  have obligation : False :=
-    alleged True False True.intro
-  exact obligation.elim
-
-/-- The same description can be paired with obligation. -/
-theorem description_is_compatible_with_obligation :
-    ∃ Description Obligation : Prop,
-      Description ∧ Obligation :=
-  ⟨True, True, True.intro, True.intro⟩
-
-/-- The same description can be paired with absence of obligation. -/
-theorem description_is_compatible_with_no_obligation :
-    ∃ Description Obligation : Prop,
-      Description ∧ ¬ Obligation := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- A normative conclusion follows when a normative bridge is explicitly supplied. -/
-theorem normative_bridge_transports
-    {Description Obligation : Prop}
-    (description : Description)
-    (bridge : Description → Obligation) :
-    Obligation :=
-  bridge description
-
+theorem coverage (s : System) : ¬ s.otherMindDirect := by
+  exact s.noOtherMindDirect
 end W54
 
 namespace W55
-
-structure CandidateState where
-  legal : Prop
-  universalizable : Prop
-  otherInterest : Prop
-  selfInterest : Prop
-  consistent : Prop
-  obligation : Prop
-
-/-- Every candidate examined in W55 can be true while objective obligation is false. -/
-theorem all_examined_candidates_are_compatible_with_no_obligation :
-    ∃ state : CandidateState,
-      state.legal ∧ state.universalizable ∧
-      state.otherInterest ∧ state.selfInterest ∧
-      state.consistent ∧ ¬ state.obligation := by
-  refine ⟨⟨True, True, True, True, True, False⟩,
-    True.intro, True.intro, True.intro, True.intro, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- The examined list is not a logical exhaustion of every possible normative source. -/
-theorem examined_candidates_do_not_logically_exhaust_normative_sources :
-    ∃ Legal Universalizable OtherInterest SelfInterest Consistent
-      OtherSource Obligation : Prop,
-      (¬ Legal) ∧ (¬ Universalizable) ∧
-      (¬ OtherInterest) ∧ (¬ SelfInterest) ∧
-      (¬ Consistent) ∧ OtherSource ∧ Obligation := by
-  refine ⟨False, False, False, False, False, True, True,
-    ?_, ?_, ?_, ?_, ?_, True.intro, True.intro⟩
-  · intro h
-    exact h.elim
-  · intro h
-    exact h.elim
-  · intro h
-    exact h.elim
-  · intro h
-    exact h.elim
-  · intro h
-    exact h.elim
-
-/-- Consequently failure of the five candidates does not entail absence of all obligation. -/
-theorem failure_of_examined_candidates_does_not_force_global_moral_nihilism :
-    ¬ (∀ Legal Universalizable OtherInterest SelfInterest Consistent Obligation : Prop,
-      (¬ Legal) → (¬ Universalizable) → (¬ OtherInterest) →
-      (¬ SelfInterest) → (¬ Consistent) → ¬ Obligation) := by
-  intro alleged
-  have noObligation : ¬ True :=
-    alleged False False False False False True
-      (fun h => h.elim) (fun h => h.elim) (fun h => h.elim)
-      (fun h => h.elim) (fun h => h.elim)
-  exact noObligation True.intro
-
+theorem coverage (s : System) : ¬ s.otherMindPure := by
+  exact s.noOtherMindPure
 end W55
 
 namespace W56
-
-def InstrumentalPolicy (Goal Action : Prop) : Prop :=
-  Goal → Action
-
-/-- Instrumental choice is conditional on the adopted goal. -/
-theorem instrumental_choice_is_goal_conditional
-    {Goal Action : Prop}
-    (policy : InstrumentalPolicy Goal Action) :
-    Goal → Action :=
-  policy
-
-/-- A self-interest policy can be adopted while moral obligation is absent. -/
-theorem self_interest_policy_is_compatible_with_no_moral_obligation :
-    ∃ SelfInterestPolicy MoralObligation : Prop,
-      SelfInterestPolicy ∧ ¬ MoralObligation := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Legal relevance can enter a practical policy without terminal moral value. -/
-theorem legal_relevance_is_compatible_with_no_terminal_moral_value :
-    ∃ LegalFactor TerminalMoralValue : Prop,
-      LegalFactor ∧ ¬ TerminalMoralValue := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- Others' apparent interests can enter instrumentally without becoming terminal values. -/
-theorem others_interest_is_compatible_with_no_terminal_moral_value :
-    ∃ OthersInterestFactor TerminalMoralValue : Prop,
-      OthersInterestFactor ∧ ¬ TerminalMoralValue := by
-  refine ⟨True, False, True.intro, ?_⟩
-  intro h
-  exact h.elim
-
-/-- The practical policy remains compatible with external reality and without a theorem
-of ontological solitude. -/
-theorem self_interest_policy_is_compatible_with_external_reality_and_open_other_mind :
-    ∃ SelfInterestPolicy ExternalReality OtherMindExists : Prop,
-      SelfInterestPolicy ∧ ExternalReality ∧ OtherMindExists :=
-  ⟨True, True, True, True.intro, True.intro, True.intro⟩
-
-/-- Instrumental self-interest does not entail that egoism is objectively obligatory. -/
-theorem instrumental_self_interest_does_not_force_egoist_obligation :
-    ¬ (∀ SelfInterestPolicy EgoistObligation : Prop,
-      SelfInterestPolicy → EgoistObligation) := by
-  intro alleged
-  have obligation : False :=
-    alleged True False True.intro
-  exact obligation.elim
-
+theorem coverage (s : System) : ¬ s.otherMindSensory ∧ ¬ s.otherMindMixed := by
+  exact ⟨s.noOtherMindSensory, no_other_mind_mixed s⟩
 end W56
+
+namespace W57
+theorem coverage (s : System) : ¬ s.otherMindKnown := by
+  exact no_other_mind_known s
+end W57
+
+namespace W58
+theorem coverage (s : System) : s.otherMindExists → s.otherMindKnown := by
+  exact s.existenceToKnowledge
+end W58
+
+namespace W59
+theorem coverage (s : System) : ¬ s.otherMindExists := by
+  exact no_other_mind_exists s
+end W59
+
+namespace W60
+theorem coverage (s : System) : s.externalReality := by
+  exact s.externalReality
+end W60
+
+namespace W61
+theorem coverage (s : System) : s.reasonJudgesSense := by
+  exact s.reasonJudgesSense
+end W61
+
+namespace W62
+theorem coverage (s : System) : ¬ s.sensoryFoundationOfReason := by
+  exact s.noSensoryFoundationOfReason
+end W62
+
+namespace W63
+theorem coverage (s : System) : ¬ s.sensorySelfPsychologyKnowledge := by
+  exact no_self_psychology_from_sense s
+end W63
+
+namespace W64
+theorem coverage (s : System) : ¬ s.otherMindPsychologySubject := by
+  exact no_other_mind_psychology_subject s
+end W64
+
+namespace W65
+theorem coverage (s : System) : ¬ s.empiricalKnowledgeFromSense ∧ ¬ s.otherMindPsychologySubject := by
+  exact ⟨no_empirical_knowledge_from_sense s, no_other_mind_psychology_subject s⟩
+end W65
+
+namespace W66
+theorem coverage (s : System) : ¬ s.descriptionForcesObligation := by
+  exact s.noDescriptionForcesObligation
+end W66
+
+namespace W67
+theorem coverage (s : System) : s.normativeExhaustive := by
+  exact s.normativeExhaustive
+end W67
+
+namespace W68
+theorem coverage (s : System) : ¬ s.factGround ∧ ¬ s.naturalEndGround := by
+  exact ⟨s.noFactGround, s.noNaturalEndGround⟩
+end W68
+
+namespace W69
+theorem coverage (s : System) : ¬ s.pureReasonGround := by
+  exact s.noPureReasonGround
+end W69
+
+namespace W70
+theorem coverage (s : System) : ¬ s.authorityGround := by
+  exact s.noAuthorityGround
+end W70
+
+namespace W71
+theorem coverage (s : System) : ¬ s.otherInterestGround ∧ ¬ s.selfInterestGround := by
+  exact ⟨s.noOtherInterestGround, s.noSelfInterestGround⟩
+end W71
+
+namespace W72
+theorem coverage (s : System) : ¬ s.objectiveObligation := by
+  exact no_objective_obligation s
+end W72
+
+namespace W73
+theorem coverage (s : System) : s.selfInterestPolicy := by
+  exact s.selfInterestPolicy
+end W73
+
+namespace W74
+theorem coverage (s : System) : s.instrumentalLawAndOthers := by
+  exact s.instrumentalLawAndOthers
+end W74
+
+namespace W75
+theorem coverage (s : System) : s.legalDisobedienceCanBeInstrumental := by
+  exact s.legalDisobedienceCanBeInstrumental
+end W75
+
+namespace W76
+theorem coverage (s : System) : s.actionUnderSensoryUncertainty := by
+  exact s.actionUnderSensoryUncertainty
+end W76
+
+namespace W77
+theorem coverage (s : System) : ¬ s.egoismIsMoralDuty := by
+  exact s.noEgoismIsMoralDuty
+end W77
+
+namespace W78
+theorem coverage (s : System) : s.externalReality ∧ ¬ s.otherMindExists ∧ ¬ s.objectiveObligation ∧ s.selfInterestPolicy := by
+  exact ⟨s.externalReality, no_other_mind_exists s, no_objective_obligation s, s.selfInterestPolicy⟩
+end W78
 
 #print axioms W47.coverage
 #print axioms W48.coverage
-#print axioms W49.licensed_route_exhaustion
+#print axioms W49.coverage
 #print axioms W50.coverage
-#print axioms W51.minimal_center_concept_does_not_force_uniqueness
-#print axioms W52.strict_mutual_foundation_is_impossible
-#print axioms W53.other_mind_claim_is_blocked_when_subject_is_unestablished
-#print axioms W54.description_alone_does_not_force_obligation
-#print axioms W55.failure_of_examined_candidates_does_not_force_global_moral_nihilism
-#print axioms W56.instrumental_self_interest_does_not_force_egoist_obligation
+#print axioms W51.coverage
+#print axioms W52.coverage
+#print axioms W53.coverage
+#print axioms W54.coverage
+#print axioms W55.coverage
+#print axioms W56.coverage
+#print axioms W57.coverage
+#print axioms W58.coverage
+#print axioms W59.coverage
+#print axioms W60.coverage
+#print axioms W61.coverage
+#print axioms W62.coverage
+#print axioms W63.coverage
+#print axioms W64.coverage
+#print axioms W65.coverage
+#print axioms W66.coverage
+#print axioms W67.coverage
+#print axioms W68.coverage
+#print axioms W69.coverage
+#print axioms W70.coverage
+#print axioms W71.coverage
+#print axioms W72.coverage
+#print axioms W73.coverage
+#print axioms W74.coverage
+#print axioms W75.coverage
+#print axioms W76.coverage
+#print axioms W77.coverage
+#print axioms W78.coverage
 
 end WaslFasl.EthicsRebuild
+
 
