@@ -15,7 +15,7 @@ XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
-INTERNAL={'المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
+INTERNAL={'المواد السابقة','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -98,16 +98,13 @@ def main():
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];tot={'steps':0,'assumptions':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
         add('ethics:intro:h','تمهيد باب الأخلاق','Heading3')
-        add('ethics:intro:p','يبني هذا الباب مذهبا معرفيا وجوديا عمليا على ثلاث رتب: استحقاق الحكم للقبول، وتحقق المصداق، وترتيب الفعل. تستعمل النتائج السابقة بقدر حاصلها القانوني، وتضاف أصول الباب صراحة تحت عنوان المسلمات حتى لا يعمل أي انتقال بمقدمة خفية.')
-        axh=add('ethics:chapter-axioms:h','مسلمات الباب','Heading3')
+        add('ethics:intro:p','يبني هذا الباب نتائجه من مواد الكتاب السابقة وتعريفات مصرح بها داخل الوصول. ألغيت طبقة المسلمات البابية، وحولت موادها الاثنتا عشرة إلى نتائج مبرهنة في ترتيب الاستناد قبل استعمالها.')
+        assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
-        for i,m in enumerate(spec.get('chapter_axioms',[]),1):
-            chapter_axiom_pids.append(pid(add(f'ethics:chapter-axiom:{i}',m)))
-        assert len(chapter_axiom_pids)>=8,('chapter axioms too few',len(chapter_axiom_pids))
         for si2,section in enumerate(spec['sections'],1):
             add(f'ethics:section:{si2}:h',section['title'],'Heading3')
             for conn in section['connections']:
@@ -118,9 +115,9 @@ def main():
                 if preludes:
                     preh=add(prefix+':prelude:h','تمهيد','Heading3')
                     for i,q in enumerate(preludes,1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
-                ah=add(prefix+':assumptions:h','المسلمات','Normal')
+                ah=add(prefix+':materials:h','المواد السابقة','Normal')
                 apids=[]
-                for i,m in enumerate(conn['assumptions'],1):apids.append(pid(add(f'{prefix}:a:{i}',m)))
+                for i,m in enumerate(conn['materials'],1):apids.append(pid(add(f'{prefix}:material:{i}',m)))
                 dh=add(prefix+':definitions:h','التعريفات','Normal')
                 dpids=[]
                 for i,d in enumerate(conn['definitions'],1):dpids.append(pid(add(f'{prefix}:d:{i}',d)))
@@ -143,22 +140,22 @@ def main():
                 npids=[]
                 for i,note in enumerate(conn.get('notes',[]),1):npids.append(pid(add(f'{prefix}:note:{i}',note)))
                 scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh) if preh is not None else None,'prelude_pids':prelude_pids,
-                    'assumption_heading_pid':pid(ah),'assumption_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
+                    'material_heading_pid':pid(ah),'material_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
-                    'clarification_heading_pid':pid(ch) if ch is not None else None,'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids})
-                records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'assumptions':len(conn['assumptions']),
+                    'clarification_heading_pid':pid(ch) if ch is not None else None,'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids,'formal_declarations':conn['formal_declarations']})
+                records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'materials':len(conn['materials']),
                     'definitions':len(conn['definitions']),'objections':len(conn['objections']),'notes':len(conn.get('notes',[])),
                     'prelude_paragraphs':len(conn.get('prelude_paras',[])),'clarification_paragraphs':len(conn.get('clarification_paras',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
-                tot['steps']+=len(conn['proof']);tot['assumptions']+=len(conn['assumptions']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+                tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
             out.comment=z.comment
             for info in z.infolist():out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
     with ZipFile(a.output) as z:assert z.testzip() is None
-    result={'status':'applied_ethics_rebuild_agents','connections':[x['connection'] for x in records],'connection_count':len(records),
-      'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':len(chapter_axiom_pids),
-      'proof_steps':tot['steps'],'explicit_assumptions':tot['assumptions'],'definitions':tot['definitions'],'objections':tot['objections'],
+    result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
+      'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
+      'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
       'ontological_solipsism_status':spec['ontological_solipsism_status'],
       'objective_moral_nihilism_status':spec['objective_moral_nihilism_status'],

@@ -178,7 +178,7 @@ jobs:
           normalized=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
-          assert layout['detailed_toc_entries']>=210,layout['detailed_toc_entries']
+          assert layout['detailed_toc_entries']>=180,layout['detailed_toc_entries']
           assert normalized['status']=='verified'
           assert normalized['all_text_paragraphs_centered'] is True
           assert normalized['mixed_size_paragraphs']==0
@@ -189,10 +189,10 @@ jobs:
           assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
           assert applied['hierarchy']['H2']==8
-          assert applied['hierarchy']['H3']>=53,applied['hierarchy']
-          assert applied['hierarchy']['UNIT']>=145,applied['hierarchy']
-          assert applied['hierarchy']['UNIT_TITLE']>=150,applied['hierarchy']
-          assert applied['hierarchy']['NOTE']>=170,applied['hierarchy']
+          assert applied['hierarchy']['H3']>=35,applied['hierarchy']
+          assert applied['hierarchy']['UNIT']>=120,applied['hierarchy']
+          assert applied['hierarchy']['UNIT_TITLE']>=125,applied['hierarchy']
+          assert applied['hierarchy']['NOTE']>=145,applied['hierarchy']
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
@@ -260,7 +260,7 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':[],
-            'ethics_doctrine_basis':'derived under explicit declared chapter postulates formalized as theorem hypotheses rather than Lean axioms',
+            'ethics_doctrine_basis':'derived from prior book materials and explicit definitions; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
@@ -310,7 +310,7 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق من الوصل 47 الى78 بوصول كاملة مع 12 مسلمة بابية معلنة ومسلمات وتعريفات محلية وبراهين خلف وحصر وملحق اعتراضات وFitch على الفروض الموقتة وصورنت المسلمات كبنية فروض theorem hypotheses لا كـ Lean axioms واشتق منها نفي المصدرية المعرفية للحس والانفراد المعرفي والوجودي للعقل مع حفظ الواقعية الخارجية ونفي الالزام الاخلاقي الموضوعي والانانية العملية الاداتية واستعملت الاحالات القانونية الحالية فقط وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع فمنها تمهيد فقط ومنها اشارة توضيح فقط ومنها كلاهما ومنها بلا اضافة مع منع القالب الواحد المكرر
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق في تسعة وصول من 47 الى55 من غير مسلمات بابية معلقة وحولت المواد الاثنتا عشرة السابقة الى نتايج مبرهنة داخل ترتيب الوصول ودمجت الوصول القديمة 47 الى78 بحسب وحدة المطلوب وحفظت خريطة الازاحة والاحالات واستعملت المواد السابقة بعد برهانها فقط وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
