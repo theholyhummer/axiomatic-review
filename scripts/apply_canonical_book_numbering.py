@@ -485,7 +485,7 @@ def main():
     if legacy_theorem_mode:
         for r in paragraphs:
             if r.get("part")!=DOC or not(first<=r.get("index",0)<=last):continue
-            for m in re.finditer(r"(?<!\w)(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>صفر|[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
+            for m in re.finditer(r"(?<!\w)[وفبلك]?(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*(?P<label>صفر|[-−]?[0-9٠-٩۰-۹]+)",r["text"]):
                 old=norm_label(m.group("label"))
                 if old in theorem_map:
                     a,b=m.span("label")
