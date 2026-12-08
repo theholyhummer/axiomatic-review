@@ -3,9 +3,10 @@
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
-import json
+import json,argparse
 
 from repair_chapter25_governing import TITLES, MARKERS, REMOVED, targets, objection_claim, objection_head
+from check_chapter25_final_gate import canonical_expected
 
 ROOT=Path(__file__).resolve().parents[1]
 DOC="word/document.xml"
@@ -15,7 +16,8 @@ W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 def txt(p):
     return "".join(t.text or "" for t in p.iter(W+"t")).strip()
 
-def check(path=ROOT/"edits/r2-reviewed.docx"):
+def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None):
+    mapping=json.loads(Path(mapping_path).read_text(encoding="utf-8")) if mapping_path else None
     ts=targets()
     rows=[json.loads(x) for x in (ROOT/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if x]
     source={r["index"]:r for r in rows}
@@ -26,11 +28,13 @@ def check(path=ROOT/"edits/r2-reviewed.docx"):
     for n,item in ts.items():
         pid=item["para_id"]
         assert pid in by,(n,pid)
-        assert txt(by[pid])==item["text"],(n,pid,txt(by[pid])[:180])
+        expected=canonical_expected(item["text"],mapping)
+        assert txt(by[pid])==expected,(n,pid,txt(by[pid])[:180],expected[:180])
 
     for n,title in TITLES.items():
         pid=source[n]["para_id"]
-        assert txt(by[pid])==title,(n,title,txt(by[pid]))
+        expected_title=canonical_expected(title,mapping)
+        assert txt(by[pid])==expected_title,(n,expected_title,txt(by[pid]))
 
     objection_answers=[]
     counts={k:0 for k in MARKERS}
@@ -80,5 +84,8 @@ def check(path=ROOT/"edits/r2-reviewed.docx"):
     print("Verified chapter 2.5 governing repair:",json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":
-    import sys
-    check(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"edits/r2-reviewed.docx")
+    ap=argparse.ArgumentParser()
+    ap.add_argument("docx",nargs="?",type=Path,default=ROOT/"edits/r2-reviewed.docx")
+    ap.add_argument("--mapping",type=Path)
+    args=ap.parse_args()
+    check(args.docx,args.mapping)
