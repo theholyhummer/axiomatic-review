@@ -44,7 +44,17 @@ THEOREMS=[
 def txt(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
 
-def canonical_expected(text,mapping):
+def canonical_expected(text,mapping=None,application=None,locator=None):
+    if application is not None and locator is not None:
+        ops=[
+          x for x in application.get('edit_manifest',[])
+          if x.get('part')==DOC and x.get('locator')==locator
+        ]
+        for op in sorted(ops,key=lambda x:x['start'],reverse=True):
+            a,b=op['start'],op['end']
+            assert text[a:b]==op['old'],(locator,a,b,text[a:b],op['old'],op['reason'])
+            text=text[:a]+op['new']+text[b:]
+        return text
     if not mapping:
         return text
     num=r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
@@ -81,8 +91,9 @@ def canonical_expected(text,mapping):
                 lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
     return text
 
-def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
+def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=None):
     mapping=json.loads(Path(mapping_path).read_text(encoding='utf-8')) if mapping_path else None
+    application=json.loads(Path(application_path).read_text(encoding='utf-8')) if application_path else None
     rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
     source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'
             and not (P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1])}
@@ -97,7 +108,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
     for n,value in expected.items():
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
-        expected_value=canonical_expected(value,mapping)
+        expected_value=canonical_expected(value,mapping,application,source[n]['id'])
         current=txt(by[pid])
         if current!=expected_value:
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
@@ -176,6 +187,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
       'borderless_parallel_tables':target_tables,
       'table_paragraph_ids':len(table_pids),
       'canonical_numbering_projection':bool(mapping),
+      'canonical_edit_manifest_projection':bool(application),
       'status':'verified'
     }
     (ROOT/'review/chapter25-final-gate-verification.json').write_text(
@@ -186,5 +198,6 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('docx',nargs='?',type=Path,default=ROOT/'edits/r2-reviewed.docx')
     ap.add_argument('--mapping',type=Path)
+    ap.add_argument('--application-report',type=Path)
     args=ap.parse_args()
-    check(args.docx,args.mapping)
+    check(args.docx,args.mapping,args.application_report)
