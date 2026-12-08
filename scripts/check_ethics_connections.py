@@ -89,7 +89,9 @@ def main():
                     assert bt.count(rendered)==1,(n,row['n'])
                     p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
                     if n in {47,48}:
-                        assert re.search(r'\([^()]+\)\s*
+                        assert row['text'].rstrip().endswith(')') and '(' in row['text'], (n,row['n'],'support must be terminal and parenthesized')
+                    elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
+                        assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 declared_starts={a0 for a0,_ in conn['fitch_scopes']}
                 textual_starts={row['n'] for row in conn['proof'] if row['text'].startswith('لنفرض')}
                 assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)
