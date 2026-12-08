@@ -108,7 +108,9 @@ def main():
             for conn in section['connections']:
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
-                preh=add(prefix+':prelude:h','تمهيد','Heading3');prep=add(prefix+':prelude:p',conn['prelude'])
+                preh=add(prefix+':prelude:h','تمهيد','Heading3');prelude_pids=[]
+                for i,q in enumerate(conn.get('prelude_paras',[]),1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
+                assert prelude_pids,(n,'empty prelude')
                 ah=add(prefix+':assumptions:h','المسلمات')
                 apids=[]
                 for i,m in enumerate(conn['assumptions'],1):apids.append(pid(add(f'{prefix}:a:{i}',m)))
@@ -125,19 +127,21 @@ def main():
                 for i,o in enumerate(conn['objections'],1):
                     opids.append(pid(add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")))
                     opids.append(pid(add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")))
+                ch=add(prefix+':clarification:h','إشارة - توضيح','Heading3')
+                cpids=[]
+                for i,q in enumerate(conn.get('clarification_paras',[]),1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
+                assert cpids,(n,'empty clarification')
                 nh=add(prefix+':notes:h','ملحوظات وتنبيهات')
                 npids=[]
                 for i,note in enumerate(conn.get('notes',[]),1):npids.append(pid(add(f'{prefix}:note:{i}',note)))
-                ch=add(prefix+':clarification:h','إشارة - توضيح','Heading3')
-                cpids=[]
-                for i,q in enumerate(conn.get('clarification',[]),1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
-                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh),'prelude_pid':pid(prep),
+                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh),'prelude_pids':prelude_pids,
                     'assumption_heading_pid':pid(ah),'assumption_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
-                    'notes_heading_pid':pid(nh),'note_pids':npids,'clarification_heading_pid':pid(ch),'clarification_pids':cpids})
+                    'clarification_heading_pid':pid(ch),'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids})
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'assumptions':len(conn['assumptions']),
                     'definitions':len(conn['definitions']),'objections':len(conn['objections']),'notes':len(conn.get('notes',[])),
-                    'clarification_paragraphs':len(conn.get('clarification',[])),'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
+                    'prelude_paragraphs':len(conn.get('prelude_paras',[])),'clarification_paragraphs':len(conn.get('clarification_paras',[])),
+                    'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['assumptions']+=len(conn['assumptions']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
