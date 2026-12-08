@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "82cba6f7fc15b4623220459f296732bf48e5ce1850f5bd639e827096e62a29e3",
-  "word_bytes": 24043314,
+  "word_sha256": "619e5afcf925bc29c62aeaee5071b6859387894acdb83386b2d4636823de735e",
+  "word_bytes": 24043514,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -31,14 +31,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "3055df9c05b6dc6f7fc783cbad72f65d1296526b023a46c4b355a48e58dc1b03"
+    "sha256": "7ead142ed05f6d23a25f9a327f449f24125d593a86f7a380c7efb7857efd6731"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "d554b465b534e06ab26bc0ff116e4530e043ba81596e849d577d74c71301e081"
+    "sha256": "89c72fcd99d1435f9307961e32fa9acb2ccc284d9a06ae45e0796961cdb010b7"
   },
   "intro_discourse": {
     "matched": 257,
@@ -49,9 +49,16 @@
     "para_ids_preserved": true,
     "footnotes_bookmarks_fields_preserved": true
   },
+  "inner_title": {
+    "status": "verified",
+    "styled_elements": 18,
+    "lotus_on_inner_title": 0,
+    "a_jannat_on_inner_title": 0,
+    "sha256": "619e5afcf925bc29c62aeaee5071b6859387894acdb83386b2d4636823de735e"
+  },
   "whole_book_normalization": {
-    "centered_paragraphs": 47737,
-    "body_paragraphs": 24741,
+    "centered_paragraphs": 47717,
+    "body_paragraphs": 24723,
     "title_paragraphs": 632,
     "intro_old_large_overrides_removed": 0,
     "fitch_table_text_paragraphs_normalized": 10973,
@@ -65,7 +72,7 @@
       "word/footnotes.xml": 107,
       "word/endnotes.xml": 0
     },
-    "sha256": "82cba6f7fc15b4623220459f296732bf48e5ce1850f5bd639e827096e62a29e3"
+    "sha256": "faa327eb5b97ddfedfa83c30cb91c269115331b70e4b18c306bfff1a5359960a"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -82,7 +89,7 @@
       "word/footnotes.xml": 107,
       "word/endnotes.xml": 0
     },
-    "sha256": "82cba6f7fc15b4623220459f296732bf48e5ce1850f5bd639e827096e62a29e3"
+    "sha256": "619e5afcf925bc29c62aeaee5071b6859387894acdb83386b2d4636823de735e"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -114,7 +121,7 @@
       "ProofHeading": 13
     },
     "exact_cover_verified": true,
-    "word_bytes": 24043314
+    "word_bytes": 24043514
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
