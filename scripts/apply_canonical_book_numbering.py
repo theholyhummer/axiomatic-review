@@ -322,11 +322,6 @@ def main():
                         if old not in mapping:continue
                         a=body_start+nm.start();b=body_start+nm.end()
                         add(r["id"],a,b,ar(mapping[old]),f"{kind}-plural-reference")
-            # The one historical fractional global definition is an actual
-            # catalogue insertion and all its full-name citations move to 4.
-            for dm in re.finditer(r"(?:التعريف|تعريف)\s*(?P<label>[٣3][.,،٫][٥5])",text):
-                a,b=dm.span("label")
-                add(r["id"],a,b,ar(4),"global-definition-3.5-reference")
             # Three stale decimal-like labels were never named units. Resolve
             # them by the project review evidence instead of inventing units.
             for sm in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\s*8[.,،٫]1",text):
@@ -334,8 +329,8 @@ def main():
                 add(r["id"],sm.start(),sm.end(),repl,"stale-8.1-to-reviewed-8.5")
             old7=ar(series_maps["connection"]["7"])
             for sm,repl in [
-                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]1",text),f"لازمة الوصل {old7} في ثبوت محل القابلية"),
-                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]2",text),f"لازمة الوصل {old7} في الحد الناقص للهيولى"),
+                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]1",text),f"اللازمة {ar(0)} من الوصل {old7}"),
+                (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]2",text),f"اللازمة {ar(1)} من الوصل {old7}"),
             ]:
                 if sm:add(r["id"],sm.start(),sm.end(),repl,"resolve-stale-connection-sublemma")
             # One prose summary cites earlier connections by bare numbers under
