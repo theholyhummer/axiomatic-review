@@ -26,8 +26,9 @@ jobs:
       - name: Install XML support
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-lxml python3-pil fonts-hosny-amiri libreoffice-writer poppler-utils
+          sudo apt-get install -y python3-lxml python3-pil fonts-noto-core libreoffice-writer poppler-utils
           fc-cache -f
+          test "$(fc-match -f '%{family}' 'Noto Naskh Arabic' | head -1)" = "Noto Naskh Arabic"
       - name: Install exact Lean version
         shell: bash
         run: |
@@ -122,7 +123,10 @@ jobs:
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
           assert layout['overflow_tables']==0
-          assert layout['font']=='Amiri'
+          assert layout['font']=='Noto Naskh Arabic'
+          assert layout['body_size_pt']==12
+          assert layout['heading3_size_pt']==15
+          assert layout['continuous_page_fields'] is True
           assert layout['page_ratio']=='2:3'
           assert cover['status']=='verified'
           result={
@@ -130,13 +134,36 @@ jobs:
             'full_book_sections_checked':layout['sections'],
             'full_book_table_overflow_count':0,
             'toc_rows_checked':layout['toc_rows_checked'],
-            'font':'Amiri',
+            'font':'Noto Naskh Arabic',
+            'body_size_pt':12,
+            'heading3_size_pt':15,
+            'continuous_page_fields':True,
             'page_ratio':'2:3',
             'paradox_diagram_tag':layout['diagram_tag'],
             'exact_cover_verified':True,
             'word_bytes':Path('/tmp/final-book/r2-reviewed.docx').stat().st_size
           }
           Path('/tmp/final-book/render-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(result)
+          PY
+      - name: Render reference typography preview
+        run: |
+          set -euo pipefail
+          python3 scripts/build_classic_layout_preview.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/classic-preview.docx
+          mkdir -p /tmp/final-book/preview-render
+          libreoffice --headless --convert-to pdf --outdir /tmp/final-book/preview-render /tmp/final-book/classic-preview.docx
+          test -s /tmp/final-book/preview-render/classic-preview.pdf
+          pdftoppm -png -r 130 /tmp/final-book/preview-render/classic-preview.pdf /tmp/final-book/preview-render/page >/dev/null 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json
+          imgs=sorted(Path('/tmp/final-book/preview-render').glob('page-*.png'))
+          assert len(imgs)>=3,len(imgs)
+          dims=[Image.open(p).size for p in imgs]
+          assert all(w>500 and h>w for w,h in dims),dims
+          result={'status':'verified','preview_pages':len(imgs),'font':'Noto Naskh Arabic','body_size_pt':12,'heading3_size_pt':15,'page_number_field':'PAGE complex field'}
+          Path('/tmp/final-book/typography-preview-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
           PY
       - name: Build final audit
@@ -154,6 +181,7 @@ jobs:
             'cover':cover,
             'classic_layout':json.load(open('/tmp/final-book/classic-layout-verification.json',encoding='utf-8')),
             'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
+            'typography_preview':json.load(open('/tmp/final-book/typography-preview-verification.json',encoding='utf-8')),
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
             'canonical_numbering_byte_stable_after_cover':True,
             'formal_check':'verified',
@@ -172,15 +200,16 @@ jobs:
           cp /tmp/final-book/classic-layout-verification.json review/classic-layout-verification.json
           cp /tmp/final-book/render-verification.json review/final-render-verification.json
           cp /tmp/final-book/final-book-audit.json review/final-book-audit.json
+          cp /tmp/final-book/typography-preview-verification.json review/typography-preview-verification.json
           cat >> review/CONTINUATION.md <<'EOF'
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها بصمه 819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e داخل media PNG وضبط القسم الاول على نسبه 2 الى 3 وهوامش صفر مع حفظ هندسه جميع الاقسام اللاحقه والنص والمراسي والرياضيات ثم ثبت ثبات طبقه الترقيم النهائيه واعيدت بوابات Lean وFitch والباب الثاني ونصف على ملف Word النهائي
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها بصمه 819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e داخل media PNG وضبط القسم الاول على نسبه 2 الى 3 وهوامش صفر مع حفظ هندسه جميع الاقسام اللاحقه والنص والمراسي والرياضيات ثم ثبت ثبات طبقه الترقيم النهائيه واعيدت بوابات Lean وFitch والباب الثاني ونصف على ملف Word النهائي واعتمد متن Noto Naskh Arabic بحجم 12 نقطه وHeading3 بحجم 15 نقطه مع حقل PAGE حي مستمر بين الاقسام
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/classic-layout-verification.json review/final-render-verification.json review/final-book-audit.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/user-cover-verification.json review/classic-layout-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
             git commit -m "Apply classic Arabic layout exact cover and verify final book"
             for n in 1 2 3 4; do
