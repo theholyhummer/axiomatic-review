@@ -13,13 +13,13 @@ def main():
     expected=cover.load_cover(a.cover_b64)
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(cover.DOC));rels=E.fromstring(z.read(cover.RELS))
-        first,sect,pg,mar,media=cover.first_cover(root,rels)
+        first,sect,pg,mar,relation,media=cover.first_cover(root,rels)
         w=int(pg.get(W+"w"));h=int(pg.get(W+"h"))
         assert (w,h)==(round(h*2/3),h),(w,h)
         assert all(mar.get(W+k)=="0" for k in ("top","right","bottom","left","header","footer","gutter"))
         ext=first.find(".//"+WP+"extent");assert ext is not None
         assert (int(ext.get("cx")),int(ext.get("cy")))==(w*cover.EMU_PER_TWIP,h*cover.EMU_PER_TWIP)
-        assert hashlib.sha256(z.read(media)).hexdigest()==cover.EXPECTED_COVER_SHA256
+        assert relation.get("Target")=="media/author-cover.png"\n        assert media=="word/media/author-cover.png"\n        assert hashlib.sha256(z.read(media)).hexdigest()==cover.EXPECTED_COVER_SHA256
         assert z.read(media)==expected
         for q in (".//"+WP+"positionH/"+WP+"posOffset",".//"+WP+"positionV/"+WP+"posOffset"):
             x=first.find(q)
