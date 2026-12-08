@@ -1,5 +1,12 @@
 name: Apply standalone Fitch to obligations
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-obligations-fitch.yml'
+      - 'scripts/apply_obligations_fitch.py'
+      - 'scripts/check_obligations_fitch_final.py'
+      - 'review/obligations-explanatory-fitch.json'
   workflow_dispatch:
 permissions:
   contents: write
