@@ -124,6 +124,10 @@ def main():
         # distinct headings, never a merged "تمهيد واشارة".
         r=records[0];base=int(r['id'],16)
         title=ids[r['id']];prelude_body=ids[f'{base+1:08X}']
+        # Preserve templates before policy-driven removal.  A prior idempotent
+        # pass may intentionally have deleted generated guidance for N units,
+        # so later units cannot require their old generated IDs as templates.
+        title_template=deepcopy(title);body_template=deepcopy(prelude_body)
         s={'title_id':r['id'],'body_id':f'{base+1:08X}',
            'clarification_title_id':r['clarification_title_id'],
            'clarification_body_id':f'{base+2:08X}',
@@ -133,9 +137,13 @@ def main():
         changed.append({'legacy':'9','canonical':13,'policy':policy,'prelude_id':tid,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras)})
         for s in later:
             legacy=str(s['wasl']);tid=s['title_id'];bid=s['body_id']
-            title=ids[tid];prelude_body=ids[bid]
-            assert text(title) in {'تمهيد واشارة','تمهيد وإشارة','تمهيد'}
-            removed_notes.extend(remove_note_ref(prelude_body,fnroot))
+            old_title=ids.get(tid);old_body=ids.get(bid)
+            title=old_title if old_title is not None else title_template
+            prelude_body=old_body if old_body is not None else body_template
+            if old_title is not None:
+                assert text(old_title) in {'تمهيد واشارة','تمهيد وإشارة','تمهيد'}
+            if old_body is not None:
+                removed_notes.extend(remove_note_ref(old_body,fnroot))
             prelude_paras=list(s.get('prelude_paras') or [s['body']])
             tid2,pids,ctid,cbids,paras,hi,policy=place_guidance_end(legacy,s,title,prelude_body,prelude_paras)
             changed.append({'legacy':legacy,'canonical':MAP[legacy],'policy':policy,'prelude_id':tid2,'prelude_body_ids':pids,'clarification_id':ctid,'clarification_body_ids':cbids,'boundary':hi,'clarification_paragraphs':len(paras)})
