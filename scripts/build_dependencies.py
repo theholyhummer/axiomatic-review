@@ -158,6 +158,9 @@ class Graph:
         self.uncaptured: list[dict] = []
         self.source_exclusions: Counter = Counter()
         self.corpus_units: dict[tuple[str, int], list[str]] = defaultdict(list)
+        self.canonical_chapter_numbering = False
+        self.dialectical_chapter = "2.5"
+        self.presentation_chapter = "3"
 
     def add_node(self, line: Line, kind: str, value: str | None = None, *,
                  scope: str | None = None, suffix: bool = False) -> str:
@@ -191,6 +194,19 @@ class Graph:
         return ident
 
     def load_lines(self, path: Path) -> None:
+        # The canonical numbering pass renames historical chapter 2.5 to 3
+        # and historical chapter 3 to 4. Detect the numbering layer from the
+        # presence of the chapter-four heading so the dependency builder gives
+        # both the legacy and canonical book the same semantic chapter roles.
+        self.canonical_chapter_numbering = False
+        for probe in path.open(encoding="utf-8"):
+            item = json.loads(probe)
+            if item.get("part") == "word/document.xml" and item.get("style") == "Heading1":
+                if normalize(item.get("text") or "")[0].strip().startswith("الباب الرابع"):
+                    self.canonical_chapter_numbering = True
+                    break
+        self.dialectical_chapter = "3" if self.canonical_chapter_numbering else "2.5"
+        self.presentation_chapter = "4" if self.canonical_chapter_numbering else "3"
         chapter = "preface"
         for raw in path.open(encoding="utf-8"):
             p = json.loads(raw)
@@ -222,7 +238,7 @@ class Graph:
                 elif title.startswith("الباب الثاني"):
                     chapter = "2"
                 chapter_for_paragraph = chapter
-            if p["style"] == "Heading3" and chapter in {"2.5","3"} and MAJOR_RE["connection"].match(normalize(p["text"])[0].strip()):
+            if p["style"] == "Heading3" and chapter == self.dialectical_chapter and MAJOR_RE["connection"].match(normalize(p["text"])[0].strip()):
                 chapter = chapter_for_paragraph = "2"
             offset = 0
             for raw_line in p["text"].splitlines(keepends=True):
@@ -260,7 +276,7 @@ class Graph:
                 rf"الوصل\s*/\s*المبرهنه\s+{DIGITS}\s*$)",
                 text,
             ))
-            if has_heading and chapter not in {"preface", "introduction", "3", "auxiliary"}:
+            if has_heading and chapter not in {"preface", "introduction", self.presentation_chapter, "auxiliary"}:
                 for kind, prefix in MAJOR_RE.items():
                     match = prefix.match(norm, first)
                     if match:
@@ -381,8 +397,7 @@ class Graph:
                 continue
             self.add_node(line, "paragraph")
 
-    @staticmethod
-    def is_declaration(line: Line, kind: str, match: re.Match) -> bool:
+    def is_declaration(self, line: Line, kind: str, match: re.Match) -> bool:
         rest = line.normalized[match.end():].lstrip()
         if line.paragraph["style"] in {"Heading3", "Heading2"}:
             return True
@@ -394,7 +409,7 @@ class Graph:
             return not rest.startswith(("من ", "في ", "،", ")", "الذي ", "التي "))
         if kind in {"definition", "axiom"} and (
             line.normalized.lstrip().startswith(("تعريف ", "مسلمه ")) or
-            line.chapter == "2.5"
+            line.chapter == self.dialectical_chapter
         ):
             return not rest.startswith(("من ", "في ", "و", "،", ")"))
         return False
@@ -533,13 +548,13 @@ class Graph:
         role = line.role
         if role == "dialectic_or_commentary" and REPLY.search(text[:ref.start]):
             role = "reply"
-        if line.chapter in {"preface", "introduction", "3", "auxiliary"}:
+        if line.chapter in {"preface", "introduction", self.presentation_chapter, "auxiliary"}:
             role = "paratext_or_presentation"
         elif self.nodes[line.node]["kind"] == "step" and line.offset == 0 and re.match(
             r"^\s*\(?[0-9]+[\s.)-]+(?:ملحوظه|تنبيه|تنويه|اشاره)\b", text
         ):
             role = "numbered_comment"
-        elif line.chapter in {"2.5","3"} and self.nodes[line.scope]["kind"] == "dialectical_argument":
+        elif line.chapter == self.dialectical_chapter and self.nodes[line.scope]["kind"] == "dialectical_argument":
             role = "dialectical_appendix"
         return mode, role
 
@@ -604,7 +619,7 @@ class Graph:
         if kind == "short_proposition":
             if ref.scope_ref or self.locals.get((line.scope, kind, value)):
                 return [x for s in context for x in self.locals.get((self.nodes[s]["scope"], kind, value), [])], "local_shorthand"
-            if "." in value and line.chapter in {"1", "2", "2.5"}:
+            if "." in value and line.chapter in {"1", "2", self.dialectical_chapter}:
                 return self.major.get(("proposition", value), []), "decimal_proposition_shorthand"
             return self.major.get(("proposition", value), []), "unqualified_proposition_shorthand"
         if kind in {"short_axiom", "short_definition"}:
@@ -647,7 +662,7 @@ class Graph:
                 second = self.catalogue.get(("2", kind, value), [])
                 local = self.locals.get((line.scope, kind, value), [])
                 return list(dict.fromkeys(second + global_pool + local)), "unqualified_definition_scope"
-        if kind == "theorem" and line.chapter in {"2", "2.5"}:
+        if kind == "theorem" and line.chapter in {"2", self.dialectical_chapter}:
             pool = self.major.get(("connection", value), []) + self.locals.get((line.scope, kind, value), [])
             return list(dict.fromkeys(pool)), "unqualified_theorem_scope"
         return self.locals.get((line.scope, kind, value), []), "local_label"
