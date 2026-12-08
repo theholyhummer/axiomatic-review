@@ -41,6 +41,28 @@ def main():
         # Verify key style font and dimensions.
         normal=next(x for x in styles.findall(W+"style") if x.get(W+"styleId")=="Normal")
         rf=normal.find(".//"+W+"rFonts");assert rf is not None and rf.get(W+"cs")==L.FONT
-    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.FONT,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG,"overflow_tables":0}
+        sz=normal.find(".//"+W+"sz");assert sz is not None and sz.get(W+"val")==str(L.BODY_SIZE)
+        h3=next(x for x in styles.findall(W+"style") if x.get(W+"styleId")=="Heading3")
+        h3rf=h3.find(".//"+W+"rFonts");h3sz=h3.find(".//"+W+"sz")
+        assert h3rf is not None and h3rf.get(W+"cs")==L.FONT
+        assert h3sz is not None and h3sz.get(W+"val")==str(L.H3_SIZE)
+        assert any(x.get(W+"val")=="true" for x in settings.findall(W+"updateFields"))
+        # Numbering begins once at the first numbered section and then flows
+        # continuously across all later section breaks.
+        starts=[]
+        for i,s in enumerate(secs):
+            pg=s.find(W+"pgNumType")
+            if i>=2:
+                assert pg is not None and pg.get(W+"fmt")=="decimal"
+                starts.append(pg.get(W+"start"))
+        assert starts[0]=="1" and all(x is None for x in starts[1:]),starts
+        for header_name in (L.ODD,L.EVEN):
+            h=E.fromstring(z.read(header_name))
+            assert not list(h.iter(W+"fldSimple"))
+            instr="".join((x.text or "") for x in h.iter(W+"instrText"))
+            assert "PAGE" in instr,instr
+            types=[x.get(W+"fldCharType") for x in h.iter(W+"fldChar")]
+            assert "begin" in types and "separate" in types and "end" in types,types
+    report={"status":"verified","sections":len(secs),"toc_rows_checked":len(toc),"font":L.FONT,"body_size_pt":L.BODY_SIZE/2,"heading3_size_pt":L.H3_SIZE/2,"continuous_page_fields":True,"page_ratio":"2:3","diagram_tag":L.DIAGRAM_TAG,"overflow_tables":0}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
