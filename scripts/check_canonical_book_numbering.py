@@ -71,7 +71,7 @@ def main():
     expected={
       "preliminary":list(map(str,range(7))),
       "proposition":list(map(str,range(36))),
-      "connection":list(map(str,range(47))),
+      "connection":list(map(str,range(57))),
       "paradox":list(map(str,range(6))),
       "dialectical_obligation":list(map(str,range(13))),
     }
