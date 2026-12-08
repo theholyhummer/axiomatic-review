@@ -1,33 +1,36 @@
 #!/usr/bin/env python3
-"""Replace the existing first-page cover image with the author-supplied cover.
-
-Only the first cover section geometry and its existing image media slot change.
-All book text, anchors, fields, math, Fitch tables, relationships and later
-section geometry are preserved byte-for-byte at the XML-node level.
-"""
+"""Replace the existing first-page cover with the exact author supplied PNG."""
 from __future__ import annotations
-import argparse,base64,hashlib,json,struct
+
+import argparse
+import base64
+import hashlib
+import json
+import struct
 from copy import copy
 from pathlib import Path
 from zipfile import ZipFile
+
 from lxml import etree as E
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A="{http://schemas.openxmlformats.org/drawingml/2006/main}"
 WP="{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
 R="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
-PR="{http://schemas.openxmlformats.org/package/2006/relationships}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
+M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 DOC="word/document.xml"
 RELS="word/_rels/document.xml.rels"
+CONTENT_TYPES="[Content_Types].xml"
 EXPECTED_COVER_SHA256="819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e"
 EXPECTED_PIXELS=(1024,1536)
+COVER_MEDIA="word/media/author-cover.png"
 EMU_PER_TWIP=635
 
 def png_size(data:bytes):
     assert data[:8]==b"\x89PNG\r\n\x1a\n","cover is not PNG"
     assert data[12:16]==b"IHDR","PNG IHDR missing"
-    w,h=struct.unpack(">II",data[16:24])
-    return w,h
+    return struct.unpack(">II",data[16:24])
 
 def load_cover(path:Path):
     raw="".join(path.read_text(encoding="ascii").split())
@@ -37,83 +40,124 @@ def load_cover(path:Path):
     return data
 
 def first_cover(root,rels):
-    body=root.find(W+"body");first=body[0]
-    blip=first.find(".//"+A+"blip");assert blip is not None
-    rid=blip.get(R+"embed");assert rid
+    body=root.find(W+"body")
+    assert body is not None and len(body)>0
+    first=body[0]
+    blip=first.find(".//"+A+"blip")
+    assert blip is not None
+    rid=blip.get(R+"embed")
+    assert rid
     relation=next(x for x in rels if x.get("Id")==rid)
     assert relation.get("Type","").endswith("/image")
-    target=relation.get("Target");assert target
-    media="word/"+target if not target.startswith("/") else target.lstrip("/")
-    sect=first.find(".//"+W+"sectPr");assert sect is not None
-    pg=sect.find(W+"pgSz");mar=sect.find(W+"pgMar")
+    target=relation.get("Target")
+    assert target
+    media=("word/"+target).replace("word/../","") if not target.startswith("/") else target.lstrip("/")
+    sect=first.find(".//"+W+"sectPr")
+    assert sect is not None
+    pg=sect.find(W+"pgSz")
+    mar=sect.find(W+"pgMar")
     assert pg is not None and mar is not None
     return first,sect,pg,mar,relation,media
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("input",type=Path);ap.add_argument("output",type=Path)
+    ap.add_argument("input",type=Path)
+    ap.add_argument("output",type=Path)
     ap.add_argument("--cover-b64",type=Path,required=True)
     ap.add_argument("--report",type=Path,required=True)
-    a=ap.parse_args()
-    cover=load_cover(a.cover_b64)
-    with ZipFile(a.input) as z:
-        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
-        rels=E.fromstring(z.read(RELS),E.XMLParser(remove_blank_text=False))
-        first,sect,pg,mar,relation,old_media=first_cover(root,rels)\n        assert old_media in z.namelist(),old_media\n        media="word/media/author-cover.png"\n        relation.set("Target","media/author-cover.png")
-        assert media in z.namelist(),media
-        old_later=[E.tostring(x) for x in root.iter(W+"sectPr")][1:]
-        old_text=[(p.get("{http://schemas.microsoft.com/office/word/2010/wordml}paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root.iter(W+"p")]
-        old_math=[E.tostring(x) for x in root.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath")]
-        height=int(pg.get(W+"h"));width=round(height*EXPECTED_PIXELS[0]/EXPECTED_PIXELS[1])
-        pg.set(W+"w",str(width));pg.set(W+"h",str(height))
-        for key in ("top","right","bottom","left","header","footer","gutter"):mar.set(W+key,"0")
-        cx=width*EMU_PER_TWIP;cy=height*EMU_PER_TWIP
-        ext=first.find(".//"+WP+"extent");assert ext is not None
-        ext.set("cx",str(cx));ext.set("cy",str(cy))
-        aext=first.find(".//"+A+"xfrm/"+A+"ext")
-        if aext is not None:aext.set("cx",str(cx));aext.set("cy",str(cy))
-        for q in (".//"+WP+"positionH/"+WP+"posOffset",".//"+WP+"positionV/"+WP+"posOffset"):
-            x=first.find(q)
-            if x is not None:x.text="0"
-        src=first.find(".//"+A+"srcRect")
-        if src is not None:
-            for k in ("l","t","r","b"):src.attrib.pop(k,None)
-        newdoc=E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)\n        newrels=E.tostring(rels,encoding="UTF-8",xml_declaration=True,standalone=True)
-        a.output.parent.mkdir(parents=True,exist_ok=True)
-        with ZipFile(a.output,"w") as out:
-            out.comment=z.comment
+    args=ap.parse_args()
+    cover=load_cover(args.cover_b64)
+
+    with ZipFile(args.input) as src:
+        root=E.fromstring(src.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        rels=E.fromstring(src.read(RELS),E.XMLParser(remove_blank_text=False))
+        first,sect,pg,mar,relation,old_media=first_cover(root,rels)
+        assert old_media in src.namelist(),old_media
+        assert b'Extension="png"' in src.read(CONTENT_TYPES) or b'Extension="PNG"' in src.read(CONTENT_TYPES)
+
+        later_sections_before=[E.tostring(x) for x in root.iter(W+"sectPr")][1:]
+        text_before=[(p.get(W14+"paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root.iter(W+"p")]
+        math_before=[E.tostring(x) for x in root.iter(M+"oMath")]
+
+        relation.set("Target","media/author-cover.png")
+        height=int(pg.get(W+"h"))
+        width=round(height*EXPECTED_PIXELS[0]/EXPECTED_PIXELS[1])
+        pg.set(W+"w",str(width))
+        pg.set(W+"h",str(height))
+        for key in ("top","right","bottom","left","header","footer","gutter"):
+            mar.set(W+key,"0")
+
+        cx=width*EMU_PER_TWIP
+        cy=height*EMU_PER_TWIP
+        extent=first.find(".//"+WP+"extent")
+        assert extent is not None
+        extent.set("cx",str(cx))
+        extent.set("cy",str(cy))
+        drawing_extent=first.find(".//"+A+"xfrm/"+A+"ext")
+        if drawing_extent is not None:
+            drawing_extent.set("cx",str(cx))
+            drawing_extent.set("cy",str(cy))
+        for query in (".//"+WP+"positionH/"+WP+"posOffset",".//"+WP+"positionV/"+WP+"posOffset"):
+            node=first.find(query)
+            if node is not None:
+                node.text="0"
+        src_rect=first.find(".//"+A+"srcRect")
+        if src_rect is not None:
+            for key in ("l","t","r","b"):
+                src_rect.attrib.pop(key,None)
+
+        document_xml=E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
+        rels_xml=E.tostring(rels,encoding="UTF-8",xml_declaration=True,standalone=True)
+
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        with ZipFile(args.output,"w") as out:
+            out.comment=src.comment
             wrote_cover=False
-            for info in z.infolist():
-                if info.filename==DOC:data=newdoc
-                elif info.filename==RELS:data=newrels
-                elif info.filename==media:
-                    data=cover;wrote_cover=True
-                else:data=z.read(info.filename)
+            for info in src.infolist():
+                if info.filename==DOC:
+                    data=document_xml
+                elif info.filename==RELS:
+                    data=rels_xml
+                elif info.filename==COVER_MEDIA:
+                    data=cover
+                    wrote_cover=True
+                else:
+                    data=src.read(info.filename)
                 out.writestr(copy(info),data)
             if not wrote_cover:
-                out.writestr(media,cover)
-    with ZipFile(a.output) as z,ZipFile(a.input) as before:
-        assert z.testzip() is None
-        rr=E.fromstring(z.read(DOC))
-        assert [E.tostring(x) for x in rr.iter(W+"sectPr")][1:]==old_later
-        assert [(p.get("{http://schemas.microsoft.com/office/word/2010/wordml}paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in rr.iter(W+"p")]==old_text
-        assert [E.tostring(x) for x in rr.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath")]==old_math
-        assert z.read(media)==cover
-        names=set(before.namelist())|set(z.namelist())
-        changed=[n for n in sorted(names) if n not in before.namelist() or n not in z.namelist() or before.read(n)!=z.read(n)]
+                out.writestr(COVER_MEDIA,cover)
+
+    with ZipFile(args.output) as out,ZipFile(args.input) as before:
+        assert out.testzip() is None
+        root2=E.fromstring(out.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        rels2=E.fromstring(out.read(RELS),E.XMLParser(remove_blank_text=False))
+        first2,sect2,pg2,mar2,relation2,media2=first_cover(root2,rels2)
+        assert media2==COVER_MEDIA
+        assert relation2.get("Target")=="media/author-cover.png"
+        assert out.read(COVER_MEDIA)==cover
+        assert [E.tostring(x) for x in root2.iter(W+"sectPr")][1:]==later_sections_before
+        assert [(p.get(W14+"paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root2.iter(W+"p")]==text_before
+        assert [E.tostring(x) for x in root2.iter(M+"oMath")]==math_before
+        names=set(before.namelist())|set(out.namelist())
+        changed=[n for n in sorted(names) if n not in before.namelist() or n not in out.namelist() or before.read(n)!=out.read(n)]
+
     report={
-      "status":"applied",
-      "cover_sha256":EXPECTED_COVER_SHA256,
-      "cover_pixels":list(EXPECTED_PIXELS),
-      "cover_page_twips":[width,height],
-      "cover_ratio":"2:3",
-      "margins_zero":True,
-      "cover_media":media,\n      "old_cover_media":old_media,\n      "changed_parts":changed,
-      "text_anchors_math_preserved":True,
-      "later_section_geometry_preserved":True,
-      "output_sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()
+        "status":"applied",
+        "cover_sha256":EXPECTED_COVER_SHA256,
+        "cover_pixels":list(EXPECTED_PIXELS),
+        "cover_page_twips":[width,height],
+        "cover_ratio":"2:3",
+        "margins_zero":True,
+        "cover_media":COVER_MEDIA,
+        "old_cover_media":old_media,
+        "changed_parts":changed,
+        "text_anchors_math_preserved":True,
+        "later_section_geometry_preserved":True,
+        "output_sha256":hashlib.sha256(args.output.read_bytes()).hexdigest(),
     }
-    a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    args.report.parent.mkdir(parents=True,exist_ok=True)
+    args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False))
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    main()
