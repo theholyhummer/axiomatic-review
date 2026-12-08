@@ -26,7 +26,14 @@ RELS="word/_rels/document.xml.rels"; TYPES="[Content_Types].xml"
 ODD="word/headerClassicOdd.xml"; EVEN="word/headerClassicEven.xml"
 ODD_RID="rIdClassicHeaderOdd"; EVEN_RID="rIdClassicHeaderEven"
 MARK="ClassicArabicBookLayoutV1"; DIAGRAM_TAG="ClassicParadoxDiagram"
-FONT="Amiri"
+FONT="Noto Naskh Arabic"
+BODY_SIZE=24
+TABLE_SIZE=22
+FOOTNOTE_SIZE=20
+H1_SIZE=36
+H2_SIZE=32
+H3_SIZE=30
+TOC_H_SIZE=34
 PAGE_W=10080  # 7 in
 PAGE_H=15120  # 10.5 in, exact 2:3 ratio
 MARGIN_LR=720; MARGIN_TOP=760; MARGIN_BOTTOM=720
@@ -58,7 +65,7 @@ def set_rfont(rpr,size=None,bold=None):
     setv(rpr,"rtl",1)
     lang=q(rpr,"lang");lang.set(W+"bidi","ar-SA");lang.set(W+"val","ar-SA")
 
-def para_base(p,justify="both",first=360,line=330,before=0,after=90):
+def para_base(p,justify="both",first=320,line=290,before=0,after=55):
     ppr=p.find(W+"pPr")
     if ppr is None:ppr=E.Element(W+"pPr");p.insert(0,ppr)
     setv(ppr,"bidi",1);setv(ppr,"snapToGrid",0)
@@ -81,27 +88,27 @@ def style_definition(root,sid,size,bold,justify,first,line,before,after,page_bre
 
 def patch_styles(raw):
     root=E.fromstring(raw)
-    defaults=q(root,"docDefaults");rpd=q(defaults,"rPrDefault");rpr=q(rpd,"rPr");set_rfont(rpr,28,False)
+    defaults=q(root,"docDefaults");rpd=q(defaults,"rPrDefault");rpr=q(rpd,"rPr");set_rfont(rpr,BODY_SIZE,False)
     ppd=q(defaults,"pPrDefault");ppr=q(ppd,"pPr");setv(ppr,"bidi",1);setv(ppr,"jc","both")
-    sp=q(ppr,"spacing");sp.set(W+"line","330");sp.set(W+"lineRule","auto");sp.set(W+"after","90")
-    style_definition(root,"Normal",28,False,"both",360,330,0,90)
-    style_definition(root,"BodyText",28,False,"both",360,330,0,90)
-    style_definition(root,"ListParagraph",28,False,"both",220,330,0,80)
-    style_definition(root,"Heading1",38,True,"center",0,380,520,300,True)
-    style_definition(root,"Heading2",34,True,"center",0,360,420,240)
-    style_definition(root,"Heading3",31,True,"center",0,350,320,200)
-    style_definition(root,"TOCHeading",38,True,"center",0,380,420,360,True)
-    style_definition(root,"TOC1",29,True,"right",0,310,40,80,False,0)
-    style_definition(root,"TOC2",28,False,"right",0,305,20,60,False,260)
-    style_definition(root,"TOC3",27,False,"right",0,300,10,50,False,520)
-    style_definition(root,"FootnoteText",22,False,"both",0,260,0,40)
+    sp=q(ppr,"spacing");sp.set(W+"line","290");sp.set(W+"lineRule","auto");sp.set(W+"after","55")
+    style_definition(root,"Normal",BODY_SIZE,False,"both",320,290,0,55)
+    style_definition(root,"BodyText",BODY_SIZE,False,"both",320,290,0,55)
+    style_definition(root,"ListParagraph",BODY_SIZE,False,"both",200,290,0,45)
+    style_definition(root,"Heading1",H1_SIZE,True,"center",0,340,420,220,True)
+    style_definition(root,"Heading2",H2_SIZE,True,"center",0,325,320,180)
+    style_definition(root,"Heading3",H3_SIZE,True,"center",0,310,250,120)
+    style_definition(root,"TOCHeading",TOC_H_SIZE,True,"center",0,330,340,260,True)
+    style_definition(root,"TOC1",26,True,"right",0,285,30,55,False,0)
+    style_definition(root,"TOC2",24,False,"right",0,280,15,45,False,240)
+    style_definition(root,"TOC3",23,False,"right",0,275,8,38,False,480)
+    style_definition(root,"FootnoteText",FOOTNOTE_SIZE,False,"both",0,245,0,30)
     # Keep all explicitly formatted runs in the same Arabic typeface.
     for x in root.iter(W+"rPr"):set_rfont(x)
     return E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
 
 def tabbed_toc_ppr(p,level):
-    ppr=para_base(p,"right",0,305,20 if level>1 else 40,60 if level>1 else 80)
-    ind=q(ppr,"ind");ind.set(W+"right",str({1:0,2:260,3:520}.get(level,0)));ind.set(W+"left","0")
+    ppr=para_base(p,"right",0,280,15 if level>1 else 30,45 if level>1 else 55)
+    ind=q(ppr,"ind");ind.set(W+"right",str({1:0,2:240,3:480}.get(level,0)));ind.set(W+"left","0")
     tabs=ppr.find(W+"tabs")
     if tabs is not None:ppr.remove(tabs)
     tabs=E.SubElement(ppr,W+"tabs")
@@ -220,9 +227,18 @@ def header_xml(odd=True):
         setv(pp,"jc","center" if is_num else ("right" if odd else "left"))
         sp=E.SubElement(pp,W+"spacing");sp.set(W+"before","0");sp.set(W+"after","0");sp.set(W+"line","220");sp.set(W+"lineRule","exact")
         if is_num:
-            fld=E.SubElement(p,W+"fldSimple");fld.set(W+"instr"," PAGE ")
-            r=E.SubElement(fld,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,22,True);setv(rp,"rtl",0)
+            # Complex PAGE field updates reliably in Word and LibreOffice.
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True);setv(rp,"rtl",0)
+            lang=q(rp,"lang");lang.set(W+"val","en-US");lang.set(W+"bidi","en-US")
+            fc=E.SubElement(r,W+"fldChar");fc.set(W+"fldCharType","begin");fc.set(W+"dirty","true")
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True);setv(rp,"rtl",0)
+            instr=E.SubElement(r,W+"instrText");instr.set("{http://www.w3.org/XML/1998/namespace}space","preserve");instr.text=" PAGE \\* Arabic "
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True);setv(rp,"rtl",0)
+            sep=E.SubElement(r,W+"fldChar");sep.set(W+"fldCharType","separate")
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True);setv(rp,"rtl",0)
             t=E.SubElement(r,W+"t");t.text="1"
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True);setv(rp,"rtl",0)
+            end=E.SubElement(r,W+"fldChar");end.set(W+"fldCharType","end")
         else:
             r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,4,False);setv(rp,"rtl",0)
             t=E.SubElement(r,W+"t");t.text=" "
@@ -256,7 +272,7 @@ def patch_document(raw):
         in_textbox=next(p.iterancestors(W+"txbxContent"),None) is not None
         if not in_table and not in_textbox and sid not in {"Heading1","Heading2","Heading3","TOCHeading","TOC1","TOC2","TOC3"}:
             if p.get(W14+"paraId") and not (p.get(W14+"paraId") or "").startswith(("700C60","700C61")):
-                para_base(p,"both",360,330,0,90)
+                para_base(p,"both",320,290,0,55)
         for rp in p.iter(W+"rPr"):
             if next(rp.iterancestors(M+"oMath"),None) is None:
                 set_rfont(rp)
@@ -267,18 +283,18 @@ def patch_document(raw):
             tabbed_toc_ppr(p,int(sid[-1]))
             for rp in p.iter(W+"rPr"):
                 if next(rp.iterancestors(M+"oMath"),None) is None:
-                    set_rfont(rp,{1:29,2:28,3:27}[int(sid[-1])],sid=="TOC1")
+                    set_rfont(rp,{1:26,2:24,3:23}[int(sid[-1])],sid=="TOC1")
         elif sid=="TOCHeading":
             para_base(p,"center",0,380,420,360)
             for rp in p.iter(W+"rPr"):
                 if next(rp.iterancestors(M+"oMath"),None) is None:
-                    set_rfont(rp,38,True)
+                    set_rfont(rp,TOC_H_SIZE,True)
         elif (p.get(W14+"paraId") or "").startswith(("700C60","700C61")):
             # front linked index: keep two-column field semantics but match classic typography
             para_base(p,"right",0,305,0,55)
             for rp in p.iter(W+"rPr"):
                 if next(rp.iterancestors(M+"oMath"),None) is None:
-                    set_rfont(rp,28,False)
+                    set_rfont(rp,BODY_SIZE,False)
     # Scale authored tables to the narrower classical page while retaining their geometry.
     for tbl in root.iter(W+"tbl"):scale_table(tbl,CONTENT_W)
     # Decorative paradox map, editable as a native borderless Word table.
@@ -313,6 +329,7 @@ def apply(input_path,output_path,report_path):
         ensure_override(types,"/"+EVEN,"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml")
         even=q(settings,"evenAndOddHeaders");even.set(W+"val","true")
         mirror=q(settings,"mirrorMargins");mirror.set(W+"val","true")
+        update=q(settings,"updateFields");update.set(W+"val","true")
         # Marker as docVar.
         dvs=q(settings,"docVars");dv=next((x for x in dvs.findall(W+"docVar") if x.get(W+"name")==MARK),None)
         if dv is None:dv=E.SubElement(dvs,W+"docVar")
@@ -322,6 +339,9 @@ def apply(input_path,output_path,report_path):
         sections=list(docroot.iter(W+"sectPr"))
         for i,s in enumerate(sections):
             if i<2:continue
+            pgnum=q(s,"pgNumType");pgnum.set(W+"fmt","decimal")
+            if i==2:pgnum.set(W+"start","1")
+            else:pgnum.attrib.pop(W+"start",None)
             for x in list(s):
                 if x.tag in {W+"headerReference",W+"footerReference"}:s.remove(x)
             pos=0
@@ -353,7 +373,8 @@ def apply(input_path,output_path,report_path):
     report={
       "status":"applied",
       "font":FONT,
-      "body_size_pt":14,
+      "body_size_pt":12,
+      "heading3_size_pt":15,
       "page_inches":[7,10.5],
       "page_ratio":"2:3",
       "margins_twips":{"left":MARGIN_LR,"right":MARGIN_LR,"top":MARGIN_TOP,"bottom":MARGIN_BOTTOM},
