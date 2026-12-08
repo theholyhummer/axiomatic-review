@@ -3,11 +3,16 @@
   "word_body_font": "Lotus Light",
   "word_title_font": "A Jannat LT",
   "body_size_pt": 12,
-  "heading1_size_pt": 16,
-  "heading2_size_pt": 15.5,
-  "heading3_size_pt": 15,
-  "heading3_treatment": "centered title with native left and right rules",
-  "heading3_ruled_ornaments": 437,
-  "page_number_field": "PAGE complex field",
-  "continuous_page_fields": true
+  "heading_sizes_pt": {
+    "Heading1": 16,
+    "Heading2": 15.5,
+    "Heading3": 15,
+    "UnitHeading": 14,
+    "UnitTitle": 14,
+    "ProofHeading": 13
+  },
+  "heading3_treatment": "47 semantic subheadings only with native side rules",
+  "detailed_toc_entries": 174,
+  "fitch_authored_tables_exact": 878,
+  "page_number_field": "PAGE complex field"
 }
