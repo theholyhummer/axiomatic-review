@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: axiomatic-review-final-cover
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   finalize:
     runs-on: ubuntu-24.04
