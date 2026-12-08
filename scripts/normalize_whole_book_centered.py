@@ -115,12 +115,20 @@ def normalize_doc(raw):
         for r in p.iter(W+'r'):
             rp=r.find(W+'rPr')
             if rp is None:rp=E.Element(W+'rPr');r.insert(0,rp)
-            if not in_math(rp):set_font(rp,font,size,bold)
+            if in_math(rp):continue
+            rs=rp.find(W+'rStyle')
+            if rs is not None and rs.get(W+'val')=='FootnoteReference':
+                set_font(rp,BODY_FONT,16,False)
+                setv(rp,'vertAlign','superscript')
+            else:
+                set_font(rp,font,size,bold)
         if in_fitch(p) and t:
             fitch_table_paras+=1
-        elif t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3'} and not in_any_table(p):
-            if len(t)>=70 or re.search(r'بالاستناد|فرض|فثبت|نتيجة|خطوة|ملاحظة منهجية|لنفرض|لنفترض|المحال|الخلف',t):
-                fitch_border(pr,bool(ASSUME.search(t)));fitch_inline+=1
+        elif t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3','Heading1','Heading2','Heading3','TOCHeading'} and not in_any_table(p):
+            # Every numbered proof row outside an existing Fitch carrier gets
+            # the same visible right rail so no proof block silently loses its
+            # Fitch treatment after the global typography pass.
+            fitch_border(pr,bool(ASSUME.search(t)));fitch_inline+=1
         centered+=1
     after=[(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
     assert before==after
