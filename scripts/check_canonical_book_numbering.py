@@ -142,14 +142,18 @@ def main():
     lost=be-ae
     assert not lost,("reference target identity lost",lost.most_common(40))
 
-    # Only visible text XML may change.  Geometry, styles, rels and package parts remain exact.
-    allowed={"word/document.xml","word/footnotes.xml","word/endnotes.xml"}
+    # Any changed Word XML part may differ only in visible text nodes.
+    # This includes cached TOC/header text when it contains a canonical unit
+    # citation. Every non-XML part and every XML structural node remains exact.
+    changed_text_parts=[]
     with ZipFile(a.before_docx) as x,ZipFile(a.after_docx) as y:
         assert x.namelist()==y.namelist()
-        assert all(x.read(n)==y.read(n) for n in x.namelist() if n not in allowed)
-        for n in allowed:
-            if n in x.namelist():
-                assert structure(x.read(n))==structure(y.read(n)),(n,"non-text XML changed")
+        for n in x.namelist():
+            xb=x.read(n);yb=y.read(n)
+            if xb==yb:continue
+            assert n.endswith(".xml"),(n,"non-XML package part changed")
+            assert structure(xb)==structure(yb),(n,"non-text XML changed")
+            changed_text_parts.append(n)
 
     report={
       "status":"verified",
@@ -162,6 +166,7 @@ def main():
       "forbidden_old_numbering_hits":hits,
       "paragraph_anchor_order_preserved":True,
       "non_text_xml_preserved":True,
+      "text_only_changed_xml_parts":changed_text_parts,
       "mapping":mapping
     }
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
