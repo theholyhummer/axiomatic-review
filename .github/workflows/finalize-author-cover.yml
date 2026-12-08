@@ -314,7 +314,11 @@ jobs:
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          # Some verification scripts refresh tracked audit files in place.
+          # Stage every tracked refresh so a later fetch/rebase cannot be
+          # blocked by an otherwise harmless unstaged verification delta.
+          git add -u
           if ! git diff --cached --quiet; then
             git commit -m "Expand ethics doctrine and make connection guidance dynamic"
             for n in 1 2 3 4; do
