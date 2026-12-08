@@ -88,6 +88,9 @@ def main():
                     p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
                     if row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
+                declared_starts={a0 for a0,_ in conn['fitch_scopes']}
+                textual_starts={row['n'] for row in conn['proof'] if row['text'].startswith('لنفرض')}
+                assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)
                 for a0,z0 in conn['fitch_scopes']:
                     assert a0<z0 and a0 in proof_by_num,(n,a0,z0)
                     opener=conn['proof'][a0-1]['text']
