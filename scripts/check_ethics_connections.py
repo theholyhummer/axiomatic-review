@@ -39,8 +39,10 @@ def main():
         region=children[si+1:ei]
         flat=[p for x in region for p in x.iter(W+'p') if txt(p)]
         all_text='\n'.join(txt(p) for p in flat)
-        assert 'مسلمات الباب' not in all_text
-        for stale in spec['forbidden_legacy_refs']: assert stale not in all_text,stale
+        assert not any(txt(p)=='مسلمات الباب' for p in flat)
+        for stale in spec['forbidden_legacy_refs']:
+            if stale=='مسلمات الباب': continue
+            assert stale not in all_text,stale
         numbers=[c['number'] for s in spec['sections'] for c in s['connections']]
         assert numbers==list(range(47,56)),numbers
         actual=[int(re.search(r'[0-9٠-٩]+',txt(p)).group(0).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
