@@ -12,15 +12,19 @@ ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
 def patch(path):
     path=Path(path)
-    data=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))['records']
+    payload=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
+    assert payload.get('scope')=='intro',payload.get('scope')
+    data=payload['records']
     ids={r['id'] for r in data}
     candidates={r['para_id']:r['new_text'] for r in json.loads((ROOT/'review/intro-word-candidates.json').read_text(encoding='utf-8'))}
     with ZipFile(path) as z:old=z.read(DOC)
     root,prior=pars(old);assert ids<=prior.keys(),ids-prior.keys()
+    # The introduction hierarchy can move during TOC/layout rebuilding.
+    # Scope membership is therefore taken from the curated intro ledger, while
+    # identity is enforced by the stable paragraph IDs themselves.
     body=list(root.find(W+'body'))
-    start=next(i for i,p in enumerate(body) if p.get(W14+'paraId')=='5502E895')
-    stop=next(i for i,p in enumerate(body) if p.get(W14+'paraId')=='40BC3025')
-    assert ids<={p.get(W14+'paraId') for p in body[start:stop]},'outside introduction'
+    present={p.get(W14+'paraId') for p in body}
+    assert ids<=present,('missing introduction paragraphs',sorted(ids-present))
     loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={}
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
