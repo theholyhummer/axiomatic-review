@@ -19,31 +19,21 @@ R="{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 PR="{http://schemas.openxmlformats.org/package/2006/relationships}"
 DOC="word/document.xml"
 RELS="word/_rels/document.xml.rels"
-EXPECTED_COVER_SHA256="09aca85cda7fcf6471f54a095286da3cbfabb2d78bf7f15d887676981d80d79c"
+EXPECTED_COVER_SHA256="819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e"
 EXPECTED_PIXELS=(1024,1536)
 EMU_PER_TWIP=635
 
-def jpeg_size(data:bytes):
-    assert data[:2]==b"\xff\xd8"
-    i=2
-    while i+9<len(data):
-        if data[i]!=0xFF:
-            i+=1;continue
-        while i<len(data) and data[i]==0xFF:i+=1
-        marker=data[i];i+=1
-        if marker in {0xD8,0xD9}:continue
-        if i+2>len(data):break
-        n=struct.unpack(">H",data[i:i+2])[0]
-        if marker in set(range(0xC0,0xC4))|set(range(0xC5,0xC8))|set(range(0xC9,0xCC))|set(range(0xCD,0xD0)):
-            h,w=struct.unpack(">HH",data[i+3:i+7]);return w,h
-        i+=n
-    raise AssertionError("JPEG dimensions not found")
+def png_size(data:bytes):
+    assert data[:8]==b"\x89PNG\r\n\x1a\n","cover is not PNG"
+    assert data[12:16]==b"IHDR","PNG IHDR missing"
+    w,h=struct.unpack(">II",data[16:24])
+    return w,h
 
 def load_cover(path:Path):
     raw="".join(path.read_text(encoding="ascii").split())
     data=base64.b64decode(raw,validate=True)
     assert hashlib.sha256(data).hexdigest()==EXPECTED_COVER_SHA256
-    assert jpeg_size(data)==EXPECTED_PIXELS
+    assert png_size(data)==EXPECTED_PIXELS
     return data
 
 def first_cover(root,rels):
@@ -57,7 +47,7 @@ def first_cover(root,rels):
     sect=first.find(".//"+W+"sectPr");assert sect is not None
     pg=sect.find(W+"pgSz");mar=sect.find(W+"pgMar")
     assert pg is not None and mar is not None
-    return first,sect,pg,mar,media
+    return first,sect,pg,mar,relation,media
 
 def main():
     ap=argparse.ArgumentParser()
@@ -69,7 +59,7 @@ def main():
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         rels=E.fromstring(z.read(RELS),E.XMLParser(remove_blank_text=False))
-        first,sect,pg,mar,media=first_cover(root,rels)
+        first,sect,pg,mar,relation,old_media=first_cover(root,rels)\n        assert old_media in z.namelist(),old_media\n        media="word/media/author-cover.png"\n        relation.set("Target","media/author-cover.png")
         assert media in z.namelist(),media
         old_later=[E.tostring(x) for x in root.iter(W+"sectPr")][1:]
         old_text=[(p.get("{http://schemas.microsoft.com/office/word/2010/wordml}paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root.iter(W+"p")]
@@ -88,22 +78,29 @@ def main():
         src=first.find(".//"+A+"srcRect")
         if src is not None:
             for k in ("l","t","r","b"):src.attrib.pop(k,None)
-        newdoc=E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
+        newdoc=E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)\n        newrels=E.tostring(rels,encoding="UTF-8",xml_declaration=True,standalone=True)
         a.output.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(a.output,"w") as out:
             out.comment=z.comment
+            wrote_cover=False
             for info in z.infolist():
                 if info.filename==DOC:data=newdoc
-                elif info.filename==media:data=cover
+                elif info.filename==RELS:data=newrels
+                elif info.filename==media:
+                    data=cover;wrote_cover=True
                 else:data=z.read(info.filename)
                 out.writestr(copy(info),data)
-    with ZipFile(a.output) as z:
+            if not wrote_cover:
+                out.writestr(media,cover)
+    with ZipFile(a.output) as z,ZipFile(a.input) as before:
         assert z.testzip() is None
         rr=E.fromstring(z.read(DOC))
         assert [E.tostring(x) for x in rr.iter(W+"sectPr")][1:]==old_later
         assert [(p.get("{http://schemas.microsoft.com/office/word/2010/wordml}paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in rr.iter(W+"p")]==old_text
         assert [E.tostring(x) for x in rr.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath")]==old_math
-        changed=[n for n in z.namelist() if ZipFile(a.input).read(n)!=z.read(n)]
+        assert z.read(media)==cover
+        names=set(before.namelist())|set(z.namelist())
+        changed=[n for n in sorted(names) if n not in before.namelist() or n not in z.namelist() or before.read(n)!=z.read(n)]
     report={
       "status":"applied",
       "cover_sha256":EXPECTED_COVER_SHA256,
@@ -111,7 +108,7 @@ def main():
       "cover_page_twips":[width,height],
       "cover_ratio":"2:3",
       "margins_zero":True,
-      "changed_parts":changed,
+      "cover_media":media,\n      "old_cover_media":old_media,\n      "changed_parts":changed,
       "text_anchors_math_preserved":True,
       "later_section_geometry_preserved":True,
       "output_sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()
