@@ -131,16 +131,20 @@ def routeOfPremises (xs : List Bool) : EvidenceRoute :=
       else if xs.all (fun x => !x) then .nonSensory
       else .mixed
 
+theorem evidence_route_exhaustive (r : EvidenceRoute) :
+    r = .direct ∨ r = .sensory ∨ r = .nonSensory ∨ r = .mixed := by
+  cases r with
+  | direct => exact Or.inl rfl
+  | sensory => exact Or.inr (Or.inl rfl)
+  | nonSensory => exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
+
 theorem route_of_premises_exhaustive (xs : List Bool) :
     routeOfPremises xs = .direct ∨
     routeOfPremises xs = .sensory ∨
     routeOfPremises xs = .nonSensory ∨
-    routeOfPremises xs = .mixed := by
-  cases h : routeOfPremises xs with
-  | direct => exact Or.inl h
-  | sensory => exact Or.inr (Or.inl h)
-  | nonSensory => exact Or.inr (Or.inr (Or.inl h))
-  | mixed => exact Or.inr (Or.inr (Or.inr h))
+    routeOfPremises xs = .mixed :=
+  evidence_route_exhaustive (routeOfPremises xs)
 
 theorem empty_premises_are_direct :
     routeOfPremises [] = .direct := by
@@ -496,6 +500,7 @@ end C55
 #print axioms C48.practical_success_does_not_entail_truth
 #print axioms C48.dependent_processing_preserves_equal_input
 #print axioms C48.independent_material_refutes_determination
+#print axioms C49.evidence_route_exhaustive
 #print axioms C49.route_of_premises_exhaustive
 #print axioms C49.empty_premises_are_direct
 #print axioms C49.mind_concept_alone_does_not_force_plurality
