@@ -102,7 +102,7 @@ def main():
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
         add('ethics:intro:h','تمهيد باب الأخلاق','Heading3')
-        add('ethics:intro:p','يبني هذا الباب نتائجه من مواد الكتاب السابقة وتعريفات مصرح بها داخل الوصول. ألغيت طبقة المسلمات البابية، وحولت موادها الاثنتا عشرة إلى نتائج مبرهنة في ترتيب الاستناد قبل استعمالها.')
+        add('ethics:intro:p','يبحث هذا الباب في حدود الانتقال من المعرفة الى الوجود ومن الوجود الى العمل ثم في ما يثبت من الالزام والترجيح عند ضبط جهة كل حكم ومادته. ويجري الاستناد الى النتائج السابقة بقدر منطوقها وفي عين الموضوع والمحمول والجهة التي ثبتت فيها.')
         assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
         for si2,section in enumerate(spec['sections'],1):

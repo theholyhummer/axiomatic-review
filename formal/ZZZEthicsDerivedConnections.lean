@@ -18,6 +18,19 @@ theorem transport_requires_distinguishing_material
   intro h
   exact different (h x y same)
 
+
+theorem successful_transfer_requires_distinguishing_material
+    {W S A T : Type}
+    (source : W → S) (added : W → A) (target : W → T)
+    (determines : ∀ x y,
+      source x = source y → added x = added y → target x = target y)
+    {x y : W}
+    (sameSource : source x = source y)
+    (differentTarget : target x ≠ target y) :
+    added x ≠ added y := by
+  intro sameAdded
+  exact differentTarget (determines x y sameSource sameAdded)
+
 end C47
 
 namespace C48
@@ -471,6 +484,7 @@ theorem doctrine_core
 end C55
 
 #print axioms C47.transport_requires_distinguishing_material
+#print axioms C47.successful_transfer_requires_distinguishing_material
 #print axioms C48.criterion_is_not_same_judgment
 #print axioms C48.criterion_cannot_be_reverse_grounded
 #print axioms C48.bare_sensory_source_cannot_self_warrant
