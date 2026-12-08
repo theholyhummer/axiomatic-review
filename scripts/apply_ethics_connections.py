@@ -102,15 +102,22 @@ def main():
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
         add('ethics:intro:h','تمهيد باب الأخلاق','Heading3')
-        add('ethics:intro:p','يرتب هذا الباب البحث في المعرفة والوجود والعمل على جهات متمايزة، ثم يفحص أثر ذلك في العقول الأخرى والعلوم التجريبية والإلزام الأخلاقي والمصلحة الفردية. كل انتقال بين رتبتين يستند إلى جسر مبرهن في موضعه، وتبقى النتيجة الوجودية في تعدد العقول مفتوحة حيث لم يقم جسرها المستقل.')
+        add('ethics:intro:p','يبني هذا الباب مذهبا معرفيا وجوديا عمليا على ثلاث رتب: استحقاق الحكم للقبول، وتحقق المصداق، وترتيب الفعل. تستعمل النتائج السابقة بقدر حاصلها القانوني، وتضاف أصول الباب صراحة تحت عنوان المسلمات حتى لا يعمل أي انتقال بمقدمة خفية.')
+        axh=add('ethics:chapter-axioms:h','مسلمات الباب','Heading3')
+        chapter_axiom_pids=[]
+        for i,m in enumerate(spec.get('chapter_axioms',[]),1):
+            chapter_axiom_pids.append(pid(add(f'ethics:chapter-axiom:{i}',m)))
+        assert len(chapter_axiom_pids)>=8,('chapter axioms too few',len(chapter_axiom_pids))
         for si2,section in enumerate(spec['sections'],1):
             add(f'ethics:section:{si2}:h',section['title'],'Heading3')
             for conn in section['connections']:
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
-                preh=add(prefix+':prelude:h','تمهيد','Heading3');prelude_pids=[]
-                for i,q in enumerate(conn.get('prelude_paras',[]),1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
-                assert prelude_pids,(n,'empty prelude')
+                preludes=conn.get('prelude_paras',[])
+                preh=None;prelude_pids=[]
+                if preludes:
+                    preh=add(prefix+':prelude:h','تمهيد','Heading3')
+                    for i,q in enumerate(preludes,1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
                 ah=add(prefix+':assumptions:h','المسلمات','Normal')
                 apids=[]
                 for i,m in enumerate(conn['assumptions'],1):apids.append(pid(add(f'{prefix}:a:{i}',m)))
@@ -127,17 +134,18 @@ def main():
                 for i,o in enumerate(conn['objections'],1):
                     opids.append(pid(add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")))
                     opids.append(pid(add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")))
-                ch=add(prefix+':clarification:h','إشارة - توضيح','Heading3')
-                cpids=[]
-                for i,q in enumerate(conn.get('clarification_paras',[]),1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
-                assert cpids,(n,'empty clarification')
+                clarifications=conn.get('clarification_paras',[])
+                ch=None;cpids=[]
+                if clarifications:
+                    ch=add(prefix+':clarification:h','إشارة - توضيح','Heading3')
+                    for i,q in enumerate(clarifications,1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
                 nh=add(prefix+':notes:h','ملحوظات وتنبيهات','Normal')
                 npids=[]
                 for i,note in enumerate(conn.get('notes',[]),1):npids.append(pid(add(f'{prefix}:note:{i}',note)))
-                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh),'prelude_pids':prelude_pids,
+                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh) if preh is not None else None,'prelude_pids':prelude_pids,
                     'assumption_heading_pid':pid(ah),'assumption_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
-                    'clarification_heading_pid':pid(ch),'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids})
+                    'clarification_heading_pid':pid(ch) if ch is not None else None,'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids})
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'assumptions':len(conn['assumptions']),
                     'definitions':len(conn['definitions']),'objections':len(conn['objections']),'notes':len(conn.get('notes',[])),
                     'prelude_paragraphs':len(conn.get('prelude_paras',[])),'clarification_paragraphs':len(conn.get('clarification_paras',[])),
@@ -149,9 +157,12 @@ def main():
             for info in z.infolist():out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
     with ZipFile(a.output) as z:assert z.testzip() is None
     result={'status':'applied_ethics_rebuild_agents','connections':[x['connection'] for x in records],'connection_count':len(records),
+      'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':len(chapter_axiom_pids),
       'proof_steps':tot['steps'],'explicit_assumptions':tot['assumptions'],'definitions':tot['definitions'],'objections':tot['objections'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
-      'open_ontological_connection':51,'legacy_reference_guard':spec['forbidden_legacy_refs'],'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
+      'ontological_solipsism_status':spec['ontological_solipsism_status'],
+      'objective_moral_nihilism_status':spec['objective_moral_nihilism_status'],
+      'legacy_reference_guard':spec['forbidden_legacy_refs'],'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in {'records','scope_rows'}},ensure_ascii=False))
 if __name__=='__main__':main()
