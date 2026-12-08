@@ -92,6 +92,12 @@ def normalize_doc(raw):
     math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
     for p in root.iter(W+'p'):
         t=text(p);sid=style(p)
+        pid=p.get(W14+'paraId') or ''
+        # The editable inner title page has its own deliberately heterogeneous
+        # typography (Qahiri / EB Garamond / Traditional Arabic / Amiri).
+        # Never let whole-book body normalization overwrite it.
+        if pid.startswith('700B5'):
+            continue
         if sid=='Heading1' and t=='المقدمة':intro=True
         elif intro and sid=='Heading1' and t!='المقدمة':intro=False
         role=title_role(p);intro_note=False
