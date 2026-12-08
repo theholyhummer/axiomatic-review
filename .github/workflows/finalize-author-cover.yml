@@ -6,6 +6,9 @@ on:
     paths:
       - 'review/book-numbering-verification.json'
       - '.github/workflows/finalize-author-cover.yml'
+      - 'scripts/apply_classic_book_layout.py'
+      - 'scripts/check_classic_book_layout.py'
+      - 'scripts/extract_corpus.py'
 permissions:
   contents: write
 concurrency:
@@ -22,7 +25,8 @@ jobs:
       - name: Install XML support
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-lxml
+          sudo apt-get install -y python3-lxml fonts-hosny-amiri libreoffice-writer poppler-utils
+          fc-cache -f
       - name: Install exact Lean version
         shell: bash
         run: |
@@ -53,11 +57,26 @@ jobs:
           assert data[:8]==b'\x89PNG\r\n\x1a\n'
           print({'cover_bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
           PY
+      - name: Apply classic Arabic book layout
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/apply_classic_book_layout.py scripts/check_classic_book_layout.py
+          python3 scripts/apply_classic_book_layout.py edits/r2-reviewed.docx /tmp/final-book/r2-classic.docx --report /tmp/final-book/classic-layout-application.json
+          python3 scripts/check_classic_book_layout.py /tmp/final-book/r2-classic.docx --report /tmp/final-book/classic-layout-verification.json
+          python3 scripts/apply_classic_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/r2-classic-second.docx --report /tmp/final-book/classic-layout-second-pass.json
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          a='/tmp/final-book/r2-classic.docx';b='/tmp/final-book/r2-classic-second.docx'
+          with ZipFile(a) as x,ZipFile(b) as y:
+              assert x.namelist()==y.namelist()
+              for n in x.namelist():assert x.read(n)==y.read(n),n
+          print('classic layout pass byte idempotent')
+          PY
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
           python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py
-          python3 scripts/apply_user_cover.py edits/r2-reviewed.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
+          python3 scripts/apply_user_cover.py /tmp/final-book/r2-classic.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-verification.json
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-cover-second.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-second-pass.json
           python3 - <<'PY'
@@ -90,6 +109,45 @@ jobs:
           python3 scripts/check_obligations_fitch_final.py /tmp/final-book/r2-reviewed.docx review/obligations-fitch-verification.json
           python3 scripts/check_chapter25_final_gate.py /tmp/final-book/r2-reviewed.docx --mapping review/book-renumbering-map.json --application-report review/book-numbering-application.json
           python3 scripts/check_chapter25_governing_repair.py /tmp/final-book/r2-reviewed.docx --mapping review/book-renumbering-map.json --application-report review/book-numbering-application.json
+      - name: Render and inspect final Word layout
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/final-book/render /tmp/final-book/render/pages
+          libreoffice --headless --convert-to pdf --outdir /tmp/final-book/render /tmp/final-book/r2-reviewed.docx
+          test -s /tmp/final-book/render/r2-reviewed.pdf
+          pages="$(pdfinfo /tmp/final-book/render/r2-reviewed.pdf | awk '/^Pages:/ {print $2}')"
+          test "$pages" -gt 10
+          pdftoppm -png -r 72 /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/pages/page >/dev/null 2>&1
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json,re,subprocess
+          d=Path('/tmp/final-book/render/pages')
+          imgs=sorted(d.glob('page-*.png'))
+          assert imgs
+          edge_hits=[]
+          for p in imgs:
+              im=Image.open(p).convert('L')
+              # Content may include the intended header rule but must not clip
+              # into the outermost two pixels on any edge.
+              pix=im.load();w,h=im.size
+              dark=0
+              for x in range(w):
+                  for y in (0,1,h-2,h-1):
+                      if pix[x,y] < 80: dark+=1
+              for y in range(h):
+                  for x in (0,1,w-2,w-1):
+                      if pix[x,y] < 80: dark+=1
+              if dark:edge_hits.append((p.name,dark))
+          assert not edge_hits,edge_hits[:20]
+          pdf='/tmp/final-book/render/r2-reviewed.pdf'
+          out=subprocess.check_output(['pdftotext','-layout',pdf,'-'],text=True,errors='ignore')
+          assert 'الفهرس التفصيلي' in out
+          assert ('التناقض' in out or 'التناقضات' in out)
+          result={'status':'verified','pages':len(imgs),'edge_clipping_pages':0,'pdf_bytes':Path(pdf).stat().st_size}
+          Path('/tmp/final-book/render-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(result)
+          PY
       - name: Build final audit
         run: |
           set -euo pipefail
@@ -103,6 +161,8 @@ jobs:
             'word_sha256':hashlib.sha256(doc.read_bytes()).hexdigest(),
             'word_bytes':doc.stat().st_size,
             'cover':cover,
+            'classic_layout':json.load(open('/tmp/final-book/classic-layout-verification.json',encoding='utf-8')),
+            'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
             'canonical_numbering_byte_stable_after_cover':True,
             'formal_check':'verified',
@@ -118,6 +178,8 @@ jobs:
           set -euo pipefail
           cp /tmp/final-book/r2-reviewed.docx edits/r2-reviewed.docx
           cp /tmp/final-book/user-cover-verification.json review/user-cover-verification.json
+          cp /tmp/final-book/classic-layout-verification.json review/classic-layout-verification.json
+          cp /tmp/final-book/render-verification.json review/final-render-verification.json
           cp /tmp/final-book/final-book-audit.json review/final-book-audit.json
           cat >> review/CONTINUATION.md <<'EOF'
 
@@ -127,9 +189,9 @@ jobs:
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/final-book-audit.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/user-cover-verification.json review/classic-layout-verification.json review/final-render-verification.json review/final-book-audit.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
-            git commit -m "Apply exact author cover and verify final book"
+            git commit -m "Apply classic Arabic layout exact cover and verify final book"
             for n in 1 2 3 4; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
               git fetch origin main
