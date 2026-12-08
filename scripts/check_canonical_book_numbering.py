@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from lxml import etree as E
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"\nXML="{http://www.w3.org/XML/1998/namespace}"
 
 def load(path):
     with Path(path).open(encoding="utf-8") as f:return [json.loads(x) for x in f if x.strip()]
@@ -26,7 +26,9 @@ def texts(docx):
 
 def structure(raw):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
-    for t in root.iter(W+"t"):t.text=""
+    for t in root.iter(W+"t"):
+        t.text=""
+        t.attrib.pop(XML+"space",None)
     for t in root.iter(M+"t"):pass
     return E.tostring(root)
 
