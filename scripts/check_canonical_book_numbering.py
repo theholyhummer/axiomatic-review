@@ -68,10 +68,12 @@ def main():
     assert bsteps==asteps,"local proof step numbering changed"
 
     sections=load(a.after_corpus/"sections.jsonl")
+    connection_count=len(set(mapping["series"]["connection"].values()))
+    assert connection_count>=79,connection_count
     expected={
       "preliminary":list(map(str,range(7))),
       "proposition":list(map(str,range(36))),
-      "connection":list(map(str,range(57))),
+      "connection":list(map(str,range(connection_count))),
       "paradox":list(map(str,range(6))),
       "dialectical_obligation":list(map(str,range(13))),
     }
