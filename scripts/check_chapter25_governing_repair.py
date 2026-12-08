@@ -16,8 +16,9 @@ W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 def txt(p):
     return "".join(t.text or "" for t in p.iter(W+"t")).strip()
 
-def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None):
+def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=None):
     mapping=json.loads(Path(mapping_path).read_text(encoding="utf-8")) if mapping_path else None
+    application=json.loads(Path(application_path).read_text(encoding="utf-8")) if application_path else None
     ts=targets()
     rows=[json.loads(x) for x in (ROOT/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if x]
     source={r["index"]:r for r in rows}
@@ -28,12 +29,12 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None):
     for n,item in ts.items():
         pid=item["para_id"]
         assert pid in by,(n,pid)
-        expected=canonical_expected(item["text"],mapping)
+        expected=canonical_expected(item["text"],mapping,application,source[n]["id"])
         assert txt(by[pid])==expected,(n,pid,txt(by[pid])[:180],expected[:180])
 
     for n,title in TITLES.items():
         pid=source[n]["para_id"]
-        expected_title=canonical_expected(title,mapping)
+        expected_title=canonical_expected(title,mapping,application,source[n]["id"])
         assert txt(by[pid])==expected_title,(n,expected_title,txt(by[pid]))
 
     objection_answers=[]
@@ -87,5 +88,6 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("docx",nargs="?",type=Path,default=ROOT/"edits/r2-reviewed.docx")
     ap.add_argument("--mapping",type=Path)
+    ap.add_argument("--application-report",type=Path)
     args=ap.parse_args()
-    check(args.docx,args.mapping)
+    check(args.docx,args.mapping,args.application_report)
