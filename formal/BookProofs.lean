@@ -24078,8 +24078,8 @@ theorem ontic_negation_follows_from_an_independent_exhaustiveness_bridge
     (bridge : Exists → Established)
     (notEstablished : ¬ Established) :
     ¬ Exists := by
-  intro exists
-  exact notEstablished (bridge exists)
+  intro hExists
+  exact notEstablished (bridge hExists)
 
 theorem mutual_restating_of_the_target_is_not_an_independent_bridge :
     ∃ Established Exists : Prop,
