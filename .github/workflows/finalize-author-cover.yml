@@ -17,6 +17,9 @@ on:
       - 'scripts/apply_intro_polish.py'
       - 'scripts/repair_inner_title_page.py'
       - 'scripts/check_inner_title_page.py'
+      - 'scripts/apply_ethics_connections.py'
+      - 'scripts/check_ethics_connections.py'
+      - 'review/ethics-connections.json'
       - 'review/intro-polish.json'
       - 'review/intro-word-candidates.json'
       - 'scripts/extract_corpus.py'
@@ -83,9 +86,11 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
-          python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
+          python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
+          python3 scripts/check_ethics_connections.py /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-verification.json
+          python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-ethics.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
           python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-verification.json
           cp /tmp/final-book/r2-classic.docx /tmp/final-book/r2-intro.docx
           python3 - <<'PY'
@@ -157,7 +162,7 @@ jobs:
           normalized=json.load(open('/tmp/final-book/whole-book-final-verification.json',encoding='utf-8'))
           cover=json.load(open('/tmp/final-book/user-cover-final-verification.json',encoding='utf-8'))
           assert layout['status']=='verified'
-          assert layout['detailed_toc_entries']==174
+          assert layout['detailed_toc_entries']==189
           assert normalized['status']=='verified'
           assert normalized['all_text_paragraphs_centered'] is True
           assert normalized['mixed_size_paragraphs']==0
@@ -168,9 +173,9 @@ jobs:
           assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
           assert applied['hierarchy']['H2']==8
-          assert applied['hierarchy']['H3']==47
-          assert applied['hierarchy']['UNIT']==113
-          assert applied['hierarchy']['UNIT_TITLE']==118
+          assert applied['hierarchy']['H3']==52
+          assert applied['hierarchy']['UNIT']==123
+          assert applied['hierarchy']['UNIT_TITLE']==128
           assert applied['hierarchy']['NOTE']==154
           assert cover['status']=='verified'
           result={
@@ -181,7 +186,7 @@ jobs:
             'table_geometry_preserved':normalized['table_geometry_preserved'],
             'fitch_table_text_paragraphs':normalized['fitch_table_text_paragraphs'],
             'inline_fitch_right_rails':normalized['inline_fitch_right_rails'],
-            'detailed_toc_entries':174,
+            'detailed_toc_entries':189,
             'visual_hierarchy':applied['hierarchy'],
             'body_page':'A4',
             'body_font':'Lotus Light',
@@ -209,8 +214,8 @@ jobs:
             'word_title_font':'A Jannat LT',
             'body_size_pt':12,
             'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},
-            'heading3_treatment':'47 semantic subheadings only with native side rules',
-            'detailed_toc_entries':174,
+            'heading3_treatment':'52 semantic subheadings only with native side rules',
+            'detailed_toc_entries':189,
             'all_book_text_alignment':'center',
             'mixed_size_paragraphs':0,
             'intro_body_uniform':True,
@@ -236,6 +241,7 @@ jobs:
             'cover':cover,
             'reference_layout':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8')),
             'fitch_restore':json.load(open('/tmp/final-book/fitch-restore.json',encoding='utf-8')),
+            'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
             'whole_book_normalization':json.load(open('/tmp/final-book/whole-book-normalization.json',encoding='utf-8')),
@@ -251,7 +257,7 @@ jobs:
             'all_book_text_centered':True,
             'mixed_size_paragraphs':0,
             'intro_body_uniform':True,
-            'detailed_toc_entries':174,
+            'detailed_toc_entries':189,
             'body_page':'A4',
             'cover_exact_source_sha256':'819765011efe5067c3c7123095c8fc7a72aa9235194c7aaa6410b9ae5530bd5e',
             'canonical_numbering_byte_stable_after_cover':True,
@@ -270,6 +276,7 @@ jobs:
           cp /tmp/final-book/user-cover-verification.json review/user-cover-verification.json
           cp /tmp/final-book/reference-layout-verification.json review/reference-layout-verification.json
           cp /tmp/final-book/fitch-restore.json review/fitch-restore-verification.json
+          cp /tmp/final-book/ethics-verification.json review/ethics-connections-verification.json
           cp /tmp/final-book/intro-discourse-verification.json review/intro-discourse-verification.json
           cp /tmp/final-book/inner-title-final-verification.json review/inner-title-page-verification.json
           cp /tmp/final-book/whole-book-normalization.json review/whole-book-normalization.json
@@ -281,11 +288,11 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واضيف باب الاخلاق بوصفه امتدادا لسلسلة الوصول من الوصل 47 الى56 في خمس جهات معرفية ووجودية وعلمية ومعيارية وعملية مع منع تحويل سقوط معرفة العقل الغيري الى نفي وجوده بلا مبدأ الاستيفاء المستقل واظهرت قضبان Fitch في كل الحوامل وكل الصفوف البرهانيه المرقمه الخارجه عنها مع بقاء النص والمراسي والرياضيات ثابتة
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/intro-discourse-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           if ! git diff --cached --quiet; then
             git commit -m "Normalize whole book centering typography and Fitch visibility"
             for n in 1 2 3 4; do
