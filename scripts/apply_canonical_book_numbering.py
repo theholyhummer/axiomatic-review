@@ -371,6 +371,11 @@ def main():
         if not row:continue
         loc=row["id"];t=row["text"]
         if oldid=="document:03210":
+            # Historical T12 is normalized to definition 13 on the first pass.
+            # Once canonical, leave the declaration byte-untouched.
+            canonical=re.match(r"\s*(?:التعريف|تعريف)\s*(?P<label>[0-9٠-٩۰-۹]+)\*?",t)
+            if canonical and norm_label(canonical.group("label"))==str(new):
+                continue
             mr=re.match(r"\s*ت\s*[١٢٣٤٥٦٧٨٩٠0-9]+\*?",t);assert mr,(oldid,t[:80])
             star="*" if "*" in mr.group() else ""
             add(loc,mr.start(),mr.end(),f"تعريف {ar(new)}{star}","global-definition-heading")
