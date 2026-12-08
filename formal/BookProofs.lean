@@ -23898,3 +23898,429 @@ theorem intrinsic_root_excludes_distinct_ground_not_itself :
 #print axioms intrinsic_root_excludes_distinct_ground_not_itself
 
 end WaslFasl.PropositionAudit.Q23IdentityBoundary
+namespace WaslFasl.EthicsRebuild
+
+inductive Rank where
+  | epistemic
+  | ontic
+  | practical
+  deriving DecidableEq
+
+/-- A cross-rank bridge is an explicit implication; rank transport is never
+hidden in the name of either endpoint. -/
+def Bridge (p q : Prop) : Prop := p → q
+
+def InstrumentalPolicy (goal action : Prop) : Prop := goal → action
+def ObjectiveObligation (action : Prop) : Prop := action
+
+theorem bridge_applies {p q : Prop} (h : Bridge p q) : p → q := h
+
+namespace W47
+
+theorem epistemic_truth_is_compatible_with_ontic_falsity :
+    ∃ Epistemic Ontic : Prop, Epistemic ∧ ¬ Ontic := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem practical_availability_is_compatible_with_epistemic_falsity :
+    ∃ Practical Epistemic : Prop, Practical ∧ ¬ Epistemic := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem ontic_truth_is_compatible_with_no_practical_preference :
+    ∃ Ontic Practical : Prop, Ontic ∧ ¬ Practical := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem transport_requires_the_stated_bridge {p q : Prop}
+    (source : p) (bridge : Bridge p q) : q :=
+  bridge source
+
+theorem coverage :
+    (∃ E O : Prop, E ∧ ¬ O) ∧
+    (∃ P E : Prop, P ∧ ¬ E) ∧
+    (∃ O P : Prop, O ∧ ¬ P) := by
+  exact ⟨epistemic_truth_is_compatible_with_ontic_falsity,
+    practical_availability_is_compatible_with_epistemic_falsity,
+    ontic_truth_is_compatible_with_no_practical_preference⟩
+
+end W47
+
+namespace W48
+
+theorem preparatory_input_is_compatible_with_no_epistemic_warrant :
+    ∃ SensoryInput Prepared Warrant : Prop,
+      SensoryInput ∧ Prepared ∧ ¬ Warrant := by
+  refine ⟨True, True, False, True.intro, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem practical_use_is_compatible_with_no_epistemic_warrant :
+    ∃ SensoryInput PracticalUse Warrant : Prop,
+      SensoryInput ∧ PracticalUse ∧ ¬ Warrant := by
+  refine ⟨True, True, False, True.intro, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem denied_warrant_blocks_direct_sensory_entailment
+    {Sensory Warrant : Prop}
+    (sensory : Sensory) (noWarrant : ¬ Warrant) :
+    ¬ (Sensory → Warrant) := by
+  intro direct
+  exact noWarrant (direct sensory)
+
+theorem coverage :
+    (∃ S P W : Prop, S ∧ P ∧ ¬ W) ∧
+    (∃ S U W : Prop, S ∧ U ∧ ¬ W) := by
+  exact ⟨preparatory_input_is_compatible_with_no_epistemic_warrant,
+    practical_use_is_compatible_with_no_epistemic_warrant⟩
+
+end W48
+
+namespace W49
+
+theorem operational_use_is_compatible_with_representational_falsity :
+    ∃ OperationallyUseful TrueRepresentation : Prop,
+      OperationallyUseful ∧ ¬ TrueRepresentation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem external_subject_is_compatible_with_no_empirical_warrant :
+    ∃ ExternalSubject EmpiricalWarrant : Prop,
+      ExternalSubject ∧ ¬ EmpiricalWarrant := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem success_needs_a_truth_bridge
+    {Success TrueRepresentation : Prop}
+    (success : Success)
+    (bridge : Success → TrueRepresentation) :
+    TrueRepresentation :=
+  bridge success
+
+theorem success_alone_does_not_force_truth :
+    ∃ Success TrueRepresentation : Prop,
+      Success ∧ ¬ TrueRepresentation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem coverage :
+    (∃ U T : Prop, U ∧ ¬ T) ∧
+    (∃ X W : Prop, X ∧ ¬ W) ∧
+    (∃ S T : Prop, S ∧ ¬ T) := by
+  exact ⟨operational_use_is_compatible_with_representational_falsity,
+    external_subject_is_compatible_with_no_empirical_warrant,
+    success_alone_does_not_force_truth⟩
+
+end W49
+
+namespace W50
+
+theorem exhaustive_routes_refute_other_mind_evidence
+    {Direct Rational Sign Evidence : Prop}
+    (exhaustive : Evidence → Direct ∨ Rational ∨ Sign)
+    (noDirect : ¬ Direct)
+    (noRational : ¬ Rational)
+    (noSign : ¬ Sign) :
+    ¬ Evidence := by
+  intro evidence
+  rcases exhaustive evidence with hd | hr | hs
+  · exact noDirect hd
+  · exact noRational hr
+  · exact noSign hs
+
+theorem reported_route_is_not_a_fourth_kind
+    {Direct Rational Sign Report : Prop}
+    (classification : Report → Direct ∨ Rational ∨ Sign)
+    (report : Report) :
+    Direct ∨ Rational ∨ Sign :=
+  classification report
+
+theorem concept_does_not_force_a_second_instance :
+    ∃ Mind : Type, Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
+  refine ⟨Unit, ⟨()⟩, ?_⟩
+  rintro ⟨a, b, h⟩
+  exact h (Subsingleton.elim a b)
+
+theorem coverage :
+    (∃ Mind : Type, Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b) :=
+  concept_does_not_force_a_second_instance
+
+end W50
+
+namespace W51
+
+/-- This is the governing blocker: lack of epistemic establishment is
+consistent with ontic truth.  Therefore epistemic solitude does not entail
+ontological solitude. -/
+theorem epistemic_failure_is_compatible_with_ontic_truth :
+    ∃ Established Exists : Prop, (¬ Established) ∧ Exists := by
+  refine ⟨False, True, ?_, True.intro⟩
+  intro h
+  exact h.elim
+
+theorem epistemic_failure_is_compatible_with_ontic_falsity :
+    ∃ Established Exists : Prop, (¬ Established) ∧ (¬ Exists) := by
+  refine ⟨False, False, ?_, ?_⟩
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+
+theorem ontic_negation_follows_from_an_independent_exhaustiveness_bridge
+    {Established Exists : Prop}
+    (bridge : Exists → Established)
+    (notEstablished : ¬ Established) :
+    ¬ Exists := by
+  intro exists
+  exact notEstablished (bridge exists)
+
+theorem mutual_restating_of_the_target_is_not_an_independent_bridge :
+    ∃ Established Exists : Prop,
+      (Exists → Established) ∧ (Established → Exists) ∧
+      (¬ Established) ∧ (¬ Exists) := by
+  refine ⟨False, False, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+
+theorem coverage :
+    (∃ E O : Prop, (¬ E) ∧ O) ∧
+    (∃ E O : Prop, (¬ E) ∧ (¬ O)) := by
+  exact ⟨epistemic_failure_is_compatible_with_ontic_truth,
+    epistemic_failure_is_compatible_with_ontic_falsity⟩
+
+end W51
+
+namespace W52
+
+theorem unestablished_evidence_blocks_established_subject
+    {SubjectEstablished EvidenceEstablished : Prop}
+    (subjectNeedsEvidence : SubjectEstablished → EvidenceEstablished)
+    (noEvidence : ¬ EvidenceEstablished) :
+    ¬ SubjectEstablished := by
+  intro subject
+  exact noEvidence (subjectNeedsEvidence subject)
+
+theorem mutual_validation_alone_does_not_establish_either_side :
+    ∃ SenseValid MindStructureKnown : Prop,
+      (SenseValid → MindStructureKnown) ∧
+      (MindStructureKnown → SenseValid) ∧
+      (¬ SenseValid) ∧ (¬ MindStructureKnown) := by
+  refine ⟨False, False, ?_, ?_, ?_, ?_⟩
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+  · intro h
+    exact h.elim
+
+theorem rational_self_study_is_logically_distinct_from_sensory_validation :
+    ∃ RationalStudy SensoryValidation : Prop,
+      RationalStudy ∧ ¬ SensoryValidation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem coverage :
+    (∃ V K : Prop, (V → K) ∧ (K → V) ∧ ¬ V ∧ ¬ K) ∧
+    (∃ R S : Prop, R ∧ ¬ S) := by
+  exact ⟨mutual_validation_alone_does_not_establish_either_side,
+    rational_self_study_is_logically_distinct_from_sensory_validation⟩
+
+end W52
+
+namespace W53
+
+theorem description_is_compatible_with_no_objective_obligation :
+    ∃ Description Obligation : Prop,
+      Description ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem same_description_is_compatible_with_objective_obligation :
+    ∃ Description Obligation : Prop,
+      Description ∧ Obligation := by
+  exact ⟨True, True, True.intro, True.intro⟩
+
+theorem normative_bridge_transports_description
+    {Description Obligation : Prop}
+    (description : Description)
+    (bridge : Description → Obligation) :
+    Obligation :=
+  bridge description
+
+theorem consistency_is_compatible_with_no_obligation :
+    ∃ Consistent Obligation : Prop, Consistent ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem goal_is_compatible_with_no_objective_obligation :
+    ∃ Goal Obligation : Prop, Goal ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem coverage :
+    (∃ D O : Prop, D ∧ ¬ O) ∧
+    (∃ D O : Prop, D ∧ O) ∧
+    (∃ C O : Prop, C ∧ ¬ O) := by
+  exact ⟨description_is_compatible_with_no_objective_obligation,
+    same_description_is_compatible_with_objective_obligation,
+    consistency_is_compatible_with_no_obligation⟩
+
+end W53
+
+namespace W54
+
+theorem universalizability_is_compatible_with_no_obligation :
+    ∃ Universalizable Obligation : Prop,
+      Universalizable ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem legal_validity_is_compatible_with_no_moral_obligation :
+    ∃ LegallyValid Obligation : Prop,
+      LegallyValid ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem self_interest_is_compatible_with_no_objective_obligation :
+    ∃ SelfInterest Obligation : Prop,
+      SelfInterest ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem self_preservation_condition_is_compatible_with_no_obligation :
+    ∃ PreservationCondition Obligation : Prop,
+      PreservationCondition ∧ ¬ Obligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem all_reviewed_candidates_can_hold_without_obligation :
+    ∃ Consistent Universalizable SelfInterest LegallyValid PreservationCondition Obligation : Prop,
+      Consistent ∧ Universalizable ∧ SelfInterest ∧ LegallyValid ∧
+      PreservationCondition ∧ ¬ Obligation := by
+  refine ⟨True, True, True, True, True, False,
+    True.intro, True.intro, True.intro, True.intro, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem coverage :
+    (∃ U O : Prop, U ∧ ¬ O) ∧
+    (∃ L O : Prop, L ∧ ¬ O) ∧
+    (∃ S O : Prop, S ∧ ¬ O) := by
+  exact ⟨universalizability_is_compatible_with_no_obligation,
+    legal_validity_is_compatible_with_no_moral_obligation,
+    self_interest_is_compatible_with_no_objective_obligation⟩
+
+end W54
+
+namespace W55
+
+theorem self_interest_policy_is_compatible_with_no_moral_obligation :
+    ∃ SelfInterestPolicy MoralObligation : Prop,
+      SelfInterestPolicy ∧ ¬ MoralObligation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem appearance_conditioned_policy_is_compatible_with_false_representation :
+    ∃ AppearancePolicy TrueRepresentation : Prop,
+      AppearancePolicy ∧ ¬ TrueRepresentation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem policy_use_does_not_make_utility_a_truth_criterion :
+    ∃ UsefulPolicy TrueRepresentation : Prop,
+      UsefulPolicy ∧ ¬ TrueRepresentation := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem instrumental_choice_is_conditional_on_the_adopted_goal
+    {Goal Choice : Prop}
+    (policy : Goal → Choice) :
+    Goal → Choice :=
+  policy
+
+theorem coverage :
+    (∃ P O : Prop, P ∧ ¬ O) ∧
+    (∃ P T : Prop, P ∧ ¬ T) := by
+  exact ⟨self_interest_policy_is_compatible_with_no_moral_obligation,
+    appearance_conditioned_policy_is_compatible_with_false_representation⟩
+
+end W55
+
+namespace W56
+
+theorem legal_relevance_is_compatible_with_no_terminal_moral_value :
+    ∃ LegallyRelevant TerminalMoralValue : Prop,
+      LegallyRelevant ∧ ¬ TerminalMoralValue := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem instrumental_consideration_of_others_is_compatible_with_no_terminal_value :
+    ∃ InstrumentallyConsidered TerminalValue : Prop,
+      InstrumentallyConsidered ∧ ¬ TerminalValue := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem external_reality_is_compatible_with_epistemic_solitude :
+    ∃ ExternalReality OtherMindEstablished : Prop,
+      ExternalReality ∧ ¬ OtherMindEstablished := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem practical_self_interest_is_compatible_with_nonpsychological_truth :
+    ∃ SelfInterestPolicy UtilityIsTruthCriterion : Prop,
+      SelfInterestPolicy ∧ ¬ UtilityIsTruthCriterion := by
+  refine ⟨True, False, True.intro, ?_⟩
+  intro h
+  exact h.elim
+
+theorem coverage :
+    (∃ L M : Prop, L ∧ ¬ M) ∧
+    (∃ I T : Prop, I ∧ ¬ T) ∧
+    (∃ X O : Prop, X ∧ ¬ O) := by
+  exact ⟨legal_relevance_is_compatible_with_no_terminal_moral_value,
+    instrumental_consideration_of_others_is_compatible_with_no_terminal_value,
+    external_reality_is_compatible_with_epistemic_solitude⟩
+
+end W56
+
+#print axioms W47.coverage
+#print axioms W48.coverage
+#print axioms W49.coverage
+#print axioms W50.coverage
+#print axioms W51.coverage
+#print axioms W52.coverage
+#print axioms W53.coverage
+#print axioms W54.coverage
+#print axioms W55.coverage
+#print axioms W56.coverage
+
+end WaslFasl.EthicsRebuild
