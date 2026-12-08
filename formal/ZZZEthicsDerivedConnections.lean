@@ -1,5 +1,6 @@
 import ZEthicsIntegration
 import W0FullPremiseRepair
+import Q5Q23InternalClosure
 import W28W32W35StrictClosure
 
 set_option warningAsError true
@@ -87,57 +88,48 @@ end C48
 
 namespace C49
 
-inductive EvidenceRoute
-  | direct
-  | pureReason
-  | sensory
-  | mixed
-  deriving DecidableEq
+theorem prior_final_move_exhaustive
+    (m : WaslFasl.InternalQ5Q23Closure.Q23.FinalMove) :
+    m = .subject ∨ m = .predicate ∨ m = .identity ∨ m = .implication :=
+  WaslFasl.InternalQ5Q23Closure.Q23.final_move_exhaustive m
 
-theorem route_exhaustive (r : EvidenceRoute) :
-    r = .direct ∨ r = .pureReason ∨ r = .sensory ∨ r = .mixed := by
-  cases r with
-  | direct => exact Or.inl rfl
-  | pureReason => exact Or.inr (Or.inl rfl)
-  | sensory => exact Or.inr (Or.inr (Or.inl rfl))
-  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
+theorem prior_exhaustive_audit_closes_completed_proof
+    {Proof : Type}
+    (audit : WaslFasl.InternalQ5Q23Closure.Q23.ExhaustiveAudit Proof)
+    (p : Proof) :
+    ¬ audit.establishesTarget p :=
+  WaslFasl.InternalQ5Q23Closure.Q23.exhaustive_audit_closes_all_completed_proofs audit p
 
-structure MediationProfile where
-  mediated : Bool
-  rationalMaterial : Bool
-  sensoryMaterial : Bool
-  materialWhenMediated :
-    mediated = true → rationalMaterial = true ∨ sensoryMaterial = true
-  noMaterialWhenDirect :
-    mediated = false → rationalMaterial = false ∧ sensoryMaterial = false
+theorem bare_appearance_does_not_establish_externality :
+    ¬ C48.BareAppearanceEntailsNaturalExternality :=
+  C48.bare_appearance_does_not_entail_natural_externality
 
-def routeOf (p : MediationProfile) : EvidenceRoute :=
-  if p.mediated then
-    if p.rationalMaterial then
-      if p.sensoryMaterial then .mixed else .pureReason
-    else .sensory
-  else .direct
+theorem sensory_occurrence_alone_does_not_establish_discrimination :
+    ∃ (sensePresent discriminatedMeaning : Bool → Prop),
+      sensePresent true ∧ ¬ discriminatedMeaning true :=
+  C48.sensory_occurrence_alone_does_not_entail_discrimination
 
-theorem mediated_profile_has_material
-    (p : MediationProfile) (h : p.mediated = true) :
-    p.rationalMaterial = true ∨ p.sensoryMaterial = true :=
-  p.materialWhenMediated h
+theorem practical_use_does_not_establish_justification :
+    ¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification :=
+  C48.practical_use_does_not_entail_justification
 
-theorem direct_profile_has_no_material
-    (p : MediationProfile) (h : p.mediated = false) :
-    p.rationalMaterial = false ∧ p.sensoryMaterial = false :=
-  p.noMaterialWhenDirect h
-
-theorem route_of_profile_exhaustive (p : MediationProfile) :
-    routeOf p = .direct ∨ routeOf p = .pureReason ∨
-    routeOf p = .sensory ∨ routeOf p = .mixed :=
-  route_exhaustive (routeOf p)
+theorem practical_success_does_not_establish_truth :
+    ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
+  C48.practical_success_does_not_entail_truth
 
 theorem mind_concept_alone_does_not_force_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
   refine ⟨Unit, ⟨()⟩, ?_⟩
   rintro ⟨a, b, different⟩
   exact different (Subsingleton.elim a b)
+
+theorem added_material_must_exclude_bare_counterexample
+    {W : Type} (bare added target : W → Prop)
+    (valid : C47.TransferValid (fun w => bare w ∧ added w) target)
+    {w : W} (bareHere : bare w) (targetFails : ¬ target w) :
+    ¬ added w := by
+  intro addedHere
+  exact targetFails (valid w ⟨bareHere, addedHere⟩)
 
 end C49
 
@@ -481,11 +473,15 @@ end C55
 #print axioms C48.practical_use_does_not_entail_justification
 #print axioms C48.practical_success_does_not_entail_truth
 
-#print axioms C49.route_exhaustive
-#print axioms C49.mediated_profile_has_material
-#print axioms C49.direct_profile_has_no_material
-#print axioms C49.route_of_profile_exhaustive
+#print axioms C49.prior_final_move_exhaustive
+#print axioms C49.prior_exhaustive_audit_closes_completed_proof
+#print axioms C49.bare_appearance_does_not_establish_externality
+#print axioms C49.sensory_occurrence_alone_does_not_establish_discrimination
+#print axioms C49.practical_use_does_not_establish_justification
+#print axioms C49.practical_success_does_not_establish_truth
 #print axioms C49.mind_concept_alone_does_not_force_plurality
+#print axioms C49.added_material_must_exclude_bare_counterexample
+
 #print axioms C50.complete_profile_is_injective
 #print axioms C50.distinct_centers_have_internal_differentiator
 #print axioms C50.presentation_difference_preserves_center
