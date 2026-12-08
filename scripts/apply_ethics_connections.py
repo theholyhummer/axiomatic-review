@@ -15,7 +15,7 @@ XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
-INTERNAL={'المسلمات','التعريفات','البرهان','ملحق الاعتراضات','ملحوظات وتنبيهات'}
+INTERNAL={'المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -111,18 +111,18 @@ def main():
                 preh=add(prefix+':prelude:h','تمهيد','Heading3');prelude_pids=[]
                 for i,q in enumerate(conn.get('prelude_paras',[]),1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
                 assert prelude_pids,(n,'empty prelude')
-                ah=add(prefix+':assumptions:h','المسلمات')
+                ah=add(prefix+':assumptions:h','المسلمات','Normal')
                 apids=[]
                 for i,m in enumerate(conn['assumptions'],1):apids.append(pid(add(f'{prefix}:a:{i}',m)))
-                dh=add(prefix+':definitions:h','التعريفات')
+                dh=add(prefix+':definitions:h','التعريفات','Normal')
                 dpids=[]
                 for i,d in enumerate(conn['definitions'],1):dpids.append(pid(add(f'{prefix}:d:{i}',d)))
-                ph=add(prefix+':proof:h','البرهان')
+                ph=add(prefix+':proof:h','البرهان','Normal')
                 proof_ps=[];ppids=[]
                 for row in conn['proof']:
                     p=add(f'{prefix}:proof:{row["n"]}',f"{ar(row['n'])} {row['text']}");proof_ps.append(p);ppids.append(pid(p))
                 rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in conn['fitch_scopes']],width)
-                oh=add(prefix+':objections:h','ملحق الاعتراضات')
+                oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
                 opids=[]
                 for i,o in enumerate(conn['objections'],1):
                     opids.append(pid(add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")))
@@ -131,7 +131,7 @@ def main():
                 cpids=[]
                 for i,q in enumerate(conn.get('clarification_paras',[]),1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
                 assert cpids,(n,'empty clarification')
-                nh=add(prefix+':notes:h','ملحوظات وتنبيهات')
+                nh=add(prefix+':notes:h','ملحوظات وتنبيهات','Normal')
                 npids=[]
                 for i,note in enumerate(conn.get('notes',[]),1):npids.append(pid(add(f'{prefix}:note:{i}',note)))
                 scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh),'prelude_pids':prelude_pids,
