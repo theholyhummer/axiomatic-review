@@ -9,7 +9,8 @@ from zipfile import ZipFile
 from lxml import etree as E
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"\nXML="{http://www.w3.org/XML/1998/namespace}"
+M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+XML="{http://www.w3.org/XML/1998/namespace}"
 
 def load(path):
     with Path(path).open(encoding="utf-8") as f:return [json.loads(x) for x in f if x.strip()]
