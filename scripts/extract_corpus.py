@@ -147,7 +147,12 @@ def assigned_block(paragraph, blocks):
 def decorative_layout_paragraph(paragraph):
     for sdt in paragraph.iterancestors(W + "sdt"):
         tag=sdt.find(W+"sdtPr/"+W+"tag")
-        if tag is not None and tag.get(W+"val")=="ClassicParadoxDiagram":
+        if tag is None:
+            continue
+        value=tag.get(W+"val")
+        if value=="ClassicParadoxDiagram":
+            return True
+        if value=="ClassicHeading3Rule" and paragraph.get(W14+"paraId") is None:
             return True
     return False
 
