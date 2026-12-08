@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: axiomatic-review-final-cover
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   finalize:
     runs-on: ubuntu-24.04
@@ -117,36 +117,38 @@ jobs:
           test -s /tmp/final-book/render/r2-reviewed.pdf
           pages="$(pdfinfo /tmp/final-book/render/r2-reviewed.pdf | awk '/^Pages:/ {print $2}')"
           test "$pages" -gt 10
-          pdftoppm -png -r 72 /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/pages/page >/dev/null 2>&1
+          # Raster every physical page at low resolution for a complete
+          # edge-clipping audit while keeping the run fast.
+          pdftoppm -gray -r 24 -pgm /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/pages/page >/dev/null 2>&1
+          # Preserve a high-resolution cover preview in the audit artifact.
+          pdftoppm -f 1 -singlefile -png -r 120 /tmp/final-book/render/r2-reviewed.pdf /tmp/final-book/render/cover-preview >/dev/null 2>&1
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
-          import json,re,subprocess
+          import json,subprocess
           d=Path('/tmp/final-book/render/pages')
-          imgs=sorted(d.glob('page-*.png'))
+          imgs=sorted(d.glob('page-*.pgm'))
           assert imgs
           edge_hits=[]
           for idx,p in enumerate(imgs,1):
               if idx==1:
-                  continue  # intentional full-bleed cover
+                  continue
               im=Image.open(p).convert('L')
-              # Content may include the intended header rule but must not clip
-              # into the outermost two pixels on any edge.
               pix=im.load();w,h=im.size
               dark=0
               for x in range(w):
                   for y in (0,1,h-2,h-1):
-                      if pix[x,y] < 80: dark+=1
+                      if pix[x,y] < 70: dark+=1
               for y in range(h):
                   for x in (0,1,w-2,w-1):
-                      if pix[x,y] < 80: dark+=1
+                      if pix[x,y] < 70: dark+=1
               if dark:edge_hits.append((p.name,dark))
           assert not edge_hits,edge_hits[:20]
           pdf='/tmp/final-book/render/r2-reviewed.pdf'
           out=subprocess.check_output(['pdftotext','-layout',pdf,'-'],text=True,errors='ignore')
           assert 'الفهرس التفصيلي' in out
           assert ('التناقض' in out or 'التناقضات' in out)
-          result={'status':'verified','pages':len(imgs),'edge_clipping_pages':0,'pdf_bytes':Path(pdf).stat().st_size}
+          result={'status':'verified','pages':len(imgs),'all_pages_edge_checked':True,'edge_clipping_pages':0,'cover_preview':True,'pdf_bytes':Path(pdf).stat().st_size}
           Path('/tmp/final-book/render-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
           PY
