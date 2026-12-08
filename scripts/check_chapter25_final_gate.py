@@ -3,7 +3,9 @@
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
-import json
+import json,re,argparse
+
+from apply_canonical_book_numbering import norm_label,ar
 
 from apply_chapter25_full_closure import OPENING, CORE, P5_WRONG_CONTEXT
 
@@ -42,7 +44,47 @@ THEOREMS=[
 def txt(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
 
-def check(path=ROOT/'edits/r2-reviewed.docx'):
+def canonical_expected(text,mapping):
+    if not mapping:
+        return text
+    edits=[]
+    num=r"(?:ناقص\\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)"
+    ordinal=r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)"
+    specs=[
+      ('preliminary',re.compile(rf"قبلي\\s*(?P<label>{num}|الانتقال)")),
+      ('proposition',re.compile(rf"(?:القضي[ةه]|قضي[ةه])\\s*(?P<label>{num})")),
+      ('connection',re.compile(rf"(?:الوصل|وصل)\\s*(?:/\\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\\s*)?(?P<label>{num})")),
+      ('dialectical_obligation',re.compile(rf"(?:إلزام|الزام|الإلزام|الالزام)\\s*(?P<label>[0-9٠-٩۰-۹]+)")),
+      ('paradox',re.compile(rf"(?:التناقض|تناقض)\\s+(?P<label>{ordinal}|[0-9٠-٩۰-۹]+)")),
+      ('proposition',re.compile(rf"(?<!\\w)ق\\s*(?P<label>{num})(?!\\w)")),
+    ]
+    for kind,pat in specs:
+        mp=mapping['series'][kind]
+        for m in pat.finditer(text):
+            old=norm_label(m.group('label'))
+            if old in mp:
+                edits.append((m.start('label'),m.end('label'),ar(mp[old])))
+    gd=mapping.get('global_definitions',{})
+    for m in re.finditer(rf"(?:التعريف|تعريف)\\s*(?P<label>{num})",text):
+        old=norm_label(m.group('label'))
+        if old in gd:
+            edits.append((m.start('label'),m.end('label'),ar(gd[old])))
+    th=mapping.get('preliminary_internal_theorems',{})
+    for m in re.finditer(rf"(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\\s*(?P<label>{ordinal}|{num})",text):
+        old=norm_label(m.group('label'))
+        if old in th:
+            edits.append((m.start('label'),m.end('label'),ar(th[old])))
+    # Chapter renumbering is textual and deterministic.
+    text=re.sub(r"(?:الباب|باب)\\s+(?:الثاني\\s+ونصف|[٢2]\\s*ونصف|[٢2]\\s*[.,٫]\\s*[٥5])",
+                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
+    text=re.sub(r"(?:الباب|باب)\\s+(?:الثالث|٣|3)(?![0-9٠-٩])",
+                lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الرابع",text)
+    for a,b,repl in sorted(set(edits),reverse=True):
+        text=text[:a]+repl+text[b:]
+    return text
+
+def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None):
+    mapping=json.loads(Path(mapping_path).read_text(encoding='utf-8')) if mapping_path else None
     rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
     source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'
             and not (P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1])}
@@ -57,7 +99,8 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
     for n,value in expected.items():
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
-        assert txt(by[pid])==value,(n,pid,txt(by[pid])[:180])
+        expected_value=canonical_expected(value,mapping)
+        assert txt(by[pid])==expected_value,(n,pid,txt(by[pid])[:180],expected_value[:180])
 
     objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
     assert len(objections)==307,len(objections)
@@ -131,6 +174,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
       'removed_wrong_context_paragraphs':len(removed),
       'borderless_parallel_tables':target_tables,
       'table_paragraph_ids':len(table_pids),
+      'canonical_numbering_projection':bool(mapping),
       'status':'verified'
     }
     (ROOT/'review/chapter25-final-gate-verification.json').write_text(
@@ -138,5 +182,8 @@ def check(path=ROOT/'edits/r2-reviewed.docx'):
     print('Verified chapter 2.5 final gate:',json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':
-    import sys
-    check(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'edits/r2-reviewed.docx')
+    ap=argparse.ArgumentParser()
+    ap.add_argument('docx',nargs='?',type=Path,default=ROOT/'edits/r2-reviewed.docx')
+    ap.add_argument('--mapping',type=Path)
+    args=ap.parse_args()
+    check(args.docx,args.mapping)
