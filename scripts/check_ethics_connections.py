@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 W=f.W;P=f.P;DOC='word/document.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch'
-INTERNAL_BASE={'المواد السابقة','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
+INTERNAL_BASE={'المواد السابقة','المسلمات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -67,15 +67,16 @@ def main():
                 block=flat[idx:nxt];bt=[txt(p) for p in block]
                 ordered=[]
                 if conn.get('prelude_paras'):ordered.append('تمهيد')
+                materials_heading=conn.get('materials_heading','المواد السابقة')
                 definition_heading=conn.get('definitions_heading','التعريفات')
-                ordered+=['المواد السابقة',definition_heading,'البرهان','ملحق اعتراضات']
+                ordered+=[materials_heading,definition_heading,'البرهان','ملحق اعتراضات']
                 if conn.get('clarification_paras'):ordered.append('إشارة - توضيح')
                 ordered.append('ملحوظات وتنبيهات')
                 pos=[bt.index(x) for x in ordered]
                 assert pos==sorted(pos),(n,pos,ordered)
                 unit=next(p for p in block if txt(p)==heading);title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3'
-                for h in (INTERNAL_BASE | {definition_heading}):
+                for h in (INTERNAL_BASE | {materials_heading,definition_heading}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
@@ -89,9 +90,19 @@ def main():
                     assert bt.count(rendered)==1,(n,row['n'])
                     p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
                     if n in {47,48,49}:
+                        assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب)\\s*[٠-٩0-9]|C[0-9]|W[0-9]',row['text']),(n,row['n'],'external citation inside proof')
                         assert row['text'].rstrip().endswith(')') and '(' in row['text'], (n,row['n'],'support must be terminal and parenthesized')
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
+                if n in {47,48,49}:
+                    assert materials_heading=='المسلمات',(n,'materials heading')
+                    assert definition_heading=='التعريفات',(n,'definitions heading')
+                    assert all(re.match(r'^م[٠-٩]+\\s',x) for x in conn['materials']),(n,'unnumbered assumption')
+                    assert all(re.match(r'^ت[٠-٩]+\\s',x) for x in conn['definitions']),(n,'unnumbered definition')
+                    assert not any(re.search(r'(نعتمد|المواد السابقة|ثبت سابقا|استنادا الى|بالاستناد)',x) for x in conn.get('prelude_paras',[])),(n,'dependency language in prelude')
+                    for obj in conn['objections']:
+                        assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب)\\s*[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')
+                        assert obj['reply'].rstrip().endswith(')') and '(' in obj['reply'],(n,obj['label'],'reply support must be local and terminal')
                 declared_starts={a0 for a0,_ in conn['fitch_scopes']}
                 textual_starts={row['n'] for row in conn['proof'] if row['text'].startswith('لنفرض')}
                 assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)

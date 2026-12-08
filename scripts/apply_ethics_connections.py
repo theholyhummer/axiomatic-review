@@ -15,7 +15,7 @@ XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
-INTERNAL={'المواد السابقة','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
+INTERNAL={'المواد السابقة','المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -115,7 +115,8 @@ def main():
                 if preludes:
                     preh=add(prefix+':prelude:h','تمهيد','Heading3')
                     for i,q in enumerate(preludes,1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
-                ah=add(prefix+':materials:h','المواد السابقة','Normal')
+                materials_heading=conn.get('materials_heading','المواد السابقة')
+                ah=add(prefix+':materials:h',materials_heading,'Normal')
                 apids=[]
                 for i,m in enumerate(conn['materials'],1):apids.append(pid(add(f'{prefix}:material:{i}',m)))
                 definition_heading=conn.get('definitions_heading','التعريفات')

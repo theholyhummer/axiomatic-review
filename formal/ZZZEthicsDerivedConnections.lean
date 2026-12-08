@@ -1,6 +1,5 @@
 import ZEthicsIntegration
 import W0FullPremiseRepair
-import Q5Q23InternalClosure
 import W28W32W35StrictClosure
 
 set_option warningAsError true
@@ -12,19 +11,23 @@ namespace C47
 def TransferValid {W : Type} (materials conclusion : W → Prop) : Prop :=
   ∀ w, materials w → conclusion w
 
+def Counterexample {W : Type} (materials conclusion : W → Prop) : Prop :=
+  ∃ w, materials w ∧ ¬ conclusion w
+
 theorem valid_transfer_has_no_counterexample
     {W : Type} (materials conclusion : W → Prop)
     (h : TransferValid materials conclusion) :
-    ¬ ∃ w, materials w ∧ ¬ conclusion w := by
+    ¬ Counterexample materials conclusion := by
   rintro ⟨w, hm, hn⟩
   exact hn (h w hm)
 
 theorem counterexample_refutes_transfer
     {W : Type} (materials conclusion : W → Prop)
-    {w : W} (hm : materials w) (hn : ¬ conclusion w) :
+    (h : Counterexample materials conclusion) :
     ¬ TransferValid materials conclusion := by
-  intro h
-  exact hn (h w hm)
+  intro valid
+  obtain ⟨w, hm, hn⟩ := h
+  exact hn (valid w hm)
 
 theorem identity_transfer
     {W : Type} (claim : W → Prop) :
@@ -38,6 +41,14 @@ theorem strengthened_material_can_close_transfer
     TransferValid (fun w => materials w ∧ added w) conclusion := by
   intro w hm
   exact h w hm.1 hm.2
+
+theorem added_material_must_exclude_counterexample
+    {W : Type} (materials added conclusion : W → Prop)
+    (valid : TransferValid (fun w => materials w ∧ added w) conclusion)
+    {w : W} (hm : materials w) (hn : ¬ conclusion w) :
+    ¬ added w := by
+  intro ha
+  exact hn (valid w ⟨hm, ha⟩)
 
 end C47
 
@@ -84,52 +95,62 @@ theorem practical_success_does_not_entail_truth :
     ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
   WaslFasl.W35FullPremiseRepair.practical_success_does_not_entail_theoretical_truth
 
+def DeterminedBy {W S A : Type} (sense : W → S) (added : W → A) : Prop :=
+  ∀ x y, sense x = sense y → added x = added y
+
+theorem dependent_processing_preserves_equal_input
+    {W S P : Type} (sense : W → S) (process : S → P)
+    {x y : W} (same : sense x = sense y) :
+    process (sense x) = process (sense y) :=
+  congrArg process same
+
+theorem independent_material_refutes_determination
+    {W S A : Type} (sense : W → S) (added : W → A)
+    {x y : W} (sameSense : sense x = sense y)
+    (differentAdded : added x ≠ added y) :
+    ¬ DeterminedBy sense added := by
+  intro h
+  exact differentAdded (h x y sameSense)
+
 end C48
 
 namespace C49
 
-theorem prior_final_move_exhaustive
-    (m : WaslFasl.InternalQ5Q23Closure.Q23.FinalMove) :
-    m = .subject ∨ m = .predicate ∨ m = .identity ∨ m = .implication :=
-  WaslFasl.InternalQ5Q23Closure.Q23.final_move_exhaustive m
+inductive EvidenceRoute
+  | direct
+  | sensory
+  | nonSensory
+  | mixed
+  deriving DecidableEq
 
-theorem prior_exhaustive_audit_closes_completed_proof
-    {Proof : Type}
-    (audit : WaslFasl.InternalQ5Q23Closure.Q23.ExhaustiveAudit Proof)
-    (p : Proof) :
-    ¬ audit.establishesTarget p :=
-  WaslFasl.InternalQ5Q23Closure.Q23.exhaustive_audit_closes_all_completed_proofs audit p
+def routeOfPremises (xs : List Bool) : EvidenceRoute :=
+  match xs with
+  | [] => .direct
+  | _ =>
+      if xs.all (fun x => x) then .sensory
+      else if xs.all (fun x => !x) then .nonSensory
+      else .mixed
 
-theorem bare_appearance_does_not_establish_externality :
-    ¬ C48.BareAppearanceEntailsNaturalExternality :=
-  C48.bare_appearance_does_not_entail_natural_externality
+theorem route_of_premises_exhaustive (xs : List Bool) :
+    routeOfPremises xs = .direct ∨
+    routeOfPremises xs = .sensory ∨
+    routeOfPremises xs = .nonSensory ∨
+    routeOfPremises xs = .mixed := by
+  cases h : routeOfPremises xs with
+  | direct => exact Or.inl h
+  | sensory => exact Or.inr (Or.inl h)
+  | nonSensory => exact Or.inr (Or.inr (Or.inl h))
+  | mixed => exact Or.inr (Or.inr (Or.inr h))
 
-theorem sensory_occurrence_alone_does_not_establish_discrimination :
-    ∃ (sensePresent discriminatedMeaning : Bool → Prop),
-      sensePresent true ∧ ¬ discriminatedMeaning true :=
-  C48.sensory_occurrence_alone_does_not_entail_discrimination
-
-theorem practical_use_does_not_establish_justification :
-    ¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification :=
-  C48.practical_use_does_not_entail_justification
-
-theorem practical_success_does_not_establish_truth :
-    ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
-  C48.practical_success_does_not_entail_truth
+theorem empty_premises_are_direct :
+    routeOfPremises [] = .direct := by
+  rfl
 
 theorem mind_concept_alone_does_not_force_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
   refine ⟨Unit, ⟨()⟩, ?_⟩
   rintro ⟨a, b, different⟩
   exact different (Subsingleton.elim a b)
-
-theorem added_material_must_exclude_bare_counterexample
-    {W : Type} (bare added target : W → Prop)
-    (valid : C47.TransferValid (fun w => bare w ∧ added w) target)
-    {w : W} (bareHere : bare w) (targetFails : ¬ target w) :
-    ¬ added w := by
-  intro addedHere
-  exact targetFails (valid w ⟨bareHere, addedHere⟩)
 
 end C49
 
@@ -465,6 +486,7 @@ end C55
 #print axioms C47.counterexample_refutes_transfer
 #print axioms C47.identity_transfer
 #print axioms C47.strengthened_material_can_close_transfer
+#print axioms C47.added_material_must_exclude_counterexample
 #print axioms C48.bare_appearance_does_not_entail_natural_externality
 #print axioms C48.true_appearance_external_reference_uses_prior_criterion
 #print axioms C48.sensory_role_is_not_intellectual_appearance
@@ -472,15 +494,11 @@ end C55
 #print axioms C48.sensory_occurrence_alone_does_not_entail_discrimination
 #print axioms C48.practical_use_does_not_entail_justification
 #print axioms C48.practical_success_does_not_entail_truth
-
-#print axioms C49.prior_final_move_exhaustive
-#print axioms C49.prior_exhaustive_audit_closes_completed_proof
-#print axioms C49.bare_appearance_does_not_establish_externality
-#print axioms C49.sensory_occurrence_alone_does_not_establish_discrimination
-#print axioms C49.practical_use_does_not_establish_justification
-#print axioms C49.practical_success_does_not_establish_truth
+#print axioms C48.dependent_processing_preserves_equal_input
+#print axioms C48.independent_material_refutes_determination
+#print axioms C49.route_of_premises_exhaustive
+#print axioms C49.empty_premises_are_direct
 #print axioms C49.mind_concept_alone_does_not_force_plurality
-#print axioms C49.added_material_must_exclude_bare_counterexample
 
 #print axioms C50.complete_profile_is_injective
 #print axioms C50.distinct_centers_have_internal_differentiator
