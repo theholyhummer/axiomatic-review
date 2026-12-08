@@ -76,7 +76,7 @@ def main():
                 assert pos==sorted(pos),(n,pos,ordered)
                 unit=next(p for p in block if txt(p)==heading);title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3'
-                for h in (INTERNAL_BASE | {materials_heading,definition_heading}):
+                for h in ({materials_heading,definition_heading,'البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
