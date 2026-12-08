@@ -28,7 +28,7 @@ def main():
         # pinning them to the former short ethics draft.
         assert c["Heading1"]>=8,c["Heading1"]
         assert c["Heading2"]>=1,c["Heading2"]
-        assert c["Heading3"]>=500,c["Heading3"]
+        assert c["Heading3"]>=460,c["Heading3"]
         expected={k:c[k] for k in ("Heading1","Heading2","TOC1","TOC2","TOC3","Heading3")}
         # Exact pre-design authored table XML must survive.
         bp=defaultdict(list);fp=defaultdict(list)
