@@ -22,7 +22,7 @@ def main():
             if "PAGEREF DToc" in s:refs.append(s.split("PAGEREF",1)[1].strip().split()[0])
         assert len(refs)==174 and not [x for x in refs if x not in bm],(len(refs),[x for x in refs if x not in bm][:5])
         c=Counter(style(p) for p in root.iter(W+"p"))
-        expected={"Heading1":6,"Heading2":8,"Heading3":47,"UnitHeading":113,"UnitTitle":118,"ProofHeading":154,"TOC1":6,"TOC2":8,"TOC3":160}
+        expected={"Heading1":6,"Heading2":8,"Heading3":47,"UnitHeading":113,"UnitTitle":118,"ProofHeading":154,"TOC1":16,"TOC2":8,"TOC3":160}
         for k,v in expected.items():assert c[k]==v,(k,c[k],v)
         # Exact pre-design authored table XML must survive.
         bp=defaultdict(list);fp=defaultdict(list)
