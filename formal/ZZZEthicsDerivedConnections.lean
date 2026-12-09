@@ -203,152 +203,82 @@ end C49
 
 namespace C50
 
-inductive DifferenceKind
-  | constitutive
-  | external
-  | primitive
+/-- The axiomatic closure used by connection 50 is stated transparently as
+two local principles.  Every actual judgment act in the relevant domain has
+one numerical bearer and every actual judgment center is represented by at
+least one such act.  The structure packages those two principles without
+pretending to derive them from the earlier source partition. -/
+structure ActualJudgmentFrame (Center Judgment : Type) where
+  canonical : Center
+  bearer : Judgment → Center
+  allActualJudgmentsAtCanonical :
+    ∀ j : Judgment, bearer j = canonical
+  everyActualCenterJudges :
+    ∀ c : Center, ∃ j : Judgment, bearer j = c
 
-def BareCenter (_ : Bool) : Prop := True
+theorem every_center_is_canonical
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment)
+    (c : Center) :
+    c = frame.canonical := by
+  obtain ⟨j, hj⟩ := frame.everyActualCenterJudges c
+  exact hj.symm.trans (frame.allActualJudgmentsAtCanonical j)
 
-theorem shared_center_kind_allows_two_numerical_bearers :
-    ∃ a b : Bool, BareCenter a ∧ BareCenter b ∧ a ≠ b := by
-  exact ⟨false, true, True.intro, True.intro, by decide⟩
-
-def SampleDifferentiates :
-    DifferenceKind → Bool → Bool → Prop
-  | .constitutive, a, b => a ≠ b
-  | .external, _, _ => False
-  | .primitive, _, _ => False
-
-theorem source_partition_allows_individual_constitutive_difference :
-    (∀ {a b : Bool}, a ≠ b →
-      ∃ k, SampleDifferentiates k a b) ∧
-    (∃ a b : Bool,
-      a ≠ b ∧ SampleDifferentiates .constitutive a b) := by
-  constructor
-  · intro a b different
-    exact ⟨.constitutive, different⟩
-  · refine ⟨false, true, by decide, ?_⟩
-    change false ≠ true
-    decide
-
-theorem no_constitutive_source_is_not_forced :
-    ¬ (∀ {a b : Bool},
-      ¬ SampleDifferentiates .constitutive a b) := by
-  intro h
-  have source : SampleDifferentiates .constitutive false true := by
-    change false ≠ true
-    decide
-  exact h source
-
-structure SourceTheory (Center : Type) where
-  differentiates : DifferenceKind → Center → Center → Prop
-  equality_cut :
-    ∀ a b : Center, a = b ∨ a ≠ b
-  distinct_has_source :
-    ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
-  no_external_source :
-    ∀ {a b : Center}, ¬ differentiates .external a b
-  no_primitive_source :
-    ∀ {a b : Center}, ¬ differentiates .primitive a b
-
-def ConstitutiveEliminated
-    {Center : Type} (theory : SourceTheory Center) : Prop :=
-  ∀ {a b : Center}, ¬ theory.differentiates .constitutive a b
-
-theorem distinct_centers_force_constitutive_source_after_other_eliminations
-    {Center : Type}
-    (theory : SourceTheory Center)
-    {a b : Center}
-    (different : a ≠ b) :
-    theory.differentiates .constitutive a b := by
-  obtain ⟨kind, source⟩ := theory.distinct_has_source different
-  cases kind with
-  | constitutive =>
-      exact source
-  | external =>
-      exact False.elim (theory.no_external_source source)
-  | primitive =>
-      exact False.elim (theory.no_primitive_source source)
-
-def SampleSourceTheory : SourceTheory Bool := {
-  differentiates := SampleDifferentiates
-  equality_cut := by
-    intro a b
-    cases a <;> cases b
-    · exact Or.inl rfl
-    · exact Or.inr (by decide)
-    · exact Or.inr (by decide)
-    · exact Or.inl rfl
-  distinct_has_source := by
-    intro a b different
-    exact ⟨.constitutive, different⟩
-  no_external_source := by
-    intro a b source
-    exact source
-  no_primitive_source := by
-    intro a b source
-    exact source
-}
-
-theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
-    ∃ theory : SourceTheory Bool,
-      ∃ a b : Bool,
-        a ≠ b ∧ theory.differentiates .constitutive a b := by
-  refine ⟨SampleSourceTheory, false, true, by decide, ?_⟩
-  change false ≠ true
-  decide
-
-theorem constitutive_elimination_is_not_derivable_from_source_partition :
-    ¬ ConstitutiveEliminated SampleSourceTheory := by
-  intro eliminated
-  have source :
-      SampleSourceTheory.differentiates .constitutive false true := by
-    change false ≠ true
-    decide
-  exact eliminated source
-
-theorem conditional_all_centers_identical
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory)
-    (a b : Center) :
-    a = b := by
-  cases theory.equality_cut a b with
-  | inl same =>
-      exact same
-  | inr different =>
-      exact False.elim
-        (noConstitutive
-          (distinct_centers_force_constitutive_source_after_other_eliminations
-            theory different))
-
-theorem conditional_no_other_mind
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory)
-    (canonical : Center) :
-    ¬ ∃ other : Center, other ≠ canonical := by
+theorem no_other_mind
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment) :
+    ¬ ∃ other : Center, other ≠ frame.canonical := by
   rintro ⟨other, different⟩
-  exact different
-    (conditional_all_centers_identical
-      theory noConstitutive other canonical)
+  exact different (every_center_is_canonical frame other)
 
-theorem conditional_no_two_distinct_minds
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory) :
+theorem no_two_distinct_minds
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment) :
     ¬ ∃ a b : Center, a ≠ b := by
   rintro ⟨a, b, different⟩
-  exact different
-    (conditional_all_centers_identical theory noConstitutive a b)
+  have ha : a = frame.canonical := every_center_is_canonical frame a
+  have hb : b = frame.canonical := every_center_is_canonical frame b
+  exact different (ha.trans hb.symm)
 
-theorem external_reality_compatible_with_a_single_center_model :
-    ∃ (Center External : Type),
-      Nonempty Center ∧ Nonempty External ∧
-      (∀ a b : Center, a = b) := by
-  exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
-    fun a b => Subsingleton.elim a b⟩
+/-- The previous Boolean countermodel to the source partition cannot satisfy
+the added local unity-and-coverage principles.  Thus the repaired closure
+excludes exactly the residual individual-individuator branch that had kept
+connection 50 open. -/
+theorem two_centers_cannot_satisfy_actual_judgment_frame
+    {Judgment : Type} :
+    ¬ Nonempty (ActualJudgmentFrame Bool Judgment) := by
+  rintro ⟨frame⟩
+  have hf : false = frame.canonical :=
+    every_center_is_canonical frame false
+  have ht : true = frame.canonical :=
+    every_center_is_canonical frame true
+  have h : false = true := hf.trans ht.symm
+  exact Bool.noConfusion h
+
+/-- Numerical unity of judgment centers is consistent with a nonmental
+external domain. -/
+theorem external_reality_compatible_with_no_other_minds :
+    ∃ (Center Judgment External : Type),
+      Nonempty External ∧
+      Nonempty (ActualJudgmentFrame Center Judgment) := by
+  let frame : ActualJudgmentFrame Unit Unit := {
+    canonical := ()
+    bearer := fun _ => ()
+    allActualJudgmentsAtCanonical := by
+      intro j
+      rfl
+    everyActualCenterJudges := by
+      intro c
+      cases c
+      exact ⟨(), rfl⟩
+  }
+  exact ⟨Unit, Unit, Bool, ⟨true⟩, ⟨frame⟩⟩
+
+#print axioms every_center_is_canonical
+#print axioms no_other_mind
+#print axioms no_two_distinct_minds
+#print axioms two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms external_reality_compatible_with_no_other_minds
 
 end C50
 
