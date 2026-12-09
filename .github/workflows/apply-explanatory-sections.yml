@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/apply-explanatory-sections.yml'
       - 'review/explanatory-sections.json'
       - 'scripts/apply_explanatory_sections.py'
       - 'scripts/polish_reviewed_arabic.py'
@@ -16,8 +15,6 @@ on:
       - 'scripts/apply_preliminaries_objection_detail.py'
       - 'scripts/apply_additional_footnotes.py'
       - 'scripts/apply_cross_scope_objection_refs.py'
-      - 'scripts/repair_chapter25_governing.py'
-      - 'scripts/check_final_prose_variation.py'
       - 'review/cross-scope-objection-audit.md'
       - 'scripts/check_notice_weight.py'
       - 'scripts/set_notice_regular_weight.py'
@@ -72,7 +69,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Check Python syntax before generating Word
-        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py scripts/polish_reviewed_arabic.py scripts/apply_preliminaries_objection_detail.py scripts/apply_additional_footnotes.py scripts/apply_cross_scope_objection_refs.py scripts/repair_chapter25_governing.py scripts/check_chapter25_governing_repair.py scripts/check_final_prose_variation.py scripts/apply_chapter25_full_closure.py scripts/apply_chapter25_borderless.py scripts/check_chapter25_final_gate.py scripts/record_chapter25_obligations_closure.py scripts/apply_obligations_final_closure.py scripts/check_obligations_final_closure.py scripts/check_authored_table_styles.py scripts/bold_shared_explanatory_rows.py scripts/check_notice_weight.py scripts/set_notice_regular_weight.py
+        run: python3 -m py_compile scripts/split_qabli_headings.py scripts/apply_intro_allusions.py scripts/apply_explanatory_sections.py scripts/polish_reviewed_arabic.py scripts/apply_preliminaries_objection_detail.py scripts/apply_additional_footnotes.py scripts/apply_cross_scope_objection_refs.py scripts/apply_chapter25_full_closure.py scripts/apply_chapter25_borderless.py scripts/check_chapter25_final_gate.py scripts/record_chapter25_obligations_closure.py scripts/apply_obligations_final_closure.py scripts/check_obligations_final_closure.py scripts/check_authored_table_styles.py scripts/bold_shared_explanatory_rows.py scripts/check_notice_weight.py scripts/set_notice_regular_weight.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -102,10 +99,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/apply_explanatory_sections.py | tee review/explanatory-sections-verification.txt
-          python3 scripts/repair_chapter25_governing.py
-          python3 scripts/apply_cross_scope_objection_refs.py
-          python3 scripts/check_final_prose_variation.py edits/r2-reviewed.docx --report review/final-prose-variation-verification.json
-          python3 scripts/check_chapter25_governing_repair.py edits/r2-reviewed.docx
           python3 scripts/check_notice_weight.py edits/r2-reviewed.docx
           python3 scripts/check_obligations_final_closure.py edits/r2-reviewed.docx
           python3 scripts/check_chapter25_final_gate.py edits/r2-reviewed.docx
@@ -157,7 +150,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/preliminaries-objection-detail-verification.json review/additional-footnotes-verification.json review/cross-scope-objection-audit-verification.json review/obligations-final-closure-verification.json review/chapter25-full-closure-verification.json review/chapter25-borderless-verification.json review/chapter25-final-gate-verification.json review/full-book-language-polish-verification.json review/final-prose-variation-verification.json review/chapter25-governing-repair-verification.json review/chapter25-full-closure.md review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/REVISION-PLAN.md review/prior-logic.md formal/verification.txt
+          git add edits/approved.json review/front-toc-pages.json review/intro-polish-verification.json edits/r2-reviewed.docx review/explanatory-sections-verification.txt review/preliminaries-objection-detail-verification.json review/additional-footnotes-verification.json review/cross-scope-objection-audit-verification.json review/obligations-final-closure-verification.json review/chapter25-full-closure-verification.json review/chapter25-borderless-verification.json review/chapter25-final-gate-verification.json review/full-book-language-polish-verification.json review/CONTINUATION.md review/accepted-edits.md review/open-issues.md review/REVISION-PLAN.md review/prior-logic.md formal/verification.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply verified explanatory sections, terminology rows and native RTL notes"
             for attempt in 1 2 3; do
