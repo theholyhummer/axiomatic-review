@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 W=f.W;P=f.P
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 XML='{http://www.w3.org/XML/1998/namespace}'
-DOC='word/document.xml'
+DOC='word/document.xml';FN='word/footnotes.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
 INTERNAL={'المواد السابقة','المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
@@ -49,6 +49,21 @@ def paragraph(text,pid_value,style='Normal'):
     if text[:1].isspace() or text[-1:].isspace():t.set(XML+'space','preserve')
     t.text=text
     return p
+
+def add_footnote_ref(p,nid):
+    r=f.sub(p,'r');rp=f.sub(r,'rPr');f.sub(rp,'rStyle',val='FootnoteReference');f.sub(rp,'rtl',val=1)
+    f.sub(r,'footnoteReference',id=str(nid))
+
+def make_footnote(nid,para_id,text):
+    n=E.Element(W+'footnote',{W+'id':str(nid)})
+    p=E.SubElement(n,W+'p',{P:para_id,W14+'textId':'77777777'})
+    pr=f.sub(p,'pPr');f.sub(pr,'pStyle',val='FootnoteText');f.sub(pr,'bidi',val=1);f.sub(pr,'jc',val='right')
+    f.sub(pr,'spacing',before=0,after=40,line=240,lineRule='auto');f.order(pr,f.PO)
+    r0=f.sub(p,'r');rp0=f.sub(r0,'rPr');f.sub(rp0,'rStyle',val='FootnoteReference');f.sub(rp0,'rtl',val=1);f.sub(r0,'footnoteRef')
+    r=f.sub(p,'r');rp=f.sub(r,'rPr');f.sub(rp,'rFonts',ascii='Traditional Arabic',hAnsi='Traditional Arabic',cs='Traditional Arabic')
+    f.sub(rp,'b',val=0);f.sub(rp,'bCs',val=0);f.sub(rp,'sz',val=24);f.sub(rp,'szCs',val=24);f.sub(rp,'rtl',val=1)
+    t=f.sub(r,'t');t.text=text
+    return n
 
 def active_edges(c):
     b=c.find(W+'tcPr/'+W+'tcBorders')
@@ -93,14 +108,38 @@ def main():
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');children=list(body)
+        assert FN in z.namelist(),FN
+        fnroot=E.fromstring(z.read(FN),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        for old in list(fnroot.findall(W+'footnote')):
+            oid=int(old.get(W+'id'))
+            if 47000 <= oid < 47100:fnroot.remove(old)
         chapter=next(x for x in children if pid(x)==CHAPTER_PID);subtitle=next(x for x in children if pid(x)==SUBTITLE_PID);terminal=next(x for x in children if pid(x)==END_PID)
         ci,si,ei=body.index(chapter),body.index(subtitle),body.index(terminal);assert ci<si<ei
         for x in list(body)[si+1:ei]:body.remove(x)
-        used={p.get(P) for p in root.iter(W+'p') if p.get(P)}
+        used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
+        next_note=47000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
+        def note(p,key,text):
+            nonlocal next_note
+            assert next_note<47100
+            nid=next_note;next_note+=1
+            npid=stable_pid('ethics:footnote:'+key,used)
+            add_footnote_ref(p,nid);fnroot.append(make_footnote(nid,npid,text))
+            footnote_records.append({'id':nid,'para_id':npid,'anchor_pid':pid(p),'key':key,'text':text})
+        def render_guidance(prefix,items,placement):
+            out=[]
+            for gi,g in enumerate([x for x in items if x.get('placement')==placement],1):
+                h=add(f'{prefix}:guidance:{placement}:{gi}:h',g['title'],'Heading3')
+                ps=[]
+                for pi,q in enumerate(g.get('paras',[]),1):
+                    p=add(f'{prefix}:guidance:{placement}:{gi}:{pi}',q);ps.append(p)
+                    for fi,ft in enumerate(g.get('footnotes',[]),1):
+                        if int(ft.get('paragraph',0))==pi:note(p,f'{prefix}:{g["id"]}:{pi}:{fi}',ft['text'])
+                out.append({'id':g['id'],'title':g['title'],'heading_pid':pid(h),'paragraph_pids':[pid(p) for p in ps]})
+            return out
         add('ethics:intro:h',spec.get('chapter_intro_title','المقدمة لباب الاخلاق'),'Heading2')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_paras,('missing ethics chapter introduction')
@@ -113,6 +152,7 @@ def main():
             refs=' و'.join(f'الوصل {ar(n)}' for n in th.get('connections',[]))
             suffix=f' ({refs})' if refs else ''
             add(f"ethics:thesis:{th['n']}",f"اطروحة {ar(th['n'])} {th['text']}{suffix}")
+        chapter_guidance=render_guidance('ethics:chapter',spec.get('chapter_guidance',[]),'after_theses')
         assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
         for si2,section in enumerate(spec['sections'],1):
@@ -120,11 +160,7 @@ def main():
             for conn in section['connections']:
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
-                preludes=conn.get('prelude_paras',[])
-                preh=None;prelude_pids=[]
-                if preludes:
-                    preh=add(prefix+':prelude:h','تمهيد','Heading3')
-                    for i,q in enumerate(preludes,1):prelude_pids.append(pid(add(f'{prefix}:prelude:{i}',q)))
+                before_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'before_materials')
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 ah=add(prefix+':materials:h',materials_heading,'Normal')
                 apids=[]
@@ -138,44 +174,46 @@ def main():
                 for row in conn['proof']:
                     p=add(f'{prefix}:proof:{row["n"]}',f"{ar(row['n'])} {row['text']}");proof_ps.append(p);ppids.append(pid(p))
                 rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in conn['fitch_scopes']],width)
+                after_proof_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'after_proof')
                 oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
                 opids=[]
                 for i,o in enumerate(conn['objections'],1):
                     objection=add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")
                     reply=add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")
-                    # Objection annex is deliberately regular body text.  Keep
-                    # both the label and the answer free of direct bold even if
-                    # surrounding layout rules change later.
                     early.weight(objection,False);early.weight(reply,False)
                     opids.append(pid(objection));opids.append(pid(reply))
-                clarifications=conn.get('clarification_paras',[])
-                ch=None;cpids=[]
-                if clarifications:
-                    ch=add(prefix+':clarification:h','إشارة - توضيح','Heading3')
-                    for i,q in enumerate(clarifications,1):cpids.append(pid(add(f'{prefix}:clarification:{i}',q)))
-                nh=add(prefix+':notes:h','ملحوظات وتنبيهات','Normal')
-                npids=[]
-                for i,note in enumerate(conn.get('notes',[]),1):npids.append(pid(add(f'{prefix}:note:{i}',note)))
-                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),'prelude_heading_pid':pid(preh) if preh is not None else None,'prelude_pids':prelude_pids,
+                after_objection_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'after_objections')
+                pre_heads=[x['heading_pid'] for x in before_guidance];pre_pids=[p for x in before_guidance for p in x['paragraph_pids']]
+                post_heads=[x['heading_pid'] for x in after_proof_guidance];post_pids=[p for x in after_proof_guidance for p in x['paragraph_pids']]
+                tail_heads=[x['heading_pid'] for x in after_objection_guidance];tail_pids=[p for x in after_objection_guidance for p in x['paragraph_pids']]
+                scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),
+                    'prelude_heading_pid':pre_heads[0] if pre_heads else None,'prelude_pids':pre_pids,
                     'material_heading_pid':pid(ah),'material_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
-                    'clarification_heading_pid':pid(ch) if ch is not None else None,'clarification_pids':cpids,'notes_heading_pid':pid(nh),'note_pids':npids,'formal_declarations':conn['formal_declarations']})
+                    'clarification_heading_pid':post_heads[0] if post_heads else None,'clarification_pids':post_pids,
+                    'notes_heading_pid':tail_heads[0] if tail_heads else None,'note_pids':tail_pids,
+                    'guidance':before_guidance+after_proof_guidance+after_objection_guidance,
+                    'formal_declarations':conn['formal_declarations']})
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'materials':len(conn['materials']),
-                    'definitions':len(conn['definitions']),'objections':len(conn['objections']),'notes':len(conn.get('notes',[])),
-                    'prelude_paragraphs':len(conn.get('prelude_paras',[])),'clarification_paragraphs':len(conn.get('clarification_paras',[])),
+                    'definitions':len(conn['definitions']),'objections':len(conn['objections']),
+                    'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+        fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
             out.comment=z.comment
-            for info in z.infolist():out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
+            for info in z.infolist():
+                payload=xml if info.filename==DOC else fnxml if info.filename==FN else z.read(info.filename)
+                out.writestr(copy(info),payload)
     with ZipFile(a.output) as z:assert z.testzip() is None
     result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),
-      'chapter_theses':len(spec.get('chapter_theses',[])),
+      'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
+      'ethics_footnotes':footnote_records,
       'ontological_solipsism_status':spec['ontological_solipsism_status'],
       'objective_moral_nihilism_status':spec['objective_moral_nihilism_status'],
       'practical_egoism_status':spec['practical_egoism_status'],
