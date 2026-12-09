@@ -29,7 +29,8 @@ def main():
         joined=' and '.join(decls)
         for kind,ids in groups.items():
             assert ids,(n,kind)
-            basis='explicit local axioms M9-M10 for actual-judgment unity and coverage' if n==50 else 'derived from prior materials and explicit definitions'\n            desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
+            basis='explicit local axioms M9-M10 for actual-judgment unity and coverage' if n==50 else 'derived from prior materials and explicit definitions'
+            desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
     if BEGIN in old:
