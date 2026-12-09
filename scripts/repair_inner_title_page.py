@@ -17,24 +17,24 @@ GERMAN='„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis 
 ARABIC='«لأن الوحدة النسقية هي التي ترتقي بالمعرفة العادية إلى مرتبة العلم، أي تجعل من مجرد تجمعها سيستمًا…»'
 REF='Immanuel Kant — Kritik der reinen Vernunft, A 832 / B 860'
 TITLE_PID_SPECS={
- '700B5002':('Qahiri',46,False,True,'center',None,None),
- '700B5003':('Qahiri',20,False,True,'center',80,None),
- '700B5004':('EB Garamond',13,True,False,'center',360,None),
- '700B5005':('Traditional Arabic',17,False,True,'right',60,None),
- '700B5006':('EB Garamond',16,False,False,'right',60,None),
- '700B5007':('Traditional Arabic',17,False,True,'right',60,None),
- '700B5008':('EB Garamond',16,False,False,'right',60,None),
- '700B5009':('Traditional Arabic',17,False,True,'right',60,None),
- '700B500A':('EB Garamond',16,False,False,'right',60,None),
- '700B500B':('Traditional Arabic',17,False,True,'right',60,None),
- '700B500C':('EB Garamond',16,False,False,'right',60,None),
- '700B500D':('Traditional Arabic',17,False,True,'right',60,None),
- '700B500E':('EB Garamond',16,False,False,'right',60,None),
- '700B500F':('Amiri',17,False,True,'right',60,None),
- '700B5010':('EB Garamond',16,False,False,'right',60,None),
- '700B5011':('EB Garamond',13,True,False,'center',140,520),
- '700B5012':('Traditional Arabic',14,False,True,'center',120,None),
- '700B5013':('EB Garamond',11,False,False,'center',None,None),
+ '700B5002':('Qahiri',48,False,True,'center',None,None),
+ '700B5003':('Qahiri',22,False,True,'center',80,None),
+ '700B5004':('EB Garamond',15,True,False,'center',360,None),
+ '700B5005':('Traditional Arabic',19,False,True,'right',60,None),
+ '700B5006':('EB Garamond',18,False,False,'right',60,None),
+ '700B5007':('Traditional Arabic',19,False,True,'right',60,None),
+ '700B5008':('EB Garamond',18,False,False,'right',60,None),
+ '700B5009':('Traditional Arabic',19,False,True,'right',60,None),
+ '700B500A':('EB Garamond',18,False,False,'right',60,None),
+ '700B500B':('Traditional Arabic',19,False,True,'right',60,None),
+ '700B500C':('EB Garamond',18,False,False,'right',60,None),
+ '700B500D':('Traditional Arabic',19,False,True,'right',60,None),
+ '700B500E':('EB Garamond',18,False,False,'right',60,None),
+ '700B500F':('Amiri',19,False,True,'right',60,None),
+ '700B5010':('EB Garamond',18,False,False,'right',60,None),
+ '700B5011':('EB Garamond',15,True,False,'center',140,520),
+ '700B5012':('Traditional Arabic',16,False,True,'center',120,None),
+ '700B5013':('EB Garamond',13,False,False,'center',None,None),
 }
 
 def q(p,t):
@@ -100,9 +100,9 @@ def patch(inp,out,report):
             for info in z.infolist():
                 o.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
     result={'status':'repaired','title_paragraphs_seen':len(title_ids),'styled_elements':len(changed),'protected_prefix':TITLE_PREFIX,'spec':{
-      'title':'Qahiri 46pt','subtitle':'Qahiri 20pt','systema':'EB Garamond Italic 13pt',
-      'labels_I_V':'Traditional Arabic 17pt','label_VI':'Amiri 17pt','roman_numerals':'EB Garamond 16pt',
-      'german_epigraph':'EB Garamond Italic 13pt','arabic_epigraph':'Traditional Arabic 14pt','reference':'EB Garamond 11pt'
+      'title':'Qahiri 48pt','subtitle':'Qahiri 22pt','systema':'EB Garamond Italic 15pt',
+      'labels_I_V':'Traditional Arabic 19pt','label_VI':'Amiri 19pt','roman_numerals':'EB Garamond 18pt',
+      'german_epigraph':'EB Garamond Italic 15pt','arabic_epigraph':'Traditional Arabic 16pt','reference':'EB Garamond 13pt'
     },'sha256':hashlib.sha256(Path(out).read_bytes()).hexdigest()}
     Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
