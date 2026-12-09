@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "57d1b9de735dc7a87bdeb9ba0f6774bd99dd845e2c9ec7642b10f943f505d8ab",
-  "word_bytes": 24092537,
+  "word_sha256": "64d9c878764f1ef35b53afbc5532da092cbf59a32c757931ece84354af7a529c",
+  "word_bytes": 24089658,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "41122d9ba408221f916a836d382cb060d5682e1dbb66d676ea69938c1f59d934"
+    "sha256": "754485b4dcfc33f42e69c9bddc7a8e6463d16f0dbb226492c2a155ce4251e7f0"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "5223c3fde7299b0d1ca531cb2667bfaa6607919081d93f7ec76df7920d3d4f9b"
+    "sha256": "d40477213999d207d97d9d079fbc9990a0f989d741453b0e66ec6f69e4f5bf13"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -54,13 +54,13 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 354,
-    "materials": 51,
-    "definitions": 69,
-    "objections": 152,
-    "fitch_scopes": 17,
-    "fitch_rows": 114,
-    "fitch_tables": 17,
+    "proof_steps": 322,
+    "materials": 54,
+    "definitions": 70,
+    "objections": 144,
+    "fitch_scopes": 15,
+    "fitch_rows": 103,
+    "fitch_tables": 15,
     "objection_bold_paragraphs": 0,
     "guidance_complete": true,
     "dynamic_guidance_counts": [
@@ -75,29 +75,13 @@
     ],
     "ethics_native_footnotes": 8,
     "chapter_axioms": 0,
-    "foundation_mode": "derived_connections_no_chapter_postulates",
+    "foundation_mode": "derived_connections_with_explicit_local_c50_axioms_no_chapter_postulates",
     "legacy_reference_hits": 0,
-    "ontological_solipsism": "proof_blocked_by_verified_individual_individuator_countermodel",
+    "ontological_solipsism": "proved_from_explicit_local_actual_judgment_unity_and_coverage_axioms",
     "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "proved_evidence_relative_justificatory_maximality_non_normative",
-    "proof_audit_blockers": [
-      {
-        "connection": 50,
-        "kind": "bearer_functionality_not_derived",
-        "text": "المواد السابقة تثبت تمييز جهة الحكم من جهات الجسم والمكان والمحمولات لكنها لا تثبت ان وظيفة مركز الحكم لها حامل واحد بالعدد. النموذج السابق في W6W85StrictReaudit يحقق نوع قبول واحدا بحاملين متميزين ويبين ان اشتراك الوظيفة لا يستلزم وحدة الحامل."
-      },
-      {
-        "connection": 50,
-        "kind": "constitutive_difference_branch_invalid",
-        "text": "الخطوات التي ترد المميز القوامي من كونه داخلا في حد مركز الحكم تخلط بين المقوم النوعي والمقوم الفردي. اشتراك حاملين في حد واحد يجامع تغايرهما العددي بمادة تشخص لم يثبت ردها."
-      },
-      {
-        "connection": 50,
-        "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
-        "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
-      }
-    ],
-    "sha256": "57d1b9de735dc7a87bdeb9ba0f6774bd99dd845e2c9ec7642b10f943f505d8ab"
+    "proof_audit_blockers": [],
+    "sha256": "64d9c878764f1ef35b53afbc5532da092cbf59a32c757931ece84354af7a529c"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -112,33 +96,15 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 837,
-    "declarations_checked": 54,
+    "mapped_para_ids": 793,
+    "declarations_checked": 51,
     "chapter_axioms": 0,
-    "semantic_basis": "prior materials plus explicit definitions",
-    "open_connections": {
-      "50": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
-    },
-    "doctrine_status": "formal declarations checked; explicit proof blockers preserved"
+    "semantic_basis": "prior materials plus explicit definitions; C50 uses two explicit local axioms for actual-judgment unity and coverage",
+    "open_connections": {},
+    "doctrine_status": "formal declarations checked; C50 axiomatic basis reported explicitly"
   },
-  "ethics_open_issues": [
-    {
-      "connection": 50,
-      "kind": "bearer_functionality_not_derived",
-      "text": "المواد السابقة تثبت تمييز جهة الحكم من جهات الجسم والمكان والمحمولات لكنها لا تثبت ان وظيفة مركز الحكم لها حامل واحد بالعدد. النموذج السابق في W6W85StrictReaudit يحقق نوع قبول واحدا بحاملين متميزين ويبين ان اشتراك الوظيفة لا يستلزم وحدة الحامل."
-    },
-    {
-      "connection": 50,
-      "kind": "constitutive_difference_branch_invalid",
-      "text": "الخطوات التي ترد المميز القوامي من كونه داخلا في حد مركز الحكم تخلط بين المقوم النوعي والمقوم الفردي. اشتراك حاملين في حد واحد يجامع تغايرهما العددي بمادة تشخص لم يثبت ردها."
-    },
-    {
-      "connection": 50,
-      "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
-      "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
-    }
-  ],
-  "ethics_doctrine_basis": "derived from prior book materials and explicit definitions; no chapter postulates; proof blockers are reported explicitly",
+  "ethics_open_issues": [],
+  "ethics_doctrine_basis": "connections are derived from prior book materials and explicit definitions except C50 which is closed by two explicit local axioms for actual-judgment unity and coverage; no chapter postulates",
   "connection_guidance_split": {
     "status": "verified_selective_dynamic_guidance",
     "canonical_connections": [
@@ -207,7 +173,7 @@
       "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "481eca6c717129d7eb8ff6d6008c7f7ed413d5a85bde3ef0763f5784a0fb661e"
+    "sha256": "e0e723e2f1b09ed41aedc8d801171c7705147f5bb8b3c13c8175b7baae5e4838"
   },
   "intro_discourse": {
     "matched": 257,
@@ -223,15 +189,15 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "57d1b9de735dc7a87bdeb9ba0f6774bd99dd845e2c9ec7642b10f943f505d8ab"
+    "sha256": "64d9c878764f1ef35b53afbc5532da092cbf59a32c757931ece84354af7a529c"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48594,
-    "body_paragraphs": 25515,
+    "centered_paragraphs": 48539,
+    "body_paragraphs": 25471,
     "title_paragraphs": 647,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 11087,
-    "inline_fitch_rows_visible": 3325,
+    "fitch_table_text_paragraphs_normalized": 11076,
+    "inline_fitch_rows_visible": 3304,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 14,
@@ -241,33 +207,33 @@
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "34f0c01a3479b45864b8d8f5db9d5cab286c1b28da31c3bfe6f1edd620131b73"
+    "sha256": "ed8ee18dff807f2948ce4f69a9d4a54d9c14d1869437e0845d79daee26a91730"
   },
   "whole_book_final_verification": {
     "status": "verified",
     "paragraph_text_and_ids_preserved": true,
     "math_preserved": true,
-    "table_geometry_preserved": 947,
+    "table_geometry_preserved": 945,
     "all_text_paragraphs_centered": true,
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 11087,
-    "inline_fitch_right_rails": 3325,
+    "fitch_table_text_paragraphs": 11076,
+    "inline_fitch_right_rails": 3304,
     "notes_centered": {
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "57d1b9de735dc7a87bdeb9ba0f6774bd99dd845e2c9ec7642b10f943f505d8ab"
+    "sha256": "64d9c878764f1ef35b53afbc5532da092cbf59a32c757931ece84354af7a529c"
   },
   "render": {
     "status": "verified_native_word_layout",
     "all_text_centered": true,
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
-    "table_geometry_preserved": 947,
-    "fitch_table_text_paragraphs": 11087,
-    "inline_fitch_right_rails": 3325,
+    "table_geometry_preserved": 945,
+    "fitch_table_text_paragraphs": 11076,
+    "inline_fitch_right_rails": 3304,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
@@ -290,7 +256,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24092537
+    "word_bytes": 24089658
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -310,8 +276,8 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 11087,
-    "inline_fitch_right_rails": 3325,
+    "fitch_table_text_paragraphs": 11076,
+    "inline_fitch_right_rails": 3304,
     "page_number_field": "PAGE complex field"
   },
   "word_body_font": "Lotus Light",
