@@ -159,8 +159,6 @@ def main():
         with ZipFile(a.output,'w') as out:
             out.comment=z.comment
             for info in z.infolist():out.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
-    from normalize_arabic_parentheses import patch as normalize_arabic_parentheses
-    normalize_arabic_parentheses(a.output)
     with ZipFile(a.output) as z:assert z.testzip() is None
     result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],

@@ -118,6 +118,9 @@ def main():
                     if n in {47,48,49}:
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',row['text']),(n,row['n'],'external citation inside proof')
                         assert row['text'].rstrip().endswith(')') and '(' in row['text'], (n,row['n'],'support must be terminal and parenthesized')
+                        assert balanced_parentheses(row['text']),(n,row['n'],'unbalanced logical parentheses')
+                        assert paragraph_bidi(p),(n,row['n'],'proof paragraph is not bidi')
+                        assert citation_runs_rtl(p),(n,row['n'],'proof citation run is not rtl')
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 if n in {47,48,49}:
@@ -127,10 +130,21 @@ def main():
                     assert all(re.match(r'^ت[٠-٩]+ ',x) for x in conn['definitions']),(n,'unnumbered definition')
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'assumption source parentheses')
                     assert all('*' not in x for x in conn['definitions']),(n,'starred local definition')
+                    for material in conn['materials']:
+                        mp=next(p for p in block if txt(p)==material)
+                        assert paragraph_bidi(mp),(n,'assumption not bidi',material)
+                        assert citation_runs_rtl(mp),(n,'assumption citation run not rtl',material)
+                    for definition in conn['definitions']:
+                        dp=next(p for p in block if txt(p)==definition)
+                        assert paragraph_bidi(dp),(n,'definition not bidi',definition)
                     assert not any(re.search(r'(نعتمد|المواد السابقة|ثبت سابقا|استنادا الى|بالاستناد)',x) for x in conn.get('prelude_paras',[])),(n,'dependency language in prelude')
                     for obj in conn['objections']:
-                        assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب)\\s*[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')
+                        assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')
                         assert obj['reply'].rstrip().endswith(')') and '(' in obj['reply'],(n,obj['label'],'reply support must be local and terminal')
+                        assert balanced_parentheses(obj['reply']),(n,obj['label'],'unbalanced reply parentheses')
+                        rp=next(p for p in block if txt(p)=='الجواب: '+obj['reply'])
+                        assert paragraph_bidi(rp),(n,obj['label'],'reply paragraph is not bidi')
+                        assert citation_runs_rtl(rp),(n,obj['label'],'reply citation run is not rtl')
                 declared_starts={a0 for a0,_ in conn['fitch_scopes']}
                 textual_starts={row['n'] for row in conn['proof'] if row['text'].startswith('لنفرض')}
                 assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)
