@@ -8,7 +8,7 @@ import re, json, hashlib
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 DOC='word/document.xml'; STYLES='word/styles.xml'; SETTINGS='word/settings.xml'
 BODY_FONT='Lotus Light'; TITLE_FONT='A Jannat LT'
-BODY_SIZE=24; H1_SIZE=32; H2_SIZE=31; H3_SIZE=30; UNIT_SIZE=28; UNIT_TITLE_SIZE=28; NOTE_SIZE=26
+BODY_SIZE=28; H1_SIZE=36; H2_SIZE=35; H3_SIZE=34; UNIT_SIZE=32; UNIT_TITLE_SIZE=32; NOTE_SIZE=30
 BODY_W=11906; BODY_H=16838; BODY_CONTENT_W=BODY_W-1440
 H3_TAG='ClassicHeading3Rule'; TOC_TAG='ClassicDetailedTOC'
 PROMOTE_H2={'القبليات','الأسس والمبادئ.','الأسس والمبادئ','التعريفات','قسم النبوة','محطة','الأخلاق','ملحق (يمكن تجاهله وليس له علاقة بباقي المتن)'}
@@ -62,10 +62,10 @@ def patch_styles(raw):
     ensure_style(root,'UnitHeading','Unit Heading',font=TITLE_FONT,size=UNIT_SIZE,bold=True,jc='center',before=210,after=50,line=290,keep_next=True)
     ensure_style(root,'UnitTitle','Unit Title',font=TITLE_FONT,size=UNIT_TITLE_SIZE,bold=True,jc='center',before=0,after=100,line=290,keep_next=True)
     ensure_style(root,'ProofHeading','Proof Note Heading',font=TITLE_FONT,size=NOTE_SIZE,bold=True,jc='right',before=120,after=35,line=270,keep_next=True)
-    ensure_style(root,'TOCHeading','TOC Heading',font=TITLE_FONT,size=32,bold=True,jc='center',before=300,after=240,line=320,keep_next=True,page_break=True)
-    ensure_style(root,'TOC1','TOC 1',font=BODY_FONT,size=26,bold=True,jc='right',before=30,after=50,line=280)
-    ensure_style(root,'TOC2','TOC 2',font=BODY_FONT,size=25,jc='right',before=15,after=42,line=275)
-    ensure_style(root,'TOC3','TOC 3',font=BODY_FONT,size=24,jc='right',before=5,after=35,line=270)
+    ensure_style(root,'TOCHeading','TOC Heading',font=TITLE_FONT,size=36,bold=True,jc='center',before=300,after=240,line=320,keep_next=True,page_break=True)
+    ensure_style(root,'TOC1','TOC 1',font=BODY_FONT,size=30,bold=True,jc='right',before=30,after=50,line=280)
+    ensure_style(root,'TOC2','TOC 2',font=BODY_FONT,size=29,jc='right',before=15,after=42,line=275)
+    ensure_style(root,'TOC3','TOC 3',font=BODY_FONT,size=28,jc='right',before=5,after=35,line=270)
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 def unwrap_h3(body):
     n=0
@@ -159,9 +159,9 @@ def toc_p(level,title,bm):
     p=E.Element(W+'p');pp=E.SubElement(p,W+'pPr');E.SubElement(pp,W+'pStyle').set(W+'val',f'TOC{level}');setv(pp,'bidi',1);setv(pp,'jc','right')
     ind=E.SubElement(pp,W+'ind');ind.set(W+'right',str({1:0,2:260,3:520}[level]));ind.set(W+'left','0')
     tabs=E.SubElement(pp,W+'tabs');tab=E.SubElement(tabs,W+'tab');tab.set(W+'val','right');tab.set(W+'leader','dot');tab.set(W+'pos',str(BODY_CONTENT_W-160))
-    hl=E.SubElement(p,W+'hyperlink');hl.set(W+'anchor',bm);r=E.SubElement(hl,W+'r');set_rfont(E.SubElement(r,W+'rPr'),BODY_FONT,{1:26,2:25,3:24}[level],level==1);E.SubElement(r,W+'t').text=title
+    hl=E.SubElement(p,W+'hyperlink');hl.set(W+'anchor',bm);r=E.SubElement(hl,W+'r');set_rfont(E.SubElement(r,W+'rPr'),BODY_FONT,{1:30,2:29,3:28}[level],level==1);E.SubElement(r,W+'t').text=title
     E.SubElement(E.SubElement(p,W+'r'),W+'tab')
-    r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','begin');r=E.SubElement(p,W+'r');ins=E.SubElement(r,W+'instrText');ins.set('{http://www.w3.org/XML/1998/namespace}space','preserve');ins.text=f' PAGEREF {bm} \\h ';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','separate');r=E.SubElement(p,W+'r');set_rfont(E.SubElement(r,W+'rPr'),BODY_FONT,{1:26,2:25,3:24}[level],level==1);E.SubElement(r,W+'t').text='1';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','end');return p
+    r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','begin');r=E.SubElement(p,W+'r');ins=E.SubElement(r,W+'instrText');ins.set('{http://www.w3.org/XML/1998/namespace}space','preserve');ins.text=f' PAGEREF {bm} \\h ';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','separate');r=E.SubElement(p,W+'r');set_rfont(E.SubElement(r,W+'rPr'),BODY_FONT,{1:30,2:29,3:28}[level],level==1);E.SubElement(r,W+'t').text='1';r=E.SubElement(p,W+'r');E.SubElement(r,W+'fldChar').set(W+'fldCharType','end');return p
 def rebuild_toc(body,heads,cls):
     def is_detailed_toc(s):
         tag=s.find(W+'sdtPr/'+W+'tag')
@@ -182,7 +182,7 @@ def rebuild_toc(body,heads,cls):
     if stale_ids:
         for b in list(root.iter(W+'bookmarkEnd')):
             if b.get(W+'id') in stale_ids:b.getparent().remove(b)
-    hp=E.SubElement(content,W+'p');hpr=E.SubElement(hp,W+'pPr');E.SubElement(hpr,W+'pStyle').set(W+'val','TOCHeading');r=E.SubElement(hp,W+'r');set_rfont(E.SubElement(r,W+'rPr'),TITLE_FONT,32,True);E.SubElement(r,W+'t').text='الفهرس التفصيلي'
+    hp=E.SubElement(content,W+'p');hpr=E.SubElement(hp,W+'pPr');E.SubElement(hpr,W+'pStyle').set(W+'val','TOCHeading');r=E.SubElement(hp,W+'r');set_rfont(E.SubElement(r,W+'rPr'),TITLE_FONT,36,True);E.SubElement(r,W+'t').text='الفهرس التفصيلي'
     mx=0;root=body.getroottree().getroot()
     for b in root.iter(W+'bookmarkStart'):
         try:mx=max(mx,int(b.get(W+'id')))
@@ -226,6 +226,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':12,'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])
