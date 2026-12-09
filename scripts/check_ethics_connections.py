@@ -115,7 +115,7 @@ def main():
                     rendered=str(row['n']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))+' '+row['text']
                     assert bt.count(rendered)==1,(n,row['n'])
                     p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
-                    if n in {47,48,49,50,51,52}:
+                    if n in {47,48,49,50,51,52,53}:
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',row['text']),(n,row['n'],'external citation inside proof')
                         assert row['text'].rstrip().endswith(')') and '(' in row['text'], (n,row['n'],'support must be terminal and parenthesized')
                         assert balanced_parentheses(row['text']),(n,row['n'],'unbalanced logical parentheses')
@@ -123,7 +123,7 @@ def main():
                         assert citation_runs_rtl(p),(n,row['n'],'proof citation run is not rtl')
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
-                if n in {47,48,49,50,51,52}:
+                if n in {47,48,49,50,51,52,53}:
                     assert materials_heading=='المسلمات',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered assumption')
