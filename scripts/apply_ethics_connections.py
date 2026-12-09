@@ -101,8 +101,18 @@ def main():
         records=[];scope_rows=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
-        add('ethics:intro:h','تمهيد باب الأخلاق','Heading3')
-        add('ethics:intro:p','يبحث هذا الباب في حدود الانتقال من المعرفة الى الوجود ومن الوجود الى العمل ثم في ما يثبت من الالزام والترجيح عند ضبط جهة كل حكم ومادته. ويجري الاستناد الى النتائج السابقة بقدر منطوقها وفي عين الموضوع والمحمول والجهة التي ثبتت فيها.')
+        add('ethics:intro:h',spec.get('chapter_intro_title','المقدمة لباب الاخلاق'),'Heading2')
+        intro_paras=spec.get('chapter_intro_paras',[])
+        assert intro_paras,('missing ethics chapter introduction')
+        for i,q in enumerate(intro_paras,1):
+            add(f'ethics:intro:{i}',q)
+        theses=spec.get('chapter_theses',[])
+        assert theses,('missing ethics chapter theses')
+        add('ethics:theses:h','اطروحات الباب','Heading3')
+        for th in theses:
+            refs=' و'.join(f'الوصل {ar(n)}' for n in th.get('connections',[]))
+            suffix=f' ({refs})' if refs else ''
+            add(f"ethics:thesis:{th['n']}",f"اطروحة {ar(th['n'])} {th['text']}{suffix}")
         assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
         for si2,section in enumerate(spec['sections'],1):
