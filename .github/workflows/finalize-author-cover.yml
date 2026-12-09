@@ -10,6 +10,10 @@ on:
       - 'scripts/check_classic_book_layout.py'
       - 'scripts/build_classic_layout_preview.py'
       - 'scripts/restore_preclassic_fitch_tables.py'
+      - 'scripts/apply_wasl_ten.py'
+      - 'scripts/repair_early_fitch.py'
+      - 'scripts/apply_additional_footnotes.py'
+      - 'review/additional-footnotes.json'
       - 'scripts/rebuild_reference_book_layout.py'
       - 'scripts/check_reference_book_layout.py'
       - 'scripts/normalize_whole_book_centered.py'
@@ -103,9 +107,12 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
-          python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
+          python3 scripts/apply_wasl_ten.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-early-guidance.docx --report /tmp/final-book/wasl-ten-explanatory-fitch-verification.json
+          python3 scripts/repair_early_fitch.py /tmp/final-book/r2-early-guidance.docx /tmp/final-book/r2-early-fitch.docx --report /tmp/final-book/early-fitch-repair-verification.json
+          python3 scripts/apply_additional_footnotes.py /tmp/final-book/r2-early-fitch.docx
+          python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-early-fitch.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-verification.json
           python3 scripts/sync_ethics_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-scope-sync.json
           python3 scripts/check_ethics_formal_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-formal-scope-verification.json
@@ -311,6 +318,8 @@ jobs:
           cp /tmp/final-book/fitch-restore.json review/fitch-restore-verification.json
           cp /tmp/final-book/ethics-verification.json review/ethics-connections-verification.json
           cp /tmp/final-book/ethics-formal-scope-verification.json review/ethics-formal-scope-verification.json
+          cp /tmp/final-book/wasl-ten-explanatory-fitch-verification.json review/wasl-ten-explanatory-fitch-verification.json
+          cp /tmp/final-book/early-fitch-repair-verification.json review/early-fitch-repair-verification.json
           cp /tmp/final-book/connection-guidance-split-verification.json review/connection-guidance-split-verification.json
           cp /tmp/final-book/intro-discourse-verification.json review/intro-discourse-verification.json
           cp /tmp/final-book/inner-title-final-verification.json review/inner-title-page-verification.json
@@ -327,7 +336,7 @@ jobs:
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/CONTINUATION.md
           # Some verification scripts refresh tracked audit files in place.
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
