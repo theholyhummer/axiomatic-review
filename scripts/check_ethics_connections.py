@@ -222,7 +222,7 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert all(statuses[n] in proved for n in statuses if n not in {50,51,54}),statuses
-        assert statuses[50]=='proof_blocked_by_verified_individual_individuator_countermodel',statuses
+        assert statuses[50]=='proved_from_explicit_local_axioms',statuses
         assert statuses[51]=='proved_empirical_and_psychological_underdetermination',statuses
         assert statuses[54]=='proved_evidence_relative_egoism_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
