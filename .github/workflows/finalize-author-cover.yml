@@ -219,8 +219,8 @@ jobs:
             'body_page':'A4',
             'body_font':'Lotus Light',
             'title_font':'A Jannat LT',
-            'body_size_pt':12,
-            'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},
+            'body_size_pt':14,
+            'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},
             'exact_cover_verified':True,
             'word_bytes':Path('/tmp/final-book/r2-reviewed.docx').stat().st_size
           }
@@ -240,8 +240,8 @@ jobs:
             'status':'verified_native_word_typography',
             'word_body_font':'Lotus Light',
             'word_title_font':'A Jannat LT',
-            'body_size_pt':12,
-            'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15,'UnitHeading':14,'UnitTitle':14,'ProofHeading':13},
+            'body_size_pt':14,
+            'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},
             'heading3_treatment':'semantic subheadings only with native side rules',
             'detailed_toc_entries':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8'))['detailed_toc_entries'],
             'all_book_text_alignment':'center',
@@ -283,8 +283,8 @@ jobs:
             'typography_preview':json.load(open('/tmp/final-book/typography-preview-verification.json',encoding='utf-8')),
             'word_body_font':'Lotus Light',
             'word_title_font':'A Jannat LT',
-            'body_size_pt':12,
-            'heading_sizes_pt':{'Heading1':16,'Heading2':15.5,'Heading3':15},
+            'body_size_pt':14,
+            'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17},
             'heading3_native_side_rules':True,
             'authored_table_geometry_preserved':True,
             'all_book_text_centered':True,
@@ -323,7 +323,7 @@ jobs:
 
           ## الغلاف النهائي وفحص النسخه المعتمده
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 12 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق في ثمانية وصول من 47 الى54 مع توزيع التمهيدات والاشارات والملحوظات ديناميكيا بحسب الانتقال المفهومي واضيفت هوامش Word اصلية ومقطع لنمذجة الاخلاق منطقيا ومقابلة اعتراضات راسل وشيلر وليفيناس وصارت الاعتراضات الجديدة داخلة في ملحق الوصل 52 وسجل التدقيق عائق الوصل 50 في تعيين وحدة مركز الحكم من غير اخفائه داخل Frame او Context واصلحت صورنة 54 حتى ترتبط الاثار الخارجية بهدف عملي ذي حامل وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع
+          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 14 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق في ثمانية وصول من 47 الى54 مع توزيع التمهيدات والاشارات والملحوظات ديناميكيا بحسب الانتقال المفهومي واضيفت هوامش Word اصلية ومقطع لنمذجة الاخلاق منطقيا ومقابلة اعتراضات راسل وشيلر وليفيناس وصارت الاعتراضات الجديدة داخلة في ملحق الوصل 52 وسجل التدقيق عائق الوصل 50 في تعيين وحدة مركز الحكم من غير اخفائه داخل Frame او Context واصلحت صورنة 54 حتى ترتبط الاثار الخارجية بهدف عملي ذي حامل وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
