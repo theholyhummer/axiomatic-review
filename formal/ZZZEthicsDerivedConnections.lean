@@ -631,10 +631,10 @@ theorem doctrine_core
     (canonical : C50.CenterProfile Judgment Criterion Actuality) :
     (¬ ∃ b : C50.CenterProfile Judgment Criterion Actuality,
       C50.PureAt canonical b ∧ b ≠ canonical) ∧
-    (¬ C52.SystemProof .objectiveOught) ∧
+    (¬ C52.SystemProof (C52.Formula.objectiveOught : C52.Formula Unit)) ∧
     (∃ (policy moralDuty : Prop), policy ∧ ¬ moralDuty) := by
   exact ⟨C50.no_second_actual_pure_center canonical,
-    C52.no_objective_ought_in_current_system,
+    C52.no_objective_ought_in_neutral_system (Ground := Unit),
     C53.instrumental_policy_does_not_create_moral_duty⟩
 
 end C55
