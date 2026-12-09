@@ -184,8 +184,7 @@ def main():
                     for definition in conn['definitions']:
                         dp=next(p for p in block if txt(p)==definition)
                         assert paragraph_bidi(dp),(n,'definition not bidi',definition)
-                    for g in conn.get('guidance_items',[]):
-                        for obj in conn['objections']:
+                    for obj in conn['objections']:
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')
                         assert obj['reply'].rstrip().endswith(')') and '(' in obj['reply'],(n,obj['label'],'reply support must be local and terminal')
                         assert balanced_parentheses(obj['reply']),(n,obj['label'],'unbalanced reply parentheses')
