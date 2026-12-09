@@ -104,8 +104,22 @@ def main():
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         fnroot=E.fromstring(z.read(FN),E.XMLParser(remove_blank_text=False,huge_tree=True))
         body=root.find(W+'body');ids=byid(root)
-        # Templates are copied before deleting any old generated guidance.
-        title_template=deepcopy(ids[r['id']]);body_template=deepcopy(ids[f'{int(r["id"],16)+1:08X}'])
+        # Prefer the historical guidance templates when they still exist.
+        # After a successful selective pass those paragraphs are intentionally
+        # absent, so fall back to current Word paragraphs with the same semantic
+        # styles.  This keeps the pass idempotent and avoids reviving deleted
+        # patterned guidance merely to obtain run formatting.
+        def pstyle(p):
+            x=p.find(W+'pPr/'+W+'pStyle')
+            return x.get(W+'val') if x is not None else None
+        old_title=ids.get(r['id'])
+        old_body=ids.get(f'{int(r["id"],16)+1:08X}')
+        title_template=deepcopy(old_title or next(
+            p for p in root.iter(W+'p')
+            if pstyle(p)=='Heading3' and list(p.iter(W+'t'))))
+        body_template=deepcopy(old_body or next(
+            p for p in root.iter(W+'p')
+            if pstyle(p)=='Normal' and list(p.iter(W+'t'))))
         # Remove prior native guidance notes from this pass.
         for old in list(fnroot.findall(W+'footnote')):
             oid=int(old.get(W+'id'))
