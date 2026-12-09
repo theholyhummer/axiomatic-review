@@ -157,3 +157,5 @@ if report["failures"]:
 # w23 full-premise coverage refresh
 
 # w18 w34 full-premise coverage refresh
+
+# refresh after decomposed C50 awareness closure and regenerated ethics Word scope
