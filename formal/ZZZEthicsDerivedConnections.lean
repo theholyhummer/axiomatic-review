@@ -228,13 +228,19 @@ theorem source_partition_allows_individual_constitutive_difference :
   constructor
   · intro a b different
     exact ⟨.constitutive, different⟩
-  · exact ⟨false, true, by decide, by decide⟩
+  · refine ⟨false, true, ?_, ?_⟩
+    · decide
+    · change false ≠ true
+      decide
 
 theorem no_constitutive_source_is_not_forced :
     ¬ (∀ {a b : Bool},
       ¬ SampleDifferentiates .constitutive a b) := by
   intro h
-  exact h (a := false) (b := true) (by decide)
+  have source : SampleDifferentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact h source
 
 structure IndividuationTheory (Center : Type) where
   differentiates : DifferenceKind → Center → Center → Prop
