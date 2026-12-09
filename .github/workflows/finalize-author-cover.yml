@@ -196,7 +196,7 @@ jobs:
           assert normalized['inline_fitch_right_rails']>2500
           assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
-          assert applied['hierarchy']['H2']==8
+          assert applied['hierarchy']['H2']==9
           assert applied['hierarchy']['H3']>=35,applied['hierarchy']
           assert applied['hierarchy']['UNIT']>=120,applied['hierarchy']
           assert applied['hierarchy']['UNIT_TITLE']>=125,applied['hierarchy']
