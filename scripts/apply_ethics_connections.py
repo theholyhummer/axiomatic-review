@@ -174,8 +174,11 @@ def main():
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
+      'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),
+      'chapter_theses':len(spec.get('chapter_theses',[])),
       'ontological_solipsism_status':spec['ontological_solipsism_status'],
       'objective_moral_nihilism_status':spec['objective_moral_nihilism_status'],
+      'practical_egoism_status':spec['practical_egoism_status'],
       'legacy_reference_guard':spec['forbidden_legacy_refs'],'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in {'records','scope_rows'}},ensure_ascii=False))
