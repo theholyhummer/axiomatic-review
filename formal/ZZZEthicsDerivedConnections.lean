@@ -357,53 +357,161 @@ theorem external_reality_compatible_with_a_single_center_model :
     fun a b => Subsingleton.elim a b⟩
 
 
-/-- The axiomatic closure used by connection 50 is stated transparently as
-two local principles.  Every actual judgment act in the relevant domain has
-one numerical bearer and every actual judgment center is represented by at
-least one such act.  The structure packages those two principles without
-pretending to derive them from the earlier source partition. -/
-structure ActualJudgmentFrame (Center Judgment : Type) where
+/-- The C50 axiomatic basis is decomposed into three independently weaker
+principles.  No field says that every judgment already has the canonical
+bearer.  The closure follows only after combining actual-center coverage,
+unity of the exact total-awareness token, and preservation of the bearer from
+an actual judgment constituent to that total-awareness token. -/
+def CenterCoverage
+    {Center Judgment : Type}
+    (actual : Judgment → Prop)
+    (bearer : Judgment → Center) : Prop :=
+  ∀ c : Center, ∃ j : Judgment, actual j ∧ bearer j = c
+
+def OneExactTotal
+    {Judgment Total : Type}
+    (actual : Judgment → Prop)
+    (totalOf : Judgment → Total) : Prop :=
+  ∀ {j k : Judgment}, actual j → actual k → totalOf j = totalOf k
+
+def ConstituentCarrierPreserved
+    {Center Judgment Total : Type}
+    (actual : Judgment → Prop)
+    (bearer : Judgment → Center)
+    (totalOf : Judgment → Total)
+    (totalBearer : Total → Center) : Prop :=
+  ∀ {j : Judgment}, actual j →
+    bearer j = totalBearer (totalOf j)
+
+structure ActualAwarenessFrame (Center Judgment Total : Type) where
   canonical : Center
-  /-- Functional carrier assignment for one numerically determinate judgment
-  act.  This models the prior complete-inherence subject preservation result;
-  the two new local axioms are the two fields below. -/
+  actual : Judgment → Prop
   bearer : Judgment → Center
-  allActualJudgmentsAtCanonical :
-    ∀ j : Judgment, bearer j = canonical
-  everyActualCenterJudges :
-    ∀ c : Center, ∃ j : Judgment, bearer j = c
+  totalOf : Judgment → Total
+  totalBearer : Total → Center
+  centerCoverage : CenterCoverage actual bearer
+  oneExactTotal : OneExactTotal actual totalOf
+  constituentCarrierPreserved :
+    ConstituentCarrierPreserved actual bearer totalOf totalBearer
 
 theorem every_center_is_canonical
-    {Center Judgment : Type}
-    (frame : ActualJudgmentFrame Center Judgment)
+    {Center Judgment Total : Type}
+    (frame : ActualAwarenessFrame Center Judgment Total)
     (c : Center) :
     c = frame.canonical := by
-  obtain ⟨j, hj⟩ := frame.everyActualCenterJudges c
-  exact hj.symm.trans (frame.allActualJudgmentsAtCanonical j)
+  obtain ⟨j, hjActual, hjBearer⟩ := frame.centerCoverage c
+  obtain ⟨k, hkActual, hkBearer⟩ :=
+    frame.centerCoverage frame.canonical
+  have sameTotal : frame.totalOf j = frame.totalOf k :=
+    frame.oneExactTotal hjActual hkActual
+  have jCarrier :
+      frame.bearer j = frame.totalBearer (frame.totalOf j) :=
+    frame.constituentCarrierPreserved hjActual
+  have kCarrier :
+      frame.bearer k = frame.totalBearer (frame.totalOf k) :=
+    frame.constituentCarrierPreserved hkActual
+  calc
+    c = frame.bearer j := hjBearer.symm
+    _ = frame.totalBearer (frame.totalOf j) := jCarrier
+    _ = frame.totalBearer (frame.totalOf k) :=
+      congrArg frame.totalBearer sameTotal
+    _ = frame.bearer k := kCarrier.symm
+    _ = frame.canonical := hkBearer
 
 theorem no_other_mind
-    {Center Judgment : Type}
-    (frame : ActualJudgmentFrame Center Judgment) :
+    {Center Judgment Total : Type}
+    (frame : ActualAwarenessFrame Center Judgment Total) :
     ¬ ∃ other : Center, other ≠ frame.canonical := by
   rintro ⟨other, different⟩
   exact different (every_center_is_canonical frame other)
 
 theorem no_two_distinct_minds
-    {Center Judgment : Type}
-    (frame : ActualJudgmentFrame Center Judgment) :
+    {Center Judgment Total : Type}
+    (frame : ActualAwarenessFrame Center Judgment Total) :
     ¬ ∃ a b : Center, a ≠ b := by
   rintro ⟨a, b, different⟩
   have ha : a = frame.canonical := every_center_is_canonical frame a
   have hb : b = frame.canonical := every_center_is_canonical frame b
   exact different (ha.trans hb.symm)
 
-/-- The previous Boolean countermodel to the source partition cannot satisfy
-the added local unity-and-coverage principles.  Thus the repaired closure
-excludes exactly the residual individual-individuator branch that had kept
-connection 50 open. -/
-theorem two_centers_cannot_satisfy_actual_judgment_frame
-    {Judgment : Type} :
-    ¬ Nonempty (ActualJudgmentFrame Bool Judgment) := by
+/-- Coverage plus one exact total still allows two centers when constituent
+carrier preservation is absent. -/
+theorem coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation :
+    ∃ (actual : Bool → Prop)
+      (bearer : Bool → Bool)
+      (totalOf : Bool → Unit)
+      (totalBearer : Unit → Bool),
+      CenterCoverage actual bearer ∧
+      OneExactTotal actual totalOf ∧
+      ¬ ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
+      false ≠ true := by
+  refine ⟨fun _ => True, fun j => j, fun _ => (), fun _ => false, ?_⟩
+  constructor
+  · intro c
+    exact ⟨c, True.intro, rfl⟩
+  constructor
+  · intro j k _ _
+    rfl
+  constructor
+  · intro preserved
+    have h := preserved (j := true) True.intro
+    change true = false at h
+    exact Bool.noConfusion h
+  · decide
+
+/-- Coverage plus carrier preservation still allows two centers when actual
+judgments need not belong to one exact total-awareness token. -/
+theorem coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total :
+    ∃ (actual : Bool → Prop)
+      (bearer : Bool → Bool)
+      (totalOf : Bool → Bool)
+      (totalBearer : Bool → Bool),
+      CenterCoverage actual bearer ∧
+      ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
+      ¬ OneExactTotal actual totalOf ∧
+      false ≠ true := by
+  refine ⟨fun _ => True, fun j => j, fun j => j, fun t => t, ?_⟩
+  constructor
+  · intro c
+    exact ⟨c, True.intro, rfl⟩
+  constructor
+  · intro j _
+    rfl
+  constructor
+  · intro oneTotal
+    have h := oneTotal (j := false) (k := true) True.intro True.intro
+    exact Bool.noConfusion h
+  · decide
+
+/-- One exact total plus carrier preservation does not collapse the center
+type when some centers are not actualized by any judgment. -/
+theorem one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage :
+    ∃ (actual : Unit → Prop)
+      (bearer : Unit → Bool)
+      (totalOf : Unit → Unit)
+      (totalBearer : Unit → Bool),
+      OneExactTotal actual totalOf ∧
+      ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
+      ¬ CenterCoverage actual bearer ∧
+      false ≠ true := by
+  refine ⟨fun _ => True, fun _ => false, fun _ => (), fun _ => false, ?_⟩
+  constructor
+  · intro j k _ _
+    rfl
+  constructor
+  · intro j _
+    rfl
+  constructor
+  · intro coverage
+    obtain ⟨j, _, h⟩ := coverage true
+    change false = true at h
+    exact Bool.noConfusion h
+  · decide
+
+/-- The old Boolean source-partition countermodel cannot satisfy all three
+decomposed principles at once. -/
+theorem two_centers_cannot_satisfy_actual_awareness_frame :
+    ¬ Nonempty (ActualAwarenessFrame Bool Bool Bool) := by
   rintro ⟨frame⟩
   have hf : false = frame.canonical :=
     every_center_is_canonical frame false
@@ -412,29 +520,38 @@ theorem two_centers_cannot_satisfy_actual_judgment_frame
   have h : false = true := hf.trans ht.symm
   exact Bool.noConfusion h
 
-/-- Numerical unity of judgment centers is consistent with a nonmental
+/-- Numerical unity of judgment centers remains compatible with a nonmental
 external domain. -/
 theorem external_reality_compatible_with_no_other_minds :
-    ∃ (Center Judgment External : Type),
+    ∃ (Center Judgment Total External : Type),
       Nonempty External ∧
-      Nonempty (ActualJudgmentFrame Center Judgment) := by
-  let frame : ActualJudgmentFrame Unit Unit := {
+      Nonempty (ActualAwarenessFrame Center Judgment Total) := by
+  let frame : ActualAwarenessFrame Unit Unit Unit := {
     canonical := ()
+    actual := fun _ => True
     bearer := fun _ => ()
-    allActualJudgmentsAtCanonical := by
-      intro j
-      rfl
-    everyActualCenterJudges := by
+    totalOf := fun _ => ()
+    totalBearer := fun _ => ()
+    centerCoverage := by
       intro c
       cases c
-      exact ⟨(), rfl⟩
+      exact ⟨(), True.intro, rfl⟩
+    oneExactTotal := by
+      intro j k _ _
+      rfl
+    constituentCarrierPreserved := by
+      intro j _
+      rfl
   }
-  exact ⟨Unit, Unit, Bool, ⟨true⟩, ⟨frame⟩⟩
+  exact ⟨Unit, Unit, Unit, Bool, ⟨true⟩, ⟨frame⟩⟩
 
 #print axioms every_center_is_canonical
 #print axioms no_other_mind
 #print axioms no_two_distinct_minds
-#print axioms two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation
+#print axioms coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total
+#print axioms one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage
+#print axioms two_centers_cannot_satisfy_actual_awareness_frame
 #print axioms external_reality_compatible_with_no_other_minds
 
 end C50
@@ -934,7 +1051,10 @@ end C54
 #print axioms C50.every_center_is_canonical
 #print axioms C50.no_other_mind
 #print axioms C50.no_two_distinct_minds
-#print axioms C50.two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms C50.coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation
+#print axioms C50.coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total
+#print axioms C50.one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage
+#print axioms C50.two_centers_cannot_satisfy_actual_awareness_frame
 #print axioms C50.external_reality_compatible_with_no_other_minds
 
 #print axioms C51.empirical_practical_boundary
