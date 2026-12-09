@@ -260,6 +260,7 @@ jobs:
           from pathlib import Path
           doc=Path('/tmp/final-book/r2-reviewed.docx')
           cover=json.load(open('/tmp/final-book/user-cover-verification.json',encoding='utf-8'))
+          ethics=json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8'))
           audit={
             'status':'verified',
             'word_sha256':hashlib.sha256(doc.read_bytes()).hexdigest(),
