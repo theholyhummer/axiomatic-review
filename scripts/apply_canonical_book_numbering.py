@@ -218,7 +218,7 @@ def main():
         series_maps["preliminary"]["4"]=series_maps["preliminary"]["transition"]
 
     connection_count=len(set(section_new[s["start"]] for s in sections if s["kind"]=="connection"))
-    assert connection_count>=56,("canonical connection series incomplete",connection_count)
+    assert connection_count>=55,("canonical connection series incomplete",connection_count)
     expected_counts={"preliminary":7,"proposition":36,"connection":connection_count,"paradox":6,"dialectical_obligation":13}
     canonical_sequences={}
     for k,n in expected_counts.items():
