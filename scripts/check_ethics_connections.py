@@ -26,6 +26,32 @@ def bold(p):
             if b is not None:vals.append(b.get(W+'val'))
     return any(v in {'1','true','on'} for v in vals)
 
+def paragraph_bidi(p):
+    n=p.find(W+'pPr/'+W+'bidi')
+    return n is not None and n.get(W+'val') not in {'0','false','off'}
+
+def citation_runs_rtl(p):
+    seen=False
+    for r in p.iter(W+'r'):
+        t=''.join(x.text or '' for x in r.iter(W+'t'))
+        if not any(ch in t for ch in '()٠١٢٣٤٥٦٧٨٩مت'):
+            continue
+        seen=True
+        rp=r.find(W+'rPr')
+        if rp is None:return False
+        n=rp.find(W+'rtl')
+        if n is None or n.get(W+'val') in {'0','false','off'}:return False
+    return seen
+
+def balanced_parentheses(s):
+    depth=0
+    for ch in s:
+        if ch=='(': depth+=1
+        elif ch==')':
+            depth-=1
+            if depth<0:return False
+    return depth==0
+
 def table_caption(p):
     x=p.getparent()
     while x is not None and x.tag!=W+'tbl':x=x.getparent()
@@ -99,6 +125,8 @@ def main():
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+\\s',x) for x in conn['materials']),(n,'unnumbered assumption')
                     assert all(re.match(r'^ت[٠-٩]+\\s',x) for x in conn['definitions']),(n,'unnumbered definition')
+                    assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'assumption source parentheses')
+                    assert all('*' not in x for x in conn['definitions']),(n,'starred local definition')
                     assert not any(re.search(r'(نعتمد|المواد السابقة|ثبت سابقا|استنادا الى|بالاستناد)',x) for x in conn.get('prelude_paras',[])),(n,'dependency language in prelude')
                     for obj in conn['objections']:
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب)\\s*[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')

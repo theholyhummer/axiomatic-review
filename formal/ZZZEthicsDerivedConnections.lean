@@ -14,6 +14,32 @@ def TransferValid {W : Type} (materials conclusion : W → Prop) : Prop :=
 def Counterexample {W : Type} (materials conclusion : W → Prop) : Prop :=
   ∃ w, materials w ∧ ¬ conclusion w
 
+inductive TransferClass
+  | identity
+  | validExtension
+  | invalidExtension
+  deriving DecidableEq
+
+def ClassifiesTransfer (same valid : Prop) : TransferClass → Prop
+  | .identity => same
+  | .validExtension => ¬ same ∧ valid
+  | .invalidExtension => ¬ same ∧ ¬ valid
+
+theorem transfer_class_exhaustive
+    (same valid : Prop)
+    (sameCut : same ∨ ¬ same)
+    (validCut : valid ∨ ¬ valid) :
+    ∃ c, ClassifiesTransfer same valid c := by
+  cases sameCut with
+  | inl hs =>
+      exact ⟨.identity, hs⟩
+  | inr hns =>
+      cases validCut with
+      | inl hv =>
+          exact ⟨.validExtension, hns, hv⟩
+      | inr hnv =>
+          exact ⟨.invalidExtension, hns, hnv⟩
+
 theorem valid_transfer_has_no_counterexample
     {W : Type} (materials conclusion : W → Prop)
     (h : TransferValid materials conclusion) :
@@ -95,6 +121,23 @@ theorem practical_success_does_not_entail_truth :
     ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
   WaslFasl.W35FullPremiseRepair.practical_success_does_not_entail_theoretical_truth
 
+inductive SensoryRouteClass
+  | dependent
+  | nondependent
+  deriving DecidableEq
+
+def ClassifiesSensoryRoute (fullyDetermined : Prop) : SensoryRouteClass → Prop
+  | .dependent => fullyDetermined
+  | .nondependent => ¬ fullyDetermined
+
+theorem sensory_route_class_exhaustive
+    (fullyDetermined : Prop)
+    (cut : fullyDetermined ∨ ¬ fullyDetermined) :
+    ∃ c, ClassifiesSensoryRoute fullyDetermined c := by
+  cases cut with
+  | inl h => exact ⟨.dependent, h⟩
+  | inr h => exact ⟨.nondependent, h⟩
+
 def DeterminedBy {W S A : Type} (sense : W → S) (added : W → A) : Prop :=
   ∀ x y, sense x = sense y → added x = added y
 
@@ -123,32 +166,32 @@ inductive EvidenceRoute
   | mixed
   deriving DecidableEq
 
-def routeOfPremises (xs : List Bool) : EvidenceRoute :=
-  match xs with
-  | [] => .direct
-  | _ =>
-      if xs.all (fun x => x) then .sensory
-      else if xs.all (fun x => !x) then .nonSensory
-      else .mixed
+def ClassifiesEvidenceRoute
+    (mediated allSensory allNonSensory : Prop) : EvidenceRoute → Prop
+  | .direct => ¬ mediated
+  | .sensory => mediated ∧ allSensory
+  | .nonSensory => mediated ∧ ¬ allSensory ∧ allNonSensory
+  | .mixed => mediated ∧ ¬ allSensory ∧ ¬ allNonSensory
 
-theorem evidence_route_exhaustive (r : EvidenceRoute) :
-    r = .direct ∨ r = .sensory ∨ r = .nonSensory ∨ r = .mixed := by
-  cases r with
-  | direct => exact Or.inl rfl
-  | sensory => exact Or.inr (Or.inl rfl)
-  | nonSensory => exact Or.inr (Or.inr (Or.inl rfl))
-  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
-
-theorem route_of_premises_exhaustive (xs : List Bool) :
-    routeOfPremises xs = .direct ∨
-    routeOfPremises xs = .sensory ∨
-    routeOfPremises xs = .nonSensory ∨
-    routeOfPremises xs = .mixed :=
-  evidence_route_exhaustive (routeOfPremises xs)
-
-theorem empty_premises_are_direct :
-    routeOfPremises [] = .direct := by
-  rfl
+theorem evidence_route_exhaustive_from_cuts
+    (mediated allSensory allNonSensory : Prop)
+    (mediatedCut : mediated ∨ ¬ mediated)
+    (sensoryCut : allSensory ∨ ¬ allSensory)
+    (nonSensoryCut : allNonSensory ∨ ¬ allNonSensory) :
+    ∃ r, ClassifiesEvidenceRoute mediated allSensory allNonSensory r := by
+  cases mediatedCut with
+  | inr hnm =>
+      exact ⟨.direct, hnm⟩
+  | inl hm =>
+      cases sensoryCut with
+      | inl hs =>
+          exact ⟨.sensory, hm, hs⟩
+      | inr hns =>
+          cases nonSensoryCut with
+          | inl hn =>
+              exact ⟨.nonSensory, hm, hns, hn⟩
+          | inr hnn =>
+              exact ⟨.mixed, hm, hns, hnn⟩
 
 theorem mind_concept_alone_does_not_force_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b := by
@@ -486,6 +529,7 @@ theorem doctrine_core
 
 end C55
 
+#print axioms C47.transfer_class_exhaustive
 #print axioms C47.valid_transfer_has_no_counterexample
 #print axioms C47.counterexample_refutes_transfer
 #print axioms C47.identity_transfer
@@ -498,11 +542,10 @@ end C55
 #print axioms C48.sensory_occurrence_alone_does_not_entail_discrimination
 #print axioms C48.practical_use_does_not_entail_justification
 #print axioms C48.practical_success_does_not_entail_truth
+#print axioms C48.sensory_route_class_exhaustive
 #print axioms C48.dependent_processing_preserves_equal_input
 #print axioms C48.independent_material_refutes_determination
-#print axioms C49.evidence_route_exhaustive
-#print axioms C49.route_of_premises_exhaustive
-#print axioms C49.empty_premises_are_direct
+#print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
 
 #print axioms C50.complete_profile_is_injective
