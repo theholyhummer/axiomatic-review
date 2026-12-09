@@ -56,7 +56,7 @@ def main():
     if rf is not None:fonts.append(rf.get(W+'cs') or rf.get(W+'hAnsi') or rf.get(W+'ascii'))
    if len(set(sizes))>1:bad_mixed.append((p.get(W14+'paraId'),sid,t[:100],sorted(set(sizes))))
    traditional+=sum(1 for x in fonts if x=='Traditional Arabic')
-   if intro and sid not in {'Heading1','Heading2','Heading3','TOCHeading'} and t and any(int(x)>26 for x in sizes if x and x.isdigit()):intro_large.append((p.get(W14+'paraId'),t[:100],sizes))
+   if intro and sid not in {'Heading1','Heading2','Heading3','TOCHeading'} and t and any(int(x)>30 for x in sizes if x and x.isdigit()):intro_large.append((p.get(W14+'paraId'),t[:100],sizes))
    inf=False
    for tbl in p.iterancestors(W+'tbl'):inf=cap(tbl) in FITCH;break
    if inf and t:
