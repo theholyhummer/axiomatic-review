@@ -72,6 +72,19 @@ def main():
         region=children[si+1:ei]
         flat=[p for x in region for p in x.iter(W+'p') if txt(p)]
         all_text='\n'.join(txt(p) for p in flat)
+        intro_title=spec.get('chapter_intro_title','المقدمة لباب الاخلاق')
+        intro_heading=next(p for p in flat if txt(p)==intro_title)
+        assert style(intro_heading)=='Heading2',(intro_title,style(intro_heading))
+        for q in spec.get('chapter_intro_paras',[]):
+            assert sum(1 for p in flat if txt(p)==q)==1,('intro paragraph',q)
+        thesis_heading=next(p for p in flat if txt(p)=='اطروحات الباب')
+        assert style(thesis_heading)=='Heading3'
+        tr=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
+        for th in spec.get('chapter_theses',[]):
+            refs=' و'.join('الوصل '+str(n).translate(tr) for n in th.get('connections',[]))
+            suffix=' ('+refs+')' if refs else ''
+            rendered='اطروحة '+str(th['n']).translate(tr)+' '+th['text']+suffix
+            assert sum(1 for p in flat if txt(p)==rendered)==1,('chapter thesis',th['n'])
         assert not any(txt(p)=='مسلمات الباب' for p in flat)
         for stale in spec['forbidden_legacy_refs']:
             if stale=='مسلمات الباب': continue
