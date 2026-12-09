@@ -92,10 +92,14 @@ def main():
             out=[]
             bt=[txt(p) for p in block]
             for g in items:
-                assert bt.count(g['title'])==1,(label,g['id'],'guidance heading')
-                hp=next(p for p in block if txt(p)==g['title'])
+                paras=g.get('paras',[])
+                assert paras,(label,g['id'],'empty guidance')
+                first=next(i for i,p in enumerate(block) if txt(p)==paras[0])
+                heads=[p for p in block[:first] if style(p)=='Heading3']
+                assert heads and txt(heads[-1])==g['title'],(label,g['id'],'guidance heading',txt(heads[-1]) if heads else None)
+                hp=heads[-1]
                 assert style(hp)=='Heading3',(label,g['id'],'guidance heading style')
-                for i,q in enumerate(g.get('paras',[]),1):
+                for i,q in enumerate(paras,1):
                     assert bt.count(q)==1,(label,g['id'],i,'guidance paragraph')
                     p=next(p for p in block if txt(p)==q)
                     assert style(p)=='Normal' and not bold(p),(label,g['id'],i,'guidance paragraph style')
