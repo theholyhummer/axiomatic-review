@@ -764,14 +764,11 @@ end C54
 
 
 
-#print axioms C50.shared_center_kind_allows_two_numerical_bearers
-#print axioms C50.source_partition_allows_individual_constitutive_difference
-#print axioms C50.no_constitutive_source_is_not_forced
-#print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
-#print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
-#print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
-#print axioms C50.conditional_no_other_mind
-#print axioms C50.external_reality_compatible_with_a_single_center_model
+#print axioms C50.every_center_is_canonical
+#print axioms C50.no_other_mind
+#print axioms C50.no_two_distinct_minds
+#print axioms C50.two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms C50.external_reality_compatible_with_no_other_minds
 
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject
