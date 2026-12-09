@@ -29,13 +29,13 @@ MARK="ClassicArabicBookLayoutV1"; DIAGRAM_TAG="ClassicParadoxDiagram"; HEADING3_
 BODY_FONT="Lotus Light"
 TITLE_FONT="A Jannat LT"
 FONT=BODY_FONT
-BODY_SIZE=24
-TABLE_SIZE=22
-FOOTNOTE_SIZE=20
-H1_SIZE=32
-H2_SIZE=31
-H3_SIZE=30
-TOC_H_SIZE=32
+BODY_SIZE=28
+TABLE_SIZE=26
+FOOTNOTE_SIZE=24
+H1_SIZE=36
+H2_SIZE=35
+H3_SIZE=34
+TOC_H_SIZE=36
 PAGE_W=10080  # 7 in
 PAGE_H=15120  # 10.5 in, exact 2:3 ratio
 MARGIN_LR=720; MARGIN_TOP=760; MARGIN_BOTTOM=720
@@ -101,8 +101,8 @@ def patch_styles(raw):
     style_definition(root,"Heading2",H2_SIZE,True,"center",0,315,290,150,font=TITLE_FONT)
     style_definition(root,"Heading3",H3_SIZE,True,"center",0,300,210,95,font=TITLE_FONT)
     style_definition(root,"TOCHeading",TOC_H_SIZE,True,"center",0,320,320,220,True,font=TITLE_FONT)
-    style_definition(root,"TOC1",26,True,"right",0,285,30,55,False,0,font=BODY_FONT)
-    style_definition(root,"TOC2",24,False,"right",0,280,15,45,False,240,font=BODY_FONT)
+    style_definition(root,"TOC1",30,True,"right",0,285,30,55,False,0,font=BODY_FONT)
+    style_definition(root,"TOC2",28,False,"right",0,280,15,45,False,240,font=BODY_FONT)
     style_definition(root,"TOC3",23,False,"right",0,275,8,38,False,480,font=BODY_FONT)
     style_definition(root,"FootnoteText",FOOTNOTE_SIZE,False,"both",0,245,0,30,font=BODY_FONT)
     return E.tostring(root,encoding="UTF-8",xml_declaration=True,standalone=True)
@@ -172,7 +172,7 @@ def node_para(lines,number=None):
     ppr=E.SubElement(p,W+"pPr");setv(ppr,"bidi",1);setv(ppr,"jc","center");setv(ppr,"keepLines",1)
     sp=E.SubElement(ppr,W+"spacing");sp.set(W+"before","0");sp.set(W+"after","0");sp.set(W+"line","300");sp.set(W+"lineRule","auto")
     if number is not None:
-        r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,31,True,font=TITLE_FONT)
+        r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,35,True,font=TITLE_FONT)
         t=E.SubElement(r,W+"t");t.text=number
         br=E.SubElement(r,W+"br")
     for i,line in enumerate(lines):
@@ -275,16 +275,16 @@ def header_xml(odd=True):
         sp=E.SubElement(pp,W+"spacing");sp.set(W+"before","0");sp.set(W+"after","0");sp.set(W+"line","220");sp.set(W+"lineRule","exact")
         if is_num:
             # Complex PAGE field updates reliably in Word and LibreOffice.
-            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True,font=BODY_FONT);setv(rp,"rtl",0)
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,24,True,font=BODY_FONT);setv(rp,"rtl",0)
             lang=q(rp,"lang");lang.set(W+"val","en-US");lang.set(W+"bidi","en-US")
             fc=E.SubElement(r,W+"fldChar");fc.set(W+"fldCharType","begin");fc.set(W+"dirty","true")
-            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True,font=BODY_FONT);setv(rp,"rtl",0)
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,24,True,font=BODY_FONT);setv(rp,"rtl",0)
             instr=E.SubElement(r,W+"instrText");instr.set("{http://www.w3.org/XML/1998/namespace}space","preserve");instr.text=" PAGE \\* Arabic "
-            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True,font=BODY_FONT);setv(rp,"rtl",0)
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,24,True,font=BODY_FONT);setv(rp,"rtl",0)
             sep=E.SubElement(r,W+"fldChar");sep.set(W+"fldCharType","separate")
-            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True,font=BODY_FONT);setv(rp,"rtl",0)
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,24,True,font=BODY_FONT);setv(rp,"rtl",0)
             t=E.SubElement(r,W+"t");t.text="1"
-            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,20,True,font=BODY_FONT);setv(rp,"rtl",0)
+            r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,24,True,font=BODY_FONT);setv(rp,"rtl",0)
             end=E.SubElement(r,W+"fldChar");end.set(W+"fldCharType","end")
         else:
             r=E.SubElement(p,W+"r");rp=E.SubElement(r,W+"rPr");set_rfont(rp,4,False,font=BODY_FONT);setv(rp,"rtl",0)
@@ -333,7 +333,7 @@ def patch_document(raw):
             tabbed_toc_ppr(p,int(sid[-1]))
             for rp in p.iter(W+"rPr"):
                 if next(rp.iterancestors(M+"oMath"),None) is None:
-                    set_rfont(rp,{1:26,2:24,3:23}[int(sid[-1])],sid=="TOC1",font=BODY_FONT)
+                    set_rfont(rp,{1:30,2:28,3:27}[int(sid[-1])],sid=="TOC1",font=BODY_FONT)
         elif sid=="TOCHeading":
             para_base(p,"center",0,380,420,360)
             for rp in p.iter(W+"rPr"):
@@ -431,10 +431,10 @@ def apply(input_path,output_path,report_path):
       "font":BODY_FONT,
       "body_font":BODY_FONT,
       "title_font":TITLE_FONT,
-      "body_size_pt":12,
-      "heading1_size_pt":16,
-      "heading2_size_pt":15.5,
-      "heading3_size_pt":15,
+      "body_size_pt":14,
+      "heading1_size_pt":18,
+      "heading2_size_pt":17.5,
+      "heading3_size_pt":17,
       "heading3_ruled_ornament":True,
       "page_inches":[7,10.5],
       "page_ratio":"2:3",
