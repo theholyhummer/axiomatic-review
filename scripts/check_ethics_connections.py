@@ -222,9 +222,9 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert all(statuses[n] in proved for n in statuses if n not in {50,51,54}),statuses
-        assert statuses[50]=='proof_blocked_pending_non_circular_center_individuation',statuses
-        assert statuses[51]=='empirical_boundary_proved_psychology_claim_blocked_by_connection_50',statuses
-        assert statuses[54]=='proof_blocked_by_connection_50',statuses
+        assert statuses[50]=='proof_blocked_by_verified_individual_individuator_countermodel',statuses
+        assert statuses[51]=='proved_empirical_and_psychological_underdetermination',statuses
+        assert statuses[54]=='proved_evidence_relative_egoism_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
         fitch_table_total=sum(1 for x in region if x.tag==W+'tbl' and (lambda q:q.get(W+'val') if q is not None else None)(x.find(W+'tblPr/'+W+'tblCaption'))==CAP)
