@@ -842,8 +842,11 @@ end C54
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 
-#print axioms C54.law_custom_and_others_are_jointly_instrumental
-#print axioms C54.practical_factors_do_not_determine_moral_duty
+#print axioms C54.practical_preference_transitive
+#print axioms C54.practical_preference_reflexive
+#print axioms C54.factor_premises_neutral
+#print axioms C54.neutral_practical_factors_cannot_yield_objective_ought
+#print axioms C54.objective_ought_from_neutral_factors_requires_rule_break
 #print axioms C54.decision_can_remain_operational_under_suspended_assent
 
 end WaslFasl.EthicsDerivedConnections
