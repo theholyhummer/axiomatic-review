@@ -35,7 +35,7 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials plus explicit definitions; C50 uses two explicit local axioms for actual-judgment unity and coverage',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials plus explicit definitions; C50 uses three decomposed local axioms for exact-total unity constituent-carrier preservation and actual-center coverage',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
       'doctrine_status':'formal declarations checked; C50 axiomatic basis reported explicitly'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
