@@ -88,33 +88,23 @@ def reference_base(scope,pid):
 def restyle_plan(obs):
     legacy=re.compile(
       r"سبق هذا الاعتراض بعينه في (?P<scope>.+?) والجواب هناك جار هنا من الجهة نفسها؛ "
-      r"لان مادة الاعتراض والانتقال الذي يدفعها متطابقان\. "
+      r"ل(?:أن|ان) مادة الاعتراض والانتقال الذي يدفعها متطابقان\. "
     )
     plans=[]
     for cur in obs:
         if not cur.get('answer_pid') or MARK not in cur.get('answer',''):
             continue
-        answer=cur['answer'].replace('لأن','لان')
-        m=legacy.search(answer)
+        m=legacy.search(cur['whole'])
         if not m:
             continue
-        old=m.group(0)
         new_base=reference_base(m.group('scope'),cur['answer_pid'])
-        if cur['inline']:
-            new=cur['whole'].replace(old,new_base,1).replace('لأن مادة الاعتراض والانتقال الذي يدفعها متطابقان. ','',1)
-        else:
-            new=cur['whole'].replace(old,new_base,1).replace('لأن مادة الاعتراض والانتقال الذي يدفعها متطابقان. ','',1)
-        if new==cur['whole']:
-            # Preserve original hamza spelling while replacing the exact legacy prefix.
-            old_h=old.replace('لان','لأن')
-            new=cur['whole'].replace(old_h,new_base,1)
-        if new!=cur['whole']:
-            plans.append({
-              'pid':cur['answer_pid'],'objection_pid':cur['pid'],'previous_pid':None,
-              'previous_answer_pid':None,'previous_scope':m.group('scope'),
-              'current_scope':cur['scope'],'title':cur['title'],'similarity':None,
-              'new_text':new,'kind':'restyled_duplicate_reference'
-            })
+        new=cur['whole'][:m.start()]+new_base+cur['whole'][m.end():]
+        plans.append({
+          'pid':cur['answer_pid'],'objection_pid':cur['pid'],'previous_pid':None,
+          'previous_answer_pid':None,'previous_scope':m.group('scope'),
+          'current_scope':cur['scope'],'title':cur['title'],'similarity':None,
+          'new_text':new,'kind':'restyled_duplicate_reference'
+        })
     return plans
 
 def exact_plan(obs):
