@@ -998,7 +998,7 @@
         {
           "number": 50,
           "title": "في نفي وجود العقول الاخرى وحفظ الواقعية",
-          "status": "proved_from_prior_results_no_new_substantive_definitions",
+          "status": "proof_blocked_pending_non_circular_center_individuation",
           "materials": [
             "م١ ثبت ان التغاير العددي يحتاج جهة امتياز متعينة في المقارنة ولا ينتج من مجرد تكرار الاسم او الصورة (القضية ٢)",
             "م٢ ثبت ان اختلاف الادوار او المحمولات او مواد الحكم لا يوجب بذاته تعدد الحوامل التي تقوم بها تلك الادوار (القضية صفر ونصف)",
@@ -1351,6 +1351,9 @@
           ],
           "notes": [],
           "formal_declarations": [
+            "WaslFasl.EthicsDerivedConnections.C50.shared_center_kind_allows_two_numerical_bearers",
+            "WaslFasl.EthicsDerivedConnections.C50.source_partition_allows_individual_constitutive_difference",
+            "WaslFasl.EthicsDerivedConnections.C50.no_constitutive_source_is_not_forced",
             "WaslFasl.EthicsDerivedConnections.C50.all_centers_identical",
             "WaslFasl.EthicsDerivedConnections.C50.no_other_mind",
             "WaslFasl.EthicsDerivedConnections.C50.no_two_distinct_minds",
@@ -2440,7 +2443,7 @@
         {
           "number": 54,
           "title": "في افضلية المصلحة الذاتية في الترجيح العملي من غير معيار مطلق",
-          "status": "proved_from_prior_results_no_new_substantive_definitions",
+          "status": "proof_blocked_by_connection_50",
           "materials": [
             "م١ ثبت ان مركز الحكم العقلي واحد ولا توجد عقول اخرى مع بقاء الخارج غير العقلي (الوصل ٥٠)",
             "م٢ ثبت ان الترجيح الاداتي يبنى من غاية ودالة نتيجة وعلاقة مفاضلة من غير افتراض مقياس عددي ولا كلية المقارنة ولا وجوب الغاية (الوصل ٥٣)",
@@ -2934,6 +2937,11 @@
       "connection": 54,
       "kind": "egoism_depends_on_connection_50",
       "text": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
+    },
+    {
+      "connection": 50,
+      "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
+      "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
     }
   ]
 }
