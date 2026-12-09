@@ -33,7 +33,8 @@ def make_note(nid,npid,text):
 def patch(path):
  path=Path(path)
  data=json.loads(MANIFEST.read_text(encoding='utf-8'))['notes']
- anchors={n['anchor'] for n in data}
+ active=[n for n in data if n.get('enabled',True)]
+ anchors={n['anchor'] for n in active}
  with ZipFile(path) as z:
   old=z.read(DOC);oldfn=z.read(FN)
  root=ET.fromstring(old);fnroot=ET.fromstring(oldfn)
@@ -53,6 +54,9 @@ def patch(path):
  dc=[];added=updated=reattached=0;records=[];updated_ids=set()
  for i,n in enumerate(data):
   pid=n['anchor'];npid=f'{0x76E03000+i:08X}'
+  if not n.get('enabled',True):
+   records.append({'anchor':pid,'section':n['section'],'status':'disabled'})
+   continue
   if npid in existing:
    nid,note=existing[npid]
    refs=[x for x in byid[pid].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid]
@@ -86,6 +90,8 @@ def patch(path):
  nb={p.get(W14+'paraId'):p for p in nr.iter(W+'p') if p.get(W14+'paraId')}
  notes={int(n.get(W+'id')):n for n in fr.findall(W+'footnote') if int(n.get(W+'id'))>0}
  for rec,n in zip(records,data):
+  if not n.get('enabled',True):
+   continue
   nid=rec['note_id']
   assert plain(notes[nid]).strip()==n['text'],(n['anchor'],nid)
   assert len([x for x in nb[n['anchor']].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid])==1
@@ -105,13 +111,13 @@ def patch(path):
    assert z.testzip() is None and a.namelist()==z.namelist()
    assert all(a.read(k)==z.read(k) for k in a.namelist() if k not in (DOC,FN))
   tmp.replace(path)
- report={'requested':len(data),'added':added,'updated':updated,
-         'introduction':sum(n['section']=='intro' for n in data),
-         'preliminaries':sum(n['section']=='preliminaries' for n in data),
+ report={'requested':len(active),'configured':len(data),'disabled':len(data)-len(active),'added':added,'updated':updated,
+         'introduction':sum(n['section']=='intro' for n in active),
+         'preliminaries':sum(n['section']=='preliminaries' for n in active),
          'reattached':reattached,'records':records}
  (ROOT/'review/additional-footnotes-verification.json').write_text(
   json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print('Verified additional native footnotes:',len(data),'requested;',added,'added;',updated,'updated;',reattached,'reattached.')
+ print('Verified additional native footnotes:',len(active),'requested;',len(data)-len(active),'disabled;',added,'added;',updated,'updated;',reattached,'reattached.')
 
 if __name__=='__main__':
  import sys
