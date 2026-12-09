@@ -221,8 +221,9 @@ def main():
                     'guidance_items':len(guidance)})
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
-        assert all(statuses[n] in proved for n in statuses if n not in {50,54}),statuses
+        assert all(statuses[n] in proved for n in statuses if n not in {50,51,54}),statuses
         assert statuses[50]=='proof_blocked_pending_non_circular_center_individuation',statuses
+        assert statuses[51]=='empirical_boundary_proved_psychology_claim_blocked_by_connection_50',statuses
         assert statuses[54]=='proof_blocked_by_connection_50',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
