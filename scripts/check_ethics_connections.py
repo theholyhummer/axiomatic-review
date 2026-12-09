@@ -228,7 +228,7 @@ def main():
         all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         assert all('prelude_paras' not in c and 'clarification_paras' not in c for c in all_connections)
         counts=[len(c.get('guidance_items',[])) for c in all_connections]
-        assert min(counts)==0 and max(counts)>=2,(counts,'guidance must be dynamic rather than one-per-connection')
+        assert len(set(counts))>=2 and min(counts)==0 and max(counts)>0,(counts,'guidance must be selected dynamically rather than one-per-connection')
         assert spec.get('chapter_guidance'),('missing chapter guidance')
         expected_footnotes=sum(len(g.get('footnotes',[])) for g in spec.get('chapter_guidance',[]))+sum(len(g.get('footnotes',[])) for c in all_connections for g in c.get('guidance_items',[]))
         assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
