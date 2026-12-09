@@ -1,5 +1,5 @@
 {
-  "status": "verified_word_rebuilt_with_explicit_local_c50_axioms",
+  "status": "candidate_pending_word_rebuild_with_decomposed_c50_awareness_axioms",
   "source_commit": "1afec04bcc32bb7a59200a0732a7ffa32a53c0c7",
   "policy": "تحويل المسلمات البابية الى مطالب برهانية في موضع الحاجة ودمج الوصول بحسب وحدة المطلوب ومادته وحفظ المطالب الاصلية بنصها ومنع اخفاء المطلوب داخل تعريف او اطار. حيث يتعذر الاشتقاق ويطلب اغلاق اكسيوماتيكي يصرح بالمبنى محليا وتسجل قوته وعدم اشتقاقه من المواد السابقة. لا اعتماد قبل فحص الصورنة وورد.",
   "chapter_axioms": [],
@@ -158,16 +158,17 @@
       ],
       "title": "في نفي وجود العقول الاخرى وحفظ الواقعية",
       "steps": [
-        "يصرح الوصل محليا باصل وحدة مجال الحكم الفعلي: كل فعل حكم عقلي فعلي في المجال له مركز واحد بعينه.",
-        "ويصرح باصل الاستيفاء الفعلي: كل مركز حكم متحقق بالفعل يقوم به فعل حكم عقلي فعلي داخل ذلك المجال.",
-        "بفرض عقل اخر يتحقق مركز ثان وباصل الاستيفاء يوجد له فعل حكم فعلي.",
-        "باصل الوحدة يكون حامل ذلك الفعل هو مركز الحكم الفردي نفسه فيتحد المركزان بالعدد.",
-        "يناقض هذا التغاير العددي المفروض للعقل الاخر فتثبت دعوى لا يوجد عقل اخر.",
-        "الشاهد الثنائي السابق للقسمة لا يحقق اجتماع اصلي الوحدة والاستيفاء ولذلك لا يبقى شاهدا مضادا بعد التوسعة الاكسيوماتيكية المعلنة.",
-        "قوة النتيجة الوجودية مساوية لقوة اجتماع المبنيين المحليين ولا تسجل بوصفها اشتقاقا من المواد السابقة وحدها.",
+        "يبقى منطوق الوصل ٥٠ نفسه بلا تغيير: لا يوجد عقل اخر غير مركز الحكم الفردي.",
+        "يصرح محليا باصل وحدة تمام الوعي الفعلي: افعال الحكم العقلية الفعلية في مجال الوصل تنتسب الى عين تمام الوعي الفعلي بالعدد.",
+        "ويصرح باصل حفظ حامل الجزء في تمام الوعي: فعل الحكم الداخل قواميا في ذلك التمام يقوم بالحامل الذي يقوم به التمام في جهة الوعي.",
+        "ويصرح باصل استيفاء المركز بالفعل: كل مركز حكم متحقق بالفعل يقوم به فعل حكم عقلي فعلي داخل المجال.",
+        "بفرض عقل اخر يعطى فعل حكم له ويعطى فعل حكم للمركز الفردي ثم يجمعهما اصل وحدة التمام في عين تمام الوعي.",
+        "اصل حفظ الحامل يرد حاملي الفعلين الى حامل ذلك التمام نفسه فتتحد هوية المركزين ويناقض ذلك المغايرة العددية المفروضة.",
+        "اختبارات الاستقلال الصورية تبين ان وحدة التمام مع الاستيفاء تجامع مركزين عند حذف حفظ الحامل وان حفظ الحامل مع الاستيفاء يجامع مركزين عند تعدد التمام وان وحدة التمام مع حفظ الحامل تجامع نوع مركز ذي فردين عند حذف الاستيفاء.",
+        "لذلك لا تحمل مقدمة منفردة نفس النتيجة ولا تعود وحدانية الحامل مباشرة في مبنى واحد وتبقى القوة الوجودية ناتجة من تركيب الاصول الثلاثة.",
         "استقلال الخارج غير العقلي عن عدد مراكز الحكم محفوظ ويجتمع مع وحدة المركز."
       ],
-      "formal": "every_center_is_canonical; no_other_mind; no_two_distinct_minds; two_centers_cannot_satisfy_actual_judgment_frame; external_reality_compatible_with_no_other_minds",
+      "formal": "every_center_is_canonical; no_other_mind; no_two_distinct_minds; coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation; coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total; one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage; two_centers_cannot_satisfy_actual_awareness_frame; external_reality_compatible_with_no_other_minds",
       "original_postulate_claims": [
         {
           "number": 5,
@@ -204,7 +205,7 @@
           "text": "نثبت في هذا الوصل الدعوى الآتية: نفي العقول الأخرى لا يستلزم نفي الأشياء الخارجية المستقلة."
         }
       ],
-      "status": "proved_from_explicit_local_axioms"
+      "status": "proved_from_explicit_decomposed_awareness_axioms"
     },
     {
       "n": 51,
@@ -482,7 +483,7 @@
     "الترجيح الاداتي",
     "اقصوية المصلحة الذاتية بالنسبة الى المواد العملية المبرهنة من غير معيار مطلق"
   ],
-  "ontological_solipsism_status": "proved_from_explicit_local_actual_judgment_unity_and_coverage_axioms",
+  "ontological_solipsism_status": "proved_from_explicit_decomposed_total_awareness_axioms",
   "practical_egoism_status": "proved_evidence_relative_justificatory_maximality_non_normative",
   "verified_word_commit": "bf831b854b88ab3e750997676f600f4206970a25",
   "comprehensive_audit_commit": "22956dd2a1dea1bff3b44f9c48a1a6bf0d0b618e"
