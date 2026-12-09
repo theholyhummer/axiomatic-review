@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "81abe68a776c94a022aaceccd112a1f957dea1b3ee4bda814fb2e31aefc29460",
-  "word_bytes": 24091418,
+  "word_sha256": "e47afdedd074a87cdb256c47b445f878a190ddcfd0da63a42126cb04efe7a32d",
+  "word_bytes": 24091827,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "289af5cf8c7c432c413e19d601c7da6a81b7f5fe1f1153580a473ab0b0d80956"
+    "sha256": "e87a536a6e46570ea6579472830cd7cfee8cc4cc52cc23ba8a3a7e9b859edcc8"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "4b55a2867a6abb1af980e5d1f8b793a5481959c108bb93c5280557e3aa5f9325"
+    "sha256": "8fad220e278557cb316b47b8c6c1b58335056bb3891ff87dd14d81fc6fa71e1a"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -54,12 +54,12 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 358,
+    "proof_steps": 352,
     "materials": 52,
-    "definitions": 66,
+    "definitions": 68,
     "objections": 152,
     "fitch_scopes": 16,
-    "fitch_rows": 107,
+    "fitch_rows": 104,
     "fitch_tables": 16,
     "objection_bold_paragraphs": 0,
     "guidance_complete": true,
@@ -95,9 +95,19 @@
         "connection": 54,
         "kind": "egoism_depends_on_connection_50",
         "text": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
+      },
+      {
+        "connection": 50,
+        "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
+        "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
+      },
+      {
+        "connection": 51,
+        "kind": "psychology_ontological_branch_depends_on_connection_50",
+        "text": "الحد التجريبي والاستعمال الوصفي مبرهنان اما نفي الموضوع النفسي الغيري فيتوقف على نفي مركز الحكم المغاير في الوصل 50 ولذلك لا يسجل هذا الشق مغلقا قبل اغلاق الوصل 50."
       }
     ],
-    "sha256": "81abe68a776c94a022aaceccd112a1f957dea1b3ee4bda814fb2e31aefc29460"
+    "sha256": "e47afdedd074a87cdb256c47b445f878a190ddcfd0da63a42126cb04efe7a32d"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -112,13 +122,14 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 839,
-    "declarations_checked": 49,
+    "mapped_para_ids": 835,
+    "declarations_checked": 52,
     "chapter_axioms": 0,
     "semantic_basis": "prior materials plus explicit definitions",
     "open_connections": {
-      "50": "الخطوات التي ترد المميز القوامي من كونه داخلا في حد مركز الحكم تخلط بين المقوم النوعي والمقوم الفردي. اشتراك حاملين في حد واحد يجامع تغايرهما العددي بمادة تشخص لم يثبت ردها.",
-      "54": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
+      "50": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق.",
+      "54": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها.",
+      "51": "الحد التجريبي والاستعمال الوصفي مبرهنان اما نفي الموضوع النفسي الغيري فيتوقف على نفي مركز الحكم المغاير في الوصل 50 ولذلك لا يسجل هذا الشق مغلقا قبل اغلاق الوصل 50."
     },
     "doctrine_status": "formal declarations checked; explicit proof blockers preserved"
   },
@@ -137,6 +148,16 @@
       "connection": 54,
       "kind": "egoism_depends_on_connection_50",
       "text": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
+    },
+    {
+      "connection": 50,
+      "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
+      "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
+    },
+    {
+      "connection": 51,
+      "kind": "psychology_ontological_branch_depends_on_connection_50",
+      "text": "الحد التجريبي والاستعمال الوصفي مبرهنان اما نفي الموضوع النفسي الغيري فيتوقف على نفي مركز الحكم المغاير في الوصل 50 ولذلك لا يسجل هذا الشق مغلقا قبل اغلاق الوصل 50."
     }
   ],
   "ethics_doctrine_basis": "derived from prior book materials and explicit definitions; no chapter postulates; proof blockers are reported explicitly",
@@ -208,7 +229,7 @@
       "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "a82286e8056c03de2afbce548423a5cace56cf037a60cd2eea1af3f997530afd"
+    "sha256": "c39c92e9c5f3e4dc0344a750073d3ed568ce0d0211d3dcee4e5d56455855e135"
   },
   "intro_discourse": {
     "matched": 257,
@@ -224,15 +245,15 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "81abe68a776c94a022aaceccd112a1f957dea1b3ee4bda814fb2e31aefc29460"
+    "sha256": "e47afdedd074a87cdb256c47b445f878a190ddcfd0da63a42126cb04efe7a32d"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48589,
-    "body_paragraphs": 25517,
+    "centered_paragraphs": 48582,
+    "body_paragraphs": 25513,
     "title_paragraphs": 647,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 11080,
-    "inline_fitch_rows_visible": 3336,
+    "fitch_table_text_paragraphs_normalized": 11077,
+    "inline_fitch_rows_visible": 3333,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 14,
@@ -242,7 +263,7 @@
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "31ac4d14f74df0de2a80b0ca8c64c0a510dfc9f90c0981a784c4cbc5a7de06fb"
+    "sha256": "8b26d97a3051a025c9dce7dfaed9236dd4246fd4e0f6f4aac33f6e62f5fa42e0"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -253,13 +274,13 @@
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 11080,
-    "inline_fitch_right_rails": 3336,
+    "fitch_table_text_paragraphs": 11077,
+    "inline_fitch_right_rails": 3333,
     "notes_centered": {
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "81abe68a776c94a022aaceccd112a1f957dea1b3ee4bda814fb2e31aefc29460"
+    "sha256": "e47afdedd074a87cdb256c47b445f878a190ddcfd0da63a42126cb04efe7a32d"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -267,8 +288,8 @@
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
     "table_geometry_preserved": 946,
-    "fitch_table_text_paragraphs": 11080,
-    "inline_fitch_right_rails": 3336,
+    "fitch_table_text_paragraphs": 11077,
+    "inline_fitch_right_rails": 3333,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
@@ -291,7 +312,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24091418
+    "word_bytes": 24091827
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -311,8 +332,8 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 11080,
-    "inline_fitch_right_rails": 3336,
+    "fitch_table_text_paragraphs": 11077,
+    "inline_fitch_right_rails": 3333,
     "page_number_field": "PAGE complex field"
   },
   "word_body_font": "Lotus Light",

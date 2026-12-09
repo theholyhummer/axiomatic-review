@@ -11,12 +11,12 @@
     54
   ],
   "connection_count": 8,
-  "proof_steps": 358,
+  "proof_steps": 352,
   "materials": 52,
-  "definitions": 66,
+  "definitions": 68,
   "objections": 152,
   "fitch_scopes": 16,
-  "fitch_rows": 107,
+  "fitch_rows": 104,
   "fitch_tables": 16,
   "objection_bold_paragraphs": 0,
   "guidance_complete": true,
@@ -52,7 +52,17 @@
       "connection": 54,
       "kind": "egoism_depends_on_connection_50",
       "text": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
+    },
+    {
+      "connection": 50,
+      "kind": "epistemic_nonaccess_does_not_entail_nonexistence",
+      "text": "عدم ثبوت طريق معرفي الى مركز حكم اخر لا يستلزم نفي وجوده. الانتقال من انسداد الاثبات الى السلب الوجودي يحتاج مبدأ استيفاء يثبت ان كل مركز متحقق لا بد ان يقع في طريق اثبات مستوف وقدر هذه المادة غير مبرهن في السابق."
+    },
+    {
+      "connection": 51,
+      "kind": "psychology_ontological_branch_depends_on_connection_50",
+      "text": "الحد التجريبي والاستعمال الوصفي مبرهنان اما نفي الموضوع النفسي الغيري فيتوقف على نفي مركز الحكم المغاير في الوصل 50 ولذلك لا يسجل هذا الشق مغلقا قبل اغلاق الوصل 50."
     }
   ],
-  "sha256": "81abe68a776c94a022aaceccd112a1f957dea1b3ee4bda814fb2e31aefc29460"
+  "sha256": "e47afdedd074a87cdb256c47b445f878a190ddcfd0da63a42126cb04efe7a32d"
 }
