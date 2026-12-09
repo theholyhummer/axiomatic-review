@@ -25,10 +25,10 @@ def main():
         # The expanded ethics chapter and dynamic connection guidance change
         # detailed-TOC and Heading3 counts by construction. Preserve the stable
         # top-level identities and report the generated counts rather than
-        # pinning them to the former short ethics draft.
+        # pinning them to the former short ethics draft or the removed patterned guidance headings.
         assert c["Heading1"]>=8,c["Heading1"]
         assert c["Heading2"]>=1,c["Heading2"]
-        assert c["Heading3"]>=460,c["Heading3"]
+        assert c["Heading3"]>=440,c["Heading3"]
         expected={k:c[k] for k in ("Heading1","Heading2","TOC1","TOC2","TOC3","Heading3")}
         # Exact pre-design authored table XML must survive.
         bp=defaultdict(list);fp=defaultdict(list)
