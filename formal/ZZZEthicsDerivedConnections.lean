@@ -203,6 +203,117 @@ end C49
 
 namespace C50
 
+/-- Diagnostic retained from the prior basis: the source partition by itself
+still admits two numerical centers through an individual constitutive
+differentiator.  These declarations establish why the later local axioms are
+a genuine extension rather than a hidden derivation from the old partition. -/
+
+inductive DifferenceKind
+  | constitutive
+  | external
+  | primitive
+
+def BareCenter (_ : Bool) : Prop := True
+
+theorem shared_center_kind_allows_two_numerical_bearers :
+    ∃ a b : Bool, BareCenter a ∧ BareCenter b ∧ a ≠ b := by
+  exact ⟨false, true, True.intro, True.intro, by decide⟩
+
+def SampleDifferentiates :
+    DifferenceKind → Bool → Bool → Prop
+  | .constitutive, a, b => a ≠ b
+  | .external, _, _ => False
+  | .primitive, _, _ => False
+
+theorem source_partition_allows_individual_constitutive_difference :
+    (∀ {a b : Bool}, a ≠ b →
+      ∃ k, SampleDifferentiates k a b) ∧
+    (∃ a b : Bool,
+      a ≠ b ∧ SampleDifferentiates .constitutive a b) := by
+  constructor
+  · intro a b different
+    exact ⟨.constitutive, different⟩
+  · refine ⟨false, true, by decide, ?_⟩
+    change false ≠ true
+    decide
+
+theorem no_constitutive_source_is_not_forced :
+    ¬ (∀ {a b : Bool},
+      ¬ SampleDifferentiates .constitutive a b) := by
+  intro h
+  have source : SampleDifferentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact h source
+
+structure SourceTheory (Center : Type) where
+  differentiates : DifferenceKind → Center → Center → Prop
+  equality_cut :
+    ∀ a b : Center, a = b ∨ a ≠ b
+  distinct_has_source :
+    ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
+  no_external_source :
+    ∀ {a b : Center}, ¬ differentiates .external a b
+  no_primitive_source :
+    ∀ {a b : Center}, ¬ differentiates .primitive a b
+
+def ConstitutiveEliminated
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ∀ {a b : Center}, ¬ theory.differentiates .constitutive a b
+
+theorem distinct_centers_force_constitutive_source_after_other_eliminations
+    {Center : Type}
+    (theory : SourceTheory Center)
+    {a b : Center}
+    (different : a ≠ b) :
+    theory.differentiates .constitutive a b := by
+  obtain ⟨kind, source⟩ := theory.distinct_has_source different
+  cases kind with
+  | constitutive =>
+      exact source
+  | external =>
+      exact False.elim (theory.no_external_source source)
+  | primitive =>
+      exact False.elim (theory.no_primitive_source source)
+
+def SampleSourceTheory : SourceTheory Bool := {
+  differentiates := SampleDifferentiates
+  equality_cut := by
+    intro a b
+    cases a <;> cases b
+    · exact Or.inl rfl
+    · exact Or.inr (by decide)
+    · exact Or.inr (by decide)
+    · exact Or.inl rfl
+  distinct_has_source := by
+    intro a b different
+    exact ⟨.constitutive, different⟩
+  no_external_source := by
+    intro a b source
+    exact source
+  no_primitive_source := by
+    intro a b source
+    exact source
+}
+
+theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
+    ∃ theory : SourceTheory Bool,
+      ∃ a b : Bool,
+        a ≠ b ∧ theory.differentiates .constitutive a b := by
+  refine ⟨SampleSourceTheory, false, true, by decide, ?_⟩
+  change false ≠ true
+  decide
+
+theorem constitutive_elimination_is_not_derivable_from_source_partition :
+    ¬ ConstitutiveEliminated SampleSourceTheory := by
+  intro eliminated
+  have source :
+      SampleSourceTheory.differentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact eliminated source
+
+
 /-- The axiomatic closure used by connection 50 is stated transparently as
 two local principles.  Every actual judgment act in the relevant domain has
 one numerical bearer and every actual judgment center is represented by at
@@ -764,6 +875,12 @@ end C54
 
 
 
+#print axioms C50.shared_center_kind_allows_two_numerical_bearers
+#print axioms C50.source_partition_allows_individual_constitutive_difference
+#print axioms C50.no_constitutive_source_is_not_forced
+#print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
+#print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
+#print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
 #print axioms C50.every_center_is_canonical
 #print axioms C50.no_other_mind
 #print axioms C50.no_two_distinct_minds
