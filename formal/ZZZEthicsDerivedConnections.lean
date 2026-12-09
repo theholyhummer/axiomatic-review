@@ -595,21 +595,76 @@ end C52
 
 namespace C53
 
-def InstrumentalLE {A : Type} (score : A → Nat) (x y : A) : Prop :=
-  score x ≤ score y
+def InstrumentalLE {Action Outcome : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (x y : Action) : Prop :=
+  atLeastAsGood (outcome x) (outcome y)
 
 theorem instrumental_preference_transitive
-    {A : Type} (score : A → Nat)
-    {x y z : A}
-    (xy : InstrumentalLE score x y)
-    (yz : InstrumentalLE score y z) :
-    InstrumentalLE score x z :=
-  Nat.le_trans xy yz
+    {Action Outcome : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (transitive :
+      ∀ {a b c : Outcome},
+        atLeastAsGood a b →
+        atLeastAsGood b c →
+        atLeastAsGood a c)
+    {x y z : Action}
+    (xy : InstrumentalLE outcome atLeastAsGood x y)
+    (yz : InstrumentalLE outcome atLeastAsGood y z) :
+    InstrumentalLE outcome atLeastAsGood x z :=
+  transitive xy yz
+
+theorem instrumental_preference_reflexive
+    {Action Outcome : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (reflexive : ∀ a : Outcome, atLeastAsGood a a)
+    (x : Action) :
+    InstrumentalLE outcome atLeastAsGood x x :=
+  reflexive (outcome x)
+
+def OperationalUse
+    (policy : Bool → Bool)
+    (input : Bool) : Prop :=
+  policy input = input
 
 theorem operational_use_without_assent :
     ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
-      policy input = input ∧ ¬ assent :=
+      OperationalUse policy input ∧ ¬ assent :=
   ⟨id, false, False, rfl, fun h => h⟩
+
+theorem operational_use_does_not_entail_assent :
+    ¬ (∀ (policy : Bool → Bool) (input : Bool) (assent : Prop),
+      OperationalUse policy input → assent) := by
+  intro h
+  exact h id false False rfl
+
+theorem neutral_instrumental_derivation_cannot_yield_ought
+    {Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {Premise : C52.Formula Ground → Prop}
+    {Step : C52.Formula Ground → C52.Formula Ground → Prop}
+    (premisesNeutral : C52.PremisesNeutral neutralAtom Premise)
+    (rulesNeutral : C52.RulesNeutral neutralAtom Step) :
+    ¬ C52.Derivation Premise Step
+      (C52.Formula.objectiveOught : C52.Formula Ground) :=
+  C52.no_objective_ought_from_neutral_system
+    premisesNeutral rulesNeutral
+
+theorem instrumental_ought_requires_bridge
+    {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
+    {Premise : C52.Formula Ground → Prop}
+    {Step : C52.Formula Ground → C52.Formula Ground → Prop}
+    (h : C52.Derivation Premise Step
+      (C52.Formula.objectiveOught : C52.Formula Ground)) :
+    C52.PremiseBreak neutralAtom Premise ∨
+      C52.RuleBreak neutralAtom Step :=
+  C52.objective_ought_derivation_has_bridge
+    neutralAtom atomCut h
 
 theorem instrumental_policy_does_not_entail_moral_duty :
     ¬ (∀ policy moralDuty : Prop, policy → moralDuty) := by
@@ -724,9 +779,14 @@ end C55
 #print axioms C52.no_objective_ought_in_neutral_system
 
 #print axioms C53.instrumental_preference_transitive
+#print axioms C53.instrumental_preference_reflexive
 #print axioms C53.operational_use_without_assent
+#print axioms C53.operational_use_does_not_entail_assent
+#print axioms C53.neutral_instrumental_derivation_cannot_yield_ought
+#print axioms C53.instrumental_ought_requires_bridge
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
+
 #print axioms C54.law_custom_and_others_are_jointly_instrumental
 #print axioms C54.practical_factors_do_not_determine_moral_duty
 #print axioms C54.decision_can_remain_operational_under_suspended_assent
