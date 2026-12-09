@@ -399,89 +399,103 @@ end C51
 
 namespace C52
 
-inductive GroundRoute
-  | fact
-  | naturalEnd
-  | pureReason
-  | authority
-  | otherInterest
-  | selfInterest
-  | composite
-  deriving DecidableEq
-
-theorem ground_route_exhaustive (r : GroundRoute) :
-    r = .fact ∨ r = .naturalEnd ∨ r = .pureReason ∨
-    r = .authority ∨ r = .otherInterest ∨
-    r = .selfInterest ∨ r = .composite := by
-  cases r with
-  | fact => exact Or.inl rfl
-  | naturalEnd => exact Or.inr (Or.inl rfl)
-  | pureReason => exact Or.inr (Or.inr (Or.inl rfl))
-  | authority => exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-  | otherInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
-  | selfInterest => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
-  | composite => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
-
-def routePresent (_ : Bool) (_ : GroundRoute) : Prop := True
-def ought (w : Bool) : Prop := w = true
-
-def CandidateMaterialDeterminesOught : Prop :=
-  ∀ a b : Bool,
-    (∀ r, routePresent a r ↔ routePresent b r) →
-    (ought a ↔ ought b)
-
-theorem candidate_material_not_sufficient :
-    ¬ CandidateMaterialDeterminesOught := by
-  intro determines
-  have equiv : ought false ↔ ought true :=
-    determines false true (fun _ => Iff.rfl)
-  have impossible : ought false := equiv.mpr rfl
-  cases impossible
-
-def ObjectiveJustification (independentBridge : Prop) : Prop :=
-  CandidateMaterialDeterminesOught ∨ independentBridge
-
-theorem objective_justification_requires_independent_bridge
-    {independentBridge : Prop} :
-    ObjectiveJustification independentBridge → independentBridge := by
-  intro h
-  cases h with
-  | inl material =>
-      exact False.elim (candidate_material_not_sufficient material)
-  | inr bridge =>
-      exact bridge
-
-inductive Formula
-  | ground (route : GroundRoute)
+inductive Formula (Ground : Type)
+  | ground (atom : Ground)
   | objectiveOught
-  | conjunction (left right : Formula)
-  | implication (antecedent consequent : Formula)
+  | conjunction (left right : Formula Ground)
+  | implication (antecedent consequent : Formula Ground)
 
-inductive GroundOnly : Formula → Prop
-  | ground (route : GroundRoute) : GroundOnly (.ground route)
-  | conjunction {a b : Formula} :
-      GroundOnly a → GroundOnly b → GroundOnly (.conjunction a b)
-  | implication {a b : Formula} :
-      GroundOnly a → GroundOnly b → GroundOnly (.implication a b)
+inductive NormFree {Ground : Type} : Formula Ground → Prop
+  | ground (atom : Ground) : NormFree (.ground atom)
+  | conjunction {a b : Formula Ground} :
+      NormFree a → NormFree b → NormFree (.conjunction a b)
+  | implication {a b : Formula Ground} :
+      NormFree a → NormFree b → NormFree (.implication a b)
 
-inductive SystemProof : Formula → Prop
-  | premise {f : Formula} : GroundOnly f → SystemProof f
-  | conjunctionIntro {a b : Formula} :
+inductive ContainsOught {Ground : Type} : Formula Ground → Prop
+  | objectiveOught : ContainsOught .objectiveOught
+  | conjunctionLeft {a b : Formula Ground} :
+      ContainsOught a → ContainsOught (.conjunction a b)
+  | conjunctionRight {a b : Formula Ground} :
+      ContainsOught b → ContainsOught (.conjunction a b)
+  | implicationLeft {a b : Formula Ground} :
+      ContainsOught a → ContainsOught (.implication a b)
+  | implicationRight {a b : Formula Ground} :
+      ContainsOught b → ContainsOught (.implication a b)
+
+theorem formula_status_exhaustive
+    {Ground : Type} (f : Formula Ground) :
+    NormFree f ∨ ContainsOught f := by
+  induction f with
+  | ground atom =>
+      exact Or.inl (NormFree.ground atom)
+  | objectiveOught =>
+      exact Or.inr ContainsOught.objectiveOught
+  | conjunction a b ihA ihB =>
+      cases ihA with
+      | inl ha =>
+          cases ihB with
+          | inl hb =>
+              exact Or.inl (NormFree.conjunction ha hb)
+          | inr hb =>
+              exact Or.inr (ContainsOught.conjunctionRight hb)
+      | inr ha =>
+          exact Or.inr (ContainsOught.conjunctionLeft ha)
+  | implication a b ihA ihB =>
+      cases ihA with
+      | inl ha =>
+          cases ihB with
+          | inl hb =>
+              exact Or.inl (NormFree.implication ha hb)
+          | inr hb =>
+              exact Or.inr (ContainsOught.implicationRight hb)
+      | inr ha =>
+          exact Or.inr (ContainsOught.implicationLeft ha)
+
+theorem norm_free_excludes_ought
+    {Ground : Type} {f : Formula Ground}
+    (neutral : NormFree f) :
+    ¬ ContainsOught f := by
+  induction neutral with
+  | ground atom =>
+      intro h
+      cases h
+  | conjunction ha hb ihA ihB =>
+      intro h
+      cases h with
+      | conjunctionLeft hA =>
+          exact ihA hA
+      | conjunctionRight hB =>
+          exact ihB hB
+  | implication ha hb ihA ihB =>
+      intro h
+      cases h with
+      | implicationLeft hA =>
+          exact ihA hA
+      | implicationRight hB =>
+          exact ihB hB
+
+inductive SystemProof {Ground : Type} : Formula Ground → Prop
+  | premise {f : Formula Ground} :
+      NormFree f → SystemProof f
+  | conjunctionIntro {a b : Formula Ground} :
       SystemProof a → SystemProof b → SystemProof (.conjunction a b)
-  | conjunctionLeft {a b : Formula} :
+  | conjunctionLeft {a b : Formula Ground} :
       SystemProof (.conjunction a b) → SystemProof a
-  | conjunctionRight {a b : Formula} :
+  | conjunctionRight {a b : Formula Ground} :
       SystemProof (.conjunction a b) → SystemProof b
-  | modusPonens {a b : Formula} :
+  | modusPonens {a b : Formula Ground} :
       SystemProof (.implication a b) → SystemProof a → SystemProof b
 
-theorem system_proof_preserves_ground_only
-    {f : Formula} (h : SystemProof f) : GroundOnly f := by
+theorem system_proof_preserves_norm_free
+    {Ground : Type} {f : Formula Ground}
+    (h : SystemProof f) :
+    NormFree f := by
   induction h with
-  | premise hGround =>
-      exact hGround
+  | premise hNeutral =>
+      exact hNeutral
   | conjunctionIntro _ _ ihA ihB =>
-      exact GroundOnly.conjunction ihA ihB
+      exact NormFree.conjunction ihA ihB
   | conjunctionLeft _ ih =>
       cases ih with
       | conjunction hA _ =>
@@ -495,34 +509,49 @@ theorem system_proof_preserves_ground_only
       | implication _ hB =>
           exact hB
 
-theorem no_objective_ought_in_current_system :
-    ¬ SystemProof .objectiveOught := by
+theorem no_objective_ought_in_neutral_system
+    {Ground : Type} :
+    ¬ SystemProof (Formula.objectiveOught : Formula Ground) := by
   intro h
-  have impossible : GroundOnly .objectiveOught :=
-    system_proof_preserves_ground_only h
-  cases impossible
+  have neutral : NormFree (Formula.objectiveOught : Formula Ground) :=
+    system_proof_preserves_norm_free h
+  cases neutral
 
-def GroundPreservingRule (rule : Formula → Formula) : Prop :=
-  ∀ {f}, GroundOnly f → GroundOnly (rule f)
+def NeutralPreservingRule {Ground : Type}
+    (rule : Formula Ground → Formula Ground) : Prop :=
+  ∀ {f : Formula Ground}, NormFree f → NormFree (rule f)
 
-def NormativeBridgeRule (rule : Formula → Formula) : Prop :=
-  ∃ f, GroundOnly f ∧ rule f = .objectiveOught
+def BridgeRule {Ground : Type}
+    (rule : Formula Ground → Formula Ground) : Prop :=
+  ∃ f : Formula Ground, NormFree f ∧ rule f = .objectiveOught
 
-theorem ground_preserving_rule_is_not_normative_bridge
-    (rule : Formula → Formula)
-    (preserves : GroundPreservingRule rule) :
-    ¬ NormativeBridgeRule rule := by
+theorem neutral_preserving_rule_is_not_bridge
+    {Ground : Type}
+    (rule : Formula Ground → Formula Ground)
+    (preserves : NeutralPreservingRule rule) :
+    ¬ BridgeRule rule := by
   rintro ⟨f, hf, hout⟩
-  have hground : GroundOnly (rule f) := preserves hf
-  rw [hout] at hground
-  cases hground
+  have neutralOut : NormFree (rule f) := preserves hf
+  rw [hout] at neutralOut
+  cases neutralOut
 
-theorem any_rule_yielding_ought_breaks_ground_preservation
-    (rule : Formula → Formula)
-    (bridge : NormativeBridgeRule rule) :
-    ¬ GroundPreservingRule rule := by
+theorem bridge_breaks_neutral_preservation
+    {Ground : Type}
+    (rule : Formula Ground → Formula Ground)
+    (bridge : BridgeRule rule) :
+    ¬ NeutralPreservingRule rule := by
   intro preserves
-  exact ground_preserving_rule_is_not_normative_bridge rule preserves bridge
+  exact neutral_preserving_rule_is_not_bridge rule preserves bridge
+
+theorem objective_ought_requires_non_neutral_extension
+    {Ground : Type}
+    (rule : Formula Ground → Formula Ground)
+    (f : Formula Ground)
+    (hf : NormFree f)
+    (hout : rule f = .objectiveOught) :
+    ¬ NeutralPreservingRule rule := by
+  apply bridge_breaks_neutral_preservation rule
+  exact ⟨f, hf, hout⟩
 
 end C52
 
@@ -646,13 +675,14 @@ end C55
 #print axioms C51.empirical_and_psychology_boundary
 #print axioms C51.subject_boundary_compatible_with_external_reality
 
-#print axioms C52.ground_route_exhaustive
-#print axioms C52.candidate_material_not_sufficient
-#print axioms C52.objective_justification_requires_independent_bridge
-#print axioms C52.system_proof_preserves_ground_only
-#print axioms C52.no_objective_ought_in_current_system
-#print axioms C52.ground_preserving_rule_is_not_normative_bridge
-#print axioms C52.any_rule_yielding_ought_breaks_ground_preservation
+#print axioms C52.formula_status_exhaustive
+#print axioms C52.norm_free_excludes_ought
+#print axioms C52.system_proof_preserves_norm_free
+#print axioms C52.no_objective_ought_in_neutral_system
+#print axioms C52.neutral_preserving_rule_is_not_bridge
+#print axioms C52.bridge_breaks_neutral_preservation
+#print axioms C52.objective_ought_requires_non_neutral_extension
+
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.operational_use_without_assent
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
