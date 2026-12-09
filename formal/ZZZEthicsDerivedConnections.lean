@@ -321,6 +321,9 @@ least one such act.  The structure packages those two principles without
 pretending to derive them from the earlier source partition. -/
 structure ActualJudgmentFrame (Center Judgment : Type) where
   canonical : Center
+  /-- Functional carrier assignment for one numerically determinate judgment
+  act.  This models the prior complete-inherence subject preservation result;
+  the two new local axioms are the two fields below. -/
   bearer : Judgment → Center
   allActualJudgmentsAtCanonical :
     ∀ j : Judgment, bearer j = canonical
