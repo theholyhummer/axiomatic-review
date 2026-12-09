@@ -210,6 +210,8 @@ inductive DifferenceKind
 
 structure IndividuationTheory (Center : Type) where
   differentiates : DifferenceKind → Center → Center → Prop
+  equality_cut :
+    ∀ a b : Center, a = b ∨ a ≠ b
   distinct_has_source :
     ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
   no_constitutive_source :
@@ -224,16 +226,18 @@ theorem all_centers_identical
     (theory : IndividuationTheory Center)
     (a b : Center) :
     a = b := by
-  apply Classical.byContradiction
-  intro different
-  obtain ⟨kind, hkind⟩ := theory.distinct_has_source different
-  cases kind with
-  | constitutive =>
-      exact theory.no_constitutive_source hkind
-  | external =>
-      exact theory.no_external_source hkind
-  | primitive =>
-      exact theory.no_primitive_source hkind
+  cases theory.equality_cut a b with
+  | inl same =>
+      exact same
+  | inr different =>
+      obtain ⟨kind, hkind⟩ := theory.distinct_has_source different
+      cases kind with
+      | constitutive =>
+          exact False.elim (theory.no_constitutive_source hkind)
+      | external =>
+          exact False.elim (theory.no_external_source hkind)
+      | primitive =>
+          exact False.elim (theory.no_primitive_source hkind)
 
 theorem no_other_mind
     {Center : Type}
@@ -258,6 +262,9 @@ theorem external_reality_compatible_with_no_other_minds :
           ¬ ∃ other : Center, other ≠ canonical) := by
   let theory : IndividuationTheory Unit := {
     differentiates := fun _ _ _ => False
+    equality_cut := by
+      intro a b
+      exact Or.inl (Subsingleton.elim a b)
     distinct_has_source := by
       intro a b different
       exact False.elim (different (Subsingleton.elim a b))
