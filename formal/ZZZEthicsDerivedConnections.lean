@@ -208,6 +208,34 @@ inductive DifferenceKind
   | external
   | primitive
 
+def BareCenter (_ : Bool) : Prop := True
+
+theorem shared_center_kind_allows_two_numerical_bearers :
+    ∃ a b : Bool, BareCenter a ∧ BareCenter b ∧ a ≠ b := by
+  exact ⟨false, true, True.intro, True.intro, by decide⟩
+
+def SampleDifferentiates :
+    DifferenceKind → Bool → Bool → Prop
+  | .constitutive, a, b => a ≠ b
+  | .external, _, _ => False
+  | .primitive, _, _ => False
+
+theorem source_partition_allows_individual_constitutive_difference :
+    (∀ {a b : Bool}, a ≠ b →
+      ∃ k, SampleDifferentiates k a b) ∧
+    (∃ a b : Bool,
+      a ≠ b ∧ SampleDifferentiates .constitutive a b) := by
+  constructor
+  · intro a b different
+    exact ⟨.constitutive, different⟩
+  · exact ⟨false, true, by decide, by decide⟩
+
+theorem no_constitutive_source_is_not_forced :
+    ¬ (∀ {a b : Bool},
+      ¬ SampleDifferentiates .constitutive a b) := by
+  intro h
+  exact h (a := false) (b := true) (by decide)
+
 structure IndividuationTheory (Center : Type) where
   differentiates : DifferenceKind → Center → Center → Prop
   equality_cut :
@@ -722,6 +750,9 @@ end C54
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
 
+#print axioms C50.shared_center_kind_allows_two_numerical_bearers
+#print axioms C50.source_partition_allows_individual_constitutive_difference
+#print axioms C50.no_constitutive_source_is_not_forced
 #print axioms C50.all_centers_identical
 #print axioms C50.no_other_mind
 #print axioms C50.no_two_distinct_minds
