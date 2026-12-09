@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "04268168c2f543a53695330e0a26ce48e45b7b25b063aea47936ee4a9cae71a9",
-  "word_bytes": 24089882,
+  "word_sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20",
+  "word_bytes": 24094494,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "b1874d52265e0a1ec9043e2e2907513613dd2d780b8ce64b3db939efee984b8a"
+    "sha256": "0e82d05965f4a78bb73300ba1a65a689c9d48df4be7f7aa6f55235c99bb942cb"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "5cc30562ff83d661faa39b99bc12743dda9eb5aa2c2ca365638caacf928ca34f"
+    "sha256": "ed4381182b059357ab9027378a05aa038010d086f35cd10c776c382b9edbd163"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -81,7 +81,7 @@
     "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "proved_evidence_relative_justificatory_maximality_non_normative",
     "proof_audit_blockers": [],
-    "sha256": "04268168c2f543a53695330e0a26ce48e45b7b25b063aea47936ee4a9cae71a9"
+    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -173,7 +173,7 @@
       "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "9d39f054c368d16c4073c0bdafdb5a7b2317d9e289cae4a3a49ec8dea451f77a"
+    "sha256": "0ca034e35954493e132d0e899166430241a81f6b0f1f58193fc07d7ac145d5f3"
   },
   "intro_discourse": {
     "matched": 257,
@@ -189,7 +189,7 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "04268168c2f543a53695330e0a26ce48e45b7b25b063aea47936ee4a9cae71a9"
+    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 48543,
@@ -207,7 +207,7 @@
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "fb94aee30582e7fa5c9323ad0cb299b2bcdf40570d63649c273d1c7aeceba845"
+    "sha256": "4247c4bb7033ce061ac2227b77d94862aacc78b15676456e17fc7f9edcbb182a"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -224,7 +224,7 @@
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "04268168c2f543a53695330e0a26ce48e45b7b25b063aea47936ee4a9cae71a9"
+    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -256,7 +256,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24089882
+    "word_bytes": 24094494
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -279,6 +279,116 @@
     "fitch_table_text_paragraphs": 11077,
     "inline_fitch_right_rails": 3303,
     "page_number_field": "PAGE complex field"
+  },
+  "prose_polish": {
+    "status": "verified",
+    "changed_chapter25_objection_answers": 307,
+    "changed_cross_scope_reference_paragraphs": 58,
+    "paragraph_ids_touched": 365,
+    "formal_reductio_marker_preserved": true,
+    "math_preserved": true,
+    "bookmarks_preserved": true,
+    "fields_preserved": true,
+    "sections_preserved": true,
+    "all_non_document_package_parts_byte_preserved": true,
+    "policy": "lexical and syntactic variation only; proof claims references anchors and formal structure preserved"
+  },
+  "prose_variation": {
+    "status": "verified",
+    "paragraphs": 26138,
+    "legacy_chapter25_template_hits": 0,
+    "legacy_cross_scope_template_hits": 0,
+    "chapter25_opening_distribution": {
+      "حاصل": 75,
+      "مفاد": 79,
+      "تقرير": 78,
+      "صورة": 75
+    },
+    "formal_reductio_marker_hits_retained": 2867,
+    "max_nonformal_long_sentence_repeat": 22,
+    "top_nonformal_long_sentence_repetitions": [
+      {
+        "count": 22,
+        "text": "ويتعلق خصوص الوصل ٣٣ بإثبات ماهية المادة النوعية بقدر حدها واستعدادها، وهو أثر محلي لا يستخرج من مجرد الإحالة إلى الوصل ٣٢."
+      },
+      {
+        "count": 21,
+        "text": "تمام العلية يكفي لإثبات جهة كفاية لوجود الممكن لكنه لا يمنح بذاته مفسرا خارجيا أسبق لكل خصوصية (القسم الأول 12 والقسم الثاني 12)."
+      },
+      {
+        "count": 21,
+        "text": "ومتى سمح بتخصيص بنيوي أو بدائي أو بجهة لا تكرر الافتقار الخارجي سقط العموم الذي يولد التسلسل (القسم الثالث 6 إلى 8)."
+      },
+      {
+        "count": 21,
+        "text": "فإن بقي العموم مع حسن التأسيس ومع منع تلك البدائل لزم إما توقف ينقض العموم أو استمرار ينقض حسن التأسيس (القسم الثالث 1 إلى 5)."
+      },
+      {
+        "count": 21,
+        "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية مع القيود المرافقة."
+      },
+      {
+        "count": 21,
+        "text": "من العلية التامة يلزم قدر من الكفاية لوجود الممكن ولا يلزم أن تكون لكل خصوصية علة تفسيرية خارجية مغايرة وأسبق (القسم الأول 12 والقسم الثاني 12)."
+      },
+      {
+        "count": 21,
+        "text": "فإن ثبتت جهة تخصيص بنيوية أو بدائية أو غير معيدة لعلاقة الافتقار الخارجية بطل شرط العموم وانقطع مورد التسلسل (القسم الثالث 6 إلى 8)."
+      },
+      {
+        "count": 21,
+        "text": "أما الجمع بين العموم الصارم وحسن التأسيس ومنع كل تخصيص داخلي أو بدائي فيفضي إلى أحد نقضين: للعموم أو لحسن التأسيس (القسم الثالث 1 إلى 5)."
+      },
+      {
+        "count": 21,
+        "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية في سلسلة التعيين."
+      },
+      {
+        "count": 20,
+        "text": "ويتبدل هنا موضع التنزيل إلى الوصل ١٤، بينما الرد المحال إليه متعلق بجهاز الثبوت الرتبي والحكم المشترك بين الموضعين."
+      },
+      {
+        "count": 20,
+        "text": "قاعدة العلية التامة لا تتجاوز بذاتها إثبات كفاية جهة ما لوجود الممكن إلى إيجاب مفسر خارجي أسبق لكل خصوصية (القسم الأول 12 والقسم الثاني 12)."
+      },
+      {
+        "count": 20,
+        "text": "فلو جاز تخصيص بنيوي أو بدائي أو جهة تفسير لا تعيد الافتقار الخارجي بعينه انتفى العموم ولم يتولد التسلسل (القسم الثالث 6 إلى 8)."
+      },
+      {
+        "count": 20,
+        "text": "وإذا منع ذلك كله مع حفظ المفسر الخارجي السابق وحسن التأسيس تعين إما انتهاء يخالف العموم أو لا انتهاء يخالف حسن التأسيس (القسم الثالث 1 إلى 5)."
+      },
+      {
+        "count": 20,
+        "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية لا مجرد وجود تفسير."
+      },
+      {
+        "count": 19,
+        "text": "أصل العلية التامة يثبت كفاية ما لوجود الممكن ولا يثبت وحده أن كل خصوصية تحتاج مفسرا خارجيا مغايرا أسبق (القسم الأول 12 والقسم الثاني 12)."
+      },
+      {
+        "count": 19,
+        "text": "فإذا أجاز الفرض تخصيصا بنيويا أو بدائيا أو جهة لا تعيد علاقة الافتقار الخارجية نفسها ارتفع قيد العموم ولم يلزم التسلسل (القسم الثالث 6 إلى 8)."
+      },
+      {
+        "count": 19,
+        "text": "أما حفظ عموم المفسر الخارجي السابق مع حسن التأسيس ومنع كل تخصيص بدائي أو بنيوي فيقسم المسار بين انتهاء يهدم العموم وعدم انتهاء يهدم حسن التأسيس (القسم الثالث 1 إلى 5)."
+      },
+      {
+        "count": 19,
+        "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية لا أصل العلية."
+      },
+      {
+        "count": 17,
+        "text": "مجرد هذا الفرض لا يكفي لإثبات أحد السبقين الصارمين بين جهة التعيين وجهة التحقق (القسم الثالث 1)."
+      },
+      {
+        "count": 17,
+        "text": "ومتى حفظ الطرفان مع نفي أحد السبقين فقد بطل شرط الجسر ولم يلزم الخلف من هذه الناحية (القسم الثالث 4 و6)."
+      }
+    ],
+    "policy": "vary explanatory prose while retaining formal proof markers citations anchors and claim content"
   },
   "word_body_font": "Lotus Light",
   "word_title_font": "A Jannat LT",
