@@ -679,108 +679,88 @@ end C53
 
 namespace C54
 
-structure PracticalFactors
-    (Law Custom Others Self : Type) where
-  law : Law
-  custom : Custom
-  others : Others
-  self : Self
+def ReasonPartition {Reason : Type}
+    (selfRelevant otherTerminal : Reason → Prop) : Prop :=
+  ∀ r, selfRelevant r ∨ otherTerminal r
 
-def PracticalLE
-    {Law Custom Others Self Outcome : Type}
-    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
-    (atLeastAsGood : Outcome → Outcome → Prop)
-    (x y : PracticalFactors Law Custom Others Self) : Prop :=
-  C53.InstrumentalLE aggregate atLeastAsGood x y
+def OtherTerminalUnsupported {Reason : Type}
+    (grounded otherTerminal : Reason → Prop) : Prop :=
+  ∀ r, otherTerminal r → ¬ grounded r
 
-theorem practical_preference_transitive
-    {Law Custom Others Self Outcome : Type}
-    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
-    (atLeastAsGood : Outcome → Outcome → Prop)
-    (transitive :
-      ∀ {a b c : Outcome},
-        atLeastAsGood a b →
-        atLeastAsGood b c →
-        atLeastAsGood a c)
-    {x y z : PracticalFactors Law Custom Others Self}
-    (xy : PracticalLE aggregate atLeastAsGood x y)
-    (yz : PracticalLE aggregate atLeastAsGood y z) :
-    PracticalLE aggregate atLeastAsGood x z :=
-  C53.instrumental_preference_transitive
-    aggregate atLeastAsGood transitive xy yz
+def SelfInterestMaximal {Reason : Type}
+    (grounded selfRelevant : Reason → Prop) : Prop :=
+  ∀ r, grounded r → selfRelevant r
 
-theorem practical_preference_reflexive
-    {Law Custom Others Self Outcome : Type}
-    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
-    (atLeastAsGood : Outcome → Outcome → Prop)
-    (reflexive : ∀ a : Outcome, atLeastAsGood a a)
-    (x : PracticalFactors Law Custom Others Self) :
-    PracticalLE aggregate atLeastAsGood x x :=
-  C53.instrumental_preference_reflexive
-    aggregate atLeastAsGood reflexive x
+theorem grounded_reason_is_self_relevant
+    {Reason : Type}
+    {grounded selfRelevant otherTerminal : Reason → Prop}
+    (partition : ReasonPartition selfRelevant otherTerminal)
+    (unsupported : OtherTerminalUnsupported grounded otherTerminal)
+    {r : Reason}
+    (hr : grounded r) :
+    selfRelevant r := by
+  cases partition r with
+  | inl hs =>
+      exact hs
+  | inr ho =>
+      exact False.elim ((unsupported r ho) hr)
 
-def FactorPremise
-    {Law Custom Others Self Ground : Type}
-    (encode :
-      PracticalFactors Law Custom Others Self →
-        C52.Formula Ground)
-    (f : C52.Formula Ground) : Prop :=
-  ∃ profile, f = encode profile
+theorem self_interest_is_epistemically_maximal
+    {Reason : Type}
+    {grounded selfRelevant otherTerminal : Reason → Prop}
+    (partition : ReasonPartition selfRelevant otherTerminal)
+    (unsupported : OtherTerminalUnsupported grounded otherTerminal) :
+    SelfInterestMaximal grounded selfRelevant := by
+  intro r hr
+  exact grounded_reason_is_self_relevant partition unsupported hr
 
-theorem factor_premises_neutral
-    {Law Custom Others Self Ground : Type}
+theorem no_grounded_nonself_terminal_reason
+    {Reason : Type}
+    {grounded selfRelevant otherTerminal : Reason → Prop}
+    (partition : ReasonPartition selfRelevant otherTerminal)
+    (unsupported : OtherTerminalUnsupported grounded otherTerminal) :
+    ¬ ∃ r, grounded r ∧ ¬ selfRelevant r := by
+  rintro ⟨r, hr, hn⟩
+  exact hn (grounded_reason_is_self_relevant partition unsupported hr)
+
+theorem unsupported_terminal_addition_cannot_improve_justification
+    {Reason : Type}
+    {grounded selfRelevant otherTerminal : Reason → Prop}
+    (partition : ReasonPartition selfRelevant otherTerminal)
+    (unsupported : OtherTerminalUnsupported grounded otherTerminal)
+    {r : Reason}
+    (outsideSelf : ¬ selfRelevant r) :
+    ¬ grounded r := by
+  intro hr
+  exact outsideSelf
+    (grounded_reason_is_self_relevant partition unsupported hr)
+
+theorem neutral_self_interest_cannot_yield_objective_ought
+    {Ground : Type}
     {neutralAtom : Ground → Prop}
-    {encode :
-      PracticalFactors Law Custom Others Self →
-        C52.Formula Ground}
-    (encodeNeutral :
-      ∀ profile, C52.Neutral neutralAtom (encode profile)) :
-    C52.PremisesNeutral neutralAtom (FactorPremise encode) := by
-  intro f hf
-  obtain ⟨profile, rfl⟩ := hf
-  exact encodeNeutral profile
-
-theorem neutral_practical_factors_cannot_yield_objective_ought
-    {Law Custom Others Self Ground : Type}
-    {neutralAtom : Ground → Prop}
-    {encode :
-      PracticalFactors Law Custom Others Self →
-        C52.Formula Ground}
+    {Premise : C52.Formula Ground → Prop}
     {Step : C52.Formula Ground → C52.Formula Ground → Prop}
-    (encodeNeutral :
-      ∀ profile, C52.Neutral neutralAtom (encode profile))
+    (premisesNeutral : C52.PremisesNeutral neutralAtom Premise)
     (rulesNeutral : C52.RulesNeutral neutralAtom Step) :
-    ¬ C52.Derivation (FactorPremise encode) Step
+    ¬ C52.Derivation Premise Step
       (C52.Formula.objectiveOught : C52.Formula Ground) :=
   C52.no_objective_ought_from_neutral_system
-    (factor_premises_neutral encodeNeutral)
-    rulesNeutral
+    premisesNeutral rulesNeutral
 
-theorem objective_ought_from_neutral_factors_requires_rule_break
-    {Law Custom Others Self Ground : Type}
+theorem objective_ought_added_to_self_interest_requires_bridge
+    {Ground : Type}
     (neutralAtom : Ground → Prop)
     (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
-    {encode :
-      PracticalFactors Law Custom Others Self →
-        C52.Formula Ground}
+    {Premise : C52.Formula Ground → Prop}
     {Step : C52.Formula Ground → C52.Formula Ground → Prop}
-    (encodeNeutral :
-      ∀ profile, C52.Neutral neutralAtom (encode profile))
-    (h : C52.Derivation (FactorPremise encode) Step
+    (h : C52.Derivation Premise Step
       (C52.Formula.objectiveOught : C52.Formula Ground)) :
-    C52.RuleBreak neutralAtom Step := by
-  have bridge :=
-    C52.objective_ought_derivation_has_bridge
-      neutralAtom atomCut h
-  cases bridge with
-  | inl premiseBreak =>
-      obtain ⟨f, hf, hnon⟩ := premiseBreak
-      obtain ⟨profile, rfl⟩ := hf
-      exact False.elim (hnon (encodeNeutral profile))
-  | inr ruleBreak =>
-      exact ruleBreak
+    C52.PremiseBreak neutralAtom Premise ∨
+      C52.RuleBreak neutralAtom Step :=
+  C52.objective_ought_derivation_has_bridge
+    neutralAtom atomCut h
 
-theorem decision_can_remain_operational_under_suspended_assent :
+theorem external_operational_input_does_not_require_assent :
     ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
       C53.OperationalUse policy input ∧ ¬ assent :=
   C53.operational_use_without_assent
@@ -842,11 +822,12 @@ end C54
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 
-#print axioms C54.practical_preference_transitive
-#print axioms C54.practical_preference_reflexive
-#print axioms C54.factor_premises_neutral
-#print axioms C54.neutral_practical_factors_cannot_yield_objective_ought
-#print axioms C54.objective_ought_from_neutral_factors_requires_rule_break
-#print axioms C54.decision_can_remain_operational_under_suspended_assent
+#print axioms C54.grounded_reason_is_self_relevant
+#print axioms C54.self_interest_is_epistemically_maximal
+#print axioms C54.no_grounded_nonself_terminal_reason
+#print axioms C54.unsupported_terminal_addition_cannot_improve_justification
+#print axioms C54.neutral_self_interest_cannot_yield_objective_ought
+#print axioms C54.objective_ought_added_to_self_interest_requires_bridge
+#print axioms C54.external_operational_input_does_not_require_assent
 
 end WaslFasl.EthicsDerivedConnections
