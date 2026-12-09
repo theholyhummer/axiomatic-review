@@ -224,7 +224,8 @@ theorem all_centers_identical
     (theory : IndividuationTheory Center)
     (a b : Center) :
     a = b := by
-  by_contra different
+  apply Classical.byContradiction
+  intro different
   obtain ⟨kind, hkind⟩ := theory.distinct_has_source different
   cases kind with
   | constitutive =>
@@ -252,7 +253,7 @@ theorem no_two_distinct_minds
 theorem external_reality_compatible_with_no_other_minds :
     ∃ (Center External : Type),
       Nonempty Center ∧ Nonempty External ∧
-      (∃ theory : IndividuationTheory Center,
+      (∃ _theory : IndividuationTheory Center,
         ∀ canonical : Center,
           ¬ ∃ other : Center, other ≠ canonical) := by
   let theory : IndividuationTheory Unit := {
@@ -312,7 +313,7 @@ theorem descriptive_model_does_not_create_other_subject
 theorem psychology_boundary_compatible_with_external_reality :
     ∃ (Center External : Type),
       Nonempty Center ∧ Nonempty External ∧
-      (∃ theory : C50.IndividuationTheory Center,
+      (∃ _theory : C50.IndividuationTheory Center,
         ∀ canonical : Center,
           ¬ ∃ other : Center, other ≠ canonical) :=
   C50.external_reality_compatible_with_no_other_minds
