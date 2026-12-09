@@ -45,16 +45,21 @@ def paragraph(pid,text,heading):
     f.sub(r,'t').text=text
     return p
 def section_items(s):
+    if s.get('selected',True) is False:
+        return []
     base=int(s['id'],16)
     if 'prelude_paras' in s:
         items=[(s['id'],s['title'],True)]
         items += [(f'{base+j:08X}',v,False) for j,v in enumerate(s['prelude_paras'],1)]
         items.append((s['clarification_title_id'],s['clarification_title'],True))
-        # Preserve the original paragraph IDs for the clarification prose.
         offset=1+len(s['prelude_paras'])
         items += [(f'{base+offset+j:08X}',v,False) for j,v in enumerate(s['clarification_paras'])]
         return items
-    return [(s['id'],s['title'],True)]+[(f'{base+j:08X}',v,False) for j,v in enumerate(s['paras'],1)]
+    return [(s['id'],s['title'],True)]+[(f'{base+j:08X}',v,False) for j,v in enumerate(s.get('paras',[]),1)]
+
+def reserved_notice_ids(s):
+    base=int(s['id'],16)
+    return {f'{base+j:08X}' for j in range(0,0x20)}
 
 def active_edges(c):
     return {E.QName(x).localname for x in c.find(W+'tcPr/'+W+'tcBorders') if x.get(W+'val')=='single'}
@@ -70,9 +75,16 @@ def process(root,manifest):
             b.insert(i,ps[0]);i+=1
         b.remove(t)
     allps={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
+    reserved=set()
+    for sec in manifest['sections']:reserved.update(reserved_notice_ids(sec))
+    removed_old=[]
+    for p in list(b):
+        if p.tag==W+'p' and p.get(P) in reserved:
+            removed_old.append(p.get(P));b.remove(p)
+    allps={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
     new_ids=set()
-    for s in manifest['sections']:
-        new_ids.update(pid for pid,_,_ in section_items(s))
+    for sec in manifest['sections']:
+        new_ids.update(pid for pid,_,_ in section_items(sec))
     before=[x for x in f.signature(root) if x[0] not in new_ids]
     math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
     sections_before=[E.tostring(x) for x in root.iter(W+'sectPr')]
@@ -130,31 +142,21 @@ def process(root,manifest):
     # Only insert at a boundary immediately before the following independent Wasl heading.
     inserted=[]
     by={p.get(P):p for p in b if p.tag==W+'p' and p.get(P)}
-    for s in manifest['sections']:
-        items=section_items(s)
-        exists=[pid in by for pid,_,_ in items]
-        assert all(exists) or not any(exists),(s['wasl'],'partial notice')
-        if all(exists):
-            anchor=by[s['before']];i=b.index(anchor)
-            assert [p.get(P) for p in list(b)[i-len(items):i]]==[pid for pid,_,_ in items]
-            for j,(pid,text,h) in enumerate(items):
-                p=by[pid];actual=f.txt(p)
-                if actual!=text and not h and 'previous_paras' in s and actual==s['previous_paras'][j-1]:
-                    nodes=list(p.iter(W+'t'))
-                    assert len(nodes)==1 and not list(p.iter(M+'oMath')) and not list(p.iter(W+'fldChar'))
-                    nodes[0].text=text
-                assert f.txt(p)==text,(pid,'unexpected notice text')
-        else:
-            i=b.index(by[s['before']])
-            for pid,text,h in items:
-                assert pid not in allps
-                b.insert(i,paragraph(pid,text,h));i+=1
+    for sec in manifest['sections']:
+        items=section_items(sec)
+        if not items:
+            inserted.append({'wasl':sec['wasl'],'before':sec['before'],'selected':False,'paragraphs':0,'words':0,'ids':[]})
+            continue
+        i=b.index(by[sec['before']])
+        for pid,value,h in items:
+            assert pid not in allps
+            p=paragraph(pid,value,h);b.insert(i,p);i+=1;by[pid]=p
         prose=[value for _,value,heading in items if not heading]
-        inserted.append({'wasl':s['wasl'],'before':s['before'],'paragraphs':len(prose),'words':sum(len(t.split()) for t in prose),'ids':[pid for pid,_,_ in items]})
+        inserted.append({'wasl':sec['wasl'],'before':sec['before'],'selected':True,'title':sec['title'],'paragraphs':len(prose),'words':sum(len(t.split()) for t in prose),'ids':[pid for pid,_,_ in items]})
     assert [x for x in f.signature(root) if x[0] not in new_ids]==before,'authored text or anchor/order changed'
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     assert [E.tostring(x) for x in root.iter(W+'sectPr')]==sections_before
-    return {'notices':inserted,'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values()),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals; no claim of a new semantic proof audit or exhaustive branch analysis'}
+    return {'notices':inserted,'removed_old_notice_paragraphs':len(removed_old),'selected_notices':sum(bool(x.get('selected')) for x in inserted),'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values()),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals; no claim of a new semantic proof audit or exhaustive branch analysis'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     manifest=json.loads((ROOT/'review/wasl-ten-explanatory-fitch.json').read_text(encoding='utf-8'))
