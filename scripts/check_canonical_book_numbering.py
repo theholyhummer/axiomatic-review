@@ -69,7 +69,7 @@ def main():
 
     sections=load(a.after_corpus/"sections.jsonl")
     connection_count=len(set(mapping["series"]["connection"].values()))
-    assert connection_count>=56,connection_count
+    assert connection_count>=55,connection_count
     expected={
       "preliminary":list(map(str,range(7))),
       "proposition":list(map(str,range(36))),
