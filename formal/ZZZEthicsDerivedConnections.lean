@@ -203,6 +203,68 @@ end C49
 
 namespace C50
 
+def CompleteCriterion {Center Mark : Type} (key : Center → Mark) : Prop :=
+  Function.Injective key
+
+def PureAtBy {Center Mark : Type}
+    (key : Center → Mark) (canonical candidate : Center) : Prop :=
+  key candidate = key canonical
+
+theorem distinct_centers_require_key_difference
+    {Center Mark : Type}
+    {key : Center → Mark}
+    (complete : CompleteCriterion key)
+    {a b : Center} (different : a ≠ b) :
+    key a ≠ key b := by
+  intro same
+  exact different (complete same)
+
+theorem pure_centers_are_identical_by_complete_criterion
+    {Center Mark : Type}
+    {key : Center → Mark}
+    (complete : CompleteCriterion key)
+    {canonical a b : Center}
+    (ha : PureAtBy key canonical a)
+    (hb : PureAtBy key canonical b) :
+    a = b := by
+  apply complete
+  exact ha.trans hb.symm
+
+theorem no_second_pure_center_by_complete_criterion
+    {Center Mark : Type}
+    {key : Center → Mark}
+    (complete : CompleteCriterion key)
+    (canonical : Center) :
+    ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical := by
+  rintro ⟨b, hb, different⟩
+  exact different (complete hb)
+
+theorem complete_criterion_scope_is_conditional
+    {Center Mark : Type}
+    (key : Center → Mark) :
+    CompleteCriterion key →
+      ∀ canonical : Center,
+        ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical :=
+  fun complete canonical =>
+    no_second_pure_center_by_complete_criterion complete canonical
+
+theorem external_reality_compatible_with_conditional_singularity :
+    ∃ (Center External : Type),
+      Nonempty Center ∧ Nonempty External ∧
+      (∃ key : Center → Unit,
+        CompleteCriterion key ∧
+        ∀ canonical : Center,
+          ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical) := by
+  refine ⟨Unit, Bool, ⟨()⟩, ⟨true⟩, ?_⟩
+  refine ⟨fun _ => (), ?_, ?_⟩
+  · intro a b _
+    exact Subsingleton.elim a b
+  · intro canonical
+    exact no_second_pure_center_by_complete_criterion
+      (key := fun _ : Unit => ())
+      (fun a b _ => Subsingleton.elim a b)
+      canonical
+
 structure CenterProfile (Judgment Criterion Actuality : Type) where
   judgment : Judgment
   criterion : Criterion
@@ -214,10 +276,12 @@ def CompleteProfile {Judgment Criterion Actuality : Type}
   (x.judgment, x.criterion, x.actuality)
 
 theorem complete_profile_is_injective
-    {Judgment Criterion Actuality : Type}
-    {a b : CenterProfile Judgment Criterion Actuality}
-    (same : CompleteProfile a = CompleteProfile b) :
-    a = b := by
+    {Judgment Criterion Actuality : Type} :
+    CompleteCriterion
+      (CompleteProfile :
+        CenterProfile Judgment Criterion Actuality →
+          Judgment × Criterion × Actuality) := by
+  intro a b same
   have hj : a.judgment = b.judgment :=
     congrArg (fun x : Judgment × Criterion × Actuality => x.1) same
   have hc : a.criterion = b.criterion :=
@@ -242,47 +306,31 @@ theorem distinct_centers_have_internal_differentiator
     {Judgment Criterion Actuality : Type}
     {a b : CenterProfile Judgment Criterion Actuality}
     (different : a ≠ b) :
-    ConstitutiveDifferentiator a b := by
-  intro same
-  exact different (complete_profile_is_injective same)
-
-structure CenterPresentation
-    (Judgment Criterion Actuality Label : Type) where
-  center : CenterProfile Judgment Criterion Actuality
-  label : Label
-
-theorem presentation_difference_preserves_center
-    {Judgment Criterion Actuality Label : Type}
-    (center : CenterProfile Judgment Criterion Actuality)
-    (left right : Label) :
-    (CenterPresentation.mk center left).center =
-      (CenterPresentation.mk center right).center :=
-  rfl
+    ConstitutiveDifferentiator a b :=
+  distinct_centers_require_key_difference
+    complete_profile_is_injective different
 
 def PureAt
     {Judgment Criterion Actuality : Type}
     (canonical candidate : CenterProfile Judgment Criterion Actuality) : Prop :=
-  CompleteProfile candidate = CompleteProfile canonical
+  PureAtBy CompleteProfile canonical candidate
 
 theorem pure_centers_are_identical
     {Judgment Criterion Actuality : Type}
     {canonical a b : CenterProfile Judgment Criterion Actuality}
     (ha : PureAt canonical a)
     (hb : PureAt canonical b) :
-    a = b := by
-  apply complete_profile_is_injective
-  exact ha.trans hb.symm
+    a = b :=
+  pure_centers_are_identical_by_complete_criterion
+    complete_profile_is_injective ha hb
 
 theorem no_second_actual_pure_center
     {Judgment Criterion Actuality : Type}
     (canonical : CenterProfile Judgment Criterion Actuality) :
     ¬ ∃ b : CenterProfile Judgment Criterion Actuality,
-      PureAt canonical b ∧ b ≠ canonical := by
-  rintro ⟨b, hb, different⟩
-  exact different
-    (pure_centers_are_identical hb (by
-      unfold PureAt
-      rfl))
+      PureAt canonical b ∧ b ≠ canonical :=
+  no_second_pure_center_by_complete_criterion
+    complete_profile_is_injective canonical
 
 theorem external_reality_compatible_with_one_pure_center
     {Judgment Criterion Actuality : Type}
@@ -548,12 +596,17 @@ end C55
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
 
+#print axioms C50.distinct_centers_require_key_difference
+#print axioms C50.pure_centers_are_identical_by_complete_criterion
+#print axioms C50.no_second_pure_center_by_complete_criterion
+#print axioms C50.complete_criterion_scope_is_conditional
+#print axioms C50.external_reality_compatible_with_conditional_singularity
 #print axioms C50.complete_profile_is_injective
 #print axioms C50.distinct_centers_have_internal_differentiator
-#print axioms C50.presentation_difference_preserves_center
 #print axioms C50.pure_centers_are_identical
 #print axioms C50.no_second_actual_pure_center
 #print axioms C50.external_reality_compatible_with_one_pure_center
+
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.empirical_and_psychology_boundary
 #print axioms C52.ground_route_exhaustive
