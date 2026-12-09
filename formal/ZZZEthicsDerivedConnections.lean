@@ -609,74 +609,67 @@ end C53
 
 namespace C54
 
-inductive PracticalSource (Center External : Type)
-  | mind (center : Center)
-  | external (thing : External)
-  | objectiveNorm
+structure PracticalGoal (Center Content : Type) where
+  owner : Center
+  content : Content
 
-def InstrumentallyGrounded
-    {Center External : Type}
-    (source : PracticalSource Center External) : Prop :=
-  match source with
-  | .mind _ => True
-  | .external _ => True
-  | .objectiveNorm => False
+inductive PracticalSource (Center External Content : Type)
+  | goal (value : PracticalGoal Center Content)
+  | externalEffect (thing : External) (target : PracticalGoal Center Content)
 
 def SelfRelevant
-    {Center External : Type}
+    {Center External Content : Type}
     (canonical : Center)
-    (source : PracticalSource Center External) : Prop :=
+    (source : PracticalSource Center External Content) : Prop :=
   match source with
-  | .mind center => center = canonical
-  | .external _ => True
-  | .objectiveNorm => False
+  | .goal value => value.owner = canonical
+  | .externalEffect _ target => target.owner = canonical
 
 def SelfInterestMaximal
-    {Center External : Type}
+    {Center External Content : Type}
     (canonical : Center) : Prop :=
-  ∀ source : PracticalSource Center External,
-    InstrumentallyGrounded source → SelfRelevant canonical source
+  ∀ source : PracticalSource Center External Content,
+    SelfRelevant canonical source
 
 theorem grounded_source_is_self_relevant
-    {Center External : Type}
+    {Center External Content : Type}
     (theory : C50.IndividuationTheory Center)
     (canonical : Center)
-    (source : PracticalSource Center External)
-    (grounded : InstrumentallyGrounded source) :
+    (source : PracticalSource Center External Content) :
     SelfRelevant canonical source := by
   cases source with
-  | mind center =>
-      exact C50.all_centers_identical theory center canonical
-  | external thing =>
-      exact True.intro
-  | objectiveNorm =>
-      exact False.elim grounded
+  | goal value =>
+      exact C50.all_centers_identical theory value.owner canonical
+  | externalEffect thing target =>
+      exact C50.all_centers_identical theory target.owner canonical
 
 theorem self_interest_is_maximal_from_no_other_minds
-    {Center External : Type}
+    {Center External Content : Type}
     (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
-    SelfInterestMaximal (External := External) canonical := by
-  intro source grounded
-  exact grounded_source_is_self_relevant theory canonical source grounded
+    SelfInterestMaximal
+      (External := External) (Content := Content) canonical := by
+  intro source
+  exact grounded_source_is_self_relevant theory canonical source
 
 theorem no_grounded_other_mind_interest
-    {Center External : Type}
+    {Center External Content : Type}
     (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
-    ¬ ∃ other : Center,
-      other ≠ canonical ∧
-      InstrumentallyGrounded
-        (PracticalSource.mind (External := External) other) := by
-  rintro ⟨other, different, grounded⟩
-  exact different (C50.all_centers_identical theory other canonical)
+    ¬ ∃ goal : PracticalGoal Center Content,
+      goal.owner ≠ canonical := by
+  rintro ⟨goal, different⟩
+  exact different (C50.all_centers_identical theory goal.owner canonical)
 
-theorem objective_norm_is_not_instrumentally_grounded
-    {Center External : Type} :
-    ¬ InstrumentallyGrounded
-      (PracticalSource.objectiveNorm : PracticalSource Center External) := by
-  intro h
-  exact h
+theorem external_factor_is_relevant_only_through_a_goal
+    {Center External Content : Type}
+    (canonical : Center)
+    (thing : External)
+    (target : PracticalGoal Center Content)
+    (selfGoal : target.owner = canonical) :
+    SelfRelevant canonical
+      (PracticalSource.externalEffect thing target) :=
+  selfGoal
 
 theorem neutral_self_interest_cannot_yield_objective_ought
     {Ground : Type}
@@ -762,7 +755,7 @@ end C54
 #print axioms C54.grounded_source_is_self_relevant
 #print axioms C54.self_interest_is_maximal_from_no_other_minds
 #print axioms C54.no_grounded_other_mind_interest
-#print axioms C54.objective_norm_is_not_instrumentally_grounded
+#print axioms C54.external_factor_is_relevant_only_through_a_goal
 #print axioms C54.neutral_self_interest_cannot_yield_objective_ought
 #print axioms C54.objective_ought_added_to_self_interest_requires_bridge
 #print axioms C54.external_operational_input_does_not_require_assent
