@@ -18,7 +18,7 @@ def group_ids(row):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     data=json.loads(a.ethics_report.read_text(encoding='utf-8'));rows=data['scope_rows']
-    numbers=[r['connection'] for r in rows];assert numbers==list(range(47,56)),numbers
+    numbers=[r['connection'] for r in rows];assert numbers==list(range(47,55)),numbers
     lines=[];seen=set();declarations={}
     for row in rows:
         n=row['connection'];groups=group_ids(row)
