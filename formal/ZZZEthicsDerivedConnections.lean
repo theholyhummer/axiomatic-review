@@ -400,84 +400,164 @@ end C51
 namespace C52
 
 inductive Formula (Ground : Type)
-  | ground (atom : Ground)
+  | atom (value : Ground)
   | objectiveOught
   | conjunction (left right : Formula Ground)
   | implication (antecedent consequent : Formula Ground)
 
-inductive NormFree {Ground : Type} : Formula Ground → Prop
-  | ground (atom : Ground) : NormFree (.ground atom)
-  | conjunction {a b : Formula Ground} :
-      NormFree a → NormFree b → NormFree (.conjunction a b)
-  | implication {a b : Formula Ground} :
-      NormFree a → NormFree b → NormFree (.implication a b)
+def Neutral {Ground : Type}
+    (neutralAtom : Ground → Prop) : Formula Ground → Prop
+  | .atom a => neutralAtom a
+  | .objectiveOught => False
+  | .conjunction a b => Neutral neutralAtom a ∧ Neutral neutralAtom b
+  | .implication a b => Neutral neutralAtom a ∧ Neutral neutralAtom b
 
-inductive ContainsOught {Ground : Type} : Formula Ground → Prop
-  | objectiveOught : ContainsOught .objectiveOught
-  | conjunctionLeft {a b : Formula Ground} :
-      ContainsOught a → ContainsOught (.conjunction a b)
-  | conjunctionRight {a b : Formula Ground} :
-      ContainsOught b → ContainsOught (.conjunction a b)
-  | implicationLeft {a b : Formula Ground} :
-      ContainsOught a → ContainsOught (.implication a b)
-  | implicationRight {a b : Formula Ground} :
-      ContainsOught b → ContainsOught (.implication a b)
+theorem objective_ought_not_neutral
+    {Ground : Type} (neutralAtom : Ground → Prop) :
+    ¬ Neutral neutralAtom (Formula.objectiveOught : Formula Ground) := by
+  intro h
+  exact h
 
-theorem formula_status_exhaustive
-    {Ground : Type} (f : Formula Ground) :
-    NormFree f ∨ ContainsOught f := by
+theorem formula_neutrality_exhaustive
+    {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
+    (f : Formula Ground) :
+    Neutral neutralAtom f ∨ ¬ Neutral neutralAtom f := by
   induction f with
-  | ground atom =>
-      exact Or.inl (NormFree.ground atom)
+  | atom a =>
+      exact atomCut a
   | objectiveOught =>
-      exact Or.inr ContainsOught.objectiveOught
+      exact Or.inr (objective_ought_not_neutral neutralAtom)
   | conjunction a b ihA ihB =>
       cases ihA with
       | inl ha =>
           cases ihB with
           | inl hb =>
-              exact Or.inl (NormFree.conjunction ha hb)
-          | inr hb =>
-              exact Or.inr (ContainsOught.conjunctionRight hb)
-      | inr ha =>
-          exact Or.inr (ContainsOught.conjunctionLeft ha)
+              exact Or.inl ⟨ha, hb⟩
+          | inr hnb =>
+              exact Or.inr (fun h => hnb h.2)
+      | inr hna =>
+          exact Or.inr (fun h => hna h.1)
   | implication a b ihA ihB =>
       cases ihA with
       | inl ha =>
           cases ihB with
           | inl hb =>
-              exact Or.inl (NormFree.implication ha hb)
-          | inr hb =>
-              exact Or.inr (ContainsOught.implicationRight hb)
-      | inr ha =>
-          exact Or.inr (ContainsOught.implicationLeft ha)
+              exact Or.inl ⟨ha, hb⟩
+          | inr hnb =>
+              exact Or.inr (fun h => hnb h.2)
+      | inr hna =>
+          exact Or.inr (fun h => hna h.1)
 
-theorem norm_free_excludes_ought
-    {Ground : Type} {f : Formula Ground}
-    (neutral : NormFree f) :
-    ¬ ContainsOught f := by
-  induction neutral with
-  | ground atom =>
-      intro h
-      cases h
-  | conjunction ha hb ihA ihB =>
-      intro h
-      cases h with
-      | conjunctionLeft hA =>
-          exact ihA hA
-      | conjunctionRight hB =>
-          exact ihB hB
-  | implication ha hb ihA ihB =>
-      intro h
-      cases h with
-      | implicationLeft hA =>
-          exact ihA hA
-      | implicationRight hB =>
-          exact ihB hB
+inductive Derivation {Ground : Type}
+    (Premise : Formula Ground → Prop)
+    (Step : Formula Ground → Formula Ground → Prop) :
+    Formula Ground → Prop
+  | premise {f : Formula Ground} :
+      Premise f → Derivation Premise Step f
+  | infer {a b : Formula Ground} :
+      Derivation Premise Step a →
+      Step a b →
+      Derivation Premise Step b
+
+def PremisesNeutral {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (Premise : Formula Ground → Prop) : Prop :=
+  ∀ {f}, Premise f → Neutral neutralAtom f
+
+def RulesNeutral {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (Step : Formula Ground → Formula Ground → Prop) : Prop :=
+  ∀ {a b}, Step a b → Neutral neutralAtom a → Neutral neutralAtom b
+
+def PremiseBreak {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (Premise : Formula Ground → Prop) : Prop :=
+  ∃ f, Premise f ∧ ¬ Neutral neutralAtom f
+
+def RuleBreak {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (Step : Formula Ground → Formula Ground → Prop) : Prop :=
+  ∃ a b, Neutral neutralAtom a ∧ Step a b ∧ ¬ Neutral neutralAtom b
+
+theorem derivation_preserves_neutrality
+    {Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {Premise : Formula Ground → Prop}
+    {Step : Formula Ground → Formula Ground → Prop}
+    (premisesNeutral : PremisesNeutral neutralAtom Premise)
+    (rulesNeutral : RulesNeutral neutralAtom Step)
+    {f : Formula Ground}
+    (h : Derivation Premise Step f) :
+    Neutral neutralAtom f := by
+  induction h with
+  | premise hp =>
+      exact premisesNeutral hp
+  | infer _ hstep ih =>
+      exact rulesNeutral hstep ih
+
+theorem no_objective_ought_from_neutral_system
+    {Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {Premise : Formula Ground → Prop}
+    {Step : Formula Ground → Formula Ground → Prop}
+    (premisesNeutral : PremisesNeutral neutralAtom Premise)
+    (rulesNeutral : RulesNeutral neutralAtom Step) :
+    ¬ Derivation Premise Step
+      (Formula.objectiveOught : Formula Ground) := by
+  intro h
+  exact objective_ought_not_neutral neutralAtom
+    (derivation_preserves_neutrality premisesNeutral rulesNeutral h)
+
+theorem nonneutral_derivation_has_break
+    {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
+    {Premise : Formula Ground → Prop}
+    {Step : Formula Ground → Formula Ground → Prop}
+    {f : Formula Ground}
+    (h : Derivation Premise Step f)
+    (nonneutral : ¬ Neutral neutralAtom f) :
+    PremiseBreak neutralAtom Premise ∨ RuleBreak neutralAtom Step := by
+  induction h with
+  | premise hp =>
+      exact Or.inl ⟨_, hp, nonneutral⟩
+  | @infer a b hprev hstep ih =>
+      cases formula_neutrality_exhaustive neutralAtom atomCut a with
+      | inl ha =>
+          exact Or.inr ⟨a, b, ha, hstep, nonneutral⟩
+      | inr hna =>
+          exact ih hna
+
+theorem objective_ought_derivation_has_bridge
+    {Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
+    {Premise : Formula Ground → Prop}
+    {Step : Formula Ground → Formula Ground → Prop}
+    (h : Derivation Premise Step
+      (Formula.objectiveOught : Formula Ground)) :
+    PremiseBreak neutralAtom Premise ∨ RuleBreak neutralAtom Step :=
+  nonneutral_derivation_has_break neutralAtom atomCut h
+    (objective_ought_not_neutral neutralAtom)
+
+theorem explicit_rule_break_is_not_neutral_preserving
+    {Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {Step : Formula Ground → Formula Ground → Prop}
+    (bridge : RuleBreak neutralAtom Step) :
+    ¬ RulesNeutral neutralAtom Step := by
+  intro preserves
+  obtain ⟨a, b, ha, hstep, hnb⟩ := bridge
+  exact hnb (preserves hstep ha)
+
+abbrev AllAtomsNeutral {Ground : Type} : Ground → Prop :=
+  fun _ => True
 
 inductive SystemProof {Ground : Type} : Formula Ground → Prop
   | premise {f : Formula Ground} :
-      NormFree f → SystemProof f
+      Neutral (AllAtomsNeutral : Ground → Prop) f → SystemProof f
   | conjunctionIntro {a b : Formula Ground} :
       SystemProof a → SystemProof b → SystemProof (.conjunction a b)
   | conjunctionLeft {a b : Formula Ground} :
@@ -490,68 +570,26 @@ inductive SystemProof {Ground : Type} : Formula Ground → Prop
 theorem system_proof_preserves_norm_free
     {Ground : Type} {f : Formula Ground}
     (h : SystemProof f) :
-    NormFree f := by
+    Neutral (AllAtomsNeutral : Ground → Prop) f := by
   induction h with
   | premise hNeutral =>
       exact hNeutral
   | conjunctionIntro _ _ ihA ihB =>
-      exact NormFree.conjunction ihA ihB
+      exact ⟨ihA, ihB⟩
   | conjunctionLeft _ ih =>
-      cases ih with
-      | conjunction hA _ =>
-          exact hA
+      exact ih.1
   | conjunctionRight _ ih =>
-      cases ih with
-      | conjunction _ hB =>
-          exact hB
+      exact ih.2
   | modusPonens _ _ ihImp _ =>
-      cases ihImp with
-      | implication _ hB =>
-          exact hB
+      exact ihImp.2
 
 theorem no_objective_ought_in_neutral_system
     {Ground : Type} :
     ¬ SystemProof (Formula.objectiveOught : Formula Ground) := by
   intro h
-  have neutral : NormFree (Formula.objectiveOught : Formula Ground) :=
-    system_proof_preserves_norm_free h
-  cases neutral
-
-def NeutralPreservingRule {Ground : Type}
-    (rule : Formula Ground → Formula Ground) : Prop :=
-  ∀ {f : Formula Ground}, NormFree f → NormFree (rule f)
-
-def BridgeRule {Ground : Type}
-    (rule : Formula Ground → Formula Ground) : Prop :=
-  ∃ f : Formula Ground, NormFree f ∧ rule f = .objectiveOught
-
-theorem neutral_preserving_rule_is_not_bridge
-    {Ground : Type}
-    (rule : Formula Ground → Formula Ground)
-    (preserves : NeutralPreservingRule rule) :
-    ¬ BridgeRule rule := by
-  rintro ⟨f, hf, hout⟩
-  have neutralOut : NormFree (rule f) := preserves hf
-  rw [hout] at neutralOut
-  cases neutralOut
-
-theorem bridge_breaks_neutral_preservation
-    {Ground : Type}
-    (rule : Formula Ground → Formula Ground)
-    (bridge : BridgeRule rule) :
-    ¬ NeutralPreservingRule rule := by
-  intro preserves
-  exact neutral_preserving_rule_is_not_bridge rule preserves bridge
-
-theorem objective_ought_requires_non_neutral_extension
-    {Ground : Type}
-    (rule : Formula Ground → Formula Ground)
-    (f : Formula Ground)
-    (hf : NormFree f)
-    (hout : rule f = .objectiveOught) :
-    ¬ NeutralPreservingRule rule := by
-  apply bridge_breaks_neutral_preservation rule
-  exact ⟨f, hf, hout⟩
+  exact objective_ought_not_neutral
+    (AllAtomsNeutral : Ground → Prop)
+    (system_proof_preserves_norm_free h)
 
 end C52
 
@@ -675,13 +713,15 @@ end C55
 #print axioms C51.empirical_and_psychology_boundary
 #print axioms C51.subject_boundary_compatible_with_external_reality
 
-#print axioms C52.formula_status_exhaustive
-#print axioms C52.norm_free_excludes_ought
+#print axioms C52.objective_ought_not_neutral
+#print axioms C52.formula_neutrality_exhaustive
+#print axioms C52.derivation_preserves_neutrality
+#print axioms C52.no_objective_ought_from_neutral_system
+#print axioms C52.nonneutral_derivation_has_break
+#print axioms C52.objective_ought_derivation_has_bridge
+#print axioms C52.explicit_rule_break_is_not_neutral_preserving
 #print axioms C52.system_proof_preserves_norm_free
 #print axioms C52.no_objective_ought_in_neutral_system
-#print axioms C52.neutral_preserving_rule_is_not_bridge
-#print axioms C52.bridge_breaks_neutral_preservation
-#print axioms C52.objective_ought_requires_non_neutral_extension
 
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.operational_use_without_assent
