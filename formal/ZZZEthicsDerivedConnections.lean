@@ -275,7 +275,11 @@ def SampleSourceTheory : SourceTheory Bool := {
   differentiates := SampleDifferentiates
   equality_cut := by
     intro a b
-    exact Classical.em (a = b)
+    cases a <;> cases b
+    · exact Or.inl rfl
+    · exact Or.inr (by decide)
+    · exact Or.inr (by decide)
+    · exact Or.inl rfl
   distinct_has_source := by
     intro a b different
     exact ⟨.constitutive, different⟩
@@ -289,8 +293,11 @@ def SampleSourceTheory : SourceTheory Bool := {
 
 theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
     ∃ theory : SourceTheory Bool,
-      ∃ a b : Bool, a ≠ b := by
-  exact ⟨SampleSourceTheory, false, true, by decide⟩
+      ∃ a b : Bool,
+        a ≠ b ∧ theory.differentiates .constitutive a b := by
+  refine ⟨SampleSourceTheory, false, true, by decide, ?_⟩
+  change false ≠ true
+  decide
 
 theorem constitutive_elimination_is_not_derivable_from_source_partition :
     ¬ ConstitutiveEliminated SampleSourceTheory := by
