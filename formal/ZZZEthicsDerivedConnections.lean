@@ -203,146 +203,76 @@ end C49
 
 namespace C50
 
-def CompleteCriterion {Center Mark : Type} (key : Center → Mark) : Prop :=
-  ∀ ⦃a b : Center⦄, key a = key b → a = b
+inductive DifferenceKind
+  | constitutive
+  | external
+  | primitive
 
-def PureAtBy {Center Mark : Type}
-    (key : Center → Mark) (canonical candidate : Center) : Prop :=
-  key candidate = key canonical
+structure IndividuationTheory (Center : Type) where
+  differentiates : DifferenceKind → Center → Center → Prop
+  distinct_has_source :
+    ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
+  no_constitutive_source :
+    ∀ {a b : Center}, ¬ differentiates .constitutive a b
+  no_external_source :
+    ∀ {a b : Center}, ¬ differentiates .external a b
+  no_primitive_source :
+    ∀ {a b : Center}, ¬ differentiates .primitive a b
 
-theorem distinct_centers_require_key_difference
-    {Center Mark : Type}
-    {key : Center → Mark}
-    (complete : CompleteCriterion key)
-    {a b : Center} (different : a ≠ b) :
-    key a ≠ key b := by
-  intro same
-  exact different (complete same)
-
-theorem pure_centers_are_identical_by_complete_criterion
-    {Center Mark : Type}
-    {key : Center → Mark}
-    (complete : CompleteCriterion key)
-    {canonical a b : Center}
-    (ha : PureAtBy key canonical a)
-    (hb : PureAtBy key canonical b) :
+theorem all_centers_identical
+    {Center : Type}
+    (theory : IndividuationTheory Center)
+    (a b : Center) :
     a = b := by
-  apply complete
-  exact ha.trans hb.symm
+  by_contra different
+  obtain ⟨kind, hkind⟩ := theory.distinct_has_source different
+  cases kind with
+  | constitutive =>
+      exact theory.no_constitutive_source hkind
+  | external =>
+      exact theory.no_external_source hkind
+  | primitive =>
+      exact theory.no_primitive_source hkind
 
-theorem no_second_pure_center_by_complete_criterion
-    {Center Mark : Type}
-    {key : Center → Mark}
-    (complete : CompleteCriterion key)
+theorem no_other_mind
+    {Center : Type}
+    (theory : IndividuationTheory Center)
     (canonical : Center) :
-    ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical := by
-  rintro ⟨b, hb, different⟩
-  exact different (complete hb)
+    ¬ ∃ other : Center, other ≠ canonical := by
+  rintro ⟨other, different⟩
+  exact different (all_centers_identical theory other canonical)
 
-theorem complete_criterion_scope_is_conditional
-    {Center Mark : Type}
-    (key : Center → Mark) :
-    CompleteCriterion key →
-      ∀ canonical : Center,
-        ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical :=
-  fun complete canonical =>
-    no_second_pure_center_by_complete_criterion complete canonical
+theorem no_two_distinct_minds
+    {Center : Type}
+    (theory : IndividuationTheory Center) :
+    ¬ ∃ a b : Center, a ≠ b := by
+  rintro ⟨a, b, different⟩
+  exact different (all_centers_identical theory a b)
 
-theorem external_reality_compatible_with_conditional_singularity :
+theorem external_reality_compatible_with_no_other_minds :
     ∃ (Center External : Type),
       Nonempty Center ∧ Nonempty External ∧
-      (∃ key : Center → Unit,
-        CompleteCriterion key ∧
+      (∃ theory : IndividuationTheory Center,
         ∀ canonical : Center,
-          ¬ ∃ b : Center, PureAtBy key canonical b ∧ b ≠ canonical) := by
-  refine ⟨Unit, Bool, ⟨()⟩, ⟨true⟩, ?_⟩
-  refine ⟨fun _ => (), ?_, ?_⟩
-  · intro a b _
-    exact Subsingleton.elim a b
-  · intro canonical
-    exact no_second_pure_center_by_complete_criterion
-      (key := fun _ : Unit => ())
-      (fun a b _ => Subsingleton.elim a b)
-      canonical
-
-structure CenterProfile (Judgment Criterion Actuality : Type) where
-  judgment : Judgment
-  criterion : Criterion
-  actuality : Actuality
-
-def CompleteProfile {Judgment Criterion Actuality : Type}
-    (x : CenterProfile Judgment Criterion Actuality) :
-    Judgment × Criterion × Actuality :=
-  (x.judgment, x.criterion, x.actuality)
-
-theorem complete_profile_is_injective
-    {Judgment Criterion Actuality : Type} :
-    CompleteCriterion
-      (CompleteProfile :
-        CenterProfile Judgment Criterion Actuality →
-          Judgment × Criterion × Actuality) := by
-  intro a b same
-  have hj : a.judgment = b.judgment :=
-    congrArg (fun x : Judgment × Criterion × Actuality => x.1) same
-  have hc : a.criterion = b.criterion :=
-    congrArg (fun x : Judgment × Criterion × Actuality => x.2.1) same
-  have ha : a.actuality = b.actuality :=
-    congrArg (fun x : Judgment × Criterion × Actuality => x.2.2) same
-  cases a with
-  | mk aj ac aa =>
-      cases b with
-      | mk bj bc ba =>
-          cases hj
-          cases hc
-          cases ha
-          rfl
-
-def ConstitutiveDifferentiator
-    {Judgment Criterion Actuality : Type}
-    (a b : CenterProfile Judgment Criterion Actuality) : Prop :=
-  CompleteProfile a ≠ CompleteProfile b
-
-theorem distinct_centers_have_internal_differentiator
-    {Judgment Criterion Actuality : Type}
-    {a b : CenterProfile Judgment Criterion Actuality}
-    (different : a ≠ b) :
-    ConstitutiveDifferentiator a b :=
-  distinct_centers_require_key_difference
-    complete_profile_is_injective different
-
-def PureAt
-    {Judgment Criterion Actuality : Type}
-    (canonical candidate : CenterProfile Judgment Criterion Actuality) : Prop :=
-  PureAtBy CompleteProfile canonical candidate
-
-theorem pure_centers_are_identical
-    {Judgment Criterion Actuality : Type}
-    {canonical a b : CenterProfile Judgment Criterion Actuality}
-    (ha : PureAt canonical a)
-    (hb : PureAt canonical b) :
-    a = b :=
-  pure_centers_are_identical_by_complete_criterion
-    complete_profile_is_injective ha hb
-
-theorem no_second_actual_pure_center
-    {Judgment Criterion Actuality : Type}
-    (canonical : CenterProfile Judgment Criterion Actuality) :
-    ¬ ∃ b : CenterProfile Judgment Criterion Actuality,
-      PureAt canonical b ∧ b ≠ canonical :=
-  no_second_pure_center_by_complete_criterion
-    complete_profile_is_injective canonical
-
-theorem external_reality_compatible_with_one_pure_center
-    {Judgment Criterion Actuality : Type}
-    (canonical : CenterProfile Judgment Criterion Actuality) :
-    ∃ (External : Bool → Prop),
-      External true ∧ ¬ External false ∧
-      ¬ ∃ b : CenterProfile Judgment Criterion Actuality,
-        PureAt canonical b ∧ b ≠ canonical := by
-  refine ⟨fun x => x = true, rfl, ?_,
-    no_second_actual_pure_center canonical⟩
-  intro h
-  cases h
+          ¬ ∃ other : Center, other ≠ canonical) := by
+  let theory : IndividuationTheory Unit := {
+    differentiates := fun _ _ _ => False
+    distinct_has_source := by
+      intro a b different
+      exact False.elim (different (Subsingleton.elim a b))
+    no_constitutive_source := by
+      intro a b h
+      exact h
+    no_external_source := by
+      intro a b h
+      exact h
+    no_primitive_source := by
+      intro a b h
+      exact h
+  }
+  refine ⟨Unit, Bool, ⟨()⟩, ⟨true⟩, theory, ?_⟩
+  intro canonical
+  exact no_other_mind theory canonical
 
 end C50
 
@@ -353,47 +283,39 @@ theorem empirical_practical_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   WaslFasl.W35FullPremiseRepair.w35_full_title
 
-theorem pure_psychological_subject_excluded_under_complete_criterion
-    {Center Mark : Type}
-    (key : Center → Mark)
-    (complete : C50.CompleteCriterion key)
+theorem no_psychological_other_subject
+    {Center : Type}
+    (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
-    ¬ ∃ other : Center,
-      C50.PureAtBy key canonical other ∧ other ≠ canonical :=
-  C50.no_second_pure_center_by_complete_criterion complete canonical
-
-theorem key_difference_is_not_purity
-    {Center Mark : Type}
-    (key : Center → Mark)
-    {canonical other : Center}
-    (different : key other ≠ key canonical) :
-    ¬ C50.PureAtBy key canonical other := by
-  intro pure
-  exact different pure
+    ¬ ∃ other : Center, other ≠ canonical :=
+  C50.no_other_mind theory canonical
 
 theorem empirical_and_psychology_boundary
-    {Center Mark : Type}
-    (key : Center → Mark)
-    (complete : C50.CompleteCriterion key)
+    {Center : Type}
+    (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
     (¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification) ∧
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) ∧
-    (¬ ∃ other : Center,
-      C50.PureAtBy key canonical other ∧ other ≠ canonical) := by
+    (¬ ∃ other : Center, other ≠ canonical) := by
   exact ⟨empirical_practical_boundary.1,
     empirical_practical_boundary.2,
-    pure_psychological_subject_excluded_under_complete_criterion
-      key complete canonical⟩
+    no_psychological_other_subject theory canonical⟩
 
-theorem subject_boundary_compatible_with_external_reality :
+theorem descriptive_model_does_not_create_other_subject
+    {Center Model : Type}
+    (theory : C50.IndividuationTheory Center)
+    (canonical : Center)
+    (model : Model) :
+    Nonempty Model ∧ ¬ ∃ other : Center, other ≠ canonical :=
+  ⟨⟨model⟩, no_psychological_other_subject theory canonical⟩
+
+theorem psychology_boundary_compatible_with_external_reality :
     ∃ (Center External : Type),
       Nonempty Center ∧ Nonempty External ∧
-      (∃ key : Center → Unit,
-        C50.CompleteCriterion key ∧
+      (∃ theory : C50.IndividuationTheory Center,
         ∀ canonical : Center,
-          ¬ ∃ other : Center,
-            C50.PureAtBy key canonical other ∧ other ≠ canonical) :=
-  C50.external_reality_compatible_with_conditional_singularity
+          ¬ ∃ other : Center, other ≠ canonical) :=
+  C50.external_reality_compatible_with_no_other_minds
 
 end C51
 
@@ -679,61 +601,74 @@ end C53
 
 namespace C54
 
-def ReasonPartition {Reason : Type}
-    (selfRelevant otherTerminal : Reason → Prop) : Prop :=
-  ∀ r, selfRelevant r ∨ otherTerminal r
+inductive PracticalSource (Center External : Type)
+  | mind (center : Center)
+  | external (thing : External)
+  | objectiveNorm
 
-def OtherTerminalUnsupported {Reason : Type}
-    (grounded otherTerminal : Reason → Prop) : Prop :=
-  ∀ r, otherTerminal r → ¬ grounded r
+def InstrumentallyGrounded
+    {Center External : Type}
+    (source : PracticalSource Center External) : Prop :=
+  match source with
+  | .mind _ => True
+  | .external _ => True
+  | .objectiveNorm => False
 
-def SelfInterestMaximal {Reason : Type}
-    (grounded selfRelevant : Reason → Prop) : Prop :=
-  ∀ r, grounded r → selfRelevant r
+def SelfRelevant
+    {Center External : Type}
+    (canonical : Center)
+    (source : PracticalSource Center External) : Prop :=
+  match source with
+  | .mind center => center = canonical
+  | .external _ => True
+  | .objectiveNorm => False
 
-theorem grounded_reason_is_self_relevant
-    {Reason : Type}
-    {grounded selfRelevant otherTerminal : Reason → Prop}
-    (partition : ReasonPartition selfRelevant otherTerminal)
-    (unsupported : OtherTerminalUnsupported grounded otherTerminal)
-    {r : Reason}
-    (hr : grounded r) :
-    selfRelevant r := by
-  cases partition r with
-  | inl hs =>
-      exact hs
-  | inr ho =>
-      exact False.elim ((unsupported r ho) hr)
+def SelfInterestMaximal
+    {Center External : Type}
+    (canonical : Center) : Prop :=
+  ∀ source : PracticalSource Center External,
+    InstrumentallyGrounded source → SelfRelevant canonical source
 
-theorem self_interest_is_epistemically_maximal
-    {Reason : Type}
-    {grounded selfRelevant otherTerminal : Reason → Prop}
-    (partition : ReasonPartition selfRelevant otherTerminal)
-    (unsupported : OtherTerminalUnsupported grounded otherTerminal) :
-    SelfInterestMaximal grounded selfRelevant := by
-  intro r hr
-  exact grounded_reason_is_self_relevant partition unsupported hr
+theorem grounded_source_is_self_relevant
+    {Center External : Type}
+    (theory : C50.IndividuationTheory Center)
+    (canonical : Center)
+    (source : PracticalSource Center External)
+    (grounded : InstrumentallyGrounded source) :
+    SelfRelevant canonical source := by
+  cases source with
+  | mind center =>
+      exact C50.all_centers_identical theory center canonical
+  | external thing =>
+      exact True.intro
+  | objectiveNorm =>
+      exact False.elim grounded
 
-theorem no_grounded_nonself_terminal_reason
-    {Reason : Type}
-    {grounded selfRelevant otherTerminal : Reason → Prop}
-    (partition : ReasonPartition selfRelevant otherTerminal)
-    (unsupported : OtherTerminalUnsupported grounded otherTerminal) :
-    ¬ ∃ r, grounded r ∧ ¬ selfRelevant r := by
-  rintro ⟨r, hr, hn⟩
-  exact hn (grounded_reason_is_self_relevant partition unsupported hr)
+theorem self_interest_is_maximal_from_no_other_minds
+    {Center External : Type}
+    (theory : C50.IndividuationTheory Center)
+    (canonical : Center) :
+    SelfInterestMaximal (External := External) canonical := by
+  intro source grounded
+  exact grounded_source_is_self_relevant theory canonical source grounded
 
-theorem unsupported_terminal_addition_cannot_improve_justification
-    {Reason : Type}
-    {grounded selfRelevant otherTerminal : Reason → Prop}
-    (partition : ReasonPartition selfRelevant otherTerminal)
-    (unsupported : OtherTerminalUnsupported grounded otherTerminal)
-    {r : Reason}
-    (outsideSelf : ¬ selfRelevant r) :
-    ¬ grounded r := by
-  intro hr
-  exact outsideSelf
-    (grounded_reason_is_self_relevant partition unsupported hr)
+theorem no_grounded_other_mind_interest
+    {Center External : Type}
+    (theory : C50.IndividuationTheory Center)
+    (canonical : Center) :
+    ¬ ∃ other : Center,
+      other ≠ canonical ∧
+      InstrumentallyGrounded
+        (PracticalSource.mind (External := External) other) := by
+  rintro ⟨other, different, grounded⟩
+  exact different (C50.all_centers_identical theory other canonical)
+
+theorem objective_norm_is_not_instrumentally_grounded
+    {Center External : Type} :
+    ¬ InstrumentallyGrounded
+      (PracticalSource.objectiveNorm : PracticalSource Center External) := by
+  intro h
+  exact h
 
 theorem neutral_self_interest_cannot_yield_objective_ought
     {Ground : Type}
@@ -786,22 +721,16 @@ end C54
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
 
-#print axioms C50.distinct_centers_require_key_difference
-#print axioms C50.pure_centers_are_identical_by_complete_criterion
-#print axioms C50.no_second_pure_center_by_complete_criterion
-#print axioms C50.complete_criterion_scope_is_conditional
-#print axioms C50.external_reality_compatible_with_conditional_singularity
-#print axioms C50.complete_profile_is_injective
-#print axioms C50.distinct_centers_have_internal_differentiator
-#print axioms C50.pure_centers_are_identical
-#print axioms C50.no_second_actual_pure_center
-#print axioms C50.external_reality_compatible_with_one_pure_center
+#print axioms C50.all_centers_identical
+#print axioms C50.no_other_mind
+#print axioms C50.no_two_distinct_minds
+#print axioms C50.external_reality_compatible_with_no_other_minds
 
 #print axioms C51.empirical_practical_boundary
-#print axioms C51.pure_psychological_subject_excluded_under_complete_criterion
-#print axioms C51.key_difference_is_not_purity
+#print axioms C51.no_psychological_other_subject
 #print axioms C51.empirical_and_psychology_boundary
-#print axioms C51.subject_boundary_compatible_with_external_reality
+#print axioms C51.descriptive_model_does_not_create_other_subject
+#print axioms C51.psychology_boundary_compatible_with_external_reality
 
 #print axioms C52.objective_ought_not_neutral
 #print axioms C52.formula_neutrality_exhaustive
@@ -822,10 +751,10 @@ end C54
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 
-#print axioms C54.grounded_reason_is_self_relevant
-#print axioms C54.self_interest_is_epistemically_maximal
-#print axioms C54.no_grounded_nonself_terminal_reason
-#print axioms C54.unsupported_terminal_addition_cannot_improve_justification
+#print axioms C54.grounded_source_is_self_relevant
+#print axioms C54.self_interest_is_maximal_from_no_other_minds
+#print axioms C54.no_grounded_other_mind_interest
+#print axioms C54.objective_norm_is_not_instrumentally_grounded
 #print axioms C54.neutral_self_interest_cannot_yield_objective_ought
 #print axioms C54.objective_ought_added_to_self_interest_requires_bridge
 #print axioms C54.external_operational_input_does_not_require_assent
