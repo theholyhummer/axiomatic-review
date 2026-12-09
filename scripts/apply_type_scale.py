@@ -39,11 +39,11 @@ def normal_size(z):
     return tuple(int(normal.find(W+'rPr/'+W+tag).get(W+'val')) for tag in ('sz','szCs'))
 
 def is_scaled(z):
-    return normal_size(z)==(32,32)
+    return normal_size(z)==(28,28)
 
 def verify_parts(before, after):
     assert before.namelist()==after.namelist()
-    assert normal_size(before)==(28,28) and is_scaled(after)
+    assert normal_size(before)==(24,24) and is_scaled(after)
     count=0
     for k in before.namelist():
         old=before.read(k); new=after.read(k)
@@ -68,7 +68,7 @@ def verify_parts(before, after):
         f=p.find(W+'r/'+W+'rPr/'+W+'rFonts')
         assert all(f.get(W+k)=='Traditional Arabic' for k in ('ascii','hAnsi','cs','eastAsia'))
         assert p.find(W+'r/'+W+'rPr/'+W+'szCs').get(W+'val')=='38'
-    print('Verified +2 pt in',count,'font size attributes, Normal 14 -> 16 pt.')
+    print('Verified +2 pt in',count,'font size attributes, Normal 12 -> 14 pt.')
     print('Verified six title labels: Traditional Arabic 19 pt; preserved other fonts, all paragraph IDs, text, equations, images and page dimensions.')
     print('Preserved paragraphs:',len(para_text(root)),'equations:',len(math_content(root)))
 
@@ -81,7 +81,7 @@ def patch_typography(path):
             if is_scaled(before):
                 print('Type scale already applied; unchanged.')
                 return
-            assert normal_size(before)==(28,28), 'Unexpected baseline type scale'
+            assert normal_size(before)==(24,24), 'Unexpected baseline type scale'
             with ZipFile(temp,'w') as out:
                 out.comment=before.comment
                 for info in before.infolist():
