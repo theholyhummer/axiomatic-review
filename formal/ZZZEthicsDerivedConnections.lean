@@ -653,7 +653,7 @@ theorem self_interest_is_maximal_from_no_other_minds
   exact grounded_source_is_self_relevant theory canonical source
 
 theorem no_grounded_other_mind_interest
-    {Center External Content : Type}
+    {Center Content : Type}
     (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
     ¬ ∃ goal : PracticalGoal Center Content,
