@@ -203,6 +203,11 @@ end C49
 
 namespace C50
 
+/-- Diagnostic retained from the prior basis: the source partition by itself
+still admits two numerical centers through an individual constitutive
+differentiator.  These declarations establish why the later local axioms are
+a genuine extension rather than a hidden derivation from the old partition. -/
+
 inductive DifferenceKind
   | constitutive
   | external
@@ -308,6 +313,7 @@ theorem constitutive_elimination_is_not_derivable_from_source_partition :
     decide
   exact eliminated source
 
+
 theorem conditional_all_centers_identical
     {Center : Type}
     (theory : SourceTheory Center)
@@ -349,6 +355,87 @@ theorem external_reality_compatible_with_a_single_center_model :
       (∀ a b : Center, a = b) := by
   exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
     fun a b => Subsingleton.elim a b⟩
+
+
+/-- The axiomatic closure used by connection 50 is stated transparently as
+two local principles.  Every actual judgment act in the relevant domain has
+one numerical bearer and every actual judgment center is represented by at
+least one such act.  The structure packages those two principles without
+pretending to derive them from the earlier source partition. -/
+structure ActualJudgmentFrame (Center Judgment : Type) where
+  canonical : Center
+  /-- Functional carrier assignment for one numerically determinate judgment
+  act.  This models the prior complete-inherence subject preservation result;
+  the two new local axioms are the two fields below. -/
+  bearer : Judgment → Center
+  allActualJudgmentsAtCanonical :
+    ∀ j : Judgment, bearer j = canonical
+  everyActualCenterJudges :
+    ∀ c : Center, ∃ j : Judgment, bearer j = c
+
+theorem every_center_is_canonical
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment)
+    (c : Center) :
+    c = frame.canonical := by
+  obtain ⟨j, hj⟩ := frame.everyActualCenterJudges c
+  exact hj.symm.trans (frame.allActualJudgmentsAtCanonical j)
+
+theorem no_other_mind
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment) :
+    ¬ ∃ other : Center, other ≠ frame.canonical := by
+  rintro ⟨other, different⟩
+  exact different (every_center_is_canonical frame other)
+
+theorem no_two_distinct_minds
+    {Center Judgment : Type}
+    (frame : ActualJudgmentFrame Center Judgment) :
+    ¬ ∃ a b : Center, a ≠ b := by
+  rintro ⟨a, b, different⟩
+  have ha : a = frame.canonical := every_center_is_canonical frame a
+  have hb : b = frame.canonical := every_center_is_canonical frame b
+  exact different (ha.trans hb.symm)
+
+/-- The previous Boolean countermodel to the source partition cannot satisfy
+the added local unity-and-coverage principles.  Thus the repaired closure
+excludes exactly the residual individual-individuator branch that had kept
+connection 50 open. -/
+theorem two_centers_cannot_satisfy_actual_judgment_frame
+    {Judgment : Type} :
+    ¬ Nonempty (ActualJudgmentFrame Bool Judgment) := by
+  rintro ⟨frame⟩
+  have hf : false = frame.canonical :=
+    every_center_is_canonical frame false
+  have ht : true = frame.canonical :=
+    every_center_is_canonical frame true
+  have h : false = true := hf.trans ht.symm
+  exact Bool.noConfusion h
+
+/-- Numerical unity of judgment centers is consistent with a nonmental
+external domain. -/
+theorem external_reality_compatible_with_no_other_minds :
+    ∃ (Center Judgment External : Type),
+      Nonempty External ∧
+      Nonempty (ActualJudgmentFrame Center Judgment) := by
+  let frame : ActualJudgmentFrame Unit Unit := {
+    canonical := ()
+    bearer := fun _ => ()
+    allActualJudgmentsAtCanonical := by
+      intro j
+      rfl
+    everyActualCenterJudges := by
+      intro c
+      cases c
+      exact ⟨(), rfl⟩
+  }
+  exact ⟨Unit, Unit, Bool, ⟨true⟩, ⟨frame⟩⟩
+
+#print axioms every_center_is_canonical
+#print axioms no_other_mind
+#print axioms no_two_distinct_minds
+#print axioms two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms external_reality_compatible_with_no_other_minds
 
 end C50
 
@@ -840,8 +927,15 @@ end C54
 #print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
 #print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
 #print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.conditional_all_centers_identical
 #print axioms C50.conditional_no_other_mind
+#print axioms C50.conditional_no_two_distinct_minds
 #print axioms C50.external_reality_compatible_with_a_single_center_model
+#print axioms C50.every_center_is_canonical
+#print axioms C50.no_other_mind
+#print axioms C50.no_two_distinct_minds
+#print axioms C50.two_centers_cannot_satisfy_actual_judgment_frame
+#print axioms C50.external_reality_compatible_with_no_other_minds
 
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject

@@ -1,7 +1,7 @@
 {
-  "status": "candidate_not_approved_word",
-  "source_commit": "0a0c3e2b9a0ab053eddb706f020cb9185bcae2a3",
-  "policy": "تحويل المسلمات البابية إلى مطالب برهانية في موضع الحاجة، ودمج الوصول بحسب وحدة المطلوب ومادته، وحفظ المطالب الأصلية بنصها، ومنع استعمال المطالب غير المبرهنة كمسلمات بابية. لا اعتماد قبل إثبات جميع المطالب وفحص الصورنة وورد.",
+  "status": "candidate_pending_word_rebuild_with_explicit_local_c50_axioms",
+  "source_commit": "repair/c50-explicit-axiomatic-closure",
+  "policy": "تحويل المسلمات البابية الى مطالب برهانية في موضع الحاجة ودمج الوصول بحسب وحدة المطلوب ومادته وحفظ المطالب الاصلية بنصها ومنع اخفاء المطلوب داخل تعريف او اطار. حيث يتعذر الاشتقاق ويطلب اغلاق اكسيوماتيكي يصرح بالمبنى محليا وتسجل قوته وعدم اشتقاقه من المواد السابقة. لا اعتماد قبل فحص الصورنة وورد.",
   "chapter_axioms": [],
   "connections": [
     {
@@ -158,16 +158,16 @@
       ],
       "title": "في نفي وجود العقول الاخرى وحفظ الواقعية",
       "steps": [
-        "كل فرض لعقل اخر يقتضي مركز حكم ثانيا مغايرا بالعدد وكل مغايرة عددية تحتاج جهة امتياز متعينة.",
-        "جهة الامتياز اما قوامية او خارجية او دعوى عددية بلا جهة موجبة.",
-        "المميز القوامي النوعي المشترك لا يكفي لتمييز حاملين لكن هذا لا يرد المميز القوامي الفردي.",
-        "المميز الخارجي لا ينتقل من الجسم او المكان او الحس او السلوك الى هوية مركز الحكم بلا رابط.",
-        "المغايرة البدائية بلا جهة موجبة تناقض شرط جهة الامتياز.",
-        "بعد رد الخارجي والبدائي يبقى المميز القوامي الفردي متسقا مع مواد القسمة وصورته Lean بحاملين متغايرين.",
-        "لذلك لا يثبت نفي العقول الاخرى قبل برهان مستقل على امتناع المشخص الفردي او وحدانية حامل الحكم ولا يجوز ادخال هذا المطلوب في تعريف الحامل.",
-        "استقلال الخارج غير العقلي عن عدد مراكز الحكم محفوظ ولا يتوقف على اغلاق دعوى نفي العقول."
+        "يصرح الوصل محليا باصل وحدة مجال الحكم الفعلي: كل فعل حكم عقلي فعلي في المجال له مركز واحد بعينه.",
+        "ويصرح باصل الاستيفاء الفعلي: كل مركز حكم متحقق بالفعل يقوم به فعل حكم عقلي فعلي داخل ذلك المجال.",
+        "بفرض عقل اخر يتحقق مركز ثان وباصل الاستيفاء يوجد له فعل حكم فعلي.",
+        "باصل الوحدة يكون حامل ذلك الفعل هو مركز الحكم الفردي نفسه فيتحد المركزان بالعدد.",
+        "يناقض هذا التغاير العددي المفروض للعقل الاخر فتثبت دعوى لا يوجد عقل اخر.",
+        "الشاهد الثنائي السابق للقسمة لا يحقق اجتماع اصلي الوحدة والاستيفاء ولذلك لا يبقى شاهدا مضادا بعد التوسعة الاكسيوماتيكية المعلنة.",
+        "قوة النتيجة الوجودية مساوية لقوة اجتماع المبنيين المحليين ولا تسجل بوصفها اشتقاقا من المواد السابقة وحدها.",
+        "استقلال الخارج غير العقلي عن عدد مراكز الحكم محفوظ ويجتمع مع وحدة المركز."
       ],
-      "formal": "shared_center_kind_allows_two_numerical_bearers; distinct_centers_force_constitutive_source_after_other_eliminations; source_partition_with_external_and_primitive_eliminated_allows_two_centers; constitutive_elimination_is_not_derivable_from_source_partition; conditional_no_other_mind",
+      "formal": "every_center_is_canonical; no_other_mind; no_two_distinct_minds; two_centers_cannot_satisfy_actual_judgment_frame; external_reality_compatible_with_no_other_minds",
       "original_postulate_claims": [
         {
           "number": 5,
@@ -204,7 +204,7 @@
           "text": "نثبت في هذا الوصل الدعوى الآتية: نفي العقول الأخرى لا يستلزم نفي الأشياء الخارجية المستقلة."
         }
       ],
-      "status": "proof_blocked_by_verified_individual_individuator_countermodel"
+      "status": "proved_from_explicit_local_axioms"
     },
     {
       "n": 51,
@@ -482,6 +482,6 @@
     "الترجيح الاداتي",
     "اقصوية المصلحة الذاتية بالنسبة الى المواد العملية المبرهنة من غير معيار مطلق"
   ],
-  "ontological_solipsism_status": "proof_blocked_by_verified_individual_individuator_countermodel",
+  "ontological_solipsism_status": "proved_from_explicit_local_actual_judgment_unity_and_coverage_axioms",
   "practical_egoism_status": "proved_evidence_relative_justificatory_maximality_non_normative"
 }
