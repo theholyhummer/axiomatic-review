@@ -50,13 +50,18 @@ def patch(path):
     existing[pid]=(nid,note)
  used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')}
  nextid=max(used)+1
- dc=[];added=updated=0;records=[];updated_ids=set()
+ dc=[];added=updated=reattached=0;records=[];updated_ids=set()
  for i,n in enumerate(data):
   pid=n['anchor'];npid=f'{0x76E03000+i:08X}'
   if npid in existing:
    nid,note=existing[npid]
    refs=[x for x in byid[pid].iter(W+'footnoteReference') if int(x.get(W+'id'))==nid]
-   assert len(refs)==1,(pid,nid,'missing existing reference')
+   if len(refs)==0:
+    assert not list(byid[pid].iter(W+'footnoteReference')),(pid,nid,'anchor has another footnote')
+    pos=loc[pid].stop-len(b'</w:p>')
+    dc.append((pos,pos,ref(nid)));reattached+=1
+   else:
+    assert len(refs)==1,(pid,nid,'duplicate existing reference')
    if plain(note).strip()!=n['text']:
     children=list(fnroot);idx=children.index(note)
     fresh=make_note(nid,npid,n['text'])
@@ -103,10 +108,10 @@ def patch(path):
  report={'requested':len(data),'added':added,'updated':updated,
          'introduction':sum(n['section']=='intro' for n in data),
          'preliminaries':sum(n['section']=='preliminaries' for n in data),
-         'records':records}
+         'reattached':reattached,'records':records}
  (ROOT/'review/additional-footnotes-verification.json').write_text(
   json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print('Verified additional native footnotes:',len(data),'requested;',added,'added;',updated,'updated.')
+ print('Verified additional native footnotes:',len(data),'requested;',added,'added;',updated,'updated;',reattached,'reattached.')
 
 if __name__=='__main__':
  import sys
