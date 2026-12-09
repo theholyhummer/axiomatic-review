@@ -148,6 +148,7 @@ if report["failures"]:
     sys.exit(2)
 
 # audit trigger on main
+# refresh after explicit local C50 axiomatic closure and regenerated ethics Word scope
 
 # strict q7 re-audit verification trigger
 
