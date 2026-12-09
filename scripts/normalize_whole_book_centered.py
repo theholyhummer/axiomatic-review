@@ -9,7 +9,7 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
 DOC='word/document.xml';STYLES='word/styles.xml';FN='word/footnotes.xml';EN='word/endnotes.xml'
-BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=24;NOTE_SIZE=26
+BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=28;NOTE_SIZE=30
 FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous'}
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
 ASSUME=re.compile(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت|لنفرض|لنفترض|افترض|نفترض|يضاف .* فرض')
@@ -62,16 +62,16 @@ def fitch_border(pr,opening=False):
 def title_role(p):
     sid=style(p);t=text(p)
     if sid=='Heading1':
-        if t=='المقدمة':return ('intro_title',TITLE_FONT,28,True,180,90,300)
-        return ('title',TITLE_FONT,32,True,340,170,320)
-    if sid=='Heading2':return ('title',TITLE_FONT,31,True,260,130,305)
-    if sid=='TOCHeading':return ('title',TITLE_FONT,32,True,260,180,310)
+        if t=='المقدمة':return ('intro_title',TITLE_FONT,32,True,180,90,300)
+        return ('title',TITLE_FONT,36,True,340,170,320)
+    if sid=='Heading2':return ('title',TITLE_FONT,35,True,260,130,305)
+    if sid=='TOCHeading':return ('title',TITLE_FONT,36,True,260,180,310)
     if sid in {'TOC1','TOC2','TOC3'}:
-        return ('toc',BODY_FONT,24,sid=='TOC1',0,35,275)
+        return ('toc',BODY_FONT,28,sid=='TOC1',0,35,275)
     if sid=='Heading3':
-        if NOTE.match(t):return ('note',TITLE_FONT,26,True,90,30,270)
-        if re.match(r'^(?:قبلي\s+|القضي[ةه]\s+|(?:الوصل|وصل)\s+|(?:التناقض|تناقض)\s+|(?:إلزام|الزام|الإلزام|الالزام)\s+|(?:المبرهنة|مبرهنة)\s+)',t):return ('unit',TITLE_FONT,28,True,150,45,285)
-        return ('subhead',TITLE_FONT,30,True,150,65,290)
+        if NOTE.match(t):return ('note',TITLE_FONT,30,True,90,30,270)
+        if re.match(r'^(?:قبلي\s+|القضي[ةه]\s+|(?:الوصل|وصل)\s+|(?:التناقض|تناقض)\s+|(?:إلزام|الزام|الإلزام|الالزام)\s+|(?:المبرهنة|مبرهنة)\s+)',t):return ('unit',TITLE_FONT,32,True,150,45,285)
+        return ('subhead',TITLE_FONT,34,True,150,65,290)
     return None
 
 def current_large_body(p):
@@ -124,7 +124,7 @@ def normalize_doc(raw):
             if in_math(rp):continue
             rs=rp.find(W+'rStyle')
             if rs is not None and rs.get(W+'val')=='FootnoteReference':
-                set_font(rp,BODY_FONT,16,False)
+                set_font(rp,BODY_FONT,20,False)
                 setv(rp,'vertAlign','superscript')
             else:
                 set_font(rp,font,size,bold)
@@ -142,7 +142,7 @@ def normalize_doc(raw):
     report={'centered_paragraphs':centered,'body_paragraphs':body_paras,'title_paragraphs':title_paras,'intro_old_large_overrides_removed':intro_leads,'fitch_table_text_paragraphs_normalized':fitch_table_paras,'inline_fitch_rows_visible':fitch_inline}
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),report
 
-def normalize_notes(raw,size=20):
+def normalize_notes(raw,size=24):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True));n=0
     for p in root.iter(W+'p'):
         para_base(p,0,0,240,0)
@@ -155,7 +155,7 @@ def normalize_notes(raw,size=20):
 
 def normalize_styles(raw):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
-    specs={'Normal':(BODY_FONT,BODY_SIZE,False),'BodyText':(BODY_FONT,BODY_SIZE,False),'ListParagraph':(BODY_FONT,BODY_SIZE,False),'Heading1':(TITLE_FONT,32,True),'Heading2':(TITLE_FONT,31,True),'Heading3':(TITLE_FONT,30,True),'TOCHeading':(TITLE_FONT,32,True),'TOC1':(BODY_FONT,24,True),'TOC2':(BODY_FONT,24,False),'TOC3':(BODY_FONT,24,False),'FootnoteText':(BODY_FONT,20,False)}
+    specs={'Normal':(BODY_FONT,BODY_SIZE,False),'BodyText':(BODY_FONT,BODY_SIZE,False),'ListParagraph':(BODY_FONT,BODY_SIZE,False),'Heading1':(TITLE_FONT,36,True),'Heading2':(TITLE_FONT,35,True),'Heading3':(TITLE_FONT,34,True),'TOCHeading':(TITLE_FONT,36,True),'TOC1':(BODY_FONT,28,True),'TOC2':(BODY_FONT,28,False),'TOC3':(BODY_FONT,28,False),'FootnoteText':(BODY_FONT,24,False)}
     for st in root.findall(W+'style'):
         sid=st.get(W+'styleId')
         if sid not in specs:continue
@@ -173,6 +173,6 @@ def main():
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
     with ZipFile(a.output) as z:assert z.testzip() is None
-    rep.update(status='normalized',body_font=BODY_FONT,body_size_pt=12,title_font=TITLE_FONT,all_main_document_alignment='center',footnotes_endnotes_centered=note_counts,sha256=hashlib.sha256(a.output.read_bytes()).hexdigest())
+    rep.update(status='normalized',body_font=BODY_FONT,body_size_pt=14,title_font=TITLE_FONT,all_main_document_alignment='center',footnotes_endnotes_centered=note_counts,sha256=hashlib.sha256(a.output.read_bytes()).hexdigest())
     a.report.write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(rep,ensure_ascii=False))
 if __name__=='__main__':main()
