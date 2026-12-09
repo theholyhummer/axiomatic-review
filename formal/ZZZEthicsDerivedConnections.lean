@@ -228,10 +228,9 @@ theorem source_partition_allows_individual_constitutive_difference :
   constructor
   · intro a b different
     exact ⟨.constitutive, different⟩
-  · refine ⟨false, true, ?_, ?_⟩
-    · decide
-    · change false ≠ true
-      decide
+  · refine ⟨false, true, by decide, ?_⟩
+    change false ≠ true
+    decide
 
 theorem no_constitutive_source_is_not_forced :
     ¬ (∀ {a b : Bool},
@@ -242,79 +241,107 @@ theorem no_constitutive_source_is_not_forced :
     decide
   exact h source
 
-structure IndividuationTheory (Center : Type) where
+structure SourceTheory (Center : Type) where
   differentiates : DifferenceKind → Center → Center → Prop
   equality_cut :
     ∀ a b : Center, a = b ∨ a ≠ b
   distinct_has_source :
     ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
-  no_constitutive_source :
-    ∀ {a b : Center}, ¬ differentiates .constitutive a b
   no_external_source :
     ∀ {a b : Center}, ¬ differentiates .external a b
   no_primitive_source :
     ∀ {a b : Center}, ¬ differentiates .primitive a b
 
-theorem all_centers_identical
+def ConstitutiveEliminated
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ∀ {a b : Center}, ¬ theory.differentiates .constitutive a b
+
+theorem distinct_centers_force_constitutive_source_after_other_eliminations
     {Center : Type}
-    (theory : IndividuationTheory Center)
+    (theory : SourceTheory Center)
+    {a b : Center}
+    (different : a ≠ b) :
+    theory.differentiates .constitutive a b := by
+  obtain ⟨kind, source⟩ := theory.distinct_has_source different
+  cases kind with
+  | constitutive =>
+      exact source
+  | external =>
+      exact False.elim (theory.no_external_source source)
+  | primitive =>
+      exact False.elim (theory.no_primitive_source source)
+
+def SampleSourceTheory : SourceTheory Bool := {
+  differentiates := SampleDifferentiates
+  equality_cut := by
+    intro a b
+    exact Classical.em (a = b)
+  distinct_has_source := by
+    intro a b different
+    exact ⟨.constitutive, different⟩
+  no_external_source := by
+    intro a b source
+    exact source
+  no_primitive_source := by
+    intro a b source
+    exact source
+}
+
+theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
+    ∃ theory : SourceTheory Bool,
+      ∃ a b : Bool, a ≠ b := by
+  exact ⟨SampleSourceTheory, false, true, by decide⟩
+
+theorem constitutive_elimination_is_not_derivable_from_source_partition :
+    ¬ ConstitutiveEliminated SampleSourceTheory := by
+  intro eliminated
+  have source :
+      SampleSourceTheory.differentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact eliminated source
+
+theorem conditional_all_centers_identical
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
     (a b : Center) :
     a = b := by
   cases theory.equality_cut a b with
   | inl same =>
       exact same
   | inr different =>
-      obtain ⟨kind, hkind⟩ := theory.distinct_has_source different
-      cases kind with
-      | constitutive =>
-          exact False.elim (theory.no_constitutive_source hkind)
-      | external =>
-          exact False.elim (theory.no_external_source hkind)
-      | primitive =>
-          exact False.elim (theory.no_primitive_source hkind)
+      exact False.elim
+        (noConstitutive
+          (distinct_centers_force_constitutive_source_after_other_eliminations
+            theory different))
 
-theorem no_other_mind
+theorem conditional_no_other_mind
     {Center : Type}
-    (theory : IndividuationTheory Center)
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
     (canonical : Center) :
     ¬ ∃ other : Center, other ≠ canonical := by
   rintro ⟨other, different⟩
-  exact different (all_centers_identical theory other canonical)
+  exact different
+    (conditional_all_centers_identical
+      theory noConstitutive other canonical)
 
-theorem no_two_distinct_minds
+theorem conditional_no_two_distinct_minds
     {Center : Type}
-    (theory : IndividuationTheory Center) :
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory) :
     ¬ ∃ a b : Center, a ≠ b := by
   rintro ⟨a, b, different⟩
-  exact different (all_centers_identical theory a b)
+  exact different
+    (conditional_all_centers_identical theory noConstitutive a b)
 
-theorem external_reality_compatible_with_no_other_minds :
+theorem external_reality_compatible_with_a_single_center_model :
     ∃ (Center External : Type),
       Nonempty Center ∧ Nonempty External ∧
-      (∃ _theory : IndividuationTheory Center,
-        ∀ canonical : Center,
-          ¬ ∃ other : Center, other ≠ canonical) := by
-  let theory : IndividuationTheory Unit := {
-    differentiates := fun _ _ _ => False
-    equality_cut := by
-      intro a b
-      exact Or.inl (Subsingleton.elim a b)
-    distinct_has_source := by
-      intro a b different
-      exact False.elim (different (Subsingleton.elim a b))
-    no_constitutive_source := by
-      intro a b h
-      exact h
-    no_external_source := by
-      intro a b h
-      exact h
-    no_primitive_source := by
-      intro a b h
-      exact h
-  }
-  refine ⟨Unit, Bool, ⟨()⟩, ⟨true⟩, theory, ?_⟩
-  intro canonical
-  exact no_other_mind theory canonical
+      (∀ a b : Center, a = b) := by
+  exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
+    fun a b => Subsingleton.elim a b⟩
 
 end C50
 
@@ -325,39 +352,48 @@ theorem empirical_practical_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   WaslFasl.W35FullPremiseRepair.w35_full_title
 
-theorem no_psychological_other_subject
-    {Center : Type}
-    (theory : C50.IndividuationTheory Center)
-    (canonical : Center) :
-    ¬ ∃ other : Center, other ≠ canonical :=
-  C50.no_other_mind theory canonical
+def OtherSubjectClaim {Center : Type} (canonical : Center) : Prop :=
+  ∃ other : Center, other ≠ canonical
 
-theorem empirical_and_psychology_boundary
-    {Center : Type}
-    (theory : C50.IndividuationTheory Center)
-    (canonical : Center) :
+def NoOtherSubject {Center : Type} (canonical : Center) : Prop :=
+  ¬ OtherSubjectClaim canonical
+
+def DescriptiveUse (Model : Type) : Prop :=
+  Nonempty Model
+
+theorem descriptive_use_does_not_entail_other_subject :
+    ¬ (∀ (Center Model : Type) (canonical : Center),
+      DescriptiveUse Model → OtherSubjectClaim canonical) := by
+  intro entails
+  have other : OtherSubjectClaim (Center := Unit) () :=
+    entails Unit Unit () ⟨()⟩
+  obtain ⟨x, different⟩ := other
+  exact different (Subsingleton.elim x ())
+
+theorem descriptive_use_does_not_entail_no_other_subject :
+    ¬ (∀ (Center Model : Type) (canonical : Center),
+      DescriptiveUse Model → NoOtherSubject canonical) := by
+  intro entails
+  have none : NoOtherSubject (Center := Bool) false :=
+    entails Bool Unit false ⟨()⟩
+  exact none ⟨true, by decide⟩
+
+theorem descriptive_use_is_ontologically_underdetermining :
+    (¬ (∀ (Center Model : Type) (canonical : Center),
+      DescriptiveUse Model → OtherSubjectClaim canonical)) ∧
+    (¬ (∀ (Center Model : Type) (canonical : Center),
+      DescriptiveUse Model → NoOtherSubject canonical)) :=
+  ⟨descriptive_use_does_not_entail_other_subject,
+    descriptive_use_does_not_entail_no_other_subject⟩
+
+theorem empirical_and_descriptive_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification) ∧
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) ∧
-    (¬ ∃ other : Center, other ≠ canonical) := by
+    (¬ (∀ (Center Model : Type) (canonical : Center),
+      DescriptiveUse Model → OtherSubjectClaim canonical)) := by
   exact ⟨empirical_practical_boundary.1,
     empirical_practical_boundary.2,
-    no_psychological_other_subject theory canonical⟩
-
-theorem descriptive_model_does_not_create_other_subject
-    {Center Model : Type}
-    (theory : C50.IndividuationTheory Center)
-    (canonical : Center)
-    (model : Model) :
-    Nonempty Model ∧ ¬ ∃ other : Center, other ≠ canonical :=
-  ⟨⟨model⟩, no_psychological_other_subject theory canonical⟩
-
-theorem psychology_boundary_compatible_with_external_reality :
-    ∃ (Center External : Type),
-      Nonempty Center ∧ Nonempty External ∧
-      (∃ _theory : C50.IndividuationTheory Center,
-        ∀ canonical : Center,
-          ¬ ∃ other : Center, other ≠ canonical) :=
-  C50.external_reality_compatible_with_no_other_minds
+    descriptive_use_does_not_entail_other_subject⟩
 
 end C51
 
@@ -659,51 +695,84 @@ def SelfRelevant
   | .goal value => value.owner = canonical
   | .externalEffect _ target => target.owner = canonical
 
-def SelfInterestMaximal
+inductive AdmittedWithoutOtherMindClaim
+    {Center External Content : Type}
+    (canonical : Center) :
+    PracticalSource Center External Content → Prop
+  | ownGoal (content : Content) :
+      AdmittedWithoutOtherMindClaim canonical
+        (.goal ⟨canonical, content⟩)
+  | externalEffect (thing : External) (content : Content) :
+      AdmittedWithoutOtherMindClaim canonical
+        (.externalEffect thing ⟨canonical, content⟩)
+
+def EvidenceRelativeSelfInterestMaximal
     {Center External Content : Type}
     (canonical : Center) : Prop :=
   ∀ source : PracticalSource Center External Content,
-    SelfRelevant canonical source
+    AdmittedWithoutOtherMindClaim canonical source →
+      SelfRelevant canonical source
 
-theorem grounded_source_is_self_relevant
+theorem admitted_source_is_self_relevant
     {Center External Content : Type}
-    (theory : C50.IndividuationTheory Center)
     (canonical : Center)
-    (source : PracticalSource Center External Content) :
+    {source : PracticalSource Center External Content}
+    (admitted : AdmittedWithoutOtherMindClaim canonical source) :
     SelfRelevant canonical source := by
-  cases source with
-  | goal value =>
-      exact C50.all_centers_identical theory value.owner canonical
-  | externalEffect thing target =>
-      exact C50.all_centers_identical theory target.owner canonical
+  cases admitted with
+  | ownGoal content =>
+      rfl
+  | externalEffect thing content =>
+      rfl
 
-theorem self_interest_is_maximal_from_no_other_minds
+theorem self_interest_is_evidence_relative_maximal
     {Center External Content : Type}
-    (theory : C50.IndividuationTheory Center)
     (canonical : Center) :
-    SelfInterestMaximal
+    EvidenceRelativeSelfInterestMaximal
       (External := External) (Content := Content) canonical := by
-  intro source
-  exact grounded_source_is_self_relevant theory canonical source
+  intro source admitted
+  exact admitted_source_is_self_relevant canonical admitted
 
-theorem no_grounded_other_mind_interest
-    {Center Content : Type}
-    (theory : C50.IndividuationTheory Center)
-    (canonical : Center) :
-    ¬ ∃ goal : PracticalGoal Center Content,
-      goal.owner ≠ canonical := by
-  rintro ⟨goal, different⟩
-  exact different (C50.all_centers_identical theory goal.owner canonical)
+theorem other_owned_goal_requires_evidence_base_extension
+    {Center External Content : Type}
+    (canonical : Center)
+    (goal : PracticalGoal Center Content)
+    (different : goal.owner ≠ canonical) :
+    ¬ AdmittedWithoutOtherMindClaim
+      (External := External) canonical
+      (PracticalSource.goal goal) := by
+  intro admitted
+  have relevant :
+      SelfRelevant canonical
+        (PracticalSource.goal
+          (External := External) goal) :=
+    admitted_source_is_self_relevant canonical admitted
+  exact different relevant
 
-theorem external_factor_is_relevant_only_through_a_goal
+theorem other_owned_external_target_requires_evidence_base_extension
     {Center External Content : Type}
     (canonical : Center)
     (thing : External)
-    (target : PracticalGoal Center Content)
-    (selfGoal : target.owner = canonical) :
+    (goal : PracticalGoal Center Content)
+    (different : goal.owner ≠ canonical) :
+    ¬ AdmittedWithoutOtherMindClaim canonical
+      (PracticalSource.externalEffect thing goal) := by
+  intro admitted
+  have relevant :
+      SelfRelevant canonical
+        (PracticalSource.externalEffect thing goal) :=
+    admitted_source_is_self_relevant canonical admitted
+  exact different relevant
+
+theorem external_factor_is_relevant_through_an_admitted_goal
+    {Center External Content : Type}
+    (canonical : Center)
+    (thing : External)
+    (content : Content) :
     SelfRelevant canonical
-      (PracticalSource.externalEffect thing target) :=
-  selfGoal
+      (PracticalSource.externalEffect thing
+        (PracticalGoal.mk canonical content)) := by
+  rfl
 
 theorem neutral_self_interest_cannot_yield_objective_ought
     {Ground : Type}
@@ -756,19 +825,22 @@ end C54
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
 
+
+
 #print axioms C50.shared_center_kind_allows_two_numerical_bearers
 #print axioms C50.source_partition_allows_individual_constitutive_difference
 #print axioms C50.no_constitutive_source_is_not_forced
-#print axioms C50.all_centers_identical
-#print axioms C50.no_other_mind
-#print axioms C50.no_two_distinct_minds
-#print axioms C50.external_reality_compatible_with_no_other_minds
+#print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
+#print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
+#print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.conditional_no_other_mind
+#print axioms C50.external_reality_compatible_with_a_single_center_model
 
 #print axioms C51.empirical_practical_boundary
-#print axioms C51.no_psychological_other_subject
-#print axioms C51.empirical_and_psychology_boundary
-#print axioms C51.descriptive_model_does_not_create_other_subject
-#print axioms C51.psychology_boundary_compatible_with_external_reality
+#print axioms C51.descriptive_use_does_not_entail_other_subject
+#print axioms C51.descriptive_use_does_not_entail_no_other_subject
+#print axioms C51.descriptive_use_is_ontologically_underdetermining
+#print axioms C51.empirical_and_descriptive_boundary
 
 #print axioms C52.objective_ought_not_neutral
 #print axioms C52.formula_neutrality_exhaustive
@@ -789,10 +861,12 @@ end C54
 #print axioms C53.instrumental_policy_does_not_entail_moral_duty
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 
-#print axioms C54.grounded_source_is_self_relevant
-#print axioms C54.self_interest_is_maximal_from_no_other_minds
-#print axioms C54.no_grounded_other_mind_interest
-#print axioms C54.external_factor_is_relevant_only_through_a_goal
+
+#print axioms C54.admitted_source_is_self_relevant
+#print axioms C54.self_interest_is_evidence_relative_maximal
+#print axioms C54.other_owned_goal_requires_evidence_base_extension
+#print axioms C54.other_owned_external_target_requires_evidence_base_extension
+#print axioms C54.external_factor_is_relevant_through_an_admitted_goal
 #print axioms C54.neutral_self_interest_cannot_yield_objective_ought
 #print axioms C54.objective_ought_added_to_self_interest_requires_bridge
 #print axioms C54.external_operational_input_does_not_require_assent
