@@ -212,6 +212,15 @@ def patch_headers(z,changes):
         if len(cols)==2:
             widths=[620,BODY_CONTENT_W-620] if 'Odd' in name else [BODY_CONTENT_W-620,620]
             for col,w in zip(cols,widths):col.set(W+'w',str(w))
+        # Page-number typography belongs to the book scale.  The empty rule
+        # cell remains a layout carrier; only PAGE-field runs are normalized.
+        for p in root.iter(W+'p'):
+            instr=''.join((x.text or '') for x in p.iter(W+'instrText'))
+            if 'PAGE' not in instr:continue
+            for rp in p.iter(W+'rPr'):
+                set_rfont(rp,BODY_FONT,24,True)
+                rtl=rp.find(W+'rtl')
+                if rtl is not None:rtl.set(W+'val','0')
         changes[name]=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 def main(src,out,report):
     src=Path(src);out=Path(out);report=Path(report)
