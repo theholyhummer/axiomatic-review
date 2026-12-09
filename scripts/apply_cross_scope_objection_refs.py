@@ -75,6 +75,38 @@ def observations(current):
                     'answer':answer,'answer_pid':answer_pid,'inline':inline,'whole':t})
     return out
 
+def reference_base(scope,pid):
+    v=int(hashlib.sha256(pid.encode('utf-8')).hexdigest()[:8],16)%4
+    scope=short_scope(scope)
+    return [
+      f"سبق هذا الاعتراض بعينه في {scope} ويجري هنا اصل الجواب السابق من جهة المادة المشتركة؛ لان الاعتراضين متحدان في جهة الدفع الحاكمة. ",
+      f"سبق هذا الاعتراض بعينه في {scope} ويحفظ هذا الموضع حكم الجواب هناك بقدر الوجه المشترك؛ لاتحاد مادة الاعتراض ومسار دفعها. ",
+      f"سبق هذا الاعتراض بعينه في {scope} وتكفي الاحالة اليه في اصل الرد المشترك؛ لان جهة الاعتراض والانتقال الرافع لها واحدة. ",
+      f"سبق هذا الاعتراض بعينه في {scope} ويستصحب هنا جوابه في القدر المشترك؛ لتطابق مادة الاعتراض والجهة التي ينحل بها. ",
+    ][v]
+
+def restyle_plan(obs):
+    legacy=re.compile(
+      r"سبق هذا الاعتراض بعينه في (?P<scope>.+?) والجواب هناك جار هنا من الجهة نفسها؛ "
+      r"ل(?:أن|ان) مادة الاعتراض والانتقال الذي يدفعها متطابقان\. "
+    )
+    plans=[]
+    for cur in obs:
+        if not cur.get('answer_pid') or MARK not in cur.get('answer',''):
+            continue
+        m=legacy.search(cur['whole'])
+        if not m:
+            continue
+        new_base=reference_base(m.group('scope'),cur['answer_pid'])
+        new=cur['whole'][:m.start()]+new_base+cur['whole'][m.end():]
+        plans.append({
+          'pid':cur['answer_pid'],'objection_pid':cur['pid'],'previous_pid':None,
+          'previous_answer_pid':None,'previous_scope':m.group('scope'),
+          'current_scope':cur['scope'],'title':cur['title'],'similarity':None,
+          'new_text':new,'kind':'restyled_duplicate_reference'
+        })
+    return plans
+
 def exact_plan(obs):
     by={}
     plans=[]
@@ -85,8 +117,7 @@ def exact_plan(obs):
             prev=max(prior,key=lambda x:difflib.SequenceMatcher(None,norm(x['answer']),norm(cur['answer'])).ratio())
             sim=difflib.SequenceMatcher(None,norm(prev['answer']),norm(cur['answer'])).ratio()
             if sim>=0.985:
-                base=(f"سبق هذا الاعتراض بعينه في {short_scope(prev['scope'])} والجواب هناك جار هنا من الجهة نفسها؛ "
-                      "لأن مادة الاعتراض والانتقال الذي يدفعها متطابقان. ")
+                base=reference_base(prev['scope'],cur['answer_pid'])
                 detail=PAIR_DETAIL.get((prev['scope'],cur['scope']),
                        f"وخصوص النتيجة في {short_scope(cur['scope'])} يبقى مستندا إلى برهانها المحلي ولا يستخرج من مجرد الإحالة.")
                 ref=base+detail
@@ -111,7 +142,7 @@ def patch(path=REVIEWED):
     obs=observations(current)
     existing_exact=sum(MARK in o['answer'] for o in obs if o.get('answer'))
     existing_diff=sum(DIFF_MARK in plain(p) for p in ET.fromstring(current).iter(W+'p'))
-    plans=exact_plan(obs)
+    plans=exact_plan(obs)+restyle_plan(obs)
     if not plans and existing_exact>=50 and existing_diff>=2:
         REPORT.write_text(json.dumps({'exact_duplicate_references':existing_exact,'different_angle_notes':existing_diff,'changed':0,'records':[]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print('Cross-scope objection audit already present:',existing_exact,'exact references;',existing_diff,'different-angle notes.')
@@ -181,7 +212,7 @@ def patch(path=REVIEWED):
             assert all(a.read(k)==b.read(k) for k in a.namelist() if k!=DOC)
         tmp.replace(path)
     LEDGER.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    report={'exact_duplicate_references':sum(p['kind']=='exact_duplicate' for p in plans),
+    report={'exact_duplicate_references':sum(p['kind'] in ('exact_duplicate','restyled_duplicate_reference') for p in plans),
             'different_angle_notes':sum(p['kind']=='different_angle' for p in plans),
             'changed':len(changed),'records':audit}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

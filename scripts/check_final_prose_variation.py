@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Final prose-variation gate for the generated Word document."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+
+LEGACY_CH25='الجواب: يفرض الاعتراض'
+LEGACY_XSCOPE='والجواب هناك جار هنا من الجهة نفسها؛ لأن مادة الاعتراض والانتقال الذي يدفعها متطابقان.'
+REDUCTIO='هذا هو فرض الخلف لنقيض المطلوب'
+OPENINGS=('حاصل','مفاد','تقرير','صورة')
+
+def para_text(p):
+    return ''.join((t.text or '') for t in p.iter(W+'t')).strip()
+
+def check(docx:Path,report:Path):
+    with ZipFile(docx) as z:
+        root=ET.fromstring(z.read(DOC))
+    paras=[para_text(p) for p in root.iter(W+'p')]
+    paras=[p for p in paras if p]
+    joined='\n'.join(paras)
+
+    opening_counts={k:joined.count(f'الجواب: {k} الاعتراض') for k in OPENINGS}
+    legacy_ch25=joined.count(LEGACY_CH25)
+    legacy_xscope=joined.count(LEGACY_XSCOPE)
+    reductio=joined.count(REDUCTIO)
+
+    long=Counter()
+    for p in paras:
+        for sent in re.split(r'(?<=[.؟؛])\s+',p):
+            sent=sent.strip()
+            if len(sent)<60:
+                continue
+            if REDUCTIO in sent:
+                continue
+            if re.match(r'^[متق]\s*[0-9٠-٩]+\b',sent):
+                continue
+            if sent.startswith('الأصل الوحيد:'):
+                continue
+            long[sent]+=1
+
+    top=[{'count':n,'text':s} for s,n in long.most_common(20)]
+    max_repeat=top[0]['count'] if top else 0
+
+    assert legacy_ch25==0,legacy_ch25
+    assert legacy_xscope==0,legacy_xscope
+    assert all(opening_counts[k]>0 for k in OPENINGS),opening_counts
+    assert max(opening_counts.values())<=90,opening_counts
+    assert max_repeat<=25,(max_repeat,top[:5])
+
+    result={
+      'status':'verified',
+      'paragraphs':len(paras),
+      'legacy_chapter25_template_hits':legacy_ch25,
+      'legacy_cross_scope_template_hits':legacy_xscope,
+      'chapter25_opening_distribution':opening_counts,
+      'formal_reductio_marker_hits_retained':reductio,
+      'max_nonformal_long_sentence_repeat':max_repeat,
+      'top_nonformal_long_sentence_repetitions':top,
+      'policy':'vary explanatory prose while retaining formal proof markers citations anchors and claim content'
+    }
+    report.parent.mkdir(parents=True,exist_ok=True)
+    report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(result,ensure_ascii=False))
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('docx',type=Path)
+    ap.add_argument('--report',type=Path,default=Path('review/final-prose-variation-verification.json'))
+    args=ap.parse_args()
+    check(args.docx,args.report)
