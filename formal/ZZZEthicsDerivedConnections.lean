@@ -204,7 +204,7 @@ end C49
 namespace C50
 
 def CompleteCriterion {Center Mark : Type} (key : Center → Mark) : Prop :=
-  Function.Injective key
+  ∀ ⦃a b : Center⦄, key a = key b → a = b
 
 def PureAtBy {Center Mark : Type}
     (key : Center → Mark) (canonical candidate : Center) : Prop :=
