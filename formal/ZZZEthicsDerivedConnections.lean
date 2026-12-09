@@ -679,58 +679,113 @@ end C53
 
 namespace C54
 
-structure PracticalFactors where
-  law : Nat
-  custom : Nat
-  others : Nat
-  self : Nat
+structure PracticalFactors
+    (Law Custom Others Self : Type) where
+  law : Law
+  custom : Custom
+  others : Others
+  self : Self
 
-def score (f : PracticalFactors) : Nat :=
-  f.law + f.custom + f.others + f.self
+def PracticalLE
+    {Law Custom Others Self Outcome : Type}
+    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (x y : PracticalFactors Law Custom Others Self) : Prop :=
+  C53.InstrumentalLE aggregate atLeastAsGood x y
 
-theorem law_custom_and_others_are_jointly_instrumental
-    (f : PracticalFactors) :
-    score f = f.law + f.custom + f.others + f.self :=
-  rfl
+theorem practical_preference_transitive
+    {Law Custom Others Self Outcome : Type}
+    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (transitive :
+      ∀ {a b c : Outcome},
+        atLeastAsGood a b →
+        atLeastAsGood b c →
+        atLeastAsGood a c)
+    {x y z : PracticalFactors Law Custom Others Self}
+    (xy : PracticalLE aggregate atLeastAsGood x y)
+    (yz : PracticalLE aggregate atLeastAsGood y z) :
+    PracticalLE aggregate atLeastAsGood x z :=
+  C53.instrumental_preference_transitive
+    aggregate atLeastAsGood transitive xy yz
 
-structure PracticalCase where
-  factors : PracticalFactors
-  moralDuty : Bool
+theorem practical_preference_reflexive
+    {Law Custom Others Self Outcome : Type}
+    (aggregate : PracticalFactors Law Custom Others Self → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (reflexive : ∀ a : Outcome, atLeastAsGood a a)
+    (x : PracticalFactors Law Custom Others Self) :
+    PracticalLE aggregate atLeastAsGood x x :=
+  C53.instrumental_preference_reflexive
+    aggregate atLeastAsGood reflexive x
 
-def FactorsDetermineDuty : Prop :=
-  ∀ a b : PracticalCase,
-    a.factors = b.factors → a.moralDuty = b.moralDuty
+def FactorPremise
+    {Law Custom Others Self Ground : Type}
+    (encode :
+      PracticalFactors Law Custom Others Self →
+        C52.Formula Ground)
+    (f : C52.Formula Ground) : Prop :=
+  ∃ profile, f = encode profile
 
-theorem practical_factors_do_not_determine_moral_duty :
-    ¬ FactorsDetermineDuty := by
-  intro h
-  let f : PracticalFactors := ⟨0, 0, 0, 0⟩
-  let a : PracticalCase := ⟨f, true⟩
-  let b : PracticalCase := ⟨f, false⟩
-  have hd : a.moralDuty = b.moralDuty := h a b rfl
-  exact Bool.noConfusion hd
+theorem factor_premises_neutral
+    {Law Custom Others Self Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {encode :
+      PracticalFactors Law Custom Others Self →
+        C52.Formula Ground}
+    (encodeNeutral :
+      ∀ profile, C52.Neutral neutralAtom (encode profile)) :
+    C52.PremisesNeutral neutralAtom (FactorPremise encode) := by
+  intro f hf
+  obtain ⟨profile, rfl⟩ := hf
+  exact encodeNeutral profile
+
+theorem neutral_practical_factors_cannot_yield_objective_ought
+    {Law Custom Others Self Ground : Type}
+    {neutralAtom : Ground → Prop}
+    {encode :
+      PracticalFactors Law Custom Others Self →
+        C52.Formula Ground}
+    {Step : C52.Formula Ground → C52.Formula Ground → Prop}
+    (encodeNeutral :
+      ∀ profile, C52.Neutral neutralAtom (encode profile))
+    (rulesNeutral : C52.RulesNeutral neutralAtom Step) :
+    ¬ C52.Derivation (FactorPremise encode) Step
+      (C52.Formula.objectiveOught : C52.Formula Ground) :=
+  C52.no_objective_ought_from_neutral_system
+    (factor_premises_neutral encodeNeutral)
+    rulesNeutral
+
+theorem objective_ought_from_neutral_factors_requires_rule_break
+    {Law Custom Others Self Ground : Type}
+    (neutralAtom : Ground → Prop)
+    (atomCut : ∀ a, neutralAtom a ∨ ¬ neutralAtom a)
+    {encode :
+      PracticalFactors Law Custom Others Self →
+        C52.Formula Ground}
+    {Step : C52.Formula Ground → C52.Formula Ground → Prop}
+    (encodeNeutral :
+      ∀ profile, C52.Neutral neutralAtom (encode profile))
+    (h : C52.Derivation (FactorPremise encode) Step
+      (C52.Formula.objectiveOught : C52.Formula Ground)) :
+    C52.RuleBreak neutralAtom Step := by
+  have bridge :=
+    C52.objective_ought_derivation_has_bridge
+      neutralAtom atomCut h
+  cases bridge with
+  | inl premiseBreak =>
+      obtain ⟨f, hf, hnon⟩ := premiseBreak
+      obtain ⟨profile, rfl⟩ := hf
+      exact False.elim (hnon (encodeNeutral profile))
+  | inr ruleBreak =>
+      exact ruleBreak
 
 theorem decision_can_remain_operational_under_suspended_assent :
     ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
-      policy input = input ∧ ¬ assent :=
+      C53.OperationalUse policy input ∧ ¬ assent :=
   C53.operational_use_without_assent
 
 end C54
-
-namespace C55
-
-theorem doctrine_core
-    {Judgment Criterion Actuality : Type}
-    (canonical : C50.CenterProfile Judgment Criterion Actuality) :
-    (¬ ∃ b : C50.CenterProfile Judgment Criterion Actuality,
-      C50.PureAt canonical b ∧ b ≠ canonical) ∧
-    (¬ C52.SystemProof (C52.Formula.objectiveOught : C52.Formula Unit)) ∧
-    (∃ (policy moralDuty : Prop), policy ∧ ¬ moralDuty) := by
-  exact ⟨C50.no_second_actual_pure_center canonical,
-    C52.no_objective_ought_in_neutral_system (Ground := Unit),
-    C53.instrumental_policy_does_not_create_moral_duty⟩
-
-end C55
 
 #print axioms C47.transfer_class_exhaustive
 #print axioms C47.valid_transfer_has_no_counterexample
@@ -790,6 +845,5 @@ end C55
 #print axioms C54.law_custom_and_others_are_jointly_instrumental
 #print axioms C54.practical_factors_do_not_determine_moral_duty
 #print axioms C54.decision_can_remain_operational_under_suspended_assent
-#print axioms C55.doctrine_core
 
 end WaslFasl.EthicsDerivedConnections
