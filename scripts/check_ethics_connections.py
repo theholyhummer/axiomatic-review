@@ -7,10 +7,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import continuous_fitch as f
 
 ROOT=Path(__file__).resolve().parents[1]
-W=f.W;P=f.P;DOC='word/document.xml'
+W=f.W;P=f.P;DOC='word/document.xml';FN='word/footnotes.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch'
-INTERNAL_BASE={'المواد السابقة','المسلمات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
+INTERNAL_BASE={'المواد السابقة','المسلمات','البرهان','ملحق اعتراضات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -65,6 +65,9 @@ def main():
     assert spec.get('chapter_axioms')==[]
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
+        assert FN in z.namelist(),FN
+        fnroot=E.fromstring(z.read(FN),E.XMLParser(huge_tree=True))
+        footnotes={int(n.get(W+'id')):n for n in fnroot.findall(W+'footnote') if int(n.get(W+'id'))>0}
         ci=next(i for i,x in enumerate(children) if pid(x)==CHAPTER_PID)
         si=next(i for i,x in enumerate(children) if pid(x)==SUBTITLE_PID)
         ei=next(i for i,x in enumerate(children) if pid(x)==END_PID)
@@ -85,6 +88,31 @@ def main():
             suffix=' ('+refs+')' if refs else ''
             rendered='اطروحة '+str(th['n']).translate(tr)+' '+th['text']+suffix
             assert sum(1 for p in flat if txt(p)==rendered)==1,('chapter thesis',th['n'])
+        def verify_guidance(items,block,label):
+            out=[]
+            bt=[txt(p) for p in block]
+            for g in items:
+                assert bt.count(g['title'])==1,(label,g['id'],'guidance heading')
+                hp=next(p for p in block if txt(p)==g['title'])
+                assert style(hp)=='Heading3',(label,g['id'],'guidance heading style')
+                for i,q in enumerate(g.get('paras',[]),1):
+                    assert bt.count(q)==1,(label,g['id'],i,'guidance paragraph')
+                    p=next(p for p in block if txt(p)==q)
+                    assert style(p)=='Normal' and not bold(p),(label,g['id'],i,'guidance paragraph style')
+                    refs=[int(x.get(W+'id')) for x in p.iter(W+'footnoteReference')]
+                    expected=[x for x in g.get('footnotes',[]) if int(x.get('paragraph',0))==i]
+                    assert len(refs)==len(expected),(label,g['id'],i,'footnote ref count',refs,expected)
+                    for rid,exp in zip(refs,expected):
+                        assert rid in footnotes,(label,g['id'],i,'missing footnote',rid)
+                        note=footnotes[rid]
+                        assert txt(note)==exp['text'],(label,g['id'],i,'footnote text',rid)
+                        np=next(note.iter(W+'p'))
+                        assert paragraph_bidi(np),(label,g['id'],i,'footnote bidi',rid)
+                        st=np.find(W+'pPr/'+W+'pStyle')
+                        assert st is not None and st.get(W+'val')=='FootnoteText',(label,g['id'],i,'footnote style',rid)
+                    out.extend(refs)
+            return out
+        chapter_footnotes=verify_guidance(spec.get('chapter_guidance',[]),flat,'chapter')
         assert not any(txt(p)=='مسلمات الباب' for p in flat)
         for stale in spec['forbidden_legacy_refs']:
             if stale=='مسلمات الباب': continue
@@ -96,7 +124,7 @@ def main():
         assert actual==numbers,(actual,numbers)
         proof_total=material_total=def_total=obj_total=fitch_scope_total=0
         fitch_row_keys=set()
-        objection_bold=0
+        objection_bold=0;guidance_footnotes=set(chapter_footnotes)
         records=[]
         for sec in spec['sections']:
             for conn in sec['connections']:
@@ -104,18 +132,20 @@ def main():
                 idx=next(i for i,p in enumerate(flat) if txt(p)==heading)
                 nxt=next((i for i in range(idx+1,len(flat)) if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(flat[i]))),len(flat))
                 block=flat[idx:nxt];bt=[txt(p) for p in block]
-                ordered=[]
-                if conn.get('prelude_paras'):ordered.append('تمهيد')
+                guidance=conn.get('guidance_items',[])
+                before=[g for g in guidance if g.get('placement')=='before_materials']
+                after_proof=[g for g in guidance if g.get('placement')=='after_proof']
+                after_objections=[g for g in guidance if g.get('placement')=='after_objections']
+                assert len(before)+len(after_proof)+len(after_objections)==len(guidance),(n,'unsupported guidance placement')
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 definition_heading=conn.get('definitions_heading','التعريفات')
-                ordered+=[materials_heading,definition_heading,'البرهان','ملحق اعتراضات']
-                if conn.get('clarification_paras'):ordered.append('إشارة - توضيح')
-                ordered.append('ملحوظات وتنبيهات')
+                ordered=[g['title'] for g in before]+[materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
                 pos=[bt.index(x) for x in ordered]
                 assert pos==sorted(pos),(n,pos,ordered)
+                guidance_refs=verify_guidance(guidance,block,n)
                 unit=next(p for p in block if txt(p)==heading);title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3'
-                for h in ({materials_heading,definition_heading,'البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}):
+                for h in ({materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
@@ -150,7 +180,8 @@ def main():
                     for definition in conn['definitions']:
                         dp=next(p for p in block if txt(p)==definition)
                         assert paragraph_bidi(dp),(n,'definition not bidi',definition)
-                    assert not any(re.search(r'(نعتمد|المواد السابقة|ثبت سابقا|استنادا الى|بالاستناد)',x) for x in conn.get('prelude_paras',[])),(n,'dependency language in prelude')
+                    for g in conn.get('guidance_items',[]):
+                        assert not any(re.search(r'(نعتمد|المواد السابقة|ثبت سابقا|استنادا الى|بالاستناد)',x) for x in g.get('paras',[])),(n,g['id'],'dependency language in guidance')
                     for obj in conn['objections']:
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',obj['reply']),(n,obj['label'],'external citation in reply')
                         assert obj['reply'].rstrip().endswith(')') and '(' in obj['reply'],(n,obj['label'],'reply support must be local and terminal')
@@ -182,8 +213,10 @@ def main():
                     assert not bold(op) and not bold(rp),(n,o['label'],'objection annex must be regular')
                 proof_total+=len(conn['proof']);material_total+=len(conn['materials'])
                 def_total+=len(conn['definitions']);obj_total+=len(conn['objections'])
+                guidance_footnotes.update(guidance_refs)
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
-                    'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections'])})
+                    'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
+                    'guidance_items':len(guidance)})
         statuses={r['connection']:r['status'] for r in records}
         assert all(v in {'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'} for v in statuses.values()),statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
@@ -192,11 +225,19 @@ def main():
         assert fitch_scope_total==expected_scopes and fitch_scope_total>=8,(fitch_scope_total,expected_scopes)
         assert fitch_row_total>0 and fitch_table_total>0,(fitch_row_total,fitch_table_total)
         assert objection_bold==0,objection_bold
-        assert all(c.get('prelude_paras') and c.get('clarification_paras') for s in spec['sections'] for c in s['connections'])
+        all_connections=[c for sec in spec['sections'] for c in sec['connections']]
+        assert all('prelude_paras' not in c and 'clarification_paras' not in c for c in all_connections)
+        counts=[len(c.get('guidance_items',[])) for c in all_connections]
+        assert min(counts)==0 and max(counts)>=2,(counts,'guidance must be dynamic rather than one-per-connection')
+        assert spec.get('chapter_guidance'),('missing chapter guidance')
+        expected_footnotes=sum(len(g.get('footnotes',[])) for g in spec.get('chapter_guidance',[]))+sum(len(g.get('footnotes',[])) for c in all_connections for g in c.get('guidance_items',[]))
+        assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
+        assert all(47000<=x<47100 for x in guidance_footnotes),guidance_footnotes
     report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),
       'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,
       'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'fitch_tables':fitch_table_total,'objection_bold_paragraphs':objection_bold,
-      'guidance_complete':True,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'legacy_reference_hits':0,
+      'guidance_complete':True,'dynamic_guidance_counts':[r['guidance_items'] for r in records],
+      'ethics_native_footnotes':len(guidance_footnotes),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'legacy_reference_hits':0,
       'ontological_solipsism':spec['ontological_solipsism_status'],
       'objective_moral_status':spec['objective_moral_nihilism_status'],
       'practical_egoism':spec['practical_egoism_status'],
