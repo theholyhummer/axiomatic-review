@@ -314,6 +314,49 @@ theorem constitutive_elimination_is_not_derivable_from_source_partition :
   exact eliminated source
 
 
+theorem conditional_all_centers_identical
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
+    (a b : Center) :
+    a = b := by
+  cases theory.equality_cut a b with
+  | inl same =>
+      exact same
+  | inr different =>
+      exact False.elim
+        (noConstitutive
+          (distinct_centers_force_constitutive_source_after_other_eliminations
+            theory different))
+
+theorem conditional_no_other_mind
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
+    (canonical : Center) :
+    ¬ ∃ other : Center, other ≠ canonical := by
+  rintro ⟨other, different⟩
+  exact different
+    (conditional_all_centers_identical
+      theory noConstitutive other canonical)
+
+theorem conditional_no_two_distinct_minds
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory) :
+    ¬ ∃ a b : Center, a ≠ b := by
+  rintro ⟨a, b, different⟩
+  exact different
+    (conditional_all_centers_identical theory noConstitutive a b)
+
+theorem external_reality_compatible_with_a_single_center_model :
+    ∃ (Center External : Type),
+      Nonempty Center ∧ Nonempty External ∧
+      (∀ a b : Center, a = b) := by
+  exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
+    fun a b => Subsingleton.elim a b⟩
+
+
 /-- The axiomatic closure used by connection 50 is stated transparently as
 two local principles.  Every actual judgment act in the relevant domain has
 one numerical bearer and every actual judgment center is represented by at
@@ -884,6 +927,10 @@ end C54
 #print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
 #print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
 #print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.conditional_all_centers_identical
+#print axioms C50.conditional_no_other_mind
+#print axioms C50.conditional_no_two_distinct_minds
+#print axioms C50.external_reality_compatible_with_a_single_center_model
 #print axioms C50.every_center_is_canonical
 #print axioms C50.no_other_mind
 #print axioms C50.no_two_distinct_minds
