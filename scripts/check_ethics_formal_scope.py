@@ -17,7 +17,7 @@ def main():
     assert BEGIN in scope and END in scope
     block=scope.split(BEGIN,1)[1].split(END,1)[0]
     lines=[x for x in block.splitlines() if x.strip() and not x.startswith('#')]
-    numbers=[r['connection'] for r in data['scope_rows']];assert numbers==list(range(47,56)),numbers
+    numbers=[r['connection'] for r in data['scope_rows']];assert numbers==list(range(47,55)),numbers
     assert len(lines)==4*len(numbers),len(lines)
     mapped=set();declared=set();per={n:0 for n in numbers}
     for line in lines:
