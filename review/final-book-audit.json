@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "bdd1609c02e8ab55c4cfc4775469d44f6aac9eb83841c306d5aec2e6eebd3c14",
-  "word_bytes": 24093389,
+  "word_sha256": "f8683641b7e5ca170d9429dfe13f03ea8ab2bbb9afc2ae955ab24b30649862d5",
+  "word_bytes": 24100178,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -24,7 +24,7 @@
       "TOC1": 16,
       "TOC2": 9,
       "TOC3": 172,
-      "Heading3": 442
+      "Heading3": 449
     },
     "detailed_toc_entries": 187,
     "heading3_ornaments": 51,
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "ca42a3910c873a2bcc887a2b2f5419d473d65ee8c798fefba3af59cdffafea9a"
+    "sha256": "021d80851aa9679d531b10fc2ac8a78bc1359df26d49313588f0fe26a08f473e"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "585fcf51c29551a827c869a04288efa92b1e41ad2f5b4b400242514517df3435"
+    "sha256": "a684e88b59667be25040a21dc6a3cb96ab36085561071e27651b3b11c877b89a"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -97,7 +97,7 @@
         "text": "اقصوية المصلحة الذاتية تستعمل نفي كل مركز حكم اخر من الوصل 50. ما دام تعيين الحامل في 50 غير مشتق تبقى نتيجة 54 التابعة له غير مغلقة على عمومها."
       }
     ],
-    "sha256": "bdd1609c02e8ab55c4cfc4775469d44f6aac9eb83841c306d5aec2e6eebd3c14"
+    "sha256": "f8683641b7e5ca170d9429dfe13f03ea8ab2bbb9afc2ae955ab24b30649862d5"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -179,29 +179,36 @@
       46
     ],
     "connection_count": 34,
-    "guidance_connections": 14,
-    "signal_connections": 3,
-    "note_connections": 11,
-    "no_guidance_connections": 20,
-    "guidance_paragraphs": 20,
+    "guidance_connections": 21,
+    "signal_connections": 2,
+    "note_connections": 19,
+    "no_guidance_connections": 13,
+    "guidance_paragraphs": 32,
     "native_footnotes": 3,
     "selection": {
-      "13": "ملحوظة في دوام جهة القبول",
-      "15": "ملحوظة في الوجود وتمام الظهور",
-      "19": "ملحوظة في دوام القابلية",
-      "20": "إشارة - توضيح",
-      "22": "ملحوظة في السلب البرهاني",
-      "23": "ملحوظة في الحركة والتسلسل",
-      "28": "ملحوظة في ملف القبول",
-      "31": "ملحوظة في التناهي والتعاقب",
-      "32": "ملحوظة في وظائف الموضوع",
+      "13": "تمهيد في جهة القبول",
+      "15": "إشارة في رتب الوجود والظهور",
+      "16": "ملحوظة في وظائف الحكم",
+      "19": "تمهيد في دوام القابلية",
+      "20": "إشارة في جهة الاحتياج",
+      "22": "ملحوظة في مقدار السلب",
+      "23": "إشارة في الحركة والتسلسل",
+      "25": "ملحوظة في التغاير العيني",
+      "28": "تمهيد في ملف القبول",
+      "30": "ملحوظة في القوة والفعلية",
+      "31": "إشارة في التناهي والتعاقب",
+      "32": "تمهيد في وظائف الموضوع",
+      "33": "ملحوظة في الظهور والنوع",
       "34": "إشارة - توضيح",
-      "37": "ملحوظة في الامتياز والكفاية",
-      "40": "ملحوظة في العلاقة والنمط",
+      "37": "تمهيد في الامتياز والكفاية",
+      "38": "ملحوظة في التناقض والمصدر",
+      "40": "إشارة في العلاقة والنمط",
+      "42": "تمهيد في رتبة المعيار",
       "43": "ملحوظة في الحس والتمييز",
+      "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "ea31763112f9766bcdedafcdb00961acfb97aa52557b46fa67b8812e1383dacf"
+    "sha256": "d25568907c9d70d39f9fa92d437007b23e82f1eece9347dcc3b177dd627ea445"
   },
   "intro_discourse": {
     "matched": 257,
@@ -217,25 +224,25 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "bdd1609c02e8ab55c4cfc4775469d44f6aac9eb83841c306d5aec2e6eebd3c14"
+    "sha256": "f8683641b7e5ca170d9429dfe13f03ea8ab2bbb9afc2ae955ab24b30649862d5"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48599,
-    "body_paragraphs": 25527,
-    "title_paragraphs": 651,
+    "centered_paragraphs": 48611,
+    "body_paragraphs": 25539,
+    "title_paragraphs": 658,
     "intro_old_large_overrides_removed": 0,
     "fitch_table_text_paragraphs_normalized": 11080,
     "inline_fitch_rows_visible": 3336,
     "status": "normalized",
     "body_font": "Lotus Light",
-    "body_size_pt": 12,
+    "body_size_pt": 14,
     "title_font": "A Jannat LT",
     "all_main_document_alignment": "center",
     "footnotes_endnotes_centered": {
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "9324683353f3e047c4faec42b40d76a56af75f88fcc717bca2dda1e3df2060eb"
+    "sha256": "dd79dca4dfd5491100d4ab2300510361befced3a0719cf0b76934d94f287857b"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -252,7 +259,7 @@
       "word/footnotes.xml": 85,
       "word/endnotes.xml": 0
     },
-    "sha256": "bdd1609c02e8ab55c4cfc4775469d44f6aac9eb83841c306d5aec2e6eebd3c14"
+    "sha256": "f8683641b7e5ca170d9429dfe13f03ea8ab2bbb9afc2ae955ab24b30649862d5"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -267,37 +274,37 @@
       "H3": 51,
       "H1": 6,
       "H2": 9,
-      "NOTE": 139,
+      "NOTE": 146,
       "UNIT": 121,
       "UNIT_TITLE": 126
     },
     "body_page": "A4",
     "body_font": "Lotus Light",
     "title_font": "A Jannat LT",
-    "body_size_pt": 12,
+    "body_size_pt": 14,
     "heading_sizes_pt": {
-      "Heading1": 16,
-      "Heading2": 15.5,
-      "Heading3": 15,
-      "UnitHeading": 14,
-      "UnitTitle": 14,
-      "ProofHeading": 13
+      "Heading1": 18,
+      "Heading2": 17.5,
+      "Heading3": 17,
+      "UnitHeading": 16,
+      "UnitTitle": 16,
+      "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24093389
+    "word_bytes": 24100178
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
     "word_body_font": "Lotus Light",
     "word_title_font": "A Jannat LT",
-    "body_size_pt": 12,
+    "body_size_pt": 14,
     "heading_sizes_pt": {
-      "Heading1": 16,
-      "Heading2": 15.5,
-      "Heading3": 15,
-      "UnitHeading": 14,
-      "UnitTitle": 14,
-      "ProofHeading": 13
+      "Heading1": 18,
+      "Heading2": 17.5,
+      "Heading3": 17,
+      "UnitHeading": 16,
+      "UnitTitle": 16,
+      "ProofHeading": 15
     },
     "heading3_treatment": "semantic subheadings only with native side rules",
     "detailed_toc_entries": 187,
@@ -310,11 +317,11 @@
   },
   "word_body_font": "Lotus Light",
   "word_title_font": "A Jannat LT",
-  "body_size_pt": 12,
+  "body_size_pt": 14,
   "heading_sizes_pt": {
-    "Heading1": 16,
-    "Heading2": 15.5,
-    "Heading3": 15
+    "Heading1": 18,
+    "Heading2": 17.5,
+    "Heading3": 17
   },
   "heading3_native_side_rules": true,
   "authored_table_geometry_preserved": true,
