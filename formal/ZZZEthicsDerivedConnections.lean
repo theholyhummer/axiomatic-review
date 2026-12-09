@@ -353,14 +353,47 @@ theorem empirical_practical_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   WaslFasl.W35FullPremiseRepair.w35_full_title
 
+theorem pure_psychological_subject_excluded_under_complete_criterion
+    {Center Mark : Type}
+    (key : Center → Mark)
+    (complete : C50.CompleteCriterion key)
+    (canonical : Center) :
+    ¬ ∃ other : Center,
+      C50.PureAtBy key canonical other ∧ other ≠ canonical :=
+  C50.no_second_pure_center_by_complete_criterion complete canonical
+
+theorem key_difference_is_not_purity
+    {Center Mark : Type}
+    (key : Center → Mark)
+    {canonical other : Center}
+    (different : key other ≠ key canonical) :
+    ¬ C50.PureAtBy key canonical other := by
+  intro pure
+  exact different pure
+
 theorem empirical_and_psychology_boundary
-    {Judgment Criterion Actuality : Type}
-    (canonical : C50.CenterProfile Judgment Criterion Actuality) :
+    {Center Mark : Type}
+    (key : Center → Mark)
+    (complete : C50.CompleteCriterion key)
+    (canonical : Center) :
     (¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification) ∧
-    (¬ ∃ b : C50.CenterProfile Judgment Criterion Actuality,
-      C50.PureAt canonical b ∧ b ≠ canonical) :=
-  ⟨empirical_practical_boundary.1,
-    C50.no_second_actual_pure_center canonical⟩
+    (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) ∧
+    (¬ ∃ other : Center,
+      C50.PureAtBy key canonical other ∧ other ≠ canonical) := by
+  exact ⟨empirical_practical_boundary.1,
+    empirical_practical_boundary.2,
+    pure_psychological_subject_excluded_under_complete_criterion
+      key complete canonical⟩
+
+theorem subject_boundary_compatible_with_external_reality :
+    ∃ (Center External : Type),
+      Nonempty Center ∧ Nonempty External ∧
+      (∃ key : Center → Unit,
+        C50.CompleteCriterion key ∧
+        ∀ canonical : Center,
+          ¬ ∃ other : Center,
+            C50.PureAtBy key canonical other ∧ other ≠ canonical) :=
+  C50.external_reality_compatible_with_conditional_singularity
 
 end C51
 
@@ -608,7 +641,11 @@ end C55
 #print axioms C50.external_reality_compatible_with_one_pure_center
 
 #print axioms C51.empirical_practical_boundary
+#print axioms C51.pure_psychological_subject_excluded_under_complete_criterion
+#print axioms C51.key_difference_is_not_purity
 #print axioms C51.empirical_and_psychology_boundary
+#print axioms C51.subject_boundary_compatible_with_external_reality
+
 #print axioms C52.ground_route_exhaustive
 #print axioms C52.candidate_material_not_sufficient
 #print axioms C52.objective_justification_requires_independent_bridge
