@@ -124,7 +124,7 @@ jobs:
           python3 scripts/repair_early_fitch.py /tmp/final-book/r2-early-guidance.docx /tmp/final-book/r2-early-fitch.docx --report /tmp/final-book/early-fitch-repair-verification.json
           python3 scripts/refresh_obligation_guidance.py /tmp/final-book/r2-early-fitch.docx /tmp/final-book/r2-obligation-guidance.docx --report /tmp/final-book/obligation-guidance-refresh-verification.json
           python3 scripts/apply_additional_footnotes.py /tmp/final-book/r2-obligation-guidance.docx
-          python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-early-fitch.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
+          python3 scripts/apply_ethics_connections.py /tmp/final-book/r2-obligation-guidance.docx /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-application.json
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-ethics.docx --report /tmp/final-book/ethics-verification.json
           python3 scripts/sync_ethics_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-scope-sync.json
           python3 scripts/check_ethics_formal_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-formal-scope-verification.json
