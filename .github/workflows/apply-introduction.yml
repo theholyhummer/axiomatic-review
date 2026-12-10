@@ -63,7 +63,11 @@ jobs:
           allusions={x['id']:x['text'] for x in json.load(open('review/intro-allusions.json',encoding='utf-8'))}
           for k in ('76E60004','76E60005','76E60006'):
               assert ps[k]==allusions[k],k
-          polish={x['id']:x['text'] for x in json.load(open('review/intro-polish.json',encoding='utf-8'))['records']}
+          from apply_intro_polish import merge_old_and_current
+          payload=json.load(open('review/intro-polish.json',encoding='utf-8'))
+          plan=json.load(open('review/intro-reference-plan.json',encoding='utf-8'))
+          plan_by_id={x['id']:x for x in plan['records']}
+          polish={x['id']:merge_old_and_current(x.get('source',''),plan_by_id[x['id']].get('text',''))[0] for x in payload['records']}
           for k in ('220B465D','2DE3C97F','3CFBC4BD','04C65026','2B721E1B','71FDBBD8','000CC95A','095EE405','185E5887','49FE65F5','50ED6031','7797A281'):
               assert ps[k]==polish[k],k
           assert 'نفيس' not in ps['76E60004']
