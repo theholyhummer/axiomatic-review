@@ -80,11 +80,13 @@ def check(docx: Path, report: Path):
         })
 
     starts = [p for p in paragraphs if p["text"] == "الباب الأول" and p["style"] == "Heading1"]
+    seconds = [p for p in paragraphs if p["text"] == "الباب الثاني" and p["style"] == "Heading1"]
     ends = [p for p in paragraphs if p["text"] == "محطة" and p["style"] == "Heading1"]
     assert len(starts) == 1, ("first chapter heading", starts)
+    assert len(seconds) == 1, ("second chapter heading", seconds)
     assert len(ends) == 1, ("chapter-two end marker", ends)
-    start, end = starts[0]["ordinal"], ends[0]["ordinal"]
-    assert start < end, (start, end)
+    start, second, end = starts[0]["ordinal"], seconds[0]["ordinal"], ends[0]["ordinal"]
+    assert start < second < end, (start, second, end)
 
     records = []
     counts = {k: 0 for k in PATTERNS}
@@ -122,6 +124,8 @@ def check(docx: Path, report: Path):
         "range": {
             "start_heading": "الباب الأول",
             "start_ordinal": start,
+            "second_heading": "الباب الثاني",
+            "second_ordinal": second,
             "end_heading_exclusive": "محطة",
             "end_ordinal": end,
         },
