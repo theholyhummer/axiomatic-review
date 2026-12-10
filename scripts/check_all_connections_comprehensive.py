@@ -165,3 +165,5 @@ if report["failures"]:
 # audit trigger after exact-step ethics C54 specialization Word 08ae642a
 
 # comprehensive audit refresh after full ethics chapter Word verification
+
+# final comprehensive audit after f861 full-book ethics rebuild
