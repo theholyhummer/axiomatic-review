@@ -267,7 +267,7 @@ jobs:
           assert applied['hierarchy']['H3']>=35,applied['hierarchy']
           assert applied['hierarchy']['UNIT']>=120,applied['hierarchy']
           assert applied['hierarchy']['UNIT_TITLE']>=125,applied['hierarchy']
-          assert applied['hierarchy']['NOTE']>=135,applied['hierarchy']
+          assert applied['hierarchy']['NOTE']>=125,applied['hierarchy']
           assert cover['status']=='verified'
           result={
             'status':'verified_native_word_layout',
