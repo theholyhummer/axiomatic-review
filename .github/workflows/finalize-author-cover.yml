@@ -19,6 +19,8 @@ on:
       - 'scripts/check_reference_book_layout.py'
       - 'scripts/normalize_whole_book_centered.py'
       - 'scripts/check_whole_book_centered.py'
+      - 'scripts/apply_intro_allusions.py'
+      - 'review/intro-allusions.json'
       - 'scripts/apply_intro_polish.py'
       - 'scripts/build_title_edition.py'
       - 'scripts/repair_inner_title_page.py'
@@ -119,7 +121,7 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/remove_ai_prose_patterns.py scripts/audit_ai_prose.py scripts/check_final_prose_variation.py scripts/repair_chapter25_governing.py scripts/apply_cross_scope_objection_refs.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_intro_allusions.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/remove_ai_prose_patterns.py scripts/audit_ai_prose.py scripts/check_final_prose_variation.py scripts/repair_chapter25_governing.py scripts/apply_cross_scope_objection_refs.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
           # Early canonical connections 0-12 are regenerated here before later guidance 13-46 to keep ownership disjoint.
           python3 scripts/apply_wasl_ten.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-early-guidance.docx --report /tmp/final-book/wasl-ten-explanatory-fitch-verification.json
@@ -138,7 +140,9 @@ jobs:
           python3 - <<'PY'
           import sys,json
           sys.path.insert(0,'scripts')
+          from apply_intro_allusions import patch as patch_allusions
           from apply_intro_polish import patch
+          patch_allusions('/tmp/final-book/r2-intro.docx')
           patch('/tmp/final-book/r2-intro.docx')
           report=json.load(open('review/intro-polish-verification.json',encoding='utf-8'))
           assert report['matched']==257,report
