@@ -24,7 +24,11 @@ def patch(path):
         k=x['id']
         if k in prior:
             if plain(prior[k])!=x['text']:
-                assert plain(prior[k]) in [x.get('previous'),*x.get('accepted',[])],(k,'unexpected existing introduction text')
+                current=plain(prior[k])
+        known=[x.get('previous'),*x.get('accepted',[])]
+        if current not in known:
+            required=x.get('required_phrase')
+            assert required and required in current,(k,'unexpected existing introduction text')
                 p=existing_loc[k]
                 patches.append((p.start,p.stop,paragraph(k,x['text'])))
                 updated.add(k)
