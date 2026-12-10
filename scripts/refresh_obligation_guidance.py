@@ -20,6 +20,8 @@ FN='word/footnotes.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+INTRO_NOTE_PID='700D600A'
+INTRO_NOTE_TEXT='يعرض الاشتقاق المحلي في اسطر مرقمة تبين الفروض الموقتة وموضع صرفها ومأخذ كل انتقال. وتبقى حجية قواعد الانتقال نفسها تابعة لما ثبت في بحث القبليات.'
 
 def text(p):
     return ''.join(x.text or '' for x in p.iter(W+'t')).strip()
@@ -53,7 +55,7 @@ def main():
     assert all(f'obligation:{i}' in units for i in range(1,14))
 
     target_doc={x['title_id'] for x in sections}|{x['body_id'] for x in sections}
-    target_notes={x['note_pid'] for x in sections}
+    target_notes={x['note_pid'] for x in sections}|{INTRO_NOTE_PID}
 
     with ZipFile(a.input) as z:
         original_names=z.namelist()
@@ -67,6 +69,7 @@ def main():
         fby=paragraphs_by_id(fnroot)
         assert target_doc<=set(by),sorted(target_doc-set(by))
         assert target_notes<=set(fby),sorted(target_notes-set(fby))
+        replace_text(fby[INTRO_NOTE_PID],INTRO_NOTE_TEXT)
 
         records=[]
         for sec in sections:
@@ -92,6 +95,7 @@ def main():
         assert all(text(by[x['title_id']])==x['title'] for x in sections)
         assert all(text(by[x['body_id']])==x['body'] for x in sections)
         assert all(text(fby[x['note_pid']])==x['footnote'] for x in sections)
+        assert text(fby[INTRO_NOTE_PID])==INTRO_NOTE_TEXT
 
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -111,7 +115,7 @@ def main():
         'units':22,
         'obligations':13,
         'document_paragraphs_changed':44,
-        'footnotes_changed':22,
+        'footnotes_changed':23,
         'visible_fitch_terms':0,
         'proof_text_unchanged':True,
         'math_unchanged':True,
@@ -119,7 +123,7 @@ def main():
         'records':records,
         'sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()
     }
-    visible='\n'.join(v for r in records for v in r['after'])
+    visible='\n'.join(v for r in records for v in r['after'])+'\n'+INTRO_NOTE_TEXT
     assert 'Fitch' not in visible and 'فيتش' not in visible
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
