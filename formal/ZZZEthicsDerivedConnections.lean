@@ -357,203 +357,6 @@ theorem external_reality_compatible_with_a_single_center_model :
     fun a b => Subsingleton.elim a b⟩
 
 
-/-- The C50 axiomatic basis is decomposed into three independently weaker
-principles.  No field says that every judgment already has the canonical
-bearer.  The closure follows only after combining actual-center coverage,
-unity of the exact total-awareness token, and preservation of the bearer from
-an actual judgment constituent to that total-awareness token. -/
-def CenterCoverage
-    {Center Judgment : Type}
-    (actual : Judgment → Prop)
-    (bearer : Judgment → Center) : Prop :=
-  ∀ c : Center, ∃ j : Judgment, actual j ∧ bearer j = c
-
-def OneExactTotal
-    {Judgment Total : Type}
-    (actual : Judgment → Prop)
-    (totalOf : Judgment → Total) : Prop :=
-  ∀ {j k : Judgment}, actual j → actual k → totalOf j = totalOf k
-
-def ConstituentCarrierPreserved
-    {Center Judgment Total : Type}
-    (actual : Judgment → Prop)
-    (bearer : Judgment → Center)
-    (totalOf : Judgment → Total)
-    (totalBearer : Total → Center) : Prop :=
-  ∀ {j : Judgment}, actual j →
-    bearer j = totalBearer (totalOf j)
-
-structure ActualAwarenessFrame (Center Judgment Total : Type) where
-  canonical : Center
-  actual : Judgment → Prop
-  bearer : Judgment → Center
-  totalOf : Judgment → Total
-  totalBearer : Total → Center
-  centerCoverage : CenterCoverage actual bearer
-  oneExactTotal : OneExactTotal actual totalOf
-  constituentCarrierPreserved :
-    ConstituentCarrierPreserved actual bearer totalOf totalBearer
-
-theorem every_center_is_canonical
-    {Center Judgment Total : Type}
-    (frame : ActualAwarenessFrame Center Judgment Total)
-    (c : Center) :
-    c = frame.canonical := by
-  obtain ⟨j, hjActual, hjBearer⟩ := frame.centerCoverage c
-  obtain ⟨k, hkActual, hkBearer⟩ :=
-    frame.centerCoverage frame.canonical
-  have sameTotal : frame.totalOf j = frame.totalOf k :=
-    frame.oneExactTotal hjActual hkActual
-  have jCarrier :
-      frame.bearer j = frame.totalBearer (frame.totalOf j) :=
-    frame.constituentCarrierPreserved hjActual
-  have kCarrier :
-      frame.bearer k = frame.totalBearer (frame.totalOf k) :=
-    frame.constituentCarrierPreserved hkActual
-  calc
-    c = frame.bearer j := hjBearer.symm
-    _ = frame.totalBearer (frame.totalOf j) := jCarrier
-    _ = frame.totalBearer (frame.totalOf k) :=
-      congrArg frame.totalBearer sameTotal
-    _ = frame.bearer k := kCarrier.symm
-    _ = frame.canonical := hkBearer
-
-theorem no_other_mind
-    {Center Judgment Total : Type}
-    (frame : ActualAwarenessFrame Center Judgment Total) :
-    ¬ ∃ other : Center, other ≠ frame.canonical := by
-  rintro ⟨other, different⟩
-  exact different (every_center_is_canonical frame other)
-
-theorem no_two_distinct_minds
-    {Center Judgment Total : Type}
-    (frame : ActualAwarenessFrame Center Judgment Total) :
-    ¬ ∃ a b : Center, a ≠ b := by
-  rintro ⟨a, b, different⟩
-  have ha : a = frame.canonical := every_center_is_canonical frame a
-  have hb : b = frame.canonical := every_center_is_canonical frame b
-  exact different (ha.trans hb.symm)
-
-/-- Coverage plus one exact total still allows two centers when constituent
-carrier preservation is absent. -/
-theorem coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation :
-    ∃ (actual : Bool → Prop)
-      (bearer : Bool → Bool)
-      (totalOf : Bool → Unit)
-      (totalBearer : Unit → Bool),
-      CenterCoverage actual bearer ∧
-      OneExactTotal actual totalOf ∧
-      ¬ ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
-      false ≠ true := by
-  refine ⟨fun _ => True, fun j => j, fun _ => (), fun _ => false, ?_⟩
-  constructor
-  · intro c
-    exact ⟨c, True.intro, rfl⟩
-  constructor
-  · intro j k _ _
-    rfl
-  constructor
-  · intro preserved
-    have h := preserved (j := true) True.intro
-    change true = false at h
-    exact Bool.noConfusion h
-  · decide
-
-/-- Coverage plus carrier preservation still allows two centers when actual
-judgments need not belong to one exact total-awareness token. -/
-theorem coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total :
-    ∃ (actual : Bool → Prop)
-      (bearer : Bool → Bool)
-      (totalOf : Bool → Bool)
-      (totalBearer : Bool → Bool),
-      CenterCoverage actual bearer ∧
-      ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
-      ¬ OneExactTotal actual totalOf ∧
-      false ≠ true := by
-  refine ⟨fun _ => True, fun j => j, fun j => j, fun t => t, ?_⟩
-  constructor
-  · intro c
-    exact ⟨c, True.intro, rfl⟩
-  constructor
-  · intro j _
-    rfl
-  constructor
-  · intro oneTotal
-    have h := oneTotal (j := false) (k := true) True.intro True.intro
-    exact Bool.noConfusion h
-  · decide
-
-/-- One exact total plus carrier preservation does not collapse the center
-type when some centers are not actualized by any judgment. -/
-theorem one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage :
-    ∃ (actual : Unit → Prop)
-      (bearer : Unit → Bool)
-      (totalOf : Unit → Unit)
-      (totalBearer : Unit → Bool),
-      OneExactTotal actual totalOf ∧
-      ConstituentCarrierPreserved actual bearer totalOf totalBearer ∧
-      ¬ CenterCoverage actual bearer ∧
-      false ≠ true := by
-  refine ⟨fun _ => True, fun _ => false, fun _ => (), fun _ => false, ?_⟩
-  constructor
-  · intro j k _ _
-    rfl
-  constructor
-  · intro j _
-    rfl
-  constructor
-  · intro coverage
-    obtain ⟨j, _, h⟩ := coverage true
-    change false = true at h
-    exact Bool.noConfusion h
-  · decide
-
-/-- The old Boolean source-partition countermodel cannot satisfy all three
-decomposed principles at once. -/
-theorem two_centers_cannot_satisfy_actual_awareness_frame :
-    ¬ Nonempty (ActualAwarenessFrame Bool Bool Bool) := by
-  rintro ⟨frame⟩
-  have hf : false = frame.canonical :=
-    every_center_is_canonical frame false
-  have ht : true = frame.canonical :=
-    every_center_is_canonical frame true
-  have h : false = true := hf.trans ht.symm
-  exact Bool.noConfusion h
-
-/-- Numerical unity of judgment centers remains compatible with a nonmental
-external domain. -/
-theorem external_reality_compatible_with_no_other_minds :
-    ∃ (Center Judgment Total External : Type),
-      Nonempty External ∧
-      Nonempty (ActualAwarenessFrame Center Judgment Total) := by
-  let frame : ActualAwarenessFrame Unit Unit Unit := {
-    canonical := ()
-    actual := fun _ => True
-    bearer := fun _ => ()
-    totalOf := fun _ => ()
-    totalBearer := fun _ => ()
-    centerCoverage := by
-      intro c
-      cases c
-      exact ⟨(), True.intro, rfl⟩
-    oneExactTotal := by
-      intro j k _ _
-      rfl
-    constituentCarrierPreserved := by
-      intro j _
-      rfl
-  }
-  exact ⟨Unit, Unit, Unit, Bool, ⟨true⟩, ⟨frame⟩⟩
-
-#print axioms every_center_is_canonical
-#print axioms no_other_mind
-#print axioms no_two_distinct_minds
-#print axioms coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation
-#print axioms coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total
-#print axioms one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage
-#print axioms two_centers_cannot_satisfy_actual_awareness_frame
-#print axioms external_reality_compatible_with_no_other_minds
-
 end C50
 
 namespace C51
@@ -890,100 +693,74 @@ end C53
 
 namespace C54
 
-structure PracticalGoal (Center Content : Type) where
-  owner : Center
-  content : Content
+/-- The final practical connection specializes the already proved
+instrumental ordering of C53 to the agent's selected ends.  It adds no
+ontological premise about other minds. -/
+def SelfInterestLE {Action Outcome : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (x y : Action) : Prop :=
+  C53.InstrumentalLE outcome atLeastAsGood x y
 
-inductive PracticalSource (Center External Content : Type)
-  | goal (value : PracticalGoal Center Content)
-  | externalEffect (thing : External) (target : PracticalGoal Center Content)
-
-def SelfRelevant
-    {Center External Content : Type}
-    (canonical : Center)
-    (source : PracticalSource Center External Content) : Prop :=
-  match source with
-  | .goal value => value.owner = canonical
-  | .externalEffect _ target => target.owner = canonical
-
-inductive AdmittedWithoutOtherMindClaim
-    {Center External Content : Type}
-    (canonical : Center) :
-    PracticalSource Center External Content → Prop
-  | ownGoal (content : Content) :
-      AdmittedWithoutOtherMindClaim canonical
-        (.goal ⟨canonical, content⟩)
-  | externalEffect (thing : External) (content : Content) :
-      AdmittedWithoutOtherMindClaim canonical
-        (.externalEffect thing ⟨canonical, content⟩)
-
-def EvidenceRelativeSelfInterestMaximal
-    {Center External Content : Type}
-    (canonical : Center) : Prop :=
-  ∀ source : PracticalSource Center External Content,
-    AdmittedWithoutOtherMindClaim canonical source →
-      SelfRelevant canonical source
-
-theorem admitted_source_is_self_relevant
-    {Center External Content : Type}
-    (canonical : Center)
-    {source : PracticalSource Center External Content}
-    (admitted : AdmittedWithoutOtherMindClaim canonical source) :
-    SelfRelevant canonical source := by
-  cases admitted with
-  | ownGoal content =>
-      rfl
-  | externalEffect thing content =>
-      rfl
-
-theorem self_interest_is_evidence_relative_maximal
-    {Center External Content : Type}
-    (canonical : Center) :
-    EvidenceRelativeSelfInterestMaximal
-      (External := External) (Content := Content) canonical := by
-  intro source admitted
-  exact admitted_source_is_self_relevant canonical admitted
-
-theorem other_owned_goal_requires_evidence_base_extension
-    {Center External Content : Type}
-    (canonical : Center)
-    (goal : PracticalGoal Center Content)
-    (different : goal.owner ≠ canonical) :
-    ¬ AdmittedWithoutOtherMindClaim
-      (External := External) canonical
-      (PracticalSource.goal goal) := by
-  intro admitted
-  have relevant :
-      SelfRelevant canonical
-        (PracticalSource.goal
-          (External := External) goal) :=
-    admitted_source_is_self_relevant canonical admitted
-  exact different relevant
-
-theorem other_owned_external_target_requires_evidence_base_extension
-    {Center External Content : Type}
-    (canonical : Center)
-    (thing : External)
-    (goal : PracticalGoal Center Content)
-    (different : goal.owner ≠ canonical) :
-    ¬ AdmittedWithoutOtherMindClaim canonical
-      (PracticalSource.externalEffect thing goal) := by
-  intro admitted
-  have relevant :
-      SelfRelevant canonical
-        (PracticalSource.externalEffect thing goal) :=
-    admitted_source_is_self_relevant canonical admitted
-  exact different relevant
-
-theorem external_factor_is_relevant_through_an_admitted_goal
-    {Center External Content : Type}
-    (canonical : Center)
-    (thing : External)
-    (content : Content) :
-    SelfRelevant canonical
-      (PracticalSource.externalEffect thing
-        (PracticalGoal.mk canonical content)) := by
+theorem self_interest_is_instrumental_specialization
+    {Action Outcome : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (x y : Action) :
+    SelfInterestLE outcome atLeastAsGood x y ↔
+      C53.InstrumentalLE outcome atLeastAsGood x y := by
   rfl
+
+/-- A law, custom, social signal, or other external factor cannot change the
+instrumental comparison merely by being renamed as a factor.  If the two
+action outcomes remain the same under the two states, the comparison remains
+the same. -/
+def StateSelfInterestLE {State Action Outcome : Type}
+    (outcome : State → Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (state : State) (x y : Action) : Prop :=
+  atLeastAsGood (outcome state x) (outcome state y)
+
+theorem external_factor_is_irrelevant_when_outcomes_are_unchanged
+    {State Action Outcome : Type}
+    (outcome : State → Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    {s t : State} {x y : Action}
+    (sameX : outcome s x = outcome t x)
+    (sameY : outcome s y = outcome t y) :
+    StateSelfInterestLE outcome atLeastAsGood s x y ↔
+      StateSelfInterestLE outcome atLeastAsGood t x y := by
+  simp [StateSelfInterestLE, sameX, sameY]
+
+/-- "No stronger instrumental blocker" is represented separately from the
+ordering itself, so the practical permission does not acquire a moral
+predicate by definition. -/
+def PracticallyPreferred {Action Outcome Blocker : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (blocks : Blocker → Action → Action → Prop)
+    (availableBlockers : Blocker → Prop)
+    (x y : Action) : Prop :=
+  SelfInterestLE outcome atLeastAsGood x y ∧
+    ∀ b, availableBlockers b → ¬ blocks b x y
+
+theorem instrumentally_preferred_violation_remains_preferred_without_stronger_blocker
+    {Action Outcome Blocker : Type}
+    (outcome : Action → Outcome)
+    (atLeastAsGood : Outcome → Outcome → Prop)
+    (blocks : Blocker → Action → Action → Prop)
+    (availableBlockers : Blocker → Prop)
+    {violate comply : Action}
+    (preferred : SelfInterestLE outcome atLeastAsGood violate comply)
+    (noStronger :
+      ∀ b, availableBlockers b → ¬ blocks b violate comply) :
+    PracticallyPreferred outcome atLeastAsGood
+      blocks availableBlockers violate comply :=
+  ⟨preferred, noStronger⟩
+
+theorem instrumental_self_interest_does_not_entail_objective_ought :
+    ¬ (∀ policy moralDuty : Prop, policy → moralDuty) :=
+  C53.instrumental_policy_does_not_entail_moral_duty
 
 theorem neutral_self_interest_cannot_yield_objective_ought
     {Ground : Type}
@@ -1009,11 +786,6 @@ theorem objective_ought_added_to_self_interest_requires_bridge
       C52.RuleBreak neutralAtom Step :=
   C52.objective_ought_derivation_has_bridge
     neutralAtom atomCut h
-
-theorem external_operational_input_does_not_require_assent :
-    ∃ (policy : Bool → Bool) (input : Bool) (assent : Prop),
-      C53.OperationalUse policy input ∧ ¬ assent :=
-  C53.operational_use_without_assent
 
 end C54
 
@@ -1048,14 +820,6 @@ end C54
 #print axioms C50.conditional_no_other_mind
 #print axioms C50.conditional_no_two_distinct_minds
 #print axioms C50.external_reality_compatible_with_a_single_center_model
-#print axioms C50.every_center_is_canonical
-#print axioms C50.no_other_mind
-#print axioms C50.no_two_distinct_minds
-#print axioms C50.coverage_and_one_exact_total_allow_two_centers_without_carrier_preservation
-#print axioms C50.coverage_and_carrier_preservation_allow_two_centers_without_one_exact_total
-#print axioms C50.one_exact_total_and_carrier_preservation_allow_two_centers_without_coverage
-#print axioms C50.two_centers_cannot_satisfy_actual_awareness_frame
-#print axioms C50.external_reality_compatible_with_no_other_minds
 
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject
@@ -1083,13 +847,13 @@ end C54
 #print axioms C53.instrumental_policy_does_not_create_moral_duty
 
 
-#print axioms C54.admitted_source_is_self_relevant
-#print axioms C54.self_interest_is_evidence_relative_maximal
-#print axioms C54.other_owned_goal_requires_evidence_base_extension
-#print axioms C54.other_owned_external_target_requires_evidence_base_extension
-#print axioms C54.external_factor_is_relevant_through_an_admitted_goal
+
+
+#print axioms C54.self_interest_is_instrumental_specialization
+#print axioms C54.external_factor_is_irrelevant_when_outcomes_are_unchanged
+#print axioms C54.instrumentally_preferred_violation_remains_preferred_without_stronger_blocker
+#print axioms C54.instrumental_self_interest_does_not_entail_objective_ought
 #print axioms C54.neutral_self_interest_cannot_yield_objective_ought
 #print axioms C54.objective_ought_added_to_self_interest_requires_bridge
-#print axioms C54.external_operational_input_does_not_require_assent
 
 end WaslFasl.EthicsDerivedConnections
