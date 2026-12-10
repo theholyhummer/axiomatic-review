@@ -47,6 +47,7 @@ on:
       - 'scripts/check_final_prose_variation.py'
       - 'scripts/repair_chapter25_governing.py'
       - 'scripts/apply_cross_scope_objection_refs.py'
+      - 'scripts/repair_ooxml_schema_order.py'
 permissions:
   contents: write
 concurrency:
@@ -149,7 +150,7 @@ jobs:
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py
+          python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py scripts/repair_ooxml_schema_order.py
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-prose-polished.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-verification.json
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-cover-second.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-second-pass.json
@@ -161,6 +162,32 @@ jobs:
               for n in x.namelist():assert x.read(n)==y.read(n),n
           print('cover pass byte idempotent')
           PY
+          python3 scripts/repair_ooxml_schema_order.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-schema.docx --report /tmp/final-book/word-openxml-repair.json
+          mv /tmp/final-book/r2-reviewed-schema.docx /tmp/final-book/r2-reviewed.docx
+      - name: Validate final Word OpenXML schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/final-book/openxmlcheck
+          dotnet new console -n OpenXmlCheck -o /tmp/final-book/openxmlcheck --framework net8.0 >/dev/null
+          cd /tmp/final-book/openxmlcheck
+          dotnet add package DocumentFormat.OpenXml --version 3.3.0 >/dev/null
+          cat > Program.cs <<'CS'
+          using System;
+          using System.Linq;
+          using DocumentFormat.OpenXml.Packaging;
+          using DocumentFormat.OpenXml.Validation;
+          using DocumentFormat.OpenXml;
+          var path = "/tmp/final-book/r2-reviewed.docx";
+          using var doc = WordprocessingDocument.Open(path, false);
+          var errors = new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(doc).ToList();
+          Console.WriteLine($"OPENXML_ERROR_COUNT {errors.Count}");
+          foreach (var g in errors.GroupBy(e => (e.Part?.Uri?.ToString() ?? "(package)", e.Description)).OrderByDescending(g => g.Count()).Take(40))
+              Console.WriteLine($"GROUP {g.Count()} {g.Key.Item1} :: {g.Key.Description}");
+          if (errors.Count != 0) Environment.Exit(2);
+          CS
+          dotnet run --no-restore
+          cd "$GITHUB_WORKSPACE"
       - name: Verify canonical numbering remains byte stable
         run: |
           set -euo pipefail
@@ -339,6 +366,7 @@ jobs:
           cp /tmp/final-book/final-book-audit.json review/final-book-audit.json
           cp /tmp/final-book/typography-preview-verification.json review/typography-preview-verification.json
           cp /tmp/final-book/prose-polish-application.json review/prose-polish-application.json
+          cp /tmp/final-book/word-openxml-repair.json review/word-openxml-repair.json
           cp /tmp/final-book/final-prose-variation-verification.json review/final-prose-variation-verification.json
           cat >> review/CONTINUATION.md <<'EOF'
 
@@ -348,7 +376,7 @@ jobs:
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/final-prose-variation-verification.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/final-prose-variation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
           # Some verification scripts refresh tracked audit files in place.
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
