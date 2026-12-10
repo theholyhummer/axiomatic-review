@@ -11,13 +11,13 @@
     54
   ],
   "connection_count": 8,
-  "proof_steps": 322,
-  "materials": 55,
-  "definitions": 72,
-  "objections": 144,
-  "fitch_scopes": 15,
-  "fitch_rows": 104,
-  "fitch_tables": 15,
+  "proof_steps": 290,
+  "materials": 50,
+  "definitions": 63,
+  "objections": 129,
+  "fitch_scopes": 14,
+  "fitch_rows": 89,
+  "fitch_tables": 14,
   "objection_bold_paragraphs": 0,
   "guidance_complete": true,
   "dynamic_guidance_counts": [
@@ -30,13 +30,18 @@
     0,
     1
   ],
-  "ethics_native_footnotes": 8,
+  "ethics_native_footnotes": 1,
   "chapter_axioms": 0,
-  "foundation_mode": "derived_connections_with_explicit_decomposed_c50_awareness_axioms_no_chapter_postulates",
+  "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates_with_c50_blocker",
   "legacy_reference_hits": 0,
-  "ontological_solipsism": "proved_from_explicit_decomposed_total_awareness_axioms",
+  "ontological_solipsism": "blocked_by_uneliminated_individual_constitutive_differentiator",
   "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
   "practical_egoism": "proved_evidence_relative_justificatory_maximality_non_normative",
-  "proof_audit_blockers": [],
-  "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
+  "proof_audit_blockers": [
+    {
+      "connection": 50,
+      "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+    }
+  ],
+  "sha256": "7267a2aabe963193fc8bf3d26ce479d4d6a0083523d619da571dd69c0a0c1822"
 }

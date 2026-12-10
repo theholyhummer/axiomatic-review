@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20",
-  "word_bytes": 24094494,
+  "word_sha256": "7267a2aabe963193fc8bf3d26ce479d4d6a0083523d619da571dd69c0a0c1822",
+  "word_bytes": 24052151,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "0e82d05965f4a78bb73300ba1a65a689c9d48df4be7f7aa6f55235c99bb942cb"
+    "sha256": "e62eaa37e136eef3f010dddf5973f52102ec497390b2583ffe36d9bf3c6dffc6"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "ed4381182b059357ab9027378a05aa038010d086f35cd10c776c382b9edbd163"
+    "sha256": "3b9966a3b40755968eec6799b37d8842c1d7ae72c8d4e54a3927f07702f5ea8f"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -54,13 +54,13 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 322,
-    "materials": 55,
-    "definitions": 72,
-    "objections": 144,
-    "fitch_scopes": 15,
-    "fitch_rows": 104,
-    "fitch_tables": 15,
+    "proof_steps": 290,
+    "materials": 50,
+    "definitions": 63,
+    "objections": 129,
+    "fitch_scopes": 14,
+    "fitch_rows": 89,
+    "fitch_tables": 14,
     "objection_bold_paragraphs": 0,
     "guidance_complete": true,
     "dynamic_guidance_counts": [
@@ -73,15 +73,20 @@
       0,
       1
     ],
-    "ethics_native_footnotes": 8,
+    "ethics_native_footnotes": 1,
     "chapter_axioms": 0,
-    "foundation_mode": "derived_connections_with_explicit_decomposed_c50_awareness_axioms_no_chapter_postulates",
+    "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates_with_c50_blocker",
     "legacy_reference_hits": 0,
-    "ontological_solipsism": "proved_from_explicit_decomposed_total_awareness_axioms",
+    "ontological_solipsism": "blocked_by_uneliminated_individual_constitutive_differentiator",
     "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "proved_evidence_relative_justificatory_maximality_non_normative",
-    "proof_audit_blockers": [],
-    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
+    "proof_audit_blockers": [
+      {
+        "connection": 50,
+        "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+      }
+    ],
+    "sha256": "7267a2aabe963193fc8bf3d26ce479d4d6a0083523d619da571dd69c0a0c1822"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -96,15 +101,22 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 796,
-    "declarations_checked": 54,
+    "mapped_para_ids": 720,
+    "declarations_checked": 50,
     "chapter_axioms": 0,
-    "semantic_basis": "prior materials plus explicit definitions; C50 uses three decomposed local axioms for exact-total unity constituent-carrier preservation and actual-center coverage",
-    "open_connections": {},
-    "doctrine_status": "formal declarations checked; C50 axiomatic basis reported explicitly"
+    "semantic_basis": "prior materials with exact step-level citations; C50 remains blocked at the individual constitutive differentiator and no local bridge is counted as proof",
+    "open_connections": {
+      "50": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+    },
+    "doctrine_status": "formal declarations checked; C50 diagnostic blocker reported explicitly without positive local-axiom closure"
   },
-  "ethics_open_issues": [],
-  "ethics_doctrine_basis": "connections are derived from prior book materials and explicit definitions except C50 which is closed by three decomposed local axioms for exact-total unity constituent-carrier preservation and actual-center coverage; no chapter postulates",
+  "ethics_open_issues": [
+    {
+      "connection": 50,
+      "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+    }
+  ],
+  "ethics_doctrine_basis": "connections use exact prior-step support and supported local definitions; C50 remains blocked at the individual constitutive differentiator and is represented only by diagnostic and conditional formal declarations; no chapter postulates",
   "connection_guidance_split": {
     "status": "verified_selective_dynamic_guidance",
     "canonical_connections": [
@@ -149,7 +161,7 @@
     "note_connections": 19,
     "no_guidance_connections": 13,
     "guidance_paragraphs": 32,
-    "native_footnotes": 3,
+    "native_footnotes": 0,
     "selection": {
       "13": "تمهيد في جهة القبول",
       "15": "إشارة في رتب الوجود والظهور",
@@ -173,7 +185,7 @@
       "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "0ca034e35954493e132d0e899166430241a81f6b0f1f58193fc07d7ac145d5f3"
+    "sha256": "b319953309495c32c435733f03ff36fe73c03845b214aca745e97abff87aa8a3"
   },
   "intro_discourse": {
     "matched": 257,
@@ -189,51 +201,51 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
+    "sha256": "7267a2aabe963193fc8bf3d26ce479d4d6a0083523d619da571dd69c0a0c1822"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48543,
-    "body_paragraphs": 25474,
+    "centered_paragraphs": 48452,
+    "body_paragraphs": 25398,
     "title_paragraphs": 647,
     "intro_old_large_overrides_removed": 0,
-    "fitch_table_text_paragraphs_normalized": 11077,
-    "inline_fitch_rows_visible": 3303,
+    "fitch_table_text_paragraphs_normalized": 11062,
+    "inline_fitch_rows_visible": 3286,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 14,
     "title_font": "A Jannat LT",
     "all_main_document_alignment": "center",
     "footnotes_endnotes_centered": {
-      "word/footnotes.xml": 85,
+      "word/footnotes.xml": 75,
       "word/endnotes.xml": 0
     },
-    "sha256": "4247c4bb7033ce061ac2227b77d94862aacc78b15676456e17fc7f9edcbb182a"
+    "sha256": "44bafaa7e0af260f45c383e74b3049e3fccf314407d3a75ca261653080e1a692"
   },
   "whole_book_final_verification": {
     "status": "verified",
     "paragraph_text_and_ids_preserved": true,
     "math_preserved": true,
-    "table_geometry_preserved": 945,
+    "table_geometry_preserved": 944,
     "all_text_paragraphs_centered": true,
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
-    "fitch_table_text_paragraphs": 11077,
-    "inline_fitch_right_rails": 3303,
+    "fitch_table_text_paragraphs": 11062,
+    "inline_fitch_right_rails": 3286,
     "notes_centered": {
-      "word/footnotes.xml": 85,
+      "word/footnotes.xml": 75,
       "word/endnotes.xml": 0
     },
-    "sha256": "3e9fb3dcf28e00966fd970ba436dc728c193d5259636797da74b5d6b7fa83e20"
+    "sha256": "7267a2aabe963193fc8bf3d26ce479d4d6a0083523d619da571dd69c0a0c1822"
   },
   "render": {
     "status": "verified_native_word_layout",
     "all_text_centered": true,
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
-    "table_geometry_preserved": 945,
-    "fitch_table_text_paragraphs": 11077,
-    "inline_fitch_right_rails": 3303,
+    "table_geometry_preserved": 944,
+    "fitch_table_text_paragraphs": 11062,
+    "inline_fitch_right_rails": 3286,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
@@ -256,7 +268,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24094494
+    "word_bytes": 24052151
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -276,15 +288,15 @@
     "all_book_text_alignment": "center",
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
-    "fitch_table_text_paragraphs": 11077,
-    "inline_fitch_right_rails": 3303,
+    "fitch_table_text_paragraphs": 11062,
+    "inline_fitch_right_rails": 3286,
     "page_number_field": "PAGE complex field"
   },
   "prose_polish": {
     "status": "verified",
     "changed_chapter25_objection_answers": 307,
-    "changed_cross_scope_reference_paragraphs": 58,
-    "paragraph_ids_touched": 365,
+    "changed_cross_scope_reference_paragraphs": 0,
+    "paragraph_ids_touched": 307,
     "formal_reductio_marker_preserved": true,
     "math_preserved": true,
     "bookmarks_preserved": true,
@@ -295,7 +307,7 @@
   },
   "prose_variation": {
     "status": "verified",
-    "paragraphs": 26138,
+    "paragraphs": 26062,
     "legacy_chapter25_template_hits": 0,
     "legacy_cross_scope_template_hits": 0,
     "chapter25_opening_distribution": {
