@@ -216,6 +216,27 @@ theorem independently_supplied_other_center_can_make_a_mixed_route_succeed :
     ∃ (canonical other : Bool), canonical ≠ other := by
   exact ⟨false, true, by decide⟩
 
+/-- Mere direct presentation has no numerical-distinctness content by its
+logical form.  A one-center model satisfies a direct-presentation relation, so
+direct presence alone cannot establish a second center. -/
+theorem direct_presentation_alone_does_not_entail_numerical_otherness :
+    ¬ (∀ (Center : Type) (direct : Center → Center → Prop)
+      (subject object : Center), direct subject object → subject ≠ object) := by
+  intro entails
+  have different : (():Unit) ≠ () :=
+    entails Unit (fun _ _ => True) () () True.intro
+  exact different rfl
+
+/-- Bare sensory material likewise has no cardinality consequence for the
+center type.  This closes only the purely sensory branch; adding independent
+non-sensory material changes the premise set and must be audited separately. -/
+theorem sensory_material_alone_does_not_entail_another_center :
+    ¬ (∀ (Center Sensory : Type) (canonical : Center),
+      Nonempty Sensory → ∃ other : Center, other ≠ canonical) := by
+  intro entails
+  obtain ⟨other, different⟩ := entails Unit Unit () ⟨()⟩
+  exact different (Subsingleton.elim other ())
+
 end C49
 
 namespace C50
@@ -634,6 +655,34 @@ theorem explicit_normative_premise_can_yield_objective_ought :
   refine ⟨fun f => f = Formula.objectiveOught, fun _ _ => False, ?_⟩
   exact Derivation.premise rfl
 
+/-- The six named source families are represented only as bare source
+facts here.  The theorem does not claim that the list is exhaustive; it shows
+that no named source acquires objective ought merely from belonging to its
+descriptive family. -/
+inductive CandidateSource
+  | reality
+  | naturalEnd
+  | rationalForm
+  | authority
+  | otherInterest
+  | selfInterest
+  deriving DecidableEq
+
+theorem each_bare_candidate_source_can_hold_without_objective_ought
+    (source : CandidateSource) :
+    ∃ sourceFact objectiveOught : Prop,
+      sourceFact ∧ ¬ objectiveOught := by
+  cases source <;> exact ⟨True, False, True.intro, fun h => h⟩
+
+/-- Even simultaneous truth of all six bare source facts does not by logical
+form generate objective ought.  Any successful derivation therefore needs
+normative content in a premise or a non-neutral bridge, exactly as the earlier
+bridge-extraction theorem states. -/
+theorem all_bare_candidate_sources_can_coexist_without_objective_ought :
+    ∃ (sourceFact : CandidateSource → Prop) (objectiveOught : Prop),
+      (∀ source, sourceFact source) ∧ ¬ objectiveOught :=
+  ⟨fun _ => True, False, fun _ => True.intro, fun h => h⟩
+
 end C52
 
 namespace C53
@@ -844,6 +893,8 @@ end C54
 #print axioms C48.independent_material_refutes_determination
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
+#print axioms C49.direct_presentation_alone_does_not_entail_numerical_otherness
+#print axioms C49.sensory_material_alone_does_not_entail_another_center
 #print axioms C49.route_taxonomy_alone_allows_direct_presentation_of_a_distinct_center
 #print axioms C49.independently_supplied_other_center_can_make_a_mixed_route_succeed
 
@@ -876,6 +927,8 @@ end C54
 #print axioms C52.system_proof_preserves_norm_free
 #print axioms C52.no_objective_ought_in_neutral_system
 #print axioms C52.explicit_normative_premise_can_yield_objective_ought
+#print axioms C52.each_bare_candidate_source_can_hold_without_objective_ought
+#print axioms C52.all_bare_candidate_sources_can_coexist_without_objective_ought
 
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.instrumental_preference_reflexive
