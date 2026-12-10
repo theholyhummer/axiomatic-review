@@ -65,7 +65,6 @@ def main():
     if jc is None or jc.get(W+'val')!='center':bad_fitch+=1
    if pr is not None and pr.find(W+'pBdr/'+W+'right') is not None:rails+=1
   assert not bad_align,bad_align[:10];assert not bad_mixed,bad_mixed[:10];assert traditional==0,traditional;assert not intro_large,intro_large[:10];assert fitch_paras>10000 and bad_fitch==0,(fitch_paras,bad_fitch);assert rails>2000,rails
-  assert not visible_terms,visible_terms[:20]
   notes={}
   for part in (FN,EN):
    if part not in z.namelist():continue
@@ -78,6 +77,7 @@ def main():
     if text(p):
      jc=p.find(W+'pPr/'+W+'jc');assert jc is not None and jc.get(W+'val')=='center';count+=1
    notes[part]=count
+  assert not visible_terms,visible_terms[:20]
  report={'status':'verified','paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'notes_centered':notes,'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
