@@ -254,7 +254,7 @@ def answer_for(k,claim,n):
     prefixes=tuple(f"الجواب: {label} الاعتراض {claim} " for label in ("حاصل","مفاد","تقرير","صورة"))
     matched=next((prefix for prefix in prefixes if answer.startswith(prefix)),None)
     assert matched is not None,(k,n,claim,answer[:160])
-    answer="الجواب: "+answer[len(matched):]
+    answer="الجواب: "+claim+" "+answer[len(matched):]
     cut=answer.rfind(" محل الحكم ")
     assert cut!=-1,(k,n,"missing templated tail")
     answer=answer[:cut].rstrip()
