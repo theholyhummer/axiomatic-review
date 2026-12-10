@@ -47,8 +47,8 @@ def ptext(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
 
 def check(docx:Path,report:Path):
-    plan=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
-    assert plan.get('scope')=='intro'
+    plan=json.loads((ROOT/'review/intro-reference-plan.json').read_text(encoding='utf-8'))
+    assert plan.get('scope')=='intro_reference_plan'
     expected={r['id']:references(r.get('text','')) for r in plan['records']}
     with ZipFile(docx) as z:root=ET.fromstring(z.read(DOC))
     actual={}
@@ -69,7 +69,7 @@ def check(docx:Path,report:Path):
       'reference_bearing_paragraphs':sum(bool(v) for v in expected.values()),
       'reference_atoms':sum(sum(v.values()) for v in expected.values()),
       'missing_para_ids':missing,'mismatches':mismatches,
-      'basis':'review/intro-polish.json current reviewed text by stable paraId'}
+      'basis':'review/intro-reference-plan.json frozen canonical references by stable paraId'}
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
