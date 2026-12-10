@@ -147,6 +147,9 @@ def add_guidance(root,fnraw,ranges,manifest):
     report=[]
     for s in manifest['sections']:
         label=str(s['wasl']);lo,_=bylabel[label]
+        if s.get('selected',True) is False:
+            report.append({'wasl':label,'status':'omitted-by-canonical-guidance-policy'})
+            continue
         items=[
           (s['title_id'],s['title'],True),
           (s['body_id'],s['body'],False),
