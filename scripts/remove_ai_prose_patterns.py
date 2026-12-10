@@ -147,6 +147,35 @@ def span_changes(xml,p,start,end,replacement):
     a,b,old,lo,hi=touched[-1];changes.append((a,b,escape(old[end-lo:]).encode('utf-8')))
     return changes
 
+def multi_span_changes(xml,p,replacements):
+    """Apply non-overlapping character replacements while preserving every w:t run."""
+    vals=[unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
+    bounds=[];pos=0
+    for i,((a,b),old) in enumerate(zip(p.runs,vals)):
+        lo=pos;hi=lo+len(old);pos=hi
+        bounds.append((i,a,b,lo,hi,old))
+    ops={i:[] for i in range(len(bounds))}
+    for start,end,repl in replacements:
+        assert 0<=start<=end<=pos,(p.key,start,end,pos)
+        touched=[x for x in bounds if not (x[4]<=start or x[3]>=end)]
+        assert touched,(p.key,start,end)
+        first=touched[0][0]
+        for i,a,b,lo,hi,old in touched:
+            x=max(start,lo)-lo;y=min(end,hi)-lo
+            ops[i].append((x,y,repl if i==first else ''))
+    changes=[]
+    for i,a,b,lo,hi,old in bounds:
+        if not ops[i]:continue
+        new=old
+        last=len(old)+1
+        for x,y,repl in sorted(ops[i],reverse=True):
+            assert y<=last,(p.key,i,x,y,last)
+            new=new[:x]+repl+new[y:]
+            last=x
+        if new!=old:
+            changes.append((a,b,escape(new).encode('utf-8')))
+    return changes
+
 def structural(xml):
     root=ET.fromstring(xml)
     return {
@@ -180,8 +209,7 @@ def patch(src:Path,dst:Path,report:Path):
                 if a<end:continue
                 picked.append((a,b,repl,match));end=b
             if picked:
-                for a,b,repl,match in sorted(picked,reverse=True):
-                    changes.extend(span_changes(xml,p,a,b,repl))
+                changes.extend(multi_span_changes(xml,p,[(a,b,repl) for a,b,repl,_ in picked]))
                 records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'local_patterns','matches':[x[3] for x in picked]})
         # prevent overlapping byte edits
         ordered=sorted(changes);last=-1
