@@ -21,6 +21,7 @@ STYLEORDER='name aliases basedOn next link autoRedefine hidden uiPriority semiHi
 PBDRORDER='top left bottom right between bar'.split()
 TBDRORDER='top left bottom right insideH insideV tl2br tr2bl'.split()
 TBLMARORDER='top left bottom right start end'.split()
+SETTINGSORDER='writeProtection view zoom removePersonalInformation removeDateAndTime doNotDisplayPageBoundaries displayBackgroundShape printPostScriptOverText printFractionalCharacterWidth printFormsData embedTrueTypeFonts embedSystemFonts saveSubsetFonts saveFormsData mirrorMargins alignBordersAndEdges bordersDoNotSurroundHeader bordersDoNotSurroundFooter gutterAtTop hideSpellingErrors hideGrammaticalErrors activeWritingStyle proofState formsDesign attachedTemplate linkStyles stylePaneFormatFilter stylePaneSortMethod documentType mailMerge revisionView trackRevisions doNotTrackMoves doNotTrackFormatting documentProtection autoFormatOverride styleLockTheme styleLockQFSet defaultTabStop autoHyphenation consecutiveHyphenLimit hyphenationZone doNotHyphenateCaps showEnvelope summaryLength clickAndTypeStyle defaultTableStyle evenAndOddHeaders bookFoldRevPrinting bookFoldPrinting bookFoldPrintingSheets drawingGridHorizontalSpacing drawingGridVerticalSpacing displayHorizontalDrawingGridEvery displayVerticalDrawingGridEvery doNotUseMarginsForDrawingGrid doNotShadeFormData noPunctuationKerning characterSpacingControl printTwoOnOne strictFirstAndLastChars noLineBreaksAfter noLineBreaksBefore savePreviewPicture doNotValidateAgainstSchema saveInvalidXml ignoreMixedContent alwaysShowPlaceholderText doNotDemarcateInvalidXml saveXmlDataOnly useXSLTWhenSaving saveThroughXslt showXMLTags alwaysMergeEmptyNamespace updateFields hdrShapeDefaults footnotePr endnotePr compat docVars rsids mathPr uiCompat97To2003 attachedSchema themeFontLang clrSchemeMapping doNotIncludeSubdocsInStats doNotAutoCompressPictures forceUpgrade captions readModeInkLock schemaLibrary shapeDefaults doNotEmbedSmartTags decimalSymbol listSeparator'.split()
 DEDUP_TAGS={W+'pPr',W+'rPr',W+'tblPr',W+'tcPr',W+'trPr',W+'style',W+'pBdr',W+'tblBorders',W+'tcBorders',W+'tblCellMar'}
 
 ORDERS={
@@ -35,6 +36,7 @@ ORDERS={
     W+'tblBorders':TBDRORDER,
     W+'tcBorders':TBDRORDER,
     W+'tblCellMar':TBLMARORDER,
+    W+'settings':SETTINGSORDER,
 }
 
 def local(tag):
@@ -119,6 +121,13 @@ def normalize_bookmark_ids(root):
 
 def normalize_values(root,footnote_map):
     changed=0
+    if root.tag==W+'styles':
+        for rp in root.iter(W+'rPr'):
+            for rtl in list(rp.findall(W+'rtl')):
+                rp.remove(rtl);changed+=1
+        for pp in root.iter(W+'pPr'):
+            for rp in list(pp.findall(W+'rPr')):
+                pp.remove(rp);changed+=1
     for e in list(root.iter(W+'bidiVisual')):
         k=W+'val';v=e.get(k)
         if v in ('1','true','on'):
