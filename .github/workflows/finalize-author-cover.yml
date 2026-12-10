@@ -49,6 +49,8 @@ on:
       - 'review/intro-word-candidates.json'
       - 'scripts/extract_corpus.py'
       - 'scripts/polish_final_repeated_prose.py'
+      - 'scripts/remove_ai_prose_patterns.py'
+      - 'scripts/audit_ai_prose.py'
       - 'scripts/check_final_prose_variation.py'
       - 'scripts/repair_chapter25_governing.py'
       - 'scripts/apply_cross_scope_objection_refs.py'
@@ -117,7 +119,7 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/check_final_prose_variation.py scripts/repair_chapter25_governing.py scripts/apply_cross_scope_objection_refs.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/remove_ai_prose_patterns.py scripts/audit_ai_prose.py scripts/check_final_prose_variation.py scripts/repair_chapter25_governing.py scripts/apply_cross_scope_objection_refs.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
           # Early canonical connections 0-12 are regenerated here before later guidance 13-46 to keep ownership disjoint.
           python3 scripts/apply_wasl_ten.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-early-guidance.docx --report /tmp/final-book/wasl-ten-explanatory-fitch-verification.json
@@ -152,12 +154,13 @@ jobs:
           python3 scripts/check_inner_title_page.py /tmp/final-book/r2-title-fixed.docx --report /tmp/final-book/inner-title-verification.json
           python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-title-fixed.docx /tmp/final-book/r2-intro.docx --report /tmp/final-book/whole-book-normalization-verification.json
           python3 scripts/polish_final_repeated_prose.py /tmp/final-book/r2-title-fixed.docx /tmp/final-book/r2-prose-polished.docx --report /tmp/final-book/prose-polish-application.json
-          python3 scripts/check_final_prose_variation.py /tmp/final-book/r2-prose-polished.docx --report /tmp/final-book/final-prose-variation-verification.json
+          python3 scripts/remove_ai_prose_patterns.py /tmp/final-book/r2-prose-polished.docx /tmp/final-book/r2-ai-clean.docx --report /tmp/final-book/ai-prose-cleanup.json
+          python3 scripts/check_final_prose_variation.py /tmp/final-book/r2-ai-clean.docx --report /tmp/final-book/final-prose-variation-verification.json
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
           python3 -m py_compile scripts/apply_user_cover.py scripts/check_user_cover.py scripts/repair_ooxml_schema_order.py
-          python3 scripts/apply_user_cover.py /tmp/final-book/r2-prose-polished.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
+          python3 scripts/apply_user_cover.py /tmp/final-book/r2-ai-clean.docx /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-application.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-verification.json
           python3 scripts/apply_user_cover.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-reviewed-cover-second.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-second-pass.json
           python3 - <<'PY'
@@ -222,7 +225,7 @@ jobs:
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/ethics-verification.json
           python3 scripts/check_final_prose_variation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/final-prose-variation-verification.json
           python3 scripts/check_inner_title_page.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/inner-title-final-verification.json
-          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-prose-polished.docx --report /tmp/final-book/whole-book-final-verification.json
+          python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-ai-clean.docx --report /tmp/final-book/whole-book-final-verification.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
           python3 - <<'PY'
           import json
@@ -331,6 +334,7 @@ jobs:
             'render':json.load(open('/tmp/final-book/render-verification.json',encoding='utf-8')),
             'typography_preview':json.load(open('/tmp/final-book/typography-preview-verification.json',encoding='utf-8')),
             'prose_polish':json.load(open('/tmp/final-book/prose-polish-application.json',encoding='utf-8')),
+            'ai_prose_cleanup':json.load(open('/tmp/final-book/ai-prose-cleanup.json',encoding='utf-8')),
             'prose_variation':json.load(open('/tmp/final-book/final-prose-variation-verification.json',encoding='utf-8')),
             'word_body_font':'Lotus Light',
             'word_title_font':'A Jannat LT',
@@ -374,6 +378,7 @@ jobs:
           cp /tmp/final-book/final-book-audit.json review/final-book-audit.json
           cp /tmp/final-book/typography-preview-verification.json review/typography-preview-verification.json
           cp /tmp/final-book/prose-polish-application.json review/prose-polish-application.json
+          cp /tmp/final-book/ai-prose-cleanup.json review/ai-prose-cleanup.json
           cp /tmp/final-book/word-openxml-repair.json review/word-openxml-repair.json
           cp /tmp/final-book/final-prose-variation-verification.json review/final-prose-variation-verification.json
           if ! grep -Fq '## الغلاف النهائي وفحص النسخه المعتمده — الحاله الحاكمه الحاليه' review/CONTINUATION.md; then
@@ -392,7 +397,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/obligation-guidance-refresh-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/final-prose-variation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/obligation-guidance-refresh-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/ai-prose-cleanup.json review/final-prose-variation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
           # Some verification scripts refresh tracked audit files in place.
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
