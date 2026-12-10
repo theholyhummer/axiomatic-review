@@ -118,7 +118,7 @@ def main():
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
         next_note=32000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
@@ -161,6 +161,14 @@ def main():
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
                 before_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'before_materials')
+                claims_heading=conn.get('claims_heading','المطالب الاصلية المحفوظة')
+                ch=add(prefix+':claims:h',claims_heading,'Normal')
+                cpids=[]
+                status_label={'proved':'مبرهن','proved_summary':'خلاصة مبرهنة','partial':'مبرهن جزئيا','open':'مفتوح','unclassified':'غير مصنف'}
+                for i,q in enumerate(conn.get('preserved_claims',[]),1):
+                    label=status_label.get(q.get('status'),'غير مصنف')
+                    rendered=f"مطلب {ar(q['number'])} [{label}] {q['text']} — {q['note']}"
+                    cpids.append(pid(add(f'{prefix}:claim:{i}',rendered)))
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 ah=add(prefix+':materials:h',materials_heading,'Normal')
                 apids=[]
@@ -188,6 +196,7 @@ def main():
                 tail_heads=[x['heading_pid'] for x in after_objection_guidance];tail_pids=[p for x in after_objection_guidance for p in x['paragraph_pids']]
                 scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),
                     'prelude_heading_pid':pre_heads[0] if pre_heads else None,'prelude_pids':pre_pids,
+                    'claims_heading_pid':pid(ch),'claim_pids':cpids,
                     'material_heading_pid':pid(ah),'material_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
                     'clarification_heading_pid':post_heads[0] if post_heads else None,'clarification_pids':post_pids,
@@ -195,10 +204,10 @@ def main():
                     'guidance':before_guidance+after_proof_guidance+after_objection_guidance,
                     'formal_declarations':conn['formal_declarations']})
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),'materials':len(conn['materials']),
-                    'definitions':len(conn['definitions']),'objections':len(conn['objections']),
+                    'definitions':len(conn['definitions']),'objections':len(conn['objections']),'claims':len(conn.get('preserved_claims',[])),
                     'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
-                tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+                tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['claims']+=len(conn.get('preserved_claims',[]));tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
@@ -209,7 +218,7 @@ def main():
     with ZipFile(a.output) as z:assert z.testzip() is None
     result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
-      'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],
+      'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),
       'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
