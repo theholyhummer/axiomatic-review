@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Verify introduction references against the reviewed canonical introduction plan."""
+from __future__ import annotations
+import argparse,json,re
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+ROOT=Path(__file__).resolve().parents[1]
+DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+DIGIT_TRANS=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
+
+KIND_PATTERNS=[
+ ('preliminary_named',re.compile(r'\bقبلي\s+(حجية\s+المنطق|الانتقال)\b')),
+ ('preliminary',re.compile(r'\bقبلي\s+([٠-٩۰-۹0-9]+)\b')),
+ ('proposition',re.compile(r'\b(?:القضية|قضية)\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
+ ('connection_group',re.compile(r'\b(?:الوصلان|الوصلين|الوصول)\s+([^،؛:.()]{1,45})')),
+ ('connection',re.compile(r'\b(?:الوصل|وصل)\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
+ ('obligation',re.compile(r'\b(?:الإلزام|الالزام|إلزام)\s+([٠-٩۰-۹0-9]+)')),
+ ('chapter',re.compile(r'\bالباب\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
+]
+NUM=re.compile(r'[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?')
+
+def normnum(x:str)->str:
+    return x.translate(DIGIT_TRANS).replace('٫','.')
+
+def references(text:str):
+    spans=[];out=[]
+    for kind,rg in KIND_PATTERNS:
+        for m in rg.finditer(text):
+            if any(a<=m.start()<b for a,b in spans):
+                continue
+            spans.append((m.start(),m.end()))
+            if kind=='preliminary_named':
+                out.append((kind,re.sub(r'\s+',' ',m.group(1)).strip()))
+            elif kind=='connection_group':
+                nums=[normnum(x.group(0)) for x in NUM.finditer(m.group(1))]
+                out.extend(('connection',n) for n in nums)
+            else:
+                out.append((kind,normnum(m.group(1))))
+    return Counter(out)
+
+def ptext(p):
+    return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
+
+def check(docx:Path,report:Path):
+    plan=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
+    assert plan.get('scope')=='intro'
+    expected={r['id']:references(r.get('text','')) for r in plan['records']}
+    with ZipFile(docx) as z:root=ET.fromstring(z.read(DOC))
+    actual={}
+    for p in root.iter(W+'p'):
+        pid=p.get(W14+'paraId')
+        if pid in expected:actual[pid]=references(ptext(p))
+    missing=sorted(set(expected)-set(actual))
+    mismatches=[]
+    for pid in sorted(set(expected)&set(actual)):
+        if expected[pid]!=actual[pid]:
+            row=next(x for x in plan['records'] if x['id']==pid)
+            mismatches.append({'para_id':pid,'index':row.get('index'),
+              'expected':sorted([list(k)+[v] for k,v in expected[pid].items()]),
+              'actual':sorted([list(k)+[v] for k,v in actual[pid].items()])})
+    assert not missing,missing
+    assert not mismatches,mismatches[:20]
+    result={'status':'verified','paragraphs_checked':len(expected),
+      'reference_bearing_paragraphs':sum(bool(v) for v in expected.values()),
+      'reference_atoms':sum(sum(v.values()) for v in expected.values()),
+      'missing_para_ids':missing,'mismatches':mismatches,
+      'basis':'review/intro-polish.json current reviewed text by stable paraId'}
+    report.parent.mkdir(parents=True,exist_ok=True)
+    report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(result,ensure_ascii=False))
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True)
+    a=ap.parse_args();check(a.docx,a.report)
