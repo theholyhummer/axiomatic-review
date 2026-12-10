@@ -1,0 +1,37 @@
+name: Audit AI-like prose and introduction references
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_ai_prose.py'
+      - '.github/workflows/audit-ai-prose.yml'
+      - 'edits/r2-reviewed.docx'
+permissions:
+  contents: write
+concurrency:
+  group: ai-prose-audit-main
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Refresh main
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - name: Audit prose and introduction references
+        run: |
+          python3 scripts/audit_ai_prose.py edits/r2-reviewed.docx --report review/ai-prose-audit.json
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/ai-prose-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record whole-book AI prose audit"
+            git push origin HEAD:main
+          fi
