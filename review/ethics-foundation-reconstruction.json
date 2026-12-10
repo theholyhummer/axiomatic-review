@@ -530,12 +530,9 @@
       "n": 53,
       "old": [
         50,
-        73,
-        76,
-        77
+        76
       ],
       "axioms": [
-        10,
         11
       ],
       "title": "في الترجيح الاداتي والاستعمال غير التصديقي وحد الالزام",
@@ -591,10 +588,6 @@
       "formal": "instrumental_preference_transitive; instrumental_preference_reflexive; operational_use_without_assent; operational_use_does_not_entail_assent; neutral_instrumental_derivation_cannot_yield_ought; instrumental_ought_requires_bridge; instrumental_policy_does_not_entail_moral_duty",
       "original_postulate_claims": [
         {
-          "number": 10,
-          "text": "م١٠ أصل الترجيح العملي: اذا اعتمد الفرد غاية تخصه امكن ترتيب الافعال بحسب ما يظهر من اثارها في تلك الغاية، ويكون هذا ترتيبا اداتيا مشروطا لا حكما اخلاقيا."
-        },
-        {
           "number": 11,
           "text": "م١١ أصل الاستعمال غير التصديقي للمعطى: يجوز ادخال المعطى الحسي في سياسة فعل بوصفه اشارة تشغيلية من غير التصديق بمضمونه الوجودي."
         }
@@ -606,19 +599,9 @@
           "text": "نثبت في هذا الوصل الدعوى الآتية: يمكن استعمال الحس في تنظيم الفعل والتوقع من غير منحه حجية معرفية."
         },
         {
-          "number": 73,
-          "title": "في تعريف المصلحة الفردية وترتيب الفعل",
-          "text": "نثبت في هذا الوصل الدعوى الآتية: المصلحة الفردية جهة ترجيح عملية تتعلق بغايات الفرد وشروط فعله."
-        },
-        {
           "number": 76,
           "title": "في القرار تحت عدم اليقين الحسي",
           "text": "نثبت في هذا الوصل الدعوى الآتية: يمكن ترتيب الفعل بمقتضى ما يظهر للفرد مع تعليق التصديق الوجودي بمضمون الظهور."
-        },
-        {
-          "number": 77,
-          "title": "في عدم تحول الانانية العملية إلى واجب",
-          "text": "نثبت في هذا الوصل الدعوى الآتية: المذهب لا يقرر وجوب الانانية بل يتخذ المصلحة الذاتية قاعدة اختيار أداتي."
         }
       ],
       "status": "proved_from_prior_results_no_new_substantive_definitions"
@@ -632,7 +615,9 @@
         77,
         78
       ],
-      "axioms": [],
+      "axioms": [
+        10
+      ],
       "title": "في المصلحة الفردية وترتيب الفعل وحدود الاثر الخارجي",
       "steps": [
         "م١ يثبت امكان ترتيب فعلين بحسب نتيجة كل منهما بالنسبة الى غاية مختارة من غير افتراض وجوب الغاية (م١)",
@@ -652,7 +637,12 @@
         "فتثبت المصلحة الفردية جهة ترجيح عملية وتتحدد اثار القانون والعرف ومصالح الغير بمقدار دخولها في مواد النتيجة ويجوز ترجيح المخالفة عند رجحانها اداتيا وغياب مانع اقوى ولا تتحول الانانية العملية الى وجوب (١–١٤، ت١–ت٦)"
       ],
       "formal": "self_interest_is_instrumental_specialization; external_factor_is_irrelevant_when_outcomes_are_unchanged; instrumentally_preferred_violation_remains_preferred_without_stronger_blocker; instrumental_self_interest_does_not_entail_objective_ought; objective_ought_added_to_self_interest_requires_bridge",
-      "original_postulate_claims": [],
+      "original_postulate_claims": [
+        {
+          "number": 10,
+          "text": "م١٠ أصل الترجيح العملي: اذا اعتمد الفرد غاية تخصه امكن ترتيب الافعال بحسب ما يظهر من اثارها في تلك الغاية، ويكون هذا ترتيبا اداتيا مشروطا لا حكما اخلاقيا."
+        }
+      ],
       "original_connection_claims": [
         {
           "number": 73,
