@@ -41,9 +41,17 @@ jobs:
           PY
           python3 scripts/polish_final_repeated_prose.py /tmp/prose-check/intro.docx /tmp/prose-check/polished.docx --report /tmp/prose-check/polish.json
           python3 scripts/remove_ai_prose_patterns.py /tmp/prose-check/polished.docx /tmp/prose-check/clean.docx --report /tmp/prose-check/cleanup.json
+          python3 scripts/audit_ai_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/post-clean-audit.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/prose-check/post-clean-audit.json',encoding='utf-8'))
+          hard={'metadiscourse_navigation','touring_reader','rephrase_marker','vague_deictic'}
+          for x in d['records']:
+              cats=hard & set(x['categories'])
+              if cats: print({'para_id':x.get('para_id'),'locator':x.get('locator'),'source_index':x.get('source_index'),'categories':sorted(cats),'text':x['text']})
+          PY
           python3 scripts/check_final_prose_variation.py /tmp/prose-check/clean.docx --report /tmp/prose-check/prose-verification.json
           python3 scripts/check_intro_references.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-reference-verification.json
-          python3 scripts/audit_ai_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/post-clean-audit.json
           python3 - <<'PY'
           import json
           for p in ('cleanup','prose-verification','intro-reference-verification','post-clean-audit'):
