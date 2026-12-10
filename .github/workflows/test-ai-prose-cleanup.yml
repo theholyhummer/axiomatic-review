@@ -11,6 +11,7 @@ on:
       - 'scripts/polish_final_repeated_prose.py'
       - 'scripts/repair_chapter25_governing.py'
       - 'review/intro-polish.json'
+      - 'review/intro-reference-plan.json'
       - '.github/workflows/test-ai-prose-cleanup.yml'
 permissions:
   contents: read
