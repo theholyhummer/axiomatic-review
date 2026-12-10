@@ -730,7 +730,15 @@ theorem external_factor_is_irrelevant_when_outcomes_are_unchanged
     (sameY : outcome s y = outcome t y) :
     StateSelfInterestLE outcome atLeastAsGood s x y ↔
       StateSelfInterestLE outcome atLeastAsGood t x y := by
-  simp [StateSelfInterestLE, sameX, sameY]
+  constructor
+  · intro h
+    unfold StateSelfInterestLE at h ⊢
+    rw [← sameX, ← sameY]
+    exact h
+  · intro h
+    unfold StateSelfInterestLE at h ⊢
+    rw [sameX, sameY]
+    exact h
 
 /-- "No stronger instrumental blocker" is represented separately from the
 ordering itself, so the practical permission does not acquire a moral
