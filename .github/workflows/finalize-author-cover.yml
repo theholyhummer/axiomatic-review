@@ -329,7 +329,7 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':ethics.get('proof_audit_blockers',[]),
-            'ethics_doctrine_basis':'original ethics claims are rendered with claim-level status and exact prior-step support; C49 C51 C52 expose partial claims and C50 remains blocked at the individual constitutive differentiator; no chapter postulates',
+            'ethics_doctrine_basis':'original ethics claims are rendered with exact prior-step support; C50 distinguishes bearer individuation from center constitution and closes the unrestricted no-other-mind claim; C49 closes the epistemic dependents and C51 records psychology presupposing other minds as lacking an ontological subject; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'obligation_guidance':json.load(open('/tmp/final-book/obligation-guidance-refresh-verification.json',encoding='utf-8')),
