@@ -169,3 +169,5 @@ if report["failures"]:
 # final comprehensive audit after f861 full-book ethics rebuild
 
 # final comprehensive audit after title guidance cleanup 9398d363
+
+# final post-introduction comprehensive audit trigger
