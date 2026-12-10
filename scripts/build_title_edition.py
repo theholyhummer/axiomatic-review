@@ -89,7 +89,7 @@ def title_page(start_new_page, end_new_page, available_width, available_height, 
         marker = roman if old_markers else rtl_list_marker(roman)
         if isolated_markers:
             marker = '\u2066' + rtl_list_marker(roman) + '\u2069'
-        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri' if legacy_fonts or roman=='VI.' else 'Traditional Arabic',body_size,'right',after=60))+cell(w2,para(marker,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
+        p += '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(w1,para(label,'Amiri' if legacy_fonts else 'Traditional Arabic',body_size,'right',after=60))+cell(w2,para(marker,'EB Garamond',16,'right',False,after=60))+'</w:tr>'
     p += '</w:tbl>'
     if epigraph:
         p += para("„Weil die systematische Einheit dasjenige ist, was gemeine Erkenntnis allererst zur Wissenschaft, d. i. aus einem bloßen Aggregat derselben ein System macht, …“",'EB Garamond',13,rtl=False,before=520,after=140,italic=True)
@@ -232,7 +232,7 @@ def main():
         old_font_page,_ = title_page(False,True,10466,15398,legacy_fonts=True)
         font_root = ET.fromstring(b'<root xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">'+old_font_page+b'</root>')
         changed = 0
-        targets = {label for _,label in TITLES[:5]}
+        targets = {label for _,label in TITLES}
         targets.add(expected[1])
         for pp in font_root.iter(W+'p'):
             if ''.join(t.text or '' for t in pp.iter(W+'t')) in targets:
@@ -241,11 +241,11 @@ def main():
                         assert ff.get(W+key)=='Amiri'
                         ff.set(W+key,'Traditional Arabic')
                     changed += 1
-        assert changed == 6
+        assert changed == 7
         assert ET.tostring(font_root)==ET.tostring(title_root)
         assert previous_fonts.count(old_font_page)==1
         assert revised==previous_fonts.replace(old_font_page,current_page,1)
-        print('Verified Traditional Arabic in five Arabic list labels and Arabic epigraph; all other XML unchanged.')
+        print('Verified Traditional Arabic in all six Arabic list labels and Arabic epigraph; all other XML unchanged.')
         for row,(roman,label) in zip(title_root.iter(W+'tr'),TITLES,strict=True):
             marker_p = row.findall(W+'tc')[1].find(W+'p')
             assert ''.join(t.text or '' for t in marker_p.iter(W+'t')) == rtl_list_marker(roman)
