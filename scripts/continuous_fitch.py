@@ -71,7 +71,7 @@ def empty_cell(tr,width,span=1,p=None,active=()):
  return tc
 def make_grid(body,group,depth,starts,width):
  maxd=max(depth[p.get(P)] for p in group);rail=240;assert width-maxd*rail>=width//2,(group[0].get(P),maxd,width)
- t=E.Element(W+'tbl');tp=sub(t,'tblPr');sub(tp,'bidiVisual',val=1);sub(tp,'tblW',w=width,type='dxa');sub(tp,'jc',val='right');sub(tp,'tblInd',w=0,type='dxa');sub(tp,'tblLayout',type='fixed');sub(tp,'tblCaption',val='MainFitchContinuous');table_format(tp)
+ t=E.Element(W+'tbl');tp=sub(t,'tblPr');sub(tp,'bidiVisual');sub(tp,'tblW',w=width,type='dxa');sub(tp,'jc',val='right');sub(tp,'tblInd',w=0,type='dxa');sub(tp,'tblLayout',type='fixed');sub(tp,'tblCaption',val='MainFitchContinuous');table_format(tp)
  grid=sub(t,'tblGrid')
  for w in [rail]*maxd+[width-maxd*rail]:sub(grid,'gridCol',w=w)
  at=body.index(group[0]);body.insert(at,t)
