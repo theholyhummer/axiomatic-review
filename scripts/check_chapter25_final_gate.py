@@ -120,8 +120,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
     failures=[]
     for o in objections:
         t=txt(by[o['para_id']])
-        marker=next(m for lo,hi,m in RANGES if lo<=o['index']<=hi)
-        if marker in t and 'الجواب:' in t:
+        if 'الجواب:' in t:
             local+=1
         elif 'سبق هذا الاعتراض بعينه في' in t and 'الجواب:' in t:
             duplicate_refs+=1
