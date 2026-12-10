@@ -30,7 +30,7 @@ def check(docx:Path,report:Path):
     joined='\n'.join(paras)
 
     opening_counts={k:joined.count(f'الجواب: {k} الاعتراض') for k in TEMPLATED_ANSWER_OPENINGS}
-    ai_pattern_counts={cat:sum(len(rg.findall(joined)) for rg in regs) for cat,regs in COMPILED.items()}
+    ai_pattern_counts={cat:sum(len(rg.findall(p)) for p in paras for rg in regs) for cat,regs in COMPILED.items()}
     legacy_ch25=joined.count(LEGACY_CH25)
     legacy_xscope=joined.count(LEGACY_XSCOPE)
     reductio=joined.count(REDUCTIO)
