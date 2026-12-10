@@ -203,10 +203,10 @@ end C49
 
 namespace C50
 
-/-- Diagnostic retained from the prior basis: the source partition by itself
-still admits two numerical centers through an individual constitutive
-differentiator.  These declarations establish why the later local axioms are
-a genuine extension rather than a hidden derivation from the old partition. -/
+/-- Diagnostic for the current prior basis: the source partition still admits
+two numerical centers through an individual constitutive differentiator.
+These declarations isolate the missing premise.  They do not count any local
+bridge or conditional theorem as a proof of the unconditional C50 claim. -/
 
 inductive DifferenceKind
   | constitutive
