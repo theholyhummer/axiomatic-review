@@ -24,7 +24,7 @@ def stable_pid(key,used):
     seed=0
     while True:
         raw=(key if seed==0 else f'{key}:{seed}').encode('utf-8')
-        v=hashlib.sha256(raw).hexdigest()[:8].upper()
+        v=f'{int(hashlib.sha256(raw).hexdigest()[:8],16)&0x7FFFFFFF:08X}'
         seed+=1
         if v not in used:
             used.add(v);return v
@@ -112,19 +112,19 @@ def main():
         fnroot=E.fromstring(z.read(FN),E.XMLParser(remove_blank_text=False,huge_tree=True))
         for old in list(fnroot.findall(W+'footnote')):
             oid=int(old.get(W+'id'))
-            if 47000 <= oid < 47100:fnroot.remove(old)
+            if (47000 <= oid < 47100) or (32000 <= oid < 32100):fnroot.remove(old)
         chapter=next(x for x in children if pid(x)==CHAPTER_PID);subtitle=next(x for x in children if pid(x)==SUBTITLE_PID);terminal=next(x for x in children if pid(x)==END_PID)
         ci,si,ei=body.index(chapter),body.index(subtitle),body.index(terminal);assert ci<si<ei
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
         records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'fitch_rows':0,'fitch_tables':0}
-        next_note=47000
+        next_note=32000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
         def note(p,key,text):
             nonlocal next_note
-            assert next_note<47100
+            assert next_note<32100
             nid=next_note;next_note+=1
             npid=stable_pid('ethics:footnote:'+key,used)
             add_footnote_ref(p,nid);fnroot.append(make_footnote(nid,npid,text))
