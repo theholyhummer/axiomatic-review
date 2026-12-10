@@ -29,7 +29,7 @@ def main():
         joined=' and '.join(decls)
         for kind,ids in groups.items():
             assert ids,(n,kind)
-            basis={49:'partial: route exhaustiveness bare-concept and direct-presence insufficiency proved; mixed-route and final knowledge impossibility claims remain open',50:'blocked at the individual constitutive differentiator; diagnostic and conditional declarations only',51:'partial: empirical underdetermination proved; ontological-subject absence depends on C50',52:'proved in the current neutral system: objective ought is underivable first and six-family source exhaustiveness follows afterward as a vacuous conditional over actual proof objects'}.get(n,'derived from exact prior steps and supported local definitions')
+            basis={49:'proved: exhaustive route taxonomy inherits the unrestricted C50 ontological result',50:'proved: bearer individuation is separated from constitutive center-form and pure center-form admits no second differentiator',51:'proved: psychology presupposing other minds lacks an ontological subject while bare behavioral description is a different practice',52:'proved in the current neutral system: objective ought is underivable first and six-family source exhaustiveness follows afterward as a vacuous conditional over actual proof objects'}.get(n,'derived from exact prior steps and supported local definitions')
             desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
@@ -39,7 +39,7 @@ def main():
     else:new=old.rstrip()+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'
     SCOPE.write_text(new,encoding='utf-8')
     result={'status':'synced','connections':len(numbers),'connection_numbers':numbers,'scope_lines':len(lines),
-      'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':'derived_connections_from_exact_prior_steps_no_chapter_postulates_with_c50_blocker',
+      'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':'derived_connections_from_exact_prior_steps_no_chapter_postulates',
       'declarations':declarations}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
