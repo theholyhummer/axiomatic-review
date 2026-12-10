@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 W=f.W;P=f.P;DOC='word/document.xml';FN='word/footnotes.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch'
-INTERNAL_BASE={'المواد السابقة','المسلمات','البرهان','ملحق اعتراضات'}
+INTERNAL_BASE={'المطالب الاصلية المحفوظة','المواد السابقة','المسلمات','البرهان','ملحق اعتراضات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -136,7 +136,7 @@ def main():
         actual=[int(re.search(r'[0-9٠-٩]+',txt(p)).group(0).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
                 for p in flat if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(p))]
         assert actual==numbers,(actual,numbers)
-        proof_total=material_total=def_total=obj_total=fitch_scope_total=0
+        proof_total=material_total=def_total=obj_total=claim_total=fitch_scope_total=0
         fitch_row_keys=set()
         objection_bold=0;guidance_footnotes=set(chapter_footnotes)
         records=[]
@@ -151,17 +151,25 @@ def main():
                 after_proof=[g for g in guidance if g.get('placement')=='after_proof']
                 after_objections=[g for g in guidance if g.get('placement')=='after_objections']
                 assert len(before)+len(after_proof)+len(after_objections)==len(guidance),(n,'unsupported guidance placement')
+                claims_heading=conn.get('claims_heading','المطالب الاصلية المحفوظة')
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 definition_heading=conn.get('definitions_heading','التعريفات')
-                ordered=[g['title'] for g in before]+[materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
+                ordered=[g['title'] for g in before]+[claims_heading,materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
                 pos=[bt.index(x) for x in ordered]
                 assert pos==sorted(pos),(n,pos,ordered)
                 guidance_refs=verify_guidance(guidance,block,n)
                 unit=next(p for p in block if txt(p)==heading);title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3'
-                for h in ({materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
+                for h in ({claims_heading,materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
+                status_label={'proved':'مبرهن','proved_summary':'خلاصة مبرهنة','partial':'مبرهن جزئيا','open':'مفتوح','unclassified':'غير مصنف'}
+                claims=conn.get('preserved_claims',[])
+                assert claims,(n,'missing preserved original claims')
+                for q in claims:
+                    assert q.get('status') in {'proved','proved_summary','partial','open'},(n,q.get('number'),'invalid claim status',q.get('status'))
+                    rendered=f"مطلب {str(q['number']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))} [{status_label[q['status']]}] {q['text']} — {q['note']}"
+                    assert bt.count(rendered)==1,(n,'preserved claim',q['number'])
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
                 for d in conn['definitions']:assert bt.count(d)==1,(n,'definition',d)
                 nums=[x['n'] for x in conn['proof']]
@@ -234,16 +242,18 @@ def main():
                     objection_bold+=int(bold(op))+int(bold(rp))
                     assert not bold(op) and not bold(rp),(n,o['label'],'objection annex must be regular')
                 proof_total+=len(conn['proof']);material_total+=len(conn['materials'])
-                def_total+=len(conn['definitions']);obj_total+=len(conn['objections'])
+                def_total+=len(conn['definitions']);obj_total+=len(conn['objections']);claim_total+=len(conn.get('preserved_claims',[]))
                 guidance_footnotes.update(guidance_refs)
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
                     'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
-                    'guidance_items':len(guidance)})
+                    'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
-        assert all(statuses[n] in proved for n in statuses if n not in {50,51,54}),statuses
+        assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
+        assert statuses[49]=='partial_original_claims_open_54_56_57',statuses
         assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
-        assert statuses[51]=='proved_empirical_and_psychological_underdetermination',statuses
+        assert statuses[51]=='partial_original_claim_64_open',statuses
+        assert statuses[52]=='partial_meta_theorem_proved_original_source_exhaustion_open',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
@@ -260,7 +270,7 @@ def main():
         assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
         assert all(32000<=x<32100 for x in guidance_footnotes),guidance_footnotes
     report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),
-      'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,
+      'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,'preserved_claims':claim_total,
       'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'fitch_tables':fitch_table_total,'objection_bold_paragraphs':objection_bold,
       'guidance_complete':True,'dynamic_guidance_counts':[r['guidance_items'] for r in records],
       'ethics_native_footnotes':len(guidance_footnotes),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'legacy_reference_hits':0,
