@@ -1,0 +1,122 @@
+name: Diagnose Word OpenXML
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diagnose-word-openxml.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Package and identity checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from lxml import etree as E
+          from collections import Counter
+          from pathlib import PurePosixPath
+          p='edits/r2-reviewed.docx'
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          R='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+          PKG='{http://schemas.openxmlformats.org/package/2006/relationships}'
+          with ZipFile(p) as z:
+              bad=z.testzip(); assert bad is None,bad
+              names=set(z.namelist())
+              print('ZIP entries',len(names))
+              for n in sorted(names):
+                  if n.endswith(('.xml','.rels')):
+                      try:E.fromstring(z.read(n))
+                      except Exception as e:print('XML_PARSE_ERROR',n,repr(e));raise
+              # Duplicate paragraph IDs by story.
+              dups=[]
+              for n in sorted(names):
+                  if not n.startswith('word/') or not n.endswith('.xml'):continue
+                  root=E.fromstring(z.read(n))
+                  ids=[x.get(W14+'paraId') for x in root.iter(W+'p') if x.get(W14+'paraId')]
+                  c=Counter(ids)
+                  for k,v in c.items():
+                      if v>1:dups.append((n,k,v))
+              print('DUPLICATE_PARA_IDS',len(dups))
+              for x in dups[:100]:print('DUP_PARA',*x)
+              # Footnote IDs and references.
+              doc=E.fromstring(z.read('word/document.xml'))
+              refs=[x.get(W+'id') for x in doc.iter(W+'footnoteReference')]
+              fn=E.fromstring(z.read('word/footnotes.xml'))
+              ids=[x.get(W+'id') for x in fn.findall(W+'footnote') if int(x.get(W+'id'))>0]
+              print('FOOTNOTE_REFS',len(refs),'UNIQUE',len(set(refs)),'NOTES',len(ids),'UNIQUE',len(set(ids)))
+              print('MISSING_FOOTNOTES',sorted(set(refs)-set(ids))[:50])
+              print('ORPHAN_FOOTNOTES',sorted(set(ids)-set(refs))[:50])
+              print('DUP_FOOTNOTE_IDS',[x for x,n in Counter(ids).items() if n>1][:50])
+              # Bookmark IDs and names in document.
+              starts=list(doc.iter(W+'bookmarkStart')); ends=list(doc.iter(W+'bookmarkEnd'))
+              sids=[x.get(W+'id') for x in starts]; eids=[x.get(W+'id') for x in ends]
+              print('BOOKMARK_STARTS',len(sids),'ENDS',len(eids),
+                    'MISSING_END',len(set(sids)-set(eids)),'MISSING_START',len(set(eids)-set(sids)))
+              print('DUP_BOOKMARK_START_IDS',[x for x,n in Counter(sids).items() if n>1][:50])
+              # Relationship target existence for internal package relationships.
+              missing=[]
+              for relname in sorted(n for n in names if n.endswith('.rels')):
+                  root=E.fromstring(z.read(relname))
+                  base=PurePosixPath(relname)
+                  if base.name=='.rels':
+                      source=PurePosixPath('')
+                  else:
+                      source=base.parent.parent / base.stem
+                  for rel in root.findall(PKG+'Relationship'):
+                      if rel.get('TargetMode')=='External':continue
+                      target=rel.get('Target')
+                      if target.startswith('/'):resolved=target.lstrip('/')
+                      else:resolved=str((source.parent / target))
+                      # lexical normalize
+                      parts=[]
+                      for q in PurePosixPath(resolved).parts:
+                          if q=='..':
+                              if parts:parts.pop()
+                          elif q!='.':parts.append(q)
+                      resolved='/'.join(parts)
+                      if resolved not in names:missing.append((relname,rel.get('Id'),target,resolved))
+              print('MISSING_REL_TARGETS',len(missing))
+              for x in missing[:100]:print('MISSING_REL',*x)
+          PY
+      - name: Open XML SDK schema validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/openxmlcheck
+          dotnet new console -n OpenXmlCheck -o /tmp/openxmlcheck --framework net8.0 >/dev/null
+          cd /tmp/openxmlcheck
+          dotnet add package DocumentFormat.OpenXml --version 3.3.0 >/dev/null
+          cat > Program.cs <<'CS'
+          using System;
+          using System.Linq;
+          using System.Collections.Generic;
+          using DocumentFormat.OpenXml.Packaging;
+          using DocumentFormat.OpenXml.Validation;
+          using DocumentFormat.OpenXml;
+          var path = Environment.GetEnvironmentVariable("GITHUB_WORKSPACE") + "/edits/r2-reviewed.docx";
+          using var doc = WordprocessingDocument.Open(path, false);
+          var validator = new OpenXmlValidator(FileFormatVersions.Microsoft365);
+          var errors = validator.Validate(doc).ToList();
+          Console.WriteLine($"OPENXML_ERROR_COUNT {errors.Count}");
+          foreach (var g in errors.GroupBy(e => (e.Part?.Uri?.ToString() ?? "(package)", e.Description)).OrderByDescending(g => g.Count()).Take(80))
+              Console.WriteLine($"GROUP {g.Count()} {g.Key.Item1} :: {g.Key.Description}");
+          int i=0;
+          foreach (var e in errors.Take(250)) {
+              var part=e.Part?.Uri?.ToString() ?? "(package)";
+              var pathx=e.Path?.XPath ?? "";
+              Console.WriteLine($"ERR {++i} PART={part} PATH={pathx} DESC={e.Description}");
+          }
+          if (errors.Count > 0) Environment.ExitCode = 2;
+          CS
+          dotnet run --no-restore
