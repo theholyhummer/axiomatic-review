@@ -85,11 +85,17 @@ def main():
         region=children[si+1:ei]
         flat=[p for x in region for p in x.iter(W+'p') if txt(p)]
         all_text='\n'.join(txt(p) for p in flat)
-        assert not spec.get('chapter_intro_title'),('ethics chapter prelude title must be absent')
-        assert not spec.get('chapter_intro_paras'),('ethics chapter prelude paragraphs must be absent')
-        assert all(txt(p)!='المقدمة لباب الاخلاق' for p in flat),('stale ethics chapter prelude heading')
-        assert all(txt(p)!='تمهيد' for p in flat),('stale ethics prelude heading')
+        intro_title=spec.get('chapter_intro_title')
+        intro_paras=spec.get('chapter_intro_paras',[])
+        assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics chapter prelude title',intro_title)
+        assert len(intro_paras)>=7,('merged ethics prelude too short',len(intro_paras))
+        intro_heading=next(p for p in flat if txt(p)==intro_title)
+        assert style(intro_heading)=='Heading2',(intro_title,style(intro_heading))
+        assert all(txt(p)!='المقدمة لباب الاخلاق' for p in flat),('old ethics heading must be merged into the new prelude title')
+        for q in intro_paras:
+            assert sum(1 for p in flat if txt(p)==q)==1,('intro paragraph',q)
         thesis_heading=next(p for p in flat if txt(p)=='اطروحات الباب')
+        assert flat.index(intro_heading)<flat.index(thesis_heading),('ethics prelude must precede chapter theses')
         assert style(thesis_heading)=='Heading3'
         tr=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
         for th in spec.get('chapter_theses',[]):
