@@ -8,7 +8,15 @@ from xml.etree import ElementTree as ET
 import json,re
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 from apply_verified_edits import source_paragraphs
-from apply_canonical_book_numbering import norm_label,ar
+DIGIT_TRANS=str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩")
+FOLD_DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+def ar(value):return str(value).translate(DIGIT_TRANS)
+def norm_label(token):
+    s=(token or '').translate(FOLD_DIGITS).replace('٫','.').replace('،','.').replace(',','.').replace('−','-').replace('ـ','').strip()
+    m=re.fullmatch(r'ناقص\s*([0-9]+)',s)
+    if m:return '-'+m.group(1)
+    if s=='الانتقال':return 'transition'
+    return re.sub(r'\s+','',s)
 from check_intro_references import references as intro_references
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
