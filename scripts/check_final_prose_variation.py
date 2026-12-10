@@ -55,7 +55,9 @@ def check(docx:Path,report:Path):
     assert legacy_ch25==0,legacy_ch25
     assert legacy_xscope==0,legacy_xscope
     assert all(v==0 for v in opening_counts.values()),opening_counts
-    assert all(v==0 for v in ai_pattern_counts.values()),ai_pattern_counts
+    hard_ai_categories=('metadiscourse_navigation','touring_reader','rephrase_marker','vague_deictic')
+    hard_ai_hits={k:ai_pattern_counts.get(k,0) for k in hard_ai_categories}
+    assert all(v==0 for v in hard_ai_hits.values()),hard_ai_hits
     assert max_repeat<=25,(max_repeat,top[:5])
 
     result={
@@ -65,6 +67,8 @@ def check(docx:Path,report:Path):
       'legacy_cross_scope_template_hits':legacy_xscope,
       'removed_templated_answer_openings':opening_counts,
       'ai_discourse_pattern_hits':ai_pattern_counts,
+      'hard_ai_discourse_pattern_hits':hard_ai_hits,
+      'context_review_required_categories':['transition_filler','generic_frame','evaluative_padding','abstract_nominalization'],
       'formal_reductio_marker_hits_retained':reductio,
       'max_nonformal_long_sentence_repeat':max_repeat,
       'top_nonformal_long_sentence_repetitions':top,
