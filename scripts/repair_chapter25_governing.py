@@ -251,12 +251,13 @@ def answer_for(k,claim,n):
       ],
     }
     answer=variants[k][v]
-    answer=re.sub(
-        r"^الجواب: (?:حاصل|مفاد|تقرير|صورة) الاعتراض "+re.escape(claim)+r"\\s*",
-        "الجواب: ",
-        answer,
-    )
-    answer=re.sub(r"\\s*محل الحكم [^.]+\\.?$", "", answer).strip()
+    prefixes=tuple(f"الجواب: {label} الاعتراض {claim} " for label in ("حاصل","مفاد","تقرير","صورة"))
+    matched=next((prefix for prefix in prefixes if answer.startswith(prefix)),None)
+    assert matched is not None,(k,n,claim,answer[:160])
+    answer="الجواب: "+answer[len(matched):]
+    cut=answer.rfind(" محل الحكم ")
+    assert cut!=-1,(k,n,"missing templated tail")
+    answer=answer[:cut].rstrip()
     return answer
 
 def targets():
