@@ -176,7 +176,13 @@ def main():
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered assumption')
                     assert all(re.match(r'^ت[٠-٩]+ ',x) for x in conn['definitions']),(n,'unnumbered definition')
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'assumption source parentheses')
-                    assert all('*' not in x for x in conn['definitions']),(n,'starred local definition')
+                    for definition in conn['definitions']:
+                        assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
+                        assert re.match(r'^ت[٠-٩]+\*? ',definition),(n,'malformed definition label',definition)
+                    for material in conn['materials']:
+                        refs=re.findall(r'الوصل\s+[٠-٩0-9]+',material)
+                        if refs:
+                            assert re.search(r'(?:الخطوة|الخطوات|المبرهنة|النتيجة|ت[٠-٩0-9]+|م[٠-٩0-9]+)',material),(n,'broad connection citation without exact locator',material)
                     for material in conn['materials']:
                         mp=next(p for p in block if txt(p)==material)
                         assert paragraph_bidi(mp),(n,'assumption not bidi',material)
@@ -222,9 +228,9 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert all(statuses[n] in proved for n in statuses if n not in {50,51,54}),statuses
-        assert statuses[50]=='proved_from_explicit_decomposed_awareness_axioms',statuses
+        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
         assert statuses[51]=='proved_empirical_and_psychological_underdetermination',statuses
-        assert statuses[54]=='proved_evidence_relative_egoism_non_normative',statuses
+        assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
         fitch_table_total=sum(1 for x in region if x.tag==W+'tbl' and (lambda q:q.get(W+'val') if q is not None else None)(x.find(W+'tblPr/'+W+'tblCaption'))==CAP)
