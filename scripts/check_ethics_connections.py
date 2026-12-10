@@ -174,7 +174,7 @@ def main():
                     assert materials_heading=='المسلمات',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered assumption')
-                    assert all(re.match(r'^ت[٠-٩]+ ',x) for x in conn['definitions']),(n,'unnumbered definition')
+                    assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'assumption source parentheses')
                     for definition in conn['definitions']:
                         assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
