@@ -30,7 +30,7 @@ TITLE_PID_SPECS={
  '700B500C':('EB Garamond',18,False,False,'right',60,None),
  '700B500D':('Traditional Arabic',19,False,True,'right',60,None),
  '700B500E':('EB Garamond',18,False,False,'right',60,None),
- '700B500F':('Amiri',19,False,True,'right',60,None),
+ '700B500F':('Traditional Arabic',19,False,True,'right',60,None),
  '700B5010':('EB Garamond',18,False,False,'right',60,None),
  '700B5011':('EB Garamond',15,True,False,'center',140,520),
  '700B5012':('Traditional Arabic',16,False,True,'center',120,None),
@@ -101,7 +101,7 @@ def patch(inp,out,report):
                 o.writestr(copy(info),xml if info.filename==DOC else z.read(info.filename))
     result={'status':'repaired','title_paragraphs_seen':len(title_ids),'styled_elements':len(changed),'protected_prefix':TITLE_PREFIX,'spec':{
       'title':'Qahiri 48pt','subtitle':'Qahiri 22pt','systema':'EB Garamond Italic 15pt',
-      'labels_I_V':'Traditional Arabic 19pt','label_VI':'Amiri 19pt','roman_numerals':'EB Garamond 18pt',
+      'labels_I_VI':'Traditional Arabic 19pt','roman_numerals':'EB Garamond 18pt',
       'german_epigraph':'EB Garamond Italic 15pt','arabic_epigraph':'Traditional Arabic 16pt','reference':'EB Garamond 13pt'
     },'sha256':hashlib.sha256(Path(out).read_bytes()).hexdigest()}
     Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
