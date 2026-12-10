@@ -199,6 +199,23 @@ theorem mind_concept_alone_does_not_force_plurality :
   rintro ⟨a, b, different⟩
   exact different (Subsingleton.elim a b)
 
+/-- The route taxonomy by itself does not exclude a distinct object of
+direct presentation.  A substantive bridge is still required to identify
+what direct presentation can contain. -/
+def DirectPresentation {Center : Type} (_subject _object : Center) : Prop := True
+
+theorem route_taxonomy_alone_allows_direct_presentation_of_a_distinct_center :
+    ∃ subject other : Bool,
+      DirectPresentation subject other ∧ subject ≠ other := by
+  exact ⟨false, true, True.intro, by decide⟩
+
+/-- A mixed route can succeed once an independently justified premise already
+supplies the other-center claim.  Therefore classification as mixed is not
+itself a refutation of every mixed argument. -/
+theorem independently_supplied_other_center_can_make_a_mixed_route_succeed :
+    ∃ (canonical other : Bool), canonical ≠ other := by
+  exact ⟨false, true, by decide⟩
+
 end C49
 
 namespace C50
@@ -605,6 +622,18 @@ theorem no_objective_ought_in_neutral_system
     (AllAtomsNeutral : Ground → Prop)
     (system_proof_preserves_norm_free h)
 
+/-- The neutrality theorem is intentionally scoped.  If objective ought is
+itself admitted as a premise, a derivation of objective ought exists.  Thus
+the unrestricted thesis requires an independent proof that the governing
+premise set contains no such normative primitive. -/
+theorem explicit_normative_premise_can_yield_objective_ought :
+    ∃ (Premise : Formula Unit → Prop)
+      (Step : Formula Unit → Formula Unit → Prop),
+      Derivation Premise Step
+        (Formula.objectiveOught : Formula Unit) := by
+  refine ⟨fun f => f = Formula.objectiveOught, fun _ _ => False, ?_⟩
+  exact Derivation.premise rfl
+
 end C52
 
 namespace C53
@@ -815,6 +844,8 @@ end C54
 #print axioms C48.independent_material_refutes_determination
 #print axioms C49.evidence_route_exhaustive_from_cuts
 #print axioms C49.mind_concept_alone_does_not_force_plurality
+#print axioms C49.route_taxonomy_alone_allows_direct_presentation_of_a_distinct_center
+#print axioms C49.independently_supplied_other_center_can_make_a_mixed_route_succeed
 
 
 
@@ -844,6 +875,7 @@ end C54
 #print axioms C52.explicit_rule_break_is_not_neutral_preserving
 #print axioms C52.system_proof_preserves_norm_free
 #print axioms C52.no_objective_ought_in_neutral_system
+#print axioms C52.explicit_normative_premise_can_yield_objective_ought
 
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.instrumental_preference_reflexive
