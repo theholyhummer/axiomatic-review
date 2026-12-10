@@ -250,7 +250,14 @@ def answer_for(k,claim,n):
         ),
       ],
     }
-    return variants[k][v]
+    answer=variants[k][v]
+    answer=re.sub(
+        r"^الجواب: (?:حاصل|مفاد|تقرير|صورة) الاعتراض "+re.escape(claim)+r"\\s*",
+        "الجواب: ",
+        answer,
+    )
+    answer=re.sub(r"\\s*محل الحكم [^.]+\\.?$", "", answer).strip()
+    return answer
 
 def targets():
     rows=all_rows()
