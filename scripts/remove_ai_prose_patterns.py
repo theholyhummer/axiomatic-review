@@ -199,6 +199,10 @@ def patch(src:Path,dst:Path,report:Path):
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
                 continue
+            # Proof rows and objection/reply bodies may use inferential connectives functionally.
+            # They are cleaned only by an explicit contextual FULL rewrite, never by lexical deletion.
+            if re.match(r'^\\s*(?:[٠-٩0-9]+|[متق]\\s*[٠-٩0-9]+|اعتراض\\b|الجواب\\b|بالخلف\\b|لنفرض\\b)',old):
+                continue
             local=[]
             for rg,repl in TEXT_SUBS+TRANSITIONS:
                 for m in rg.finditer(old):
