@@ -14,7 +14,8 @@ def run_font_size(p):
         rp=r.find(W+'rPr')
         if rp is None:continue
         rf=rp.find(W+'rFonts');sz=rp.find(W+'sz');it=rp.find(W+'i');rtl=rp.find(W+'rtl')
-        vals.append((rf.get(W+'cs') if rf is not None else None,int(sz.get(W+'val'))/2 if sz is not None else None,it.get(W+'val') if it is not None else None,rtl.get(W+'val') if rtl is not None else None))
+        b=rp.find(W+'b');bcs=rp.find(W+'bCs')
+        vals.append((rf.get(W+'cs') if rf is not None else None,int(sz.get(W+'val'))/2 if sz is not None else None,it.get(W+'val') if it is not None else None,rtl.get(W+'val') if rtl is not None else None,b.get(W+'val') if b is not None else None,bcs.get(W+'val') if bcs is not None else None))
     return vals
 
 def main():
@@ -29,17 +30,23 @@ def main():
             if spec is None:continue
             vals=run_font_size(p);assert vals,(pid,t)
             font,size,italic,rtl,align,after,before=spec
-            for f,s,i,rr in vals:
+            for f,s,i,rr,b,bcs in vals:
                 assert f==font,(pid,t,f,font)
                 assert s==size,(pid,t,s,size)
                 if italic:assert i in ('1','true','on'),(pid,t,i)
                 else:assert i in ('0','false','off'),(pid,t,i)
+                assert b in ('0','false','off'),(pid,t,'bold',b)
+                assert bcs in ('0','false','off'),(pid,t,'boldCs',bcs)
             pp=p.find(W+'pPr');jc=pp.find(W+'jc');assert jc is not None and jc.get(W+'val')==align,(pid,t)
             seen[t]=(font,size)
             lotus.extend(x for x in vals if x[0]=='Lotus Light')
             jannat.extend(x for x in vals if x[0]=='A Jannat LT')
         assert len(seen)==18,(len(seen),sorted(seen))
         assert not lotus and not jannat,(lotus,jannat)
-    result={'status':'verified','styled_elements':len(seen),'lotus_on_inner_title':0,'a_jannat_on_inner_title':0,'sha256':hashlib.sha256(Path(a.docx).read_bytes()).hexdigest()}
+        labels=['القبليات (الباب 0)','الأسس والمبادئ (الباب 1)','المبرهنات (الباب 2)','التناقضات الناشئة عن فرض العلة (الباب 2.5)','الملحق الجدلي في الإلزامات ومباحث النبوة','الأخلاق (الباب الرابع)']
+        label_specs=[seen[x] for x in labels if x in seen]
+        assert len(label_specs)==6,(labels,seen)
+        assert len(set(label_specs))==1,label_specs
+    result={'status':'verified','styled_elements':len(seen),'lotus_on_inner_title':0,'a_jannat_on_inner_title':0,'chapter_labels_uniform_regular':True,'sha256':hashlib.sha256(Path(a.docx).read_bytes()).hexdigest()}
     Path(a.report).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
