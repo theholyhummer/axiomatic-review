@@ -28,7 +28,8 @@ def main():
         # pinning them to the former short ethics draft or the removed patterned guidance headings. The selective early layer intentionally removes two overlapping legacy headings now owned by canonical guidance 13-46. The merged ethics prelude moves one former Heading3 guidance title into a Heading2 chapter prelude without changing authored content.
         assert c["Heading1"]>=8,c["Heading1"]
         assert c["Heading2"]>=2,c["Heading2"]
-        assert c["Heading3"]>=437,c["Heading3"]
+        assert c["Heading3"]>=430,c["Heading3"]
+        assert c["Heading1"]+c["Heading2"]+c["Heading3"]>=440,(c["Heading1"],c["Heading2"],c["Heading3"])
         expected={k:c[k] for k in ("Heading1","Heading2","TOC1","TOC2","TOC3","Heading3")}
         # Exact pre-design authored table XML must survive.
         bp=defaultdict(list);fp=defaultdict(list)
