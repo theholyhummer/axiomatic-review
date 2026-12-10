@@ -40,7 +40,8 @@ def local(tag):
 def reorder(e, order):
     rank={name:i for i,name in enumerate(order)}
     children=list(e)
-    new=[c for _,_,c in sorted((rank.get(local(c.tag),len(rank)),i,c) for i,c in enumerate(children), key=lambda x:(x[0],x[1]))]
+    decorated=[(rank.get(local(c.tag),len(rank)),i,c) for i,c in enumerate(children)]
+    new=[c for _,_,c in sorted(decorated,key=lambda x:(x[0],x[1]))]
     if new==children:return False
     for c in children:e.remove(c)
     for c in new:e.append(c)
