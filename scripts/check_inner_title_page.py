@@ -22,7 +22,8 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx');ap.add_argument('--report',required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True))
-        seen={};lotus=[];jannat=[]
+        seen={};lotus=[];jannat=[];chapter_label_specs=[]
+        chapter_label_ids={'700B5005','700B5007','700B5009','700B500B','700B500D','700B500F'}
         for p in root.iter(W+'p'):
             pid=p.get(W14+'paraId') or ''
             if not pid.startswith(R.TITLE_PREFIX):continue
@@ -39,14 +40,13 @@ def main():
                 assert bcs in ('0','false','off'),(pid,t,'boldCs',bcs)
             pp=p.find(W+'pPr');jc=pp.find(W+'jc');assert jc is not None and jc.get(W+'val')==align,(pid,t)
             seen[t]=(font,size)
+            if pid in chapter_label_ids:chapter_label_specs.append((font,size))
             lotus.extend(x for x in vals if x[0]=='Lotus Light')
             jannat.extend(x for x in vals if x[0]=='A Jannat LT')
         assert len(seen)==18,(len(seen),sorted(seen))
         assert not lotus and not jannat,(lotus,jannat)
-        labels=['القبليات (الباب 0)','الأسس والمبادئ (الباب 1)','المبرهنات (الباب 2)','التناقضات الناشئة عن فرض العلة (الباب 2.5)','الملحق الجدلي في الإلزامات ومباحث النبوة','الأخلاق (الباب الرابع)']
-        label_specs=[seen[x] for x in labels if x in seen]
-        assert len(label_specs)==6,(labels,seen)
-        assert len(set(label_specs))==1,label_specs
+        assert len(chapter_label_specs)==6,chapter_label_specs
+        assert len(set(chapter_label_specs))==1,chapter_label_specs
     result={'status':'verified','styled_elements':len(seen),'lotus_on_inner_title':0,'a_jannat_on_inner_title':0,'chapter_labels_uniform_regular':True,'sha256':hashlib.sha256(Path(a.docx).read_bytes()).hexdigest()}
     Path(a.report).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
