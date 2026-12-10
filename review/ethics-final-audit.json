@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "c154b1cc42de29890c438ac43ba147e2e9814852a3fcbfdea59f1562e7244d0b",
-  "word_bytes": 24092058,
+  "word_sha256": "503fe0b85007218e05dc5f60cc216f49be73e307f867af1ed6f031190d76741b",
+  "word_bytes": 24087044,
   "ethics": {
     "status": "verified_derived_ethics_connections",
     "connections": [
@@ -15,13 +15,13 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 325,
-    "materials": 52,
-    "definitions": 62,
-    "objections": 128,
+    "proof_steps": 304,
+    "materials": 50,
+    "definitions": 63,
+    "objections": 129,
     "preserved_claims": 32,
-    "fitch_scopes": 15,
-    "fitch_rows": 95,
+    "fitch_scopes": 14,
+    "fitch_rows": 89,
     "fitch_tables": 14,
     "objection_bold_paragraphs": 0,
     "guidance_complete": true,
@@ -37,13 +37,30 @@
     ],
     "ethics_native_footnotes": 1,
     "chapter_axioms": 0,
-    "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates",
+    "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates_with_c50_blocker",
     "legacy_reference_hits": 0,
-    "ontological_solipsism": "proved_from_original_center_constitution_scope",
-    "objective_moral_status": "proved_no_objective_ought_in_current_system",
+    "ontological_solipsism": "blocked_by_uneliminated_individual_constitutive_differentiator",
+    "objective_moral_status": "no_objective_obligation_derivable_in_current_system_without_normative_primitive",
     "practical_egoism": "proved_instrumental_self_interest_specialization_non_normative",
-    "proof_audit_blockers": [],
-    "sha256": "c154b1cc42de29890c438ac43ba147e2e9814852a3fcbfdea59f1562e7244d0b"
+    "proof_audit_blockers": [
+      {
+        "connection": 50,
+        "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+      },
+      {
+        "connection": 49,
+        "text": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50"
+      },
+      {
+        "connection": 51,
+        "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
+      },
+      {
+        "connection": 52,
+        "text": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
+      }
+    ],
+    "sha256": "503fe0b85007218e05dc5f60cc216f49be73e307f867af1ed6f031190d76741b"
   },
   "formal_scope": {
     "status": "verified",
@@ -58,14 +75,36 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 794,
-    "declarations_checked": 62,
+    "mapped_para_ids": 774,
+    "declarations_checked": 57,
     "chapter_axioms": 0,
-    "semantic_basis": "prior materials with exact step-level citations and preserved original claims; C50 closes by restoring the original distinction between bearer individuation and the constitutive respect of centerhood; C49 and C51 inherit that unrestricted result",
-    "open_connections": {},
-    "doctrine_status": "formal declarations checked against claim-level status; C50 unrestricted no-other-mind is represented directly without local bridge fields; psychology that presupposes other minds is recorded as lacking an ontological subject"
+    "semantic_basis": "prior materials with exact step-level citations and preserved original claims; C49 C51 C52 carry explicit claim-level partial/open statuses after closing the direct-presence and bare-source subclaims and C50 remains blocked at the individual constitutive differentiator",
+    "open_connections": {
+      "50": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد",
+      "49": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50",
+      "51": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50",
+      "52": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
+    },
+    "doctrine_status": "formal declarations checked against claim-level status; no partial or conditional theorem is promoted to an unrestricted original claim"
   },
   "claim_status_model": "preserved original claims rendered verbatim without review-state labels or audit notes",
   "chapter_axioms": 0,
-  "proof_audit_blockers": []
+  "proof_audit_blockers": [
+    {
+      "connection": 50,
+      "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+    },
+    {
+      "connection": 49,
+      "text": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50"
+    },
+    {
+      "connection": 51,
+      "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
+    },
+    {
+      "connection": 52,
+      "text": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
+    }
+  ]
 }
