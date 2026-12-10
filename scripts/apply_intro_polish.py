@@ -10,6 +10,25 @@ from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 from apply_verified_edits import source_paragraphs
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
+REF_PATTERNS=[
+    re.compile(r'\bقبلي\s+(?:حجية\s+المنطق|الانتقال|[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)\b'),
+    re.compile(r'\b(?:القضية|قضية)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?\b'),
+    re.compile(r'\b(?:الوصل|وصل)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?\b'),
+    re.compile(r'\b(?:الوصلان|الوصلين)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?(?:\s*(?:و|،)\s*[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)*'),
+    re.compile(r'\bالوصول\s+(?:من\s+)?[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?(?:\s*(?:الى|إلى|و|،|-|–)\s*[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)*'),
+    re.compile(r'\b(?:الإلزام|الالزام|إلزام)\s+[٠-٩۰-۹0-9]+\b'),
+    re.compile(r'\bالباب\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?\b'),
+]
+def has_reference(s):
+    return any(r.search(s) for r in REF_PATTERNS)
+def canonicalize_old_intro(s):
+    s=(s or '').strip()
+    for rg in REF_PATTERNS:s=rg.sub('',s)
+    s=re.sub(r'\(\s*(?:؛|،|,|و|ثم|او|أو)?\s*\)','',s)
+    s=re.sub(r'\s+([،؛:.؟])',r'\1',s)
+    s=re.sub(r'([،؛])\s*([،؛])',r'\1',s)
+    s=re.sub(r'\s{2,}',' ',s)
+    return s.strip()
 def words(s):
     s=re.sub(r'[\u064b-\u065f\u0670]','',s)
     s=s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
@@ -29,9 +48,13 @@ def redundant_sentence(candidate,old):
         if overlap/max(1,len(cw|pw))>=0.45:return True
     return False
 def merge_old_and_current(old,current):
-    old=(old or '').strip();current=(current or '').strip()
+    old=canonicalize_old_intro(old)
+    current=(current or '').strip()
     if not old:return current,0
-    novel=[x for x in sentences(current) if not redundant_sentence(x,old)]
+    novel=[]
+    for x in sentences(current):
+        if has_reference(x) or not redundant_sentence(x,old):
+            novel.append(x)
     return (old if not novel else old+' '+' '.join(novel)),len(novel)
 def patch(path):
     path=Path(path)
@@ -50,7 +73,7 @@ def patch(path):
     loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={};novel_sentence_count=0
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
-        k=r['id'];p=prior[k];t=plain(p);new=r.get('text','').strip();added=0
+        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),r.get('text',''));novel_sentence_count+=added
         if t==new:expected[k]=new;continue
         if list(p.iter(math+'oMath')) or list(p.iter(W+'fldChar')) or list(p.iter(W+'instrText')):
             skipped.append((k,'math or field'));continue
@@ -88,9 +111,9 @@ def patch(path):
         'retained':skipped,
         'paragraph_splitting':False,
         'paragraph_reordering':False,
-        'style':'reviewed current introduction discourse with canonical current references',
-        'old_source_preserved_as_prefix':False,
-        'current_novel_sentences_appended':0,
+        'style':'original introduction merged with nonredundant current discourse and canonical current references',
+        'old_source_preserved_except_legacy_references':True,
+        'current_novel_sentences_appended':novel_sentence_count,
         'para_ids_preserved':True,
         'footnotes_bookmarks_fields_preserved':True
     },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
