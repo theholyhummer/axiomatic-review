@@ -46,9 +46,10 @@ jobs:
           import json
           d=json.load(open('/tmp/prose-check/post-clean-audit.json',encoding='utf-8'))
           hard={'metadiscourse_navigation','touring_reader','rephrase_marker','vague_deictic'}
+          contextual={'generic_frame','evaluative_padding','transition_filler','abstract_nominalization'}
           for x in d['records']:
               cats=hard & set(x['categories'])
-              if cats: print({'para_id':x.get('para_id'),'locator':x.get('locator'),'source_index':x.get('source_index'),'categories':sorted(cats),'text':x['text']})
+              if cats or (contextual & set(x['categories'])): print({'para_id':x.get('para_id'),'locator':x.get('locator'),'source_index':x.get('source_index'),'categories':sorted(set(x['categories']) & (hard|contextual)),'text':x['text']})
           PY
           python3 scripts/check_final_prose_variation.py /tmp/prose-check/clean.docx --report /tmp/prose-check/prose-verification.json
           python3 scripts/check_intro_references.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-reference-verification.json
