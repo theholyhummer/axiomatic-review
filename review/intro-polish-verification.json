@@ -3,9 +3,11 @@
   "retained": [],
   "paragraph_splitting": false,
   "paragraph_reordering": false,
-  "style": "original introduction merged with nonredundant current discourse and canonical current references",
-  "old_source_preserved_except_legacy_references": true,
-  "current_novel_sentences_appended": 409,
+  "style": "canonical merged original introduction with independently frozen canonical reference plan",
+  "old_source_references_canonicalized_in_reviewed_text": true,
+  "canonical_merged_text_applied_directly": true,
+  "reference_plan": "review/intro-reference-plan.json",
+  "current_novel_sentences_appended": 0,
   "para_ids_preserved": true,
   "footnotes_bookmarks_fields_preserved": true
 }
