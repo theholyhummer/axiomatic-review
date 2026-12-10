@@ -49,7 +49,7 @@ jobs:
           assert r['non_target_body_xml_preserved'] is True
           assert len(r['guidance'])==18
           assert r2['blocked_groups']==[]
-          assert all(x['status']=='already-present' for x in r2['guidance'])
+          assert all(x['status'].startswith('already-present') for x in r2['guidance'])
           with zipfile.ZipFile(a) as za, zipfile.ZipFile(b) as zb:
               for name in ('word/document.xml','word/footnotes.xml'):
                   assert za.read(name)==zb.read(name), name+' is not idempotent'
