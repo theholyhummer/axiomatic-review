@@ -54,6 +54,8 @@ def main():
     target_notes={x['note_pid'] for x in sections}
 
     with ZipFile(a.input) as z:
+        original_names=z.namelist()
+        original_other={k:z.read(k) for k in original_names if k not in (DOC,FN)}
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         fnroot=E.fromstring(z.read(FN),E.XMLParser(remove_blank_text=False,huge_tree=True))
         before_math=[E.tostring(x) for x in root.iter(M+'oMath')]
@@ -99,7 +101,8 @@ def main():
 
     with ZipFile(a.output) as z:
         assert z.testzip() is None
-        assert all(z.read(k)==ZipFile(a.input).read(k) for k in z.namelist() if k not in (DOC,FN))
+        assert z.namelist()==original_names
+        assert all(z.read(k)==v for k,v in original_other.items())
 
     report={
         'status':'verified_obligation_guidance_refreshed',
