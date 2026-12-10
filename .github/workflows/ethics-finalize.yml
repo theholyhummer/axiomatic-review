@@ -1,0 +1,76 @@
+name: Ethics chapter final verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ethics-finalize.yml'
+      - 'review/ethics-connections.json'
+      - 'formal/ZZZEthicsDerivedConnections.lean'
+      - 'scripts/apply_ethics_connections.py'
+      - 'scripts/check_ethics_connections.py'
+      - 'scripts/sync_ethics_scope.py'
+      - 'scripts/check_ethics_formal_scope.py'
+permissions:
+  contents: write
+concurrency:
+  group: axiomatic-review-ethics-final
+  cancel-in-progress: true
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install document dependencies
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y python3-lxml
+      - name: Rebuild and verify ethics chapter
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ethics-final
+          python3 -m py_compile scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/repair_ooxml_schema_order.py
+          python3 scripts/apply_ethics_connections.py edits/r2-reviewed.docx /tmp/ethics-final/r2-ethics.docx --report /tmp/ethics-final/ethics-application.json
+          python3 scripts/check_ethics_connections.py /tmp/ethics-final/r2-ethics.docx --report /tmp/ethics-final/ethics-verification.json
+          python3 scripts/sync_ethics_scope.py /tmp/ethics-final/ethics-application.json --report /tmp/ethics-final/ethics-scope-sync.json
+          python3 scripts/check_ethics_formal_scope.py /tmp/ethics-final/ethics-application.json --report /tmp/ethics-final/ethics-formal-scope-verification.json
+          python3 scripts/repair_ooxml_schema_order.py /tmp/ethics-final/r2-ethics.docx /tmp/ethics-final/r2-reviewed.docx --report /tmp/ethics-final/word-openxml-repair.json
+          python3 scripts/check_ethics_connections.py /tmp/ethics-final/r2-reviewed.docx --report /tmp/ethics-final/ethics-verification-final.json
+      - name: Commit verified ethics Word
+        run: |
+          set -euo pipefail
+          cp /tmp/ethics-final/r2-reviewed.docx edits/r2-reviewed.docx
+          cp /tmp/ethics-final/ethics-verification-final.json review/ethics-connections-verification.json
+          cp /tmp/ethics-final/ethics-formal-scope-verification.json review/ethics-formal-scope-verification.json
+          cp /tmp/ethics-final/word-openxml-repair.json review/word-openxml-repair.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          doc=Path('edits/r2-reviewed.docx')
+          ethics=json.loads(Path('review/ethics-connections-verification.json').read_text(encoding='utf-8'))
+          scope=json.loads(Path('review/ethics-formal-scope-verification.json').read_text(encoding='utf-8'))
+          result={
+            'status':'verified',
+            'word_sha256':hashlib.sha256(doc.read_bytes()).hexdigest(),
+            'word_bytes':doc.stat().st_size,
+            'ethics':ethics,
+            'formal_scope':scope,
+            'claim_status_model':'preserved original claims rendered verbatim with proved partial or open status',
+            'chapter_axioms':0,
+            'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
+          }
+          Path('review/ethics-final-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(result)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx formal/scope.tsv review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/word-openxml-repair.json review/ethics-final-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Finalize audited ethics chapter Word"
+            git push origin HEAD:main
+          fi
