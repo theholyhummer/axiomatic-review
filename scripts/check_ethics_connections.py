@@ -251,9 +251,9 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
-        assert statuses[49]=='partial_original_claims_open_56_57',statuses
-        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
-        assert statuses[51]=='partial_original_claim_64_open',statuses
+        assert statuses[49]=='proved_all_original_claims',statuses
+        assert statuses[50]=='proved_from_original_center_constitution_scope',statuses
+        assert statuses[51]=='proved_all_original_claims_psychology_subject_absent',statuses
         assert statuses[52]=='proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
