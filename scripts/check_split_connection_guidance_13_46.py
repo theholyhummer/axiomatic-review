@@ -69,12 +69,16 @@ def main():
         expected_notes=sum(len(x.get('footnotes',[])) for x in manifest['items'])
         assert len(note_ids)==expected_notes,(len(note_ids),expected_notes)
         assert len(selected)<34 and len(selected)>0,len(selected)
+        assert all(x.get('placement')=='after_proof' for x in manifest['items']),'guidance must be post-proof'
+        assert all(not str(x.get('title','')).startswith('تمهيد') for x in manifest['items']),'routine prelude title remains'
         assert len({len(x.get('paras',[])) for x in manifest['items']})>=2,'guidance paragraph lengths must vary'
-        assert any(x.get('title')=='إشارة - توضيح' for x in manifest['items']),'missing selected signals'
-        assert any(x.get('title')!='إشارة - توضيح' for x in manifest['items']),'missing selected notes'
+        assert all(len(x.get('paras',[]))>=2 for x in manifest['items']),'selected guidance is too short'
+        assert all(sum(len(p.split()) for p in x.get('paras',[]))>=35 for x in manifest['items']),'selected guidance lacks explanatory substance'
+        assert any(str(x.get('title','')).startswith('إشارة') for x in manifest['items']),'missing selected signals'
+        assert any(not str(x.get('title','')).startswith('إشارة') for x in manifest['items']),'missing selected notes'
     report={'status':'verified_selective_dynamic_guidance','canonical_connections':checked,'connection_count':34,
-      'guidance_connections':len(selected),'signal_connections':sum(x.get('title')=='إشارة - توضيح' for x in manifest['items']),
-      'note_connections':sum(x.get('title')!='إشارة - توضيح' for x in manifest['items']),
+      'guidance_connections':len(selected),'signal_connections':sum(str(x.get('title','')).startswith('إشارة') for x in manifest['items']),
+      'note_connections':sum(not str(x.get('title','')).startswith('إشارة') for x in manifest['items']),
       'no_guidance_connections':34-len(selected),'guidance_paragraphs':sum(len(x.get('paras',[])) for x in manifest['items']),
       'native_footnotes':len(note_ids),'selection':{str(x['canonical']):x['title'] for x in manifest['items']},
       'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
