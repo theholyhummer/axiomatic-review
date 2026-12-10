@@ -8,6 +8,7 @@ import json,re,argparse
 from apply_canonical_book_numbering import norm_label,ar
 
 from apply_chapter25_full_closure import OPENING, CORE, P5_WRONG_CONTEXT
+from remove_ai_prose_patterns import TEXT_SUBS, TRANSITIONS
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/paragraphs.jsonl'
@@ -91,9 +92,23 @@ def canonical_expected(text,mapping=None,application=None,para_id=None):
                 lambda m:("الباب " if m.group().startswith("الباب") else "باب ")+"الثالث",text)
     return text
 
-def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=None):
+def prose_cleanup_expected(text,record):
+    if not record:
+        return text
+    kind=record.get('kind')
+    if kind=='contextual_full':
+        return record['new']
+    if kind=='local_patterns':
+        for rg,repl in TEXT_SUBS+TRANSITIONS:
+            text=rg.sub(repl,text)
+        return text
+    raise AssertionError(('unknown prose cleanup record',record))
+
+def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=None,prose_cleanup_path=None):
     mapping=json.loads(Path(mapping_path).read_text(encoding='utf-8')) if mapping_path else None
     application=json.loads(Path(application_path).read_text(encoding='utf-8')) if application_path else None
+    cleanup=json.loads(Path(prose_cleanup_path).read_text(encoding='utf-8')) if prose_cleanup_path else None
+    cleanup_by_pid={r['para_id']:r for r in (cleanup or {}).get('records',[]) if r.get('para_id')}
     rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
     source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'
             and not (P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1])}
@@ -109,6 +124,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
         expected_value=canonical_expected(value,mapping,application,pid)
+        expected_value=prose_cleanup_expected(expected_value,cleanup_by_pid.get(pid))
         current=txt(by[pid])
         if current!=expected_value:
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
@@ -187,6 +203,8 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
       'table_paragraph_ids':len(table_pids),
       'canonical_numbering_projection':bool(mapping),
       'canonical_edit_manifest_projection':bool(application),
+      'final_prose_cleanup_projection':bool(cleanup),
+      'prose_cleanup_records_loaded':len(cleanup_by_pid),
       'status':'verified'
     }
     (ROOT/'review/chapter25-final-gate-verification.json').write_text(
@@ -198,5 +216,6 @@ if __name__=='__main__':
     ap.add_argument('docx',nargs='?',type=Path,default=ROOT/'edits/r2-reviewed.docx')
     ap.add_argument('--mapping',type=Path)
     ap.add_argument('--application-report',type=Path)
+    ap.add_argument('--prose-cleanup-report',type=Path)
     args=ap.parse_args()
-    check(args.docx,args.mapping,args.application_report)
+    check(args.docx,args.mapping,args.application_report,args.prose_cleanup_report)
