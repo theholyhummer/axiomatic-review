@@ -10,6 +10,29 @@ from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 from apply_verified_edits import source_paragraphs
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
+def words(s):
+    s=re.sub(r'[\u064b-\u065f\u0670]','',s)
+    s=s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
+    return [x for x in re.findall(r'[\u0600-\u06FFA-Za-z0-9]+',s) if len(x)>1]
+def sentences(s):
+    return [x.strip() for x in re.split(r'(?<=[.!؟])\s+',s.strip()) if x.strip()]
+def redundant_sentence(candidate,old):
+    cw=set(words(candidate))
+    if not cw:return True
+    nc=' '.join(words(candidate));no=' '.join(words(old))
+    if nc and (nc in no or no in nc):return True
+    for prior in sentences(old):
+        pw=set(words(prior))
+        if not pw:continue
+        overlap=len(cw&pw)
+        if overlap/max(1,len(cw))>=0.62:return True
+        if overlap/max(1,len(cw|pw))>=0.45:return True
+    return False
+def merge_old_and_current(old,current):
+    old=(old or '').strip();current=(current or '').strip()
+    if not old:return current,0
+    novel=[x for x in sentences(current) if not redundant_sentence(x,old)]
+    return (old if not novel else old+' '+' '.join(novel)),len(novel)
 def patch(path):
     path=Path(path)
     payload=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
@@ -24,10 +47,10 @@ def patch(path):
     # checked against the complete parsed document above, so no direct-body
     # positional test is valid here.
     body=list(root.find(W+'body'))
-    loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={}
+    loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={};novel_sentence_count=0
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
-        k=r['id'];p=prior[k];t=plain(p);new=r['text']
+        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),r.get('text',''));novel_sentence_count+=added
         if t==new:expected[k]=new;continue
         if list(p.iter(math+'oMath')) or list(p.iter(W+'fldChar')) or list(p.iter(W+'instrText')):
             skipped.append((k,'math or field'));continue
@@ -65,7 +88,9 @@ def patch(path):
         'retained':skipped,
         'paragraph_splitting':False,
         'paragraph_reordering':False,
-        'style':'continuous concise explanatory discourse',
+        'style':'original introduction preserved with nonredundant current additions',
+        'old_source_preserved_as_prefix':True,
+        'current_novel_sentences_appended':novel_sentence_count,
         'para_ids_preserved':True,
         'footnotes_bookmarks_fields_preserved':True
     },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
