@@ -35,9 +35,9 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials plus explicit definitions; C50 uses three decomposed local axioms for exact-total unity constituent-carrier preservation and actual-center coverage',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials with exact step-level citations; C50 remains blocked at the individual constitutive differentiator and no local bridge is counted as proof',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
-      'doctrine_status':'formal declarations checked; C50 axiomatic basis reported explicitly'}
+      'doctrine_status':'formal declarations checked; C50 diagnostic blocker reported explicitly without positive local-axiom closure'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
