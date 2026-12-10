@@ -52,6 +52,16 @@ def balanced_parentheses(s):
             if depth<0:return False
     return depth==0
 
+def local_numeric_support_refs(s):
+    tail=s[s.rfind('(')+1:s.rfind(')')] if '(' in s and ')' in s else ''
+    tail=re.sub(r'[مت][٠-٩]+(?:–[مت]?[٠-٩]+)?','',tail)
+    tr=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
+    out=[]
+    for m in re.finditer(r'(?<![٠-٩])([٠-٩]+)(?:–([٠-٩]+))?',tail):
+        a=int(m.group(1).translate(tr));b=int((m.group(2) or m.group(1)).translate(tr))
+        out.extend(range(min(a,b),max(a,b)+1))
+    return out
+
 def table_caption(p):
     x=p.getparent()
     while x is not None and x.tag!=W+'tbl':x=x.getparent()
@@ -166,6 +176,8 @@ def main():
                         assert not re.search(r'(?:الوصل|القضية|قبلي|صدر الباب) *[٠-٩0-9]|C[0-9]|W[0-9]',row['text']),(n,row['n'],'external citation inside proof')
                         assert row['text'].rstrip().endswith(')') and '(' in row['text'], (n,row['n'],'support must be terminal and parenthesized')
                         assert balanced_parentheses(row['text']),(n,row['n'],'unbalanced logical parentheses')
+                        refs=local_numeric_support_refs(row['text'])
+                        assert all(k < row['n'] for k in refs),(n,row['n'],'forward or self proof citation',refs,row['text'])
                         assert paragraph_bidi(p),(n,row['n'],'proof paragraph is not bidi')
                         assert citation_runs_rtl(p),(n,row['n'],'proof citation run is not rtl')
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
@@ -179,6 +191,8 @@ def main():
                     for definition in conn['definitions']:
                         assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
                         assert re.match(r'^ت[٠-٩]+\*? ',definition),(n,'malformed definition label',definition)
+                        support=definition[definition.rfind('(')+1:definition.rfind(')')]
+                        assert re.search(r'(?:م[٠-٩]+|ت[٠-٩]+|الوصل\s+[٠-٩0-9]+|القضية|قبلي)',support),(n,'definition has no explicit support handle',definition)
                     for material in conn['materials']:
                         refs=re.findall(r'الوصل\s+[٠-٩0-9]+',material)
                         if refs:
