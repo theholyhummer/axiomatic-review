@@ -58,7 +58,7 @@ def main():
                 expected_notes=[x for x in item.get('footnotes',[]) if int(x.get('paragraph',0))==pi]
                 assert len(refs)==len(expected_notes),(canonical,pi,'footnote count',refs,expected_notes)
                 for rid,exp in zip(refs,expected_notes):
-                    assert 47100<=rid<47200,(canonical,pi,'footnote range',rid)
+                    assert 32100<=rid<32200,(canonical,pi,'footnote range',rid)
                     assert rid in footnotes,(canonical,pi,'missing footnote',rid)
                     n=footnotes[rid];assert text(n)==exp['text'],(canonical,pi,'footnote text',rid)
                     np=n.find(W+'p');assert np is not None and bidi(np),(canonical,pi,'footnote bidi',rid)
