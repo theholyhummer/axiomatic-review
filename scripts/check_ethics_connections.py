@@ -85,11 +85,10 @@ def main():
         region=children[si+1:ei]
         flat=[p for x in region for p in x.iter(W+'p') if txt(p)]
         all_text='\n'.join(txt(p) for p in flat)
-        intro_title=spec.get('chapter_intro_title','المقدمة لباب الاخلاق')
-        intro_heading=next(p for p in flat if txt(p)==intro_title)
-        assert style(intro_heading)=='Heading2',(intro_title,style(intro_heading))
-        for q in spec.get('chapter_intro_paras',[]):
-            assert sum(1 for p in flat if txt(p)==q)==1,('intro paragraph',q)
+        assert not spec.get('chapter_intro_title'),('ethics chapter prelude title must be absent')
+        assert not spec.get('chapter_intro_paras'),('ethics chapter prelude paragraphs must be absent')
+        assert all(txt(p)!='المقدمة لباب الاخلاق' for p in flat),('stale ethics chapter prelude heading')
+        assert all(txt(p)!='تمهيد' for p in flat),('stale ethics prelude heading')
         thesis_heading=next(p for p in flat if txt(p)=='اطروحات الباب')
         assert style(thesis_heading)=='Heading3'
         tr=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
@@ -251,10 +250,10 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
-        assert statuses[49]=='proved_all_original_claims',statuses
-        assert statuses[50]=='proved_from_original_center_constitution_scope',statuses
-        assert statuses[51]=='proved_all_original_claims_psychology_subject_absent',statuses
-        assert statuses[52]=='proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion',statuses
+        assert statuses[49]=='partial_original_claims_open_56_57',statuses
+        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
+        assert statuses[51]=='partial_original_claim_64_open',statuses
+        assert statuses[52]=='partial_original_claims_open_67_72',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)

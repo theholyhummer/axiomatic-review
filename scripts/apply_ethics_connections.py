@@ -140,11 +140,8 @@ def main():
                         if int(ft.get('paragraph',0))==pi:note(p,f'{prefix}:{g["id"]}:{pi}:{fi}',ft['text'])
                 out.append({'id':g['id'],'title':g['title'],'heading_pid':pid(h),'paragraph_pids':[pid(p) for p in ps]})
             return out
-        add('ethics:intro:h',spec.get('chapter_intro_title','المقدمة لباب الاخلاق'),'Heading2')
-        intro_paras=spec.get('chapter_intro_paras',[])
-        assert intro_paras,('missing ethics chapter introduction')
-        for i,q in enumerate(intro_paras,1):
-            add(f'ethics:intro:{i}',q)
+        assert not spec.get('chapter_intro_title'),('ethics chapter prelude title is forbidden')
+        assert not spec.get('chapter_intro_paras'),('ethics chapter prelude paragraphs are forbidden')
         theses=spec.get('chapter_theses',[])
         assert theses,('missing ethics chapter theses')
         add('ethics:theses:h','اطروحات الباب','Heading3')
@@ -218,7 +215,7 @@ def main():
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
-      'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),
+      'chapter_intro_title':None,'chapter_intro_paragraphs':0,'chapter_intro_removed':True,
       'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
       'ethics_footnotes':footnote_records,
       'ontological_solipsism_status':spec['ontological_solipsism_status'],

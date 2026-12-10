@@ -241,108 +241,161 @@ end C49
 
 namespace C50
 
-/-- The bearer considered under every incidental or individual mark is kept
-separate from the constitutive respect under which the manuscript calls it a
-judgment center.  The previous Bool countermodel conflated these two ranks. -/
-inductive PureCenterForm
-  | judgment
-  deriving DecidableEq
+/-- Diagnostic for the current prior basis: the source partition still admits
+two numerical centers through an individual constitutive differentiator.
+These declarations isolate the missing premise.  They do not count any local
+bridge or conditional theorem as a proof of the unconditional C50 claim. -/
 
-structure CenterBearer (Tag : Type) where
-  tag : Tag
-  form : PureCenterForm
-  pure : form = .judgment
+inductive DifferenceKind
+  | constitutive
+  | external
+  | primitive
 
-def BearerDistinct {Tag : Type}
-    (a b : CenterBearer Tag) : Prop :=
-  a.tag ≠ b.tag
+def BareCenter (_ : Bool) : Prop := True
 
-/-- Claim 52: numerical plurality *as minds* requires a difference in the
-constitutive center-form in addition to any bare bearer difference.  This is
-the formal rendering of "داخل في ما به يكون كل مركز مركز حكم". -/
-def MindDistinct {Tag : Type}
-    (a b : CenterBearer Tag) : Prop :=
-  BearerDistinct a b ∧ a.form ≠ b.form
+theorem shared_center_kind_allows_two_numerical_bearers :
+    ∃ a b : Bool, BareCenter a ∧ BareCenter b ∧ a ≠ b := by
+  exact ⟨false, true, True.intro, True.intro, by decide⟩
 
-theorem numerical_mind_difference_requires_constitutive_center_difference
-    {Tag : Type} {a b : CenterBearer Tag}
-    (different : MindDistinct a b) :
-    a.form ≠ b.form :=
-  different.2
+def SampleDifferentiates :
+    DifferenceKind → Bool → Bool → Prop
+  | .constitutive, a, b => a ≠ b
+  | .external, _, _ => False
+  | .primitive, _, _ => False
 
-/-- Claim 58: after abstraction from bodily sensory spatial behavioral and
-individual bearer marks the pure constitutive center-form has no second
-differentiating member. -/
-theorem pure_center_form_is_unique
-    {Tag : Type} (a b : CenterBearer Tag) :
-    a.form = b.form :=
-  a.pure.trans b.pure.symm
-
-theorem no_constitutive_differentiator_for_second_pure_center
-    {Tag : Type} (a b : CenterBearer Tag) :
-    ¬ a.form ≠ b.form :=
-  fun different => different (pure_center_form_is_unique a b)
-
-/-- A raw individual difference of bearers can remain without becoming a
-difference of minds.  This repairs the old countermodel: it witnessed two
-bearer tags while silently counting the tag itself as center-constitution. -/
-theorem distinct_bearers_do_not_make_distinct_minds :
-    ∃ a b : CenterBearer Bool,
-      BearerDistinct a b ∧ ¬ MindDistinct a b := by
-  let a : CenterBearer Bool := ⟨false, .judgment, rfl⟩
-  let b : CenterBearer Bool := ⟨true, .judgment, rfl⟩
-  refine ⟨a, b, ?_, ?_⟩
-  · change false ≠ true
+theorem source_partition_allows_individual_constitutive_difference :
+    (∀ {a b : Bool}, a ≠ b →
+      ∃ k, SampleDifferentiates k a b) ∧
+    (∃ a b : Bool,
+      a ≠ b ∧ SampleDifferentiates .constitutive a b) := by
+  constructor
+  · intro a b different
+    exact ⟨.constitutive, different⟩
+  · refine ⟨false, true, by decide, ?_⟩
+    change false ≠ true
     decide
-  · intro different
-    exact different.2 (pure_center_form_is_unique a b)
 
-/-- Claim 59: a second bearer cannot be a numerically other mind once the
-difference is required to occur in the constitutive respect of centerhood. -/
-theorem no_two_distinct_minds
-    {Tag : Type} :
-    ¬ ∃ a b : CenterBearer Tag, MindDistinct a b := by
-  rintro ⟨a, b, different⟩
-  exact different.2 (pure_center_form_is_unique a b)
+theorem no_constitutive_source_is_not_forced :
+    ¬ (∀ {a b : Bool},
+      ¬ SampleDifferentiates .constitutive a b) := by
+  intro h
+  have source : SampleDifferentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact h source
 
-theorem no_other_mind
-    {Tag : Type} (canonical : CenterBearer Tag) :
-    ¬ ∃ other : CenterBearer Tag, MindDistinct other canonical := by
+structure SourceTheory (Center : Type) where
+  differentiates : DifferenceKind → Center → Center → Prop
+  equality_cut :
+    ∀ a b : Center, a = b ∨ a ≠ b
+  distinct_has_source :
+    ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
+  no_external_source :
+    ∀ {a b : Center}, ¬ differentiates .external a b
+  no_primitive_source :
+    ∀ {a b : Center}, ¬ differentiates .primitive a b
+
+def ConstitutiveEliminated
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ∀ {a b : Center}, ¬ theory.differentiates .constitutive a b
+
+theorem distinct_centers_force_constitutive_source_after_other_eliminations
+    {Center : Type}
+    (theory : SourceTheory Center)
+    {a b : Center}
+    (different : a ≠ b) :
+    theory.differentiates .constitutive a b := by
+  obtain ⟨kind, source⟩ := theory.distinct_has_source different
+  cases kind with
+  | constitutive =>
+      exact source
+  | external =>
+      exact False.elim (theory.no_external_source source)
+  | primitive =>
+      exact False.elim (theory.no_primitive_source source)
+
+def SampleSourceTheory : SourceTheory Bool := {
+  differentiates := SampleDifferentiates
+  equality_cut := by
+    intro a b
+    cases a <;> cases b
+    · exact Or.inl rfl
+    · exact Or.inr (by decide)
+    · exact Or.inr (by decide)
+    · exact Or.inl rfl
+  distinct_has_source := by
+    intro a b different
+    exact ⟨.constitutive, different⟩
+  no_external_source := by
+    intro a b source
+    exact source
+  no_primitive_source := by
+    intro a b source
+    exact source
+}
+
+theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
+    ∃ theory : SourceTheory Bool,
+      ∃ a b : Bool,
+        a ≠ b ∧ theory.differentiates .constitutive a b := by
+  refine ⟨SampleSourceTheory, false, true, by decide, ?_⟩
+  change false ≠ true
+  decide
+
+theorem constitutive_elimination_is_not_derivable_from_source_partition :
+    ¬ ConstitutiveEliminated SampleSourceTheory := by
+  intro eliminated
+  have source :
+      SampleSourceTheory.differentiates .constitutive false true := by
+    change false ≠ true
+    decide
+  exact eliminated source
+
+
+theorem conditional_all_centers_identical
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
+    (a b : Center) :
+    a = b := by
+  cases theory.equality_cut a b with
+  | inl same =>
+      exact same
+  | inr different =>
+      exact False.elim
+        (noConstitutive
+          (distinct_centers_force_constitutive_source_after_other_eliminations
+            theory different))
+
+theorem conditional_no_other_mind
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory)
+    (canonical : Center) :
+    ¬ ∃ other : Center, other ≠ canonical := by
   rintro ⟨other, different⟩
-  exact different.2 (pure_center_form_is_unique other canonical)
+  exact different
+    (conditional_all_centers_identical
+      theory noConstitutive other canonical)
 
-/-- Claim 60: external nonmental reality is independent of the number of
-pure judgment centers. -/
-theorem external_reality_compatible_with_no_other_minds :
-    ∃ (Tag External : Type) (canonical : CenterBearer Tag),
-      Nonempty External ∧
-      ¬ ∃ other : CenterBearer Tag, MindDistinct other canonical := by
-  let canonical : CenterBearer Unit := ⟨(), .judgment, rfl⟩
-  exact ⟨Unit, Bool, canonical, ⟨true⟩, no_other_mind canonical⟩
+theorem conditional_no_two_distinct_minds
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (noConstitutive : ConstitutiveEliminated theory) :
+    ¬ ∃ a b : Center, a ≠ b := by
+  rintro ⟨a, b, different⟩
+  exact different
+    (conditional_all_centers_identical theory noConstitutive a b)
 
-#print axioms numerical_mind_difference_requires_constitutive_center_difference
-#print axioms pure_center_form_is_unique
-#print axioms no_constitutive_differentiator_for_second_pure_center
-#print axioms distinct_bearers_do_not_make_distinct_minds
-#print axioms no_two_distinct_minds
-#print axioms no_other_mind
-#print axioms external_reality_compatible_with_no_other_minds
+theorem external_reality_compatible_with_a_single_center_model :
+    ∃ (Center External : Type),
+      Nonempty Center ∧ Nonempty External ∧
+      (∀ a b : Center, a = b) := by
+  exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
+    fun a b => Subsingleton.elim a b⟩
+
 
 end C50
-
-namespace C49
-
-/-- Once C50 has established that no numerically other mind exists, none of
-the four exhaustive evidential route forms can terminate in knowledge of such
-a mind.  Route classification is retained; its ontological target is empty. -/
-theorem no_evidence_route_establishes_another_mind
-    {Tag : Type} (_route : EvidenceRoute) :
-    ¬ ∃ a b : C50.CenterBearer Tag, C50.MindDistinct a b := by
-  intro alleged
-  exact C50.no_two_distinct_minds alleged
-
-end C49
-
 
 namespace C51
 
@@ -393,22 +446,6 @@ theorem empirical_and_descriptive_boundary :
   exact ⟨empirical_practical_boundary.1,
     empirical_practical_boundary.2,
     descriptive_use_does_not_entail_other_subject⟩
-
-theorem psychology_presupposing_other_minds_has_no_ontological_subject
-    {Tag Model : Type} (canonical : C50.CenterBearer Tag)
-    (_model : DescriptiveUse Model) :
-    ¬ ∃ other : C50.CenterBearer Tag, C50.MindDistinct other canonical :=
-  C50.no_other_mind canonical
-
-theorem behavioral_description_does_not_restore_a_psychological_subject
-    {Tag Model : Type} (canonical : C50.CenterBearer Tag)
-    (model : DescriptiveUse Model) :
-    DescriptiveUse Model ∧
-      ¬ ∃ other : C50.CenterBearer Tag, C50.MindDistinct other canonical :=
-  ⟨model, C50.no_other_mind canonical⟩
-
-#print axioms psychology_presupposing_other_minds_has_no_ontological_subject
-#print axioms behavioral_description_does_not_restore_a_psychological_subject
 
 end C51
 
@@ -646,47 +683,6 @@ theorem all_bare_candidate_sources_can_coexist_without_objective_ought :
       (∀ source, sourceFact source) ∧ ¬ objectiveOught :=
   ⟨fun _ => True, False, fun _ => True.intro, fun h => h⟩
 
-/-- The governing system of this connection contains only norm-free premises
-and the neutral-preserving proof constructors declared by SystemProof.  Hence
-the unrestricted claim "no objective ought is established in the system" is
-a theorem about this system itself.  Adding a normative primitive changes the
-premise set and is therefore an extension rather than a counterexample. -/
-theorem no_objective_ought_in_current_system
-    {Ground : Type} :
-    ¬ SystemProof (Formula.objectiveOught : Formula Ground) :=
-  no_objective_ought_in_neutral_system
-
-/-- The six named families used by the chapter, with arbitrary finite
-combinations. -/
-inductive CandidateSourceBundle
-  | single (source : CandidateSource)
-  | combine (left right : CandidateSourceBundle)
-
-def NamedSourcesExhaustEstablishedOught
-    {Ground : Type}
-    (sourceOf :
-      CandidateSourceBundle →
-      SystemProof (Formula.objectiveOught : Formula Ground) → Prop) : Prop :=
-  ∀ proof, ∃ bundle, sourceOf bundle proof
-
-/-- Source exhaustiveness is proved after the current-system nonderivability
-theorem, not used as a premise for it.  Since the current system has no proof
-of objective ought, every actual proof-object in that system is covered by
-the six-family bundle classification for any attribution relation.  This is
-the exact vacuous conditional required by the source-exhaustion claim; it
-does not classify normative extensions of the system. -/
-theorem six_source_bundles_exhaust_established_ought_in_current_system
-    {Ground : Type}
-    (sourceOf :
-      CandidateSourceBundle →
-      SystemProof (Formula.objectiveOught : Formula Ground) → Prop) :
-    NamedSourcesExhaustEstablishedOught sourceOf := by
-  intro proof
-  exact (no_objective_ought_in_current_system proof).elim
-
-#print axioms no_objective_ought_in_current_system
-#print axioms six_source_bundles_exhaust_established_ought_in_current_system
-
 end C52
 
 namespace C53
@@ -904,15 +900,17 @@ end C54
 
 
 
+#print axioms C50.shared_center_kind_allows_two_numerical_bearers
+#print axioms C50.source_partition_allows_individual_constitutive_difference
+#print axioms C50.no_constitutive_source_is_not_forced
+#print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
+#print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
+#print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.conditional_all_centers_identical
+#print axioms C50.conditional_no_other_mind
+#print axioms C50.conditional_no_two_distinct_minds
+#print axioms C50.external_reality_compatible_with_a_single_center_model
 
-#print axioms C50.numerical_mind_difference_requires_constitutive_center_difference
-#print axioms C50.pure_center_form_is_unique
-#print axioms C50.no_constitutive_differentiator_for_second_pure_center
-#print axioms C50.distinct_bearers_do_not_make_distinct_minds
-#print axioms C50.no_two_distinct_minds
-#print axioms C50.no_other_mind
-#print axioms C50.external_reality_compatible_with_no_other_minds
-#print axioms C49.no_evidence_route_establishes_another_mind
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject
 #print axioms C51.descriptive_use_does_not_entail_no_other_subject
