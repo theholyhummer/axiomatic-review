@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 W=f.W;P=f.P;DOC='word/document.xml';FN='word/footnotes.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
 CAP='EthicsFitch'
-INTERNAL_BASE={'المطالب الاصلية المحفوظة','المواد السابقة','المسلمات','البرهان','ملحق اعتراضات'}
+INTERNAL_BASE={'المطالب الاصلية المحفوظة','المواد السابقة','المواد المعتمدة','المسلمات','البرهان','ملحق اعتراضات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def pid(x):return x.get(P) if x.tag==W+'p' else None
@@ -73,6 +73,10 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     assert spec.get('chapter_axioms')==[]
+    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
+    assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
+    blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
+    assert blocker_connections=={49,50,51,52},blocker_connections
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -133,6 +137,7 @@ def main():
             return out
         chapter_footnotes=verify_guidance(spec.get('chapter_guidance',[]),flat,'chapter')
         assert not any(txt(p)=='مسلمات الباب' for p in flat)
+        assert not any(txt(p)=='المسلمات' for p in flat),('ethics materials must not be presented as chapter postulates')
         for stale in spec['forbidden_legacy_refs']:
             if stale=='مسلمات الباب': continue
             assert stale not in all_text,stale
@@ -197,11 +202,11 @@ def main():
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 if n in {47,48,49,50,51,52,53,54}:
-                    assert materials_heading=='المسلمات',(n,'materials heading')
+                    assert materials_heading=='المواد المعتمدة',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
-                    assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered assumption')
+                    assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered material')
                     assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
-                    assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'assumption source parentheses')
+                    assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'material source parentheses')
                     for definition in conn['definitions']:
                         assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
                         assert re.match(r'^ت[٠-٩]+\*? ',definition),(n,'malformed definition label',definition)
@@ -213,7 +218,7 @@ def main():
                             assert re.search(r'(?:الخطوة|الخطوات|المبرهنة|النتيجة|ت[٠-٩0-9]+|م[٠-٩0-9]+)',material),(n,'broad connection citation without exact locator',material)
                     for material in conn['materials']:
                         mp=next(p for p in block if txt(p)==material)
-                        assert paragraph_bidi(mp),(n,'assumption not bidi',material)
+                        assert paragraph_bidi(mp),(n,'material not bidi',material)
                         assert citation_runs_rtl(mp),(n,'assumption citation run not rtl',material)
                     for definition in conn['definitions']:
                         dp=next(p for p in block if txt(p)==definition)
@@ -253,6 +258,13 @@ def main():
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
                     'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
                     'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
+        claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
+        assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
+        assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
+        assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
+        assert claim_status[(52,67)]=='open' and claim_status[(52,72)]=='partial',claim_status
+        q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
+        assert '٥٤' not in q57.get('note',''),q57.get('note')
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
