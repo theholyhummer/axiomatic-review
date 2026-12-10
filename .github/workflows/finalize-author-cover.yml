@@ -368,12 +368,20 @@ jobs:
           cp /tmp/final-book/prose-polish-application.json review/prose-polish-application.json
           cp /tmp/final-book/word-openxml-repair.json review/word-openxml-repair.json
           cp /tmp/final-book/final-prose-variation-verification.json review/final-prose-variation-verification.json
-          cat >> review/CONTINUATION.md <<'EOF'
+          if ! grep -Fq '## الغلاف النهائي وفحص النسخه المعتمده — الحاله الحاكمه الحاليه' review/CONTINUATION.md; then
+            cat >> review/CONTINUATION.md <<'EOF'
 
-          ## الغلاف النهائي وفحص النسخه المعتمده
+## الغلاف النهائي وفحص النسخه المعتمده — الحاله الحاكمه الحاليه
 
-          استبدل الغلاف الاول بصوره المؤلف المرفوعه نفسها وضبط القسم الاول كامل الصفحه ثم ثبت الترقيم القانوني وLean والاحالات واعيد بناء الفهرس التفصيلي والهرم البصري وحوفظ على هندسه الجداول وطبقت محاذاه المركز على جميع فقرات الكتاب والهوامش مع متن Lotus Light ثابت 14 نقطه بلا تفاوت داخلي واعيدت صياغة 257 فقرة من المقدمة فقرة مقابل فقرة بلا تقسيم ولا اعادة ترتيب على نسق العبارة التقريرية المحكمة المستعملة في الاشارات والتوضيحات مع حفظ المضمون والمراسي والحواشي ثم وحدت فقرات المقدمه وتمهيداتها واشاراتها وحميت صفحة العنوان الداخلية من قواعد Lotus واعيدت الى Qahiri وEB Garamond وTraditional Arabic وAmiri وفق التصميم المعتمد واعيد بناء باب الاخلاق في ثمانية وصول من 47 الى54 مع توزيع التمهيدات والاشارات والملحوظات ديناميكيا بحسب الانتقال المفهومي واضيفت هوامش Word اصلية ومقطع لنمذجة الاخلاق منطقيا ومقابلة اعتراضات راسل وشيلر وليفيناس وحفظ في الوصل 50 نفس الدعوى الوجودية مع تسجيل عائق المميز القوامي الفردي ومنع عد الصور الشرطية اغلاقا موجبا وربطت مواد الباب بتفاصيل الخطوات والمبرهنات السابقه واعيد بناء الوصل 54 كتخصيص للترجيح الاداتي المثبت في 53 مع فصل الوجوب الموضوعي المثبت في 52 وصارت تمهيدات واشارات الوصول 13 الى46 ديناميكية بحسب وظيفة كل موضع
-          EOF
+اعيد بناء باب الاخلاق في الوصول 47 الى54 من المصدر الحاكم مع احالات جزئيه الى الخطوات والمبرهنات والتعريفات السابقه بدل الاحاله العامه الى الوصل عند استعمال بعض برهانه وربط كل تعريف محلي بمادته السابقه وحذف التكرار في خريطه الوصول القديمه
+
+حفظ الوصل 50 دعواه الاصليه لا يوجد عقل اخر غير مركز الحكم الفردي وحذفت كل محاوله سابقه تجعل وحده الحامل او وحده تمام الوعي اصلا محليا لانها لا تشتق من المواد السابقه وتبقى الصورنه الحاليه تشخيصيه وشرطيه عند المميز القوامي الفردي
+
+اعيد بناء الوصل 54 كتخصيص للمفاضله الاداتيه المثبته في 53 مع استعمال فصل الجسر المعياري في 52 وتدخل العوامل الخارجيه بقدر اثرها المثبت في النتائج او المفاضله من غير دعوى اقصويه زائده ومن غير توقف على C50
+
+تتحقق الحاله النهائيه من تقارير Word وLean والتدقيق الشامل المسجله في review
+EOF
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/final-prose-variation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
