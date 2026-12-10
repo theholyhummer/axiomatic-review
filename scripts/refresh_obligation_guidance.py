@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh the visible obligation guidance from its stable manifest.
+"""Refresh the visible chapter-2.5 guidance from its stable manifest.
 
 This pass edits only the generated title/body guidance paragraphs and their
-native explanatory footnotes for obligations 1-13. Proof text proof geometry
+native explanatory footnotes for the chapter opening paradoxes appendix prophecy and obligations. Proof text proof geometry
 math paragraph ids and every non-target package part remain unchanged.
 """
 from pathlib import Path
@@ -14,7 +14,7 @@ import hashlib
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
-MANIFEST=ROOT/'review/obligations-explanatory-fitch.json'
+MANIFEST=ROOT/'review/chapter-two-half-explanatory-fitch.json'
 DOC='word/document.xml'
 FN='word/footnotes.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
@@ -47,8 +47,10 @@ def main():
     a=ap.parse_args()
     manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))
     sections=manifest['sections']
-    assert len(sections)==13
-    assert [x['wasl'] for x in sections]==[f'obligation:{i}' for i in range(1,14)]
+    assert len(sections)==22
+    units=[x['wasl'] for x in sections]
+    assert units.count('chapter:2.5')==1 and units.count('appendix')==1 and units.count('prophecy')==1
+    assert all(f'obligation:{i}' in units for i in range(1,14))
 
     target_doc={x['title_id'] for x in sections}|{x['body_id'] for x in sections}
     target_notes={x['note_pid'] for x in sections}
@@ -105,10 +107,11 @@ def main():
         assert all(z.read(k)==v for k,v in original_other.items())
 
     report={
-        'status':'verified_obligation_guidance_refreshed',
+        'status':'verified_chapter25_guidance_refreshed',
+        'units':22,
         'obligations':13,
-        'document_paragraphs_changed':26,
-        'footnotes_changed':13,
+        'document_paragraphs_changed':44,
+        'footnotes_changed':22,
         'visible_fitch_terms':0,
         'proof_text_unchanged':True,
         'math_unchanged':True,
