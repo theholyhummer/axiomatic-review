@@ -134,7 +134,7 @@ def patch(path):
     loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={};novel_sentence_count=0
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
-        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),plan_by_id[k].get('text',''));novel_sentence_count+=added
+        k=r['id'];p=prior[k];t=plain(p);new=r.get('text','').strip();added=0
         if t==new:expected[k]=new;continue
         if list(p.iter(math+'oMath')) or list(p.iter(W+'fldChar')) or list(p.iter(W+'instrText')):
             skipped.append((k,'math or field'));continue
@@ -172,8 +172,9 @@ def patch(path):
         'retained':skipped,
         'paragraph_splitting':False,
         'paragraph_reordering':False,
-        'style':'original introduction merged with independently frozen canonical reference plan',
-        'old_source_references_canonicalized_before_merge':True,
+        'style':'canonical merged original introduction with independently frozen canonical reference plan',
+        'old_source_references_canonicalized_in_reviewed_text':True,
+        'canonical_merged_text_applied_directly':True,
         'reference_plan':'review/intro-reference-plan.json',
         'current_novel_sentences_appended':novel_sentence_count,
         'para_ids_preserved':True,
