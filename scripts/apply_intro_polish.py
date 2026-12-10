@@ -17,7 +17,6 @@ def norm_label(token):
     if m:return '-'+m.group(1)
     if s=='الانتقال':return 'transition'
     return re.sub(r'\s+','',s)
-from check_intro_references import references as intro_references
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
 REF_PATTERNS=[
@@ -31,6 +30,12 @@ REF_PATTERNS=[
 ]
 def has_reference(s):
     return any(r.search(s) for r in REF_PATTERNS)
+def reference_atoms(text):
+    out=[]
+    for rg in REF_PATTERNS:
+        for m in rg.finditer(text or ''):
+            out.append(m.group(0))
+    return tuple(out)
 def canonicalize_old_intro(s):
     s=(s or '').strip()
     mapping=json.loads((ROOT/'review/book-renumbering-map.json').read_text(encoding='utf-8'))
@@ -99,15 +104,15 @@ def merge_old_and_current(old,current):
     if not old:return current,0
     novel=[]
     working=old
-    present=intro_references(old)
+    present=set(reference_atoms(old))
     for x in sentences(current):
-        xrefs=intro_references(x)
+        xrefs=set(reference_atoms(x))
         if xrefs:
             missing=xrefs-present
             if missing:
                 novel.append(x)
                 working+=' '+x
-                present+=xrefs
+                present|=xrefs
             continue
         if not redundant_sentence(x,working):
             novel.append(x)
@@ -134,7 +139,7 @@ def patch(path):
     loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={};novel_sentence_count=0
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
-        k=r['id'];p=prior[k];t=plain(p);new=r.get('text','').strip();added=0
+        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),plan_by_id[k].get('text',''));novel_sentence_count+=added
         if t==new:expected[k]=new;continue
         if list(p.iter(math+'oMath')) or list(p.iter(W+'fldChar')) or list(p.iter(W+'instrText')):
             skipped.append((k,'math or field'));continue
