@@ -169,8 +169,8 @@ def main():
                 out.writestr(copy(info),data)
     with ZipFile(a.output) as z:assert z.testzip() is None
     report={'status':'selective_dynamic_guidance','canonical_connections':list(range(13,47)),'connection_count':34,
-      'guidance_connections':sum(x['selected'] for x in records),'signal_connections':sum(x.get('title')=='إشارة - توضيح' for x in records),
-      'note_connections':sum(x.get('selected') and x.get('title')!='إشارة - توضيح' for x in records),
+      'guidance_connections':sum(x['selected'] for x in records),'signal_connections':sum(x.get('selected') and str(x.get('title','')).startswith('إشارة') for x in records),
+      'note_connections':sum(x.get('selected') and not str(x.get('title','')).startswith('إشارة') for x in records),
       'no_guidance_connections':sum(not x['selected'] for x in records),
       'guidance_paragraphs':sum(len(x.get('paragraph_pids',[])) for x in records),'native_footnotes':len(footnotes),
       'selection':{str(x['canonical']):x.get('title') for x in records if x['selected']},'records':records,'footnotes':footnotes,
