@@ -258,6 +258,7 @@ def main():
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
                     'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
                     'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
+        all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
         assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
@@ -279,7 +280,6 @@ def main():
         assert fitch_scope_total==expected_scopes and fitch_scope_total>=8,(fitch_scope_total,expected_scopes)
         assert fitch_row_total>0 and fitch_table_total>0,(fitch_row_total,fitch_table_total)
         assert objection_bold==0,objection_bold
-        all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         assert all('prelude_paras' not in c and 'clarification_paras' not in c for c in all_connections)
         counts=[len(c.get('guidance_items',[])) for c in all_connections]
         assert len(set(counts))>=2 and min(counts)==0 and max(counts)>0,(counts,'guidance must be selected dynamically rather than one-per-connection')
