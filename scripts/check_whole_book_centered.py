@@ -39,9 +39,10 @@ def main():
   bt=list(base.iter(W+'tbl'));ft=list(root.iter(W+'tbl'));assert len(bt)==len(ft),(len(bt),len(ft))
   for i,(x,y) in enumerate(zip(bt,ft)):
    assert text(x)==text(y),(i,'table text');assert geom(x)==geom(y),(i,cap(x),'table geometry')
-  bad_align=[];bad_mixed=[];traditional=0;fitch_paras=0;bad_fitch=0;rails=0;intro_large=[];intro=False
+  bad_align=[];bad_mixed=[];traditional=0;fitch_paras=0;bad_fitch=0;rails=0;intro_large=[];intro=False;visible_terms=[]
   for p in root.iter(W+'p'):
    t=text(p);sid=style(p);pid=p.get(W14+'paraId') or '';pr=p.find(W+'pPr');jc=pr.find(W+'jc') if pr is not None else None
+   if 'Fitch' in t or 'فيتش' in t:visible_terms.append((DOC,pid,t[:160]))
    # Inner title page intentionally has its own alignments and four font families.
    # Whole-book Lotus/center rules start after this protected 700B5xxx block.
    if pid.startswith('700B5'):
@@ -64,15 +65,19 @@ def main():
     if jc is None or jc.get(W+'val')!='center':bad_fitch+=1
    if pr is not None and pr.find(W+'pBdr/'+W+'right') is not None:rails+=1
   assert not bad_align,bad_align[:10];assert not bad_mixed,bad_mixed[:10];assert traditional==0,traditional;assert not intro_large,intro_large[:10];assert fitch_paras>10000 and bad_fitch==0,(fitch_paras,bad_fitch);assert rails>2000,rails
+  assert not visible_terms,visible_terms[:20]
   notes={}
   for part in (FN,EN):
    if part not in z.namelist():continue
    rr=E.fromstring(z.read(part),E.XMLParser(huge_tree=True));bb=E.fromstring(b.read(part),E.XMLParser(huge_tree=True));assert [text(p) for p in rr.iter(W+'p')]==[text(p) for p in bb.iter(W+'p')]
+   for p in rr.iter(W+'p'):
+    tt=text(p);pid=p.get(W14+'paraId') or ''
+    if 'Fitch' in tt or 'فيتش' in tt:visible_terms.append((part,pid,tt[:160]))
    count=0
    for p in rr.iter(W+'p'):
     if text(p):
      jc=p.find(W+'pPr/'+W+'jc');assert jc is not None and jc.get(W+'val')=='center';count+=1
    notes[part]=count
- report={'status':'verified','paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'notes_centered':notes,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+ report={'status':'verified','paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'notes_centered':notes,'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()
