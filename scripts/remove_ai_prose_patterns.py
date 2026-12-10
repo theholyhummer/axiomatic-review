@@ -266,17 +266,22 @@ def patch(src:Path,dst:Path,report:Path):
         for key,p in ps.items():
             old=text_of(xml,p)
             if not old:continue
-            # The ethics chapter is generated from a separately audited canonical spec
-            # and its verifier requires exact paragraph identity after generation.
-            if p.ordinal>=ethics_start:
-                continue
             if p.para_id in PROTECTED_PIDS:
                 continue
+            # Explicit contextual rewrites remain authoritative even inside ethics;
+            # two formal rows need them to remove stale metadiscourse without
+            # applying lexical deletion to proof language.
             if p.para_id in FULL:
                 new=FULL[p.para_id]
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
+                continue
+            # Generated ethics prose is checked against its canonical source text
+            # later in the pipeline. Preserve those paraId-bearing paragraphs
+            # exactly. TOC entries have no paraId and may still receive the three
+            # targeted parenthetical cleanups below.
+            if p.ordinal>=ethics_start and p.para_id is not None:
                 continue
             # Proof rows and objection/reply bodies may use inferential connectives functionally.
             # They are cleaned only by an explicit contextual FULL rewrite, never by lexical deletion.
