@@ -238,7 +238,7 @@ def main():
         assert spec.get('chapter_guidance'),('missing chapter guidance')
         expected_footnotes=sum(len(g.get('footnotes',[])) for g in spec.get('chapter_guidance',[]))+sum(len(g.get('footnotes',[])) for c in all_connections for g in c.get('guidance_items',[]))
         assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
-        assert all(47000<=x<47100 for x in guidance_footnotes),guidance_footnotes
+        assert all(32000<=x<32100 for x in guidance_footnotes),guidance_footnotes
     report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),
       'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,
       'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'fitch_tables':fitch_table_total,'objection_bold_paragraphs':objection_bold,
