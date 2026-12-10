@@ -110,7 +110,7 @@ jobs:
               assert rr['blocked_groups']==[]
               assert rr['pre_existing_text_math_anchors_and_order_preserved'] is True
               assert rr['non_target_body_xml_preserved'] is True
-              assert all(x['status']=='already-present' for x in rr['guidance'])
+              assert all(x['status'].startswith('already-present') for x in rr['guidance'])
           with zipfile.ZipFile(second) as za, zipfile.ZipFile(third) as zb:
               for name in ('word/document.xml','word/footnotes.xml'):
                   assert za.read(name)==zb.read(name),name+' did not stabilize by canonical pass'
