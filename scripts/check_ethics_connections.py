@@ -151,7 +151,7 @@ def main():
                 after_proof=[g for g in guidance if g.get('placement')=='after_proof']
                 after_objections=[g for g in guidance if g.get('placement')=='after_objections']
                 assert len(before)+len(after_proof)+len(after_objections)==len(guidance),(n,'unsupported guidance placement')
-                claims_heading=conn.get('claims_heading','المطالب الاصلية المحفوظة')
+                claims_heading=conn.get('claims_heading','المطالب')
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 definition_heading=conn.get('definitions_heading','التعريفات')
                 ordered=[g['title'] for g in before]+[claims_heading,materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
@@ -163,12 +163,13 @@ def main():
                 for h in ({claims_heading,materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
-                status_label={'proved':'مبرهن','proved_summary':'خلاصة مبرهنة','partial':'مبرهن جزئيا','open':'مفتوح','unclassified':'غير مصنف'}
                 claims=conn.get('preserved_claims',[])
                 assert claims,(n,'missing preserved original claims')
+                forbidden_review_labels=('[مبرهن]','[خلاصة مبرهنة]','[مبرهن جزئيا]','[مفتوح]','[غير مصنف]')
+                assert all(label not in text for label in forbidden_review_labels for text in bt),(n,'review-status label leaked into book text')
                 for q in claims:
                     assert q.get('status') in {'proved','proved_summary','partial','open'},(n,q.get('number'),'invalid claim status',q.get('status'))
-                    rendered=f"مطلب {str(q['number']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))} [{status_label[q['status']]}] {q['text']} — {q['note']}"
+                    rendered=f"مطلب {str(q['number']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))} {q['text']}"
                     assert bt.count(rendered)==1,(n,'preserved claim',q['number'])
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
                 for d in conn['definitions']:assert bt.count(d)==1,(n,'definition',d)

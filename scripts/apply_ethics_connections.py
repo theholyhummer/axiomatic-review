@@ -161,13 +161,11 @@ def main():
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
                 before_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'before_materials')
-                claims_heading=conn.get('claims_heading','المطالب الاصلية المحفوظة')
+                claims_heading=conn.get('claims_heading','المطالب')
                 ch=add(prefix+':claims:h',claims_heading,'Normal')
                 cpids=[]
-                status_label={'proved':'مبرهن','proved_summary':'خلاصة مبرهنة','partial':'مبرهن جزئيا','open':'مفتوح','unclassified':'غير مصنف'}
                 for i,q in enumerate(conn.get('preserved_claims',[]),1):
-                    label=status_label.get(q.get('status'),'غير مصنف')
-                    rendered=f"مطلب {ar(q['number'])} [{label}] {q['text']} — {q['note']}"
+                    rendered=f"مطلب {ar(q['number'])} {q['text']}"
                     cpids.append(pid(add(f'{prefix}:claim:{i}',rendered)))
                 materials_heading=conn.get('materials_heading','المواد السابقة')
                 ah=add(prefix+':materials:h',materials_heading,'Normal')

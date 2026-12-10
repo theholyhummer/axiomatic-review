@@ -61,7 +61,7 @@ jobs:
             'word_bytes':doc.stat().st_size,
             'ethics':ethics,
             'formal_scope':scope,
-            'claim_status_model':'preserved original claims rendered verbatim with proved partial or open status',
+            'claim_status_model':'preserved original claims rendered verbatim without review-state labels or audit notes',
             'chapter_axioms':0,
             'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
           }
