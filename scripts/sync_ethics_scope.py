@@ -18,6 +18,7 @@ def group_ids(row):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     data=json.loads(a.ethics_report.read_text(encoding='utf-8'));rows=data['scope_rows']
+    spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     numbers=[r['connection'] for r in rows];assert numbers==list(range(47,55)),numbers
     lines=[];seen=set();declarations={}
     for row in rows:
@@ -39,7 +40,7 @@ def main():
     else:new=old.rstrip()+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'
     SCOPE.write_text(new,encoding='utf-8')
     result={'status':'synced','connections':len(numbers),'connection_numbers':numbers,'scope_lines':len(lines),
-      'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':'derived_connections_from_exact_prior_steps_no_chapter_postulates_with_c50_blocker',
+      'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'declarations':declarations}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
