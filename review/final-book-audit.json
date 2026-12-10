@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "08ae642ac6d9699dc6917d966b4d28a85686c582559cc9af87763d7a348bf254",
-  "word_bytes": 24052119,
+  "word_sha256": "4f220ce452448f701a0742ab1b9e5a522b698055584d070e8b5b41f968c289dd",
+  "word_bytes": 24057198,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -32,14 +32,14 @@
     "fitch_restored": true,
     "math_objects_exact": 168,
     "body_page": "A4",
-    "sha256": "8a236b31c82a30a7ad48312e3b2af60508d2d1ffd68e43fd89f15c290db83842"
+    "sha256": "a263ba857bb775dc71ac2fd961217bfbd52c725d27d001f4b97eccc905c77a9d"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 878,
     "baseline_tables": 878,
     "body_geometry": "preclassic",
-    "sha256": "d1a5c168470d15490054b209fe3c50045bcb6f9fa27f007d8f17ee0182a02b57"
+    "sha256": "6d7583048906d00c7fdef438e353de16832a511cd9695d636ea81ef1f496b1da"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -54,10 +54,11 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 290,
+    "proof_steps": 304,
     "materials": 50,
     "definitions": 63,
     "objections": 129,
+    "preserved_claims": 32,
     "fitch_scopes": 14,
     "fitch_rows": 89,
     "fitch_tables": 14,
@@ -84,9 +85,21 @@
       {
         "connection": 50,
         "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+      },
+      {
+        "connection": 49,
+        "text": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50"
+      },
+      {
+        "connection": 51,
+        "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
+      },
+      {
+        "connection": 52,
+        "text": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
       }
     ],
-    "sha256": "08ae642ac6d9699dc6917d966b4d28a85686c582559cc9af87763d7a348bf254"
+    "sha256": "4f220ce452448f701a0742ab1b9e5a522b698055584d070e8b5b41f968c289dd"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -101,22 +114,37 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 720,
-    "declarations_checked": 50,
+    "mapped_para_ids": 774,
+    "declarations_checked": 57,
     "chapter_axioms": 0,
-    "semantic_basis": "prior materials with exact step-level citations; C50 remains blocked at the individual constitutive differentiator and no local bridge is counted as proof",
+    "semantic_basis": "prior materials with exact step-level citations and preserved original claims; C49 C51 C52 carry explicit claim-level partial/open statuses after closing the direct-presence and bare-source subclaims and C50 remains blocked at the individual constitutive differentiator",
     "open_connections": {
-      "50": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+      "50": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد",
+      "49": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50",
+      "51": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50",
+      "52": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
     },
-    "doctrine_status": "formal declarations checked; C50 diagnostic blocker reported explicitly without positive local-axiom closure"
+    "doctrine_status": "formal declarations checked against claim-level status; no partial or conditional theorem is promoted to an unrestricted original claim"
   },
   "ethics_open_issues": [
     {
       "connection": 50,
       "text": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد"
+    },
+    {
+      "connection": 49,
+      "text": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50"
+    },
+    {
+      "connection": 51,
+      "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
+    },
+    {
+      "connection": 52,
+      "text": "اغلقت دعاوى عدم تولد الوجوب من المصادر المسماة بذاتها ويبقى استيفاء حصر المصادر في المطلب 67 ومن ثم العموم النهائي في 72 محتاجين الى برهان مستقل"
     }
   ],
-  "ethics_doctrine_basis": "connections use exact prior-step support and supported local definitions; C50 remains blocked at the individual constitutive differentiator and is represented only by diagnostic and conditional formal declarations; no chapter postulates",
+  "ethics_doctrine_basis": "original ethics claims are rendered with claim-level status and exact prior-step support; C49 C51 C52 expose partial claims and C50 remains blocked at the individual constitutive differentiator; no chapter postulates",
   "connection_guidance_split": {
     "status": "verified_selective_dynamic_guidance",
     "canonical_connections": [
@@ -185,7 +213,7 @@
       "45": "تمهيد في مراتب الزمان",
       "46": "إشارة - توضيح"
     },
-    "sha256": "1d3f8b83c5c284f0c637b049d0646669ea3a85b2c559e83f0f4e36379aaaff92"
+    "sha256": "f04d784d3f428b96971945f85e9a4c18a2c5d692c55e68e512e6e8ec3226aa9a"
   },
   "intro_discourse": {
     "matched": 257,
@@ -201,15 +229,15 @@
     "styled_elements": 18,
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
-    "sha256": "08ae642ac6d9699dc6917d966b4d28a85686c582559cc9af87763d7a348bf254"
+    "sha256": "4f220ce452448f701a0742ab1b9e5a522b698055584d070e8b5b41f968c289dd"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 48452,
-    "body_paragraphs": 25398,
+    "centered_paragraphs": 48506,
+    "body_paragraphs": 25452,
     "title_paragraphs": 647,
     "intro_old_large_overrides_removed": 0,
     "fitch_table_text_paragraphs_normalized": 11062,
-    "inline_fitch_rows_visible": 3286,
+    "inline_fitch_rows_visible": 3300,
     "status": "normalized",
     "body_font": "Lotus Light",
     "body_size_pt": 14,
@@ -219,7 +247,7 @@
       "word/footnotes.xml": 75,
       "word/endnotes.xml": 0
     },
-    "sha256": "3104b9ad1f220a23dbe68c4060c7d6cb9f18600753be64aac7c67a472608772e"
+    "sha256": "2dd80d45588df115f6ac4b0aed1df46fdb9eba46848515020faa82219ba418d9"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -231,12 +259,12 @@
     "traditional_arabic_direct_runs": 0,
     "intro_large_body_overrides": 0,
     "fitch_table_text_paragraphs": 11062,
-    "inline_fitch_right_rails": 3286,
+    "inline_fitch_right_rails": 3300,
     "notes_centered": {
       "word/footnotes.xml": 75,
       "word/endnotes.xml": 0
     },
-    "sha256": "08ae642ac6d9699dc6917d966b4d28a85686c582559cc9af87763d7a348bf254"
+    "sha256": "4f220ce452448f701a0742ab1b9e5a522b698055584d070e8b5b41f968c289dd"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -245,7 +273,7 @@
     "intro_large_body_overrides": 0,
     "table_geometry_preserved": 944,
     "fitch_table_text_paragraphs": 11062,
-    "inline_fitch_right_rails": 3286,
+    "inline_fitch_right_rails": 3300,
     "detailed_toc_entries": 187,
     "visual_hierarchy": {
       "H3": 51,
@@ -268,7 +296,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24052119
+    "word_bytes": 24057198
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -289,7 +317,7 @@
     "mixed_size_paragraphs": 0,
     "intro_body_uniform": true,
     "fitch_table_text_paragraphs": 11062,
-    "inline_fitch_right_rails": 3286,
+    "inline_fitch_right_rails": 3300,
     "page_number_field": "PAGE complex field"
   },
   "prose_polish": {
@@ -307,7 +335,7 @@
   },
   "prose_variation": {
     "status": "verified",
-    "paragraphs": 26062,
+    "paragraphs": 26116,
     "legacy_chapter25_template_hits": 0,
     "legacy_cross_scope_template_hits": 0,
     "chapter25_opening_distribution": {
