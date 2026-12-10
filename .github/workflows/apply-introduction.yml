@@ -67,7 +67,7 @@ jobs:
           for k in ('220B465D','2DE3C97F','3CFBC4BD','04C65026','2B721E1B','71FDBBD8','000CC95A','095EE405','185E5887','49FE65F5','50ED6031','7797A281'):
               assert ps[k]==polish[k],k
           assert 'نفيس' not in ps['76E60004']
-          assert 'العلموية' in ps['76E60006'] and 'الوصل ٣٥' in ps['76E60006']
+          assert 'العلموية' in ps['76E60006'] and 'الوصل ٤٦' in ps['76E60006']
           print('Verified requested introduction flow anchors:',15)
           PY
 
