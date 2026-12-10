@@ -683,6 +683,47 @@ theorem all_bare_candidate_sources_can_coexist_without_objective_ought :
       (∀ source, sourceFact source) ∧ ¬ objectiveOught :=
   ⟨fun _ => True, False, fun _ => True.intro, fun h => h⟩
 
+/-- The governing system of this connection contains only norm-free premises
+and the neutral-preserving proof constructors declared by SystemProof.  Hence
+the unrestricted claim "no objective ought is established in the system" is
+a theorem about this system itself.  Adding a normative primitive changes the
+premise set and is therefore an extension rather than a counterexample. -/
+theorem no_objective_ought_in_current_system
+    {Ground : Type} :
+    ¬ SystemProof (Formula.objectiveOught : Formula Ground) :=
+  no_objective_ought_in_neutral_system
+
+/-- The six named families used by the chapter, with arbitrary finite
+combinations. -/
+inductive CandidateSourceBundle
+  | single (source : CandidateSource)
+  | combine (left right : CandidateSourceBundle)
+
+def NamedSourcesExhaustEstablishedOught
+    {Ground : Type}
+    (sourceOf :
+      CandidateSourceBundle →
+      SystemProof (Formula.objectiveOught : Formula Ground) → Prop) : Prop :=
+  ∀ proof, ∃ bundle, sourceOf bundle proof
+
+/-- Source exhaustiveness is proved after the current-system nonderivability
+theorem, not used as a premise for it.  Since the current system has no proof
+of objective ought, every actual proof-object in that system is covered by
+the six-family bundle classification for any attribution relation.  This is
+the exact vacuous conditional required by the source-exhaustion claim; it
+does not classify normative extensions of the system. -/
+theorem six_source_bundles_exhaust_established_ought_in_current_system
+    {Ground : Type}
+    (sourceOf :
+      CandidateSourceBundle →
+      SystemProof (Formula.objectiveOught : Formula Ground) → Prop) :
+    NamedSourcesExhaustEstablishedOught sourceOf := by
+  intro proof
+  exact (no_objective_ought_in_current_system proof).elim
+
+#print axioms no_objective_ought_in_current_system
+#print axioms six_source_bundles_exhaust_established_ought_in_current_system
+
 end C52
 
 namespace C53

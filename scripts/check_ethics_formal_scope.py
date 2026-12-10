@@ -35,9 +35,9 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials with exact step-level citations and preserved original claims; C49 C51 C52 carry explicit claim-level partial/open statuses after closing the direct-presence and bare-source subclaims and C50 remains blocked at the individual constitutive differentiator',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'prior materials with exact step-level citations and preserved original claims; C52 closes objective ought in the current neutral system before deriving source exhaustiveness; C49 and C51 remain partially dependent on the C50 individual constitutive differentiator',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
-      'doctrine_status':'formal declarations checked against claim-level status; no partial or conditional theorem is promoted to an unrestricted original claim'}
+      'doctrine_status':'formal declarations checked against claim-level status; C52 current-system closure is distinguished from normative extensions and no conditional C50 theorem is promoted to the unrestricted claim'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()

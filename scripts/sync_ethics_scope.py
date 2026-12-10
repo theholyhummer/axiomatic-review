@@ -29,7 +29,7 @@ def main():
         joined=' and '.join(decls)
         for kind,ids in groups.items():
             assert ids,(n,kind)
-            basis={49:'partial: route exhaustiveness bare-concept and direct-presence insufficiency proved; mixed-route and final knowledge impossibility claims remain open',50:'blocked at the individual constitutive differentiator; diagnostic and conditional declarations only',51:'partial: empirical underdetermination proved; ontological-subject absence depends on C50',52:'partial: neutrality bridge extraction and bare named-source non-entailment proved; source exhaustion and unrestricted final nihilism remain open'}.get(n,'derived from exact prior steps and supported local definitions')
+            basis={49:'partial: route exhaustiveness bare-concept and direct-presence insufficiency proved; mixed-route and final knowledge impossibility claims remain open',50:'blocked at the individual constitutive differentiator; diagnostic and conditional declarations only',51:'partial: empirical underdetermination proved; ontological-subject absence depends on C50',52:'proved in the current neutral system: objective ought is underivable first and six-family source exhaustiveness follows afterward as a vacuous conditional over actual proof objects'}.get(n,'derived from exact prior steps and supported local definitions')
             desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')

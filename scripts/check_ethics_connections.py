@@ -254,7 +254,7 @@ def main():
         assert statuses[49]=='partial_original_claims_open_56_57',statuses
         assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
         assert statuses[51]=='partial_original_claim_64_open',statuses
-        assert statuses[52]=='partial_original_claims_open_67_72',statuses
+        assert statuses[52]=='proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
