@@ -58,6 +58,7 @@ on:
       - 'scripts/check_intro_references.py'
       - 'scripts/check_final_prose_variation.py'
       - 'scripts/repair_chapter25_governing.py'
+      - 'scripts/apply_chapter25_full_closure.py'
       - 'scripts/apply_cross_scope_objection_refs.py'
       - 'scripts/repair_ooxml_schema_order.py'
 permissions:
