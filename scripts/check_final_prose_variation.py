@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
+from audit_ai_prose import COMPILED
 
 DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
@@ -16,7 +17,7 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 LEGACY_CH25='الجواب: يفرض الاعتراض'
 LEGACY_XSCOPE='والجواب هناك جار هنا من الجهة نفسها؛ لأن مادة الاعتراض والانتقال الذي يدفعها متطابقان.'
 REDUCTIO='هذا هو فرض الخلف لنقيض المطلوب'
-OPENINGS=('حاصل','مفاد','تقرير','صورة')
+TEMPLATED_ANSWER_OPENINGS=('حاصل','مفاد','تقرير','صورة')
 
 def para_text(p):
     return ''.join((t.text or '') for t in p.iter(W+'t')).strip()
@@ -28,7 +29,8 @@ def check(docx:Path,report:Path):
     paras=[p for p in paras if p]
     joined='\n'.join(paras)
 
-    opening_counts={k:joined.count(f'الجواب: {k} الاعتراض') for k in OPENINGS}
+    opening_counts={k:joined.count(f'الجواب: {k} الاعتراض') for k in TEMPLATED_ANSWER_OPENINGS}
+    ai_pattern_counts={cat:sum(len(rg.findall(joined)) for rg in regs) for cat,regs in COMPILED.items()}
     legacy_ch25=joined.count(LEGACY_CH25)
     legacy_xscope=joined.count(LEGACY_XSCOPE)
     reductio=joined.count(REDUCTIO)
@@ -52,8 +54,8 @@ def check(docx:Path,report:Path):
 
     assert legacy_ch25==0,legacy_ch25
     assert legacy_xscope==0,legacy_xscope
-    assert all(opening_counts[k]>0 for k in OPENINGS),opening_counts
-    assert max(opening_counts.values())<=90,opening_counts
+    assert all(v==0 for v in opening_counts.values()),opening_counts
+    assert all(v==0 for v in ai_pattern_counts.values()),ai_pattern_counts
     assert max_repeat<=25,(max_repeat,top[:5])
 
     result={
@@ -61,11 +63,12 @@ def check(docx:Path,report:Path):
       'paragraphs':len(paras),
       'legacy_chapter25_template_hits':legacy_ch25,
       'legacy_cross_scope_template_hits':legacy_xscope,
-      'chapter25_opening_distribution':opening_counts,
+      'removed_templated_answer_openings':opening_counts,
+      'ai_discourse_pattern_hits':ai_pattern_counts,
       'formal_reductio_marker_hits_retained':reductio,
       'max_nonformal_long_sentence_repeat':max_repeat,
       'top_nonformal_long_sentence_repetitions':top,
-      'policy':'vary explanatory prose while retaining formal proof markers citations anchors and claim content'
+      'policy':'remove recurrent AI-like discourse framing while retaining formal proof markers citations anchors and claim content'
     }
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
