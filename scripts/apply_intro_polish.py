@@ -8,10 +8,11 @@ from xml.etree import ElementTree as ET
 import json,re
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 from apply_verified_edits import source_paragraphs
+from apply_canonical_book_numbering import norm_label,ar
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
 REF_PATTERNS=[
-    re.compile(r'\bقبلي\s+(?:حجية\s+المنطق|الانتقال|[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)\b'),
+    re.compile(r'\bقبلي\s+(?:حجية\s+المنطق|الانتقال|(?:ناقص\s*)?[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)\b'),
     re.compile(r'\b(?:القضية|قضية)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?\b'),
     re.compile(r'\b(?:الوصل|وصل)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?\b'),
     re.compile(r'\b(?:الوصلان|الوصلين)\s+[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?(?:\s*(?:و|،)\s*[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)*'),
@@ -23,10 +24,45 @@ def has_reference(s):
     return any(r.search(s) for r in REF_PATTERNS)
 def canonicalize_old_intro(s):
     s=(s or '').strip()
-    for rg in REF_PATTERNS:s=rg.sub('',s)
-    s=re.sub(r'\(\s*(?:؛|،|,|و|ثم|او|أو)?\s*\)','',s)
+    mapping=json.loads((ROOT/'review/book-renumbering-map.json').read_text(encoding='utf-8'))
+    full=[
+      ('preliminary',re.compile(r'قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)')),
+      ('proposition',re.compile(r'(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)')),
+      ('connection',re.compile(r'(?:الوصل|وصل)\s*(?:/\s*(?:المبرهنة|المبرهنه|مبرهنة|مبرهنه)\s*)?(?P<label>[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)')),
+      ('dialectical_obligation',re.compile(r'(?:إلزام|الزام|الإلزام|الالزام)\s*(?P<label>[0-9٠-٩۰-۹]+)')),
+    ]
+    for kind,rg in full:
+        mp=mapping['series'][kind]
+        def repl(m,mp=mp):
+            old=norm_label(m.group('label'))
+            if old not in mp:return m.group(0)
+            a,b=m.span('label');a-=m.start();b-=m.start()
+            return m.group(0)[:a]+ar(mp[old])+m.group(0)[b:]
+        s=rg.sub(repl,s)
+    pn=r'(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]?[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)'
+    sep=r'(?:\s*(?:و|أو|او|إلى|الى|حتى|[-–—]|،|,)\s*)'
+    numrg=re.compile(r'ناقص\s*[0-9٠-٩۰-۹]+|(?<![0-9٠-٩۰-۹])[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?')
+    for kind,rg in [
+      ('connection',re.compile(rf'(?:الوصول|الوصلين|الوصلان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)')),
+      ('proposition',re.compile(rf'(?:القضايا|قضايا|القضيتين|القضيتان)\s+(?:من\s+)?(?P<body>{pn}(?:{sep}{pn})+)')),
+    ]:
+        mp=mapping['series'][kind]
+        def repl_plural(m,mp=mp):
+            body=m.group('body');out=[];pos=0
+            for nm in numrg.finditer(body):
+                out.append(body[pos:nm.start()])
+                old=norm_label(nm.group())
+                out.append(ar(mp[old]) if old in mp else nm.group())
+                pos=nm.end()
+            out.append(body[pos:])
+            a,b=m.span('body');a-=m.start();b-=m.start()
+            return m.group(0)[:a]+''.join(out)+m.group(0)[b:]
+        s=rg.sub(repl_plural,s)
+    s=re.sub(r'(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])',
+             lambda m:('الباب ' if m.group().startswith('الباب') else 'باب ')+'الثالث',s)
+    s=re.sub(r'(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])',
+             lambda m:('الباب ' if m.group().startswith('الباب') else 'باب ')+'الرابع',s)
     s=re.sub(r'\s+([،؛:.؟])',r'\1',s)
-    s=re.sub(r'([،؛])\s*([،؛])',r'\1',s)
     s=re.sub(r'\s{2,}',' ',s)
     return s.strip()
 def words(s):
@@ -61,6 +97,10 @@ def patch(path):
     payload=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
     assert payload.get('scope')=='intro',payload.get('scope')
     data=payload['records']
+    reference_plan=json.loads((ROOT/'review/intro-reference-plan.json').read_text(encoding='utf-8'))
+    assert reference_plan.get('scope')=='intro_reference_plan'
+    plan_by_id={r['id']:r for r in reference_plan['records']}
+    assert set(plan_by_id)=={r['id'] for r in data}
     ids={r['id'] for r in data}
     candidates={r['para_id']:r['new_text'] for r in json.loads((ROOT/'review/intro-word-candidates.json').read_text(encoding='utf-8'))}
     with ZipFile(path) as z:old=z.read(DOC)
@@ -73,7 +113,7 @@ def patch(path):
     loc=source_paragraphs(old,ids);changes=[];skipped=[];expected={};novel_sentence_count=0
     math='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
     for r in data:
-        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),r.get('text',''));novel_sentence_count+=added
+        k=r['id'];p=prior[k];t=plain(p);new,added=merge_old_and_current(r.get('source',''),plan_by_id[k].get('text',''));novel_sentence_count+=added
         if t==new:expected[k]=new;continue
         if list(p.iter(math+'oMath')) or list(p.iter(W+'fldChar')) or list(p.iter(W+'instrText')):
             skipped.append((k,'math or field'));continue
@@ -111,8 +151,9 @@ def patch(path):
         'retained':skipped,
         'paragraph_splitting':False,
         'paragraph_reordering':False,
-        'style':'original introduction merged with nonredundant current discourse and canonical current references',
-        'old_source_preserved_except_legacy_references':True,
+        'style':'original introduction merged with independently frozen canonical reference plan',
+        'old_source_references_canonicalized_before_merge':True,
+        'reference_plan':'review/intro-reference-plan.json',
         'current_novel_sentences_appended':novel_sentence_count,
         'para_ids_preserved':True,
         'footnotes_bookmarks_fields_preserved':True
