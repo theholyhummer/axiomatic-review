@@ -18,7 +18,7 @@ PARAS=ROOT/'data/paragraphs.jsonl'
 MAP={'9':13,'10':14,'11':15,'12':16,'12.4':17,'12.5':18,'13':19,'14':20,'14.5':21,'14.7':22,'15':23,'16':24,'17':25,'18':26,'19':27,'20':28,'21':29,'21.5':30,'22':31,'23':32,'24':33,'25':34,'26':35,'27':36,'27.5':37,'28':38,'29':39,'30':40,'31':41,'31.5':42,'32':43,'33':44,'34':45,'35':46}
 
 def fixed_pid(key):
-    return hashlib.sha256(key.encode('utf-8')).hexdigest()[:8].upper()
+    return f'{int(hashlib.sha256(key.encode("utf-8")).hexdigest()[:8],16)&0x7FFFFFFF:08X}'
 
 def source_boundaries():
     sections=[json.loads(x) for x in SECTIONS.read_text(encoding='utf-8').splitlines() if x.strip()]
@@ -123,7 +123,7 @@ def main():
         # Remove prior native guidance notes from this pass.
         for old in list(fnroot.findall(W+'footnote')):
             oid=int(old.get(W+'id'))
-            if 47100<=oid<47200:fnroot.remove(old)
+            if (47100<=oid<47200) or (32100<=oid<32200):fnroot.remove(old)
         # Remove old patterned guidance and any previous selective guidance.
         generated={fixed_pid(f'connection-guidance:{n}:h') for n in range(13,47)}
         for item in manifest['items']:
@@ -140,7 +140,7 @@ def main():
             for i,x in enumerate(body):
                 if any(p.get(W14+'paraId')==value for p in x.iter(W+'p')):return i
             raise ValueError(('missing boundary',value))
-        next_note=47100;records=[];footnotes=[]
+        next_note=32100;records=[];footnotes=[]
         for legacy,canonical in MAP.items():
             item=selected.get(canonical);_,hi=bounds[legacy]
             if item is None:
@@ -155,7 +155,7 @@ def main():
                 bp=make_para_like(body_template,ppid,value,False);body.insert(at,bp);at+=1;ids[ppid]=bp;ppids.append(ppid)
                 for fi,ft in enumerate(item.get('footnotes',[]),1):
                     if int(ft.get('paragraph',0))!=pi:continue
-                    assert next_note<47200
+                    assert next_note<32200
                     npid=fixed_pid(f'connection-guidance:{canonical}:note:{pi}:{fi}');assert npid not in used;used.add(npid)
                     add_footnote_ref(bp,next_note);fnroot.append(make_footnote(next_note,npid,ft['text']))
                     footnotes.append({'id':next_note,'para_id':npid,'anchor_pid':ppid,'canonical':canonical,'text':ft['text']});next_note+=1
