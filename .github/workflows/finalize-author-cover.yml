@@ -315,7 +315,7 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':ethics.get('proof_audit_blockers',[]),
-            'ethics_doctrine_basis':'connections use exact prior-step support and render every preserved original claim with its proof status; C49 C51 C52 expose partial/open claims and C50 remains blocked at the individual constitutive differentiator; no chapter postulates',
+            'ethics_doctrine_basis':'connections use exact prior-step support and supported local definitions; C50 remains blocked at the individual constitutive differentiator and is represented only by diagnostic and conditional formal declarations; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'inner_title':json.load(open('/tmp/final-book/inner-title-final-verification.json',encoding='utf-8')),
@@ -375,7 +375,7 @@ jobs:
 
 اعيد بناء باب الاخلاق في الوصول 47 الى54 من المصدر الحاكم مع احالات جزئيه الى الخطوات والمبرهنات والتعريفات السابقه بدل الاحاله العامه الى الوصل عند استعمال بعض برهانه وربط كل تعريف محلي بمادته السابقه وحذف التكرار في خريطه الوصول القديمه
 
-حفظت المطالب الاصليه لكل وصل حرفيا داخل الباب مع حاله برهانيه لكل مطلب ولم يعد العنوان المدمج يخفي دعوى اقوى منه وحفظ الوصل 50 دعواه الاصليه لا يوجد عقل اخر غير مركز الحكم الفردي من غير جعل وحده الحامل او وحده تمام الوعي اصلا محليا وتبقى الصورنه تشخيصيه وشرطيه عند المميز القوامي الفردي
+حفظ الوصل 50 دعواه الاصليه لا يوجد عقل اخر غير مركز الحكم الفردي وحذفت كل محاوله سابقه تجعل وحده الحامل او وحده تمام الوعي اصلا محليا لانها لا تشتق من المواد السابقه وتبقى الصورنه الحاليه تشخيصيه وشرطيه عند المميز القوامي الفردي
 
 اعيد بناء الوصل 54 كتخصيص للمفاضله الاداتيه المثبته في 53 مع استعمال فصل الجسر المعياري في 52 وتدخل العوامل الخارجيه بقدر اثرها المثبت في النتائج او المفاضله من غير دعوى اقصويه زائده ومن غير توقف على C50
 
