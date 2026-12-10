@@ -9,6 +9,7 @@ import json,re
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 from apply_verified_edits import source_paragraphs
 from apply_canonical_book_numbering import norm_label,ar
+from check_intro_references import references as intro_references
 ROOT=Path(__file__).resolve().parents[1]
 def compact(s):return re.sub(r'\s+','',s)
 REF_PATTERNS=[
@@ -58,10 +59,11 @@ def canonicalize_old_intro(s):
             a,b=m.span('body');a-=m.start();b-=m.start()
             return m.group(0)[:a]+''.join(out)+m.group(0)[b:]
         s=rg.sub(repl_plural,s)
-    s=re.sub(r'(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])',
-             lambda m:('الباب ' if m.group().startswith('الباب') else 'باب ')+'الثالث',s)
+    # Advance the old chapter 3 before mapping historical chapter 2.5 so the new 3 is not remapped twice.
     s=re.sub(r'(?:الباب|باب)\s+(?:الثالث|٣|3)(?![0-9٠-٩])',
              lambda m:('الباب ' if m.group().startswith('الباب') else 'باب ')+'الرابع',s)
+    s=re.sub(r'(?:الباب|باب)\s+(?:الثاني\s+ونصف|[٢2]\s*ونصف|[٢2]\s*[.,٫]\s*[٥5])',
+             lambda m:('الباب ' if m.group().startswith('الباب') else 'باب ')+'الثالث',s)
     s=re.sub(r'\s+([،؛:.؟])',r'\1',s)
     s=re.sub(r'\s{2,}',' ',s)
     return s.strip()
@@ -88,9 +90,20 @@ def merge_old_and_current(old,current):
     current=(current or '').strip()
     if not old:return current,0
     novel=[]
+    working=old
+    present=intro_references(old)
     for x in sentences(current):
-        if has_reference(x) or not redundant_sentence(x,old):
+        xrefs=intro_references(x)
+        if xrefs:
+            missing=xrefs-present
+            if missing:
+                novel.append(x)
+                working+=' '+x
+                present+=xrefs
+            continue
+        if not redundant_sentence(x,working):
             novel.append(x)
+            working+=' '+x
     return (old if not novel else old+' '+' '.join(novel)),len(novel)
 def patch(path):
     path=Path(path)
