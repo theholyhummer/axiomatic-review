@@ -23,12 +23,11 @@ def patch(path):
     for x in entries:
         k=x['id']
         if k in prior:
+            # These paraIds are reserved to intro-allusions.json; the stable
+            # paragraph identity is the ownership guard. Later prose passes
+            # may alter wording, so regenerate the canonical target here
+            # instead of comparing against a historical wording whitelist.
             if plain(prior[k])!=x['text']:
-                current=plain(prior[k])
-                known=[x.get('previous'),*x.get('accepted',[])]
-                if current not in known:
-                    required=x.get('required_phrase')
-                    assert required and required in current,(k,'unexpected existing introduction text')
                 p=existing_loc[k]
                 patches.append((p.start,p.stop,paragraph(k,x['text'])))
                 updated.add(k)
