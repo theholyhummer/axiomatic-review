@@ -501,14 +501,14 @@ def first_three_formulaic_cleanup(text):
     new=re.sub(r'\bفينتج'+marks+r'\s+نفي\s+الامتناع', 'يتحقق نفي الامتناع', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+ثبوت\s+', 'يتحقق ', new)
     # Formulaic meta-conclusions are replaced by the asserted relation itself.
-    new=re.sub(r'(?<!\\w)(?:وبذلك|وعليه|لذلك|لهذا|ومن ثم)\\s+يثبت\\s+', 'يثبت ', new)
-    new=re.sub(r'(?<!\\w)وهذا\\s+يثبت\\s+', 'يثبت ', new)
-    new=re.sub(r'(?<!\\w)وهذا\\s+ينفي\\s+', 'ينفي ', new)
-    new=re.sub(r'(?<!\\w)ومن\\s+هنا\\s+يتبين\\s+', 'يتبين ', new)
-    new=re.sub(r'(?<!\\w)وبهذا\\s+يتضح\\s+', 'يتضح ', new)
-    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+المحال\\b', 'وقع المحال', new)
-    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+التناقض\\b', 'وقع التناقض', new)
-    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+الدور\\b', 'وقع الدور', new)
+    new=re.sub(r'(?<!\w)(?:وبذلك|وعليه|لذلك|لهذا|ومن ثم)\s+يثبت\s+', 'يثبت ', new)
+    new=re.sub(r'(?<!\w)وهذا\s+يثبت\s+', 'يثبت ', new)
+    new=re.sub(r'(?<!\w)وهذا\s+ينفي\s+', 'ينفي ', new)
+    new=re.sub(r'(?<!\w)ومن\s+هنا\s+يتبين\s+', 'يتبين ', new)
+    new=re.sub(r'(?<!\w)وبهذا\s+يتضح\s+', 'يتضح ', new)
+    new=re.sub(r'(?<!\w)فلزم'+marks+r'\s+المحال\b', 'وقع المحال', new)
+    new=re.sub(r'(?<!\w)فلزم'+marks+r'\s+التناقض\b', 'وقع التناقض', new)
+    new=re.sub(r'(?<!\w)فلزم'+marks+r'\s+الدور\b', 'وقع الدور', new)
     return new
 
 def internal_status_cleanup(text):
