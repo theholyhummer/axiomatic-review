@@ -225,7 +225,7 @@ def main():
                     assert all(support_token.search(x) for x in conn['materials']),(n,'material lacks prior support citation')
                     starred=[x for x in conn['definitions'] if re.match(r'^ت[٠-٩]+\* ',x)]
                     assert all(support_token.search(x) for x in starred),(n,'starred definition lacks prior support',[x for x in starred if not support_token.search(x)])
-                    boilerplate=('اثبات الاعتماد ان هذه المادة تستعمل بالقدر المثبت','اثبات سلامة الحد ان هذا حد اسمي محافظ')
+                    boilerplate=('اثبات الاعتماد ان هذه المادة تستعمل بالقدر المثبت','اثبات سلامة الحد')
                     assert not any(b in x for b in boilerplate for x in conn['materials']+conn['definitions']),(n,'repetitive proof certificate returned')
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'material source parentheses')
                     for definition in conn['definitions']:
