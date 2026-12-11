@@ -7,7 +7,8 @@ import json,re,argparse
 
 from apply_canonical_book_numbering import norm_label,ar
 
-from apply_chapter25_full_closure import OPENING, CORE, P5_WRONG_CONTEXT
+from apply_chapter25_full_closure import OPENING, CORE
+from repair_chapter25_governing import removed_index
 from remove_ai_prose_patterns import TEXT_SUBS, TRANSITIONS
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,7 +18,6 @@ DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 BORDERS=('top','left','bottom','right','insideH','insideV','start','end')
-REMOVED_RANGE=(14647,14950)
 RANGES=[
  (12896,13391,'محل الحكم قيد السبق المتبادل'),
  (13392,13799,'محل الحكم مساواة الثبوت العلاقي'),
@@ -111,9 +111,9 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
     cleanup_by_pid={r['para_id']:r for r in (cleanup or {}).get('records',[]) if r.get('para_id')}
     rows=[json.loads(x) for x in DATA.read_text(encoding='utf-8').splitlines() if x]
     source={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424 and o.get('part')=='word/document.xml'
-            and not (P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1])}
-    removed={o['index']:o for o in rows if P5_WRONG_CONTEXT[0]<=o.get('index',0)<=P5_WRONG_CONTEXT[1]
-             and o.get('part')=='word/document.xml'}
+            and not removed_index(o.get('index',0))}
+    removed={o['index']:o for o in rows if 12848<=o.get('index',0)<=15424
+             and removed_index(o.get('index',0)) and o.get('part')=='word/document.xml'}
     with ZipFile(path) as z:
         root=E.fromstring(z.read(DOC))
     by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
@@ -131,7 +131,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
             raise AssertionError((n,pid,k,current[max(0,k-80):k+160],expected_value[max(0,k-80):k+160]))
 
     objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
-    assert len(objections)==307,len(objections)
+    assert len(objections)==220,len(objections)
     local=duplicate_refs=0
     failures=[]
     for o in objections:
@@ -143,14 +143,14 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
         else:
             failures.append((o['index'],o['para_id'],t[:220]))
     assert not failures,failures[:20]
-    assert local+duplicate_refs==307
+    assert local+duplicate_refs==220
 
     wrong_context_absent=[]
     for n,o in removed.items():
         if o.get('para_id') in by:
             wrong_context_absent.append((n,o.get('para_id'),txt(by[o.get('para_id')])[:120]))
     assert not wrong_context_absent,wrong_context_absent[:20]
-    assert len(removed)==304,len(removed)
+    assert len(removed)==617,len(removed)
 
     # Formal scope must cover every objection and every core target.
     scope=SCOPE.read_text(encoding='utf-8')
