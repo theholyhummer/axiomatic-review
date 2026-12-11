@@ -340,8 +340,8 @@ def main():
       'ontological_solipsism':spec['ontological_solipsism_status'],
       'objective_moral_status':spec['objective_moral_nihilism_status'],
       'practical_egoism':spec['practical_egoism_status'],
+      'original_claim_blockers':spec.get('proof_audit_blockers',[]),
       'book_facing_blockers':spec.get('book_facing_blockers',[]),
-      'review_only_original_claim_gaps':spec.get('review_only_original_claim_gaps',spec.get('proof_audit_blockers',[])),
       'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
