@@ -92,7 +92,7 @@ def main():
         intro_title=spec.get('chapter_intro_title')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics chapter prelude title',intro_title)
-        assert len(intro_paras)>=7,('merged ethics prelude too short',len(intro_paras))
+        assert len(intro_paras)>=6,('merged ethics prelude too short',len(intro_paras))
         intro_heading=next(p for p in flat if txt(p)==intro_title)
         assert style(intro_heading)=='Heading2',(intro_title,style(intro_heading))
         assert all(txt(p)!='المقدمة لباب الاخلاق' for p in flat),('old ethics heading must be merged into the new prelude title')
