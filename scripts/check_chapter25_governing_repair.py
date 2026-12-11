@@ -61,6 +61,8 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
     # Chapter-three prose is a mandatory gate as well as a logical gate.
     chapter_text=[]
     for n,row in source.items():
+        if not (12848<=n<=15424) or REMOVED[0]<=n<=REMOVED[1]:
+            continue
         pid=row["para_id"]
         if pid in by:
             chapter_text.append((n,pid,txt(by[pid])))
