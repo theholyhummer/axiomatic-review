@@ -2083,7 +2083,9 @@
             "WaslFasl.EthicsDerivedConnections.C52.each_bare_candidate_source_can_hold_without_objective_ought",
             "WaslFasl.EthicsDerivedConnections.C52.all_bare_candidate_sources_can_coexist_without_objective_ought",
             "WaslFasl.EthicsDerivedConnections.C52.no_objective_ought_in_current_system",
-            "WaslFasl.EthicsDerivedConnections.C52.six_source_bundles_exhaust_established_ought_in_current_system"
+            "WaslFasl.EthicsDerivedConnections.C52.six_source_bundles_exhaust_established_ought_in_current_system",
+            "WaslFasl.EthicsDerivedConnections.C52.six_named_families_do_not_exhaust_arbitrary_source_space",
+            "WaslFasl.EthicsDerivedConnections.C52.neutral_system_does_not_cover_arbitrary_normative_extensions"
           ],
           "old_connections": [
             66,
@@ -2130,7 +2132,7 @@
               "title": "في حصر مصادر الإلزام الموضوعي",
               "text": "نثبت في هذا الوصل الدعوى الآتية: مصادر الإلزام الموضوعي مستوفاة في الجهات الست المبينة في م٨ وتركيباتها.",
               "status": "partial",
-              "note": "حصر موارد الاثبات الفعلية داخل SystemProof يصدق بعد انتفاء تلك الموارد ولا يثبت استيفاء الجهات الست لجميع مصادر الالزام الموضوعي الممكنة"
+              "note": "الجهات الست لا تستوفى بمجرد التعداد ويثبت six_named_families_do_not_exhaust_arbitrary_source_space امكان مصدر معياري مستقل خارج التقسيم ما لم يثبت جسر تصنيف سابق"
             },
             {
               "number": 68,
@@ -2165,7 +2167,7 @@
               "title": "في نفي الإلزام الأخلاقي الموضوعي",
               "text": "نثبت في هذا الوصل الدعوى الآتية: لا يثبت أي وجوب أخلاقي موضوعي في النسق.",
               "status": "partial",
-              "note": "عدم اشتقاق الوجوب مثبت داخل SystemProof المحايد ولم يثبت ان هذا الحساب يستوعب تمام مقدمات وقواعد النسق الفلسفي الفعلي"
+              "note": "عدم الاشتقاق مثبت داخل SystemProof المحايد ويثبت neutral_system_does_not_cover_arbitrary_normative_extensions ان الحساب لا يستوعب بمجرد تعريفه كل توسعة معيارية ممكنة"
             }
           ]
         },
@@ -2746,7 +2748,7 @@
     },
     {
       "connection": 52,
-      "text": "المطلب 67 في استيفاء جميع مصادر الالزام والمطلب 72 بعموم النسق اوسع من مبرهنة المحافظة داخل SystemProof ويحتاجان مادة استيعاب مستقلة"
+      "text": "المطلب 67 يحتاج برهان استيفاء مستقل للجهات الست ويشهد six_named_families_do_not_exhaust_arbitrary_source_space بان التعداد وحده لا يستوفي فضاء المصدر المعياري والمطلب 72 يحتاج برهان مطابقة SystemProof لتمام النسق ويشهد neutral_system_does_not_cover_arbitrary_normative_extensions بان الحساب المحايد لا يغطي كل توسعه معيارية بمجرد تعريفه"
     }
   ],
   "chapter_intro_title": "تمهيد باب الاخلاق",
