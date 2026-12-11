@@ -80,7 +80,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add --             edits/approved.json edits/r2-reviewed.docx             review/chapter25-full-closure.md review/chapter25-full-closure-verification.json             review/chapter25-governing-repair-verification.json             review/chapter25-final-gate-verification.json             review/chapter25-governing-repair-lean.txt             review/CONTINUATION.md review/REVISION-PLAN.md review/accepted-edits.md             review/proof-steps.tsv review/scope-inventory.tsv
+          git add --             edits/approved.json edits/r2-reviewed.docx             review/chapter25-full-closure.md review/chapter25-full-closure-verification.json             review/chapter25-governing-repair-verification.json             review/chapter25-final-gate-verification.json             review/chapter25-governing-repair-lean.txt             review/CONTINUATION.md review/REVISION-PLAN.md review/accepted-edits.md             review/proof-steps.tsv review/scope-inventory.tsv formal/scope.tsv review/chapter25-full-closure-scope.tsv
           if git diff --cached --quiet; then
             echo "No generated changes."
             exit 0
