@@ -7,6 +7,10 @@ on:
     paths:
       - 'scripts/audit_material_foundation.py'
       - 'scripts/audit_starred_definition_foundation.py'
+      - 'scripts/repair_unproved_materials.py'
+      - 'review/material-foundation-repair.json'
+      - 'scripts/repair_unproved_starred_definitions.py'
+      - 'review/starred-definition-foundation-repair.json'
       - '.github/workflows/audit-foundation-gaps.yml'
 permissions:
   contents: read
@@ -19,12 +23,14 @@ jobs:
         run: |
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y python3-lxml
-      - name: Audit current reviewed Word
+      - name: Repair and audit current reviewed Word
         run: |
           set -euo pipefail
           mkdir -p /tmp/foundation-audit
-          python3 scripts/audit_starred_definition_foundation.py edits/r2-reviewed.docx --report /tmp/foundation-audit/starred-definitions.json
-          python3 scripts/audit_material_foundation.py edits/r2-reviewed.docx --report /tmp/foundation-audit/materials.json
+          python3 scripts/repair_unproved_materials.py edits/r2-reviewed.docx /tmp/foundation-audit/materials-repaired.docx --report /tmp/foundation-audit/material-repair.json
+          python3 scripts/repair_unproved_starred_definitions.py /tmp/foundation-audit/materials-repaired.docx /tmp/foundation-audit/founded.docx --report /tmp/foundation-audit/starred-definition-repair.json
+          python3 scripts/audit_starred_definition_foundation.py /tmp/foundation-audit/founded.docx --report /tmp/foundation-audit/starred-definitions.json --fail-on-unproved
+          python3 scripts/audit_material_foundation.py /tmp/foundation-audit/founded.docx --report /tmp/foundation-audit/materials.json --fail-on-unproved
       - uses: actions/upload-artifact@v4
         with:
           name: foundation-audit
