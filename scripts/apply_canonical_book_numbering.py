@@ -678,15 +678,28 @@ def main():
         for part in {k[0] for k in clean}:
             roots[part]=E.fromstring(src.read(part),E.XMLParser(remove_blank_text=False,huge_tree=True,resolve_entities=False))
         locator_nodes={}
+        paraid_nodes={}
         for part,root in roots.items():
             prefix=Path(part).stem
-            locator_nodes.update({(part,f"{prefix}:{i:05d}"):p for i,p in enumerate(root.iter(W+"p"),1)})
+            for i,pnode in enumerate(root.iter(W+"p"),1):
+                locator_nodes[(part,f"{prefix}:{i:05d}")]=pnode
+                pid=pnode.get(W14+"paraId")
+                if pid:
+                    paraid_nodes[(part,pid)]=pnode
         for key,items in clean.items():
-            p=locator_nodes[key]
+            row=para[key[1]]
+            pid=row.get("para_id")
+            # Corpus locators may intentionally skip tagged decorative carriers.
+            # Prefer the stable Word paraId so later layout layers cannot shift
+            # a semantic heading onto a different physical paragraph.
+            p=paraid_nodes.get((key[0],pid)) if pid else None
+            if p is None:
+                p=locator_nodes[key]
+            assert visible_text(p)==row["text"],(key,pid,row["text"][:180],visible_text(p)[:180],"corpus-to-word-anchor")
             # offsets are from the original current corpus; descending order preserves them.
             for a,b,repl,reason,old in items:
                 now=visible_text(p)
-                assert now[a:b]==old,(key,a,b,old,now[a:b],reason)
+                assert now[a:b]==old,(key,pid,a,b,old,now[a:b],reason)
                 replace_span(p,a,b,repl)
         args.output.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(args.output,"w") as out:
