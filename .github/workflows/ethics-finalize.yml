@@ -10,6 +10,7 @@ on:
       - 'formal/ZZZEthicsDerivedConnections.lean'
       - 'scripts/apply_ethics_connections.py'
       - 'scripts/check_ethics_connections.py'
+      - 'scripts/check_ethics_prose.py'
       - 'scripts/sync_ethics_scope.py'
       - 'scripts/check_ethics_formal_scope.py'
 permissions:
@@ -35,19 +36,22 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/ethics-final
-          python3 -m py_compile scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/repair_ooxml_schema_order.py
+          python3 -m py_compile scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/check_ethics_prose.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/repair_ooxml_schema_order.py
           python3 scripts/apply_ethics_connections.py edits/r2-reviewed.docx /tmp/ethics-final/r2-ethics.docx --report /tmp/ethics-final/ethics-application.json
           python3 scripts/check_ethics_connections.py /tmp/ethics-final/r2-ethics.docx --report /tmp/ethics-final/ethics-verification.json
+          python3 scripts/check_ethics_prose.py /tmp/ethics-final/r2-ethics.docx --report /tmp/ethics-final/ethics-prose-verification.json
           python3 scripts/sync_ethics_scope.py /tmp/ethics-final/ethics-application.json --report /tmp/ethics-final/ethics-scope-sync.json
           python3 scripts/check_ethics_formal_scope.py /tmp/ethics-final/ethics-application.json --report /tmp/ethics-final/ethics-formal-scope-verification.json
           python3 scripts/repair_ooxml_schema_order.py /tmp/ethics-final/r2-ethics.docx /tmp/ethics-final/r2-reviewed.docx --report /tmp/ethics-final/word-openxml-repair.json
           python3 scripts/check_ethics_connections.py /tmp/ethics-final/r2-reviewed.docx --report /tmp/ethics-final/ethics-verification-final.json
+          python3 scripts/check_ethics_prose.py /tmp/ethics-final/r2-reviewed.docx --report /tmp/ethics-final/ethics-prose-verification-final.json
       - name: Commit verified ethics Word
         run: |
           set -euo pipefail
           cp /tmp/ethics-final/r2-reviewed.docx edits/r2-reviewed.docx
           cp /tmp/ethics-final/ethics-verification-final.json review/ethics-connections-verification.json
           cp /tmp/ethics-final/ethics-formal-scope-verification.json review/ethics-formal-scope-verification.json
+          cp /tmp/ethics-final/ethics-prose-verification-final.json review/ethics-prose-verification.json
           cp /tmp/ethics-final/word-openxml-repair.json review/word-openxml-repair.json
           python3 - <<'PY'
           import hashlib,json
@@ -61,7 +65,7 @@ jobs:
             'word_bytes':doc.stat().st_size,
             'ethics':ethics,
             'formal_scope':scope,
-            'claim_status_model':'preserved original claims rendered verbatim without review-state labels or audit notes',
+            'claim_status_model':'original claim ledger and proof-status metadata retained only in review files and excluded from book-facing Word prose',
             'chapter_axioms':0,
             'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
           }
@@ -70,7 +74,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/word-openxml-repair.json review/ethics-final-audit.json
+          git add edits/r2-reviewed.docx formal/scope.tsv review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/ethics-prose-verification.json review/word-openxml-repair.json review/ethics-final-audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Finalize audited ethics chapter Word"
             for attempt in 1 2 3; do
