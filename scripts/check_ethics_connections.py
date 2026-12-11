@@ -286,7 +286,7 @@ def main():
         assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
         assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
         assert claim_status[(52,67)]=='partial' and claim_status[(52,72)]=='partial',claim_status
-        forbidden_proof_stamps=('فثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','وبذلك','وعليه')
+        forbidden_proof_stamps=('فثبت','فيثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','ويثبت بذلك','وبذلك','وعليه','وبالمثل')
         proof_text=' '.join(row['text'] for c in all_connections for row in c.get('proof',[]))
         assert not any(x in proof_text for x in forbidden_proof_stamps),('formulaic proof stamp returned',[x for x in forbidden_proof_stamps if x in proof_text])
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
