@@ -18,6 +18,7 @@ def main():
  assert r.get('nested_linear_count')==1,(r.get('nested_linear_count'),1)
  assert r.get('division_text_repair_count')==5,r.get('division_text_repair_count')
  assert {x['pid'] for x in r.get('division_text_repairs',[])}=={'1021C73C','2DC8EE83','05089C6F','111F77C0','09FB1899'}
+ assert r.get('page_break_before_divisions')==['2ADEE208']
  expected_tail={20:3,21:2,22:1,23:0,24:1}
  got_tail={n:sum(1 for x in r['formatted'] if x.get('proposition')==n) for n in expected_tail}
  assert got_tail==expected_tail,(got_tail,expected_tail)
@@ -33,6 +34,9 @@ def main():
  assert counts['PropositionExhaustiveDivision']==r['formatted_count'],counts
  assert counts['PropositionDivisionConnector']==r['formatted_count']+merges,counts
  assert counts['PropositionDivisionBranchProof']==2*r['formatted_count'],counts
+ guard=next((p for p in root.iter(W+'p') if p.get(PID)=='2ADEE208'),None)
+ assert guard is not None
+ assert guard.find(W+'pPr/'+W+'pageBreakBefore') is not None
  ids={p.get(PID) for p in root.iter(W+'p') if p.get(PID)}
  needed={x['pid'] for x in r['formatted']}|{x['pid'] for x in r['skipped']}|{x['pid'] for x in r.get('nested_linear',[])}
  assert not(needed-ids),sorted(needed-ids)

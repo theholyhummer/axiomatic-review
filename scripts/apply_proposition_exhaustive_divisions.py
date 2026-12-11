@@ -17,6 +17,7 @@ TEXT_REPAIRS={
  '111F77C0':'٢٤ ينحصر فحص فرض ٢٣ في الجهتين اللتين يثبت بهما ادعاء المنشئية هنا: جهة تعيين كيفية أخذ الموضوع في الذهن وجهة إحداث قوام الموضوع أو وجوده العيني. فإن أريد الأول اختبر بما ثبت في ٢٢ وإن أريد الثاني اختبر تغير القوام والوجود مع ثبات فعل الاعتبار. ولا تكون جهة ثالثة داخلة في هذا الحصر لأنها إن لم تتعلق بتعيين الأخذ ولا بإحداث القوام أو الوجود لم تكن مصداقا لدعوى المنشئية المفروضة في ٢٣ (٢٢ و٢٣ ت٢).',
  '09FB1899':'6 ينحصر الحكم في 1 من جهة امتناع السلب في أن يتضمن ربطا بين س والوجود أو أن يسلب عنه هذا الربط. وهذان نقيضان في عين الحكم والجهة فلا ثالث بينهما بم2 ولو فرض خارج عنهما لزم سلب النقيضين وهو خلف بم1.'
 }
+PAGE_BREAK_BEFORE={'2ADEE208'}
 MANUAL={
  '2615DAB4':(11,14,None),
  '7FA3F794':(37,38,None),
@@ -118,6 +119,19 @@ def rows(t):
   if not cs:continue
   out.append({'tr':tr,'n':row_number(tr),'text':row_text(tr),'pid':row_pid(tr),'depth':max(0,len(cs)-2),'opening':'bottom' in edges(cs[-1])})
  return out
+def apply_page_guards(root):
+ guarded=[]
+ bypid={p.get(PID):p for p in root.iter(W+'p') if p.get(PID)}
+ for pid in PAGE_BREAK_BEFORE:
+  p=bypid.get(pid)
+  if p is None:raise ValueError('missing page guard anchor '+pid)
+  pr=p.find(W+'pPr')
+  if pr is None:
+   pr=E.Element(W+'pPr');p.insert(0,pr)
+  if pr.find(W+'pageBreakBefore') is None:sub(pr,'pageBreakBefore')
+  guarded.append(pid)
+ return guarded
+
 def apply_text_repairs(root):
  changed=[]
  bypid={p.get(PID):p for p in root.iter(W+'p') if p.get(PID)}
@@ -274,7 +288,7 @@ def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.g
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);page_guards=apply_page_guards(root);before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'page_break_before_divisions':page_guards,'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
   for unit,t in tables:
    rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
    while True:
