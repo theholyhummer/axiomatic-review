@@ -18,6 +18,11 @@ MANUAL={
  '38D49714':(16,17,19),
  '2B9511C0':(63,64,None),
  '4F00D3A8':(23,25,None),
+ '226BB4C3':(17,18,19),
+ '2ADEE208':(39,40,41),
+ '1021C73C':(46,47,48),
+ '2DC8EE83':(7,10,None),
+ '111F77C0':(25,27,28),
 }
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
@@ -211,21 +216,30 @@ def strip_existing(root):
    for off,br in enumerate(out):t.insert(idx+off,br)
    restored+=1
  return restored
+def proposition_number(s):
+ m=re.fullmatch(r'القضية\s+([0-9٠-٩۰-۹]+)',s.strip())
+ return int(m.group(1).translate(DIG)) if m else None
 def chapter_tables(root):
- body=root.find(W+'body');kids=list(body);start=end=None
- for i,ch in enumerate(kids):
-  if ch.tag!=W+'p':continue
-  s=txt(ch).strip()
-  if re.fullmatch(r'القضية\s+[٠0]',s):start=i
-  if start is not None and re.fullmatch(r'القضية\s+(?:٢٥|25)',s):end=i;break
- if start is None or end is None:raise ValueError('proposition 0..24 boundaries not found')
- return [ch for ch in kids[start:end] if ch.tag==W+'tbl' and cap(ch)=='MainFitchContinuous']
+ body=root.find(W+'body');out=[];active=False;current=None
+ for ch in list(body):
+  if ch.tag==W+'p':
+   q=proposition_number(txt(ch))
+   if q is not None:
+    if q==0:active=True
+    if active and q==25:break
+    if active:current=q
+   continue
+  if active and current is not None and ch.tag==W+'tbl' and cap(ch)=='MainFitchContinuous':
+   out.append((current,ch))
+ if not out or out[0][0]!=0 or max(q for q,t in out)!=24:
+  raise ValueError('proposition 0..24 boundaries not found')
+ return out
 def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
   root=E.fromstring(z.read('word/document.xml'));before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
-  for t in tables:
+  for unit,t in tables:
    rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
    while True:
     rs=rows(t);found=None
@@ -234,13 +248,13 @@ def main():
      if r['n'] is None or not explicit_candidate(r):continue
      st=structure(rs,pi)
      if st is None:
-      report['skipped'].append({'pid':r['pid'],'step':r['n'],'reason':'no_verified_two_branch_geometry','text':r['text']});continue
+      report['skipped'].append({'proposition':unit,'pid':r['pid'],'step':r['n'],'reason':'no_verified_two_branch_geometry','text':r['text']});continue
      found=(pi,st);break
     if found is None:break
     pi,st=found;r=rs[pi];special=branch_row(t,rs,pi,st,width);target=rs[st['a']]['tr'];idx=t.index(target)
     for x in rs[st['a']:st['e']]:t.remove(x['tr'])
     t.insert(idx,special)
-    report['formatted'].append({'pid':r['pid'],'step':r['n'],'kind':st['kind'],'merge':st['merge'],'branch1_first':rs[st['a']]['n'],'branch2_first':rs[st['b']]['n'],'common_step':rs[st['e']]['n'] if st['e']<len(rs) else None,'text':r['text']})
+    report['formatted'].append({'proposition':unit,'pid':r['pid'],'step':r['n'],'kind':st['kind'],'merge':st['merge'],'branch1_first':rs[st['a']]['n'],'branch2_first':rs[st['b']]['n'],'common_step':rs[st['e']]['n'] if st['e']<len(rs) else None,'text':r['text']})
     nr=rows(t);cursor=next(i for i,x in enumerate(nr) if x['tr'] is special)+1
   formatted_pids={x['pid'] for x in report['formatted']}
   nested=[]
@@ -256,6 +270,6 @@ def main():
   with ZipFile(a.output,'w') as out:
    for info in z.infolist():out.writestr(copy(info),xml if info.filename=='word/document.xml' else z.read(info.filename))
  with ZipFile(a.output) as z:assert z.testzip() is None
- report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['proposition_20_24_counts']={str(n):sum(1 for x in report['formatted'] if x.get('proposition')==n) for n in range(20,25)};report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps({k:v for k,v in report.items() if k not in ('formatted','skipped')},ensure_ascii=False))
 if __name__=='__main__':main()

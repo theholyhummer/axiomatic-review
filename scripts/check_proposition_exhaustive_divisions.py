@@ -13,9 +13,15 @@ def main():
  r=json.loads(a.report.read_text(encoding='utf-8'))
  assert r['range']=='proposition-0-through-24'
  assert r['proof_tables']==120,(r['proof_tables'],120)
- assert r['formatted_count']==48,(r['formatted_count'],48)
+ assert r['formatted_count']==53,(r['formatted_count'],53)
  assert r['skipped_count']==17,(r['skipped_count'],17)
  assert r.get('nested_linear_count')==1,(r.get('nested_linear_count'),1)
+ expected_tail={20:3,21:2,22:1,23:0,24:1}
+ got_tail={n:sum(1 for x in r['formatted'] if x.get('proposition')==n) for n in expected_tail}
+ assert got_tail==expected_tail,(got_tail,expected_tail)
+ required_tail={'226BB4C3','2ADEE208','1021C73C','2DC8EE83','05089C6F','111F77C0','09FB1899'}
+ assert {x['pid'] for x in r['formatted'] if x.get('proposition') in expected_tail}==required_tail
+ assert r.get('proposition_20_24_counts')=={str(k):v for k,v in expected_tail.items()}
  assert r['visible_text_and_paraids_preserved'] is True
  with ZipFile(a.word) as z:
   assert z.testzip() is None
