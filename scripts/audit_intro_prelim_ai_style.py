@@ -112,7 +112,7 @@ def audit(docx:Path,report:Path,fail_on_hits:bool):
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
-    for rec in records[:120]:
+    for rec in records:
         print(json.dumps(rec,ensure_ascii=False))
     if fail_on_hits and records:
         raise SystemExit(2)
