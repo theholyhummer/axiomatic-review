@@ -1,6 +1,6 @@
 name: Apply exact author cover and final book gates
 # final refresh after ethics claim closures
-# rerun after Qabli 4 canonical numbering sync
+# canonical numbering is now normalized before cover and verified byte-stable after cover
 on:
   workflow_dispatch:
   push:
@@ -195,6 +195,11 @@ jobs:
           python3 scripts/audit_ai_prose.py /tmp/final-book/r2-ai-clean.docx --report /tmp/final-book/post-clean-ai-prose-audit.json
           python3 scripts/repair_unproved_materials.py /tmp/final-book/r2-ai-clean.docx /tmp/final-book/r2-material-founded.docx --report /tmp/final-book/material-foundation-repair.json
           python3 scripts/repair_unproved_starred_definitions.py /tmp/final-book/r2-material-founded.docx /tmp/final-book/r2-founded.docx --report /tmp/final-book/starred-definition-foundation-repair.json
+          mkdir -p /tmp/final-book/precover-corpus /tmp/final-book/precover-corpus/dependencies
+          python3 scripts/extract_corpus.py /tmp/final-book/r2-founded.docx /tmp/final-book/precover-corpus
+          python3 scripts/build_dependencies.py --paragraphs /tmp/final-book/precover-corpus/paragraphs.jsonl --units /tmp/final-book/precover-corpus/units.jsonl --output /tmp/final-book/precover-corpus/dependencies
+          python3 scripts/apply_canonical_book_numbering.py /tmp/final-book/r2-founded.docx /tmp/final-book/r2-founded-canonical.docx --corpus /tmp/final-book/precover-corpus --dependencies /tmp/final-book/precover-corpus/dependencies --report /tmp/final-book/canonical-precover.json --map /tmp/final-book/canonical-precover-map.json
+          mv /tmp/final-book/r2-founded-canonical.docx /tmp/final-book/r2-founded.docx
           python3 scripts/audit_material_foundation.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/material-foundation-verification.json --fail-on-unproved
           python3 scripts/audit_starred_definition_foundation.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/starred-definition-foundation-verification.json --fail-on-unproved
           python3 scripts/check_final_prose_variation.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/final-prose-variation-verification.json
