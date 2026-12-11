@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse,json,re
+import argparse,json,re,unicodedata
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
@@ -12,7 +12,7 @@ MAT=re.compile(r'^م([٠-٩0-9]+)\s')
 INLINE=re.compile(r'(?:إثبات\s+الاعتماد|اثبات\s+الاعتماد|إثباته|اثباته|إثباتها|اثباتها|برهانه|بالخلف|لنفرض|هذا\s+هو\s+فرض\s+الخلف|وهذا\s+يخالف|لأن\s+فرض|لان\s+فرض)')
 EXTERNAL=re.compile(
     r'(?:'
-    r'القضية\s*[٠-٩0-9]+|قضية\s*[٠-٩0-9]+|ق[٠-٩0-9]+'
+    r'القضيه\s*(?:[٠-٩0-9]+|صفر)|قضيه\s*(?:[٠-٩0-9]+|صفر)|ق[٠-٩0-9]+'
     r'|الوصل\s*[٠-٩0-9]+|وصل\s*[٠-٩0-9]+'
     r'|قبلي(?:\s+ناقص)?\s*[٠-٩0-9]+'
     r'|الإلزام\s*[٠-٩0-9]+|الالزام\s*[٠-٩0-9]+|إلزام\s*[٠-٩0-9]+'
@@ -22,10 +22,14 @@ EXTERNAL=re.compile(
     r'|النتيجة(?:\s+الجامعة)?'
     r'|تعريف\s*[٠-٩0-9]+'
     r'|(?:المسلمة|المسلّمة|مسلمة)\s*(?:[٠-٩0-9]+|الأولى|الاولى|الثانية|الثالثة|الرابعة)'
-    r'|الباب\s+(?:الأول|الاول|الثاني|الثالث|الرابع)'
+    r'|الباب\s+(?:الاول|الثاني|الثالث|الرابع)'
     r')'
 )
 LOCAL=re.compile(r'(?<!\w)(?:[وف])?([مت])([٠-٩0-9]+)\*?')
+
+def norm(s):
+    s=''.join(c for c in unicodedata.normalize('NFD',s) if unicodedata.category(c)!='Mn')
+    return s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
 
 def text(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
@@ -48,10 +52,11 @@ def main():
         if not m:
             continue
         own=int(arabic_num(m.group(1)))
-        inline=bool(INLINE.search(t))
-        external=bool(EXTERNAL.search(t))
+        ntext=norm(t)
+        inline=bool(INLINE.search(ntext))
+        external=bool(EXTERNAL.search(ntext))
         locals_found=[]
-        for typ,num in LOCAL.findall(t):
+        for typ,num in LOCAL.findall(ntext):
             n=int(arabic_num(num))
             if typ=='م' and n<own:
                 locals_found.append(f'{typ}{n}')
