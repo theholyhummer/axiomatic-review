@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Insert reviewed transition chapter before Qabli 2; retain all prior anchors."""
+"""Insert reviewed Qabli 4 transition chapter before Qabli 5; retain all prior anchors."""
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
@@ -116,7 +116,7 @@ def patch(path):
         assert out.testzip() is None and z.namelist()==out.namelist()
         assert all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
     tmp.replace(path)
-    print('Verified Qabli transition before Qabli 2:',len(expected),'paragraphs;',len(heads),'Heading3 titles; objection Z; independent explanation; preserved prior paragraphs and package parts.')
+    print('Verified Qabli 4 transition before Qabli 5:',len(expected),'paragraphs;',len(heads),'Heading3 titles; objection Z; independent explanation; preserved prior paragraphs and package parts.')
 
 
 def main():
