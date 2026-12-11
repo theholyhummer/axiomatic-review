@@ -387,7 +387,7 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':ethics.get('proof_audit_blockers',[]),
-            'ethics_doctrine_basis':'original chapter-four claims remain governing: C49 C50 and C51 are proved from the center-constitution criterion of claim 52 with raw bearer individuation kept outside the constitutive respect of centerhood; the former raw-tag countermodel fails that criterion; C52 remains partial beyond modeled neutral SystemProof on claims 67 and 72; no chapter postulates',
+            'ethics_doctrine_basis':'original chapter-four claims remain governing: C50 is blocked by the individual constitutive differentiator countermodel; C49 and C51 retain only the claim-level consequences supported independently of that blocker; C52 proves neutrality preservation and bridge extraction but claims 67 and 72 remain partial beyond modeled SystemProof; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'intro_references':json.load(open('/tmp/final-book/intro-reference-verification.json',encoding='utf-8')),
