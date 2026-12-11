@@ -79,6 +79,7 @@ on:
       - 'scripts/check_first_two_chapters_prose.py'
       - 'scripts/audit_intro_prelim_ai_style.py'
       - 'scripts/check_mandatory_ai_prose_gate.py'
+      - 'scripts/check_no_internal_status_prose.py'
       - 'scripts/check_ethics_prose.py'
       - 'scripts/repair_chapter25_governing.py'
       - 'scripts/apply_chapter25_full_closure.py'
@@ -198,12 +199,14 @@ jobs:
           python3 scripts/check_first_two_chapters_prose.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/first-two-chapters-prose-verification.json
           python3 scripts/audit_intro_prelim_ai_style.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/intro-prelim-ai-style-verification.json --fail-on-hits
           python3 scripts/check_ethics_prose.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/ethics-prose-verification.json
+          python3 scripts/check_no_internal_status_prose.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/internal-status-prose-verification.json
           python3 scripts/check_mandatory_ai_prose_gate.py \
             --whole /tmp/final-book/post-clean-ai-prose-audit.json \
             --variation /tmp/final-book/final-prose-variation-verification.json \
             --first-two /tmp/final-book/first-two-chapters-prose-verification.json \
             --intro-prelim /tmp/final-book/intro-prelim-ai-style-verification.json \
             --ethics /tmp/final-book/ethics-prose-verification.json \
+            --internal-status /tmp/final-book/internal-status-prose-verification.json \
             --report /tmp/final-book/mandatory-ai-prose-gate.json
           python3 scripts/check_intro_references.py /tmp/final-book/r2-founded.docx --report /tmp/final-book/intro-reference-verification.json
       - name: Apply exact full page cover
@@ -279,6 +282,7 @@ jobs:
           python3 scripts/check_first_two_chapters_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/first-two-chapters-prose-verification.json
           python3 scripts/audit_intro_prelim_ai_style.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/intro-prelim-ai-style-verification.json --fail-on-hits
           python3 scripts/check_ethics_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/ethics-prose-verification.json
+          python3 scripts/check_no_internal_status_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/internal-status-prose-verification.json
           python3 scripts/check_intro_references.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/intro-reference-verification.json
           python3 scripts/check_inner_title_page.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/inner-title-final-verification.json
           python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-founded.docx --report /tmp/final-book/whole-book-final-verification.json
@@ -397,6 +401,7 @@ jobs:
             'intro_prelim_ai_style':json.load(open('/tmp/final-book/intro-prelim-ai-style-verification.json',encoding='utf-8')),
             'ethics_prose':json.load(open('/tmp/final-book/ethics-prose-verification.json',encoding='utf-8')),
             'mandatory_ai_prose_gate':json.load(open('/tmp/final-book/mandatory-ai-prose-gate.json',encoding='utf-8')),
+            'internal_status_prose':json.load(open('/tmp/final-book/internal-status-prose-verification.json',encoding='utf-8')),
              'material_foundation':json.load(open('/tmp/final-book/material-foundation-verification.json',encoding='utf-8')),
              'starred_definition_foundation':json.load(open('/tmp/final-book/starred-definition-foundation-verification.json',encoding='utf-8')),
             'word_body_font':'Lotus Light',
@@ -455,6 +460,7 @@ jobs:
           cp /tmp/final-book/intro-prelim-ai-style-verification.json review/intro-prelim-ai-style-verification.json
           cp /tmp/final-book/ethics-prose-verification.json review/ethics-prose-verification.json
           cp /tmp/final-book/mandatory-ai-prose-gate.json review/mandatory-ai-prose-gate.json
+          cp /tmp/final-book/internal-status-prose-verification.json review/internal-status-prose-verification.json
           cp /tmp/final-book/post-clean-ai-prose-audit.json review/post-clean-ai-prose-audit.json
           cp /tmp/final-book/material-foundation-repair.json review/material-foundation-repair-verification.json
           cp /tmp/final-book/material-foundation-verification.json review/material-foundation-verification.json
@@ -476,7 +482,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/obligation-guidance-refresh-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-reference-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/ai-prose-cleanup.json review/final-prose-variation-verification.json review/first-two-chapters-prose-verification.json review/intro-prelim-ai-style-verification.json review/ethics-prose-verification.json review/mandatory-ai-prose-gate.json review/post-clean-ai-prose-audit.json review/material-foundation-repair-verification.json review/material-foundation-verification.json review/starred-definition-foundation-repair-verification.json review/starred-definition-foundation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
+          git add edits/r2-reviewed.docx formal/scope.tsv review/user-cover-verification.json review/reference-layout-verification.json review/fitch-restore-verification.json review/wasl-ten-explanatory-fitch-verification.json review/early-fitch-repair-verification.json review/obligation-guidance-refresh-verification.json review/additional-footnotes-verification.json review/ethics-connections-verification.json review/ethics-formal-scope-verification.json review/connection-guidance-split-verification.json review/intro-discourse-verification.json review/intro-reference-verification.json review/intro-polish-verification.json review/inner-title-page-verification.json review/whole-book-normalization.json review/whole-book-normalization-verification.json review/final-render-verification.json review/final-book-audit.json review/typography-preview-verification.json review/prose-polish-application.json review/ai-prose-cleanup.json review/final-prose-variation-verification.json review/first-two-chapters-prose-verification.json review/intro-prelim-ai-style-verification.json review/ethics-prose-verification.json review/mandatory-ai-prose-gate.json review/internal-status-prose-verification.json review/post-clean-ai-prose-audit.json review/material-foundation-repair-verification.json review/material-foundation-verification.json review/starred-definition-foundation-repair-verification.json review/starred-definition-foundation-verification.json review/word-openxml-repair.json review/CONTINUATION.md
           # Some verification scripts refresh tracked audit files in place.
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
