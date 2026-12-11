@@ -73,10 +73,10 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     assert spec.get('chapter_axioms')==[]
-    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51'
+    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
     blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
-    assert blocker_connections=={49,50,51},blocker_connections
+    assert blocker_connections=={49,50,51,52},blocker_connections
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -211,13 +211,16 @@ def main():
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 if n in {47,48,49,50,51,52,53,54}:
-                    assert materials_heading=='المقدمات',(n,'materials heading')
+                    assert materials_heading=='المواد المعتمدة',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered material')
                     assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
-                    assert all('اثبات الاعتماد' in x for x in conn['materials']),(n,'material lacks explicit proved-provenance certificate')
+                    support_token=re.compile(r'(?:القضية|قضية|ق[٠-٩0-9]+|الوصل|وصل|قبلي|المبرهنة|الخطوة|الخطوات|النتيجة|م[٠-٩0-9]+|ت[٠-٩0-9]+)')
+                    assert all(support_token.search(x) for x in conn['materials']),(n,'material lacks prior support citation')
                     starred=[x for x in conn['definitions'] if re.match(r'^ت[٠-٩]+\* ',x)]
-                    assert all('اثبات سلامة الحد' in x for x in starred),(n,'starred definition lacks conservativity proof',[x for x in starred if 'اثبات سلامة الحد' not in x])
+                    assert all(support_token.search(x) for x in starred),(n,'starred definition lacks prior support',[x for x in starred if not support_token.search(x)])
+                    boilerplate=('اثبات الاعتماد ان هذه المادة تستعمل بالقدر المثبت','اثبات سلامة الحد ان هذا حد اسمي محافظ')
+                    assert not any(b in x for b in boilerplate for x in conn['materials']+conn['definitions']),(n,'repetitive proof certificate returned')
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'material source parentheses')
                     for definition in conn['definitions']:
                         assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
@@ -272,10 +275,14 @@ def main():
                     'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
         all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
+        assert claim_status[(49,54)]=='partial' and claim_status[(49,55)]=='partial',claim_status
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
         assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
         assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
-        assert claim_status[(52,67)]=='proved' and claim_status[(52,72)]=='proved',claim_status
+        assert claim_status[(52,67)]=='partial' and claim_status[(52,72)]=='proved',claim_status
+        forbidden_proof_stamps=('فثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','وبذلك','وعليه')
+        proof_text=' '.join(row['text'] for c in all_connections for row in c.get('proof',[]))
+        assert not any(x in proof_text for x in forbidden_proof_stamps),('formulaic proof stamp returned',[x for x in forbidden_proof_stamps if x in proof_text])
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
         assert '٥٤' not in q57.get('note',''),q57.get('note')
         c52=next(c for c in all_connections if c['number']==52)
@@ -295,12 +302,12 @@ def main():
         kant_openings=[' '.join(p.split()[:3]) for p in kant[0].get('paras',[]) if p.strip()]
         assert len(kant_openings)==len(set(kant_openings)),(52,'repeated Kant guidance opening',kant_openings)
         statuses={r['connection']:r['status'] for r in records}
-        proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions','proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion'}
+        proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
-        assert statuses[49]=='partial_original_claims_open_56_57',statuses
+        assert statuses[49]=='partial_original_claims_54_55_56_57_unclosed',statuses
         assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
         assert statuses[51]=='partial_original_claim_64_open',statuses
-        assert statuses[52]=='proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion',statuses
+        assert statuses[52]=='partial_original_claim_67_unclosed',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
