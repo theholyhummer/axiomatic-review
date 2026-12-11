@@ -166,7 +166,8 @@ jobs:
           python3 scripts/check_ethics_formal_scope.py /tmp/final-book/ethics-application.json --report /tmp/final-book/ethics-formal-scope-verification.json
           python3 scripts/split_connection_guidance_13_46.py /tmp/final-book/r2-ethics.docx /tmp/final-book/r2-guidance.docx --report /tmp/final-book/connection-guidance-split.json
           python3 scripts/check_split_connection_guidance_13_46.py /tmp/final-book/r2-guidance.docx --report /tmp/final-book/connection-guidance-split-verification.json
-          python3 scripts/apply_transition_word.py /tmp/final-book/r2-guidance.docx /tmp/final-book/r2-transition.docx --report /tmp/final-book/transition-word-application.json
+          cp /tmp/final-book/r2-guidance.docx /tmp/final-book/r2-transition.docx
+          python3 scripts/apply_transition_word.py /tmp/final-book/r2-transition.docx
           python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-transition.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
           python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-verification.json
           cp /tmp/final-book/r2-classic.docx /tmp/final-book/r2-intro.docx
