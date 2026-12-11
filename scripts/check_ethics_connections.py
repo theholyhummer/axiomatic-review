@@ -73,15 +73,15 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     assert spec.get('chapter_axioms')==[]
-    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_52'
+    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
-    assert spec.get('ontological_solipsism_status')=='proved_from_original_center_constitution_criterion',spec.get('ontological_solipsism_status')
+    assert spec.get('ontological_solipsism_status')=='blocked_by_uneliminated_individual_constitutive_differentiator',spec.get('ontological_solipsism_status')
     assert spec.get('objective_moral_nihilism_status')=='proved_only_for_explicit_neutral_system_original_claim_72_partial',spec.get('objective_moral_nihilism_status')
     blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
-    assert blocker_connections=={52},blocker_connections
-    assert spec.get('chapter_book_status')=='open_on_original_claims_52',spec.get('chapter_book_status')
+    assert blocker_connections=={49,50,51,52},blocker_connections
+    assert spec.get('chapter_book_status')=='open_on_original_claims_49_50_51_52',spec.get('chapter_book_status')
     book_blockers={int(x['connection']) for x in spec.get('book_facing_blockers',[])}
-    assert book_blockers=={52},book_blockers
+    assert book_blockers=={49,50,51,52},book_blockers
     assert 'review_only_original_claim_gaps' not in spec,'original claims cannot be demoted to review-only gaps'
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
@@ -282,9 +282,9 @@ def main():
         all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
         assert claim_status[(49,54)]=='proved' and claim_status[(49,55)]=='proved',claim_status
-        assert claim_status[(49,56)]=='proved' and claim_status[(49,57)]=='proved',claim_status
-        assert claim_status[(50,58)]=='proved' and claim_status[(50,59)]=='proved',claim_status
-        assert claim_status[(51,64)]=='proved' and claim_status[(51,65)]=='proved',claim_status
+        assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
+        assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
+        assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
         assert claim_status[(52,67)]=='partial' and claim_status[(52,72)]=='partial',claim_status
         forbidden_proof_stamps=('فثبت','فيثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','ويثبت بذلك','وبذلك','وعليه','وبالمثل')
         proof_text=' '.join(row['text'] for c in all_connections for row in c.get('proof',[]))
@@ -314,9 +314,9 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
-        assert statuses[49]=='proved_all_original_claims',statuses
-        assert statuses[50]=='proved_from_original_center_constitution_criterion',statuses
-        assert statuses[51]=='proved_all_original_claims_psychology_subject_absent',statuses
+        assert statuses[49]=='partial_original_claims_open_56_57',statuses
+        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
+        assert statuses[51]=='partial_original_claim_64_open',statuses
         assert statuses[52]=='partial_original_claims_67_72_unclosed',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
