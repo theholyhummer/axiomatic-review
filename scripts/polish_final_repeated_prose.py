@@ -106,6 +106,39 @@ def splice(xml,changes):
     pieces.append(xml[end:])
     return b''.join(pieces)
 
+def multi_span_changes(xml,p,replacements):
+    values=[unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
+    full=''.join(values)
+    reps=sorted(replacements,key=lambda x:x[0])
+    last=-1
+    for start,end,replacement in reps:
+        assert 0<=start<=end<=len(full),(p.para_id,start,end,len(full))
+        assert start>=last,(p.para_id,start,last)
+        last=end
+    changes=[]
+    pos=0
+    for (a,b),old in zip(p.runs,values):
+        lo,hi=pos,pos+len(old)
+        pos=hi
+        cursor=lo
+        out=[]
+        for start,end,replacement in reps:
+            if end<=lo or start>=hi:
+                continue
+            if start<lo:
+                cursor=max(cursor,min(hi,end))
+                continue
+            if cursor<start:
+                out.append(full[cursor:start])
+            out.append(replacement)
+            cursor=max(cursor,min(hi,end))
+        if cursor<hi:
+            out.append(full[cursor:hi])
+        new=''.join(out)
+        if new!=old:
+            changes.append((a,b,escape(new).encode('utf-8')))
+    return changes
+
 def structural_signature(xml):
     root=ET.fromstring(xml)
     return {
@@ -174,10 +207,12 @@ def patch(src:Path,dst:Path,report:Path):
         for pid,xs in plans.items():
             p=positions[pid]
             current=''.join(unescape(document[a:b].decode('utf-8')) for a,b in p.runs)
-            for start,end,replacement,kind,head in sorted(xs,key=lambda x:x[0],reverse=True):
+            logical=[]
+            for start,end,replacement,kind,head in sorted(xs,key=lambda x:x[0]):
                 if kind=='chapter25':
                     assert current[:start].strip()==head,(pid,current[:start],head)
-                changes.extend(span_changes(document,p,start,end,replacement))
+                logical.append((start,end,replacement))
+            changes.extend(multi_span_changes(document,p,logical))
 
         revised=splice(document,changes)
         after_sig=structural_signature(revised)
