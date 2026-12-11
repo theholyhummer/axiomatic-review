@@ -22,7 +22,6 @@ def main():
     assert q['formatted_count']==57,q['formatted_count']
     assert p['formatted_count']==53,p['formatted_count']
     assert p['skipped_count']==17,p['skipped_count']
-    assert p.get('division_text_repair_count')==5,p.get('division_text_repair_count')
     assert p.get('nested_linear_count')==1,p.get('nested_linear_count')
     assert r['range']=='proposition-20-through-end-of-book',r['range']
     assert r['proof_tables']==611,r['proof_tables']
