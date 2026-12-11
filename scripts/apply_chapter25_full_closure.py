@@ -226,7 +226,7 @@ def patch(path=REVIEWED):
                 claim=objection_claim(head)
                 reply=answer_for(KEY_SCOPE[key],claim,o["index"])
                 plans[o["para_id"]]={"ordinal":o["index"],"new":head+" "+reply,"kind":"chapter25_objection"}
-    style_marker=re.compile(r"(?<!\\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\\s+ان)?|فيترتب)(?=\\s|[،,:؛.)])|(?:يثبت|تثبت)[^.؟!\\n]{0,180}?(?:ولا|فلا|لكن\\s+لا|ولكن\\s+لا)\\s+(?:يثبت|تثبت)")
+    style_marker=re.compile(r"(?<!\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\s+ان)?|فيترتب)(?=\s|[،,:؛.)])|(?:يثبت|تثبت)[^.؟!\n]{0,180}?(?:ولا|فلا|لكن\s+لا|ولكن\s+لا)\s+(?:يثبت|تثبت)")
     for o in rows:
         n=o.get("index",0); pid=o.get("para_id")
         if not (12848<=n<=15424) or P5_WRONG_CONTEXT[0]<=n<=P5_WRONG_CONTEXT[1] or pid in plans:
