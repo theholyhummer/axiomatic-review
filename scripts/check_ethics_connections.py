@@ -284,6 +284,13 @@ def main():
         assert {'ض','ظ'}<=set(c52_obj),(52,'missing Kant/pragmatic objections')
         assert 'العقل العملي' in c52_obj['ض']['text'] and '٢٥–٣١' in c52_obj['ض']['reply'],(52,'practical reason objection drift')
         assert 'تناقض أدائي' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
+        kant_units=kant[0].get('paras',[])+[c52_obj['ض']['text'],c52_obj['ض']['reply'],c52_obj['ظ']['text'],c52_obj['ظ']['reply']]
+        kant_text=' '.join(kant_units)
+        ai_stamps=('لذلك','وبذلك','ومن ثم','وعليه','ولهذا','ومن هنا','والحاصل','بعبارة أخرى','بمعنى آخر','في هذا السياق','تجدر الإشارة','في نهاية المطاف','يخضع للتقسيم نفسه','فيبقى أقصى ما ينتج')
+        assert not any(x in kant_text for x in ai_stamps),(52,'AI-style transition stamp returned',[x for x in ai_stamps if x in kant_text])
+        assert not re.search(r'(?:ليس|لا)\\s+[^،.؛]{0,80}\\s+(?:بل|وإنما)',kant_text),(52,'contrastive AI-style template returned')
+        kant_openings=[' '.join(p.split()[:3]) for p in kant[0].get('paras',[]) if p.strip()]
+        assert len(kant_openings)==len(set(kant_openings)),(52,'repeated Kant guidance opening',kant_openings)
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions','proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
