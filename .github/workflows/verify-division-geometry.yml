@@ -1,0 +1,32 @@
+name: Verify exhaustive division geometry
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'edits/r2-reviewed.docx'
+      - 'review/qabli-exhaustive-division-verification.json'
+      - 'review/proposition-exhaustive-division-verification.json'
+      - 'scripts/check_division_geometry.py'
+      - 'scripts/normalize_book_layout.py'
+      - 'scripts/normalize_whole_book_centered.py'
+      - 'scripts/repair_early_fitch.py'
+      - 'scripts/continuous_fitch.py'
+      - '.github/workflows/verify-division-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Install XML dependency
+        run: python3 -m pip install --disable-pip-version-check lxml
+      - name: Verify Qabli and proposition native Word divisions
+        run: |
+          set -euo pipefail
+          python3 scripts/check_division_geometry.py edits/r2-reviewed.docx --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json
