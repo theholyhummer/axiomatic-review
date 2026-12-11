@@ -1,0 +1,30 @@
+{
+  "status": "clean_after_contextual_rewrite",
+  "scope": "ethics_connection_52_kant_guidance_and_two_objections",
+  "guidance_id": "kant-normativity-bridge-critique",
+  "scanned_units": 10,
+  "rewritten_units": 10,
+  "removed_pattern_classes": [
+    "repetitive_conditional_cadence",
+    "stock_transition_stamps",
+    "balanced_contrast_framing",
+    "generic_meta_conclusion",
+    "repeated_explanatory_scaffolding"
+  ],
+  "post_rewrite_hits": {
+    "stock_transition_stamps": 0,
+    "contrastive_templates": 0,
+    "stock_meta_phrases": 0,
+    "balanced_proves_does_not_prove": 0,
+    "duplicate_three_word_openings": 0
+  },
+  "preserved": [
+    "C52 claim force",
+    "local support references",
+    "after_proof placement",
+    "objections ض and ظ",
+    "Kant practical-reason objection",
+    "transcendental-pragmatic performative-contradiction objection"
+  ],
+  "note": "This is a style-pattern audit, not an authorship detector. It records template-like prose features targeted by the project policy."
+}
