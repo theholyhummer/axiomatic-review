@@ -215,6 +215,9 @@ def main():
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered material')
                     assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
+                    assert all('اثبات الاعتماد' in x for x in conn['materials']),(n,'material lacks explicit proved-provenance certificate')
+                    starred=[x for x in conn['definitions'] if re.match(r'^ت[٠-٩]+\* ',x)]
+                    assert all('اثبات سلامة الحد' in x for x in starred),(n,'starred definition lacks conservativity proof',[x for x in starred if 'اثبات سلامة الحد' not in x])
                     assert all(x.rstrip().endswith(')') and balanced_parentheses(x) for x in conn['materials']),(n,'material source parentheses')
                     for definition in conn['definitions']:
                         assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition must carry prior support',definition)
