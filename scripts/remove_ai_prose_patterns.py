@@ -325,6 +325,25 @@ def first_two_formulaic_cleanup(text):
     new=re.sub(r'\bفيلزم'+marks+r'\s+سقوط'+marks+r'\s+', 'يسقط ', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+وجود'+marks+r'\s+لحظة', 'توجد لحظة', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+من\s+', 'يقتضي ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تبديل\s+', 'يتبدل ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+[اإأ]لتباس\s+', 'يقع التباس ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+اجتماع\s+النقيضين', 'يقع اجتماع النقيضين', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+جمع\s+النقيضين', 'يقع جمع النقيضين', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+ثبوت\s+المحال', 'يقع المحال', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+دور\b', 'يقع دور', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+انقلاب\s+', 'ينقلب ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+نفي\s+ما\s+ثبت', 'ينقض ما ثبت', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تعدد\s+الهيولى\s+الأولى', 'تتعدد الهيولى الأولى', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تعدد\s+موضوعها', 'تتعدد موضوعاتها', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+فعلية\s+تامة', 'تقتضي فعلية تامة', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+شرطية\s+بلا\s+توقف', 'تصير الشرطية بلا توقف', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تعلق\s+بلا\s+متعلق', 'يصير التعلق بلا متعلق', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+صورة\s+إدراكية\s+بلا\s+ثبوت\s+إدراكي', 'تصير الصورة الإدراكية بلا ثبوت إدراكي', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+طلب\s+حد\s+لما\s+لا\s+يطلب', 'يطلب حد لما لا يطلب', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+استعداد\s+إلى\s+حاصل', 'يصير الاستعداد متعلقا بحاصل', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+وجود\s+قبل\s+الوجود', 'ينتهي الفرض إلى وجود قبل الوجود', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+بطلان\s+ظهور', 'تنحصر النتيجة بين بطلان ظهور', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تعقل\s+وتحقق\s+من\s+حيثية\s+واحدة', 'تتحد جهتا التعقل والتحقق', new)
 
     # Contradiction closures: state the two incompatible sides instead of using a stock stamp.
     token=re.compile(r'\bفيلزم'+marks+r'(?=\s)')
@@ -332,10 +351,14 @@ def first_two_formulaic_cleanup(text):
         tail=m.string[m.end():m.end()+420]
         n=re.sub(r'[\u0610-\u061A\u064B-\u065F\u0670]','',tail)
         n=n.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').strip()
+        if n.startswith('ان '):
+            return 'يقتضي'
         conflict_markers=(
             ' ولا ','وسلب','وعدم','ونفي','وارتفاع','وغير ','ورفع','واستحالة',
             'وسقوط','مع فرض عدم','مع فرض نفي','مع سلب','وباق','ولا ثبوت',
-            'وخفض','وينفي','وسلبه','وسلبها','وعدمها','وعدمه'
+            'وخفض','وينفي','وسلبه','وسلبها','وعدمها','وعدمه','وثبوت','واثبات',
+            'وانتفا','وخارج','ومرفوع','وحكم','ويستحيل','وحاصل','وليست','مع عدم',
+            'في الشقين اجتماع','في الشقّين اجتماع','تجمع النقيضين'
         )
         if any(x in n[:300] for x in conflict_markers):
             return 'يجتمع'
@@ -343,9 +366,11 @@ def first_two_formulaic_cleanup(text):
             return 'يصير'
         if n.startswith(('المحال','التناقض')):
             return 'يقع'
-        if n.startswith(('شرطية','تعلق','صورة ادراكية','تمييز','اضافة','قوة مخصوصة','ما لا تعين')):
+        if n.startswith(('شرطية','تعلق','صورة ادراكية','تمييز','اضافة','قوة مخصوصة','ما لا تعين','خلو مطلق','نفي محدد','تحديد متبادل','تبادل بلا','رفع عفوي')):
             return 'يصير'
-        if n.startswith(('التركيب','وجود نسبة','عموم','حفظ','اعتبار','رَفْع','كون','تحقق ذات','اندراج','ثبوت اندراج')):
+        if n.startswith(('التركيب','وجود نسبة','عموم','حفظ','اعتبار','رفع','كون','تحقق ذات','تحقق كل','اندراج','ثبوت اندراج','فعلية','وجود حد','قوة وفعل','قوة وفعلا','قيام الفعل','تفعيل ما','سلب المصداق')):
+            return 'يقتضي'
+        if ' او ' in n[:180]:
             return 'يقتضي'
         if n.startswith('ن ') or n.startswith('ن('):
             return 'تقع'
@@ -363,6 +388,13 @@ def first_two_formulaic_cleanup(text):
     new=re.sub(r'\bفثبت'+marks+r'\s+((?:م|ت)\s*[٠-٩0-9]+[أ-ي]?(?:\*)?)', r'تقرر \1', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+[اأإ]ن\s+', 'يتعين أن ', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+(وجود|تحقق|انكشاف|سلب)\s+', r'تحقق \1 ', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+اندراج'+marks+r'\s+', 'تعين اندراج ', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+طريق'+marks+r'\s+معرفي', 'تعين طريق معرفي', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+افتقار'+marks+r'\s+الحكم', 'تعين افتقار الحكم', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+منطوق'+marks+r'\s+هذه\s+القضية', 'تقرر منطوق هذه القضية', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+إطلاق'+marks+r'\s+الجهة\s+العددية', 'ثبت إطلاق الجهة العددية', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+المنشأ\s+غير\s+الذهني', 'تعين المنشأ غير الذهني', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+ا\s+يطابق\s+ب', 'ثبت تطابق ا وب', new)
 
     # Typed "فينتج" closures only.
     new=re.sub(r'\bفينتج'+marks+r'\s+المحال\b', 'فيقع المحال', new)
