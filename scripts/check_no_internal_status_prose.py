@@ -18,7 +18,7 @@ PATTERNS={
   "needs_future_proof": re.compile(r'\bيحتاج\s+برهانا(?:\s+(?:اخر|مستقلا|خارجا))?\b'),
   "open_status": re.compile(r'\b(?:بقي|يبقي|يبقى|تبقى|بقيت)\s+(?:[^.!؟؛\n]{0,60}\s+)?مفتوح(?:ا|ة)?\b|\bغير\s+(?:محسوم|مغلق)\b'),
   "incomplete_proof_status": re.compile(r'\b(?:لم\s+يستوف|لم\s+تستوف|غير\s+مستوف)\s+(?:البرهان|الدليل|الاثبات|الاشتقاق)'),
-  "formal_tool_metalanguage": re.compile(r'(?i)(?<![A-Za-z])(?:Lean|\.lean\b|WaslFasl\.)'),
+  "formal_tool_metalanguage": re.compile(r'(?i)(?<![A-Za-z])(?:Lean|\.lean\b|WaslFasl\.|SystemProof\b|SourceTheory\b|SampleSourceTheory\b|CenterConstitutionTheory\b)'),
 }
 
 def norm(s:str)->str:
