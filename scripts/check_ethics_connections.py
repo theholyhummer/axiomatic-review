@@ -286,7 +286,7 @@ def main():
         c52_obj={o['label']:o for o in c52.get('objections',[])}
         assert {'ض','ظ'}<=set(c52_obj),(52,'missing Kant/pragmatic objections')
         assert 'العقل العملي' in c52_obj['ض']['text'] and '٢٥–٣١' in c52_obj['ض']['reply'],(52,'practical reason objection drift')
-        assert 'تناقض أدائي' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
+        assert 'التبرير' in c52_obj['ظ']['text'] and 'أدائيا' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
         kant_units=kant[0].get('paras',[])+[c52_obj['ض']['text'],c52_obj['ض']['reply'],c52_obj['ظ']['text'],c52_obj['ظ']['reply']]
         kant_text=' '.join(kant_units)
         ai_stamps=('لذلك','وبذلك','ومن ثم','وعليه','ولهذا','ومن هنا','والحاصل','بعبارة أخرى','بمعنى آخر','في هذا السياق','تجدر الإشارة','في نهاية المطاف','يخضع للتقسيم نفسه','فيبقى أقصى ما ينتج')
