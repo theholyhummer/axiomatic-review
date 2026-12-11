@@ -84,7 +84,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: axiomatic-review-final-cover
+  group: axiomatic-review-final-cover-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   finalize:
