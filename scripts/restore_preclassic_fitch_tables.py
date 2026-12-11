@@ -5,6 +5,7 @@ from lxml import etree as E
 from collections import defaultdict
 from copy import deepcopy,copy
 import argparse,hashlib,json
+from repair_chapter25_governing import removed_index
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -58,6 +59,9 @@ def main():
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
+        source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
+        removed_para_ids={row["para_id"] for row in source_rows if row.get("para_id") and removed_index(row.get("index",0))}
+        assert len(removed_para_ids)==617,len(removed_para_ids)
         text_pool=defaultdict(list)
         pid_pool=defaultdict(list)
         for t in baseline_tables:
@@ -89,16 +93,30 @@ def main():
             restored+=1
             if mode=="exact":exact+=1
             else:identity+=1
-        if restored!=878 or len(used)!=878:
-            unused=[t for t in baseline_tables if id(t) not in used]
-            diag={
-              "restored":restored,"exact":exact,"identity":identity,
-              "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
-              "unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in unused],
-              "unmatched_current":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in unmatched_current],
-            }
-            raise AssertionError(diag)
-        assert len(used)==878,len(used)
+        unused=[t for t in baseline_tables if id(t) not in used]
+        excluded=[]
+        illegal_unused=[]
+        for t in unused:
+            ps=set(pid_sig(t))
+            missing_from_cleanup=ps and ps.issubset(removed_para_ids)
+            if missing_from_cleanup:
+                excluded.append(t)
+            else:
+                illegal_unused.append(t)
+        expected_restored=len(baseline_tables)-len(excluded)
+        diag={
+          "restored":restored,"expected_restored":expected_restored,
+          "exact":exact,"identity":identity,
+          "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
+          "excluded_baseline_tables":len(excluded),
+          "excluded_pids":[pid_sig(t) for t in excluded],
+          "illegal_unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in illegal_unused],
+          "unmatched_current_tables":len(unmatched_current),
+        }
+        assert not illegal_unused,diag
+        assert len(excluded)==1,diag
+        assert restored==expected_restored,diag
+        assert len(used)==expected_restored,diag
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
             if i==0:continue
@@ -117,7 +135,10 @@ def main():
             for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
     report={"status":"restored","authored_tables_restored":restored,"exact_text_matches":exact,
             "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
-            "baseline_tables":878,"body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
+            "baseline_tables":878,"baseline_tables_excluded_by_governing_chapter_cleanup":len(excluded),
+            "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
+            "unmatched_current_tables_preserved":len(unmatched_current),
+            "body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
