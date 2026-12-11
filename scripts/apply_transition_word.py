@@ -137,7 +137,7 @@ def main():
     ps={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
     assert START in ps and ANCHOR in ps,(START,ANCHOR)
     title=plain(ps[START]).strip()
-    assert title=='قبلي الانتقال — انتظام الانتقال البرهاني',title
+    assert title=='قبلي ٤ — انتظام الانتقال البرهاني',title
     body=[p.get(W14+'paraId') for p in root.find(W+'body').iter(W+'p') if p.get(W14+'paraId')]
     assert body.index(START)<body.index(ANCHOR),(body.index(START),body.index(ANCHOR))
     report={
