@@ -30,7 +30,7 @@ MANUAL={
  '1021C73C':(46,47,48),
  '2DC8EE83':(7,10,None),
  '111F77C0':(25,27,28),
- '09FB1899':(7,8,9),
+ '09FB1899':(7,8,None),
 }
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
