@@ -139,6 +139,60 @@ RANGES=[
 P5_WRONG_CONTEXT=(14647,14950)
 KEY_SCOPE={'p1':1,'p2':2,'p3':3,'p4':4,'p5':5,'p6':6}
 
+def chapter_three_style_cleanup(text):
+    """Remove formulaic proof stamps by naming the actual inferential result."""
+    new=text
+    exact={
+      "يثبت الظهور الأدنى ولا يثبت الانطباق الخارجي بنفسه":"يثبت الظهور الأدنى ويبقى الانطباق الخارجي متوقفا على منشئه",
+      "التعيين الذهني يثبت محل حكم قضوي ولا يثبت الانطباق الخارجي بنفسه":"التعيين الذهني يثبت محل حكم قضوي ويبقى الانطباق الخارجي متوقفا على منشئه",
+      "فيلزم شرط ولا شرط":"فيجتمع ثبوت الشرط وسلبه",
+      "فيلزم ممارسة ولا ممارسة":"فيجتمع تحقق الممارسة وسلبها",
+      "فيلزم إلزام ولا إلزام":"فيجتمع الإلزام وسلبه",
+      "فيلزم الزام ولا الزام":"فيجتمع الالزام وسلبه",
+      "فيلزم تحصيل الحاصل":"فيقع تحصيل الحاصل",
+      "فلزم تخصيص بلا مخصص":"فوقع تخصيص بلا مخصص",
+      "فيلزم تخصيص بلا مخصص":"فيقع تخصيص بلا مخصص",
+      "فيلزم حصول ولا حصول":"فيجتمع الحصول وسلبه",
+      "فيلزم المحال":"فيقع المحال",
+      "فيلزم اجتماع النقيضين":"فيقع اجتماع النقيضين",
+      "فيلزم جمع النقيضين":"فيقع جمع النقيضين",
+      "فيلزم الدور":"فيقع الدور",
+      "فيلزم ثبوت مائزات المبدأ ونفيها":"فيجتمع ثبوت مائزات المبدأ ونفيها",
+      "فيلزم ثبوت التميز ونفي جهة التميز":"فيجتمع ثبوت التميز ونفي جهة التميز",
+      "فيلزم ثبوت الكثرة ونفي ما به الكثرة":"فيجتمع ثبوت الكثرة ونفي ما به الكثرة",
+      "فيلزم ثبوت الخلو ونفي ما به الخلو":"فيجتمع ثبوت الخلو ونفي ما به الخلو",
+      "فيلزم ثبوت التوقف ونفيه معا":"فيجتمع ثبوت التوقف ونفيه معا",
+      "فيلزم ثبوت التوقف ونفي ما به التوقف":"فيجتمع ثبوت التوقف ونفي ما به التوقف",
+      "فيلزم ثبوتها بعد فرض رفعها":"فتثبت بعد فرض رفعها",
+      "فيلزم ثبوت الانطباق بلا منشأ انطباق":"فيتحقق الانطباق بلا منشأ انطباق",
+      "فيلزم إيجاد ما هو موجود من جهة كونه موجودا":"فيصير الإيجاد واقعا على ما هو موجود من جهة كونه موجودا",
+      "فيلزم طلب حصول الحاصل من حيث هو حاصل":"فيقع طلب حصول الحاصل من حيث هو حاصل",
+      "فيلزم تقدم جهة التعيين على جهة التحقق وتقدم جهة التحقق على جهة التعيين":"فتتقدم جهة التعيين على جهة التحقق وتتقدم جهة التحقق على جهة التعيين",
+      "فيلزم كثير بلا مائز راجع إلى الفعل":"فتقع كثرة بلا مائز راجع إلى الفعل",
+      "فيلزم وجوبه بالغير":"فيكون واجبا بالغير",
+      "فيلزم بارادوكس القسم الثالث":"فيدخل الفرض في بارادوكس القسم الثالث",
+    }
+    for old,newv in exact.items():
+        new=new.replace(old,newv)
+
+    # Contradiction pairs.
+    new=re.sub(r"فيلزم\s+(ثبوت[^.؛\n]{0,180}?\s+ونفي[^.؛\n]{0,180}?)(?=[،.)؛]|$)",r"فيجتمع \1",new)
+    new=re.sub(r"فيلزم\s+(ثبوت[^.؛\n]{0,180}?\s+وانتفاء[^.؛\n]{0,180}?)(?=[،.)؛]|$)",r"فيجتمع \1",new)
+    new=re.sub(r"فيلزم\s+(ثبوت[^.؛\n]{0,180}?\s+وسلب[^.؛\n]{0,180}?)(?=[،.)؛]|$)",r"فيجتمع \1",new)
+    new=re.sub(r"فيلزم\s+(تحقق[^.؛\n]{0,180}?\s+وعدم[^.؛\n]{0,180}?)(?=[،.)؛]|$)",r"فيجتمع \1",new)
+    new=re.sub(r"فيلزم\s+(\S+\s+ولا\s+\S+)",r"فيجتمع \1",new)
+
+    # Named consequences.
+    new=re.sub(r"فيلزم\s+أن\s+يكون\s+", "فيكون ", new)
+    new=re.sub(r"فيلزم\s+توقف\s+([^،.؛\n]+?)\s+على\s+ما\s+يتوقف\s+عليه(?:ا)?",r"فيقع الدور في توقف \1 على ما يتوقف عليه",new)
+    new=re.sub(r"فيلزم\s+تقدم\s+([^،.؛\n]+?)\s+على\s+نفسه(?:ا)?",r"فيتقدم \1 على نفسه",new)
+    new=re.sub(r"فيلزم\s+ثبوت\s+الطرف\s+قبل\s+ثبوته", "فيتقدم ثبوت الطرف على نفسه", new)
+    new=re.sub(r"فيلزم\s+تحقق\s+المتوقف\s+قبل\s+شرطه", "فيتقدم المتوقف على شرطه", new)
+    new=re.sub(r"فيلزم\s+رفع\s+الثبوت\s+ورفع\s+النفي\s+معا", "فيجتمع رفع الثبوت ورفع النفي معا", new)
+    new=re.sub(r"فيلزم\s+ثبوت\s+الوحدة\s+الحقيقية\s+وثبوت\s+تغاير\s+حقيقي\s+داخل\s+في\s+مناطها", "فيجتمع ثبوت الوحدة الحقيقية مع تغاير حقيقي داخل في مناطها", new)
+    new=re.sub(r"فيلزم\s+ثبوت\s+جهات\s+متغايرة\s+في\s+المبدأ\s+ونفي\s+تغايرها\s+التركيبي", "فيجتمع ثبوت جهات متغايرة في المبدأ ونفي تغايرها التركيبي", new)
+    return new
+
 def decode(data): return ET.fromstring(b"<t>"+data+b"</t>").text or ""
 def vals(xml,p): return [unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
 def ptext(xml,p): return "".join(vals(xml,p))
@@ -172,13 +226,22 @@ def patch(path=REVIEWED):
                 claim=objection_claim(head)
                 reply=answer_for(KEY_SCOPE[key],claim,o["index"])
                 plans[o["para_id"]]={"ordinal":o["index"],"new":head+" "+reply,"kind":"chapter25_objection"}
+    style_marker=re.compile(r"(?<!\\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\\s+ان)?|فيترتب)(?=\\s|[،,:؛.)])|(?:يثبت|تثبت)[^.؟!\\n]{0,180}?(?:ولا|فلا|لكن\\s+لا|ولكن\\s+لا)\\s+(?:يثبت|تثبت)")
+    for o in rows:
+        n=o.get("index",0); pid=o.get("para_id")
+        if not (12848<=n<=15424) or P5_WRONG_CONTEXT[0]<=n<=P5_WRONG_CONTEXT[1] or pid in plans:
+            continue
+        if style_marker.search((o.get("text") or "").strip()):
+            plans[pid]={"ordinal":n,"new":None,"kind":"chapter25_style_cleanup"}
     ids=set(plans)
     sp=source_paragraphs(source,ids); cp=source_paragraphs(current,ids)
     assert sp.keys()==ids and cp.keys()==ids
     ledger_view=apply_edits(source,ledger); lp=source_paragraphs(ledger_view,ids)
     root,prior=pars(current); changes=[]; changed=[]; audit=[]
     for pid,p in plans.items():
-        target=p["new"]; cur=ptext(current,cp[pid]); expected=ptext(ledger_view,lp[pid])
+        cur=ptext(current,cp[pid]); expected=ptext(ledger_view,lp[pid])
+        target=chapter_three_style_cleanup(cur) if p["kind"]=="chapter25_style_cleanup" else p["new"]
+        p["new"]=target
         if cur!=target:
             # These paragraph IDs are wholly owned by the chapter-three generator.
             # Final prose passes may already have changed connective wording relative
@@ -195,7 +258,7 @@ def patch(path=REVIEWED):
         e=led.get(pid,{})
         e.update({
           "locator":f"document:{sp[pid].ordinal:05d}","para_id":pid,"status":"approved",
-          "kind":"proof_revision" if p["kind"]=="chapter25_core" else "objection_reply",
+          "kind":"proof_revision" if p["kind"]=="chapter25_core" else ("objection_reply" if p["kind"]=="chapter25_objection" else "chapter_prose_cleanup"),
           "runs":runs,
           "evidence":list(dict.fromkeys([*(e.get("evidence") or []),f"document:{sp[pid].ordinal:05d}",
                      "review/chapter25-full-closure.md","review/chapter25-full-closure-scope.tsv"])),
@@ -243,6 +306,7 @@ def patch(path=REVIEWED):
     LEDGER.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     report={"core_records":sum(p["kind"]=="chapter25_core" for p in plans.values()),
             "objection_records":sum(p["kind"]=="chapter25_objection" for p in plans.values()),
+            "style_cleanup_records":sum(p["kind"]=="chapter25_style_cleanup" for p in plans.values()),
             "removed_wrong_context_paragraphs":len(removed_ids),
             "removed_this_run":len(present_removed),
             "removed_range":[P5_WRONG_CONTEXT[0],P5_WRONG_CONTEXT[1]],
