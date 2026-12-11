@@ -48,6 +48,17 @@ def index_by_pid():
             out[pid]=idx
     return out
 
+def source_text_by_pid():
+    out={}
+    for line in DATA.read_text(encoding='utf-8').splitlines():
+        if not line:
+            continue
+        row=json.loads(line)
+        pid=row.get('para_id')
+        if pid:
+            out[pid]=(row.get('text') or '').strip()
+    return out
+
 def span_changes(xml,p,start,end,replacement):
     values=[unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
     full=''.join(values)
@@ -100,6 +111,7 @@ def structural_signature(xml):
 
 def patch(src:Path,dst:Path,report:Path):
     by_pid=index_by_pid()
+    original_text=source_text_by_pid()
     with ZipFile(src) as zin:
         document=zin.read(DOC)
         root=ET.fromstring(document)
@@ -120,7 +132,7 @@ def patch(src:Path,dst:Path,report:Path):
                     start=text.index('الجواب:')
                     head=text[:start].strip()
                     claim=objection_claim(head)
-                    new_answer=answer_for(marker_hit,claim,by_pid[pid])
+                    new_answer=answer_for(marker_hit,claim,by_pid[pid],original_text.get(pid,''))
                     plans.setdefault(pid,[]).append((start,len(text),new_answer,'chapter25',head))
                     continue
 

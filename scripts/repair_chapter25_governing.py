@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Governing repair for chapter 2.5 titles and objection replies."""
+"""Governing repair for chapter 2.5 titles and material-specific objection replies."""
 from __future__ import annotations
 
 import json
