@@ -33,6 +33,14 @@ LEGACY_XSCOPE=re.compile(
     r"ل(?:أن|ان) مادة الاعتراض والانتقال الذي يدفعها متطابقان\. "
 )
 
+DETAIL_PREFIXES={
+    'ويتعلق خصوص الوصل':'يتعلق خصوص الوصل',
+    'ويتبدل هنا موضع التنزيل إلى الوصل':'يتبدل موضع التنزيل إلى الوصل',
+    'ويتبدل هنا موضع التنزيل الى الوصل':'يتبدل موضع التنزيل الى الوصل',
+    'ويتبدل هنا موضوع التطبيق إلى شرط الإمكان الترنسندنتالي':'يتبدل موضوع التطبيق إلى شرط الإمكان الترنسندنتالي',
+    'ويتبدل هنا موضوع التطبيق الى شرط الامكان الترنسندنتالي':'يتبدل موضوع التطبيق الى شرط الامكان الترنسندنتالي',
+}
+
 def ptext_node(p):
     return ''.join((t.text or '') for t in p.iter(W+'t'))
 
@@ -126,12 +134,13 @@ def patch(src:Path,dst:Path,report:Path):
             if not text:
                 continue
 
+            claim=None
             if text.startswith('اعتراض') and 'الجواب:' in text:
+                start=text.index('الجواب:')
+                head=text[:start].strip()
+                claim=objection_claim(head)
                 marker_hit=next((k for k,m in MARKERS.items() if m in text),None)
                 if marker_hit is not None and pid in by_pid:
-                    start=text.index('الجواب:')
-                    head=text[:start].strip()
-                    claim=objection_claim(head)
                     new_answer=answer_for(marker_hit,claim,by_pid[pid],original_text.get(pid,''))
                     plans.setdefault(pid,[]).append((start,len(text),new_answer,'chapter25',head))
                     continue
@@ -139,11 +148,23 @@ def patch(src:Path,dst:Path,report:Path):
             m=LEGACY_XSCOPE.search(text)
             if m:
                 plans.setdefault(pid,[]).append(
-                    (m.start(),m.end(),reference_base(m.group('scope'),pid),'cross_scope',None)
+                    (m.start(),m.end(),reference_base(m.group('scope'),pid,claim),'cross_scope',None)
                 )
+            elif claim:
+                old='سبق هذا الاعتراض بعينه في'
+                at=text.find(old)
+                if at>=0:
+                    plans.setdefault(pid,[]).append((at,at+len(old),f'سبق اعتراض {claim} بعينه في','cross_scope_claim',None))
+
+            if claim:
+                for old,new in DETAIL_PREFIXES.items():
+                    at=text.find(old)
+                    if at>=0:
+                        plans.setdefault(pid,[]).append((at,at+len(old),f'وفي دعوى {claim} {new}','cross_scope_detail',None))
+                        break
 
         chapter25=sum(kind=='chapter25' for xs in plans.values() for *_,kind,_ in xs)
-        xscope=sum(kind=='cross_scope' for xs in plans.values() for *_,kind,_ in xs)
+        xscope=sum(kind in ('cross_scope','cross_scope_claim','cross_scope_detail') for xs in plans.values() for *_,kind,_ in xs)
         assert chapter25==0 or chapter25>=250,chapter25
         assert xscope==0 or xscope>=40,xscope
 

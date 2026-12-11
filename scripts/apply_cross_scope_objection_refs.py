@@ -75,15 +75,18 @@ def observations(current):
                     'answer':answer,'answer_pid':answer_pid,'inline':inline,'whole':t})
     return out
 
-def reference_base(scope,pid):
+def reference_base(scope,pid,claim=None):
     v=int(hashlib.sha256(pid.encode('utf-8')).hexdigest()[:8],16)%4
     scope=short_scope(scope)
-    return [
+    base=[
       f"سبق هذا الاعتراض بعينه في {scope} ويجري هنا اصل الجواب السابق من جهة المادة المشتركة؛ لان الاعتراضين متحدان في جهة الدفع الحاكمة. ",
       f"سبق هذا الاعتراض بعينه في {scope} ويحفظ هذا الموضع حكم الجواب هناك بقدر الوجه المشترك؛ لاتحاد مادة الاعتراض ومسار دفعها. ",
       f"سبق هذا الاعتراض بعينه في {scope} وتكفي الاحالة اليه في اصل الرد المشترك؛ لان جهة الاعتراض والانتقال الرافع لها واحدة. ",
       f"سبق هذا الاعتراض بعينه في {scope} ويستصحب هنا جوابه في القدر المشترك؛ لتطابق مادة الاعتراض والجهة التي ينحل بها. ",
     ][v]
+    if claim:
+        base=base.replace("سبق هذا الاعتراض بعينه",f"سبق اعتراض {claim} بعينه",1)
+    return base
 
 def restyle_plan(obs):
     legacy=re.compile(
@@ -97,7 +100,7 @@ def restyle_plan(obs):
         m=legacy.search(cur['whole'])
         if not m:
             continue
-        new_base=reference_base(m.group('scope'),cur['answer_pid'])
+        new_base=reference_base(m.group('scope'),cur['answer_pid'],cur['title'])
         new=cur['whole'][:m.start()]+new_base+cur['whole'][m.end():]
         plans.append({
           'pid':cur['answer_pid'],'objection_pid':cur['pid'],'previous_pid':None,
@@ -117,9 +120,13 @@ def exact_plan(obs):
             prev=max(prior,key=lambda x:difflib.SequenceMatcher(None,norm(x['answer']),norm(cur['answer'])).ratio())
             sim=difflib.SequenceMatcher(None,norm(prev['answer']),norm(cur['answer'])).ratio()
             if sim>=0.985:
-                base=reference_base(prev['scope'],cur['answer_pid'])
-                detail=PAIR_DETAIL.get((prev['scope'],cur['scope']),
-                       f"وخصوص النتيجة في {short_scope(cur['scope'])} يبقى مستندا إلى برهانها المحلي ولا يستخرج من مجرد الإحالة.")
+                base=reference_base(prev['scope'],cur['answer_pid'],cur['title'])
+                pair_detail=PAIR_DETAIL.get((prev['scope'],cur['scope']))
+                if pair_detail:
+                    lead=pair_detail[1:] if pair_detail.startswith('و') else pair_detail
+                    detail=f"وفي دعوى {cur['title']} {lead}"
+                else:
+                    detail=f"وفي دعوى {cur['title']} يختص حكم {short_scope(cur['scope'])} ببرهانه المحلي ولا يستخرج من مجرد الإحالة."
                 ref=base+detail
                 if cur['inline']:
                     prefix=cur['whole'].split('الجواب',1)[0]
