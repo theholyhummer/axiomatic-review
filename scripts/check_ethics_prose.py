@@ -71,18 +71,20 @@ def check(docx:Path,report:Path):
     with ZipFile(docx) as z:
         root=ET.fromstring(z.read(DOC))
     paragraphs=[]
+    boundaries=[]
     for ordinal,p in enumerate(root.iter(W+"p"),1):
         t=text(p)
-        if not t:
-            continue
-        paragraphs.append({
+        record={
             "ordinal":ordinal,
             "para_id":p.get(W14+"paraId"),
             "style":style(p),
             "text":t,
-        })
-    starts=[p for p in paragraphs if p["para_id"]==CHAPTER_PID]
-    ends=[p for p in paragraphs if p["para_id"]==END_PID]
+        }
+        boundaries.append(record)
+        if t:
+            paragraphs.append(record)
+    starts=[p for p in boundaries if p["para_id"]==CHAPTER_PID]
+    ends=[p for p in boundaries if p["para_id"]==END_PID]
     assert len(starts)==1,("ethics chapter start",starts)
     assert len(ends)==1,("ethics chapter end",ends)
     start,end=starts[0]["ordinal"],ends[0]["ordinal"]
