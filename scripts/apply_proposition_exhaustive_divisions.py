@@ -164,10 +164,15 @@ def synthesis(s):
 def structure(rs,pi):
  p=rs[pi];d=p['depth']
  if p['pid'] in MANUAL:
-  sa,sb,se=MANUAL[p['pid']];byn={x['n']:i for i,x in enumerate(rs)}
-  if sa not in byn or sb not in byn or (se is not None and se not in byn):return None
-  a,b=byn[sa],byn[sb];e=byn[se] if se is not None else len(rs)
-  if not(pi<a<b<e):return None
+  sa,sb,se=MANUAL[p['pid']]
+  def after(step,start):
+   return next((i for i in range(start+1,len(rs)) if rs[i]['n']==step),None)
+  a=after(sa,pi)
+  if a is None:return None
+  b=after(sb,a)
+  if b is None:return None
+  e=after(se,b) if se is not None else len(rs)
+  if e is None or not(pi<a<b<e):return None
   return {'kind':'manual_verified','a':a,'b':b,'e':e,'merge':se is not None}
  if not binary_lexical(p['text']):return None
  scope_end=len(rs)
