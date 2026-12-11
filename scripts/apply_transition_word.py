@@ -117,3 +117,44 @@ def patch(path):
         assert all(z.read(k)==out.read(k) for k in z.namelist() if k!=DOC)
     tmp.replace(path)
     print('Verified Qabli transition before Qabli 2:',len(expected),'paragraphs;',len(heads),'Heading3 titles; objection Z; independent explanation; preserved prior paragraphs and package parts.')
+
+
+def main():
+    import argparse,hashlib,shutil
+    ap=argparse.ArgumentParser()
+    ap.add_argument('input',type=Path)
+    ap.add_argument('output',type=Path)
+    ap.add_argument('--report',type=Path)
+    a=ap.parse_args()
+    assert a.input.resolve()!=a.output.resolve(), 'input and output must be distinct in pipeline mode'
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(a.input,a.output)
+    before=hashlib.sha256(a.output.read_bytes()).hexdigest()
+    patch(a.output)
+    after=hashlib.sha256(a.output.read_bytes()).hexdigest()
+    with ZipFile(a.output) as z:
+        root=ET.fromstring(z.read(DOC))
+    ps={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
+    assert START in ps and ANCHOR in ps,(START,ANCHOR)
+    title=plain(ps[START]).strip()
+    assert title=='قبلي الانتقال — انتظام الانتقال البرهاني',title
+    body=[p.get(W14+'paraId') for p in root.find(W+'body').iter(W+'p') if p.get(W14+'paraId')]
+    assert body.index(START)<body.index(ANCHOR),(body.index(START),body.index(ANCHOR))
+    report={
+        'status':'verified',
+        'input':str(a.input),
+        'output':str(a.output),
+        'transition_start_para_id':START,
+        'anchor_para_id':ANCHOR,
+        'transition_title':title,
+        'transition_precedes_anchor':True,
+        'input_sha256':before,
+        'output_sha256':after,
+    }
+    if a.report:
+        a.report.parent.mkdir(parents=True,exist_ok=True)
+        a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report,ensure_ascii=False))
+
+if __name__=='__main__':
+    main()
