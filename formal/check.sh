@@ -16,9 +16,14 @@ trap 'rm -rf "$compiled_modules"' EXIT
 
 "$lean_bin" --version
 set --
-for source in ./*.lean; do
+# Compile local dependency roots before the alphabetical sweep. The later glob
+# skips modules whose .olean was already produced here.
+for source in ./BookProofs.lean ./QabliTwoBindingSemantics.lean ./*.lean; do
     filename=${source##*/}
     module=${filename%.lean}
+    if [ -f "$compiled_modules/$module.olean" ]; then
+        continue
+    fi
     printf '%s\n' "$filename"
     if grep -nE \
         -e '(^|[[:space:]])(skipKernelTC|debug\.skipKernelTC)([[:space:]]|$)' \
