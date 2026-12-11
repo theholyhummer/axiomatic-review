@@ -14,6 +14,20 @@ FIRST_START=re.compile(r'^(?:في\s+(?:القسم|الشق|الوجه|الفرع
 SECOND_START=re.compile(r'^(?:و?في\s+(?:القسم|الشق|الوجه|الفرع)\s+الثاني|القسم\s+الثاني|الشق\s+الثاني|الوجه\s+الثاني|الفرع\s+الثاني|واذا\b|وان\b)')
 SYN_START=re.compile(r'^(?:فيسقط|فثبت|فثبتت|فيثبت|فينتج|فلا يلزم|فترد|فكلا|فالنتيجه|فالحاصل|اذن\b|وعليه\b)')
 MIN_RECURSIVE_WIDTH=6500
+# Author-audited binary branch boundaries for divisions whose logical branches
+# are explicit in the prose but not recoverable from paragraph depth alone.
+# Tuples are (first branch step, second branch step, first common step).
+MANUAL_BINARY_BRANCHES={
+    '261CB74A':(3,4,5),
+    '5ABAD025':(3,4,5),
+    '6927A812':(5,7,11),
+    '2C803103':(3,4,10),
+    '3BC4057E':(16,17,18),
+    '79A6CCE6':(4,5,6),
+    '234953CA':(3,4,6),
+    '7374961A':(5,6,9),
+    '2FE0C158':(20,21,23),
+}
 
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
@@ -131,6 +145,15 @@ def structure(rs,pi):
     d=p['depth'];end=len(rs)
     for j in range(pi+1,len(rs)):
         if rs[j]['depth']<d:end=j;break
+    if p['pid'] in MANUAL_BINARY_BRANCHES:
+        sa,sb,se=MANUAL_BINARY_BRANCHES[p['pid']]
+        byn={x['n']:i for i,x in enumerate(rs)}
+        if not all(n in byn for n in (sa,sb,se)): return None
+        a,b,e=byn[sa],byn[sb],byn[se]
+        if not (pi<a<b<e): return None
+        # Every branch row must remain within the partition's active parent scope.
+        if any(x['depth'] < d for x in rs[a:e]): return None
+        return {'kind':'manual_verified','a':a,'b':b,'e':e}
     sib=[j for j in range(pi+1,end) if rs[j]['depth']==d+1 and rs[j]['opening']]
     if len(sib)==2 and sib[0]-pi<=5:
         a,b=sib;e=end
