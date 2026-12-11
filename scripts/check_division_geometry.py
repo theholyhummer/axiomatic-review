@@ -18,9 +18,12 @@ def main():
     q=json.loads(a.qabli_report.read_text(encoding='utf-8'))
     p=json.loads(a.proposition_report.read_text(encoding='utf-8'))
     assert q['formatted_count']==57,q['formatted_count']
-    assert p['formatted_count']==48,p['formatted_count']
+    assert p['formatted_count']==53,p['formatted_count']
     assert p['skipped_count']==17,p['skipped_count']
+    assert p.get('division_text_repair_count')==5,p.get('division_text_repair_count')
     assert p.get('nested_linear_count')==1,p.get('nested_linear_count')
+    expected_tail={20:3,21:2,22:1,23:0,24:1}
+    assert {n:sum(1 for x in p['formatted'] if x.get('proposition')==n) for n in expected_tail}==expected_tail
     with ZipFile(a.word) as z:
         assert z.testzip() is None
         root=E.fromstring(z.read('word/document.xml'))

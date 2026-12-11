@@ -16,6 +16,8 @@ def main():
  assert r['formatted_count']==53,(r['formatted_count'],53)
  assert r['skipped_count']==17,(r['skipped_count'],17)
  assert r.get('nested_linear_count')==1,(r.get('nested_linear_count'),1)
+ assert r.get('division_text_repair_count')==5,r.get('division_text_repair_count')
+ assert {x['pid'] for x in r.get('division_text_repairs',[])}=={'1021C73C','2DC8EE83','05089C6F','111F77C0','09FB1899'}
  expected_tail={20:3,21:2,22:1,23:0,24:1}
  got_tail={n:sum(1 for x in r['formatted'] if x.get('proposition')==n) for n in expected_tail}
  assert got_tail==expected_tail,(got_tail,expected_tail)

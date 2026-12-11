@@ -10,6 +10,13 @@ M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
 PID=W14+'paraId'
 SIDES=('top','left','bottom','right','insideH','insideV')
 DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
+TEXT_REPAIRS={
+ '1021C73C':'٤٥ لنفرض أن حكم نفي الامتناع لا يثبت من التحقق. في عين الجهة التي تحقق فيها الموضوع لا يخلو الحكم من امتناع تحققه أو سلب هذا الامتناع لأن الطرفين نقيضان ولا ثالث بينهما بم٢. فإن امتنع كان الفرع أ وإن انتفى امتناعه كان الفرع ب. ولو فرض خارج عنهما لزم سلب النقيضين في جهة واحدة وهو خلف بم١.',
+ '2DC8EE83':'٦ إذا دخل القيد في نفس اعتبار م دخول شرط فإن مضمونه المؤثر لا يخلو من ثبوت القيد أو سلبه لأنهما نقيضان في جهة الشرط ولا ثالث بينهما بم٢. أما مجرد النظر في القيد مع وقف الاختيار فلا ينعقد به شرط أصلا فيبقى خارج مورد هذه القسمة لا قسما ثالثا (٤ و٥ ت٣ وت٩ وت١٠).',
+ '05089C6F':'١٧ إذا لوحظ القيد من حيث أثره في نفس أخذ م انحصر الأثر في ضمه أو رفعه بحسب القسمة المثبتة في ٦ لأن جهة الشرط لا تقبل ثالثا بين الثبوت والسلب بم٢. أما مجرد النظر مع وقف الاختيار فلا ينعقد به نوع اعتبار مشروط فلا يكون قسما ثالثا في هذه القسمة (٤ و٦ و١٥).',
+ '111F77C0':'٢٤ ينحصر فحص فرض ٢٣ في الجهتين اللتين يثبت بهما ادعاء المنشئية هنا: جهة تعيين كيفية أخذ الموضوع في الذهن وجهة إحداث قوام الموضوع أو وجوده العيني. فإن أريد الأول اختبر بما ثبت في ٢٢ وإن أريد الثاني اختبر تغير القوام والوجود مع ثبات فعل الاعتبار. ولا تكون جهة ثالثة داخلة في هذا الحصر لأنها إن لم تتعلق بتعيين الأخذ ولا بإحداث القوام أو الوجود لم تكن مصداقا لدعوى المنشئية المفروضة في ٢٣ (٢٢ و٢٣ ت٢).',
+ '09FB1899':'6 الحكم في 1 من جهة امتناع السلب إما يتضمن ربطا بين س والوجود أو يسلب عنه هذا الربط. وهذان نقيضان في عين الحكم والجهة فلا ثالث بينهما بم2 ولو فرض خارج عنهما لزم سلب النقيضين وهو خلف بم1.'
+}
 MANUAL={
  '2615DAB4':(11,14,None),
  '7FA3F794':(37,38,None),
@@ -110,6 +117,29 @@ def rows(t):
   if not cs:continue
   out.append({'tr':tr,'n':row_number(tr),'text':row_text(tr),'pid':row_pid(tr),'depth':max(0,len(cs)-2),'opening':'bottom' in edges(cs[-1])})
  return out
+def apply_text_repairs(root):
+ changed=[]
+ bypid={p.get(PID):p for p in root.iter(W+'p') if p.get(PID)}
+ for pid,new in TEXT_REPAIRS.items():
+  p=bypid.get(pid)
+  if p is None:raise ValueError('missing division text anchor '+pid)
+  old=txt(p)
+  if old==new:continue
+  ts=p.findall('.//'+W+'t')
+  if not ts:raise ValueError('division text has no text node '+pid)
+  m=re.match(r'^\s*([0-9٠-٩۰-۹]+)\s+',new)
+  if len(ts)>=2 and re.fullmatch(r'\s*[0-9٠-٩۰-۹]+\s*',ts[0].text or '') and m:
+   prefix=m.group(0)
+   ts[0].text=prefix
+   ts[1].text=new[len(prefix):]
+   for x in ts[2:]:x.text=''
+  else:
+   ts[0].text=new
+   for x in ts[1:]:x.text=''
+  if txt(p)!=new:raise AssertionError(('division text repair mismatch',pid,txt(p),new))
+  changed.append({'pid':pid,'old_text':old,'new_text':new})
+ return changed
+
 def binary_lexical(s):
  n=' '+ntext(s)+' ';pref=len(re.findall(r'\b(?:واما|فاما)\b',n));ors=len(re.findall(r'\bاو\b',n));ams=len(re.findall(r'\bام\b',n));first=bool(re.search(r'\bاما\b',n))
  if ams>1:return False
@@ -238,7 +268,7 @@ def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.g
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
   for unit,t in tables:
    rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
    while True:
