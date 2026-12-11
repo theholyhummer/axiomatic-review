@@ -58,6 +58,22 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
     assert len(set(objection_answers))==307,"objection answer bodies must be material-specific"
     assert counts=={1:68,2:66,3:66,4:12,5:14,6:81},counts
 
+    # Chapter-three prose is a mandatory gate as well as a logical gate.
+    chapter_text=[]
+    for n,row in source.items():
+        pid=row["para_id"]
+        if pid in by:
+            chapter_text.append((n,pid,txt(by[pid])))
+    formulaic=re.compile(r"(?<!\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\s+ان)?|فيترتب)(?=\s|[،,:؛.)])")
+    balanced=re.compile(r"(?<!\w)(?:يثبت|تثبت)\b[^.؟!\n]{0,180}?\b(?:ولا|فلا|لكن\s+لا|ولكن\s+لا)\s+(?:يثبت|تثبت)\b")
+    style_hits=[]
+    for n,pid,t in chapter_text:
+        fm=[m.group(0) for m in formulaic.finditer(t)]
+        bm=[m.group(0) for m in balanced.finditer(t)]
+        if fm or bm:
+            style_hits.append({"index":n,"para_id":pid,"formulaic":fm,"balanced_proof_negation":bm,"text":t})
+    assert not style_hits,style_hits[:20]
+
     removed_ids={r["para_id"] for r in rows if REMOVED[0]<=r.get("index",0)<=REMOVED[1]}
     still=[pid for pid in removed_ids if pid in by]
     assert not still,still[:20]
@@ -74,6 +90,9 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
       "objections":len(objection_answers),
       "objections_by_paradox":counts,
       "unique_answer_bodies":len(set(objection_answers)),
+      "formulaic_proof_conclusion_hits":0,
+      "balanced_proof_negation_hits":0,
+      "chapter_three_prose_gate":True,
       "removed_wrong_context_paragraphs":len(removed_ids),
       "title_generators_aligned":True,
     }
