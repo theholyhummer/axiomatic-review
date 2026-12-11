@@ -65,10 +65,10 @@ jobs:
             'word_bytes':doc.stat().st_size,
             'ethics':ethics,
             'formal_scope':scope,
-            'claim_status_model':'original claim ledger and proof-status metadata retained only in review files and excluded from book-facing Word prose',
+            'claim_status_model':'original claim ledger remains governing; review metadata is excluded from Word prose but partial/open original claims remain chapter blockers until proved on full scope',
             'chapter_axioms':0,
             'book_facing_blockers':ethics.get('book_facing_blockers',[]),
-            'review_only_original_claim_gaps':ethics.get('review_only_original_claim_gaps',[])
+            'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
           }
           Path('review/ethics-final-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
