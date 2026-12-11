@@ -73,10 +73,10 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     assert spec.get('chapter_axioms')==[]
-    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
+    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
     blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
-    assert blocker_connections=={49,50,51,52},blocker_connections
+    assert blocker_connections=={49,50,51},blocker_connections
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -98,11 +98,17 @@ def main():
         assert all(txt(p)!='المقدمة لباب الاخلاق' for p in flat),('old ethics heading must be merged into the new prelude title')
         for q in intro_paras:
             assert sum(1 for p in flat if txt(p)==q)==1,('intro paragraph',q)
-        thesis_heading=next(p for p in flat if txt(p)=='اطروحات الباب')
-        assert flat.index(intro_heading)<flat.index(thesis_heading),('ethics prelude must precede chapter theses')
-        assert style(thesis_heading)=='Heading3'
+        theses=spec.get('chapter_theses',[])
+        thesis_headings=[p for p in flat if txt(p)=='اطروحات الباب']
+        if theses:
+            assert len(thesis_headings)==1,('chapter thesis heading',len(thesis_headings))
+            thesis_heading=thesis_headings[0]
+            assert flat.index(intro_heading)<flat.index(thesis_heading),('ethics prelude must precede chapter theses')
+            assert style(thesis_heading)=='Heading3'
+        else:
+            assert not thesis_headings,('review thesis layer leaked into book')
         tr=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
-        for th in spec.get('chapter_theses',[]):
+        for th in theses:
             refs=' و'.join('الوصل '+str(n).translate(tr) for n in th.get('connections',[]))
             suffix=' ('+refs+')' if refs else ''
             rendered='اطروحة '+str(th['n']).translate(tr)+' '+th['text']+suffix
@@ -138,6 +144,10 @@ def main():
         chapter_footnotes=verify_guidance(spec.get('chapter_guidance',[]),flat,'chapter')
         assert not any(txt(p)=='مسلمات الباب' for p in flat)
         assert not any(txt(p)=='المسلمات' for p in flat),('ethics materials must not be presented as chapter postulates')
+        forbidden_book_meta=('المطالب الاصلية المحفوظة','المطالب الأصلية المحفوظة','المواد المعتمدة','نثبت في هذا الوصل الدعوى الآتية','مبرهن جزئيا','مبرهن جزئيًا','محلول جزئيا','محلول فرعيا')
+        for marker in forbidden_book_meta:
+            assert marker not in all_text,('review metadata leaked into ethics book text',marker)
+        assert 'المؤلف' not in all_text,('author metanarration leaked into ethics book text')
         for stale in spec['forbidden_legacy_refs']:
             if stale=='مسلمات الباب': continue
             assert stale not in all_text,stale
@@ -161,16 +171,15 @@ def main():
                 after_proof=[g for g in guidance if g.get('placement')=='after_proof']
                 after_objections=[g for g in guidance if g.get('placement')=='after_objections']
                 assert len(before)+len(after_proof)+len(after_objections)==len(guidance),(n,'unsupported guidance placement')
-                claims_heading=conn.get('claims_heading','المطالب')
-                materials_heading=conn.get('materials_heading','المواد السابقة')
+                materials_heading=conn.get('materials_heading','المقدمات')
                 definition_heading=conn.get('definitions_heading','التعريفات')
-                ordered=[g['title'] for g in before]+[claims_heading,materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
+                ordered=[g['title'] for g in before]+[materials_heading,definition_heading,'البرهان']+[g['title'] for g in after_proof]+['ملحق اعتراضات']+[g['title'] for g in after_objections]
                 pos=[bt.index(x) for x in ordered]
                 assert pos==sorted(pos),(n,pos,ordered)
                 guidance_refs=verify_guidance(guidance,block,n)
                 unit=next(p for p in block if txt(p)==heading);title=next(p for p in block if txt(p)==conn['title'])
                 assert style(unit)=='Heading3' and style(title)=='Heading3'
-                for h in ({claims_heading,materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
+                for h in ({materials_heading,definition_heading,'البرهان','ملحق اعتراضات'}):
                     p=next(p for p in block if txt(p)==h)
                     assert style(p)=='Normal' and not bold(p),(n,h)
                 claims=conn.get('preserved_claims',[])
@@ -180,7 +189,7 @@ def main():
                 for q in claims:
                     assert q.get('status') in {'proved','proved_summary','partial','open'},(n,q.get('number'),'invalid claim status',q.get('status'))
                     rendered=f"مطلب {str(q['number']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))} {q['text']}"
-                    assert bt.count(rendered)==1,(n,'preserved claim',q['number'])
+                    assert rendered not in bt,(n,'review-ledger claim leaked into book',q['number'])
                 for m in conn['materials']:assert bt.count(m)==1,(n,'material',m)
                 for d in conn['definitions']:assert bt.count(d)==1,(n,'definition',d)
                 nums=[x['n'] for x in conn['proof']]
@@ -202,7 +211,7 @@ def main():
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 if n in {47,48,49,50,51,52,53,54}:
-                    assert materials_heading=='المواد المعتمدة',(n,'materials heading')
+                    assert materials_heading=='المقدمات',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered material')
                     assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
@@ -263,16 +272,16 @@ def main():
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
         assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
         assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
-        assert claim_status[(52,67)]=='open' and claim_status[(52,72)]=='partial',claim_status
+        assert claim_status[(52,67)]=='proved' and claim_status[(52,72)]=='proved',claim_status
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
         assert '٥٤' not in q57.get('note',''),q57.get('note')
         statuses={r['connection']:r['status'] for r in records}
-        proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
+        proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions','proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
         assert statuses[49]=='partial_original_claims_open_56_57',statuses
         assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
         assert statuses[51]=='partial_original_claim_64_open',statuses
-        assert statuses[52]=='partial_original_claims_open_67_72',statuses
+        assert statuses[52]=='proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
@@ -283,7 +292,7 @@ def main():
         assert all('prelude_paras' not in c and 'clarification_paras' not in c for c in all_connections)
         counts=[len(c.get('guidance_items',[])) for c in all_connections]
         assert len(set(counts))>=2 and min(counts)==0 and max(counts)>0,(counts,'guidance must be selected dynamically rather than one-per-connection')
-        assert spec.get('chapter_guidance'),('missing chapter guidance')
+        assert spec.get('chapter_guidance',[])==[],('generated chapter guidance must stay out of book')
         expected_footnotes=sum(len(g.get('footnotes',[])) for g in spec.get('chapter_guidance',[]))+sum(len(g.get('footnotes',[])) for c in all_connections for g in c.get('guidance_items',[]))
         assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
         assert all(32000<=x<32100 for x in guidance_footnotes),guidance_footnotes
