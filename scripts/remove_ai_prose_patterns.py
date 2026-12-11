@@ -300,47 +300,75 @@ def first_two_formulaic_cleanup(text):
     new=text
     marks=r'[\u0610-\u061A\u064B-\u065F\u0670]*'
 
-    # Reductio closures: state the conflicting result rather than stamp "فيلزم".
-    conflict=re.compile(
-        r'\bفيلزم'+marks+r'\s+([^.!؟؛\n]{1,260}?)(?=\s*(?:\([^)]*(?:يخالف|تناقض|محال)|،?\s*(?:وهو|وهي)\s+محال|\s+خلاف\s))'
-    )
-    def conflict_repl(m):
-        clause=m.group(1).strip()
-        paired=(
-            'ولا ' in clause or 'وسلب' in clause or 'وعدم' in clause or
-            'ونفي' in clause or 'وارتفاع' in clause or 'وغير ' in clause or
-            'ورفع' in clause or 'وسلبه' in clause or 'وسلبها' in clause
-        )
-        if paired:
-            return 'يجتمع '+clause
-        if 'بلا ' in clause:
-            return 'يفضي الفرض إلى '+clause
-        return 'ينتهي الفرض إلى '+clause
-    new=conflict.sub(conflict_repl,new)
-
-    # Named proof functions.
+    # Directly name the inferential operation when the syntax already determines it.
+    new=re.sub(r'\bفيلزم'+marks+r'\s+امتناع'+marks+r'(?:ه)?\s+هذا\s+الشق'+marks+r'(?:\s+ايضا)?', 'يمتنع هذا الشق', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+امتناع'+marks+r'(?:ه)?\s+معنى\s+المفارقة', 'يمتنع معنى المفارقة', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+امتناع'+marks+r'(?:ه)?\s+الفرض\b', 'يمتنع الفرض', new)
-    new=re.sub(r'\bفيلزم'+marks+r'\s+أن\s+يكون\s+', 'يتعين أن يكون ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+[اأإ]ن\s+يكون'+marks+r'\s+', 'يتعين أن يكون ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+[اأإ]ن\s+صلاحية\s+', 'تكون صلاحية ', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+أحد'+marks+r'\s+أمرين\s*:', 'تنحصر النتيجة في أمرين:', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+(الدور(?:\s+القوامي\s+الصارم)?|التسلسل)\b', r'يقع \1', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+اثنان\b', 'تثبت الاثنينية', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+المرجح\b', 'يتعين المرجح', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تقديم\s+المطلوب\s+على\s+دليله', 'يتقدم المطلوب على دليله', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+سبق\s+([^،؛.!؟]{1,100}?)\s+على\s+نفسه(ا)?', lambda m:'يتقدم '+m.group(1).strip()+' على نفسه'+(m.group(2) or ''), new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تقدم\s+([^،؛.!؟]{1,100}?)\s+على\s+نفسه(ا)?', lambda m:'يتقدم '+m.group(1).strip()+' على نفسه'+(m.group(2) or ''), new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+سبق\s+المشروط\s+على\s+شرطه', 'يتقدم المشروط على شرطه', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+سبق\s+الوجود\s+في\s+قوام\s+علة\s+الوجود', 'يتقدم الوجود في قوام علة الوجود', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+جهة\s+تعيين\s+سابقة\s+رتبة', 'فتكون جهة تعيين سابقة رتبة', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+تعين'+marks+r'\s+الموضوع'+marks+r'\s+المفارق'+marks+r'\s+بالفعل', 'يتعين الموضوع المفارق بالفعل', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+رفع'+marks+r'\s+', 'يرتفع ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+بقاء'+marks+r'\s+', 'يبقى ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+دخول'+marks+r'\s+', 'تدخل ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+نقل'+marks+r'\s+', 'تنتقل ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+اتحاد'+marks+r'\s+', 'يتحد ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+سقوط'+marks+r'\s+', 'يسقط ', new)
+    new=re.sub(r'\bفيلزم'+marks+r'\s+وجود'+marks+r'\s+لحظة', 'توجد لحظة', new)
     new=re.sub(r'\bفيلزم'+marks+r'\s+من\s+', 'يقتضي ', new)
 
-    # "فثبت" closures: use the kind of result, never another generic stamp.
+    # Contradiction closures: state the two incompatible sides instead of using a stock stamp.
+    token=re.compile(r'\bفيلزم'+marks+r'(?=\s)')
+    def typed_fielzam(m):
+        tail=m.string[m.end():m.end()+420]
+        n=re.sub(r'[\u0610-\u061A\u064B-\u065F\u0670]','',tail)
+        n=n.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').strip()
+        conflict_markers=(
+            ' ولا ','وسلب','وعدم','ونفي','وارتفاع','وغير ','ورفع','واستحالة',
+            'وسقوط','مع فرض عدم','مع فرض نفي','مع سلب','وباق','ولا ثبوت',
+            'وخفض','وينفي','وسلبه','وسلبها','وعدمها','وعدمه'
+        )
+        if any(x in n[:300] for x in conflict_markers):
+            return 'يجتمع'
+        if ' بلا ' in n[:220]:
+            return 'يصير'
+        if n.startswith(('المحال','التناقض')):
+            return 'يقع'
+        if n.startswith(('شرطية','تعلق','صورة ادراكية','تمييز','اضافة','قوة مخصوصة','ما لا تعين')):
+            return 'يصير'
+        if n.startswith(('التركيب','وجود نسبة','عموم','حفظ','اعتبار','رَفْع','كون','تحقق ذات','اندراج','ثبوت اندراج')):
+            return 'يقتضي'
+        if n.startswith('ن ') or n.startswith('ن('):
+            return 'تقع'
+        # Leave genuinely unclassified instances untouched so the mandatory gate exposes them.
+        return m.group(0)
+    new=token.sub(typed_fielzam,new)
+
+    # Typed "فثبت" closures only; no generic rotation into another stamp.
+    new=re.sub(r'\bفثبتت'+marks+r'\s+النسبة\b', 'تحققت النسبة', new)
+    new=re.sub(r'\bفثبتت'+marks+r'\s+جهة\b', 'تعينت جهة', new)
     new=re.sub(r'\bفثبتت'+marks+r'\s+(المبرهنة|القضية|النتيجة)\b', r'تقررت \1', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+الحد\b', 'تقرر الحد', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+بطلان\s+الفرع\s+', 'يبطل الفرع ', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+(الدور(?:\s+المباشر)?|دور\s+الإثبات)\b', r'يقع \1', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+((?:م|ت)\s*[٠-٩0-9]+[أ-ي]?(?:\*)?)', r'تقرر \1', new)
-    new=re.sub(r'\bفثبت'+marks+r'\s+أن\s+', 'يتعين أن ', new)
+    new=re.sub(r'\bفثبت'+marks+r'\s+[اأإ]ن\s+', 'يتعين أن ', new)
     new=re.sub(r'\bفثبت'+marks+r'\s+(وجود|تحقق|انكشاف|سلب)\s+', r'تحقق \1 ', new)
-    new=re.sub(r'\bفثبت'+marks+r'\s+', 'تقرر ', new)
 
-    # "فينتج" closures.
+    # Typed "فينتج" closures only.
     new=re.sub(r'\bفينتج'+marks+r'\s+المحال\b', 'فيقع المحال', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+الإمكان\s+من\s+الفرض', 'يعطي الفرض الإمكان', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+نفي\s+الامتناع', 'يتحقق نفي الامتناع', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+ثبوت\s+', 'يتحقق ', new)
-    new=re.sub(r'\bفينتج'+marks+r'\s+', 'تتعين النتيجة ', new)
     return new
 
 TEXT_SUBS=[
