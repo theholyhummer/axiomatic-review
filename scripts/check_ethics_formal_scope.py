@@ -35,7 +35,7 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial, C50 is blocked by the individual constitutive differentiator, and C52 is partial beyond modeled SystemProof; proved boundaries and countermodels do not replace the original claims',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 C50 and C51 are proved on the center-constitution criterion of Claim 52; raw bearer tags are not counted as center-constitutive differences; C52 remains partial beyond modeled SystemProof',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
       'doctrine_status':'formal declarations are checked against the governing original claims; partial and conditional results remain partial and conditional and do not replace unrestricted original claims'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
