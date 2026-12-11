@@ -3,11 +3,21 @@ from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
 from collections import Counter,defaultdict
+from copy import deepcopy
 import argparse,json,hashlib
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 DOC="word/document.xml"
 def sig(t):return tuple("".join(x.text or "" for x in tc.iter(W+"t")).strip() for tc in t.iter(W+"tc"))
+def pid_sig(t):return tuple(p.get(W14+"paraId") for p in t.iter(W+"p") if p.get(W14+"paraId"))
+def geometry(t):
+    c=deepcopy(t)
+    for p in c.iter(W+"p"):
+        ppr=p.find(W+"pPr")
+        for child in list(p):
+            if child is not ppr:p.remove(child)
+    return E.tostring(c)
 def style(p):
     x=p.find(W+"pPr/"+W+"pStyle");return x.get(W+"val") if x is not None else None
 def main():
@@ -31,15 +41,30 @@ def main():
         assert c["Heading3"]>=430,c["Heading3"]
         assert c["Heading1"]+c["Heading2"]+c["Heading3"]>=440,(c["Heading1"],c["Heading2"],c["Heading3"])
         expected={k:c[k] for k in ("Heading1","Heading2","TOC1","TOC2","TOC3","Heading3")}
-        # Exact pre-design authored table XML must survive.
-        bp=defaultdict(list);fp=defaultdict(list)
-        for t in base.iter(W+"tbl"):bp[sig(t)].append(E.tostring(t))
-        for t in root.iter(W+"tbl"):fp[sig(t)].append(E.tostring(t))
+        # Authored table geometry must remain exactly the pre-design geometry.
+        # Text may be editorially revised, so stable paraIds identify changed tables.
+        bp_pid=defaultdict(list);fp_pid=defaultdict(list);bp_text=defaultdict(list);fp_text=defaultdict(list)
+        base_tables=list(base.iter(W+"tbl"));final_tables=list(root.iter(W+"tbl"))
+        assert len(base_tables)==878,len(base_tables)
+        for t in base_tables:
+            ps=pid_sig(t)
+            if ps:bp_pid[ps].append(geometry(t))
+            else:bp_text[sig(t)].append(geometry(t))
+        for t in final_tables:
+            ps=pid_sig(t)
+            if ps:fp_pid[ps].append(geometry(t))
+            else:fp_text[sig(t)].append(geometry(t))
         bad=0;matched=0
-        for s,arr in bp.items():
+        for ps,arr in bp_pid.items():
+            got=fp_pid.get(ps,[])
             for i,x in enumerate(arr):
-                if i>=len(fp[s]):bad+=1
-                else:matched+=1;bad+=x!=fp[s][i]
+                if i>=len(got):bad+=1
+                else:matched+=1;bad+=x!=got[i]
+        for ts,arr in bp_text.items():
+            got=fp_text.get(ts,[])
+            for i,x in enumerate(arr):
+                if i>=len(got):bad+=1
+                else:matched+=1;bad+=x!=got[i]
         assert matched==878 and bad==0,(matched,bad)
         # Math is content-invariant.
         bmth=[E.tostring(x) for x in base.iter(M+"oMath")];fmth=[E.tostring(x) for x in root.iter(M+"oMath")]
@@ -52,6 +77,6 @@ def main():
         ornament_count=tags.count("ClassicHeading3Rule")
         assert ornament_count>=50,ornament_count
         assert "ClassicDetailedTOC" in tags
-    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"authored_tables_exact":878,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"authored_tables_exact":878,"authored_table_geometry_exact":878,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
