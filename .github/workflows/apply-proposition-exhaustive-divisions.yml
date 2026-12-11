@@ -1,0 +1,108 @@
+name: Apply verified exhaustive divisions to propositions
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply_proposition_exhaustive_divisions.py'
+      - 'scripts/check_proposition_exhaustive_divisions.py'
+      - '.github/workflows/apply-proposition-exhaustive-divisions.yml'
+  workflow_dispatch:
+concurrency:
+  group: qabli-exhaustive-division-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Freeze source state
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "SOURCE_WORD_BLOB=$(git rev-parse HEAD:edits/r2-reviewed.docx)" >> "$GITHUB_ENV"
+          echo "SOURCE_RENDERER_BLOB=$(git rev-parse HEAD:scripts/apply_proposition_exhaustive_divisions.py)" >> "$GITHUB_ENV"
+          echo "SOURCE_AGENTS_BLOB=$(git rev-parse HEAD:AGENTS.md)" >> "$GITHUB_ENV"
+      - name: Check generator syntax
+        run: python3 -m py_compile scripts/apply_proposition_exhaustive_divisions.py scripts/check_proposition_exhaustive_divisions.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="\${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify complete Lean book
+        run: sh formal/check.sh | tee formal/verification.txt
+      - name: Install Word dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-lxml libreoffice-writer poppler-utils fonts-noto-core
+      - name: Apply proposition division layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_proposition_exhaustive_divisions.py edits/r2-reviewed.docx /tmp/proposition-divisions.docx --report review/proposition-exhaustive-division-verification.json
+          mv /tmp/proposition-divisions.docx edits/r2-reviewed.docx
+      - name: Verify native Word geometry
+        run: |
+          set -euo pipefail
+          python3 scripts/check_proposition_exhaustive_divisions.py edits/r2-reviewed.docx --report review/proposition-exhaustive-division-verification.json
+          python3 - <<'PY'
+          import json,zipfile
+          from lxml import etree as E
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          def cap(t):
+              x=t.find(W+'tblPr/'+W+'tblCaption');return x.get(W+'val','') if x is not None else ''
+          q=json.load(open('review/qabli-exhaustive-division-verification.json',encoding='utf-8'))
+          with zipfile.ZipFile('edits/r2-reviewed.docx') as z:
+              root=E.fromstring(z.read('word/document.xml'))
+          assert sum(1 for t in root.iter(W+'tbl') if cap(t)=='QabliExhaustiveDivision')==q['formatted_count']
+          print('QABLI_GEOMETRY_PRESERVED',q['formatted_count'])
+          PY
+          sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/proposition-exhaustive-word.sha256.txt
+      - name: Render Word to PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf review/proposition-exhaustive-render
+          mkdir -p review/proposition-exhaustive-render
+          libreoffice --headless --convert-to pdf --outdir review/proposition-exhaustive-render edits/r2-reviewed.docx
+          pdfinfo review/proposition-exhaustive-render/r2-reviewed.pdf | tee review/proposition-exhaustive-render/pdfinfo.txt
+      - name: Commit verified Word and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main:edits/r2-reviewed.docx)" = "$SOURCE_WORD_BLOB" || { echo 'canonical Word changed after source freeze'; exit 1; }
+          test "$(git rev-parse origin/main:scripts/apply_proposition_exhaustive_divisions.py)" = "$SOURCE_RENDERER_BLOB" || { echo 'proposition renderer changed after source freeze'; exit 1; }
+          test "$(git rev-parse origin/main:AGENTS.md)" = "$SOURCE_AGENTS_BLOB" || { echo 'AGENTS changed after source freeze'; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx formal/verification.txt review/proposition-exhaustive-division-verification.json review/proposition-exhaustive-word.sha256.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "[proposition-division-layout] Apply verified exhaustive divisions through proposition 24"
+            if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
+            git push origin HEAD:refs/heads/main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proposition-exhaustive-division-word-qa
+          path: |
+            edits/r2-reviewed.docx
+            review/proposition-exhaustive-division-verification.json
+            review/proposition-exhaustive-word.sha256.txt
+            review/proposition-exhaustive-render/
+          if-no-files-found: warn

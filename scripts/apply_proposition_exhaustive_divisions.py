@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+import argparse, hashlib, json, re, unicodedata
+from copy import copy, deepcopy
+from pathlib import Path
+from zipfile import ZipFile
+from lxml import etree as E
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
+PID=W14+'paraId'
+SIDES=('top','left','bottom','right','insideH','insideV')
+DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
+MANUAL={
+ '2615DAB4':(11,14,None),
+ '7FA3F794':(37,38,None),
+ '39120E03':(28,29,None),
+ '48FB87A2':(15,16,17),
+ '38D49714':(16,17,19),
+ '2B9511C0':(63,64,None),
+ '4F00D3A8':(23,25,None),
+}
+def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
+def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
+def cap(t):
+ x=t.find(W+'tblPr/'+W+'tblCaption'); return x.get(W+'val','') if x is not None else ''
+def norm(s):
+ s=''.join(ch for ch in unicodedata.normalize('NFD',s) if unicodedata.category(ch)!='Mn')
+ return s.translate(str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ؤ':'و','ئ':'ي'}))
+def strip_step(s): return re.sub(r'^\s*[0-9٠-٩۰-۹]+\s*[.)،:]?\s*','',s)
+def ntext(s): return norm(strip_step(s)).strip()
+def ensure(x,n):
+ e=x.find(W+n)
+ if e is None:e=sub(x,n)
+ return e
+def edges(tc):
+ b=tc.find(W+'tcPr/'+W+'tcBorders')
+ return {E.QName(x).localname for x in b if x.get(W+'val')=='single'} if b is not None else set()
+def borders(tc,active=(),color='555555',sz=5):
+ pr=ensure(tc,'tcPr');old=pr.find(W+'tcBorders')
+ if old is not None:pr.remove(old)
+ b=sub(pr,'tcBorders')
+ for side in SIDES:
+  e=sub(b,side,val='single' if side in active else 'nil')
+  if side in active:e.set(W+'sz',str(sz));e.set(W+'color',color);e.set(W+'space','0')
+def width_cell(tc,w,span=None):
+ pr=ensure(tc,'tcPr');x=pr.find(W+'tcW')
+ if x is None:x=sub(pr,'tcW')
+ x.set(W+'w',str(int(w)));x.set(W+'type','dxa')
+ gs=pr.find(W+'gridSpan')
+ if span and span>1:
+  if gs is None:gs=sub(pr,'gridSpan')
+  gs.set(W+'val',str(span))
+ elif gs is not None:pr.remove(gs)
+def tiny_p(tc,h=8):
+ p=sub(tc,'p');pr=sub(p,'pPr');sub(pr,'spacing',before=0,after=0,line=h,lineRule='exact')
+ r=sub(p,'r');rp=sub(r,'rPr');sub(rp,'sz',val=2);sub(rp,'szCs',val=2);sub(r,'t').text=''
+def table(width,cols,caption=None,bidi=False):
+ t=E.Element(W+'tbl');pr=sub(t,'tblPr')
+ if bidi:sub(pr,'bidiVisual',val=1)
+ sub(pr,'tblW',w=width,type='dxa');sub(pr,'jc',val='center');sub(pr,'tblCellSpacing',w=0,type='dxa');sub(pr,'tblInd',w=0,type='dxa')
+ b=sub(pr,'tblBorders')
+ for s in SIDES:sub(b,s,val='nil')
+ sub(pr,'tblLayout',type='fixed');m=sub(pr,'tblCellMar')
+ for s in ('top','left','bottom','right'):sub(m,s,w=0,type='dxa')
+ sub(pr,'tblLook',val='0000',firstRow=0,lastRow=0,firstColumn=0,lastColumn=0,noHBand=1,noVBand=1)
+ if caption:sub(pr,'tblCaption',val=caption)
+ g=sub(t,'tblGrid')
+ for w in cols:sub(g,'gridCol',w=int(w))
+ return t
+def connector(width,top=True):
+ q=width//4;cols=[q,q,q,width-3*q];t=table(width,cols,'PropositionDivisionConnector')
+ configs=[('trunk',180),('split',180)] if top else [('merge',180),('trunk',180)]
+ for kind,h in configs:
+  tr=sub(t,'tr');rp=sub(tr,'trPr');sub(rp,'trHeight',val=h,hRule='exact')
+  for i,w in enumerate(cols):
+   tc=sub(tr,'tc');width_cell(tc,w);active=set()
+   if kind=='trunk' and i==1:active.add('right')
+   if kind=='split':
+    if i in (1,2):active.add('top')
+    if i in (0,2):active.add('right')
+   if kind=='merge':
+    if i in (1,2):active.add('bottom')
+    if i in (0,2):active.add('right')
+   borders(tc,active);tiny_p(tc)
+ return t
+def row_number(tr):
+ cs=tr.findall(W+'tc')
+ if not cs:return None
+ for c in (cs[0],cs[-1]):
+  m=re.match(r'^\s*([0-9٠-٩۰-۹]+)\b',txt(c))
+  if m:return int(m.group(1).translate(DIG))
+ return None
+def row_text(tr):
+ cs=tr.findall(W+'tc');return txt(cs[-1]).strip() if cs else ''
+def row_pid(tr):
+ cs=tr.findall(W+'tc')
+ if not cs:return None
+ for p in cs[-1].iter(W+'p'):
+  if p.get(PID):return p.get(PID)
+ return None
+def rows(t):
+ out=[]
+ for tr in t.findall(W+'tr'):
+  cs=tr.findall(W+'tc')
+  if not cs:continue
+  out.append({'tr':tr,'n':row_number(tr),'text':row_text(tr),'pid':row_pid(tr),'depth':max(0,len(cs)-2),'opening':'bottom' in edges(cs[-1])})
+ return out
+def binary_lexical(s):
+ n=' '+ntext(s)+' ';pref=len(re.findall(r'\b(?:واما|فاما)\b',n));ors=len(re.findall(r'\bاو\b',n));ams=len(re.findall(r'\bام\b',n));first=bool(re.search(r'\bاما\b',n))
+ if ams>1:return False
+ if pref==1:return True
+ if pref>1:return False
+ if first:return ors==1
+ if ('حصر' in n or 'تقسيم' in n or 'ينقسم' in n or 'نفصل' in n):
+  if ors==1:return True
+  if ('بين' in n and ('وسلب' in n or 'وخلو' in n or 'وبين' in n)) and ors<=1:return True
+ return False
+def explicit_candidate(r):
+ if r['pid'] in MANUAL:return True
+ n=ntext(r['text'])
+ return ('حصر' in n or 'تقسيم' in n or 'ينقسم' in n or 'نفصل' in n) and binary_lexical(r['text'])
+def case_start(s):
+ n=ntext(s)
+ return bool(re.match(r'^(?:ان|اذا|فان|فاذا|وان|واذا)\b',n) or re.match(r'^(?:في|وفي|ففي)\s+(?:القسم|الشق|الوجه|الفرع)\b',n))
+def synthesis(s):
+ n=ntext(s);phrases=('في القسمين','في الشقين','في الوجهين','في الفرعين','في الحالتين','كلاهما','صورتي الاعتراض','في صورتي')
+ return any(x in n for x in phrases) or bool(re.match(r'^(?:فثبت|فثبتت|فيثبت|فيسقط|فينتج|فترد|فكلا|فالنتيجه|فالحاصل|اذن\b|وعليه\b|وبذلك\b|فتكون|فيكون)',n))
+def structure(rs,pi):
+ p=rs[pi];d=p['depth']
+ if p['pid'] in MANUAL:
+  sa,sb,se=MANUAL[p['pid']];byn={x['n']:i for i,x in enumerate(rs)}
+  if sa not in byn or sb not in byn or (se is not None and se not in byn):return None
+  a,b=byn[sa],byn[sb];e=byn[se] if se is not None else len(rs)
+  if not(pi<a<b<e):return None
+  return {'kind':'manual_verified','a':a,'b':b,'e':e,'merge':se is not None}
+ if not binary_lexical(p['text']):return None
+ scope_end=len(rs)
+ for j in range(pi+1,len(rs)):
+  if rs[j]['depth']<d:scope_end=j;break
+ starts=[j for j in range(pi+1,scope_end) if case_start(rs[j]['text'])]
+ direct=[j for j in starts if rs[j]['depth']==d+1]
+ if direct:
+  a=direct[0];common=None
+  for j in range(a+1,len(rs)):
+   if rs[j]['depth']<=d:common=j;break
+  region_end=common if common is not None else scope_end
+  cases=[j for j in direct if a<=j<region_end]
+  if len(cases)==2:return {'kind':'depth_cases','a':cases[0],'b':cases[1],'e':region_end,'merge':common is not None}
+ same=[j for j in starts if rs[j]['depth']==d and j<=pi+12]
+ if len(same)>=2:
+  a,b=same[0],same[1];third=same[2] if len(same)>=3 else None;e=None
+  for j in range(b+1,min(len(rs),b+16)):
+   if third is not None and j>=third:break
+   if rs[j]['depth']<d or (rs[j]['depth']==d and synthesis(rs[j]['text'])):e=j;break
+  if e is not None:return {'kind':'same_depth','a':a,'b':b,'e':e,'merge':True}
+  if third is None:return {'kind':'same_depth','a':a,'b':b,'e':len(rs),'merge':False}
+ return None
+def resize_proof(t,width):
+ rs=rows(t);maxd=max((r['depth'] for r in rs),default=0);num=max(220,min(360,width//12));rail=120
+ if width-num-maxd*rail<1500:rail=max(70,(width-num-1500)//max(1,maxd))
+ g=t.find(W+'tblGrid')
+ if g is not None:t.remove(g)
+ g=E.Element(W+'tblGrid');t.insert(t.index(t.find(W+'tblPr'))+1,g)
+ for w in [num]+[rail]*maxd+[width-num-maxd*rail]:sub(g,'gridCol',w=w)
+ tw=t.find(W+'tblPr/'+W+'tblW');tw.set(W+'w',str(width));tw.set(W+'type','dxa')
+ for r in rs:
+  cs=r['tr'].findall(W+'tc');d=r['depth'];width_cell(cs[0],num)
+  for i in range(d):width_cell(cs[1+i],rail)
+  width_cell(cs[-1],width-num-d*rail,span=maxd-d+1)
+def rebase(sl,parent_depth,width):
+ t=table(width,[width],'PropositionDivisionBranchProof',bidi=True)
+ for r in sl:
+  tr=deepcopy(r['tr']);cs=tr.findall(W+'tc')
+  if len(cs)<2+parent_depth:raise ValueError('branch row shallower than parent')
+  for _ in range(parent_depth):cs=tr.findall(W+'tc');tr.remove(cs[1])
+  t.append(tr)
+ resize_proof(t,width);return t
+def branch_row(t,rs,pi,st,width):
+ d=rs[pi]['depth'];grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')];maxd=len(grid)-2;content=sum(grid[1+d:])
+ tr=E.Element(W+'tr');num=sub(tr,'tc');width_cell(num,grid[0]);borders(num);tiny_p(num)
+ for k in range(d):tc=sub(tr,'tc');width_cell(tc,grid[1+k]);borders(tc,{'right'});tiny_p(tc)
+ tc=sub(tr,'tc');width_cell(tc,content,span=maxd-d+1);borders(tc);tc.append(connector(content,True))
+ half=content//2;bt=table(content,[half,content-half],'PropositionExhaustiveDivision',bidi=True);br=sub(bt,'tr')
+ for sl,w in zip([rs[st['a']:st['b']],rs[st['b']:st['e']]],[half,content-half]):
+  c=sub(br,'tc');width_cell(c,w);borders(c);c.append(rebase(sl,d,w-120));tiny_p(c)
+ tc.append(bt)
+ if st['merge']:tc.append(connector(content,False))
+ tiny_p(tc);return tr
+def restore_parent_rails(tr,parent_depth,parent_grid):
+ for level in range(parent_depth):
+  tc=E.Element(W+'tc');width_cell(tc,parent_grid[1+level] if 1+level<len(parent_grid) else 120);borders(tc,{'right'});tiny_p(tc);tr.insert(1+level,tc)
+ return tr
+def strip_existing(root):
+ restored=0
+ for t in list(root.iter(W+'tbl')):
+  if cap(t)!='MainFitchContinuous':continue
+  grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')]
+  for tr in list(t.findall(W+'tr')):
+   cs=tr.findall(W+'tc')
+   if not cs:continue
+   div=next((nt for nt in cs[-1].iter(W+'tbl') if cap(nt)=='PropositionExhaustiveDivision'),None)
+   if div is None:continue
+   pd=max(0,len(cs)-2);out=[];brow=div.find(W+'tr');bcells=brow.findall(W+'tc') if brow is not None else []
+   if len(bcells)!=2:raise ValueError('division must have two branches')
+   for bc in bcells:
+    proof=next((nt for nt in bc.iter(W+'tbl') if cap(nt)=='PropositionDivisionBranchProof'),None)
+    if proof is None:raise ValueError('branch proof missing')
+    for br in proof.findall(W+'tr'):out.append(restore_parent_rails(deepcopy(br),pd,grid))
+   idx=t.index(tr);t.remove(tr)
+   for off,br in enumerate(out):t.insert(idx+off,br)
+   restored+=1
+ return restored
+def chapter_tables(root):
+ body=root.find(W+'body');kids=list(body);start=end=None
+ for i,ch in enumerate(kids):
+  if ch.tag!=W+'p':continue
+  s=txt(ch).strip()
+  if re.fullmatch(r'القضية\s+[٠0]',s):start=i
+  if start is not None and re.fullmatch(r'القضية\s+(?:٢٥|25)',s):end=i;break
+ if start is None or end is None:raise ValueError('proposition 0..24 boundaries not found')
+ return [ch for ch in kids[start:end] if ch.tag==W+'tbl' and cap(ch)=='MainFitchContinuous']
+def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
+ with ZipFile(a.input) as z:
+  root=E.fromstring(z.read('word/document.xml'));before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  for t in tables:
+   rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
+   while True:
+    rs=rows(t);found=None
+    for pi in range(cursor,len(rs)):
+     r=rs[pi]
+     if r['n'] is None or not explicit_candidate(r):continue
+     st=structure(rs,pi)
+     if st is None:
+      report['skipped'].append({'pid':r['pid'],'step':r['n'],'reason':'no_verified_two_branch_geometry','text':r['text']});continue
+     found=(pi,st);break
+    if found is None:break
+    pi,st=found;r=rs[pi];special=branch_row(t,rs,pi,st,width);target=rs[st['a']]['tr'];idx=t.index(target)
+    for x in rs[st['a']:st['e']]:t.remove(x['tr'])
+    t.insert(idx,special)
+    report['formatted'].append({'pid':r['pid'],'step':r['n'],'kind':st['kind'],'merge':st['merge'],'branch1_first':rs[st['a']]['n'],'branch2_first':rs[st['b']]['n'],'common_step':rs[st['e']]['n'] if st['e']<len(rs) else None,'text':r['text']})
+    nr=rows(t);cursor=next(i for i,x in enumerate(nr) if x['tr'] is special)+1
+  formatted_pids={x['pid'] for x in report['formatted']}
+  nested=[]
+  for nt in root.iter(W+'tbl'):
+   if cap(nt)!='PropositionDivisionBranchProof':continue
+   for rr in rows(nt):
+    if rr['n'] is not None and rr['pid'] not in formatted_pids and explicit_candidate(rr):
+     nested.append({'pid':rr['pid'],'step':rr['n'],'reason':'nested_inside_half_page_branch_kept_linear','text':rr['text']})
+  report['nested_linear']=nested;report['nested_linear_count']=len(nested)
+  after=signature(root)
+  if before!=after:raise AssertionError('visible text or paraId order changed')
+  xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+  with ZipFile(a.output,'w') as out:
+   for info in z.infolist():out.writestr(copy(info),xml if info.filename=='word/document.xml' else z.read(info.filename))
+ with ZipFile(a.output) as z:assert z.testzip() is None
+ report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps({k:v for k,v in report.items() if k not in ('formatted','skipped')},ensure_ascii=False))
+if __name__=='__main__':main()
