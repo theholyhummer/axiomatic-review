@@ -53,7 +53,7 @@ def render():
                 if t=='الدعوى الأصلية المحفوظة':t='المطلوب'
                 para(t,heading=marks=='#' or t=='تمهيد',keep=True)
         else:para(t)
-    assert expected[START]=='قبلي الانتقال — انتظام الانتقال البرهاني'
+    assert expected[START]=='قبلي ٤ — انتظام الانتقال البرهاني'
     assert sum(t=='إشارة - توضيح' for t in expected.values())==1
     assert any(t.startswith('اعتراض ز:') for t in expected.values())
     return ''.join(blocks).encode(),expected,heading_ids
