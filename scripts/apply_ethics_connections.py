@@ -148,12 +148,12 @@ def main():
         for i,q in enumerate(intro_paras,1):
             add(f'ethics:intro:{i}',q)
         theses=spec.get('chapter_theses',[])
-        assert theses,('missing ethics chapter theses')
-        add('ethics:theses:h','اطروحات الباب','Heading3')
-        for th in theses:
-            refs=' و'.join(f'الوصل {ar(n)}' for n in th.get('connections',[]))
-            suffix=f' ({refs})' if refs else ''
-            add(f"ethics:thesis:{th['n']}",f"اطروحة {ar(th['n'])} {th['text']}{suffix}")
+        if theses:
+            add('ethics:theses:h','اطروحات الباب','Heading3')
+            for th in theses:
+                refs=' و'.join(f'الوصل {ar(n)}' for n in th.get('connections',[]))
+                suffix=f' ({refs})' if refs else ''
+                add(f"ethics:thesis:{th['n']}",f"اطروحة {ar(th['n'])} {th['text']}{suffix}")
         chapter_guidance=render_guidance('ethics:chapter',spec.get('chapter_guidance',[]),'after_theses')
         assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
@@ -163,13 +163,8 @@ def main():
                 n=conn['number'];prefix=f'ethics:w{n}'
                 hp=add(prefix+':unit',f"الوصل {ar(n)}",'Heading3');tp=add(prefix+':title',conn['title'],'Heading3')
                 before_guidance=render_guidance(prefix,conn.get('guidance_items',[]),'before_materials')
-                claims_heading=conn.get('claims_heading','المطالب')
-                ch=add(prefix+':claims:h',claims_heading,'Normal')
                 cpids=[]
-                for i,q in enumerate(conn.get('preserved_claims',[]),1):
-                    rendered=f"مطلب {ar(q['number'])} {q['text']}"
-                    cpids.append(pid(add(f'{prefix}:claim:{i}',rendered)))
-                materials_heading=conn.get('materials_heading','المواد السابقة')
+                materials_heading=conn.get('materials_heading','المقدمات')
                 ah=add(prefix+':materials:h',materials_heading,'Normal')
                 apids=[]
                 for i,m in enumerate(conn['materials'],1):apids.append(pid(add(f'{prefix}:material:{i}',m)))
@@ -196,7 +191,7 @@ def main():
                 tail_heads=[x['heading_pid'] for x in after_objection_guidance];tail_pids=[p for x in after_objection_guidance for p in x['paragraph_pids']]
                 scope_rows.append({'connection':n,'unit_pid':pid(hp),'title_pid':pid(tp),
                     'prelude_heading_pid':pre_heads[0] if pre_heads else None,'prelude_pids':pre_pids,
-                    'claims_heading_pid':pid(ch),'claim_pids':cpids,
+                    'claims_heading_pid':None,'claim_pids':cpids,
                     'material_heading_pid':pid(ah),'material_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
                     'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
                     'clarification_heading_pid':post_heads[0] if post_heads else None,'clarification_pids':post_pids,
