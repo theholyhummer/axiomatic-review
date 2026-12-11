@@ -9,8 +9,22 @@ DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 MAT=re.compile(r'^م([٠-٩0-9]+)\s')
-INLINE=re.compile(r'(?:إثباته|اثباته|إثباتها|اثباتها|إثبات\s+الاعتماد|اثبات\s+الاعتماد|إثبات\s+إلزامي|اثبات\s+الزامي|برهانه|بالخلف|لنفرض|هذا\s+هو\s+فرض\s+الخلف|وهذا\s+يخالف)')
-EXTERNAL=re.compile(r'(?:القضية|قضية|ق[٠-٩0-9]+|الوصل|وصل|قبلي|الإلزام|الالزام|إلزام|المبرهنة|المبرهنه|البرهان\\s+الكلي|الخطوة|الخطوات|النتيجة|تعريف|[اأ]?لمسلمة\\s*(?:[٠-٩0-9]+|الاولى|الأولى|الثانية|الثالثة|الرابعة)|مسلمة\\s*(?:[٠-٩0-9]+|الاولى|الأولى|الثانية|الثالثة|الرابعة))\\s*[^،.)؛]{0,60}')
+INLINE=re.compile(r'(?:إثبات\s+الاعتماد|اثبات\s+الاعتماد|إثباته|اثباته|إثباتها|اثباتها|برهانه|بالخلف|لنفرض|هذا\s+هو\s+فرض\s+الخلف|وهذا\s+يخالف|لأن\s+فرض|لان\s+فرض)')
+EXTERNAL=re.compile(
+    r'(?:'
+    r'القضية\s*[٠-٩0-9]+|قضية\s*[٠-٩0-9]+|ق[٠-٩0-9]+'
+    r'|الوصل\s*[٠-٩0-9]+|وصل\s*[٠-٩0-9]+'
+    r'|قبلي(?:\s+ناقص)?\s*[٠-٩0-9]+'
+    r'|الإلزام\s*[٠-٩0-9]+|الالزام\s*[٠-٩0-9]+|إلزام\s*[٠-٩0-9]+'
+    r'|المبرهنة\s*[٠-٩0-9]+|المبرهنه\s*[٠-٩0-9]+'
+    r'|البرهان\s+الكلي\s*[٠-٩0-9]+'
+    r'|الخطوة\s*[٠-٩0-9]+|الخطوات\s*[٠-٩0-9]+'
+    r'|النتيجة(?:\s+الجامعة)?'
+    r'|تعريف\s*[٠-٩0-9]+'
+    r'|(?:المسلمة|المسلّمة|مسلمة)\s*(?:[٠-٩0-9]+|الأولى|الاولى|الثانية|الثالثة|الرابعة)'
+    r'|الباب\s+(?:الأول|الاول|الثاني|الثالث|الرابع)'
+    r')'
+)
 LOCAL=re.compile(r'(?<!\w)([مت])([٠-٩0-9]+)\*?')
 
 def text(p):
@@ -43,9 +57,17 @@ def main():
                 locals_found.append(f'{typ}{n}')
         local=bool(locals_found)
         founded=inline or external or local
-        rows.append({'ordinal':ordinal,'para_id':p.get(W14+'paraId'),'label':f'M{own}','text':t,'inline_proof':inline,'external_prior_source':external,'nonself_local_support':locals_found,'founded_before_use':founded})
+        rows.append({
+            'ordinal':ordinal,'para_id':p.get(W14+'paraId'),'label':f'M{own}','text':t,
+            'inline_proof':inline,'external_prior_source':external,
+            'nonself_local_support':locals_found,'founded_before_use':founded
+        })
     bad=[x for x in rows if not x['founded_before_use']]
-    result={'status':'clean' if not bad else 'review_required','materials':len(rows),'founded_before_use':len(rows)-len(bad),'unproved':len(bad),'records':bad}
+    result={
+        'status':'clean' if not bad else 'review_required',
+        'materials':len(rows),'founded_before_use':len(rows)-len(bad),
+        'unproved':len(bad),'records':bad
+    }
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
