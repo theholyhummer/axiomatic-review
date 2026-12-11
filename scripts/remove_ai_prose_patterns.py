@@ -385,7 +385,7 @@ def intro_prelim_conclusion_cleanup(text):
     new=re.sub(r'\bفثبت\s+عمل\s+',r'تحقق عمل ',new)
     return new
 
-def first_two_formulaic_cleanup(text):
+def first_three_formulaic_cleanup(text):
     """Rewrite formulaic proof-conclusion stamps by their inferential function."""
     new=text
     marks=r'[\u0610-\u061A\u064B-\u065F\u0670]*'
@@ -500,6 +500,15 @@ def first_two_formulaic_cleanup(text):
     new=re.sub(r'\bفينتج'+marks+r'\s+الإمكان\s+من\s+الفرض', 'يعطي الفرض الإمكان', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+نفي\s+الامتناع', 'يتحقق نفي الامتناع', new)
     new=re.sub(r'\bفينتج'+marks+r'\s+ثبوت\s+', 'يتحقق ', new)
+    # Formulaic meta-conclusions are replaced by the asserted relation itself.
+    new=re.sub(r'(?<!\\w)(?:وبذلك|وعليه|لذلك|لهذا|ومن ثم)\\s+يثبت\\s+', 'يثبت ', new)
+    new=re.sub(r'(?<!\\w)وهذا\\s+يثبت\\s+', 'يثبت ', new)
+    new=re.sub(r'(?<!\\w)وهذا\\s+ينفي\\s+', 'ينفي ', new)
+    new=re.sub(r'(?<!\\w)ومن\\s+هنا\\s+يتبين\\s+', 'يتبين ', new)
+    new=re.sub(r'(?<!\\w)وبهذا\\s+يتضح\\s+', 'يتضح ', new)
+    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+المحال\\b', 'وقع المحال', new)
+    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+التناقض\\b', 'وقع التناقض', new)
+    new=re.sub(r'(?<!\\w)فلزم'+marks+r'\\s+الدور\\b', 'وقع الدور', new)
     return new
 
 def internal_status_cleanup(text):
@@ -678,13 +687,12 @@ def patch(src:Path,dst:Path,report:Path):
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
         changes=[];records=[]
         first_chapter=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='الباب الأول']
-        chapter_two_end=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='محطة']
+        appendix=[p.ordinal for p in ps.values() if p.para_id=='3E56F3E9']
         assert first_chapter,first_chapter
-        first_two_start=max(first_chapter)
-        ends_after=[x for x in chapter_two_end if x>first_two_start]
-        assert ends_after,(first_two_start,chapter_two_end)
-        first_two_end=min(ends_after)
-        assert first_two_start<first_two_end,(first_two_start,first_two_end)
+        assert len(appendix)==1,appendix
+        first_three_start=max(first_chapter)
+        first_three_end=appendix[0]
+        assert first_three_start<first_three_end,(first_three_start,first_three_end)
         ethics_ordinals=[p.ordinal for p in ps.values() if p.para_id=='7E455330']
         assert len(ethics_ordinals)==1,ethics_ordinals
         ethics_start=ethics_ordinals[0]
@@ -701,8 +709,8 @@ def patch(src:Path,dst:Path,report:Path):
                 idx=SOURCE_INDEX.get(p.para_id)
                 if isinstance(idx,int) and idx<=2952:
                     new=intro_prelim_conclusion_cleanup(new)
-                if first_two_start<=p.ordinal<first_two_end:
-                    new=first_two_formulaic_cleanup(new)
+                if first_three_start<=p.ordinal<first_three_end:
+                    new=first_three_formulaic_cleanup(new)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
@@ -711,8 +719,8 @@ def patch(src:Path,dst:Path,report:Path):
             new=internal_status_cleanup(old)
             if isinstance(idx,int) and idx<=2952:
                 new=intro_prelim_conclusion_cleanup(new)
-            if first_two_start<=p.ordinal<first_two_end:
-                new=first_two_formulaic_cleanup(new)
+            if first_three_start<=p.ordinal<first_three_end:
+                new=first_three_formulaic_cleanup(new)
             if new!=old:
                 changes.extend(span_changes(xml,p,0,len(old),new))
                 records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'status_or_scope_cleanup','old':old,'new':new})

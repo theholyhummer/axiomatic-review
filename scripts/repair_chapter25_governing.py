@@ -103,17 +103,33 @@ BRIDGE={
      "يكون التخصيص البدائي او البنيوي او العلاقة غير المعيدة للافتقار ردا لفرض العموم"),
 }
 
+_BOILERPLATE_SCOPE_PATTERNS=(
+    re.compile(r"(?:اصل|قاعدة|تمام|من)\s+العلية\s+التامة.*(?:القسم\s+الاول|القسم\s+الثاني|مفسر\s+خارجي)"),
+    re.compile(r"(?:تخصيص|مخصص).*(?:بنيوي|بدائي).*(?:التسلسل|العموم|الافتقار|حسن\s+التاسيس)"),
+    re.compile(r"حسن\s+التاسيس.*(?:العموم|المفسر\s+الخارجي|انتهاء|لا\s+انتهاء)"),
+    re.compile(r"(?:مجرد\s+هذا\s+الفرض|هذا\s+التقرير\s+وحده).*(?:السبق|التعيين|التحقق)"),
+    re.compile(r"(?:حفظ\s+الطرفان|حفظ\s+التعيين\s+والتحقق).*(?:الجسر|الخلف|السبق)"),
+    re.compile(r"(?:جمع\s+الفرض|اوجب\s+التقرير).*(?:السبقين|التقدم).*(?:العلاقة|النسبة)"),
+    re.compile(r"(?:النتيجة\s+المبرهنة|مصدر\s+البارادوكس|اسم\s+الصورة\s+بعد\s+التحرير)"),
+)
+
+def _scope_boilerplate(part):
+    normalized=re.sub(r"[\u0610-\u061A\u064B-\u065F\u0670]","",part)
+    normalized=normalized.replace("أ","ا").replace("إ","ا").replace("آ","ا").replace("ى","ي")
+    return any(r.search(normalized) for r in _BOILERPLATE_SCOPE_PATTERNS)
+
 def _material_excerpt(text):
     body=text.split("الجواب:",1)[1].strip() if "الجواب:" in text else ""
     body=re.sub(r"\s*\(هذا هو فرض الخلف لنقيض المطلوب\)\s*"," ",body)
     body=re.sub(r"\s+"," ",body).strip()
     parts=[x.strip() for x in re.split(r"(?<=[.؟؛])\s+",body) if x.strip()]
+    specific=[part for part in parts if not _scope_boilerplate(part)]
     chosen=[]; total=0
-    for part in parts:
+    for part in specific:
         chosen.append(part); total+=len(part)
         if len(chosen)>=2 or total>=520:
             break
-    excerpt=" ".join(chosen) if chosen else body
+    excerpt=" ".join(chosen)
     exact={
       "فيلزم المحال":"فيقع المحال",
       "فيلزم الدور":"فيقع الدور",
@@ -123,11 +139,11 @@ def _material_excerpt(text):
     }
     for old,new in exact.items(): excerpt=excerpt.replace(old,new)
     excerpt=re.sub(r"فيلزم\s+(ثبوت[^.؛\n]{0,180}?\s+(?:ونفي|وسلب|وانتفاء)[^.؛\n]{0,180}?)(?=[،.)؛]|$)",r"فيجتمع \1",excerpt)
-    excerpt=re.sub(r"(?<!\w)فيلزم(?=\s)", "ينتهي الفرض الى",excerpt)
-    excerpt=re.sub(r"(?<!\w)فلزم(?=\s)", "انتهى الفرض الى",excerpt)
-    excerpt=re.sub(r"(?<!\w)فثبت(?=\s)", "فتحقق",excerpt)
-    excerpt=re.sub(r"(?<!\w)فينتج(?=\s)", "فتتعين النتيجة",excerpt)
-    excerpt=re.sub(r"(?<!\w)فيترتب(?=\s)", "ويتبع ذلك",excerpt)
+    excerpt=re.sub(r"(?<!\w)فيلزم(?=\s)", "يقتضي الفرض",excerpt)
+    excerpt=re.sub(r"(?<!\w)فلزم(?=\s)", "اقتضى الفرض",excerpt)
+    excerpt=re.sub(r"(?<!\w)فثبت(?=\s)", "تحقق",excerpt)
+    excerpt=re.sub(r"(?<!\w)فينتج(?=\s)", "ينتج",excerpt)
+    excerpt=re.sub(r"(?<!\w)فيترتب(?=\s)", "يترتب",excerpt)
     excerpt=excerpt.replace(
       "هذا يثبت الثبوت بوجه ما المطلوب في القسم الأول ولا يثبت وجودا خارجيا",
       "هذا يقرر ثبوتا علميا بوجه ما وهو مورد القسم الأول والوجود الخارجي رتبة اخرى تتوقف على جهة التحقق"
@@ -135,19 +151,28 @@ def _material_excerpt(text):
     return excerpt.strip()
 
 def answer_for(k,claim,n,original_text=None):
-    """Material-specific answer preserving the objection's own analysis and limiting it to the governing bridge."""
+    """Material-specific answer with the objection's own analysis and one local bridge test."""
     excerpt=_material_excerpt(original_text or "")
     label,denial=BRIDGE[k]
-    variants=[
-      f"في دعوى {claim} محل الحكم هو {label} وحفظ هذا القيد يبقي مورد المبرهنة اما رده فيعني ان {denial}.",
-      f"اثر {claim} في البرهان يتحدد ب{label} فيعمل الخلف عند ثبوت الرابط ويخرج الفرض منه حين {denial}.",
-      f"يختبر قول {claim} من جهة {label} وما دام القيد محفوظا تعمل المبرهنة اما انتفاؤه فيعني ان {denial}.",
-      f"قول {claim} يدخل في مورد التناقض بقدر ما يثبت {label} ومتى منع الاعتراض هذا الانتقال كان مقتضاه ان {denial}.",
-      f"الجهة المنتجة في اعتراض {claim} هي {label} فحفظها يحقق فرض المبرهنة ونفيها يقرر ان {denial}.",
-      f"لا يتعدى الحكم في {claim} مقدار {label} وغياب هذا الجسر يجعل الحكم ان {denial}.",
-    ]
-    scoped=variants[n%6]
-    return "الجواب: "+(excerpt+" " if excerpt else "")+scoped
+    variants=(
+      f"دعوى {claim} تمس {label}. قيام هذا الرابط يبقي مورد الخلف وسقوطه يقتضي ان {denial}.",
+      f"مادة {claim} تتجه الى {label}. يعمل التناقض بقدر ثبوت هذا الرابط وعند انتفائه {denial}.",
+      f"الاعتراض في {claim} يختبر {label}. اذا لم يقم هذا الرابط {denial}.",
+      f"قول {claim} يؤثر في البرهان من جهة {label}. ثبوته يحقق شرط الخلف وسلبه يقتضي ان {denial}.",
+      f"مدار {claim} هنا على {label}. بقاء الجسر يبقي التناقض في محله ورفعه يقتضي ان {denial}.",
+      f"مورد {claim} هو {label}. تحقق الجسر يجيز تطبيق المبرهنة وسلبه يقتضي ان {denial}.",
+      f"دعوى {claim} تتناول الرابط {label}. اذا ثبت عمل الخلف واذا سقط {denial}.",
+      f"اثر {claim} محصور في {label}. ثبوت الرابط يدخل المورد في الحجة وانتفاؤه يقتضي ان {denial}.",
+      f"يفحص {claim} من جهة {label}. صحة الرابط تحفظ مورد البرهان وفساده يقتضي ان {denial}.",
+      f"جهة العمل في {claim} هي {label}. عند قيامها يجري الخلف وعند سقوطها {denial}.",
+      f"صلة {claim} بالنتيجة تمر عبر {label}. ثبوت هذا الرابط ينتج مورد التناقض وسلبه يقتضي ان {denial}.",
+      f"مادة الاعتراض {claim} تختص ب{label}. اذا حفظته بقيت الحجة عاملة واذا رفعته {denial}.",
+    )
+    scoped=variants[n%len(variants)]
+    result="الجواب: "+(excerpt+" " if excerpt else "")+scoped
+    forbidden=re.compile(r"(?<!\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\s+ان)?|فيترتب)(?=\s|[،,:؛.)])")
+    assert not forbidden.search(result),(n,result)
+    return result
 
 def targets():
     rows=all_rows()
