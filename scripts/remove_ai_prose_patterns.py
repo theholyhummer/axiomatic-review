@@ -339,6 +339,7 @@ QABLI_TWO_EARLY_CLOSURE={
 '06063164':"تنبيه في مقدار النتيجة: الحكم يخص كل حق فعلي مستعمل في إلزام برهاني من مواد معينة وقواعد انتقال معينة. هذا المعنى يقتضي ثبوت الحق في كل ملف يحفظ المادة والقواعد ولذلك يستخرج الأصل بالمبرهنة ٨. مجرد فعلية الحق في ملف واحد من غير جهة الإلزام لا تدخل تحت هذا الحكم."
 }
 FULL.update(QABLI_TWO_EARLY_CLOSURE)
+FULL['215CFA19']='11: ينحصر موضع البارادوكس في حزمة محددة تجمع الخصوص والتحقيق وقيد السبق المتبادل الصارم (بالاستناد الى 1 و5).'
 
 # Author-locked ethics prelude. The first seven paragraphs are restored verbatim
 # from the prior approved version and the following three are the merged new prelude.
