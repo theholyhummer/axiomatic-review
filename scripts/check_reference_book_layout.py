@@ -78,6 +78,37 @@ def main():
         # Math is content-invariant.
         bmth=[E.tostring(x) for x in base.iter(M+"oMath")];fmth=[E.tostring(x) for x in root.iter(M+"oMath")]
         assert bmth==fmth,(len(bmth),len(fmth))
+        # A chapter start already preceded by a next-page section break must
+        # explicitly suppress Heading1's inherited pageBreakBefore.  The
+        # section-terminal paragraph must not keep the preceding prose chained
+        # onto a nearly empty page.
+        body=root.find(W+"body")
+        children=list(body)
+        chapter_double_breaks=[]
+        section_terminals=[]
+        for i,x in enumerate(children):
+            if x.tag!=W+"p":continue
+            ppr=x.find(W+"pPr")
+            if ppr is not None and ppr.find(W+"sectPr") is not None:
+                section_terminals.append(x)
+                keep=ppr.find(W+"keepNext");pb=ppr.find(W+"pageBreakBefore")
+                assert keep is not None and keep.get(W+"val")=="0",(x.get(W14+"paraId"),"section terminal keepNext")
+                assert pb is not None and pb.get(W+"val")=="0",(x.get(W14+"paraId"),"section terminal pageBreakBefore")
+            if style(x)!="Heading1":continue
+            prev=None
+            for y in reversed(children[:i]):
+                if y.tag==W+"p":prev=y;break
+            if prev is None:continue
+            sect=prev.find(W+"pPr/"+W+"sectPr")
+            if sect is None:continue
+            typ=sect.find(W+"type")
+            if typ is not None and typ.get(W+"val") not in {"nextPage","oddPage","evenPage"}:continue
+            pb=x.find(W+"pPr/"+W+"pageBreakBefore")
+            assert pb is not None and pb.get(W+"val")=="0",(x.get(W14+"paraId"),"double chapter break")
+            chapter_double_breaks.append(x.get(W14+"paraId"))
+        q4=next((p for p in root.iter(W+"p") if p.get(W14+"paraId")=="76E30000"),None)
+        assert q4 is not None and "".join(t.text or "" for t in q4.iter(W+"t")).strip()=="قبلي ٤ — انتظام الانتقال البرهاني",("Qabli4 title",None if q4 is None else "".join(t.text or "" for t in q4.iter(W+"t")).strip())
+        assert chapter_double_breaks, "no section-backed chapter starts were verified"
         secs=list(root.iter(W+"sectPr"));assert len(secs)==10
         for i,s in enumerate(secs):
             if i==0:continue
@@ -86,6 +117,6 @@ def main():
         ornament_count=tags.count("ClassicHeading3Rule")
         assert ornament_count>=50,ornament_count
         assert "ClassicDetailedTOC" in tags
-    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"authored_tables_exact":len(base_tables),"authored_table_geometry_exact":matched,"generated_fitch_tables_baseline":base_fitch,"generated_fitch_tables_final":final_fitch,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"authored_tables_exact":len(base_tables),"authored_table_geometry_exact":matched,"generated_fitch_tables_baseline":base_fitch,"generated_fitch_tables_final":final_fitch,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","section_terminal_chains_checked":len(section_terminals),"section_backed_chapter_starts_checked":len(chapter_double_breaks),"qabli4_title":"قبلي ٤ — انتظام الانتقال البرهاني","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
