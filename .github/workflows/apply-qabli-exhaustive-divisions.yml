@@ -1,0 +1,117 @@
+name: Apply verified exhaustive divisions to preliminaries
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply_qabli_exhaustive_divisions.py'
+      - '.github/workflows/apply-qabli-exhaustive-divisions.yml'
+  workflow_dispatch:
+concurrency:
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Freeze source head
+        shell: bash
+        run: echo "SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Check generator syntax
+        run: python3 -m py_compile scripts/apply_qabli_exhaustive_divisions.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="$(cat formal/lean-toolchain)"
+          [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          curl --fail --location --retry 3 --proto '=https'             "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"             --output "$RUNNER_TEMP/lean.tar.zst"
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify complete Lean book
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh formal/check.sh | tee formal/verification.txt
+      - name: Install Word and render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-lxml libreoffice-writer python3-uno poppler-utils fonts-noto-core
+      - name: Apply proof-aware exhaustive division layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_qabli_exhaustive_divisions.py             edits/r2-reviewed.docx /tmp/qabli-exhaustive.docx             --report review/qabli-exhaustive-division-verification.json
+          mv /tmp/qabli-exhaustive.docx edits/r2-reviewed.docx
+      - name: Verify exhaustive division structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, zipfile
+          from lxml import etree as ET
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          r=json.load(open('review/qabli-exhaustive-division-verification.json',encoding='utf-8'))
+          assert r['visible_text_and_paraids_preserved'] is True
+          assert r['formatted_count'] >= 1
+          assert r['formatted_count'] == len(r['formatted'])
+          assert r['skipped_count'] == len(r['skipped'])
+          assert all(x['branch1_first'] < x['synthesis_step'] and x['branch2_first'] < x['synthesis_step'] for x in r['formatted'])
+          with zipfile.ZipFile('edits/r2-reviewed.docx') as z:
+              assert z.testzip() is None
+              root=ET.fromstring(z.read('word/document.xml'))
+              def cap(t):
+                  x=t.find(W+'tblPr/'+W+'tblCaption')
+                  return x.get(W+'val','') if x is not None else ''
+              div=sum(1 for t in root.iter(W+'tbl') if cap(t)=='QabliExhaustiveDivision')
+              con=sum(1 for t in root.iter(W+'tbl') if cap(t)=='QabliDivisionConnector')
+              assert div==r['formatted_count'],(div,r['formatted_count'])
+              assert con==2*div,(con,div)
+          print('QABLI_EXHAUSTIVE_DIVISION_GATE_OK',r['formatted_count'],r['skipped_count'])
+          PY
+          sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/qabli-exhaustive-word.sha256.txt
+      - name: Render final Word for visual QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf review/qabli-exhaustive-render
+          mkdir -p review/qabli-exhaustive-render
+          libreoffice --headless --convert-to pdf --outdir review/qabli-exhaustive-render edits/r2-reviewed.docx
+          pdfinfo review/qabli-exhaustive-render/r2-reviewed.pdf | tee review/qabli-exhaustive-render/pdfinfo.txt
+          pdftoppm -png -r 110 review/qabli-exhaustive-render/r2-reviewed.pdf review/qabli-exhaustive-render/page >/dev/null 2>&1
+          test -n "$(find review/qabli-exhaustive-render -name 'page-*.png' -o -name 'page-*.png' | head -1)"
+      - name: Commit verified Word and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$SOURCE_SHA" || {
+            echo "main advanced after source freeze; fail closed and rerun from latest main"
+            exit 1
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed.docx formal/verification.txt             review/qabli-exhaustive-division-verification.json             review/qabli-exhaustive-word.sha256.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "[qabli-division-layout] Apply verified exhaustive divisions to preliminaries"
+            git push origin HEAD:refs/heads/main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qabli-exhaustive-division-word-qa
+          path: |
+            edits/r2-reviewed.docx
+            review/qabli-exhaustive-division-verification.json
+            review/qabli-exhaustive-word.sha256.txt
+            review/qabli-exhaustive-render/
+          if-no-files-found: warn
