@@ -1,0 +1,30 @@
+name: Audit proof foundations in final Word
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_material_foundation.py'
+      - 'scripts/audit_starred_definition_foundation.py'
+      - '.github/workflows/audit-foundation-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install XML support
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y python3-lxml
+      - name: Audit current reviewed Word
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/foundation-audit
+          python3 scripts/audit_starred_definition_foundation.py edits/r2-reviewed.docx --report /tmp/foundation-audit/starred-definitions.json
+          python3 scripts/audit_material_foundation.py edits/r2-reviewed.docx --report /tmp/foundation-audit/materials.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foundation-audit
+          path: /tmp/foundation-audit
