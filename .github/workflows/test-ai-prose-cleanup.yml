@@ -54,8 +54,10 @@ jobs:
               if cats or (contextual & set(x['categories'])): print({'para_id':x.get('para_id'),'locator':x.get('locator'),'source_index':x.get('source_index'),'categories':sorted(set(x['categories']) & (hard|contextual)),'text':x['text']})
           PY
           python3 scripts/check_final_prose_variation.py /tmp/prose-check/clean.docx --report /tmp/prose-check/prose-verification.json
-          python3 scripts/check_first_two_chapters_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/first-two-chapters-prose-verification.json
-          python3 scripts/audit_intro_prelim_ai_style.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-prelim-ai-style-audit.json --fail-on-hits
+          prose_gate=0
+          python3 scripts/audit_intro_prelim_ai_style.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-prelim-ai-style-audit.json --fail-on-hits || prose_gate=$?
+          python3 scripts/check_first_two_chapters_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/first-two-chapters-prose-verification.json || prose_gate=$?
+          if [ "$prose_gate" -ne 0 ]; then exit "$prose_gate"; fi
           python3 scripts/check_intro_references.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-reference-verification.json
           python3 - <<'PY'
           import json
