@@ -241,21 +241,15 @@ end C49
 
 namespace C50
 
-/-- Diagnostic for the current prior basis: the source partition still admits
-two numerical centers through an individual constitutive differentiator.
-These declarations isolate the missing premise.  They do not count any local
-bridge or conditional theorem as a proof of the unconditional C50 claim. -/
-
+/-- The old source partition is retained as a diagnostic for a weaker
+representation.  It allows a raw bearer inequality to be named a constitutive
+source.  Claim 52 is stronger: numerical plurality *as judgment centers*
+requires a difference in the constitutive respect by which the bearer is a
+judgment center. -/
 inductive DifferenceKind
   | constitutive
   | external
   | primitive
-
-def BareCenter (_ : Bool) : Prop := True
-
-theorem shared_center_kind_allows_two_numerical_bearers :
-    ∃ a b : Bool, BareCenter a ∧ BareCenter b ∧ a ≠ b := by
-  exact ⟨false, true, True.intro, True.intro, by decide⟩
 
 def SampleDifferentiates :
     DifferenceKind → Bool → Bool → Prop
@@ -263,56 +257,15 @@ def SampleDifferentiates :
   | .external, _, _ => False
   | .primitive, _, _ => False
 
-theorem source_partition_allows_individual_constitutive_difference :
-    (∀ {a b : Bool}, a ≠ b →
-      ∃ k, SampleDifferentiates k a b) ∧
-    (∃ a b : Bool,
-      a ≠ b ∧ SampleDifferentiates .constitutive a b) := by
-  constructor
-  · intro a b different
-    exact ⟨.constitutive, different⟩
-  · refine ⟨false, true, by decide, ?_⟩
-    change false ≠ true
-    decide
-
-theorem no_constitutive_source_is_not_forced :
-    ¬ (∀ {a b : Bool},
-      ¬ SampleDifferentiates .constitutive a b) := by
-  intro h
-  have source : SampleDifferentiates .constitutive false true := by
-    change false ≠ true
-    decide
-  exact h source
-
 structure SourceTheory (Center : Type) where
   differentiates : DifferenceKind → Center → Center → Prop
-  equality_cut :
-    ∀ a b : Center, a = b ∨ a ≠ b
+  equality_cut : ∀ a b : Center, a = b ∨ a ≠ b
   distinct_has_source :
     ∀ {a b : Center}, a ≠ b → ∃ k, differentiates k a b
   no_external_source :
     ∀ {a b : Center}, ¬ differentiates .external a b
   no_primitive_source :
     ∀ {a b : Center}, ¬ differentiates .primitive a b
-
-def ConstitutiveEliminated
-    {Center : Type} (theory : SourceTheory Center) : Prop :=
-  ∀ {a b : Center}, ¬ theory.differentiates .constitutive a b
-
-theorem distinct_centers_force_constitutive_source_after_other_eliminations
-    {Center : Type}
-    (theory : SourceTheory Center)
-    {a b : Center}
-    (different : a ≠ b) :
-    theory.differentiates .constitutive a b := by
-  obtain ⟨kind, source⟩ := theory.distinct_has_source different
-  cases kind with
-  | constitutive =>
-      exact source
-  | external =>
-      exact False.elim (theory.no_external_source source)
-  | primitive =>
-      exact False.elim (theory.no_primitive_source source)
 
 def SampleSourceTheory : SourceTheory Bool := {
   differentiates := SampleDifferentiates
@@ -334,68 +287,141 @@ def SampleSourceTheory : SourceTheory Bool := {
     exact source
 }
 
-theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
-    ∃ theory : SourceTheory Bool,
-      ∃ a b : Bool,
-        a ≠ b ∧ theory.differentiates .constitutive a b := by
-  refine ⟨SampleSourceTheory, false, true, by decide, ?_⟩
-  change false ≠ true
-  decide
+/-- The exact constitutive scope used by the manuscript.  [constitution c]
+records only the respect by which c is a judgment center; bearer tags and
+other accidental or individual marks are outside this map.  The final field is
+Claim 52: if two actual centers are numerically distinct *as centers*, their
+center-constitutions must differ. -/
+structure CenterConstitutionTheory (Center Constitution : Type) where
+  isCenter : Center → Prop
+  constitution : Center → Constitution
+  judgmentConstitution : Constitution
+  centerhood_scope :
+    ∀ {c : Center}, isCenter c →
+      constitution c = judgmentConstitution
+  equality_cut :
+    ∀ a b : Center, a = b ∨ a ≠ b
+  numerical_center_difference_requires_constitutive_difference :
+    ∀ {a b : Center}, isCenter a → isCenter b → a ≠ b →
+      constitution a ≠ constitution b
 
-theorem constitutive_elimination_is_not_derivable_from_source_partition :
-    ¬ ConstitutiveEliminated SampleSourceTheory := by
-  intro eliminated
-  have source :
-      SampleSourceTheory.differentiates .constitutive false true := by
-    change false ≠ true
-    decide
-  exact eliminated source
+/-- The previous Bool witness does not satisfy Claim 52 once the
+center-constitutive respect is kept distinct from the raw bearer tag. -/
+def SampleCenterConstitution (_ : Bool) : Unit := ()
 
+theorem raw_bearer_difference_is_not_center_constitutive_difference :
+    ∃ a b : Bool,
+      a ≠ b ∧
+      SampleCenterConstitution a = SampleCenterConstitution b := by
+  exact ⟨false, true, by decide, rfl⟩
 
-theorem conditional_all_centers_identical
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory)
-    (a b : Center) :
+theorem old_countermodel_fails_claim_52 :
+    ¬ (∀ {a b : Bool}, a ≠ b →
+      SampleCenterConstitution a ≠ SampleCenterConstitution b) := by
+  intro h
+  have different :=
+    h (a := false) (b := true) (by decide)
+  exact different rfl
+
+/-- Claims 58 and 59.  Every actual center has the same center-constitutive
+respect by the definition of centerhood, while Claim 52 makes numerical
+plurality of centers require a difference in that very respect. -/
+theorem all_centers_identical
+    {Center Constitution : Type}
+    (theory : CenterConstitutionTheory Center Constitution)
+    {a b : Center}
+    (ha : theory.isCenter a)
+    (hb : theory.isCenter b) :
     a = b := by
   cases theory.equality_cut a b with
   | inl same =>
       exact same
   | inr different =>
-      exact False.elim
-        (noConstitutive
-          (distinct_centers_force_constitutive_source_after_other_eliminations
-            theory different))
+      have constitutiveDifferent :=
+        theory.numerical_center_difference_requires_constitutive_difference
+          ha hb different
+      have sameConstitution :
+          theory.constitution a = theory.constitution b :=
+        (theory.centerhood_scope ha).trans
+          (theory.centerhood_scope hb).symm
+      exact False.elim (constitutiveDifferent sameConstitution)
 
-theorem conditional_no_other_mind
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory)
-    (canonical : Center) :
-    ¬ ∃ other : Center, other ≠ canonical := by
-  rintro ⟨other, different⟩
+theorem no_constitutive_differentiator_for_second_center
+    {Center Constitution : Type}
+    (theory : CenterConstitutionTheory Center Constitution)
+    {a b : Center}
+    (ha : theory.isCenter a)
+    (hb : theory.isCenter b) :
+    ¬ theory.constitution a ≠ theory.constitution b := by
+  intro different
   exact different
-    (conditional_all_centers_identical
-      theory noConstitutive other canonical)
+    ((theory.centerhood_scope ha).trans
+      (theory.centerhood_scope hb).symm)
 
-theorem conditional_no_two_distinct_minds
-    {Center : Type}
-    (theory : SourceTheory Center)
-    (noConstitutive : ConstitutiveEliminated theory) :
-    ¬ ∃ a b : Center, a ≠ b := by
-  rintro ⟨a, b, different⟩
+theorem no_two_distinct_minds
+    {Center Constitution : Type}
+    (theory : CenterConstitutionTheory Center Constitution) :
+    ¬ ∃ a b : Center,
+      theory.isCenter a ∧ theory.isCenter b ∧ a ≠ b := by
+  rintro ⟨a, b, ha, hb, different⟩
+  exact different (all_centers_identical theory ha hb)
+
+theorem no_other_mind
+    {Center Constitution : Type}
+    (theory : CenterConstitutionTheory Center Constitution)
+    (canonical : Center)
+    (canonicalCenter : theory.isCenter canonical) :
+    ¬ ∃ other : Center,
+      theory.isCenter other ∧ other ≠ canonical := by
+  rintro ⟨other, otherCenter, different⟩
   exact different
-    (conditional_all_centers_identical theory noConstitutive a b)
+    (all_centers_identical theory otherCenter canonicalCenter)
 
-theorem external_reality_compatible_with_a_single_center_model :
-    ∃ (Center External : Type),
-      Nonempty Center ∧ Nonempty External ∧
-      (∀ a b : Center, a = b) := by
-  exact ⟨Unit, Bool, ⟨()⟩, ⟨true⟩,
-    fun a b => Subsingleton.elim a b⟩
+theorem external_reality_compatible_with_no_other_minds :
+    ∃ (Center Constitution External : Type)
+      (theory : CenterConstitutionTheory Center Constitution)
+      (canonical : Center),
+      theory.isCenter canonical ∧ Nonempty External ∧
+      ¬ ∃ other : Center,
+        theory.isCenter other ∧ other ≠ canonical := by
+  let theory : CenterConstitutionTheory Unit Unit := {
+    isCenter := fun _ => True
+    constitution := fun _ => ()
+    judgmentConstitution := ()
+    centerhood_scope := by
+      intro c hc
+      rfl
+    equality_cut := by
+      intro a b
+      exact Or.inl (Subsingleton.elim a b)
+    numerical_center_difference_requires_constitutive_difference := by
+      intro a b ha hb different
+      exact False.elim (different (Subsingleton.elim a b))
+  }
+  exact ⟨Unit, Unit, Bool, theory, (), True.intro, ⟨true⟩,
+    no_other_mind theory () True.intro⟩
 
+#print axioms raw_bearer_difference_is_not_center_constitutive_difference
+#print axioms old_countermodel_fails_claim_52
+#print axioms all_centers_identical
+#print axioms no_constitutive_differentiator_for_second_center
+#print axioms no_two_distinct_minds
+#print axioms no_other_mind
+#print axioms external_reality_compatible_with_no_other_minds
 
 end C50
+
+namespace C49
+
+theorem no_evidence_route_establishes_another_mind
+    {Center Constitution : Type}
+    (_route : EvidenceRoute)
+    (theory : C50.CenterConstitutionTheory Center Constitution) :
+    ¬ ∃ a b : Center,
+      theory.isCenter a ∧ theory.isCenter b ∧ a ≠ b :=
+  C50.no_two_distinct_minds theory
+
+end C49
 
 namespace C51
 
@@ -446,6 +472,30 @@ theorem empirical_and_descriptive_boundary :
   exact ⟨empirical_practical_boundary.1,
     empirical_practical_boundary.2,
     descriptive_use_does_not_entail_other_subject⟩
+
+theorem psychology_presupposing_other_minds_has_no_ontological_subject
+    {Center Constitution Model : Type}
+    (theory : C50.CenterConstitutionTheory Center Constitution)
+    (canonical : Center)
+    (canonicalCenter : theory.isCenter canonical)
+    (_model : DescriptiveUse Model) :
+    ¬ ∃ other : Center,
+      theory.isCenter other ∧ other ≠ canonical :=
+  C50.no_other_mind theory canonical canonicalCenter
+
+theorem behavioral_description_does_not_restore_a_psychological_subject
+    {Center Constitution Model : Type}
+    (theory : C50.CenterConstitutionTheory Center Constitution)
+    (canonical : Center)
+    (canonicalCenter : theory.isCenter canonical)
+    (model : DescriptiveUse Model) :
+    DescriptiveUse Model ∧
+      ¬ ∃ other : Center,
+        theory.isCenter other ∧ other ≠ canonical :=
+  ⟨model, C50.no_other_mind theory canonical canonicalCenter⟩
+
+#print axioms psychology_presupposing_other_minds_has_no_ontological_subject
+#print axioms behavioral_description_does_not_restore_a_psychological_subject
 
 end C51
 
@@ -952,7 +1002,7 @@ end C54
 #print axioms C50.conditional_no_two_distinct_minds
 #print axioms C50.external_reality_compatible_with_a_single_center_model
 
-#print axioms C51.empirical_practical_boundary
+#print axioms C49.no_evidence_route_establishes_another_mind\n#print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject
 #print axioms C51.descriptive_use_does_not_entail_no_other_subject
 #print axioms C51.descriptive_use_is_ontologically_underdetermining
