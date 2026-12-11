@@ -16,6 +16,12 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     data=json.loads(a.ethics_report.read_text(encoding='utf-8'));scope=SCOPE.read_text(encoding='utf-8');source=SOURCE.read_text(encoding='utf-8');spec=json.loads(SPEC.read_text(encoding='utf-8'))
     assert BEGIN in scope and END in scope
+    c50_source=source.split('namespace C50',1)[1].split('end C50',1)[0]
+    assert 'CenterConstitutionTheory' not in c50_source,'CenterConstitutionTheory must not return as a closure frame for C50'
+    assert 'constitutive_elimination_is_not_derivable_from_source_partition' in c50_source,'missing governing C50 countermodel theorem'
+    c52_source=source.split('namespace C52',1)[1].split('end C52',1)[0]
+    assert 'six_named_families_do_not_exhaust_arbitrary_source_space' in c52_source,'missing C52 source-exhaustiveness independence theorem'
+    assert 'neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_source,'missing C52 system-completeness independence theorem'
     block=scope.split(BEGIN,1)[1].split(END,1)[0]
     lines=[x for x in block.splitlines() if x.strip() and not x.startswith('#')]
     numbers=[r['connection'] for r in data['scope_rows']];assert numbers==list(range(47,55)),numbers
