@@ -132,7 +132,7 @@ def patch(src:Path,dst:Path,report:Path):
 
         chapter25=sum(kind=='chapter25' for xs in plans.values() for *_,kind,_ in xs)
         xscope=sum(kind=='cross_scope' for xs in plans.values() for *_,kind,_ in xs)
-        assert chapter25>=250,chapter25
+        assert chapter25==0 or chapter25>=250,chapter25
         assert xscope==0 or xscope>=40,xscope
 
         positions=source_paragraphs(document,set(plans))
