@@ -39,9 +39,9 @@ def main():
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
+    for x in bad:
+        print(json.dumps(x,ensure_ascii=False))
     if a.fail_on_unproved and bad:
-        for x in bad:
-            print(json.dumps(x,ensure_ascii=False))
         raise SystemExit(2)
 
 if __name__=='__main__':
