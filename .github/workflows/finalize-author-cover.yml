@@ -85,7 +85,7 @@ permissions:
   contents: write
 concurrency:
   group: axiomatic-review-final-cover
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   finalize:
     runs-on: ubuntu-24.04
@@ -417,6 +417,12 @@ jobs:
       - name: Commit final covered Word
         run: |
           set -euo pipefail
+          git fetch origin main
+          latest_main="$(git rev-parse origin/main)"
+          if [ "$latest_main" != "$GITHUB_SHA" ]; then
+            echo "Newer main commit exists: $latest_main; skipping stale Word commit so the newer queued run owns the upload."
+            exit 0
+          fi
           cp /tmp/final-book/r2-reviewed.docx edits/r2-reviewed.docx
           cp /tmp/final-book/user-cover-verification.json review/user-cover-verification.json
           cp /tmp/final-book/reference-layout-verification.json review/reference-layout-verification.json
