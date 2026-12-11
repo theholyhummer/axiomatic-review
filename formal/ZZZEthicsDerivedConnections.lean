@@ -683,6 +683,23 @@ theorem all_bare_candidate_sources_can_coexist_without_objective_ought :
       (∀ source, sourceFact source) ∧ ¬ objectiveOught :=
   ⟨fun _ => True, False, fun _ => True.intro, fun h => h⟩
 
+/-- Enumeration of the six named families does not by itself establish source
+exhaustiveness.  An independent normative primitive remains a coherent source
+shape until an earlier theorem classifies it into the named partition. -/
+inductive ArbitraryNormativeSource
+  | named (source : CandidateSource)
+  | independentNormativePrimitive
+
+def CoveredByNamedSix : ArbitraryNormativeSource → Prop
+  | .named _ => True
+  | .independentNormativePrimitive => False
+
+theorem six_named_families_do_not_exhaust_arbitrary_source_space :
+    ¬ ∀ source : ArbitraryNormativeSource, CoveredByNamedSix source := by
+  intro exhausts
+  exact exhausts .independentNormativePrimitive
+
+
 /-- The governing system of this connection contains only norm-free premises
 and the neutral-preserving proof constructors declared by SystemProof.  Hence
 the unrestricted claim "no objective ought is established in the system" is
@@ -692,6 +709,19 @@ theorem no_objective_ought_in_current_system
     {Ground : Type} :
     ¬ SystemProof (Formula.objectiveOught : Formula Ground) :=
   no_objective_ought_in_neutral_system
+
+/-- The neutral calculus does not, from its own definition, cover arbitrary
+normative extensions.  A larger premise relation can admit objective ought
+while SystemProof continues to exclude it. -/
+theorem neutral_system_does_not_cover_arbitrary_normative_extensions :
+    (∃ (Premise : Formula Unit → Prop)
+      (Step : Formula Unit → Formula Unit → Prop),
+      Derivation Premise Step
+        (Formula.objectiveOught : Formula Unit)) ∧
+    ¬ SystemProof (Formula.objectiveOught : Formula Unit) := by
+  exact ⟨explicit_normative_premise_can_yield_objective_ought,
+    no_objective_ought_in_neutral_system⟩
+
 
 /-- The six named families used by the chapter, with arbitrary finite
 combinations. -/
@@ -722,6 +752,8 @@ theorem six_source_bundles_exhaust_established_ought_in_current_system
   exact (no_objective_ought_in_current_system proof).elim
 
 #print axioms no_objective_ought_in_current_system
+#print axioms six_named_families_do_not_exhaust_arbitrary_source_space
+#print axioms neutral_system_does_not_cover_arbitrary_normative_extensions
 #print axioms six_source_bundles_exhaust_established_ought_in_current_system
 
 end C52
