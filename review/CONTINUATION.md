@@ -1,3 +1,11 @@
+## الحالة الحاكمة الحالية — تثبيت جذري استقلال الباب الرابع — 2026-12-11
+
+أعيد الباب الرابع إلى الحالة الصارمة بعد نسخ محاولة إغلاق C50 ب`CenterConstitutionTheory`. الصورنة الحاكمة في C50 هي `SourceTheory` مع `SampleSourceTheory`: بعد رد المصدر الخارجي والمغايرة البدائية يبقى المميز القوامي الفردي متسقا مع مركزين وتثبت `constitutive_elimination_is_not_derivable_from_source_partition` أن نفيه لا يشتق من القسمة الحالية. لذلك تبقى 58 و59 مفتوحتين ويتبعهما الفرع المركب و57 في C49 و64 وشق 65 في C51. يحظر `check_ethics_formal_scope.py` رجوع `CenterConstitutionTheory` بوصفه إطار إغلاق محليا.
+
+في C52 ثبتت محافظة الحياد واستخراج الجسر والمطالب 66 و68 إلى71. أضيف `six_named_families_do_not_exhaust_arbitrary_source_space` لإثبات أن تعداد الجهات الست لا يستوفي فضاء المصدر المعياري من نفسه، وأضيف `neutral_system_does_not_cover_arbitrary_normative_extensions` لإثبات أن `SystemProof` المحايد لا يغطي كل توسعة معيارية بمجرد تعريفه. لذلك تبقى 67 وعموم 72 جزئيين إلى أن يثبت استيفاء مستقل ومطابقة لتمام النسق. صارت أسباب عدم الإغلاق في الجذرين مثبتة صوريًا لا مجرد ملاحظات تدقيق.
+
+سُوّي `review/open-issues.md` و`review/ethics-objection-gap-audit.md` و`review/ethics-normative-bridge-audit.md` على هذه الحالة. لا يجوز تسجيل إغلاق للباب الرابع قبل اشتقاق عين المطلبين الجذريين من مواد أسبق مستقلة من غير مسلمة بابية جديدة ولا Frame يحمل جهة المطلوب.
+
 ## الحالة الحاكمة الحالية — رد الاغلاق الدائري في C50 وحفظ مطالب الباب الرابع — 2026-12-11
 
 اعيد فحص محاولة اغلاق الوصل 50 في `CenterConstitutionTheory`. الحقل `numerical_center_difference_requires_constitutive_difference` يحمل عين شرط المطلب 52 داخل البنية بدلا من اشتقاقه من المواد السابقة، والحقل `centerhood_scope` يرد كل مركز الى `judgmentConstitution` واحد ثم تستخرج منه الوحدة العددية. بهذا تصير مبرهنات `all_centers_identical` و`no_other_mind` شرطية على بنية تفترض جهة النزاع ولا تصلح اغلاقا للمطلبين 58 و59.
