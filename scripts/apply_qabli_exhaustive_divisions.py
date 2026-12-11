@@ -27,6 +27,13 @@ MANUAL_BINARY_BRANCHES={
     '234953CA':(3,4,6),
     '7374961A':(5,6,9),
     '2FE0C158':(20,21,23),
+    '18348950':(6,7,8),
+    '0979ABA5':(5,6,8),
+    '253B8ACC':(3,5,6),
+    '4719B28D':(3,5,7),
+    '51613837':(3,4,5),
+    '7DDC5EB1':(7,10,12),
+    '053A1D44':(6,7,8),
 }
 
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
@@ -115,7 +122,8 @@ def rows(t):
         out.append({'tr':tr,'n':row_number(tr),'text':row_text(tr),'pid':row_pid(tr),'depth':max(0,len(cs)-2),'opening':'bottom' in edges(cs[-1])})
     return out
 
-def explicit_partition(s):
+def explicit_partition(s,pid=None):
+    if pid in MANUAL_BINARY_BRANCHES: return True
     n=norm(s)
     warrant=('حصر' in n or 'ينحصر' in n or 'تنحصر' in n or 'القسمة' in n)
     alt=((re.search(r'\b(?:اما|فاما|واما)\b',n) is not None) and re.search(r'\bاو\b',n) is not None) or (('ينحصر' in n or 'تنحصر' in n) and re.search(r'\bاو\b',n) is not None)
@@ -139,9 +147,6 @@ def synthesis(s):
 
 def structure(rs,pi):
     p=rs[pi]
-    # The proof geometry cannot certify binarity by itself. The partition sentence
-    # must itself license exactly two alternatives before any right/left rendering.
-    if not binary_text(p['text']): return None
     d=p['depth'];end=len(rs)
     for j in range(pi+1,len(rs)):
         if rs[j]['depth']<d:end=j;break
@@ -151,9 +156,10 @@ def structure(rs,pi):
         if not all(n in byn for n in (sa,sb,se)): return None
         a,b,e=byn[sa],byn[sb],byn[se]
         if not (pi<a<b<e): return None
-        # Every branch row must remain within the partition's active parent scope.
         if any(x['depth'] < d for x in rs[a:e]): return None
         return {'kind':'manual_verified','a':a,'b':b,'e':e}
+    # Geometry alone cannot certify binarity for automatically detected cases.
+    if not binary_text(p['text']): return None
     sib=[j for j in range(pi+1,end) if rs[j]['depth']==d+1 and rs[j]['opening']]
     if len(sib)==2 and sib[0]-pi<=5:
         a,b=sib;e=end
@@ -241,7 +247,7 @@ def transform(t,width,report,level=0):
         rs=rows(t);found=None
         for pi in range(cursor,len(rs)):
             r=rs[pi]
-            if r['n'] is None or not explicit_partition(r['text']):continue
+            if r['n'] is None or not explicit_partition(r['text'],r['pid']):continue
             st=structure(rs,pi)
             if st is None:
                 if level==0:report['skipped'].append({'pid':r['pid'],'step':r['n'],'reason':'no_verified_binary_branch_structure','text':r['text']})
@@ -259,6 +265,50 @@ def transform(t,width,report,level=0):
         nrs=rows(t);special_idx=next(i for i,x in enumerate(nrs) if x['tr'] is special)
         cursor=special_idx+1
 
+
+def restore_parent_rails(tr,parent_depth,parent_grid):
+    for level in range(parent_depth):
+        tc=E.Element(W+'tc')
+        width_cell(tc,parent_grid[1+level] if 1+level<len(parent_grid) else 125)
+        borders(tc,{'right'})
+        tiny_p(tc)
+        tr.insert(1+level,tc)
+    return tr
+
+def strip_existing(root):
+    restored=0
+    for t in list(root.iter(W+'tbl')):
+        if cap(t)!='QabliFitch': continue
+        grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')]
+        for tr in list(t.findall(W+'tr')):
+            cs=tr.findall(W+'tc')
+            if not cs: continue
+            div=None
+            for nt in cs[-1].iter(W+'tbl'):
+                if cap(nt)=='QabliExhaustiveDivision':
+                    div=nt;break
+            if div is None: continue
+            parent_depth=max(0,len(cs)-2)
+            branch_row=div.find(W+'tr')
+            if branch_row is None: raise ValueError('division row missing')
+            branch_cells=branch_row.findall(W+'tc')
+            if len(branch_cells)!=2: raise ValueError('binary division must contain two cells')
+            rows_out=[]
+            for bc in branch_cells:
+                proof=None
+                for nt in bc.iter(W+'tbl'):
+                    if cap(nt)=='QabliDivisionBranchProof':
+                        proof=nt;break
+                if proof is None: raise ValueError('division branch proof missing')
+                for br in proof.findall(W+'tr'):
+                    rows_out.append(restore_parent_rails(deepcopy(br),parent_depth,grid))
+            idx=t.index(tr)
+            t.remove(tr)
+            for off,br in enumerate(rows_out):
+                t.insert(idx+off,br)
+            restored+=1
+    return restored
+
 def signature(root):
     return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 
@@ -266,8 +316,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read('word/document.xml'));before=signature(root)
+        restored=strip_existing(root)
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
-        report={'qabli_tables':len(q),'formatted':[],'skipped':[]}
+        report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
         for t in q:
             pr=t.find(W+'tblPr');width=int(pr.find(W+'tblW').get(W+'w'))
             transform(t,width,report,0)
