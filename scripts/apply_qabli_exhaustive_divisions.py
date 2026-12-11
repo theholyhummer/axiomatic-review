@@ -124,7 +124,11 @@ def synthesis(s):
     return SYN_START.search(n) is not None
 
 def structure(rs,pi):
-    p=rs[pi];d=p['depth'];end=len(rs)
+    p=rs[pi]
+    # The proof geometry cannot certify binarity by itself. The partition sentence
+    # must itself license exactly two alternatives before any right/left rendering.
+    if not binary_text(p['text']): return None
+    d=p['depth'];end=len(rs)
     for j in range(pi+1,len(rs)):
         if rs[j]['depth']<d:end=j;break
     sib=[j for j in range(pi+1,end) if rs[j]['depth']==d+1 and rs[j]['opening']]
@@ -133,7 +137,6 @@ def structure(rs,pi):
         for j in range(b+1,end):
             if rs[j]['depth']<=d:e=j;break
         if e<len(rs) and e>b:return {'kind':'scoped','a':a,'b':b,'e':e}
-    if not binary_text(p['text']):return None
     nn=[norm(x['text']).strip() for x in rs]
     search_end=min(len(rs),end+1)
     a=None
