@@ -39,10 +39,14 @@ def main():
             assert pid in by_pid,(pid,'missing paraId')
             p=by_pid[pid]
             old=ptext(p)
-            if old==row['new']:
-                status='already_repaired'
+            if old.strip()==row['new'].strip():
+                if old!=row['new']:
+                    replace_text(p,row['new'])
+                    status='normalized_repaired'
+                else:
+                    status='already_repaired'
             else:
-                assert old==row['old'],(pid,'unexpected source text',old,row['old'])
+                assert old.strip()==row['old'].strip(),(pid,'unexpected source text',old,row['old'])
                 replace_text(p,row['new'])
                 status='repaired'
             records.append({'para_id':pid,'status':status,'old':old,'new':row['new']})
