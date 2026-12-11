@@ -7,10 +7,46 @@ from copy import deepcopy,copy
 import argparse,hashlib,json
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 DOC="word/document.xml"
 
 def sig(t):
     return tuple("".join(x.text or "" for x in tc.iter(W+"t")).strip() for tc in t.iter(W+"tc"))
+
+def pid_sig(t):
+    return tuple(p.get(W14+"paraId") for p in t.iter(W+"p") if p.get(W14+"paraId"))
+
+def replace_paragraph_content(template_p,current_p):
+    """Keep baseline paragraph geometry/properties and current semantic content."""
+    base_ppr=template_p.find(W+"pPr")
+    for child in list(template_p):
+        if child is not base_ppr:
+            template_p.remove(child)
+    current_ppr=current_p.find(W+"pPr")
+    for child in current_p:
+        if child is current_ppr:
+            continue
+        template_p.append(deepcopy(child))
+
+def merge_current_content_into_baseline(base_t,current_t):
+    """Restore baseline table geometry while preserving current paragraph content."""
+    merged=deepcopy(base_t)
+    current_by_pid={p.get(W14+"paraId"):p for p in current_t.iter(W+"p") if p.get(W14+"paraId")}
+    base_with_pid=[p for p in merged.iter(W+"p") if p.get(W14+"paraId")]
+    assert base_with_pid and len(base_with_pid)==len(current_by_pid),(len(base_with_pid),len(current_by_pid))
+    assert {p.get(W14+"paraId") for p in base_with_pid}==set(current_by_pid)
+    for p in base_with_pid:
+        replace_paragraph_content(p,current_by_pid[p.get(W14+"paraId")])
+    # Paragraphs without paraId are normally empty structural cell paragraphs.
+    # If any carry content, require positional equality so no current text is lost.
+    bp=[p for p in merged.iter(W+"p") if not p.get(W14+"paraId")]
+    cp=[p for p in current_t.iter(W+"p") if not p.get(W14+"paraId")]
+    assert len(bp)==len(cp),(len(bp),len(cp))
+    for b,c in zip(bp,cp):
+        if "".join(x.text or "" for x in c.iter(W+"t")):
+            replace_paragraph_content(b,c)
+    assert sig(merged)==sig(current_t),(sig(merged)[:3],sig(current_t)[:3])
+    return merged
 
 def main():
     ap=argparse.ArgumentParser()
@@ -20,14 +56,39 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(a.current) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
-        pool=defaultdict(list)
-        for t in br.iter(W+"tbl"):pool[sig(t)].append(t)
-        restored=0
+        baseline_tables=list(br.iter(W+"tbl"))
+        assert len(baseline_tables)==878,len(baseline_tables)
+        text_pool=defaultdict(list)
+        pid_pool=defaultdict(list)
+        for t in baseline_tables:
+            text_pool[sig(t)].append(t)
+            ps=pid_sig(t)
+            if ps:
+                pid_pool[ps].append(t)
+        used=set();restored=0;exact=0;identity=0
         for t in list(cr.iter(W+"tbl")):
+            src=None;mode=None
             s=sig(t)
-            if pool.get(s):
-                src=pool[s].pop(0);par=t.getparent();idx=par.index(t);par.remove(t);par.insert(idx,deepcopy(src));restored+=1
-        assert restored==878,restored
+            while text_pool.get(s):
+                candidate=text_pool[s].pop(0)
+                if id(candidate) not in used:
+                    src=candidate;mode="exact";break
+            if src is None:
+                ps=pid_sig(t)
+                candidates=[x for x in pid_pool.get(ps,[]) if id(x) not in used] if ps else []
+                if len(candidates)==1:
+                    src=candidates[0];mode="identity"
+            if src is None:
+                continue
+            used.add(id(src))
+            par=t.getparent();idx=par.index(t)
+            replacement=deepcopy(src) if mode=="exact" else merge_current_content_into_baseline(src,t)
+            par.remove(t);par.insert(idx,replacement)
+            restored+=1
+            if mode=="exact":exact+=1
+            else:identity+=1
+        assert restored==878,{"restored":restored,"exact":exact,"identity":identity}
+        assert len(used)==878,len(used)
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
             if i==0:continue
@@ -44,7 +105,9 @@ def main():
         with ZipFile(a.output,"w") as out:
             out.comment=zc.comment
             for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
-    report={"status":"restored","authored_tables_restored":restored,"baseline_tables":878,"body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
+    report={"status":"restored","authored_tables_restored":restored,"exact_text_matches":exact,
+            "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
+            "baseline_tables":878,"body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
