@@ -22,6 +22,9 @@ def main():
     c52_source=source.split('namespace C52',1)[1].split('end C52',1)[0]
     assert 'six_named_families_do_not_exhaust_arbitrary_source_space' in c52_source,'missing C52 source-exhaustiveness independence theorem'
     assert 'neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_source,'missing C52 system-completeness independence theorem'
+    blockers={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
+    assert blockers=={49,50,51,52},blockers
+    assert spec.get('foundation_mode')=='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
     block=scope.split(BEGIN,1)[1].split(END,1)[0]
     lines=[x for x in block.splitlines() if x.strip() and not x.startswith('#')]
     numbers=[r['connection'] for r in data['scope_rows']];assert numbers==list(range(47,55)),numbers
@@ -43,7 +46,7 @@ def main():
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
       'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial, C50 is blocked by the individual constitutive differentiator countermodel, and C52 is partial beyond modeled SystemProof; the conditional center-constitution theory does not discharge its own constitutive-difference premise',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
-      'doctrine_status':'formal declarations are checked against the governing original claims; partial and conditional results remain partial and conditional and do not replace unrestricted original claims'}
+      'doctrine_status':'two independent roots remain: C50 constitutive individuation and C52 source/system exhaustiveness; C49 and C51 are dependent claim-level partials; no conditional theorem is promoted to an unrestricted original claim'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
