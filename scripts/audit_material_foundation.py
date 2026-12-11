@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import argparse,json,re
+from pathlib import Path
+from zipfile import ZipFile
+from lxml import etree as E
+
+DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+MAT=re.compile(r'^م([٠-٩0-9]+)\s')
+INLINE=re.compile(r'(?:إثباته|اثباته|إثباتها|اثباتها|إثبات\s+الاعتماد|اثبات\s+الاعتماد|إثبات\s+إلزامي|اثبات\s+الزامي|برهانه|بالخلف|لنفرض|هذا\s+هو\s+فرض\s+الخلف|وهذا\s+يخالف)')
+EXTERNAL=re.compile(r'(?:القضية|قضية|الوصل|وصل|قبلي|الإلزام|الالزام|إلزام|المبرهنة|المبرهنه|البرهان\s+الكلي|الخطوة|الخطوات|النتيجة|تعريف)\s*[^،.)؛]{0,60}')
+LOCAL=re.compile(r'(?<!\w)([مت])([٠-٩0-9]+)\*?')
+
+def text(p):
+    return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
+
+def arabic_num(s):
+    return s.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('docx',type=Path)
+    ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('--fail-on-unproved',action='store_true')
+    a=ap.parse_args()
+    with ZipFile(a.docx) as z:
+        root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True))
+    rows=[]
+    for ordinal,p in enumerate(root.iter(W+'p'),1):
+        t=text(p)
+        m=MAT.match(t)
+        if not m:
+            continue
+        own=int(arabic_num(m.group(1)))
+        inline=bool(INLINE.search(t))
+        external=bool(EXTERNAL.search(t))
+        locals_found=[]
+        for typ,num in LOCAL.findall(t):
+            n=int(arabic_num(num))
+            if typ=='ت' or n!=own:
+                locals_found.append(f'{typ}{n}')
+        local=bool(locals_found)
+        founded=inline or external or local
+        rows.append({'ordinal':ordinal,'para_id':p.get(W14+'paraId'),'label':f'M{own}','text':t,'inline_proof':inline,'external_prior_source':external,'nonself_local_support':locals_found,'founded_before_use':founded})
+    bad=[x for x in rows if not x['founded_before_use']]
+    result={'status':'clean' if not bad else 'review_required','materials':len(rows),'founded_before_use':len(rows)-len(bad),'unproved':len(bad),'records':bad}
+    a.report.parent.mkdir(parents=True,exist_ok=True)
+    a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
+    for x in bad:
+        print(json.dumps(x,ensure_ascii=False))
+    if a.fail_on_unproved and bad:
+        raise SystemExit(2)
+
+if __name__=='__main__':
+    main()
