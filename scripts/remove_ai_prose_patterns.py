@@ -453,10 +453,11 @@ def patch(src:Path,dst:Path,report:Path):
         changes=[];records=[]
         first_chapter=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='الباب الأول']
         chapter_two_end=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='محطة']
-        assert len(first_chapter)==1,first_chapter
-        assert len(chapter_two_end)==1,chapter_two_end
-        first_two_start=first_chapter[0]
-        first_two_end=chapter_two_end[0]
+        assert first_chapter,first_chapter
+        first_two_start=max(first_chapter)
+        ends_after=[x for x in chapter_two_end if x>first_two_start]
+        assert ends_after,(first_two_start,chapter_two_end)
+        first_two_end=min(ends_after)
         assert first_two_start<first_two_end,(first_two_start,first_two_end)
         ethics_ordinals=[p.ordinal for p in ps.values() if p.para_id=='7E455330']
         assert len(ethics_ordinals)==1,ethics_ordinals
