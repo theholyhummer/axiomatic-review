@@ -451,6 +451,13 @@ def patch(src:Path,dst:Path,report:Path):
     with ZipFile(src) as zin:
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
         changes=[];records=[]
+        first_chapter=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='الباب الأول']
+        chapter_two_end=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='محطة']
+        assert len(first_chapter)==1,first_chapter
+        assert len(chapter_two_end)==1,chapter_two_end
+        first_two_start=first_chapter[0]
+        first_two_end=chapter_two_end[0]
+        assert first_two_start<first_two_end,(first_two_start,first_two_end)
         ethics_ordinals=[p.ordinal for p in ps.values() if p.para_id=='7E455330']
         assert len(ethics_ordinals)==1,ethics_ordinals
         ethics_start=ethics_ordinals[0]
@@ -467,7 +474,7 @@ def patch(src:Path,dst:Path,report:Path):
                 idx=SOURCE_INDEX.get(p.para_id)
                 if isinstance(idx,int) and idx<=2952:
                     new=intro_prelim_conclusion_cleanup(new)
-                if isinstance(idx,int) and 2953<=idx<12846:
+                if first_two_start<=p.ordinal<first_two_end:
                     new=first_two_formulaic_cleanup(new)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
@@ -480,7 +487,7 @@ def patch(src:Path,dst:Path,report:Path):
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'intro_prelim_conclusion','old':old,'new':new})
                     continue
-            if isinstance(idx,int) and 2953<=idx<12846:
+            if first_two_start<=p.ordinal<first_two_end:
                 new=first_two_formulaic_cleanup(old)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
