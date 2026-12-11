@@ -283,7 +283,7 @@ def main():
         c52_obj={o['label']:o for o in c52.get('objections',[])}
         assert {'ض','ظ'}<=set(c52_obj),(52,'missing Kant/pragmatic objections')
         assert 'العقل العملي' in c52_obj['ض']['text'] and '٢٥–٣١' in c52_obj['ض']['reply'],(52,'practical reason objection drift')
-        assert 'التناقض الأدائي' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
+        assert 'تناقض أدائي' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions','proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
