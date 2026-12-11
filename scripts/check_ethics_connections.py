@@ -112,7 +112,7 @@ def main():
         for q in intro_paras:
             assert sum(1 for p in flat if txt(p)==q)==1,('intro paragraph',q)
         theses=spec.get('chapter_theses',[])
-        thesis_headings=[p for p in flat if txt(p)=='اطروحات الباب']
+        thesis_headings=[p for p in flat if txt(p)=='الأطروحات الجديدة']
         if theses:
             assert len(thesis_headings)==1,('chapter thesis heading',len(thesis_headings))
             thesis_heading=thesis_headings[0]
@@ -124,7 +124,7 @@ def main():
         for th in theses:
             refs=' و'.join('الوصل '+str(n).translate(tr) for n in th.get('connections',[]))
             suffix=' ('+refs+')' if refs else ''
-            rendered='اطروحة '+str(th['n']).translate(tr)+' '+th['text']+suffix
+            rendered='أطروحة '+str(th['n']).translate(tr)+' '+th['text']+suffix
             assert sum(1 for p in flat if txt(p)==rendered)==1,('chapter thesis',th['n'])
         def verify_guidance(items,block,label):
             out=[]

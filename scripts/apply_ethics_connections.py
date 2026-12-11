@@ -149,11 +149,11 @@ def main():
             add(f'ethics:intro:{i}',q)
         theses=spec.get('chapter_theses',[])
         if theses:
-            add('ethics:theses:h','اطروحات الباب','Heading3')
+            add('ethics:theses:h','الأطروحات الجديدة','Heading3')
             for th in theses:
                 refs=' و'.join(f'الوصل {ar(n)}' for n in th.get('connections',[]))
                 suffix=f' ({refs})' if refs else ''
-                add(f"ethics:thesis:{th['n']}",f"اطروحة {ar(th['n'])} {th['text']}{suffix}")
+                add(f"ethics:thesis:{th['n']}",f"أطروحة {ar(th['n'])} {th['text']}{suffix}")
         chapter_guidance=render_guidance('ethics:chapter',spec.get('chapter_guidance',[]),'after_theses')
         assert spec.get('chapter_axioms',[])==[],spec.get('chapter_axioms')
         chapter_axiom_pids=[]
