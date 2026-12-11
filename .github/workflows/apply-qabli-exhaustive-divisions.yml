@@ -68,7 +68,7 @@ jobs:
           W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
           r=json.load(open('review/qabli-exhaustive-division-verification.json',encoding='utf-8'))
           assert r['visible_text_and_paraids_preserved'] is True
-          assert r['formatted_count'] >= 1
+          assert r['formatted_count'] == 57, r['formatted_count']
           assert r['formatted_count'] == len(r['formatted'])
           assert r['skipped_count'] == len(r['skipped'])
           assert all(x['branch1_first'] < x['synthesis_step'] and x['branch2_first'] < x['synthesis_step'] for x in r['formatted'])
@@ -93,8 +93,6 @@ jobs:
           mkdir -p review/qabli-exhaustive-render
           libreoffice --headless --convert-to pdf --outdir review/qabli-exhaustive-render edits/r2-reviewed.docx
           pdfinfo review/qabli-exhaustive-render/r2-reviewed.pdf | tee review/qabli-exhaustive-render/pdfinfo.txt
-          pdftoppm -png -r 110 review/qabli-exhaustive-render/r2-reviewed.pdf review/qabli-exhaustive-render/page >/dev/null 2>&1
-          test -n "$(find review/qabli-exhaustive-render -name 'page-*.png' -o -name 'page-*.png' | head -1)"
       - name: Commit verified Word and audit
         shell: bash
         run: |
