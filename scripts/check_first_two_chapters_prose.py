@@ -28,6 +28,12 @@ FORMAL_START = re.compile(
 DIACRITICS = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
 TRANSLATE = str.maketrans({"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ى":"ي"})
 
+FORMAL_CONCLUSION_PATTERNS = {
+    "formulaic_proof_conclusion": re.compile(
+        r"(?<!\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\s+ان)?|فيترتب)(?=\s|[،,:؛.)])"
+    ),
+}
+
 PATTERNS = {
     "metadiscourse": re.compile(
         r"(?<!\w)[وف]?(?:سنرى|سنوضح|سنناقش|سنعود|سنبين|سنقوم(?:\s+ب)?|سننتقل|سنذكر|سنفصل|سياتي بيان|كما سن(?:رى|وضح|بين|ناقش|عود))(?=\s|[،,:؛.)])"
@@ -92,7 +98,7 @@ def check(docx: Path, report: Path):
     assert start < second < end, (start, second, end)
 
     records = []
-    counts = {k: 0 for k in PATTERNS}
+    counts = {k: 0 for k in {**FORMAL_CONCLUSION_PATTERNS, **PATTERNS}}
     scanned = 0
     formal_skipped = 0
     chapter_stats = {
@@ -106,14 +112,27 @@ def check(docx: Path, report: Path):
             continue
         t = p["text"]
         chapter = "الباب الأول" if p["ordinal"] < second else "الباب الثاني"
+        n = norm(t)
+        categories = {}
+        for name, rg in FORMAL_CONCLUSION_PATTERNS.items():
+            matches = [m.group(0) for m in rg.finditer(n)]
+            if matches:
+                categories[name] = matches
+                counts[name] += len(matches)
         if FORMAL_START.match(t):
             formal_skipped += 1
             chapter_stats[chapter]["formal_paragraphs_excluded"] += 1
+            if categories:
+                records.append({
+                    "ordinal": p["ordinal"],
+                    "para_id": p["para_id"],
+                    "style": p["style"],
+                    "text": t,
+                    "categories": categories,
+                })
             continue
         scanned += 1
         chapter_stats[chapter]["scanned_nonformal_paragraphs"] += 1
-        n = norm(t)
-        categories = {}
         for name, rg in PATTERNS.items():
             matches = [m.group(0) for m in rg.finditer(n)]
             if matches:
