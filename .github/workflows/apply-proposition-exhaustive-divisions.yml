@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           toolchain="$(cat formal/lean-toolchain)"
           [[ "$toolchain" =~ ^leanprover/lean4:v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
-          version="\${BASH_REMATCH[1]}"
+          version="${BASH_REMATCH[1]}"
           curl --fail --location --retry 3 --proto '=https' "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" --output "$RUNNER_TEMP/lean.tar.zst"
           mkdir "$RUNNER_TEMP/lean"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
