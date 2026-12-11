@@ -65,8 +65,9 @@ def main():
             ps=pid_sig(t)
             if ps:
                 pid_pool[ps].append(t)
-        used=set();restored=0;exact=0;identity=0
-        for t in list(cr.iter(W+"tbl")):
+        used=set();restored=0;exact=0;identity=0;unmatched_current=[]
+        current_tables=list(cr.iter(W+"tbl"))
+        for t in current_tables:
             src=None;mode=None
             s=sig(t)
             while text_pool.get(s):
@@ -79,6 +80,7 @@ def main():
                 if len(candidates)==1:
                     src=candidates[0];mode="identity"
             if src is None:
+                unmatched_current.append(t)
                 continue
             used.add(id(src))
             par=t.getparent();idx=par.index(t)
@@ -87,7 +89,15 @@ def main():
             restored+=1
             if mode=="exact":exact+=1
             else:identity+=1
-        assert restored==878,{"restored":restored,"exact":exact,"identity":identity}
+        if restored!=878 or len(used)!=878:
+            unused=[t for t in baseline_tables if id(t) not in used]
+            diag={
+              "restored":restored,"exact":exact,"identity":identity,
+              "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
+              "unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in unused],
+              "unmatched_current":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in unmatched_current],
+            }
+            raise AssertionError(diag)
         assert len(used)==878,len(used)
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
