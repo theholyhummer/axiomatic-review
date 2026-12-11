@@ -138,21 +138,21 @@ def apply_text_repairs(root):
  for pid,new in TEXT_REPAIRS.items():
   p=bypid.get(pid)
   if p is None:raise ValueError('missing division text anchor '+pid)
-  old=txt(p)
-  if old==new:continue
-  ts=p.findall('.//'+W+'t')
-  if not ts:raise ValueError('division text has no text node '+pid)
-  m=re.match(r'^\s*([0-9٠-٩۰-۹]+)\s+',new)
-  if len(ts)>=2 and re.fullmatch(r'\s*[0-9٠-٩۰-۹]+\s*',ts[0].text or '') and m:
-   prefix=m.group(0)
-   ts[0].text=prefix
-   ts[1].text=new[len(prefix):]
-   for x in ts[2:]:x.text=''
-  else:
-   ts[0].text=new
-   for x in ts[1:]:x.text=''
+  old=txt(p);was_changed=old!=new
+  if was_changed:
+   ts=p.findall('.//'+W+'t')
+   if not ts:raise ValueError('division text has no text node '+pid)
+   m=re.match(r'^\s*([0-9٠-٩۰-۹]+)\s+',new)
+   if len(ts)>=2 and re.fullmatch(r'\s*[0-9٠-٩۰-۹]+\s*',ts[0].text or '') and m:
+    prefix=m.group(0)
+    ts[0].text=prefix
+    ts[1].text=new[len(prefix):]
+    for x in ts[2:]:x.text=''
+   else:
+    ts[0].text=new
+    for x in ts[1:]:x.text=''
   if txt(p)!=new:raise AssertionError(('division text repair mismatch',pid,txt(p),new))
-  changed.append({'pid':pid,'old_text':old,'new_text':new})
+  changed.append({'pid':pid,'old_text':old,'new_text':new,'changed':was_changed})
  return changed
 
 def binary_lexical(s):
