@@ -23,9 +23,12 @@ def edges(c):
 def canonical(root):
     # QabliFitch split the literal number into a separate, unanchored paragraph.
     # Count the original numbered paragraph once, preserving the exact prefix.
-    prefixes={}; skip=set()
+    # Author-verified exhaustive-division carriers are a protected final geometry.
+    prefixes={}; skip=set();protected_qabli=any(f.cap(t)=='QabliExhaustiveDivision' for t in root.iter(W+'tbl'))
     for t in root.iter(W+'tbl'):
         if f.cap(t)!='QabliFitch':continue
+        if protected_qabli:
+            skip.update(t.iter(W+'p'));continue
         for tr in t.findall(W+'tr'):
             cs=tr.findall(W+'tc')
             ps=[p for p in cs[-1].iter(W+'p') if p.get(P)]
@@ -62,7 +65,7 @@ def notice(p,heading):
         f.prop(pr,'outlineLvl',val=9)
     f.order(pr,f.PO);weight(p,heading)
 def run(root,manifest):
-    before=canonical(root);b=root.find(W+'body')
+    before=canonical(root);b=root.find(W+'body');protected_qabli=any(f.cap(t)=='QabliExhaustiveDivision' for t in root.iter(W+'tbl'))
     math_before=[E.tostring(x) for x in root.iter(f.M+'oMath')]
     section_before=[E.tostring(x) for x in root.iter(W+'sectPr')]
     targets=[]
@@ -71,6 +74,7 @@ def run(root,manifest):
     old_depth={};old_starts=set()
     for t in targets:
         if t.tag!=W+'tbl' or f.cap(t) not in CAPS:continue
+        if protected_qabli and f.cap(t)=='QabliFitch':continue
         qab=f.cap(t)=='QabliFitch';i=b.index(t)
         for tr in t.findall(W+'tr'):
             cs=tr.findall(W+'tc');ps=[p for p in cs[-1].iter(W+'p') if p.get(P)]
@@ -181,7 +185,7 @@ def run(root,manifest):
         if k not in reviewed:missing_review.append({'anchor':k,'number':number(p),'text':t,'existing_depth':depth.get(k,0)})
         if MARK.search(t) and (k not in reviewed or (re.search(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت',t) and k not in starts)):
             marker_review.append({'anchor':k,'number':number(p),'text':t,'depth':depth.get(k,0),'opening':k in starts,'reviewed_group':k in reviewed})
-    return {'source_commit':manifest['source_commit'],'reviewed_groups':results,'blocked_groups':blocked,'unreviewed_numbered_rows':missing_review,'markers_requiring_independent_classification':marker_review,'reviewed_step_count':len(reviewed),'active_scope_rows':len(depth),'assumption_openings':len(starts),'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'notice_titles_formatted':headings,'notice_body_paragraphs_formatted':bodies,'proof_text_and_anchors_preserved':True,'structural_geometry_verified':True,'scope_map_verified':False,'visual_approval':False,'status':'corrective patch; full independent semantic and page-image review remains open'}
+    return {'source_commit':manifest['source_commit'],'qabli_exhaustive_layout_protected':protected_qabli,'reviewed_groups':results,'blocked_groups':blocked,'unreviewed_numbered_rows':missing_review,'markers_requiring_independent_classification':marker_review,'reviewed_step_count':len(reviewed),'active_scope_rows':len(depth),'assumption_openings':len(starts),'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'notice_titles_formatted':headings,'notice_body_paragraphs_formatted':bodies,'proof_text_and_anchors_preserved':True,'structural_geometry_verified':True,'scope_map_verified':False,'visual_approval':False,'status':'corrective patch; full independent semantic and page-image review remains open'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     m=json.loads((ROOT/'review/early-fitch-repair.json').read_text())

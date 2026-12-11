@@ -117,8 +117,12 @@ def repair_chapter(root,ca):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--qabli-audit',type=Path,required=True);ap.add_argument('--chapter-audit',type=Path,required=True);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
-  r=E.fromstring(z.read('word/document.xml'));before=signature(r);qa=json.loads(a.qabli_audit.read_text());ca=json.loads(a.chapter_audit.read_text());nt,nr,no=repair_qabli(r,qa);report=repair_chapter(r,ca);assert signature(r)==before,'proof text or anchor changed'
-  report.update(qabli_tables=nt,qabli_rows=nr,qabli_assumption_rules=no,visible_text_and_anchors_preserved=True,closed_fitch_boxes=0)
+  r=E.fromstring(z.read('word/document.xml'));before=signature(r);qa=json.loads(a.qabli_audit.read_text());ca=json.loads(a.chapter_audit.read_text());protected=any(cap(t)=='QabliExhaustiveDivision' for t in r.iter(W+'tbl'))
+  if protected:
+   nt=sum(1 for t in r.iter(W+'tbl') if cap(t)=='QabliFitch');nr=sum(len(t.findall(W+'tr')) for t in r.iter(W+'tbl') if cap(t)=='QabliFitch');no=0
+  else:nt,nr,no=repair_qabli(r,qa)
+  report=repair_chapter(r,ca);assert signature(r)==before,'proof text or anchor changed'
+  report.update(qabli_tables=nt,qabli_rows=nr,qabli_assumption_rules=no,qabli_exhaustive_layout_protected=protected,visible_text_and_anchors_preserved=True,closed_fitch_boxes=0)
   with ZipFile(a.output,'w') as out:
    out.comment=z.comment
    for info in z.infolist():out.writestr(copy(info),E.tostring(r,encoding='UTF-8',xml_declaration=True,standalone=True) if info.filename=='word/document.xml' else z.read(info.filename))
