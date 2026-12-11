@@ -6,11 +6,14 @@ on:
       - 'edits/r2-reviewed.docx'
       - 'review/qabli-exhaustive-division-verification.json'
       - 'review/proposition-exhaustive-division-verification.json'
+      - 'review/remaining-exhaustive-division-verification.json'
       - 'scripts/check_division_geometry.py'
       - 'scripts/normalize_book_layout.py'
       - 'scripts/normalize_whole_book_centered.py'
       - 'scripts/repair_early_fitch.py'
       - 'scripts/continuous_fitch.py'
+      - 'scripts/apply_remaining_exhaustive_divisions.py'
+      - 'scripts/check_remaining_exhaustive_divisions.py'
       - '.github/workflows/verify-division-geometry.yml'
   workflow_dispatch:
 permissions:
@@ -26,7 +29,7 @@ jobs:
           fetch-depth: 1
       - name: Install XML dependency
         run: python3 -m pip install --disable-pip-version-check lxml
-      - name: Verify Qabli and proposition native Word divisions
+      - name: Verify Qabli proposition and continuation native Word divisions
         run: |
           set -euo pipefail
-          python3 scripts/check_division_geometry.py edits/r2-reviewed.docx --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json
+          python3 scripts/check_division_geometry.py edits/r2-reviewed.docx --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json --remaining-report review/remaining-exhaustive-division-verification.json
