@@ -147,7 +147,9 @@ def check(docx: Path, report: Path):
                 "categories": categories,
             })
 
-    assert not records, records[:20]
+    if records:
+        print(json.dumps({"status":"failed","records":records}, ensure_ascii=False))
+        raise AssertionError(("first-two-chapter prose hits", len(records), records[:20]))
     assert all(v["scanned_nonformal_paragraphs"] > 0 for v in chapter_stats.values()), chapter_stats
     result = {
         "status": "verified",
