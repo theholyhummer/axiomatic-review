@@ -3,7 +3,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
-import json,argparse
+import json,argparse,re
 
 from repair_chapter25_governing import TITLES, REMOVED, targets, objection_head
 from check_chapter25_final_gate import canonical_expected
