@@ -10,7 +10,7 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 STAR=re.compile(r'^ت[٠-٩0-9]+\*\s')
 DIRECT_PROOF=re.compile(
-    r'(?:اثبات\s+سلامة\s+الحد|اثبات\s+انضباط\s+الحد|'
+    r'(?:اثبات\s+سلامه\s+الحد|اثبات\s+انضباط\s+الحد|'
     r'تحرير\s+الحد\s+وبرهانه|تحرير\s+الحد\s+وطريق\s+اختباره|'
     r'التعريف\s+اللازم|تسمية\s+بعد\s+ثبوت\s+الماده|مادته\s+المبرهنه|'
     r'اثباته\s*:\s*لنفرض|اثباتها\s*:\s*لنفرض|اثباته\s+بالخلف|اثباتها\s+بالخلف|'
@@ -23,7 +23,7 @@ PRIOR_STRONG=re.compile(
     r'القضيه\s*[٠-٩0-9]+|ق[٠-٩0-9]+|الوصل\s*[٠-٩0-9]+|وصل\s*[٠-٩0-9]+|'
     r'قبلي(?:\s+ناقص)?\s*[٠-٩0-9]+|برهان\s+التعريف\s*[٠-٩0-9]+)'
 )
-HANDLE=re.compile(r'(?<!\w)[مت][٠-٩0-9]+\*?')
+HANDLE=re.compile(r'(?<!\w)(?:[وف])?[مت][٠-٩0-9]+\*?')
 
 def norm(s):
     s=''.join(c for c in unicodedata.normalize('NFD',s) if unicodedata.category(c)!='Mn')
