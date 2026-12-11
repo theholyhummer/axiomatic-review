@@ -14,6 +14,8 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape,unescape
 from zipfile import ZipFile
 
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/'data/paragraphs.jsonl'
 DOC='word/document.xml'
 WORD='http://schemas.openxmlformats.org/wordprocessingml/2006/main '
 PARA_ID='http://schemas.microsoft.com/office/word/2010/wordml paraId'
@@ -152,6 +154,42 @@ TRANSITIONS=[
  (re.compile(r'\bبمعنى آخر\s*[:：]?\s*'), ''),
 ]
 
+def source_indices():
+    out={}
+    for line in DATA.read_text(encoding='utf-8').splitlines():
+        if not line:
+            continue
+        row=json.loads(line)
+        pid=row.get('para_id');idx=row.get('index')
+        if pid and isinstance(idx,int):
+            out[pid]=idx
+    return out
+
+SOURCE_INDEX=source_indices()
+
+def intro_prelim_conclusion_cleanup(text):
+    """Remove author-rejected conclusion stamps in intro/preliminaries only."""
+    new=text
+    # Contradiction rows: state the two opposed sides directly.
+    new=re.sub(r'\bفيثبت\s+([^،؛.!؟]{1,120}?)\s+ويسلب\s+في\s+([^،؛.!؟]{1,100})',
+               r'فيجتمع ثبوت \1 وسلبه في \2',new)
+    new=re.sub(r'\bفيثبت\s+([^،؛.!؟]{1,120}?)\s+ويسلب\s+([^،؛.!؟]{1,100})',
+               r'فيجتمع ثبوت \1 وسلب \2',new)
+    # Standalone closures get a verb matching their logical function.
+    new=re.sub(r'\bفثبتت\s+(المبرهنة|القضية|النتيجة)\b',r'تقررت \1',new)
+    new=re.sub(r'\bفثبت\s+لزوم\s+',r'لزم ',new)
+    new=re.sub(r'\bفثبت\s+انضباط\s+',r'انضبط ',new)
+    new=re.sub(r'\bفثبت\s+معيار\s+',r'تعيّن معيار ',new)
+    new=re.sub(r'\bفثبت\s+عمل\s+',r'تحقق عمل ',new)
+    new=re.sub(r'\bفثبت\s+أن\s+',r'يلزم أن ',new)
+    new=re.sub(r'\bفثبت\s+',r'ينتج ',new)
+    # Medial inferential stamp: preserve entailment while dropping the stock form.
+    new=re.sub(r'\bفيثبت\s+أن\s+',r'يلزم أن ',new)
+    new=re.sub(r'\bفيثبت\s+',r'يلزم ',new)
+    new=re.sub(r'\b(?:وبذلك|ومن ثم|وعليه|لهذا|لذلك)\s+يثبت\s+أن\s+',r'يلزم أن ',new)
+    new=re.sub(r'\b(?:وبذلك|ومن ثم|وعليه|لهذا|لذلك)\s+يثبت\s+',r'ينتج ',new)
+    return new
+
 TEXT_SUBS=[
  (re.compile(r'\bبشكل كامل\b'), ''),
  (re.compile(r'\(وهو سنبين هنا انه محال\)'), '(وهو محال بحسب البرهان الجاري)'),
@@ -273,10 +311,20 @@ def patch(src:Path,dst:Path,report:Path):
             # applying lexical deletion to proof language.
             if p.para_id in FULL:
                 new=FULL[p.para_id]
+                idx=SOURCE_INDEX.get(p.para_id)
+                if isinstance(idx,int) and idx<=2952:
+                    new=intro_prelim_conclusion_cleanup(new)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
                 continue
+            idx=SOURCE_INDEX.get(p.para_id)
+            if isinstance(idx,int) and idx<=2952:
+                new=intro_prelim_conclusion_cleanup(old)
+                if new!=old:
+                    changes.extend(span_changes(xml,p,0,len(old),new))
+                    records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'intro_prelim_conclusion','old':old,'new':new})
+                    continue
             # Generated ethics prose is checked against its canonical source text
             # later in the pipeline. Preserve those paraId-bearing paragraphs
             # exactly. TOC entries have no paraId and may still receive the three
@@ -319,6 +367,7 @@ def patch(src:Path,dst:Path,report:Path):
             if n!=DOC:assert a.read(n)==b.read(n),n
     result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes),
             'contextual_full_rewrites':sum(x['kind']=='contextual_full' for x in records),
+            'intro_prelim_conclusion_rewrites':sum(x['kind']=='intro_prelim_conclusion' for x in records),
             'local_pattern_paragraphs':sum(x['kind']=='local_patterns' for x in records),
             'records':records,'protected_author_locked_paragraphs':len(PROTECTED_PIDS),'math_preserved':True,'bookmarks_preserved':True,'fields_preserved':True,'sections_preserved':True}
     report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
