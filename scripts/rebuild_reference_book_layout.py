@@ -102,6 +102,28 @@ def classify(body):
             if in_unit and not seen and re.match(r'^تمهيد',t.strip()):pass
             elif in_unit and seen:in_unit=False;seen=False
     return heads,cls
+def preceding_next_page_section(body,p):
+    if p.getparent() is not body:return False
+    i=body.index(p)
+    for j in range(i-1,-1,-1):
+        x=body[j]
+        if x.tag!=W+'p':continue
+        sect=x.find(W+'pPr/'+W+'sectPr')
+        if sect is None:return False
+        typ=sect.find(W+'type')
+        return typ is None or typ.get(W+'val') in {'nextPage','oddPage','evenPage'}
+    return False
+
+def clear_section_terminal_chains(body):
+    cleared=0
+    for p in body.iter(W+'p'):
+        ppr=p.find(W+'pPr')
+        if ppr is None or ppr.find(W+'sectPr') is None:continue
+        setv(ppr,'keepNext',0)
+        setv(ppr,'pageBreakBefore',0)
+        cleared+=1
+    return cleared
+
 def direct_para(p,jc,before,after,line,keep=True,page_break=False):
     ppr=p.find(W+'pPr')
     if ppr is None:ppr=E.Element(W+'pPr');p.insert(0,ppr)
@@ -138,7 +160,7 @@ def apply_classes(body,heads,cls):
         # Preserve the original Word heading style identity used by the
         # canonical parser. Visual hierarchy is direct formatting only.
         if k=='H1':
-            direct_para(p,'center',420,190,330,True,True);set_direct(p,TITLE_FONT,H1_SIZE,True)
+            direct_para(p,'center',420,190,330,True,not preceding_next_page_section(body,p));set_direct(p,TITLE_FONT,H1_SIZE,True)
         elif k=='H2':
             direct_para(p,'center',300,150,315,True,False);set_direct(p,TITLE_FONT,H2_SIZE,True)
         elif k=='H3':
@@ -225,7 +247,7 @@ def patch_headers(z,changes):
 def main(src,out,report):
     src=Path(src);out=Path(out);report=Path(report)
     with ZipFile(src) as z:
-        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');unwrapped=unwrap_h3(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);tocn=rebuild_toc(body,heads,cls)
+        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');unwrapped=unwrap_h3(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls)
         for i,s in enumerate(root.iter(W+'sectPr')):
             if i==0:continue
             pg=q(s,'pgSz');pg.set(W+'w',str(BODY_W));pg.set(W+'h',str(BODY_H));pg.set(W+'code','9');mar=q(s,'pgMar')
@@ -235,6 +257,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'detailed_toc_entries':tocn,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])
