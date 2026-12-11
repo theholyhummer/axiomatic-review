@@ -20,6 +20,9 @@ def geometry(t):
     return E.tostring(c)
 def style(p):
     x=p.find(W+"pPr/"+W+"pStyle");return x.get(W+"val") if x is not None else None
+def caption(t):
+    x=t.find(W+"tblPr/"+W+"tblCaption");return x.get(W+"val") if x is not None else ""
+def is_fitch(t):return "Fitch" in caption(t)
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("docx",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("--report",type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z,ZipFile(a.baseline) as b:
