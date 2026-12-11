@@ -128,6 +128,10 @@ def _material_excerpt(text):
     excerpt=re.sub(r"(?<!\w)فثبت(?=\s)", "فتحقق",excerpt)
     excerpt=re.sub(r"(?<!\w)فينتج(?=\s)", "فتتعين النتيجة",excerpt)
     excerpt=re.sub(r"(?<!\w)فيترتب(?=\s)", "ويتبع ذلك",excerpt)
+    excerpt=excerpt.replace(
+      "هذا يثبت الثبوت بوجه ما المطلوب في القسم الأول ولا يثبت وجودا خارجيا",
+      "هذا يقرر ثبوتا علميا بوجه ما وهو مورد القسم الأول والوجود الخارجي رتبة اخرى تتوقف على جهة التحقق"
+    )
     return excerpt.strip()
 
 def answer_for(k,claim,n,original_text=None):
