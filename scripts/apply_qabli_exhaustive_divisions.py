@@ -144,9 +144,11 @@ def connector(width,top=True):
 
 def row_number(tr):
     cs=tr.findall(W+'tc')
-    if not cs:return None
-    m=re.match(r'^\s*([0-9٠-٩۰-۹]+)',txt(cs[0]))
-    return int(m.group(1).translate(ARABIC_DIGITS)) if m else None
+    for c in cs:
+        raw=txt(c).strip()
+        if re.fullmatch(r'[0-9٠-٩۰-۹]+',raw):
+            return int(raw.translate(ARABIC_DIGITS))
+    return None
 def row_text(tr):
     cs=tr.findall(W+'tc');return txt(cs[-1]).strip() if cs else ''
 def row_pid(tr):
@@ -321,6 +323,22 @@ def restore_parent_rails(tr,parent_depth,parent_grid):
         tr.insert(tr.index(cells[0])+1+level,tc)
     return tr
 
+def canonicalize_number_cells(root):
+    moved=0
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='QabliFitch': continue
+        for tr in t.findall(W+'tr'):
+            cs=tr.findall(W+'tc')
+            if not cs: continue
+            num=next((c for c in cs if re.fullmatch(r'[0-9٠-٩۰-۹]+',txt(c).strip())),None)
+            if num is None or num is cs[0]: continue
+            tr.remove(num)
+            cells=tr.findall(W+'tc')
+            insert_at=tr.index(cells[0]) if cells else len(tr)
+            tr.insert(insert_at,num)
+            moved+=1
+    return moved
+
 def strip_existing(root):
     restored=0
     for t in list(root.iter(W+'tbl')):
@@ -363,8 +381,9 @@ def main():
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read('word/document.xml'));before=signature(root)
         restored=strip_existing(root)
+        repaired_numbers=canonicalize_number_cells(root)
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
-        report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+        report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'formatted':[],'skipped':[]}
         for t in q:
             pr=t.find(W+'tblPr');width=int(pr.find(W+'tblW').get(W+'w'))
             transform(t,width,report,0)
