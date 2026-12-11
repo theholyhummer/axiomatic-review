@@ -24,7 +24,12 @@ jobs:
           fetch-depth: 0
       - name: Freeze source head
         shell: bash
-        run: echo "SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        run: |
+          set -euo pipefail
+          echo "SOURCE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "SOURCE_WORD_BLOB=$(git rev-parse HEAD:edits/r2-reviewed.docx)" >> "$GITHUB_ENV"
+          echo "SOURCE_RENDERER_BLOB=$(git rev-parse HEAD:scripts/apply_qabli_exhaustive_divisions.py)" >> "$GITHUB_ENV"
+          echo "SOURCE_AGENTS_BLOB=$(git rev-parse HEAD:AGENTS.md)" >> "$GITHUB_ENV"
       - name: Check generator syntax
         run: python3 -m py_compile scripts/apply_qabli_exhaustive_divisions.py
       - name: Install pinned Lean
@@ -95,8 +100,16 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin main
-          test "$(git rev-parse origin/main)" = "$SOURCE_SHA" || {
-            echo "main advanced after source freeze; fail closed and rerun from latest main"
+          test "$(git rev-parse origin/main:edits/r2-reviewed.docx)" = "$SOURCE_WORD_BLOB" || {
+            echo "canonical Word changed after source freeze; fail closed"
+            exit 1
+          }
+          test "$(git rev-parse origin/main:scripts/apply_qabli_exhaustive_divisions.py)" = "$SOURCE_RENDERER_BLOB" || {
+            echo "division renderer changed after source freeze; fail closed"
+            exit 1
+          }
+          test "$(git rev-parse origin/main:AGENTS.md)" = "$SOURCE_AGENTS_BLOB" || {
+            echo "governing AGENTS changed after source freeze; fail closed"
             exit 1
           }
           git config user.name "github-actions[bot]"
@@ -104,6 +117,9 @@ jobs:
           git add edits/r2-reviewed.docx formal/verification.txt             review/qabli-exhaustive-division-verification.json             review/qabli-exhaustive-word.sha256.txt
           if ! git diff --cached --quiet; then
             git commit -m "[qabli-division-layout] Apply verified exhaustive divisions to preliminaries"
+            if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then
+              git rebase origin/main
+            fi
             git push origin HEAD:refs/heads/main
           fi
       - uses: actions/upload-artifact@v4
