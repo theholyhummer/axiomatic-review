@@ -159,6 +159,7 @@ def patch(src:Path,dst:Path,report:Path):
         before_sig=structural_signature(document)
         plans={}
 
+        pending_claim=None
         for p in root.iter(W+'p'):
             pid=p.get(W14+'paraId')
             if not pid:
@@ -168,15 +169,23 @@ def patch(src:Path,dst:Path,report:Path):
                 continue
 
             claim=None
-            if text.startswith('اعتراض') and 'الجواب:' in text:
-                start=text.index('الجواب:')
-                head=text[:start].strip()
-                claim=objection_claim(head)
-                marker_hit=next((k for k,m in MARKERS.items() if m in text),None)
-                if marker_hit is not None and pid in by_pid:
-                    new_answer=answer_for(marker_hit,claim,by_pid[pid],original_text.get(pid,''))
-                    plans.setdefault(pid,[]).append((start,len(text),new_answer,'chapter25',head))
-                    continue
+            if text.startswith('اعتراض'):
+                head=text.split('الجواب:',1)[0].strip()
+                pending_claim=objection_claim(head)
+                if 'الجواب:' in text:
+                    start=text.index('الجواب:')
+                    claim=pending_claim
+                    pending_claim=None
+                    marker_hit=next((k for k,m in MARKERS.items() if m in text),None)
+                    if marker_hit is not None and pid in by_pid:
+                        new_answer=answer_for(marker_hit,claim,by_pid[pid],original_text.get(pid,''))
+                        plans.setdefault(pid,[]).append((start,len(text),new_answer,'chapter25',head))
+                        continue
+            elif text.startswith('الجواب'):
+                claim=pending_claim
+                pending_claim=None
+            else:
+                pending_claim=None
 
             m=LEGACY_XSCOPE.search(text)
             if m:
