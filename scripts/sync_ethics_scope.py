@@ -30,7 +30,7 @@ def main():
         joined=' and '.join(decls)
         for kind,ids in groups.items():
             assert ids,(n,kind)
-            basis={49:'partial: route exhaustiveness and insufficiency of bare concept direct form and bare sensory material proved; original claims 54 55 56 57 remain only partially discharged',50:'blocked at the individual constitutive differentiator; diagnostic and conditional declarations only',51:'partial: empirical underdetermination proved; ontological-subject absence depends on C50',52:'partial: current-system neutrality excludes objective ought; six-family coverage of actual proof objects is vacuous after nonderivability and does not prove exhaustive possible normative sources'}.get(n,'derived from exact prior steps and supported local definitions')
+            basis={49:'partial: route exhaustiveness and exact claims 54 and 55 proved; bare sensory branch of 56 proved while mixed route and final knowledge claim 57 remain open',50:'blocked at the individual constitutive differentiator; diagnostic and conditional declarations only',51:'partial: empirical underdetermination proved; ontological-subject absence depends on C50',52:'partial: neutrality excludes objective ought only inside modeled SystemProof; six-family actual-proof coverage is vacuous and neither possible-source exhaustiveness nor completeness of SystemProof for the philosophical system is proved'}.get(n,'derived from exact prior steps and supported local definitions')
             desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
