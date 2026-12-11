@@ -502,6 +502,60 @@ def first_two_formulaic_cleanup(text):
     new=re.sub(r'\bفينتج'+marks+r'\s+ثبوت\s+', 'يتحقق ', new)
     return new
 
+def internal_status_cleanup(text):
+    """Remove editorial proof-status/future-work language while preserving proof force."""
+    new=text
+    marks=r'[\u0610-\u061A\u064B-\u065F\u0670]*'
+
+    # Definition preambles: the proof follows immediately, so state the proof form directly.
+    new=re.sub(r'\bالتعريف\s+غير\s+مثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','',new)
+    new=re.sub(r'\bحد\s+جهة\s+غير\s+مثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','حد جهة: ',new)
+    new=re.sub(r'\bوهذا\s+لم\s+يثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','وبرهانه بالخلف: ',new)
+    new=re.sub(r'\bوهذا\s+التعريف\s+سيتم\s+اثباته\s+بالخلف\s*:\s*','واثباته بالخلف: ',new)
+    new=re.sub(r'\bوهذا\s+التعريف\s+سي(?:ثبت|برهن)\s+بالخلف\s*:\s*','واثباته بالخلف: ',new)
+    new=re.sub(r'\bسيتم\s+اثباته\s+بالخلف\b','يبرهن بالخلف',new)
+    new=re.sub(r'\bسي(?:ثبت|برهن)\s+بالخلف\b','يبرهن بالخلف',new)
+
+    # Exact heading/editorial aside already followed by its proof in the same unit.
+    new=re.sub(r'\s*\(\s*لم\s+نبرهن\s+القسمة\s+لهم\s+وسنبرهنها\s+هنا\s*\)\s*','',new)
+
+    # Prospective navigation becomes present-tense attribution to the stated later locus.
+    new=re.sub(r'\bوهذا\s+ما\s+سنبرهن\s+عليه\s+في\s+','وهذا هو محل البرهان في ',new)
+    new=re.sub(r'\bكما\s+سنبرهن\s+هناك\b','بحسب البرهان هناك',new)
+    new=re.sub(r'\bكما\s+سنبرهن\b','كما يبين البرهان',new)
+    new=re.sub(r'\bكما\s+سنثبت\b','كما يثبت البرهان',new)
+    new=re.sub(r'\bسنبرهن\s+أن\b','يثبت البرهان أن',new)
+    new=re.sub(r'\bسنبرهن\s+كيف\b','يبين البرهان كيف',new)
+    new=re.sub(r'\bسنبرهن\s+على\b','يبحث البرهان ',new)
+    new=re.sub(r'\bسنثبت\s+أن\b','يثبت البرهان أن',new)
+    new=re.sub(r'\bسنثبت\s+كيف\b','يبين البرهان كيف',new)
+    new=re.sub(r'\bسنثبتها\b','يثبتها البرهان',new)
+    new=re.sub(r'\bسنثبت\b','يثبت البرهان',new)
+    new=re.sub(r'\bسيبرهنها\b','يبرهنها',new)
+    new=re.sub(r'\bسيثبتها\b','يثبتها',new)
+    new=re.sub(r'\bسيبرهن\b','يبرهن',new)
+    new=re.sub(r'\bسيثبت\b','يثبت',new)
+    new=re.sub(r'\bسيتم\s+اثباته\s+في\s+','يثبته ',new)
+    new=re.sub(r'\bسيتم\s+اثباته\b','يثبت',new)
+
+    # Objective strength statements replace project-state labels.
+    new=re.sub(r'\bيحتاج\s+برهانا\s+مستقلا\b','يتوقف على مادة مستقلة',new)
+    new=re.sub(r'\bيحتاج\s+برهانا\s+اخر\b','يتوقف على مادة اخرى',new)
+    new=re.sub(r'\bيحتاج\s+برهانا\b','يتوقف على مادة برهانية',new)
+    new=re.sub(r'\bغير\s+مبرهن\b','بلا مستند برهاني سابق',new)
+    new=re.sub(r'\bلم\s+يثبت\s+بعد\b','لا ثبوت سابق له',new)
+    new=re.sub(r'\bلم\s+تثبت\s+بعد\b','لا ثبوت سابق لها',new)
+    new=re.sub(r'\bلم\s+يبرهن\s+بعد\b','لا برهان سابق عليه',new)
+    new=re.sub(r'\bلم\s+تبرهن\s+بعد\b','لا برهان سابق عليها',new)
+    new=re.sub(r'\bلم\s+يثبت\s+سابقا\b','لا ثبوت سابق له',new)
+    new=re.sub(r'\bلم\s+تثبت\s+سابقا\b','لا ثبوت سابق لها',new)
+    new=re.sub(r'\bغير\s+مثبت\s+سابقا\b','بلا مستند سابق',new)
+
+    # A few common navigation formulas that are editorial rather than inferential.
+    new=re.sub(r'\bسنرد\s+على\s+هذا\s+في\s+','يعالج ',new)
+    new=re.sub(r'\bسنوضح(?:ه|ها)?\s+في\s+','يوضح ',new)
+    return new
+
 TEXT_SUBS=[
  (re.compile(r'\bبشكل كامل\b'), ''),
  (re.compile(r'\(وهو سنبين هنا انه محال\)'), '(وهو محال بحسب البرهان الجاري)'),
@@ -630,7 +684,7 @@ def patch(src:Path,dst:Path,report:Path):
             # two formal rows need them to remove stale metadiscourse without
             # applying lexical deletion to proof language.
             if p.para_id in FULL:
-                new=FULL[p.para_id]
+                new=internal_status_cleanup(FULL[p.para_id])
                 idx=SOURCE_INDEX.get(p.para_id)
                 if isinstance(idx,int) and idx<=2952:
                     new=intro_prelim_conclusion_cleanup(new)
@@ -641,18 +695,15 @@ def patch(src:Path,dst:Path,report:Path):
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
                 continue
             idx=SOURCE_INDEX.get(p.para_id)
+            new=internal_status_cleanup(old)
             if isinstance(idx,int) and idx<=2952:
-                new=intro_prelim_conclusion_cleanup(old)
-                if new!=old:
-                    changes.extend(span_changes(xml,p,0,len(old),new))
-                    records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'intro_prelim_conclusion','old':old,'new':new})
-                    continue
+                new=intro_prelim_conclusion_cleanup(new)
             if first_two_start<=p.ordinal<first_two_end:
-                new=first_two_formulaic_cleanup(old)
-                if new!=old:
-                    changes.extend(span_changes(xml,p,0,len(old),new))
-                    records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'first_two_formulaic','old':old,'new':new})
-                    continue
+                new=first_two_formulaic_cleanup(new)
+            if new!=old:
+                changes.extend(span_changes(xml,p,0,len(old),new))
+                records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'status_or_scope_cleanup','old':old,'new':new})
+                continue
             # Generated ethics prose is checked against its canonical source text
             # later in the pipeline. Preserve those paraId-bearing paragraphs
             # exactly. TOC entries have no paraId and may still receive the three
