@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "7bfb6c40ac6b48ce8eae5173c49358bf19836838fcba08853b63c668bdb29df8",
-  "word_bytes": 24083248,
+  "word_sha256": "99d4a7cfacaa77596f0bb8455108ee5c442f3ee8293c66fa42056e212212bebe",
+  "word_bytes": 24077969,
   "ethics": {
     "status": "verified_derived_ethics_connections",
     "connections": [
@@ -15,7 +15,7 @@
       54
     ],
     "connection_count": 8,
-    "proof_steps": 304,
+    "proof_steps": 310,
     "materials": 50,
     "definitions": 63,
     "objections": 129,
@@ -27,20 +27,20 @@
     "guidance_complete": true,
     "dynamic_guidance_counts": [
       0,
-      1,
-      1,
-      1,
-      1,
+      0,
+      0,
       1,
       0,
-      1
+      0,
+      0,
+      0
     ],
-    "ethics_native_footnotes": 1,
+    "ethics_native_footnotes": 0,
     "chapter_axioms": 0,
-    "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52",
+    "foundation_mode": "derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51",
     "legacy_reference_hits": 0,
     "ontological_solipsism": "blocked_by_uneliminated_individual_constitutive_differentiator",
-    "objective_moral_status": "proved_only_for_explicit_neutral_system_original_claim_72_partial",
+    "objective_moral_status": "proved_no_objective_ought_in_current_system",
     "practical_egoism": "proved_instrumental_self_interest_specialization_non_normative",
     "proof_audit_blockers": [
       {
@@ -54,13 +54,9 @@
       {
         "connection": 51,
         "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
-      },
-      {
-        "connection": 52,
-        "text": "ثبتت المحافظة داخل الحساب المحايد المصور ويبقى اثبات ان هذا الحساب يستوعب تمام مقدمات وقواعد النسق الفعلي واستيفاء الجهات الست لكل مصدر معياري ممكن قبل عموم المطلب 72"
       }
     ],
-    "sha256": "7bfb6c40ac6b48ce8eae5173c49358bf19836838fcba08853b63c668bdb29df8"
+    "sha256": "99d4a7cfacaa77596f0bb8455108ee5c442f3ee8293c66fa42056e212212bebe"
   },
   "formal_scope": {
     "status": "verified",
@@ -75,19 +71,18 @@
       54
     ],
     "scope_lines": 32,
-    "mapped_para_ids": 783,
-    "declarations_checked": 57,
+    "mapped_para_ids": 733,
+    "declarations_checked": 59,
     "chapter_axioms": 0,
-    "semantic_basis": "prior materials with exact step-level citations and preserved original claims; C49 C51 C52 carry explicit claim-level partial/open statuses after closing the direct-presence and bare-source subclaims and C50 remains blocked at the individual constitutive differentiator",
+    "semantic_basis": "prior materials with exact step-level citations and preserved original claims; C52 is proved in the current neutral system; C49 and C51 retain claim-level dependencies on the unresolved C50 individual constitutive differentiator",
     "open_connections": {
       "50": "يبقى فرع المميز القوامي الفردي بعد رد المميز الخارجي والمغايرة البدائية ولا يثبت من المواد السابقة نفيه او رد كل مركز فعلي الى تمام وعي واحد",
       "49": "يبقى الفرع المركب من المطلب 56 مفتوحا عند ادخال مادة غير حسية مستقلة ويبقى المطلب 57 تابعا لاغلاق جميع الفروع والوصل 50",
-      "51": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50",
-      "52": "ثبتت المحافظة داخل الحساب المحايد المصور ويبقى اثبات ان هذا الحساب يستوعب تمام مقدمات وقواعد النسق الفعلي واستيفاء الجهات الست لكل مصدر معياري ممكن قبل عموم المطلب 72"
+      "51": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
     },
     "doctrine_status": "formal declarations checked against claim-level status; no partial or conditional theorem is promoted to an unrestricted original claim"
   },
-  "claim_status_model": "preserved original claims rendered verbatim without review-state labels or audit notes",
+  "claim_status_model": "original claim ledger and proof-status metadata retained only in review files and excluded from book-facing Word prose",
   "chapter_axioms": 0,
   "proof_audit_blockers": [
     {
@@ -101,10 +96,6 @@
     {
       "connection": 51,
       "text": "دعوى انتفاء موضوع علم النفس الانطولوجي تتوقف على اغلاق الوصل 50"
-    },
-    {
-      "connection": 52,
-      "text": "ثبتت المحافظة داخل الحساب المحايد المصور ويبقى اثبات ان هذا الحساب يستوعب تمام مقدمات وقواعد النسق الفعلي واستيفاء الجهات الست لكل مصدر معياري ممكن قبل عموم المطلب 72"
     }
   ]
 }
