@@ -228,19 +228,13 @@ def intro_prelim_conclusion_cleanup(text):
                r'فيجتمع ثبوت \1 وسلبه في \2',new)
     new=re.sub(r'\bفيثبت\s+([^،؛.!؟]{1,120}?)\s+ويسلب\s+([^،؛.!؟]{1,100})',
                r'فيجتمع ثبوت \1 وسلب \2',new)
-    # Standalone closures get a verb matching their logical function.
+    # Only context-typed rewrites are allowed here.  Do not rotate one
+    # formulaic conclusion stamp into another generic stamp.
     new=re.sub(r'\bفثبتت\s+(المبرهنة|القضية|النتيجة)\b',r'تقررت \1',new)
     new=re.sub(r'\bفثبت\s+لزوم\s+',r'لزم ',new)
     new=re.sub(r'\bفثبت\s+انضباط\s+',r'انضبط ',new)
     new=re.sub(r'\bفثبت\s+معيار\s+',r'تعيّن معيار ',new)
     new=re.sub(r'\bفثبت\s+عمل\s+',r'تحقق عمل ',new)
-    new=re.sub(r'\bفثبت\s+أن\s+',r'يلزم أن ',new)
-    new=re.sub(r'\bفثبت\s+',r'ينتج ',new)
-    # Medial inferential stamp: preserve entailment while dropping the stock form.
-    new=re.sub(r'\bفيثبت\s+أن\s+',r'يلزم أن ',new)
-    new=re.sub(r'\bفيثبت\s+',r'يلزم ',new)
-    new=re.sub(r'\b(?:وبذلك|ومن ثم|وعليه|لهذا|لذلك)\s+يثبت\s+أن\s+',r'يلزم أن ',new)
-    new=re.sub(r'\b(?:وبذلك|ومن ثم|وعليه|لهذا|لذلك)\s+يثبت\s+',r'ينتج ',new)
     return new
 
 TEXT_SUBS=[
