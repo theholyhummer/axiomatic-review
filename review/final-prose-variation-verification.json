@@ -1,14 +1,36 @@
 {
   "status": "verified",
-  "paragraphs": 26116,
+  "paragraphs": 26147,
   "legacy_chapter25_template_hits": 0,
   "legacy_cross_scope_template_hits": 0,
-  "chapter25_opening_distribution": {
-    "حاصل": 75,
-    "مفاد": 79,
-    "تقرير": 78,
-    "صورة": 75
+  "removed_templated_answer_openings": {
+    "حاصل": 0,
+    "مفاد": 0,
+    "تقرير": 0,
+    "صورة": 0
   },
+  "ai_discourse_pattern_hits": {
+    "transition_filler": 3,
+    "vague_deictic": 0,
+    "generic_frame": 0,
+    "metadiscourse_navigation": 0,
+    "rephrase_marker": 0,
+    "evaluative_padding": 0,
+    "touring_reader": 0,
+    "abstract_nominalization": 1
+  },
+  "hard_ai_discourse_pattern_hits": {
+    "metadiscourse_navigation": 0,
+    "touring_reader": 0,
+    "rephrase_marker": 0,
+    "vague_deictic": 0
+  },
+  "context_review_required_categories": [
+    "transition_filler",
+    "generic_frame",
+    "evaluative_padding",
+    "abstract_nominalization"
+  ],
   "formal_reductio_marker_hits_retained": 2867,
   "max_nonformal_long_sentence_repeat": 22,
   "top_nonformal_long_sentence_repetitions": [
@@ -30,10 +52,6 @@
     },
     {
       "count": 21,
-      "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية مع القيود المرافقة."
-    },
-    {
-      "count": 21,
       "text": "من العلية التامة يلزم قدر من الكفاية لوجود الممكن ولا يلزم أن تكون لكل خصوصية علة تفسيرية خارجية مغايرة وأسبق (القسم الأول 12 والقسم الثاني 12)."
     },
     {
@@ -43,10 +61,6 @@
     {
       "count": 21,
       "text": "أما الجمع بين العموم الصارم وحسن التأسيس ومنع كل تخصيص داخلي أو بدائي فيفضي إلى أحد نقضين: للعموم أو لحسن التأسيس (القسم الثالث 1 إلى 5)."
-    },
-    {
-      "count": 21,
-      "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية في سلسلة التعيين."
     },
     {
       "count": 20,
@@ -65,10 +79,6 @@
       "text": "وإذا منع ذلك كله مع حفظ المفسر الخارجي السابق وحسن التأسيس تعين إما انتهاء يخالف العموم أو لا انتهاء يخالف حسن التأسيس (القسم الثالث 1 إلى 5)."
     },
     {
-      "count": 20,
-      "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية لا مجرد وجود تفسير."
-    },
-    {
       "count": 19,
       "text": "أصل العلية التامة يثبت كفاية ما لوجود الممكن ولا يثبت وحده أن كل خصوصية تحتاج مفسرا خارجيا مغايرا أسبق (القسم الأول 12 والقسم الثاني 12)."
     },
@@ -81,17 +91,29 @@
       "text": "أما حفظ عموم المفسر الخارجي السابق مع حسن التأسيس ومنع كل تخصيص بدائي أو بنيوي فيقسم المسار بين انتهاء يهدم العموم وعدم انتهاء يهدم حسن التأسيس (القسم الثالث 1 إلى 5)."
     },
     {
-      "count": 19,
-      "text": "محل الحكم عموم المفسر الخارجي السابق لكل خصوصية لا أصل العلية."
-    },
-    {
       "count": 17,
       "text": "مجرد هذا الفرض لا يكفي لإثبات أحد السبقين الصارمين بين جهة التعيين وجهة التحقق (القسم الثالث 1)."
     },
     {
       "count": 17,
       "text": "ومتى حفظ الطرفان مع نفي أحد السبقين فقد بطل شرط الجسر ولم يلزم الخلف من هذه الناحية (القسم الثالث 4 و6)."
+    },
+    {
+      "count": 17,
+      "text": "فإن جمع الفرض السبقين في العلاقة نفسها امتنع اجتماعهما بحسب مادة البرهان (القسم الثالث 2 إلى 4)."
+    },
+    {
+      "count": 17,
+      "text": "لا يستفاد من هذا التقرير وحده سبق التعيين على التحقق ولا سبق التحقق على التعيين في جهة صارمة واحدة (القسم الثالث 1)."
+    },
+    {
+      "count": 17,
+      "text": "فإن أمكن حفظ التعيين والتحقق مع رفع أحد السبقين ارتفع الجسر الذي ينتج التناقض (القسم الثالث 4 و6)."
+    },
+    {
+      "count": 17,
+      "text": "وإن أوجب التقرير كلا السبقين في النسبة نفسها تعذر الجمع بينهما (القسم الثالث 2 إلى 4)."
     }
   ],
-  "policy": "vary explanatory prose while retaining formal proof markers citations anchors and claim content"
+  "policy": "remove recurrent AI-like discourse framing while retaining formal proof markers citations anchors and claim content"
 }
