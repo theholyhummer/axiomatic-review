@@ -76,8 +76,10 @@ def main():
     expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_book_facing_results_closed_and_original_claims_49_50_51_52_retained_in_review'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
     assert spec.get('objective_moral_nihilism_status')=='proved_no_objective_ought_in_explicit_neutral_system_and_bridge_required_for_any_nonneutral_derivation',spec.get('objective_moral_nihilism_status')
-    blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
-    assert blocker_connections=={49,50,51,52},blocker_connections
+    review_gap_connections={int(x['connection']) for x in spec.get('review_only_original_claim_gaps',spec.get('proof_audit_blockers',[]))}
+    assert review_gap_connections=={49,50,51,52},review_gap_connections
+    assert spec.get('chapter_book_status')=='closed_at_proved_scope',spec.get('chapter_book_status')
+    assert spec.get('book_facing_blockers')==[],spec.get('book_facing_blockers')
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -331,7 +333,8 @@ def main():
       'ontological_solipsism':spec['ontological_solipsism_status'],
       'objective_moral_status':spec['objective_moral_nihilism_status'],
       'practical_egoism':spec['practical_egoism_status'],
-      'proof_audit_blockers':spec.get('proof_audit_blockers',[]),
+      'book_facing_blockers':spec.get('book_facing_blockers',[]),
+      'review_only_original_claim_gaps':spec.get('review_only_original_claim_gaps',spec.get('proof_audit_blockers',[])),
       'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
