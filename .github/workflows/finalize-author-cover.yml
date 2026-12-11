@@ -384,7 +384,6 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':ethics.get('proof_audit_blockers',[]),
-            'ethics_retained_original_claim_gaps':ethics.get('review_only_original_claim_gaps',[]),
             'ethics_doctrine_basis':'original chapter-four claims remain governing: C49 and C51 are partial on their wider claims, C50 remains blocked by the verified individual constitutive differentiator countermodel, and C52 is proved only inside modeled neutral SystemProof beyond which claims 67 and 72 remain partial; no conditional or diagnostic theorem replaces an unrestricted original claim; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
