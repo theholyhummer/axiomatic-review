@@ -11,30 +11,30 @@ def cap(t):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('word',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  r=json.loads(a.report.read_text(encoding='utf-8'))
- assert r['range']=='proposition-0-through-24'
- assert r['proof_tables']==120,(r['proof_tables'],120)
- assert r['formatted_count']==53,(r['formatted_count'],53)
- assert r['skipped_count']==17,(r['skipped_count'],17)
+ assert r['range']=='proposition-0-through-35'
+ assert r['proposition_headings']==list(range(36)),r['proposition_headings']
+ assert r['proof_tables']==193,(r['proof_tables'],193)
+ assert r['formatted_count']==99,(r['formatted_count'],99)
+ assert r['skipped_count']==65,(r['skipped_count'],65)
  assert r.get('nested_linear_count')==1,(r.get('nested_linear_count'),1)
  assert r.get('division_text_repair_count')==5,r.get('division_text_repair_count')
  assert {x['pid'] for x in r.get('division_text_repairs',[])}=={'1021C73C','2DC8EE83','05089C6F','111F77C0','09FB1899'}
  assert r.get('page_break_before_divisions')==['2ADEE208']
  assert r.get('table_page_break_before_divisions')==['2ADEE208']
- expected_tail={20:3,21:2,22:1,23:0,24:1}
- got_tail={n:sum(1 for x in r['formatted'] if x.get('proposition')==n) for n in expected_tail}
- assert got_tail==expected_tail,(got_tail,expected_tail)
- required_tail={'226BB4C3','2ADEE208','1021C73C','2DC8EE83','05089C6F','111F77C0','09FB1899'}
- assert {x['pid'] for x in r['formatted'] if x.get('proposition') in expected_tail}==required_tail
- assert r.get('proposition_20_24_counts')=={str(k):v for k,v in expected_tail.items()}
+ expected_counts={"0":0,"1":1,"2":0,"3":1,"4":4,"5":5,"6":8,"7":8,"8":0,"9":7,"10":0,"11":4,"12":0,"13":5,"14":0,"15":0,"16":0,"17":3,"18":0,"19":0,"20":3,"21":2,"22":1,"23":0,"24":1,"25":1,"26":0,"27":1,"28":1,"29":1,"30":0,"31":0,"32":0,"33":0,"34":31,"35":11}
+ assert r.get('proposition_counts')==expected_counts,(r.get('proposition_counts'),expected_counts)
+ required_25_35=set(["234BB563","7D5E59A3","3D0FCE4D","6F438E00","43DE5471","32D5328F","0DD02C54","3C10BA60","66BC5388","4A6FDE90","4247C0BC","409B2E53","679DCC5F","67BC4F06","0CE87051","39801F17","4F925236","1298E29E","7647800D","442CA700","3E88B780","1C397901","701C0F9F","69C4BD3D","75A92A63","41D7E3EA","03EEEC12","065C8419","3A69DEFC","69EFACE0","51AB666E","1CA9E8A4","1269D010","75A89BDE","7A84CB4F","79F49DBD","3052B54A","4C15CBA5","54A3A8EA","14B57EE7","365217DD","270427C0","5A958FF1","282C01AD","2207C5FE","52B430C7"])
+ assert {x['pid'] for x in r['formatted'] if 25<=x.get('proposition',-1)<=35}==required_25_35
  assert r['visible_text_and_paraids_preserved'] is True
  with ZipFile(a.word) as z:
   assert z.testzip() is None
   root=E.fromstring(z.read('word/document.xml'))
- counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in ('PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof')}
+ counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in ('PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision')}
  merges=sum(1 for x in r['formatted'] if x['merge'])
  assert counts['PropositionExhaustiveDivision']==r['formatted_count'],counts
  assert counts['PropositionDivisionConnector']==r['formatted_count']+merges,counts
  assert counts['PropositionDivisionBranchProof']==2*r['formatted_count'],counts
+ assert counts['ContinuationExhaustiveDivision']==119,counts
  guard=next((p for p in root.iter(W+'p') if p.get(PID)=='2ADEE208'),None)
  assert guard is not None
  assert guard.find(W+'pPr/'+W+'pageBreakBefore') is not None

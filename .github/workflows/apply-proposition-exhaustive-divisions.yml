@@ -1,4 +1,4 @@
-name: Apply verified exhaustive divisions to propositions
+name: Apply verified exhaustive divisions to all propositions
 # run-after-qabli-57
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-lxml libreoffice-writer poppler-utils fonts-noto-core
-      - name: Apply proposition division layout
+      - name: Apply proposition 0 through 35 division layout
         shell: bash
         run: |
           set -euo pipefail
@@ -70,7 +70,9 @@ jobs:
           with zipfile.ZipFile('edits/r2-reviewed.docx') as z:
               root=E.fromstring(z.read('word/document.xml'))
           assert sum(1 for t in root.iter(W+'tbl') if cap(t)=='QabliExhaustiveDivision')==q['formatted_count']
+          assert sum(1 for t in root.iter(W+'tbl') if cap(t)=='ContinuationExhaustiveDivision')==119
           print('QABLI_GEOMETRY_PRESERVED',q['formatted_count'])
+          print('POST_PROPOSITION_CONTINUATION_PRESERVED',119)
           PY
           sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/proposition-exhaustive-word.sha256.txt
       - name: Render Word to PDF
@@ -93,7 +95,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edits/r2-reviewed.docx formal/verification.txt review/proposition-exhaustive-division-verification.json review/proposition-exhaustive-word.sha256.txt
           if ! git diff --cached --quiet; then
-            git commit -m "[proposition-division-layout] Apply verified exhaustive divisions through proposition 24"
+            git commit -m "[proposition-division-layout] Apply verified exhaustive divisions through proposition 35"
             if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
             git push origin HEAD:refs/heads/main
           fi

@@ -33,6 +33,52 @@ MANUAL={
  '2DC8EE83':(7,10,None),
  '111F77C0':(25,27,28),
  '09FB1899':(7,8,None),
+ '234BB563':(31,32,33),
+ '7D5E59A3':(40,41,None),
+ '3D0FCE4D':(33,34,None),
+ '6F438E00':(50,51,52),
+ '43DE5471':(13,14,15),
+ '32D5328F':(58,62,None),
+ '0DD02C54':(98,99,None),
+ '3C10BA60':(111,113,None),
+ '66BC5388':(119,120,None),
+ '4A6FDE90':(125,126,None),
+ '4247C0BC':(131,132,None),
+ '409B2E53':(137,138,None),
+ '679DCC5F':(143,144,None),
+ '67BC4F06':(158,159,None),
+ '0CE87051':(164,165,None),
+ '39801F17':(170,171,172),
+ '4F925236':(176,177,178),
+ '1298E29E':(181,182,183),
+ '7647800D':(186,187,188),
+ '442CA700':(196,201,205),
+ '3E88B780':(11,12,13),
+ '1C397901':(15,16,17),
+ '701C0F9F':(19,20,21),
+ '69C4BD3D':(43,44,None),
+ '75A92A63':(101,102,103),
+ '41D7E3EA':(105,106,107),
+ '03EEEC12':(109,110,111),
+ '065C8419':(24,27,None),
+ '3A69DEFC':(65,66,67),
+ '69EFACE0':(106,107,108),
+ '51AB666E':(111,112,113),
+ '1CA9E8A4':(117,118,119),
+ '1269D010':(122,123,124),
+ '75A89BDE':(139,140,141),
+ '7A84CB4F':(157,158,159),
+ '79F49DBD':(23,24,26),
+ '3052B54A':(40,41,43),
+ '4C15CBA5':(46,47,48),
+ '54A3A8EA':(51,52,53),
+ '14B57EE7':(56,57,58),
+ '365217DD':(61,62,63),
+ '270427C0':(66,67,68),
+ '5A958FF1':(71,72,74),
+ '282C01AD':(77,78,79),
+ '2207C5FE':(88,89,91),
+ '52B430C7':(106,107,108),
 }
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
@@ -264,48 +310,62 @@ def restore_parent_rails(tr,parent_depth,parent_grid):
   cells=tr.findall(W+'tc');tr.insert(tr.index(cells[0])+1+level,tc)
  return tr
 def strip_existing(root):
- restored=0
+ restored={'proposition':0,'continuation_promoted':0}
  for t in list(root.iter(W+'tbl')):
   if cap(t)!='MainFitchContinuous':continue
   grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')]
   for tr in list(t.findall(W+'tr')):
    cs=tr.findall(W+'tc')
    if not cs:continue
-   div=next((nt for nt in cs[-1].iter(W+'tbl') if cap(nt)=='PropositionExhaustiveDivision'),None)
+   div=None;proof_caption=None;kind=None
+   for div_caption,branch_caption,label in (
+    ('PropositionExhaustiveDivision','PropositionDivisionBranchProof','proposition'),
+    ('ContinuationExhaustiveDivision','ContinuationDivisionBranchProof','continuation_promoted')):
+    div=next((nt for nt in cs[-1].iter(W+'tbl') if cap(nt)==div_caption),None)
+    if div is not None:
+     proof_caption=branch_caption;kind=label;break
    if div is None:continue
    pd=max(0,len(cs)-2);out=[];brow=div.find(W+'tr');bcells=brow.findall(W+'tc') if brow is not None else []
    if len(bcells)!=2:raise ValueError('division must have two branches')
    for bc in bcells:
-    proof=next((nt for nt in bc.iter(W+'tbl') if cap(nt)=='PropositionDivisionBranchProof'),None)
+    proof=next((nt for nt in bc.iter(W+'tbl') if cap(nt)==proof_caption),None)
     if proof is None:raise ValueError('branch proof missing')
     for br in proof.findall(W+'tr'):out.append(restore_parent_rails(deepcopy(br),pd,grid))
    idx=t.index(tr);t.remove(tr)
    for off,br in enumerate(out):t.insert(idx+off,br)
-   restored+=1
+   restored[kind]+=1
  return restored
-def proposition_number(s):
- m=re.fullmatch(r'القضية\s+([0-9٠-٩۰-۹]+)',s.strip())
- return int(m.group(1).translate(DIG)) if m else None
+def pstyle(p):
+ x=p.find(W+'pPr/'+W+'pStyle')
+ return x.get(W+'val','') if x is not None else ''
+def proposition_number(p):
+ if p.tag!=W+'p' or pstyle(p)!='Heading3':return None
+ m=re.match(r'^القضية\s+([0-9٠-٩۰-۹]+)(?:\s|$)',txt(p).strip())
+ if not m:return None
+ n=int(m.group(1).translate(DIG))
+ return n if 0<=n<=35 else None
 def chapter_tables(root):
- body=root.find(W+'body');out=[];active=False;current=None
+ body=root.find(W+'body');out=[];active=False;current=None;seen=set()
  for ch in list(body):
   if ch.tag==W+'p':
-   q=proposition_number(txt(ch))
+   label=txt(ch).strip()
+   if active and pstyle(ch)=='Heading1' and label=='الباب الثاني':break
+   q=proposition_number(ch)
    if q is not None:
-    if q==0:active=True
-    if active and q==25:break
-    if active:current=q
+    if q==0 and not active:active=True
+    if active:
+     current=q;seen.add(q)
    continue
   if active and current is not None and ch.tag==W+'tbl' and cap(ch)=='MainFitchContinuous':
    out.append((current,ch))
- if not out or out[0][0]!=0 or max(q for q,t in out)!=24:
-  raise ValueError('proposition 0..24 boundaries not found')
- return out
+ if seen!=set(range(36)):
+  raise ValueError(('proposition heading coverage mismatch',sorted(seen)))
+ return out,sorted(seen)
 def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);page_guards=apply_page_guards(root);table_page_guards=apply_table_page_breaks(root);before=signature(root);restored=strip_existing(root);tables=chapter_tables(root);report={'range':'proposition-0-through-24','proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'page_break_before_divisions':page_guards,'table_page_break_before_divisions':table_page_guards,'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);page_guards=apply_page_guards(root);table_page_guards=apply_table_page_breaks(root);before=signature(root);restored=strip_existing(root);tables,headings=chapter_tables(root);report={'range':'proposition-0-through-35','proposition_headings':headings,'proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'page_break_before_divisions':page_guards,'table_page_break_before_divisions':table_page_guards,'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
   for unit,t in tables:
    rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
    while True:
@@ -337,6 +397,6 @@ def main():
   with ZipFile(a.output,'w') as out:
    for info in z.infolist():out.writestr(copy(info),xml if info.filename=='word/document.xml' else z.read(info.filename))
  with ZipFile(a.output) as z:assert z.testzip() is None
- report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['proposition_20_24_counts']={str(n):sum(1 for x in report['formatted'] if x.get('proposition')==n) for n in range(20,25)};report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['proposition_counts']={str(n):sum(1 for x in report['formatted'] if x.get('proposition')==n) for n in range(36)};report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps({k:v for k,v in report.items() if k not in ('formatted','skipped')},ensure_ascii=False))
 if __name__=='__main__':main()
