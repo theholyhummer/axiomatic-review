@@ -92,16 +92,23 @@ def check(docx: Path, report: Path):
     counts = {k: 0 for k in PATTERNS}
     scanned = 0
     formal_skipped = 0
+    chapter_stats = {
+        "الباب الأول": {"scanned_nonformal_paragraphs": 0, "formal_paragraphs_excluded": 0},
+        "الباب الثاني": {"scanned_nonformal_paragraphs": 0, "formal_paragraphs_excluded": 0},
+    }
     for p in paragraphs:
         if not (start <= p["ordinal"] < end):
             continue
         if p["style"].startswith("Heading"):
             continue
         t = p["text"]
+        chapter = "الباب الأول" if p["ordinal"] < second else "الباب الثاني"
         if FORMAL_START.match(t):
             formal_skipped += 1
+            chapter_stats[chapter]["formal_paragraphs_excluded"] += 1
             continue
         scanned += 1
+        chapter_stats[chapter]["scanned_nonformal_paragraphs"] += 1
         n = norm(t)
         categories = {}
         for name, rg in PATTERNS.items():
@@ -119,6 +126,7 @@ def check(docx: Path, report: Path):
             })
 
     assert not records, records[:20]
+    assert all(v["scanned_nonformal_paragraphs"] > 0 for v in chapter_stats.values()), chapter_stats
     result = {
         "status": "verified",
         "range": {
@@ -131,6 +139,7 @@ def check(docx: Path, report: Path):
         },
         "scanned_nonformal_paragraphs": scanned,
         "formal_paragraphs_excluded": formal_skipped,
+        "chapter_stats": chapter_stats,
         "pattern_hits": counts,
         "candidate_paragraphs": 0,
         "policy": "contextual first-two-chapter prose cleanup; proof and objection language preserved; recurrent metadiscourse/templates forbidden in nonformal prose",
