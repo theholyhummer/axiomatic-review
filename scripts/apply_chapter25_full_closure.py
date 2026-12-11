@@ -306,7 +306,8 @@ def patch(path=REVIEWED):
             fields[1]=" ".join(kept)
             scope_lines.append("\t".join(fields))
         scope_path.write_text("\n".join(scope_lines)+"\n",encoding="utf-8")
-        assert removed_scope_refs>0,(scope_path,"expected stale chapter-three scope refs")
+        remaining=scope_path.read_text(encoding="utf-8")
+        assert not any(pid in remaining for pid in removed_ids),(scope_path,"stale removed chapter-three scope ref")
     unchanged=set(prior)-set(changed)-removed_ids
     assert all(ET.tostring(prior[k])==ET.tostring(ps[k]) for k in unchanged)
     for tag in (M+"oMath",W+"bookmarkStart",W+"bookmarkEnd",W+"sectPr",W+"fldChar",W+"instrText"):
