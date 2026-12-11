@@ -25,7 +25,7 @@ EXTERNAL=re.compile(
     r'|الباب\s+(?:الأول|الاول|الثاني|الثالث|الرابع)'
     r')'
 )
-LOCAL=re.compile(r'(?<!\w)([مت])([٠-٩0-9]+)\*?')
+LOCAL=re.compile(r'(?<!\w)(?:[وف])?([مت])([٠-٩0-9]+)\*?')
 
 def text(p):
     return ''.join(t.text or '' for t in p.iter(W+'t')).strip()
@@ -53,7 +53,7 @@ def main():
         locals_found=[]
         for typ,num in LOCAL.findall(t):
             n=int(arabic_num(num))
-            if typ=='ت' or n!=own:
+            if typ=='م' and n<own:
                 locals_found.append(f'{typ}{n}')
         local=bool(locals_found)
         founded=inline or external or local
