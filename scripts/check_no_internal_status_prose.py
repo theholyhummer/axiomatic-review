@@ -18,6 +18,7 @@ PATTERNS={
   "needs_future_proof": re.compile(r'\bيحتاج\s+برهانا(?:\s+(?:اخر|مستقلا|خارجا))?\b'),
   "open_status": re.compile(r'\b(?:بقي|يبقي|يبقى|تبقى|بقيت)\s+(?:[^.!؟؛\n]{0,60}\s+)?مفتوح(?:ا|ة)?\b|\bغير\s+(?:محسوم|مغلق)\b'),
   "incomplete_proof_status": re.compile(r'\b(?:لم\s+يستوف|لم\s+تستوف|غير\s+مستوف)\s+(?:البرهان|الدليل|الاثبات|الاشتقاق)'),
+  "formal_tool_metalanguage": re.compile(r'(?i)(?<![A-Za-z])(?:Lean|\.lean\b|WaslFasl\.)'),
 }
 
 def norm(s:str)->str:
@@ -61,7 +62,7 @@ def main():
       'hits':len(hits),
       'pattern_hits':counts,
       'records':hits,
-      'policy':'project-status and future-proof language is forbidden in final book prose',
+      'policy':'project-status future-proof language and formal-tool metalanguage are forbidden in final book prose',
     }
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
