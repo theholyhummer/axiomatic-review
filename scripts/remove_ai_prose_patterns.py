@@ -693,9 +693,13 @@ def patch(src:Path,dst:Path,report:Path):
         first_three_start=max(first_chapter)
         first_three_end=appendix[0]
         assert first_three_start<first_three_end,(first_three_start,first_three_end)
+        continuation_ordinals=[p.ordinal for p in ps.values() if p.para_id=='7ABC034D']
         ethics_ordinals=[p.ordinal for p in ps.values() if p.para_id=='7E455330']
+        assert len(continuation_ordinals)==1,continuation_ordinals
         assert len(ethics_ordinals)==1,ethics_ordinals
+        continuation_start=continuation_ordinals[0]
         ethics_start=ethics_ordinals[0]
+        assert first_three_end<continuation_start<ethics_start,(first_three_end,continuation_start,ethics_start)
         for key,p in ps.items():
             old=text_of(xml,p)
             if not old:continue
@@ -709,7 +713,7 @@ def patch(src:Path,dst:Path,report:Path):
                 idx=SOURCE_INDEX.get(p.para_id)
                 if isinstance(idx,int) and idx<=2952:
                     new=intro_prelim_conclusion_cleanup(new)
-                if first_three_start<=p.ordinal<first_three_end:
+                if (first_three_start<=p.ordinal<first_three_end or continuation_start<=p.ordinal<ethics_start):
                     new=first_three_formulaic_cleanup(new)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
@@ -719,7 +723,7 @@ def patch(src:Path,dst:Path,report:Path):
             new=internal_status_cleanup(old)
             if isinstance(idx,int) and idx<=2952:
                 new=intro_prelim_conclusion_cleanup(new)
-            if first_three_start<=p.ordinal<first_three_end:
+            if (first_three_start<=p.ordinal<first_three_end or continuation_start<=p.ordinal<ethics_start):
                 new=first_three_formulaic_cleanup(new)
             if new!=old:
                 changes.extend(span_changes(xml,p,0,len(old),new))
