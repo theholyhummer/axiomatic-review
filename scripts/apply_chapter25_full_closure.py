@@ -289,6 +289,24 @@ def patch(path=REVIEWED):
     assert list(ps)==expected_order
     assert not (removed_ids & set(ps))
     assert all(plain(ps[pid])==p["new"] for pid,p in plans.items())
+
+    # Scope ledgers must not keep anchors for paragraphs removed from the reviewed book.
+    for scope_path in (ROOT/"formal/scope.tsv",ROOT/"review/chapter25-full-closure-scope.tsv"):
+        scope_lines=[]
+        removed_scope_refs=0
+        for line in scope_path.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("WaslFasl.ChapterTwoHalfClosure."):
+                scope_lines.append(line)
+                continue
+            fields=line.split("\t")
+            assert len(fields)>=2,(scope_path,line)
+            kept=[pid for pid in fields[1].split() if pid not in removed_ids]
+            removed_scope_refs+=len(fields[1].split())-len(kept)
+            assert kept,(scope_path,fields[0],"empty scope after chapter cleanup")
+            fields[1]=" ".join(kept)
+            scope_lines.append("\t".join(fields))
+        scope_path.write_text("\n".join(scope_lines)+"\n",encoding="utf-8")
+        assert removed_scope_refs>0,(scope_path,"expected stale chapter-three scope refs")
     unchanged=set(prior)-set(changed)-removed_ids
     assert all(ET.tostring(prior[k])==ET.tostring(ps[k]) for k in unchanged)
     for tag in (M+"oMath",W+"bookmarkStart",W+"bookmarkEnd",W+"sectPr",W+"fldChar",W+"instrText"):
