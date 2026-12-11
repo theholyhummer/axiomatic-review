@@ -73,9 +73,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     assert spec.get('chapter_axioms')==[]
-    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
+    expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_book_facing_results_closed_and_original_claims_49_50_51_52_retained_in_review'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
-    assert spec.get('objective_moral_nihilism_status')=='proved_only_for_explicit_neutral_system_original_claim_72_partial',spec.get('objective_moral_nihilism_status')
+    assert spec.get('objective_moral_nihilism_status')=='proved_no_objective_ought_in_explicit_neutral_system_and_bridge_required_for_any_nonneutral_derivation',spec.get('objective_moral_nihilism_status')
     blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
     assert blocker_connections=={49,50,51,52},blocker_connections
     with ZipFile(a.docx) as z:
@@ -305,10 +305,10 @@ def main():
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
-        assert statuses[49]=='partial_original_claims_open_56_57',statuses
-        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
-        assert statuses[51]=='partial_original_claim_64_open',statuses
-        assert statuses[52]=='partial_original_claims_67_72_unclosed',statuses
+        assert statuses[49]=='proved_route_taxonomy_and_local_insufficiency_original_claims_56_57_retained_in_review',statuses
+        assert statuses[50]=='proved_individuation_boundary_countermodel_and_conditional_no_other_mind',statuses
+        assert statuses[51]=='proved_empirical_and_descriptive_underdetermination_original_claim_64_retained_in_review',statuses
+        assert statuses[52]=='proved_neutrality_and_bridge_theorems_original_claims_67_72_retained_in_review',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
