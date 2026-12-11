@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--first-two",type=Path,required=True)
     ap.add_argument("--intro-prelim",type=Path,required=True)
     ap.add_argument("--ethics",type=Path,required=True)
+    ap.add_argument("--internal-status",type=Path,required=True)
     ap.add_argument("--report",type=Path,required=True)
     a=ap.parse_args()
 
@@ -30,6 +31,7 @@ def main():
     first_two=load(a.first_two)
     intro=load(a.intro_prelim)
     ethics=load(a.ethics)
+    internal_status=load(a.internal_status)
 
     checks={
         "whole_book_candidate_paragraphs_zero": whole.get("candidate_paragraphs")==0,
@@ -46,6 +48,9 @@ def main():
         "ethics_candidate_paragraphs_zero": ethics.get("candidate_paragraphs")==0,
         "ethics_pattern_hits_zero": zero_map(ethics.get("pattern_hits",{})),
         "ethics_forbidden_book_meta_zero": ethics.get("forbidden_book_meta_hits")==0,
+        "internal_status_verified": internal_status.get("status")=="verified",
+        "internal_status_hits_zero": internal_status.get("hits")==0,
+        "internal_status_pattern_hits_zero": zero_map(internal_status.get("pattern_hits",{})),
     }
     failed=[k for k,v in checks.items() if not v]
     result={
@@ -53,7 +58,7 @@ def main():
         "mandatory":True,
         "checks":checks,
         "failed":failed,
-        "policy":"final Word cannot be accepted or committed unless all AI-prose audits are clean",
+        "policy":"final Word cannot be accepted or committed unless all AI-prose audits and internal-status prose gates are clean",
     }
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
