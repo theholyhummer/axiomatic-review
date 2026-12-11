@@ -275,6 +275,15 @@ def main():
         assert claim_status[(52,67)]=='proved' and claim_status[(52,72)]=='proved',claim_status
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
         assert '٥٤' not in q57.get('note',''),q57.get('note')
+        c52=next(c for c in all_connections if c['number']==52)
+        kant=[g for g in c52.get('guidance_items',[]) if g.get('id')=='kant-normativity-bridge-critique']
+        assert len(kant)==1 and kant[0].get('placement')=='after_proof',(52,'missing Kant guidance')
+        assert kant[0].get('title')=='إشارة في نقد أصل الوجوب عند كانط',(52,'Kant guidance title')
+        assert len(kant[0].get('paras',[]))>=8,(52,'Kant guidance too short')
+        c52_obj={o['label']:o for o in c52.get('objections',[])}
+        assert {'ض','ظ'}<=set(c52_obj),(52,'missing Kant/pragmatic objections')
+        assert 'العقل العملي' in c52_obj['ض']['text'] and '٢٥–٣١' in c52_obj['ض']['reply'],(52,'practical reason objection drift')
+        assert 'التناقض الأدائي' in c52_obj['ظ']['text'] and '٤٣' in c52_obj['ظ']['reply'],(52,'performative contradiction objection drift')
         statuses={r['connection']:r['status'] for r in records}
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions','proved_from_current_system_neutrality_and_post_nonderivability_source_exhaustion'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
