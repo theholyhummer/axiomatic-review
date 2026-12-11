@@ -317,7 +317,8 @@ def restore_parent_rails(tr,parent_depth,parent_grid):
         width_cell(tc,parent_grid[1+level] if 1+level<len(parent_grid) else 125)
         borders(tc,{'right'})
         tiny_p(tc)
-        tr.insert(1+level,tc)
+        cells=tr.findall(W+'tc')
+        tr.insert(tr.index(cells[0])+1+level,tc)
     return tr
 
 def strip_existing(root):

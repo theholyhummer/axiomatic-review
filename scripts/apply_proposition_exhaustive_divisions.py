@@ -188,7 +188,8 @@ def branch_row(t,rs,pi,st,width):
  tiny_p(tc);return tr
 def restore_parent_rails(tr,parent_depth,parent_grid):
  for level in range(parent_depth):
-  tc=E.Element(W+'tc');width_cell(tc,parent_grid[1+level] if 1+level<len(parent_grid) else 120);borders(tc,{'right'});tiny_p(tc);tr.insert(1+level,tc)
+  tc=E.Element(W+'tc');width_cell(tc,parent_grid[1+level] if 1+level<len(parent_grid) else 120);borders(tc,{'right'});tiny_p(tc)
+  cells=tr.findall(W+'tc');tr.insert(tr.index(cells[0])+1+level,tc)
  return tr
 def strip_existing(root):
  restored=0
