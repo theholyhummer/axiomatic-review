@@ -511,9 +511,9 @@ def internal_status_cleanup(text):
     new=re.sub(r'\bالتعريف\s+غير\s+مثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','',new)
     new=re.sub(r'\bحد\s+جهة\s+غير\s+مثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','حد جهة: ',new)
     new=re.sub(r'\bوهذا\s+لم\s+يثبت\s+سابقا\s+وسي(?:ثبت|برهن)(?:\s+هنا)?\s+بالخلف\s*:\s*','وبرهانه بالخلف: ',new)
-    new=re.sub(r'\bوهذا\s+التعريف\s+سيتم\s+اثباته\s+بالخلف\s*:\s*','واثباته بالخلف: ',new)
+    new=re.sub(r'\bوهذا\s+التعريف\s+سيتم\s+[اإأ]ثباته\s+بالخلف\s*:\s*','واثباته بالخلف: ',new)
     new=re.sub(r'\bوهذا\s+التعريف\s+سي(?:ثبت|برهن)\s+بالخلف\s*:\s*','واثباته بالخلف: ',new)
-    new=re.sub(r'\bسيتم\s+اثباته\s+بالخلف\b','يبرهن بالخلف',new)
+    new=re.sub(r'\bسيتم\s+[اإأ]ثباته\s+بالخلف\b','يبرهن بالخلف',new)
     new=re.sub(r'\bسي(?:ثبت|برهن)\s+بالخلف\b','يبرهن بالخلف',new)
 
     # Exact heading/editorial aside already followed by its proof in the same unit.
@@ -521,7 +521,13 @@ def internal_status_cleanup(text):
 
     # Prospective navigation becomes present-tense attribution to the stated later locus.
     new=re.sub(r'\bوهذا\s+ما\s+سنبرهن\s+عليه\s+في\s+','وهذا هو محل البرهان في ',new)
+    new=new.replace('وكما سنبرهن هناك','وبحسب البرهان هناك')
     new=re.sub(r'\bكما\s+سنبرهن\s+هناك\b','بحسب البرهان هناك',new)
+    new=re.sub(r'\bسنبرهن\s+عليه\b','يبرهن عليه',new)
+    new=re.sub(r'\bسنبرهن\s+عليها\b','يعالجها البرهان',new)
+    new=re.sub(r'\bسنبرهن\s+في\s+','يثبت في ',new)
+    new=new.replace('وسنبرهن أنها','ويثبت البرهان أنها')
+    new=new.replace('وسنبرهن انّها','ويثبت البرهان انها')
     new=re.sub(r'\bكما\s+سنبرهن\b','كما يبين البرهان',new)
     new=re.sub(r'\bكما\s+سنثبت\b','كما يثبت البرهان',new)
     new=re.sub(r'\bسنبرهن\s+أن\b','يثبت البرهان أن',new)
@@ -535,11 +541,13 @@ def internal_status_cleanup(text):
     new=re.sub(r'\bسيثبتها\b','يثبتها',new)
     new=re.sub(r'\bسيبرهن\b','يبرهن',new)
     new=re.sub(r'\bسيثبت\b','يثبت',new)
-    new=re.sub(r'\bسيتم\s+اثباته\s+في\s+','يثبته ',new)
-    new=re.sub(r'\bسيتم\s+اثباته\b','يثبت',new)
+    new=re.sub(r'\bسيتم\s+[اإأ]ثباته\s+في\s+','يثبته ',new)
+    new=re.sub(r'\bسيتم\s+[اإأ]ثباته\b','يثبت',new)
 
     # Objective strength statements replace project-state labels.
     new=re.sub(r'\bيحتاج\s+برهانا\s+مستقلا\b','يتوقف على مادة مستقلة',new)
+    new=new.replace('يحتاجُ برهاناً لاحقاً','يتوقف على مادة حدية تامة')
+    new=new.replace('يحتاج برهاناً لاحقاً','يتوقف على مادة حدية تامة')
     new=re.sub(r'\bيحتاج\s+برهانا\s+اخر\b','يتوقف على مادة اخرى',new)
     new=re.sub(r'\bيحتاج\s+برهانا\b','يتوقف على مادة برهانية',new)
     new=re.sub(r'\bغير\s+مبرهن\b','بلا مستند برهاني سابق',new)
