@@ -9,6 +9,8 @@ on:
       - 'review/book-numbering-verification.json'
       - '.github/workflows/finalize-author-cover.yml'
       - 'AGENTS.md'
+      - 'review/**'
+      - 'formal/**'
       - 'scripts/**'
       - 'edits/approved.json'
       - 'review/*-candidates.json'
@@ -88,6 +90,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   finalize:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
