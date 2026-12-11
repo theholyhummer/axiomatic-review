@@ -8,8 +8,8 @@ on:
       - '.github/workflows/apply-qabli-exhaustive-divisions.yml'
   workflow_dispatch:
 concurrency:
-  group: axiomatic-review-word-main
-  cancel-in-progress: false
+  group: qabli-exhaustive-division-main
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
