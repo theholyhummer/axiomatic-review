@@ -30,7 +30,7 @@ def main():
         joined=' and '.join(decls)
         for kind,ids in groups.items():
             assert ids,(n,kind)
-            basis={49:'proved exhaustive route taxonomy and original claims 56 and 57 after the C50 ontological result',50:'proved from Claim 52 and the center-constitution versus raw-bearer distinction; the old raw-tag countermodel fails Claim 52',51:'proved empirical boundary and original subject-absence claims after the C50 ontological result',52:'partial: neutrality preservation and bridge extraction are proved while original source exhaustiveness and unrestricted final claim remain open'}.get(n,'derived from exact prior steps and supported local definitions')
+            basis={49:'partial: route taxonomy exact claims 54 and 55 and the bare sensory branch are proved; mixed-route claim 56 and final knowledge claim 57 remain open',50:'blocked: the source partition still admits an individual constitutive differentiator and its elimination is not derivable from current materials',51:'partial: empirical and descriptive underdetermination is proved while original ontological subject-absence claim depends on C50',52:'partial: neutrality preservation and bridge extraction are proved while original source exhaustiveness and unrestricted final claim remain open'}.get(n,'derived from exact prior steps and supported local definitions')
             desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
