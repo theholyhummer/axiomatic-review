@@ -5,7 +5,7 @@ from zipfile import ZipFile
 from lxml import etree as E
 import json,argparse,re
 
-from repair_chapter25_governing import TITLES, REMOVED, targets, objection_head
+from repair_chapter25_governing import TITLES, targets, objection_head, objection_claim, removed_index
 from check_chapter25_final_gate import canonical_expected
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -54,14 +54,33 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
         counts[k]+=1
         objection_answers.append(answer)
 
-    assert len(objection_answers)==307,len(objection_answers)
-    assert len(set(objection_answers))==307,"objection answer bodies must be material-specific"
-    assert counts=={1:68,2:66,3:66,4:12,5:14,6:81},counts
+    assert len(objection_answers)==220,len(objection_answers)
+    assert len(set(objection_answers))==220,"objection answer bodies must be material-specific"
+    assert counts=={1:57,2:62,3:10,4:12,5:14,6:65},counts
+
+    # Semantic objection identity must also be unique; textual decoration cannot hide duplicates.
+    claims=[]
+    for n,item in ts.items():
+        if item["kind"]!="chapter25_objection_material_reply":
+            continue
+        claims.append(objection_claim(objection_head(source[n]["text"])))
+    assert len(claims)==len(set(claims)),("duplicate objection claims",len(claims),len(set(claims)))
+
+    # Repeated answer sentences expose templating even when the objection prefix differs.
+    from collections import Counter
+    sentences=Counter()
+    for answer in objection_answers:
+        for sentence in re.split(r"(?<=[.؟؛])\s+",answer):
+            sentence=sentence.strip()
+            if len(sentence)>=45:
+                sentences[sentence]+=1
+    repeated=[(n,t) for t,n in sentences.items() if n>4]
+    assert not repeated,sorted(repeated,reverse=True)[:20]
 
     # Chapter-three prose is a mandatory gate as well as a logical gate.
     chapter_text=[]
     for n,row in source.items():
-        if not (12848<=n<=15424) or REMOVED[0]<=n<=REMOVED[1]:
+        if not (12848<=n<=15424) or removed_index(n):
             continue
         pid=row["para_id"]
         if pid in by:
@@ -76,10 +95,10 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
             style_hits.append({"index":n,"para_id":pid,"formulaic":fm,"balanced_proof_negation":bm,"text":t})
     assert not style_hits,style_hits[:20]
 
-    removed_ids={r["para_id"] for r in rows if REMOVED[0]<=r.get("index",0)<=REMOVED[1]}
+    removed_ids={r["para_id"] for r in rows if removed_index(r.get("index",0))}
     still=[pid for pid in removed_ids if pid in by]
     assert not still,still[:20]
-    assert len(removed_ids)==304,len(removed_ids)
+    assert len(removed_ids)==617,len(removed_ids)
 
     new_title="الباب الثاني ونصف — تناقضات حزم العلية المقيدة"
     assert new_title in (ROOT/"scripts/apply_front_index.py").read_text(encoding="utf-8")
@@ -95,7 +114,9 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
       "formulaic_proof_conclusion_hits":0,
       "balanced_proof_negation_hits":0,
       "chapter_three_prose_gate":True,
-      "removed_wrong_context_paragraphs":len(removed_ids),
+      "removed_wrong_context_and_duplicate_paragraphs":len(removed_ids),
+      "semantic_objection_claims":len(set(claims)),
+      "repeated_answer_sentences_over_four":0,
       "title_generators_aligned":True,
     }
     (ROOT/"review/chapter25-governing-repair-verification.json").write_text(
