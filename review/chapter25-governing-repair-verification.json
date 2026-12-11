@@ -1,19 +1,28 @@
 {
   "status": "verified",
   "titles": 7,
-  "objections": 307,
+  "objections": 220,
   "objections_by_paradox": {
-    "1": 68,
-    "2": 66,
-    "3": 66,
+    "1": 57,
+    "2": 62,
+    "3": 10,
     "4": 12,
     "5": 14,
-    "6": 81
+    "6": 65
   },
-  "unique_answer_bodies": 307,
+  "unique_answer_bodies": 220,
   "formulaic_proof_conclusion_hits": 0,
   "balanced_proof_negation_hits": 0,
   "chapter_three_prose_gate": true,
-  "removed_wrong_context_paragraphs": 304,
+  "removed_wrong_context_and_duplicate_paragraphs": 617,
+  "semantic_objection_claims_by_paradox": {
+    "1": 57,
+    "2": 62,
+    "3": 10,
+    "4": 12,
+    "5": 14,
+    "6": 65
+  },
+  "repeated_answer_sentences_over_four": 0,
   "title_generators_aligned": true
 }
