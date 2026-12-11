@@ -193,10 +193,14 @@ def structure(rs,pi):
         if rs[j]['depth']<d:end=j;break
     if p['pid'] in MANUAL_BINARY_BRANCHES:
         sa,sb,se=MANUAL_BINARY_BRANCHES[p['pid']]
-        byn={x['n']:i for i,x in enumerate(rs)}
-        if not all(n in byn for n in (sa,sb,se)): return None
-        a,b,e=byn[sa],byn[sb],byn[se]
-        if not (pi<a<b<e): return None
+        def after(step,start):
+            return next((i for i in range(start+1,len(rs)) if rs[i]['n']==step),None)
+        a=after(sa,pi)
+        if a is None: return None
+        b=after(sb,a)
+        if b is None: return None
+        e=after(se,b)
+        if e is None or not (pi<a<b<e): return None
         if any(x['depth'] < d for x in rs[a:e]): return None
         return {'kind':'manual_verified','a':a,'b':b,'e':e}
     # Geometry alone cannot certify binarity for automatically detected cases.
