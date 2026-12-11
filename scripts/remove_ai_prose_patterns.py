@@ -554,6 +554,11 @@ def internal_status_cleanup(text):
     # A few common navigation formulas that are editorial rather than inferential.
     new=re.sub(r'\bسنرد\s+على\s+هذا\s+في\s+','يعالج ',new)
     new=re.sub(r'\bسنوضح(?:ه|ها)?\s+في\s+','يوضح ',new)
+    new=new.replace('كما يثبت البرهان في هذا البرهان','ويثبت البرهان')
+    new=new.replace('وهذا يوضح الإعتراضات','وتعالج الاعتراضات هذا الوجه')
+    new=new.replace('وهذا يوضح الاعتراضات','وتعالج الاعتراضات هذا الوجه')
+    new=new.replace('لهذا لا يصحّ نقل العليّة','لا يصحّ نقل العليّة')
+    new=new.replace('لهذا لا يصح نقل العلية','لا يصح نقل العلية')
     return new
 
 TEXT_SUBS=[
