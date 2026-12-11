@@ -10,7 +10,7 @@ import hashlib, json, re
 from apply_verified_edits import source_paragraphs, apply_edits
 from apply_explanatory_sections import pars, plain, splice, DOC, W
 from polish_preliminary_prose import equivalent
-from repair_chapter25_governing import answer_for, objection_head, objection_claim
+from repair_chapter25_governing import answer_for, objection_head, objection_claim, removed_index, REMOVED_RANGES, DUPLICATE_OBJECTION_INDICES
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'source/r2.docx'
@@ -136,7 +136,6 @@ RANGES=[
 (14498,14954,"p5"),
 (14955,15424,"p6"),
 ]
-P5_WRONG_CONTEXT=(14647,14950)
 KEY_SCOPE={'p1':1,'p2':2,'p3':3,'p4':4,'p5':5,'p6':6}
 
 def chapter_three_style_cleanup(text):
@@ -220,19 +219,19 @@ def patch(path=REVIEWED):
         plans[byord[n]["para_id"]]={"ordinal":n,"new":t,"kind":"chapter25_core"}
     for lo,hi,key in RANGES:
         for o in rows:
-            if P5_WRONG_CONTEXT[0]<=o["index"]<=P5_WRONG_CONTEXT[1]:
+            if removed_index(o["index"]):
                 continue
             if lo<=o["index"]<=hi and (o.get("text") or "").strip().startswith("اعتراض"):
                 cur=(o.get("text") or "").strip()
                 head=objection_head(cur)
                 if not head.endswith(":"): head=head.rstrip(" :")+" :"
                 claim=objection_claim(head)
-                reply=answer_for(KEY_SCOPE[key],claim,o["index"])
+                reply=answer_for(KEY_SCOPE[key],claim,o["index"],cur)
                 plans[o["para_id"]]={"ordinal":o["index"],"new":head+" "+reply,"kind":"chapter25_objection"}
     style_marker=re.compile(r"(?<!\w)(?:فثبت(?:ت)?|فلزم(?:ت)?|فيلزم|فينتج(?:\s+ان)?|فيترتب)(?=\s|[،,:؛.)])|(?:يثبت|تثبت)[^.؟!\n]{0,180}?(?:ولا|فلا|لكن\s+لا|ولكن\s+لا)\s+(?:يثبت|تثبت)")
     for o in rows:
         n=o.get("index",0); pid=o.get("para_id")
-        if not (12848<=n<=15424) or P5_WRONG_CONTEXT[0]<=n<=P5_WRONG_CONTEXT[1] or pid in plans:
+        if not (12848<=n<=15424) or removed_index(n) or pid in plans:
             continue
         if style_marker.search((o.get("text") or "").strip()):
             plans[pid]={"ordinal":n,"new":None,"kind":"chapter25_style_cleanup"}
@@ -270,10 +269,11 @@ def patch(path=REVIEWED):
           "formatting_policy":"regular-proof-prose-v1"})
         led[pid]=e
         audit.append({"locator":f"document:{sp[pid].ordinal:05d}","para_id":pid,"kind":p["kind"],"new_text":target})
-    # Remove the copied one/many block that belongs to paradox 4, not paradox 5.
-    removed_rows=[o for o in rows if P5_WRONG_CONTEXT[0]<=o["index"]<=P5_WRONG_CONTEXT[1]]
+    # Remove copied wrong-context blocks and later semantic duplicates.
+    removed_rows=[o for o in rows if removed_index(o["index"])]
     removed_ids={o["para_id"] for o in removed_rows}
-    assert len(removed_rows)==304 and not (removed_ids & ids)
+    assert len(removed_rows)==617,(len(removed_rows),sorted(o["index"] for o in removed_rows)[:10],sorted(o["index"] for o in removed_rows)[-10:])
+    assert not (removed_ids & ids)
     present_removed=removed_ids & set(prior)
     removed_pos=source_paragraphs(current,present_removed) if present_removed else {}
     assert removed_pos.keys()==present_removed
@@ -312,7 +312,8 @@ def patch(path=REVIEWED):
             "style_cleanup_records":sum(p["kind"]=="chapter25_style_cleanup" for p in plans.values()),
             "removed_wrong_context_paragraphs":len(removed_ids),
             "removed_this_run":len(present_removed),
-            "removed_range":[P5_WRONG_CONTEXT[0],P5_WRONG_CONTEXT[1]],
+            "removed_ranges":[list(x) for x in REMOVED_RANGES],
+            "removed_duplicate_objection_indices":sorted(DUPLICATE_OBJECTION_INDICES),
             "changed":len(changed),"records":audit}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Verified chapter 2.5 closure:",report["core_records"],"core records;",
