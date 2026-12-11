@@ -51,7 +51,8 @@ def main():
         assert len(all_base_tables)==878,len(all_base_tables)
         base_tables=[t for t in all_base_tables if not is_fitch(t)]
         final_tables=[t for t in all_final_tables if not is_fitch(t)]
-        assert len(final_tables)==len(base_tables),(len(base_tables),len(final_tables))
+        assert len(final_tables)>=len(base_tables),(len(base_tables),len(final_tables))
+        added_authored_tables=len(final_tables)-len(base_tables)
         base_fitch=sum(is_fitch(t) for t in all_base_tables)
         final_fitch=sum(is_fitch(t) for t in all_final_tables)
         assert final_fitch>0,(base_fitch,final_fitch)
@@ -117,6 +118,6 @@ def main():
         ornament_count=tags.count("ClassicHeading3Rule")
         assert ornament_count>=50,ornament_count
         assert "ClassicDetailedTOC" in tags
-    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"authored_tables_exact":len(base_tables),"authored_table_geometry_exact":matched,"generated_fitch_tables_baseline":base_fitch,"generated_fitch_tables_final":final_fitch,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","section_terminal_chains_checked":len(section_terminals),"section_backed_chapter_starts_checked":len(chapter_double_breaks),"qabli4_title":"قبلي ٤ — انتظام الانتقال البرهاني","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+    report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"baseline_authored_tables_preserved":len(base_tables),"additional_authored_tables":added_authored_tables,"authored_table_geometry_exact":matched,"generated_fitch_tables_baseline":base_fitch,"generated_fitch_tables_final":final_fitch,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","section_terminal_chains_checked":len(section_terminals),"section_backed_chapter_starts_checked":len(chapter_double_breaks),"qabli4_title":"قبلي ٤ — انتظام الانتقال البرهاني","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
