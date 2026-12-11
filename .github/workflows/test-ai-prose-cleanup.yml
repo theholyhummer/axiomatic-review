@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/remove_ai_prose_patterns.py'
       - 'scripts/check_final_prose_variation.py'
+      - 'scripts/check_first_two_chapters_prose.py'
       - 'scripts/check_intro_references.py'
       - 'scripts/apply_intro_polish.py'
       - 'scripts/polish_final_repeated_prose.py'
@@ -52,10 +53,11 @@ jobs:
               if cats or (contextual & set(x['categories'])): print({'para_id':x.get('para_id'),'locator':x.get('locator'),'source_index':x.get('source_index'),'categories':sorted(set(x['categories']) & (hard|contextual)),'text':x['text']})
           PY
           python3 scripts/check_final_prose_variation.py /tmp/prose-check/clean.docx --report /tmp/prose-check/prose-verification.json
+          python3 scripts/check_first_two_chapters_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/first-two-chapters-prose-verification.json
           python3 scripts/check_intro_references.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-reference-verification.json
           python3 - <<'PY'
           import json
-          for p in ('cleanup','prose-verification','intro-reference-verification','post-clean-audit'):
+          for p in ('cleanup','prose-verification','first-two-chapters-prose-verification','intro-reference-verification','post-clean-audit'):
               d=json.load(open('/tmp/prose-check/'+p+'.json',encoding='utf-8'))
               print(p,d.get('status'),{k:d[k] for k in d if k in ('paragraphs_changed','pattern_hits','candidate_paragraphs','reference_atoms','hard_ai_discourse_pattern_hits')})
           PY
