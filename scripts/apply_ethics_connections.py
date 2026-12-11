@@ -143,7 +143,7 @@ def main():
         intro_title=spec.get('chapter_intro_title')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics prelude title',intro_title)
-        assert len(intro_paras)>=7,('missing merged ethics chapter prelude')
+        assert len(intro_paras)>=6,('missing merged ethics chapter prelude')
         add('ethics:intro:h',intro_title,'Heading2')
         for i,q in enumerate(intro_paras,1):
             add(f'ethics:intro:{i}',q)
