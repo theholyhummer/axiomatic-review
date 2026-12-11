@@ -292,6 +292,9 @@ def main():
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
         assert '٥٤' not in q57.get('note',''),q57.get('note')
         c52=next(c for c in all_connections if c['number']==52)
+        c52_decls=set(c52.get('formal_declarations',[]))
+        assert 'WaslFasl.EthicsDerivedConnections.C52.six_named_families_do_not_exhaust_arbitrary_source_space' in c52_decls,(52,'missing source-exhaustiveness independence declaration')
+        assert 'WaslFasl.EthicsDerivedConnections.C52.neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_decls,(52,'missing system-completeness independence declaration')
         kant=[g for g in c52.get('guidance_items',[]) if g.get('id')=='kant-normativity-bridge-critique']
         assert len(kant)==1 and kant[0].get('placement')=='after_proof',(52,'missing Kant guidance')
         assert kant[0].get('title')=='إشارة في نقد أصل الوجوب عند كانط',(52,'Kant guidance title')
