@@ -973,21 +973,21 @@ end C54
 
 
 
-#print axioms C50.raw_bearer_difference_is_not_center_constitutive_difference
-#print axioms C50.old_countermodel_fails_claim_52
-#print axioms C50.all_centers_identical
-#print axioms C50.no_constitutive_differentiator_for_second_center
-#print axioms C50.no_two_distinct_minds
-#print axioms C50.no_other_mind
-#print axioms C50.external_reality_compatible_with_no_other_minds
-#print axioms C49.no_evidence_route_establishes_another_mind
+#print axioms C50.shared_center_kind_allows_two_numerical_bearers
+#print axioms C50.source_partition_allows_individual_constitutive_difference
+#print axioms C50.no_constitutive_source_is_not_forced
+#print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
+#print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
+#print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.conditional_all_centers_identical
+#print axioms C50.conditional_no_other_mind
+#print axioms C50.conditional_no_two_distinct_minds
+#print axioms C50.external_reality_compatible_with_a_single_center_model
 #print axioms C51.empirical_practical_boundary
 #print axioms C51.descriptive_use_does_not_entail_other_subject
 #print axioms C51.descriptive_use_does_not_entail_no_other_subject
 #print axioms C51.descriptive_use_is_ontologically_underdetermining
 #print axioms C51.empirical_and_descriptive_boundary
-#print axioms C51.psychology_presupposing_other_minds_has_no_ontological_subject
-#print axioms C51.behavioral_description_does_not_restore_a_psychological_subject
 
 #print axioms C52.objective_ought_not_neutral
 #print axioms C52.formula_neutrality_exhaustive
@@ -1001,6 +1001,10 @@ end C54
 #print axioms C52.explicit_normative_premise_can_yield_objective_ought
 #print axioms C52.each_bare_candidate_source_can_hold_without_objective_ought
 #print axioms C52.all_bare_candidate_sources_can_coexist_without_objective_ought
+#print axioms C52.six_named_families_do_not_exhaust_arbitrary_source_space
+#print axioms C52.neutral_system_does_not_cover_arbitrary_normative_extensions
+#print axioms C52.no_objective_ought_in_current_system
+#print axioms C52.six_source_bundles_exhaust_established_ought_in_current_system
 
 #print axioms C53.instrumental_preference_transitive
 #print axioms C53.instrumental_preference_reflexive
