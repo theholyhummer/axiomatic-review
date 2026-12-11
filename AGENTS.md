@@ -412,3 +412,79 @@
 اذا تعددت دفعات التحرير اثناء تشغيل مسار Word تجمع التعديلات اولا ثم يترك تشغيل نهائي واحد يبلغ خطوة commit ولا ترسل دفعة جديدة تلغي التشغيل النهائي قبل رفع Word واذا تقدم main اثناء التشغيل يعتمد rebase الموجود في المسار ثم يتحقق من ان commit الناتج يحمل النسخة المبنية من احدث مولدات الدفعة
 
 تسري هذه القاعدة على جميع المحادثات والمراجعين لان مرجعها هذا الملف داخل المستودع وكل تعديل لاحق في الكتاب يجب ان يذكر في جوابه commit المصدر وcommit Word النهائي عند اختلافهما
+
+## Author-requested exhaustive-division Word layout protocol
+
+This rule is mandatory whenever the author explicitly asks for a detailed Microsoft Word rendering of a logical exhaustive division (قسمة حاصرة), a proof by exhaustive cases, or an equivalent branching argument. It governs both the logical order and the native Word layout. The visual split must never substitute for the proof of exhaustiveness.
+
+### 1. Logical precondition before any visual split
+
+- Identify the exact dividendum or governing proposition before creating branches.
+- State the proposed alternatives exactly as they are proved. Branch labels must be propositionally identical in force to the alternatives established by the proof; do not strengthen, weaken, rename, or silently reinterpret them.
+- Prove coverage before branching. For a two-way division this normally requires an explicit result equivalent to `S -> (A ∨ B)`, or the corresponding quantified/formal statement actually used in the manuscript.
+- A two-branch graphic is forbidden while a live third case remains unexcluded. If the proof only establishes `A ∨ B ∨ C`, the Word structure must expose all three branches or remain linear until a genuine two-way reduction is proved.
+- Distinguish exhaustiveness from mutual exclusivity. Coverage of all cases and impossibility of overlap are separate obligations. Do not make the diagram suggest a disjoint partition unless the manuscript also proves the required incompatibility, for example `¬(A ∧ B)` where that is the intended claim.
+- If the division is conditional, restricted by a domain, indexed by a respect, or valid only at a specified rank, preserve that condition visibly in the pre-branch proof block. Never present a local or conditional exhaustion as an unrestricted one.
+- If exhaustiveness is derived by contradiction, excluded middle, definition, prior theorem, finite enumeration, or another rule, expose the actual warrant and dependencies at the point where the split becomes licensed.
+- Do not infer exhaustiveness from typography, symmetry, binary wording, or the mere fact that the prose discusses two alternatives.
+- When the author requests a detailed treatment, expand the exhaustiveness proof sufficiently to make every premise, exclusion step, dependency, and closure step auditable. Do not compress a needed logical step merely to improve page appearance.
+
+### 2. Required Word order
+
+The Word rendering must have three logical-visual layers in this order:
+
+1. A full-width central block containing the proposition being divided and the proof that the listed alternatives exhaust the relevant domain.
+2. Only after that proof is complete, a native Word vertical trunk descends to a junction and divides into the proved branches.
+3. The branches proceed independently in the right and left halves of the page, and they may reconverge only if each branch has independently established the same downstream conclusion needed after the case split.
+
+The reader must be able to distinguish the proof of exhaustiveness from the proofs inside the cases. The branch point is a consequence of the preceding proof, not a decorative organizer.
+
+### 3. Native Word construction
+
+- Build the structure as real Word/OpenXML layout, not as ASCII art, Unicode box-drawing characters, repeated underscores, text glyphs pretending to be lines, or screenshots.
+- Use stable native structures: a border-controlled table or an equivalent deterministic OpenXML construction. Prefer table geometry with selectively visible borders for the trunk, junction, branch rails, and reconvergence because it survives reflow more reliably than floating shapes.
+- Do not use floating text boxes or independently positioned drawing objects when a table/border construction can represent the same topology. Floating objects are allowed only when native table geometry cannot meet the requested layout and only after render verification.
+- The trunk is vertical. It descends from the full-width proof block to a junction. The junction divides horizontally to the right and left and then each branch continues vertically in its own half-page region.
+- Arrowheads are not required and are off by default. Use plain logical connector lines unless the author explicitly asks for arrows or the manuscript's established notation assigns semantic force to arrowheads.
+- The post-junction page area must be genuinely divided into right and left branch regions, normally equal or optically balanced in width. Do not simulate two branches by placing two short phrases on one ordinary paragraph line.
+- In Arabic RTL material, preserve RTL paragraph direction inside each branch while keeping the geometric branch positions fixed. The logical first branch should occupy the position selected by the manuscript's established case order; do not silently reverse branch identity because of bidi behavior.
+- Each branch heading must sit directly under its branch rail. Its propositions, subproofs, citations, equations, and local conclusions remain inside that branch region until the branch closes.
+- If the two branches have unequal length, preserve semantic alignment rather than forcing artificial textual padding. The reconvergence point begins only after both branch proofs are complete.
+- If branches are too long for one page, allow the branch container to continue across pages in a stable way. Repeat only the minimum branch-identifying header needed for orientation. Never place the reconvergence before both branches have actually closed.
+- Keep the junction with the branch labels whenever possible so that a page break cannot leave an unexplained vertical line at the bottom of one page and unlabeled cases on the next.
+- Do not reduce font size, line spacing, proof detail, or equation readability merely to force the whole structure onto one page. Logical integrity and normal book typography outrank single-page compactness.
+- The final reconvergence, when logically licensed, is centered beneath the two completed branches. Two branch rails join into one central vertical trunk leading to the common conclusion.
+- If the branches do not establish one common conclusion, do not draw a reconvergence. Continue the manuscript in the logically correct structure.
+
+### 4. Content preservation inside branches
+
+- Preserve all paragraph anchors, theorem/claim identifiers, cross-references, citations, equations, footnotes, and proof dependencies belonging to the original material.
+- A layout conversion must not alter the proposition being proved, the scope of a quantifier, the polarity of a statement, a modal force, a condition, a rank, or a proof dependency.
+- Do not create branch text merely to balance the page. Every branch sentence must correspond to an actual logical step, explanation, or dependency.
+- Do not omit an awkward third case, exception, or unresolved obligation for visual symmetry.
+- Do not mark a branch closed merely because its text ends. Closure requires the manuscript's actual logical criterion for that branch.
+
+### 5. Mandatory verification
+
+Before accepting or committing a Word document containing this structure, verify all of the following:
+
+- The full-width pre-branch block contains an explicit warrant for exhaustiveness.
+- The alternatives shown in the branch headers exactly match the alternatives licensed by that warrant.
+- No unexcluded case remains outside the displayed branches.
+- Any claimed mutual exclusivity has its own proof and is not inferred from the drawing.
+- Every branch contains its required premises and reaches its stated local conclusion.
+- Any reconverged conclusion is derivable from every live branch under the applicable case rule.
+- Branch identities have not swapped because of RTL/LTR bidirectional rendering.
+- The Word package opens without repair warnings and all edited XML is valid.
+- Native Word/rendered inspection shows no clipping, overlap, detached connector, orphaned branch heading, accidental visible table border, collapsed cell, or page-break corruption.
+- The structure remains readable at the book's normal typography and page size.
+- If the repository has a proof ledger, formal model, or verification report for the affected argument, the Word layout must agree with that source of truth and must not visually certify a claim that remains open or partial there.
+
+### 6. Fail-closed rule
+
+If the exhaustiveness proof is missing, incomplete, conditional in an unstated way, incompatible with the proposed branch labels, or leaves a live additional case, do not create the two-way exhaustive-division graphic. Keep or restore linear presentation and report the precise missing logical obligation. A visually elegant split is never evidence that the division is exhaustive.
+
+### 7. Author-requested detailed mode
+
+When the author explicitly asks to "do this in Word in detail" or equivalent wording, apply this protocol at full strength: show the proof of exhaustiveness before the split, preserve all necessary logical steps inside both halves, use native Word geometry, perform package and rendered-layout verification, and do not abbreviate the argument merely for aesthetics. The goal is a visually explicit representation of an already justified case structure, with the Word topology mirroring the proof topology exactly.
+
