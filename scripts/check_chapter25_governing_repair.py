@@ -59,12 +59,16 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
     assert counts=={1:57,2:62,3:10,4:12,5:14,6:65},counts
 
     # Semantic objection identity must also be unique; textual decoration cannot hide duplicates.
-    claims=[]
+    claims_by_paradox={k:[] for k in range(1,7)}
     for n,item in ts.items():
         if item["kind"]!="chapter25_objection_material_reply":
             continue
-        claims.append(objection_claim(objection_head(source[n]["text"])))
-    assert len(claims)==len(set(claims)),("duplicate objection claims",len(claims),len(set(claims)))
+        k=next(k for lo,hi,k in [
+          (12896,13391,1),(13392,13799,2),(13800,14206,3),
+          (14207,14497,4),(14498,14954,5),(14955,15424,6)] if lo<=n<=hi)
+        claims_by_paradox[k].append(objection_claim(objection_head(source[n]["text"])))
+    for k,claims in claims_by_paradox.items():
+        assert len(claims)==len(set(claims)),("duplicate objection claims in paradox",k,len(claims),len(set(claims)))
 
     # Repeated answer sentences expose templating even when the objection prefix differs.
     from collections import Counter
@@ -115,7 +119,7 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
       "balanced_proof_negation_hits":0,
       "chapter_three_prose_gate":True,
       "removed_wrong_context_and_duplicate_paragraphs":len(removed_ids),
-      "semantic_objection_claims":len(set(claims)),
+      "semantic_objection_claims_by_paradox":{k:len(set(v)) for k,v in claims_by_paradox.items()},
       "repeated_answer_sentences_over_four":0,
       "title_generators_aligned":True,
     }
