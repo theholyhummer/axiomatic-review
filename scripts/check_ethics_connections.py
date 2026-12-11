@@ -212,7 +212,7 @@ def main():
                     elif row['n']>1 and not row['text'].startswith(('المطلوب','نعرف','تعرف')):
                         assert '(' in row['text'] and ')' in row['text'],(n,row['n'],'missing local support')
                 if n in {47,48,49,50,51,52,53,54}:
-                    assert materials_heading=='المواد المعتمدة',(n,'materials heading')
+                    assert materials_heading=='المقدمات',(n,'materials heading')
                     assert definition_heading=='التعريفات',(n,'definitions heading')
                     assert all(re.match(r'^م[٠-٩]+ ',x) for x in conn['materials']),(n,'unnumbered material')
                     assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in conn['definitions']),(n,'unnumbered definition')
