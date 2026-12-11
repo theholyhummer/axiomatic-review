@@ -83,6 +83,13 @@ def main():
     book_blockers={int(x['connection']) for x in spec.get('book_facing_blockers',[])}
     assert book_blockers=={49,50,51,52},book_blockers
     assert 'review_only_original_claim_gaps' not in spec,'original claims cannot be demoted to review-only gaps'
+    ledger_terms=('المطلب ','المطلبان ','المطالب ','بلفظه المحفوظ','بلفظها المحفوظ','تغلق المطالب','اغلاق المطلب','إغلاق المطلب')
+    all_connections=[c for sec in spec['sections'] for c in sec['connections']]
+    for c in all_connections:
+        for row in c.get('proof',[]):
+            assert not any(term in row.get('text','') for term in ledger_terms),(c['number'],row.get('n'),'review-ledger language in proof row')
+        for obj in c.get('objections',[]):
+            assert not any(term in obj.get('reply','') for term in ledger_terms),(c['number'],obj.get('label'),'review-ledger language in objection reply')
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -279,7 +286,6 @@ def main():
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
                     'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
                     'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
-        all_connections=[c for sec in spec['sections'] for c in sec['connections']]
         claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
         assert claim_status[(49,54)]=='proved' and claim_status[(49,55)]=='proved',claim_status
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
