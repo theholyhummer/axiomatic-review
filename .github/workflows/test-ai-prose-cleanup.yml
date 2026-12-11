@@ -55,7 +55,7 @@ jobs:
           PY
           python3 scripts/check_final_prose_variation.py /tmp/prose-check/clean.docx --report /tmp/prose-check/prose-verification.json
           python3 scripts/check_first_two_chapters_prose.py /tmp/prose-check/clean.docx --report /tmp/prose-check/first-two-chapters-prose-verification.json
-          python3 scripts/audit_intro_prelim_ai_style.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-prelim-ai-style-audit.json
+          python3 scripts/audit_intro_prelim_ai_style.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-prelim-ai-style-audit.json --fail-on-hits
           python3 scripts/check_intro_references.py /tmp/prose-check/clean.docx --report /tmp/prose-check/intro-reference-verification.json
           python3 - <<'PY'
           import json
