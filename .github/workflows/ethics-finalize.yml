@@ -67,7 +67,8 @@ jobs:
             'formal_scope':scope,
             'claim_status_model':'original claim ledger and proof-status metadata retained only in review files and excluded from book-facing Word prose',
             'chapter_axioms':0,
-            'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
+            'book_facing_blockers':ethics.get('book_facing_blockers',[]),
+            'review_only_original_claim_gaps':ethics.get('review_only_original_claim_gaps',[])
           }
           Path('review/ethics-final-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
