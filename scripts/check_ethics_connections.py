@@ -37,7 +37,7 @@ def main():
     assert spec.get('chapter_book_status')=='proved_actual_word_scope_47_55'
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     for bad in ['identityComplete','CenterConstitutiveDistinguisher','fun x : Center => x = a']:assert bad not in source,bad
-    for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_datum_can_be_operationally_used_without_epistemic_warrant','sensory_operation_and_practical_success_can_lack_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive']:assert req in source,req
+    for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_datum_can_be_operationally_used_without_epistemic_warrant','sensory_operation_and_practical_success_can_lack_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive','no_judgment_is_warranted_by_sensory_role_alone','same_sensory_operation_allows_opposite_theoretical_truth','same_successful_sensory_trace_does_not_decide_theoretical_truth','realized_presence_does_not_force_numerical_otherness','actual_judgment_center_concept_does_not_force_second_bearer']:assert req in source,req
     c47=next(c for s in spec['sections'] for c in s['connections'] if c['number']==47)
     c48=next(c for s in spec['sections'] for c in s['connections'] if c['number']==48)
     c50=next(c for s in spec['sections'] for c in s['connections'] if c['number']==50)

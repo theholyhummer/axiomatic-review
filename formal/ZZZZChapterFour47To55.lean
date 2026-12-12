@@ -110,6 +110,23 @@ theorem sense_as_sense_is_not_sufficient_for_warrant
     frame warrantNeedsDiscrimination world judgment
     sensePresent notDiscriminated
 
+/-- Pointwise source exclusion. The two bridges are the prior requirement
+of a correcting discrimination for warrant and the prior cognitive-role
+partition; neither asserts the conclusion about sensory warrant. -/
+theorem no_judgment_is_warranted_by_sensory_role_alone
+    {Judgment : Type}
+    (warrantBy discriminatesBy :
+      Judgment → WaslFasl.W32FullPremiseRepair.CognitiveRole → Prop)
+    (needsDiscrimination : ∀ j r, warrantBy j r → discriminatesBy j r)
+    (discriminationIsIntellectual : ∀ j r, discriminatesBy j r →
+      r = .intellectualAppearance ∨ r = .intellectualAlert) :
+    ∀ j, ¬ warrantBy j .sensoryPreparation := by
+  intro j warrant
+  have hd := needsDiscrimination j .sensoryPreparation warrant
+  rcases discriminationIsIntellectual j .sensoryPreparation hd with ha | hb
+  · exact sensory_role_is_distinct_from_intellectual_appearance ha
+  · exact sensory_role_is_distinct_from_intellectual_alert hb
+
 end C48
 
 namespace C49
@@ -150,31 +167,85 @@ theorem practical_sensory_use_boundary :
   ⟨operational_use_without_assent, practical_success_does_not_entail_truth⟩
 
 
+/-- The operational and theoretical predicates are computed from one
+scenario, rather than assigned independently as propositional fields. -/
 structure SensoryOperationalScenario where
+  World : Type
   Token : Type
   Action : Type
-  datum : WaslFasl.W32FullPremiseRepair.SensoryDatum Token
+  actual : World
+  observation : World → WaslFasl.W32FullPremiseRepair.SensoryDatum Token
   policy : WaslFasl.W32FullPremiseRepair.SensoryDatum Token → Action
-  model : WaslFasl.W35FullPremiseRepair.EmpiricalModel
+  response : World → Action
+  theoreticalReport : World → Prop
 
 def SensoryInputIsOperationallyUsed
     (s : SensoryOperationalScenario) : Prop :=
-  ∃ output : s.Action, s.policy s.datum = output
+  ∃ other : s.World,
+    s.policy (s.observation s.actual) ≠ s.policy (s.observation other)
+
+def SensoryOperationalScenario.model
+    (s : SensoryOperationalScenario) :
+    WaslFasl.W35FullPremiseRepair.EmpiricalModel :=
+  { practicallyUsable := SensoryInputIsOperationallyUsed s
+    practicallySuccessful := ∀ w, s.policy (s.observation w) = s.response w
+    epistemicallyJustified := ∀ w,
+      s.observation w = s.observation s.actual →
+      s.response w = s.response s.actual → s.theoreticalReport w
+    theoreticallyTrue := s.theoreticalReport s.actual }
+
+def sharedObservationScenario : SensoryOperationalScenario :=
+  { World := Bool × Bool
+    Token := Bool
+    Action := Bool
+    actual := (false, false)
+    observation := fun w => ⟨w.1⟩
+    policy := fun d => d.token
+    response := fun w => w.1
+    theoreticalReport := fun w => w.2 = true }
+
+theorem actual_sensory_input_changes_the_operational_result :
+    SensoryInputIsOperationallyUsed sharedObservationScenario := by
+  refine ⟨(true, false), ?_⟩
+  change false ≠ true
+  decide
+
+theorem the_same_observation_rule_succeeds_on_every_world :
+    sharedObservationScenario.model.practicallySuccessful := by
+  intro w
+  rfl
+
+theorem actual_theoretical_report_is_not_true :
+    ¬ sharedObservationScenario.model.theoreticallyTrue := by
+  change ¬ (false = true)
+  decide
+
+theorem actual_observation_and_response_do_not_warrant_report :
+    ¬ sharedObservationScenario.model.epistemicallyJustified := by
+  intro warranted
+  exact actual_theoretical_report_is_not_true
+    (warranted sharedObservationScenario.actual rfl rfl)
+
+theorem same_sensory_operation_allows_opposite_theoretical_truth :
+    ∃ w : sharedObservationScenario.World,
+      sharedObservationScenario.observation w =
+        sharedObservationScenario.observation sharedObservationScenario.actual ∧
+      sharedObservationScenario.response w =
+        sharedObservationScenario.response sharedObservationScenario.actual ∧
+      sharedObservationScenario.theoreticalReport w ∧
+      ¬ sharedObservationScenario.theoreticalReport sharedObservationScenario.actual := by
+  exact ⟨(false, true), rfl, rfl, rfl,
+    actual_theoretical_report_is_not_true⟩
 
 theorem sensory_datum_can_be_operationally_used_without_epistemic_warrant :
     ∃ s : SensoryOperationalScenario,
       SensoryInputIsOperationallyUsed s ∧
       s.model.practicallyUsable ∧
       ¬ s.model.epistemicallyJustified := by
-  obtain ⟨m, usable, unjustified⟩ :=
-    WaslFasl.W35FullPremiseRepair.usable_model_with_suspended_justification
-  let scenario : SensoryOperationalScenario :=
-    { Token := Unit
-      Action := Unit
-      datum := ⟨()⟩
-      policy := fun _ => ()
-      model := m }
-  exact ⟨scenario, ⟨(), rfl⟩, usable, unjustified⟩
+  exact ⟨sharedObservationScenario,
+    actual_sensory_input_changes_the_operational_result,
+    actual_sensory_input_changes_the_operational_result,
+    actual_observation_and_response_do_not_warrant_report⟩
 
 end C50
 
@@ -220,17 +291,22 @@ theorem sensory_operation_and_practical_success_can_lack_disclosive_status :
       s.model.practicallySuccessful ∧
       ¬ s.model.epistemicallyJustified ∧
       ¬ s.model.theoreticallyTrue := by
-  obtain ⟨m, usable, successful, unjustified, falseTheory⟩ :=
-    usable_successful_model_can_lack_disclosive_status
-  let scenario : C50.SensoryOperationalScenario :=
-    { Token := Unit
-      Action := Unit
-      datum := ⟨()⟩
-      policy := fun _ => ()
-      model := m }
-  exact
-    ⟨scenario, ⟨(), rfl⟩, usable, successful,
-      unjustified, falseTheory⟩
+  exact ⟨C50.sharedObservationScenario,
+    C50.actual_sensory_input_changes_the_operational_result,
+    C50.actual_sensory_input_changes_the_operational_result,
+    C50.the_same_observation_rule_succeeds_on_every_world,
+    C50.actual_observation_and_response_do_not_warrant_report,
+    C50.actual_theoretical_report_is_not_true⟩
+
+theorem same_successful_sensory_trace_does_not_decide_theoretical_truth :
+    ∃ w : C50.sharedObservationScenario.World,
+      C50.sharedObservationScenario.observation w =
+        C50.sharedObservationScenario.observation C50.sharedObservationScenario.actual ∧
+      C50.sharedObservationScenario.response w =
+        C50.sharedObservationScenario.response C50.sharedObservationScenario.actual ∧
+      C50.sharedObservationScenario.theoreticalReport w ∧
+      ¬ C50.sharedObservationScenario.theoreticalReport C50.sharedObservationScenario.actual :=
+  C50.same_sensory_operation_allows_opposite_theoretical_truth
 
 end C51
 
@@ -378,6 +454,75 @@ end C53
 
 namespace C54
 
+open WaslFasl.ChapterOne.PropositionZero
+
+/-- One actual judgment, with the same report and ground types used in
+Proposition Zero. Meaning is a center in this realization. -/
+def selfReport : Report Unit Unit :=
+  { subject := { meaning := (), form := .mentalComposite }
+    content := .truth
+    respect := ()
+    polarity := .affirmation }
+
+def selfGrounds : Grounds Unit Unit :=
+  { occurs := fun j => j = selfReport
+    taken := fun q r => q = selfReport.subject ∧ r = selfReport.respect
+    present := fun q r => q = selfReport.subject ∧ r = selfReport.respect
+    aptForJudgment := fun q r => q = selfReport.subject ∧ r = selfReport.respect
+    conceivable := fun q r => q = selfReport.subject ∧ r = selfReport.respect
+    takesSubject := by
+      intro j h
+      change j = selfReport at h
+      cases h
+      exact ⟨rfl, rfl⟩
+    disclosesSubject := by
+      intro q r h
+      exact ⟨h, h, h⟩ }
+
+def selfBearer (_ : Report Unit Unit) : Unit := ()
+
+theorem self_report_realizes_prior_judgment_semantics :
+    TruthJudgment selfGrounds selfReport ∧
+    UsesIntellect selfGrounds selfReport ∧
+    MentalPresence selfGrounds selfReport.subject selfReport.respect ∧
+    Appears selfGrounds selfReport.subject selfReport.respect ∧
+    JudgingRelation selfGrounds selfReport.subject selfReport.content selfReport.respect := by
+  have h : TruthJudgment selfGrounds selfReport := ⟨rfl, rfl⟩
+  have sem := truth_report_requires_rational_act_and_mental_presence
+    selfGrounds selfReport h
+  exact ⟨h, sem.1, sem.2.1, sem.2.2,
+    (actual_judging_relation selfGrounds selfReport h.1).2⟩
+
+/-- A realization of presence in the same act and respect as the prior
+judgment. Directness is separately given as a positive relation; the
+judgment theorems do not infer directness from conceptual presence. -/
+def RealizedPresence {Center : Type}
+    (g : Grounds Center Unit) (bearer : Report Center Unit → Center)
+    (direct : Center → Center → Prop) (a b : Center) : Prop :=
+  ∃ j : Report Center Unit,
+    TruthJudgment g j ∧ UsesIntellect g j ∧
+    MentalPresence g j.subject j.respect ∧
+    Appears g j.subject j.respect ∧
+    JudgingRelation g j.subject j.content j.respect ∧
+    bearer j = a ∧ j.subject.meaning = b ∧ direct a b
+
+def selfDirect (a b : Unit) : Prop :=
+  a = selfBearer selfReport ∧ b = selfReport.subject.meaning
+
+theorem one_center_realizes_presence_with_prior_judgment :
+    RealizedPresence selfGrounds selfBearer selfDirect () () := by
+  have h := self_report_realizes_prior_judgment_semantics
+  exact ⟨selfReport, h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2,
+    rfl, rfl, rfl, rfl⟩
+
+theorem realized_presence_does_not_force_numerical_otherness :
+    ¬ (∀ (Center : Type) (g : Grounds Center Unit)
+      (bearer : Report Center Unit → Center) (direct : Center → Center → Prop)
+      (a b : Center), RealizedPresence g bearer direct a b → a ≠ b) := by
+  intro entails
+  exact (entails Unit selfGrounds selfBearer selfDirect () ()
+    one_center_realizes_presence_with_prior_judgment) rfl
+
 theorem direct_presence_does_not_entail_distinct_center :
     ¬ (∀ (Center : Type) (direct : Center → Center → Prop)
       (subject object : Center), direct subject object → subject ≠ object) :=
@@ -391,6 +536,34 @@ theorem one_center_model_realizes_direct_presence :
 end C54
 
 namespace C55
+
+open WaslFasl.ChapterOne.PropositionZero
+
+/-- A center must actually bear a report with the prior rational and
+presence requirements, rather than merely inhabit an arbitrary type. -/
+def ActualJudgmentCenter {Center : Type}
+    (g : Grounds Center Unit) (bearer : Report Center Unit → Center)
+    (c : Center) : Prop :=
+  ∃ j : Report Center Unit, bearer j = c ∧ TruthJudgment g j ∧
+    UsesIntellect g j ∧ MentalPresence g j.subject j.respect ∧
+    Appears g j.subject j.respect ∧
+    JudgingRelation g j.subject j.content j.respect
+
+theorem singleton_realizes_actual_judgment_center :
+    ActualJudgmentCenter C54.selfGrounds C54.selfBearer () := by
+  have h := C54.self_report_realizes_prior_judgment_semantics
+  exact ⟨C54.selfReport, rfl, h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+theorem actual_judgment_center_concept_does_not_force_second_bearer :
+    ¬ (∀ (Center : Type) (g : Grounds Center Unit)
+      (bearer : Report Center Unit → Center) (c : Center),
+      ActualJudgmentCenter g bearer c →
+      ∃ d, ActualJudgmentCenter g bearer d ∧ d ≠ c) := by
+  intro entails
+  obtain ⟨d, _, different⟩ :=
+    entails Unit C54.selfGrounds C54.selfBearer ()
+      singleton_realizes_actual_judgment_center
+  exact different (Subsingleton.elim d ())
 
 theorem mind_concept_does_not_entail_plurality :
     ∃ (Mind : Type), Nonempty Mind ∧ ¬ ∃ a b : Mind, a ≠ b :=
@@ -440,5 +613,17 @@ end C55
 #print axioms C55.mind_concept_does_not_entail_plurality
 #print axioms C55.single_center_model_satisfies_mind_concept
 #print axioms C55.one_instantiated_mind_concept_does_not_force_second_instance
+
+#print axioms C48.no_judgment_is_warranted_by_sensory_role_alone
+#print axioms C50.actual_sensory_input_changes_the_operational_result
+#print axioms C50.the_same_observation_rule_succeeds_on_every_world
+#print axioms C50.actual_observation_and_response_do_not_warrant_report
+#print axioms C50.same_sensory_operation_allows_opposite_theoretical_truth
+#print axioms C51.same_successful_sensory_trace_does_not_decide_theoretical_truth
+#print axioms C54.self_report_realizes_prior_judgment_semantics
+#print axioms C54.one_center_realizes_presence_with_prior_judgment
+#print axioms C54.realized_presence_does_not_force_numerical_otherness
+#print axioms C55.singleton_realizes_actual_judgment_center
+#print axioms C55.actual_judgment_center_concept_does_not_force_second_bearer
 
 end WaslFasl.ChapterFour47To55
