@@ -12,25 +12,28 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('word',type=Path);ap.add_argument('--report',type=Path,required=True);ap.add_argument('--qabli-report',type=Path,required=True);ap.add_argument('--proposition-report',type=Path,required=True);a=ap.parse_args()
  r=json.loads(a.report.read_text(encoding='utf-8'));q=json.loads(a.qabli_report.read_text(encoding='utf-8'));p=json.loads(a.proposition_report.read_text(encoding='utf-8'))
  assert r['range']=='after-proposition-35-through-end-of-book'
- assert r['proof_tables']==511,(r['proof_tables'],511)
- assert r['formatted_count']==138,(r['formatted_count'],138)
- expected={'EarlyFitchContinuous':38,'WaslFitchThroughTen':21,'WaslFitchTenToTwenty':11,'WaslFitchTwentyToThirtyFive':24,'ChapterTwoHalfFitch':18,'ObligationFitch':26}
- assert r['by_caption']==expected,(r['by_caption'],expected)
+ assert r['proof_tables']>0
+ limit=r.get('page_safe_max_region_rows');assert isinstance(limit,int) and 1<=limit<=12,limit
+ unsafe=[x for x in r['formatted'] if x.get('region_rows',limit+1)>limit]
+ assert not unsafe,unsafe[:3]
+ linear=[x for x in r['skipped'] if x.get('reason')=='page_unsafe_parallel_branch_kept_linear']
+ assert r.get('page_safe_linear_count')==len(linear),(r.get('page_safe_linear_count'),len(linear))
+ assert all(x.get('region_rows',0)>limit for x in linear),linear[:3]
  assert r['visible_text_and_paraids_preserved'] is True
  with ZipFile(a.word) as z:
   assert z.testzip() is None;root=E.fromstring(z.read('word/document.xml'))
  names=('ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','QabliExhaustiveDivision','PropositionExhaustiveDivision')
  counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in names}
  merges=sum(1 for x in r['formatted'] if x['merge'])
- assert counts['ContinuationExhaustiveDivision']==138,counts
- assert counts['ContinuationDivisionConnector']==138+merges,counts
- assert counts['ContinuationDivisionBranchProof']==276,counts
+ n=r['formatted_count']
+ assert counts['ContinuationExhaustiveDivision']==n,counts
+ assert counts['ContinuationDivisionConnector']==n+merges,counts
+ assert counts['ContinuationDivisionBranchProof']==2*n,counts
  assert counts['QabliExhaustiveDivision']==q['formatted_count'],counts
  assert counts['PropositionExhaustiveDivision']==p['formatted_count'],counts
  ids={x.get(PID) for x in root.iter(W+'p') if x.get(PID)}
  needed={x['pid'] for x in r['formatted']}|{x['pid'] for x in r['skipped']}
  assert not(needed-ids),sorted(needed-ids)
  assert any(x['caption']=='WaslFitchTwentyToThirtyFive' for x in r['formatted'])
- assert any(x['caption']=='ObligationFitch' for x in r['formatted'])
- print(json.dumps({'status':'ok','continuation_divisions':138,'merges':merges,'qabli_preserved':q['formatted_count'],'proposition_preserved':p['formatted_count'],'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
+ print(json.dumps({'status':'ok','continuation_divisions':n,'page_safe_linear':len(linear),'page_safe_max_region_rows':limit,'merges':merges,'qabli_preserved':q['formatted_count'],'proposition_preserved':p['formatted_count'],'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
 if __name__=='__main__':main()

@@ -12,6 +12,10 @@ SIDES=('top','left','bottom','right','insideH','insideV')
 DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
 TARGET_CAPS={'EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'}
 SKIP_PIDS=set()
+# A parallel split is held inside one native Word table row. Keep only short
+# branch regions in that representation; longer proofs remain linear so Word
+# and LibreOffice never paginate an oversized nested row into rail-only pages.
+PAGE_SAFE_MAX_REGION_ROWS=10
 MANUAL={
  '2615DAB4':(11,14,None),
  '7FA3F794':(37,38,None),
@@ -227,9 +231,18 @@ def rebase(sl,parent_depth,width):
   for _ in range(parent_depth):cs=tr.findall(W+'tc');tr.remove(cs[1])
   t.append(tr)
  resize_proof(t,width);return t
+def parallel_metrics(rs,st,parent_depth):
+ b1=rs[st['a']:st['b']];b2=rs[st['b']:st['e']]
+ return {
+  'region_rows':st['e']-st['a'],
+  'branch1_rows':len(b1),
+  'branch2_rows':len(b2),
+  'max_branch_rows':max(len(b1),len(b2)),
+  'max_relative_depth':max([x['depth']-parent_depth for x in b1+b2] or [0]),
+ }
 def branch_row(t,rs,pi,st,width):
  d=rs[pi]['depth'];grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')];maxd=len(grid)-2;content=sum(grid[1+d:])
- tr=E.Element(W+'tr');num=sub(tr,'tc');width_cell(num,grid[0]);borders(num);tiny_p(num)
+ tr=E.Element(W+'tr');rp=sub(tr,'trPr');sub(rp,'cantSplit');num=sub(tr,'tc');width_cell(num,grid[0]);borders(num);tiny_p(num)
  for k in range(d):tc=sub(tr,'tc');width_cell(tc,grid[1+k]);borders(tc,{'right'});tiny_p(tc)
  tc=sub(tr,'tc');width_cell(tc,content,span=maxd-d+1);borders(tc);tc.append(connector(content,True))
  half=content//2;bt=table(content,[half,content-half],'ContinuationExhaustiveDivision',bidi=True);br=sub(bt,'tr')
@@ -299,15 +312,18 @@ def main():
       report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'no_verified_two_branch_geometry','text':r['text']});continue
      if not (pi<st['a']<st['b']<st['e']<=len(rs)) or any(x['n'] is None or x['depth']<r['depth'] for x in rs[st['a']:st['e']]):
       report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'unsafe_branch_geometry','text':r['text']});continue
+     metrics=parallel_metrics(rs,st,r['depth'])
+     if metrics['region_rows']>PAGE_SAFE_MAX_REGION_ROWS:
+      report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'page_unsafe_parallel_branch_kept_linear','page_row_limit':PAGE_SAFE_MAX_REGION_ROWS,**metrics,'text':r['text']});continue
      grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')];content=sum(grid[1+r['depth']:] or [width])
      if content<5200:
-      report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'insufficient_width_for_two_readable_branches','text':r['text']});continue
-     found=(pi,st);break
+      report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'insufficient_width_for_two_readable_branches',**metrics,'text':r['text']});continue
+     found=(pi,st,metrics);break
     if found is None:break
-    pi,st=found;r=rs[pi];special=branch_row(t,rs,pi,st,width);target=rs[st['a']]['tr'];idx=t.index(target)
+    pi,st,metrics=found;r=rs[pi];special=branch_row(t,rs,pi,st,width);target=rs[st['a']]['tr'];idx=t.index(target)
     for x in rs[st['a']:st['e']]:t.remove(x['tr'])
     t.insert(idx,special)
-    report['formatted'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'kind':st['kind'],'merge':st['merge'],'branch1_first':rs[st['a']]['n'],'branch2_first':rs[st['b']]['n'],'common_step':rs[st['e']]['n'] if st['e']<len(rs) else None,'text':r['text']})
+    report['formatted'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'kind':st['kind'],'merge':st['merge'],'branch1_first':rs[st['a']]['n'],'branch2_first':rs[st['b']]['n'],'common_step':rs[st['e']]['n'] if st['e']<len(rs) else None,'page_row_limit':PAGE_SAFE_MAX_REGION_ROWS,**metrics,'text':r['text']})
     nr=rows(t);cursor=next(i for i,x in enumerate(nr) if x['tr'] is special)+1
   formatted_pids={x['pid'] for x in report['formatted']};nested=[]
   for nt in root.iter(W+'tbl'):
@@ -321,6 +337,6 @@ def main():
   with ZipFile(a.output,'w') as out:
    for info in z.infolist():out.writestr(copy(info),xml if info.filename=='word/document.xml' else z.read(info.filename))
  with ZipFile(a.output) as z:assert z.testzip() is None
- report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['by_caption']=dict(__import__('collections').Counter(x['caption'] for x in report['formatted']));report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ report['formatted_count']=len(report['formatted']);report['skipped_count']=len(report['skipped']);report['page_safe_max_region_rows']=PAGE_SAFE_MAX_REGION_ROWS;report['page_safe_linear_count']=sum(x.get('reason')=='page_unsafe_parallel_branch_kept_linear' for x in report['skipped']);report['by_caption']=dict(__import__('collections').Counter(x['caption'] for x in report['formatted']));report['visible_text_and_paraids_preserved']=True;report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps({k:v for k,v in report.items() if k not in ('formatted','skipped')},ensure_ascii=False))
 if __name__=='__main__':main()
