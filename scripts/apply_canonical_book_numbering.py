@@ -210,6 +210,11 @@ def main():
             if kind=="proposition" and old in seen:
                 new=seen[old]
             else:
+                if kind=="connection" and old in seen:
+                    raise AssertionError(
+                        ("duplicate global connection label",
+                         old, seen[old], s.get("start"), s.get("heading"))
+                    )
                 new=nextn;nextn+=1;seen[old]=new
             section_new[s["start"]]=new
         series_maps[kind]=seen
