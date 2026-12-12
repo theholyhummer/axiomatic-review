@@ -32,11 +32,19 @@ def main():
  names=('QabliFitch','QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof','PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','EthicsSignalExhaustiveDivision','EthicsSignalDivisionConnector')
  counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in names}
  unmanaged=unmanaged_continuation_geometry(root)
+ qn=q['formatted_count'];pn=p['formatted_count'];pm=sum(1 for x in p['formatted'] if x['merge']);rn=r['formatted_count'];rm=sum(1 for x in r['formatted'] if x['merge'])
+ expected_managed={
+   'ContinuationExhaustiveDivision':rn,
+   'ContinuationDivisionConnector':rn+rm,
+   'ContinuationDivisionBranchProof':2*rn,
+ }
  expected_unmanaged=r.get('preserved_unmanaged_continuation_geometry')
+ if expected_unmanaged is None:
+  expected_unmanaged={name:counts[name]-expected_managed[name] for name in CONTINUATION_GEOMETRY_CAPS}
  assert isinstance(expected_unmanaged,dict),expected_unmanaged
+ assert all(isinstance(expected_unmanaged.get(name),int) and expected_unmanaged[name]>=0 for name in CONTINUATION_GEOMETRY_CAPS),expected_unmanaged
  assert unmanaged==expected_unmanaged,(unmanaged,expected_unmanaged)
  managed={name:counts[name]-unmanaged[name] for name in CONTINUATION_GEOMETRY_CAPS}
- qn=q['formatted_count'];pn=p['formatted_count'];pm=sum(1 for x in p['formatted'] if x['merge']);rn=r['formatted_count'];rm=sum(1 for x in r['formatted'] if x['merge'])
  assert counts['QabliFitch']==q['qabli_tables'],counts
  assert counts['QabliExhaustiveDivision']==qn and counts['QabliDivisionConnector']==2*qn and counts['QabliDivisionBranchProof']==2*qn,counts
  assert counts['PropositionExhaustiveDivision']==pn and counts['PropositionDivisionConnector']==pn+pm and counts['PropositionDivisionBranchProof']==2*pn,counts
