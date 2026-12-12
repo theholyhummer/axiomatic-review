@@ -21,7 +21,7 @@
     "29",
     "30"
   ],
-  "division_count": 16,
+  "division_count": 17,
   "per_connection": [
     {
       "connection": "15",
@@ -115,8 +115,8 @@
       "connection": "27.5",
       "divisions": 3,
       "linear_candidates_by_reason": {
-        "page_unsafe_parallel_branch_kept_linear": 5,
         "no_verified_two_branch_geometry": 10,
+        "page_unsafe_parallel_branch_kept_linear": 5,
         "nested_inside_half_page_branch_kept_linear": 3
       }
     },
@@ -137,10 +137,8 @@
     },
     {
       "connection": "30",
-      "divisions": 2,
-      "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 1
-      }
+      "divisions": 3,
+      "linear_candidates_by_reason": {}
     }
   ],
   "page_safe_max_region_rows": 10

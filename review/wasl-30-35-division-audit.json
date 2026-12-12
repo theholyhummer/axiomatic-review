@@ -20,16 +20,16 @@
     "35": 1
   },
   "existing_divisions_by_connection": {
-    "30": 2,
-    "31": 2,
-    "31.5": 3,
-    "32": 2,
+    "30": 3,
+    "31": 3,
+    "31.5": 7,
+    "32": 1,
     "33": 0,
-    "34": 0,
+    "34": 2,
     "35": 1
   },
   "empty_shells_removed_in_memory": [],
-  "existing_divisions_stripped_in_memory": 133,
+  "existing_divisions_stripped_in_memory": 140,
   "candidates": [
     {
       "connection": "30",
@@ -39,15 +39,15 @@
       "depth": 0,
       "text": "10 الموارد المتعددة إما تشترك في جهة أو تتباين من كل جهة حكمية (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "same_depth",
-        "merge": false,
+        "kind": "manual_verified",
+        "merge": true,
         "branch1_first": 11,
         "branch2_first": 12,
-        "common_step": null,
-        "region_rows": 4,
+        "common_step": 13,
+        "region_rows": 2,
         "branch1_rows": 1,
-        "branch2_rows": 3,
-        "max_branch_rows": 3,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
         "max_relative_depth": 0
       }
     },
@@ -59,15 +59,15 @@
       "depth": 1,
       "text": "57 هذه العلاقات إما ممكنة قبل تحقق أطراف حسية معينة أو تابعة لتلك الأطراف من حيث هي معينة (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "depth_cases",
+        "kind": "manual_verified",
         "merge": false,
-        "branch1_first": 59,
-        "branch2_first": 60,
-        "common_step": null,
-        "region_rows": 5,
+        "branch1_first": 58,
+        "branch2_first": 59,
+        "common_step": 60,
+        "region_rows": 2,
         "branch1_rows": 1,
-        "branch2_rows": 4,
-        "max_branch_rows": 4,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
         "max_relative_depth": 1
       }
     },
@@ -78,108 +78,18 @@
       "step": 66,
       "depth": 0,
       "text": "66 الحكم الصوري إما يعم ما لم يقع بعد أو يختص بالواقع المحسوس المعين (حصر) (بالاستناد إلى م3).",
-      "structure": null,
-      "context": [
-        {
-          "step": 66,
-          "pid": "6F12CB2D",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "66 الحكم الصوري إما يعم ما لم يقع بعد أو يختص بالواقع المحسوس المعين (حصر) (بالاستناد إلى م3)."
-        },
-        {
-          "step": 67,
-          "pid": "3F09820C",
-          "depth": 0,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "67 إن عم ما لم يقع بعد لم يكن مبدأ صدقه تلك الواقعة المعينة ولكن إمكان العلاقة (بالاستناد إلى ت17، ت23)."
-        },
-        {
-          "step": 68,
-          "pid": "6ACED435",
-          "depth": 1,
-          "opening": true,
-          "case_start": true,
-          "synthesis": false,
-          "text": "68 إن اختص بالواقع المحسوس المعين سلب عنه العموم الصوري (وهذا يخالف ت18، ت19)."
-        },
-        {
-          "step": 69,
-          "pid": "1BAFEAE5",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "69 فيلزم حكم صوري ولا حكم صوري (وهذا يخالف م1)."
-        },
-        {
-          "step": 70,
-          "pid": "46D30D8F",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "70 ففرض 65 باطل بالخلف (بالاستناد إلى الخطوة 65، الخطوة 69)."
-        },
-        {
-          "step": 71,
-          "pid": "29BC13E6",
-          "depth": 0,
-          "opening": true,
-          "case_start": false,
-          "synthesis": false,
-          "text": "71 لنفرض الكلي مبدأ أولياً لهما قبل إمكان العلاقة (هذا هو فرض الخلف لنقيض المطلوب)."
-        },
-        {
-          "step": 72,
-          "pid": "2F541614",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "72 الكلي الصوري يطلب صلاحية الحمل على كثيرين (بالاستناد إلى ت22)."
-        },
-        {
-          "step": 73,
-          "pid": "47DFC798",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "73 صلاحية الحمل على كثيرين تطلب تكراراً وجهة محفوظة وعلاقة صورية ممكنة (بالاستناد إلى الخطوة 8، الخطوة 15، الخطوة 23، الخطوة 32)."
-        },
-        {
-          "step": 74,
-          "pid": "6EF8F340",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "74 فيلزم توقف الكلي على إمكان العلاقة (بالاستناد إلى الخطوة 42)."
-        },
-        {
-          "step": 75,
-          "pid": "5F98C0B4",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "75 فجعله سابقاً على إمكان العلاقة يوقع الدور والتسلسل، ويلزم التسلسل أيضاً لأن توقف الشيء على ما يتوقف عليه يوجب تراجع العلل بلا نهاية لاستحالة استناد الشيء لنفسه (بالاستناد إلى م4، ت15)."
-        },
-        {
-          "step": 76,
-          "pid": "0225AD4F",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "76 ففرض 71 باطل بالخلف (بالاستناد إلى الخطوة 75)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 67,
+        "branch2_first": 68,
+        "common_step": 71,
+        "region_rows": 4,
+        "branch1_rows": 1,
+        "branch2_rows": 3,
+        "max_branch_rows": 3,
+        "max_relative_depth": 1
+      }
     },
     {
       "connection": "31",
@@ -188,54 +98,18 @@
       "step": 16,
       "depth": 0,
       "text": "16 النتيجة إما تعرف نتيجة بهذه القواعد أو تعرف بلا هذه القواعد (حصر) (بالاستناد إلى م3، ت13).",
-      "structure": null,
-      "context": [
-        {
-          "step": 16,
-          "pid": "34517200",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "16 النتيجة إما تعرف نتيجة بهذه القواعد أو تعرف بلا هذه القواعد (حصر) (بالاستناد إلى م3، ت13)."
-        },
-        {
-          "step": 17,
-          "pid": "338F4CAF",
-          "depth": 0,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "17 إن عرفت بهذه القواعد ثم استنبطت القواعد منها دار التعريف والاستنباط في شرط واحد وتسلسل، ويلزم التسلسل أيضاً لأن توقف الشيء على ما يتوقف عليه يوجب تراجع الشروط بلا نهاية لاستحالة استناد الشيء لنفسه (وهذا يخالف م4، ت4)."
-        },
-        {
-          "step": 18,
-          "pid": "1B7D9185",
-          "depth": 1,
-          "opening": true,
-          "case_start": true,
-          "synthesis": false,
-          "text": "18 إن عرفت بلا هذه القواعد لم تكن نتيجة في ذلك النسق المغلق (وهذا يخالف ت14)."
-        },
-        {
-          "step": 19,
-          "pid": "3B445AC8",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "19 فيلزم نتيجة ولا نتيجة داخل النسق (وهذا يخالف م1)."
-        },
-        {
-          "step": 20,
-          "pid": "485B7EBA",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "20 ففرض 15 باطل بالخلف (بالاستناد إلى الخطوة 15، الخطوة 19)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 17,
+        "branch2_first": 18,
+        "common_step": null,
+        "region_rows": 4,
+        "branch1_rows": 1,
+        "branch2_rows": 3,
+        "max_branch_rows": 3,
+        "max_relative_depth": 1
+      }
     },
     {
       "connection": "31",
@@ -245,15 +119,15 @@
       "depth": 0,
       "text": "43 اللغة المنطقية والنسق الرياضي إما يتضمنان رموزاً وقواعد علاقة أو ألفاظاً بلا علاقة (حصر) (بالاستناد إلى ت18، ت19).",
       "structure": {
-        "kind": "depth_cases",
+        "kind": "manual_verified",
         "merge": false,
-        "branch1_first": 45,
-        "branch2_first": 47,
+        "branch1_first": 44,
+        "branch2_first": 45,
         "common_step": null,
-        "region_rows": 6,
-        "branch1_rows": 2,
-        "branch2_rows": 4,
-        "max_branch_rows": 4,
+        "region_rows": 7,
+        "branch1_rows": 1,
+        "branch2_rows": 6,
+        "max_branch_rows": 6,
         "max_relative_depth": 2
       }
     },
@@ -265,15 +139,15 @@
       "depth": 0,
       "text": "62 التحليل المنطقي إما يرد العدد والمقدار والترتيب إلى صور منطقية داخل نسق رمزي مغلق أو لا يردها (حصر) (بالاستناد إلى ت18).",
       "structure": {
-        "kind": "depth_cases",
+        "kind": "manual_verified",
         "merge": false,
-        "branch1_first": 64,
-        "branch2_first": 66,
+        "branch1_first": 63,
+        "branch2_first": 64,
         "common_step": null,
-        "region_rows": 6,
-        "branch1_rows": 2,
-        "branch2_rows": 4,
-        "max_branch_rows": 4,
+        "region_rows": 7,
+        "branch1_rows": 1,
+        "branch2_rows": 6,
+        "max_branch_rows": 6,
         "max_relative_depth": 2
       }
     },
@@ -285,15 +159,15 @@
       "depth": 0,
       "text": "15 الجهة العينية المتكررة بالسنخ إما تدرك بسنخ واحد في الذهن أو تبقى جهات متعددة بلا معنى واحد (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "depth_cases",
+        "kind": "manual_verified",
         "merge": false,
-        "branch1_first": 17,
-        "branch2_first": 19,
-        "common_step": null,
-        "region_rows": 3,
-        "branch1_rows": 2,
+        "branch1_first": 16,
+        "branch2_first": 17,
+        "common_step": 18,
+        "region_rows": 2,
+        "branch1_rows": 1,
         "branch2_rows": 1,
-        "max_branch_rows": 2,
+        "max_branch_rows": 1,
         "max_relative_depth": 1
       }
     },
@@ -333,81 +207,18 @@
       "step": 45,
       "depth": 0,
       "text": "45 الجهة المفصولة إما يحكم بها العقل أو لا يحكم بها (حصر) (بالاستناد إلى م3).",
-      "structure": null,
-      "context": [
-        {
-          "step": 45,
-          "pid": "03C69636",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "45 الجهة المفصولة إما يحكم بها العقل أو لا يحكم بها (حصر) (بالاستناد إلى م3)."
-        },
-        {
-          "step": 46,
-          "pid": "747D396E",
-          "depth": 0,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "46 إن حكم بها العقل ثبت ثبوتها الذهني من جهة الحكم واستعمال العقل (بالاستناد إلى م5، ت23)."
-        },
-        {
-          "step": 47,
-          "pid": "03112A6C",
-          "depth": 1,
-          "opening": true,
-          "case_start": true,
-          "synthesis": false,
-          "text": "47 إن لم يحكم بها العقل بقيت صلوحاً غير محصل في الوجود الذهني ولم تكن كلياً منتزعاً محكوماً عليه (وهذا يخالف ت19)."
-        },
-        {
-          "step": 48,
-          "pid": "449535A5",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "48 صلوح العلاقة من حيث صلوحه لا يساوي ثبوتها الحكمي المفصل ومن حيث الحكم عليها يحتاج الفعل العقلي (بالاستناد إلى ت22، ت23، ت24)."
-        },
-        {
-          "step": 49,
-          "pid": "2B37CE91",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "49 إن جُعلت مفصولة عن التعقل حتى في رتبة الصلوح سقط كونها إمكان علاقة في جهة النسبة العقلية (وهذا يخالف ت12، ت3)."
-        },
-        {
-          "step": 50,
-          "pid": "16FC5011",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "50 إن جُعلت مفصولة عن التعقل حتى في رتبة الحكم سقط الحكم بها (وهذا يخالف م5)."
-        },
-        {
-          "step": 51,
-          "pid": "68986946",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "51 فيلزم جهة تقويم عقلية ولا عقلية في الجهة نفسها (وهذا يخالف م1)."
-        },
-        {
-          "step": 52,
-          "pid": "3A0B9F1C",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "52 ففرض 44 باطل بالخلف (بالاستناد إلى الخطوة 44، الخطوة 51)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 46,
+        "branch2_first": 47,
+        "common_step": null,
+        "region_rows": 7,
+        "branch1_rows": 1,
+        "branch2_rows": 6,
+        "max_branch_rows": 6,
+        "max_relative_depth": 1
+      }
     },
     {
       "connection": "31.5",
@@ -416,54 +227,18 @@
       "step": 72,
       "depth": 0,
       "text": "72 الحمل على هذا الخارج إما يطلب ما يخص هذا الخارج أو لا يطلب (حصر) (بالاستناد إلى م3).",
-      "structure": null,
-      "context": [
-        {
-          "step": 72,
-          "pid": "2E15EE9D",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "72 الحمل على هذا الخارج إما يطلب ما يخص هذا الخارج أو لا يطلب (حصر) (بالاستناد إلى م3)."
-        },
-        {
-          "step": 73,
-          "pid": "1A6FBCE0",
-          "depth": 0,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "73 إن طلب ما يخصه ثبت التعين الموردي (بالاستناد إلى ت20)."
-        },
-        {
-          "step": 74,
-          "pid": "4BADADEC",
-          "depth": 1,
-          "opening": true,
-          "case_start": true,
-          "synthesis": false,
-          "text": "74 إن لم يطلب ما يخصه صار حمله على هذا الخارج وحمله على غيره سواء من جهة المعيار (وهذا يخالف م7، ت6)."
-        },
-        {
-          "step": 75,
-          "pid": "60F61AB0",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "75 فيلزم حمل على هذا الخارج ولا حمل على هذا الخارج (وهذا يخالف م1)."
-        },
-        {
-          "step": 76,
-          "pid": "5C6AB79D",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "76 ففرض 71 باطل بالخلف (بالاستناد إلى الخطوة 71، الخطوة 75)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 73,
+        "branch2_first": 74,
+        "common_step": null,
+        "region_rows": 4,
+        "branch1_rows": 1,
+        "branch2_rows": 3,
+        "max_branch_rows": 3,
+        "max_relative_depth": 1
+      }
     },
     {
       "connection": "31.5",
@@ -472,54 +247,18 @@
       "step": 83,
       "depth": 0,
       "text": "83 حينئذ إما يصير المنشأ الموردي كافياً للتعميم أو تصير جهة التقويم كافية للحمل الخارجي (حصر) (بالاستناد إلى م3).",
-      "structure": null,
-      "context": [
-        {
-          "step": 83,
-          "pid": "52486754",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "83 حينئذ إما يصير المنشأ الموردي كافياً للتعميم أو تصير جهة التقويم كافية للحمل الخارجي (حصر) (بالاستناد إلى م3)."
-        },
-        {
-          "step": 84,
-          "pid": "3EB0D669",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "84 كفاية المنشأ للتعميم أبطلها القسم الثاني (بالاستناد إلى الخطوة 12، الخطوة 22)."
-        },
-        {
-          "step": 85,
-          "pid": "211E4C45",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "85 كفاية جهة التقويم للحمل الخارجي تسلب الانتزاع من الخارج لأن الصلوح الصوري لا يعطي منشأ انطباق عيني (وهذا يخالف ت12، م8)."
-        },
-        {
-          "step": 86,
-          "pid": "2260A98B",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "86 ففرض العين من كل جهة يلزم منه سقوط أحد الحدين أو الدور والتسلسل في معيار الحمل والتعميم، ويلزم التسلسل أيضاً لاستحالة تقوم المعيار بنفسه فيفتقر لغيره بلا نهاية (وهذا يخالف م1، م4)."
-        },
-        {
-          "step": 87,
-          "pid": "7154EEFE",
-          "depth": 0,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "87 ففرض 78 باطل بالخلف (بالاستناد إلى الخطوة 78، الخطوة 86)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": true,
+        "branch1_first": 84,
+        "branch2_first": 85,
+        "common_step": 86,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
     },
     {
       "connection": "31.5",
@@ -529,11 +268,11 @@
       "depth": 0,
       "text": "104 الكشف إما من جهة معيار الصدق في الحمل على الخارج أو من جهة تحصيل الصورة الكلية في الذهن (حصر) (بالاستناد إلى ت5، ت21).",
       "structure": {
-        "kind": "same_depth",
+        "kind": "manual_verified",
         "merge": false,
-        "branch1_first": 108,
-        "branch2_first": 109,
-        "common_step": null,
+        "branch1_first": 105,
+        "branch2_first": 106,
+        "common_step": 107,
         "region_rows": 2,
         "branch1_rows": 1,
         "branch2_rows": 1,
@@ -549,7 +288,7 @@
       "depth": 0,
       "text": "107 الحكم البرهاني إما استعمال للنسبة العقلية وشرط الصدق أو جعل للخارج من نفس الحكم (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "same_depth",
+        "kind": "manual_verified",
         "merge": false,
         "branch1_first": 108,
         "branch2_first": 109,
@@ -569,16 +308,16 @@
       "depth": 0,
       "text": "119 كل جزئي مضاف إما يعرف اشتراكه بجهة أو يأتي بجهة جديدة غير متعينة (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "depth_cases",
-        "merge": false,
-        "branch1_first": 127,
-        "branch2_first": 128,
-        "common_step": null,
-        "region_rows": 3,
+        "kind": "manual_verified",
+        "merge": true,
+        "branch1_first": 120,
+        "branch2_first": 121,
+        "common_step": 122,
+        "region_rows": 2,
         "branch1_rows": 1,
-        "branch2_rows": 2,
-        "max_branch_rows": 2,
-        "max_relative_depth": 1
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
       }
     },
     {
@@ -609,11 +348,11 @@
       "depth": 1,
       "text": "80 إن كان من جهة تكرار صور جزئية فالتكرار إما كثرة بلا جهة محفوظة أو كثرة بجهة محفوظة (حصر) (بالاستناد إلى م3).",
       "structure": {
-        "kind": "depth_cases",
-        "merge": true,
-        "branch1_first": 82,
-        "branch2_first": 83,
-        "common_step": 84,
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 81,
+        "branch2_first": 82,
+        "common_step": 83,
         "region_rows": 2,
         "branch1_rows": 1,
         "branch2_rows": 1,
@@ -684,81 +423,18 @@
       "step": 4,
       "depth": 1,
       "text": "4 إن كان مطلق رتبة عقلية أو علية، فإما أن يدخل كل توقف تعقلي أو عللي في الزمان، أو يخصص بعض الرتب دون مخصص (حصر).",
-      "structure": null,
-      "context": [
-        {
-          "step": 4,
-          "pid": "79A37CB9",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "4 إن كان مطلق رتبة عقلية أو علية، فإما أن يدخل كل توقف تعقلي أو عللي في الزمان، أو يخصص بعض الرتب دون مخصص (حصر)."
-        },
-        {
-          "step": 5,
-          "pid": "0FF4C364",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "5 دخول كل توقف تعقلي أو عللي يجعل تقدم العلة من حيث العلية وتقدم المقدمة من حيث التعقل زماناً حقيقياً في محل البحث، مع أن محل البحث جهة السيلان واتصال فعل التحقق (وهذا يخالف م8، م13، ت13)."
-        },
-        {
-          "step": 6,
-          "pid": "3BF8824F",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "6 تخصيص بعض الرتب دون جهة سيلانية يثبت حكم تخصيص بلا جهة (وهذا يخالف م3، م5)."
-        },
-        {
-          "step": 7,
-          "pid": "47ABE644",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": true,
-          "text": "7 إذن مطلق الرتبة ليس محل الزمان الحقيقي في هذا الوصل، والمحل هو الرتبة السيلانية (بالاستناد إلى الخطوة 4، الخطوة 6)."
-        },
-        {
-          "step": 8,
-          "pid": "28ADA92E",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "8 إن كان مقداراً مقيساً فهو الزمان المقيس (بالاستناد إلى ت18)."
-        },
-        {
-          "step": 9,
-          "pid": "29400176",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "9 إن كان قالباً قائماً بنفسه خالف (الوصل ٤) (وهذا يخالف م15)."
-        },
-        {
-          "step": 10,
-          "pid": "1784C4BE",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "10 إن كان ظهوراً تعاقبياً فهو الزمان الظاهر (بالاستناد إلى ت17)."
-        },
-        {
-          "step": 11,
-          "pid": "5B7C5B54",
-          "depth": 1,
-          "opening": false,
-          "case_start": true,
-          "synthesis": false,
-          "text": "11 إن كان لفظاً فلا حكم (وهذا يخالف م3)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": true,
+        "branch1_first": 5,
+        "branch2_first": 6,
+        "common_step": 7,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
     },
     {
       "connection": "34",
@@ -767,126 +443,18 @@
       "step": 59,
       "depth": 1,
       "text": "59 التغاير بجهة الرتبة يثبت رتبة سيلانية غير اتصال فعل التحقق، أو اتصال فعل تحقق بلا رتبة سيلانية (حصر).",
-      "structure": null,
-      "context": [
-        {
-          "step": 59,
-          "pid": "66E8D4E3",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "59 التغاير بجهة الرتبة يثبت رتبة سيلانية غير اتصال فعل التحقق، أو اتصال فعل تحقق بلا رتبة سيلانية (حصر)."
-        },
-        {
-          "step": 60,
-          "pid": "0D3BEAA0",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "60 رتبة سيلانية بلا اتصال فعل تحقق ترجع إلى مطلق الرتبة وقد بطل (بالاستناد إلى الخطوة 7)."
-        },
-        {
-          "step": 61,
-          "pid": "4EA4ADA7",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "61 اتصال فعل تحقق بلا رتبة سيلانية يرفع القبل والبعد القواميين عن السيلان، فيلزم سيلان ولا سيلان في جهة الاتصال (وهذا يخالف م1، ت14، ت20)."
-        },
-        {
-          "step": 62,
-          "pid": "1EA6BBFB",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "62 التغاير بجهة فعل التحقق يجعل الزمان الحقيقي رتبة بلا فعل تحقق أو يجعل السيلان فعل تحقق بلا زمان حقيقي؛ الأول يعود إلى مطلق الرتبة، والثاني يرفع القبل والبعد عن السيلان (وهذا يخالف م1، ت13، ت14)."
-        },
-        {
-          "step": 63,
-          "pid": "7D865DA1",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "63 التغاير بجهة النسبة إما نسبة حكمية منتزعة من طرفين في السيلان، أو نسبة مفصولة، أو آنات متعينة، أو لفظ (حصر)."
-        },
-        {
-          "step": 64,
-          "pid": "26C2D457",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "64 النسبة الحكمية المنتزعة من طرفين في السيلان تثبت التغاير المفهومي وتبقي اتحاد المصداق الرتبي (بالاستناد إلى ت21، ت23)."
-        },
-        {
-          "step": 65,
-          "pid": "1B58C1FC",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "65 النسبة المفصولة بلا منشأ صدق تخالف (وهذا يخالف م9)."
-        },
-        {
-          "step": 66,
-          "pid": "371692C0",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "66 الانات المتعينة المستقلة بطلت في نواة الحركة من الوصل ٢٠ الخطوات 119 الى126"
-        },
-        {
-          "step": 67,
-          "pid": "78089E0C",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "67 اللفظ لا حكم له (وهذا يخالف م3)."
-        },
-        {
-          "step": 68,
-          "pid": "7DA42B71",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "68 التغاير بالمقدار يثبت الزمان المقيس (بالاستناد إلى ت18)."
-        },
-        {
-          "step": 69,
-          "pid": "1E237C46",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "69 التغاير بالقالب يخالف (الوصل ٤) (وهذا يخالف م15)."
-        },
-        {
-          "step": 70,
-          "pid": "52634466",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "70 التغاير بالمفهوم ثابت ولا يثبت تغايراً مصداقياً (وهذا يخالف م18، ت22)."
-        },
-        {
-          "step": 71,
-          "pid": "4543D505",
-          "depth": 1,
-          "opening": false,
-          "case_start": false,
-          "synthesis": false,
-          "text": "71 اللفظ لا حكم له (وهذا يخالف م3)."
-        }
-      ]
+      "structure": {
+        "kind": "manual_verified",
+        "merge": false,
+        "branch1_first": 60,
+        "branch2_first": 61,
+        "common_step": 62,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
     },
     {
       "connection": "35",
@@ -1322,7 +890,7 @@
       "depth": 4,
       "text": "29 ولنفرض بدلا من تحقق الغاية خارجا تحقق نجاح ظهوري (بالاستناد إلى ت13)، فإمّا أن يكون الظهور الموافق حجة على الخارج، أو مجرد طرف معلوم في رتبة الإدراك (حصر) (بالاستناد إلى ت2).",
       "structure": {
-        "kind": "same_depth",
+        "kind": "manual_verified",
         "merge": true,
         "branch1_first": 30,
         "branch2_first": 31,
@@ -1450,24 +1018,24 @@
     }
   ],
   "candidate_count": 29,
-  "structured_count": 15,
-  "unstructured_count": 14,
+  "structured_count": 22,
+  "unstructured_count": 7,
   "structured_by_connection": {
-    "30": 2,
-    "31": 2,
-    "31.5": 4,
+    "30": 3,
+    "31": 3,
+    "31.5": 7,
     "32": 2,
     "33": 0,
-    "34": 0,
+    "34": 2,
     "35": 5
   },
   "unstructured_by_connection": {
-    "30": 1,
-    "31": 1,
-    "31.5": 4,
+    "30": 0,
+    "31": 0,
+    "31.5": 1,
     "32": 0,
     "33": 1,
-    "34": 2,
+    "34": 0,
     "35": 5
   }
 }
