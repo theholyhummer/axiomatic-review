@@ -79,20 +79,24 @@ end C49
 
 namespace C50
 
-def OperationalPolicy := Bool → Bool
-
 theorem operational_use_without_assent :
-    ∃ (policy : OperationalPolicy) (input output : Bool) (assent : Prop),
-      policy input = output ∧ ¬ assent := by
-  exact ⟨fun x => x, true, true, False, rfl, fun h => h⟩
+    ∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
+      m.practicallyUsable ∧ ¬ m.epistemicallyJustified :=
+  WaslFasl.W35FullPremiseRepair.usable_model_with_suspended_justification
 
 theorem practical_use_does_not_entail_warrant :
     ¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification :=
-  WaslFasl.EthicsDerivedConnections.C48.practical_use_does_not_entail_justification
+  WaslFasl.W35FullPremiseRepair.practical_use_does_not_entail_epistemic_justification
 
 theorem practical_success_does_not_entail_truth :
     ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
-  WaslFasl.EthicsDerivedConnections.C48.practical_success_does_not_entail_truth
+  WaslFasl.W35FullPremiseRepair.practical_success_does_not_entail_theoretical_truth
+
+theorem practical_sensory_use_boundary :
+    (∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
+      m.practicallyUsable ∧ ¬ m.epistemicallyJustified) ∧
+    (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
+  ⟨operational_use_without_assent, practical_success_does_not_entail_truth⟩
 
 end C50
 
@@ -113,11 +117,6 @@ theorem empirical_science_instrumental_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   ⟨empirical_model_can_be_usable_without_epistemic_justification,
     empirical_success_does_not_entail_theoretical_truth⟩
-
-theorem instrumental_model_survives_without_assent :
-    ∃ (policy : C50.OperationalPolicy) (input output : Bool) (assent : Prop),
-      policy input = output ∧ ¬ assent :=
-  C50.operational_use_without_assent
 
 end C51
 
@@ -173,46 +172,63 @@ inductive EvidenceRoute
   | mixed
   deriving DecidableEq
 
-structure EvidenceProfile where
-  mediated : Prop
-  hasSensory : Prop
-  hasNonSensoryInference : Prop
-  mediatedHasMaterial :
-    mediated → hasSensory ∨ hasNonSensoryInference
+inductive EvidenceMaterialKind
+  | sensory
+  | nonSensory
+  deriving DecidableEq
 
-def Classifies (p : EvidenceProfile) : EvidenceRoute → Prop
-  | .direct => ¬ p.mediated
-  | .rational =>
-      p.mediated ∧ ¬ p.hasSensory ∧ p.hasNonSensoryInference
-  | .sensory =>
-      p.mediated ∧ p.hasSensory ∧ ¬ p.hasNonSensoryInference
-  | .mixed =>
-      p.mediated ∧ p.hasSensory ∧ p.hasNonSensoryInference
+structure MediatedEvidence where
+  first : EvidenceMaterialKind
+  rest : List EvidenceMaterialKind
+
+def HasSensory (e : MediatedEvidence) : Prop :=
+  e.first = .sensory ∨ .sensory ∈ e.rest
+
+def HasNonSensory (e : MediatedEvidence) : Prop :=
+  e.first = .nonSensory ∨ .nonSensory ∈ e.rest
+
+inductive EvidenceInput
+  | direct
+  | mediated (evidence : MediatedEvidence)
+
+def Classifies : EvidenceInput → EvidenceRoute → Prop
+  | .direct, .direct => True
+  | .direct, _ => False
+  | .mediated _, .direct => False
+  | .mediated e, .rational => ¬ HasSensory e ∧ HasNonSensory e
+  | .mediated e, .sensory => HasSensory e ∧ ¬ HasNonSensory e
+  | .mediated e, .mixed => HasSensory e ∧ HasNonSensory e
+
+theorem mediated_evidence_has_a_material_kind
+    (e : MediatedEvidence) :
+    HasSensory e ∨ HasNonSensory e := by
+  cases h : e.first with
+  | sensory =>
+      exact Or.inl (Or.inl h)
+  | nonSensory =>
+      exact Or.inr (Or.inl h)
+
+theorem mediated_route_is_exhaustively_classified
+    (e : MediatedEvidence) :
+    ∃ r, Classifies (.mediated e) r := by
+  by_cases hs : HasSensory e
+  · by_cases hn : HasNonSensory e
+    · exact ⟨.mixed, hs, hn⟩
+    · exact ⟨.sensory, hs, hn⟩
+  · have hn : HasNonSensory e := by
+      rcases mediated_evidence_has_a_material_kind e with hs' | hn'
+      · exact False.elim (hs hs')
+      · exact hn'
+    exact ⟨.rational, hs, hn⟩
 
 theorem evidence_routes_are_exhaustive
-    (p : EvidenceProfile)
-    (mediatedCut : p.mediated ∨ ¬ p.mediated)
-    (sensoryCut : p.hasSensory ∨ ¬ p.hasSensory)
-    (nonSensoryCut :
-      p.hasNonSensoryInference ∨ ¬ p.hasNonSensoryInference) :
-    ∃ r, Classifies p r := by
-  cases mediatedCut with
-  | inr h =>
-      exact ⟨.direct, h⟩
-  | inl hm =>
-      cases sensoryCut with
-      | inl hs =>
-          cases nonSensoryCut with
-          | inl hn =>
-              exact ⟨.mixed, hm, hs, hn⟩
-          | inr hnn =>
-              exact ⟨.sensory, hm, hs, hnn⟩
-      | inr hns =>
-          have hn : p.hasNonSensoryInference := by
-            rcases p.mediatedHasMaterial hm with hs | hn
-            · exact False.elim (hns hs)
-            · exact hn
-          exact ⟨.rational, hm, hns, hn⟩
+    (input : EvidenceInput) :
+    ∃ r, Classifies input r := by
+  cases input with
+  | direct =>
+      exact ⟨.direct, True.intro⟩
+  | mediated evidence =>
+      exact mediated_route_is_exhaustively_classified evidence
 
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
@@ -265,13 +281,14 @@ end C55
 #print axioms C50.operational_use_without_assent
 #print axioms C50.practical_use_does_not_entail_warrant
 #print axioms C51.sensory_only_basis_cannot_establish_revelatory_knowledge
-#print axioms C51.instrumental_model_survives_without_assent
 #print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary
 #print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
 #print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
 #print axioms C52.same_center_has_no_constitutive_distinguisher
+#print axioms C53.mediated_evidence_has_a_material_kind
+#print axioms C53.mediated_route_is_exhaustively_classified
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
