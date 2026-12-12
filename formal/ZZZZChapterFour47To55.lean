@@ -95,6 +95,16 @@ theorem sense_as_sense_has_no_complete_intellectual_source_role :
     (¬ WaslFasl.W32FullPremiseRepair.SenseAlertsIntellect) :=
   WaslFasl.W32FullPremiseRepair.w32_full_title
 
+theorem sense_as_sense_is_not_sufficient_for_warrant
+    {World Judgment : Type}
+    (frame : SensoryEpistemicFrame World Judgment)
+    (world : World) (judgment : Judgment)
+    (sensePresent : frame.sensory world)
+    (notDiscriminated : ¬ frame.discriminates world judgment) :
+    ¬ SensoryAloneSuffices frame :=
+  sensory_alone_is_not_a_sufficient_source_of_warrant
+    frame world judgment sensePresent notDiscriminated
+
 end C48
 
 namespace C49
@@ -154,27 +164,28 @@ theorem empirical_science_instrumental_boundary :
   ⟨empirical_model_can_be_usable_without_epistemic_justification,
     empirical_success_does_not_entail_theoretical_truth⟩
 
+theorem sensory_material_and_success_are_not_sufficient_for_disclosive_status :
+    (¬ WaslFasl.W35FullPremiseRepair.PracticalEntailsJustification) ∧
+    (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
+  ⟨WaslFasl.W35FullPremiseRepair.practical_use_does_not_entail_epistemic_justification,
+    empirical_success_does_not_entail_theoretical_truth⟩
+
 end C51
 
 namespace C52
 
-/-- The distinguisher belongs to the same subject-domain as the judgment
-center.  The theorem states an individuation condition in that domain; it does
-not promote the distinguisher to a temporally or causally prior ground. -/
-def CenterConstitutiveDistinguisher
+def CenterDistinguisher
     {Center : Type} (P : Center → Prop) (a b : Center) : Prop :=
   P a ∧ ¬ P b
 
-theorem numerical_distinction_requires_center_constitutive_distinguisher
-    {Center : Type} {a b : Center}
-    (different : a ≠ b) :
-    ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
-  have absent : ¬ (fun x : Center => x = a) b := by
-    intro same
-    exact different same.symm
-  exact
+theorem center_distinction_supplies_same_domain_distinguisher
+    {Center : Type} (occurs : Center → Prop) {a b : Center}
+    (present : occurs a) (absent : ¬ occurs b) :
+    ∃ P : Center → Prop, CenterDistinguisher P a b := by
+  obtain ⟨P, hPa, hPb⟩ :=
     WaslFasl.ConnectionsElevenThirteenRepair.specialization_supplies_a_distinguisher
-      (fun x : Center => x = a) rfl absent
+      occurs present absent
+  exact ⟨P, hPa, hPb⟩
 
 def PullbackMarker
     {Center External : Type}
@@ -188,14 +199,13 @@ theorem external_marker_distinguishes_centers_only_through_center_predicate
     {a b : Center}
     (present : marker (bridge a))
     (absent : ¬ marker (bridge b)) :
-    CenterConstitutiveDistinguisher
-      (PullbackMarker bridge marker) a b :=
+    CenterDistinguisher (PullbackMarker bridge marker) a b :=
   ⟨present, absent⟩
 
-theorem same_center_has_no_constitutive_distinguisher
+theorem same_center_has_no_center_distinguisher
     {Center : Type} {a b : Center}
     (same : a = b) :
-    ¬ ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
+    ¬ ∃ P : Center → Prop, CenterDistinguisher P a b := by
   rintro ⟨P, present, absent⟩
   exact absent (same ▸ present)
 
@@ -291,6 +301,7 @@ end C55
 #print axioms C48.sensory_role_is_distinct_from_intellectual_alert
 #print axioms C48.justified_true_appearance_uses_a_prior_probative_reference
 #print axioms C48.sense_as_sense_has_no_complete_intellectual_source_role
+#print axioms C48.sense_as_sense_is_not_sufficient_for_warrant
 #print axioms C49.bare_sensory_datum_does_not_entail_external_referent
 #print axioms C49.independent_material_changes_the_premise_set
 #print axioms C50.operational_use_without_assent
@@ -300,9 +311,10 @@ end C55
 #print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary
-#print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
+#print axioms C51.sensory_material_and_success_are_not_sufficient_for_disclosive_status
+#print axioms C52.center_distinction_supplies_same_domain_distinguisher
 #print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
-#print axioms C52.same_center_has_no_constitutive_distinguisher
+#print axioms C52.same_center_has_no_center_distinguisher
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
