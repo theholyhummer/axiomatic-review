@@ -4,6 +4,7 @@ from copy import copy, deepcopy
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
+ROOT=Path(__file__).resolve().parents[1]
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
@@ -425,7 +426,61 @@ def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.g
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));text_repairs=apply_text_repairs(root);page_guards=apply_page_guards(root);table_page_guards=apply_table_page_breaks(root);before=signature(root);restored=strip_existing(root);tables,headings=chapter_tables(root);report={'range':'proposition-0-through-35','proposition_headings':headings,'proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'page_break_before_divisions':page_guards,'table_page_break_before_divisions':table_page_guards,'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'))
+  text_repairs=apply_text_repairs(root)
+  page_guards=apply_page_guards(root)
+  table_page_guards=apply_table_page_breaks(root)
+  before=signature(root)
+  existing_divisions=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionExhaustiveDivision']
+  existing_branch_proofs=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionDivisionBranchProof']
+  existing_connectors=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionDivisionConnector']
+  body=root.find(W+'body');headings=[];active=False
+  for ch in list(body):
+   if ch.tag!=W+'p':continue
+   label=txt(ch).strip()
+   if active and pstyle(ch)=='Heading1' and label=='الباب الثاني':break
+   q=proposition_number(ch)
+   if q is not None:
+    if q==0 and not active:active=True
+    if active:headings.append(q)
+  if existing_divisions:
+   manifest_path=ROOT/'review/proposition-exhaustive-division-verification.json'
+   manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
+   assert headings==list(range(36)),('proposition heading coverage mismatch',headings)
+   assert len(existing_divisions)==manifest['formatted_count'],(len(existing_divisions),manifest['formatted_count'])
+   assert len(existing_branch_proofs)==2*manifest['formatted_count'],(len(existing_branch_proofs),manifest['formatted_count'])
+   merges=sum(1 for x in manifest['formatted'] if x.get('merge'))
+   assert len(existing_connectors)==manifest['formatted_count']+merges,(len(existing_connectors),manifest['formatted_count'],merges)
+   ids={p.get(PID) for p in root.iter(W+'p') if p.get(PID)}
+   needed={x['pid'] for x in manifest['formatted']}|{x['pid'] for x in manifest['skipped']}|{x['pid'] for x in manifest.get('nested_linear',[])}
+   assert not(needed-ids),('existing division manifest pid missing',sorted(needed-ids))
+   for t in existing_divisions:
+    rr=t.findall(W+'tr');assert len(rr)==1
+    cc=rr[0].findall(W+'tc');assert len(cc)==2
+    for cell in cc:
+     proofs=[x for x in cell.iter(W+'tbl') if cap(x)=='PropositionDivisionBranchProof']
+     assert len(proofs)==1
+   report={k:deepcopy(v) for k,v in manifest.items() if k!='output_sha256'}
+   report['input_mode']='already_divided_verified'
+   report['physical_existing_divisions_verified']=len(existing_divisions)
+   report['physical_existing_branch_proofs_verified']=len(existing_branch_proofs)
+   report['physical_existing_connectors_verified']=len(existing_connectors)
+   report['division_text_repairs']=text_repairs
+   report['division_text_repair_count']=len(text_repairs)
+   report['page_break_before_divisions']=page_guards
+   report['table_page_break_before_divisions']=table_page_guards
+   report['visible_text_and_paraids_preserved']=True
+   after=signature(root)
+   if before!=after:raise AssertionError('visible text or paraId order changed')
+   xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+   with ZipFile(a.output,'w') as out:
+    for info in z.infolist():out.writestr(copy(info),xml if info.filename=='word/document.xml' else z.read(info.filename))
+   with ZipFile(a.output) as zz:assert zz.testzip() is None
+   report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest()
+   a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+   print(json.dumps({k:v for k,v in report.items() if k not in ('formatted','skipped')},ensure_ascii=False))
+   return
+  restored=strip_existing(root);tables,headings=chapter_tables(root);report={'range':'proposition-0-through-35','proposition_headings':headings,'proof_tables':len(tables),'division_text_repairs':text_repairs,'division_text_repair_count':len(text_repairs),'page_break_before_divisions':page_guards,'table_page_break_before_divisions':table_page_guards,'existing_divisions_stripped':restored,'formatted':[],'skipped':[],'input_mode':'raw_rebuild'}
   for unit,t in tables:
    rs=rows(t);width=int(t.find(W+'tblPr/'+W+'tblW').get(W+'w'));cursor=0
    while True:

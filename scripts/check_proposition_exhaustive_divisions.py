@@ -39,11 +39,24 @@ def main():
  assert counts['PropositionDivisionBranchProof']==2*r['formatted_count'],counts
  remaining=json.loads((ROOT/'review/remaining-exhaustive-division-verification.json').read_text(encoding='utf-8'))
  assert counts['ContinuationExhaustiveDivision']==remaining['formatted_count'],(counts,remaining['formatted_count'])
+ def norm_text(s):
+  import unicodedata
+  return ''.join(ch for ch in unicodedata.normalize('NFD',s) if unicodedata.category(ch)!='Mn').translate(str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ؤ':'و','ئ':'ي'}))
+ def ptext(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
  guard=next((p for p in root.iter(W+'p') if p.get(PID)=='2ADEE208'),None)
+ if guard is None:
+  guard=next((p for p in root.iter(W+'p') if 'الانتزاع' in norm_text(ptext(p)) and 'الامكان' in norm_text(ptext(p))),None)
  assert guard is not None
  assert guard.find(W+'pPr/'+W+'pageBreakBefore') is not None
- body=root.find(W+'body')
- target=next((x for x in list(body) if x.tag==W+'tbl' and any(p.get(PID)=='2ADEE208' for p in x.iter(W+'p'))),None)
+ body=root.find(W+'body');children=list(body)
+ outer=guard
+ while outer.getparent() is not body and outer.getparent() is not None:outer=outer.getparent()
+ ai=children.index(outer)
+ target=None
+ for child in children[ai+1:]:
+  if child.tag==W+'tbl' and cap(child) in {'PropositionDivisionConnector','PropositionExhaustiveDivision'}:
+   target=child;break
+  if child.tag==W+'p' and ptext(child).strip():break
  assert target is not None
  ti=body.index(target);assert ti>0
  prev=body[ti-1]
