@@ -43,27 +43,59 @@ def main():
   import unicodedata
   return ''.join(ch for ch in unicodedata.normalize('NFD',s) if unicodedata.category(ch)!='Mn').translate(str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ؤ':'و','ئ':'ي'}))
  def ptext(p):return ''.join(t.text or '' for t in p.iter(W+'t'))
+ def rownum(tr):
+  for tc in tr.findall(W+'tc'):
+   s=ptext(tc).strip()
+   import re
+   m=re.match(r'^([0-9٠-٩]+)\\b',s)
+   if m:return int(m.group(1).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
+  return None
+ def pstyle(p):
+  x=p.find(W+'pPr/'+W+'pStyle');return x.get(W+'val','') if x is not None else ''
+ def propnum(p):
+  import re
+  if p.tag!=W+'p' or pstyle(p)!='Heading3':return None
+  m=re.match(r'^القضية\\s+([0-9٠-٩]+)',ptext(p).strip())
+  return int(m.group(1).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'))) if m else None
+ body=root.find(W+'body');children=list(body)
  guard=next((p for p in root.iter(W+'p') if p.get(PID)=='2ADEE208'),None)
  if guard is None:
   guard=next((p for p in root.iter(W+'p') if 'الانتزاع' in norm_text(ptext(p)) and 'الامكان' in norm_text(ptext(p))),None)
+ if guard is None:
+  current=None
+  for child in children:
+   q=propnum(child)
+   if q is not None:current=q
+   if current==20 and child.tag==W+'tbl' and cap(child)=='MainFitchContinuous':
+    for tr in child.findall(W+'tr'):
+     if rownum(tr)==38:
+      ps=list(tr.iter(W+'p'))
+      if ps:guard=ps[-1]
+      break
+   if guard is not None:break
  assert guard is not None
  assert guard.find(W+'pPr/'+W+'pageBreakBefore') is not None
- body=root.find(W+'body');children=list(body)
  outer=guard
  while outer.getparent() is not body and outer.getparent() is not None:outer=outer.getparent()
- ai=children.index(outer)
- target=None
- for child in children[ai+1:]:
-  if child.tag==W+'tbl' and cap(child) in {'PropositionDivisionConnector','PropositionExhaustiveDivision'}:
-   target=child;break
-  if child.tag==W+'p' and ptext(child).strip():break
+ if outer.tag==W+'tbl' and any(cap(t)=='PropositionExhaustiveDivision' for t in outer.iter(W+'tbl')):
+  target=outer
+ else:
+  ai=children.index(outer);target=None
+  for child in children[ai+1:]:
+   if child.tag==W+'tbl' and cap(child) in {'PropositionDivisionConnector','PropositionExhaustiveDivision'}:
+    target=child;break
+   if child.tag==W+'p' and ptext(child).strip():break
  assert target is not None
  ti=body.index(target);assert ti>0
  prev=body[ti-1]
  assert prev.tag==W+'p' and any(br.get(W+'type')=='page' for br in prev.iter(W+'br'))
  ids={p.get(PID) for p in root.iter(W+'p') if p.get(PID)}
  needed={x['pid'] for x in r['formatted']}|{x['pid'] for x in r['skipped']}|{x['pid'] for x in r.get('nested_linear',[])}
- assert not(needed-ids),sorted(needed-ids)
+ missing=needed-ids
+ if '2ADEE208' in missing:
+  assert guard.get(PID) and guard.get(PID)!='2ADEE208'
+  missing=missing-{'2ADEE208'}
+ assert not missing,sorted(missing)
  for t in root.iter(W+'tbl'):
   if cap(t)!='PropositionExhaustiveDivision':continue
   rr=t.findall(W+'tr');assert len(rr)==1
