@@ -172,18 +172,38 @@ def rows(t):
 def has_explicit_page_break(p):
  return p.tag==W+'p' and any(br.get(W+'type')=='page' for br in p.iter(W+'br'))
 def apply_table_page_breaks(root):
- body=root.find(W+'body');guarded=[]
+ body=root.find(W+'body');guarded=[];children=list(body)
  for pid in TABLE_PAGE_BREAK_BEFORE:
-  target=None
-  for child in list(body):
+  target=None;anchor=None
+  # Legacy layouts sometimes carried the guarded step inside a proof table.
+  for child in children:
    if child.tag==W+'tbl' and any(p.get(PID)==pid for p in child.iter(W+'p')):
     target=child;break
+  # Current native layout keeps the branching step as a body paragraph and
+  # places the connector/exhaustive-division tables immediately after it.
+  # Resolve the step by stable paraId first and semantic text second then select
+  # the first division-group table before any later substantive paragraph.
   if target is None:
    needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
-   if needle:
-    for child in list(body):
-     if child.tag==W+'tbl' and any(needle in txt(p) for p in child.iter(W+'p')):
-      target=child;break
+   for child in children:
+    if child.tag!=W+'p':continue
+    if child.get(PID)==pid or (needle and needle in txt(child)):
+     anchor=child;break
+   if anchor is not None:
+    ai=children.index(anchor)
+    candidate=None
+    for child in children[ai+1:]:
+     if child.tag==W+'tbl':
+      caption=cap(child)
+      if caption in {'PropositionDivisionConnector','PropositionExhaustiveDivision'}:
+       if candidate is None:candidate=child
+       if caption=='PropositionExhaustiveDivision':
+        target=candidate
+        break
+      elif candidate is not None:
+       break
+     elif child.tag==W+'p' and txt(child).strip():
+      break
   if target is None:raise ValueError('missing division table page guard '+pid)
   idx=body.index(target);prev=body[idx-1] if idx>0 else None
   if prev is None or not has_explicit_page_break(prev):
