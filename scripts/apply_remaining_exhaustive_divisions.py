@@ -10,7 +10,7 @@ M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
 PID=W14+'paraId'
 SIDES=('top','left','bottom','right','insideH','insideV')
 DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
-TARGET_CAPS={'MainFitchContinuous','EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'}
+TARGET_CAPS={'EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'}
 SKIP_PIDS=set()
 MANUAL={
  '2615DAB4':(11,14,None),
@@ -227,17 +227,22 @@ def strip_existing(root):
    for off,br in enumerate(out):t.insert(idx+off,br)
    restored+=1
  return restored
+def pstyle(p):
+ x=p.find(W+'pPr/'+W+'pStyle')
+ return x.get(W+'val','') if x is not None else ''
 def target_tables(root):
  body=root.find(W+'body');kids=list(body);start=None;current='';out=[]
  for i,ch in enumerate(kids):
   if ch.tag==W+'p':
-   q=txt(ch).strip();qa=q.translate(DIG)
-   if start is None and re.fullmatch(r'القضية\s+20',qa):start=i
-   if start is not None and q and re.match(r'^(?:الباب|القضية|قضية|الوصل)\b',q):current=q
+   q=txt(ch).strip()
+   if start is None and pstyle(ch)=='Heading1' and q=='الباب الثاني':
+    start=i;current=q;continue
+   if start is not None and q and pstyle(ch).startswith('Heading'):
+    current=q
    continue
   if start is not None and i>=start and ch.tag==W+'tbl' and cap(ch) in TARGET_CAPS:
    out.append((current,ch))
- if start is None:raise ValueError('proposition 20 start not found')
+ if start is None:raise ValueError('post-proposition boundary الباب الثاني not found')
  return out
 def signature(root):return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 def main():
@@ -245,7 +250,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);ap.add_argument('--proposition-report',type=Path,required=True);a=ap.parse_args()
  SKIP_PIDS={x['pid'] for x in json.loads(a.proposition_report.read_text(encoding='utf-8'))['formatted']}
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));before=signature(root);restored=strip_existing(root);tables=target_tables(root);report={'range':'proposition-20-through-end-of-book','proof_tables':len(tables),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'));before=signature(root);restored=strip_existing(root);tables=target_tables(root);report={'range':'after-proposition-35-through-end-of-book','proof_tables':len(tables),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
   for section,t in tables:
    rs=rows(t);tw=t.find(W+'tblPr/'+W+'tblW');width=int(tw.get(W+'w')) if tw is not None and (tw.get(W+'w') or '').isdigit() else 9000;cursor=0
    while True:

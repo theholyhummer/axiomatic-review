@@ -1,4 +1,4 @@
-name: Apply exhaustive divisions from proposition 20 through end of book
+name: Apply exhaustive divisions after proposition 35 through end of book
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
       - '.github/workflows/apply-remaining-exhaustive-divisions.yml'
   workflow_dispatch:
 concurrency:
-  group: remaining-exhaustive-divisions-main
+  group: post-proposition-exhaustive-divisions-main
   cancel-in-progress: true
 permissions:
   contents: write
@@ -48,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-lxml libreoffice-writer poppler-utils fonts-noto-core
-      - name: Apply divisions through end of book
+      - name: Apply divisions after proposition 35 through end of book
         shell: bash
         run: |
           set -euo pipefail
@@ -80,7 +80,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edits/r2-reviewed.docx formal/verification.txt review/remaining-exhaustive-division-verification.json review/remaining-exhaustive-word.sha256.txt
           if ! git diff --cached --quiet; then
-            git commit -m "[division-layout] Extend verified exhaustive divisions through end of book"
+            git commit -m "[division-layout] Apply verified divisions after proposition 35 through end of book"
             if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
             git push origin HEAD:refs/heads/main
           fi
