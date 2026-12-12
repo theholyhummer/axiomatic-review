@@ -307,6 +307,7 @@ def main():
                 payload=xml if info.filename==DOC else fnxml if info.filename==FN else z.read(info.filename)
                 out.writestr(copy(info),payload)
     with ZipFile(a.output) as z:assert z.testzip() is None
+    assert signal_records==[] and signal_scope_rows==[]
     result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
