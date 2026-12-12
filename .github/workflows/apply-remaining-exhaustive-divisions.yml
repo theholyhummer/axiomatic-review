@@ -64,7 +64,7 @@ jobs:
           python3 scripts/check_remaining_exhaustive_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json
           python3 scripts/check_first_twenty_wasl_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --repo .
           python3 scripts/check_wasl_15_30_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --out review/wasl-15-30-exhaustive-division-verification.json --repo .
-          sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/remaining-exhaustive-word.sha256.txt review/wasl-15-30-exhaustive-division-verification.json review/division-render-safety-verification.json
+          sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/remaining-exhaustive-word.sha256.txt
       - name: Render full Word to PDF
         shell: bash
         run: |
