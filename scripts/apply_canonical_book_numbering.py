@@ -551,9 +551,10 @@ def main():
             add(loc,a0,b0,repl,"graph-reference:theorem-to-connection")
             continue
         if kind=="corollary" and tk=="connection7_corollary":
-            suffix=")" if raw.rstrip().endswith(")") else ""
-            repl=f"لازمة {ar(new)} من الوصل {ar(series_maps['connection']['7'])}{suffix}"
-            add(loc,a0,b0,repl,"graph-reference:corollary-qualified")
+            # The corollary label is already local to its explicit connection
+            # qualifier.  Rewriting the qualifier is owned by the ordinary
+            # connection-reference pass; expanding the local label here would
+            # duplicate the qualifier and redirect the citation.
             continue
         # Major named units retain section qualifiers and surrounding
         # syntax. Match the original unit label itself rather than the last
