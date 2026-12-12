@@ -297,8 +297,17 @@ def primary_heading(paragraph):
     patterns = MAIN_HEADINGS if paragraph["style"] in STYLES else UNSTYLED_HEADINGS
     for kind, pattern in patterns.items():
         match = pattern.match(folded)
-        if match:
-            return kind, clean_label(match.groupdict().get("label"))
+        if not match:
+            continue
+        if kind == "connection" and paragraph["style"] in STYLES:
+            # A major connection heading is the standalone unit label.  Local
+            # analytic headings such as "الوصل ٣ (عدم الاستلزام): ..." may
+            # use Heading3 for visual hierarchy but remain inside the current
+            # proof and must never enter the global connection series.
+            tail = folded[match.end():].strip()
+            if re.sub(r"[:؛،.,؛)\]—–-]+", "", tail).strip():
+                continue
+        return kind, clean_label(match.groupdict().get("label"))
     return None
 
 

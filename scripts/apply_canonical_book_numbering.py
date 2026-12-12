@@ -259,9 +259,20 @@ def main():
         for pat in legacy_scan_patterns
     )
 
-    connection_count=len(set(section_new[s["start"]] for s in sections if s["kind"]=="connection"))
-    assert connection_count>=55,("canonical connection series incomplete",connection_count)
-    expected_counts={"preliminary":7,"proposition":36,"connection":connection_count,"paradox":6,"dialectical_obligation":13}
+    connection_sections=[s for s in sections if s["kind"]=="connection"]
+    connection_count=len(set(section_new[s["start"]] for s in connection_sections))
+    assert connection_count==56,(
+        "canonical connection series must contain exactly connections 0 through 55",
+        connection_count,
+        [(s.get("start"),s.get("label"),s.get("heading")) for s in connection_sections],
+    )
+    integer_connection_labels=[str(s.get("label")) for s in connection_sections]
+    if integer_connection_labels and all(re.fullmatch(r"\d+",x) for x in integer_connection_labels):
+        assert integer_connection_labels==list(map(str,range(56))),(
+            "already-integer connection declarations are not the canonical 0 through 55 series",
+            integer_connection_labels,
+        )
+    expected_counts={"preliminary":7,"proposition":36,"connection":56,"paradox":6,"dialectical_obligation":13}
     canonical_sequences={}
     for k,n in expected_counts.items():
         actual=len(set(section_new[s["start"]] for s in sections if s["kind"]==k))
