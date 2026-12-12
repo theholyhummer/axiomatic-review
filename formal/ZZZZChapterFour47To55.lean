@@ -195,53 +195,100 @@ inductive EvidenceRoute
   | mixed
   deriving DecidableEq
 
-structure EvidenceProfile where
-  hasSensory : Prop
-  hasNonSensoryInference : Prop
+inductive EvidenceMaterialKind
+  | sensory
+  | nonSensory
+  deriving DecidableEq
 
-def Mediated (p : EvidenceProfile) : Prop :=
-  p.hasSensory ∨ p.hasNonSensoryInference
+structure MediatedEvidence where
+  first : EvidenceMaterialKind
+  rest : List EvidenceMaterialKind
 
-def Classifies (p : EvidenceProfile) : EvidenceRoute → Prop
-  | .direct => ¬ Mediated p
-  | .rational =>
-      ¬ p.hasSensory ∧ p.hasNonSensoryInference
-  | .sensory =>
-      p.hasSensory ∧ ¬ p.hasNonSensoryInference
-  | .mixed =>
-      p.hasSensory ∧ p.hasNonSensoryInference
+def listHasSensory : List EvidenceMaterialKind → Bool
+  | [] => false
+  | .sensory :: _ => true
+  | .nonSensory :: xs => listHasSensory xs
+
+def listHasNonSensory : List EvidenceMaterialKind → Bool
+  | [] => false
+  | .nonSensory :: _ => true
+  | .sensory :: xs => listHasNonSensory xs
+
+def hasSensory (e : MediatedEvidence) : Bool :=
+  match e.first with
+  | .sensory => true
+  | .nonSensory => listHasSensory e.rest
+
+def hasNonSensory (e : MediatedEvidence) : Bool :=
+  match e.first with
+  | .nonSensory => true
+  | .sensory => listHasNonSensory e.rest
+
+inductive EvidenceInput
+  | direct
+  | mediated (evidence : MediatedEvidence)
+
+def Classifies : EvidenceInput → EvidenceRoute → Prop
+  | .direct, .direct => True
+  | .direct, _ => False
+  | .mediated _, .direct => False
+  | .mediated e, .rational =>
+      hasSensory e = false ∧ hasNonSensory e = true
+  | .mediated e, .sensory =>
+      hasSensory e = true ∧ hasNonSensory e = false
+  | .mediated e, .mixed =>
+      hasSensory e = true ∧ hasNonSensory e = true
+
+theorem mediated_evidence_has_a_material_kind
+    (e : MediatedEvidence) :
+    hasSensory e = true ∨ hasNonSensory e = true := by
+  cases h : e.first with
+  | sensory =>
+      left
+      unfold hasSensory
+      rw [h]
+  | nonSensory =>
+      right
+      unfold hasNonSensory
+      rw [h]
+
+theorem mediated_route_is_exhaustively_classified
+    (e : MediatedEvidence) :
+    ∃ r, Classifies (.mediated e) r := by
+  cases hs : hasSensory e with
+  | false =>
+      have hn : hasNonSensory e = true := by
+        rcases mediated_evidence_has_a_material_kind e with hst | hnt
+        · exact False.elim (Bool.noConfusion (hs.symm.trans hst))
+        · exact hnt
+      exact ⟨.rational, hs, hn⟩
+  | true =>
+      cases hn : hasNonSensory e with
+      | false =>
+          exact ⟨.sensory, hs, hn⟩
+      | true =>
+          exact ⟨.mixed, hs, hn⟩
 
 theorem evidence_routes_are_exhaustive
-    (p : EvidenceProfile)
-    (sensoryCut : p.hasSensory ∨ ¬ p.hasSensory)
-    (nonSensoryCut :
-      p.hasNonSensoryInference ∨ ¬ p.hasNonSensoryInference) :
-    ∃ r, Classifies p r := by
-  cases sensoryCut with
-  | inl hs =>
-      cases nonSensoryCut with
-      | inl hn =>
-          exact ⟨.mixed, hs, hn⟩
-      | inr hnn =>
-          exact ⟨.sensory, hs, hnn⟩
-  | inr hns =>
-      cases nonSensoryCut with
-      | inl hn =>
-          exact ⟨.rational, hns, hn⟩
-      | inr hnn =>
-          exact ⟨.direct, by
-            intro mediated
-            cases mediated with
-            | inl hs => exact hns hs
-            | inr hn => exact hnn hn⟩
+    (input : EvidenceInput) :
+    ∃ r, Classifies input r := by
+  cases input with
+  | direct =>
+      exact ⟨.direct, True.intro⟩
+  | mediated evidence =>
+      exact mediated_route_is_exhaustively_classified evidence
 
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
   cases r with
-  | direct => exact Or.inl rfl
-  | rational => exact Or.inr (Or.inl rfl)
-  | sensory => exact Or.inr (Or.inr (Or.inl rfl))
-  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
+  | direct =>
+      exact Or.inl rfl
+  | rational =>
+      exact Or.inr (Or.inl rfl)
+  | sensory =>
+      exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed =>
+      exact Or.inr (Or.inr (Or.inr rfl))
 
 end C53
 
