@@ -64,15 +64,13 @@ def IndependentReligiousSourcehood {R : Type u} {N : Type v}
 theorem normative_shape_exhaustive
     {R : Type u} {N : Type v} (s : ProofState R N) :
     Bare s ∨ NonBare s := by
-  cases hShape : s.normative with
-  | nil =>
-      apply Or.inl
-      change s.normative = []
-      exact hShape
-  | cons n ns =>
-      apply Or.inr
-      change ∃ n' ns', s.normative = n' :: ns'
-      exact ⟨n, ns, hShape⟩
+  cases s with
+  | mk religious normative =>
+      cases normative with
+      | nil =>
+          exact Or.inl rfl
+      | cons n ns =>
+          exact Or.inr ⟨n, ns, rfl⟩
 
 theorem normative_shape_disjoint
     {R : Type u} {N : Type v} (s : ProofState R N) :
