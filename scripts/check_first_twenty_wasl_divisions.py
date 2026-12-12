@@ -83,8 +83,19 @@ def main():
     else:
         expected={k:len(formatted&pids[k])+preserved_unmanaged[k] for k in got}
     assert got==expected,(got,expected,preserved_unmanaged,report_covers_all)
-    unresolved=[pid for pid in MANUAL_REQUIRED
-                if pid not in formatted and skipped.get(pid,{}).get('reason')!='page_unsafe_parallel_branch_kept_linear']
+    existing_division_pids=set()
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='ContinuationExhaustiveDivision':
+            continue
+        existing_division_pids.update(
+            p.get(PID) for p in t.iter(W+'p') if p.get(PID)
+        )
+    unresolved=[
+        pid for pid in MANUAL_REQUIRED
+        if pid not in formatted
+        and pid not in existing_division_pids
+        and skipped.get(pid,{}).get('reason')!='page_unsafe_parallel_branch_kept_linear'
+    ]
     assert not unresolved,sorted(unresolved)
     print(json.dumps({
         'status':'ok',
@@ -94,7 +105,12 @@ def main():
         'preserved_unmanaged_divisions':preserved_unmanaged,
         'report_covers_all_continuation_geometry':report_covers_all,
         'first_twenty_divisions':sum(got.values()),
-        'page_safe_manual_linear':sum(pid not in formatted for pid in MANUAL_REQUIRED)
+        'manual_candidates_formatted':sum(pid in formatted for pid in MANUAL_REQUIRED),
+        'manual_candidates_preserved_existing':sum(pid in existing_division_pids and pid not in formatted for pid in MANUAL_REQUIRED),
+        'page_safe_manual_linear':sum(
+            pid not in formatted and pid not in existing_division_pids
+            for pid in MANUAL_REQUIRED
+        )
     },ensure_ascii=False))
 
 if __name__=='__main__':
