@@ -50,7 +50,7 @@ jobs:
       - name: Install Word dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-lxml libreoffice-writer poppler-utils fonts-noto-core
+          sudo apt-get install -y python3-lxml python3-pil libreoffice-writer poppler-utils fonts-noto-core
       - name: Apply divisions after proposition 35 through end of book
         shell: bash
         run: |
