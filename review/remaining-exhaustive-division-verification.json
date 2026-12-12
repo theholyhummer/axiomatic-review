@@ -1,7 +1,14 @@
 {
   "range": "after-proposition-35-through-end-of-book",
-  "proof_tables": 508,
-  "existing_divisions_stripped": 138,
+  "proof_tables": 507,
+  "empty_fitch_shells_removed": [
+    {
+      "caption": "ChapterTwoHalfFitch",
+      "rows": 198
+    }
+  ],
+  "empty_fitch_shell_rows_removed": 198,
+  "existing_divisions_stripped": 133,
   "formatted": [
     {
       "section": "لا يمكن لشرط الإمكان الترنسندنتالي أن يحتفظ بقبليته الخالصة إذا كانت صلاحيته الموضوعية متوقفة على ممارسته الفعلية في التجربة.",
@@ -7466,5 +7473,5 @@
     "WaslFitchTwentyToThirtyFive": 22
   },
   "visible_text_and_paraids_preserved": true,
-  "output_sha256": "a4240aa405170757308a304ce7a938704cbe54bb89bd46933bbdecc7aa6abc1a"
+  "output_sha256": "3cfaaf8f606e7507c3248df41fcbc26522bd02c127d4e1ad1a39762893c2c6e1"
 }
