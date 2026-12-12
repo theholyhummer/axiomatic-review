@@ -861,6 +861,53 @@ theorem immediate_actual_occurrence_does_not_entail_other_bearer :
     occurrenceTaking (occurrenceReport true)
     direct_taking_presents_actual_occurrence rfl
 
+/-- The target of immediate presence is now the concrete bearer itself.
+The same taking, target, and two actual judgment occurrences are fixed.
+Only the ownership of the source occurrence changes. -/
+def ImmediateActualBearer {M R Center : Type}
+    (g : Grounds M R) (owner : Report M R → Center)
+    (t : Taking (Report M R) Center R) (target : Center) : Prop :=
+  t.respect = t.act.respect ∧
+  t.presentation = .isolated target ∧
+  AppearsInTaking t target ∧
+  TruthJudgment g t.act ∧
+  (∃ j, TruthJudgment g j ∧ owner j = target)
+
+def fixedBearerTaking : Taking (Report Unit Bool) Bool Bool :=
+  { act := occurrenceReport false
+    respect := false
+    presentation := .isolated true }
+
+def joinedBearer (_ : Report Unit Bool) : Bool := true
+
+def separatedBearer (j : Report Unit Bool) : Bool := j.respect
+
+theorem same_actual_center_is_directly_present_under_both_assignments :
+    ImmediateActualBearer occurrenceGrounds joinedBearer fixedBearerTaking true ∧
+    ImmediateActualBearer occurrenceGrounds separatedBearer fixedBearerTaking true := by
+  have source := (occurrence_report_realizes_full_prior_semantics false).1
+  have target := (occurrence_report_realizes_full_prior_semantics true).1
+  exact ⟨⟨rfl, rfl, Or.inl rfl, source, occurrenceReport true, target, rfl⟩,
+    ⟨rfl, rfl, Or.inl rfl, source, occurrenceReport true, target, rfl⟩⟩
+
+theorem fixed_direct_actual_center_has_undetermined_numerical_otherness :
+    ImmediateActualBearer occurrenceGrounds joinedBearer fixedBearerTaking true ∧
+    ImmediateActualBearer occurrenceGrounds separatedBearer fixedBearerTaking true ∧
+    joinedBearer fixedBearerTaking.act = true ∧
+    separatedBearer fixedBearerTaking.act ≠ true := by
+  have h := same_actual_center_is_directly_present_under_both_assignments
+  exact ⟨h.1, h.2, rfl, fun e => Bool.noConfusion e⟩
+
+theorem immediate_actual_center_alone_does_not_entail_otherness :
+    ¬ (∀ (M R Center : Type) (g : Grounds M R)
+      (owner : Report M R → Center)
+      (t : Taking (Report M R) Center R) (target : Center),
+      ImmediateActualBearer g owner t target → owner t.act ≠ target) := by
+  intro entails
+  have h := fixed_direct_actual_center_has_undetermined_numerical_otherness
+  exact (entails Unit Bool Bool occurrenceGrounds joinedBearer
+    fixedBearerTaking true h.1) h.2.2.1
+
 end C54
 
 namespace C55
@@ -972,5 +1019,9 @@ end C55
 #print axioms C54.two_actual_occurrences_are_distinct
 #print axioms C54.same_direct_actual_occurrence_allows_both_bearer_assignments
 #print axioms C54.immediate_actual_occurrence_does_not_entail_other_bearer
+
+#print axioms C54.same_actual_center_is_directly_present_under_both_assignments
+#print axioms C54.fixed_direct_actual_center_has_undetermined_numerical_otherness
+#print axioms C54.immediate_actual_center_alone_does_not_entail_otherness
 
 end WaslFasl.ChapterFour47To55
