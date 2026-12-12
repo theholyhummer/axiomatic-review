@@ -1,9 +1,9 @@
 {
   "status": "verified",
-  "word_sha256": "1a56e93734d1c5813494401e94f646fa36ee3266fb0bcf6de373267ef0afad03",
-  "word_bytes": 24128788,
+  "word_sha256": "7e12eb7157e4ffb28db5181065f6c433046a4598d0c0d9b38386170d8699c196",
+  "word_bytes": 24134390,
   "ethics": {
-    "status": "verified_exact_scope_ethics_connections",
+    "status": "verified_derived_ethics_connections",
     "connections": [
       47,
       48,
@@ -17,11 +17,80 @@
     ],
     "connection_count": 9,
     "proof_steps": 74,
-    "standalone_signals": [],
+    "materials": 23,
+    "definitions": 29,
+    "objections": 18,
+    "preserved_claims": 9,
+    "standalone_signals": [
+      {
+        "id": "religious-sourcehood",
+        "status": "proved_with_formal_exhaustive_partition_and_native_word_division",
+        "proof_steps": 26,
+        "definitions": 13,
+        "objections": 8,
+        "axioms": 0,
+        "exhaustive_division_verified": true,
+        "coverage_steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "branch_a_steps": [
+          12,
+          13
+        ],
+        "branch_b_steps": [
+          14,
+          15,
+          16
+        ],
+        "reconvergence_steps": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "native_word_divisions": 1,
+        "native_word_connectors": 2
+      }
+    ],
     "fitch_scopes": 11,
+    "fitch_rows": 31,
+    "fitch_tables": 10,
+    "objection_bold_paragraphs": 0,
+    "guidance_complete": true,
+    "dynamic_guidance_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ethics_native_footnotes": 0,
     "chapter_axioms": 0,
     "foundation_mode": "actual_word_connections_47_55_only_no_legacy_claim_layer",
     "legacy_reference_hits": 0,
+    "original_claim_blockers": [],
+    "book_facing_blockers": [],
+    "proof_audit_blockers": [],
     "records": [
       {
         "connection": 47,
@@ -78,7 +147,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "1a56e93734d1c5813494401e94f646fa36ee3266fb0bcf6de373267ef0afad03"
+    "sha256": "7e12eb7157e4ffb28db5181065f6c433046a4598d0c0d9b38386170d8699c196"
   },
   "formal_scope": {
     "status": "verified",
@@ -93,14 +162,14 @@
       54,
       55
     ],
-    "standalone_signals": [],
-    "scope_lines": 36,
-    "mapped_para_ids": 216,
-    "declarations_checked": 32,
+    "standalone_signals": [
+      "religious-sourcehood"
+    ],
+    "scope_lines": 40,
+    "mapped_para_ids": 281,
+    "declarations_checked": 46,
     "chapter_axioms": 0,
-    "semantic_basis": "actual Word connections 47 through 55 only at exact local proved strength",
-    "open_connections": {},
-    "doctrine_status": "current Chapter Four Word scope is exactly 47 through 55 with no standalone injected signal"
+    "semantic_basis": "actual Word connections 47 through 55 at exact local strength plus one standalone ethics signal with proved exhaustive partition"
   },
   "claim_status_model": "actual Word scope is exactly visible connections 47 through 55; legacy merged claim numbers are review history only and are excluded from the book-facing generator",
   "chapter_axioms": 0,
