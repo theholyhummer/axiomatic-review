@@ -21,7 +21,7 @@
     "29",
     "30"
   ],
-  "division_count": 17,
+  "division_count": 40,
   "per_connection": [
     {
       "connection": "15",
@@ -66,10 +66,8 @@
     },
     {
       "connection": "21.5",
-      "divisions": 0,
-      "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 1
-      }
+      "divisions": 1,
+      "linear_candidates_by_reason": {}
     },
     {
       "connection": "22",
@@ -97,42 +95,37 @@
     },
     {
       "connection": "26",
-      "divisions": 2,
+      "divisions": 6,
       "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 8,
-        "page_unsafe_parallel_branch_kept_linear": 3,
-        "nested_inside_half_page_branch_kept_linear": 1
-      }
-    },
-    {
-      "connection": "27",
-      "divisions": 2,
-      "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 1
-      }
-    },
-    {
-      "connection": "27.5",
-      "divisions": 3,
-      "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 10,
-        "nested_inside_half_page_branch_kept_linear": 3,
-        "page_unsafe_parallel_branch_kept_linear": 5
-      }
-    },
-    {
-      "connection": "28",
-      "divisions": 4,
-      "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 4,
+        "nested_inside_half_page_branch_kept_linear": 6,
+        "no_verified_two_branch_geometry": 1,
         "page_unsafe_parallel_branch_kept_linear": 1
       }
     },
     {
-      "connection": "29",
-      "divisions": 0,
+      "connection": "27",
+      "divisions": 3,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "27.5",
+      "divisions": 13,
       "linear_candidates_by_reason": {
-        "no_verified_two_branch_geometry": 4
+        "nested_inside_half_page_branch_kept_linear": 8
+      }
+    },
+    {
+      "connection": "28",
+      "divisions": 8,
+      "linear_candidates_by_reason": {
+        "nested_inside_half_page_branch_kept_linear": 1
+      }
+    },
+    {
+      "connection": "29",
+      "divisions": 3,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
       }
     },
     {
