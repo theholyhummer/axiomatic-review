@@ -295,6 +295,8 @@ def main():
         forbidden_proof_stamps=('فثبت','فيثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','نثبت الان','نثبت الآن','ويثبت بذلك','وبذلك','وعليه','وبالمثل','النتيجة الاقوى','النتيجة الأقوى')
         proof_text=' '.join(row['text'] for c in all_connections for row in c.get('proof',[]))
         assert not any(x in proof_text for x in forbidden_proof_stamps),('formulaic proof stamp returned',[x for x in forbidden_proof_stamps if x in proof_text])
+        forbidden_work_state=('يحتاج برهان','يحتاج اثبات','يحتاج إثبات','يحتاج انتقالا مستقلا','يحتاج انتقالًا مستقلا','محتاجين مادة','يبقى مفتوح','بقي مفتوح','غير محسوم','غير مغلق','لم يثبت بعد','سيثبت','سيبرهن','سنبرهن','لم يستوف')
+        assert not any(x in proof_text for x in forbidden_work_state),('review work-state language leaked into proof',[x for x in forbidden_work_state if x in proof_text])
         q57=next(q for c in all_connections if c['number']==49 for q in c['preserved_claims'] if q['number']==57)
         assert '٥٤' not in q57.get('note',''),q57.get('note')
         c52=next(c for c in all_connections if c['number']==52)
