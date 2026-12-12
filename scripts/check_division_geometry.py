@@ -18,15 +18,16 @@ def main():
  assert all(x.get('region_rows',0)<=limit for x in r['formatted'])
  with ZipFile(a.word) as z:
   assert z.testzip() is None;root=E.fromstring(z.read('word/document.xml'))
- names=('QabliFitch','QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof','PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof')
+ names=('QabliFitch','QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof','PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','EthicsSignalExhaustiveDivision','EthicsSignalDivisionConnector')
  counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in names}
  qn=q['formatted_count'];pn=p['formatted_count'];pm=sum(1 for x in p['formatted'] if x['merge']);rn=r['formatted_count'];rm=sum(1 for x in r['formatted'] if x['merge'])
  assert counts['QabliFitch']==q['qabli_tables'],counts
  assert counts['QabliExhaustiveDivision']==qn and counts['QabliDivisionConnector']==2*qn and counts['QabliDivisionBranchProof']==2*qn,counts
  assert counts['PropositionExhaustiveDivision']==pn and counts['PropositionDivisionConnector']==pn+pm and counts['PropositionDivisionBranchProof']==2*pn,counts
  assert counts['ContinuationExhaustiveDivision']==rn and counts['ContinuationDivisionConnector']==rn+rm and counts['ContinuationDivisionBranchProof']==2*rn,counts
+ assert counts['EthicsSignalExhaustiveDivision']==1 and counts['EthicsSignalDivisionConnector']==2,counts
  ids={x.get(PID) for x in root.iter(W+'p') if x.get(PID)}
  needed={x['pid'] for x in q['formatted']}|{x['pid'] for x in p['formatted']}|{x['pid'] for x in p.get('skipped',[])}|{x['pid'] for x in r['formatted']}|{x['pid'] for x in r['skipped']}
  assert not(needed-ids),sorted(needed-ids)
- print(json.dumps({'status':'ok','qabli_divisions':qn,'proposition_divisions':pn,'continuation_divisions':rn,'page_safe_linear':r.get('page_safe_linear_count',0),'total_divisions':qn+pn+rn,'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
+ print(json.dumps({'status':'ok','qabli_divisions':qn,'proposition_divisions':pn,'continuation_divisions':rn,'page_safe_linear':r.get('page_safe_linear_count',0),'standalone_ethics_signal_divisions':1,'total_divisions':qn+pn+rn+1,'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
 if __name__=='__main__':main()

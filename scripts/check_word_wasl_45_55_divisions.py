@@ -22,9 +22,12 @@ def main():
  available=[n for n in nums if 45<=n<=55]
  assert available==list(range(45,56)),available
  assert not any(cap(t)=='EthicsRootExhaustiveDivision' for t in root.iter(W+'tbl'))
+ sig_div=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalExhaustiveDivision');sig_conn=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalDivisionConnector')
+ assert (sig_div,sig_conn)==(1,2),(sig_div,sig_conn)
+ assert ar.get('standalone_signal_divisions')==1 and ar.get('standalone_signal_connectors')==2,ar
  out={'status':'verified_word_connections_45_through_55','boundary_source':'actual Word Heading3 connection titles',
   'requested_connections':list(range(45,56)),'available_word_connections':available,'missing_requested_connections':[],
-  'new_ethics_root_divisions':0,'policy':'no proved binary root split in rebuilt 47-55; multiway classifications remain linear',
+  'new_ethics_root_divisions':0,'standalone_signal_divisions':sig_div,'standalone_signal_connectors':sig_conn,'policy':'connection roots remain unsplit; the standalone signal has one proved exhaustive two-branch division',
   'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest()}
  a.out.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':main()
