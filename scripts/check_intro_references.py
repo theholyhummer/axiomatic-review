@@ -101,11 +101,17 @@ def check(docx:Path,report:Path):
     source_by_id={r['id']:r.get('source','') for r in current['records']}
     assert set(source_by_id)=={r['id'] for r in plan['records']}
     legacy=load_legacy_reference_map()
+    assert legacy.get('source_commit')=='eef8ba04018fc91efffd45a73b396568b81dc9f2'
     expected={}
     for r in plan['records']:
+        # merge_old_and_current canonicalizes the historical source exactly
+        # once through book-renumbering-legacy-map.json.  The merged text is
+        # therefore already in canonical integer space here.  Applying the
+        # historical series map again would corrupt canonical labels
+        # (for example 22 -> 31).
         merged,_=merge_old_and_current(source_by_id[r['id']],r.get('text',''))
         final_text=FULL.get(r['id'],merged)
-        expected[r['id']]=canonicalize_expected_references(references(final_text),legacy)
+        expected[r['id']]=canonicalize_actual_references(references(final_text))
     with ZipFile(docx) as z:root=ET.fromstring(z.read(DOC))
     actual={}
     for p in root.iter(W+'p'):
@@ -125,7 +131,7 @@ def check(docx:Path,report:Path):
       'reference_bearing_paragraphs':sum(bool(v) for v in expected.values()),
       'reference_atoms':sum(sum(v.values()) for v in expected.values()),
       'missing_para_ids':missing,'mismatches':mismatches,
-      'basis':'historical reviewed introduction plan projected once through immutable legacy-to-canonical map; actual Word references are already canonical and are never second-pass renumbered'}
+      'basis':'historical source projected exactly once inside merge_old_and_current through the immutable legacy-to-canonical map; checker and actual Word then remain in canonical label space'}
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
