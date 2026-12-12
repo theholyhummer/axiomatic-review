@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   actions: write
+# serialize ethics rebuild behind any active Word writer
 concurrency:
   group: axiomatic-review-word-main
   cancel-in-progress: false
