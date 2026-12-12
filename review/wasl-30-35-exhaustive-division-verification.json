@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "range": "connections-30-through-35-including-31.5",
-  "connections": [
+  "range": "canonical-connections-40-through-46-formerly-legacy-30-through-35",
+  "legacy_connections": [
     "30",
     "31",
     "31.5",
@@ -10,10 +10,20 @@
     "34",
     "35"
   ],
+  "canonical_connections": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
   "division_count": 17,
   "per_connection": [
     {
-      "connection": "30",
+      "legacy_connection": "30",
+      "canonical_connection": 40,
       "divisions": 3,
       "formatted_pids": [
         "0DD1A450",
@@ -22,7 +32,8 @@
       ]
     },
     {
-      "connection": "31",
+      "legacy_connection": "31",
+      "canonical_connection": 41,
       "divisions": 3,
       "formatted_pids": [
         "34517200",
@@ -31,7 +42,8 @@
       ]
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "divisions": 7,
       "formatted_pids": [
         "03C69636",
@@ -44,19 +56,22 @@
       ]
     },
     {
-      "connection": "32",
+      "legacy_connection": "32",
+      "canonical_connection": 43,
       "divisions": 1,
       "formatted_pids": [
         "1EE78980"
       ]
     },
     {
-      "connection": "33",
+      "legacy_connection": "33",
+      "canonical_connection": 44,
       "divisions": 0,
       "formatted_pids": []
     },
     {
-      "connection": "34",
+      "legacy_connection": "34",
+      "canonical_connection": 45,
       "divisions": 2,
       "formatted_pids": [
         "66E8D4E3",
@@ -64,7 +79,8 @@
       ]
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "divisions": 1,
       "formatted_pids": [
         "3ADAD092"

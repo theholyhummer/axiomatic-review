@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "range": "connections-15-through-30-including-fractional-connections",
-  "connections": [
+  "range": "canonical-connections-23-through-40-formerly-legacy-15-through-30",
+  "legacy_connections": [
     "15",
     "16",
     "17",
@@ -21,115 +21,153 @@
     "29",
     "30"
   ],
+  "canonical_connections": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
   "division_count": 40,
   "per_connection": [
     {
-      "connection": "15",
+      "legacy_connection": "15",
+      "canonical_connection": 23,
       "divisions": 0,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "16",
+      "legacy_connection": "16",
+      "canonical_connection": 24,
       "divisions": 0,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "17",
+      "legacy_connection": "17",
+      "canonical_connection": 25,
       "divisions": 1,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "18",
+      "legacy_connection": "18",
+      "canonical_connection": 26,
       "divisions": 1,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "19",
+      "legacy_connection": "19",
+      "canonical_connection": 27,
       "divisions": 0,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 1
       }
     },
     {
-      "connection": "20",
+      "legacy_connection": "20",
+      "canonical_connection": 28,
       "divisions": 0,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 2
       }
     },
     {
-      "connection": "21",
+      "legacy_connection": "21",
+      "canonical_connection": 29,
       "divisions": 1,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 1
       }
     },
     {
-      "connection": "21.5",
+      "legacy_connection": "21.5",
+      "canonical_connection": 30,
       "divisions": 1,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "22",
+      "legacy_connection": "22",
+      "canonical_connection": 31,
       "divisions": 0,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "23",
+      "legacy_connection": "23",
+      "canonical_connection": 32,
       "divisions": 0,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "24",
+      "legacy_connection": "24",
+      "canonical_connection": 33,
       "divisions": 0,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 2
       }
     },
     {
-      "connection": "25",
+      "legacy_connection": "25",
+      "canonical_connection": 34,
       "divisions": 0,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 1
       }
     },
     {
-      "connection": "26",
+      "legacy_connection": "26",
+      "canonical_connection": 35,
       "divisions": 6,
       "linear_candidates_by_reason": {
-        "page_unsafe_parallel_branch_kept_linear": 1,
         "nested_inside_half_page_branch_kept_linear": 6,
+        "page_unsafe_parallel_branch_kept_linear": 1,
         "no_verified_two_branch_geometry": 1
       }
     },
     {
-      "connection": "27",
+      "legacy_connection": "27",
+      "canonical_connection": 36,
       "divisions": 3,
       "linear_candidates_by_reason": {}
     },
     {
-      "connection": "27.5",
+      "legacy_connection": "27.5",
+      "canonical_connection": 37,
       "divisions": 13,
       "linear_candidates_by_reason": {
         "nested_inside_half_page_branch_kept_linear": 8
       }
     },
     {
-      "connection": "28",
+      "legacy_connection": "28",
+      "canonical_connection": 38,
       "divisions": 8,
       "linear_candidates_by_reason": {
         "nested_inside_half_page_branch_kept_linear": 1
       }
     },
     {
-      "connection": "29",
+      "legacy_connection": "29",
+      "canonical_connection": 39,
       "divisions": 3,
       "linear_candidates_by_reason": {
         "no_verified_two_branch_geometry": 1
       }
     },
     {
-      "connection": "30",
+      "legacy_connection": "30",
+      "canonical_connection": 40,
       "divisions": 3,
       "linear_candidates_by_reason": {}
     }

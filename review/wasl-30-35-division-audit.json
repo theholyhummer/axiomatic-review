@@ -1,7 +1,7 @@
 {
   "status": "audit",
-  "range": "connections-30-through-35-including-31.5",
-  "connections": [
+  "range": "canonical-connections-40-through-46-formerly-legacy-30-through-35",
+  "legacy_connections": [
     "30",
     "31",
     "31.5",
@@ -10,7 +10,16 @@
     "34",
     "35"
   ],
-  "tables_by_connection": {
+  "canonical_connections": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "tables_by_legacy_connection": {
     "30": 8,
     "31": 10,
     "31.5": 11,
@@ -19,7 +28,7 @@
     "34": 10,
     "35": 1
   },
-  "existing_divisions_by_connection": {
+  "existing_divisions_by_legacy_connection": {
     "30": 3,
     "31": 3,
     "31.5": 7,
@@ -29,10 +38,11 @@
     "35": 1
   },
   "empty_shells_removed_in_memory": [],
-  "existing_divisions_stripped_in_memory": 163,
+  "existing_divisions_stripped_in_memory": 142,
   "candidates": [
     {
-      "connection": "30",
+      "legacy_connection": "30",
+      "canonical_connection": 40,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "5DB879AE",
       "step": 10,
@@ -52,7 +62,8 @@
       }
     },
     {
-      "connection": "30",
+      "legacy_connection": "30",
+      "canonical_connection": 40,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "0DD1A450",
       "step": 57,
@@ -72,7 +83,8 @@
       }
     },
     {
-      "connection": "30",
+      "legacy_connection": "30",
+      "canonical_connection": 40,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "6F12CB2D",
       "step": 66,
@@ -92,7 +104,8 @@
       }
     },
     {
-      "connection": "31",
+      "legacy_connection": "31",
+      "canonical_connection": 41,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "34517200",
       "step": 16,
@@ -112,7 +125,8 @@
       }
     },
     {
-      "connection": "31",
+      "legacy_connection": "31",
+      "canonical_connection": 41,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "43B57654",
       "step": 43,
@@ -132,7 +146,8 @@
       }
     },
     {
-      "connection": "31",
+      "legacy_connection": "31",
+      "canonical_connection": 41,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "666B21D0",
       "step": 62,
@@ -152,7 +167,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "60A087D4",
       "step": 15,
@@ -172,7 +188,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "2E4B59FB",
       "step": 18,
@@ -201,7 +218,8 @@
       ]
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "03C69636",
       "step": 45,
@@ -221,7 +239,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "2E15EE9D",
       "step": 72,
@@ -241,7 +260,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "52486754",
       "step": 83,
@@ -261,7 +281,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "36783825",
       "step": 104,
@@ -281,7 +302,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "5CDB23E6",
       "step": 107,
@@ -301,7 +323,8 @@
       }
     },
     {
-      "connection": "31.5",
+      "legacy_connection": "31.5",
+      "canonical_connection": 42,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "15161A42",
       "step": 119,
@@ -321,7 +344,8 @@
       }
     },
     {
-      "connection": "32",
+      "legacy_connection": "32",
+      "canonical_connection": 43,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "025B54D6",
       "step": 40,
@@ -341,7 +365,8 @@
       }
     },
     {
-      "connection": "32",
+      "legacy_connection": "32",
+      "canonical_connection": 43,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "1EE78980",
       "step": 80,
@@ -361,7 +386,8 @@
       }
     },
     {
-      "connection": "33",
+      "legacy_connection": "33",
+      "canonical_connection": 44,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "01C8FE31",
       "step": 93,
@@ -417,7 +443,8 @@
       ]
     },
     {
-      "connection": "34",
+      "legacy_connection": "34",
+      "canonical_connection": 45,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "79A37CB9",
       "step": 4,
@@ -437,7 +464,8 @@
       }
     },
     {
-      "connection": "34",
+      "legacy_connection": "34",
+      "canonical_connection": 45,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "66E8D4E3",
       "step": 59,
@@ -457,7 +485,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "1F47D282",
       "step": 8,
@@ -630,7 +659,8 @@
       ]
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "0377A339",
       "step": 16,
@@ -650,7 +680,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "6FED1ED0",
       "step": 19,
@@ -670,7 +701,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "5D89FDEC",
       "step": 23,
@@ -690,7 +722,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "11DF2F6A",
       "step": 24,
@@ -710,7 +743,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "10348DA5",
       "step": 26,
@@ -883,7 +917,8 @@
       ]
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "3ADAD092",
       "step": 29,
@@ -903,7 +938,8 @@
       }
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "3470A4E1",
       "step": 41,
@@ -959,7 +995,8 @@
       ]
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "14DC4A2B",
       "step": 43,
@@ -997,7 +1034,8 @@
       ]
     },
     {
-      "connection": "35",
+      "legacy_connection": "35",
+      "canonical_connection": 46,
       "caption": "WaslFitchTwentyToThirtyFive",
       "pid": "032C2F79",
       "step": 45,
@@ -1020,7 +1058,7 @@
   "candidate_count": 29,
   "structured_count": 22,
   "unstructured_count": 7,
-  "structured_by_connection": {
+  "structured_by_legacy_connection": {
     "30": 3,
     "31": 3,
     "31.5": 7,
@@ -1029,7 +1067,7 @@
     "34": 2,
     "35": 5
   },
-  "unstructured_by_connection": {
+  "unstructured_by_legacy_connection": {
     "30": 0,
     "31": 0,
     "31.5": 1,
