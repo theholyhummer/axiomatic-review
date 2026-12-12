@@ -334,6 +334,47 @@ def SampleSourceTheory : SourceTheory Bool := {
     exact source
 }
 
+/-- A nonvacuous realization of the C50 countermodel.  Both numerical
+centers actually bear judgment acts; the constitutive source therefore acts on
+centers satisfying the judgment-bearer role rather than on an empty carrier
+type. -/
+inductive SampleJudgment
+  | atFalse
+  | atTrue
+
+def SampleJudgmentActual (_ : SampleJudgment) : Prop := True
+
+def SampleJudgmentBearer : SampleJudgment → Bool
+  | .atFalse => false
+  | .atTrue => true
+
+def SampleActuallyJudges (center : Bool) : Prop :=
+  ∃ judgment : SampleJudgment,
+    SampleJudgmentActual judgment ∧ SampleJudgmentBearer judgment = center
+
+theorem every_sample_center_bears_an_actual_judgment :
+    ∀ center : Bool, SampleActuallyJudges center := by
+  intro center
+  cases center with
+  | false =>
+      exact ⟨.atFalse, True.intro, rfl⟩
+  | true =>
+      exact ⟨.atTrue, True.intro, rfl⟩
+
+theorem sample_actual_judgments_have_distinct_bearers :
+    SampleJudgmentBearer .atFalse ≠ SampleJudgmentBearer .atTrue := by
+  decide
+
+theorem active_source_partition_allows_two_actual_judgment_centers :
+    SampleActuallyJudges false ∧
+    SampleActuallyJudges true ∧
+    false ≠ true ∧
+    SampleSourceTheory.differentiates .constitutive false true := by
+  refine ⟨every_sample_center_bears_an_actual_judgment false,
+    every_sample_center_bears_an_actual_judgment true, by decide, ?_⟩
+  change false ≠ true
+  decide
+
 theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
     ∃ theory : SourceTheory Bool,
       ∃ a b : Bool,
@@ -700,6 +741,36 @@ theorem six_named_families_do_not_exhaust_arbitrary_source_space :
   exact exhausts .independentNormativePrimitive
 
 
+/-- A structurally active source-space countermodel.  Every named source
+realizes a neutral atomic premise, while the independent normative primitive
+realizes objective ought itself.  Thus the extra source is not a merely named
+constructor or an empty field: it has an actual derivational effect. -/
+def ActiveSourceRealizes :
+    ArbitraryNormativeSource → Formula CandidateSource → Prop
+  | .named source, formula => formula = .atom source
+  | .independentNormativePrimitive, formula => formula = .objectiveOught
+
+def ActiveSourcePremise (formula : Formula CandidateSource) : Prop :=
+  ∃ source : ArbitraryNormativeSource, ActiveSourceRealizes source formula
+
+def NoActiveSourceStep
+    (_ _ : Formula CandidateSource) : Prop := False
+
+theorem every_named_source_realizes_a_neutral_premise
+    (source : CandidateSource) :
+    ActiveSourcePremise (.atom source) := by
+  exact ⟨.named source, rfl⟩
+
+theorem independent_normative_source_is_uncovered_and_derivationally_active :
+    (¬ CoveredByNamedSix .independentNormativePrimitive) ∧
+    Derivation ActiveSourcePremise NoActiveSourceStep
+      (Formula.objectiveOught : Formula CandidateSource) := by
+  constructor
+  · intro covered
+    exact covered
+  · exact Derivation.premise
+      ⟨.independentNormativePrimitive, rfl⟩
+
 /-- The governing system of this connection contains only norm-free premises
 and the neutral-preserving proof constructors declared by SystemProof.  Hence
 the unrestricted claim "no objective ought is established in the system" is
@@ -973,6 +1044,9 @@ end C54
 
 
 
+#print axioms C50.every_sample_center_bears_an_actual_judgment
+#print axioms C50.sample_actual_judgments_have_distinct_bearers
+#print axioms C50.active_source_partition_allows_two_actual_judgment_centers
 #print axioms C50.shared_center_kind_allows_two_numerical_bearers
 #print axioms C50.source_partition_allows_individual_constitutive_difference
 #print axioms C50.no_constitutive_source_is_not_forced
@@ -989,6 +1063,8 @@ end C54
 #print axioms C51.descriptive_use_is_ontologically_underdetermining
 #print axioms C51.empirical_and_descriptive_boundary
 
+#print axioms C52.every_named_source_realizes_a_neutral_premise
+#print axioms C52.independent_normative_source_is_uncovered_and_derivationally_active
 #print axioms C52.objective_ought_not_neutral
 #print axioms C52.formula_neutrality_exhaustive
 #print axioms C52.derivation_preserves_neutrality
