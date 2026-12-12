@@ -5,6 +5,7 @@ from copy import deepcopy, copy
 from collections import Counter
 import re, json, hashlib
 import apply_chapter_two_sections as chapter_two_sections
+import apply_chapter_one_sections as chapter_one_sections
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 DOC='word/document.xml'; STYLES='word/styles.xml'; SETTINGS='word/settings.xml'
@@ -248,7 +249,7 @@ def patch_headers(z,changes):
 def main(src,out,report):
     src=Path(src);out=Path(out);report=Path(report)
     with ZipFile(src) as z:
-        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_two=chapter_two_sections.apply(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_two_sections.verify(body)
+        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_one_sections.verify(body);chapter_two_sections.verify(body)
         for i,s in enumerate(root.iter(W+'sectPr')):
             if i==0:continue
             pg=q(s,'pgSz');pg.set(W+'w',str(BODY_W));pg.set(W+'h',str(BODY_H));pg.set(W+'code','9');mar=q(s,'pgMar')
@@ -258,6 +259,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'chapter_two_sections':chapter_two,'detailed_toc_entries':tocn,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'hierarchy':dict(counts),'chapter_one_sections':chapter_one,'chapter_two_sections':chapter_two,'detailed_toc_entries':tocn,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])
