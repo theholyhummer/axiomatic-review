@@ -959,6 +959,133 @@ theorem six_source_bundles_exhaust_established_ought_in_current_system
 
 end C52
 
+namespace ReligiousSourceObligation
+
+inductive ReligiousRoute
+  | revealedFact
+  | divineCommand
+  | createdEnd
+  | sanction
+  | exemplar
+  | institution
+  | theologicalReason
+  | welfare
+  | combine (left right : ReligiousRoute)
+  deriving DecidableEq
+
+def toNamedBundle : ReligiousRoute → C52.CandidateSourceBundle
+  | .revealedFact => .single .reality
+  | .divineCommand => .single .authority
+  | .createdEnd => .single .naturalEnd
+  | .sanction => .single .selfInterest
+  | .exemplar => .single .authority
+  | .institution => .single .authority
+  | .theologicalReason => .single .rationalForm
+  | .welfare => .single .otherInterest
+  | .combine left right =>
+      .combine (toNamedBundle left) (toNamedBundle right)
+
+theorem religious_route_classification_total (route : ReligiousRoute) :
+    ∃ bundle : C52.CandidateSourceBundle, toNamedBundle route = bundle :=
+  ⟨toNamedBundle route, rfl⟩
+
+abbrev ReligiousAtomNeutral : ReligiousRoute → Prop :=
+  fun _ => True
+
+def ReligiousPremise : C52.Formula ReligiousRoute → Prop
+  | .atom _ => True
+  | .objectiveOught => False
+  | .conjunction _ _ => False
+  | .implication _ _ => False
+
+def NeutralReligiousStep
+    (a b : C52.Formula ReligiousRoute) : Prop :=
+  C52.Neutral ReligiousAtomNeutral a →
+    C52.Neutral ReligiousAtomNeutral b
+
+theorem religious_premises_neutral :
+    C52.PremisesNeutral ReligiousAtomNeutral ReligiousPremise := by
+  intro f hf
+  cases f <;>
+    simp [ReligiousPremise, C52.Neutral, ReligiousAtomNeutral] at *
+
+theorem religious_steps_neutral :
+    C52.RulesNeutral ReligiousAtomNeutral NeutralReligiousStep := by
+  intro a b hStep hNeutral
+  exact hStep hNeutral
+
+theorem no_objective_ought_from_bare_religious_material :
+    ¬ C52.Derivation ReligiousPremise NeutralReligiousStep
+      (C52.Formula.objectiveOught : C52.Formula ReligiousRoute) :=
+  C52.no_objective_ought_from_neutral_system
+    religious_premises_neutral religious_steps_neutral
+
+def PremisesAreBareReligious
+    (Premise : C52.Formula ReligiousRoute → Prop) : Prop :=
+  ∀ {f}, Premise f → ∃ route, f = C52.Formula.atom route
+
+theorem bare_religious_premises_are_neutral
+    {Premise : C52.Formula ReligiousRoute → Prop}
+    (hPremise : PremisesAreBareReligious Premise) :
+    C52.PremisesNeutral ReligiousAtomNeutral Premise := by
+  intro f hf
+  obtain ⟨route, rfl⟩ := hPremise hf
+  exact True.intro
+
+theorem successful_religious_argument_has_normative_input
+    {Premise : C52.Formula ReligiousRoute → Prop}
+    {Step : C52.Formula ReligiousRoute → C52.Formula ReligiousRoute → Prop}
+    (h : C52.Derivation Premise Step
+      (C52.Formula.objectiveOught : C52.Formula ReligiousRoute)) :
+    C52.PremiseBreak ReligiousAtomNeutral Premise ∨
+      C52.RuleBreak ReligiousAtomNeutral Step := by
+  exact C52.objective_ought_derivation_has_bridge
+    ReligiousAtomNeutral (fun _ => Or.inl True.intro) h
+
+theorem religious_derivation_requires_rule_break
+    {Premise : C52.Formula ReligiousRoute → Prop}
+    {Step : C52.Formula ReligiousRoute → C52.Formula ReligiousRoute → Prop}
+    (hPremise : PremisesAreBareReligious Premise)
+    (hDerivation : C52.Derivation Premise Step
+      (C52.Formula.objectiveOught : C52.Formula ReligiousRoute)) :
+    C52.RuleBreak ReligiousAtomNeutral Step := by
+  have bridge :=
+    successful_religious_argument_has_normative_input hDerivation
+  rcases bridge with premiseBreak | ruleBreak
+  · obtain ⟨f, hf, hNonneutral⟩ := premiseBreak
+    have hNeutral : C52.Neutral ReligiousAtomNeutral f :=
+      bare_religious_premises_are_neutral hPremise hf
+    exact False.elim (hNonneutral hNeutral)
+  · exact ruleBreak
+
+def AutonomousReligiousSource
+    (Premise : C52.Formula ReligiousRoute → Prop)
+    (Step : C52.Formula ReligiousRoute → C52.Formula ReligiousRoute → Prop) :
+    Prop :=
+  PremisesAreBareReligious Premise ∧
+  C52.RulesNeutral ReligiousAtomNeutral Step ∧
+  C52.Derivation Premise Step
+    (C52.Formula.objectiveOught : C52.Formula ReligiousRoute)
+
+theorem no_autonomous_religious_normative_source :
+    ¬ ∃
+      (Premise : C52.Formula ReligiousRoute → Prop)
+      (Step : C52.Formula ReligiousRoute → C52.Formula ReligiousRoute → Prop),
+      AutonomousReligiousSource Premise Step := by
+  intro h
+  obtain ⟨Premise, Step, hPremise, hRules, hDerivation⟩ := h
+  have hBreak :=
+    religious_derivation_requires_rule_break hPremise hDerivation
+  exact C52.explicit_rule_break_is_not_neutral_preserving hBreak hRules
+
+#print axioms religious_route_classification_total
+#print axioms no_objective_ought_from_bare_religious_material
+#print axioms successful_religious_argument_has_normative_input
+#print axioms religious_derivation_requires_rule_break
+#print axioms no_autonomous_religious_normative_source
+
+end ReligiousSourceObligation
+
 namespace C53
 
 def InstrumentalLE {Action Outcome : Type}
