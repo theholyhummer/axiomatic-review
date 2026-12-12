@@ -11,6 +11,13 @@ from lxml import etree as E
 import continuous_fitch as f
 W,P=f.W,f.P
 CAP='WaslFitchThroughTen'
+PROTECTED_DIVISION_CAPTIONS={
+    'QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof',
+    'PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof',
+    'ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof',
+}
+def has_protected_division_geometry(t):
+    return any(f.cap(x) in PROTECTED_DIVISION_CAPTIONS for x in t.iter(W+'tbl'))
 ROOT=Path(__file__).resolve().parents[1]
 M=f.M
 NUMBER=re.compile(r'^\s*(\d+)(?:[.)،:]\s*|\s+)(.*)',re.S)
@@ -66,8 +73,16 @@ def active_edges(c):
 def process(root,manifest):
     b=root.find(W+'body')
     # The previous scopes and Qabli/main chapter are deliberately left untouched.
+    # Later exhaustive-division passes may nest proof geometry inside a Wasl
+    # carrier. Those carriers are authoritative logical layout and must not be
+    # flattened back into the older continuous-rail representation.
+    protected_pids=set();protected_tables=0
     for t in list(b):
         if t.tag!=W+'tbl' or f.cap(t)!=CAP:continue
+        if has_protected_division_geometry(t):
+            protected_tables+=1
+            protected_pids.update(p.get(P) for p in t.iter(W+'p') if p.get(P))
+            continue
         i=b.index(t)
         for tr in t.findall(W+'tr'):
             ps=tr.findall(W+'tc')[-1].findall(W+'p')
@@ -97,7 +112,12 @@ def process(root,manifest):
         if p.tag==W+'p' and number(p) is not None:
             center(p);regular(p);proof_rows+=1
     depth={};starts=set();groups_report=[];covered=set()
+    protected_scope_groups=0
     for key,iv in manifest['scope_intervals'].items():
+        if key in protected_pids:
+            protected_scope_groups+=1
+            groups_report.append({'anchor':key,'intervals':iv,'preserved_by_exhaustive_division':True})
+            continue
         p=by[key];i=b.index(p);n=number(p);g=[]
         assert i0<=i<i1 and n is not None,(key,i)
         while i<i1 and b[i].tag==W+'p' and number(b[i])==n:
@@ -130,6 +150,7 @@ def process(root,manifest):
     checked=set()
     for t in b.findall(W+'tbl'):
         if f.cap(t)!=CAP:continue
+        if has_protected_division_geometry(t):continue
         assert all(e.get(W+'val')=='nil' for e in t.find(W+'tblPr/'+W+'tblBorders'))
         for tr in t.findall(W+'tr'):
             cs=tr.findall(W+'tc');p=cs[-1].find(W+'p');k=p.get(P)
@@ -156,7 +177,7 @@ def process(root,manifest):
     assert [x for x in f.signature(root) if x[0] not in new_ids]==before,'authored text or anchor/order changed'
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     assert [E.tostring(x) for x in root.iter(W+'sectPr')]==sections_before
-    return {'notices':inserted,'removed_old_notice_paragraphs':len(removed_old),'selected_notices':sum(bool(x.get('selected')) for x in inserted),'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values()),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals; no claim of a new semantic proof audit or exhaustive branch analysis'}
+    return {'notices':inserted,'removed_old_notice_paragraphs':len(removed_old),'selected_notices':sum(bool(x.get('selected')) for x in inserted),'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values(),default=0),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'protected_exhaustive_division_tables':protected_tables,'protected_scope_groups':protected_scope_groups,'protected_scope_rows':len(protected_pids),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals while preserving later exhaustive-division geometry; no claim of a new semantic proof audit or exhaustive branch analysis'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     manifest=json.loads((ROOT/'review/wasl-ten-explanatory-fitch.json').read_text(encoding='utf-8'))
