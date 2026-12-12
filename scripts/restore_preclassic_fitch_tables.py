@@ -54,6 +54,41 @@ def replace_paragraph_content(template_p,current_p):
             continue
         template_p.append(deepcopy(child))
 
+def restore_flattened_baseline_table(root,base_t):
+    """Restore baseline table geometry from an exact consecutive body run."""
+    ps=pid_sig(base_t)
+    if not ps:
+        return False
+    body=root.find(W+"body")
+    kids=list(body)
+    direct={x.get(W14+"paraId"):(i,x) for i,x in enumerate(kids)
+            if x.tag==W+"p" and x.get(W14+"paraId")}
+    if any(k not in direct for k in ps):
+        return False
+    positions=[direct[k][0] for k in ps]
+    start=positions[0]
+    if positions!=list(range(start,start+len(ps))):
+        return False
+    current=[direct[k][1] for k in ps]
+    bmap=pid_text_map(base_t)
+    if len(bmap)!=len(ps):
+        return False
+    if any("".join(x.text or "" for x in p.iter(W+"t")).strip()!=bmap[k]
+           for k,p in zip(ps,current)):
+        return False
+    restored=deepcopy(base_t)
+    by_pid={p.get(W14+"paraId"):p for p in restored.iter(W+"p") if p.get(W14+"paraId")}
+    if set(by_pid)!=set(ps):
+        return False
+    for k,p in zip(ps,current):
+        replace_paragraph_content(by_pid[k],p)
+    if pid_text_map(restored)!=bmap:
+        return False
+    for p in reversed(current):
+        body.remove(p)
+    body.insert(start,restored)
+    return True
+
 def merge_current_content_into_baseline(base_t,current_t):
     """Restore baseline table geometry while preserving current paragraph content."""
     merged=deepcopy(base_t)
@@ -137,6 +172,14 @@ def main():
             restored+=1
             if mode=="exact":exact+=1
             else:identity+=1
+        flattened_restores=0
+        for bt in baseline_tables:
+            if id(bt) in used:
+                continue
+            if restore_flattened_baseline_table(cr,bt):
+                used.add(id(bt))
+                restored+=1
+                flattened_restores+=1
         unused=[t for t in baseline_tables if id(t) not in used]
         excluded=[]
         superseded_by_protected_geometry=[]
@@ -167,7 +210,7 @@ def main():
         expected_accounted=len(baseline_tables)-len(excluded)
         diag={
           "restored":restored,"expected_accounted":expected_accounted,
-          "exact":exact,"identity":identity,
+          "exact":exact,"identity":identity,"flattened_restores":flattened_restores,
           "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
           "excluded_baseline_tables":len(excluded),
           "excluded_pids":[pid_sig(t) for t in excluded],
@@ -199,7 +242,8 @@ def main():
             out.comment=zc.comment
             for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
     report={"status":"restored","authored_tables_restored":restored+protected_geometry+len(superseded_by_protected_geometry),"exact_text_matches":exact,
-            "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
+            "identity_geometry_restores":identity,"flattened_body_runs_restored":flattened_restores,
+            "current_text_preserved_in_identity_restores":True,
             "protected_logical_geometry_preserved":protected_geometry,
             "baseline_tables_superseded_by_protected_geometry":len(superseded_by_protected_geometry),
             "superseded_table_para_ids":[list(pid_sig(t)) for t,_ in superseded_by_protected_geometry],
