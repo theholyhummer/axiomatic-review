@@ -83,17 +83,33 @@ def main():
     else:
         expected={k:len(formatted&pids[k])+preserved_unmanaged[k] for k in got}
     assert got==expected,(got,expected,preserved_unmanaged,report_covers_all)
-    existing_division_pids=set()
-    for t in root.iter(W+'tbl'):
-        if cap(t)!='ContinuationExhaustiveDivision':
-            continue
-        existing_division_pids.update(
-            p.get(PID) for p in t.iter(W+'p') if p.get(PID)
-        )
+    def preserved_native_division_after_trigger(trigger_pid):
+        for i,ch in enumerate(kids):
+            if ch.tag!=W+'p' or ch.get(PID)!=trigger_pid:
+                continue
+            saw_connector=False
+            for nxt in kids[i+1:min(len(kids),i+4)]:
+                if nxt.tag==W+'p':
+                    break
+                if nxt.tag!=W+'tbl':
+                    continue
+                cp=cap(nxt)
+                if cp=='ContinuationDivisionConnector':
+                    saw_connector=True
+                    continue
+                if cp=='ContinuationExhaustiveDivision':
+                    return saw_connector
+            return False
+        return False
+
+    preserved_manual={
+        pid for pid in MANUAL_REQUIRED
+        if pid not in formatted and preserved_native_division_after_trigger(pid)
+    }
     unresolved=[
         pid for pid in MANUAL_REQUIRED
         if pid not in formatted
-        and pid not in existing_division_pids
+        and pid not in preserved_manual
         and skipped.get(pid,{}).get('reason')!='page_unsafe_parallel_branch_kept_linear'
     ]
     assert not unresolved,sorted(unresolved)
@@ -106,9 +122,9 @@ def main():
         'report_covers_all_continuation_geometry':report_covers_all,
         'first_twenty_divisions':sum(got.values()),
         'manual_candidates_formatted':sum(pid in formatted for pid in MANUAL_REQUIRED),
-        'manual_candidates_preserved_existing':sum(pid in existing_division_pids and pid not in formatted for pid in MANUAL_REQUIRED),
+        'manual_candidates_preserved_existing':len(preserved_manual),
         'page_safe_manual_linear':sum(
-            pid not in formatted and pid not in existing_division_pids
+            pid not in formatted and pid not in preserved_manual
             for pid in MANUAL_REQUIRED
         )
     },ensure_ascii=False))
