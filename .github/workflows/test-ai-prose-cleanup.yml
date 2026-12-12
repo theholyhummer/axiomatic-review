@@ -22,7 +22,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/prose-check
-          cp edits/r2-reviewed.docx /tmp/prose-check/intro.docx
+          python3 scripts/apply_ethics_connections.py edits/r2-reviewed.docx /tmp/prose-check/ethics.docx --report /tmp/prose-check/ethics-application.json
+          python3 scripts/check_ethics_connections.py /tmp/prose-check/ethics.docx --report /tmp/prose-check/ethics-source-verification.json
+          cp /tmp/prose-check/ethics.docx /tmp/prose-check/intro.docx
           python3 - <<'PY'
           import sys
           sys.path.insert(0,'scripts')

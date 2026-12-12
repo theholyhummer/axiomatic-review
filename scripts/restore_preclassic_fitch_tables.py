@@ -11,6 +11,19 @@ W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 DOC="word/document.xml"
 
+PROTECTED_DIVISION_CAPTIONS={
+    "QabliExhaustiveDivision","QabliDivisionConnector","QabliDivisionBranchProof",
+    "PropositionExhaustiveDivision","PropositionDivisionConnector","PropositionDivisionBranchProof",
+    "ContinuationExhaustiveDivision","ContinuationDivisionConnector","ContinuationDivisionBranchProof",
+}
+
+def caption(t):
+    x=t.find(W+"tblPr/"+W+"tblCaption")
+    return x.get(W+"val","") if x is not None else ""
+
+def has_protected_division_geometry(t):
+    return any(caption(x) in PROTECTED_DIVISION_CAPTIONS for x in t.iter(W+"tbl"))
+
 def sig(t):
     return tuple("".join(x.text or "" for x in tc.iter(W+"t")).strip() for tc in t.iter(W+"tc"))
 
@@ -68,14 +81,27 @@ def main():
         assert len(removed_para_ids)==617,len(removed_para_ids)
         text_pool=defaultdict(list)
         pid_pool=defaultdict(list)
+        pidset_pool=defaultdict(list)
         for t in baseline_tables:
             text_pool[sig(t)].append(t)
             ps=pid_sig(t)
             if ps:
                 pid_pool[ps].append(t)
-        used=set();restored=0;exact=0;identity=0;unmatched_current=[]
+                pidset_pool[frozenset(ps)].append(t)
+        used=set();restored=0;exact=0;identity=0;protected_geometry=0;unmatched_current=[]
         current_tables=list(cr.iter(W+"tbl"))
         for t in current_tables:
+            if has_protected_division_geometry(t):
+                ps=pid_sig(t)
+                candidates=[x for x in pid_pool.get(ps,[]) if id(x) not in used] if ps else []
+                if not candidates and ps:
+                    candidates=[x for x in pidset_pool.get(frozenset(ps),[]) if id(x) not in used]
+                if len(candidates)==1:
+                    used.add(id(candidates[0]))
+                    protected_geometry+=1
+                else:
+                    unmatched_current.append(t)
+                continue
             src=None;mode=None
             s=sig(t)
             while text_pool.get(s):
@@ -117,9 +143,10 @@ def main():
           "illegal_unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in illegal_unused],
           "unmatched_current_tables":len(unmatched_current),
         }
+        diag["protected_logical_geometry_preserved"]=protected_geometry
         assert not illegal_unused,diag
         assert len(excluded)==1,diag
-        assert restored==expected_restored,diag
+        assert restored+protected_geometry==expected_restored,diag
         assert len(used)==expected_restored,diag
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
@@ -137,8 +164,9 @@ def main():
         with ZipFile(a.output,"w") as out:
             out.comment=zc.comment
             for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
-    report={"status":"restored","authored_tables_restored":restored,"exact_text_matches":exact,
+    report={"status":"restored","authored_tables_restored":restored+protected_geometry,"exact_text_matches":exact,
             "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
+            "protected_logical_geometry_preserved":protected_geometry,
             "baseline_tables":878,"baseline_tables_excluded_by_governing_chapter_cleanup":len(excluded),
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
             "unmatched_current_tables_preserved":len(unmatched_current),

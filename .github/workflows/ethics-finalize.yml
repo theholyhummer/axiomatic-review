@@ -16,8 +16,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: axiomatic-review-ethics-final
-  cancel-in-progress: true
+  group: axiomatic-review-word-main
+  cancel-in-progress: false
 jobs:
   rebuild:
     runs-on: ubuntu-24.04
@@ -26,6 +26,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Refresh main before Word rebuild
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - name: Install document dependencies
         run: |
           set -euo pipefail

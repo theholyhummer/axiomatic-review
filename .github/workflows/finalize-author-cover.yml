@@ -9,6 +9,7 @@ on:
       - 'review/book-numbering-verification.json'
       - '.github/workflows/finalize-author-cover.yml'
       - 'AGENTS.md'
+      - 'edits/r2-reviewed.docx'
       - 'review/**'
       - 'formal/**'
       - 'scripts/**'
@@ -91,17 +92,21 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: axiomatic-review-final-cover-${{ github.sha }}
-  cancel-in-progress: false
+  group: axiomatic-review-final-cover-main
+  cancel-in-progress: true
 jobs:
   finalize:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' || github.event.head_commit.message != 'Finalize varied prose and Word audit'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Refresh main before final rebuild
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - name: Install XML support
         run: |
           export DEBIAN_FRONTEND=noninteractive
