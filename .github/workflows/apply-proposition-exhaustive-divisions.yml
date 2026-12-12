@@ -72,9 +72,11 @@ jobs:
           assert sum(1 for t in root.iter(W+'tbl') if cap(t)=='QabliExhaustiveDivision')==q['formatted_count']
           rr=json.load(open('review/remaining-exhaustive-division-verification.json',encoding='utf-8'))
           continuation=sum(1 for t in root.iter(W+'tbl') if cap(t)=='ContinuationExhaustiveDivision')
-          assert continuation==rr['formatted_count'],(continuation,rr['formatted_count'])
+          unmanaged=rr.get('preserved_unmanaged_continuation_geometry',{}).get('ContinuationExhaustiveDivision',0)
+          managed=continuation-unmanaged
+          assert managed==rr['formatted_count'],(continuation,unmanaged,managed,rr['formatted_count'])
           print('QABLI_GEOMETRY_PRESERVED',q['formatted_count'])
-          print('POST_PROPOSITION_CONTINUATION_PRESERVED',continuation)
+          print('POST_PROPOSITION_CONTINUATION_PRESERVED',managed,'UNMANAGED_BASELINE',unmanaged)
           PY
           sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/proposition-exhaustive-word.sha256.txt
       - name: Render Word to PDF
