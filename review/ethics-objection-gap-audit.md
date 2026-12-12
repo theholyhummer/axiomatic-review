@@ -1,5 +1,9 @@
 # تدقيق ثغرات باب الاخلاق بعد اعادة البناء الكامل
 
+## استدراك حاكم — الشاهد الكامل لوظيفة الحكم في C50 — 2026-12-12
+
+قُوّي نموذج الاستقلال بحيث لا يكتفي بمركزين أو بفعلين مسميين. يحقق `each_sample_prior_report_realizes_full_judgment_semantics` لكل تقرير نموذجي تمام الدلالة المستعملة في القضية صفر: TruthJudgment وUsesIntellect وMentalPresence وAppears وJudgingRelation. ويثبت `sample_prior_reports_have_distinct_actual_bearers` تغاير حاملي التقريرين مع هذه الدلالة نفسها ثم يثبت `full_prior_judgment_semantics_allows_active_constitutive_difference` اجتماع تمام وظيفة الحكم مع مصدر قوامي فردي فعال بعد رد الخارجي والبدائي. لذلك يبقى المميز القوامي الفردي عائقا على 58 و59 حتى يرد من مادة سابقة مستقلة ولا تكفي وحدة النوع أو إضافة حقل يفرض وحدة الحامل.
+
 تاريخ التدقيق 2026-12-10
 
 ## معيار التدقيق
