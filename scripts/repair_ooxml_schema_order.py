@@ -22,7 +22,7 @@ PBDRORDER='top left bottom right between bar'.split()
 TBDRORDER='top left bottom right insideH insideV tl2br tr2bl'.split()
 TBLMARORDER='top left bottom right start end'.split()
 SETTINGSORDER='writeProtection view zoom removePersonalInformation removeDateAndTime doNotDisplayPageBoundaries displayBackgroundShape printPostScriptOverText printFractionalCharacterWidth printFormsData embedTrueTypeFonts embedSystemFonts saveSubsetFonts saveFormsData mirrorMargins alignBordersAndEdges bordersDoNotSurroundHeader bordersDoNotSurroundFooter gutterAtTop hideSpellingErrors hideGrammaticalErrors activeWritingStyle proofState formsDesign attachedTemplate linkStyles stylePaneFormatFilter stylePaneSortMethod documentType mailMerge revisionView trackRevisions doNotTrackMoves doNotTrackFormatting documentProtection autoFormatOverride styleLockTheme styleLockQFSet defaultTabStop autoHyphenation consecutiveHyphenLimit hyphenationZone doNotHyphenateCaps showEnvelope summaryLength clickAndTypeStyle defaultTableStyle evenAndOddHeaders bookFoldRevPrinting bookFoldPrinting bookFoldPrintingSheets drawingGridHorizontalSpacing drawingGridVerticalSpacing displayHorizontalDrawingGridEvery displayVerticalDrawingGridEvery doNotUseMarginsForDrawingGrid doNotShadeFormData noPunctuationKerning characterSpacingControl printTwoOnOne strictFirstAndLastChars noLineBreaksAfter noLineBreaksBefore savePreviewPicture doNotValidateAgainstSchema saveInvalidXml ignoreMixedContent alwaysShowPlaceholderText doNotDemarcateInvalidXml saveXmlDataOnly useXSLTWhenSaving saveThroughXslt showXMLTags alwaysMergeEmptyNamespace updateFields hdrShapeDefaults footnotePr endnotePr compat docVars rsids mathPr uiCompat97To2003 attachedSchema themeFontLang clrSchemeMapping doNotIncludeSubdocsInStats doNotAutoCompressPictures forceUpgrade captions readModeInkLock schemaLibrary shapeDefaults doNotEmbedSmartTags decimalSymbol listSeparator'.split()
-DEDUP_TAGS={W+'pPr',W+'rPr',W+'tblPr',W+'tcPr',W+'trPr',W+'style',W+'pBdr',W+'tblBorders',W+'tcBorders',W+'tblCellMar'}
+DEDUP_TAGS={W+'pPr',W+'rPr',W+'tblPr',W+'tcPr',W+'trPr',W+'style',W+'pBdr',W+'tblBorders',W+'tcBorders',W+'tblCellMar',W+'tcMar'}
 
 ORDERS={
     W+'pPr':PORDER,
@@ -36,6 +36,7 @@ ORDERS={
     W+'tblBorders':TBDRORDER,
     W+'tcBorders':TBDRORDER,
     W+'tblCellMar':TBLMARORDER,
+    W+'tcMar':TBLMARORDER,
     W+'settings':SETTINGSORDER,
 }
 
