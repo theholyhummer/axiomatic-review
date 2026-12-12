@@ -173,7 +173,11 @@ def patch(path:Path,report_path:Path|None=None,preserve_existing_text:bool=False
     for n in data['footnotes']:
         note_pid=n['id']
         if note_pid in note_by_para:
-            if txt(note_by_para[note_pid]).strip()!=n['text']:raise ValueError(f'existing footnote mismatch {note_pid}')
+            current_note=txt(note_by_para[note_pid]).strip()
+            if not preserve_existing_text and current_note!=n['text']:
+                raise ValueError(f'existing footnote mismatch {note_pid}')
+            if preserve_existing_text and not current_note:
+                raise ValueError(f'empty existing footnote {note_pid}')
             continue
         anchor=current.get(n['anchor'])
         if anchor is None:raise ValueError(f'missing note anchor {n["anchor"]}')
@@ -235,7 +239,13 @@ def patch(path:Path,report_path:Path|None=None,preserve_existing_text:bool=False
     if set(refs)!=ids or len(refs)!=len(set(refs)):raise ValueError('footnote/reference mismatch')
     for n in data['footnotes']:
         p=next((p for p in fnroot.iter(qw('p')) if pid(p)==n['id']),None)
-        if p is None or txt(p).strip()!=n['text']:raise ValueError(f'footnote text mismatch {n["id"]}')
+        if p is None:
+            raise ValueError(f'missing footnote {n["id"]}')
+        current_note=txt(p).strip()
+        if not preserve_existing_text and current_note!=n['text']:
+            raise ValueError(f'footnote text mismatch {n["id"]}')
+        if preserve_existing_text and not current_note:
+            raise ValueError(f'empty footnote {n["id"]}')
         if p.find('.//'+qw('bidi')) is None:raise ValueError('footnote bidi missing')
     outdoc=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
     outfn=ET.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
