@@ -46,6 +46,7 @@ def main():
     c55=next(c for s in spec['sections'] for c in s['connections'] if c['number']==55)
     assert 'من رتبة من الرتب الثلاث الى رتبة اخرى مغايرة لها' in next(x['text'] for x in c47['proof'] if x['n']==4),'C47 transfer assumption must quantify all distinct ranks'
     assert next(x['text'] for x in c48['proof'] if x['n']==8).startswith(c48['preserved_claims'][0]['text']),'C48 conclusion exceeds preserved claim'
+    assert next(x['text'] for x in c53['proof'] if x['n']==10).startswith(c53['preserved_claims'][0]['text']),'C53 conclusion exceeds preserved claim'
     assert 'WaslFasl.ChapterFour47To55.C50.sensory_datum_can_be_operationally_used_without_epistemic_warrant' in c50['formal_declarations'],'C50 sensory-use witness missing'
     assert 'WaslFasl.ChapterFour47To55.C51.sensory_operation_and_practical_success_can_lack_disclosive_status' in c51['formal_declarations'],'C51 joint sensory-success witness missing'
     assert c53['fitch_scopes']==[[3,5],[6,10]],c53['fitch_scopes']
