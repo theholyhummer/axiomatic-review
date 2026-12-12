@@ -7,8 +7,10 @@ on:
     paths:
       - '.github/workflows/ethics-finalize.yml'
       - 'review/ethics-connections.json'
+      - 'review/ethics-religious-source-signal.json'
       - 'formal/ZZZEthicsDerivedConnections.lean'
       - 'formal/ZZZZChapterFour47To55.lean'
+      - 'formal/ZZZZEthicsReligiousSourceSignal.lean'
       - 'scripts/apply_ethics_connections.py'
       - 'scripts/check_ethics_connections.py'
       - 'scripts/check_ethics_prose.py'
