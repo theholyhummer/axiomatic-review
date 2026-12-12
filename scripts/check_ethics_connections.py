@@ -85,7 +85,7 @@ def main():
         for c in conns:
             n=c['number'];heading='الوصل '+str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
             i=next(i for i,p in enumerate(flat) if txt(p)==heading)
-            stop_patterns=[lambda q: re.fullmatch(r'الوصل\\s+[٠-٩0-9]+',txt(q))]
+            stop_patterns=[lambda q: re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(q))]
             if n==52: stop_patterns.append(lambda q: txt(q)==signal['title'])
             j=next((k for k in range(i+1,len(flat)) if any(fn(flat[k]) for fn in stop_patterns)),len(flat))
             block=flat[i:j];bt=[txt(p) for p in block]
