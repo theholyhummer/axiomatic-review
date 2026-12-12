@@ -247,8 +247,17 @@ jobs:
           git add review/early-fitch-repair-verification.json review/wasl-ten-explanatory-fitch-verification.json review/extended-fitch-audit.json review/continuous-fitch-audit.json             edits/r2-reviewed.docx formal/verification.txt review/CONTINUATION.md             review/chapter-one-q2-q12-explanations-verification.json             review/chapter-one-q2-q24-inline-fitch-audit.json             review/chapter-one-q2-q24-word.sha256.txt
           if ! git diff --cached --quiet; then
             git commit -m "Apply continuous open Fitch rails through proposition 24"
+            # The full-page QA render is an artifact not repository state.  Keep
+            # a copy for upload while making the Git worktree clean enough for
+            # a safe rebase if main advanced during the long render.
+            qa_copy="$RUNNER_TEMP/q2-q24-render"
+            rm -rf "$qa_copy"
+            if test -d review/q2-q24-render; then cp -a review/q2-q24-render "$qa_copy"; fi
+            git reset --hard HEAD
+            git clean -fd
+            pushed=0
             for attempt in 1 2 3; do
-              if git push origin HEAD:refs/heads/main; then exit 0; fi
+              if git push origin HEAD:refs/heads/main; then pushed=1; break; fi
               git fetch origin main
               if ! git rebase origin/main; then
                 git rebase --abort || true
@@ -256,7 +265,11 @@ jobs:
                 exit 1
               fi
             done
-            exit 1
+            test "$pushed" = 1
+            if test -d "$qa_copy"; then
+              rm -rf review/q2-q24-render
+              cp -a "$qa_copy" review/q2-q24-render
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: always()
