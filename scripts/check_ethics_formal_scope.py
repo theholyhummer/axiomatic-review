@@ -11,7 +11,7 @@ def all_ids(row):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args();data=json.loads(a.ethics_report.read_text(encoding='utf-8'));scope=SCOPE.read_text(encoding='utf-8');source=SOURCE.read_text(encoding='utf-8');signal_source=SIGNAL_SOURCE.read_text(encoding='utf-8');spec=json.loads(SPEC.read_text(encoding='utf-8'));signal_spec=json.loads(SIGNAL_SPEC.read_text(encoding='utf-8'))
  for bad in ['identityComplete','CenterConstitutiveDistinguisher','fun x : Center => x = a']:assert bad not in source,bad
- for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_material_and_success_are_not_sufficient_for_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive']:assert req in source,req
+ for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_datum_can_be_operationally_used_without_epistemic_warrant','sensory_operation_and_practical_success_can_lack_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive']:assert req in source,req
  rows=data['scope_rows'];signal_rows=data.get('signal_scope_rows',[]);assert len(signal_rows)==1 and signal_rows[0]['signal']==signal_spec['id'],signal_rows;numbers=[r['connection'] for r in rows];assert numbers==list(range(47,56)),numbers;block=scope.split(BEGIN,1)[1].split(END,1)[0];lines=[x for x in block.splitlines() if x.strip() and not x.startswith('#')];assert len(lines)==4*(len(numbers)+1)
  mapped=set();declared=set();per={**{f'connection:{n}':0 for n in numbers},f"signal:{signal_spec['id']}":0}
  for line in lines:
