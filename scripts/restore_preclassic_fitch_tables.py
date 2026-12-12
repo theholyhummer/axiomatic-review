@@ -166,7 +166,7 @@ def main():
                 illegal_unused.append(t)
         expected_accounted=len(baseline_tables)-len(excluded)
         diag={
-          "restored":restored,"expected_restored":expected_restored,
+          "restored":restored,"expected_accounted":expected_accounted,
           "exact":exact,"identity":identity,
           "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
           "excluded_baseline_tables":len(excluded),
@@ -198,7 +198,7 @@ def main():
         with ZipFile(a.output,"w") as out:
             out.comment=zc.comment
             for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
-    report={"status":"restored","authored_tables_restored":restored+protected_geometry,"exact_text_matches":exact,
+    report={"status":"restored","authored_tables_restored":restored+protected_geometry+len(superseded_by_protected_geometry),"exact_text_matches":exact,
             "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
             "protected_logical_geometry_preserved":protected_geometry,
             "baseline_tables_superseded_by_protected_geometry":len(superseded_by_protected_geometry),
