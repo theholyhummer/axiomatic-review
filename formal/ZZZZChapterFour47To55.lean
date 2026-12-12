@@ -299,7 +299,8 @@ end C55
 #print axioms C49.independent_material_changes_the_premise_set
 #print axioms C50.operational_use_without_assent
 #print axioms C50.practical_use_does_not_entail_warrant
-#print axioms C51.sensory_only_basis_cannot_establish_revelatory_knowledge
+#print axioms C50.practical_success_does_not_entail_truth
+#print axioms C50.practical_sensory_use_boundary
 #print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary
