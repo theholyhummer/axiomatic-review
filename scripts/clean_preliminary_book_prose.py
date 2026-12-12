@@ -45,7 +45,25 @@ def apply(body):
         elif new:
             assert new in text(p),(pid,text(p))
     assert math==[E.tostring(q) for q in body.iter(M+'oMath')]
-    report=verify(body);report['translated_paragraph_ids']=modified
+    # Also support an existing reviewed Word, not only a fresh manuscript build.
+    # The reviewed ledger gives exact old/new paragraphs and stable anchors.
+    ledger=Path(__file__).resolve().parents[1]/'review/preliminary-book-prose-cleanup.json'
+    records=json.loads(ledger.read_text(encoding='utf-8'))['transition_rewrites']
+    rewritten=[]
+    for rec in records:
+        p=by[rec['pid']]
+        current=text(p)
+        if not CODE.search(current):
+            continue
+        old,new=rec['old'],rec['new']
+        # Numbered Fitch rows may store the step number in a separate cell.
+        if current!=old:
+            old=re.sub(r'^[٠-٩0-9]+\s+','',old)
+            new=re.sub(r'^[٠-٩0-9]+\s+','',new)
+        assert current==old,(rec['pid'],current,old)
+        replace_span(p,old,new);rewritten.append(rec['pid'])
+    assert math==[E.tostring(q) for q in body.iter(M+'oMath')]
+    report=verify(body);report['translated_paragraph_ids']=modified;report['migrated_legacy_transition_ids']=rewritten
     return report
 
 def verify(body):
