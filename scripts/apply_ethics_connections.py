@@ -15,7 +15,7 @@ W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 XML='{http://www.w3.org/XML/1998/namespace}'
 DOC='word/document.xml';FN='word/footnotes.xml'
 CHAPTER_PID='7E455330';SUBTITLE_PID='0983184C';END_PID='18BD28BE'
-CAP='EthicsFitch';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
+CAP='EthicsFitch';SIGNAL_DIV='EthicsSignalExhaustiveDivision';SIGNAL_CONN='EthicsSignalDivisionConnector';DIGITS=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
 INTERNAL={'المواد السابقة','المسلمات','التعريفات','البرهان','ملحق اعتراضات','ملحوظات وتنبيهات'}
 
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
@@ -107,6 +107,7 @@ def build_fitch(body,proof_ps,scopes,width):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
+    signal=json.loads((ROOT/'review/ethics-religious-source-signal.json').read_text(encoding='utf-8'))
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -119,7 +120,7 @@ def main():
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];signal_records=[];signal_scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
         next_note=32000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
@@ -141,6 +142,100 @@ def main():
                         if int(ft.get('paragraph',0))==pi:note(p,f'{prefix}:{g["id"]}:{pi}:{fi}',ft['text'])
                 out.append({'id':g['id'],'title':g['title'],'heading_pid':pid(h),'paragraph_pids':[pid(p) for p in ps]})
             return out
+        def signal_table(caption,cols,bidi=False):
+            t=E.Element(W+'tbl');pr=f.sub(t,'tblPr')
+            if bidi:f.sub(pr,'bidiVisual',val=1)
+            f.sub(pr,'tblW',w=width,type='dxa');f.sub(pr,'jc',val='center');f.sub(pr,'tblCellSpacing',w=0,type='dxa');f.sub(pr,'tblInd',w=0,type='dxa')
+            b=f.sub(pr,'tblBorders')
+            for side in ('top','left','bottom','right','insideH','insideV'):f.sub(b,side,val='nil')
+            f.sub(pr,'tblLayout',type='fixed');m=f.sub(pr,'tblCellMar')
+            for side in ('top','left','bottom','right'):f.sub(m,side,w=90,type='dxa')
+            f.sub(pr,'tblCaption',val=caption)
+            g=f.sub(t,'tblGrid')
+            for w in cols:f.sub(g,'gridCol',w=int(w))
+            return t
+        def signal_cell_width(tc,w):
+            pr=tc.find(W+'tcPr')
+            if pr is None:pr=f.sub(tc,'tcPr')
+            f.sub(pr,'tcW',w=int(w),type='dxa');f.sub(pr,'vAlign',val='top')
+        def signal_borders(tc,active=()):
+            pr=tc.find(W+'tcPr')
+            if pr is None:pr=f.sub(tc,'tcPr')
+            b=f.sub(pr,'tcBorders')
+            for side in ('top','left','bottom','right','insideH','insideV'):
+                e=f.sub(b,side,val='single' if side in active else 'nil')
+                if side in active:
+                    e.set(W+'sz','5');e.set(W+'color','555555');e.set(W+'space','0')
+        def signal_tiny(tc):
+            p=f.sub(tc,'p');pr=f.sub(p,'pPr');f.sub(pr,'spacing',before=0,after=0,line=8,lineRule='exact')
+            r=f.sub(p,'r');rp=f.sub(r,'rPr');f.sub(rp,'sz',val=2);f.sub(rp,'szCs',val=2);f.sub(r,'t').text=''
+        def signal_connector(top=True):
+            q=width//4;cols=[q,q,q,width-3*q];t=signal_table(SIGNAL_CONN,cols)
+            layout=[('trunk',180),('split',180)] if top else [('merge',180),('trunk',180)]
+            for kind,h in layout:
+                tr=f.sub(t,'tr');rp=f.sub(tr,'trPr');f.sub(rp,'cantSplit');f.sub(rp,'trHeight',val=h,hRule='exact')
+                for i,w in enumerate(cols):
+                    tc=f.sub(tr,'tc');signal_cell_width(tc,w);active=set()
+                    if kind=='trunk' and i==1:active.add('right')
+                    if kind=='split':
+                        if i in (1,2):active.add('top')
+                        if i in (0,2):active.add('right')
+                    if kind=='merge':
+                        if i in (1,2):active.add('bottom')
+                        if i in (0,2):active.add('right')
+                    signal_borders(tc,active);signal_tiny(tc)
+            return t
+        def render_signal(sig):
+            prefix=f"ethics:signal:{sig['id']}";division=sig['exhaustive_division']
+            all_steps={int(row['n']):row for row in sig['proof']}
+            covered=[int(x) for x in division['coverage_steps']]
+            asteps=[int(x) for x in division['branch_a']['steps']]
+            bsteps=[int(x) for x in division['branch_b']['steps']]
+            recon=[int(x) for x in division['reconvergence_steps']]
+            groups=[set(covered),set(asteps),set(bsteps),set(recon)]
+            assert sorted(covered+asteps+bsteps+recon)==list(range(1,len(sig['proof'])+1))
+            assert sum(len(x) for x in groups)==len(set().union(*groups))==len(sig['proof'])
+            th=add(prefix+':title',sig['title'],'Heading3')
+            mh=add(prefix+':axioms:h','المسلمات','Normal')
+            mp=add(prefix+':axioms:0',sig['axiom_statement'])
+            dh=add(prefix+':definitions:h','التعريفات','Normal')
+            dpids=[pid(add(f'{prefix}:d:{i}',d)) for i,d in enumerate(sig['definitions'],1)]
+            ph=add(prefix+':proof:h','البرهان','Normal')
+            divh=add(prefix+':division:h',division['heading'],'Heading3')
+            divp=add(prefix+':division:dividendum',division['dividendum'])
+            proof_pids={}
+            for n in covered:
+                row=all_steps[n];p=add(f'{prefix}:proof:{n}',f"{ar(n)} {row['text']}");proof_pids[n]=pid(p)
+            top=signal_connector(True);body.insert(body.index(terminal),top)
+            half=width//2;bt=signal_table(SIGNAL_DIV,[half,width-half],True);br=f.sub(bt,'tr');brp=f.sub(br,'trPr');f.sub(brp,'cantSplit')
+            branch_head_pids=[]
+            for key,branch,steps,w in [('a',division['branch_a'],asteps,half),('b',division['branch_b'],bsteps,width-half)]:
+                tc=f.sub(br,'tc');signal_cell_width(tc,w);signal_borders(tc)
+                hp=paragraph(branch['label'],stable_pid(f'{prefix}:division:branch:{key}:h',used),'Heading3');tc.append(hp);branch_head_pids.append(pid(hp))
+                for n in steps:
+                    row=all_steps[n];p=paragraph(f"{ar(n)} {row['text']}",stable_pid(f'{prefix}:proof:{n}',used),'Normal');tc.append(p);proof_pids[n]=pid(p)
+            body.insert(body.index(terminal),bt)
+            bottom=signal_connector(False);body.insert(body.index(terminal),bottom)
+            for n in recon:
+                row=all_steps[n];p=add(f'{prefix}:proof:{n}',f"{ar(n)} {row['text']}");proof_pids[n]=pid(p)
+            ppids=[proof_pids[n] for n in range(1,len(sig['proof'])+1)]
+            oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
+            opids=[]
+            for i,o in enumerate(sig['objections'],1):
+                objection=add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")
+                reply=add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")
+                early.weight(objection,False);early.weight(reply,False)
+                opids.extend([pid(objection),pid(reply)])
+            division_pids=[pid(divh),pid(divp)]+branch_head_pids
+            signal_scope_rows.append({'signal':sig['id'],'title_pid':pid(th),'axiom_heading_pid':pid(mh),'axiom_pids':[pid(mp)],
+                'definition_heading_pid':pid(dh),'definition_pids':dpids,'proof_heading_pid':pid(ph),'proof_pids':ppids,
+                'division_pids':division_pids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,'formal_declarations':sig['formal_declarations']})
+            signal_records.append({'id':sig['id'],'title':sig['title'],'status':sig['status'],
+                'definitions':len(sig['definitions']),'proof_steps':len(sig['proof']),'objections':len(sig['objections']),
+                'fitch_scopes':[],'fitch_rows':0,'fitch_tables':0,'axioms':len(sig.get('axioms',[])),
+                'exhaustive_division':{'coverage_steps':covered,'branch_a_steps':asteps,'branch_b_steps':bsteps,'reconvergence_steps':recon,
+                    'coverage_formal':division['coverage_formal'],'disjoint_formal':division['disjoint_formal'],'no_third_formal':division['no_third_formal'],
+                    'native_word_divisions':1,'native_word_connectors':2}})
         intro_title=spec.get('chapter_intro_title')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics prelude title',intro_title)
@@ -204,6 +299,7 @@ def main():
                     'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['claims']+=len(conn.get('preserved_claims',[]));tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+                if n==int(signal['placement']['after_connection']):render_signal(signal)
         chapter_sections=chapter_four_sections.apply(body)
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -217,7 +313,7 @@ def main():
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
-      'standalone_signals':[],'signal_scope_rows':[],
+      'standalone_signals':signal_records,'signal_scope_rows':signal_scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),'chapter_intro_merged_old_and_new':True,
       'chapter_sections':chapter_sections,'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
       'ethics_footnotes':footnote_records,
