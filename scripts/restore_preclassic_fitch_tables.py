@@ -42,10 +42,14 @@ def merge_current_content_into_baseline(base_t,current_t):
     # If any carry content, require positional equality so no current text is lost.
     bp=[p for p in merged.iter(W+"p") if not p.get(W14+"paraId")]
     cp=[p for p in current_t.iter(W+"p") if not p.get(W14+"paraId")]
-    assert len(bp)==len(cp),(len(bp),len(cp))
-    for b,c in zip(bp,cp):
-        if "".join(x.text or "" for x in c.iter(W+"t")):
-            replace_paragraph_content(b,c)
+    # Empty no-ID paragraphs are structural Word geometry and may multiply
+    # during later OpenXML/layout passes. Preserve visible current content,
+    # restore baseline geometry, and reject any visible-text mismatch below.
+    bp_text=[p for p in bp if "".join(x.text or "" for x in p.iter(W+"t")).strip()]
+    cp_text=[p for p in cp if "".join(x.text or "" for x in p.iter(W+"t")).strip()]
+    assert len(bp_text)==len(cp_text),(len(bp),len(cp),len(bp_text),len(cp_text))
+    for b,c in zip(bp_text,cp_text):
+        replace_paragraph_content(b,c)
     assert sig(merged)==sig(current_t),(sig(merged)[:3],sig(current_t)[:3])
     return merged
 
