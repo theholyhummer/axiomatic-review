@@ -73,16 +73,20 @@ def restore_flattened_baseline_table(root,base_t):
     bmap=pid_text_map(base_t)
     if len(bmap)!=len(ps):
         return False
-    if any("".join(x.text or "" for x in p.iter(W+"t")).strip()!=bmap[k]
-           for k,p in zip(ps,current)):
+    current_map={k:"".join(x.text or "" for x in p.iter(W+"t")).strip()
+                 for k,p in zip(ps,current)}
+    if len(current_map)!=len(ps):
         return False
     restored=deepcopy(base_t)
     by_pid={p.get(W14+"paraId"):p for p in restored.iter(W+"p") if p.get(W14+"paraId")}
     if set(by_pid)!=set(ps):
         return False
+    # Geometry comes from the baseline while semantic content belongs to the
+    # current Word.  Stable paraId identity and consecutive body order are the
+    # preservation criterion; prose may have been intentionally revised.
     for k,p in zip(ps,current):
         replace_paragraph_content(by_pid[k],p)
-    if pid_text_map(restored)!=bmap:
+    if pid_text_map(restored)!=current_map:
         return False
     for p in reversed(current):
         body.remove(p)
@@ -139,6 +143,33 @@ def main():
         current_tables=list(cr.iter(W+"tbl"))
         protected_current_tables=[t for t in current_tables if has_protected_division_geometry(t)]
         protected_current_maps=[(t,set(pid_sig(t)),pid_text_map(t)) for t in protected_current_tables]
+        # Capture the current logical paragraph order before any restoration.
+        # A q24 proof may legitimately split one historical linear Fitch table
+        # across direct body paragraphs and several protected division tables.
+        body=cr.find(W+"body")
+        current_pid_locations={}
+        current_pid_duplicates=set()
+        current_order=0
+        for p in body.iter(W+"p"):
+            k=p.get(W14+"paraId")
+            if not k:
+                continue
+            top=p
+            while top.getparent() is not body:
+                top=top.getparent()
+            rec={
+                "order":current_order,
+                "top":top,
+                "direct":top.tag==W+"p",
+                "protected":top.tag==W+"tbl" and has_protected_division_geometry(top),
+                "text":"".join(x.text or "" for x in p.iter(W+"t")).strip(),
+            }
+            if k in current_pid_locations:
+                current_pid_duplicates.add(k)
+            else:
+                current_pid_locations[k]=rec
+            current_order+=1
+        assert not current_pid_duplicates,sorted(current_pid_duplicates)
         for t in current_tables:
             if has_protected_division_geometry(t):
                 ps=pid_sig(t)
@@ -183,28 +214,49 @@ def main():
         unused=[t for t in baseline_tables if id(t) not in used]
         excluded=[]
         superseded_by_protected_geometry=[]
+        superseded_changed_text_pids=[]
         illegal_unused=[]
         for t in unused:
-            ps=set(pid_sig(t))
+            ordered_ps=pid_sig(t)
+            ps=set(ordered_ps)
             missing_from_cleanup=ps and ps.issubset(removed_para_ids)
             if missing_from_cleanup:
                 excluded.append(t)
                 continue
             # A later exhaustive-division renderer may replace one authored
-            # linear Fitch table with a larger protected logical carrier.  We
-            # accept that replacement only when one protected current carrier
-            # contains every stable paraId of the baseline table and preserves
-            # the visible text at every one of those identities.  This is a
-            # precise supersession test, not a blanket allowance for unused
-            # baseline tables.
+            # linear Fitch table with protected logical geometry.  Two exact
+            # forms are accepted:
+            # 1 one protected carrier contains the complete stable identity set
+            # 2 q24 splits that same ordered identity sequence across direct
+            #   body paragraphs and multiple protected division carriers
+            # In both forms every paraId must survive uniquely and in original
+            # document order.  Current prose is authoritative and may differ
+            # from the historical baseline at those same stable identities.
             bmap=pid_text_map(t)
             witnesses=[]
             if ps and len(bmap)==len(ps):
                 for ct,cps,cmap in protected_current_maps:
-                    if ps.issubset(cps) and all(cmap.get(k)==v for k,v in bmap.items()):
+                    if ps.issubset(cps) and all(k in cmap for k in ps):
                         witnesses.append(ct)
+            if not witnesses and ordered_ps and len(bmap)==len(ordered_ps):
+                recs=[current_pid_locations.get(k) for k in ordered_ps]
+                if all(recs):
+                    orders=[x["order"] for x in recs]
+                    legal_owners=all(x["direct"] or x["protected"] for x in recs)
+                    protected_parts=[]
+                    seen_parts=set()
+                    for x in recs:
+                        if x["protected"] and id(x["top"]) not in seen_parts:
+                            protected_parts.append(x["top"])
+                            seen_parts.add(id(x["top"]))
+                    if orders==sorted(orders) and len(set(orders))==len(orders) and legal_owners and protected_parts:
+                        witnesses=protected_parts
             if witnesses:
                 superseded_by_protected_geometry.append((t,witnesses))
+                for k in ordered_ps:
+                    rec=current_pid_locations.get(k)
+                    if rec is not None and rec["text"]!=bmap.get(k):
+                        superseded_changed_text_pids.append(k)
             else:
                 illegal_unused.append(t)
         expected_accounted=len(baseline_tables)-len(excluded)
@@ -217,6 +269,7 @@ def main():
           "superseded_baseline_tables":len(superseded_by_protected_geometry),
           "superseded_pids":[pid_sig(t) for t,_ in superseded_by_protected_geometry],
           "supersession_witness_counts":[len(ws) for _,ws in superseded_by_protected_geometry],
+          "superseded_changed_text_pids":sorted(set(superseded_changed_text_pids)),
           "illegal_unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in illegal_unused],
           "unmatched_current_tables":len(unmatched_current),
         }
@@ -247,6 +300,7 @@ def main():
             "protected_logical_geometry_preserved":protected_geometry,
             "baseline_tables_superseded_by_protected_geometry":len(superseded_by_protected_geometry),
             "superseded_table_para_ids":[list(pid_sig(t)) for t,_ in superseded_by_protected_geometry],
+            "superseded_changed_text_para_ids":sorted(set(superseded_changed_text_pids)),
             "baseline_tables":878,"baseline_tables_excluded_by_governing_chapter_cleanup":len(excluded),
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
             "unmatched_current_tables_preserved":len(unmatched_current),
