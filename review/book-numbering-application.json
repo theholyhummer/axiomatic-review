@@ -1,9 +1,9 @@
 {
-  "status": "applied",
-  "input_sha256": "460ddbb03a34465ba2c606ad4ee8478fae1c3fa718cca92a34f16b4e2c95ca77",
+  "status": "already_canonical",
+  "input_sha256": "820b818a8070168c5ce72b5f37c9bde0fdce7f26590ad2a95f4f685b775934e0",
   "output_sha256": "820b818a8070168c5ce72b5f37c9bde0fdce7f26590ad2a95f4f685b775934e0",
-  "paragraph_edits": 11,
-  "replacement_operations": 12,
+  "paragraph_edits": 0,
+  "replacement_operations": 0,
   "major_series_counts": {
     "preliminary": 7,
     "proposition": 36,
@@ -12,128 +12,6 @@
     "dialectical_obligation": 13
   },
   "local_numbered_proof_steps_changed": 0,
-  "edit_manifest": [
-    {
-      "part": "word/document.xml",
-      "locator": "document:00318",
-      "para_id": "7BB7F03E",
-      "start": 478,
-      "end": 482,
-      "old": "١٢٫٥",
-      "new": "١٨",
-      "reason": "connection-plural-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:00372",
-      "para_id": "41B63EF0",
-      "start": 554,
-      "end": 557,
-      "old": "٧٫٥",
-      "new": "١٣",
-      "reason": "proposition-plural-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:00372",
-      "para_id": "41B63EF0",
-      "start": 559,
-      "end": 562,
-      "old": "٧٫٦",
-      "new": "١٤",
-      "reason": "proposition-plural-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:07577",
-      "para_id": "72778E76",
-      "start": 98,
-      "end": 100,
-      "old": "12",
-      "new": "١٢",
-      "reason": "graph-reference:definition"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:07765",
-      "para_id": "6071855E",
-      "start": 24,
-      "end": 26,
-      "old": "12",
-      "new": "١٢",
-      "reason": "graph-reference:definition"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:07770",
-      "para_id": "04F0057E",
-      "start": 108,
-      "end": 110,
-      "old": "12",
-      "new": "١٢",
-      "reason": "graph-reference:definition"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:07818",
-      "para_id": "4933B5D0",
-      "start": 14,
-      "end": 16,
-      "old": "12",
-      "new": "١٢",
-      "reason": "graph-reference:definition"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:07832",
-      "para_id": "405D2CCC",
-      "start": 14,
-      "end": 16,
-      "old": "12",
-      "new": "١٢",
-      "reason": "graph-reference:definition"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:20890",
-      "para_id": "7C0F2630",
-      "start": 148,
-      "end": 151,
-      "old": "٦٫٥",
-      "new": "٩",
-      "reason": "connection-plural-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:43133",
-      "para_id": "2F01DCB5",
-      "start": 62,
-      "end": 65,
-      "old": "٦٫٥",
-      "new": "٩",
-      "reason": "connection-plural-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:48012",
-      "para_id": "61327221",
-      "start": 133,
-      "end": 137,
-      "old": "١٢٫٤",
-      "new": "١٧",
-      "reason": "connection-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:48031",
-      "para_id": "40F3EE7A",
-      "start": 103,
-      "end": 109,
-      "old": "ناقص ١",
-      "new": "١",
-      "reason": "preliminary-full-reference"
-    }
-  ],
   "mapping": {
     "policy": "zero based integer labels in actual reading order; local proof-step numbers are preserved",
     "series": {
@@ -311,15 +189,6 @@
       "18": 24,
       "19": 25,
       "20": 26
-    },
-    "legacy_reference_aliases": {
-      "proposition": {
-        "8.1": "8.5 -> canonical 16"
-      },
-      "connection": {
-        "7.1": "corollary 0 of old 7 -> canonical connection 10",
-        "7.2": "corollary 1 of old 7 -> canonical connection 10"
-      }
     },
     "stable_anchor_notes": {
       "77A20001": "inserted preliminary becomes 0",
