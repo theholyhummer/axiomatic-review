@@ -19,6 +19,9 @@ TEXT_REPAIRS={
 }
 PAGE_BREAK_BEFORE={'2ADEE208'}
 TABLE_PAGE_BREAK_BEFORE={'2ADEE208'}
+PAGE_GUARD_FALLBACK_TEXT={
+ '2ADEE208':'الانتزاع إما ينتج معنى الإمكان'
+}
 MANUAL={
  '2615DAB4':(11,14,None),
  '7FA3F794':(37,38,None),
@@ -175,6 +178,12 @@ def apply_table_page_breaks(root):
   for child in list(body):
    if child.tag==W+'tbl' and any(p.get(PID)==pid for p in child.iter(W+'p')):
     target=child;break
+  if target is None:
+   needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
+   if needle:
+    for child in list(body):
+     if child.tag==W+'tbl' and any(needle in txt(p) for p in child.iter(W+'p')):
+      target=child;break
   if target is None:raise ValueError('missing division table page guard '+pid)
   idx=body.index(target);prev=body[idx-1] if idx>0 else None
   if prev is None or not has_explicit_page_break(prev):
@@ -187,6 +196,10 @@ def apply_page_guards(root):
  bypid={p.get(PID):p for p in root.iter(W+'p') if p.get(PID)}
  for pid in PAGE_BREAK_BEFORE:
   p=bypid.get(pid)
+  if p is None:
+   needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
+   if needle:
+    p=next((q for q in root.iter(W+'p') if needle in txt(q)),None)
   if p is None:raise ValueError('missing page guard anchor '+pid)
   pr=p.find(W+'pPr')
   if pr is None:
