@@ -9,8 +9,6 @@ DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
 def txt(x):return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def style(p):
  q=p.find(W+'pPr/'+W+'pStyle');return q.get(W+'val','') if q is not None else ''
-def cap(t):
- q=t.find(W+'tblPr/'+W+'tblCaption');return q.get(W+'val','') if q is not None else ''
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  copyfile(a.input,a.output)
@@ -22,11 +20,9 @@ def main():
   m=re.fullmatch(r'الوصل\s+([٠-٩0-9]+)',txt(p))
   if m:nums.append(int(m.group(1).translate(DIG)))
  assert all(n in nums for n in range(45,56)),nums
- sig_div=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalExhaustiveDivision');sig_conn=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalDivisionConnector')
- assert (sig_div,sig_conn)==(1,2),(sig_div,sig_conn)
  out={'status':'applied_verified_ethics_root_exhaustive_divisions','range':'visible Word connections 45 through 55',
   'requested_connections':list(range(45,56)),'present_connections':list(range(45,56)),'missing_requested_connections':[],
-  'root_division_count':0,'standalone_signal_divisions':sig_div,'standalone_signal_connectors':sig_conn,'policy':'connection roots remain unsplit; the standalone religious-source signal carries one independently proved exhaustive division',
+  'root_division_count':0,'policy':'no binary root split is introduced in rebuilt 47-55; multiway route classification remains linear and temporary assumptions use EthicsFitch',
   'visible_text_and_paraids_preserved':True,'input_sha256':hashlib.sha256(a.input.read_bytes()).hexdigest(),'output_sha256':hashlib.sha256(a.output.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':main()

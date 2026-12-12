@@ -43,6 +43,8 @@ structure SensoryEpistemicFrame (World Judgment : Type) where
   sensory : World → Prop
   discriminates : World → Judgment → Prop
   warrants : World → Judgment → Prop
+  warrantNeedsDiscrimination :
+    ∀ world judgment, warrants world judgment → discriminates world judgment
 
 def SensoryAloneSuffices
     {World Judgment : Type}
@@ -52,16 +54,13 @@ def SensoryAloneSuffices
 theorem sensory_alone_is_not_a_sufficient_source_of_warrant
     {World Judgment : Type}
     (frame : SensoryEpistemicFrame World Judgment)
-    (warrantNeedsDiscrimination :
-      ∀ world judgment, frame.warrants world judgment →
-        frame.discriminates world judgment)
     (world : World) (judgment : Judgment)
     (sensePresent : frame.sensory world)
     (notDiscriminated : ¬ frame.discriminates world judgment) :
     ¬ SensoryAloneSuffices frame := by
   intro sufficient
   exact notDiscriminated
-    (warrantNeedsDiscrimination world judgment
+    (frame.warrantNeedsDiscrimination world judgment
       (sufficient world judgment sensePresent))
 
 theorem bare_sensory_occurrence_does_not_supply_external_warrant :
@@ -139,14 +138,6 @@ end C50
 
 namespace C51
 
-theorem sensory_only_basis_cannot_supply_disclosive_knowledge
-    (sensoryWarrant disclosiveKnowledge : Prop)
-    (knowledgeNeedsWarrant : disclosiveKnowledge → sensoryWarrant)
-    (noSensoryWarrant : ¬ sensoryWarrant) :
-    ¬ disclosiveKnowledge := by
-  intro knowledge
-  exact noSensoryWarrant (knowledgeNeedsWarrant knowledge)
-
 theorem empirical_model_can_be_usable_without_epistemic_justification :
     ∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
       m.practicallyUsable ∧ ¬ m.epistemicallyJustified :=
@@ -167,49 +158,46 @@ end C51
 
 namespace C52
 
-structure ConstitutiveProfile (Center Feature : Type) where
-  profile : Center → Feature
+/-- The distinguisher belongs to the same subject-domain as the judgment
+center.  The theorem states an individuation condition in that domain; it does
+not promote the distinguisher to a temporally or causally prior ground. -/
+def CenterConstitutiveDistinguisher
+    {Center : Type} (P : Center → Prop) (a b : Center) : Prop :=
+  P a ∧ ¬ P b
 
-def ProfileDeterminesIdentity
-    {Center Feature : Type}
-    (c : ConstitutiveProfile Center Feature) : Prop :=
-  ∀ a b, c.profile a = c.profile b → a = b
-
-def HasConstitutiveDifference
-    {Center Feature : Type}
-    (c : ConstitutiveProfile Center Feature)
-    (a b : Center) : Prop :=
-  c.profile a ≠ c.profile b
-
-theorem numerical_distinction_requires_constitutive_profile_difference
-    {Center Feature : Type}
-    (c : ConstitutiveProfile Center Feature)
-    (complete : ProfileDeterminesIdentity c)
-    {a b : Center}
+theorem numerical_distinction_requires_center_constitutive_distinguisher
+    {Center : Type} {a b : Center}
     (different : a ≠ b) :
-    HasConstitutiveDifference c a b := by
-  intro same
-  exact different (complete a b same)
+    ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
+  have absent : ¬ (fun x : Center => x = a) b := by
+    intro same
+    exact different same.symm
+  exact
+    WaslFasl.ConnectionsElevenThirteenRepair.specialization_supplies_a_distinguisher
+      (fun x : Center => x = a) rfl absent
 
-theorem same_complete_constitution_excludes_numerical_plurality
-    {Center Feature : Type}
-    (c : ConstitutiveProfile Center Feature)
-    (complete : ProfileDeterminesIdentity c)
+def PullbackMarker
+    {Center External : Type}
+    (bridge : Center → External) (marker : External → Prop) :
+    Center → Prop :=
+  fun center => marker (bridge center)
+
+theorem external_marker_distinguishes_centers_only_through_center_predicate
+    {Center External : Type}
+    (bridge : Center → External) (marker : External → Prop)
     {a b : Center}
-    (same : c.profile a = c.profile b) :
-    ¬ a ≠ b := by
-  intro different
-  exact different (complete a b same)
+    (present : marker (bridge a))
+    (absent : ¬ marker (bridge b)) :
+    CenterConstitutiveDistinguisher
+      (PullbackMarker bridge marker) a b :=
+  ⟨present, absent⟩
 
-theorem completeness_bridge_is_substantive
-    {Center Feature : Type}
-    (c : ConstitutiveProfile Center Feature) :
-    ProfileDeterminesIdentity c →
-      ∀ {a b : Center}, a ≠ b →
-        HasConstitutiveDifference c a b := by
-  intro complete a b different
-  exact numerical_distinction_requires_constitutive_profile_difference
-    c complete different
+theorem same_center_has_no_constitutive_distinguisher
+    {Center : Type} {a b : Center}
+    (same : a = b) :
+    ¬ ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
+  rintro ⟨P, present, absent⟩
+  exact absent (same ▸ present)
 
 end C52
 
@@ -222,96 +210,44 @@ inductive EvidenceRoute
   | mixed
   deriving DecidableEq
 
-inductive EvidenceMaterialKind
-  | sensory
-  | nonSensory
-  deriving DecidableEq
+structure EvidenceProfile where
+  hasSensory : Bool
+  hasNonSensory : Bool
 
-structure MediatedEvidence where
-  first : EvidenceMaterialKind
-  rest : List EvidenceMaterialKind
+def Classifies (p : EvidenceProfile) : EvidenceRoute → Prop
+  | .direct => p.hasSensory = false ∧ p.hasNonSensory = false
+  | .rational => p.hasSensory = false ∧ p.hasNonSensory = true
+  | .sensory => p.hasSensory = true ∧ p.hasNonSensory = false
+  | .mixed => p.hasSensory = true ∧ p.hasNonSensory = true
 
-def listHasSensory : List EvidenceMaterialKind → Bool
-  | [] => false
-  | .sensory :: _ => true
-  | .nonSensory :: xs => listHasSensory xs
-
-def listHasNonSensory : List EvidenceMaterialKind → Bool
-  | [] => false
-  | .nonSensory :: _ => true
-  | .sensory :: xs => listHasNonSensory xs
-
-def hasSensory (e : MediatedEvidence) : Bool :=
-  match e.first with
-  | .sensory => true
-  | .nonSensory => listHasSensory e.rest
-
-def hasNonSensory (e : MediatedEvidence) : Bool :=
-  match e.first with
-  | .nonSensory => true
-  | .sensory => listHasNonSensory e.rest
-
-inductive EvidenceInput
-  | direct
-  | mediated (evidence : MediatedEvidence)
-
-def Classifies : EvidenceInput → EvidenceRoute → Prop
-  | .direct, .direct => True
-  | .direct, _ => False
-  | .mediated _, .direct => False
-  | .mediated e, .rational =>
-      hasSensory e = false ∧ hasNonSensory e = true
-  | .mediated e, .sensory =>
-      hasSensory e = true ∧ hasNonSensory e = false
-  | .mediated e, .mixed =>
-      hasSensory e = true ∧ hasNonSensory e = true
-
-theorem mediated_evidence_has_a_material_kind
-    (e : MediatedEvidence) :
-    hasSensory e = true ∨ hasNonSensory e = true := by
-  cases h : e.first with
-  | sensory =>
-      left
-      unfold hasSensory
-      rw [h]
-  | nonSensory =>
-      right
-      unfold hasNonSensory
-      rw [h]
-
-theorem mediated_route_is_exhaustively_classified
-    (e : MediatedEvidence) :
-    ∃ r, Classifies (.mediated e) r := by
-  cases hs : hasSensory e with
+theorem evidence_routes_are_exhaustive
+    (p : EvidenceProfile) :
+    ∃ r, Classifies p r := by
+  cases hs : p.hasSensory with
   | false =>
-      have hn : hasNonSensory e = true := by
-        rcases mediated_evidence_has_a_material_kind e with hst | hnt
-        · exact False.elim (Bool.noConfusion (hs.symm.trans hst))
-        · exact hnt
-      exact ⟨.rational, hs, hn⟩
+      cases hn : p.hasNonSensory with
+      | false =>
+          exact ⟨.direct, hs, hn⟩
+      | true =>
+          exact ⟨.rational, hs, hn⟩
   | true =>
-      cases hn : hasNonSensory e with
+      cases hn : p.hasNonSensory with
       | false =>
           exact ⟨.sensory, hs, hn⟩
       | true =>
           exact ⟨.mixed, hs, hn⟩
 
-theorem evidence_routes_are_exhaustive
-    (input : EvidenceInput) :
-    ∃ r, Classifies input r := by
-  cases input with
-  | direct =>
-      exact ⟨.direct, True.intro⟩
-  | mediated evidence =>
-      exact mediated_route_is_exhaustively_classified evidence
-
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
   cases r with
-  | direct => exact Or.inl rfl
-  | rational => exact Or.inr (Or.inl rfl)
-  | sensory => exact Or.inr (Or.inr (Or.inl rfl))
-  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
+  | direct =>
+      exact Or.inl rfl
+  | rational =>
+      exact Or.inr (Or.inl rfl)
+  | sensory =>
+      exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed =>
+      exact Or.inr (Or.inr (Or.inr rfl))
 
 end C53
 
@@ -351,7 +287,6 @@ end C55
 #print axioms C47.counterexample_refutes_unlicensed_transfer
 #print axioms C47.hidden_transfer_requires_added_material
 #print axioms C48.sensory_alone_is_not_a_sufficient_source_of_warrant
-#print axioms C48.bare_sensory_occurrence_does_not_supply_external_warrant
 #print axioms C48.sensory_occurrence_can_lack_discriminated_content
 #print axioms C48.sensory_role_is_distinct_from_intellectual_alert
 #print axioms C48.justified_true_appearance_uses_a_prior_probative_reference
@@ -362,15 +297,12 @@ end C55
 #print axioms C50.practical_use_does_not_entail_warrant
 #print axioms C50.practical_success_does_not_entail_truth
 #print axioms C50.practical_sensory_use_boundary
-#print axioms C51.sensory_only_basis_cannot_supply_disclosive_knowledge
 #print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary
-#print axioms C52.numerical_distinction_requires_constitutive_profile_difference
-#print axioms C52.same_complete_constitution_excludes_numerical_plurality
-#print axioms C52.completeness_bridge_is_substantive
-#print axioms C53.mediated_evidence_has_a_material_kind
-#print axioms C53.mediated_route_is_exhaustively_classified
+#print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
+#print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
+#print axioms C52.same_center_has_no_constitutive_distinguisher
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
