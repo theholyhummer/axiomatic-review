@@ -7,6 +7,8 @@ on:
       - '.github/workflows/apply-chapter-one-q12-fitch-explanations.yml'
       - 'AGENTS.md'
       - 'review/chapter-one-q2-q12-explanations.json'
+      - 'review/additional-footnotes.json'
+      - 'scripts/apply_additional_footnotes.py'
       - 'scripts/apply_chapter_one_q2_q12_explanations.py'
       - 'scripts/apply_propositions_q2_q24_inline_fitch.py'
       - 'scripts/apply_qabli_fitch_format.py'
@@ -38,7 +40,7 @@ jobs:
       - name: Check generator syntax
         run: |
           set -euo pipefail
-          python3 -m py_compile             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py scripts/continuous_fitch.py scripts/extend_fitch.py
+          python3 -m py_compile             scripts/apply_additional_footnotes.py             scripts/apply_chapter_one_q2_q12_explanations.py             scripts/apply_propositions_q2_q24_inline_fitch.py             scripts/normalize_book_layout.py             scripts/normalize_footnote_layout.py scripts/continuous_fitch.py scripts/extend_fitch.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -62,6 +64,7 @@ jobs:
       - name: Add q2-q12 explanatory sections and native footnotes
         run: |
           set -euo pipefail
+          python3 scripts/apply_additional_footnotes.py edits/r2-reviewed.docx
           python3 scripts/apply_chapter_one_q2_q12_explanations.py             edits/r2-reviewed.docx             review/chapter-one-q2-q12-explanations-verification.json             --preserve-existing-text
           python3 scripts/normalize_book_layout.py edits/r2-reviewed.docx
           python3 scripts/normalize_footnote_layout.py edits/r2-reviewed.docx
