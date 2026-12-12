@@ -250,15 +250,42 @@ def set_p_format(p,depth,start_scope,end_scope):
             bottom.set(qw('space'),'2');bottom.set(qw('color'),'777777')
 def numbered(p):return qf.step_num(text_of(p)) is not None
 def groups(body,start,end):
+    """Build semantic proof groups without flattening protected divisions.
+
+    Exhaustive-division tables and their connector tables are layout carriers,
+    not semantic breaks.  Their numbered source paragraphs therefore
+    participate in the surrounding proof sequence for scope inference while
+    the native table geometry remains untouched in Word.
+    """
     out=[];g=[]
+    def flush():
+        nonlocal g
+        if g:out.append(g);g=[]
     for x in list(body)[start:end]:
-        if x.tag==qw('p') and numbered(x):
-            n=qf.step_num(text_of(x))
-            if g and n!=qf.step_num(text_of(g[-1]))+1:out.append(g);g=[]
-            g.append(x)
+        ps=None
+        if x.tag==qw('p'):
+            ps=[x]
+        elif x.tag==qw('tbl'):
+            cv=caption(x)
+            if 'DivisionConnector' in cv:
+                continue
+            if 'ExhaustiveDivision' in cv:
+                ps=[p for p in x.iter(qw('p')) if numbered(p)]
+            else:
+                flush();continue
         else:
-            if g:out.append(g);g=[]
-    if g:out.append(g)
+            flush();continue
+        if not ps:
+            if x.tag==qw('p'):flush()
+            continue
+        for p in ps:
+            if not numbered(p):
+                flush();continue
+            n=qf.step_num(text_of(p))
+            if g and n!=qf.step_num(text_of(g[-1]))+1:
+                flush()
+            g.append(p)
+    flush()
     return out
 
 def repair_chapter_scope_map(lines,intervals,meta):
