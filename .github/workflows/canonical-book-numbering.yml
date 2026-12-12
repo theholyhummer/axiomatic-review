@@ -138,6 +138,8 @@ jobs:
             git commit -m "Canonicalize whole book numbering from zero"
             for n in 1 2 3 4; do
               if git push origin HEAD:refs/heads/main; then exit 0; fi
+              git reset --hard HEAD
+              git clean -fd
               git fetch origin main
               if ! git rebase origin/main; then
                 git rebase --abort || true

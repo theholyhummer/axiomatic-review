@@ -98,8 +98,17 @@ jobs:
           git add edits/r2-reviewed.docx formal/verification.txt review/proposition-exhaustive-division-verification.json review/proposition-exhaustive-word.sha256.txt
           if ! git diff --cached --quiet; then
             git commit -m "[proposition-division-layout] Apply verified exhaustive divisions through proposition 35"
-            if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
-            git push origin HEAD:refs/heads/main
+            for n in 1 2 3 4; do
+              if git push origin HEAD:refs/heads/main; then exit 0; fi
+              git reset --hard HEAD
+              git clean -fd
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+            done
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         if: always()
