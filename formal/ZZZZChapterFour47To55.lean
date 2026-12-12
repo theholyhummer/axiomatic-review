@@ -127,6 +127,70 @@ theorem no_judgment_is_warranted_by_sensory_role_alone
   · exact sensory_role_is_distinct_from_intellectual_appearance ha
   · exact sensory_role_is_distinct_from_intellectual_alert hb
 
+open WaslFasl.ChapterOne.PropositionZero
+
+/-- These are actual operations, not names for possible sources of truth.
+A report has its own data and occurrence conditions in Proposition Zero. -/
+inductive CorrectiveOperation (Token Meaning Respect : Type)
+  | preparation (datum : WaslFasl.W32FullPremiseRepair.SensoryDatum Token)
+  | assessment (report : Report Meaning Respect)
+
+def operationRole {Token Meaning Respect : Type}
+    (o : CorrectiveOperation Token Meaning Respect) :
+    WaslFasl.W32FullPremiseRepair.CognitiveRole :=
+  match o with
+  | .preparation d => WaslFasl.W32FullPremiseRepair.sensoryRole d
+  | .assessment j =>
+      WaslFasl.W32FullPremiseRepair.intellectualAppearanceRole
+        { meaning := j.subject.meaning }
+
+def actualCorrectiveOperation {Token Meaning Respect : Type}
+    (g : Grounds Meaning Respect)
+    (o : CorrectiveOperation Token Meaning Respect) : Prop :=
+  match o with
+  | .preparation d => WaslFasl.W32FullPremiseRepair.SensoryAsSense d
+  | .assessment j => TruthJudgment g j
+
+/-- Apply the positive prior condition for an actual attribution of truth.
+The independent criterion is a separate reference, not the sensory token
+or the act of attribution merely as an occurrence. -/
+theorem actual_criterion_assessment_has_intellectual_operation
+    {Token Meaning Respect A : Type}
+    (g : Grounds Meaning Respect) (j : Report Meaning Respect)
+    (actual : TruthJudgment g j)
+    (t : WaslFasl.W0FullPremiseRepair.TrueAppearanceJudgment A) :
+    ∃ o : CorrectiveOperation Token Meaning Respect,
+      actualCorrectiveOperation g o ∧
+      operationRole o = .intellectualAppearance ∧
+      UsesIntellect g j ∧
+      ∃ reference, t.prior reference t.judgment ∧
+        ¬ t.prior t.judgment reference := by
+  refine ⟨.assessment j, actual, rfl, ?_, ?_⟩
+  · exact (truth_report_requires_rational_act_and_mental_presence g j actual).1
+  · exact justified_true_appearance_uses_a_prior_probative_reference t
+
+/-- No complete list of the working operations in an actual assessment can
+consist wholly of sensory preparations. The assessment is required to be
+present in the list; this is the coverage condition for a complete list,
+not an assumption that its role is intellectual. -/
+theorem bare_sensory_operations_cannot_complete_a_criterion_assessment
+    {Token Meaning Respect : Type}
+    (g : Grounds Meaning Respect) (j : Report Meaning Respect)
+    (actual : TruthJudgment g j)
+    (ops : List (CorrectiveOperation Token Meaning Respect))
+    (complete : CorrectiveOperation.assessment j ∈ ops) :
+    ¬ (∀ o, o ∈ ops →
+      operationRole o = .sensoryPreparation) := by
+  intro sensory
+  have role := sensory (.assessment j) complete
+  have _active := (truth_report_requires_rational_act_and_mental_presence g j actual).1
+  have distinct : operationRole
+      (CorrectiveOperation.assessment j : CorrectiveOperation Token Meaning Respect)
+      ≠ .sensoryPreparation :=
+    fun h => sensory_role_is_distinct_from_intellectual_appearance h.symm
+  exact distinct role
+
+
 end C48
 
 namespace C49
@@ -533,6 +597,83 @@ theorem one_center_model_realizes_direct_presence :
       direct subject object ∧ subject = object := by
   exact ⟨Unit, fun _ _ => True, (), (), True.intro, rfl⟩
 
+open WaslFasl.MentalRelation
+
+/-- A direct presentation registers an already realized term in one
+taking, with the actual act and respect as its coordinates. The term is
+not inferred from a second term by a rule. A separate positive actual
+report supplies the bearer, so a bare title is insufficient. -/
+def DirectlyRegisters {Act Center Respect : Type}
+    (taking : Taking Act Center Respect) (c : Center) : Prop :=
+  taking.presentation = .isolated c
+
+theorem registered_term_appears_in_its_own_taking
+    {Act Center Respect : Type}
+    (taking : Taking Act Center Respect) (c : Center)
+    (registration : DirectlyRegisters taking c) :
+    AppearsInTaking taking c :=
+  Or.inl registration
+
+def actualSelfTaking : Taking (Report Unit Unit) Unit Unit :=
+  { act := selfReport
+    respect := selfReport.respect
+    presentation := .isolated (selfBearer selfReport) }
+
+theorem self_taking_directly_registers_its_actual_bearer :
+    DirectlyRegisters actualSelfTaking (selfBearer selfReport) ∧
+    AppearsInTaking actualSelfTaking (selfBearer selfReport) ∧
+    TruthJudgment selfGrounds actualSelfTaking.act ∧
+    UsesIntellect selfGrounds actualSelfTaking.act ∧
+    MentalPresence selfGrounds actualSelfTaking.act.subject actualSelfTaking.respect ∧
+    Appears selfGrounds actualSelfTaking.act.subject actualSelfTaking.respect ∧
+    JudgingRelation selfGrounds actualSelfTaking.act.subject
+      actualSelfTaking.act.content actualSelfTaking.respect := by
+  have h := self_report_realizes_prior_judgment_semantics
+  exact ⟨rfl, registered_term_appears_in_its_own_taking
+    actualSelfTaking (selfBearer selfReport) rfl,
+    h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/-- The presented term and the bearer are linked to the same actual act,
+not inferred to be externally identical from resemblance of concepts.
+This witness uses Q0's actual judgment and Q0.5's positive presentation.
+It refutes entailment of numerical plurality from that evidence alone. -/
+def DirectCenterRegistration {Center : Type}
+    (g : Grounds Center Unit) (bearer : Report Center Unit → Center)
+    (taking : Taking (Report Center Unit) Center Unit) (c : Center) : Prop :=
+  DirectlyRegisters taking c ∧
+  AppearsInTaking taking c ∧
+  TruthJudgment g taking.act ∧
+  UsesIntellect g taking.act ∧
+  MentalPresence g taking.act.subject taking.respect ∧
+  Appears g taking.act.subject taking.respect ∧
+  JudgingRelation g taking.act.subject taking.act.content taking.respect ∧
+  (∃ j, TruthJudgment g j ∧ bearer j = c)
+
+theorem direct_registration_of_actual_center_does_not_force_otherness :
+    ¬ (∀ (Center : Type) (g : Grounds Center Unit)
+      (bearer : Report Center Unit → Center)
+      (taking : Taking (Report Center Unit) Center Unit) (c : Center),
+      DirectCenterRegistration g bearer taking c →
+      c ≠ bearer taking.act) := by
+  intro entails
+  have h := self_taking_directly_registers_its_actual_bearer
+  have direct : DirectCenterRegistration selfGrounds selfBearer actualSelfTaking
+      (selfBearer selfReport) :=
+    ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
+      h.2.2.2.2.2.1, h.2.2.2.2.2.2, selfReport,
+      self_report_realizes_prior_judgment_semantics.1, rfl⟩
+  exact (entails Unit selfGrounds selfBearer actualSelfTaking
+    (selfBearer selfReport) direct) rfl
+
+theorem single_actual_bearer_has_direct_positive_evidence :
+    ∃ (taking : Taking (Report Unit Unit) Unit Unit),
+      DirectCenterRegistration selfGrounds selfBearer taking () := by
+  have h := self_taking_directly_registers_its_actual_bearer
+  exact ⟨actualSelfTaking, h.1, h.2.1, h.2.2.1, h.2.2.2.1,
+    h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2,
+    selfReport, self_report_realizes_prior_judgment_semantics.1, rfl⟩
+
+
 end C54
 
 namespace C55
@@ -625,5 +766,12 @@ end C55
 #print axioms C54.realized_presence_does_not_force_numerical_otherness
 #print axioms C55.singleton_realizes_actual_judgment_center
 #print axioms C55.actual_judgment_center_concept_does_not_force_second_bearer
+
+#print axioms C48.actual_criterion_assessment_has_intellectual_operation
+#print axioms C48.bare_sensory_operations_cannot_complete_a_criterion_assessment
+#print axioms C54.registered_term_appears_in_its_own_taking
+#print axioms C54.self_taking_directly_registers_its_actual_bearer
+#print axioms C54.direct_registration_of_actual_center_does_not_force_otherness
+#print axioms C54.single_actual_bearer_has_direct_positive_evidence
 
 end WaslFasl.ChapterFour47To55

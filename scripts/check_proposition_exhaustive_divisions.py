@@ -38,7 +38,15 @@ def main():
  assert counts['PropositionDivisionConnector']==r['formatted_count']+merges,counts
  assert counts['PropositionDivisionBranchProof']==2*r['formatted_count'],counts
  remaining=json.loads((ROOT/'review/remaining-exhaustive-division-verification.json').read_text(encoding='utf-8'))
- assert counts['ContinuationExhaustiveDivision']==remaining['formatted_count'],(counts,remaining['formatted_count'])
+ # Continuation geometry outside the managed proof carriers belongs to
+ # independently preserved blocks. Verify its census separately rather
+ # than comparing the document-wide count with the managed report.
+ from check_remaining_exhaustive_divisions import unmanaged_continuation_geometry
+ unmanaged=unmanaged_continuation_geometry(root)
+ expected_unmanaged=remaining['preserved_unmanaged_continuation_geometry']
+ assert unmanaged==expected_unmanaged,(unmanaged,expected_unmanaged)
+ managed=counts['ContinuationExhaustiveDivision']-unmanaged['ContinuationExhaustiveDivision']
+ assert managed==remaining['formatted_count'],(counts,unmanaged,remaining['formatted_count'])
  def norm_text(s):
   import unicodedata
   return ''.join(ch for ch in unicodedata.normalize('NFD',s) if unicodedata.category(ch)!='Mn').translate(str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ؤ':'و','ئ':'ي'}))
