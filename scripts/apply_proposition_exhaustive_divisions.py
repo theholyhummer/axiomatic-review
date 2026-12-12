@@ -444,7 +444,7 @@ def main():
   existing_divisions=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionExhaustiveDivision']
   existing_branch_proofs=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionDivisionBranchProof']
   existing_connectors=[t for t in root.iter(W+'tbl') if cap(t)=='PropositionDivisionConnector']
-  body=root.find(W+'body');headings=[];active=False
+  body=root.find(W+'body');headings=[];heading_seen=set();active=False
   for ch in list(body):
    if ch.tag!=W+'p':continue
    label=txt(ch).strip()
@@ -452,7 +452,9 @@ def main():
    q=proposition_number(ch)
    if q is not None:
     if q==0 and not active:active=True
-    if active:headings.append(q)
+    if active and q not in heading_seen:
+     headings.append(q)
+     heading_seen.add(q)
   if existing_divisions:
    manifest_path=ROOT/'review/proposition-exhaustive-division-verification.json'
    manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
