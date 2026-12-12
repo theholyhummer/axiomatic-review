@@ -15,6 +15,7 @@ on:
       - 'scripts/check_ethics_formal_scope.py'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: axiomatic-review-word-main
   cancel-in-progress: false

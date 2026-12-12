@@ -112,29 +112,53 @@ def process(root,manifest):
         if p.tag==W+'p' and number(p) is not None:
             center(p);regular(p);proof_rows+=1
     depth={};starts=set();groups_report=[];covered=set()
+    # Read numbered proof groups in document order across nested tables.
+    # A later exhaustive split may move only the middle of an older Wasl rail
+    # into a nested table.  If any row of the reviewed group is now protected,
+    # preserve the whole current group instead of rebuilding only its direct
+    # body paragraphs and thereby tearing the logical geometry apart.
+    ordered_ps=[]
+    for child in b:
+        if child.tag==W+'p':
+            if child.get(P): ordered_ps.append(child)
+        else:
+            ordered_ps.extend(p for p in child.iter(W+'p') if p.get(P))
+    all_by={p.get(P):p for p in ordered_ps}
+    order_pos={p.get(P):i for i,p in enumerate(ordered_ps)}
     protected_scope_groups=0
+    protected_scope_pids=set()
     for key,iv in manifest['scope_intervals'].items():
-        if key in protected_pids:
+        p=all_by[key];oi=order_pos[key];n=number(p);fullg=[]
+        assert n is not None,(key,oi)
+        while oi<len(ordered_ps) and number(ordered_ps[oi])==n:
+            if fullg and ordered_ps[oi].get(P) in manifest['scope_intervals']:break
+            fullg.append(ordered_ps[oi]);oi+=1;n+=1
+        fullns={number(q) for q in fullg}
+        assert fullg and len(fullns)==len(fullg),(key,sorted(fullns))
+        for a,z in iv:
+            assert a in fullns and z-1 in fullns and z-a>1,(key,a,z,sorted(fullns))
+            for c,d in iv:assert not(a<c<z<d),(key,a,z,c,d)
+        if any(q.get(P) in protected_pids for q in fullg):
             protected_scope_groups+=1
-            groups_report.append({'anchor':key,'intervals':iv,'preserved_by_exhaustive_division':True})
+            protected_scope_pids.update(q.get(P) for q in fullg)
+            groups_report.append({'anchor':key,'first':min(fullns),'last':max(fullns),
+                                  'steps':len(fullg),'intervals':iv,
+                                  'preserved_by_exhaustive_division':True})
             continue
         p=by[key];i=b.index(p);n=number(p);g=[]
         assert i0<=i<i1 and n is not None,(key,i)
         while i<i1 and b[i].tag==W+'p' and number(b[i])==n:
-            # Some extended objection sequences have editorial subheadings between their numbered blocks.
-            # Stop at the next independently enumerated group anchor if numbering continues.
             if g and b[i].get(P) in manifest['scope_intervals']:break
             g.append(b[i]);i+=1;n+=1
-        ns={number(p) for p in g};assert g and len(ns)==len(g)
-        assert not (covered & {p.get(P) for p in g});covered.update(p.get(P) for p in g)
+        ns={number(q) for q in g};assert g and len(ns)==len(g)
+        assert not (covered & {q.get(P) for q in g});covered.update(q.get(P) for q in g)
         for a,z in iv:
             assert a in ns and z-1 in ns and z-a>1,(key,a,z,sorted(ns))
-            for c,d in iv:assert not(a<c<z<d),(key,a,z,c,d)
-        for p in g:
-            n=number(p);k=p.get(P);active=[(a,z) for a,z in iv if a<=n<z]
+        for q in g:
+            qn=number(q);k=q.get(P);active=[(a,z) for a,z in iv if a<=qn<z]
             if active:
                 depth[k]=len(active)
-                if any(a==n for a,z in active):starts.add(k)
+                if any(a==qn for a,z in active):starts.add(k)
         groups_report.append({'anchor':key,'first':min(ns),'last':max(ns),'steps':len(g),'intervals':iv})
     sec=b.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar')
     width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
@@ -177,7 +201,7 @@ def process(root,manifest):
     assert [x for x in f.signature(root) if x[0] not in new_ids]==before,'authored text or anchor/order changed'
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     assert [E.tostring(x) for x in root.iter(W+'sectPr')]==sections_before
-    return {'notices':inserted,'removed_old_notice_paragraphs':len(removed_old),'selected_notices':sum(bool(x.get('selected')) for x in inserted),'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values(),default=0),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'protected_exhaustive_division_tables':protected_tables,'protected_scope_groups':protected_scope_groups,'protected_scope_rows':len(protected_pids),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals while preserving later exhaustive-division geometry; no claim of a new semantic proof audit or exhaustive branch analysis'}
+    return {'notices':inserted,'removed_old_notice_paragraphs':len(removed_old),'selected_notices':sum(bool(x.get('selected')) for x in inserted),'proof_rows_centered':proof_rows,'explicit_group_steps':len(covered),'unmapped_numbered_paragraphs':proof_rows-len(covered),'new_scope_rows':len(depth),'assumption_rules':len(starts),'max_depth':max(depth.values(),default=0),'groups':groups_report,'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'protected_exhaustive_division_tables':protected_tables,'protected_scope_groups':protected_scope_groups,'protected_scope_rows':len(protected_scope_pids),'closed_fitch_boxes':0,'original_text_and_anchors_preserved':True,'math_and_sections_preserved':True,'verification_limit':'structural rail validation for explicit reviewed intervals while preserving later exhaustive-division geometry; no claim of a new semantic proof audit or exhaustive branch analysis'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     manifest=json.loads((ROOT/'review/wasl-ten-explanatory-fitch.json').read_text(encoding='utf-8'))
