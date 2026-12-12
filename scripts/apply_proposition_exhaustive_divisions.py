@@ -197,15 +197,21 @@ def apply_table_page_breaks(root):
     anchor=next((child for child in children
                  if child.tag==W+'p' and nneedle in norm(txt(child))),None)
    if anchor is None:
-    # Last semantic fallback: the historical guard belongs to the proof block
-    # whose branching row is 38 and whose following branch rows are 39-41.
-    for child in children:
-     if child.tag!=W+'tbl':continue
-     rs=rows(child);ns={x['n'] for x in rs if x['n'] is not None}
-     if {38,39,40,41}.issubset(ns):
-      texts=' '.join(norm(x['text']) for x in rs)
-      if all(k in texts for k in keys):
-       anchor=child;break
+    # Stable logical fallback: this guard belongs to proposition 20 step 38.
+    # Paragraph ids and exact prose are allowed to change during canonical
+    # regeneration, while proposition identity and local proof-step numbers
+    # are invariants checked elsewhere.
+    try:
+     proof_tables,_=chapter_tables(root)
+    except Exception:
+     proof_tables=[]
+    for unit,child in proof_tables:
+     if unit!=20:continue
+     rs=rows(child)
+     if any(x['n']==38 for x in rs):
+      anchor=child
+      target=child
+      break
    if anchor is not None:
     ai=children.index(anchor)
     candidate=None
@@ -241,16 +247,17 @@ def apply_page_guards(root):
            if (nneedle and nneedle in norm(txt(q))) or
               all(k in norm(txt(q)) for k in keys)),None)
   if p is None:
-   for t in root.iter(W+'tbl'):
-    rs=rows(t);ns={x['n'] for x in rs if x['n'] is not None}
-    if {38,39,40,41}.issubset(ns):
-     texts=' '.join(norm(x['text']) for x in rs)
-     if all(k in texts for k in (norm('الانتزاع'),norm('الامكان'))):
-      r38=next((x for x in rs if x['n']==38),None)
-      if r38 is not None:
-       ps=list(r38['tr'].iter(W+'p'))
-       if ps:p=ps[-1]
-      break
+   try:
+    proof_tables,_=chapter_tables(root)
+   except Exception:
+    proof_tables=[]
+   for unit,t in proof_tables:
+    if unit!=20:continue
+    r38=next((x for x in rows(t) if x['n']==38),None)
+    if r38 is not None:
+     ps=list(r38['tr'].iter(W+'p'))
+     if ps:p=ps[-1]
+    if p is not None:break
   if p is None:raise ValueError('missing page guard anchor '+pid)
   pr=p.find(W+'pPr')
   if pr is None:
