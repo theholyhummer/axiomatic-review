@@ -83,4 +83,72 @@ theorem specific_effect_without_external_specificity_ground_is_consistent :
       specificEffect ∧ ¬ externalSpecificityGround := by
   exact ⟨True, False, True.intro, fun h => h⟩
 
+
+/-- Canonical chapter 3 paradox 4.  Once the stated source division is
+exhaustive, excluding internal and primitive determination forces the
+external complete determiner branch. -/
+theorem phase_source_exhaustion_forces_external_determiner
+    (specificPhase internalDeterminer primitiveDeterminer
+      externalCompleteDeterminer : Prop)
+    (hPhase : specificPhase)
+    (exhaustive : specificPhase →
+      internalDeterminer ∨ primitiveDeterminer ∨ externalCompleteDeterminer)
+    (noInternal : ¬ internalDeterminer)
+    (noPrimitive : ¬ primitiveDeterminer) :
+    externalCompleteDeterminer := by
+  rcases exhaustive hPhase with h | h | h
+  · exact False.elim (noInternal h)
+  · exact False.elim (noPrimitive h)
+  · exact h
+
+/-- Canonical chapter 3 paradox 4 in its complete bridge form. -/
+theorem phase_source_exhaustion_conflicts_with_total_exclusion
+    (specificPhase internalDeterminer primitiveDeterminer
+      externalCompleteDeterminer : Prop)
+    (hPhase : specificPhase)
+    (exhaustive : specificPhase →
+      internalDeterminer ∨ primitiveDeterminer ∨ externalCompleteDeterminer)
+    (noInternal : ¬ internalDeterminer)
+    (noPrimitive : ¬ primitiveDeterminer)
+    (noExternal : ¬ externalCompleteDeterminer) : False :=
+  noExternal
+    (phase_source_exhaustion_forces_external_determiner
+      specificPhase internalDeterminer primitiveDeterminer
+      externalCompleteDeterminer hPhase exhaustive noInternal noPrimitive)
+
+/-- Canonical chapter 3 paradox 5.  The manuscript's well-foundedness
+material is represented by the existence of a minimal realized specificity
+below every realized starting point.  Universal strict prior-ground demand
+then contradicts that minimum. -/
+theorem specificity_regress_conflicts_with_minimality
+    {α : Type}
+    (prior : α → α → Prop)
+    (specific : α → Prop)
+    (minimal :
+      ∀ x, specific x →
+        ∃ m, specific m ∧ ∀ y, specific y → ¬ prior y m)
+    (needsPrior :
+      ∀ x, specific x →
+        ∃ y, specific y ∧ prior y x)
+    {start : α}
+    (hStart : specific start) : False := by
+  obtain ⟨m, hm, hmin⟩ := minimal start hStart
+  obtain ⟨y, hy, hprior⟩ := needsPrior m hm
+  exact hmin y hy hprior
+
+/-- The local demand for an earlier specificity is consistent when the
+minimality/well-foundedness bridge is absent. -/
+theorem endless_specificity_descent_is_consistent_without_minimality :
+    ∃ (prior : Nat → Nat → Prop) (specific : Nat → Prop),
+      specific 0 ∧
+      (∀ x, specific x → ∃ y, specific y ∧ prior y x) := by
+  refine ⟨fun y x => y = x + 1, fun _ => True, True.intro, ?_⟩
+  intro x _
+  exact ⟨x + 1, True.intro, rfl⟩
+
+#print axioms phase_source_exhaustion_forces_external_determiner
+#print axioms phase_source_exhaustion_conflicts_with_total_exclusion
+#print axioms specificity_regress_conflicts_with_minimality
+#print axioms endless_specificity_descent_is_consistent_without_minimality
+
 end WaslFasl.ChapterTwoHalfClosure
