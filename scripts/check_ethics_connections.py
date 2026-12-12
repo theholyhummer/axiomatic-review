@@ -288,6 +288,72 @@ def main():
                 records.append({'connection':n,'status':conn['status'],'proof_steps':len(conn['proof']),
                     'materials':len(conn['materials']),'definitions':len(conn['definitions']),'objections':len(conn['objections']),
                     'claims':len(conn.get('preserved_claims',[])),'guidance_items':len(guidance)})
+        obligation_records=[]
+        obligations=spec.get('dialectical_obligations',[])
+        assert [o['number'] for o in obligations]==[14],([o['number'] for o in obligations])
+        for ob in obligations:
+            n=ob['number']
+            heading='الإلزام '+str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+            idx=next(i for i,p in enumerate(flat) if txt(p)==heading)
+            next_connection=next(i for i in range(idx+1,len(flat)) if re.fullmatch(r'الوصل\s+[٠-٩0-9]+',txt(flat[i])))
+            block=flat[idx:next_connection];bt=[txt(p) for p in block]
+            assert ob['after_connection']==52,(n,'unexpected placement metadata')
+            c52_idx=next(i for i,p in enumerate(flat) if txt(p)=='الوصل ٥٢')
+            c53_idx=next(i for i,p in enumerate(flat) if txt(p)=='الوصل ٥٣')
+            assert c52_idx<idx<c53_idx,(n,c52_idx,idx,c53_idx)
+            unit=next(p for p in block if txt(p)==heading)
+            title=next(p for p in block if txt(p)==ob['title'])
+            assert style(unit)=='Heading3' and style(title)=='Heading3',(n,'heading style')
+            for h in ('المقدمات','التعريفات','البرهان','ملحق اعتراضات'):
+                p=next(p for p in block if txt(p)==h)
+                assert style(p)=='Normal' and not bold(p),(n,h)
+            assert len(ob['materials'])>=2 and len(ob['definitions'])>=2 and len(ob['objections'])>=2,(n,'thin obligation')
+            assert all(re.match(r'^م[٠-٩]+ ',x) for x in ob['materials']),(n,'unnumbered material')
+            assert all(re.match(r'^ت[٠-٩]+\*? ',x) for x in ob['definitions']),(n,'unnumbered definition')
+            for material in ob['materials']:
+                assert bt.count(material)==1,(n,'material',material)
+                assert material.rstrip().endswith(')') and balanced_parentheses(material),(n,'material support',material)
+                mp=next(p for p in block if txt(p)==material)
+                assert paragraph_bidi(mp) and citation_runs_rtl(mp),(n,'material bidi',material)
+            for definition in ob['definitions']:
+                assert bt.count(definition)==1,(n,'definition',definition)
+                assert definition.rstrip().endswith(')') and balanced_parentheses(definition),(n,'definition support',definition)
+                dp=next(p for p in block if txt(p)==definition)
+                assert paragraph_bidi(dp),(n,'definition bidi',definition)
+            nums=[x['n'] for x in ob['proof']]
+            assert nums==list(range(1,len(nums)+1)),(n,nums)
+            proof_by_num={}
+            for row in ob['proof']:
+                rendered=str(row['n']).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))+' '+row['text']
+                assert bt.count(rendered)==1,(n,row['n'])
+                p=next(p for p in block if txt(p)==rendered);proof_by_num[row['n']]=p
+                assert row['text'].rstrip().endswith(')') and '(' in row['text'],(n,row['n'],'support')
+                assert balanced_parentheses(row['text']),(n,row['n'],'balanced support')
+                refs=local_numeric_support_refs(row['text'])
+                assert all(k<row['n'] for k in refs),(n,row['n'],'forward citation',refs)
+                assert paragraph_bidi(p) and citation_runs_rtl(p),(n,row['n'],'proof bidi')
+            declared_starts={a0 for a0,_ in ob.get('fitch_scopes',[])}
+            textual_starts={row['n'] for row in ob['proof'] if row['text'].startswith('لنفرض')}
+            assert textual_starts==declared_starts,(n,'Fitch textual/declaration mismatch',textual_starts,declared_starts)
+            for a0,z0 in ob.get('fitch_scopes',[]):
+                assert a0<z0 and a0 in proof_by_num,(n,a0,z0)
+                for k in range(a0,z0):
+                    assert k in proof_by_num,(n,a0,z0,k)
+                    assert table_caption(proof_by_num[k])==CAP,(n,k,'missing EthicsFitch carrier')
+                    fitch_row_keys.add((f'obligation:{n}',k))
+                fitch_scope_total+=1
+            for o in ob['objections']:
+                ot=f"اعتراض {o['label']}: {o['text']}";rt=f"الجواب: {o['reply']}"
+                assert bt.count(ot)==1 and bt.count(rt)==1,(n,o['label'])
+                op=next(p for p in block if txt(p)==ot);rp=next(p for p in block if txt(p)==rt)
+                assert style(op)=='Normal' and style(rp)=='Normal' and not bold(op) and not bold(rp),(n,o['label'],'objection style')
+                assert o['reply'].rstrip().endswith(')') and balanced_parentheses(o['reply']),(n,o['label'],'reply support')
+                assert paragraph_bidi(rp) and citation_runs_rtl(rp),(n,o['label'],'reply bidi')
+            assert ob['formal_declarations'],(n,'missing formal declarations')
+            proof_total+=len(ob['proof']);material_total+=len(ob['materials'])
+            def_total+=len(ob['definitions']);obj_total+=len(ob['objections'])
+            obligation_records.append({'obligation':n,'status':ob['status'],'proof_steps':len(ob['proof']),
+                'materials':len(ob['materials']),'definitions':len(ob['definitions']),'objections':len(ob['objections'])})
         claim_status={(c['number'],q['number']):q['status'] for c in all_connections for q in c.get('preserved_claims',[])}
         assert claim_status[(49,54)]=='proved' and claim_status[(49,55)]=='proved',claim_status
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
@@ -332,7 +398,7 @@ def main():
         assert statuses[51]=='partial_original_claim_64_open',statuses
         assert statuses[52]=='partial_original_claims_67_72_unclosed',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
-        expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
+        expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])+sum(len(o.get('fitch_scopes',[])) for o in obligations)
         fitch_row_total=len(fitch_row_keys)
         fitch_table_total=sum(1 for x in region if x.tag==W+'tbl' and (lambda q:q.get(W+'val') if q is not None else None)(x.find(W+'tblPr/'+W+'tblCaption'))==CAP)
         assert fitch_scope_total==expected_scopes and fitch_scope_total>=8,(fitch_scope_total,expected_scopes)
@@ -345,13 +411,13 @@ def main():
         expected_footnotes=sum(len(g.get('footnotes',[])) for g in spec.get('chapter_guidance',[]))+sum(len(g.get('footnotes',[])) for c in all_connections for g in c.get('guidance_items',[]))
         assert len(guidance_footnotes)==expected_footnotes,(len(guidance_footnotes),expected_footnotes)
         assert all(32000<=x<32100 for x in guidance_footnotes),guidance_footnotes
-    report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),
+    report={'status':'verified_derived_ethics_connections','connections':numbers,'connection_count':len(numbers),'dialectical_obligations':obligation_records,
       'proof_steps':proof_total,'materials':material_total,'definitions':def_total,'objections':obj_total,'preserved_claims':claim_total,
       'fitch_scopes':fitch_scope_total,'fitch_rows':fitch_row_total,'fitch_tables':fitch_table_total,'objection_bold_paragraphs':objection_bold,
       'guidance_complete':True,'dynamic_guidance_counts':[r['guidance_items'] for r in records],
       'ethics_native_footnotes':len(guidance_footnotes),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'legacy_reference_hits':0,
       'ontological_solipsism':spec['ontological_solipsism_status'],
-      'objective_moral_status':spec['objective_moral_nihilism_status'],
+      'objective_moral_status':spec['objective_moral_nihilism_status'],'religious_source_obligation_status':spec.get('religious_source_obligation_status'),
       'practical_egoism':spec['practical_egoism_status'],
       'original_claim_blockers':spec.get('proof_audit_blockers',[]),
       'book_facing_blockers':spec.get('book_facing_blockers',[]),
