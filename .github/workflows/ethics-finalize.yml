@@ -38,6 +38,10 @@ jobs:
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
+          # Disable broken Microsoft apt feed on hosted runners; none of the packages below come from it
+
+          sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -exec grep -Il 'packages.microsoft.com' {} \; | xargs -r sudo rm -f
+
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y python3-lxml
       - name: Rebuild and verify ethics chapter
