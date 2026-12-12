@@ -488,6 +488,27 @@ theorem conditional_all_centers_identical
           (distinct_centers_force_constitutive_source_after_other_eliminations
             theory different))
 
+/-- Exact C50 closure frontier.  Once a constitutive source is required to
+really distinguish its two bearers, eliminating every constitutive source is
+equivalent to numerical identity of all centers.  This theorem does not
+supply the elimination premise; it makes explicit that importing universal
+identity in order to prove that premise would be circular. -/
+def ConstitutiveSourceFaithful
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ∀ {a b : Center},
+    theory.differentiates .constitutive a b → a ≠ b
+
+theorem constitutive_elimination_iff_universal_center_identity
+    {Center : Type}
+    (theory : SourceTheory Center)
+    (faithful : ConstitutiveSourceFaithful theory) :
+    ConstitutiveEliminated theory ↔ ∀ a b : Center, a = b := by
+  constructor
+  · intro eliminated a b
+    exact conditional_all_centers_identical theory eliminated a b
+  · intro allSame a b source
+    exact (faithful source) (allSame a b)
+
 theorem conditional_no_other_mind
     {Center : Type}
     (theory : SourceTheory Center)
@@ -861,6 +882,35 @@ theorem no_objective_ought_in_current_system
     ¬ SystemProof (Formula.objectiveOught : Formula Ground) :=
   no_objective_ought_in_neutral_system
 
+/-- Exact C52 system-completeness frontier.  A claim about the actual book
+system follows from the neutral calculus only after every actual proof object
+is shown to embed into SystemProof.  Coverage is therefore an independent
+certificate rather than a consequence of the definition of SystemProof. -/
+def SystemCoverage {Ground : Type}
+    (ActualProof : Formula Ground → Prop) : Prop :=
+  ∀ {f : Formula Ground}, ActualProof f → SystemProof f
+
+theorem objective_ought_absent_from_any_covered_actual_system
+    {Ground : Type}
+    {ActualProof : Formula Ground → Prop}
+    (coverage : SystemCoverage ActualProof) :
+    ¬ ActualProof (Formula.objectiveOught : Formula Ground) := by
+  intro actual
+  exact no_objective_ought_in_current_system (coverage actual)
+
+/-- The active independent normative extension witnesses why the coverage
+certificate cannot be obtained merely from the neutral-calculus definition. -/
+theorem active_normative_extension_is_not_covered_by_current_system :
+    ¬ SystemCoverage
+      (fun f : Formula CandidateSource =>
+        Derivation ActiveSourcePremise NoActiveSourceStep f) := by
+  intro coverage
+  have active :
+      Derivation ActiveSourcePremise NoActiveSourceStep
+        (Formula.objectiveOught : Formula CandidateSource) :=
+    independent_normative_source_is_uncovered_and_derivationally_active.2
+  exact no_objective_ought_in_current_system (coverage active)
+
 /-- The neutral calculus does not, from its own definition, cover arbitrary
 normative extensions.  A larger premise relation can admit objective ought
 while SystemProof continues to exclude it. -/
@@ -1136,6 +1186,7 @@ end C54
 #print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
 #print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
 #print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
+#print axioms C50.constitutive_elimination_iff_universal_center_identity
 #print axioms C50.conditional_all_centers_identical
 #print axioms C50.conditional_no_other_mind
 #print axioms C50.conditional_no_two_distinct_minds
@@ -1162,6 +1213,8 @@ end C54
 #print axioms C52.all_bare_candidate_sources_can_coexist_without_objective_ought
 #print axioms C52.six_named_families_do_not_exhaust_arbitrary_source_space
 #print axioms C52.neutral_system_does_not_cover_arbitrary_normative_extensions
+#print axioms C52.objective_ought_absent_from_any_covered_actual_system
+#print axioms C52.active_normative_extension_is_not_covered_by_current_system
 #print axioms C52.no_objective_ought_in_current_system
 #print axioms C52.six_source_bundles_exhaust_established_ought_in_current_system
 
