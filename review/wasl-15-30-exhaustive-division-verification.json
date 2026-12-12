@@ -1,0 +1,147 @@
+{
+  "status": "verified",
+  "range": "connections-15-through-30-including-fractional-connections",
+  "connections": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "21.5",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "27.5",
+    "28",
+    "29",
+    "30"
+  ],
+  "division_count": 16,
+  "per_connection": [
+    {
+      "connection": "15",
+      "divisions": 0,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "16",
+      "divisions": 0,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "17",
+      "divisions": 1,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "18",
+      "divisions": 1,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "19",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    },
+    {
+      "connection": "20",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 2
+      }
+    },
+    {
+      "connection": "21",
+      "divisions": 1,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    },
+    {
+      "connection": "21.5",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    },
+    {
+      "connection": "22",
+      "divisions": 0,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "23",
+      "divisions": 0,
+      "linear_candidates_by_reason": {}
+    },
+    {
+      "connection": "24",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 2
+      }
+    },
+    {
+      "connection": "25",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    },
+    {
+      "connection": "26",
+      "divisions": 2,
+      "linear_candidates_by_reason": {
+        "page_unsafe_parallel_branch_kept_linear": 3,
+        "no_verified_two_branch_geometry": 8,
+        "nested_inside_half_page_branch_kept_linear": 1
+      }
+    },
+    {
+      "connection": "27",
+      "divisions": 2,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    },
+    {
+      "connection": "27.5",
+      "divisions": 3,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 10,
+        "nested_inside_half_page_branch_kept_linear": 3,
+        "page_unsafe_parallel_branch_kept_linear": 5
+      }
+    },
+    {
+      "connection": "28",
+      "divisions": 4,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 4,
+        "page_unsafe_parallel_branch_kept_linear": 1
+      }
+    },
+    {
+      "connection": "29",
+      "divisions": 0,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 4
+      }
+    },
+    {
+      "connection": "30",
+      "divisions": 2,
+      "linear_candidates_by_reason": {
+        "no_verified_two_branch_geometry": 1
+      }
+    }
+  ],
+  "page_safe_max_region_rows": 10
+}
