@@ -62,7 +62,7 @@ jobs:
       - name: Add q2-q12 explanatory sections and native footnotes
         run: |
           set -euo pipefail
-          python3 scripts/apply_chapter_one_q2_q12_explanations.py             edits/r2-reviewed.docx             review/chapter-one-q2-q12-explanations-verification.json
+          python3 scripts/apply_chapter_one_q2_q12_explanations.py             edits/r2-reviewed.docx             review/chapter-one-q2-q12-explanations-verification.json             --preserve-existing-text
           python3 scripts/normalize_book_layout.py edits/r2-reviewed.docx
           python3 scripts/normalize_footnote_layout.py edits/r2-reviewed.docx
       - name: Apply inline Fitch across chapter one through proposition 24
