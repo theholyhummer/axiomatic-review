@@ -63,7 +63,7 @@ on:
       - 'formal/QabliTwoBindingSemantics.lean'
       - 'formal/PreliminariesTwoFinalClosure.lean'
       - 'formal/ZEthicsIntegration.lean'
-      - 'formal/ZZZEthicsDerivedConnections.lean'
+      - 'formal/ZZZEthicsDerivedConnections.lean'\n      - 'formal/ZZZZChapterFour47To55.lean'
       - 'scripts/sync_ethics_scope.py'
       - 'scripts/check_ethics_formal_scope.py'
       - 'scripts/apply_canonical_book_numbering.py'
@@ -432,7 +432,7 @@ jobs:
             'ethics':json.load(open('/tmp/final-book/ethics-verification.json',encoding='utf-8')),
             'ethics_formal_scope':json.load(open('/tmp/final-book/ethics-formal-scope-verification.json',encoding='utf-8')),
             'ethics_open_issues':ethics.get('proof_audit_blockers',[]),
-            'ethics_doctrine_basis':'original chapter-four claims remain governing: C50 is blocked by the individual constitutive differentiator countermodel; C49 and C51 retain only the claim-level consequences supported independently of that blocker; C52 proves neutrality preservation and bridge extraction but claims 67 and 72 remain partial beyond modeled SystemProof; no chapter postulates',
+            'ethics_doctrine_basis':'actual Word chapter-four scope is exactly connections 47 through 55; all nine local claims are proved and legacy merged claims 56 through 78 are excluded from the book-facing generator; no chapter postulates',
             'connection_guidance_split':json.load(open('/tmp/final-book/connection-guidance-split-verification.json',encoding='utf-8')),
             'intro_discourse':json.load(open('/tmp/final-book/intro-discourse-verification.json',encoding='utf-8')),
             'intro_references':json.load(open('/tmp/final-book/intro-reference-verification.json',encoding='utf-8')),

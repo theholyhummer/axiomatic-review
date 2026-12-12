@@ -102,7 +102,7 @@ def generated_ids(data):
 
 def apply(body):
     data=plan()
-    assert [n for s in data['sections'] for n in range(s['start'],s['end']+1)]==list(range(47,55))
+    assert [n for s in data['sections'] for n in range(s['start'],s['end']+1)]==list(range(47,56))
     ids=generated_ids(data)
     for x in list(body):
         if x.tag==W+'tbl' and own_table(x) or x.tag==W+'p' and x.get(W14+'paraId') in ids:
@@ -151,7 +151,7 @@ def verify(body,toc=False):
             links=[l for l in body.iter(W+'hyperlink') if l.get(W+'anchor')==names[0]]
             assert len(links)==1 and text(links[0])==s['title'] and style(links[0].getparent())=='TOC2'
             assert any('PAGEREF '+names[0] in (q.text or '') for q in links[0].getparent().iter(W+'instrText'))
-    return {'status':'verified','sections':3,'connections':8,'native_overview_rows':4,'toc2_entries':3 if toc else None,'section_prelude_paragraphs':sum(len(s['paragraphs']) for s in data['sections'])}
+    return {'status':'verified','sections':3,'connections':9,'native_overview_rows':4,'toc2_entries':3 if toc else None,'section_prelude_paragraphs':sum(len(s['paragraphs']) for s in data['sections'])}
 
 if __name__=='__main__':
     from zipfile import ZipFile
