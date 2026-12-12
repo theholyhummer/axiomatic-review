@@ -29,6 +29,7 @@ LEAVES = {
 }
 VISIBLE_TEXT = {W + "t", M + "t"}
 STYLES = {"Heading1", "Heading2", "Heading3"}
+CHAPTER_TWO_CONTINUATION_PID = "7ABC034D"
 PART_NAME = re.compile(r"^word/(?:document|footnotes|endnotes|header\d+|footer\d+)\.xml$")
 NUMBER = r"[+\-−]?\d+(?:[.,،٫]\d+)*"
 PUNCT = r"(?=$|[\s:؛،.,؛)\]—–-])"
@@ -307,10 +308,10 @@ def section_part(text):
     return match[1] if match is not None else None
 
 
-def units_in(paragraph):
+def units_in(paragraph, suppress_primary=False):
     text = paragraph["text"]
     folded, offsets = fold_with_offsets(text)
-    primary = primary_heading(paragraph)
+    primary = None if suppress_primary else primary_heading(paragraph)
     if primary is not None:
         kind, label = primary
         origin = "heading" if paragraph["style"] in STYLES else "unstyled_heading"
@@ -364,6 +365,7 @@ def build_index(rows):
     sections, units = [], []
     scope, chapter, local_theorem, proof, region = None, "preface", None, None, None
     physical_chapter, dialectical = "preface", False
+    chapter_two_continuation = False
     previous = None
     for row in rows:
         if row["role"] != "body":
@@ -372,7 +374,18 @@ def build_index(rows):
                 scope, previous = None, None
             continue
         chapter_heading = chapter_for(row)
+        if row.get("para_id") == CHAPTER_TWO_CONTINUATION_PID:
+            chapter_two_continuation = True
         primary = primary_heading(row)
+        local_prophecy_connection = bool(
+            primary is not None
+            and primary[0] == "connection"
+            and physical_chapter == "3"
+            and dialectical
+            and not chapter_two_continuation
+        )
+        if local_prophecy_connection:
+            primary = None
         if scope is None or chapter_heading is not None or primary is not None:
             if scope is not None:
                 scope["end"] = previous["id"]
@@ -382,7 +395,10 @@ def build_index(rows):
             kind, label = primary or ("chapter_segment", None)
             if kind == "dialectical_appendix":
                 dialectical = True
-            if kind == "connection" and physical_chapter in {"2.5","3"}:
+            if kind == "connection" and (
+                physical_chapter == "2.5"
+                or (physical_chapter == "3" and chapter_two_continuation)
+            ):
                 chapter = "2"
                 dialectical = False
             scope = {
@@ -403,7 +419,9 @@ def build_index(rows):
         row["physical_chapter"] = physical_chapter
         row["dialectical"] = dialectical
         row["scope"] = scope["id"]
-        for local_index, item in enumerate(units_in(row), 1):
+        for local_index, item in enumerate(
+            units_in(row, suppress_primary=local_prophecy_connection), 1
+        ):
             kind, label, starred, start, end, origin, step = item
             unit_id = f"unit:{row['id']}:{local_index:02d}"
             if kind in {"subtheorem", "local_proposition", "corollary"}:
