@@ -180,20 +180,31 @@ def unwrap_fitch_in_range(root):
             prefix=''
             if len(cells)>=2:
                 prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
-            # Continuous Fitch carriers may group several consecutive source
-            # paragraphs into one visual row.  Their paragraph IDs and order
-            # remain canonical, so unwrap every source paragraph in document
-            # order.  A non-empty prefix is only lossless for a single source
-            # paragraph; keep that invariant explicit.
-            if prefix and len(src)!=1:
-                raise ValueError(
-                    f'cannot assign nonempty Fitch prefix to grouped row: '
-                    f'source paragraphs={len(src)} caption={caption(tbl)!r}')
-            for p in src:
+            if len(src)==1:
+                p=src[0]
                 p.getparent().remove(p)
-            if prefix:
-                restore_prefix(src[0],prefix)
-            out.extend(src)
+                restore_prefix(p,prefix)
+                out.append(p)
+                continue
+            # Multi-paragraph visual rows in the current manuscript are not
+            # flat Fitch rows.  They wrap a protected exhaustive-division
+            # block whose source paragraphs live inside nested tables.  Move
+            # those nested tables intact and discard only the outer Fitch
+            # carrier; flattening the paragraphs would destroy branch
+            # geometry even though their visible text stayed unchanged.
+            content=cells[-1]
+            direct=[p for p in content.findall(qw('p')) if pid(p)]
+            nested=content.findall(qw('tbl'))
+            nested_ids={pid(p) for t in nested for p in t.iter(qw('p')) if pid(p)}
+            source_ids={pid(p) for p in src}
+            if direct or not nested or nested_ids!=source_ids or prefix.strip():
+                raise ValueError(
+                    f'cannot losslessly unwrap grouped Fitch row: '
+                    f'source paragraphs={len(src)} caption={caption(tbl)!r} '
+                    f'direct={len(direct)} nested={len(nested)}')
+            for block in list(nested):
+                content.remove(block)
+                out.append(block)
         parent.remove(tbl)
         for p in out:parent.insert(at,p);at+=1
         n+=1
