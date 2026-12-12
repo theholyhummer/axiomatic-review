@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "mandatory": true,
+  "checks": {
+    "whole_book_candidate_paragraphs_zero": true,
+    "whole_book_pattern_hits_zero": true,
+    "variation_verified": true,
+    "variation_all_ai_discourse_hits_zero": true,
+    "first_two_verified": true,
+    "first_two_candidate_paragraphs_zero": true,
+    "first_two_pattern_hits_zero": true,
+    "intro_prelim_clean": true,
+    "intro_prelim_candidate_paragraphs_zero": true,
+    "intro_prelim_pattern_hits_zero": true,
+    "ethics_verified": true,
+    "ethics_candidate_paragraphs_zero": true,
+    "ethics_pattern_hits_zero": true,
+    "ethics_forbidden_book_meta_zero": true,
+    "internal_status_verified": true,
+    "internal_status_hits_zero": true,
+    "internal_status_pattern_hits_zero": true
+  },
+  "failed": [],
+  "policy": "final Word cannot be accepted or committed unless all AI-prose audits and internal-status prose gates are clean"
+}

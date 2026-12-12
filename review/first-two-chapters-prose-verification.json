@@ -2,32 +2,99 @@
   "status": "verified",
   "range": {
     "start_heading": "الباب الأول",
-    "start_ordinal": 6529,
+    "start_ordinal": 7567,
     "second_heading": "الباب الثاني",
-    "second_ordinal": 13834,
-    "end_heading_exclusive": "محطة",
-    "end_ordinal": 20730
+    "second_ordinal": 15497,
+    "third_heading": "الباب الثالث",
+    "third_para_id": "421FE9E6",
+    "third_ordinal": 23192,
+    "appendix_para_id_excluded": "3E56F3E9",
+    "appendix_ordinal": 31756,
+    "chapter_two_continuation_para_id": "7ABC034D",
+    "chapter_two_continuation_ordinal": 38962,
+    "end_para_id_exclusive": "7E455330",
+    "end_ordinal": 49196
   },
-  "scanned_nonformal_paragraphs": 1726,
-  "formal_paragraphs_excluded": 7834,
+  "scanned_nonformal_paragraphs": 2830,
+  "formal_paragraphs_excluded": 14818,
   "chapter_stats": {
     "الباب الأول": {
-      "scanned_nonformal_paragraphs": 782,
+      "scanned_nonformal_paragraphs": 824,
       "formal_paragraphs_excluded": 3974
     },
     "الباب الثاني": {
-      "scanned_nonformal_paragraphs": 944,
-      "formal_paragraphs_excluded": 3860
+      "scanned_nonformal_paragraphs": 1597,
+      "formal_paragraphs_excluded": 9360
+    },
+    "الباب الثالث": {
+      "scanned_nonformal_paragraphs": 409,
+      "formal_paragraphs_excluded": 1484
     }
   },
   "pattern_hits": {
+    "formulaic_proof_conclusion": 0,
+    "formulaic_meta_conclusion": 0,
     "metadiscourse": 0,
     "generic_frame": 0,
     "touring_reader": 0,
     "vague_deictic": 0,
     "rephrase_marker": 0,
-    "recurrent_guidance_template": 0
+    "recurrent_guidance_template": 0,
+    "balanced_proof_negation": 0,
+    "repeated_long_sentence": 0
   },
   "candidate_paragraphs": 0,
-  "policy": "contextual first-two-chapter prose cleanup; proof and objection language preserved; recurrent metadiscourse/templates forbidden in nonformal prose"
+  "max_long_sentence_repeat": 6,
+  "max_allowed_long_sentence_repeat": 8,
+  "top_long_sentence_repetitions": [
+    {
+      "count": 6,
+      "text": "ت2 الإعتبار الذهني إضافة نسبة أو جهة إلى موضوع من قبل الذهن (التعريف 4)."
+    },
+    {
+      "count": 5,
+      "text": "الأصل الوحيد: أصل 1: يمتنع اجتماع النقيضين، أي يمتنع ثبوت الحكم ونفيه لموضوع واحد، من جهة واحدة، وفي رتبة واحدة."
+    },
+    {
+      "count": 4,
+      "text": "التعريف 2: الرتبة هي موضع التقدم والتأخر بحسب التوقف يثبت استعماله بالخلف: لو ثبت تقدم أو تأخر بلا رتبة، لزم ثبوت النسبة ونفي موضعها."
+    },
+    {
+      "count": 3,
+      "text": "فلو كفى حفظ الأول بعد حذف الثاني لبقي حكم العلاقة في التقويمين، وقد اختلف فيهما."
+    },
+    {
+      "count": 3,
+      "text": "م٣ الدور في ما به القوام وفي ما به الإثبات محال عند رجوع التوقف إلى عين طرفه في الجهة نفسها (ق٩، المسألة ٤)."
+    },
+    {
+      "count": 3,
+      "text": "ت2 الاعتبار الذهني إضافة نسبة أو جهة إلى موضوع من قبل الذهن (الباب الأول التعريف 4)."
+    },
+    {
+      "count": 3,
+      "text": "م1: الحصر بين الإثبات والنفي لازم، وبرهانه بالخلف: لنفرض قسما ثالثا بين ثبوت الحكم ونفيه، فيجتمع رفع الثبوت ورفع النفي معا، ورفع النفي إثبات، فيجتمع الإثبات ونفيه في الجهة نفسها، وهو نقض أصل 1."
+    },
+    {
+      "count": 3,
+      "text": "ت5 المحمول في الحمل الشائع هو المفهوم من حيث انطباقه على المتحقق (القضية ١٧)."
+    },
+    {
+      "count": 3,
+      "text": "م2 الدور القوامي الصارم في عين الجهة محال بالقضية ٩ واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية ٩"
+    },
+    {
+      "count": 3,
+      "text": "م4 الدور القوامي الصارم في عين الجهة محال بالقضية ٩ واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها وانما يمتنع اتخاذ سلسلة بلا اصل تمام ما به القوام المنجز عند تحقق شروط القضية ٩"
+    },
+    {
+      "count": 3,
+      "text": "م6 النسبة العقلية تطلب طرفين متحققين في وعائها ومتمايزين ولو لحاظاً (القضية ٣)."
+    },
+    {
+      "count": 2,
+      "text": "فيصدق حكم الرتبة في جهة نسبته ويتخلف شاهد التحقّق في ذلك التقويم (٢ و٥ و١٢).ولو لزم من نسبة التوقف وجود كل طرف بعينه، للزم من صحة الملازمة وجود مقدّمها في تقويم يخلو منه طرفا الاقتران."
+    }
+  ],
+  "policy": "contextual first-three-chapter prose cleanup with proof conclusions audited by inferential function and recurrent long boilerplate rejected"
 }
