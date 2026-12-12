@@ -17,9 +17,19 @@
   "definitions": 30,
   "objections": 18,
   "preserved_claims": 9,
-  "fitch_scopes": 10,
-  "fitch_rows": 20,
-  "fitch_tables": 10,
+  "standalone_signals": [
+    {
+      "id": "religious-sourcehood",
+      "status": "proved_from_local_semantics_without_external_premises",
+      "proof_steps": 21,
+      "definitions": 10,
+      "objections": 6,
+      "axioms": 0
+    }
+  ],
+  "fitch_scopes": 12,
+  "fitch_rows": 29,
+  "fitch_tables": 12,
   "objection_bold_paragraphs": 0,
   "guidance_complete": true,
   "dynamic_guidance_counts": [
@@ -99,5 +109,5 @@
       "fitch_scopes": 1
     }
   ],
-  "sha256": "318fbb0b3dabccf2f693e148f168acddf3d6b40ab9ff8a09f3bb2f387b37d064"
+  "sha256": "afc603999b873db12d806e4498912bb4415be019b2fdb7afc74a489b6cc8b875"
 }
