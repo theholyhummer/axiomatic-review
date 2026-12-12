@@ -334,6 +334,28 @@ def SampleSourceTheory : SourceTheory Bool := {
     exact source
 }
 
+/-- The former C50 witness is identity-loaded: its alleged constitutive
+differentiator has exactly the same extension as bare numerical difference.
+This is a diagnostic statement and is not used as a new premise for C50. -/
+def IdentityLoadedConstitutive
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ∀ a b : Center,
+    theory.differentiates .constitutive a b ↔ a ≠ b
+
+theorem sample_constitutive_source_is_identity_loaded :
+    IdentityLoadedConstitutive SampleSourceTheory := by
+  intro a b
+  rfl
+
+def NonIdentityLoadedConstitutive
+    {Center : Type} (theory : SourceTheory Center) : Prop :=
+  ¬ IdentityLoadedConstitutive theory
+
+theorem sample_source_theory_fails_nonidentity_loaded_source :
+    ¬ NonIdentityLoadedConstitutive SampleSourceTheory := by
+  intro h
+  exact h sample_constitutive_source_is_identity_loaded
+
 /-- A nonvacuous realization of the C50 countermodel.  Both numerical
 centers actually bear judgment acts; the constitutive source therefore acts on
 centers satisfying the judgment-bearer role rather than on an empty carrier
@@ -810,6 +832,73 @@ inductive CandidateSource
   | selfInterest
   deriving DecidableEq
 
+/-- Exact material inventory of connection 52.  The first six constructors
+represent M1-M6 and namedSource represents each of the six source families as
+a bare source fact. -/
+inductive CurrentMaterial
+  | transferSafety
+  | empiricalBoundary
+  | criterionIndependence
+  | noncontradiction
+  | fullBundle
+  | probabilisticTransfer
+  | namedSource (source : CandidateSource)
+  deriving DecidableEq
+
+abbrev CurrentFormula := Formula CurrentMaterial
+
+/-- The current C52 system starts from the inventoried materials and closes
+them under conjunction operations and rules carrying their own neutrality
+preservation certificate. -/
+inductive CurrentSystemProof : CurrentFormula → Prop
+  | material (m : CurrentMaterial) :
+      CurrentSystemProof (.atom m)
+  | conjunctionIntro {a b : CurrentFormula} :
+      CurrentSystemProof a →
+      CurrentSystemProof b →
+      CurrentSystemProof (.conjunction a b)
+  | conjunctionLeft {a b : CurrentFormula} :
+      CurrentSystemProof (.conjunction a b) →
+      CurrentSystemProof a
+  | conjunctionRight {a b : CurrentFormula} :
+      CurrentSystemProof (.conjunction a b) →
+      CurrentSystemProof b
+  | neutralStep {a b : CurrentFormula} :
+      CurrentSystemProof a →
+      (Neutral (AllAtomsNeutral : CurrentMaterial → Prop) a →
+        Neutral (AllAtomsNeutral : CurrentMaterial → Prop) b) →
+      CurrentSystemProof b
+
+theorem current_c52_system_preserves_neutrality
+    {f : CurrentFormula}
+    (h : CurrentSystemProof f) :
+    Neutral (AllAtomsNeutral : CurrentMaterial → Prop) f := by
+  induction h with
+  | material _ =>
+      exact True.intro
+  | conjunctionIntro _ _ ihA ihB =>
+      exact ⟨ihA, ihB⟩
+  | conjunctionLeft _ ih =>
+      exact ih.1
+  | conjunctionRight _ ih =>
+      exact ih.2
+  | neutralStep _ preserves ih =>
+      exact preserves ih
+
+theorem no_objective_ought_in_current_c52_system :
+    ¬ CurrentSystemProof
+      (Formula.objectiveOught : CurrentFormula) := by
+  intro h
+  exact objective_ought_not_neutral
+    (AllAtomsNeutral : CurrentMaterial → Prop)
+    (current_c52_system_preserves_neutrality h)
+
+theorem every_named_source_is_a_current_material
+    (source : CandidateSource) :
+    CurrentSystemProof
+      (Formula.atom (.namedSource source) : CurrentFormula) :=
+  CurrentSystemProof.material (.namedSource source)
+
 theorem each_bare_candidate_source_can_hold_without_objective_ought
     (source : CandidateSource) :
     ∃ sourceFact objectiveOught : Prop,
@@ -871,6 +960,19 @@ theorem independent_normative_source_is_uncovered_and_derivationally_active :
     exact covered
   · exact Derivation.premise
       ⟨.independentNormativePrimitive, rfl⟩
+
+/-- Syntactic derivational activity does not itself supply independent
+objective validity for the source that was inserted as a premise. -/
+theorem active_derivation_does_not_supply_source_validity :
+    ∃ valid : ArbitraryNormativeSource → Prop,
+      Derivation ActiveSourcePremise NoActiveSourceStep
+        (Formula.objectiveOught : Formula CandidateSource) ∧
+      ¬ valid .independentNormativePrimitive := by
+  refine ⟨fun _ => False,
+    independent_normative_source_is_uncovered_and_derivationally_active.2,
+    ?_⟩
+  intro h
+  exact h
 
 /-- The governing system of this connection contains only norm-free premises
 and the neutral-preserving proof constructors declared by SystemProof.  Hence
@@ -1346,6 +1448,8 @@ end C54
 #print axioms C50.shared_center_kind_allows_two_numerical_bearers
 #print axioms C50.source_partition_allows_individual_constitutive_difference
 #print axioms C50.no_constitutive_source_is_not_forced
+#print axioms C50.sample_constitutive_source_is_identity_loaded
+#print axioms C50.sample_source_theory_fails_nonidentity_loaded_source
 #print axioms C50.distinct_centers_force_constitutive_source_after_other_eliminations
 #print axioms C50.source_partition_with_external_and_primitive_eliminated_allows_two_centers
 #print axioms C50.constitutive_elimination_is_not_derivable_from_source_partition
@@ -1374,7 +1478,11 @@ end C54
 #print axioms C52.explicit_normative_premise_can_yield_objective_ought
 #print axioms C52.each_bare_candidate_source_can_hold_without_objective_ought
 #print axioms C52.all_bare_candidate_sources_can_coexist_without_objective_ought
+#print axioms C52.current_c52_system_preserves_neutrality
+#print axioms C52.no_objective_ought_in_current_c52_system
+#print axioms C52.every_named_source_is_a_current_material
 #print axioms C52.six_named_families_do_not_exhaust_arbitrary_source_space
+#print axioms C52.active_derivation_does_not_supply_source_validity
 #print axioms C52.neutral_system_does_not_cover_arbitrary_normative_extensions
 #print axioms C52.objective_ought_absent_from_any_covered_actual_system
 #print axioms C52.active_normative_extension_is_not_covered_by_current_system

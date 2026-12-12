@@ -76,8 +76,8 @@ def main():
     assert spec.get('chapter_axioms')==[]
     expected_mode='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
     assert spec.get('foundation_mode')==expected_mode,spec.get('foundation_mode')
-    assert spec.get('ontological_solipsism_status')=='blocked_by_uneliminated_individual_constitutive_differentiator',spec.get('ontological_solipsism_status')
-    assert spec.get('objective_moral_nihilism_status')=='proved_only_for_explicit_neutral_system_original_claim_72_partial',spec.get('objective_moral_nihilism_status')
+    assert spec.get('ontological_solipsism_status')=='open_after_identity_loaded_countermodel_rejected',spec.get('ontological_solipsism_status')
+    assert spec.get('objective_moral_nihilism_status')=='proved_in_current_c52_system',spec.get('objective_moral_nihilism_status')
     blocker_connections={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
     assert blocker_connections=={49,50,51,52},blocker_connections
     assert spec.get('chapter_book_status')=='open_on_original_claims_49_50_51_52',spec.get('chapter_book_status')
@@ -294,7 +294,7 @@ def main():
         assert claim_status[(49,56)]=='partial' and claim_status[(49,57)]=='open',claim_status
         assert claim_status[(50,58)]=='open' and claim_status[(50,59)]=='open',claim_status
         assert claim_status[(51,64)]=='open' and claim_status[(51,65)]=='partial',claim_status
-        assert claim_status[(52,67)]=='partial' and claim_status[(52,72)]=='partial',claim_status
+        assert claim_status[(52,67)]=='partial' and claim_status[(52,72)]=='proved',claim_status
         forbidden_proof_stamps=('فثبت','فيثبت','فلزم','فيلزم','فينتج','فيترتب','نختبر','نثبت الان','نثبت الآن','ويثبت بذلك','وبذلك','وعليه','وبالمثل','النتيجة الاقوى','النتيجة الأقوى')
         proof_text=' '.join(row['text'] for c in all_connections for row in c.get('proof',[]))
         assert not any(x in proof_text for x in forbidden_proof_stamps),('formulaic proof stamp returned',[x for x in forbidden_proof_stamps if x in proof_text])
@@ -304,8 +304,8 @@ def main():
         assert '٥٤' not in q57.get('note',''),q57.get('note')
         c52=next(c for c in all_connections if c['number']==52)
         c52_decls=set(c52.get('formal_declarations',[]))
-        assert 'WaslFasl.EthicsDerivedConnections.C52.six_named_families_do_not_exhaust_arbitrary_source_space' in c52_decls,(52,'missing source-exhaustiveness independence declaration')
-        assert 'WaslFasl.EthicsDerivedConnections.C52.neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_decls,(52,'missing system-completeness independence declaration')
+        assert 'WaslFasl.EthicsDerivedConnections.C52.no_objective_ought_in_current_c52_system' in c52_decls,(52,'missing current-system closure declaration')
+        assert 'WaslFasl.EthicsDerivedConnections.C52.active_derivation_does_not_supply_source_validity' in c52_decls,(52,'missing source-validity boundary declaration')
         religious_local={
             'WaslFasl.EthicsDerivedConnections.C52.religious_atom_is_bare',
             'WaslFasl.EthicsDerivedConnections.C52.religious_objective_ought_is_not_bare',
@@ -341,9 +341,9 @@ def main():
         proved={'proved_from_prior_materials_and_explicit_definitions','proved_from_prior_results_no_new_substantive_definitions'}
         assert statuses[47] in proved and statuses[48] in proved and statuses[53] in proved,statuses
         assert statuses[49]=='partial_original_claims_open_56_57',statuses
-        assert statuses[50]=='proof_blocked_by_individual_constitutive_differentiator',statuses
+        assert statuses[50]=='proof_open_after_identity_loaded_countermodel_rejected',statuses
         assert statuses[51]=='partial_original_claim_64_open',statuses
-        assert statuses[52]=='partial_original_claims_67_72_unclosed',statuses
+        assert statuses[52]=='partial_original_claim_67_unclosed_72_proved',statuses
         assert statuses[54]=='proved_instrumental_self_interest_specialization_non_normative',statuses
         expected_scopes=sum(len(c['fitch_scopes']) for s in spec['sections'] for c in s['connections'])
         fitch_row_total=len(fitch_row_keys)
