@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: qabli-exhaustive-division-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
