@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Final gate for chapter 2.5 logical repair and borderless parallel tables."""
+"""Final gate for canonical chapter 3 logical repair and borderless parallel tables."""
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
@@ -40,6 +40,10 @@ THEOREMS=[
  'simple_source_with_distinct_effects_is_consistent_without_bridge',
  'specific_phase_without_extrinsic_determiner_is_consistent',
  'specific_effect_without_external_specificity_ground_is_consistent',
+ 'phase_source_exhaustion_forces_external_determiner',
+ 'phase_source_exhaustion_conflicts_with_total_exclusion',
+ 'specificity_regress_conflicts_with_minimality',
+ 'endless_specificity_descent_is_consistent_without_minimality',
 ]
 
 def txt(p):
@@ -209,7 +213,7 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
     }
     (ROOT/'review/chapter25-final-gate-verification.json').write_text(
       json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Verified chapter 2.5 final gate:',json.dumps(report,ensure_ascii=False))
+    print('Verified canonical chapter 3 final gate:',json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
