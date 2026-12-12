@@ -72,8 +72,9 @@ jobs:
             'formal_scope':scope,
             'claim_status_model':'original claim ledger remains governing; review metadata is excluded from Word prose but partial/open original claims remain chapter blockers until proved on full scope',
             'chapter_axioms':0,
-            'original_claim_blockers':ethics.get('proof_audit_blockers',[]),
-            'proof_audit_blockers':ethics.get('proof_audit_blockers',[])
+            'original_claim_blockers':ethics.get('original_claim_blockers',[]),
+            'book_facing_blockers':ethics.get('book_facing_blockers',[]),
+            'proof_audit_blockers':ethics.get('original_claim_blockers',[])
           }
           Path('review/ethics-final-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(result)
