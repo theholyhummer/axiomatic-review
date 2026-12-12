@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: axiomatic-review-word-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
