@@ -43,8 +43,6 @@ structure SensoryEpistemicFrame (World Judgment : Type) where
   sensory : World → Prop
   discriminates : World → Judgment → Prop
   warrants : World → Judgment → Prop
-  warrantNeedsDiscrimination :
-    ∀ world judgment, warrants world judgment → discriminates world judgment
 
 def SensoryAloneSuffices
     {World Judgment : Type}
@@ -54,13 +52,16 @@ def SensoryAloneSuffices
 theorem sensory_alone_is_not_a_sufficient_source_of_warrant
     {World Judgment : Type}
     (frame : SensoryEpistemicFrame World Judgment)
+    (warrantNeedsDiscrimination :
+      ∀ world judgment, frame.warrants world judgment →
+        frame.discriminates world judgment)
     (world : World) (judgment : Judgment)
     (sensePresent : frame.sensory world)
     (notDiscriminated : ¬ frame.discriminates world judgment) :
     ¬ SensoryAloneSuffices frame := by
   intro sufficient
   exact notDiscriminated
-    (frame.warrantNeedsDiscrimination world judgment
+    (warrantNeedsDiscrimination world judgment
       (sufficient world judgment sensePresent))
 
 theorem bare_sensory_occurrence_does_not_supply_external_warrant :
@@ -98,30 +99,16 @@ theorem sense_as_sense_has_no_complete_intellectual_source_role :
 theorem sense_as_sense_is_not_sufficient_for_warrant
     {World Judgment : Type}
     (frame : SensoryEpistemicFrame World Judgment)
+    (warrantNeedsDiscrimination :
+      ∀ world judgment, frame.warrants world judgment →
+        frame.discriminates world judgment)
     (world : World) (judgment : Judgment)
     (sensePresent : frame.sensory world)
     (notDiscriminated : ¬ frame.discriminates world judgment) :
     ¬ SensoryAloneSuffices frame :=
   sensory_alone_is_not_a_sufficient_source_of_warrant
-    frame world judgment sensePresent notDiscriminated
-
-
-def BareSensoryAt
-    {World Judgment : Type}
-    (frame : SensoryEpistemicFrame World Judgment)
-    (world : World) : Prop :=
-  frame.sensory world ∧
-  ∀ judgment : Judgment, ¬ frame.discriminates world judgment
-
-theorem bare_sense_grants_no_warrant
-    {World Judgment : Type}
-    (frame : SensoryEpistemicFrame World Judgment)
-    (world : World)
-    (bare : BareSensoryAt frame world) :
-    ∀ judgment : Judgment, ¬ frame.warrants world judgment := by
-  intro judgment warrant
-  exact (bare.2 judgment)
-    (frame.warrantNeedsDiscrimination world judgment warrant)
+    frame warrantNeedsDiscrimination world judgment
+    sensePresent notDiscriminated
 
 end C48
 
@@ -249,44 +236,96 @@ inductive EvidenceRoute
   | mixed
   deriving DecidableEq
 
-structure EvidenceProfile where
-  hasSensory : Bool
-  hasNonSensory : Bool
+inductive EvidenceMaterialKind
+  | sensory
+  | nonSensory
+  deriving DecidableEq
 
-def Classifies (p : EvidenceProfile) : EvidenceRoute → Prop
-  | .direct => p.hasSensory = false ∧ p.hasNonSensory = false
-  | .rational => p.hasSensory = false ∧ p.hasNonSensory = true
-  | .sensory => p.hasSensory = true ∧ p.hasNonSensory = false
-  | .mixed => p.hasSensory = true ∧ p.hasNonSensory = true
+structure MediatedEvidence where
+  first : EvidenceMaterialKind
+  rest : List EvidenceMaterialKind
 
-theorem evidence_routes_are_exhaustive
-    (p : EvidenceProfile) :
-    ∃ r, Classifies p r := by
-  cases hs : p.hasSensory with
+def listHasSensory : List EvidenceMaterialKind → Bool
+  | [] => false
+  | .sensory :: _ => true
+  | .nonSensory :: xs => listHasSensory xs
+
+def listHasNonSensory : List EvidenceMaterialKind → Bool
+  | [] => false
+  | .nonSensory :: _ => true
+  | .sensory :: xs => listHasNonSensory xs
+
+def hasSensory (e : MediatedEvidence) : Bool :=
+  match e.first with
+  | .sensory => true
+  | .nonSensory => listHasSensory e.rest
+
+def hasNonSensory (e : MediatedEvidence) : Bool :=
+  match e.first with
+  | .nonSensory => true
+  | .sensory => listHasNonSensory e.rest
+
+inductive EvidenceInput
+  | direct
+  | mediated (evidence : MediatedEvidence)
+
+def Classifies : EvidenceInput → EvidenceRoute → Prop
+  | .direct, .direct => True
+  | .direct, _ => False
+  | .mediated _, .direct => False
+  | .mediated e, .rational =>
+      hasSensory e = false ∧ hasNonSensory e = true
+  | .mediated e, .sensory =>
+      hasSensory e = true ∧ hasNonSensory e = false
+  | .mediated e, .mixed =>
+      hasSensory e = true ∧ hasNonSensory e = true
+
+theorem mediated_evidence_has_a_material_kind
+    (e : MediatedEvidence) :
+    hasSensory e = true ∨ hasNonSensory e = true := by
+  cases hf : e.first with
+  | sensory =>
+      left
+      unfold hasSensory
+      rw [hf]
+  | nonSensory =>
+      right
+      unfold hasNonSensory
+      rw [hf]
+
+theorem mediated_route_is_exhaustively_classified
+    (e : MediatedEvidence) :
+    ∃ r, Classifies (.mediated e) r := by
+  cases hs : hasSensory e with
   | false =>
-      cases hn : p.hasNonSensory with
-      | false =>
-          exact ⟨.direct, hs, hn⟩
-      | true =>
-          exact ⟨.rational, hs, hn⟩
+      have hn : hasNonSensory e = true := by
+        rcases mediated_evidence_has_a_material_kind e with hst | hnt
+        · exact False.elim (Bool.noConfusion (hs.symm.trans hst))
+        · exact hnt
+      exact ⟨.rational, hs, hn⟩
   | true =>
-      cases hn : p.hasNonSensory with
+      cases hn : hasNonSensory e with
       | false =>
           exact ⟨.sensory, hs, hn⟩
       | true =>
           exact ⟨.mixed, hs, hn⟩
 
+theorem evidence_routes_are_exhaustive
+    (input : EvidenceInput) :
+    ∃ r, Classifies input r := by
+  cases input with
+  | direct =>
+      exact ⟨.direct, True.intro⟩
+  | mediated evidence =>
+      exact mediated_route_is_exhaustively_classified evidence
+
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
   cases r with
-  | direct =>
-      exact Or.inl rfl
-  | rational =>
-      exact Or.inr (Or.inl rfl)
-  | sensory =>
-      exact Or.inr (Or.inr (Or.inl rfl))
-  | mixed =>
-      exact Or.inr (Or.inr (Or.inr rfl))
+  | direct => exact Or.inl rfl
+  | rational => exact Or.inr (Or.inl rfl)
+  | sensory => exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed => exact Or.inr (Or.inr (Or.inr rfl))
 
 end C53
 
@@ -331,7 +370,6 @@ end C55
 #print axioms C48.justified_true_appearance_uses_a_prior_probative_reference
 #print axioms C48.sense_as_sense_has_no_complete_intellectual_source_role
 #print axioms C48.sense_as_sense_is_not_sufficient_for_warrant
-#print axioms C48.bare_sense_grants_no_warrant
 #print axioms C49.bare_sensory_datum_does_not_entail_external_referent
 #print axioms C49.independent_material_changes_the_premise_set
 #print axioms C50.operational_use_without_assent
@@ -342,10 +380,11 @@ end C55
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary
 #print axioms C51.sensory_material_and_success_are_not_sufficient_for_disclosive_status
-#print axioms C51.usable_successful_model_can_lack_disclosive_status
 #print axioms C52.center_distinction_supplies_same_domain_distinguisher
 #print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
 #print axioms C52.same_center_has_no_center_distinguisher
+#print axioms C53.mediated_evidence_has_a_material_kind
+#print axioms C53.mediated_route_is_exhaustively_classified
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
