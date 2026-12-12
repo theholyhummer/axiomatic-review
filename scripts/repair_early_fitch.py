@@ -41,6 +41,8 @@ def canonical(root):
     return [(p.get(P),prefixes.get(p.get(P),'')+f.txt(p)) for p in root.iter(W+'p') if p not in skip and (p.get(P) or f.txt(p))]
 def position(b,k):
     return next(i for i,x in enumerate(b) if x.get(P)==k or any(p.get(P)==k for p in x.iter(W+'p')))
+def table_pid_key(t):
+    return tuple(p.get(P) for p in t.iter(W+'p') if p.get(P))
 def center(p):
     pr=p.find(W+'pPr')
     if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
@@ -72,7 +74,7 @@ def run(root,manifest):
     targets=[]
     for lo,hi in manifest['ranges']:
         targets.extend(list(b)[position(b,lo):position(b,hi)])
-    old_depth={};old_starts=set();protected_division_tables=0;protected_division_pids=set();protected_table_ids=set()
+    old_depth={};old_starts=set();protected_division_tables=0;protected_division_pids=set();protected_table_keys=set()
     for t in targets:
         if t.tag!=W+'tbl' or f.cap(t) not in CAPS:continue
         if protected_qabli and f.cap(t)=='QabliFitch':continue
@@ -85,7 +87,7 @@ def run(root,manifest):
         )
         if (nested_caps & PROTECTED_DIV_CAPS) or nested_tables or ambiguous_rows:
             protected_division_tables+=1
-            protected_table_ids.add(id(t))
+            protected_table_keys.add(table_pid_key(t))
             protected_division_pids.update(p.get(P) for p in t.iter(W+'p') if p.get(P))
             continue
         qab=f.cap(t)=='QabliFitch';i=b.index(t)
@@ -160,7 +162,7 @@ def run(root,manifest):
     seen=set()
     for t in b.findall(W+'tbl'):
         if f.cap(t)!=CAP:continue
-        if id(t) in protected_table_ids:continue
+        if table_pid_key(t) in protected_table_keys:continue
         assert all(x.get(W+'val')=='nil' for x in t.find(W+'tblPr/'+W+'tblBorders'))
         for tr in t.findall(W+'tr'):
             cs=tr.findall(W+'tc');p=cs[-1].find(W+'p');k=p.get(P)
@@ -199,7 +201,7 @@ def run(root,manifest):
         if k not in reviewed:missing_review.append({'anchor':k,'number':number(p),'text':t,'existing_depth':depth.get(k,0)})
         if MARK.search(t) and (k not in reviewed or (re.search(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت',t) and k not in starts)):
             marker_review.append({'anchor':k,'number':number(p),'text':t,'depth':depth.get(k,0),'opening':k in starts,'reviewed_group':k in reviewed})
-    return {'source_commit':manifest['source_commit'],'qabli_exhaustive_layout_protected':protected_qabli,'proposition_exhaustive_layout_protected':protected_propositions,'protected_exhaustive_division_tables':protected_division_tables,'protected_exhaustive_division_rows':len(protected_division_pids),'protected_ambiguous_carriers':len(protected_table_ids),'reviewed_groups':results,'blocked_groups':blocked,'unreviewed_numbered_rows':missing_review,'markers_requiring_independent_classification':marker_review,'reviewed_step_count':len(reviewed),'active_scope_rows':len(depth),'assumption_openings':len(starts),'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'notice_titles_formatted':headings,'notice_body_paragraphs_formatted':bodies,'proof_text_and_anchors_preserved':True,'structural_geometry_verified':True,'scope_map_verified':False,'visual_approval':False,'status':'corrective patch; full independent semantic and page-image review remains open'}
+    return {'source_commit':manifest['source_commit'],'qabli_exhaustive_layout_protected':protected_qabli,'proposition_exhaustive_layout_protected':protected_propositions,'protected_exhaustive_division_tables':protected_division_tables,'protected_exhaustive_division_rows':len(protected_division_pids),'protected_ambiguous_carriers':len(protected_table_keys),'reviewed_groups':results,'blocked_groups':blocked,'unreviewed_numbered_rows':missing_review,'markers_requiring_independent_classification':marker_review,'reviewed_step_count':len(reviewed),'active_scope_rows':len(depth),'assumption_openings':len(starts),'scope_depth_by_pid':depth,'scope_start_pids':sorted(starts),'notice_titles_formatted':headings,'notice_body_paragraphs_formatted':bodies,'proof_text_and_anchors_preserved':True,'structural_geometry_verified':True,'scope_map_verified':False,'visual_approval':False,'status':'corrective patch; full independent semantic and page-image review remains open'}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     m=json.loads((ROOT/'review/early-fitch-repair.json').read_text())
