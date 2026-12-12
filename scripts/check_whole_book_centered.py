@@ -11,12 +11,24 @@ def style(p):
  x=p.find(W+'pPr/'+W+'pStyle');return x.get(W+'val') if x is not None else None
 def cap(t):
  x=t.find(W+'tblPr/'+W+'tblCaption');return x.get(W+'val') if x is not None else None
+def _attrs(e):
+ return tuple(sorted((E.QName(k).localname,v) for k,v in e.attrib.items()))
+def _unordered_props(e):
+ if e is None:return None
+ kids=[_unordered_props(x) for x in e]
+ # Property containers such as tcPr tcBorders and tcMar are sets of named
+ # properties for geometry purposes. repair_ooxml_schema_order may reorder
+ # them into schema order without changing any geometric value.
+ kids.sort(key=repr)
+ return (E.QName(e).localname,_attrs(e),tuple(kids))
 def geom(t):
- out=[cap(t)];g=t.find(W+'tblGrid');out.append(E.tostring(g) if g is not None else b'')
+ out=[cap(t)]
+ g=t.find(W+'tblGrid')
+ out.append(tuple((E.QName(x).localname,_attrs(x)) for x in g) if g is not None else ())
  for tr in t.findall(W+'tr'):
   row=[]
   for tc in tr.findall(W+'tc'):
-   pr=tc.find(W+'tcPr');row.append(E.tostring(pr) if pr is not None else b'')
+   row.append(_unordered_props(tc.find(W+'tcPr')))
   out.append(tuple(row))
  return tuple(out)
 def pairs(root):return [(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
