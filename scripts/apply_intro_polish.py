@@ -38,7 +38,8 @@ def reference_atoms(text):
     return tuple(out)
 def canonicalize_old_intro(s):
     s=(s or '').strip()
-    mapping=json.loads((ROOT/'review/book-renumbering-map.json').read_text(encoding='utf-8'))
+    mapping=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
+    assert mapping.get('source_commit')=='eef8ba04018fc91efffd45a73b396568b81dc9f2'
     full=[
       ('preliminary',re.compile(r'قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|الانتقال|[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)')),
       ('proposition',re.compile(r'(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−ـ]?\s*[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)')),

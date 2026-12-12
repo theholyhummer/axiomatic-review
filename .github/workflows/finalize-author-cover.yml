@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'review/book-numbering-verification.json'
+      - 'review/book-renumbering-legacy-map.json'
       - '.github/workflows/finalize-author-cover.yml'
       - 'AGENTS.md'
       - 'edits/r2-reviewed.docx'
