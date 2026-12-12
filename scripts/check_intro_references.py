@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 from apply_intro_polish import merge_old_and_current
 from remove_ai_prose_patterns import FULL
+from apply_canonical_book_numbering import CANONICAL_REFERENCE_ALIASES
 
 ROOT=Path(__file__).resolve().parents[1]
 DOC='word/document.xml'
@@ -15,19 +16,30 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 DIGIT_TRANS=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
 
+LABEL=r'(?:ناقص\s*[٠-٩۰-۹0-9]+|[-−]\s*[٠-٩۰-۹0-9]+|[٠-٩۰-۹0-9]+(?:[٫.,،][٠-٩۰-۹0-9]+)?)'
 KIND_PATTERNS=[
  ('preliminary_named',re.compile(r'\bقبلي\s+(حجية\s+المنطق|الانتقال)\b')),
- ('preliminary',re.compile(r'\bقبلي\s+([٠-٩۰-۹0-9]+)\b')),
- ('proposition',re.compile(r'\b(?:القضية|قضية)\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
- ('connection_group',re.compile(r'\b(?:الوصلان|الوصلين|الوصول)\s+([^،؛:.()]{1,45})')),
- ('connection',re.compile(r'\b(?:الوصل|وصل)\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
+ ('preliminary',re.compile(r'\bقبلي\s+('+LABEL+r')')),
+ ('proposition',re.compile(r'\b(?:القضية|قضية)\s+('+LABEL+r')')),
+ ('connection_group',re.compile(r'\b(?:الوصلان|الوصلين|الوصول)\s+([^؛:()]{1,45})')),
+ ('connection',re.compile(r'\b(?:الوصل|وصل)\s+('+LABEL+r')')),
  ('obligation',re.compile(r'\b(?:الإلزام|الالزام|إلزام)\s+([٠-٩۰-۹0-9]+)')),
- ('chapter',re.compile(r'\bالباب\s+([٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?)')),
+ ('chapter',re.compile(r'\bالباب\s+('+LABEL+r')')),
 ]
-NUM=re.compile(r'[٠-٩۰-۹0-9]+(?:[٫.]?[٠-٩۰-۹0-9]+)?')
+NUM=re.compile(LABEL)
 
 def normnum(x:str)->str:
-    return x.translate(DIGIT_TRANS).replace('٫','.')
+    s=x.translate(DIGIT_TRANS).replace('٫','.').replace('،','.').replace(',','.').replace('−','-').strip()
+    s=re.sub(r'^ناقص\s*','-',s)
+    return re.sub(r'\s+','',s)
+
+def canonicalize_references(counter:Counter)->Counter:
+    out=Counter()
+    for (kind,label),count in counter.items():
+        table=CANONICAL_REFERENCE_ALIASES.get(kind,{})
+        mapped=table.get(label,label)
+        out[(kind,str(mapped))]+=count
+    return out
 
 def references(text:str):
     spans=[];out=[]
@@ -59,12 +71,12 @@ def check(docx:Path,report:Path):
     for r in plan['records']:
         merged,_=merge_old_and_current(source_by_id[r['id']],r.get('text',''))
         final_text=FULL.get(r['id'],merged)
-        expected[r['id']]=references(final_text)
+        expected[r['id']]=canonicalize_references(references(final_text))
     with ZipFile(docx) as z:root=ET.fromstring(z.read(DOC))
     actual={}
     for p in root.iter(W+'p'):
         pid=p.get(W14+'paraId')
-        if pid in expected:actual[pid]=references(ptext(p))
+        if pid in expected:actual[pid]=canonicalize_references(references(ptext(p)))
     missing=sorted(set(expected)-set(actual))
     mismatches=[]
     for pid in sorted(set(expected)&set(actual)):
