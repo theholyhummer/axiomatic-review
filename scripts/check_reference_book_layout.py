@@ -5,6 +5,7 @@ from lxml import etree as E
 from collections import Counter,defaultdict
 from copy import deepcopy
 import argparse,json,hashlib
+from rebuild_reference_book_layout import unwrap_h3,classify
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
@@ -116,7 +117,16 @@ def main():
             pg=s.find(W+"pgSz");assert (pg.get(W+"w"),pg.get(W+"h"))==("11906","16838"),(i,pg.attrib)
         tags=[x.get(W+"val") for x in root.iter(W+"tag")]
         ornament_count=tags.count("ClassicHeading3Rule")
-        assert ornament_count>=50,ornament_count
+        # Recompute the semantic heading classification from an unwrapped copy.
+        # This keeps the ornament gate tied to the current hierarchy instead of
+        # a historical minimum that changes when canonical H3 headings become H2.
+        probe=deepcopy(root)
+        probe_body=probe.find(W+"body")
+        unwrap_h3(probe_body)
+        probe_heads,probe_cls=classify(probe_body)
+        expected_ornaments=sum(1 for _,p,_,_ in probe_heads if probe_cls[id(p)]=="H3")
+        assert ornament_count==expected_ornaments,(ornament_count,expected_ornaments)
+        assert ornament_count>0,ornament_count
         assert "ClassicDetailedTOC" in tags
     report={"status":"verified","semantic_style_identity":expected,"detailed_toc_entries":len(refs),"heading3_ornaments":ornament_count,"baseline_authored_tables_preserved":len(base_tables),"additional_authored_tables":added_authored_tables,"authored_table_geometry_exact":matched,"generated_fitch_tables_baseline":base_fitch,"generated_fitch_tables_final":final_fitch,"authored_table_text_editable":True,"fitch_restored":True,"math_objects_exact":len(fmth),"body_page":"A4","section_terminal_chains_checked":len(section_terminals),"section_backed_chapter_starts_checked":len(chapter_double_breaks),"qabli4_title":"قبلي ٤ — انتظام الانتقال البرهاني","sha256":hashlib.sha256(a.docx.read_bytes()).hexdigest()}
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
