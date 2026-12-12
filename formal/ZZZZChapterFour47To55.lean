@@ -238,21 +238,6 @@ theorem same_center_has_no_center_distinguisher
   exact absent (same ▸ present)
 
 
-abbrev CenterConstitutiveDistinguisher
-    {Center : Type} (P : Center → Prop) (a b : Center) : Prop :=
-  CenterDistinguisher P a b
-
-theorem numerical_distinction_requires_center_constitutive_distinguisher
-    {Center : Type} {a b : Center}
-    (different : a ≠ b) :
-    ∃ P : Center → Prop,
-      CenterConstitutiveDistinguisher P a b := by
-  have absent : ¬ (fun x : Center => x = a) b := by
-    intro same
-    exact different same.symm
-  exact center_distinction_supplies_same_domain_distinguisher
-    (fun x : Center => x = a) rfl absent
-
 end C52
 
 namespace C53
@@ -361,7 +346,6 @@ end C55
 #print axioms C52.center_distinction_supplies_same_domain_distinguisher
 #print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
 #print axioms C52.same_center_has_no_center_distinguisher
-#print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
