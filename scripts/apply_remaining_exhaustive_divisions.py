@@ -12,6 +12,14 @@ SIDES=('top','left','bottom','right','insideH','insideV')
 DIG=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789')
 TARGET_CAPS={'EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'}
 SKIP_PIDS=set()
+# Authorial divisions in these rows are ternary/multibranch, fully compressed
+# into one prose row, or were falsely matched to a later subproof by the
+# generic detector. They remain linear by construction.
+FORCE_LINEAR_PIDS={
+ '025B54D6','0377A339','6FED1ED0','5D89FDEC','11DF2F6A',
+ '2E4B59FB','01C8FE31','1F47D282','10348DA5','3470A4E1',
+ '14DC4A2B','032C2F79',
+}
 # A parallel split is held inside one native Word table row. Keep only short
 # branch regions in that representation; longer proofs remain linear so Word
 # and LibreOffice never paginate an oversized nested row into rail-only pages.
@@ -57,6 +65,24 @@ MANUAL={
  '64E4F673':(146,147,148,True),
  '03D1AA7E':(166,168,169,False),
  '76BA15FA':(11,13,15,True),
+
+ '5DB879AE':(11,12,13,True),
+ '0DD1A450':(58,59,60,False),
+ '6F12CB2D':(67,68,71,False),
+ '34517200':(17,18,None,False),
+ '43B57654':(44,45,None,False),
+ '666B21D0':(63,64,None,False),
+ '60A087D4':(16,17,18,False),
+ '03C69636':(46,47,None,False),
+ '2E15EE9D':(73,74,None,False),
+ '52486754':(84,85,86,True),
+ '36783825':(105,106,107,False),
+ '5CDB23E6':(108,109,None,False),
+ '15161A42':(120,121,122,True),
+ '1EE78980':(81,82,83,False),
+ '79A37CB9':(5,6,7,True),
+ '66E8D4E3':(60,61,62,False),
+ '3ADAD092':(30,31,32,True),
 
 }
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
@@ -319,7 +345,10 @@ def main():
     rs=rows(t);found=None
     for pi in range(cursor,len(rs)):
      r=rs[pi]
-     if r['n'] is None or r['pid'] in SKIP_PIDS or not explicit_candidate(r):continue
+     if r['n'] is None or r['pid'] in SKIP_PIDS:continue
+     if r['pid'] in FORCE_LINEAR_PIDS:
+      report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'authorial_multibranch_or_inline_case_kept_linear','text':r['text']});continue
+     if not explicit_candidate(r):continue
      st=structure(rs,pi)
      if st is None:
       report['skipped'].append({'section':section,'caption':cap(t),'pid':r['pid'],'step':r['n'],'reason':'no_verified_two_branch_geometry','text':r['text']});continue
@@ -342,7 +371,7 @@ def main():
   for nt in root.iter(W+'tbl'):
    if cap(nt)!='ContinuationDivisionBranchProof':continue
    for rr in rows(nt):
-    if rr['n'] is not None and rr['pid'] not in formatted_pids and rr['pid'] not in SKIP_PIDS and explicit_candidate(rr):
+    if rr['n'] is not None and rr['pid'] not in formatted_pids and rr['pid'] not in SKIP_PIDS and rr['pid'] not in FORCE_LINEAR_PIDS and explicit_candidate(rr):
      nested.append({'pid':rr['pid'],'step':rr['n'],'reason':'nested_inside_half_page_branch_kept_linear','text':rr['text']})
   report['nested_linear']=nested;report['nested_linear_count']=len(nested)
   if signature(root)!=before:raise AssertionError('visible text or paraId order changed')
