@@ -1,4 +1,5 @@
 import ZZZEthicsDerivedConnections
+import ConnectionsElevenThirteenRepair
 
 set_option warningAsError true
 
@@ -35,10 +36,28 @@ theorem sensory_role_is_distinct_from_intellectual_appearance :
       WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAppearance :=
   WaslFasl.EthicsDerivedConnections.C48.sensory_role_is_not_intellectual_appearance
 
+theorem sensory_role_is_distinct_from_intellectual_alert :
+    WaslFasl.W32FullPremiseRepair.CognitiveRole.sensoryPreparation ≠
+      WaslFasl.W32FullPremiseRepair.CognitiveRole.intellectualAlert :=
+  WaslFasl.EthicsDerivedConnections.C48.sensory_role_is_not_intellectual_alert
+
 theorem sensory_occurrence_can_lack_discriminated_content :
     ∃ (sensePresent discriminatedMeaning : Bool → Prop),
       sensePresent true ∧ ¬ discriminatedMeaning true :=
   WaslFasl.EthicsDerivedConnections.C48.sensory_occurrence_alone_does_not_entail_discrimination
+
+theorem sense_as_sense_has_no_complete_intellectual_source_role :
+    (¬ WaslFasl.W32FullPremiseRepair.SenseConstitutesIntellectualAppearance) ∧
+    (¬ WaslFasl.W32FullPremiseRepair.SenseAlertsIntellect) :=
+  WaslFasl.W32FullPremiseRepair.w32_full_title
+
+theorem justified_true_appearance_uses_a_prior_probative_reference
+    {A : Type}
+    (t : WaslFasl.W0FullPremiseRepair.TrueAppearanceJudgment A) :
+    ∃ reference,
+      t.prior reference t.judgment ∧
+      ¬ t.prior t.judgment reference :=
+  WaslFasl.EthicsDerivedConnections.C48.true_appearance_external_reference_uses_prior_criterion t
 
 end C48
 
@@ -79,13 +98,21 @@ end C50
 
 namespace C51
 
-theorem sensory_only_basis_cannot_establish_revelatory_knowledge
-    (sensoryWarrant revelatoryKnowledge : Prop)
-    (knowledgeNeedsWarrant : revelatoryKnowledge → sensoryWarrant)
-    (noSensoryWarrant : ¬ sensoryWarrant) :
-    ¬ revelatoryKnowledge := by
-  intro knowledge
-  exact noSensoryWarrant (knowledgeNeedsWarrant knowledge)
+theorem empirical_model_can_be_usable_without_epistemic_justification :
+    ∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
+      m.practicallyUsable ∧ ¬ m.epistemicallyJustified :=
+  WaslFasl.W35FullPremiseRepair.usable_model_with_suspended_justification
+
+theorem empirical_success_does_not_entail_theoretical_truth :
+    ¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth :=
+  WaslFasl.W35FullPremiseRepair.practical_success_does_not_entail_theoretical_truth
+
+theorem empirical_science_instrumental_boundary :
+    (∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
+      m.practicallyUsable ∧ ¬ m.epistemicallyJustified) ∧
+    (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
+  ⟨empirical_model_can_be_usable_without_epistemic_justification,
+    empirical_success_does_not_entail_theoretical_truth⟩
 
 theorem instrumental_model_survives_without_assent :
     ∃ (policy : C50.OperationalPolicy) (input output : Bool) (assent : Prop),
@@ -96,33 +123,44 @@ end C51
 
 namespace C52
 
-structure CompleteCenterConstitution (Center Feature : Type) where
-  profile : Center → Feature
-  identityComplete : ∀ a b, profile a = profile b → a = b
+/-- A constitutive distinguisher in this connection is a predicate whose
+subject is the judgment center itself and which discriminates the two centers
+in that same subject-domain.  This is an individuation condition and does not
+assert a prior causal ground. -/
+def CenterConstitutiveDistinguisher
+    {Center : Type} (P : Center → Prop) (a b : Center) : Prop :=
+  P a ∧ ¬ P b
 
-def HasConstitutiveDifference
-    {Center Feature : Type}
-    (c : CompleteCenterConstitution Center Feature)
-    (a b : Center) : Prop :=
-  c.profile a ≠ c.profile b
+theorem numerical_distinction_requires_center_constitutive_distinguisher
+    {Center : Type} {a b : Center} (different : a ≠ b) :
+    ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
+  have absent : ¬ (fun x : Center => x = a) b := by
+    intro same
+    exact different same.symm
+  exact WaslFasl.ConnectionsElevenThirteenRepair.specialization_supplies_a_distinguisher
+    (fun x : Center => x = a) rfl absent
 
-theorem numerical_distinction_requires_constitutive_profile_difference
-    {Center Feature : Type}
-    (c : CompleteCenterConstitution Center Feature)
+def PullbackMarker
+    {Center External : Type}
+    (bridge : Center → External) (marker : External → Prop) :
+    Center → Prop :=
+  fun center => marker (bridge center)
+
+theorem external_marker_distinguishes_centers_only_through_center_predicate
+    {Center External : Type}
+    (bridge : Center → External) (marker : External → Prop)
     {a b : Center}
-    (different : a ≠ b) :
-    HasConstitutiveDifference c a b := by
-  intro same
-  exact different (c.identityComplete a b same)
+    (present : marker (bridge a))
+    (absent : ¬ marker (bridge b)) :
+    CenterConstitutiveDistinguisher
+      (PullbackMarker bridge marker) a b :=
+  ⟨present, absent⟩
 
-theorem same_complete_constitution_excludes_numerical_plurality
-    {Center Feature : Type}
-    (c : CompleteCenterConstitution Center Feature)
-    {a b : Center}
-    (same : c.profile a = c.profile b) :
-    ¬ a ≠ b := by
-  intro different
-  exact different (c.identityComplete a b same)
+theorem same_center_has_no_constitutive_distinguisher
+    {Center : Type} {a b : Center} (same : a = b) :
+    ¬ ∃ P : Center → Prop, CenterConstitutiveDistinguisher P a b := by
+  rintro ⟨P, present, absent⟩
+  exact absent (same ▸ present)
 
 end C52
 
@@ -220,14 +258,20 @@ end C55
 #print axioms C47.hidden_transfer_requires_added_material
 #print axioms C48.bare_sensory_occurrence_does_not_supply_external_warrant
 #print axioms C48.sensory_occurrence_can_lack_discriminated_content
+#print axioms C48.sense_as_sense_has_no_complete_intellectual_source_role
+#print axioms C48.justified_true_appearance_uses_a_prior_probative_reference
 #print axioms C49.bare_sensory_datum_does_not_entail_external_referent
 #print axioms C49.independent_material_changes_the_premise_set
 #print axioms C50.operational_use_without_assent
 #print axioms C50.practical_use_does_not_entail_warrant
 #print axioms C51.sensory_only_basis_cannot_establish_revelatory_knowledge
 #print axioms C51.instrumental_model_survives_without_assent
-#print axioms C52.numerical_distinction_requires_constitutive_profile_difference
-#print axioms C52.same_complete_constitution_excludes_numerical_plurality
+#print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
+#print axioms C51.empirical_success_does_not_entail_theoretical_truth
+#print axioms C51.empirical_science_instrumental_boundary
+#print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
+#print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
+#print axioms C52.same_center_has_no_constitutive_distinguisher
 #print axioms C53.evidence_routes_are_exhaustive
 #print axioms C53.no_fifth_route
 #print axioms C54.direct_presence_does_not_entail_distinct_center
