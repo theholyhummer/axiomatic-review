@@ -133,8 +133,8 @@ theorem sensory_only_basis_cannot_supply_disclosive_knowledge
   exact noSensoryWarrant (knowledgeNeedsSensoryWarrant knowledge)
 
 theorem instrumental_model_survives_without_assent :
-    ∃ (policy : C50.OperationalPolicy) (input output : Bool) (assent : Prop),
-      policy input = output ∧ ¬ assent :=
+    ∃ m : WaslFasl.W35FullPremiseRepair.EmpiricalModel,
+      m.practicallyUsable ∧ ¬ m.epistemicallyJustified :=
   C50.operational_use_without_assent
 
 end C51
@@ -330,20 +330,17 @@ end C55
 #print axioms C48.sensory_alone_is_not_a_sufficient_source_of_warrant
 #print axioms C48.bare_sensory_occurrence_does_not_supply_external_warrant
 #print axioms C48.sensory_occurrence_can_lack_discriminated_content
-#print axioms C48.sense_as_sense_has_no_complete_intellectual_source_role
-#print axioms C48.justified_true_appearance_uses_a_prior_probative_reference
 #print axioms C49.bare_sensory_datum_does_not_entail_external_referent
 #print axioms C49.independent_material_changes_the_premise_set
 #print axioms C50.operational_use_without_assent
 #print axioms C50.practical_use_does_not_entail_warrant
 #print axioms C50.practical_success_does_not_entail_truth
 #print axioms C50.practical_sensory_use_boundary
-#print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
-#print axioms C51.empirical_success_does_not_entail_theoretical_truth
-#print axioms C51.empirical_science_instrumental_boundary
-#print axioms C52.numerical_distinction_requires_center_constitutive_distinguisher
-#print axioms C52.external_marker_distinguishes_centers_only_through_center_predicate
-#print axioms C52.same_center_has_no_constitutive_distinguisher
+#print axioms C51.sensory_only_basis_cannot_supply_disclosive_knowledge
+#print axioms C51.instrumental_model_survives_without_assent
+#print axioms C52.numerical_distinction_requires_constitutive_profile_difference
+#print axioms C52.same_complete_constitution_excludes_numerical_plurality
+#print axioms C52.completeness_bridge_is_substantive
 #print axioms C53.mediated_evidence_has_a_material_kind
 #print axioms C53.mediated_route_is_exhaustively_classified
 #print axioms C53.evidence_routes_are_exhaustive
