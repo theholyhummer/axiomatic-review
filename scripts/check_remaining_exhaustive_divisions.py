@@ -20,10 +20,14 @@ def main():
  assert r.get('page_safe_linear_count')==len(linear),(r.get('page_safe_linear_count'),len(linear))
  assert all(x.get('region_rows',0)>limit for x in linear),linear[:3]
  assert r['visible_text_and_paraids_preserved'] is True
+ assert all(x.get('rows',0)>0 for x in r.get('empty_fitch_shells_removed',[]))
+ assert r.get('empty_fitch_shell_rows_removed',0)==sum(x['rows'] for x in r.get('empty_fitch_shells_removed',[]))
  with ZipFile(a.word) as z:
   assert z.testzip() is None;root=E.fromstring(z.read('word/document.xml'))
  names=('ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','QabliExhaustiveDivision','PropositionExhaustiveDivision')
  counts={n:sum(1 for t in root.iter(W+'tbl') if cap(t)==n) for n in names}
+ empty=[(cap(t),len(t.findall(W+'tr'))) for t in root.iter(W+'tbl') if cap(t) in {'EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'} and not ''.join((x.text or '') for x in t.iter(W+'t')).strip()]
+ assert not empty,empty
  merges=sum(1 for x in r['formatted'] if x['merge'])
  n=r['formatted_count']
  assert counts['ContinuationExhaustiveDivision']==n,counts
