@@ -1,0 +1,31 @@
+name: Audit first twenty connections division geometry
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_first_twenty_wasl_divisions.py'
+      - '.github/workflows/audit-first-twenty-wasl-divisions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Install XML dependency
+        run: python3 -m pip install --disable-pip-version-check lxml
+      - name: Audit first twenty connection scopes
+        run: |
+          set -euo pipefail
+          python3 scripts/audit_first_twenty_wasl_divisions.py edits/r2-reviewed.docx --out review/first-twenty-wasl-division-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-twenty-wasl-division-audit
+          path: review/first-twenty-wasl-division-audit.json
+          if-no-files-found: error
