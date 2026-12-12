@@ -1,0 +1,1473 @@
+{
+  "status": "audit",
+  "range": "connections-30-through-35-including-31.5",
+  "connections": [
+    "30",
+    "31",
+    "31.5",
+    "32",
+    "33",
+    "34",
+    "35"
+  ],
+  "tables_by_connection": {
+    "30": 8,
+    "31": 10,
+    "31.5": 11,
+    "32": 12,
+    "33": 10,
+    "34": 10,
+    "35": 1
+  },
+  "existing_divisions_by_connection": {
+    "30": 2,
+    "31": 2,
+    "31.5": 3,
+    "32": 2,
+    "33": 0,
+    "34": 0,
+    "35": 1
+  },
+  "empty_shells_removed_in_memory": [],
+  "existing_divisions_stripped_in_memory": 133,
+  "candidates": [
+    {
+      "connection": "30",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "5DB879AE",
+      "step": 10,
+      "depth": 0,
+      "text": "10 الموارد المتعددة إما تشترك في جهة أو تتباين من كل جهة حكمية (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "same_depth",
+        "merge": false,
+        "branch1_first": 11,
+        "branch2_first": 12,
+        "common_step": null,
+        "region_rows": 4,
+        "branch1_rows": 1,
+        "branch2_rows": 3,
+        "max_branch_rows": 3,
+        "max_relative_depth": 0
+      }
+    },
+    {
+      "connection": "30",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "0DD1A450",
+      "step": 57,
+      "depth": 1,
+      "text": "57 هذه العلاقات إما ممكنة قبل تحقق أطراف حسية معينة أو تابعة لتلك الأطراف من حيث هي معينة (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 59,
+        "branch2_first": 60,
+        "common_step": null,
+        "region_rows": 5,
+        "branch1_rows": 1,
+        "branch2_rows": 4,
+        "max_branch_rows": 4,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "30",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "6F12CB2D",
+      "step": 66,
+      "depth": 0,
+      "text": "66 الحكم الصوري إما يعم ما لم يقع بعد أو يختص بالواقع المحسوس المعين (حصر) (بالاستناد إلى م3).",
+      "structure": null,
+      "context": [
+        {
+          "step": 66,
+          "pid": "6F12CB2D",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "66 الحكم الصوري إما يعم ما لم يقع بعد أو يختص بالواقع المحسوس المعين (حصر) (بالاستناد إلى م3)."
+        },
+        {
+          "step": 67,
+          "pid": "3F09820C",
+          "depth": 0,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "67 إن عم ما لم يقع بعد لم يكن مبدأ صدقه تلك الواقعة المعينة ولكن إمكان العلاقة (بالاستناد إلى ت17، ت23)."
+        },
+        {
+          "step": 68,
+          "pid": "6ACED435",
+          "depth": 1,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "68 إن اختص بالواقع المحسوس المعين سلب عنه العموم الصوري (وهذا يخالف ت18، ت19)."
+        },
+        {
+          "step": 69,
+          "pid": "1BAFEAE5",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "69 فيلزم حكم صوري ولا حكم صوري (وهذا يخالف م1)."
+        },
+        {
+          "step": 70,
+          "pid": "46D30D8F",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "70 ففرض 65 باطل بالخلف (بالاستناد إلى الخطوة 65، الخطوة 69)."
+        },
+        {
+          "step": 71,
+          "pid": "29BC13E6",
+          "depth": 0,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "71 لنفرض الكلي مبدأ أولياً لهما قبل إمكان العلاقة (هذا هو فرض الخلف لنقيض المطلوب)."
+        },
+        {
+          "step": 72,
+          "pid": "2F541614",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "72 الكلي الصوري يطلب صلاحية الحمل على كثيرين (بالاستناد إلى ت22)."
+        },
+        {
+          "step": 73,
+          "pid": "47DFC798",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "73 صلاحية الحمل على كثيرين تطلب تكراراً وجهة محفوظة وعلاقة صورية ممكنة (بالاستناد إلى الخطوة 8، الخطوة 15، الخطوة 23، الخطوة 32)."
+        },
+        {
+          "step": 74,
+          "pid": "6EF8F340",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "74 فيلزم توقف الكلي على إمكان العلاقة (بالاستناد إلى الخطوة 42)."
+        },
+        {
+          "step": 75,
+          "pid": "5F98C0B4",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "75 فجعله سابقاً على إمكان العلاقة يوقع الدور والتسلسل، ويلزم التسلسل أيضاً لأن توقف الشيء على ما يتوقف عليه يوجب تراجع العلل بلا نهاية لاستحالة استناد الشيء لنفسه (بالاستناد إلى م4، ت15)."
+        },
+        {
+          "step": 76,
+          "pid": "0225AD4F",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "76 ففرض 71 باطل بالخلف (بالاستناد إلى الخطوة 75)."
+        }
+      ]
+    },
+    {
+      "connection": "31",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "34517200",
+      "step": 16,
+      "depth": 0,
+      "text": "16 النتيجة إما تعرف نتيجة بهذه القواعد أو تعرف بلا هذه القواعد (حصر) (بالاستناد إلى م3، ت13).",
+      "structure": null,
+      "context": [
+        {
+          "step": 16,
+          "pid": "34517200",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "16 النتيجة إما تعرف نتيجة بهذه القواعد أو تعرف بلا هذه القواعد (حصر) (بالاستناد إلى م3، ت13)."
+        },
+        {
+          "step": 17,
+          "pid": "338F4CAF",
+          "depth": 0,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "17 إن عرفت بهذه القواعد ثم استنبطت القواعد منها دار التعريف والاستنباط في شرط واحد وتسلسل، ويلزم التسلسل أيضاً لأن توقف الشيء على ما يتوقف عليه يوجب تراجع الشروط بلا نهاية لاستحالة استناد الشيء لنفسه (وهذا يخالف م4، ت4)."
+        },
+        {
+          "step": 18,
+          "pid": "1B7D9185",
+          "depth": 1,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "18 إن عرفت بلا هذه القواعد لم تكن نتيجة في ذلك النسق المغلق (وهذا يخالف ت14)."
+        },
+        {
+          "step": 19,
+          "pid": "3B445AC8",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "19 فيلزم نتيجة ولا نتيجة داخل النسق (وهذا يخالف م1)."
+        },
+        {
+          "step": 20,
+          "pid": "485B7EBA",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "20 ففرض 15 باطل بالخلف (بالاستناد إلى الخطوة 15، الخطوة 19)."
+        }
+      ]
+    },
+    {
+      "connection": "31",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "43B57654",
+      "step": 43,
+      "depth": 0,
+      "text": "43 اللغة المنطقية والنسق الرياضي إما يتضمنان رموزاً وقواعد علاقة أو ألفاظاً بلا علاقة (حصر) (بالاستناد إلى ت18، ت19).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 45,
+        "branch2_first": 47,
+        "common_step": null,
+        "region_rows": 6,
+        "branch1_rows": 2,
+        "branch2_rows": 4,
+        "max_branch_rows": 4,
+        "max_relative_depth": 2
+      }
+    },
+    {
+      "connection": "31",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "666B21D0",
+      "step": 62,
+      "depth": 0,
+      "text": "62 التحليل المنطقي إما يرد العدد والمقدار والترتيب إلى صور منطقية داخل نسق رمزي مغلق أو لا يردها (حصر) (بالاستناد إلى ت18).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 64,
+        "branch2_first": 66,
+        "common_step": null,
+        "region_rows": 6,
+        "branch1_rows": 2,
+        "branch2_rows": 4,
+        "max_branch_rows": 4,
+        "max_relative_depth": 2
+      }
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "60A087D4",
+      "step": 15,
+      "depth": 0,
+      "text": "15 الجهة العينية المتكررة بالسنخ إما تدرك بسنخ واحد في الذهن أو تبقى جهات متعددة بلا معنى واحد (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 17,
+        "branch2_first": 19,
+        "common_step": null,
+        "region_rows": 3,
+        "branch1_rows": 2,
+        "branch2_rows": 1,
+        "max_branch_rows": 2,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "2E4B59FB",
+      "step": 18,
+      "depth": 1,
+      "text": "18 الكلي الواحد بالعدد في كثيرين إما واحد بالعدد أو كثير بالعدد من الجهة نفسها (حصر) (بالاستناد إلى م3).",
+      "structure": null,
+      "context": [
+        {
+          "step": 18,
+          "pid": "2E4B59FB",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "18 الكلي الواحد بالعدد في كثيرين إما واحد بالعدد أو كثير بالعدد من الجهة نفسها (حصر) (بالاستناد إلى م3)."
+        },
+        {
+          "step": 19,
+          "pid": "1BC7CA27",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "19 إن كان واحداً فقط سقط صدقه العيني على كثيرين وإن كان كثيراً بالعدد سلبت وحدته العددية (وهذا يخالف م1، ت7)."
+        }
+      ]
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "03C69636",
+      "step": 45,
+      "depth": 0,
+      "text": "45 الجهة المفصولة إما يحكم بها العقل أو لا يحكم بها (حصر) (بالاستناد إلى م3).",
+      "structure": null,
+      "context": [
+        {
+          "step": 45,
+          "pid": "03C69636",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "45 الجهة المفصولة إما يحكم بها العقل أو لا يحكم بها (حصر) (بالاستناد إلى م3)."
+        },
+        {
+          "step": 46,
+          "pid": "747D396E",
+          "depth": 0,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "46 إن حكم بها العقل ثبت ثبوتها الذهني من جهة الحكم واستعمال العقل (بالاستناد إلى م5، ت23)."
+        },
+        {
+          "step": 47,
+          "pid": "03112A6C",
+          "depth": 1,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "47 إن لم يحكم بها العقل بقيت صلوحاً غير محصل في الوجود الذهني ولم تكن كلياً منتزعاً محكوماً عليه (وهذا يخالف ت19)."
+        },
+        {
+          "step": 48,
+          "pid": "449535A5",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "48 صلوح العلاقة من حيث صلوحه لا يساوي ثبوتها الحكمي المفصل ومن حيث الحكم عليها يحتاج الفعل العقلي (بالاستناد إلى ت22، ت23، ت24)."
+        },
+        {
+          "step": 49,
+          "pid": "2B37CE91",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "49 إن جُعلت مفصولة عن التعقل حتى في رتبة الصلوح سقط كونها إمكان علاقة في جهة النسبة العقلية (وهذا يخالف ت12، ت3)."
+        },
+        {
+          "step": 50,
+          "pid": "16FC5011",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "50 إن جُعلت مفصولة عن التعقل حتى في رتبة الحكم سقط الحكم بها (وهذا يخالف م5)."
+        },
+        {
+          "step": 51,
+          "pid": "68986946",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "51 فيلزم جهة تقويم عقلية ولا عقلية في الجهة نفسها (وهذا يخالف م1)."
+        },
+        {
+          "step": 52,
+          "pid": "3A0B9F1C",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "52 ففرض 44 باطل بالخلف (بالاستناد إلى الخطوة 44، الخطوة 51)."
+        }
+      ]
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "2E15EE9D",
+      "step": 72,
+      "depth": 0,
+      "text": "72 الحمل على هذا الخارج إما يطلب ما يخص هذا الخارج أو لا يطلب (حصر) (بالاستناد إلى م3).",
+      "structure": null,
+      "context": [
+        {
+          "step": 72,
+          "pid": "2E15EE9D",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "72 الحمل على هذا الخارج إما يطلب ما يخص هذا الخارج أو لا يطلب (حصر) (بالاستناد إلى م3)."
+        },
+        {
+          "step": 73,
+          "pid": "1A6FBCE0",
+          "depth": 0,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "73 إن طلب ما يخصه ثبت التعين الموردي (بالاستناد إلى ت20)."
+        },
+        {
+          "step": 74,
+          "pid": "4BADADEC",
+          "depth": 1,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "74 إن لم يطلب ما يخصه صار حمله على هذا الخارج وحمله على غيره سواء من جهة المعيار (وهذا يخالف م7، ت6)."
+        },
+        {
+          "step": 75,
+          "pid": "60F61AB0",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "75 فيلزم حمل على هذا الخارج ولا حمل على هذا الخارج (وهذا يخالف م1)."
+        },
+        {
+          "step": 76,
+          "pid": "5C6AB79D",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "76 ففرض 71 باطل بالخلف (بالاستناد إلى الخطوة 71، الخطوة 75)."
+        }
+      ]
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "52486754",
+      "step": 83,
+      "depth": 0,
+      "text": "83 حينئذ إما يصير المنشأ الموردي كافياً للتعميم أو تصير جهة التقويم كافية للحمل الخارجي (حصر) (بالاستناد إلى م3).",
+      "structure": null,
+      "context": [
+        {
+          "step": 83,
+          "pid": "52486754",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "83 حينئذ إما يصير المنشأ الموردي كافياً للتعميم أو تصير جهة التقويم كافية للحمل الخارجي (حصر) (بالاستناد إلى م3)."
+        },
+        {
+          "step": 84,
+          "pid": "3EB0D669",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "84 كفاية المنشأ للتعميم أبطلها القسم الثاني (بالاستناد إلى الخطوة 12، الخطوة 22)."
+        },
+        {
+          "step": 85,
+          "pid": "211E4C45",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "85 كفاية جهة التقويم للحمل الخارجي تسلب الانتزاع من الخارج لأن الصلوح الصوري لا يعطي منشأ انطباق عيني (وهذا يخالف ت12، م8)."
+        },
+        {
+          "step": 86,
+          "pid": "2260A98B",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "86 ففرض العين من كل جهة يلزم منه سقوط أحد الحدين أو الدور والتسلسل في معيار الحمل والتعميم، ويلزم التسلسل أيضاً لاستحالة تقوم المعيار بنفسه فيفتقر لغيره بلا نهاية (وهذا يخالف م1، م4)."
+        },
+        {
+          "step": 87,
+          "pid": "7154EEFE",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "87 ففرض 78 باطل بالخلف (بالاستناد إلى الخطوة 78، الخطوة 86)."
+        }
+      ]
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "36783825",
+      "step": 104,
+      "depth": 0,
+      "text": "104 الكشف إما من جهة معيار الصدق في الحمل على الخارج أو من جهة تحصيل الصورة الكلية في الذهن (حصر) (بالاستناد إلى ت5، ت21).",
+      "structure": {
+        "kind": "same_depth",
+        "merge": false,
+        "branch1_first": 108,
+        "branch2_first": 109,
+        "common_step": null,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "5CDB23E6",
+      "step": 107,
+      "depth": 0,
+      "text": "107 الحكم البرهاني إما استعمال للنسبة العقلية وشرط الصدق أو جعل للخارج من نفس الحكم (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "same_depth",
+        "merge": false,
+        "branch1_first": 108,
+        "branch2_first": 109,
+        "common_step": null,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
+    },
+    {
+      "connection": "31.5",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "15161A42",
+      "step": 119,
+      "depth": 0,
+      "text": "119 كل جزئي مضاف إما يعرف اشتراكه بجهة أو يأتي بجهة جديدة غير متعينة (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 127,
+        "branch2_first": 128,
+        "common_step": null,
+        "region_rows": 3,
+        "branch1_rows": 1,
+        "branch2_rows": 2,
+        "max_branch_rows": 2,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "32",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "025B54D6",
+      "step": 40,
+      "depth": 0,
+      "text": "40 إن كانت صورة مأخوذة تامة فإما تكون متميزة إدراكياً قبل الأخذ أو طبيعياً فقط أو بلا تمييز (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": false,
+        "branch1_first": 42,
+        "branch2_first": 43,
+        "common_step": null,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "32",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "1EE78980",
+      "step": 80,
+      "depth": 1,
+      "text": "80 إن كان من جهة تكرار صور جزئية فالتكرار إما كثرة بلا جهة محفوظة أو كثرة بجهة محفوظة (حصر) (بالاستناد إلى م3).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": true,
+        "branch1_first": 82,
+        "branch2_first": 83,
+        "common_step": 84,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "33",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "01C8FE31",
+      "step": 93,
+      "depth": 0,
+      "text": "93 مع لا تناهي أنواع الظهور وحصر الحدود الماهوية نوعاً، فإما ترجع أنواع لا متناهية إلى حد نوعي واحد، أو تبقى الأنواع مختلفة بلا حد تمييز ماهوي، أو تكون فروقها غير ماهوية، أو يلغى لا تناهي النوع (حصر) (بالاستناد إلى م2).",
+      "structure": null,
+      "context": [
+        {
+          "step": 93,
+          "pid": "01C8FE31",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "93 مع لا تناهي أنواع الظهور وحصر الحدود الماهوية نوعاً، فإما ترجع أنواع لا متناهية إلى حد نوعي واحد، أو تبقى الأنواع مختلفة بلا حد تمييز ماهوي، أو تكون فروقها غير ماهوية، أو يلغى لا تناهي النوع (حصر) (بالاستناد إلى م2)."
+        },
+        {
+          "step": 94,
+          "pid": "16CC48AA",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "94 رجوع أنواع لا متناهية إلى حد نوعي واحد يرفع تمييزها النوعي بما هي أنواع (وهذا يخالف م4، ت26)."
+        },
+        {
+          "step": 95,
+          "pid": "360C5157",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "95 بقاء الأنواع مختلفة بلا حد تمييز ماهوي يثبت تمييزاً نوعياً بلا ما به تمييز (وهذا يخالف م4)."
+        },
+        {
+          "step": 96,
+          "pid": "11994E33",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "96 كون الفروق غير ماهوية يخرجها عن لا تناهي الماهيات الظهورية (وهذا يخالف ت21، ت26)."
+        },
+        {
+          "step": 97,
+          "pid": "4159BAF7",
+          "depth": 0,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "97 إلغاء لا تناهي النوع يخالف الوصل ٣١ (وهذا يخالف م14)."
+        }
+      ]
+    },
+    {
+      "connection": "34",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "79A37CB9",
+      "step": 4,
+      "depth": 1,
+      "text": "4 إن كان مطلق رتبة عقلية أو علية، فإما أن يدخل كل توقف تعقلي أو عللي في الزمان، أو يخصص بعض الرتب دون مخصص (حصر).",
+      "structure": null,
+      "context": [
+        {
+          "step": 4,
+          "pid": "79A37CB9",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "4 إن كان مطلق رتبة عقلية أو علية، فإما أن يدخل كل توقف تعقلي أو عللي في الزمان، أو يخصص بعض الرتب دون مخصص (حصر)."
+        },
+        {
+          "step": 5,
+          "pid": "0FF4C364",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "5 دخول كل توقف تعقلي أو عللي يجعل تقدم العلة من حيث العلية وتقدم المقدمة من حيث التعقل زماناً حقيقياً في محل البحث، مع أن محل البحث جهة السيلان واتصال فعل التحقق (وهذا يخالف م8، م13، ت13)."
+        },
+        {
+          "step": 6,
+          "pid": "3BF8824F",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "6 تخصيص بعض الرتب دون جهة سيلانية يثبت حكم تخصيص بلا جهة (وهذا يخالف م3، م5)."
+        },
+        {
+          "step": 7,
+          "pid": "47ABE644",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "7 إذن مطلق الرتبة ليس محل الزمان الحقيقي في هذا الوصل، والمحل هو الرتبة السيلانية (بالاستناد إلى الخطوة 4، الخطوة 6)."
+        },
+        {
+          "step": 8,
+          "pid": "28ADA92E",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "8 إن كان مقداراً مقيساً فهو الزمان المقيس (بالاستناد إلى ت18)."
+        },
+        {
+          "step": 9,
+          "pid": "29400176",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "9 إن كان قالباً قائماً بنفسه خالف (الوصل ٤) (وهذا يخالف م15)."
+        },
+        {
+          "step": 10,
+          "pid": "1784C4BE",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "10 إن كان ظهوراً تعاقبياً فهو الزمان الظاهر (بالاستناد إلى ت17)."
+        },
+        {
+          "step": 11,
+          "pid": "5B7C5B54",
+          "depth": 1,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "11 إن كان لفظاً فلا حكم (وهذا يخالف م3)."
+        }
+      ]
+    },
+    {
+      "connection": "34",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "66E8D4E3",
+      "step": 59,
+      "depth": 1,
+      "text": "59 التغاير بجهة الرتبة يثبت رتبة سيلانية غير اتصال فعل التحقق، أو اتصال فعل تحقق بلا رتبة سيلانية (حصر).",
+      "structure": null,
+      "context": [
+        {
+          "step": 59,
+          "pid": "66E8D4E3",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "59 التغاير بجهة الرتبة يثبت رتبة سيلانية غير اتصال فعل التحقق، أو اتصال فعل تحقق بلا رتبة سيلانية (حصر)."
+        },
+        {
+          "step": 60,
+          "pid": "0D3BEAA0",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "60 رتبة سيلانية بلا اتصال فعل تحقق ترجع إلى مطلق الرتبة وقد بطل (بالاستناد إلى الخطوة 7)."
+        },
+        {
+          "step": 61,
+          "pid": "4EA4ADA7",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "61 اتصال فعل تحقق بلا رتبة سيلانية يرفع القبل والبعد القواميين عن السيلان، فيلزم سيلان ولا سيلان في جهة الاتصال (وهذا يخالف م1، ت14، ت20)."
+        },
+        {
+          "step": 62,
+          "pid": "1EA6BBFB",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "62 التغاير بجهة فعل التحقق يجعل الزمان الحقيقي رتبة بلا فعل تحقق أو يجعل السيلان فعل تحقق بلا زمان حقيقي؛ الأول يعود إلى مطلق الرتبة، والثاني يرفع القبل والبعد عن السيلان (وهذا يخالف م1، ت13، ت14)."
+        },
+        {
+          "step": 63,
+          "pid": "7D865DA1",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "63 التغاير بجهة النسبة إما نسبة حكمية منتزعة من طرفين في السيلان، أو نسبة مفصولة، أو آنات متعينة، أو لفظ (حصر)."
+        },
+        {
+          "step": 64,
+          "pid": "26C2D457",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "64 النسبة الحكمية المنتزعة من طرفين في السيلان تثبت التغاير المفهومي وتبقي اتحاد المصداق الرتبي (بالاستناد إلى ت21، ت23)."
+        },
+        {
+          "step": 65,
+          "pid": "1B58C1FC",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "65 النسبة المفصولة بلا منشأ صدق تخالف (وهذا يخالف م9)."
+        },
+        {
+          "step": 66,
+          "pid": "371692C0",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "66 الانات المتعينة المستقلة بطلت في نواة الحركة من الوصل ٢٠ الخطوات 119 الى126"
+        },
+        {
+          "step": 67,
+          "pid": "78089E0C",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "67 اللفظ لا حكم له (وهذا يخالف م3)."
+        },
+        {
+          "step": 68,
+          "pid": "7DA42B71",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "68 التغاير بالمقدار يثبت الزمان المقيس (بالاستناد إلى ت18)."
+        },
+        {
+          "step": 69,
+          "pid": "1E237C46",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "69 التغاير بالقالب يخالف (الوصل ٤) (وهذا يخالف م15)."
+        },
+        {
+          "step": 70,
+          "pid": "52634466",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "70 التغاير بالمفهوم ثابت ولا يثبت تغايراً مصداقياً (وهذا يخالف م18، ت22)."
+        },
+        {
+          "step": 71,
+          "pid": "4543D505",
+          "depth": 1,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "71 اللفظ لا حكم له (وهذا يخالف م3)."
+        }
+      ]
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "1F47D282",
+      "step": 8,
+      "depth": 2,
+      "text": "8 لنفرض امتناع اتخاذ القاعدة مع تعليق التصديق بمضمونها (بالاستناد إلى الخطوة 7) (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن تكون القاعدة معينة وقابلة للاتخاذ، أو غير معينة، أو ممتنعة التنفيذ لجهة مستقلة عن التصديق (حصر) (بالاستناد إلى ت9، ت10).",
+      "structure": null,
+      "context": [
+        {
+          "step": 8,
+          "pid": "1F47D282",
+          "depth": 2,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "8 لنفرض امتناع اتخاذ القاعدة مع تعليق التصديق بمضمونها (بالاستناد إلى الخطوة 7) (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن تكون القاعدة معينة وقابلة للاتخاذ، أو غير معينة، أو ممتنعة التنفيذ لجهة مستقلة عن التصديق (حصر) (بالاستناد إلى ت9، ت10)."
+        },
+        {
+          "step": 9,
+          "pid": "21638957",
+          "depth": 2,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "9 إن كانت معينة وقابلة للاتخاذ (بالاستناد إلى الخطوة 8) ثبت إمكان استعمالها مع تعليق التصديق (بالاستناد إلى ت10)، لأن تعليق الحكم بالمطابقة لا يسلب تعين نسبة الفعل (بالاستناد إلى ت9، م4)."
+        },
+        {
+          "step": 10,
+          "pid": "0298865B",
+          "depth": 3,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "10 وإن كانت غير معينة انتفى موضوع الاستعمال من جهة عدم تعين القاعدة (بالاستناد إلى ت9، الخطوة 8)، وإن كانت ممتنعة التنفيذ لجهة مستقلة انتفى الاستعمال لتلك الجهة (بالاستناد إلى ت10، الخطوة 8)، فلا يثبت في أيٍّ منهما توقف استعمال القاعدة على صدق القضية الوصفية."
+        },
+        {
+          "step": 11,
+          "pid": "306709EE",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "11 ففرض توقف كل اتخاذ إجرائي على ثبوت الصدق (بالاستناد إلى الخطوة 6) يقتضي جعل ما ثبت إمكانه مع تعليق التصديق (بالاستناد إلى الخطوة 9، الخطوة 10) ممتنعا مع تعليق التصديق في الجهة نفسها (بالاستناد إلى الخطوة 8)، فيلزم إمكان اتخاذ القاعدة وامتناعه (وهذا يخالف م1)."
+        },
+        {
+          "step": 12,
+          "pid": "7BF4C421",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "12 فيسقط التوقف القوامي المدعى (بالاستناد إلى الخطوة 11)."
+        },
+        {
+          "step": 13,
+          "pid": "78152091",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "13 لنفرض القسم الثاني، وأن اتخاذ النموذج للعمل يستلزم حق قبول معرفي لمضمونه (بالاستناد إلى الخطوة 5) (هذا هو فرض الخلف لنقيض المطلوب)."
+        },
+        {
+          "step": 14,
+          "pid": "5D8F612C",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "14 حق القبول إمّا مستفاد من ذات فعل الاتخاذ، أو من الحس، أو من حجة عقلية مستقلة، أو من إحالة كل مسوغ إلى استعمال سابق (حصر)، لأن الجهة المعرفية المطلوبة (بالاستناد إلى ت12، الخطوة 13) إما نفس الاستعمال، أو مادته الحسية (بالاستناد إلى ت7)، أو تسويغ عقلي غير مستمد منهما (بالاستناد إلى م3)، أو نقل للحق من استعمال آخر (بالاستناد إلى م3)."
+        },
+        {
+          "step": 15,
+          "pid": "608FB09F",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "15 إن استُفيد من ذات الاتخاذ (بالاستناد إلى الخطوة 14) لزم أن يكون فعل اتخاذ القاعدة مصدرا لصدق القضية الوصفية، مع أن تحديد الفعل تابع لنسبة إجرائية (بالاستناد إلى ت9)، وتحديد الصدق تابع لمعيار فصل (بالاستناد إلى ت12، م8)، فيلزم إثبات جهة الصدق بمجرد جهة مغايرة لها بلا ما يثبت اتحاد الجهتين."
+        },
+        {
+          "step": 16,
+          "pid": "0377A339",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "16 ولنفرض أن مجرد اتخاذ القاعدة يصير مسوغا معرفيا (بالاستناد إلى ت12، الخطوة 15) (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن ينشئ معيار صدق خارجيا، أو يكشف معيارا مستقلا، أو يقف عند فعل الاتخاذ (حصر)، فإن أنشأه جعل معيار الخارج متقوما بفعل الحكم بما يخالف القضية ١٠ (وهذا يخالف م8)، وإن كشفه لزم إثبات جهة كشف مستقلة عن مجرد اتخاذ القاعدة (بالاستناد إلى م8)، وإن وقف عند الاتخاذ لم يثبت حق القبول المعرفي (بالاستناد إلى م3)، فيلزم في فرض الكفاية ثبوت المسوغ وانتفاء المسوغ (وهذا يخالف م1)."
+        },
+        {
+          "step": 17,
+          "pid": "1FBD84EC",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "17 وإن استُفيد من الحس (بالاستناد إلى الخطوة 14) جعل الإدراك الانفعالي الجزئي (بالاستناد إلى ت6) مصدرا علميا (بالاستناد إلى ت7)، وهو عين ما نُفي في الوصل ٤٣ (وهذا يخالف م6، م12)، فيلزم ثبوت المصدرية وانتفاؤها من الجهة نفسها (وهذا يخالف م1)."
+        },
+        {
+          "step": 18,
+          "pid": "44A10296",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "18 وإن استُفيد من حجة عقلية مستقلة (بالاستناد إلى الخطوة 14) كانت الحجية متعلقة بتلك الحجة بحسب جهتها ومدى ما تثبته (بالاستناد إلى ت12، م3)، وكان الاستعمال تابعا في نسبته الإجرائية، ولا يتولد الحق المعرفي من الاستعمال نفسه (بالاستناد إلى م3)."
+        },
+        {
+          "step": 19,
+          "pid": "6FED1ED0",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "19 وإن أُحيل المسوغ إلى استعمال سابق (بالاستناد إلى الخطوة 14) فإمّا أن يملك السابق حق قبول مستقلا، أو يكتسبه من استعمال آخر (حصر)، فإن ملكه ثبت استقلال التسويغ المعرفي عن الاستعمال اللاحق (بالاستناد إلى م3)، وإن اكتسبه بالنقل المحض عاد التسلسل النقلي الذي لا ينشئ حق القبول بحسب قبلي ٥ (بالاستناد إلى م3)، وإن عاد النقل إلى الاستعمال اللاحق نفسه لزم الدور، والدور والتسلسل محالان (بالاستناد إلى م7)."
+        },
+        {
+          "step": 20,
+          "pid": "76C40819",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "20 فتنتهي جميع وجوه القسم الثاني إلى امتناع تولد الحجية المعرفية من مجرد اتخاذ النموذج للعمل (بالاستناد إلى الخطوات 14 إلى 19)."
+        },
+        {
+          "step": 21,
+          "pid": "59778EB5",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "21 لنفرض القسم الثالث، وأن تحقق الغاية الخارجية (بالاستناد إلى ت14) يستلزم صدق جميع القضايا الوصفية للنموذج الذي اتُّخذت قواعده لتحقيق تلك الغاية (بالاستناد إلى الخطوة 5) (هذا هو فرض الخلف لنقيض المطلوب)."
+        },
+        {
+          "step": 22,
+          "pid": "5AAA97AF",
+          "depth": 4,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "22 لنفرض قاعدة ر (بالاستناد إلى ت9) ومضمونا وصفيا ق، ثم نفرض بناءين ن1 ون2 (بالاستناد إلى ت8) يتحدان في ر ويختلفان في تقرير ق، بحيث يتضمن ن1 تقرير ق ويتضمن ن2 تقرير سلب ق من الجهة نفسها، ويكون اتخاذ ر مستقلا عن التصديق بأحد التقريرين (بالاستناد إلى الخطوة 3)."
+        },
+        {
+          "step": 23,
+          "pid": "5D89FDEC",
+          "depth": 4,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "23 إمّا أن يمنع اختلاف التقريرين اتحاد القاعدة الإجرائية أو يجيزه (حصر)، فإن منعه لمجرد اختلاف التقريرين كان تعين القاعدة متقوما بمضمون التقرير (بالاستناد إلى الخطوة 7)، وقد بطل هذا التوقف في الخطوة 12 (بالاستناد إلى الخطوة 12)، وإن أجازه ثبت إمكان اتحاد القاعدة مع اختلاف التقريرين (بالاستناد إلى الخطوة 9، الخطوة 22)."
+        },
+        {
+          "step": 24,
+          "pid": "11DF2F6A",
+          "depth": 4,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "24 نفرض تحقق غاية واحدة خارجا باتخاذ ر بحسب فرض القسم الثالث (بالاستناد إلى الخطوة 21، الخطوة 23)، فإمّا أن يجعل ذلك التحقق التقريرين صادقين، أو أحدهما صادقا، أو لا يثبت به صدق أيٍّ منهما (حصر) (بالاستناد إلى م2، الخطوة 22)."
+        },
+        {
+          "step": 25,
+          "pid": "3A2A9F78",
+          "depth": 5,
+          "opening": true,
+          "case_start": true,
+          "synthesis": false,
+          "text": "25 إن جعلهما صادقين (بالاستناد إلى الخطوة 24) لزم صدق ق وصدق سلب ق في جهة واحدة (بالاستناد إلى الخطوة 22)، وهو محال (وهذا يخالف م1)."
+        }
+      ]
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "0377A339",
+      "step": 16,
+      "depth": 3,
+      "text": "16 ولنفرض أن مجرد اتخاذ القاعدة يصير مسوغا معرفيا (بالاستناد إلى ت12، الخطوة 15) (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن ينشئ معيار صدق خارجيا، أو يكشف معيارا مستقلا، أو يقف عند فعل الاتخاذ (حصر)، فإن أنشأه جعل معيار الخارج متقوما بفعل الحكم بما يخالف القضية ١٠ (وهذا يخالف م8)، وإن كشفه لزم إثبات جهة كشف مستقلة عن مجرد اتخاذ القاعدة (بالاستناد إلى م8)، وإن وقف عند الاتخاذ لم يثبت حق القبول المعرفي (بالاستناد إلى م3)، فيلزم في فرض الكفاية ثبوت المسوغ وانتفاء المسوغ (وهذا يخالف م1).",
+      "structure": {
+        "kind": "scoped_openings",
+        "merge": true,
+        "branch1_first": 22,
+        "branch2_first": 29,
+        "common_step": 32,
+        "region_rows": 10,
+        "branch1_rows": 7,
+        "branch2_rows": 3,
+        "max_branch_rows": 7,
+        "max_relative_depth": 2
+      }
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "6FED1ED0",
+      "step": 19,
+      "depth": 3,
+      "text": "19 وإن أُحيل المسوغ إلى استعمال سابق (بالاستناد إلى الخطوة 14) فإمّا أن يملك السابق حق قبول مستقلا، أو يكتسبه من استعمال آخر (حصر)، فإن ملكه ثبت استقلال التسويغ المعرفي عن الاستعمال اللاحق (بالاستناد إلى م3)، وإن اكتسبه بالنقل المحض عاد التسلسل النقلي الذي لا ينشئ حق القبول بحسب قبلي ٥ (بالاستناد إلى م3)، وإن عاد النقل إلى الاستعمال اللاحق نفسه لزم الدور، والدور والتسلسل محالان (بالاستناد إلى م7).",
+      "structure": {
+        "kind": "scoped_openings",
+        "merge": true,
+        "branch1_first": 22,
+        "branch2_first": 29,
+        "common_step": 32,
+        "region_rows": 10,
+        "branch1_rows": 7,
+        "branch2_rows": 3,
+        "max_branch_rows": 7,
+        "max_relative_depth": 2
+      }
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "5D89FDEC",
+      "step": 23,
+      "depth": 4,
+      "text": "23 إمّا أن يمنع اختلاف التقريرين اتحاد القاعدة الإجرائية أو يجيزه (حصر)، فإن منعه لمجرد اختلاف التقريرين كان تعين القاعدة متقوما بمضمون التقرير (بالاستناد إلى الخطوة 7)، وقد بطل هذا التوقف في الخطوة 12 (بالاستناد إلى الخطوة 12)، وإن أجازه ثبت إمكان اتحاد القاعدة مع اختلاف التقريرين (بالاستناد إلى الخطوة 9، الخطوة 22).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": true,
+        "branch1_first": 25,
+        "branch2_first": 26,
+        "common_step": 27,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "11DF2F6A",
+      "step": 24,
+      "depth": 4,
+      "text": "24 نفرض تحقق غاية واحدة خارجا باتخاذ ر بحسب فرض القسم الثالث (بالاستناد إلى الخطوة 21، الخطوة 23)، فإمّا أن يجعل ذلك التحقق التقريرين صادقين، أو أحدهما صادقا، أو لا يثبت به صدق أيٍّ منهما (حصر) (بالاستناد إلى م2، الخطوة 22).",
+      "structure": {
+        "kind": "depth_cases",
+        "merge": true,
+        "branch1_first": 25,
+        "branch2_first": 26,
+        "common_step": 27,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 1
+      }
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "10348DA5",
+      "step": 26,
+      "depth": 5,
+      "text": "26 وإن جعل أحدهما صادقا (بالاستناد إلى الخطوة 24) لزم تعيين جهة فصل تميز صدق التقرير المختار عن صدق نقيضه (بالاستناد إلى م8)، وهذه الجهة لا تتعين من تحقق الغاية المشتركة وحده، لأن نسبتها إلى ر محفوظة في البناءين (بالاستناد إلى م5، الخطوة 22، الخطوة 23)، فإمّا أن تضاف جهة مستقلة فيبطل استلزام النجاح وحده، أو لا تضاف (حصر)، فيلزم تعين أحد النقيضين بالأمر المشترك الذي لم يعيّن أحدهما (وهذا يخالف م1).",
+      "structure": null,
+      "context": [
+        {
+          "step": 26,
+          "pid": "10348DA5",
+          "depth": 5,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "26 وإن جعل أحدهما صادقا (بالاستناد إلى الخطوة 24) لزم تعيين جهة فصل تميز صدق التقرير المختار عن صدق نقيضه (بالاستناد إلى م8)، وهذه الجهة لا تتعين من تحقق الغاية المشتركة وحده، لأن نسبتها إلى ر محفوظة في البناءين (بالاستناد إلى م5، الخطوة 22، الخطوة 23)، فإمّا أن تضاف جهة مستقلة فيبطل استلزام النجاح وحده، أو لا تضاف (حصر)، فيلزم تعين أحد النقيضين بالأمر المشترك الذي لم يعيّن أحدهما (وهذا يخالف م1)."
+        },
+        {
+          "step": 27,
+          "pid": "4B2ABE9E",
+          "depth": 4,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "27 وإن لم يثبت صدق أيٍّ منهما من تحقق الغاية وحده (بالاستناد إلى الخطوة 24) ثبت المطلوب في هذا القسم."
+        },
+        {
+          "step": 28,
+          "pid": "41DF9EC5",
+          "depth": 4,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "28 فيسقط فرض أن النجاح الخارجي بمجرده يوجب صدق المضمون الوصفي الذي رُبط به النموذج (بالاستناد إلى الخطوات 25 إلى 27)."
+        },
+        {
+          "step": 29,
+          "pid": "3ADAD092",
+          "depth": 4,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "29 ولنفرض بدلا من تحقق الغاية خارجا تحقق نجاح ظهوري (بالاستناد إلى ت13)، فإمّا أن يكون الظهور الموافق حجة على الخارج، أو مجرد طرف معلوم في رتبة الإدراك (حصر) (بالاستناد إلى ت2)."
+        },
+        {
+          "step": 30,
+          "pid": "7780452E",
+          "depth": 4,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "30 إن جُعل حجة من حيث هو ظهور حسي (بالاستناد إلى الخطوة 29) لزم إثبات المصدرية المعرفية للحس المنفية في الوصل ٤٣ (وهذا يخالف م12)، وإن أُخذ من جهة الثبوت الذهني بقي ثبوت طرف صالح للحكم (بالاستناد إلى ت2)، ولم يلزم منه الانطباق الخارجي بحسب القضية ١٥ (بالاستناد إلى م9)."
+        },
+        {
+          "step": 31,
+          "pid": "0EEAF53E",
+          "depth": 4,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "31 فإن استُخرج صدق النموذج من النجاح الظهوري وحده (بالاستناد إلى الخطوة 29) لزم أن يكون ما لم يستلزم الانطباق (بالاستناد إلى الخطوة 30) مستلزما له من الجهة نفسها، وهذا خلف (وهذا يخالف م1)."
+        },
+        {
+          "step": 32,
+          "pid": "66CF04FE",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "32 فيسقط القسم الثالث، سواء أُخذ النجاح ظهوريا (بالاستناد إلى الخطوات 29 إلى 31) أو خارجيا (بالاستناد إلى الخطوات 21 إلى 28)، من جهة كفايته وحده لتصحيح المضمون الوصفي."
+        },
+        {
+          "step": 33,
+          "pid": "2EFF6A54",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "33 لنفرض القسم الرابع، وأن ترجيح قاعدة على أخرى في الفعل (بالاستناد إلى ت15) يستلزم الحكم بصدق التفسير النظري الذي تقترن به القاعدة المرجَّحة (بالاستناد إلى الخطوة 5) (هذا هو فرض الخلف لنقيض المطلوب)."
+        },
+        {
+          "step": 34,
+          "pid": "179EDB21",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "34 الترجيح إمّا أن يقع باعتبار غاية مفروضة، أو باعتبار مطابقة خارجية مثبتة، أو باعتبار ظهور مترقب، أو باعتبار اختيار مجرد (حصر)، لأن تقديم قاعدة في الفعل (بالاستناد إلى ت15، الخطوة 33) إما يقيد بمطلوب (بالاستناد إلى ت11)، أو بمعرفة متعلقة بالخارج، أو بتوقع ظهور، أو يصدر دون هذه القيود."
+        },
+        {
+          "step": 35,
+          "pid": "444946D2",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "35 إن كان باعتبار غاية مفروضة (بالاستناد إلى الخطوة 34) ثبتت نسبة تقديم عملية مشروطة بغاية (بالاستناد إلى ت11، ت15)، ولا تتضمن جهة الغاية في حدها جهة صدق القضايا الوصفية (بالاستناد إلى ت12)."
+        },
+        {
+          "step": 36,
+          "pid": "4A2ECB38",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "36 وإن كان باعتبار مطابقة خارجية مثبتة (بالاستناد إلى الخطوة 34) كانت المطابقة متعلقة بمسوغها المستقل (بالاستناد إلى م3، ت12)، وحكمها تابع لمقدار ما يثبته ذلك المسوغ (بالاستناد إلى م8)، وكان ترجيح القاعدة أثرا لاحقا لهذا الحكم بحسب الغاية، فلا يكون الترجيح منشئا للمطابقة."
+        },
+        {
+          "step": 37,
+          "pid": "0036F086",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "37 وإن كان باعتبار ظهور مترقب (بالاستناد إلى الخطوة 34) فقد تعلق الترجيح بما يتوقع ظهوره في رتبة الإدراك (بالاستناد إلى ت13)، فإن رفع التوقع إلى العلم بمطابقة الخارج استلزم المصدرية الحسية المنفية (وهذا يخالف م12)، وإن حفظه بوصفه متوقعا بقي الترجيح دون حكم كاشف (بالاستناد إلى م9، الخطوة 29، الخطوة 30)."
+        },
+        {
+          "step": 38,
+          "pid": "56B5FB9A",
+          "depth": 3,
+          "opening": false,
+          "case_start": true,
+          "synthesis": false,
+          "text": "38 وإن كان اختيارا مجردا (بالاستناد إلى الخطوة 34) فإن تعين الفعل ثبت اتخاذ القاعدة (بالاستناد إلى ت9، ت10)، وإن لم يتعين لم يقع اختيار معين، وفي حال تعينه لا تولّد إرادة الاتخاذ حق قبول لقضية وصفية (بالاستناد إلى ت12)."
+        },
+        {
+          "step": 39,
+          "pid": "1E822242",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "39 فكل قسم من أقسام الترجيح يحفظ امتياز جهته عن جهة الصدق المعرفي (بالاستناد إلى الخطوات 34 إلى 38)، ويفسد جعل الترجيح ذاته منشئا للحجية."
+        },
+        {
+          "step": 40,
+          "pid": "016901A4",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "40 وبسقوط الأقسام الأربعة التي استوعبت فرض الملازمة (بالاستناد إلى الخطوة 5) ينتفي أن يستلزم الاعتبار العملي للنموذج التجريبي حجيته المعرفية من جهة القوام (بالاستناد إلى الخطوة 12)، أو التسويغ (بالاستناد إلى الخطوة 20)، أو النجاح (بالاستناد إلى الخطوة 32)، أو الترجيح (بالاستناد إلى الخطوة 39)."
+        },
+        {
+          "step": 41,
+          "pid": "3470A4E1",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "41 ولنفرض امتناع استعمال كل نموذج لا يثبت صدق مضمونه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يتعلق الامتناع بعدم تعين قاعدته، أو بعدم إمكان اتخاذها، أو بمجرد تعليق الحكم بصدق مضمونها (حصر)، فإن تعلق بالأول أو الثاني كان الامتناع إجرائيا بحسب ت9 وت10 (بالاستناد إلى الخطوة 8، الخطوة 10)، وإن تعلق بالثالث خالف إمكان اتخاذ القاعدة مع تعليق التصديق الثابت في الخطوة 9 (بالاستناد إلى الخطوة 9، الخطوة 11)، فيلزم إمكان الاستعمال وامتناعه من الجهة نفسها (وهذا يخالف م1)."
+        },
+        {
+          "step": 42,
+          "pid": "60721D56",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "42 فيثبت إمكان استعمال النموذج من حيث القاعدة مع تعليق القبول المعرفي لمضمونه (بالاستناد إلى الخطوة 40، الخطوة 41)."
+        },
+        {
+          "step": 43,
+          "pid": "14DC4A2B",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "43 ولنفرض أن كل ما لا يثبت صدقه المعرفي يجب الحكم بكذبه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون نفي حق القبول (بالاستناد إلى ت12) مساويا لإثبات نقيض القضية، أو مغايرا له (حصر)، فإن ساواه لزم أن يكون انتفاء مسوغ الحكم مسوغا للحكم بنقيضه (وهذا يخالف م1)، مع أن النقيض نفسه يطلب حق قبول بحسب قبلي ٥ (بالاستناد إلى م3، م8)، وإن غايره ثبت الفرق بين انتفاء الحجية وإثبات الكذب."
+        }
+      ]
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "3ADAD092",
+      "step": 29,
+      "depth": 4,
+      "text": "29 ولنفرض بدلا من تحقق الغاية خارجا تحقق نجاح ظهوري (بالاستناد إلى ت13)، فإمّا أن يكون الظهور الموافق حجة على الخارج، أو مجرد طرف معلوم في رتبة الإدراك (حصر) (بالاستناد إلى ت2).",
+      "structure": {
+        "kind": "same_depth",
+        "merge": true,
+        "branch1_first": 30,
+        "branch2_first": 31,
+        "common_step": 32,
+        "region_rows": 2,
+        "branch1_rows": 1,
+        "branch2_rows": 1,
+        "max_branch_rows": 1,
+        "max_relative_depth": 0
+      }
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "3470A4E1",
+      "step": 41,
+      "depth": 2,
+      "text": "41 ولنفرض امتناع استعمال كل نموذج لا يثبت صدق مضمونه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يتعلق الامتناع بعدم تعين قاعدته، أو بعدم إمكان اتخاذها، أو بمجرد تعليق الحكم بصدق مضمونها (حصر)، فإن تعلق بالأول أو الثاني كان الامتناع إجرائيا بحسب ت9 وت10 (بالاستناد إلى الخطوة 8، الخطوة 10)، وإن تعلق بالثالث خالف إمكان اتخاذ القاعدة مع تعليق التصديق الثابت في الخطوة 9 (بالاستناد إلى الخطوة 9، الخطوة 11)، فيلزم إمكان الاستعمال وامتناعه من الجهة نفسها (وهذا يخالف م1).",
+      "structure": null,
+      "context": [
+        {
+          "step": 41,
+          "pid": "3470A4E1",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "41 ولنفرض امتناع استعمال كل نموذج لا يثبت صدق مضمونه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يتعلق الامتناع بعدم تعين قاعدته، أو بعدم إمكان اتخاذها، أو بمجرد تعليق الحكم بصدق مضمونها (حصر)، فإن تعلق بالأول أو الثاني كان الامتناع إجرائيا بحسب ت9 وت10 (بالاستناد إلى الخطوة 8، الخطوة 10)، وإن تعلق بالثالث خالف إمكان اتخاذ القاعدة مع تعليق التصديق الثابت في الخطوة 9 (بالاستناد إلى الخطوة 9، الخطوة 11)، فيلزم إمكان الاستعمال وامتناعه من الجهة نفسها (وهذا يخالف م1)."
+        },
+        {
+          "step": 42,
+          "pid": "60721D56",
+          "depth": 2,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "42 فيثبت إمكان استعمال النموذج من حيث القاعدة مع تعليق القبول المعرفي لمضمونه (بالاستناد إلى الخطوة 40، الخطوة 41)."
+        },
+        {
+          "step": 43,
+          "pid": "14DC4A2B",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "43 ولنفرض أن كل ما لا يثبت صدقه المعرفي يجب الحكم بكذبه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون نفي حق القبول (بالاستناد إلى ت12) مساويا لإثبات نقيض القضية، أو مغايرا له (حصر)، فإن ساواه لزم أن يكون انتفاء مسوغ الحكم مسوغا للحكم بنقيضه (وهذا يخالف م1)، مع أن النقيض نفسه يطلب حق قبول بحسب قبلي ٥ (بالاستناد إلى م3، م8)، وإن غايره ثبت الفرق بين انتفاء الحجية وإثبات الكذب."
+        },
+        {
+          "step": 44,
+          "pid": "62160E37",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "44 فيثبت انتفاء الحجية المستمدة من الحس (بالاستناد إلى م12) مع تعليق الحكم بصدق المضمون أو كذبه (بالاستناد إلى الخطوة 43) حتى تقوم جهة فصل معتبرة بحسب موضوع الحكم (بالاستناد إلى م8، م9)."
+        },
+        {
+          "step": 45,
+          "pid": "032C2F79",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "45 ولنفرض أن تعليق الحكم بصدق المضمون (بالاستناد إلى الخطوة 44) يسلب كل علم متعلق بالنموذج (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون المقصود العلم ببنية القاعدة وعلاقاتها العقلية، أو العلم بتحقق متعلقها الخارجي، أو العلم بمطابقة تفسيرها الحسي للخارج (حصر)، فإن قصد الأول فقد تعلقت المعرفة بجهة التعين العقلي بحسب القضية ٢ والوصل ٣٦ (بالاستناد إلى م4، م10)، وإن قصد الثاني توقف إثباته على معيار التحقق بحسب القضية ١٠ (بالاستناد إلى م8)، وإن قصد الثالث لم ينتج من الحس حق قبول بحسب الوصل ٤٣ (بالاستناد إلى م12)."
+        }
+      ]
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "14DC4A2B",
+      "step": 43,
+      "depth": 3,
+      "text": "43 ولنفرض أن كل ما لا يثبت صدقه المعرفي يجب الحكم بكذبه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون نفي حق القبول (بالاستناد إلى ت12) مساويا لإثبات نقيض القضية، أو مغايرا له (حصر)، فإن ساواه لزم أن يكون انتفاء مسوغ الحكم مسوغا للحكم بنقيضه (وهذا يخالف م1)، مع أن النقيض نفسه يطلب حق قبول بحسب قبلي ٥ (بالاستناد إلى م3، م8)، وإن غايره ثبت الفرق بين انتفاء الحجية وإثبات الكذب.",
+      "structure": null,
+      "context": [
+        {
+          "step": 43,
+          "pid": "14DC4A2B",
+          "depth": 3,
+          "opening": true,
+          "case_start": false,
+          "synthesis": false,
+          "text": "43 ولنفرض أن كل ما لا يثبت صدقه المعرفي يجب الحكم بكذبه (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون نفي حق القبول (بالاستناد إلى ت12) مساويا لإثبات نقيض القضية، أو مغايرا له (حصر)، فإن ساواه لزم أن يكون انتفاء مسوغ الحكم مسوغا للحكم بنقيضه (وهذا يخالف م1)، مع أن النقيض نفسه يطلب حق قبول بحسب قبلي ٥ (بالاستناد إلى م3، م8)، وإن غايره ثبت الفرق بين انتفاء الحجية وإثبات الكذب."
+        },
+        {
+          "step": 44,
+          "pid": "62160E37",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": true,
+          "text": "44 فيثبت انتفاء الحجية المستمدة من الحس (بالاستناد إلى م12) مع تعليق الحكم بصدق المضمون أو كذبه (بالاستناد إلى الخطوة 43) حتى تقوم جهة فصل معتبرة بحسب موضوع الحكم (بالاستناد إلى م8، م9)."
+        },
+        {
+          "step": 45,
+          "pid": "032C2F79",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "45 ولنفرض أن تعليق الحكم بصدق المضمون (بالاستناد إلى الخطوة 44) يسلب كل علم متعلق بالنموذج (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون المقصود العلم ببنية القاعدة وعلاقاتها العقلية، أو العلم بتحقق متعلقها الخارجي، أو العلم بمطابقة تفسيرها الحسي للخارج (حصر)، فإن قصد الأول فقد تعلقت المعرفة بجهة التعين العقلي بحسب القضية ٢ والوصل ٣٦ (بالاستناد إلى م4، م10)، وإن قصد الثاني توقف إثباته على معيار التحقق بحسب القضية ١٠ (بالاستناد إلى م8)، وإن قصد الثالث لم ينتج من الحس حق قبول بحسب الوصل ٤٣ (بالاستناد إلى م12)."
+        }
+      ]
+    },
+    {
+      "connection": "35",
+      "caption": "WaslFitchTwentyToThirtyFive",
+      "pid": "032C2F79",
+      "step": 45,
+      "depth": 3,
+      "text": "45 ولنفرض أن تعليق الحكم بصدق المضمون (بالاستناد إلى الخطوة 44) يسلب كل علم متعلق بالنموذج (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون المقصود العلم ببنية القاعدة وعلاقاتها العقلية، أو العلم بتحقق متعلقها الخارجي، أو العلم بمطابقة تفسيرها الحسي للخارج (حصر)، فإن قصد الأول فقد تعلقت المعرفة بجهة التعين العقلي بحسب القضية ٢ والوصل ٣٦ (بالاستناد إلى م4، م10)، وإن قصد الثاني توقف إثباته على معيار التحقق بحسب القضية ١٠ (بالاستناد إلى م8)، وإن قصد الثالث لم ينتج من الحس حق قبول بحسب الوصل ٤٣ (بالاستناد إلى م12).",
+      "structure": null,
+      "context": [
+        {
+          "step": 45,
+          "pid": "032C2F79",
+          "depth": 3,
+          "opening": false,
+          "case_start": false,
+          "synthesis": false,
+          "text": "45 ولنفرض أن تعليق الحكم بصدق المضمون (بالاستناد إلى الخطوة 44) يسلب كل علم متعلق بالنموذج (هذا هو فرض الخلف لنقيض المطلوب)، فإمّا أن يكون المقصود العلم ببنية القاعدة وعلاقاتها العقلية، أو العلم بتحقق متعلقها الخارجي، أو العلم بمطابقة تفسيرها الحسي للخارج (حصر)، فإن قصد الأول فقد تعلقت المعرفة بجهة التعين العقلي بحسب القضية ٢ والوصل ٣٦ (بالاستناد إلى م4، م10)، وإن قصد الثاني توقف إثباته على معيار التحقق بحسب القضية ١٠ (بالاستناد إلى م8)، وإن قصد الثالث لم ينتج من الحس حق قبول بحسب الوصل ٤٣ (بالاستناد إلى م12)."
+        }
+      ]
+    }
+  ],
+  "candidate_count": 29,
+  "structured_count": 15,
+  "unstructured_count": 14,
+  "structured_by_connection": {
+    "30": 2,
+    "31": 2,
+    "31.5": 4,
+    "32": 2,
+    "33": 0,
+    "34": 0,
+    "35": 5
+  },
+  "unstructured_by_connection": {
+    "30": 1,
+    "31": 1,
+    "31.5": 4,
+    "32": 0,
+    "33": 1,
+    "34": 2,
+    "35": 5
+  }
+}
