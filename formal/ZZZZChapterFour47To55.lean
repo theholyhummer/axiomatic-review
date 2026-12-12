@@ -191,6 +191,101 @@ theorem bare_sensory_operations_cannot_complete_a_criterion_assessment
   exact distinct role
 
 
+/-- The probative order is independent of the bare datum and the occurrence
+of a report. The same actual report can be held fixed while the availability
+of its prior reference varies. -/
+def DatumCriterionPrior {J : Type} (available : Bool) :
+    Option J → Option J → Prop
+  | none, some _ => available = true
+  | _, _ => False
+
+theorem datum_criterion_prior_irrefl {J : Type} (available : Bool)
+    (x : Option J) : ¬ DatumCriterionPrior available x x := by
+  cases x <;> exact fun h => h
+
+theorem datum_criterion_prior_trans {J : Type} (available : Bool)
+    (x y z : Option J) :
+    DatumCriterionPrior available x y →
+    DatumCriterionPrior available y z →
+    DatumCriterionPrior available x z := by
+  cases x <;> cases y <;> cases z <;> intro h k <;>
+    first | exact False.elim h | exact False.elim k
+
+theorem fixed_actual_report_has_prior_reference_in_positive_case
+    {Meaning Respect : Type} (j : Report Meaning Respect) :
+    ∃ r : Option (Report Meaning Respect),
+      DatumCriterionPrior true r (some j) ∧
+      ¬ DatumCriterionPrior true (some j) r := by
+  let t : WaslFasl.W0FullPremiseRepair.TrueAppearanceJudgment
+      (Option (Report Meaning Respect)) :=
+    { appearance := some j
+      judgment := some j
+      criterion := none
+      prior := DatumCriterionPrior true
+      irrefl := datum_criterion_prior_irrefl true
+      trans := datum_criterion_prior_trans true
+      criterionPrior := rfl }
+  exact justified_true_appearance_uses_a_prior_probative_reference t
+
+theorem fixed_actual_report_has_no_prior_reference_in_negative_case
+    {Meaning Respect : Type} (j : Report Meaning Respect) :
+    ¬ ∃ r : Option (Report Meaning Respect),
+      DatumCriterionPrior false r (some j) := by
+  intro h
+  obtain ⟨r, hr⟩ := h
+  cases r with
+  | none => exact Bool.noConfusion hr
+  | some _ => exact hr
+
+/-- Pointwise countervariation of the *material of warrant*, even when
+the sensory token and all the actual-report semantics remain fixed.
+Neither mere sensory occurrence nor the existence of an intellectual act
+is identified with warrant. -/
+theorem every_bare_datum_and_actual_report_leave_criterion_undetermined
+    {Token Meaning Respect : Type}
+    (d : WaslFasl.W32FullPremiseRepair.SensoryDatum Token)
+    (g : Grounds Meaning Respect) (j : Report Meaning Respect)
+    (actual : TruthJudgment g j) :
+    WaslFasl.W32FullPremiseRepair.SensoryAsSense d ∧
+    TruthJudgment g j ∧
+    UsesIntellect g j ∧
+    (∃ r : Option (Report Meaning Respect),
+      DatumCriterionPrior true r (some j) ∧
+      ¬ DatumCriterionPrior true (some j) r) ∧
+    (¬ ∃ r : Option (Report Meaning Respect),
+      DatumCriterionPrior false r (some j)) := by
+  exact ⟨(WaslFasl.W32FullPremiseRepair.every_sensory_datum_is_preparatory d).2,
+    actual,
+    (truth_report_requires_rational_act_and_mental_presence g j actual).1,
+    fixed_actual_report_has_prior_reference_in_positive_case j,
+    fixed_actual_report_has_no_prior_reference_in_negative_case j⟩
+
+/-- A universal inference from the bare sensory occurrence and an actual
+attribution to the required probative reference fails at each fixed report.
+The admissible orders obey the prior irreflexivity and transitivity laws. -/
+theorem no_bare_datum_can_supply_the_required_reference
+    {Token Meaning Respect : Type}
+    (d : WaslFasl.W32FullPremiseRepair.SensoryDatum Token)
+    (g : Grounds Meaning Respect) (j : Report Meaning Respect)
+    (actual : TruthJudgment g j) :
+    ¬ (∀ available : Bool,
+      WaslFasl.W32FullPremiseRepair.SensoryAsSense d →
+      TruthJudgment g j →
+      (∀ x : Option (Report Meaning Respect),
+        ¬ DatumCriterionPrior available x x) →
+      (∀ x y z : Option (Report Meaning Respect),
+        DatumCriterionPrior available x y →
+        DatumCriterionPrior available y z →
+        DatumCriterionPrior available x z) →
+      ∃ r : Option (Report Meaning Respect),
+        DatumCriterionPrior available r (some j)) := by
+  intro supplies
+  exact fixed_actual_report_has_no_prior_reference_in_negative_case j
+    (supplies false
+      (WaslFasl.W32FullPremiseRepair.every_sensory_datum_is_preparatory d).2
+      actual (datum_criterion_prior_irrefl false)
+      (datum_criterion_prior_trans false))
+
 end C48
 
 namespace C49
@@ -674,6 +769,98 @@ theorem single_actual_bearer_has_direct_positive_evidence :
     selfReport, self_report_realizes_prior_judgment_semantics.1, rfl⟩
 
 
+/-- The object of the taking is an actual judgment occurrence itself,
+not a concept whose external referent is assumed to exist. The source
+act and target act are independently actual; their bearer is not
+identified by stipulating a different number for the two roles. -/
+def occurrenceReport (r : Bool) : Report Unit Bool :=
+  { subject := { meaning := (), form := .mentalComposite }
+    content := .truth
+    respect := r
+    polarity := .affirmation }
+
+def occurrenceGrounds : Grounds Unit Bool :=
+  { occurs := fun j => ∃ r, j = occurrenceReport r
+    taken := fun q r => q = (occurrenceReport r).subject
+    present := fun q r => q = (occurrenceReport r).subject
+    aptForJudgment := fun q r => q = (occurrenceReport r).subject
+    conceivable := fun q r => q = (occurrenceReport r).subject
+    takesSubject := by
+      intro j h
+      obtain ⟨r, same⟩ := h
+      cases same
+      rfl
+    disclosesSubject := by
+      intro q r h
+      exact ⟨h, h, h⟩ }
+
+theorem occurrence_report_realizes_full_prior_semantics (r : Bool) :
+    TruthJudgment occurrenceGrounds (occurrenceReport r) ∧
+    UsesIntellect occurrenceGrounds (occurrenceReport r) ∧
+    MentalPresence occurrenceGrounds (occurrenceReport r).subject r ∧
+    Appears occurrenceGrounds (occurrenceReport r).subject r ∧
+    JudgingRelation occurrenceGrounds (occurrenceReport r).subject .truth r := by
+  have h : TruthJudgment occurrenceGrounds (occurrenceReport r) :=
+    ⟨⟨r, rfl⟩, rfl⟩
+  have sem := truth_report_requires_rational_act_and_mental_presence
+    occurrenceGrounds (occurrenceReport r) h
+  exact ⟨h, sem.1, sem.2.1, sem.2.2,
+    (actual_judging_relation occurrenceGrounds (occurrenceReport r) h.1).2⟩
+
+def DirectActualOccurrence {M R : Type}
+    (g : Grounds M R)
+    (t : Taking (Report M R) (Report M R) R)
+    (target : Report M R) : Prop :=
+  t.respect = t.act.respect ∧
+  t.presentation = .isolated target ∧
+  TruthJudgment g t.act ∧
+  TruthJudgment g target ∧
+  AppearsInTaking t target
+
+def occurrenceTaking : Taking (Report Unit Bool) (Report Unit Bool) Bool :=
+  { act := occurrenceReport false
+    respect := false
+    presentation := .isolated (occurrenceReport true) }
+
+theorem direct_taking_presents_actual_occurrence :
+    DirectActualOccurrence occurrenceGrounds occurrenceTaking
+      (occurrenceReport true) := by
+  exact ⟨rfl, rfl, (occurrence_report_realizes_full_prior_semantics false).1,
+    (occurrence_report_realizes_full_prior_semantics true).1, Or.inl rfl⟩
+
+theorem two_actual_occurrences_are_distinct :
+    occurrenceReport false ≠ occurrenceReport true := by
+  intro h
+  exact Bool.noConfusion (congrArg (fun j : Report Unit Bool => j.respect) h)
+
+/-- A single positive immediate taking of an actual judgment is
+compatible with two actual occurrences of the same bearer, and with
+two bearers. No change to the occurrence, target, or taking is made
+between the two ownership assignments. -/
+theorem same_direct_actual_occurrence_allows_both_bearer_assignments :
+    DirectActualOccurrence occurrenceGrounds occurrenceTaking
+      (occurrenceReport true) ∧
+    occurrenceTaking.act ≠ occurrenceReport true ∧
+    (∃ sameOwner : Report Unit Bool → Bool,
+      sameOwner occurrenceTaking.act = sameOwner (occurrenceReport true)) ∧
+    (∃ splitOwner : Report Unit Bool → Bool,
+      splitOwner occurrenceTaking.act ≠ splitOwner (occurrenceReport true)) := by
+  exact ⟨direct_taking_presents_actual_occurrence,
+    two_actual_occurrences_are_distinct,
+    ⟨fun _ => false, rfl⟩,
+    ⟨fun j => j.respect, fun h => Bool.noConfusion h⟩⟩
+
+theorem immediate_actual_occurrence_does_not_entail_other_bearer :
+    ¬ (∀ (M R Center : Type) (g : Grounds M R)
+      (owner : Report M R → Center)
+      (t : Taking (Report M R) (Report M R) R) (target : Report M R),
+      DirectActualOccurrence g t target →
+      owner t.act ≠ owner target) := by
+  intro entails
+  exact entails Unit Bool Unit occurrenceGrounds (fun _ => ())
+    occurrenceTaking (occurrenceReport true)
+    direct_taking_presents_actual_occurrence rfl
+
 end C54
 
 namespace C55
@@ -773,5 +960,17 @@ end C55
 #print axioms C54.self_taking_directly_registers_its_actual_bearer
 #print axioms C54.direct_registration_of_actual_center_does_not_force_otherness
 #print axioms C54.single_actual_bearer_has_direct_positive_evidence
+
+#print axioms C48.datum_criterion_prior_irrefl
+#print axioms C48.datum_criterion_prior_trans
+#print axioms C48.fixed_actual_report_has_prior_reference_in_positive_case
+#print axioms C48.fixed_actual_report_has_no_prior_reference_in_negative_case
+#print axioms C48.every_bare_datum_and_actual_report_leave_criterion_undetermined
+#print axioms C48.no_bare_datum_can_supply_the_required_reference
+#print axioms C54.occurrence_report_realizes_full_prior_semantics
+#print axioms C54.direct_taking_presents_actual_occurrence
+#print axioms C54.two_actual_occurrences_are_distinct
+#print axioms C54.same_direct_actual_occurrence_allows_both_bearer_assignments
+#print axioms C54.immediate_actual_occurrence_does_not_entail_other_bearer
 
 end WaslFasl.ChapterFour47To55
