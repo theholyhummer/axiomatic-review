@@ -17,11 +17,12 @@ def main():
     assert spec['foundation_mode']=='actual_word_connections_47_55_only_no_legacy_claim_layer'
     assert 'identityComplete' not in source and 'ProfileDeterminesIdentity' not in source
     assert 'completeness_bridge_is_substantive' not in source
+    assert 'fun x : Center => x = a' not in source
+    assert 'numerical_distinction_requires_center_constitutive_distinguisher' not in source
     assert 'center_distinction_supplies_same_domain_distinguisher' in source
-    assert 'numerical_distinction_requires_center_constitutive_distinguisher' in source
     assert 'bare_sense_grants_no_warrant' in source
     assert 'usable_successful_model_can_lack_disclosive_status' in source
-    assert 'mediated_route_is_exhaustively_classified' in source
+    assert 'evidence_routes_are_exhaustive' in source
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     assert BEGIN in scope and END in scope
     rows=data['scope_rows'];signal_rows=data.get('signal_scope_rows',[])
