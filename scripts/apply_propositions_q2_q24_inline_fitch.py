@@ -175,12 +175,25 @@ def unwrap_fitch_in_range(root):
             cells=tr.findall(qw('tc'))
             if not cells:continue
             src=[p for p in tr.iter(qw('p')) if pid(p)]
-            if len(src)!=1:
-                raise ValueError(f'cannot losslessly unwrap Fitch row: source paragraphs={len(src)} caption={caption(tbl)!r}')
-            p=src[0];p.getparent().remove(p)
+            if not src:
+                continue
             prefix=''
-            if len(cells)>=2:prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
-            restore_prefix(p,prefix);out.append(p)
+            if len(cells)>=2:
+                prefix=''.join(text_of(z) for z in cells[0].iter(qw('p')))
+            # Continuous Fitch carriers may group several consecutive source
+            # paragraphs into one visual row.  Their paragraph IDs and order
+            # remain canonical, so unwrap every source paragraph in document
+            # order.  A non-empty prefix is only lossless for a single source
+            # paragraph; keep that invariant explicit.
+            if prefix and len(src)!=1:
+                raise ValueError(
+                    f'cannot assign nonempty Fitch prefix to grouped row: '
+                    f'source paragraphs={len(src)} caption={caption(tbl)!r}')
+            for p in src:
+                p.getparent().remove(p)
+            if prefix:
+                restore_prefix(src[0],prefix)
+            out.extend(src)
         parent.remove(tbl)
         for p in out:parent.insert(at,p);at+=1
         n+=1
