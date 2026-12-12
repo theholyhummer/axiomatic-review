@@ -7,6 +7,18 @@ namespace WaslFasl.ChapterFour47To55
 
 namespace C47
 
+inductive JudgmentRank
+  | warrant
+  | actuality
+  | action
+  deriving DecidableEq
+
+theorem judgment_ranks_are_pairwise_distinct :
+    JudgmentRank.warrant ≠ JudgmentRank.actuality ∧
+    JudgmentRank.warrant ≠ JudgmentRank.action ∧
+    JudgmentRank.actuality ≠ JudgmentRank.action := by
+  decide
+
 theorem counterexample_refutes_unlicensed_transfer
     {W : Type} (materials conclusion : W → Prop)
     (h : WaslFasl.EthicsDerivedConnections.C47.Counterexample materials conclusion) :
@@ -268,8 +280,15 @@ theorem single_center_model_satisfies_mind_concept :
     ∃ (Mind : Type), Nonempty Mind ∧ ∀ a b : Mind, a = b := by
   exact ⟨Unit, ⟨()⟩, fun _ _ => Subsingleton.elim _ _⟩
 
+theorem one_instantiated_mind_concept_does_not_force_second_instance :
+    ¬ (∀ (Mind : Type), Nonempty Mind → ∃ a b : Mind, a ≠ b) := by
+  intro forces
+  obtain ⟨a, b, different⟩ := forces Unit ⟨()⟩
+  exact different (Subsingleton.elim a b)
+
 end C55
 
+#print axioms C47.judgment_ranks_are_pairwise_distinct
 #print axioms C47.counterexample_refutes_unlicensed_transfer
 #print axioms C47.hidden_transfer_requires_added_material
 #print axioms C48.bare_sensory_occurrence_does_not_supply_external_warrant
@@ -295,5 +314,6 @@ end C55
 #print axioms C54.one_center_model_realizes_direct_presence
 #print axioms C55.mind_concept_does_not_entail_plurality
 #print axioms C55.single_center_model_satisfies_mind_concept
+#print axioms C55.one_instantiated_mind_concept_does_not_force_second_instance
 
 end WaslFasl.ChapterFour47To55
