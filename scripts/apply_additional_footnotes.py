@@ -2,10 +2,10 @@
 from pathlib import Path
 from zipfile import ZipFile
 from copy import copy
-import json
+import json,re
 from xml.etree import ElementTree as ET
 from apply_verified_edits import source_paragraphs
-from apply_arabic_layout import NOTE_PR,note_ref,ref,tx
+from apply_arabic_layout import NOTE_PR,note_ref,ref,tx,RUN
 
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'review/additional-footnotes.json'
@@ -37,10 +37,7 @@ def patch(path):
  anchors={n['anchor'] for n in active}
  with ZipFile(path) as z:
   old=z.read(DOC);oldfn=z.read(FN)
- root=ET.fromstring(old);fnroot=ET.fromstring(oldfn)
- byid={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
- assert anchors<=set(byid),anchors-set(byid)
- loc=source_paragraphs(old,anchors)
+ fnroot=ET.fromstring(oldfn)
  existing={}
  for note in fnroot.findall(W+'footnote'):
   nid=int(note.get(W+'id'))
@@ -49,6 +46,27 @@ def patch(path):
    pid=p.get(W14+'paraId')
    if pid and pid.startswith('76E03'):
     existing[pid]=(nid,note)
+ removed_ids=set();removed=0
+ for i,n in enumerate(data):
+  if n.get('enabled',True):continue
+  npid=f'{0x76E03000+i:08X}'
+  if npid in existing:
+   nid,note=existing.pop(npid)
+   removed_ids.add(nid);fnroot.remove(note);removed+=1
+ stale_refs_removed=0
+ if removed_ids:
+  def strip_disabled_ref(m):
+   nonlocal stale_refs_removed
+   hit=re.search(rb'<w:footnoteReference\\b[^>]*w:id="(-?\\d+)"[^>]*/>',m[0])
+   if hit is not None and int(hit.group(1)) in removed_ids:
+    stale_refs_removed+=1
+    return b''
+   return m[0]
+  old=RUN.sub(strip_disabled_ref,old)
+ root=ET.fromstring(old)
+ byid={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}
+ assert anchors<=set(byid),anchors-set(byid)
+ loc=source_paragraphs(old,anchors)
  used={int(n.get(W+'id')) for n in fnroot.findall(W+'footnote')}
  nextid=max(used)+1
  dc=[];added=updated=reattached=0;records=[];updated_ids=set()
@@ -99,9 +117,12 @@ def patch(path):
  assert {k:plain(v) for k,v in byid.items()}=={k:plain(v) for k,v in nb.items()}
  for on in ET.fromstring(oldfn).findall(W+'footnote'):
   oid=int(on.get(W+'id'))
-  if oid>0 and oid not in updated_ids:
+  if oid>0 and oid not in updated_ids and oid not in removed_ids:
    assert plain(on).strip()==plain(notes[oid]).strip(),oid
- if dc or added or updated:
+ refs=[int(x.get(W+'id')) for x in nr.iter(W+'footnoteReference')]
+ ids={int(x.get(W+'id')) for x in fr.findall(W+'footnote') if int(x.get(W+'id'))>0}
+ assert set(refs)==ids and len(refs)==len(set(refs)),('footnote/reference mismatch',sorted(ids-set(refs)),sorted(set(refs)-ids))
+ if dc or added or updated or removed or stale_refs_removed:
   tmp=path.with_suffix('.additional-footnotes.tmp')
   with ZipFile(path) as zin,ZipFile(tmp,'w') as zout:
    zout.comment=zin.comment
@@ -112,12 +133,13 @@ def patch(path):
    assert all(a.read(k)==z.read(k) for k in a.namelist() if k not in (DOC,FN))
   tmp.replace(path)
  report={'requested':len(active),'configured':len(data),'disabled':len(data)-len(active),'added':added,'updated':updated,
+         'removed_disabled_definitions':removed,'removed_disabled_references':stale_refs_removed,
          'introduction':sum(n['section']=='intro' for n in active),
          'preliminaries':sum(n['section']=='preliminaries' for n in active),
          'reattached':reattached,'records':records}
  (ROOT/'review/additional-footnotes-verification.json').write_text(
   json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print('Verified additional native footnotes:',len(active),'requested;',len(data)-len(active),'disabled;',added,'added;',updated,'updated;',reattached,'reattached.')
+ print('Verified additional native footnotes:',len(active),'requested;',len(data)-len(active),'disabled;',added,'added;',updated,'updated;',removed,'disabled definitions removed;',stale_refs_removed,'disabled references removed;',reattached,'reattached.')
 
 if __name__=='__main__':
  import sys
