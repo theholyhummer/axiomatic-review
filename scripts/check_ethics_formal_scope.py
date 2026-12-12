@@ -16,9 +16,11 @@ def main():
     scope=SCOPE.read_text(encoding='utf-8');source=SOURCE.read_text(encoding='utf-8');signal_source=SIGNAL_SOURCE.read_text(encoding='utf-8');spec=json.loads(SPEC.read_text(encoding='utf-8'));signal_spec=json.loads(SIGNAL_SPEC.read_text(encoding='utf-8'))
     assert spec['foundation_mode']=='actual_word_connections_47_55_only_no_legacy_claim_layer'
     assert 'identityComplete' not in source and 'CenterConstitutiveDistinguisher' not in source
-    assert 'ProfileDeterminesIdentity' in source and 'completeness_bridge_is_substantive' in source
-    assert 'sensory_alone_is_not_a_sufficient_source_of_warrant' in source
-    assert 'sensory_only_basis_cannot_supply_disclosive_knowledge' in source
+    assert 'ProfileDeterminesIdentity' not in source and 'completeness_bridge_is_substantive' not in source
+    assert 'fun x : Center => x = a' not in source
+    assert 'center_distinction_supplies_same_domain_distinguisher' in source
+    assert 'sense_as_sense_is_not_sufficient_for_warrant' in source
+    assert 'sensory_material_and_success_are_not_sufficient_for_disclosive_status' in source
     assert 'mediated_route_is_exhaustively_classified' in source
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     assert BEGIN in scope and END in scope
