@@ -74,8 +74,15 @@ def main():
         preserved_unmanaged[label]=sum(1 for t in tables if not owned_by_target_table(t))
     formatted={x['pid'] for x in r['formatted']}
     skipped={x['pid']:x for x in r['skipped']}
-    expected={k:len(formatted&pids[k])+preserved_unmanaged[k] for k in got}
-    assert got==expected,(got,expected,preserved_unmanaged)
+    total_continuation_divisions=sum(
+        1 for t in root.iter(W+'tbl') if cap(t)=='ContinuationExhaustiveDivision'
+    )
+    report_covers_all=(r.get('formatted_count')==total_continuation_divisions)
+    if report_covers_all:
+        expected={k:len(formatted&pids[k]) for k in got}
+    else:
+        expected={k:len(formatted&pids[k])+preserved_unmanaged[k] for k in got}
+    assert got==expected,(got,expected,preserved_unmanaged,report_covers_all)
     unresolved=[pid for pid in MANUAL_REQUIRED
                 if pid not in formatted and skipped.get(pid,{}).get('reason')!='page_unsafe_parallel_branch_kept_linear']
     assert not unresolved,sorted(unresolved)
@@ -85,6 +92,7 @@ def main():
         'first_twenty_connections':FIRST,
         'division_counts':got,
         'preserved_unmanaged_divisions':preserved_unmanaged,
+        'report_covers_all_continuation_geometry':report_covers_all,
         'first_twenty_divisions':sum(got.values()),
         'page_safe_manual_linear':sum(pid not in formatted for pid in MANUAL_REQUIRED)
     },ensure_ascii=False))
