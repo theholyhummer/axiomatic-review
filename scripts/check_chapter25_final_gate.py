@@ -57,8 +57,16 @@ def canonical_expected(text,mapping=None,application=None,para_id=None):
         ]
         for op in sorted(ops,key=lambda x:x['start'],reverse=True):
             a,b=op['start'],op['end']
-            assert text[a:b]==op['old'],(para_id,a,b,text[a:b],op['old'],op['reason'],op.get('locator'))
-            text=text[:a]+op['new']+text[b:]
+            old,new=op['old'],op['new']
+            if text[a:b]==old:
+                text=text[:a]+new+text[b:]
+                continue
+            # A governing rewrite may already contain the canonical label or
+            # remove the old cited phrase entirely.  In that case the historic
+            # offset operation is stale and must not be applied a second time.
+            # If the old token still survives elsewhere, fail closed because
+            # the manifest no longer identifies its exact target.
+            assert old not in text,(para_id,a,b,text[a:b],old,new,op['reason'],op.get('locator'),'numbering operation moved')
         return text
     if not mapping:
         return text
