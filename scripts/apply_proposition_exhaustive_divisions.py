@@ -185,10 +185,23 @@ def apply_table_page_breaks(root):
   # the first division-group table before any later substantive paragraph.
   if target is None:
    needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
+   nneedle=norm(needle or '')
+   keys=(norm('الانتزاع'),norm('الامكان'))
    for child in children:
     if child.tag!=W+'p':continue
-    if child.get(PID)==pid or (needle and needle in txt(child)):
+    nt=norm(txt(child))
+    if child.get(PID)==pid or (nneedle and nneedle in nt) or all(k in nt for k in keys):
      anchor=child;break
+   if anchor is None:
+    # Last semantic fallback: the historical guard belongs to the proof block
+    # whose branching row is 38 and whose following branch rows are 39-41.
+    for child in children:
+     if child.tag!=W+'tbl':continue
+     rs=rows(child);ns={x['n'] for x in rs if x['n'] is not None}
+     if {38,39,40,41}.issubset(ns):
+      texts=' '.join(norm(x['text']) for x in rs)
+      if all(k in texts for k in keys):
+       anchor=child;break
    if anchor is not None:
     ai=children.index(anchor)
     candidate=None
@@ -218,8 +231,22 @@ def apply_page_guards(root):
   p=bypid.get(pid)
   if p is None:
    needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
-   if needle:
-    p=next((q for q in root.iter(W+'p') if needle in txt(q)),None)
+   nneedle=norm(needle or '')
+   keys=(norm('الانتزاع'),norm('الامكان'))
+   p=next((q for q in root.iter(W+'p')
+           if (nneedle and nneedle in norm(txt(q))) or
+              all(k in norm(txt(q)) for k in keys)),None)
+  if p is None:
+   for t in root.iter(W+'tbl'):
+    rs=rows(t);ns={x['n'] for x in rs if x['n'] is not None}
+    if {38,39,40,41}.issubset(ns):
+     texts=' '.join(norm(x['text']) for x in rs)
+     if all(k in texts for k in (norm('الانتزاع'),norm('الامكان'))):
+      r38=next((x for x in rs if x['n']==38),None)
+      if r38 is not None:
+       ps=list(r38['tr'].iter(W+'p'))
+       if ps:p=ps[-1]
+      break
   if p is None:raise ValueError('missing page guard anchor '+pid)
   pr=p.find(W+'pPr')
   if pr is None:
