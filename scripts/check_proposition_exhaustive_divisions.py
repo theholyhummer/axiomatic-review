@@ -6,6 +6,7 @@ from lxml import etree as E
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 PID=W14+'paraId'
+ROOT=Path(__file__).resolve().parents[1]
 def cap(t):
  x=t.find(W+'tblPr/'+W+'tblCaption');return x.get(W+'val','') if x is not None else ''
 def main():
@@ -36,7 +37,8 @@ def main():
  assert counts['PropositionExhaustiveDivision']==r['formatted_count'],counts
  assert counts['PropositionDivisionConnector']==r['formatted_count']+merges,counts
  assert counts['PropositionDivisionBranchProof']==2*r['formatted_count'],counts
- assert counts['ContinuationExhaustiveDivision']==119,counts
+ remaining=json.loads((ROOT/'review/remaining-exhaustive-division-verification.json').read_text(encoding='utf-8'))
+ assert counts['ContinuationExhaustiveDivision']==remaining['formatted_count'],(counts,remaining['formatted_count'])
  guard=next((p for p in root.iter(W+'p') if p.get(PID)=='2ADEE208'),None)
  assert guard is not None
  assert guard.find(W+'pPr/'+W+'pageBreakBefore') is not None
