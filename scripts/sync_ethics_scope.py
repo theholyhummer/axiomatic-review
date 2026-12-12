@@ -33,25 +33,13 @@ def main():
             basis={49:'partial: route taxonomy exact claims 54 and 55 and the bare sensory branch are proved; mixed-route claim 56 and final knowledge claim 57 remain open',50:'blocked: the source partition still admits an individual constitutive differentiator and its elimination is not derivable from current materials',51:'partial: empirical and descriptive underdetermination is proved while original ontological subject-absence claim depends on C50',52:'partial: neutrality preservation and bridge extraction are proved while original source exhaustiveness and unrestricted final claim remain open'}.get(n,'derived from exact prior steps and supported local definitions')
             desc=f'باب الأخلاق الوصل {n} — {kind}; {basis}; no chapter postulate'
             lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
-    obligation_rows=data.get('obligation_scope_rows',[])
-    for row in obligation_rows:
-        n=row['obligation'];groups=group_ids(row)
-        local=[x for ids in groups.values() for x in ids]
-        assert len(local)==len(set(local));assert not (seen & set(local));seen.update(local)
-        decls=row['formal_declarations'];assert decls
-        declarations[f'obligation:{n}']=decls
-        joined=' and '.join(decls)
-        for kind,ids in groups.items():
-            assert ids,(n,kind)
-            desc=f'باب الأخلاق الإلزام {n} — {kind}; نفي المصدرية الدينية المستقلة لقوة الوجوب من حصر الطرق الدينية واستخراج الجسر المعياري؛ no chapter postulate'
-            lines.append(joined+'\t'+' '.join(ids)+'\t'+desc)
     old=SCOPE.read_text(encoding='utf-8')
     if BEGIN in old:
         pre=old.split(BEGIN,1)[0].rstrip();post=old.split(END,1)[1].lstrip('\n')
         new=pre+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'+post
     else:new=old.rstrip()+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'
     SCOPE.write_text(new,encoding='utf-8')
-    result={'status':'synced','connections':len(numbers),'connection_numbers':numbers,'dialectical_obligations':[r['obligation'] for r in obligation_rows],'scope_lines':len(lines),
+    result={'status':'synced','connections':len(numbers),'connection_numbers':numbers,'scope_lines':len(lines),
       'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'declarations':declarations}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
