@@ -39,12 +39,21 @@ def main():
    'ContinuationDivisionBranchProof':2*rn,
  }
  expected_unmanaged=r.get('preserved_unmanaged_continuation_geometry')
- if expected_unmanaged is None:
+ report_covers_all=all(counts[name]==expected_managed[name] for name in CONTINUATION_GEOMETRY_CAPS)
+ if expected_unmanaged is None and report_covers_all:
+  # Current schema: every continuation division is enumerated in r['formatted'],
+  # including geometry that older reports classified as preserved/unmanaged.
+  managed=dict(expected_managed)
+ elif expected_unmanaged is None:
   expected_unmanaged={name:counts[name]-expected_managed[name] for name in CONTINUATION_GEOMETRY_CAPS}
- assert isinstance(expected_unmanaged,dict),expected_unmanaged
- assert all(isinstance(expected_unmanaged.get(name),int) and expected_unmanaged[name]>=0 for name in CONTINUATION_GEOMETRY_CAPS),expected_unmanaged
- assert unmanaged==expected_unmanaged,(unmanaged,expected_unmanaged)
- managed={name:counts[name]-unmanaged[name] for name in CONTINUATION_GEOMETRY_CAPS}
+  assert all(isinstance(expected_unmanaged.get(name),int) and expected_unmanaged[name]>=0 for name in CONTINUATION_GEOMETRY_CAPS),expected_unmanaged
+  assert unmanaged==expected_unmanaged,(unmanaged,expected_unmanaged)
+  managed={name:counts[name]-unmanaged[name] for name in CONTINUATION_GEOMETRY_CAPS}
+ else:
+  assert isinstance(expected_unmanaged,dict),expected_unmanaged
+  assert all(isinstance(expected_unmanaged.get(name),int) and expected_unmanaged[name]>=0 for name in CONTINUATION_GEOMETRY_CAPS),expected_unmanaged
+  assert unmanaged==expected_unmanaged,(unmanaged,expected_unmanaged)
+  managed={name:counts[name]-unmanaged[name] for name in CONTINUATION_GEOMETRY_CAPS}
  assert counts['QabliFitch']==q['qabli_tables'],counts
  assert counts['QabliExhaustiveDivision']==qn and counts['QabliDivisionConnector']==2*qn and counts['QabliDivisionBranchProof']==2*qn,counts
  assert counts['PropositionExhaustiveDivision']==pn and counts['PropositionDivisionConnector']==pn+pm and counts['PropositionDivisionBranchProof']==2*pn,counts
@@ -52,5 +61,5 @@ def main():
  ids={x.get(PID) for x in root.iter(W+'p') if x.get(PID)}
  needed={x['pid'] for x in q['formatted']}|{x['pid'] for x in p['formatted']}|{x['pid'] for x in p.get('skipped',[])}|{x['pid'] for x in r['formatted']}|{x['pid'] for x in r['skipped']}
  assert not(needed-ids),sorted(needed-ids)
- print(json.dumps({'status':'ok','qabli_divisions':qn,'proposition_divisions':pn,'continuation_divisions':rn,'page_safe_linear':r.get('page_safe_linear_count',0),'preserved_unmanaged_continuation_geometry':unmanaged,'managed_continuation_geometry':managed,'standalone_ethics_signal_divisions':counts['EthicsSignalExhaustiveDivision'],'standalone_ethics_signal_connectors':counts['EthicsSignalDivisionConnector'],'total_divisions':qn+pn+rn+counts['EthicsSignalExhaustiveDivision'],'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
+ print(json.dumps({'status':'ok','qabli_divisions':qn,'proposition_divisions':pn,'continuation_divisions':rn,'page_safe_linear':r.get('page_safe_linear_count',0),'report_covers_all_continuation_geometry':report_covers_all,'preserved_unmanaged_continuation_geometry':unmanaged,'managed_continuation_geometry':managed,'standalone_ethics_signal_divisions':counts['EthicsSignalExhaustiveDivision'],'standalone_ethics_signal_connectors':counts['EthicsSignalDivisionConnector'],'total_divisions':qn+pn+rn+counts['EthicsSignalExhaustiveDivision'],'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),**counts},ensure_ascii=False))
 if __name__=='__main__':main()
