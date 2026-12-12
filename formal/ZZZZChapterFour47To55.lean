@@ -149,6 +149,33 @@ theorem practical_sensory_use_boundary :
     (¬ WaslFasl.W35FullPremiseRepair.SuccessEntailsTruth) :=
   ⟨operational_use_without_assent, practical_success_does_not_entail_truth⟩
 
+
+structure SensoryOperationalScenario where
+  Token : Type
+  Action : Type
+  datum : WaslFasl.W32FullPremiseRepair.SensoryDatum Token
+  policy : WaslFasl.W32FullPremiseRepair.SensoryDatum Token → Action
+  model : WaslFasl.W35FullPremiseRepair.EmpiricalModel
+
+def SensoryInputIsOperationallyUsed
+    (s : SensoryOperationalScenario) : Prop :=
+  ∃ output : s.Action, s.policy s.datum = output
+
+theorem sensory_datum_can_be_operationally_used_without_epistemic_warrant :
+    ∃ s : SensoryOperationalScenario,
+      SensoryInputIsOperationallyUsed s ∧
+      s.model.practicallyUsable ∧
+      ¬ s.model.epistemicallyJustified := by
+  obtain ⟨m, usable, unjustified⟩ :=
+    WaslFasl.W35FullPremiseRepair.usable_model_with_suspended_justification
+  let scenario : SensoryOperationalScenario :=
+    { Token := Unit
+      Action := Unit
+      datum := ⟨()⟩
+      policy := fun _ => ()
+      model := m }
+  exact ⟨scenario, ⟨(), rfl⟩, usable, unjustified⟩
+
 end C50
 
 namespace C51
@@ -184,6 +211,26 @@ theorem usable_successful_model_can_lack_disclosive_status :
       ¬ m.theoreticallyTrue := by
   exact ⟨⟨True, False, True, False⟩,
     True.intro, True.intro, id, id⟩
+
+
+theorem sensory_operation_and_practical_success_can_lack_disclosive_status :
+    ∃ s : C50.SensoryOperationalScenario,
+      C50.SensoryInputIsOperationallyUsed s ∧
+      s.model.practicallyUsable ∧
+      s.model.practicallySuccessful ∧
+      ¬ s.model.epistemicallyJustified ∧
+      ¬ s.model.theoreticallyTrue := by
+  obtain ⟨m, usable, successful, unjustified, falseTheory⟩ :=
+    usable_successful_model_can_lack_disclosive_status
+  let scenario : C50.SensoryOperationalScenario :=
+    { Token := Unit
+      Action := Unit
+      datum := ⟨()⟩
+      policy := fun _ => ()
+      model := m }
+  exact
+    ⟨scenario, ⟨(), rfl⟩, usable, successful,
+      unjustified, falseTheory⟩
 
 end C51
 
@@ -376,6 +423,7 @@ end C55
 #print axioms C50.practical_use_does_not_entail_warrant
 #print axioms C50.practical_success_does_not_entail_truth
 #print axioms C50.practical_sensory_use_boundary
+#print axioms C50.sensory_datum_can_be_operationally_used_without_epistemic_warrant
 #print axioms C51.empirical_model_can_be_usable_without_epistemic_justification
 #print axioms C51.empirical_success_does_not_entail_theoretical_truth
 #print axioms C51.empirical_science_instrumental_boundary

@@ -38,7 +38,19 @@ def main():
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     for bad in ['identityComplete','CenterConstitutiveDistinguisher','fun x : Center => x = a']:assert bad not in source,bad
     for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_material_and_success_are_not_sufficient_for_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive']:assert req in source,req
-    conns=[c for s in spec['sections'] for c in s['connections']]
+    c47=next(c for s in spec['sections'] for c in s['connections'] if c['number']==47)
+ c48=next(c for s in spec['sections'] for c in s['connections'] if c['number']==48)
+ c50=next(c for s in spec['sections'] for c in s['connections'] if c['number']==50)
+ c51=next(c for s in spec['sections'] for c in s['connections'] if c['number']==51)
+ c53=next(c for s in spec['sections'] for c in s['connections'] if c['number']==53)
+ c55=next(c for s in spec['sections'] for c in s['connections'] if c['number']==55)
+ assert 'من رتبة من الرتب الثلاث الى رتبة اخرى مغايرة لها' in next(x['text'] for x in c47['proof'] if x['n']==4),'C47 transfer assumption must quantify all distinct ranks'
+ assert next(x['text'] for x in c48['proof'] if x['n']==8).startswith(c48['preserved_claims'][0]['text']),'C48 conclusion exceeds preserved claim'
+ assert 'WaslFasl.ChapterFour47To55.C50.sensory_datum_can_be_operationally_used_without_epistemic_warrant' in c50['formal_declarations'],'C50 sensory-use witness missing'
+ assert 'WaslFasl.ChapterFour47To55.C51.sensory_operation_and_practical_success_can_lack_disclosive_status' in c51['formal_declarations'],'C51 joint sensory-success witness missing'
+ assert c53['fitch_scopes']==[[3,5],[6,10]],c53['fitch_scopes']
+ assert c55['fitch_scopes']==[[3,6]],c55['fitch_scopes']
+ conns=[c for s in spec['sections'] for c in s['connections']]
     assert [c['number'] for c in conns]==list(range(47,56))
     originals={47:('في مراتب المعرفة والوجود والعمل وحدود الانتقال','مجرد ثبوت حكم في رتبة الاستحقاق او التحقق او الفعل لا يكفي لنقله الى رتبة اخرى واذا وجد مورد يحفظ المواد السابقة ويرفع النتيجة لزم في النقل الصحيح مادة تستبعد ذلك المورد'),48:('في قصور الحس المجرد عن منح الحجية','الحس من حيث هو حس لا يكفي وحده لمنح حق قبول حكم'),49:('في قصور المعطى الحسي وحده عن الحكم الوجودي','لا يستخرج من المعطى الحسي بما هو معطى حكم وجودي على مصداق خارجي'),50:('في امكان الاستعمال العملي للحس من غير اثبات حجيته','يمكن استعمال الحس في تنظيم الفعل والتوقع من غير منحه حجية معرفية'),51:('في حد المواد الحسية والنجاح العملي في العلوم التجريبية','المادة الحسية والنجاح العملي لا يكفيان وحدهما لمنح النماذج التجريبية رتبة المعرفة الكاشفة وتبقى قابلية الاستعمال الاداتي مستقلة عن ذلك'),52:('في جهة التمايز لمراكز الحكم','الحكم الصادق بتمايز مركزين في جهة مركز الحكم يحتاج مميزا في عين تلك الجهة ولا يكفي الفرق الخارجي بلا جسر'),53:('في حصر طرق اثبات عقل اخر','طرق اثبات عقل اخر مستوفاة في الحضور المباشر والعقل المحض والحس والمركب منها'),54:('في قصور الحضور العقلي المباشر وحده عن اثبات عقل مغاير','الحضور العقلي المباشر لا يثبت مركز حكم مغايرا عن المركز الواحد'),55:('في قصور مفهوم العقل وحده عن اثبات مركز ثان','العقل المحض لا يستخرج من مفهوم العقل وحده وجود مركز ثان')}
     for c in conns:
