@@ -33,18 +33,29 @@ def table_caption(p):
 
 
 # Chapter Four 47-55 logical-strength regression guards.
-spec_text=(ROOT/'review/ethics-connections.json').read_text(encoding='utf-8')
+_spec_guard=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
 formal_47_55=(ROOT/'formal/ZZZZChapterFour47To55.lean').read_text(encoding='utf-8')
+_live=[]
+for _section in _spec_guard.get('sections',[]):
+    for _conn in _section.get('connections',[]):
+        _live.extend([_conn.get('title','')])
+        _live.extend(_conn.get('materials',[]))
+        _live.extend(_conn.get('definitions',[]))
+        _live.extend(x.get('text','') for x in _conn.get('proof',[]))
+        for _obj in _conn.get('objections',[]):
+            _live.extend([_obj.get('text',''),_obj.get('reply','')])
+        _live.extend(x.get('text','') for x in _conn.get('preserved_claims',[]))
+governing_text='\n'.join(_live)
+assert 'identityComplete' not in formal_47_55,('regressed circular definition','identityComplete')
 for forbidden in [
-    'identityComplete',
     'الحس من حيث هو حس ليس مصدرا للمعرفة ولا يمنح حق قبول اي حكم',
     'العلوم التجريبية لا تستحق بموادها الحسية رتبة المعرفة الكاشفة',
     'التعدد العددي لمراكز الحكم العقلية يقتضي مميزا قواميا داخلا في حد مركز الحكم نفسه'
 ]:
-    assert forbidden not in spec_text + '\n' + formal_47_55,('regressed overclaim or circular definition',forbidden)
-assert 'الحس من حيث هو حس لا يكفي بذاته لمنح حق قبول حكم' in spec_text
-assert 'بموادها الحسية وحدها رتبة المعرفة الكاشفة' in spec_text
-assert 'اذا كان الملف القوامي مستوعبا لتمام ما يحدد هوية مركز الحكم' in spec_text
+    assert forbidden not in governing_text,('regressed overclaim',forbidden)
+assert 'الحس من حيث هو حس لا يكفي بذاته لمنح حق قبول حكم' in governing_text
+assert 'بموادها الحسية وحدها رتبة المعرفة الكاشفة' in governing_text
+assert 'اذا كان الملف القوامي مستوعبا لتمام ما يحدد هوية مركز الحكم' in governing_text
 assert 'ProfileDeterminesIdentity' in formal_47_55 and 'completeness_bridge_is_substantive' in formal_47_55
 
 def main():

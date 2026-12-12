@@ -30,10 +30,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Refresh main before Word rebuild
-        run: |
-          git fetch origin main
-          git reset --hard origin/main
+      - name: Verify triggering commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install document dependencies
         run: |
           set -euo pipefail
