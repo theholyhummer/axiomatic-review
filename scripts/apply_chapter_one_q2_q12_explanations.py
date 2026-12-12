@@ -233,10 +233,26 @@ def patch(path:Path,report_path:Path|None=None,preserve_existing_text:bool=False
                     if b is None or b.get(qw('val')) not in ('0','false','off'):
                         raise ValueError('explanatory body must be regular')
     if [ET.tostring(x) for x in root.iter(q(M,'oMath'))]!=before_math:raise ValueError('math changed')
-    # Every positive footnote id must have exactly one in-document reference.
-    ids={x.get(qw('id')) for x in fnroot.findall(qw('footnote')) if int(x.get(qw('id')))>0}
+    # Every positive footnote id in the final package must have exactly one
+    # in-document reference. Repair stale orphan notes left by earlier editing
+    # passes, but never silently discard one of this manifest's own notes.
     refs=[x.get(qw('id')) for x in root.iter(qw('footnoteReference'))]
-    if set(refs)!=ids or len(refs)!=len(set(refs)):raise ValueError('footnote/reference mismatch')
+    if len(refs)!=len(set(refs)):
+        raise ValueError('duplicate footnote reference')
+    manifest_note_pids={n['id'] for n in data['footnotes']}
+    orphan_footnotes_removed=[]
+    for fn in list(fnroot.findall(qw('footnote'))):
+        fid=fn.get(qw('id'))
+        if int(fid)<=0 or fid in refs:
+            continue
+        pids={pid(p) for p in fn.iter(qw('p')) if pid(p)}
+        if pids & manifest_note_pids:
+            raise ValueError(f'manifest footnote lacks reference {fid}')
+        fnroot.remove(fn)
+        orphan_footnotes_removed.append(fid)
+    ids={x.get(qw('id')) for x in fnroot.findall(qw('footnote')) if int(x.get(qw('id')))>0}
+    if set(refs)!=ids:
+        raise ValueError('footnote/reference mismatch after orphan repair')
     for n in data['footnotes']:
         p=next((p for p in fnroot.iter(qw('p')) if pid(p)==n['id']),None)
         if p is None:
@@ -275,6 +291,7 @@ def patch(path:Path,report_path:Path|None=None,preserve_existing_text:bool=False
       'headings':'Heading3 centered RTL explicit bold',
       'explanatory_body':'Normal RTL explicit regular weight',
       'footnotes':'native OOXML RTL',
+      'orphan_footnotes_removed':sorted(orphan_footnotes_removed,key=int),
       'text_policy':'preserve_existing_cleaned_text' if preserve_existing_text else 'manifest_exact'
     }
     if report_path:
