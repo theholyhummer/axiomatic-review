@@ -84,7 +84,7 @@ jobs:
           test "$(git rev-parse origin/main:AGENTS.md)" = "$SOURCE_AGENTS_BLOB" || { echo 'AGENTS changed after source freeze'; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/verification.txt review/remaining-exhaustive-division-verification.json review/remaining-exhaustive-word.sha256.txt
+          git add edits/r2-reviewed.docx formal/verification.txt review/remaining-exhaustive-division-verification.json review/remaining-exhaustive-word.sha256.txt review/wasl-15-30-exhaustive-division-verification.json review/division-render-safety-verification.json
           if ! git diff --cached --quiet; then
             git commit -m "[division-layout] Apply verified divisions after proposition 35 through end of book"
             if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
@@ -98,5 +98,7 @@ jobs:
             edits/r2-reviewed.docx
             review/remaining-exhaustive-division-verification.json
             review/remaining-exhaustive-word.sha256.txt
+            review/wasl-15-30-exhaustive-division-verification.json
+            review/division-render-safety-verification.json
             review/remaining-exhaustive-render/
           if-no-files-found: warn
