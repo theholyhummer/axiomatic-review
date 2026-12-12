@@ -6,19 +6,17 @@ namespace WaslFasl.ChapterFour47To55
 
 namespace C47
 
-abbrev TransferValid := WaslFasl.EthicsDerivedConnections.C47.TransferValid
-abbrev Counterexample := WaslFasl.EthicsDerivedConnections.C47.Counterexample
-
 theorem counterexample_refutes_unlicensed_transfer
     {W : Type} (materials conclusion : W → Prop)
-    (h : Counterexample materials conclusion) :
-    ¬ TransferValid materials conclusion :=
+    (h : WaslFasl.EthicsDerivedConnections.C47.Counterexample materials conclusion) :
+    ¬ WaslFasl.EthicsDerivedConnections.C47.TransferValid materials conclusion :=
   WaslFasl.EthicsDerivedConnections.C47.counterexample_refutes_transfer
     materials conclusion h
 
 theorem hidden_transfer_requires_added_material
     {W : Type} (materials added conclusion : W → Prop)
-    (valid : TransferValid (fun w => materials w ∧ added w) conclusion)
+    (valid : WaslFasl.EthicsDerivedConnections.C47.TransferValid
+      (fun w => materials w ∧ added w) conclusion)
     {w : W} (hm : materials w) (hn : ¬ conclusion w) :
     ¬ added w :=
   WaslFasl.EthicsDerivedConnections.C47.added_material_must_exclude_counterexample
@@ -178,7 +176,15 @@ theorem evidence_routes_are_exhaustive
 
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
-  cases r <;> simp
+  cases r with
+  | direct =>
+      exact Or.inl rfl
+  | rational =>
+      exact Or.inr (Or.inl rfl)
+  | sensory =>
+      exact Or.inr (Or.inr (Or.inl rfl))
+  | mixed =>
+      exact Or.inr (Or.inr (Or.inr rfl))
 
 end C53
 
