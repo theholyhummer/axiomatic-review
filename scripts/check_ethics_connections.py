@@ -28,7 +28,7 @@ def main():
  source=(ROOT/'formal/ZZZZChapterFour47To55.lean').read_text(encoding='utf-8')
  assert spec.get('chapter_axioms')==[]
  assert spec.get('foundation_mode')=='actual_word_connections_47_55_only_no_legacy_claim_layer'
- for bad in ['identityComplete','CenterConstitutiveDistinguisher','fun x : Center => x = a']:
+ for bad in ['identityComplete','ProfileDeterminesIdentity','CenterConstitutiveDistinguisher','fun x : Center => x = a','numerical_distinction_requires_center_constitutive_distinguisher']:
   assert bad not in source,bad
  for req in ['sense_as_sense_is_not_sufficient_for_warrant','sensory_material_and_success_are_not_sufficient_for_disclosive_status','center_distinction_supplies_same_domain_distinguisher','evidence_routes_are_exhaustive']:
   assert req in source,req
@@ -66,6 +66,9 @@ def main():
    if m:actual.append(int(m.group(1).translate(DIG)))
   assert actual==list(range(47,56)),actual
   assert 'إشارة في نفي مصدرية الدين للأخلاق' not in all_text
+  for t in root.iter(W+'tbl'):
+   q=t.find(W+'tblPr/'+W+'tblCaption')
+   if q is not None:assert q.get(W+'val') not in {'EthicsSignalExhaustiveDivision','EthicsSignalDivisionConnector'},q.get(W+'val')
   for legacy in spec.get('forbidden_legacy_refs',[]):assert legacy not in all_text,('legacy',legacy)
   assert sum(1 for p in flat if txt(p)==spec['chapter_intro_title'])==1
   for q in spec['chapter_intro_paras']:assert sum(1 for p in flat if txt(p)==q)==1,('intro',q)
