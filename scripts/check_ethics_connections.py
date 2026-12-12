@@ -26,7 +26,12 @@ def table_caption(p):
     c=x.find(W+'tblPr/'+W+'tblCaption')
     return c.get(W+'val') if c is not None else None
 
+LEGACY_SIGNAL_FORMAL=ROOT/'formal/ZZZZEthicsReligiousSourceSignal.lean'
+LEGACY_SIGNAL_SPEC=ROOT/'review/ethics-religious-source-signal.json'
+
 def main():
+ assert not LEGACY_SIGNAL_FORMAL.exists(),LEGACY_SIGNAL_FORMAL
+ assert not LEGACY_SIGNAL_SPEC.exists(),LEGACY_SIGNAL_SPEC
     ap=argparse.ArgumentParser()
     ap.add_argument('docx',type=Path)
     ap.add_argument('--report',type=Path,required=True)

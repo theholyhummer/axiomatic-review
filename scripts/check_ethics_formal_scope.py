@@ -18,7 +18,12 @@ def all_ids(row):
             out.extend(v)
     return out
 
+LEGACY_SIGNAL_FORMAL=ROOT/'formal/ZZZZEthicsReligiousSourceSignal.lean'
+LEGACY_SIGNAL_SPEC=ROOT/'review/ethics-religious-source-signal.json'
+
 def main():
+ assert not LEGACY_SIGNAL_FORMAL.exists(),LEGACY_SIGNAL_FORMAL
+ assert not LEGACY_SIGNAL_SPEC.exists(),LEGACY_SIGNAL_SPEC
     ap=argparse.ArgumentParser()
     ap.add_argument('ethics_report',type=Path)
     ap.add_argument('--report',type=Path,required=True)
