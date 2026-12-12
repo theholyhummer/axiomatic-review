@@ -138,23 +138,25 @@ inductive EvidenceRoute
 structure EvidenceProfile where
   mediated : Prop
   hasSensory : Prop
-  hasRational : Prop
-
-def MaterialCoverage (p : EvidenceProfile) : Prop :=
-  p.mediated → p.hasSensory ∨ p.hasRational
+  hasNonSensoryInference : Prop
+  mediatedHasMaterial :
+    mediated → hasSensory ∨ hasNonSensoryInference
 
 def Classifies (p : EvidenceProfile) : EvidenceRoute → Prop
   | .direct => ¬ p.mediated
-  | .rational => p.mediated ∧ ¬ p.hasSensory ∧ p.hasRational
-  | .sensory => p.mediated ∧ p.hasSensory ∧ ¬ p.hasRational
-  | .mixed => p.mediated ∧ p.hasSensory ∧ p.hasRational
+  | .rational =>
+      p.mediated ∧ ¬ p.hasSensory ∧ p.hasNonSensoryInference
+  | .sensory =>
+      p.mediated ∧ p.hasSensory ∧ ¬ p.hasNonSensoryInference
+  | .mixed =>
+      p.mediated ∧ p.hasSensory ∧ p.hasNonSensoryInference
 
 theorem evidence_routes_are_exhaustive
     (p : EvidenceProfile)
-    (coverage : MaterialCoverage p)
     (mediatedCut : p.mediated ∨ ¬ p.mediated)
     (sensoryCut : p.hasSensory ∨ ¬ p.hasSensory)
-    (rationalCut : p.hasRational ∨ ¬ p.hasRational) :
+    (nonSensoryCut :
+      p.hasNonSensoryInference ∨ ¬ p.hasNonSensoryInference) :
     ∃ r, Classifies p r := by
   cases mediatedCut with
   | inr h =>
@@ -162,17 +164,17 @@ theorem evidence_routes_are_exhaustive
   | inl hm =>
       cases sensoryCut with
       | inl hs =>
-          cases rationalCut with
-          | inl hr =>
-              exact ⟨.mixed, hm, hs, hr⟩
-          | inr hnr =>
-              exact ⟨.sensory, hm, hs, hnr⟩
+          cases nonSensoryCut with
+          | inl hn =>
+              exact ⟨.mixed, hm, hs, hn⟩
+          | inr hnn =>
+              exact ⟨.sensory, hm, hs, hnn⟩
       | inr hns =>
-          have hr : p.hasRational := by
-            rcases coverage hm with hs | hr
+          have hn : p.hasNonSensoryInference := by
+            rcases p.mediatedHasMaterial hm with hs | hn
             · exact False.elim (hns hs)
-            · exact hr
-          exact ⟨.rational, hm, hns, hr⟩
+            · exact hn
+          exact ⟨.rational, hm, hns, hn⟩
 
 theorem no_fifth_route (r : EvidenceRoute) :
     r = .direct ∨ r = .rational ∨ r = .sensory ∨ r = .mixed := by
