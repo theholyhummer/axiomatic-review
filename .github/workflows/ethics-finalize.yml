@@ -7,7 +7,8 @@ on:
     paths:
       - '.github/workflows/ethics-finalize.yml'
       - 'review/ethics-connections.json'
-      - 'formal/ZZZEthicsDerivedConnections.lean'\n      - 'formal/ZZZZChapterFour47To55.lean'
+      - 'formal/ZZZEthicsDerivedConnections.lean'
+      - 'formal/ZZZZChapterFour47To55.lean'
       - 'scripts/apply_ethics_connections.py'
       - 'scripts/check_ethics_connections.py'
       - 'scripts/check_ethics_prose.py'
@@ -70,7 +71,7 @@ jobs:
             'word_bytes':doc.stat().st_size,
             'ethics':ethics,
             'formal_scope':scope,
-            'claim_status_model':'original claim ledger remains governing; review metadata is excluded from Word prose but partial/open original claims remain chapter blockers until proved on full scope',
+            'claim_status_model':'actual Word scope is exactly visible connections 47 through 55; legacy merged claim numbers are review history only and are excluded from the book-facing generator',
             'chapter_axioms':0,
             'original_claim_blockers':ethics.get('original_claim_blockers',[]),
             'book_facing_blockers':ethics.get('book_facing_blockers',[]),
