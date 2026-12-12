@@ -161,10 +161,14 @@ if __name__=='__main__':
     from zipfile import ZipFile
     import argparse
     ap=argparse.ArgumentParser()
-    ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('docx',type=Path)
+    ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('--structure-only',action='store_true',
+                    help='verify generated IDs styles order TOC and geometry after intentional prose cleanup without requiring pre-cleanup paragraph bytes')
     ns=ap.parse_args()
     with ZipFile(ns.docx) as z:
         body=E.fromstring(z.read('word/document.xml'),E.XMLParser(huge_tree=True)).find(W+'body')
-        report=verify(body,check_text=True)
+        report=verify(body,check_text=not ns.structure_only)
+    report['text_mode']='structure_only_after_prose_cleanup' if ns.structure_only else 'exact_generated_text'
     ns.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(report)
