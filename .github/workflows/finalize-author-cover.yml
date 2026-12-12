@@ -306,8 +306,8 @@ jobs:
           set -euo pipefail
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/ethics-verification.json
           python3 scripts/apply_chapter_two_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-two-sections-verification.json --structure-only
-          python3 scripts/apply_chapter_one_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-one-sections-verification.json
-          python3 scripts/apply_chapter_zero_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-zero-sections-verification.json
+          python3 scripts/apply_chapter_one_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-one-sections-verification.json --structure-only
+          python3 scripts/apply_chapter_zero_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-zero-sections-verification.json --structure-only
           python3 scripts/apply_chapter_four_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-four-sections-verification.json
           python3 scripts/clean_preliminary_book_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/preliminary-book-prose-verification.json
           python3 scripts/audit_material_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/material-foundation-verification.json --fail-on-unproved
