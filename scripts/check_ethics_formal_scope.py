@@ -20,11 +20,13 @@ def main():
     assert 'CenterConstitutionTheory' not in c50_source,'CenterConstitutionTheory must not return as a closure frame for C50'
     assert 'sample_constitutive_source_is_identity_loaded' in c50_source,'missing C50 identity-loaded witness diagnosis'
     assert 'sample_source_theory_fails_nonidentity_loaded_source' in c50_source,'old C50 witness must fail the non-identity-loaded source test'
+    assert 'full_prior_judgment_semantics_allows_grounded_constitutive_difference' in c50_source,'C50 must test a separately grounded individual constitutive source against the full prior judgment semantics'
     assert 'each_sample_prior_report_realizes_full_judgment_semantics' in c50_source,'role-sharing diagnostic must retain exact Proposition Zero semantics'
     c52_source=source.split('namespace C52',1)[1].split('end C52',1)[0]
     assert 'no_objective_ought_in_current_c52_system' in c52_source,'missing C52 current-system closure theorem'
     assert 'current_c52_system_preserves_neutrality' in c52_source,'missing C52 current-system preservation theorem'
     assert 'active_derivation_does_not_supply_source_validity' in c52_source,'syntactic source activity must not count as objective source validity'
+    assert 'validated_independent_source_is_uncovered_and_active' in c52_source,'C52 claim 67 must be tested against a separately validated uncovered active source'
     assert 'every_named_source_is_a_current_material' in c52_source,'all six named source families must occur in the current-system inventory'
     for name in ('religious_atom_is_bare','religious_objective_ought_is_not_bare',
                  'religious_derivation_preserves_bare','religious_formula_bare_or_not',
@@ -55,9 +57,9 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial; the former C50 witness is identity-loaded and no longer counts as an independent constitutive source; C52 claim 72 is closed on the explicitly inventoried current system while claim 67 remains a separate positive source-exhaustiveness obligation',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial; the old identity-loaded C50 witness is rejected but a stronger separately grounded individual constitutive witness survives the full prior judgment semantics; C52 claim 72 is closed on the explicitly inventoried current system while claim 67 is refuted as derivable from current materials by a separately validated uncovered active source model',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
-      'doctrine_status':'C50 remains open on a positive non-identity-loaded constitutive-source argument; C52 claim 72 is proved for the current system and only claim 67 remains open on global source exhaustiveness; C49 and C51 remain dependent claim-level partials'}
+      'doctrine_status':'C50 remains blocked by a separately grounded individual constitutive source model; C52 claim 72 is proved for the current system and claim 67 remains independent under a separately validated uncovered source model; C49 and C51 remain dependent claim-level partials'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()

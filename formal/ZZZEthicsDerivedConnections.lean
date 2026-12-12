@@ -356,6 +356,67 @@ theorem sample_source_theory_fails_nonidentity_loaded_source :
   intro h
   exact h sample_constitutive_source_is_identity_loaded
 
+/-- A separate positive ground type repairs the representational defect of the
+old witness.  The ground is data in the model and is not the proposition
+a ≠ b itself. -/
+inductive IndividualConstitutiveGround
+  | left
+  | right
+
+def IndividualGroundMarks :
+    IndividualConstitutiveGround → Bool → Prop
+  | .left, false => True
+  | .left, true => False
+  | .right, false => False
+  | .right, true => True
+
+def GroundedConstitutiveDifference (a b : Bool) : Prop :=
+  ∃ g : IndividualConstitutiveGround,
+    IndividualGroundMarks g a ∧
+    ¬ IndividualGroundMarks g b
+
+theorem distinct_sample_centers_have_grounded_constitutive_difference
+    {a b : Bool} (different : a ≠ b) :
+    GroundedConstitutiveDifference a b := by
+  cases a <;> cases b
+  · exact False.elim (different rfl)
+  · exact ⟨.left, True.intro, by intro h; exact h⟩
+  · exact ⟨.right, True.intro, by intro h; exact h⟩
+  · exact False.elim (different rfl)
+
+def GroundedSampleDifferentiates :
+    DifferenceKind → Bool → Bool → Prop
+  | .constitutive, a, b => GroundedConstitutiveDifference a b
+  | .external, _, _ => False
+  | .primitive, _, _ => False
+
+def GroundedSampleSourceTheory : SourceTheory Bool := {
+  differentiates := GroundedSampleDifferentiates
+  equality_cut := by
+    intro a b
+    cases a <;> cases b
+    · exact Or.inl rfl
+    · exact Or.inr (by decide)
+    · exact Or.inr (by decide)
+    · exact Or.inl rfl
+  distinct_has_source := by
+    intro a b different
+    exact ⟨.constitutive,
+      distinct_sample_centers_have_grounded_constitutive_difference different⟩
+  no_external_source := by
+    intro a b source
+    exact source
+  no_primitive_source := by
+    intro a b source
+    exact source
+}
+
+theorem separate_constitutive_ground_distinguishes_sample_centers :
+    ∃ g : IndividualConstitutiveGround,
+      IndividualGroundMarks g false ∧
+      ¬ IndividualGroundMarks g true := by
+  exact ⟨.left, True.intro, by intro h; exact h⟩
+
 /-- A nonvacuous realization of the C50 countermodel.  Both numerical
 centers actually bear judgment acts; the constitutive source therefore acts on
 centers satisfying the judgment-bearer role rather than on an empty carrier
@@ -476,6 +537,21 @@ theorem full_prior_judgment_semantics_allows_active_constitutive_difference :
     sample_prior_reports_have_distinct_actual_bearers, ?_⟩
   change false ≠ true
   decide
+
+/-- The full prior judgment semantics is compatible with a separately
+represented positive constitutive ground, not merely with bare inequality. -/
+theorem full_prior_judgment_semantics_allows_grounded_constitutive_difference :
+    FullyRealizedPriorJudgment .atFalse ∧
+    FullyRealizedPriorJudgment .atTrue ∧
+    SamplePriorReportBearer (SamplePriorReport .atFalse) ≠
+      SamplePriorReportBearer (SamplePriorReport .atTrue) ∧
+    GroundedSampleSourceTheory.differentiates
+      .constitutive false true := by
+  refine ⟨each_sample_prior_report_realizes_full_judgment_semantics .atFalse,
+    each_sample_prior_report_realizes_full_judgment_semantics .atTrue,
+    sample_prior_reports_have_distinct_actual_bearers, ?_⟩
+  exact distinct_sample_centers_have_grounded_constitutive_difference
+    (by decide)
 
 theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
     ∃ theory : SourceTheory Bool,
@@ -974,6 +1050,34 @@ theorem active_derivation_does_not_supply_source_validity :
   intro h
   exact h
 
+/-- A stronger independence model for claim 67: objective validity is supplied
+by a separate ground and therefore is not inferred from the target ought
+judgment or from the fact that a derivation exists. -/
+inductive SourceValidityGround
+  | independentGround
+
+def GroundsSourceValidity :
+    SourceValidityGround → ArbitraryNormativeSource → Prop
+  | .independentGround, .independentNormativePrimitive => True
+  | _, _ => False
+
+def ObjectivelyValidatedSource
+    (source : ArbitraryNormativeSource) : Prop :=
+  ∃ g : SourceValidityGround, GroundsSourceValidity g source
+
+theorem independent_source_has_separate_validity_ground :
+    ObjectivelyValidatedSource .independentNormativePrimitive := by
+  exact ⟨.independentGround, True.intro⟩
+
+theorem validated_independent_source_is_uncovered_and_active :
+    ObjectivelyValidatedSource .independentNormativePrimitive ∧
+    (¬ CoveredByNamedSix .independentNormativePrimitive) ∧
+    Derivation ActiveSourcePremise NoActiveSourceStep
+      (Formula.objectiveOught : Formula CandidateSource) := by
+  exact ⟨independent_source_has_separate_validity_ground,
+    independent_normative_source_is_uncovered_and_derivationally_active.1,
+    independent_normative_source_is_uncovered_and_derivationally_active.2⟩
+
 /-- The governing system of this connection contains only norm-free premises
 and the neutral-preserving proof constructors declared by SystemProof.  Hence
 the unrestricted claim "no objective ought is established in the system" is
@@ -1445,6 +1549,9 @@ end C54
 #print axioms C50.each_sample_prior_report_realizes_full_judgment_semantics
 #print axioms C50.sample_prior_reports_have_distinct_actual_bearers
 #print axioms C50.full_prior_judgment_semantics_allows_active_constitutive_difference
+#print axioms C50.distinct_sample_centers_have_grounded_constitutive_difference
+#print axioms C50.separate_constitutive_ground_distinguishes_sample_centers
+#print axioms C50.full_prior_judgment_semantics_allows_grounded_constitutive_difference
 #print axioms C50.shared_center_kind_allows_two_numerical_bearers
 #print axioms C50.source_partition_allows_individual_constitutive_difference
 #print axioms C50.no_constitutive_source_is_not_forced
@@ -1483,6 +1590,8 @@ end C54
 #print axioms C52.every_named_source_is_a_current_material
 #print axioms C52.six_named_families_do_not_exhaust_arbitrary_source_space
 #print axioms C52.active_derivation_does_not_supply_source_validity
+#print axioms C52.independent_source_has_separate_validity_ground
+#print axioms C52.validated_independent_source_is_uncovered_and_active
 #print axioms C52.neutral_system_does_not_cover_arbitrary_normative_extensions
 #print axioms C52.objective_ought_absent_from_any_covered_actual_system
 #print axioms C52.active_normative_extension_is_not_covered_by_current_system
