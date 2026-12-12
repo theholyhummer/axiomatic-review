@@ -2,6 +2,7 @@
 from zipfile import ZipFile
 from lxml import etree as E
 from pathlib import Path
+import apply_chapter_four_sections as chapter_four_sections
 import argparse,json,hashlib,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import continuous_fitch as f
@@ -99,6 +100,7 @@ def main():
         si=next(i for i,x in enumerate(children) if pid(x)==SUBTITLE_PID)
         ei=next(i for i,x in enumerate(children) if pid(x)==END_PID)
         assert ci<si<ei
+        chapter_four_sections.verify(body,False)
         region=children[si+1:ei]
         flat=[p for x in region for p in x.iter(W+'p') if txt(p)]
         all_text='\n'.join(txt(p) for p in flat)

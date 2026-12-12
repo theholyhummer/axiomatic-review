@@ -7,6 +7,7 @@ import argparse,json,hashlib,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import continuous_fitch as f
 import repair_early_fitch as early
+import apply_chapter_four_sections as chapter_four_sections
 
 ROOT=Path(__file__).resolve().parents[1]
 W=f.W;P=f.P
@@ -203,6 +204,7 @@ def main():
                     'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['claims']+=len(conn.get('preserved_claims',[]));tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+        chapter_sections=chapter_four_sections.apply(body)
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.output,'w') as out:
@@ -216,7 +218,7 @@ def main():
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),'chapter_intro_merged_old_and_new':True,
-      'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
+      'chapter_sections':chapter_sections,'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
       'ethics_footnotes':footnote_records,
       'ontological_solipsism_status':spec['ontological_solipsism_status'],
       'objective_moral_nihilism_status':spec['objective_moral_nihilism_status'],
