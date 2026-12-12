@@ -107,6 +107,7 @@ def build_fitch(body,proof_ps,scopes,width):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
+    signal=json.loads((ROOT/'review/ethics-religious-source-signal.json').read_text(encoding='utf-8'))
     with ZipFile(a.input) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));body=root.find(W+'body');children=list(body)
         assert FN in z.namelist(),FN
@@ -119,7 +120,7 @@ def main():
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];signal_records=[];signal_scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
         next_note=32000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
@@ -141,6 +142,34 @@ def main():
                         if int(ft.get('paragraph',0))==pi:note(p,f'{prefix}:{g["id"]}:{pi}:{fi}',ft['text'])
                 out.append({'id':g['id'],'title':g['title'],'heading_pid':pid(h),'paragraph_pids':[pid(p) for p in ps]})
             return out
+        def render_signal(sig):
+            prefix=f"ethics:signal:{sig['id']}"
+            th=add(prefix+':title',sig['title'],'Heading3')
+            mh=add(prefix+':axioms:h','المسلمات','Normal')
+            mp=add(prefix+':axioms:0',sig['axiom_statement'])
+            dh=add(prefix+':definitions:h','التعريفات','Normal')
+            dpids=[pid(add(f'{prefix}:d:{i}',d)) for i,d in enumerate(sig['definitions'],1)]
+            ph=add(prefix+':proof:h','البرهان','Normal')
+            proof_ps=[];ppids=[]
+            for row in sig['proof']:
+                p=add(f'{prefix}:proof:{row["n"]}',f"{ar(row['n'])} {row['text']}")
+                proof_ps.append(p);ppids.append(pid(p))
+            rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in sig.get('fitch_scopes',[])],width)
+            oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
+            opids=[]
+            for i,o in enumerate(sig['objections'],1):
+                objection=add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")
+                reply=add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")
+                early.weight(objection,False);early.weight(reply,False)
+                opids.extend([pid(objection),pid(reply)])
+            signal_scope_rows.append({'signal':sig['id'],'title_pid':pid(th),'axiom_heading_pid':pid(mh),'axiom_pids':[pid(mp)],
+                'definition_heading_pid':pid(dh),'definition_pids':dpids,'proof_heading_pid':pid(ph),'proof_pids':ppids,
+                'objection_heading_pid':pid(oh),'objection_reply_pids':opids,'formal_declarations':sig['formal_declarations']})
+            signal_records.append({'id':sig['id'],'title':sig['title'],'status':sig['status'],
+                'definitions':len(sig['definitions']),'proof_steps':len(sig['proof']),'objections':len(sig['objections']),
+                'fitch_scopes':sig.get('fitch_scopes',[]),'fitch_rows':rails,'fitch_tables':tables,
+                'axioms':len(sig.get('axioms',[]))})
+
         intro_title=spec.get('chapter_intro_title')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics prelude title',intro_title)
@@ -204,6 +233,8 @@ def main():
                     'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['claims']+=len(conn.get('preserved_claims',[]));tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+                if n==int(signal['placement']['after_connection']):
+                    render_signal(signal)
         chapter_sections=chapter_four_sections.apply(body)
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -217,6 +248,7 @@ def main():
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
+      'standalone_signals':signal_records,'signal_scope_rows':signal_scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),'chapter_intro_merged_old_and_new':True,
       'chapter_sections':chapter_sections,'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
       'ethics_footnotes':footnote_records,
