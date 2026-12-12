@@ -188,11 +188,14 @@ def apply_table_page_breaks(root):
    needle=PAGE_GUARD_FALLBACK_TEXT.get(pid)
    nneedle=norm(needle or '')
    keys=(norm('الانتزاع'),norm('الامكان'))
-   for child in children:
-    if child.tag!=W+'p':continue
-    nt=norm(txt(child))
-    if child.get(PID)==pid or (nneedle and nneedle in nt) or all(k in nt for k in keys):
-     anchor=child;break
+   # Stable identity always wins.  Semantic recovery is only a fallback when
+   # the paragraph ID genuinely disappeared; otherwise a much earlier paragraph
+   # containing the same vocabulary can steal the guard.
+   anchor=next((child for child in children
+                if child.tag==W+'p' and child.get(PID)==pid),None)
+   if anchor is None and nneedle:
+    anchor=next((child for child in children
+                 if child.tag==W+'p' and nneedle in norm(txt(child))),None)
    if anchor is None:
     # Last semantic fallback: the historical guard belongs to the proof block
     # whose branching row is 38 and whose following branch rows are 39-41.
