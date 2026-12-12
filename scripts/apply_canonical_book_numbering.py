@@ -45,6 +45,22 @@ ORDINALS={
     "الخامس":"5","الخامسه":"5","الخامسة":"5",
     "السادس":"6","السادسه":"6","السادسة":"6",
 }
+# Stable non-integer aliases from the pre-canonical book.  These keys cannot
+# collide with a clean canonical integer label, so they remain safe to resolve
+# even after the major headings themselves are already canonical.
+CANONICAL_REFERENCE_ALIASES={
+    "preliminary":{"-2":0,"-1":1},
+    "proposition":{
+        "-2":0,"-1":1,"0.5":3,"2.5":6,
+        "7.4":12,"7.5":13,"7.6":14,
+        "8.5":16,"8.6":17,"8.7":18,"8.8":19,
+    },
+    "connection":{
+        "-2":0,"-1":1,"6.5":9,"8.5":12,
+        "12.4":17,"12.5":18,"14.5":21,"14.7":22,
+        "21.5":30,"27.5":37,"31.5":42,
+    },
+}
 LEAF_LITERAL={W+"tab":"\t",W+"br":"\n",W+"cr":"\n",W+"noBreakHyphen":"‑",W+"softHyphen":"\u00ad"}
 NUM_RE=re.compile(r"(?:ناقص\s*[0-9٠-٩۰-۹]+|[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+(?:[.,،٫][0-9٠-٩۰-۹]+)?)")
 ORD_RE=re.compile(r"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?)")
@@ -222,6 +238,27 @@ def main():
     if "transition" in series_maps["preliminary"]:
         series_maps["preliminary"]["4"]=series_maps["preliminary"]["transition"]
 
+    # References and declarations use different namespaces after the first
+    # canonical pass.  Integer labels now denote the current canonical series;
+    # only non-integer historical aliases remain eligible for legacy cleanup.
+    reference_maps={kind:dict(mapping) for kind,mapping in series_maps.items()}
+    if not legacy_chapter_mode:
+        for kind,aliases in CANONICAL_REFERENCE_ALIASES.items():
+            reference_maps[kind].update(aliases)
+
+    legacy_scan_patterns=[
+      re.compile(r"قبلي\s*(?:ناقص\s*[٠-٩0-9]+|[-−]\s*[٠-٩0-9]+)"),
+      re.compile(r"(?:القضي[ةه]|قضي[ةه])\s*[-−]?[٠-٩0-9]+[.,،٫][٠-٩0-9]+"),
+      re.compile(r"(?:الوصل|وصل)\s*(?:/\s*(?:المبرهنة|مبرهنة)\s*)?[-−]?[٠-٩0-9]+[.,،٫][٠-٩0-9]+"),
+      re.compile(r"(?:الوصول|الوصلين|الوصلان)\s+[^\n.;:]{0,120}[٠-٩0-9]+[.,،٫][٠-٩0-9]+"),
+      re.compile(r"(?:القضايا|قضايا|القضيتين|القضيتان)\s+[^\n.;:]{0,120}[٠-٩0-9]+[.,،٫][٠-٩0-9]+"),
+    ]
+    legacy_reference_mode=any(
+        pat.search(row["text"])
+        for row in paragraphs
+        for pat in legacy_scan_patterns
+    )
+
     connection_count=len(set(section_new[s["start"]] for s in sections if s["kind"]=="connection"))
     assert connection_count>=55,("canonical connection series incomplete",connection_count)
     expected_counts={"preliminary":7,"proposition":36,"connection":connection_count,"paradox":6,"dialectical_obligation":13}
@@ -245,6 +282,7 @@ def main():
     # normalization with an explicit fixed point.
     canonical_input=(
         not legacy_chapter_mode
+        and not legacy_reference_mode
         and all(canonical_sequences[k]==list(map(str,range(n))) for k,n in expected_counts.items())
     )
     if canonical_input:
@@ -377,7 +415,7 @@ def main():
                 for m in cp.finditer(text):add(r["id"],m.start(),m.end(),fn(m),"chapter-reference")
         if r["id"] not in projected_toc_rows:
             for kind,pat in full_patterns:
-                mapping=series_maps[kind]
+                mapping=reference_maps[kind]
                 for m in pat.finditer(text):
                     decl=declaration_spans.get(r["id"])
                     if decl is not None and m.start()<decl[1] and m.end()>decl[0]:
@@ -390,7 +428,7 @@ def main():
                     a,b=m.span("label")
                     add(r["id"],a,b,ar(new),f"{kind}-full-reference")
             for kind,pat in plural_patterns:
-                mapping=series_maps[kind]
+                mapping=reference_maps[kind]
                 for pm in pat.finditer(text):
                     body_start=pm.start("body")
                     body=pm.group("body")
@@ -402,9 +440,9 @@ def main():
             # Three stale decimal-like labels were never named units. Resolve
             # them by the project review evidence instead of inventing units.
             for sm in re.finditer(r"(?:القضي[ةه]|قضي[ةه])\s*8[.,،٫]1",text):
-                repl=canonical_prefix("proposition",series_maps["proposition"]["8.5"])
+                repl=canonical_prefix("proposition",CANONICAL_REFERENCE_ALIASES["proposition"]["8.5"])
                 add(r["id"],sm.start(),sm.end(),repl,"stale-8.1-to-reviewed-8.5")
-            old7=ar(series_maps["connection"]["7"])
+            old7=ar(10)
             for sm,repl in [
                 (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]1",text),f"اللازمة {ar(0)} من الوصل {old7}"),
                 (re.search(r"لازمة\s+(?:الوصل|وصل)\s*7[.,،٫]2",text),f"اللازمة {ar(1)} من الوصل {old7}"),
@@ -413,8 +451,7 @@ def main():
             # One prose summary cites earlier connections by bare numbers under
             # the governing plural noun; preserve its two semantic targets.
             if "الوصول السابقة" in text:
-                for old in ("8.5","9"):
-                    new=series_maps["connection"].get(old)
+                for old,new in (("8.5",12),("9",13)):
                     if new is None:continue
                     for nm in re.finditer(rf"(?<![0-9٠-٩]){re.escape(old)}(?![0-9٠-٩])",text):
                         add(r["id"],nm.start(),nm.end(),ar(new),"plural-prose-connection-reference")
@@ -560,7 +597,7 @@ def main():
         key=(para[locator]["part"],locator)
         return any(xa<b and xb>a for xa,xb,*_ in edits.get(key,[]))
 
-    if legacy_chapter_mode:
+    if legacy_chapter_mode or legacy_reference_mode:
         residual_specs=[
           ("preliminary",re.compile(r"قبلي\s*(?P<label>ناقص\s*[0-9٠-٩۰-۹]+|[-−]\s*[0-9٠-٩۰-۹]+)")),
           ("proposition",re.compile(r"(?:القضي[ةه]|قضي[ةه])\s*(?P<label>[-−]\s*[0-9٠-٩۰-۹]+|[0-9٠-٩۰-۹]+[.,،٫][0-9٠-٩۰-۹]+)")),
@@ -571,7 +608,7 @@ def main():
             if row.get("role")=="toc":
                 continue
             for kind,pat in residual_specs:
-                mapping=series_maps[kind]
+                mapping=reference_maps[kind]
                 for m in pat.finditer(text):
                     old=norm_label(m.group("label"))
                     if old not in mapping:
