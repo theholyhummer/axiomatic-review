@@ -14,6 +14,12 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     data=json.loads(a.ethics_report.read_text(encoding='utf-8'));scope=SCOPE.read_text(encoding='utf-8');source=SOURCE.read_text(encoding='utf-8');signal_source=SIGNAL_SOURCE.read_text(encoding='utf-8');spec=json.loads(SPEC.read_text(encoding='utf-8'));signal_spec=json.loads(SIGNAL_SPEC.read_text(encoding='utf-8'))
     assert spec['foundation_mode']=='actual_word_connections_47_55_only_no_legacy_claim_layer'
+
+    assert 'identityComplete' not in source,'C52 must not hide numerical identity inside the profile structure'
+    assert 'ProfileDeterminesIdentity' in source,'C52 completeness bridge must be explicit'
+    assert 'sensory_alone_is_not_a_sufficient_source_of_warrant' in source,'C48 exact sourcehood theorem missing'
+    assert 'sensory_only_basis_cannot_supply_disclosive_knowledge' in source,'C51 exact sensory-only theorem missing'
+
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     assert BEGIN in scope and END in scope
     rows=data['scope_rows'];signal_rows=data.get('signal_scope_rows',[]);numbers=[r['connection'] for r in rows];assert numbers==list(range(47,56)),numbers

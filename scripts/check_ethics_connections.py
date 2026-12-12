@@ -31,6 +31,22 @@ def table_caption(p):
     c=x.find(W+'tblPr/'+W+'tblCaption')
     return c.get(W+'val') if c is not None else None
 
+
+# Chapter Four 47-55 logical-strength regression guards.
+spec_text=(ROOT/'review/ethics-connections.json').read_text(encoding='utf-8')
+formal_47_55=(ROOT/'formal/ZZZZChapterFour47To55.lean').read_text(encoding='utf-8')
+for forbidden in [
+    'identityComplete',
+    'الحس من حيث هو حس ليس مصدرا للمعرفة ولا يمنح حق قبول اي حكم',
+    'العلوم التجريبية لا تستحق بموادها الحسية رتبة المعرفة الكاشفة',
+    'التعدد العددي لمراكز الحكم العقلية يقتضي مميزا قواميا داخلا في حد مركز الحكم نفسه'
+]:
+    assert forbidden not in spec_text + '\n' + formal_47_55,('regressed overclaim or circular definition',forbidden)
+assert 'الحس من حيث هو حس لا يكفي بذاته لمنح حق قبول حكم' in spec_text
+assert 'بموادها الحسية وحدها رتبة المعرفة الكاشفة' in spec_text
+assert 'اذا كان الملف القوامي مستوعبا لتمام ما يحدد هوية مركز الحكم' in spec_text
+assert 'ProfileDeterminesIdentity' in formal_47_55 and 'completeness_bridge_is_substantive' in formal_47_55
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
