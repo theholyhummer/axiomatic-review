@@ -26,6 +26,12 @@ def center(p):
  if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
  f.prop(pr,'bidi',val=1);f.prop(pr,'jc',val='center');f.prop(pr,'ind',left=0,right=0,firstLine=0);f.order(pr,f.PO)
 def edges(cell):return {E.QName(x).localname for x in cell.find(W+'tcPr/'+W+'tcBorders') if x.get(W+'val')=='single'}
+def enclosing_table_caption(p):
+ cur=p.getparent()
+ while cur is not None:
+  if cur.tag==W+'tbl':return f.cap(cur)
+  cur=cur.getparent()
+ return ''
 def run(root):
  b=root.find(W+'body')
  # Rebuild only the invisible Wasl carrier; never unwrap authored tables.
@@ -37,7 +43,10 @@ def run(root):
    assert len(ps)==1 and ps[0].get(P)
    b.insert(i,ps[0]);i+=1
   b.remove(t)
- start=idx(b,'18849105');end=idx(b,'5461C651');by={p.get(P):p for p in b if p.tag==W+'p' and p.get(P)}
+ start=idx(b,'18849105');end=idx(b,'5461C651')
+ by={p.get(P):p for p in b if p.tag==W+'p' and p.get(P)}
+ allby={p.get(P):p for p in b.iter(W+'p') if p.get(P)}
+ protected_early=[]
  changed=0
  for x in list(b)[start:end]:
   if x.tag==W+'tbl' and f.cap(x) not in ('QabliFitch','MainFitchContinuous'):continue
@@ -52,6 +61,17 @@ def run(root):
     if f.txt(p).strip():center(p)
  depth={};starts=set()
  for key,iv in MAP.items():
+  if key not in by:
+   p=allby.get(key)
+   assert p is not None,('missing Fitch anchor',key)
+   owner=enclosing_table_caption(p)
+   if owner=='EarlyFitchContinuous':
+    # This scope is owned by the later canonical early-Fitch repair stage.
+    # Do not unwrap or rebuild it here; doing so would make two generators
+    # compete for the same rails and can destroy protected division geometry.
+    protected_early.append(key)
+    continue
+   raise KeyError((key,owner))
   p=by[key];i=b.index(p);n=number(p);g=[]
   while i<len(b) and b[i].tag==W+'p' and number(b[i])==n and (key!='187A835F' or n<14):
    g.append(b[i]);i+=1;n+=1
@@ -87,7 +107,7 @@ def run(root):
    checked.add(k);assert len(cs)-1==depth[k]
    for j,c in enumerate(cs):assert edges(c)==(({'right'} if j<len(cs)-1 else set())|({'bottom'} if j==len(cs)-1 and k in starts else set()))
  assert checked==set(depth)
- return dict(centered_paragraphs=changed,extension_groups=len(groups),extension_scope_steps=len(depth),extension_assumption_rules=len(starts),extension_scope_depth=max(depth.values()),connection_end='5',scope_intervals=MAP,scope_depth_by_pid=depth,scope_start_pids=sorted(starts))
+ return dict(centered_paragraphs=changed,extension_groups=len(groups),extension_scope_steps=len(depth),extension_assumption_rules=len(starts),extension_scope_depth=max(depth.values(),default=0),connection_end='5',scope_intervals=MAP,scope_depth_by_pid=depth,scope_start_pids=sorted(starts),protected_early_scope_groups=sorted(protected_early),protected_early_scope_count=len(protected_early))
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
  with ZipFile(a.input) as z:
