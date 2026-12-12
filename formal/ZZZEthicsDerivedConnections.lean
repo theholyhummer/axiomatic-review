@@ -375,6 +375,86 @@ theorem active_source_partition_allows_two_actual_judgment_centers :
   change false ≠ true
   decide
 
+/-- The C50 witness is also realized inside the exact Proposition Zero
+judgment semantics, so the residual constitutive difference survives actual
+truth reports, intellectual exercise, mental presence, appearance, and the
+judging relation themselves. -/
+def SamplePriorClaim (tag : SampleJudgment) :
+    WaslFasl.ChapterOne.PropositionZero.Claim SampleJudgment := {
+  meaning := tag
+  form := .mentalComposite
+}
+
+def SamplePriorReport (tag : SampleJudgment) :
+    WaslFasl.ChapterOne.PropositionZero.Report SampleJudgment Unit := {
+  subject := SamplePriorClaim tag
+  content := .truth
+  respect := ()
+  polarity := .affirmation
+}
+
+def SamplePriorGrounds :
+    WaslFasl.ChapterOne.PropositionZero.Grounds SampleJudgment Unit := {
+  occurs := fun _ => True
+  taken := fun _ _ => True
+  present := fun _ _ => True
+  aptForJudgment := fun _ _ => True
+  conceivable := fun _ _ => True
+  takesSubject := by
+    intro j _
+    exact True.intro
+  disclosesSubject := by
+    intro q r _
+    exact ⟨True.intro, True.intro, True.intro⟩
+}
+
+def FullyRealizedPriorJudgment (tag : SampleJudgment) : Prop :=
+  let j := SamplePriorReport tag
+  WaslFasl.ChapterOne.PropositionZero.TruthJudgment SamplePriorGrounds j ∧
+  WaslFasl.ChapterOne.PropositionZero.UsesIntellect SamplePriorGrounds j ∧
+  WaslFasl.ChapterOne.PropositionZero.MentalPresence
+    SamplePriorGrounds j.subject j.respect ∧
+  WaslFasl.ChapterOne.PropositionZero.Appears
+    SamplePriorGrounds j.subject j.respect ∧
+  WaslFasl.ChapterOne.PropositionZero.JudgingRelation
+    SamplePriorGrounds j.subject j.content j.respect
+
+def SamplePriorReportBearer
+    (j : WaslFasl.ChapterOne.PropositionZero.Report SampleJudgment Unit) : Bool :=
+  SampleJudgmentBearer j.subject.meaning
+
+theorem each_sample_prior_report_realizes_full_judgment_semantics
+    (tag : SampleJudgment) :
+    FullyRealizedPriorJudgment tag := by
+  let j := SamplePriorReport tag
+  have truth :
+      WaslFasl.ChapterOne.PropositionZero.TruthJudgment SamplePriorGrounds j := by
+    exact ⟨True.intro, rfl⟩
+  have package :=
+    WaslFasl.ChapterOne.PropositionZero.truth_report_requires_rational_act_and_mental_presence
+      SamplePriorGrounds j truth
+  have relation :=
+    (WaslFasl.ChapterOne.PropositionZero.actual_judging_relation
+      SamplePriorGrounds j truth.1).2
+  exact ⟨truth, package.1, package.2.1, package.2.2, relation⟩
+
+theorem sample_prior_reports_have_distinct_actual_bearers :
+    SamplePriorReportBearer (SamplePriorReport .atFalse) ≠
+      SamplePriorReportBearer (SamplePriorReport .atTrue) := by
+  decide
+
+theorem full_prior_judgment_semantics_allows_active_constitutive_difference :
+    FullyRealizedPriorJudgment .atFalse ∧
+    FullyRealizedPriorJudgment .atTrue ∧
+    SamplePriorReportBearer (SamplePriorReport .atFalse) ≠
+      SamplePriorReportBearer (SamplePriorReport .atTrue) ∧
+    SampleSourceTheory.differentiates .constitutive false true := by
+  refine ⟨each_sample_prior_report_realizes_full_judgment_semantics .atFalse,
+    each_sample_prior_report_realizes_full_judgment_semantics .atTrue,
+    sample_prior_reports_have_distinct_actual_bearers, ?_⟩
+  change false ≠ true
+  decide
+
 theorem source_partition_with_external_and_primitive_eliminated_allows_two_centers :
     ∃ theory : SourceTheory Bool,
       ∃ a b : Bool,
@@ -1047,6 +1127,9 @@ end C54
 #print axioms C50.every_sample_center_bears_an_actual_judgment
 #print axioms C50.sample_actual_judgments_have_distinct_bearers
 #print axioms C50.active_source_partition_allows_two_actual_judgment_centers
+#print axioms C50.each_sample_prior_report_realizes_full_judgment_semantics
+#print axioms C50.sample_prior_reports_have_distinct_actual_bearers
+#print axioms C50.full_prior_judgment_semantics_allows_active_constitutive_difference
 #print axioms C50.shared_center_kind_allows_two_numerical_bearers
 #print axioms C50.source_partition_allows_individual_constitutive_difference
 #print axioms C50.no_constitutive_source_is_not_forced

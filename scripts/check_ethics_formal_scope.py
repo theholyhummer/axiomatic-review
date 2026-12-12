@@ -21,6 +21,8 @@ def main():
     assert 'constitutive_elimination_is_not_derivable_from_source_partition' in c50_source,'missing governing C50 countermodel theorem'
     assert 'active_source_partition_allows_two_actual_judgment_centers' in c50_source,'C50 countermodel must realize two actual judgment-bearing centers'
     assert 'sample_actual_judgments_have_distinct_bearers' in c50_source,'C50 countermodel must give the judgment structure an actual bearer difference'
+    assert 'full_prior_judgment_semantics_allows_active_constitutive_difference' in c50_source,'C50 countermodel must realize exact Proposition Zero judgment semantics before preserving bearer difference'
+    assert 'each_sample_prior_report_realizes_full_judgment_semantics' in c50_source,'C50 witness must satisfy TruthJudgment UsesIntellect MentalPresence Appears and JudgingRelation'
     c52_source=source.split('namespace C52',1)[1].split('end C52',1)[0]
     assert 'six_named_families_do_not_exhaust_arbitrary_source_space' in c52_source,'missing C52 source-exhaustiveness independence theorem'
     assert 'neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_source,'missing C52 system-completeness independence theorem'
