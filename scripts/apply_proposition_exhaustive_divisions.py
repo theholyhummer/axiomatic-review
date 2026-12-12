@@ -463,7 +463,13 @@ def main():
    assert len(existing_connectors)==manifest['formatted_count']+merges,(len(existing_connectors),manifest['formatted_count'],merges)
    ids={p.get(PID) for p in root.iter(W+'p') if p.get(PID)}
    needed={x['pid'] for x in manifest['formatted']}|{x['pid'] for x in manifest['skipped']}|{x['pid'] for x in manifest.get('nested_linear',[])}
-   assert not(needed-ids),('existing division manifest pid missing',sorted(needed-ids))
+   missing=needed-ids
+   if '2ADEE208' in missing:
+    proof_tables,_=chapter_tables(root)
+    rebound=any(unit==20 and any(x['n']==38 for x in rows(t)) for unit,t in proof_tables)
+    assert rebound,('stale proposition-20 guard could not be rebound by logical identity')
+    missing=missing-{'2ADEE208'}
+   assert not missing,('existing division manifest pid missing',sorted(missing))
    for t in existing_divisions:
     rr=t.findall(W+'tr');assert len(rr)==1
     cc=rr[0].findall(W+'tc');assert len(cc)==2
