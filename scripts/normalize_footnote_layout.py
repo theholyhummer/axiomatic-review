@@ -127,8 +127,14 @@ def preserve_normal(root,previous):
 def normalize_sections(root):
     rows=[]
     for s in root.iter(W+'sectPr'):
-        # Only numbered running-footer sections; leave both title pages intact.
-        if not any(f.get(R+'id')=='rIdRunningFooterPage' for f in s.findall(W+'footerReference')):continue
+        # Normalize only interior running-text sections.  During intermediate
+        # rebuild stages they may still reference the blank running footer;
+        # classic running headers distinguish them from the inner title page.
+        footer_ids={f.get(R+'id') for f in s.findall(W+'footerReference')}
+        header_ids={h.get(R+'id') for h in s.findall(W+'headerReference')}
+        interior=('rIdRunningFooterPage' in footer_ids or
+                  any((rid or '').startswith('rIdClassicHeader') for rid in header_ids))
+        if not interior:continue
         m=s.find(W+'pgMar');assert m is not None
         old=int(m.get(W+'bottom','720'));footer=int(m.get(W+'footer','288'))
         new=max(old,MIN_BOTTOM,footer+GAP)
