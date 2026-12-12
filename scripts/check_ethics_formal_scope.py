@@ -19,9 +19,13 @@ def main():
     c50_source=source.split('namespace C50',1)[1].split('end C50',1)[0]
     assert 'CenterConstitutionTheory' not in c50_source,'CenterConstitutionTheory must not return as a closure frame for C50'
     assert 'constitutive_elimination_is_not_derivable_from_source_partition' in c50_source,'missing governing C50 countermodel theorem'
+    assert 'active_source_partition_allows_two_actual_judgment_centers' in c50_source,'C50 countermodel must realize two actual judgment-bearing centers'
+    assert 'sample_actual_judgments_have_distinct_bearers' in c50_source,'C50 countermodel must give the judgment structure an actual bearer difference'
     c52_source=source.split('namespace C52',1)[1].split('end C52',1)[0]
     assert 'six_named_families_do_not_exhaust_arbitrary_source_space' in c52_source,'missing C52 source-exhaustiveness independence theorem'
     assert 'neutral_system_does_not_cover_arbitrary_normative_extensions' in c52_source,'missing C52 system-completeness independence theorem'
+    assert 'independent_normative_source_is_uncovered_and_derivationally_active' in c52_source,'C52 independence source must have an actual derivational effect'
+    assert 'every_named_source_realizes_a_neutral_premise' in c52_source,'C52 active source model must realize every named source family'
     blockers={int(x['connection']) for x in spec.get('proof_audit_blockers',[])}
     assert blockers=={49,50,51,52},blockers
     assert spec.get('foundation_mode')=='derived_connections_from_exact_prior_steps_no_chapter_postulates_with_open_claims_49_50_51_52'
@@ -44,7 +48,7 @@ def main():
     for row in data['scope_rows']:expected.update(all_ids(row))
     assert mapped==expected,(len(mapped),len(expected),sorted(expected-mapped)[:5])
     result={'status':'verified','connections':numbers,'scope_lines':len(lines),'mapped_para_ids':len(mapped),
-      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial, C50 is blocked by the individual constitutive differentiator countermodel, and C52 is partial beyond modeled SystemProof; the conditional center-constitution theory does not discharge its own constitutive-difference premise',
+      'declarations_checked':len(declared),'chapter_axioms':0,'semantic_basis':'original chapter claims remain governing: C49 and C51 are claim-level partial; C50 has a nonvacuous two-center model in which both centers actually bear judgment acts and the individual constitutive differentiator remains active; C52 has a nonvacuous independent normative source that actually derives objective ought outside the six named families; conditional closure frames do not discharge either root',
       'open_connections':{str(x['connection']):x['text'] for x in spec.get('proof_audit_blockers',[])},
       'doctrine_status':'two independent roots remain: C50 constitutive individuation and C52 source/system exhaustiveness; C49 and C51 are dependent claim-level partials; no conditional theorem is promoted to an unrestricted original claim'}
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
