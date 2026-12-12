@@ -15,6 +15,7 @@ on:
       - 'scripts/continuous_fitch.py'
       - 'scripts/apply_remaining_exhaustive_divisions.py'
       - 'scripts/check_remaining_exhaustive_divisions.py'
+      - 'scripts/check_first_twenty_wasl_divisions.py'
       - '.github/workflows/verify-division-geometry.yml'
   workflow_dispatch:
 permissions:
@@ -34,3 +35,4 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/check_division_geometry.py edits/r2-reviewed.docx --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json --remaining-report review/remaining-exhaustive-division-verification.json
+          python3 scripts/check_first_twenty_wasl_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --repo .

@@ -25,8 +25,8 @@ def main():
     assert p.get('nested_linear_count')==12,p.get('nested_linear_count')
     assert r['range']=='after-proposition-35-through-end-of-book',r['range']
     assert r['proof_tables']==511,r['proof_tables']
-    assert r['formatted_count']==119,r['formatted_count']
-    assert r['by_caption']=={'EarlyFitchContinuous':25,'WaslFitchThroughTen':15,'WaslFitchTenToTwenty':11,'ChapterTwoHalfFitch':18,'ObligationFitch':26,'WaslFitchTwentyToThirtyFive':24},r['by_caption']
+    assert r['formatted_count']==138,r['formatted_count']
+    assert r['by_caption']=={'EarlyFitchContinuous':38,'WaslFitchThroughTen':21,'WaslFitchTenToTwenty':11,'ChapterTwoHalfFitch':18,'ObligationFitch':26,'WaslFitchTwentyToThirtyFive':24},r['by_caption']
     expected_counts={str(n):v for n,v in enumerate([0,1,0,1,4,5,8,8,0,1,6,3,1,2,3,0,0,2,1,0,3,2,1,0,1,1,0,1,1,1,0,0,0,0,31,11])}
     assert p.get('proposition_counts')==expected_counts,p.get('proposition_counts')
     with ZipFile(a.word) as z:

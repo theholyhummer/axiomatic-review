@@ -25,6 +25,35 @@ MANUAL={
  '1021C73C':(46,47,48),
  '2DC8EE83':(7,10,None),
  '111F77C0':(25,27,28),
+ '09D68268':(34,35,36,True),
+ '40401937':(40,41,None,False),
+ '038E911D':(71,72,None,False),
+ '29690CEB':(88,89,None,False),
+ '46CD6717':(111,112,None,False),
+ '4EFFEDF4':(15,16,19,True),
+ '7224D9AA':(24,25,29,True),
+ '5BAB52B9':(73,74,None,False),
+ '62868829':(90,91,96,True),
+ '3003D06E':(108,109,None,False),
+ '25C6D5BB':(3,4,16,True),
+ '7836C8BB':(33,34,35,True),
+ '66258F13':(45,46,49,True),
+ '0E3AD3CE':(8,9,None,False),
+ '6765EC24':(10,11,14,True),
+ '2787DD6A':(37,38,39,False),
+ '54EBDEB2':(40,41,None,False),
+ '78C43245':(63,64,65,True),
+ '47A8A428':(99,100,None,False),
+ '55DBFD47':(106,107,None,False),
+ '5D270097':(111,112,None,False),
+ '5B8BE13F':(6,7,8,True),
+ '167BBCEE':(129,130,131,True),
+ '22032681':(134,135,136,False),
+ '0571D60A':(143,149,None,False),
+ '64E4F673':(146,147,148,True),
+ '03D1AA7E':(166,168,169,False),
+ '76BA15FA':(11,13,15,True),
+
 }
 def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
@@ -138,11 +167,18 @@ def synthesis(s):
 def structure(rs,pi):
  p=rs[pi];d=p['depth']
  if p['pid'] in MANUAL:
-  sa,sb,se=MANUAL[p['pid']];byn={x['n']:i for i,x in enumerate(rs)}
-  if sa not in byn or sb not in byn or (se is not None and se not in byn):return None
-  a,b=byn[sa],byn[sb];e=byn[se] if se is not None else len(rs)
-  if not(pi<a<b<e):return None
-  return {'kind':'manual_verified','a':a,'b':b,'e':e,'merge':se is not None}
+  spec=MANUAL[p['pid']]
+  sa,sb,se=spec[:3];merge=spec[3] if len(spec)>3 else se is not None
+  def after(step,start):
+   return next((i for i in range(start+1,len(rs)) if rs[i]['n']==step),None)
+  a=after(sa,pi)
+  if a is None:return None
+  b=after(sb,a)
+  if b is None:return None
+  e=after(se,b) if se is not None else len(rs)
+  if e is None or not(pi<a<b<e):return None
+  if any(x['depth']<d for x in rs[a:e]):return None
+  return {'kind':'manual_verified','a':a,'b':b,'e':e,'merge':merge}
  if not binary_lexical(p['text']):return None
  scope_end=len(rs)
  for j in range(pi+1,len(rs)):

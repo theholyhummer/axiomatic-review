@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/apply_remaining_exhaustive_divisions.py'
       - 'scripts/check_remaining_exhaustive_divisions.py'
+      - 'scripts/check_first_twenty_wasl_divisions.py'
       - '.github/workflows/apply-remaining-exhaustive-divisions.yml'
   workflow_dispatch:
 concurrency:
@@ -59,6 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/check_remaining_exhaustive_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --qabli-report review/qabli-exhaustive-division-verification.json --proposition-report review/proposition-exhaustive-division-verification.json
+          python3 scripts/check_first_twenty_wasl_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --repo .
           sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/remaining-exhaustive-word.sha256.txt
       - name: Render full Word to PDF
         shell: bash
