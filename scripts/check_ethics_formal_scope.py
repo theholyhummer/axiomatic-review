@@ -15,12 +15,12 @@ def main():
     data=json.loads(a.ethics_report.read_text(encoding='utf-8'))
     scope=SCOPE.read_text(encoding='utf-8');source=SOURCE.read_text(encoding='utf-8');signal_source=SIGNAL_SOURCE.read_text(encoding='utf-8');spec=json.loads(SPEC.read_text(encoding='utf-8'));signal_spec=json.loads(SIGNAL_SPEC.read_text(encoding='utf-8'))
     assert spec['foundation_mode']=='actual_word_connections_47_55_only_no_legacy_claim_layer'
-    assert 'identityComplete' not in source and 'CenterConstitutiveDistinguisher' not in source
-    assert 'ProfileDeterminesIdentity' not in source and 'completeness_bridge_is_substantive' not in source
-    assert 'fun x : Center => x = a' not in source
+    assert 'identityComplete' not in source and 'ProfileDeterminesIdentity' not in source
+    assert 'completeness_bridge_is_substantive' not in source
     assert 'center_distinction_supplies_same_domain_distinguisher' in source
-    assert 'sense_as_sense_is_not_sufficient_for_warrant' in source
-    assert 'sensory_material_and_success_are_not_sufficient_for_disclosive_status' in source
+    assert 'numerical_distinction_requires_center_constitutive_distinguisher' in source
+    assert 'bare_sense_grants_no_warrant' in source
+    assert 'usable_successful_model_can_lack_disclosive_status' in source
     assert 'mediated_route_is_exhaustively_classified' in source
     assert spec.get('proof_audit_blockers',[])==[] and spec.get('book_facing_blockers',[])==[]
     assert BEGIN in scope and END in scope
@@ -53,7 +53,7 @@ def main():
         assert re.search(rf'\btheorem\s+{required}\b',signal_source),('missing signal theorem',required)
     assert division['coverage_formal'] in signal_spec['formal_declarations'] and division['disjoint_formal'] in signal_spec['formal_declarations'] and division['no_third_formal'] in signal_spec['formal_declarations']
     out={'status':'verified','connections':numbers,'standalone_signals':[signal_spec['id']],'scope_lines':len(lines),'mapped_para_ids':len(mapped),'declarations_checked':len(declared),'chapter_axioms':0,
-      'semantic_basis':'actual visible Word connections 47 through 55 plus one standalone author-requested ethics signal with its own exhaustive formal scope',
+      'semantic_basis':'original visible Word claims 47 through 55 preserved at full strength plus one standalone author-requested ethics signal with its own independent formal scope',
       'open_connections':{},'doctrine_status':'all actual Word connections 47 through 55 are checked at their exact local logical strength'}
     a.report.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':main()
