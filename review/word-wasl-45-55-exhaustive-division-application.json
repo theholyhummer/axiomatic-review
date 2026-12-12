@@ -1,0 +1,220 @@
+{
+  "status": "applied_verified_ethics_root_exhaustive_divisions",
+  "range": "visible Word connections 45 through 55",
+  "boundary_source": "actual Word Heading3 connection titles and fixed paragraph anchors",
+  "requested_connections": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "present_connections": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "missing_requested_connections": [
+    55
+  ],
+  "root_division_count": 7,
+  "expected_by_connection": {
+    "45": 0,
+    "46": 0,
+    "47": 2,
+    "48": 1,
+    "49": 2,
+    "50": 0,
+    "51": 0,
+    "52": 1,
+    "53": 1,
+    "54": 0
+  },
+  "existing_root_divisions_stripped": 0,
+  "visible_text_and_paraids_preserved": true,
+  "root_captions": {
+    "outer": "EthicsRootExhaustiveDivision",
+    "connector": "EthicsRootDivisionConnector",
+    "branches": "EthicsRootDivisionBranches"
+  },
+  "records": [
+    {
+      "connection": 47,
+      "warrant_pids": [
+        "270BF31E"
+      ],
+      "split_pid": "270BF31E",
+      "branch1_pids": [
+        "63006FD4"
+      ],
+      "branch2_pids": [
+        "2A4A08B5"
+      ],
+      "common_pid": "3770E2A9",
+      "basis": "الحكم اللاحق إما يحقق ت٤ أو لا يحققه",
+      "warrant_texts": [
+        "١ الحكم اللاحق اما يحقق ت٤ او لا يحققه (م٥، ت٤)"
+      ],
+      "branch1_first_text": "٢ اذا حقق ت٤ فهو عين الحكم (ت٤، ١)",
+      "branch2_first_text": "٣ اذا لم يحقق ت٤ فهو زيادة حكمية (ت٥، ١)",
+      "common_text": "٤ تستوعب القسمة الاولى عين الحكم والزيادة الحكمية (١–٣)",
+      "max_branch_paragraphs": 1
+    },
+    {
+      "connection": 47,
+      "warrant_pids": [
+        "63120E6A"
+      ],
+      "split_pid": "63120E6A",
+      "branch1_pids": [
+        "61CD04B8"
+      ],
+      "branch2_pids": [
+        "624C06B1"
+      ],
+      "common_pid": "2482C3DE",
+      "basis": "الزيادة الحكمية إما يثبت لها ت٢ أو لا يثبت لها ت٢",
+      "warrant_texts": [
+        "٥ الزيادة الحكمية اما يثبت لها ت٢ او لا يثبت لها ت٢ (م٥، ت٢، ت٥)"
+      ],
+      "branch1_first_text": "٦ اذا ثبت لها ت٢ فهي زيادة سالمة (ت٦، ٥)",
+      "branch2_first_text": "٧ اذا لم يثبت لها ت٢ فهي زيادة غير سالمة (ت٧، ٥)",
+      "common_text": "٨ تستوعب القسمة الثانية كل زيادة حكمية في سالم وغير سالم (٥–٧)",
+      "max_branch_paragraphs": 1
+    },
+    {
+      "connection": 48,
+      "warrant_pids": [
+        "1BFA2DA9"
+      ],
+      "split_pid": "1BFA2DA9",
+      "branch1_pids": [
+        "10CF0DB2"
+      ],
+      "branch2_pids": [
+        "42F90264"
+      ],
+      "common_pid": "303C776D",
+      "basis": "الطريق الحسي إما يحقق ت٢ أو لا يحققه",
+      "warrant_texts": [
+        "١ كل طريق يستعمل الحس في اثبات ت٥ اما يحقق ت٢ او لا يحققه (م٦، ت٢، ت٥)"
+      ],
+      "branch1_first_text": "٢ اذا حقق ت٢ فهو طريق تابع (ت٢، ١)",
+      "branch2_first_text": "٣ اذا لم يحقق ت٢ فهو طريق غير تابع (ت٣، ١)",
+      "common_text": "٤ تنحصر طرق التقوية في تابع وغير تابع (١–٣)",
+      "max_branch_paragraphs": 1
+    },
+    {
+      "connection": 49,
+      "warrant_pids": [
+        "6E3E7C2F"
+      ],
+      "split_pid": "6E3E7C2F",
+      "branch1_pids": [
+        "5BFF84D4"
+      ],
+      "branch2_pids": [
+        "0CF48B11"
+      ],
+      "common_pid": "57BFB573",
+      "basis": "الطريق الفعلي إما يستعمل مقدمة وسيطة أو لا يستعملها",
+      "warrant_texts": [
+        "١ كل طريق فعلي اما يستعمل مقدمة وسيطة او لا يستعمل مقدمة وسيطة (م٦)"
+      ],
+      "branch1_first_text": "٢ اذا لم يستعمل مقدمة وسيطة تحقق ت١ (ت١، ١)",
+      "branch2_first_text": "٣ اذا استعمل مقدمة وسيطة تحقق ت٢ (ت٢، ١)",
+      "common_text": "٤ تنحصر القسمة الاولى في المباشر والمتوسط (١–٣)",
+      "max_branch_paragraphs": 1
+    },
+    {
+      "connection": 49,
+      "warrant_pids": [
+        "4B86E51A"
+      ],
+      "split_pid": "4B86E51A",
+      "branch1_pids": [
+        "48E89625"
+      ],
+      "branch2_pids": [
+        "67175E03",
+        "452747FB",
+        "329EB6F0",
+        "3B67A01B"
+      ],
+      "common_pid": "3388AF47",
+      "basis": "الطريق المتوسط إما تتحقق ت٣ في كل مقدماته العاملة أو لا تتحقق في كلها",
+      "warrant_texts": [
+        "٧ اما ان تتحقق ت٣ في كل مقدمة وسيطة عاملة او لا تتحقق في كلها (م٦، ت٣)"
+      ],
+      "branch1_first_text": "٨ اذا تحققت ت٣ في جميعها تحقق ت٥ (ت٥، ٧)",
+      "branch2_first_text": "٩ اذا لم تتحقق ت٣ في جميعها يثبت المحمول الكلي المقابل من غير استخراج شاهد زائد على مواد القاطع (م٦، ٧)",
+      "common_text": "١٣ تنحصر كل طريق متوسط في ت٥ او ت٦ او ت٧ (٨، ١١، ١٢)",
+      "max_branch_paragraphs": 4
+    },
+    {
+      "connection": 52,
+      "warrant_pids": [
+        "3B177EDE",
+        "3E8AF2DD",
+        "7FBFF498"
+      ],
+      "split_pid": "7FBFF498",
+      "branch1_pids": [
+        "691EDD11"
+      ],
+      "branch2_pids": [
+        "00269998"
+      ],
+      "common_pid": "0C08F308",
+      "basis": "كل اشتقاق للوجوب يكشف جسرا معياريا إما في مقدمة غير محايدة أو في قاعدة كاسرة",
+      "warrant_texts": [
+        "٢٦ وبما ان ت١ غير محايد فكل اشتقاق منته اليه يحمل كسرا في مقدمة او قاعدة (١، ٢٥)",
+        "٢٧ وهذا الشاهد هو الجسر المعياري بحسب ت٨ (ت٨، ٢٦)",
+        "٢٨ كل اشتقاق برهاني للوجوب الموضوعي يكشف جسرا معياريا داخل بنيته (ت١، ت٨، ٢٧)"
+      ],
+      "branch1_first_text": "٢٩ اذا كان الجسر كسر مقدمة فالمعيارية دخلت في مادة مستعملة قبل النتيجة (ت٧، ت٨)",
+      "branch2_first_text": "٣٠ اذا كان الجسر كسر قاعدة فالمعيارية دخلت في قاعدة انتقال حولت مدخلا محايدا الى مخرج غير محايد (ت٥، ت٧، ت٨)",
+      "common_text": "٣١ ولا يبقى فرع ثالث داخل ت٤ لان كل شاهد مستخرج من ٢٥ ورقة غير محايدة او تطبيق قاعدة كاسر (ت٤، ٢٥، ٢٩، ٣٠)",
+      "max_branch_paragraphs": 1
+    },
+    {
+      "connection": 53,
+      "warrant_pids": [
+        "5EB2EB33",
+        "38A09B28"
+      ],
+      "split_pid": "38A09B28",
+      "branch1_pids": [
+        "07DB8B62"
+      ],
+      "branch2_pids": [
+        "508809EC"
+      ],
+      "common_pid": "74A1006C",
+      "basis": "كل تحويل للحزمة الأداتية إلى الوجوب يحتاج كسر مقدمة أو كسر قاعدة",
+      "warrant_texts": [
+        "٣١ م٣ يثبت ان كل اشتقاق منته الى ت٨ يحتاج مقدمة غير محايدة او قاعدة كاسرة (م٣، ت٨)",
+        "٣٨ فينتفي فرض انتاج ت٨ من الحزمة الاداتية المحايدة وحدها (٣٢–٣٧)"
+      ],
+      "branch1_first_text": "٣٩ اذا اضيفت مقدمة معيارية خرجت الحزمة من ت٩ وصار موضع الالزام في تلك المقدمة (ت٩، م٣)",
+      "branch2_first_text": "٤٠ اذا اضيفت قاعدة تنقل من المواد الاداتية الى ت٨ خرجت الحزمة من ت٩ وصار موضع الالزام في القاعدة (ت٩، م٣)",
+      "common_text": "٤١ تنحصر طرق تحويل الترجيح الاداتي الى ت٨ في كسر مقدمة او كسر قاعدة بحسب م٣ (م٣، ٣٩، ٤٠)",
+      "max_branch_paragraphs": 1
+    }
+  ],
+  "input_sha256": "a9460805c042942f63bc02e6ba5d8f4e24c22c75948dd3e7986d78adfedae7d7",
+  "output_sha256": "034effa718e5a053e784c7223f922e48e6788d1d19ef3345d86cb7a9bb783858"
+}
