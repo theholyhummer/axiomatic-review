@@ -30,6 +30,18 @@ def sig(t):
 def pid_sig(t):
     return tuple(p.get(W14+"paraId") for p in t.iter(W+"p") if p.get(W14+"paraId"))
 
+def pid_text_map(t):
+    """Visible authored text keyed by stable paragraph identity."""
+    out={}
+    for p in t.iter(W+"p"):
+        k=p.get(W14+"paraId")
+        if not k:
+            continue
+        txt="".join(x.text or "" for x in p.iter(W+"t")).strip()
+        assert k not in out or out[k]==txt,(k,out.get(k),txt)
+        out[k]=txt
+    return out
+
 def replace_paragraph_content(template_p,current_p):
     """Keep baseline paragraph geometry/properties and current semantic content."""
     base_ppr=template_p.find(W+"pPr")
@@ -90,6 +102,8 @@ def main():
                 pidset_pool[frozenset(ps)].append(t)
         used=set();restored=0;exact=0;identity=0;protected_geometry=0;unmatched_current=[]
         current_tables=list(cr.iter(W+"tbl"))
+        protected_current_tables=[t for t in current_tables if has_protected_division_geometry(t)]
+        protected_current_maps=[(t,set(pid_sig(t)),pid_text_map(t)) for t in protected_current_tables]
         for t in current_tables:
             if has_protected_division_geometry(t):
                 ps=pid_sig(t)
@@ -125,29 +139,49 @@ def main():
             else:identity+=1
         unused=[t for t in baseline_tables if id(t) not in used]
         excluded=[]
+        superseded_by_protected_geometry=[]
         illegal_unused=[]
         for t in unused:
             ps=set(pid_sig(t))
             missing_from_cleanup=ps and ps.issubset(removed_para_ids)
             if missing_from_cleanup:
                 excluded.append(t)
+                continue
+            # A later exhaustive-division renderer may replace one authored
+            # linear Fitch table with a larger protected logical carrier.  We
+            # accept that replacement only when one protected current carrier
+            # contains every stable paraId of the baseline table and preserves
+            # the visible text at every one of those identities.  This is a
+            # precise supersession test, not a blanket allowance for unused
+            # baseline tables.
+            bmap=pid_text_map(t)
+            witnesses=[]
+            if ps and len(bmap)==len(ps):
+                for ct,cps,cmap in protected_current_maps:
+                    if ps.issubset(cps) and all(cmap.get(k)==v for k,v in bmap.items()):
+                        witnesses.append(ct)
+            if witnesses:
+                superseded_by_protected_geometry.append((t,witnesses))
             else:
                 illegal_unused.append(t)
-        expected_restored=len(baseline_tables)-len(excluded)
+        expected_accounted=len(baseline_tables)-len(excluded)
         diag={
           "restored":restored,"expected_restored":expected_restored,
           "exact":exact,"identity":identity,
           "baseline_tables":len(baseline_tables),"current_tables":len(current_tables),
           "excluded_baseline_tables":len(excluded),
           "excluded_pids":[pid_sig(t) for t in excluded],
+          "superseded_baseline_tables":len(superseded_by_protected_geometry),
+          "superseded_pids":[pid_sig(t) for t,_ in superseded_by_protected_geometry],
+          "supersession_witness_counts":[len(ws) for _,ws in superseded_by_protected_geometry],
           "illegal_unused_baseline":[{"pids":pid_sig(t),"sig":sig(t)[:8]} for t in illegal_unused],
           "unmatched_current_tables":len(unmatched_current),
         }
         diag["protected_logical_geometry_preserved"]=protected_geometry
         assert not illegal_unused,diag
         assert len(excluded)==1,diag
-        assert restored+protected_geometry==expected_restored,diag
-        assert len(used)==expected_restored,diag
+        assert restored+protected_geometry+len(superseded_by_protected_geometry)==expected_accounted,diag
+        assert len(used)+len(superseded_by_protected_geometry)==expected_accounted,diag
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
             if i==0:continue
@@ -167,6 +201,8 @@ def main():
     report={"status":"restored","authored_tables_restored":restored+protected_geometry,"exact_text_matches":exact,
             "identity_geometry_restores":identity,"current_text_preserved_in_identity_restores":True,
             "protected_logical_geometry_preserved":protected_geometry,
+            "baseline_tables_superseded_by_protected_geometry":len(superseded_by_protected_geometry),
+            "superseded_table_para_ids":[list(pid_sig(t)) for t,_ in superseded_by_protected_geometry],
             "baseline_tables":878,"baseline_tables_excluded_by_governing_chapter_cleanup":len(excluded),
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
             "unmatched_current_tables_preserved":len(unmatched_current),
