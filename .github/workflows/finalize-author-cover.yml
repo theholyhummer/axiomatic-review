@@ -302,6 +302,7 @@ jobs:
           python3 scripts/check_ethics_connections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/ethics-verification.json
           python3 scripts/apply_chapter_two_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-two-sections-verification.json
           python3 scripts/apply_chapter_one_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-one-sections-verification.json
+          python3 scripts/apply_chapter_zero_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-zero-sections-verification.json
           python3 scripts/audit_material_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/material-foundation-verification.json --fail-on-unproved
           python3 scripts/audit_starred_definition_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/starred-definition-foundation-verification.json --fail-on-unproved
           python3 scripts/check_final_prose_variation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/final-prose-variation-verification.json
@@ -344,7 +345,8 @@ jobs:
           assert normalized['inline_fitch_right_rails']>2500
           assert normalized['table_geometry_preserved']>900
           assert applied['hierarchy']['H1']==6
-          assert applied['hierarchy']['H2']==19
+          assert applied['hierarchy']['H2']==22
+          assert applied['chapter_zero_sections']['sections']==3
           assert applied['chapter_one_sections']['sections']==5
           assert applied['chapter_two_sections']['sections']==5
           assert applied['hierarchy']['H3']>=35,applied['hierarchy']
@@ -492,6 +494,7 @@ jobs:
           cp /tmp/final-book/word-openxml-repair.json review/word-openxml-repair.json
           cp /tmp/final-book/chapter-two-sections-verification.json review/chapter-two-sections-verification.json
           cp /tmp/final-book/chapter-one-sections-verification.json review/chapter-one-sections-verification.json
+          cp /tmp/final-book/chapter-zero-sections-verification.json review/chapter-zero-sections-verification.json
           cp /tmp/final-book/qabli-exhaustive-division-verification.json review/qabli-exhaustive-division-verification.json
           cp /tmp/final-book/proposition-exhaustive-division-verification.json review/proposition-exhaustive-division-verification.json
           cp /tmp/final-book/remaining-exhaustive-division-verification.json review/remaining-exhaustive-division-verification.json
@@ -528,7 +531,7 @@ jobs:
           # Some verification scripts refresh tracked audit files in place.
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
-          git add review/chapter-two-sections-verification.json review/chapter-one-sections-verification.json
+          git add review/chapter-two-sections-verification.json review/chapter-one-sections-verification.json review/chapter-zero-sections-verification.json
           git add -u
           if ! git diff --cached --quiet; then
             git commit -m "Finalize varied prose and Word audit"
