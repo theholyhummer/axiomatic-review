@@ -11,7 +11,7 @@ def group_ids(row):
       'proof':row['proof_pids'],'dialectic_and_guidance':row['objection_reply_pids']+row['clarification_pids']+row['note_pids']}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('ethics_report',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
-    data=json.loads(a.ethics_report.read_text(encoding='utf-8'));rows=data['scope_rows']
+    data=json.loads(a.ethics_report.read_text(encoding='utf-8'));rows=data['scope_rows'];signal_rows=data.get('signal_scope_rows',[])
     spec=json.loads((ROOT/'review/ethics-connections.json').read_text(encoding='utf-8'))
     numbers=[r['connection'] for r in rows];assert numbers==list(range(47,56)),numbers
     lines=[];seen=set();decls={}
@@ -22,12 +22,26 @@ def main():
         for kind,ids in groups.items():
             assert ids,(n,kind)
             lines.append(joined+'\t'+' '.join(ids)+'\t'+f'باب الأخلاق الوصل {n} — {kind}; actual Word scope 47-55; proved without chapter postulates')
+    assert len(signal_rows)==1 and signal_rows[0]['signal']=='religious-sourcehood',signal_rows
+    for row in signal_rows:
+        ids_head=[row['title_pid'],row['axiom_heading_pid'],row['definition_heading_pid'],row['proof_heading_pid'],row['objection_heading_pid']]
+        groups={
+          'headings_and_axiom':ids_head+row['axiom_pids'],
+          'definitions':row['definition_pids'],
+          'proof':row['proof_pids'],
+          'dialectic':row['objection_reply_pids']}
+        local=[x for ids in groups.values() for x in ids]
+        assert len(local)==len(set(local));assert not (seen&set(local));seen.update(local)
+        ds=row['formal_declarations'];assert ds;decls['signal:'+row['signal']]=ds;joined=' and '.join(ds)
+        for kind,ids in groups.items():
+            assert ids,(row['signal'],kind)
+            lines.append(joined+'\t'+' '.join(ids)+'\t'+f"باب الأخلاق إشارة {row['signal']} — {kind}; standalone proof from local definitions only; zero chapter postulates")
     old=SCOPE.read_text(encoding='utf-8')
     if BEGIN in old:
         pre=old.split(BEGIN,1)[0].rstrip();post=old.split(END,1)[1].lstrip('\n')
         new=pre+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'+post
     else:new=old.rstrip()+'\n'+BEGIN+'\n'+'\n'.join(lines)+'\n'+END+'\n'
     SCOPE.write_text(new,encoding='utf-8')
-    out={'status':'synced','connections':9,'connection_numbers':numbers,'scope_lines':len(lines),'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'declarations':decls}
+    out={'status':'synced','connections':9,'connection_numbers':numbers,'standalone_signals':['religious-sourcehood'],'scope_lines':len(lines),'mapped_para_ids':len(seen),'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],'declarations':decls}
     a.report.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':main()
