@@ -18,11 +18,11 @@ def main():
  ap.add_argument('word',type=Path)
  ap.add_argument('--apply-report',type=Path,required=True)
  ap.add_argument('--out',type=Path,required=True)
+ ap.add_argument('--require-signal',action='store_true')
  a=ap.parse_args()
  ar=json.loads(a.apply_report.read_text(encoding='utf-8'))
  assert ar['status']=='applied_verified_ethics_root_exhaustive_divisions'
  assert ar['missing_requested_connections']==[]
- assert ar.get('standalone_signal_divisions',0)==0 and ar.get('standalone_signal_connectors',0)==0,ar
  with ZipFile(a.word) as z:
   assert z.testzip() is None
   root=E.fromstring(z.read('word/document.xml'),E.XMLParser(huge_tree=True))
@@ -36,7 +36,8 @@ def main():
  assert not any(cap(t)=='EthicsRootExhaustiveDivision' for t in root.iter(W+'tbl'))
  sig_div=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalExhaustiveDivision')
  sig_conn=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalDivisionConnector')
- assert (sig_div,sig_conn)==(0,0),(sig_div,sig_conn)
+ assert (sig_div,sig_conn)==(ar.get('standalone_signal_divisions',0),ar.get('standalone_signal_connectors',0)),(sig_div,sig_conn,ar)
+ if a.require_signal:assert (sig_div,sig_conn)==(1,2),(sig_div,sig_conn)
  out={
   'status':'verified_word_connections_45_through_55',
   'boundary_source':'actual Word Heading3 connection titles',
@@ -44,9 +45,9 @@ def main():
   'available_word_connections':available,
   'missing_requested_connections':[],
   'new_ethics_root_divisions':0,
-  'standalone_signal_divisions':0,
-  'standalone_signal_connectors':0,
-  'policy':'connection roots remain unsplit and canonical Word contains no standalone ethics signal',
+  'standalone_signal_divisions':sig_div,
+  'standalone_signal_connectors':sig_conn,
+  'policy':'connection roots remain unsplit; strict mode requires the standalone ethics signal division and its two connectors',
   'word_sha256':hashlib.sha256(a.word.read_bytes()).hexdigest(),
  }
  a.out.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

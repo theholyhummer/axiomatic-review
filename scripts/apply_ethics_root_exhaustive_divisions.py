@@ -32,7 +32,6 @@ def main():
  assert all(n in nums for n in range(45,56)),nums
  sig_div=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalExhaustiveDivision')
  sig_conn=sum(1 for t in root.iter(W+'tbl') if cap(t)=='EthicsSignalDivisionConnector')
- assert (sig_div,sig_conn)==(0,0),(sig_div,sig_conn)
  out={
   'status':'applied_verified_ethics_root_exhaustive_divisions',
   'range':'visible Word connections 45 through 55',
@@ -40,9 +39,9 @@ def main():
   'present_connections':list(range(45,56)),
   'missing_requested_connections':[],
   'root_division_count':0,
-  'standalone_signal_divisions':0,
-  'standalone_signal_connectors':0,
-  'policy':'connection roots remain unsplit and canonical Word contains no standalone ethics signal',
+  'standalone_signal_divisions':sig_div,
+  'standalone_signal_connectors':sig_conn,
+  'policy':'connection roots remain unsplit; standalone ethics signal divisions are preserved and reported for the strict final gate',
   'visible_text_and_paraids_preserved':True,
   'input_sha256':hashlib.sha256(a.input.read_bytes()).hexdigest(),
   'output_sha256':hashlib.sha256(a.output.read_bytes()).hexdigest(),
