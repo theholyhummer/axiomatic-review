@@ -124,6 +124,16 @@ def sub(p,n,**a): return E.SubElement(p,W+n,{W+k:str(v) for k,v in a.items()})
 def txt(x): return ''.join((n.text or '') for n in x.iter() if n.tag in (W+'t',M+'t'))
 def cap(t):
  x=t.find(W+'tblPr/'+W+'tblCaption'); return x.get(W+'val','') if x is not None else ''
+CONTINUATION_GEOMETRY_CAPS=('ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof')
+def owned_by_target_table(t):
+ p=t.getparent()
+ while p is not None:
+  if p.tag==W+'tbl' and cap(p) in TARGET_CAPS:return True
+  p=p.getparent()
+ return False
+def unmanaged_continuation_geometry(root):
+ return {name:sum(1 for t in root.iter(W+'tbl') if cap(t)==name and not owned_by_target_table(t))
+         for name in CONTINUATION_GEOMETRY_CAPS}
 def norm(s):
  s=''.join(ch for ch in unicodedata.normalize('NFD',s) if unicodedata.category(ch)!='Mn')
  return s.translate(str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ؤ':'و','ئ':'ي'}))
@@ -373,7 +383,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);ap.add_argument('--proposition-report',type=Path,required=True);a=ap.parse_args()
  SKIP_PIDS={x['pid'] for x in json.loads(a.proposition_report.read_text(encoding='utf-8'))['formatted']}
  with ZipFile(a.input) as z:
-  root=E.fromstring(z.read('word/document.xml'));empty_shells=strip_empty_fitch_shells(root);before=signature(root);restored=strip_existing(root);tables=target_tables(root);report={'range':'after-proposition-35-through-end-of-book','proof_tables':len(tables),'empty_fitch_shells_removed':empty_shells,'empty_fitch_shell_rows_removed':sum(x['rows'] for x in empty_shells),'existing_divisions_stripped':restored,'formatted':[],'skipped':[]}
+  root=E.fromstring(z.read('word/document.xml'));empty_shells=strip_empty_fitch_shells(root);before=signature(root);unmanaged_before=unmanaged_continuation_geometry(root);restored=strip_existing(root);tables=target_tables(root);report={'range':'after-proposition-35-through-end-of-book','proof_tables':len(tables),'empty_fitch_shells_removed':empty_shells,'empty_fitch_shell_rows_removed':sum(x['rows'] for x in empty_shells),'existing_divisions_stripped':restored,'preserved_unmanaged_continuation_geometry':unmanaged_before,'formatted':[],'skipped':[]}
   for section,t in tables:
    rs=rows(t);tw=t.find(W+'tblPr/'+W+'tblW');width=int(tw.get(W+'w')) if tw is not None and (tw.get(W+'w') or '').isdigit() else 9000;cursor=0
    while True:
@@ -409,6 +419,8 @@ def main():
     if rr['n'] is not None and rr['pid'] not in formatted_pids and rr['pid'] not in SKIP_PIDS and rr['pid'] not in FORCE_LINEAR_PIDS and explicit_candidate(rr):
      nested.append({'pid':rr['pid'],'step':rr['n'],'reason':'nested_inside_half_page_branch_kept_linear','text':rr['text']})
   report['nested_linear']=nested;report['nested_linear_count']=len(nested)
+  unmanaged_after=unmanaged_continuation_geometry(root)
+  if unmanaged_after!=unmanaged_before:raise AssertionError(('unmanaged continuation geometry changed',unmanaged_before,unmanaged_after))
   if signature(root)!=before:raise AssertionError('visible text or paraId order changed')
   xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
   with ZipFile(a.output,'w') as out:
