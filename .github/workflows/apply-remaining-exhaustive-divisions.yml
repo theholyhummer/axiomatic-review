@@ -10,6 +10,7 @@ on:
       - 'scripts/check_wasl_15_30_divisions.py'
       - 'scripts/audit_wasl_30_35_divisions.py'
       - 'scripts/check_wasl_30_35_divisions.py'
+      - 'scripts/check_word_wasl_30_45_divisions.py'
       - 'scripts/check_division_render_safety.py'
       - '.github/workflows/apply-remaining-exhaustive-divisions.yml'
   workflow_dispatch:
@@ -36,7 +37,7 @@ jobs:
           echo "SOURCE_RENDERER_BLOB=$(git rev-parse HEAD:scripts/apply_remaining_exhaustive_divisions.py)" >> "$GITHUB_ENV"
           echo "SOURCE_AGENTS_BLOB=$(git rev-parse HEAD:AGENTS.md)" >> "$GITHUB_ENV"
       - name: Check generator syntax
-        run: python3 -m py_compile scripts/apply_remaining_exhaustive_divisions.py scripts/check_remaining_exhaustive_divisions.py scripts/check_first_twenty_wasl_divisions.py scripts/check_wasl_15_30_divisions.py scripts/audit_wasl_30_35_divisions.py scripts/check_wasl_30_35_divisions.py scripts/check_division_render_safety.py
+        run: python3 -m py_compile scripts/apply_remaining_exhaustive_divisions.py scripts/check_remaining_exhaustive_divisions.py scripts/check_first_twenty_wasl_divisions.py scripts/check_wasl_15_30_divisions.py scripts/audit_wasl_30_35_divisions.py scripts/check_wasl_30_35_divisions.py scripts/check_word_wasl_30_45_divisions.py scripts/check_division_render_safety.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -69,6 +70,7 @@ jobs:
           python3 scripts/check_wasl_15_30_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --out review/wasl-15-30-exhaustive-division-verification.json --repo .
           python3 scripts/audit_wasl_30_35_divisions.py edits/r2-reviewed.docx --out review/wasl-30-35-division-audit.json
           python3 scripts/check_wasl_30_35_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --out review/wasl-30-35-exhaustive-division-verification.json --repo .
+          python3 scripts/check_word_wasl_30_45_divisions.py edits/r2-reviewed.docx --report review/remaining-exhaustive-division-verification.json --out review/word-wasl-30-45-exhaustive-division-verification.json
           sha256sum edits/r2-reviewed.docx | awk '{print $1}' > review/remaining-exhaustive-word.sha256.txt
       - name: Render full Word to PDF
         shell: bash
@@ -89,7 +91,7 @@ jobs:
           test "$(git rev-parse origin/main:AGENTS.md)" = "$SOURCE_AGENTS_BLOB" || { echo 'AGENTS changed after source freeze'; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add edits/r2-reviewed.docx formal/verification.txt review/remaining-exhaustive-division-verification.json review/remaining-exhaustive-word.sha256.txt review/wasl-15-30-exhaustive-division-verification.json review/wasl-30-35-division-audit.json review/wasl-30-35-exhaustive-division-verification.json review/division-render-safety-verification.json
+          git add edits/r2-reviewed.docx formal/verification.txt review/remaining-exhaustive-division-verification.json review/remaining-exhaustive-word.sha256.txt review/wasl-15-30-exhaustive-division-verification.json review/wasl-30-35-division-audit.json review/wasl-30-35-exhaustive-division-verification.json review/word-wasl-30-45-exhaustive-division-verification.json review/division-render-safety-verification.json
           if ! git diff --cached --quiet; then
             git commit -m "[division-layout] Apply verified divisions after proposition 35 through end of book"
             if test "$(git rev-parse origin/main)" != "$SOURCE_SHA"; then git rebase origin/main; fi
@@ -106,6 +108,7 @@ jobs:
             review/wasl-15-30-exhaustive-division-verification.json
             review/wasl-30-35-division-audit.json
             review/wasl-30-35-exhaustive-division-verification.json
+            review/word-wasl-30-45-exhaustive-division-verification.json
             review/division-render-safety-verification.json
             review/remaining-exhaustive-render/
           if-no-files-found: warn
