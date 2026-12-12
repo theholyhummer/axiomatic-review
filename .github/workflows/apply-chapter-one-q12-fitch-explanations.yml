@@ -29,7 +29,7 @@ permissions:
   contents: write
 jobs:
   apply:
-    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[wasl10-format]')
+    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[wasl10-format]') && !contains(github.event.head_commit.message, '[ethics-final]') && !contains(github.event.head_commit.message, 'Finalize varied prose and Word audit') && !contains(github.event.head_commit.message, 'Apply continuous open Fitch rails through proposition 24')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
