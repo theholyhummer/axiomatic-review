@@ -119,7 +119,7 @@ def main():
         for x in list(body)[si+1:ei]:body.remove(x)
         used={p.get(P) for p in root.iter(W+'p') if p.get(P)}|{p.get(P) for p in fnroot.iter(W+'p') if p.get(P)}
         sec=body.find(W+'sectPr');pg=sec.find(W+'pgSz');mar=sec.find(W+'pgMar');width=int(pg.get(W+'w'))-int(mar.get(W+'left'))-int(mar.get(W+'right'))
-        records=[];scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
+        records=[];scope_rows=[];obligation_records=[];obligation_scope_rows=[];footnote_records=[];tot={'steps':0,'materials':0,'definitions':0,'objections':0,'claims':0,'fitch_rows':0,'fitch_tables':0}
         next_note=32000
         def add(key,text,style='Normal'):
             p=paragraph(text,stable_pid(key,used),style);body.insert(body.index(terminal),p);return p
@@ -141,6 +141,39 @@ def main():
                         if int(ft.get('paragraph',0))==pi:note(p,f'{prefix}:{g["id"]}:{pi}:{fi}',ft['text'])
                 out.append({'id':g['id'],'title':g['title'],'heading_pid':pid(h),'paragraph_pids':[pid(p) for p in ps]})
             return out
+        def render_obligation(ob):
+            n=ob['number'];prefix=f'ethics:o{n}'
+            hp=add(prefix+':unit',f"الإلزام {ar(n)}",'Heading3')
+            tp=add(prefix+':title',ob['title'],'Heading3')
+            ah=add(prefix+':materials:h',ob.get('materials_heading','المقدمات'),'Normal')
+            apids=[pid(add(f'{prefix}:material:{i}',m)) for i,m in enumerate(ob['materials'],1)]
+            dh=add(prefix+':definitions:h',ob.get('definitions_heading','التعريفات'),'Normal')
+            dpids=[pid(add(f'{prefix}:d:{i}',d)) for i,d in enumerate(ob['definitions'],1)]
+            ph=add(prefix+':proof:h','البرهان','Normal')
+            proof_ps=[];ppids=[]
+            for row in ob['proof']:
+                p=add(f'{prefix}:proof:{row["n"]}',f"{ar(row['n'])} {row['text']}")
+                proof_ps.append(p);ppids.append(pid(p))
+            rails,tables=build_fitch(body,proof_ps,[tuple(x) for x in ob.get('fitch_scopes',[])],width)
+            oh=add(prefix+':objections:h','ملحق اعتراضات','Normal')
+            opids=[]
+            for i,o in enumerate(ob['objections'],1):
+                objection=add(f'{prefix}:objection:{i}',f"اعتراض {o['label']}: {o['text']}")
+                reply=add(f'{prefix}:reply:{i}',f"الجواب: {o['reply']}")
+                early.weight(objection,False);early.weight(reply,False)
+                opids.extend([pid(objection),pid(reply)])
+            obligation_scope_rows.append({'obligation':n,'unit_pid':pid(hp),'title_pid':pid(tp),
+                'prelude_heading_pid':None,'prelude_pids':[],'claims_heading_pid':None,'claim_pids':[],
+                'material_heading_pid':pid(ah),'material_pids':apids,'definition_heading_pid':pid(dh),'definition_pids':dpids,
+                'proof_heading_pid':pid(ph),'proof_pids':ppids,'objection_heading_pid':pid(oh),'objection_reply_pids':opids,
+                'clarification_heading_pid':None,'clarification_pids':[],'notes_heading_pid':None,'note_pids':[],
+                'guidance':[],'formal_declarations':ob['formal_declarations']})
+            obligation_records.append({'obligation':n,'after_connection':ob['after_connection'],'status':ob['status'],
+                'proof_steps':len(ob['proof']),'materials':len(ob['materials']),'definitions':len(ob['definitions']),
+                'objections':len(ob['objections']),'fitch_scopes':ob.get('fitch_scopes',[]),'fitch_rows':rails,'fitch_tables':tables})
+            tot['steps']+=len(ob['proof']);tot['materials']+=len(ob['materials']);tot['definitions']+=len(ob['definitions'])
+            tot['objections']+=len(ob['objections']);tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+
         intro_title=spec.get('chapter_intro_title')
         intro_paras=spec.get('chapter_intro_paras',[])
         assert intro_title=='تمهيد باب الاخلاق',('unexpected ethics prelude title',intro_title)
@@ -204,6 +237,8 @@ def main():
                     'guidance_items':len(conn.get('guidance_items',[])),
                     'fitch_scopes':conn['fitch_scopes'],'fitch_rows':rails,'fitch_tables':tables})
                 tot['steps']+=len(conn['proof']);tot['materials']+=len(conn['materials']);tot['definitions']+=len(conn['definitions']);tot['objections']+=len(conn['objections']);tot['claims']+=len(conn.get('preserved_claims',[]));tot['fitch_rows']+=rails;tot['fitch_tables']+=tables
+                for ob in [x for x in spec.get('dialectical_obligations',[]) if int(x.get('after_connection',-1))==n]:
+                    render_obligation(ob)
         chapter_sections=chapter_four_sections.apply(body)
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         fnxml=E.tostring(fnroot,encoding='UTF-8',xml_declaration=True,standalone=True)
@@ -216,6 +251,7 @@ def main():
     result={'status':'applied_ethics_derived_connections','connections':[x['connection'] for x in records],'connection_count':len(records),
       'chapter_axiom_pids':chapter_axiom_pids,'chapter_axioms':0,'foundation_mode':spec['foundation_mode'],
       'proof_steps':tot['steps'],'materials':tot['materials'],'definitions':tot['definitions'],'objections':tot['objections'],'preserved_claims':tot['claims'],
+      'dialectical_obligations':obligation_records,'obligation_scope_rows':obligation_scope_rows,
       'fitch_rows':tot['fitch_rows'],'fitch_tables':tot['fitch_tables'],'records':records,'scope_rows':scope_rows,
       'chapter_intro_title':spec.get('chapter_intro_title'),'chapter_intro_paragraphs':len(spec.get('chapter_intro_paras',[])),'chapter_intro_merged_old_and_new':True,
       'chapter_sections':chapter_sections,'chapter_theses':len(spec.get('chapter_theses',[])),'chapter_guidance':chapter_guidance,
