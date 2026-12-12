@@ -126,7 +126,7 @@ def note_paragraph(para_id,nid,text):
 def semantic_text_snapshot(root):
     return [(pid(p),txt(p)) for p in root.iter(qw('p')) if pid(p)]
 
-def patch(path:Path,report_path:Path|None=None):
+def patch(path:Path,report_path:Path|None=None,preserve_existing_text:bool=False):
     data=json.loads(MANIFEST.read_text(encoding='utf-8'))
     with ZipFile(path) as z:
         docraw=z.read(DOC);fnraw=z.read(FN)
@@ -139,12 +139,20 @@ def patch(path:Path,report_path:Path|None=None):
     for s in data['sections']:
         sid=s['id']
         if sid in before:
-            if txt(before[sid])!=s['title']:raise ValueError(f'existing section mismatch {sid}')
+            if not preserve_existing_text and txt(before[sid])!=s['title']:
+                raise ValueError(f'existing section mismatch {sid}')
+            if preserve_existing_text and not txt(before[sid]).strip():
+                raise ValueError(f'empty existing section heading {sid}')
             normalize_explanatory_heading(before[sid])
             for i,t in enumerate(s['paras'],1):
                 bid=f'{int(sid,16)+i:08X}'
                 bp=before.get(bid)
-                if bp is None or txt(bp)!=t:raise ValueError(f'existing explanatory body mismatch {bid}')
+                if bp is None:
+                    raise ValueError(f'missing existing explanatory body {bid}')
+                if not preserve_existing_text and txt(bp)!=t:
+                    raise ValueError(f'existing explanatory body mismatch {bid}')
+                if preserve_existing_text and not txt(bp).strip():
+                    raise ValueError(f'empty existing explanatory body {bid}')
                 normalize_explanatory_body(bp)
             continue
         anchor=before.get(s['before'])
@@ -188,7 +196,10 @@ def patch(path:Path,report_path:Path|None=None):
     missing=expected_ids-set(after)
     if missing:raise ValueError(f'missing added paragraphs {sorted(missing)}')
     for s in data['sections']:
-        if txt(after[s['id']])!=s['title']:raise ValueError('section title mismatch')
+        if not preserve_existing_text and txt(after[s['id']])!=s['title']:
+            raise ValueError('section title mismatch')
+        if preserve_existing_text and not txt(after[s['id']]).strip():
+            raise ValueError('empty section title')
         ppr=after[s['id']].find(qw('pPr'))
         if ppr.find(qw('pStyle')).get(qw('val'))!='Heading3':raise ValueError('section heading style')
         if ppr.find(qw('jc')).get(qw('val'))!='center':raise ValueError('section heading alignment')
@@ -203,7 +214,10 @@ def patch(path:Path,report_path:Path|None=None):
         for i,t in enumerate(s['paras'],1):
             bid=f'{int(s["id"],16)+i:08X}'
             bp=after[bid]
-            if txt(bp)!=t:raise ValueError(f'explanatory body mismatch {bid}')
+            if not preserve_existing_text and txt(bp)!=t:
+                raise ValueError(f'explanatory body mismatch {bid}')
+            if preserve_existing_text and not txt(bp).strip():
+                raise ValueError(f'empty explanatory body {bid}')
             ppr=bp.find(qw('pPr'))
             if ppr.find(qw('pStyle')).get(qw('val'))!='Normal':raise ValueError('explanatory body style')
             for r in bp.iter(qw('r')):
@@ -250,7 +264,8 @@ def patch(path:Path,report_path:Path|None=None):
       'math_preserved':True,
       'headings':'Heading3 centered RTL explicit bold',
       'explanatory_body':'Normal RTL explicit regular weight',
-      'footnotes':'native OOXML RTL'
+      'footnotes':'native OOXML RTL',
+      'text_policy':'preserve_existing_cleaned_text' if preserve_existing_text else 'manifest_exact'
     }
     if report_path:
         report_path.parent.mkdir(parents=True,exist_ok=True)
@@ -259,6 +274,11 @@ def patch(path:Path,report_path:Path|None=None):
     return report
 
 if __name__=='__main__':
-    path=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'edits/r2-reviewed.docx'
-    report=Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/'review/chapter-one-q2-q12-explanations-verification.json'
-    patch(path,report)
+    import argparse
+    ap=argparse.ArgumentParser()
+    ap.add_argument('docx',type=Path,nargs='?',default=ROOT/'edits/r2-reviewed.docx')
+    ap.add_argument('report',type=Path,nargs='?',default=ROOT/'review/chapter-one-q2-q12-explanations-verification.json')
+    ap.add_argument('--preserve-existing-text',action='store_true',
+                    help='when generated explanatory IDs already exist keep their current cleaned prose and normalize only structure and typography')
+    ns=ap.parse_args()
+    patch(ns.docx,ns.report,preserve_existing_text=ns.preserve_existing_text)
