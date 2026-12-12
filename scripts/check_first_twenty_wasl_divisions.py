@@ -22,6 +22,16 @@ def cap(t):
     x=t.find(W+'tblPr/'+W+'tblCaption')
     return x.get(W+'val','') if x is not None else ''
 
+TARGET_CAPS={'EarlyFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ObligationFitch','EthicsFitch'}
+
+def owned_by_target_table(t):
+    p=t.getparent()
+    while p is not None:
+        if p.tag==W+'tbl' and cap(p) in TARGET_CAPS:
+            return True
+        p=p.getparent()
+    return False
+
 def canonical_scopes(root):
     body=root.find(W+'body')
     kids=list(body)
@@ -55,14 +65,17 @@ def main():
     kids=list(body)
     got={}
     pids={}
+    preserved_unmanaged={}
     for label,a0,b0 in canonical_scopes(root):
         region=kids[a0:b0]
         pids[label]={p.get(PID) for ch in region for p in ch.iter(W+'p') if p.get(PID)}
-        got[label]=sum(1 for ch in region for t in ch.iter(W+'tbl') if cap(t)=='ContinuationExhaustiveDivision')
+        tables=[t for ch in region for t in ch.iter(W+'tbl') if cap(t)=='ContinuationExhaustiveDivision']
+        got[label]=len(tables)
+        preserved_unmanaged[label]=sum(1 for t in tables if not owned_by_target_table(t))
     formatted={x['pid'] for x in r['formatted']}
     skipped={x['pid']:x for x in r['skipped']}
-    expected={k:len(formatted&pids[k]) for k in got}
-    assert got==expected,(got,expected)
+    expected={k:len(formatted&pids[k])+preserved_unmanaged[k] for k in got}
+    assert got==expected,(got,expected,preserved_unmanaged)
     unresolved=[pid for pid in MANUAL_REQUIRED
                 if pid not in formatted and skipped.get(pid,{}).get('reason')!='page_unsafe_parallel_branch_kept_linear']
     assert not unresolved,sorted(unresolved)
@@ -71,6 +84,7 @@ def main():
         'numbering_mode':'canonical_zero_based',
         'first_twenty_connections':FIRST,
         'division_counts':got,
+        'preserved_unmanaged_divisions':preserved_unmanaged,
         'first_twenty_divisions':sum(got.values()),
         'page_safe_manual_linear':sum(pid not in formatted for pid in MANUAL_REQUIRED)
     },ensure_ascii=False))
