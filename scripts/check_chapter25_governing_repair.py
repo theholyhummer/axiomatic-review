@@ -48,7 +48,7 @@ def check(path=ROOT/"edits/r2-reviewed.docx",mapping_path=None,application_path=
         if item["kind"]!="chapter25_objection_material_reply":
             continue
         original=(source[n].get("text") or "").strip()
-        head=objection_head(original)
+        head=direct_style_cleanup(objection_head(original))
         current=txt(by[item["para_id"]])
         assert current.startswith(head),(n,head,current[:180])
         assert "الجواب:" in current,(n,current[:180])
