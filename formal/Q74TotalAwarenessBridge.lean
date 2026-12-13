@@ -289,15 +289,18 @@ theorem awareness_target_is_never_one (r : AwarenessRule) :
   | collect =>
       intro h
       change 2 = 1 at h
-      exact Nat.noConfusion h
+      have h' : 1 = 0 := Nat.succ.inj h
+      exact Nat.succ_ne_zero 0 h'
   | specify =>
       intro h
       change 3 = 1 at h
-      exact Nat.noConfusion h
+      have h' : 2 = 0 := Nat.succ.inj h
+      exact Nat.succ_ne_zero 1 h'
   | qualify =>
       intro h
       change 4 = 1 at h
-      exact Nat.noConfusion h
+      have h' : 3 = 0 := Nat.succ.inj h
+      exact Nat.succ_ne_zero 2 h'
 
 theorem awareness_occurrence_one_is_root :
     ActualFieldRoot awarenessActual awarenessSources awarenessTarget 1 := by
