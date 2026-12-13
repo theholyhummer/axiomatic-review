@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'formal/Q7Q74FullClosure.lean'
+      - 'formal/Q74TotalAwarenessBridge.lean'
       - 'review/q7-q74-full-closure.json'
       - 'review/q7-q74-full-closure.md'
       - 'scripts/apply_q7_q74_full_closure.py'

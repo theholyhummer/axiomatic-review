@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'formal/Q9ActualDomainClosure.lean'
+      - 'formal/Q74TotalAwarenessBridge.lean'
       - 'review/q9-final-candidates.json'
       - 'review/q9-final-resolution.md'
       - 'scripts/apply_q9_final.py'
