@@ -24,13 +24,15 @@ LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').rea
 LEGACY_PRELIMINARY=LEGACY_NUMBERING['series']['preliminary']
 
 def canonical_legacy_preliminary(value):
+    digits=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
     for old,new in LEGACY_PRELIMINARY.items():
         if not old.startswith('-'):
             continue
-        n=abs(int(old))
-        arabic=str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
-        replacement=str(new).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
-        value=re.sub(rf'قبلي\\s+(?:ناقص\\s*(?:{n}|{arabic})|{re.escape(old)})',f'قبلي {replacement}',value)
+        n=str(abs(int(old)))
+        ar_n=n.translate(digits)
+        replacement=str(new).translate(digits)
+        for token in (f'قبلي ناقص {n}',f'قبلي ناقص {ar_n}',f'قبلي {old}'):
+            value=value.replace(token,f'قبلي {replacement}')
     return value
 
 def cleanup_projection(value):
