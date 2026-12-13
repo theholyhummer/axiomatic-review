@@ -200,4 +200,77 @@ theorem actual_field_root_compatible_with_inactive_incoming_rule :
 #print axioms baseless_actual_field_fails_exactness
 #print axioms actual_field_root_compatible_with_inactive_incoming_rule
 
+
+/-- The exact field supplies the entire joint derivation in the active
+network, including every input of each used rule. -/
+theorem actual_field_exactness_iff_full_active_derivation
+    {Node Rule : Type} (actual : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) {item : Node} :
+    ActualFieldExactness actual source target item ↔
+      JointDerivation (ActualFieldRoot actual source target)
+        (fun r : ActiveRule actual source target => source r.val)
+        (fun r : ActiveRule actual source target => target r.val) item :=
+  (actual_field_exactness_iff_joint_consequence actual source target).trans
+    joint_consequence_iff_derivation
+
+theorem actual_field_exactness_implies_actuality
+    {Node Rule : Type} (actual : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node) {item : Node}
+    (complete : ActualFieldExactness actual source target item) :
+    actual item :=
+  complete actual (fun _ h => h) (fun _ root => root.1)
+    (fun r _ => r.property.1)
+
+/-- Localize the root theorem to any backward-mandatory region.
+An origin elsewhere in the network cannot compensate for a missing
+origin in this region. Every active transfer into the region must
+carry at least one of its inputs from the region. -/
+theorem actual_field_exactness_has_origin_inside_mandatory_region
+    {Node Rule : Type} (actual : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node)
+    (region : Node → Prop)
+    (mandatory : ∀ r : ActiveRule actual source target,
+      region (target r.val) → ∃ input, source r.val input ∧ region input)
+    {item : Node}
+    (complete : ActualFieldExactness actual source target item)
+    (inside : region item) :
+    ∃ root, ActualFieldRoot actual source target root ∧ region root ∧
+      Reaches (ActiveJointLink actual source target) root item := by
+  have derivation :=
+    (actual_field_exactness_iff_full_active_derivation actual source target).mp complete
+  clear complete
+  induction derivation with
+  | grounded basis =>
+    exact ⟨_, basis, inside, .same⟩
+  | transferred rule _ inherited =>
+    obtain ⟨input, member, inRegion⟩ := mandatory rule inside
+    obtain ⟨root, independent, rootInside, path⟩ := inherited input member inRegion
+    exact ⟨root, independent, rootInside, .along path ⟨rule, member, rfl⟩⟩
+
+/-- Direct deletion proof, with no acyclicity, finiteness, or classical
+choice assumption. The remaining valuation preserves every active rule:
+a rule targeting the removed region has a removed mandatory input. -/
+theorem rootless_mandatory_region_excludes_exactness
+    {Node Rule : Type} (actual : Node → Prop)
+    (source : Rule → Node → Prop) (target : Rule → Node)
+    (region : Node → Prop)
+    (mandatory : ∀ r : ActiveRule actual source target,
+      region (target r.val) → ∃ input, source r.val input ∧ region input)
+    (noOrigin : ∀ x, region x → ¬ ActualFieldRoot actual source target x)
+    {item : Node} (inside : region item) :
+    ¬ ActualFieldExactness actual source target item := by
+  intro complete
+  have survives := complete (fun x => actual x ∧ ¬ region x)
+    (fun _ h => h.1)
+    (fun x root => ⟨root.1, fun h => noOrigin x h root⟩)
+    (fun r premises => ⟨r.property.1, fun h => by
+      obtain ⟨input, member, removed⟩ := mandatory r h
+      exact (premises input member).2 removed⟩)
+  exact survives.2 inside
+
+#print axioms actual_field_exactness_iff_full_active_derivation
+#print axioms actual_field_exactness_implies_actuality
+#print axioms actual_field_exactness_has_origin_inside_mandatory_region
+#print axioms rootless_mandatory_region_excludes_exactness
+
 end WaslFasl.Q5CompleteGroundRepair

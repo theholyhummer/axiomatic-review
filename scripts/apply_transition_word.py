@@ -65,7 +65,28 @@ def patch(path):
         rr=ET.fromstring(doc);ps={p.get(W14+'paraId'):p for p in rr.iter(W+'p') if W14+'paraId' in p.attrib}
         body=[p.get(W14+'paraId') for p in rr.find(W+'body').iter(W+'p') if p.get(W14+'paraId')]
         i=body.index(START);j=body.index(ANCHOR)
-        assert body[i:j]==list(expected), (i,j)
+        # The section prelude immediately before Qabli 5 is owned by
+        # the chapter-zero section generator, not by Qabli 4.
+        sections=json.loads((ROOT/'review/chapter-zero-sections.json').read_text(encoding='utf-8'))['sections']
+        matches=[(n,s) for n,s in enumerate(sections) if s['anchor']==ANCHOR]
+        assert len(matches)==1,matches
+        n,section=matches[0]
+        base=0x200+n*0x20
+        prelude=[f'6C0E{base+k:04X}' for k in range(2+len(section['paragraphs']))]
+        actual=body[i:j]
+        authored=list(expected)
+        if actual!=authored:
+            assert actual==authored+prelude,(i,j,actual,authored,prelude)
+            direct=list(rr.find(W+'body'))
+            for k in prelude:
+                assert ps[k] in direct,('section paragraph not body-owned',k)
+            assert plain(ps[prelude[0]]).strip()==section['title'],prelude[0]
+            assert plain(ps[prelude[1]]).strip()=='تمهيد',prelude[1]
+            for k,style in zip(prelude,['Heading2','Heading3']+['Normal']*len(section['paragraphs'])):
+                assert ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')==style,k
+                assert ps[k].find(W+'pPr/'+W+'bidi') is not None,k
+                assert plain(ps[k]).strip(),k
+        assert len(set(body))==len(body),'duplicate paragraph identity'
         for k,t in expected.items():
             assert visible_equivalent(rr,ps[k],t),k
             actual_style=ps[k].find(W+'pPr/'+W+'pStyle').get(W+'val')

@@ -1,4 +1,5 @@
 import BookProofs
+import Q5CompleteGroundRepair
 
 namespace WaslFasl.Q74TotalAwarenessBridge
 
@@ -156,5 +157,40 @@ theorem common_strict_priority_excludes_total_constitution
 #print axioms occurrence_membership_compatible_with_criterion_variation
 #print axioms total_occurrences_determine_criterion_without_single_occurrence_sufficiency
 #print axioms common_strict_priority_excludes_total_constitution
+
+
+/-- Dependence of a total of occurrences is distinct even from dependence
+of the corresponding truth-qualified total. In the latter case the
+criterion is determined by the qualification of an already actual act. -/
+def qualificationTotal (stage act : Bool) : Prop :=
+  occurrenceTotal stage act ∧ occurrenceCriterion stage
+
+theorem qualification_total_differs_at_fixed_occurrence :
+    occurrenceTotal false false ∧ occurrenceTotal true false ∧
+    ¬ qualificationTotal false false ∧ qualificationTotal true false := by
+  have h := occurrence_membership_compatible_with_criterion_variation
+  exact ⟨h.1, h.2.1, fun q => h.2.2.1 q.2,
+    h.2.1, h.2.2.2.1⟩
+
+/-- Extract the common constitutive obstruction from the exact-field
+semantics without identifying an occurrence with its truth qualification.
+The region must be mandatory in the actual grounding rules, including all
+alternative transfers; this is the outstanding ontological bridge. -/
+theorem criterion_region_cannot_be_exact_and_rootless
+    {A Rule : Type}
+    (actual : A → Prop) (source : Rule → A → Prop)
+    (target : Rule → A) (region : A → Prop) {criterion : A}
+    (member : region criterion)
+    (mandatory : ∀ r : WaslFasl.QabliTwoBindingSemantics.ActiveRule actual source target,
+      region (target r.val) → ∃ input, source r.val input ∧ region input)
+    (noOrigin : ∀ x, region x →
+      ¬ WaslFasl.Q5CompleteGroundRepair.ActualFieldRoot actual source target x) :
+    ¬ WaslFasl.Q5CompleteGroundRepair.ActualFieldExactness
+      actual source target criterion :=
+  WaslFasl.Q5CompleteGroundRepair.rootless_mandatory_region_excludes_exactness
+    actual source target region mandatory noOrigin member
+
+#print axioms qualification_total_differs_at_fixed_occurrence
+#print axioms criterion_region_cannot_be_exact_and_rootless
 
 end WaslFasl.Q74TotalAwarenessBridge
