@@ -4,7 +4,7 @@ All four proof tables are native RTL Word tables; preserve all previous XML."""
 from pathlib import Path
 from copy import copy
 from zipfile import ZipFile
-import re,sys
+import re,sys,json
 from xml.etree import ElementTree as ET
 from apply_arabic_layout import tx
 from apply_verified_edits import source_paragraphs
@@ -20,21 +20,40 @@ ANCHOR='18849105'
 START='76E10000'
 def text(p): return ''.join(x.text or '' for x in p.iter(W+'t'))
 def clean(s):return s.replace('**','').strip()
-def deployed_projection(expected,pid=None):
-    if pid in FULL:
-        return direct_style_cleanup(internal_status_cleanup(FULL[pid]))
-    new=direct_style_cleanup(internal_status_cleanup(expected))
-    if new!=expected:
+LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
+LEGACY_PRELIMINARY=LEGACY_NUMBERING['series']['preliminary']
+
+def canonical_legacy_preliminary(value):
+    for old,new in LEGACY_PRELIMINARY.items():
+        if not old.startswith('-'):
+            continue
+        n=abs(int(old))
+        arabic=str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+        replacement=str(new).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+        value=re.sub(rf'قبلي\\s+(?:ناقص\\s*(?:{n}|{arabic})|{re.escape(old)})',f'قبلي {replacement}',value)
+    return value
+
+def cleanup_projection(value):
+    new=direct_style_cleanup(internal_status_cleanup(value))
+    if new!=value:
         return new
-    if re.match(r'^\\s*(?:[٠-٩0-9]+|[متق]\\s*[٠-٩0-9]+|اعتراض\\b|الجواب\\b|بالخلف\\b|لنفرض\\b)',expected):
-        return expected
+    if re.match(r'^\\s*(?:[٠-٩0-9]+|[متق]\\s*[٠-٩0-9]+|اعتراض\\b|الجواب\\b|بالخلف\\b|لنفرض\\b)',value):
+        return value
     for rg,repl in TEXT_SUBS+TRANSITIONS:
         new=rg.sub(repl,new)
     return new
 
 def deployed_equivalent(actual,expected,pid=None):
-    projected=deployed_projection(expected,pid)
-    return equivalent(actual,expected) or equivalent(actual,projected)
+    sources=[expected,canonical_legacy_preliminary(expected)]
+    if pid in FULL:
+        sources.extend([FULL[pid],canonical_legacy_preliminary(FULL[pid])])
+    variants=[]
+    for source in sources:
+        for candidate in (source,cleanup_projection(source)):
+            if candidate not in variants:
+                variants.append(candidate)
+    return any(equivalent(actual,v) for v in variants)
+
 def render():
     n=0; expected={}; blocks=[]; tables=[]; splits={}
     def para(t,level=0,cell=False,bold=False,pid_override=None):
