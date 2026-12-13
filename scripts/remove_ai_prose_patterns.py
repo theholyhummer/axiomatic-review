@@ -553,6 +553,8 @@ def direct_style_cleanup(text):
     # Frequent theorem-closing syntax: state dependence directly.
     new=re.sub(boundary+r'(?:ف)?ثبتت'+marks+r'\s+(المبرهنة|القضية|النتيجة)\s+([^،؛.!؟]{1,55}?)\s+من\s+',
                lambda m:f"{m.group(1)} {m.group(2).strip()} لازمة من ",new)
+    new=re.sub(boundary+r'(?:ف)?ثبتت?'+marks+r'\s+(المبرهنة|القضية|النتيجة)(?=\s|[،,:؛.)])',
+               lambda m:f"محصلة البرهان هي {m.group(1)}",new)
     # Strip stock transition frames at sentence boundaries; citations carry the inferential source.
     new=re.sub(boundary+r'(?:لذلك|لهذا|وبذلك|ومن\s+هنا|وعليه|وعلى\s+هذا\s+الأساس|وبناء\s+عليه|بناء\s+على\s+ذلك|في\s+ضوء\s+ذلك|ومن\s+ثم|وبهذا|بهذا|من\s+هذا\s+المنطلق)(?:\s+|(?=[،,:؛]))','',new)
     # Remove generic authorial framing when the proposition can stand directly.
