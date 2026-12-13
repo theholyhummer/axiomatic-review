@@ -288,12 +288,15 @@ theorem awareness_target_is_never_one (r : AwarenessRule) :
   cases r with
   | collect =>
       intro h
+      change 2 = 1 at h
       exact Nat.noConfusion h
   | specify =>
       intro h
+      change 3 = 1 at h
       exact Nat.noConfusion h
   | qualify =>
       intro h
+      change 4 = 1 at h
       exact Nat.noConfusion h
 
 theorem awareness_occurrence_one_is_root :
