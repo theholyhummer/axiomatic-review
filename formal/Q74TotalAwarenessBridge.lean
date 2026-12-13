@@ -108,4 +108,53 @@ theorem criterion_not_constituted_by_exact_total_awareness
 #print axioms total_grounding_closes_constitutive_cycle
 #print axioms criterion_not_constituted_by_exact_total_awareness
 
+
+/-- Separate occurrence from truth qualification. Exact total membership
+can determine a criterion while an individual occurrence remains fixed. -/
+def occurrenceTotal (stage act : Bool) : Prop := act = false ∨ stage = true
+def occurrenceCriterion (stage : Bool) : Prop := occurrenceTotal stage true
+def truthQualifiedOccurrence (stage : Bool) : Prop :=
+  occurrenceTotal stage false ∧ occurrenceCriterion stage
+
+theorem occurrence_membership_compatible_with_criterion_variation :
+    occurrenceTotal false false ∧ occurrenceTotal true false ∧
+    ¬ occurrenceCriterion false ∧ occurrenceCriterion true ∧
+    ¬ truthQualifiedOccurrence false ∧ truthQualifiedOccurrence true := by
+  refine ⟨Or.inl rfl, Or.inl rfl, ?_, Or.inr rfl, ?_,
+    ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  · intro h
+    rcases h with h | h <;> exact Bool.noConfusion h
+  · intro h
+    rcases h.2 with h | h <;> exact Bool.noConfusion h
+
+theorem total_occurrences_determine_criterion_without_single_occurrence_sufficiency :
+    (∀ a b, (∀ x, occurrenceTotal a x ↔ occurrenceTotal b x) →
+      (occurrenceCriterion a ↔ occurrenceCriterion b)) ∧
+    ¬ (∀ a b, (occurrenceTotal a false ↔ occurrenceTotal b false) →
+      (occurrenceCriterion a ↔ occurrenceCriterion b)) := by
+  constructor
+  · intro a b same
+    exact same true
+  · intro determines
+    have h := occurrence_membership_compatible_with_criterion_variation
+    have same : occurrenceTotal false false ↔ occurrenceTotal true false :=
+      ⟨fun _ => h.2.1, fun _ => h.1⟩
+    exact h.2.2.1 ((determines false true same).mpr h.2.2.2.1)
+
+theorem common_strict_priority_excludes_total_constitution
+    {A : Type} (prior : A → A → Prop)
+    (trans : ∀ x y z, prior x y → prior y z → prior x z)
+    (irrefl : ∀ x, ¬ prior x x) {criterion qualifiedAct total : A}
+    (correction : prior criterion qualifiedAct)
+    (composition : prior qualifiedAct total) :
+    ¬ prior total criterion := by
+  intro reverse
+  exact irrefl criterion
+    (trans criterion total criterion
+      (trans criterion qualifiedAct total correction composition) reverse)
+
+#print axioms occurrence_membership_compatible_with_criterion_variation
+#print axioms total_occurrences_determine_criterion_without_single_occurrence_sufficiency
+#print axioms common_strict_priority_excludes_total_constitution
+
 end WaslFasl.Q74TotalAwarenessBridge
