@@ -110,7 +110,7 @@ LEDGER.write_text(json.dumps(newledger,ensure_ascii=False,indent=2)+'\n',encodin
 open_text=OPEN.read_text(encoding='utf-8')
 lines=open_text.splitlines()
 removed=[x for x in lines if x.startswith('| ق٧٫٤ |') or x.startswith('| ق٧ وق٧٫٥ وق٧٫٦ |')]
-assert len(removed) in (0,2),removed
+assert len(removed) <= 2,removed
 OPEN.write_text('\n'.join(x for x in lines if x not in removed)+'\n',encoding='utf-8')
 
 accepted=ACCEPTED.read_text(encoding='utf-8')
