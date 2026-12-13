@@ -11,7 +11,7 @@ from apply_chapter25_full_closure import OPENING, CORE
 from repair_chapter25_governing import removed_index
 from remove_ai_prose_patterns import (
     TEXT_SUBS, TRANSITIONS, FULL, internal_status_cleanup,
-    first_three_formulaic_cleanup,
+    first_three_formulaic_cleanup, direct_style_cleanup,
 )
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -145,12 +145,15 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
         # Recompute the authorized chapter-three text, rather than accepting
         # an arbitrary deployed value or relying on historical report state.
         if pid in FULL:
-            expected_value=first_three_formulaic_cleanup(internal_status_cleanup(FULL[pid]))
+            expected_value=direct_style_cleanup(
+                first_three_formulaic_cleanup(internal_status_cleanup(FULL[pid]))
+            )
             if record:
                 assert record['kind']=='contextual_full',(n,pid,record['kind'])
                 assert record['new']==expected_value,(n,pid,record['new'],expected_value)
         else:
             expected_value=prose_cleanup_expected(expected_value,record)
+            expected_value=direct_style_cleanup(expected_value)
         current=txt(by[pid])
         if current!=expected_value:
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
