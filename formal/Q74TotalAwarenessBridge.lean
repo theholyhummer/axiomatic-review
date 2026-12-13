@@ -225,21 +225,31 @@ theorem awareness_rule_is_actual (r : AwarenessRule) :
       ∀ input, awarenessSources r input → awarenessActual input := by
   cases r with
   | collect =>
-    refine ⟨by decide, ?_⟩
+    refine ⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)), ?_⟩
     intro input h
     change input = 0 ∨ input = 1 at h
-    rcases h with h | h <;> subst input <;> decide
+    rcases h with h | h
+    · subst input
+      exact Nat.zero_le 4
+    · subst input
+      exact Nat.succ_le_succ (Nat.zero_le 3)
   | specify =>
-    refine ⟨by decide, ?_⟩
+    refine ⟨Nat.succ_le_succ (Nat.succ_le_succ
+      (Nat.succ_le_succ (Nat.zero_le 1))), ?_⟩
     intro input h
     change input = 2 at h
     subst input
-    decide
+    exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2))
   | qualify =>
-    refine ⟨by decide, ?_⟩
+    refine ⟨Nat.le_refl 4, ?_⟩
     intro input h
     change input = 0 ∨ input = 3 at h
-    rcases h with h | h <;> subst input <;> decide
+    rcases h with h | h
+    · subst input
+      exact Nat.zero_le 4
+    · subst input
+      exact Nat.succ_le_succ (Nat.succ_le_succ
+        (Nat.succ_le_succ (Nat.zero_le 1)))
 
 def activeAwarenessRule (r : AwarenessRule) :
     ActiveRule awarenessActual awarenessSources awarenessTarget :=
@@ -269,17 +279,20 @@ theorem awareness_joint_edges_are_strict {a b : Nat}
 
 theorem awareness_occurrence_zero_is_root :
     ActualFieldRoot awarenessActual awarenessSources awarenessTarget 0 := by
-  refine ⟨by decide, ?_⟩
+  refine ⟨Nat.zero_le 4, ?_⟩
   intro p h
   exact Nat.not_lt_zero p (awareness_joint_edges_are_strict h)
 
 theorem awareness_occurrence_one_is_root :
     ActualFieldRoot awarenessActual awarenessSources awarenessTarget 1 := by
-  refine ⟨by decide, ?_⟩
+  refine ⟨Nat.succ_le_succ (Nat.zero_le 3), ?_⟩
   intro p h
   obtain ⟨r, _, output⟩ := h
   rcases r with ⟨r, _⟩
-  cases r <;> simp [awarenessTarget] at output
+  cases r with
+  | collect => exact Nat.noConfusion output
+  | specify => exact Nat.noConfusion output
+  | qualify => exact Nat.noConfusion output
 
 theorem awareness_field_exactly_derives_total :
     ActualFieldExactness awarenessActual awarenessSources awarenessTarget 2 := by
