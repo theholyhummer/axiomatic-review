@@ -43,7 +43,7 @@ def cleanup_projection(value):
         new=rg.sub(repl,new)
     return new
 
-def deployed_equivalent(actual,expected,pid=None):
+def deployed_variants(expected,pid=None):
     sources=[expected,canonical_legacy_preliminary(expected)]
     if pid in FULL:
         sources.extend([FULL[pid],canonical_legacy_preliminary(FULL[pid])])
@@ -52,7 +52,10 @@ def deployed_equivalent(actual,expected,pid=None):
         for candidate in (source,cleanup_projection(source)):
             if candidate not in variants:
                 variants.append(candidate)
-    return any(equivalent(actual,v) for v in variants)
+    return variants
+
+def deployed_equivalent(actual,expected,pid=None):
+    return any(equivalent(actual,v) for v in deployed_variants(expected,pid))
 
 def render():
     n=0; expected={}; blocks=[]; tables=[]; splits={}
@@ -159,7 +162,16 @@ def patch(path):
             with ZipFile(tmp) as z:assert z.testzip() is None
             tmp.replace(path)
             print('Verified caption and objection separator migrations:',len(changes))
-        else:assert all(k in prior and deployed_equivalent(text(prior[k]),v,k) for k,v in expected.items())
+        else:
+            bad=[]
+            for k,v in expected.items():
+                if k not in prior:
+                    bad.append((k,'missing',v,[]))
+                    continue
+                actual=text(prior[k])
+                if not deployed_equivalent(actual,v,k):
+                    bad.append((k,actual,v,deployed_variants(v,k)))
+            assert not bad,bad[:8]
         print('Prior logic chapter matches source.')
         return
     assert not set(expected)&set(prior)
