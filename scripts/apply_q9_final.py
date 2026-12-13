@@ -85,13 +85,12 @@ for c in candidates:
         "evidence": list(dict.fromkeys([
             *(entry.get("evidence") or []),
             c["locator"],
-            "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.exact_same_subject_representation_gives_both_poles",
+            "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.denied_necessity_has_same_domain_witness",
+            "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.actuality_and_denied_necessity_yield_same_domain_possibility",
             "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.omission_alone_does_not_give_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness",
-            "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
             "review/nine-twenty-three-division.md",
         ])),
-        "inference_effect": "تصحيح ق٩ بتعيين مجال الموارد المعتبرة لعين الموضوع وربط شاهد السلب بتمثيل تام لنفس المجال مع رد كفاية الحذف المفهومي",
+        "inference_effect": "إغلاق ق٩ على نفس مجال الموارد المعتبرة باستخراج شاهد السلب من نفي الوجوب نفسه دون تحويل التقويم اللغوي إلى مورد عيني، مع رد كفاية الحذف المفهومي",
         "dependent_review": "review/q9-final-resolution.md",
     })
     replacements[pid] = entry

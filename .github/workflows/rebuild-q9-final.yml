@@ -47,9 +47,20 @@ jobs:
           import json
           from pathlib import Path
           ledger=json.loads(Path("edits/approved.json").read_text())
-          ids={x["para_id"] for x in json.loads(Path("review/q9-final-candidates.json").read_text())}
+          candidates=json.loads(Path("review/q9-final-candidates.json").read_text())
+          ids={x["para_id"] for x in candidates}
           done={x.get("para_id") for x in ledger if x.get("dependent_review")=="review/q9-final-resolution.md"}
-          raise SystemExit(0 if ids <= done else 1)
+          if not ids <= done:
+              raise SystemExit(1)
+          from zipfile import ZipFile
+          from xml.etree import ElementTree as ET
+          W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+          with ZipFile("edits/r2-reviewed.docx") as z:
+              root=ET.fromstring(z.read("word/document.xml"))
+          current={p.get(W14+"paraId"):"".join(t.text or "" for t in p.iter(W+"t"))
+                   for p in root.iter(W+"p") if p.get(W14+"paraId")}
+          raise SystemExit(0 if all(current.get(x["para_id"])==x["new_text"] for x in candidates) else 1)
           PY
             then
               echo "Q9 final Word revision already applied"
