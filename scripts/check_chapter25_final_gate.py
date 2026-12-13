@@ -138,26 +138,33 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
     for n,value in expected.items():
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
-        expected_value=canonical_expected(value,mapping,application,pid)
+        source_expected=canonical_expected(value,mapping,application,pid)
         record=cleanup_by_pid.get(pid)
-        # Explicit rewrites in the cleanup source apply on every build,
-        # including an idempotent rebuild that emits no change record.
-        # Recompute the authorized chapter-three text, rather than accepting
-        # an arbitrary deployed value or relying on historical report state.
+        # This gate is shared by source-state, previously-cleaned, and final
+        # pipeline Word files.  Accept only the two deterministic projections
+        # generated from the same authoritative source.
         if pid in FULL:
-            expected_value=direct_style_cleanup(
+            cleaned_expected=direct_style_cleanup(
                 first_three_formulaic_cleanup(internal_status_cleanup(FULL[pid]))
             )
-            if record:
-                assert record['kind']=='contextual_full',(n,pid,record['kind'])
-                assert record['new']==expected_value,(n,pid,record['new'],expected_value)
         else:
-            expected_value=prose_cleanup_expected(expected_value,record)
-            expected_value=direct_style_cleanup(expected_value)
+            cleaned_expected=direct_style_cleanup(source_expected)
+        if record:
+            reported_expected=direct_style_cleanup(
+                prose_cleanup_expected(source_expected,record))
+            if pid in FULL:
+                assert record['kind']=='contextual_full',(n,pid,record['kind'])
+                assert record['new']==cleaned_expected,(n,pid,record['new'],cleaned_expected)
+            allowed=[reported_expected]
+        else:
+            allowed=[source_expected]
+            if cleaned_expected not in allowed:
+                allowed.append(cleaned_expected)
         current=txt(by[pid])
-        if current!=expected_value:
+        if current not in allowed:
+            expected_value=allowed[-1]
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))
-            raise AssertionError((n,pid,k,current[max(0,k-80):k+160],expected_value[max(0,k-80):k+160]))
+            raise AssertionError((n,pid,k,current[max(0,k-80):k+160],expected_value[max(0,k-80):k+160],allowed))
 
     objections=[o for o in source.values() if (o.get('text') or '').strip().startswith('اعتراض')]
     assert len(objections)==220,len(objections)
