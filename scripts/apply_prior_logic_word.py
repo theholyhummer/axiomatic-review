@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 from apply_arabic_layout import tx
 from apply_verified_edits import source_paragraphs
 from polish_preliminary_prose import equivalent
-from remove_ai_prose_patterns import internal_status_cleanup,direct_style_cleanup
+from remove_ai_prose_patterns import FULL,internal_status_cleanup,direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
 MANUSCRIPT=ROOT/'review/prior-logic-manuscript.md'
 DOC='word/document.xml'
@@ -20,8 +20,11 @@ ANCHOR='18849105'
 START='76E10000'
 def text(p): return ''.join(x.text or '' for x in p.iter(W+'t'))
 def clean(s):return s.replace('**','').strip()
-def deployed_equivalent(actual,expected):
-    return equivalent(actual,expected) or equivalent(actual,direct_style_cleanup(internal_status_cleanup(expected)))
+def deployed_equivalent(actual,expected,pid=None):
+    variants=[expected,direct_style_cleanup(internal_status_cleanup(expected))]
+    if pid in FULL:
+        variants.append(direct_style_cleanup(internal_status_cleanup(FULL[pid])))
+    return any(equivalent(actual,v) for v in variants)
 def render():
     n=0; expected={}; blocks=[]; tables=[]; splits={}
     def para(t,level=0,cell=False,bold=False,pid_override=None):
@@ -97,7 +100,7 @@ def patch(path):
             if not newtext.startswith('اعتراض ') or ': ' not in newtext:continue
             if k not in prior:continue
             oldtext=text(prior[k])
-            if deployed_equivalent(oldtext,newtext):continue
+            if deployed_equivalent(oldtext,newtext,k):continue
             assert oldtext==newtext.replace(': ',' — ',1),(k,'unexpected objection text')
             pos=source_paragraphs(old,{k})[k]
             fragment=old[pos.start:pos.stop]
@@ -119,7 +122,7 @@ def patch(path):
             actual={p.get(W14+'paraId'):p for p in newroot.iter(W+'p') if W14+'paraId' in p.attrib}
             changed={k for k,_ in changes}
             assert all(ET.tostring(p)==ET.tostring(actual[k]) for k,p in prior.items() if k not in changed)
-            assert all(k in actual and deployed_equivalent(text(actual[k]),v) for k,v in expected.items())
+            assert all(k in actual and deployed_equivalent(text(actual[k]),v,k) for k,v in expected.items())
             tmp=path.with_suffix('.caption-tmp')
             with ZipFile(path) as z,ZipFile(tmp,'w') as out:
                 out.comment=z.comment
@@ -127,7 +130,7 @@ def patch(path):
             with ZipFile(tmp) as z:assert z.testzip() is None
             tmp.replace(path)
             print('Verified caption and objection separator migrations:',len(changes))
-        else:assert all(k in prior and deployed_equivalent(text(prior[k]),v) for k,v in expected.items())
+        else:assert all(k in prior and deployed_equivalent(text(prior[k]),v,k) for k,v in expected.items())
         print('Prior logic chapter matches source.')
         return
     assert not set(expected)&set(prior)
