@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 from apply_arabic_layout import tx
 from apply_verified_edits import source_paragraphs
 from polish_preliminary_prose import equivalent
-from remove_ai_prose_patterns import FULL,internal_status_cleanup,direct_style_cleanup
+from remove_ai_prose_patterns import FULL,TEXT_SUBS,TRANSITIONS,internal_status_cleanup,direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
 MANUSCRIPT=ROOT/'review/prior-logic-manuscript.md'
 DOC='word/document.xml'
@@ -20,11 +20,21 @@ ANCHOR='18849105'
 START='76E10000'
 def text(p): return ''.join(x.text or '' for x in p.iter(W+'t'))
 def clean(s):return s.replace('**','').strip()
-def deployed_equivalent(actual,expected,pid=None):
-    variants=[expected,direct_style_cleanup(internal_status_cleanup(expected))]
+def deployed_projection(expected,pid=None):
     if pid in FULL:
-        variants.append(direct_style_cleanup(internal_status_cleanup(FULL[pid])))
-    return any(equivalent(actual,v) for v in variants)
+        return direct_style_cleanup(internal_status_cleanup(FULL[pid]))
+    new=direct_style_cleanup(internal_status_cleanup(expected))
+    if new!=expected:
+        return new
+    if re.match(r'^\\s*(?:[٠-٩0-9]+|[متق]\\s*[٠-٩0-9]+|اعتراض\\b|الجواب\\b|بالخلف\\b|لنفرض\\b)',expected):
+        return expected
+    for rg,repl in TEXT_SUBS+TRANSITIONS:
+        new=rg.sub(repl,new)
+    return new
+
+def deployed_equivalent(actual,expected,pid=None):
+    projected=deployed_projection(expected,pid)
+    return equivalent(actual,expected) or equivalent(actual,projected)
 def render():
     n=0; expected={}; blocks=[]; tables=[]; splits={}
     def para(t,level=0,cell=False,bold=False,pid_override=None):
