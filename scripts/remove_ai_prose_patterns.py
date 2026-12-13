@@ -537,6 +537,31 @@ def first_three_formulaic_cleanup(text):
     new=re.sub(r'(?<!\w)فيترتب'+marks+r'(?=\s|[،,:؛.)])', 'يترتب', new)
     return new
 
+
+def direct_style_cleanup(text):
+    """Remove recurrent AI-style assertion stamps while preserving inferential force."""
+    new=text
+    marks=r'[\u0610-\u061A\u064B-\u065F\u0670]*'
+    boundary=r'(?:(?<=^)|(?<=[.!؟؛:]\s))'
+    # Replace display-style conclusion stamps by the inferential relation itself.
+    new=re.sub(boundary+r'(?:وبذلك|ومن\s+ثم|وعليه|لذلك|لهذا|ومن\s+هنا|وبهذا|بهذا|ومن\s+هذا\s+المنطلق|بناء\s+على\s+ذلك)\s+(?:يثبت|يتبين|يتضح)'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    new=re.sub(boundary+r'(?:ف)?ثبت'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    new=re.sub(boundary+r'(?:ف)?ثبتت'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    new=re.sub(boundary+r'(?:و|ف)?(?:يتبين|يتضح)'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    new=re.sub(boundary+r'(?:و)?هذا\s+يثبت'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    new=re.sub(boundary+r'يثبت'+marks+r'\s+[اأإ]ن\s+', 'يلزم أن ', new)
+    # Frequent theorem-closing syntax: state dependence directly.
+    new=re.sub(boundary+r'(?:ف)?ثبتت'+marks+r'\s+(المبرهنة|القضية|النتيجة)\s+([^،؛.!؟]{1,55}?)\s+من\s+',
+               lambda m:f"{m.group(1)} {m.group(2).strip()} لازمة من ",new)
+    # Strip stock transition frames at sentence boundaries; citations carry the inferential source.
+    new=re.sub(boundary+r'(?:لذلك|لهذا|وبذلك|ومن\s+هنا|وعليه|وعلى\s+هذا\s+الأساس|وبناء\s+عليه|بناء\s+على\s+ذلك|في\s+ضوء\s+ذلك|ومن\s+ثم|وبهذا|بهذا|من\s+هذا\s+المنطلق)(?:\s+|(?=[،,:؛]))','',new)
+    # Remove generic authorial framing when the proposition can stand directly.
+    new=re.sub(boundary+r'(?:يمكن\s+القول\s+[اأإ]ن|من\s+الجدير\s+بالذكر\s+[اأإ]ن|تجدر\s+الإشارة\s+[اإأ]لى\s+[اأإ]ن|من\s+المهم\s+[اأإ]ن|لا\s+شك\s+[اأإ]ن)\s+','',new)
+    new=re.sub(r'(?<!\w)(?:بوضوح|بشكل\s+كامل|بصورة\s+كاملة)(?=\s|[،,:؛.)])','',new)
+    new=re.sub(r'\s{2,}',' ',new)
+    new=re.sub(r'\s+([،؛.!؟:])',r'\1',new)
+    return new
+
 def internal_status_cleanup(text):
     """Remove editorial proof-status/future-work language while preserving proof force."""
     new=text
@@ -730,6 +755,10 @@ def patch(src:Path,dst:Path,report:Path):
             old=text_of(xml,p)
             if not old:continue
             if p.para_id in PROTECTED_PIDS:
+                new=direct_style_cleanup(old)
+                if new!=old:
+                    changes.extend(span_changes(xml,p,0,len(old),new))
+                    records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'direct_style_cleanup','old':old,'new':new})
                 continue
             # Explicit contextual rewrites remain authoritative even inside ethics;
             # two formal rows need them to remove stale metadiscourse without
@@ -741,6 +770,7 @@ def patch(src:Path,dst:Path,report:Path):
                     new=intro_prelim_conclusion_cleanup(new)
                 if (first_three_start<=p.ordinal<first_three_end or continuation_start<=p.ordinal<ethics_start):
                     new=first_three_formulaic_cleanup(new)
+                new=direct_style_cleanup(new)
                 if new!=old:
                     changes.extend(span_changes(xml,p,0,len(old),new))
                     records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'contextual_full','old':old,'new':new})
@@ -751,6 +781,7 @@ def patch(src:Path,dst:Path,report:Path):
                 new=intro_prelim_conclusion_cleanup(new)
             if (first_three_start<=p.ordinal<first_three_end or continuation_start<=p.ordinal<ethics_start):
                 new=first_three_formulaic_cleanup(new)
+            new=direct_style_cleanup(new)
             if new!=old:
                 changes.extend(span_changes(xml,p,0,len(old),new))
                 records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,'kind':'status_or_scope_cleanup','old':old,'new':new})
@@ -799,6 +830,7 @@ def patch(src:Path,dst:Path,report:Path):
             'contextual_full_rewrites':sum(x['kind']=='contextual_full' for x in records),
             'intro_prelim_conclusion_rewrites':sum(x['kind']=='intro_prelim_conclusion' for x in records),
             'local_pattern_paragraphs':sum(x['kind']=='local_patterns' for x in records),
+            'direct_style_paragraphs':sum(x['kind']=='direct_style_cleanup' for x in records),
             'records':records,'protected_author_locked_paragraphs':len(PROTECTED_PIDS),'math_preserved':True,'bookmarks_preserved':True,'fields_preserved':True,'sections_preserved':True}
     report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='records'},ensure_ascii=False))
