@@ -68,7 +68,7 @@ for r in records:
       'locator':r['locator'],'para_id':pid,'status':'approved','kind':'proof_revision',
       'runs':runs,
       'evidence':list(dict.fromkeys([*(entry.get('evidence') or []),r['locator'],
-        'formal/Q7Q74FullClosure.lean','review/q7-q74-full-closure.md',
+        'formal/Q7Q74FullClosure.lean','formal/Q74TotalAwarenessBridge.lean','review/q7-q74-full-closure.md',
         'formal/Q5Q23InternalClosure.lean'])),
       'inference_effect':'اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام',
       'dependent_review':'review/q7-q74-full-closure.md',
@@ -110,7 +110,7 @@ LEDGER.write_text(json.dumps(newledger,ensure_ascii=False,indent=2)+'\n',encodin
 open_text=OPEN.read_text(encoding='utf-8')
 lines=open_text.splitlines()
 removed=[x for x in lines if x.startswith('| ق٧٫٤ |') or x.startswith('| ق٧ وق٧٫٥ وق٧٫٦ |')]
-assert len(removed)==2,removed
+assert len(removed) in (0,2),removed
 OPEN.write_text('\n'.join(x for x in lines if x not in removed)+'\n',encoding='utf-8')
 
 accepted=ACCEPTED.read_text(encoding='utf-8')

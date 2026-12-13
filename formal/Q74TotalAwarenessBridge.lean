@@ -277,8 +277,9 @@ theorem awareness_occurrence_one_is_root :
     ActualFieldRoot awarenessActual awarenessSources awarenessTarget 1 := by
   refine ⟨by decide, ?_⟩
   intro p h
-  obtain ⟨⟨r, _⟩, _, output⟩ := h
-  cases r <;> exact Nat.noConfusion output
+  obtain ⟨r, _, output⟩ := h
+  rcases r with ⟨r, _⟩
+  cases r <;> simp [awarenessTarget] at output
 
 theorem awareness_field_exactly_derives_total :
     ActualFieldExactness awarenessActual awarenessSources awarenessTarget 2 := by
@@ -358,5 +359,62 @@ theorem independence_of_constituent_refutes_total_necessity
 #print axioms awareness_field_exactly_derives_qualified_act
 #print axioms exact_awareness_field_allows_total_criterion_and_correction
 #print axioms independence_of_constituent_refutes_total_necessity
+
+
+/-- Membership in the exact normative total is constitutive in the
+manuscript's removal sense: deleting that very qualified member changes
+the exact total state. -/
+def ExactNormativeConstituent {Act : Type}
+    (state : Act → Prop) (act : Act) : Prop :=
+  state act ∧ remove state act ≠ state
+
+theorem qualified_member_changes_exact_normative_total
+    {Act : Type} (state : Act → Prop) (act : Act) (member : state act) :
+    ExactNormativeConstituent state act :=
+  ⟨member, removing_actual_judgment_changes_exact_total state act member⟩
+
+inductive NormativeNode (Act : Type)
+  | criterion
+  | qualified (act : Act)
+  | total
+
+def NormativeConstitutiveStep {Act : Type}
+    (qualifiedState : Act → Prop) (actualJudgment : Act)
+    (criterionNecessaryForQualification : Prop)
+    (totalConstitutesCriterion : Prop) :
+    NormativeNode Act → NormativeNode Act → Prop
+  | .criterion, .qualified act =>
+      act = actualJudgment ∧ criterionNecessaryForQualification
+  | .qualified act, .total =>
+      ExactNormativeConstituent qualifiedState act
+  | .total, .criterion => totalConstitutesCriterion
+  | _, _ => False
+
+theorem criterion_not_constituted_by_exact_normative_total_awareness
+    {Act : Type} (qualifiedState : Act → Prop) (actualJudgment : Act)
+    (member : qualifiedState actualJudgment)
+    (criterionNecessaryForQualification : Prop)
+    (necessary : criterionNecessaryForQualification)
+    (totalConstitutesCriterion : Prop)
+    (q5NoCycle :
+      Acyclic
+        (NormativeConstitutiveStep qualifiedState actualJudgment
+          criterionNecessaryForQualification totalConstitutesCriterion)) :
+    ¬ totalConstitutesCriterion := by
+  intro totalGroundsCriterion
+  let r :=
+    NormativeConstitutiveStep qualifiedState actualJudgment
+      criterionNecessaryForQualification totalConstitutesCriterion
+  have first : r (.criterion) (.qualified actualJudgment) := ⟨rfl, necessary⟩
+  have second : r (.qualified actualJudgment) (.total) :=
+    qualified_member_changes_exact_normative_total
+      qualifiedState actualJudgment member
+  have third : r (.total) (.criterion) := totalGroundsCriterion
+  have cycle : Path r (.criterion) (.criterion) :=
+    .tail (.tail (.single first) second) third
+  exact q5NoCycle .criterion cycle
+
+#print axioms qualified_member_changes_exact_normative_total
+#print axioms criterion_not_constituted_by_exact_normative_total_awareness
 
 end WaslFasl.Q74TotalAwarenessBridge
