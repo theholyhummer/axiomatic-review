@@ -40024,7 +40024,8 @@
       "review/foundation-cut-reconstruction.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40039,7 +40040,7 @@
       {
         "run": 1,
         "old": "ت12",
-        "new": "ت12* التحقق الأنطولوجي الخارج عن الوعي هو ثبوت جهة معيارية لا يكون الوعي الكلي بما يشتمل عليه من أفعال الحكم تمام ما به قوامها في جهة المعيارية. فإذا كان معيار الصدق سابقا رتبة على فعل الحكم وكان فعل الحكم داخلا في تمام الوعي الكلي امتنع أن يعود الوعي الكلي مقوما لذلك المعيار لأن ذلك يغلق دورة قوامية في عين الجهة"
+        "new": "ت12* التحقق الأنطولوجي الخارج عن الوعي اسم لثبوت جهة معيارية لا يكون تمام الوعي المعياري المحدد في ت10 تمام ما به قوامها. هذا حد للمحمول لا إثبات لمصداقه؛ ويثبت عدم تقوم معيار الصدق بهذا التمام في الخطوات 25–32 قبل استعمال الحد في 33."
       },
       {
         "run": 2,
@@ -40059,7 +40060,8 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40074,7 +40076,7 @@
       {
         "run": 1,
         "old": "ت13",
-        "new": "ت13* الموجود الأنطولوجي في هذا البحث هو ما له ثبوت معياري لا يكون تمام الوعي الكلي مقوما له في جهة التصحيح مع ثبوت أثره في فصل الصدق عن البطلان"
+        "new": "ت13* الموجود الأنطولوجي في هذا البحث هو ما له ثبوت معياري يعمل في فصل الصدق عن البطلان ولا يكون تمام الوعي المعياري مقوما له في جهة التصحيح. يثبت أثر الفصل في 3–10 وعدم التقوم في 25–33 ثم يحمل الحد في 35."
       },
       {
         "run": 2,
@@ -40094,7 +40096,8 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40287,14 +40290,15 @@
       {
         "run": 1,
         "old": "24 هذا الثبوت إما متقوم بفعل الوعي الكلي أو غير متقوم به، (حصر) (بالاستناد إلى م2).",
-        "new": "24 هذا الثبوت إما أن يكون الوعي الكلي تمام ما به قوامه في جهة المعيارية أو لا يكون حصر"
+        "new": "24 ثبوت معيار الصدق إما أن يكون تمام الوعي المعياري المحدد في ت10 تمام ما به قوامه في جهة التصحيح أو لا يكون حصر"
       }
     ],
     "evidence": [
       "document:04829",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40309,7 +40313,7 @@
       {
         "run": 1,
         "old": "25 إن كان متقوماً بفعل الوعي الكلي عاد المعيار قابلاً للتبدل به لأنَّ المتقوم بالفعل يتبع جهة قوامه (بالاستناد إلى ت5)، فيلزم قبوله التبدل وقد ثبت عدم قبوله (بالاستناد إلى الخطوة 16)، (وهذا يخالف م1).",
-        "new": "25 لنفرض أن الوعي الكلي تمام ما به قوام معيار الصدق في هذا الحكم"
+        "new": "25 لنفرض أن تمام الوعي المعياري بما يشتمل عليه من الأحكام الموصوفة بأوصافها المعيارية هو تمام ما به قوام معيار الصدق في هذا الحكم"
       }
     ],
     "evidence": [
@@ -40319,7 +40323,8 @@
       "formal/BookProofs.lean#WaslFasl.FoundationalReconstruction.report_invariance_can_coexist_with_collective_dependence",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40334,7 +40339,7 @@
       {
         "run": 1,
         "old": "26 إذن ثبوت الاستعصاء المعياري غير متقوم بفعل الوعي الكلي (بالاستناد إلى الخطوة 24، الخطوة 25).",
-        "new": "26 معيار الصدق سابق رتبة على فعل الحكم الصادق من جهة التصحيح لأن صدق الفعل يتوقف عليه بحسب م4 وم5 وت5"
+        "new": "26 معيار الصدق شرط قوامي لاتصاف الحكم بالصدق من جهة التصحيح بحسب م4 وم5 وت5؛ والمقصود هنا وصف الصدق لا مجرد وقوع فعل الحكم"
       }
     ],
     "evidence": [
@@ -40346,7 +40351,8 @@
       "document:04831",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40361,7 +40367,7 @@
       {
         "run": 1,
         "old": "27 الثبوت غير المتقوم بفعل الوعي الحاكم هو التحقق الأنطولوجي الخارج عن الوعي بحسب ت12 (بالاستناد إلى ت12).",
-        "new": "27 فعل الحكم نفسه داخل في الوعي الكلي الذي يضم أفعال الحكم التي يتكون منها ذلك الوعي فيكون الفعل سابقا رتبة على تمامه من جهة التركيب"
+        "new": "27 الحكم الصادق بما هو موصوف بالصدق عضو في تمام الوعي المعياري المفروض في 25 بحسب ت10. ورفع هذا العضو بوصفه المعياري مع بقاء وقوع الفعل يغير عين ذلك التمام، فيكون الحكم الموصوف بالصدق سابقا على تمامه من جهة التركيب القوامي"
       }
     ],
     "evidence": [
@@ -40372,7 +40378,8 @@
       "document:04832",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40387,7 +40394,7 @@
       {
         "run": 1,
         "old": "28 إذن معيار الصدق يستلزم تحققاً أنطولوجياً خارج الوعي (بالاستناد إلى الخطوة 26، الخطوة 27).",
-        "new": "28 وبحسب فرض 25 يكون الوعي الكلي سابقا رتبة على المعيار من جهة القوام"
+        "new": "28 وبحسب فرض 25 يكون تمام الوعي المعياري سابقا رتبة على معيار الصدق من جهة القوام"
       }
     ],
     "evidence": [
@@ -40410,7 +40417,8 @@
       "review/proposition-original-claim-restoration.json",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40425,14 +40433,15 @@
       {
         "run": 1,
         "old": "29 لنفرض أنَّ هذا التحقق لا يصح تسميته موجوداً أنطولوجياً في رتبة البحث، (هذا هو فرض الخلف لنقيض المطلوب).",
-        "new": "29 من 26 و27 ينتج بالتعدي أن المعيار سابق رتبة على الوعي الكلي"
+        "new": "29 من 26 و27 ينتج بالتعدي أن معيار الصدق سابق رتبة على تمام الوعي المعياري في عين جهة التصحيح والقوام"
       }
     ],
     "evidence": [
       "document:04834",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40447,14 +40456,15 @@
       {
         "run": 1,
         "old": "30 هذا التحقق إما له ثبوت غير متقوم بفعل الوعي أو لا ثبوت له، (حصر) (بالاستناد إلى م2).",
-        "new": "30 ومن 28 و29 يلزم سبق المعيار لنفسه في عين جهة القوام"
+        "new": "30 ومن 28 و29 يلزم سبق معيار الصدق لنفسه في عين الجهة القوامية"
       }
     ],
     "evidence": [
       "document:04835",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40469,7 +40479,7 @@
       {
         "run": 1,
         "old": "31 إن كان له ثبوت غير متقوم بفعل الوعي فهو الموجود الأنطولوجي بحسب ت13 (بالاستناد إلى ت13).",
-        "new": "31 وهذا دور قوامي صارم ترده القضية 5"
+        "new": "31 وهذا دور قوامي صارم ترده القضية 5 ولا يستعمل فيه منع كل تسلسل لا نهائي"
       }
     ],
     "evidence": [
@@ -40481,7 +40491,8 @@
       "document:04836",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40496,14 +40507,15 @@
       {
         "run": 1,
         "old": "32 إن لم يكن له ثبوت عاد عدماً محضاً وقد بطل صدور الفصل والاستعصاء من العدم (بالاستناد إلى الخطوة 21، الخطوة 22).",
-        "new": "32 فبطل كون الوعي الكلي تمام ما به قوام معيار الصدق"
+        "new": "32 فبطل كون تمام الوعي المعياري تمام ما به قوام معيار الصدق"
       }
     ],
     "evidence": [
       "document:04837",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40518,7 +40530,7 @@
       {
         "run": 1,
         "old": "33 إذن يصح حمل الموجود الأنطولوجي عليه في رتبة البحث (بالاستناد إلى الخطوة 29، الخطوة 30، الخطوة 31، الخطوة 32).",
-        "new": "33 إذن ثبوت المعيار غير متقوم بالوعي الكلي من جهة المعيارية وهذا هو التحقق الأنطولوجي الخارج عن الوعي بحسب ت12"
+        "new": "33 إذن ثبوت معيار الصدق غير متقوم بتمام الوعي المعياري في جهة التصحيح وهذا هو التحقق الأنطولوجي الخارج عن الوعي بحسب ت12"
       }
     ],
     "evidence": [
@@ -40531,7 +40543,8 @@
       "document:04838",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40546,7 +40559,7 @@
       {
         "run": 1,
         "old": "34 فرض كون معيار الصدق بنية ذاتية محضة للوعي بلا تحقق أنطولوجي خارج الوعي يستلزم أحد محالين: إما تقوم المعيار بفعل الوعي وعدم تقومه به وإما صدور أثر الفصل والاستعصاء من العدم المحض (بالاستناد إلى الخطوة 15، الخطوة 21).",
-        "new": "34 أثر الفصل بين الصدق والبطلان ثابت للمعيار من الخطوات 3 إلى 10 فلا يكون هذا الخارج عدما محضا"
+        "new": "34 أثر الفصل بين الصدق والبطلان ثابت لمعيار الصدق من الخطوات 3 إلى 10 فلا يكون الثبوت المعياري في 33 عدما محضا"
       }
     ],
     "evidence": [
@@ -40560,7 +40573,8 @@
       "review/listed-revision.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40575,7 +40589,7 @@
       {
         "run": 1,
         "old": "35 كلا المحالين باطلان بـ م1 وم3 (بالاستناد إلى م1، م3).",
-        "new": "35 ما له ثبوت معياري غير متقوم بالوعي الكلي ويعمل في فصل الصدق عن البطلان يصح حمل الموجود الأنطولوجي عليه بحسب ت13"
+        "new": "35 ما له ثبوت معياري غير متقوم بتمام الوعي المعياري ويعمل في فصل الصدق عن البطلان يصح حمل الموجود الأنطولوجي عليه بحسب ت13"
       }
     ],
     "evidence": [
@@ -40592,7 +40606,8 @@
       "review/proposition-original-claim-restoration.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40607,7 +40622,7 @@
       {
         "run": 1,
         "old": "36 إذن فرض الخلف باطل (بالاستناد إلى الخطوة 11، الخطوة 34، الخطوة 35).",
-        "new": "36 ففرض كون معيار الصدق بنية متقومة بتمام الوعي الكلي باطل بالدورة القوامية المتقدمة"
+        "new": "36 ففرض كون معيار الصدق بنية متقومة بتمام الوعي المعياري باطل بالدورة القوامية في 26–31"
       }
     ],
     "evidence": [
@@ -40622,7 +40637,8 @@
       "review/proposition-original-claim-restoration.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -40637,7 +40653,7 @@
       {
         "run": 1,
         "old": "37 إذن معيار الصدق في أحكام التحقق يستلزم ضرورة موجوداً أنطولوجياً خارج الوعي الكلي (بالاستناد إلى الخطوة 28، الخطوة 33، الخطوة 36، م2).",
-        "new": "37 إذن معيار الصدق في أحكام التحقق يستلزم موجودا أنطولوجيا خارج الوعي الكلي في جهة المعيارية مع بقاء فعل الحكم والوعي طريقا إلى إدراك الحكم لا مقوما لمعياره"
+        "new": "37 إذن معيار الصدق في أحكام التحقق يستلزم موجودا أنطولوجيا خارج الوعي الكلي في جهة المعيارية بالمعنى المحدد في ت10–ت13 مع بقاء وقوع الحكم فعلا من أفعال الوعي"
       }
     ],
     "evidence": [
@@ -40663,7 +40679,8 @@
       "review/proposition-original-claim-restoration.json",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41183,7 +41200,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41234,7 +41252,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41510,7 +41529,8 @@
       "document:04939",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41549,7 +41569,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41581,7 +41602,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41603,7 +41625,8 @@
       "document:04942",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41643,7 +41666,8 @@
       "review/proposition-original-claim-restoration.json",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -41984,7 +42008,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42057,7 +42082,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42084,7 +42110,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42129,7 +42156,8 @@
       "document:05022",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42151,7 +42179,8 @@
       "document:05023",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42173,7 +42202,8 @@
       "document:05024",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42213,7 +42243,8 @@
       "review/chapter-one-foundations.md",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -42253,7 +42284,8 @@
       "review/proposition-original-claim-restoration.json",
       "formal/Q7Q74FullClosure.lean",
       "review/q7-q74-full-closure.md",
-      "formal/Q5Q23InternalClosure.lean"
+      "formal/Q5Q23InternalClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean"
     ],
     "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
     "dependent_review": "review/q7-q74-full-closure.md",
@@ -121529,6 +121561,39 @@
     ],
     "inference_effect": "إصلاح ترتيب الأقواس واتجاهها دون تغيير مادة الدعوى",
     "dependent_review": "review/page201-parentheses-repair.md",
+    "formatting_policy": "regular-proof-prose-v1"
+  },
+  {
+    "locator": "document:04801",
+    "para_id": "498810CD",
+    "status": "approved",
+    "kind": "proof_revision",
+    "runs": [
+      {
+        "run": 1,
+        "old": "ت10",
+        "new": "ت10* البنية الذاتية المحضة للوعي في جهة المعيارية هي ما يكون تمام الوعي بما يشتمل عليه من أحكام مأخوذة مع أوصافها المعيارية تمام ما به قوام تلك البنية في هذه الجهة. والحكم الصادق بما هو صادق عضو في هذا التمام المعياري؛ ورفع وصفه المعياري مع بقاء وقوع الفعل يغير عين هذا التمام، فلا يساوي هذا الحد مجموع وقوعات الوعي المجردة عن أوصافها."
+      },
+      {
+        "run": 2,
+        "old": "*",
+        "new": ""
+      },
+      {
+        "run": 3,
+        "old": " التعريف غير مثبت سابقاً وسيثبت بالخلف: البنية الذاتية المحضة للوعي هي ما يكون ثبوته من حيث المعيارية متقوماً بالوعي نفسه. وإثباته: لنفرض بنية ذاتية محضة للوعي لا يتقوم ثبوتها المعياري بالوعي، (هذا هو فرض الخلف لنقيض المطلوب). فإما أن يكون ثبوتها من الوعي أو من غير ما يتقوم بالوعي، (حصر). فإن كان من الوعي فقد ثبت التعريف، وإن كان من غير ما يتقوم بالوعي لم تكن ذاتية محضة من حيث المعيارية، فيلزم ذاتية محضة ولا ذاتية محضة (وهذا يخالف م1).",
+        "new": ""
+      }
+    ],
+    "evidence": [
+      "document:04801",
+      "formal/Q7Q74FullClosure.lean",
+      "formal/Q74TotalAwarenessBridge.lean",
+      "review/q7-q74-full-closure.md",
+      "formal/Q5Q23InternalClosure.lean"
+    ],
+    "inference_effect": "اغلاق ق7 وق7.4 وق7.5 وق7.6 على المنطوق الاصلي بجسر الوعي الكلي وشهادة تمام القيام",
+    "dependent_review": "review/q7-q74-full-closure.md",
     "formatting_policy": "regular-proof-prose-v1"
   }
 ]
