@@ -86,4 +86,27 @@ theorem direct_and_terminal_bearer_are_formally_distinct_roles
 #print axioms endless_local_support_fails_complete_inherence
 #print axioms direct_and_terminal_bearer_are_formally_distinct_roles
 
+theorem actual_complete_inherence_has_actual_bearer_chain
+    {Node Rule : Type}
+    (actual : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node)
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (necessary : ∀ rule, actual (target rule) →
+      ∀ input, source rule input → actual input)
+    {accident direct : Node}
+    (directEdge : JointLink source target direct accident)
+    (complete : CompleteInherence actual source target accident) :
+    actual direct ∧
+      ∃ terminal, TerminalBearer actual source target terminal ∧
+        Reaches (WaslFasl.QabliTwoBindingSemantics.ActiveJointLink actual source target)
+          terminal accident := by
+  have actualDirect : actual direct := by
+    obtain ⟨rule, member, same⟩ := directEdge
+    exact necessary rule (same.symm ▸ complete.1) direct member
+  exact ⟨actualDirect,
+    WaslFasl.Q5CompleteGroundRepair.complete_constitutive_ground_reaches_actual_unconditioned_root
+      actual source target nonemptyTransfer necessary complete⟩
+
+#print axioms actual_complete_inherence_has_actual_bearer_chain
+
 end WaslFasl.Q75Q76CompleteInherenceRepair

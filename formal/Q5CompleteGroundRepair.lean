@@ -1,4 +1,5 @@
 import BookProofs
+import QabliTwoBindingSemantics
 
 namespace WaslFasl.Q5CompleteGroundRepair
 
@@ -79,5 +80,43 @@ theorem no_baseless_complete_constitutive_regress
 #print axioms complete_constitutive_ground_reaches_unconditioned_root
 #print axioms baseless_local_regress_fails_complete_ground
 #print axioms no_baseless_complete_constitutive_regress
+
+open WaslFasl.QabliTwoBindingSemantics
+
+/-- The complete proof is retained with all constitutive inputs actual,
+using the necessity of the condition in Q5 T5/T6. -/
+theorem complete_constitutive_ground_has_actual_joint_derivation
+    {Node Rule : Type}
+    (actual : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node)
+    (necessary : ∀ rule, actual (target rule) →
+      ∀ input, source rule input → actual input)
+    {item : Node} (complete : CompleteConstitutiveGround actual source target item) :
+    JointDerivation (NonTransferredRight (JointLink source target) actual)
+      (fun r : ActiveRule actual source target => source r.val)
+      (fun r : ActiveRule actual source target => target r.val) item :=
+  joint_consequence_iff_derivation.mp
+    (active_joint_consequence_of_actual_target actual
+      (NonTransferredRight (JointLink source target) actual)
+      source target necessary complete.1 complete.2)
+
+theorem complete_constitutive_ground_reaches_actual_unconditioned_root
+    {Node Rule : Type}
+    (actual : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node)
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (necessary : ∀ rule, actual (target rule) →
+      ∀ input, source rule input → actual input)
+    {item : Node} (complete : CompleteConstitutiveGround actual source target item) :
+    ∃ root, NonTransferredRight (JointLink source target) actual root ∧
+      Reaches (ActiveJointLink actual source target) root item := by
+  exact joint_consequence_has_reaching_ground
+    (fun r : ActiveRule actual source target => nonemptyTransfer r.val)
+    (joint_consequence_iff_derivation.mpr
+      (complete_constitutive_ground_has_actual_joint_derivation
+        actual source target necessary complete))
+
+#print axioms complete_constitutive_ground_has_actual_joint_derivation
+#print axioms complete_constitutive_ground_reaches_actual_unconditioned_root
 
 end WaslFasl.Q5CompleteGroundRepair

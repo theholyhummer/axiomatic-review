@@ -56,4 +56,28 @@ theorem a_distinct_actual_cause_can_exist_without_uniform_need :
 #print axioms complete_actuality_refutes_uniform_existential_need
 #print axioms a_distinct_actual_cause_can_exist_without_uniform_need
 
+theorem actual_constitutive_chain_refutes_uniform_existential_need
+    {Node Rule : Type}
+    (actual : Node → Prop) (source : Rule → Node → Prop)
+    (target : Rule → Node)
+    (nonemptyTransfer : ∀ rule, ∃ input, source rule input)
+    (necessary : ∀ rule, actual (target rule) →
+      ∀ input, source rule input → actual input)
+    {item : Node}
+    (complete :
+      WaslFasl.Q5CompleteGroundRepair.CompleteConstitutiveGround
+        actual source target item) :
+    ∃ root, NonTransferredRight (JointLink source target) actual root ∧
+      Reaches (WaslFasl.QabliTwoBindingSemantics.ActiveJointLink actual source target)
+        root item ∧ ¬ UniformExistentialNeed actual source target := by
+  obtain ⟨root, independent, chain⟩ :=
+    WaslFasl.Q5CompleteGroundRepair.complete_constitutive_ground_reaches_actual_unconditioned_root
+      actual source target nonemptyTransfer necessary complete
+  refine ⟨root, independent, chain, ?_⟩
+  intro universal
+  obtain ⟨cause, _, edge⟩ := universal root independent.1
+  exact independent.2 cause edge
+
+#print axioms actual_constitutive_chain_refutes_uniform_existential_need
+
 end WaslFasl.W14BareActualityRepair
