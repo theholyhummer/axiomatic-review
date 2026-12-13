@@ -107,6 +107,9 @@ def audit(docx:Path,out:Path):
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in {'records','introduction_references'}},ensure_ascii=False))
+    for rec in records:
+        if 'formulaic_assertion_stamp' in rec.get('categories',{}):
+            print(json.dumps({'formulaic_record':rec},ensure_ascii=False))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True)
