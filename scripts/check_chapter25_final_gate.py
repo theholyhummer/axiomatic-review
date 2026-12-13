@@ -9,7 +9,10 @@ from apply_canonical_book_numbering import norm_label,ar
 
 from apply_chapter25_full_closure import OPENING, CORE
 from repair_chapter25_governing import removed_index
-from remove_ai_prose_patterns import TEXT_SUBS, TRANSITIONS
+from remove_ai_prose_patterns import (
+    TEXT_SUBS, TRANSITIONS, FULL, internal_status_cleanup,
+    first_three_formulaic_cleanup,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/paragraphs.jsonl'
@@ -136,7 +139,18 @@ def check(path=ROOT/'edits/r2-reviewed.docx',mapping_path=None,application_path=
         pid=source[n]['para_id']
         assert pid in by,(n,pid)
         expected_value=canonical_expected(value,mapping,application,pid)
-        expected_value=prose_cleanup_expected(expected_value,cleanup_by_pid.get(pid))
+        record=cleanup_by_pid.get(pid)
+        # Explicit rewrites in the cleanup source apply on every build,
+        # including an idempotent rebuild that emits no change record.
+        # Recompute the authorized chapter-three text, rather than accepting
+        # an arbitrary deployed value or relying on historical report state.
+        if pid in FULL:
+            expected_value=first_three_formulaic_cleanup(internal_status_cleanup(FULL[pid]))
+            if record:
+                assert record['kind']=='contextual_full',(n,pid,record['kind'])
+                assert record['new']==expected_value,(n,pid,record['new'],expected_value)
+        else:
+            expected_value=prose_cleanup_expected(expected_value,record)
         current=txt(by[pid])
         if current!=expected_value:
             k=next((i for i,(a,b) in enumerate(zip(current,expected_value)) if a!=b),min(len(current),len(expected_value)))

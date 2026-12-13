@@ -193,4 +193,170 @@ theorem criterion_region_cannot_be_exact_and_rootless
 #print axioms qualification_total_differs_at_fixed_occurrence
 #print axioms criterion_region_cannot_be_exact_and_rootless
 
+
+/-- A single occurrence, a second occurrence, their exact total, the
+criterion constituted by that total, and a truth-qualified act form
+distinct nodes. The two occurrence nodes are roots of the actual field.
+This tests the joint-ground and strict-order materials together. -/
+inductive AwarenessRule
+  | collect
+  | specify
+  | qualify
+
+def awarenessActual (n : Nat) : Prop := n ≤ 4
+
+def awarenessSources : AwarenessRule → Nat → Prop
+  | .collect, n => n = 0 ∨ n = 1
+  | .specify, n => n = 2
+  | .qualify, n => n = 0 ∨ n = 3
+
+def awarenessTarget : AwarenessRule → Nat
+  | .collect => 2
+  | .specify => 3
+  | .qualify => 4
+
+open WaslFasl.PreliminariesTwoAudit
+open WaslFasl.PreliminariesTwoDeletionAudit
+open WaslFasl.QabliTwoBindingSemantics
+open WaslFasl.Q5CompleteGroundRepair
+
+theorem awareness_rule_is_actual (r : AwarenessRule) :
+    awarenessActual (awarenessTarget r) ∧
+      ∀ input, awarenessSources r input → awarenessActual input := by
+  cases r with
+  | collect =>
+    refine ⟨by decide, ?_⟩
+    intro input h
+    change input = 0 ∨ input = 1 at h
+    rcases h with h | h <;> subst input <;> decide
+  | specify =>
+    refine ⟨by decide, ?_⟩
+    intro input h
+    change input = 2 at h
+    subst input
+    decide
+  | qualify =>
+    refine ⟨by decide, ?_⟩
+    intro input h
+    change input = 0 ∨ input = 3 at h
+    rcases h with h | h <;> subst input <;> decide
+
+def activeAwarenessRule (r : AwarenessRule) :
+    ActiveRule awarenessActual awarenessSources awarenessTarget :=
+  ⟨r, awareness_rule_is_actual r⟩
+
+theorem awareness_joint_edges_are_strict {a b : Nat}
+    (edge : ActiveJointLink awarenessActual awarenessSources awarenessTarget a b) :
+    a < b := by
+  obtain ⟨⟨r, _⟩, input, output⟩ := edge
+  cases r with
+  | collect =>
+    change a = 0 ∨ a = 1 at input
+    change 2 = b at output
+    subst b
+    rcases input with h | h <;> subst a <;> decide
+  | specify =>
+    change a = 2 at input
+    change 3 = b at output
+    subst a
+    subst b
+    decide
+  | qualify =>
+    change a = 0 ∨ a = 3 at input
+    change 4 = b at output
+    subst b
+    rcases input with h | h <;> subst a <;> decide
+
+theorem awareness_occurrence_zero_is_root :
+    ActualFieldRoot awarenessActual awarenessSources awarenessTarget 0 := by
+  refine ⟨by decide, ?_⟩
+  intro p h
+  exact Nat.not_lt_zero p (awareness_joint_edges_are_strict h)
+
+theorem awareness_occurrence_one_is_root :
+    ActualFieldRoot awarenessActual awarenessSources awarenessTarget 1 := by
+  refine ⟨by decide, ?_⟩
+  intro p h
+  obtain ⟨⟨r, _⟩, _, output⟩ := h
+  cases r <;> exact Nat.noConfusion output
+
+theorem awareness_field_exactly_derives_total :
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 2 := by
+  intro candidate _ roots closed
+  exact closed (activeAwarenessRule .collect) (fun input h => by
+    change input = 0 ∨ input = 1 at h
+    rcases h with h | h
+    · subst input
+      exact roots 0 awareness_occurrence_zero_is_root
+    · subst input
+      exact roots 1 awareness_occurrence_one_is_root)
+
+theorem awareness_field_exactly_derives_criterion :
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 3 := by
+  intro candidate sub roots closed
+  have total := awareness_field_exactly_derives_total candidate sub roots closed
+  exact closed (activeAwarenessRule .specify) (fun input h => by
+    change input = 2 at h
+    subst input
+    exact total)
+
+theorem awareness_field_exactly_derives_qualified_act :
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 4 := by
+  intro candidate sub roots closed
+  have criterion := awareness_field_exactly_derives_criterion candidate sub roots closed
+  exact closed (activeAwarenessRule .qualify) (fun input h => by
+    change input = 0 ∨ input = 3 at h
+    rcases h with h | h
+    · subst input
+      exact roots 0 awareness_occurrence_zero_is_root
+    · subst input
+      exact criterion)
+
+/-- No reversal of the strict order is necessary when the criterion grounds
+truth qualification but not the occurrence that enters the raw total. The
+actual joint field is complete for all three derived nodes. This refutes
+the inference from these specific materials to a constitutive cycle,
+without asserting that the finite model interprets every book premise. -/
+theorem exact_awareness_field_allows_total_criterion_and_correction :
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 2 ∧
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 3 ∧
+    ActualFieldExactness awarenessActual awarenessSources awarenessTarget 4 ∧
+    ActiveJointLink awarenessActual awarenessSources awarenessTarget 0 2 ∧
+    ActiveJointLink awarenessActual awarenessSources awarenessTarget 1 2 ∧
+    ActiveJointLink awarenessActual awarenessSources awarenessTarget 2 3 ∧
+    ActiveJointLink awarenessActual awarenessSources awarenessTarget 3 4 ∧
+    (∀ a b, ActiveJointLink awarenessActual awarenessSources awarenessTarget a b → a < b) ∧
+    ¬ (4 < 2) := by
+  exact ⟨awareness_field_exactly_derives_total,
+    awareness_field_exactly_derives_criterion,
+    awareness_field_exactly_derives_qualified_act,
+    ⟨activeAwarenessRule .collect, Or.inl rfl, rfl⟩,
+    ⟨activeAwarenessRule .collect, Or.inr rfl, rfl⟩,
+    ⟨activeAwarenessRule .specify, rfl, rfl⟩,
+    ⟨activeAwarenessRule .qualify, Or.inr rfl, rfl⟩,
+    fun _ _ h => awareness_joint_edges_are_strict h, by decide⟩
+
+/-- Alternative route through same-respect necessary conditions. It needs
+a witness of independence from the very constituent occurrence, rather
+than merely independence from the act's truth qualification. -/
+theorem independence_of_constituent_refutes_total_necessity
+    {World : Type}
+    (occurs total criterion : World → Prop)
+    (memberNecessary : ∀ w, total w → occurs w)
+    (independent : ∃ w, criterion w ∧ ¬ occurs w) :
+    ¬ (∀ w, criterion w → total w) := by
+  intro depends
+  obtain ⟨w, holds, absent⟩ := independent
+  exact absent (memberNecessary w (depends w holds))
+
+#print axioms awareness_rule_is_actual
+#print axioms awareness_joint_edges_are_strict
+#print axioms awareness_occurrence_zero_is_root
+#print axioms awareness_occurrence_one_is_root
+#print axioms awareness_field_exactly_derives_total
+#print axioms awareness_field_exactly_derives_criterion
+#print axioms awareness_field_exactly_derives_qualified_act
+#print axioms exact_awareness_field_allows_total_criterion_and_correction
+#print axioms independence_of_constituent_refutes_total_necessity
+
 end WaslFasl.Q74TotalAwarenessBridge
