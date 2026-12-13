@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape, unescape
 from zipfile import ZipFile
 
 from apply_verified_edits import DOCUMENT, source_paragraphs
+from remove_ai_prose_patterns import direct_style_cleanup
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"source/r2.docx"
@@ -177,7 +178,7 @@ def answer_for(k,claim,n,original_text=None):
 def targets():
     rows=all_rows()
     by={r["index"]:r for r in rows}
-    out={n:{"text":t,"kind":"chapter25_title","para_id":by[n]["para_id"]} for n,t in TITLES.items()}
+    out={n:{"text":direct_style_cleanup(t),"kind":"chapter25_title","para_id":by[n]["para_id"]} for n,t in TITLES.items()}
     objections=0
     for r in rows:
         n=r.get("index",0)
@@ -190,7 +191,7 @@ def targets():
         claim=objection_claim(head)
         k=scope_of(n)
         out[n]={
-          "text":head+" "+answer_for(k,claim,n,t),
+          "text":direct_style_cleanup(head+" "+answer_for(k,claim,n,t)),
           "kind":"chapter25_objection_material_reply",
           "para_id":r["para_id"],
         }
