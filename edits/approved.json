@@ -43127,12 +43127,12 @@
     "locator": "document:05434",
     "para_id": "2F5F3061",
     "status": "approved",
-    "kind": "w12_q9_branch_repair",
+    "kind": "proof_revision",
     "runs": [
       {
         "run": 1,
         "old": "م3 التسلسل والدور محال (القضية 5).",
-        "new": "م3 الدور القوامي الصارم في عين الجهة محال بالقضية 5 واما السلسلة غير المنتهية فلا تبطل لمجرد لا نهايتها"
+        "new": "م٣ الدور القوامي الصارم محال. ولا يستعمل في هذه القضية منع التسلسل المطلق؛ وكل استخراج لاصل او نهاية يتقيد بشرط التاسيس او شهادة التوليد المحررين في ق٥ ٣٠."
       }
     ],
     "evidence": [
@@ -43143,10 +43143,12 @@
       "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
       "review/nine-twenty-three-division.md",
       "formal/W12Q9BranchRepair.lean",
-      "review/w12-q9-branch-repair.md"
+      "review/w12-q9-branch-repair.md",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.denied_necessity_has_same_domain_witness",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.actuality_and_denied_necessity_yield_same_domain_possibility"
     ],
-    "inference_effect": "حفظ امكان ق9 كمعقول ثان مع فصله عن امكان وجود قائم في ذات الماهية",
-    "dependent_review": "review/w12-q9-branch-repair.md",
+    "inference_effect": "إغلاق ق٩ على نفس مجال الموارد المعتبرة باستخراج شاهد السلب من نفي الوجوب نفسه دون تحويل التقويم اللغوي إلى مورد عيني، مع رد كفاية الحذف المفهومي",
+    "dependent_review": "review/q9-final-resolution.md",
     "formatting_policy": "regular-proof-prose-v1"
   },
   {
@@ -43845,7 +43847,7 @@
       {
         "run": 1,
         "old": "54 عدم ",
-        "new": "٥٤ نعين مجال الموارد المعتبرة لعين الموضوع قبل استخراج شاهد السلب. اذا كان المورد الفعلي من هذا المجال وثبت فيه تحقق الموضوع ثم ثبت تمثيل تام للمجال يحفظ جميع قيود الموضوع والتفسير والشواهد بحيث يكافئ المورد المعتبر نموذجه الممثل فان نفي ضرورة التحقق يعطي شاهدا من المجال نفسه ينتفي فيه تحقق عين الموضوع. وقد صور هذا الجسر بتمثيل الموضوع نفسه لا بمجرد حذف رمز التحقق من حده. فيجتمع شاهد التحقق الفعلي وشاهد السلب داخل نوع واحد من الموارد ولعين الموضوع فينتفي الامتناع من الاول وينتفي الوجوب من الثاني. اما مجرد عدم دخول الوجود في تعريف الماهية فلا يكفي لاستخراج شاهد السلب لان شرطا محذوفا من التعريف قد يثبت في جميع الموارد. وفي بناء الحل المعدل لا يعد التقويم موردا لنفس الامر الا بعد اثبات حفظ تمام قيود القبول وشواهدها وهو عين شرط التمثيل المذكور (٥٢ و٥٣ وقبلي ناقص ١ ق٢ وق٣)."
+        "new": "٥٤ نعين مجال الموارد المعتبرة لعين الموضوع نفسه، ويكون نفي الوجوب في هذا الموضع سلب ثبوت التحقق في جميع موارد هذا المجال. لنفرض نفي الوجوب مع انتفاء كل مورد يسلب تحقق الموضوع. وبفصل كل مورد إلى تحقق الموضوع أو سلبه بحسب قبلي ناقص ١ ق٢ وق٣، يثبت التحقق في كل مورد لأن فرع السلب ممتنع بفرض انتفاء شاهده، فيثبت الوجوب وهو خلاف الفرض. فيثبت مورد معتبر من المجال نفسه ينتفي فيه تحقق عين الموضوع. ومع المورد الفعلي الذي ثبت فيه التحقق ينتفي الامتناع من الأول وينتفي الوجوب من الثاني، فتثبت جهتا الإمكان في عين مجال الحكم (٥٢ و٥٣ وت١٠ وم١). ولا يستعمل هذا الطريق تقويما لغويا بوصفه مورد نفس الأمر، ولا يستخرج نفي الوجوب من مجرد حذف لفظ الوجود من الحد."
       },
       {
         "run": 2,
@@ -43876,9 +43878,11 @@
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.exact_same_subject_representation_gives_both_poles",
       "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.omission_alone_does_not_give_absence_witness",
       "formal/BookProofs.lean#WaslFasl.RealizationWitnessReconstruction.represented_subject_has_absence_witness",
-      "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness"
+      "formal/BookProofs.lean#WaslFasl.BookRecoveryAudit.q9_denied_necessity_has_witness",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.denied_necessity_has_same_domain_witness",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.actuality_and_denied_necessity_yield_same_domain_possibility"
     ],
-    "inference_effect": "تصحيح ق٩ بتعيين مجال الموارد المعتبرة لعين الموضوع وربط شاهد السلب بتمثيل تام لنفس المجال مع رد كفاية الحذف المفهومي",
+    "inference_effect": "إغلاق ق٩ على نفس مجال الموارد المعتبرة باستخراج شاهد السلب من نفي الوجوب نفسه دون تحويل التقويم اللغوي إلى مورد عيني، مع رد كفاية الحذف المفهومي",
     "dependent_review": "review/q9-final-resolution.md"
   },
   {
@@ -44563,17 +44567,21 @@
       {
         "run": 1,
         "old": "قد يستكشف من الوجود مع ضم نفي الوجوب الذاتي، قضيتنا تثبت أن الممكن ليس واجباً بذاته ولا ممتنعاً بذاته، ولا أن الإمكان جزء ماهيته ولا أنه موجود خارجي مستقل، ولا أنه اختراع ذهني محض، أما إثبات واجب الوجود فيحتاج القضية لاحقة مستقلة.",
-        "new": "ملحوظة في رتبة الانتزاع: ثبوت الموضوع طريق إلى نفي امتناعه، ويكتمل الحكم بالإمكان بضم نفي وجوبه بالذات. قوام الحكم الجهوي بموضوعه وطرفيه محفوظ في جميع طرق تحصيله (٤٢، ٥٦، ٦٢)."
+        "new": "ملحوظة في رتبة الانتزاع: ثبوت الموضوع في مورد معتبر يرد امتناعه، ونفي وجوبه على مجال الموارد المعتبرة نفسه يعطي شاهدا سالبا من ذلك المجال بالفصل المتقدم في ٥٤. بضم الجهتين يكتمل حكم الإمكان. أما خلو حد الماهية من لفظ التحقق فيختبر الملازمة المفهومية ولا يقوم مقام شاهد السلب العيني."
       }
     ],
     "evidence": [
       "document:05554",
       "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole",
       "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.denying_relation_while_preserving_both_tests_is_false",
-      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite"
+      "formal/BookProofs.lean#WaslFasl.Q9Reconstruction.relational_modal_verdict_excludes_each_opposite",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.denied_necessity_has_same_domain_witness",
+      "formal/Q9ActualDomainClosure.lean#WaslFasl.Q9ActualDomainClosure.actuality_and_denied_necessity_yield_same_domain_possibility",
+      "formal/BookProofs.lean#WaslFasl.ChapterOneEarlyPropositions.Q9Final.omission_alone_does_not_give_absence_witness",
+      "review/nine-twenty-three-division.md"
     ],
-    "inference_effect": "إعادة بناء طريق الانتزاع من التحقق مع حفظ عنوان ق٩، وتعيين مستند الانتقال أو الإحالة وفق دفتر التحقيق",
-    "dependent_review": "review/q9-reconstruction.md"
+    "inference_effect": "إغلاق ق٩ على نفس مجال الموارد المعتبرة باستخراج شاهد السلب من نفي الوجوب نفسه دون تحويل التقويم اللغوي إلى مورد عيني، مع رد كفاية الحذف المفهومي",
+    "dependent_review": "review/q9-final-resolution.md"
   },
   {
     "locator": "document:05556",
