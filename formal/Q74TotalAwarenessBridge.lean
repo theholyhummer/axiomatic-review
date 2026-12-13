@@ -283,16 +283,25 @@ theorem awareness_occurrence_zero_is_root :
   intro p h
   exact Nat.not_lt_zero p (awareness_joint_edges_are_strict h)
 
+theorem awareness_target_is_never_one (r : AwarenessRule) :
+    awarenessTarget r ≠ 1 := by
+  cases r with
+  | collect =>
+      intro h
+      exact Nat.noConfusion h
+  | specify =>
+      intro h
+      exact Nat.noConfusion h
+  | qualify =>
+      intro h
+      exact Nat.noConfusion h
+
 theorem awareness_occurrence_one_is_root :
     ActualFieldRoot awarenessActual awarenessSources awarenessTarget 1 := by
   refine ⟨Nat.succ_le_succ (Nat.zero_le 3), ?_⟩
-  intro p h
+  intro _ h
   obtain ⟨r, _, output⟩ := h
-  rcases r with ⟨r, _⟩
-  cases r with
-  | collect => exact Nat.noConfusion output
-  | specify => exact Nat.noConfusion output
-  | qualify => exact Nat.noConfusion output
+  exact awareness_target_is_never_one r.val output
 
 theorem awareness_field_exactly_derives_total :
     ActualFieldExactness awarenessActual awarenessSources awarenessTarget 2 := by
@@ -366,6 +375,7 @@ theorem independence_of_constituent_refutes_total_necessity
 #print axioms awareness_rule_is_actual
 #print axioms awareness_joint_edges_are_strict
 #print axioms awareness_occurrence_zero_is_root
+#print axioms awareness_target_is_never_one
 #print axioms awareness_occurrence_one_is_root
 #print axioms awareness_field_exactly_derives_total
 #print axioms awareness_field_exactly_derives_criterion
