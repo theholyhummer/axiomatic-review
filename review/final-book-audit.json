@@ -1,6 +1,6 @@
 {
   "status": "verified",
-  "word_sha256": "a1b9ccaa85bd5c3b8d77ad81220453957b747fec1851a04874e0650f2fe43ca3",
+  "word_sha256": "151e8deb6885430d1131adfcac3242dfc754608700789e374ee8ae24667b80e3",
   "word_bytes": 24162315,
   "cover": {
     "status": "verified",
@@ -40,7 +40,7 @@
     "section_terminal_chains_checked": 9,
     "section_backed_chapter_starts_checked": 2,
     "qabli4_title": "قبلي ٤ — انتظام الانتقال البرهاني",
-    "sha256": "f6380a43c66ba77cff9c48507085b4a80b61b4b5c6c4f4ea0d34c6942788e08b"
+    "sha256": "5fe472528be4d035e10c74535a7a9a2307af3db9fac9dc4daaa87ff7df24d976"
   },
   "fitch_restore": {
     "status": "restored",
@@ -1266,10 +1266,12 @@
       "064139B5",
       "07B83446",
       "09FB1899",
+      "0CDE140A",
       "0E28A728",
       "1021C73C",
       "111F77C0",
       "11D77E61",
+      "1217B4CF",
       "12A93747",
       "12ACC9D8",
       "12D0BD5A",
@@ -1297,6 +1299,7 @@
       "2DC8EE83",
       "300595AE",
       "325A6052",
+      "3280370D",
       "32DA6689",
       "34890601",
       "360A34A1",
@@ -1561,7 +1564,7 @@
     ],
     "unmatched_current_tables_preserved": 1542,
     "body_geometry": "preclassic",
-    "sha256": "5cebb35ec62a5604c35a83e5e9848b1ea246c645117c1ffcbb779b1d3c4db167"
+    "sha256": "f044dd261e25d1f07acf934ff99c977496de76bba08d3dc2b39ae5adfaa6b4fc"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -1708,7 +1711,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "a1b9ccaa85bd5c3b8d77ad81220453957b747fec1851a04874e0650f2fe43ca3"
+    "sha256": "151e8deb6885430d1131adfcac3242dfc754608700789e374ee8ae24667b80e3"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -1800,7 +1803,7 @@
       "45": "إشارة في مراتب الزمان",
       "46": "إشارة في النجاح العملي والحجية"
     },
-    "sha256": "b049017f56076c0ec3a74c54486e07259aea23d815ccbb534770e9fe6680fc12"
+    "sha256": "3ad4b4f7f97f342bd605b302db0abae2cb14a4c06a61f293911ea7be7e4ebe6b"
   },
   "intro_discourse": {
     "matched": 257,
@@ -2188,7 +2191,7 @@
         ]
       }
     ],
-    "sha256": "4d2d8ae651bef870d4c9006b79d331e923281f6bf91c1dc9340dd72793ca6666"
+    "sha256": "6d08039cc58fcdb828dc4cbc1bbf6d3a298c8b28662bd2d16d7178030617f294"
   },
   "inner_title": {
     "status": "verified",
@@ -2196,7 +2199,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "a1b9ccaa85bd5c3b8d77ad81220453957b747fec1851a04874e0650f2fe43ca3"
+    "sha256": "151e8deb6885430d1131adfcac3242dfc754608700789e374ee8ae24667b80e3"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49140,
@@ -2214,7 +2217,7 @@
       "word/footnotes.xml": 69,
       "word/endnotes.xml": 0
     },
-    "sha256": "6fbf4af0bd20b493d2f3a0e6e243e0004d3a6627a74d8c6c3348e0c746c17833"
+    "sha256": "fe94186eeb2b69a88d9e06558b50e526680193a5e551828d92597495dd8527a1"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -2232,7 +2235,7 @@
       "word/endnotes.xml": 0
     },
     "visible_fitch_terms": 0,
-    "sha256": "a1b9ccaa85bd5c3b8d77ad81220453957b747fec1851a04874e0650f2fe43ca3"
+    "sha256": "151e8deb6885430d1131adfcac3242dfc754608700789e374ee8ae24667b80e3"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -3458,5 +3461,6 @@
   "formal_check": "verified",
   "obligation_fitch_gate": "verified",
   "chapter25_final_gate": "verified",
-  "chapter25_governing_gate": "verified"
+  "chapter25_governing_gate": "verified",
+  "inline_math_order": "verified"
 }
