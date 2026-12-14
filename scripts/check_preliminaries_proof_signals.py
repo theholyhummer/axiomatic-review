@@ -8,7 +8,6 @@ from remove_ai_prose_patterns import internal_status_cleanup, first_three_formul
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'review/preliminaries-proof-signals.json'; DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'; W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
-REF_MAP={'ناقص ٢':'٠','ناقص ١':'١','٠':'٢','١':'٣','الانتقال':'٤','٢':'٥','٣':'٦'}
 BANNED=[re.compile(r'ليس[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bو?إنما\b'),re.compile(r'(?<!\w)(?:و|ف)?لا\s+مجرد\b'),re.compile(r'ومن هذه الجهة'),re.compile(r'وبحسب هذا الاعتبار'),re.compile(r'ومن هنا'),re.compile(r'فإن قيل'),re.compile(r'وقد يقال'),re.compile(r'قد يعترض'),re.compile(r'والجواب')]
 def text_of(node): return ''.join(t.text or '' for t in node.iter(W+'t')).strip()
 def ids(i,n):
@@ -28,10 +27,7 @@ def main():
             assert pid in by,(i,pid); t=text_of(by[pid]); actual.append(t)
             cleaned=direct_style_cleanup(first_three_formulaic_cleanup(internal_status_cleanup(e)))
             assert cleaned==e,(i,pid,'proof signal is not stable under final prose cleanup',e,cleaned)
-            ce=canonicalize(e)
-            cclean=direct_style_cleanup(first_three_formulaic_cleanup(internal_status_cleanup(ce)))
-            assert cclean==ce,(i,pid,'canonical proof signal is not stable under final prose cleanup',ce,cclean)
-            allowed={e,ce}; assert t in allowed,(i,pid,t,e,ce)
+            assert t==e,(i,pid,'proof signal changed from canonical source',t,e)
             if pid!=pids[0]:
                 for rg in BANNED: assert not rg.search(t),(i,pid,rg.pattern,t)
                 for m in re.finditer(r'(?<!\w)راجع\b',t):
