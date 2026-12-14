@@ -8,7 +8,7 @@ from remove_ai_prose_patterns import internal_status_cleanup, first_three_formul
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'review/preliminaries-proof-signals.json'; DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'; W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
-BANNED=[re.compile(r'ليس[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bو?إنما\b'),re.compile(r'(?<!\w)(?:و|ف)?لا\s+مجرد\b'),re.compile(r'ومن هذه الجهة'),re.compile(r'وبحسب هذا الاعتبار'),re.compile(r'ومن هنا'),re.compile(r'فإن قيل'),re.compile(r'وقد يقال'),re.compile(r'قد يعترض'),re.compile(r'والجواب')]
+BANNED=[re.compile(r'ليس[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bو?إنما\b'),re.compile(r'(?<!\w)(?:و|ف)?لا\s+مجرد\b'),re.compile(r'ومن هذه الجهة'),re.compile(r'وبحسب هذا الاعتبار'),re.compile(r'ومن هنا'),re.compile(r'فإن قيل'),re.compile(r'وقد يقال'),re.compile(r'قد يعترض'),re.compile(r'والجواب'),re.compile(r'(?<![\u0621-\u064A])عين(?=\s)'),re.compile(r'يمس')]
 def text_of(node): return ''.join(t.text or '' for t in node.iter(W+'t')).strip()
 def ids(i,n):
     base=0x76EB0000+i*0x20
@@ -32,6 +32,11 @@ def main():
                 for rg in BANNED: assert not rg.search(t),(i,pid,rg.pattern,t)
                 for m in re.finditer(r'(?<!\w)راجع\b',t):
                     left=t.rfind('(',0,m.start()); right=t.find(')',m.end()); assert left>=0 and right>m.end(),(i,pid,'راجع خارج قوسين',t)
+        assert len(s['paras'])>=4,(i,'proof signal must explain the actual proof in several paragraphs')
+        for t in actual[1:]:
+            for sent in re.split(r'[.؟]',t):
+                coordinated=sum(1 for part in sent.split('،')[1:] if part.strip().startswith('و'))
+                assert coordinated<=2,(i,'stacked rhythmic coordination',sent)
         cues=sum(sum(t.count(x) for x in ('لاحظ','تأمل','اعتبر','خذ الفرق')) for t in actual[1:]); assert cues<=2,(i,cues)
         records.append({'anchor':s['before'],'ids':pids,'cue_count':cues})
     rows=[]
