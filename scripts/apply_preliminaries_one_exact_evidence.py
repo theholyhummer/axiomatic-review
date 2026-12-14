@@ -33,6 +33,9 @@ def prelim_cleanup(value):
     return direct_style_cleanup(
         intro_prelim_conclusion_cleanup(internal_status_cleanup(value)))
 
+def normalized_spaces(value):
+    return re.sub(r'\s+',' ',value).strip()
+
 def anchored_text_equivalent(actual,target):
     raw=[target,canonical_preliminary_refs(target)]
     variants=[]
@@ -40,11 +43,12 @@ def anchored_text_equivalent(actual,target):
         for form in (candidate,prelim_cleanup(candidate)):
             if form not in variants:
                 variants.append(form)
+    actual_norm=normalized_spaces(actual)
     for candidate in variants:
-        if actual==candidate:
+        if actual_norm==normalized_spaces(candidate):
             return True
         m=re.fullmatch(r'[٠-٩0-9]+\s+(.+)',candidate)
-        if m and actual==m.group(1):
+        if m and actual_norm==normalized_spaces(m.group(1)):
             return True
     return False
 
