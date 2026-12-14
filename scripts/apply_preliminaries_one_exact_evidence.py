@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape, unescape
 import hashlib,json,re
 from apply_verified_edits import source_paragraphs
+from remove_ai_prose_patterns import internal_status_cleanup,intro_prelim_conclusion_cleanup,direct_style_cleanup
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 ROOT=Path(__file__).resolve().parents[1]
 LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
@@ -28,8 +29,17 @@ def canonical_preliminary_refs(value):
             value=value.replace(token,f'قبلي {replacement}')
     return value
 
+def prelim_cleanup(value):
+    return direct_style_cleanup(
+        intro_prelim_conclusion_cleanup(internal_status_cleanup(value)))
+
 def anchored_text_equivalent(actual,target):
-    variants=[target,canonical_preliminary_refs(target)]
+    raw=[target,canonical_preliminary_refs(target)]
+    variants=[]
+    for candidate in raw:
+        for form in (candidate,prelim_cleanup(candidate)):
+            if form not in variants:
+                variants.append(form)
     for candidate in variants:
         if actual==candidate:
             return True
