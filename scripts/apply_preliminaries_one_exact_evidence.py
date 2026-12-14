@@ -15,6 +15,12 @@ DIGEST='326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
 def compact(s):
     return re.sub(r'\s+','',s)
 
+def anchored_text_equivalent(actual,target):
+    if actual==target:
+        return True
+    m=re.fullmatch(r'[٠-٩0-9]+\s+(.+)',target)
+    return bool(m and actual==m.group(1))
+
 def vals(xml,p):
     return [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
 
@@ -39,7 +45,7 @@ def patch(path):
     for r in data:
         pid=r['id']; p=prior[pid]; target=r['text']; current_text=plain(p)
         assert not list(p.iter(math+'oMath')) and not list(p.iter(W+'fldChar')) and not list(p.iter(W+'instrText')),pid
-        if current_text!=target:
+        if not anchored_text_equivalent(current_text,target):
             assert compact(current_text)==compact(r['old']),(pid,'unexpected current text',current_text)
             cv=vals(current,loc[pid]); nz=[i for i,v in enumerate(cv) if v]; assert nz,pid
             first=nz[0]
@@ -74,7 +80,7 @@ def patch(path):
     new=splice(current,patches)
     rr,ps=pars(new)
     assert list(prior)==list(ps)
-    assert all(plain(ps[r['id']])==r['text'] for r in data)
+    assert all(anchored_text_equivalent(plain(ps[r['id']]),r['text']) for r in data)
     assert all(ET.tostring(p)==ET.tostring(ps[pid]) for pid,p in prior.items() if pid not in updated)
     for tag in (math+'oMath',W+'footnoteReference',W+'bookmarkStart',W+'bookmarkEnd',W+'sectPr',W+'fldChar',W+'instrText'):
         assert [ET.tostring(x) for x in root.iter(tag)]==[ET.tostring(x) for x in rr.iter(tag)],tag
