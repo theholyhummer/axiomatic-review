@@ -24,6 +24,15 @@ def style(p):
 def caption(t):
     x=t.find(W+"tblPr/"+W+"tblCaption");return x.get(W+"val") if x is not None else ""
 def is_fitch(t):return "Fitch" in caption(t)
+PROOF_SIGNAL_ROW_IDS={"76EBF000","76EBF001","76EBF002","76EBF003"}
+def strip_proof_signal_row(t):
+    c=deepcopy(t)
+    for tr in list(c.findall(W+"tr")):
+        ids={p.get(W14+"paraId") for p in tr.iter(W+"p") if p.get(W14+"paraId")}
+        if ids & PROOF_SIGNAL_ROW_IDS:
+            assert ids==PROOF_SIGNAL_ROW_IDS,ids
+            c.remove(tr)
+    return c
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("docx",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("--report",type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z,ZipFile(a.baseline) as b:
@@ -62,9 +71,10 @@ def main():
             if ps:bp_pid[ps].append(geometry(t))
             else:bp_text[sig(t)].append(geometry(t))
         for t in final_tables:
-            ps=pid_sig(t)
-            if ps:fp_pid[ps].append(geometry(t))
-            else:fp_text[sig(t)].append(geometry(t))
+            probe=strip_proof_signal_row(t)
+            ps=pid_sig(probe)
+            if ps:fp_pid[ps].append(geometry(probe))
+            else:fp_text[sig(probe)].append(geometry(probe))
         bad=0;matched=0
         for ps,arr in bp_pid.items():
             got=fp_pid.get(ps,[])

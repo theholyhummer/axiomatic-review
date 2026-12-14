@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import argparse,json,re
+from pathlib import Path
+from zipfile import ZipFile
+from lxml import etree as E
+ROOT=Path(__file__).resolve().parents[1]
+MANIFEST=ROOT/'review/preliminaries-proof-signals.json'; DOC='word/document.xml'
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'; W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
+REF_MAP={'ناقص ٢':'٠','ناقص ١':'١','٠':'٢','١':'٣','الانتقال':'٤','٢':'٥','٣':'٦'}
+BANNED=[re.compile(r'ليس[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bبل\b'),re.compile(r'لا[^.،؛]{0,90}\bو?إنما\b'),re.compile(r'(?<!\w)(?:و|ف)?لا\s+مجرد\b'),re.compile(r'ومن هذه الجهة'),re.compile(r'وبحسب هذا الاعتبار'),re.compile(r'ومن هنا'),re.compile(r'فإن قيل'),re.compile(r'وقد يقال'),re.compile(r'قد يعترض'),re.compile(r'والجواب')]
+def text_of(node): return ''.join(t.text or '' for t in node.iter(W+'t')).strip()
+def ids(i,n):
+    base=0x76EB0000+i*0x20
+    return [f'{base:08X}']+[f'{base+j:08X}' for j in range(1,n+1)]
+def canonicalize(s):
+    rg=re.compile(r'قبلي\s+(ناقص\s+[١٢]|الانتقال|[٠١٢٣])')
+    return rg.sub(lambda m:'قبلي '+REF_MAP[m.group(1).replace('  ',' ')],s)
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('docx',type=Path); ap.add_argument('--report',type=Path,required=True); a=ap.parse_args()
+    data=json.loads(MANIFEST.read_text(encoding='utf-8'))
+    with ZipFile(a.docx) as z: root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+    by={p.get(W14+'paraId'):p for p in root.iter(W+'p') if p.get(W14+'paraId')}; records=[]
+    for i,s in enumerate(data['sections']):
+        pids=ids(i,len(s['paras'])); expected=[data['title'],*s['paras']]; actual=[]
+        for pid,e in zip(pids,expected):
+            assert pid in by,(i,pid); t=text_of(by[pid]); actual.append(t); allowed={e,canonicalize(e)}; assert t in allowed,(i,pid,t,e,canonicalize(e))
+            if pid!=pids[0]:
+                for rg in BANNED: assert not rg.search(t),(i,pid,rg.pattern,t)
+                for m in re.finditer(r'(?<!\w)راجع\b',t):
+                    left=t.rfind('(',0,m.start()); right=t.find(')',m.end()); assert left>=0 and right>m.end(),(i,pid,'راجع خارج قوسين',t)
+        cues=sum(sum(t.count(x) for x in ('لاحظ','تأمل','اعتبر','خذ الفرق')) for t in actual[1:]); assert cues<=2,(i,cues)
+        records.append({'anchor':s['before'],'ids':pids,'cue_count':cues})
+    rows=[]
+    for tr in root.iter(W+'tr'):
+        cells=tr.findall(W+'tc')
+        if len(cells)==4:
+            vals=[text_of(c) for c in cells]
+            if vals and vals[0]=='إشارة - برهان': rows.append(vals)
+    assert rows==[data['front_row']],rows
+    result={'status':'verified','sections':len(records),'front_row_verified':True,'records':records}
+    a.report.parent.mkdir(parents=True,exist_ok=True); a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(json.dumps(result,ensure_ascii=False))
+if __name__=='__main__': main()
