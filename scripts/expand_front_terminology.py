@@ -27,6 +27,7 @@ FOURTH={
  '5246D71A':'بحسب الحاجة',
  '062C7C01':'مشتركة',
  '3E01C129':'مشتركة',
+ '76EBF000':'غير مستعملة',
 }
 def txt(x): return ''.join(t.text or '' for t in x.iter(W+'t')).strip()
 def ids(x): return [p.get(W14+'paraId') for p in x.iter(W+'p') if p.get(W14+'paraId')]
@@ -55,8 +56,9 @@ def weight(p,bold):
 def fourth_value(row):
     cells=row.findall(W+'tc')
     k=pid(first_p(cells[0]))
-    if k in FOURTH:return FOURTH[k]
     label=txt(cells[0])
+    if label=='إشارة - برهان':return 'غير مستعملة'
+    if k in FOURTH:return FOURTH[k]
     shared=txt(cells[2])
     assert shared in ('مشترك','مشتركة','موجودة بحسب الحاجة','بحسب الحاجة'),(k,label,shared)
     return shared
@@ -80,6 +82,9 @@ def check(root):
         cells=row.findall(W+'tc')
         assert pid(first_p(cells[3]))==f'{NEW_BASE+i:08X}'
         assert txt(cells[3])==fourth_value(row),(i,txt(cells[3]),fourth_value(row))
+        if txt(cells[0])=='إشارة - برهان':
+            assert [txt(c) for c in cells[1:4]]==['غير مستعملة']*3
+            assert 'مختصة بالقبليات (الباب صفر)' in txt(cells[4])
         for c,w in zip(cells,widths):
             tcw=c.find(W+'tcPr/'+W+'tcW')
             assert tcw is not None and int(tcw.get(W+'w'))==w
@@ -90,7 +95,13 @@ def check(root):
 def expand(root):
     t=terms(root); rows=t.findall(W+'tr'); body=t.getparent()
     assert body.tag==W+'body'
-    if len(rows[0].findall(W+'tc'))==5:return check(root)
+    if len(rows[0].findall(W+'tc'))==5:
+        for row in rows:
+            cells=row.findall(W+'tc')
+            if txt(cells[0])=='إشارة - برهان':
+                for c in cells[1:4]:set_text(first_p(c),'غير مستعملة')
+                set_text(first_p(cells[4]),'مختصة بالقبليات (الباب صفر). شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
+        return check(root)
     assert all(len(r.findall(W+'tc'))==4 for r in rows)
     head=[txt(c) for c in rows[0].findall(W+'tc')]
     assert head[:3]==['العنصر','الباب الأول','الباب الثاني'],head
@@ -114,6 +125,9 @@ def expand(root):
         assert not any(new.iter(W+'bookmarkStart')) and not any(new.iter(W+'bookmarkEnd'))
         set_text(p,value);weight(p,i==0)
         row.insert(row.index(cells[3]),new)
+        if txt(cells[0])=='إشارة - برهان':
+            for c in cells[1:3]:set_text(first_p(c),'غير مستعملة')
+            set_text(first_p(cells[3]),'مختصة بالقبليات (الباب صفر). شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
         if k=='027FCBDE':
             set_text(first_p(cells[2]),'٠–٤٦')
             set_text(first_p(cells[3]),'نتيجة برهانية في البابين الثاني والرابع. يعين رقم الوصل والقسم والخطوة عند الاستناد من نطاق آخر.')
