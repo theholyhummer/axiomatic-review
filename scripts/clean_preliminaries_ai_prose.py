@@ -53,6 +53,14 @@ def patch(inp,out,report):
             assert bad not in prelim,bad
         assert not re.search(r'(?<![\\u0621-\\u064A])عين(?=\\s)',prelim)
         assert not re.search(r'\\bبعينه\\b|\\bبعينها\\b|\\bبعينهما\\b',prelim)
+        # Authorial anti-rhythm gate: targeted prose must not collapse into
+        # serial comma/semicolon clauses with the same waw-led cadence.
+        for pid in data['replacements']:
+            txt=text_of(by[pid])
+            for sentence in re.split(r'[.!؟]',txt):
+                parts=re.split(r'[،؛]',sentence)[1:]
+                waw=sum(1 for part in parts if part.strip().startswith('و'))
+                assert waw<=2,(pid,'stacked rhythmic coordination',sentence)
         xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         out.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(out,'w',ZIP_DEFLATED) as w:
