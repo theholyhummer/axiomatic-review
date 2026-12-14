@@ -42,6 +42,7 @@ def main():
     rows=[]
     for tr in root.iter(W+'tr'):
         cells=tr.findall(W+'tc')
+        if len(cells)==5: cells=cells[:3]+cells[4:]
         if len(cells)==4:
             vals=[text_of(c) for c in cells]
             if vals and vals[0]=='إشارة - برهان': rows.append(vals)

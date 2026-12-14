@@ -184,6 +184,7 @@ jobs:
           python3 scripts/clean_preliminaries_ai_prose.py /tmp/final-book/r2-proof-signals.docx /tmp/final-book/r2-proof-signals-clean.docx --report /tmp/final-book/preliminaries-prose-rewrite-verification.json
           python3 scripts/check_preliminaries_proof_signals.py /tmp/final-book/r2-proof-signals-clean.docx --report /tmp/final-book/preliminaries-proof-signals-precanonical-verification.json
           python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-proof-signals-clean.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
+          python3 scripts/expand_front_terminology.py /tmp/final-book/r2-classic.docx --report /tmp/final-book/front-terminology-verification.json
           python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-verification.json
           cp /tmp/final-book/r2-classic.docx /tmp/final-book/r2-intro.docx
           python3 - <<'PY'
@@ -330,6 +331,7 @@ jobs:
           python3 scripts/check_no_internal_status_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/internal-status-prose-verification.json
           python3 scripts/check_intro_references.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/intro-reference-verification.json
           python3 scripts/check_inner_title_page.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/inner-title-final-verification.json
+          python3 scripts/expand_front_terminology.py /tmp/final-book/r2-reviewed.docx --check --report /tmp/final-book/front-terminology-verification.json
           python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-founded.docx --report /tmp/final-book/whole-book-final-verification.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
           rm -rf /tmp/final-book/division-render
@@ -561,6 +563,8 @@ jobs:
           # Stage every tracked refresh so a later fetch/rebase cannot be
           # blocked by an otherwise harmless unstaged verification delta.
           git add review/chapter-two-sections-verification.json review/chapter-one-sections-verification.json review/chapter-zero-sections-verification.json review/chapter-four-sections-verification.json review/preliminary-book-prose-verification.json
+          cp /tmp/final-book/front-terminology-verification.json review/front-terminology-verification.json
+          git add review/front-terminology-verification.json
           git add -u
           if ! git diff --cached --quiet; then
             git commit -m "Finalize varied prose and Word audit"

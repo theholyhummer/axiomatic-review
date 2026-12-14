@@ -66,13 +66,15 @@ def ensure_front_row(root,data):
     wanted=data['front_row']; signal=[]; template=None
     for tr in root.iter(W+'tr'):
         cells=tr.findall(W+'tc')
-        if len(cells)!=4: continue
+        if len(cells) not in (4,5): continue
         vals=[text_of(c) for c in cells]
         if vals and vals[0]=='إشارة - برهان': signal.append(tr)
         if vals and vals[0]=='إشارة - توضيح': template=tr
     assert len(signal)<=1,len(signal)
     if signal:
-        for cell,pid,val in zip(signal[0].findall(W+'tc'),row_ids(),wanted): replace_cell_paragraph(cell,pid,val)
+        cells=signal[0].findall(W+'tc')
+        if len(cells)==5: cells=cells[:3]+cells[4:]
+        for cell,pid,val in zip(cells,row_ids(),wanted): replace_cell_paragraph(cell,pid,val)
         return False
     assert template is not None,'front terminology row for إشارة - توضيح not found'
     new=deepcopy(template)
@@ -115,6 +117,7 @@ def patch(inp,out,report):
         matches=[]
         for tr in root.iter(W+'tr'):
             cells=tr.findall(W+'tc')
+            if len(cells)==5: cells=cells[:3]+cells[4:]
             if len(cells)==4 and [text_of(c) for c in cells]==data['front_row']: matches.append(tr)
         assert len(matches)==1,len(matches)
         new=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)

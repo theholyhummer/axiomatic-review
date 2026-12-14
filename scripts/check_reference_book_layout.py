@@ -6,6 +6,7 @@ from collections import Counter,defaultdict
 from copy import deepcopy
 import argparse,json,hashlib
 from rebuild_reference_book_layout import unwrap_h3,classify
+from expand_front_terminology import is_terms, check as check_terms
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
 M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
@@ -30,7 +31,7 @@ def strip_proof_signal_row(t):
     for tr in list(c.findall(W+"tr")):
         ids={p.get(W14+"paraId") for p in tr.iter(W+"p") if p.get(W14+"paraId")}
         if ids & PROOF_SIGNAL_ROW_IDS:
-            assert ids==PROOF_SIGNAL_ROW_IDS,ids
+            assert PROOF_SIGNAL_ROW_IDS <= ids and len(ids-PROOF_SIGNAL_ROW_IDS)<=1,ids
             c.remove(tr)
     return c
 def main():
@@ -66,14 +67,22 @@ def main():
         base_fitch=sum(is_fitch(t) for t in all_base_tables)
         final_fitch=sum(is_fitch(t) for t in all_final_tables)
         assert final_fitch>0,(base_fitch,final_fitch)
+        check_terms(root)
+        def approved_term_projection(t):
+            if not is_terms(t):return t
+            p=deepcopy(t)
+            for row in p.findall(W+'tr'):
+                cells=row.findall(W+'tc')
+                if len(cells)==5:row.remove(cells[3])
+            return p
         for t in base_tables:
             ps=pid_sig(t)
-            if ps:bp_pid[ps].append(geometry(t))
+            if ps:bp_pid[ps].append(('author-approved terminology table',ps) if is_terms(t) else geometry(t))
             else:bp_text[sig(t)].append(geometry(t))
         for t in final_tables:
-            probe=strip_proof_signal_row(t)
+            probe=approved_term_projection(strip_proof_signal_row(t))
             ps=pid_sig(probe)
-            if ps:fp_pid[ps].append(geometry(probe))
+            if ps:fp_pid[ps].append(('author-approved terminology table',ps) if is_terms(probe) else geometry(probe))
             else:fp_text[sig(probe)].append(geometry(probe))
         bad=0;matched=0
         for ps,arr in bp_pid.items():
