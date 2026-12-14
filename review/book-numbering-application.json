@@ -1,9 +1,9 @@
 {
-  "status": "applied",
-  "input_sha256": "bfaa199740478d582d793984e16f2433b39efd5aa75267336958ec5e99a8ed98",
-  "output_sha256": "2e024295712075cd3d7ab56def2b1eda876fdd1ee177f7bd3b0b4d2d5924ea8f",
-  "paragraph_edits": 10,
-  "replacement_operations": 11,
+  "status": "already_canonical",
+  "input_sha256": "1e036b3d0d81f57a266947949aa5ab1f14a31266133bafd783d92fb82f66b7bd",
+  "output_sha256": "1e036b3d0d81f57a266947949aa5ab1f14a31266133bafd783d92fb82f66b7bd",
+  "paragraph_edits": 0,
+  "replacement_operations": 0,
   "major_series_counts": {
     "preliminary": 7,
     "proposition": 36,
@@ -12,118 +12,6 @@
     "dialectical_obligation": 13
   },
   "local_numbered_proof_steps_changed": 0,
-  "edit_manifest": [
-    {
-      "part": "word/document.xml",
-      "locator": "document:10351",
-      "para_id": "4A206212",
-      "start": 50,
-      "end": 51,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10351",
-      "para_id": "4A206212",
-      "start": 144,
-      "end": 145,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10420",
-      "para_id": "40A0B8D9",
-      "start": 35,
-      "end": 36,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10480",
-      "para_id": "7D769162",
-      "start": 50,
-      "end": 51,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10495",
-      "para_id": "712B688F",
-      "start": 250,
-      "end": 251,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10575",
-      "para_id": "02E40606",
-      "start": 35,
-      "end": 36,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10630",
-      "para_id": "5C44716D",
-      "start": 50,
-      "end": 51,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10644",
-      "para_id": "5F9AAD55",
-      "start": 150,
-      "end": 151,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10646",
-      "para_id": "1957E42D",
-      "start": 186,
-      "end": 187,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:10691",
-      "para_id": "052C2475",
-      "start": 66,
-      "end": 67,
-      "old": "5",
-      "new": "٥",
-      "reason": "proposition-full-reference"
-    },
-    {
-      "part": "word/document.xml",
-      "locator": "document:11518",
-      "para_id": "407BEABE",
-      "start": 225,
-      "end": 231,
-      "old": "ناقص ١",
-      "new": "١",
-      "reason": "preliminary-full-reference"
-    }
-  ],
   "mapping": {
     "policy": "zero based integer labels in actual reading order; local proof-step numbers are preserved",
     "series": {
@@ -301,15 +189,6 @@
       "18": 24,
       "19": 25,
       "20": 26
-    },
-    "legacy_reference_aliases": {
-      "proposition": {
-        "8.1": "8.5 -> canonical 16"
-      },
-      "connection": {
-        "7.1": "corollary 0 of old 7 -> canonical connection 10",
-        "7.2": "corollary 1 of old 7 -> canonical connection 10"
-      }
     },
     "stable_anchor_notes": {
       "77A20001": "inserted preliminary becomes 0",
