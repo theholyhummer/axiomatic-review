@@ -4,6 +4,7 @@ import argparse,json,re
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
+from remove_ai_prose_patterns import internal_status_cleanup, first_three_formulaic_cleanup, direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'review/preliminaries-proof-signals.json'; DOC='word/document.xml'
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'; W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
@@ -24,7 +25,13 @@ def main():
     for i,s in enumerate(data['sections']):
         pids=ids(i,len(s['paras'])); expected=[data['title'],*s['paras']]; actual=[]
         for pid,e in zip(pids,expected):
-            assert pid in by,(i,pid); t=text_of(by[pid]); actual.append(t); allowed={e,canonicalize(e)}; assert t in allowed,(i,pid,t,e,canonicalize(e))
+            assert pid in by,(i,pid); t=text_of(by[pid]); actual.append(t)
+            cleaned=direct_style_cleanup(first_three_formulaic_cleanup(internal_status_cleanup(e)))
+            assert cleaned==e,(i,pid,'proof signal is not stable under final prose cleanup',e,cleaned)
+            ce=canonicalize(e)
+            cclean=direct_style_cleanup(first_three_formulaic_cleanup(internal_status_cleanup(ce)))
+            assert cclean==ce,(i,pid,'canonical proof signal is not stable under final prose cleanup',ce,cclean)
+            allowed={e,ce}; assert t in allowed,(i,pid,t,e,ce)
             if pid!=pids[0]:
                 for rg in BANNED: assert not rg.search(t),(i,pid,rg.pattern,t)
                 for m in re.finditer(r'(?<!\w)راجع\b',t):
