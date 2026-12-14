@@ -214,6 +214,7 @@ def main():
         unused=[t for t in baseline_tables if id(t) not in used]
         excluded=[]
         superseded_by_protected_geometry=[]
+        superseded_by_extended_table=[]
         superseded_changed_text_pids=[]
         illegal_unused=[]
         for t in unused:
@@ -257,6 +258,28 @@ def main():
                     rec=current_pid_locations.get(k)
                     if rec is not None and rec["text"]!=bmap.get(k):
                         superseded_changed_text_pids.append(k)
+                continue
+            # The reference-book hierarchy is an authored table that may gain
+            # new terminology rows while preserving every historical paragraph
+            # identity.  Treat one unique current table containing the baseline
+            # paraId sequence in order as the authoritative expanded geometry.
+            extended=[]
+            if ordered_ps and len(bmap)==len(ordered_ps):
+                for ct in current_tables:
+                    cps=pid_sig(ct)
+                    if len(cps)<=len(ordered_ps) or caption(ct)!=caption(t):
+                        continue
+                    if not set(ordered_ps).issubset(set(cps)):
+                        continue
+                    positions=[cps.index(k) for k in ordered_ps]
+                    if positions==sorted(positions) and len(set(positions))==len(positions):
+                        extended.append(ct)
+            if len(extended)==1:
+                superseded_by_extended_table.append((t,extended[0]))
+                for k in ordered_ps:
+                    rec=current_pid_locations.get(k)
+                    if rec is not None and rec["text"]!=bmap.get(k):
+                        superseded_changed_text_pids.append(k)
             else:
                 illegal_unused.append(t)
         expected_accounted=len(baseline_tables)-len(excluded)
@@ -267,6 +290,7 @@ def main():
           "excluded_baseline_tables":len(excluded),
           "excluded_pids":[pid_sig(t) for t in excluded],
           "superseded_baseline_tables":len(superseded_by_protected_geometry),
+          "superseded_by_extended_table":len(superseded_by_extended_table),
           "superseded_pids":[pid_sig(t) for t,_ in superseded_by_protected_geometry],
           "supersession_witness_counts":[len(ws) for _,ws in superseded_by_protected_geometry],
           "superseded_changed_text_pids":sorted(set(superseded_changed_text_pids)),
@@ -276,8 +300,8 @@ def main():
         diag["protected_logical_geometry_preserved"]=protected_geometry
         assert not illegal_unused,diag
         assert len(excluded)==1,diag
-        assert restored+protected_geometry+len(superseded_by_protected_geometry)==expected_accounted,diag
-        assert len(used)+len(superseded_by_protected_geometry)==expected_accounted,diag
+        assert restored+protected_geometry+len(superseded_by_protected_geometry)+len(superseded_by_extended_table)==expected_accounted,diag
+        assert len(used)+len(superseded_by_protected_geometry)+len(superseded_by_extended_table)==expected_accounted,diag
         bs=list(br.iter(W+"sectPr"));cs=list(cr.iter(W+"sectPr"));assert len(bs)==len(cs)
         for i,(b,c) in enumerate(zip(bs,cs)):
             if i==0:continue
@@ -299,7 +323,9 @@ def main():
             "current_text_preserved_in_identity_restores":True,
             "protected_logical_geometry_preserved":protected_geometry,
             "baseline_tables_superseded_by_protected_geometry":len(superseded_by_protected_geometry),
+            "baseline_tables_superseded_by_extended_table":len(superseded_by_extended_table),
             "superseded_table_para_ids":[list(pid_sig(t)) for t,_ in superseded_by_protected_geometry],
+            "extended_table_para_ids":[list(pid_sig(t)) for t,_ in superseded_by_extended_table],
             "superseded_changed_text_para_ids":sorted(set(superseded_changed_text_pids)),
             "baseline_tables":878,"baseline_tables_excluded_by_governing_chapter_cleanup":len(excluded),
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],

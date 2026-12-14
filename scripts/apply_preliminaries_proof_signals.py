@@ -63,14 +63,17 @@ def replace_cell_paragraph(cell,pid,text):
         parent=extra.getparent()
         if parent is not None: parent.remove(extra)
 def ensure_front_row(root,data):
-    wanted=data['front_row']; existing=[]; template=None
+    wanted=data['front_row']; signal=[]; template=None
     for tr in root.iter(W+'tr'):
         cells=tr.findall(W+'tc')
         if len(cells)!=4: continue
         vals=[text_of(c) for c in cells]
-        if vals==wanted: existing.append(tr)
+        if vals and vals[0]=='إشارة - برهان': signal.append(tr)
         if vals and vals[0]=='إشارة - توضيح': template=tr
-    if existing: assert len(existing)==1,len(existing); return False
+    assert len(signal)<=1,len(signal)
+    if signal:
+        for cell,pid,val in zip(signal[0].findall(W+'tc'),row_ids(),wanted): replace_cell_paragraph(cell,pid,val)
+        return False
     assert template is not None,'front terminology row for إشارة - توضيح not found'
     new=deepcopy(template)
     for cell,pid,val in zip(new.findall(W+'tc'),row_ids(),wanted): replace_cell_paragraph(cell,pid,val)
@@ -88,15 +91,26 @@ def patch(inp,out,report):
     data=json.loads(MANIFEST.read_text(encoding='utf-8')); out.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(inp) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True)); body=root.find(W+'body'); by=index_by_pid(root)
-        row_added=ensure_front_row(root,data); by=index_by_pid(root); inserted=0
+        row_added=ensure_front_row(root,data); by=index_by_pid(root); inserted=0; replaced=0
         for i,s in enumerate(data['sections']):
             pids=signal_ids(i,len(s['paras']))
-            if pids[0] in by: continue
-            assert not set(pids)&set(by); assert s['before'] in by,s['before']
+            base=0x76EB0000+i*0x20
+            managed={f'{base+j:08X}' for j in range(0,0x20)}
+            assert s['before'] in by,s['before']
+            stale=[]
+            for child in list(body):
+                child_pids=[p.get(W14+'paraId') for p in child.iter(W+'p') if p.get(W14+'paraId')]
+                if child_pids and any(pid in managed for pid in child_pids):
+                    assert all(pid in managed for pid in child_pids),(i,child_pids)
+                    stale.append(child)
+            had=bool(stale)
+            for child in stale: body.remove(child)
+            by=index_by_pid(root)
+            assert not set(pids)&set(by)
             top=body_child(body,by[s['before']]); pos=body.index(top)
             block=[paragraph(pids[0],data['title'],True)]+[paragraph(pid,t) for pid,t in zip(pids[1:],s['paras'])]
             for p in block: body.insert(pos,p); pos+=1
-            inserted+=1; by=index_by_pid(root)
+            replaced+=int(had); inserted+=int(not had); by=index_by_pid(root)
         verify_signal_block(root,data)
         matches=[]
         for tr in root.iter(W+'tr'):
@@ -107,7 +121,7 @@ def patch(inp,out,report):
         with ZipFile(out,'w',ZIP_DEFLATED) as w:
             for info in z.infolist(): w.writestr(info,new if info.filename==DOC else z.read(info.filename))
     with ZipFile(out) as z: assert z.testzip() is None
-    result={'status':'verified','sections':len(data['sections']),'inserted_sections':inserted,'front_row_added':row_added,'front_row':data['front_row'],'anchors':[s['before'] for s in data['sections']],'paragraph_ids':[signal_ids(i,len(s['paras'])) for i,s in enumerate(data['sections'])],'sha256':hashlib.sha256(out.read_bytes()).hexdigest()}
+    result={'status':'verified','sections':len(data['sections']),'inserted_sections':inserted,'replaced_sections':replaced,'front_row_added':row_added,'front_row':data['front_row'],'anchors':[s['before'] for s in data['sections']],'paragraph_ids':[signal_ids(i,len(s['paras'])) for i,s in enumerate(data['sections'])],'sha256':hashlib.sha256(out.read_bytes()).hexdigest()}
     report.parent.mkdir(parents=True,exist_ok=True); report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(json.dumps(result,ensure_ascii=False))
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('input',type=Path); ap.add_argument('output',type=Path); ap.add_argument('--report',type=Path,required=True); a=ap.parse_args(); patch(a.input,a.output,a.report)
