@@ -76,10 +76,24 @@ def patch(path):
         actual=body[i:j]
         authored=list(expected)
         if actual!=authored:
-            assert actual==authored+prelude,(i,j,actual,authored,prelude)
+            # A previously generated Qabli-transition proof signal may already
+            # sit between the authored transition chapter and the section
+            # prelude.  It is owned by apply_preliminaries_proof_signals.py,
+            # which canonically replaces the whole block later in this
+            # workflow.  Accept only that reserved identity range here.
+            assert actual[:len(authored)]==authored,(i,j,actual,authored,prelude)
+            assert len(actual)>=len(authored)+len(prelude),(i,j,actual,authored,prelude)
+            assert actual[-len(prelude):]==prelude,(i,j,actual,authored,prelude)
+            middle=actual[len(authored):-len(prelude)]
+            allowed_signal={f'{x:08X}' for x in range(0x76EB0080,0x76EB00A0)}
+            assert all(k in allowed_signal for k in middle),(middle,sorted(allowed_signal))
+            assert middle==sorted(middle,key=lambda k:int(k,16)),middle
+            assert len(middle)==len(set(middle)),middle
             direct=list(rr.find(W+'body'))
             for k in prelude:
                 assert ps[k] in direct,('section paragraph not body-owned',k)
+            for k in middle:
+                assert ps[k] in direct,('proof-signal paragraph not body-owned',k)
             assert plain(ps[prelude[0]]).strip()==section['title'],prelude[0]
             assert plain(ps[prelude[1]]).strip()=='تمهيد',prelude[1]
             for k,style in zip(prelude,['Heading2','Heading3']+['Normal']*len(section['paragraphs'])):
