@@ -27,7 +27,7 @@ def patch(path=REVIEWED):
   for tag in (M+'oMath',W+'fldChar',W+'instrText',W+'footnoteReference'):assert not list(node.iter(tag)),(pid,tag)
   cur=paragraph_text(current,cp[pid]);expected=paragraph_text(lv,lp[pid])
   if cur!=target:
-   assert equivalent(cur,expected),(pid,'unexpected current text')
+   assert equivalent(cur,expected) or cur in r.get('prior_deployed_texts',[]),(pid,'unexpected current text',cur,r.get('prior_deployed_texts',[]))
    cv=vals(current,cp[pid]);nz=[i for i,x in enumerate(cv) if x];assert nz;first=nz[0]
    for i,(a,b) in enumerate(cp[pid].runs):
     new=escape(target if i==first else '').encode('utf-8')
