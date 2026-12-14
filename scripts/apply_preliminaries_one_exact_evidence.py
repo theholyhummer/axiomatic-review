@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape, unescape
 import hashlib,json,re
 from apply_verified_edits import source_paragraphs
-from remove_ai_prose_patterns import internal_status_cleanup,intro_prelim_conclusion_cleanup,direct_style_cleanup
+from remove_ai_prose_patterns import FULL,internal_status_cleanup,intro_prelim_conclusion_cleanup,direct_style_cleanup
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 ROOT=Path(__file__).resolve().parents[1]
 LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
@@ -36,8 +36,10 @@ def prelim_cleanup(value):
 def normalized_spaces(value):
     return re.sub(r'\s+',' ',value).strip()
 
-def anchored_text_equivalent(actual,target):
+def anchored_text_equivalent(actual,target,pid=None):
     raw=[target,canonical_preliminary_refs(target)]
+    if pid in FULL:
+        raw.extend([FULL[pid],canonical_preliminary_refs(FULL[pid])])
     variants=[]
     for candidate in raw:
         for form in (candidate,prelim_cleanup(candidate)):
@@ -76,7 +78,7 @@ def patch(path):
     for r in data:
         pid=r['id']; p=prior[pid]; target=r['text']; current_text=plain(p)
         assert not list(p.iter(math+'oMath')) and not list(p.iter(W+'fldChar')) and not list(p.iter(W+'instrText')),pid
-        if not anchored_text_equivalent(current_text,target):
+        if not anchored_text_equivalent(current_text,target,pid):
             assert compact(current_text)==compact(r['old']),(pid,'unexpected current text',current_text)
             cv=vals(current,loc[pid]); nz=[i for i,v in enumerate(cv) if v]; assert nz,pid
             first=nz[0]
@@ -111,7 +113,7 @@ def patch(path):
     new=splice(current,patches)
     rr,ps=pars(new)
     assert list(prior)==list(ps)
-    assert all(anchored_text_equivalent(plain(ps[r['id']]),r['text']) for r in data)
+    assert all(anchored_text_equivalent(plain(ps[r['id']]),r['text'],r['id']) for r in data)
     assert all(ET.tostring(p)==ET.tostring(ps[pid]) for pid,p in prior.items() if pid not in updated)
     for tag in (math+'oMath',W+'footnoteReference',W+'bookmarkStart',W+'bookmarkEnd',W+'sectPr',W+'fldChar',W+'instrText'):
         assert [ET.tostring(x) for x in root.iter(tag)]==[ET.tostring(x) for x in rr.iter(tag)],tag
