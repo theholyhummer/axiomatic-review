@@ -9,17 +9,34 @@ import hashlib,json,re
 from apply_verified_edits import source_paragraphs
 from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 ROOT=Path(__file__).resolve().parents[1]
+LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
+LEGACY_PRELIMINARY=LEGACY_NUMBERING['series']['preliminary']
 SOURCE=ROOT/'source/r2.docx'
 DIGEST='326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
 
 def compact(s):
     return re.sub(r'\s+','',s)
 
+def canonical_preliminary_refs(value):
+    digits=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
+    for old,new in LEGACY_PRELIMINARY.items():
+        if not old.startswith('-'):
+            continue
+        n=str(abs(int(old))); ar_n=n.translate(digits)
+        replacement=str(new).translate(digits)
+        for token in (f'قبلي ناقص {n}',f'قبلي ناقص {ar_n}',f'قبلي {old}'):
+            value=value.replace(token,f'قبلي {replacement}')
+    return value
+
 def anchored_text_equivalent(actual,target):
-    if actual==target:
-        return True
-    m=re.fullmatch(r'[٠-٩0-9]+\s+(.+)',target)
-    return bool(m and actual==m.group(1))
+    variants=[target,canonical_preliminary_refs(target)]
+    for candidate in variants:
+        if actual==candidate:
+            return True
+        m=re.fullmatch(r'[٠-٩0-9]+\s+(.+)',candidate)
+        if m and actual==m.group(1):
+            return True
+    return False
 
 def vals(xml,p):
     return [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
