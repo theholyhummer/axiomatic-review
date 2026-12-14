@@ -12,6 +12,7 @@ from apply_explanatory_sections import pars,plain,splice,DOC,W,W14
 ROOT=Path(__file__).resolve().parents[1]
 LEGACY_NUMBERING=json.loads((ROOT/'review/book-renumbering-legacy-map.json').read_text(encoding='utf-8'))
 LEGACY_PRELIMINARY=LEGACY_NUMBERING['series']['preliminary']
+PROSE_REWRITE=json.loads((ROOT/'review/preliminaries-prose-rewrite.json').read_text(encoding='utf-8')).get('replacements',{})
 SOURCE=ROOT/'source/r2.docx'
 DIGEST='326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02'
 
@@ -40,6 +41,8 @@ def anchored_text_equivalent(actual,target,pid=None):
     raw=[target,canonical_preliminary_refs(target)]
     if pid in FULL:
         raw.extend([FULL[pid],canonical_preliminary_refs(FULL[pid])])
+    if pid in PROSE_REWRITE:
+        raw.extend([PROSE_REWRITE[pid],canonical_preliminary_refs(PROSE_REWRITE[pid])])
     variants=[]
     for candidate in raw:
         for form in (candidate,prelim_cleanup(candidate)):
