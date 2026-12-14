@@ -32,10 +32,12 @@ def run(text,font,size,bold=False):
 def paragraph(pid,text,heading=False):
     p=E.Element(W+'p'); p.set(W14+'paraId',pid); p.set(W14+'textId','77777777'); pp=E.SubElement(p,W+'pPr')
     ps=E.SubElement(pp,W+'pStyle'); ps.set(W+'val','Heading3' if heading else 'Normal')
-    setv(pp,'bidi',1); setv(pp,'snapToGrid',0); setv(pp,'jc','right' if heading else 'both')
+    if heading:
+        setv(pp,'keepNext',1); setv(pp,'keepLines',1)
+    setv(pp,'bidi',1); setv(pp,'snapToGrid',0)
     sp=E.SubElement(pp,W+'spacing'); sp.set(W+'before','120' if heading else '0'); sp.set(W+'after','55' if heading else '80'); sp.set(W+'line','285'); sp.set(W+'lineRule','auto')
-    if heading: setv(pp,'keepNext',1); setv(pp,'keepLines',1)
-    else: setv(pp,'outlineLvl',9)
+    setv(pp,'jc','center')
+    if not heading: setv(pp,'outlineLvl',9)
     p.append(run(text,TITLE_FONT if heading else BODY_FONT,30 if heading else 28,heading)); return p
 def body_child(body,node):
     x=node

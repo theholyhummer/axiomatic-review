@@ -29,6 +29,8 @@ import unicodedata
 from zipfile import ZipFile
 from lxml import etree as E
 
+from apply_preliminaries_proof_signals import MANIFEST as PROOF_SIGNALS_MANIFEST, signal_ids
+
 ROOT=Path(__file__).resolve().parents[1]
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
@@ -207,6 +209,20 @@ def main():
     refs=load_jsonl(args.dependencies/"references.jsonl")
     para={r["id"]:r for r in paragraphs}
     current_by_pid={r.get("para_id"):r for r in paragraphs if r.get("para_id")}
+    # The signal generator writes references in canonical numbering before this
+    # pass, even when the surrounding book still has historical labels. Match
+    # both the approved text and its anchor so older Word copies stay eligible
+    # for migration and the first pass cannot shift current references twice.
+    proof_signals=json.loads(PROOF_SIGNALS_MANIFEST.read_text(encoding="utf-8"))
+    canonical_signal_text={
+        pid: text
+        for i,section in enumerate(proof_signals["sections"])
+        for pid,text in zip(signal_ids(i,len(section["paras"])), [proof_signals["title"],*section["paras"]])
+    }
+    canonical_signal_locators={
+        row["id"] for pid,text in canonical_signal_text.items()
+        if (row:=current_by_pid.get(pid)) and row["part"]==DOC and row["text"].strip()==text
+    }
     historic=old_para_ids()
     node_by_id={n["id"]:n for n in nodes}
     # Ambiguous historical labels are rewritten only while the incoming corpus
@@ -375,6 +391,7 @@ def main():
     edits=defaultdict(list)
     change_log=[]
     def add(locator,start,end,repl,reason):
+        if locator in canonical_signal_locators:return
         key=(para[locator]["part"],locator)
         original=para[locator]["text"][start:end]
         if original==repl:return
