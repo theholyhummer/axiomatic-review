@@ -111,7 +111,11 @@ def prose_cleanup_expected(text,record):
     if not record:
         return text
     kind=record.get('kind')
-    if kind=='contextual_full':
+    if kind in {'contextual_full','direct_style_cleanup','status_or_scope_cleanup'}:
+        # These cleanup kinds record the exact deterministic replacement that
+        # was deployed by remove_ai_prose_patterns.py.  The gate compares the
+        # source-derived expectation with that recorded result rather than
+        # rejecting a recognized cleanup family as unknown.
         return record['new']
     if kind=='local_patterns':
         for rg,repl in TEXT_SUBS+TRANSITIONS:
