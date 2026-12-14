@@ -6,6 +6,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree as E
 
+from apply_chapter_zero_sections import pid as section_pid, plan as section_plan
+
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/'review/preliminaries-proof-signals.json'
 DOC='word/document.xml'
@@ -82,17 +84,28 @@ def ensure_front_row(root,data):
     new=deepcopy(template)
     for cell,pid,val in zip(new.findall(W+'tc'),row_ids(),wanted): replace_cell_paragraph(cell,pid,val)
     parent=template.getparent(); parent.insert(parent.index(template)+1,new); return True
+def section_starts():
+    return {section['anchor']: section_pid(0x200 + i * 0x20)
+            for i, section in enumerate(section_plan()['sections'])}
+
+
+def signal_boundary(by, anchor, starts):
+    # At a section break the heading and prelude belong to the next unit.
+    # Use the first of those paragraphs when the layout has already added it.
+    return by.get(starts.get(anchor), by[anchor])
+
+
 def verify_signal_block(root,data):
-    body=root.find(W+'body'); by=index_by_pid(root)
+    body=root.find(W+'body'); by=index_by_pid(root); starts=section_starts()
     for i,s in enumerate(data['sections']):
         pids=signal_ids(i,len(s['paras'])); expected=[data['title'],*s['paras']]
         for pid,t in zip(pids,expected): assert pid in by,(i,pid); assert text_of(by[pid])==t,(i,pid)
-        top=body_child(body,by[s['before']]); pos=body.index(top); seen=[]
+        top=body_child(body,signal_boundary(by,s['before'],starts)); pos=body.index(top); seen=[]
         for x in body[max(0,pos-len(pids)):pos]:
             seen.extend(p.get(W14+'paraId') for p in x.iter(W+'p') if p.get(W14+'paraId'))
         assert seen[-len(pids):]==pids,(s['before'],seen[-len(pids):],pids)
 def patch(inp,out,report):
-    data=json.loads(MANIFEST.read_text(encoding='utf-8')); out.parent.mkdir(parents=True,exist_ok=True)
+    data=json.loads(MANIFEST.read_text(encoding='utf-8')); starts=section_starts(); out.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(inp) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True)); body=root.find(W+'body'); by=index_by_pid(root)
         row_added=ensure_front_row(root,data); by=index_by_pid(root); inserted=0; replaced=0
@@ -111,7 +124,7 @@ def patch(inp,out,report):
             for child in stale: body.remove(child)
             by=index_by_pid(root)
             assert not set(pids)&set(by)
-            top=body_child(body,by[s['before']]); pos=body.index(top)
+            top=body_child(body,signal_boundary(by,s['before'],starts)); pos=body.index(top)
             block=[paragraph(pids[0],data['title'],True)]+[paragraph(pid,t) for pid,t in zip(pids[1:],s['paras'])]
             for p in block: body.insert(pos,p); pos+=1
             replaced+=int(had); inserted+=int(not had); by=index_by_pid(root)
