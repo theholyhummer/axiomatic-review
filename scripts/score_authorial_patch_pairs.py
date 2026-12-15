@@ -5,15 +5,10 @@ import argparse,json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/'data/paragraphs.jsonl'
 
-def source_texts():
-    out={}
-    for line in DATA.read_text(encoding='utf-8').splitlines():
-        if not line: continue
-        x=json.loads(line);pid=x.get('para_id')
-        if pid and x.get('text'): out[pid]=x['text']
-    return out
+def source_texts(docx:Path):
+    from audit_arabic_ai_models import load_paragraphs
+    return {p.para_id:p.text for p in load_paragraphs(docx) if p.para_id}
 
 def parse_model_specs():
     from audit_arabic_ai_models import DEFAULT_MODELS
@@ -39,13 +34,14 @@ def score(model_id, ai_index, texts, batch_size=32, max_length=256):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('patches',type=Path)
+    ap.add_argument('--docx',type=Path,default=ROOT/'edits/r2-reviewed.docx')
     ap.add_argument('--report',type=Path,required=True)
     ap.add_argument('--max-model-regression',type=float,default=0.015)
     ap.add_argument('--min-ensemble-drop',type=float,default=0.0)
     a=ap.parse_args()
     payload=json.loads(a.patches.read_text(encoding='utf-8'))
     records=payload['records'] if isinstance(payload,dict) else payload
-    source=source_texts()
+    source=source_texts(a.docx)
     texts=[]
     for r in records:
         old=r.get('old') or source.get(r['para_id'])
