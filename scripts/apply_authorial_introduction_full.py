@@ -90,7 +90,23 @@ def main():
             target=(base+' '+' '.join(added)).strip() if added else base.strip()
 
         is_selected=(selected is None or pid in selected)
-        choices.append({'para_id':pid,'choice':choice,'added_reference_sentences':len(added),'selected':is_selected})
+        # A source-voice candidate may not erase later technical corrections already
+        # present in the reviewed manuscript. Preserve current locked terms and
+        # references, and reject hard logical-force drift before detector selection.
+        current_gate=compare(current,target,lock)
+        current_refs=set(reference_atoms(current)); target_refs=set(reference_atoms(target))
+        current_fatal=[
+            x for x in current_gate['failures']
+            if x.get('kind') in {'locked_term_removed','hard_logical_markers_changed'}
+        ]
+        if not current_refs<=target_refs:
+            current_fatal.append({'kind':'current_reference_removed',
+                                  'before':sorted(current_refs),'after':sorted(target_refs)})
+        if current_fatal:
+            is_selected=False
+            choice='current-preserved'
+        choices.append({'para_id':pid,'choice':choice,'added_reference_sentences':len(added),
+                        'selected':is_selected,'current_fatal':current_fatal})
         if not is_selected:
             expected[pid]=current
             continue
