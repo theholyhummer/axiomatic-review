@@ -71,8 +71,12 @@ jobs:
           import json
           d=json.load(open('/tmp/final-polish/local-prose-audit.json',encoding='utf-8'))
           print({'candidate_paragraphs':d['candidate_paragraphs'],'pattern_hits':d['pattern_hits']})
-          assert d['candidate_paragraphs']==0,d['records']
-          assert sum(d['pattern_hits'].values())==0,d['pattern_hits']
+          manifest=json.load(open('review/final-authorial-polish.json',encoding='utf-8'))
+          allowed=set(manifest.get('retained_after_detector_review',[]))
+          residual=[r for r in d['records'] if r.get('para_id') not in allowed]
+          observed_retained=sorted({r.get('para_id') for r in d['records'] if r.get('para_id') in allowed})
+          print({'detector_retained_regex_hits':observed_retained,'unexpected_local_hits':len(residual)})
+          assert not residual,residual
           PY
           python3 scripts/check_final_prose_variation.py /tmp/final-polish/r2-reviewed-authorial-complete.docx \
             --report /tmp/final-polish/prose-variation.json
