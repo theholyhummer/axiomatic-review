@@ -1,0 +1,78 @@
+name: Audit Arabic AI model signals
+
+on:
+  workflow_dispatch:
+    inputs:
+      document:
+        description: DOCX path to scan
+        required: true
+        default: edits/r2-reviewed.docx
+      threshold:
+        description: Per-model AI probability threshold for consensus triage
+        required: true
+        default: '0.75'
+      top:
+        description: Maximum review candidates to surface at the top of the report
+        required: true
+        default: '300'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Run read-only Arabic AI model audit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/arabic-ai-audit
+          python3 scripts/audit_arabic_ai_models.py "${{ inputs.document }}" \
+            --report /tmp/arabic-ai-audit/report.json \
+            --threshold "${{ inputs.threshold }}" \
+            --top "${{ inputs.top }}" \
+            --batch-size 16 \
+            --max-length 256 \
+            --window-words 120 \
+            --stride-words 60 \
+            --min-window-words 45
+
+      - name: Print compact summary
+        run: |
+          python3 - <<'PY'
+          import json
+          p='/tmp/arabic-ai-audit/report.json'
+          d=json.load(open(p,encoding='utf-8'))
+          print({k:d[k] for k in ('status','paragraphs','protected_paragraphs','windows','scored_paragraphs','models','threshold','review_candidate_count')})
+          for x in d['review_candidates'][:20]:
+              print({
+                  'para_id':x['para_id'],
+                  'locator':x['locator'],
+                  'ensemble':x['ensemble_mean_ai_probability'],
+                  'votes':x['agreement_votes'],
+                  'words':x['features']['word_count'],
+                  'text':x['text'][:260],
+              })
+          PY
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: arabic-ai-model-audit
+          path: /tmp/arabic-ai-audit/report.json
+          if-no-files-found: error
+          retention-days: 14
