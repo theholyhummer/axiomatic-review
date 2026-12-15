@@ -1,0 +1,173 @@
+name: Build complete authorial Word
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/preliminaries-proof-signals.json
+      - review/explanatory-sections.json
+      - review/preliminaries-proof-signals-baseline.json
+      - review/explanatory-sections-baseline.json
+      - scripts/build_prelim_signal_pairs.py
+      - scripts/update_existing_explanatory_sections.py
+      - scripts/apply_authorial_introduction_full.py
+      - scripts/compare_scope_ai_audits.py
+      - scripts/audit_arabic_ai_models.py
+      - .github/workflows/build-complete-authorial-word.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors lxml
+
+      - name: Prepare workspace
+        run: mkdir -p /tmp/complete-authorial
+
+      - name: Build semantic-checked signal pairs
+        run: |
+          python3 scripts/build_prelim_signal_pairs.py             --output /tmp/complete-authorial/signal-pairs.json             --report /tmp/complete-authorial/signal-semantic.json
+
+      - name: Score every rewritten preliminary signal with real detectors
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/complete-authorial/signal-pairs.json             --report /tmp/complete-authorial/signal-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/complete-authorial/signal-score.json',encoding='utf-8'))
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          bad=[r for r in d['records'] if not r['accepted_by_detector']]
+          if bad:
+              for r in bad:
+                  print({'para_id':r['para_id'],'drop':r['ensemble_drop'],'deltas':r['model_deltas']})
+              raise SystemExit('some complete-signal rewrites require another authorial pass')
+          PY
+
+      - name: Score repaired preliminary prose patches
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py review/preliminaries-authorial-retry.json             --report /tmp/complete-authorial/prelim-retry-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+
+      - name: Build accepted preliminary prose manifest
+        run: |
+          python3 - <<'PY'
+          import glob,json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          source={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          merged={}
+          for p in sorted(glob.glob('review/preliminaries-authorial-accepted-*.json')):
+              for r in json.load(open(p,encoding='utf-8'))['records']:
+                  old=source.get(r['para_id'],'')
+                  gate=compare(old,r['new'],lock)
+                  strict=r.get('genre','main') in {'main','proof','definition'}
+                  if gate['ok'] and not (strict and gate['warnings']):
+                      merged[r['para_id']]=r
+          retry=json.load(open('review/preliminaries-authorial-retry.json',encoding='utf-8'))
+          retry_by={r['para_id']:r for r in retry['records']}
+          sc=json.load(open('/tmp/complete-authorial/prelim-retry-score.json',encoding='utf-8'))
+          for row in sc['records']:
+              if row['accepted_by_detector']:
+                  r=retry_by[row['para_id']]
+                  old=source.get(r['para_id'],'')
+                  gate=compare(old,r['new'],lock)
+                  strict=r.get('genre','main') in {'main','proof','definition'}
+                  assert gate['ok'] and not (strict and gate['warnings']),(r['para_id'],gate)
+                  merged[r['para_id']]=r
+          records=list(merged.values())
+          json.dump({'scope':'preliminaries_prose','records':records},
+                    open('/tmp/complete-authorial/prelim-prose.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('preliminary prose patches',len(records))
+          PY
+
+      - name: First complete preliminaries audit including generated signals
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/complete-authorial/prelim-before.json             --start-para-id 40BC3025 --end-para-id 2533AD67             --threshold 0.75 --top 2000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Apply accepted preliminary prose patches
+        run: |
+          python3 scripts/apply_authorial_iteration.py             edits/r2-reviewed.docx /tmp/complete-authorial/step1.docx             --patches /tmp/complete-authorial/prelim-prose.json             --report /tmp/complete-authorial/prelim-semantic.json
+
+      - name: Replace every preliminary proof signal
+        run: |
+          python3 scripts/apply_preliminaries_proof_signals.py             /tmp/complete-authorial/step1.docx /tmp/complete-authorial/step2.docx             --report /tmp/complete-authorial/proof-signals-apply.json
+
+      - name: Replace all existing explanatory introductions and signals
+        run: |
+          python3 scripts/update_existing_explanatory_sections.py             /tmp/complete-authorial/step2.docx /tmp/complete-authorial/step3.docx             --report /tmp/complete-authorial/explanatory-apply.json
+          python3 scripts/check_preliminaries_proof_signals.py             /tmp/complete-authorial/step3.docx             --report /tmp/complete-authorial/proof-signals-check.json
+
+      - name: Restore and polish complete introduction from author corpus
+        run: |
+          python3 scripts/apply_authorial_introduction_full.py             /tmp/complete-authorial/step3.docx             /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/introduction-apply.json             --patches /tmp/complete-authorial/introduction-patches.json
+
+      - name: Second complete preliminaries audit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/prelim-after.json             --start-para-id 40BC3025 --end-para-id 2533AD67             --threshold 0.75 --top 2000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/complete-authorial/prelim-before.json             --after /tmp/complete-authorial/prelim-after.json             --report /tmp/complete-authorial/prelim-scope-comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: First complete introduction audit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/complete-authorial/intro-before.json             --start-para-id 5502E895 --end-para-id 40BC3025             --threshold 0.75 --top 2000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Second complete introduction audit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/intro-after.json             --start-para-id 5502E895 --end-para-id 40BC3025             --threshold 0.75 --top 2000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/complete-authorial/intro-before.json             --after /tmp/complete-authorial/intro-after.json             --report /tmp/complete-authorial/intro-scope-comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Repository prose and preliminary integrity checks
+        run: |
+          python3 scripts/audit_ai_prose.py /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/local-prose-audit.json
+          python3 scripts/check_final_prose_variation.py /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/prose-variation.json
+          python3 scripts/clean_preliminary_book_prose.py /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/prelim-clean-check.json
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          for label,name in [('signals','signal-score.json'),('prelim','prelim-scope-comparison.json'),('intro','intro-scope-comparison.json'),('intro_apply','introduction-apply.json')]:
+              p=pathlib.Path('/tmp/complete-authorial')/name
+              if p.exists():
+                  d=json.load(open(p,encoding='utf-8'))
+                  print(label,d if label!='signals' else {k:d[k] for k in ('patch_count','accepted_count','mean_ensemble_drop')})
+          PY
+
+      - name: Upload complete Word and evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: r2-reviewed-authorial-complete
+          path: /tmp/complete-authorial/
+          if-no-files-found: warn
+          retention-days: 14
