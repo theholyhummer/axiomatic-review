@@ -1,0 +1,116 @@
+name: Publish verified cases authorial Word
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-answers-accepted.json
+      - .github/workflows/publish-verified-cases.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ai-arabic-model-audit
+          fetch-depth: 0
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Merge all detector-verified case rewrites
+        run: |
+          mkdir -p /tmp/cases-publish
+          python3 - <<'PY'
+          import json
+          paths=[
+            'review/cases-authorial-batch1-accepted.json',
+            'review/cases-authorial-notes-accepted.json',
+            'review/cases-authorial-objections-accepted.json',
+            'review/cases-authorial-answers-accepted.json',
+          ]
+          merged={}
+          origins={}
+          for p in paths:
+              d=json.load(open(p,encoding='utf-8'))
+              for r in d['records']:
+                  pid=r['para_id']
+                  if pid in merged and merged[pid]['new']!=r['new']:
+                      raise SystemExit(f'conflicting patch {pid}: {origins[pid]} vs {p}')
+                  merged[pid]=r
+                  origins[pid]=p
+          records=list(merged.values())
+          json.dump({'scope':'cases_authorial_publish','records':records},
+                    open('/tmp/cases-publish/patches.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('merged verified case patches',len(records))
+          assert len(records)==22,len(records)
+          PY
+
+      - name: Scan complete cases before publish
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-publish/before.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Apply all verified case rewrites under semantic lock
+        run: |
+          python3 scripts/apply_authorial_iteration.py             edits/r2-reviewed-authorial-complete.docx             /tmp/cases-publish/candidate.docx             --patches /tmp/cases-publish/patches.json             --report /tmp/cases-publish/semantic.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/cases-publish/semantic.json',encoding='utf-8'))
+          print({k:d.get(k) for k in ('status','patch_count','accepted','rejected')})
+          assert d['status']=='verified'
+          assert d['accepted']==22,d
+          assert d['rejected']==0,d
+          PY
+
+      - name: Scan complete cases after publish candidate
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/cases-publish/candidate.docx             --report /tmp/cases-publish/after.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/cases-publish/before.json             --after /tmp/cases-publish/after.json             --report /tmp/cases-publish/comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Verify Word package and publish
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          p=Path('/tmp/cases-publish/candidate.docx')
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              assert 'word/document.xml' in z.namelist()
+          print('word package verified',p.stat().st_size)
+          PY
+          cp /tmp/cases-publish/candidate.docx edits/r2-reviewed-authorial-complete.docx
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed-authorial-complete.docx
+          if git diff --cached --quiet; then
+            echo "Verified cases Word already published"
+          else
+            git commit -m "Publish detector-verified authorial rewrites for cases -2 through 24"
+            git push origin HEAD:ai-arabic-model-audit
+          fi
+          sha256sum edits/r2-reviewed-authorial-complete.docx | tee /tmp/cases-publish/sha256.txt
+
+      - name: Upload verified cases publication evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-published
+          path: /tmp/cases-publish/
+          if-no-files-found: error
+          retention-days: 14
