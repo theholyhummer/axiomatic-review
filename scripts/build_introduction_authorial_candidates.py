@@ -18,6 +18,10 @@ ROOT=Path(__file__).resolve().parents[1]
 INTRO=ROOT/'review/intro-polish.json'
 PLAN=ROOT/'review/intro-reference-plan.json'
 LOCK=ROOT/'review/authorial-terminology-lock.json'
+CURATED=[
+    ROOT/'review/introduction-authorial-retry.json',
+    ROOT/'review/introduction-authorial-batch1.json',
+]
 
 def main():
     ap=argparse.ArgumentParser()
@@ -30,6 +34,12 @@ def main():
     plan={r['id']:r for r in json.loads(PLAN.read_text(encoding='utf-8'))['records']}
     lock=json.loads(LOCK.read_text(encoding='utf-8'))
     current={p.para_id:p.text for p in load_paragraphs(a.docx) if p.para_id}
+    curated={}
+    for path in CURATED:
+        if path.exists():
+            payload=json.loads(path.read_text(encoding='utf-8'))
+            for row in payload.get('records',payload if isinstance(payload,list) else []):
+                curated.setdefault(row['para_id'],[]).append(row['new'])
     records=[];audit=[]
 
     for rec in intro:
@@ -38,6 +48,9 @@ def main():
         accepted=(rec.get('accepted') or '').strip()
 
         candidates=[]
+        for value in curated.get(pid,[]):
+            if value and value.strip():
+                candidates.append(('curated',value.strip()))
         if accepted:
             candidates.append(('accepted',accepted))
         if source:
