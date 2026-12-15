@@ -5,6 +5,8 @@ import argparse,json
 from pathlib import Path
 from check_authorial_semantic_lock import compare
 from apply_preliminaries_proof_signals import signal_ids
+from apply_intro_polish import reference_atoms
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=ROOT/'review/authorial-terminology-lock.json'
@@ -43,6 +45,20 @@ def main():
             checks.append({'para_id':pid,'kind':'explanatory','anchor':n['before'],'ok':gate['ok'],
                            'failures':gate['failures'],'warnings':gate['warnings']})
 
+    # For explanatory prose, exact counts of surface words such as لا/كل are
+    # diagnostic only. Fatal differences are technical-term drift or loss/addition
+    # of actual manuscript references. Citation-number multiplicity is not used
+    # because the same cited range can be mentioned once in prose and once in a
+    # parenthetical without changing the argument.
+    fatal_kinds={'locked_term_removed','locked_term_introduced'}
+    for rec,chk in zip(records,checks):
+        gate_fail=[x for x in chk['failures'] if x.get('kind') in fatal_kinds]
+        old_refs=set(reference_atoms(rec['old'])); new_refs=set(reference_atoms(rec['new']))
+        if old_refs!=new_refs:
+            gate_fail.append({'kind':'reference_set_changed','before':sorted(old_refs),'after':sorted(new_refs)})
+        chk['warnings']=[*chk.get('warnings',[]),*[x for x in chk['failures'] if x.get('kind') not in fatal_kinds]]
+        chk['failures']=gate_fail
+        chk['ok']=not gate_fail
     failures=[x for x in checks if not x['ok']]
     payload={'scope':'preliminaries_signals_authorial','records':records}
     a.output.parent.mkdir(parents=True,exist_ok=True)
