@@ -1,0 +1,69 @@
+name: Parallel scan five preliminaries
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - .github/workflows/preliminaries-ai-scan-parallel.yml
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: minus-one
+            lo: 374
+            hi: 1015
+          - key: zero
+            lo: 1016
+            hi: 1566
+          - key: one
+            lo: 1567
+            hi: 2421
+          - key: two
+            lo: 2422
+            hi: 2770
+          - key: three
+            lo: 2771
+            hi: 2952
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Scan
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/prelim-ai
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx \
+            --report /tmp/prelim-ai/${{ matrix.key }}.json \
+            --source-index-min ${{ matrix.lo }} --source-index-max ${{ matrix.hi }} \
+            --threshold 0.75 --top 1000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 15
+      - name: Summary
+        run: |
+          python3 - <<'PY'
+          import json,glob
+          p=glob.glob('/tmp/prelim-ai/*.json')[0]
+          d=json.load(open(p,encoding='utf-8'))
+          print({k:d[k] for k in ('source_index_min','source_index_max','paragraphs','protected_paragraphs','direct_windows','context_windows','review_candidate_count')})
+          for x in d['review_candidates']:
+              print({'para_id':x['para_id'],'locator':x['locator'],'source_index':x['source_index'],'ensemble':x['ensemble_mean_ai_probability'],'models':{k:v['mean_ai_probability'] for k,v in x['models'].items()},'words':x['features']['word_count'],'text':x['text']})
+          PY
+      - name: Upload
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: prelim-ai-${{ matrix.key }}
+          path: /tmp/prelim-ai/${{ matrix.key }}.json
+          if-no-files-found: error
+          retention-days: 14
