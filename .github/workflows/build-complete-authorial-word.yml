@@ -10,7 +10,9 @@ on:
       - review/explanatory-sections-baseline.json
       - scripts/build_prelim_signal_pairs.py
       - scripts/update_existing_explanatory_sections.py
-      - scripts/apply_authorial_introduction_full.py
+      - scripts/build_introduction_authorial_candidates.py
+      - review/introduction-authorial-batch1.json
+      - review/introduction-authorial-retry.json
       - scripts/compare_scope_ai_audits.py
       - scripts/audit_arabic_ai_models.py
       - .github/workflows/build-complete-authorial-word.yml
@@ -118,9 +120,55 @@ jobs:
           python3 scripts/update_existing_explanatory_sections.py             /tmp/complete-authorial/step2.docx /tmp/complete-authorial/step3.docx             --report /tmp/complete-authorial/explanatory-apply.json
           python3 scripts/check_preliminaries_proof_signals.py             /tmp/complete-authorial/step3.docx             --report /tmp/complete-authorial/proof-signals-check.json
 
-      - name: Restore and polish complete introduction from author corpus
+      - name: Build complete introduction candidate set
         run: |
-          python3 scripts/apply_authorial_introduction_full.py             /tmp/complete-authorial/step3.docx             /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --report /tmp/complete-authorial/introduction-apply.json             --patches /tmp/complete-authorial/introduction-patches.json
+          python3 scripts/build_introduction_authorial_candidates.py             /tmp/complete-authorial/step3.docx             --output /tmp/complete-authorial/introduction-candidates.json             --report /tmp/complete-authorial/introduction-candidate-report.json
+
+      - name: Score all introduction candidates with real detectors
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/complete-authorial/introduction-candidates.json             --report /tmp/complete-authorial/introduction-candidate-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+
+      - name: Select detector-improving semantic-safe introduction rewrites
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.check_authorial_semantic_lock import compare
+          c=json.load(open('/tmp/complete-authorial/introduction-candidates.json',encoding='utf-8'))
+          sc=json.load(open('/tmp/complete-authorial/introduction-candidate-score.json',encoding='utf-8'))
+          by={r['para_id']:r for r in c['records']}
+          accepted=[]
+          rejected=[]
+          for row in sc['records']:
+              r=by[row['para_id']]
+              gate=compare(r['old'],r['new'],json.load(open('review/authorial-terminology-lock.json',encoding='utf-8')))
+              if row['accepted_by_detector'] and gate['ok']:
+                  accepted.append(r)
+              else:
+                  rejected.append({
+                      'para_id':r['para_id'],
+                      'detector_ok':row['accepted_by_detector'],
+                      'ensemble_drop':row['ensemble_drop'],
+                      'model_deltas':row['model_deltas'],
+                      'semantic_ok':gate['ok'],
+                      'semantic_failures':gate['failures'],
+                  })
+          json.dump({'scope':'complete_introduction_selected','records':accepted},
+                    open('/tmp/complete-authorial/introduction-selected.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          json.dump({'accepted':len(accepted),'rejected':len(rejected),'records':rejected},
+                    open('/tmp/complete-authorial/introduction-selection-report.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('introduction selected',len(accepted),'rejected',len(rejected))
+          assert accepted
+          PY
+
+      - name: Apply selected complete-introduction rewrites
+        run: |
+          python3 scripts/apply_authorial_iteration.py             /tmp/complete-authorial/step3.docx             /tmp/complete-authorial/r2-reviewed-authorial-complete.docx             --patches /tmp/complete-authorial/introduction-selected.json             --report /tmp/complete-authorial/introduction-apply.json
 
       - name: Second complete preliminaries audit
         env:
@@ -156,7 +204,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,pathlib
-          for label,name in [('signals','signal-score.json'),('prelim','prelim-scope-comparison.json'),('intro','intro-scope-comparison.json'),('intro_apply','introduction-apply.json')]:
+          for label,name in [('signals','signal-score.json'),('prelim','prelim-scope-comparison.json'),('intro','intro-scope-comparison.json'),('intro_candidates','introduction-candidate-report.json'),('intro_selection','introduction-selection-report.json'),('intro_apply','introduction-apply.json')]:
               p=pathlib.Path('/tmp/complete-authorial')/name
               if p.exists():
                   d=json.load(open(p,encoding='utf-8'))
