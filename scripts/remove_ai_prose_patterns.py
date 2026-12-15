@@ -374,6 +374,8 @@ PROTECTED_PIDS={
 PROTECTED_PIDS.update(f'{0x77E90000+i*0x20+j:08X}' for i in range(10) for j in range(0,0x20))
 # Author-requested proof signals for canonical propositions 10-20 are source-locked.
 PROTECTED_PIDS.update(f'{0x77E90200+i*0x20+j:08X}' for i in range(11) for j in range(0,0x20))
+# Author-requested proof signals for canonical propositions 21-30 are source-locked.
+PROTECTED_PIDS.update(f'{0x77E90400+i*0x20+j:08X}' for i in range(10) for j in range(0,0x20))
 
 TRANSITIONS=[
  (re.compile(r'(?:(?<=^)|(?<=[.!؟؛:]\s))(?:لذلك|لهذا|وبذلك|ومن هنا|وعليه|وعلى هذا الأساس|وبناء عليه|في ضوء ذلك|ومن ثم)(?:\s+|(?=[،,:؛]))'), ''),
