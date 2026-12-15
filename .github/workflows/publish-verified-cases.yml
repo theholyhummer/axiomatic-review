@@ -12,6 +12,8 @@ on:
       - review/cases-authorial-batch7-accepted.json
       - review/cases-authorial-batch8-accepted.json
       - review/cases-authorial-batch9-accepted.json
+      - review/cases-authorial-batch10-accepted.json
+      - review/cases-authorial-batch11-accepted.json
       - .github/workflows/publish-verified-cases.yml
   workflow_dispatch:
 
@@ -48,6 +50,8 @@ jobs:
             'review/cases-authorial-batch7-accepted.json',
             'review/cases-authorial-batch8-accepted.json',
             'review/cases-authorial-batch9-accepted.json',
+            'review/cases-authorial-batch10-accepted.json',
+            'review/cases-authorial-batch11-accepted.json',
           ]
           merged={}
           origins={}
@@ -69,7 +73,7 @@ jobs:
                     open('/tmp/cases-publish/manifest-summary.json','w',encoding='utf-8'),
                     ensure_ascii=False,indent=2)
           print('merged verified case patches',len(records),source_counts)
-          assert len(records)==60,len(records)
+          assert len(records)==82,len(records)
           PY
 
       - name: Scan complete cases before publish
