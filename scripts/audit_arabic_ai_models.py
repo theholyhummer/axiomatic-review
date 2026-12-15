@@ -396,11 +396,20 @@ def main() -> None:
     ap.add_argument("--min-direct-words", type=int, default=15)
     ap.add_argument("--source-index-min", type=int)
     ap.add_argument("--source-index-max", type=int)
+    ap.add_argument("--start-para-id")
+    ap.add_argument("--end-para-id")
     ap.add_argument("--top", type=int, default=300)
     args = ap.parse_args()
 
     paras = load_paragraphs(args.docx)
-    if args.source_index_min is not None or args.source_index_max is not None:
+    if args.start_para_id or args.end_para_id:
+        ids=[p.para_id for p in paras]
+        lo=ids.index(args.start_para_id) if args.start_para_id else 0
+        hi=ids.index(args.end_para_id) if args.end_para_id else len(paras)
+        if lo>=hi:
+            raise SystemExit(f"invalid paraId scope: {args.start_para_id}..{args.end_para_id}")
+        paras=paras[lo:hi]
+    elif args.source_index_min is not None or args.source_index_max is not None:
         lo = args.source_index_min if args.source_index_min is not None else -1
         hi = args.source_index_max if args.source_index_max is not None else 10**12
         paras = [p for p in paras if isinstance(p.source_index, int) and lo <= p.source_index <= hi]
@@ -438,6 +447,8 @@ def main() -> None:
         "document": str(args.docx),
         "source_index_min": args.source_index_min,
         "source_index_max": args.source_index_max,
+        "start_para_id": args.start_para_id,
+        "end_para_id": args.end_para_id,
         "paragraphs": len(paras),
         "protected_paragraphs": protected,
         "unprotected_prose_paragraphs": unprotected,
