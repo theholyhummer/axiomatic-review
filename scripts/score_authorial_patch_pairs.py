@@ -4,6 +4,17 @@ from __future__ import annotations
 import argparse,json
 from pathlib import Path
 
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/'data/paragraphs.jsonl'
+
+def source_texts():
+    out={}
+    for line in DATA.read_text(encoding='utf-8').splitlines():
+        if not line: continue
+        x=json.loads(line);pid=x.get('para_id')
+        if pid and x.get('text'): out[pid]=x['text']
+    return out
+
 def parse_model_specs():
     from audit_arabic_ai_models import DEFAULT_MODELS
     return list(DEFAULT_MODELS)
@@ -34,8 +45,13 @@ def main():
     a=ap.parse_args()
     payload=json.loads(a.patches.read_text(encoding='utf-8'))
     records=payload['records'] if isinstance(payload,dict) else payload
+    source=source_texts()
     texts=[]
-    for r in records:texts.extend([r['old'],r['new']])
+    for r in records:
+        old=r.get('old') or source.get(r['para_id'])
+        if not old: raise SystemExit('missing source text for '+r['para_id'])
+        r['_resolved_old']=old
+        texts.extend([old,r['new']])
     raw={}
     for model_id,ai_index in parse_model_specs():
         raw[model_id]=score(model_id,ai_index,texts)
@@ -52,7 +68,7 @@ def main():
         rows.append({
           'para_id':r['para_id'],'genre':r.get('genre'),'before':before,'after':after,'model_deltas':deltas,
           'before_ensemble':round(be,6),'after_ensemble':round(ae,6),'ensemble_drop':round(drop,6),
-          'accepted_by_detector':not fail,'failures':fail,'old':r['old'],'new':r['new']
+          'accepted_by_detector':not fail,'failures':fail,'old':r['_resolved_old'],'new':r['new']
         })
     rows.sort(key=lambda x:x['ensemble_drop'],reverse=True)
     result={
