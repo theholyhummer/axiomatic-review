@@ -4,7 +4,14 @@ on:
   push:
     branches: [ai-arabic-model-audit]
     paths:
+      - review/cases-authorial-batch1-accepted.json
+      - review/cases-authorial-notes-accepted.json
+      - review/cases-authorial-objections-accepted.json
       - review/cases-authorial-answers-accepted.json
+      - review/cases-authorial-batch6-accepted.json
+      - review/cases-authorial-batch7-accepted.json
+      - review/cases-authorial-batch8-accepted.json
+      - review/cases-authorial-batch9-accepted.json
       - .github/workflows/publish-verified-cases.yml
   workflow_dispatch:
 
@@ -37,11 +44,17 @@ jobs:
             'review/cases-authorial-notes-accepted.json',
             'review/cases-authorial-objections-accepted.json',
             'review/cases-authorial-answers-accepted.json',
+            'review/cases-authorial-batch6-accepted.json',
+            'review/cases-authorial-batch7-accepted.json',
+            'review/cases-authorial-batch8-accepted.json',
+            'review/cases-authorial-batch9-accepted.json',
           ]
           merged={}
           origins={}
+          source_counts={}
           for p in paths:
               d=json.load(open(p,encoding='utf-8'))
+              source_counts[p]=len(d['records'])
               for r in d['records']:
                   pid=r['para_id']
                   if pid in merged and merged[pid]['new']!=r['new']:
@@ -52,8 +65,11 @@ jobs:
           json.dump({'scope':'cases_authorial_publish','records':records},
                     open('/tmp/cases-publish/patches.json','w',encoding='utf-8'),
                     ensure_ascii=False,indent=2)
-          print('merged verified case patches',len(records))
-          assert len(records)==22,len(records)
+          json.dump({'sources':source_counts,'unique_patches':len(records)},
+                    open('/tmp/cases-publish/manifest-summary.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('merged verified case patches',len(records),source_counts)
+          assert len(records)==60,len(records)
           PY
 
       - name: Scan complete cases before publish
@@ -69,9 +85,11 @@ jobs:
           python3 - <<'PY'
           import json
           d=json.load(open('/tmp/cases-publish/semantic.json',encoding='utf-8'))
-          print({k:d.get(k) for k in ('status','patch_count','accepted','rejected')})
+          p=json.load(open('/tmp/cases-publish/patches.json',encoding='utf-8'))
+          expected=len(p['records'])
+          print({k:d.get(k) for k in ('status','patch_count','accepted','rejected')},'expected',expected)
           assert d['status']=='verified'
-          assert d['accepted']==22,d
+          assert d['accepted']==expected,d
           assert d['rejected']==0,d
           PY
 
@@ -101,7 +119,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Verified cases Word already published"
           else
-            git commit -m "Publish detector-verified authorial rewrites for cases -2 through 24"
+            git commit -m "Publish full-scope verified authorial rewrites for cases -2 through 24"
             git push origin HEAD:ai-arabic-model-audit
           fi
           sha256sum edits/r2-reviewed-authorial-complete.docx | tee /tmp/cases-publish/sha256.txt
