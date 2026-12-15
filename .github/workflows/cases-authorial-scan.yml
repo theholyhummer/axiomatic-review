@@ -1,0 +1,55 @@
+name: Scan complete cases section with Arabic AI models
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - scripts/inventory_cases_scope.py
+      - .github/workflows/cases-authorial-scan.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Inventory entire cases scope
+        run: |
+          mkdir -p /tmp/cases-audit
+          python3 scripts/inventory_cases_scope.py edits/r2-reviewed-authorial-complete.docx             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --report /tmp/cases-audit/inventory.json
+      - name: Real-model scan before any case rewrite
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-audit/before.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000             --batch-size 24 --max-length 256             --window-words 120 --stride-words 60             --min-window-words 45 --min-direct-words 10
+      - name: Summarize complete case inventory and candidates
+        run: |
+          python3 - <<'PY'
+          import json
+          inv=json.load(open('/tmp/cases-audit/inventory.json',encoding='utf-8'))
+          d=json.load(open('/tmp/cases-audit/before.json',encoding='utf-8'))
+          print({'case_headings':inv['case_heading_count'],'paragraphs':inv['paragraphs'],'genres':inv['counts']})
+          print({k:d[k] for k in ('paragraphs','protected_paragraphs','direct_windows','context_windows','review_candidate_count')})
+          for r in d['review_candidates']:
+              print({'para_id':r['para_id'],'locator':r['locator'],'source_index':r['source_index'],
+                     'ensemble':r['ensemble_mean_ai_probability'],
+                     'models':{k:v['mean_ai_probability'] for k,v in r['models'].items()},
+                     'words':r['features']['word_count'],'text':r['text']})
+          PY
+      - name: Upload full cases baseline
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-before
+          path: /tmp/cases-audit/
+          if-no-files-found: error
+          retention-days: 14
