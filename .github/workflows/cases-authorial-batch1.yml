@@ -1,0 +1,132 @@
+name: Iterate first substantive cases authorial batch
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-batch1.json
+      - .github/workflows/cases-authorial-batch1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iterate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Filter batch through semantic lock
+        run: |
+          mkdir -p /tmp/cases-b1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          doc=Path('edits/r2-reviewed-authorial-complete.docx')
+          source={p.para_id:p.text for p in load_paragraphs(doc) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          batch=json.load(open('review/cases-authorial-batch1.json',encoding='utf-8'))
+          safe=[];rejected=[]
+          for r in batch['records']:
+              old=source.get(r['para_id'])
+              if old is None:
+                  rejected.append({'para_id':r['para_id'],'reason':'missing_source'})
+                  continue
+              gate=compare(old,r['new'],lock)
+              row={**r,'old':old}
+              if gate['ok']:
+                  safe.append(row)
+              else:
+                  rejected.append({'para_id':r['para_id'],'failures':gate['failures'],'warnings':gate['warnings'],
+                                   'old':old,'new':r['new']})
+          json.dump({'scope':'cases_batch1_semantic_safe','records':safe},
+                    open('/tmp/cases-b1/semantic-safe.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          json.dump({'safe':len(safe),'rejected':len(rejected),'records':rejected},
+                    open('/tmp/cases-b1/semantic-filter.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print('semantic safe',len(safe),'rejected',len(rejected))
+          for x in rejected: print(x['para_id'],x.get('failures'))
+          assert safe
+          PY
+
+      - name: Scan complete cases before edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-b1/before.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Score semantic-safe pairs with both real detectors
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/cases-b1/semantic-safe.json             --docx edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-b1/pair-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          b=json.load(open('/tmp/cases-b1/semantic-safe.json',encoding='utf-8'))
+          by={r['para_id']:r for r in b['records']}
+          d=json.load(open('/tmp/cases-b1/pair-score.json',encoding='utf-8'))
+          accepted=[];rejected=[]
+          for row in d['records']:
+              r=by[row['para_id']]
+              if row['accepted_by_detector']:
+                  accepted.append(r)
+              else:
+                  rejected.append({'para_id':row['para_id'],'ensemble_drop':row['ensemble_drop'],
+                                   'model_deltas':row['model_deltas'],'new':r['new']})
+          json.dump({'scope':'cases_batch1_accepted','records':accepted},
+                    open('/tmp/cases-b1/accepted.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          json.dump({'accepted':len(accepted),'rejected':len(rejected),'records':rejected},
+                    open('/tmp/cases-b1/detector-filter.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          print('accepted ids',[r['para_id'] for r in accepted])
+          assert accepted
+          PY
+
+      - name: Apply only double-gated rewrites
+        run: |
+          python3 scripts/apply_authorial_iteration.py             edits/r2-reviewed-authorial-complete.docx             /tmp/cases-b1/candidate.docx             --patches /tmp/cases-b1/accepted.json             --report /tmp/cases-b1/semantic-apply.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/cases-b1/semantic-apply.json',encoding='utf-8'))
+          print({k:d.get(k) for k in ('status','accepted','rejected')})
+          assert d['status']=='verified' and d['rejected']==0
+          PY
+
+      - name: Scan complete cases after edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/cases-b1/candidate.docx             --report /tmp/cases-b1/after.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/cases-b1/before.json             --after /tmp/cases-b1/after.json             --report /tmp/cases-b1/scope-comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Summarize batch
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/cases-b1')
+          for name in ['semantic-filter.json','detector-filter.json','scope-comparison.json']:
+              p=root/name
+              if p.exists(): print(name,json.load(open(p,encoding='utf-8')))
+          PY
+
+      - name: Upload first cases iteration
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-batch1
+          path: /tmp/cases-b1/
+          if-no-files-found: error
+          retention-days: 14
