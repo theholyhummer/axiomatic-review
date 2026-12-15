@@ -370,6 +370,8 @@ PROTECTED_PIDS={
  '2DDBBAB0','1B231876','505F4385','275F1769','219D1EFB','48047A0C',
  '4C51BF2A','33907D09','68EA66D0','7B9FCDE1','7D4F3955',
 }
+# Author-requested proof signals for canonical propositions 0-9 are source-locked.
+PROTECTED_PIDS.update(f'{0x77E90000+i*0x20+j:08X}' for i in range(10) for j in range(0,0x20))
 
 TRANSITIONS=[
  (re.compile(r'(?:(?<=^)|(?<=[.!؟؛:]\s))(?:لذلك|لهذا|وبذلك|ومن هنا|وعليه|وعلى هذا الأساس|وبناء عليه|في ضوء ذلك|ومن ثم)(?:\s+|(?=[،,:؛]))'), ''),

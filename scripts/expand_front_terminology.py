@@ -83,8 +83,8 @@ def check(root):
         assert pid(first_p(cells[3]))==f'{NEW_BASE+i:08X}'
         assert txt(cells[3])==fourth_value(row),(i,txt(cells[3]),fourth_value(row))
         if txt(cells[0])=='إشارة - برهان':
-            assert [txt(c) for c in cells[1:4]]==['غير مستعملة']*3
-            assert 'مختصة بالقبليات (الباب صفر)' in txt(cells[4])
+            assert [txt(c) for c in cells[1:4]]==['القضايا ٠–٩','غير مستعملة','غير مستعملة']
+            assert 'القبليات والقضايا ٠–٩' in txt(cells[4])
         for c,w in zip(cells,widths):
             tcw=c.find(W+'tcPr/'+W+'tcW')
             assert tcw is not None and int(tcw.get(W+'w'))==w
@@ -99,8 +99,10 @@ def expand(root):
         for row in rows:
             cells=row.findall(W+'tc')
             if txt(cells[0])=='إشارة - برهان':
-                for c in cells[1:4]:set_text(first_p(c),'غير مستعملة')
-                set_text(first_p(cells[4]),'مختصة بالقبليات (الباب صفر). شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
+                set_text(first_p(cells[1]),'القضايا ٠–٩')
+                set_text(first_p(cells[2]),'غير مستعملة')
+                set_text(first_p(cells[3]),'غير مستعملة')
+                set_text(first_p(cells[4]),'مستعملة في القبليات والقضايا ٠–٩ من الباب الأول. شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
         return check(root)
     assert all(len(r.findall(W+'tc'))==4 for r in rows)
     head=[txt(c) for c in rows[0].findall(W+'tc')]
@@ -126,8 +128,9 @@ def expand(root):
         set_text(p,value);weight(p,i==0)
         row.insert(row.index(cells[3]),new)
         if txt(cells[0])=='إشارة - برهان':
-            for c in cells[1:3]:set_text(first_p(c),'غير مستعملة')
-            set_text(first_p(cells[3]),'مختصة بالقبليات (الباب صفر). شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
+            set_text(first_p(cells[1]),'القضايا ٠–٩')
+            set_text(first_p(cells[2]),'غير مستعملة')
+            set_text(first_p(cells[3]),'مستعملة في القبليات والقضايا ٠–٩ من الباب الأول. شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
         if k=='027FCBDE':
             set_text(first_p(cells[2]),'٠–٤٦')
             set_text(first_p(cells[3]),'نتيجة برهانية في البابين الثاني والرابع. يعين رقم الوصل والقسم والخطوة عند الاستناد من نطاق آخر.')
