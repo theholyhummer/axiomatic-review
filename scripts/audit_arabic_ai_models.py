@@ -394,10 +394,16 @@ def main() -> None:
     ap.add_argument("--stride-words", type=int, default=60)
     ap.add_argument("--min-window-words", type=int, default=45)
     ap.add_argument("--min-direct-words", type=int, default=15)
+    ap.add_argument("--source-index-min", type=int)
+    ap.add_argument("--source-index-max", type=int)
     ap.add_argument("--top", type=int, default=300)
     args = ap.parse_args()
 
     paras = load_paragraphs(args.docx)
+    if args.source_index_min is not None or args.source_index_max is not None:
+        lo = args.source_index_min if args.source_index_min is not None else -1
+        hi = args.source_index_max if args.source_index_max is not None else 10**12
+        paras = [p for p in paras if isinstance(p.source_index, int) and lo <= p.source_index <= hi]
     context_windows = build_windows(
         paras,
         target_words=args.window_words,
@@ -430,6 +436,8 @@ def main() -> None:
         "status": "audited",
         "mode": "read_only",
         "document": str(args.docx),
+        "source_index_min": args.source_index_min,
+        "source_index_max": args.source_index_max,
         "paragraphs": len(paras),
         "protected_paragraphs": protected,
         "unprotected_prose_paragraphs": unprotected,
