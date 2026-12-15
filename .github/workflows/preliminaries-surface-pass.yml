@@ -1,0 +1,98 @@
+name: Test preliminaries surface cleanup with real detectors
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - .github/workflows/preliminaries-surface-pass.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: First real scan
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/prelim-pass
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx \
+            --report /tmp/prelim-pass/before.json \
+            --source-index-min 374 --source-index-max 2952 \
+            --threshold 0.75 --top 1000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 15
+      - name: Generate only semantic-empty surface patches
+        run: |
+          python3 scripts/generate_prelim_surface_patches.py /tmp/prelim-pass/before.json \
+            --output /tmp/prelim-pass/patches.json
+      - name: Semantic gate and temporary edit
+        run: |
+          python3 scripts/apply_authorial_iteration.py edits/r2-reviewed.docx /tmp/prelim-pass/candidate.docx \
+            --patches /tmp/prelim-pass/patches.json \
+            --report /tmp/prelim-pass/semantic.json
+      - name: Second real scan
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/prelim-pass/candidate.docx \
+            --report /tmp/prelim-pass/after.json \
+            --source-index-min 374 --source-index-max 2952 \
+            --threshold 0.75 --top 1000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 15
+      - name: Compare each edited paragraph
+        id: compare
+        continue-on-error: true
+        run: |
+          python3 scripts/compare_authorial_ai_audits.py \
+            --before /tmp/prelim-pass/before.json \
+            --after /tmp/prelim-pass/after.json \
+            --patches /tmp/prelim-pass/patches.json \
+            --semantic-report /tmp/prelim-pass/semantic.json \
+            --report /tmp/prelim-pass/comparison.json \
+            --min-drop 0.0 --max-model-regression 1.0
+      - name: Summarize actual deltas
+        run: |
+          python3 - <<'PY'
+          import json
+          b=json.load(open('/tmp/prelim-pass/before.json',encoding='utf-8'))
+          a=json.load(open('/tmp/prelim-pass/after.json',encoding='utf-8'))
+          p=json.load(open('/tmp/prelim-pass/patches.json',encoding='utf-8'))
+          br={x['para_id']:x for x in b['paragraphs_detail'] if x.get('para_id')}
+          ar={x['para_id']:x for x in a['paragraphs_detail'] if x.get('para_id')}
+          rows=[]
+          for x in p['records']:
+              q=br[x['para_id']];r=ar[x['para_id']]
+              bd=q['ensemble_mean_ai_probability'];ad=r['ensemble_mean_ai_probability']
+              rows.append((ad-bd,x['para_id'],q['source_index'],bd,ad,x['old'],x['new']))
+          rows.sort()
+          print('PATCHES',len(rows),'BEFORE_CANDIDATES',b['review_candidate_count'],'AFTER_CANDIDATES',a['review_candidate_count'])
+          print('IMPROVED',sum(d<0 for d,*_ in rows),'WORSENED',sum(d>0 for d,*_ in rows),'UNCHANGED',sum(d==0 for d,*_ in rows))
+          print('MEAN_DELTA',sum(d for d,*_ in rows)/len(rows))
+          for row in rows:
+              print({'delta':row[0],'para_id':row[1],'source_index':row[2],'before':row[3],'after':row[4],'old':row[5],'new':row[6]})
+          PY
+      - name: Upload full before edit after evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: preliminaries-surface-pass
+          path: |
+            /tmp/prelim-pass/before.json
+            /tmp/prelim-pass/patches.json
+            /tmp/prelim-pass/semantic.json
+            /tmp/prelim-pass/after.json
+            /tmp/prelim-pass/comparison.json
+            /tmp/prelim-pass/candidate.docx
+          if-no-files-found: warn
+          retention-days: 14
