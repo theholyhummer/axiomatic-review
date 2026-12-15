@@ -1,0 +1,109 @@
+name: Authorial prose iterate and audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      document:
+        description: Source DOCX
+        required: true
+        default: edits/r2-reviewed.docx
+      patches:
+        description: JSON file with paraId anchored proposed rewrites
+        required: true
+        default: review/authorial-patches.json
+      threshold:
+        description: Detector threshold used in reports
+        required: true
+        default: '0.75'
+      min_drop:
+        description: Minimum ensemble probability drop required per changed paragraph
+        required: true
+        default: '0.02'
+
+permissions:
+  contents: read
+
+jobs:
+  iterate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Prepare workspace
+        run: mkdir -p /tmp/authorial-iteration
+
+      - name: Real detector audit before edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py "${{ inputs.document }}" \
+            --report /tmp/authorial-iteration/before.json \
+            --threshold "${{ inputs.threshold }}" \
+            --batch-size 16 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45
+
+      - name: Apply proposed rewrite under semantic lock
+        run: |
+          python3 scripts/apply_authorial_iteration.py \
+            "${{ inputs.document }}" /tmp/authorial-iteration/candidate.docx \
+            --patches "${{ inputs.patches }}" \
+            --report /tmp/authorial-iteration/semantic.json
+
+      - name: Real detector audit after edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/authorial-iteration/candidate.docx \
+            --report /tmp/authorial-iteration/after.json \
+            --threshold "${{ inputs.threshold }}" \
+            --batch-size 16 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45
+
+      - name: Require semantic safety and two-model improvement
+        run: |
+          python3 scripts/compare_authorial_ai_audits.py \
+            --before /tmp/authorial-iteration/before.json \
+            --after /tmp/authorial-iteration/after.json \
+            --patches "${{ inputs.patches }}" \
+            --semantic-report /tmp/authorial-iteration/semantic.json \
+            --report /tmp/authorial-iteration/comparison.json \
+            --min-drop "${{ inputs.min_drop }}" \
+            --max-model-regression 0.015
+
+      - name: Compact result
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('/tmp/authorial-iteration/comparison.json')
+          if p.exists():
+              d=json.load(open(p,encoding='utf-8'))
+              print('status',d['status'])
+              for r in d['records']:
+                  print({k:r.get(k) for k in ('para_id','accepted','before_ensemble','after_ensemble','ensemble_drop','model_deltas','failures')})
+          PY
+
+      - name: Upload candidate and reports
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: authorial-prose-iteration
+          path: |
+            /tmp/authorial-iteration/before.json
+            /tmp/authorial-iteration/semantic.json
+            /tmp/authorial-iteration/after.json
+            /tmp/authorial-iteration/comparison.json
+            /tmp/authorial-iteration/candidate.docx
+          if-no-files-found: warn
+          retention-days: 14
