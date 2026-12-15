@@ -9,6 +9,8 @@ on:
       - .github/workflows/final-authorial-polish.yml
   workflow_dispatch:
 
+# manifest-count driven final gate
+
 permissions:
   contents: read
 
