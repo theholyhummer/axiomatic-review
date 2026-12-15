@@ -43,7 +43,7 @@ jobs:
           HF_HOME: /tmp/hf-cache
           TOKENIZERS_PARALLELISM: 'false'
         run: |
-          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/prelim-final/before.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 15
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/prelim-final/before.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
       - name: Semantic gate and temporary Word edit
         run: |
           python3 scripts/apply_authorial_iteration.py edits/r2-reviewed.docx /tmp/prelim-final/candidate.docx             --patches /tmp/prelim-final/patches.json             --report /tmp/prelim-final/semantic.json
@@ -52,7 +52,7 @@ jobs:
           HF_HOME: /tmp/hf-cache
           TOKENIZERS_PARALLELISM: 'false'
         run: |
-          python3 scripts/audit_arabic_ai_models.py /tmp/prelim-final/candidate.docx             --report /tmp/prelim-final/after.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 15
+          python3 scripts/audit_arabic_ai_models.py /tmp/prelim-final/candidate.docx             --report /tmp/prelim-final/after.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
       - name: Require full-document before-after improvement
         run: |
           python3 scripts/compare_authorial_ai_audits.py             --before /tmp/prelim-final/before.json             --after /tmp/prelim-final/after.json             --patches /tmp/prelim-final/patches.json             --semantic-report /tmp/prelim-final/semantic.json             --report /tmp/prelim-final/comparison.json             --min-drop 0.0 --max-model-regression 0.015
