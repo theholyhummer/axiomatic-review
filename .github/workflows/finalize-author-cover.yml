@@ -167,7 +167,7 @@ jobs:
             -o /tmp/final-book/preclassic-artifact.zip
           unzip -p /tmp/final-book/preclassic-artifact.zip r2-reviewed.docx > /tmp/final-book/preclassic.docx
           test -s /tmp/final-book/preclassic.docx
-          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_intro_allusions.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/apply_transition_word.py scripts/apply_preliminaries_proof_signals.py scripts/check_preliminaries_proof_signals.py scripts/apply_proposition_proof_signals.py scripts/check_proposition_proof_signals.py scripts/apply_proposition_proof_signals_10_20.py scripts/check_proposition_proof_signals_10_20.py scripts/apply_paradox_originality_signal.py scripts/check_paradox_originality_signal.py scripts/clean_preliminaries_ai_prose.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/remove_ai_prose_patterns.py scripts/audit_ai_prose.py scripts/check_intro_references.py scripts/check_final_prose_variation.py scripts/check_first_two_chapters_prose.py scripts/audit_intro_prelim_ai_style.py scripts/check_ethics_prose.py scripts/repair_chapter25_governing.py scripts/check_chapter25_final_gate.py scripts/check_chapter25_governing_repair.py scripts/apply_cross_scope_objection_refs.py scripts/repair_unproved_materials.py scripts/audit_material_foundation.py scripts/repair_unproved_starred_definitions.py scripts/audit_starred_definition_foundation.py
+          python3 -m py_compile scripts/restore_preclassic_fitch_tables.py scripts/apply_intro_allusions.py scripts/apply_wasl_ten.py scripts/repair_early_fitch.py scripts/refresh_obligation_guidance.py scripts/apply_additional_footnotes.py scripts/apply_ethics_connections.py scripts/check_ethics_connections.py scripts/sync_ethics_scope.py scripts/check_ethics_formal_scope.py scripts/split_connection_guidance_13_46.py scripts/check_split_connection_guidance_13_46.py scripts/apply_transition_word.py scripts/apply_preliminaries_proof_signals.py scripts/check_preliminaries_proof_signals.py scripts/apply_proposition_proof_signals.py scripts/check_proposition_proof_signals.py scripts/apply_proposition_proof_signals_10_20.py scripts/check_proposition_proof_signals_10_20.py scripts/clean_preliminaries_ai_prose.py scripts/rebuild_reference_book_layout.py scripts/check_reference_book_layout.py scripts/polish_final_repeated_prose.py scripts/remove_ai_prose_patterns.py scripts/audit_ai_prose.py scripts/check_intro_references.py scripts/check_final_prose_variation.py scripts/check_first_two_chapters_prose.py scripts/audit_intro_prelim_ai_style.py scripts/check_ethics_prose.py scripts/repair_chapter25_governing.py scripts/check_chapter25_final_gate.py scripts/check_chapter25_governing_repair.py scripts/apply_cross_scope_objection_refs.py scripts/repair_unproved_materials.py scripts/audit_material_foundation.py scripts/repair_unproved_starred_definitions.py scripts/audit_starred_definition_foundation.py
           python3 scripts/restore_preclassic_fitch_tables.py edits/r2-reviewed.docx /tmp/final-book/preclassic.docx /tmp/final-book/r2-restored.docx --report /tmp/final-book/fitch-restore.json
           # Early canonical connections 0-12 are regenerated here before later guidance 13-46 to keep ownership disjoint.
           python3 scripts/apply_wasl_ten.py /tmp/final-book/r2-restored.docx /tmp/final-book/r2-early-guidance.docx --report /tmp/final-book/wasl-ten-explanatory-fitch-verification.json
@@ -191,9 +191,7 @@ jobs:
           python3 scripts/rebuild_reference_book_layout.py /tmp/final-book/r2-proposition-signals-20.docx /tmp/final-book/r2-classic.docx /tmp/final-book/reference-layout-application.json
           python3 scripts/expand_front_terminology.py /tmp/final-book/r2-classic.docx --report /tmp/final-book/front-terminology-verification.json
           python3 scripts/check_reference_book_layout.py /tmp/final-book/r2-classic.docx /tmp/final-book/preclassic.docx --report /tmp/final-book/reference-layout-verification.json
-          python3 scripts/apply_paradox_originality_signal.py /tmp/final-book/r2-classic.docx /tmp/final-book/r2-originality-signal.docx --report /tmp/final-book/paradox-originality-signal-application.json
-          python3 scripts/check_paradox_originality_signal.py /tmp/final-book/r2-originality-signal.docx --report /tmp/final-book/paradox-originality-signal-precanonical-verification.json
-          cp /tmp/final-book/r2-originality-signal.docx /tmp/final-book/r2-intro.docx
+          cp /tmp/final-book/r2-classic.docx /tmp/final-book/r2-intro.docx
           python3 - <<'PY'
           import sys,json
           sys.path.insert(0,'scripts')
@@ -344,7 +342,6 @@ jobs:
           python3 scripts/expand_front_terminology.py /tmp/final-book/r2-reviewed.docx --check --report /tmp/final-book/front-terminology-verification.json
           python3 scripts/check_proposition_proof_signals.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/proposition-proof-signals-verification.json
           python3 scripts/check_proposition_proof_signals_10_20.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/proposition-proof-signals-10-20-verification.json
-          python3 scripts/check_paradox_originality_signal.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/paradox-originality-signal-verification.json
           python3 scripts/repair_inline_math_order.py /tmp/final-book/r2-reviewed.docx --check --report /tmp/final-book/inline-math-order-verification.json
           python3 scripts/check_whole_book_centered.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-founded.docx --report /tmp/final-book/whole-book-final-verification.json
           python3 scripts/check_user_cover.py /tmp/final-book/r2-reviewed.docx --cover-b64 /tmp/final-book/cover.b64 --report /tmp/final-book/user-cover-final-verification.json
@@ -499,8 +496,7 @@ jobs:
             'chapter25_governing_gate':'verified',
             'inline_math_order':'verified',
             'proposition_proof_signals_0_9':'verified',
-            'proposition_proof_signals_10_20':'verified',
-            'paradox_originality_verbality_signal':'verified'
+            'proposition_proof_signals_10_20':'verified'
           }
           Path('/tmp/final-book/final-book-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(audit)
@@ -587,8 +583,6 @@ jobs:
           git add review/proposition-proof-signals-verification.json
           cp /tmp/final-book/proposition-proof-signals-10-20-verification.json review/proposition-proof-signals-10-20-verification.json
           git add review/proposition-proof-signals-10-20-verification.json
-          cp /tmp/final-book/paradox-originality-signal-verification.json review/paradox-originality-signal-verification.json
-          git add review/paradox-originality-signal-verification.json
           cp /tmp/final-book/inline-math-order-verification.json review/inline-math-order-verification.json
           git add review/inline-math-order-verification.json
           git add -u
