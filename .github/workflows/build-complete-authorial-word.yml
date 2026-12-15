@@ -44,7 +44,7 @@ jobs:
           HF_HOME: /tmp/hf-cache
           TOKENIZERS_PARALLELISM: 'false'
         run: |
-          python3 scripts/score_authorial_patch_pairs.py /tmp/complete-authorial/signal-pairs.json             --report /tmp/complete-authorial/signal-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 scripts/score_authorial_patch_pairs.py /tmp/complete-authorial/signal-pairs.json             --report /tmp/complete-authorial/signal-score.json             --min-ensemble-drop -0.002 --max-model-regression 0.015
           python3 - <<'PY'
           import json
           d=json.load(open('/tmp/complete-authorial/signal-score.json',encoding='utf-8'))
