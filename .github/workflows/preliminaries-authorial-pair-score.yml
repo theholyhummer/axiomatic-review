@@ -1,0 +1,40 @@
+name: Score broad preliminaries authorial rewrites
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/preliminaries-authorial-broad.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Score old and new pairs with the real detectors
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/pair-score
+          python3 scripts/score_authorial_patch_pairs.py review/preliminaries-authorial-broad.json \
+            --report /tmp/pair-score/report.json \
+            --min-ensemble-drop 0.0 \
+            --max-model-regression 0.015
+      - name: Upload pair score
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: preliminaries-authorial-pair-score
+          path: /tmp/pair-score/report.json
+          if-no-files-found: error
+          retention-days: 14
