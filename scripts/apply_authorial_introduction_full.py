@@ -26,7 +26,13 @@ def main():
     ap.add_argument('output',type=Path)
     ap.add_argument('--report',type=Path,required=True)
     ap.add_argument('--patches',type=Path,required=True)
+    ap.add_argument('--selection',type=Path)
     a=ap.parse_args()
+
+    selected=None
+    if a.selection:
+        raw=json.loads(a.selection.read_text(encoding='utf-8'))
+        selected=set(raw.get('accepted_para_ids',raw if isinstance(raw,list) else []))
 
     payload=json.loads(INTRO.read_text(encoding='utf-8'))
     records=payload['records']
@@ -83,7 +89,11 @@ def main():
                     added.append(sent);present|=refs
             target=(base+' '+' '.join(added)).strip() if added else base.strip()
 
-        choices.append({'para_id':pid,'choice':choice,'added_reference_sentences':len(added)})
+        is_selected=(selected is None or pid in selected)
+        choices.append({'para_id':pid,'choice':choice,'added_reference_sentences':len(added),'selected':is_selected})
+        if not is_selected:
+            expected[pid]=current
+            continue
         if current==target:
             expected[pid]=target
             continue
@@ -119,7 +129,8 @@ def main():
     a.patches.write_text(json.dumps(patch,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     report={'status':'verified','total_intro_records':len(records),'rewritten':len(out_records),
             'unchanged':len(expected)-len(out_records),'skipped':skipped,'choices':choices,
-            'policy':'canonical author source first; curated accepted text only when semantic lock passes; only missing reference-bearing plan sentences may be appended'}
+            'selected_records':len(selected) if selected is not None else None,
+            'policy':'canonical author source first; curated accepted text only when semantic lock passes; missing reference-bearing plan sentences may be appended; optional detector allowlist limits application without changing candidate semantics'}
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:report[k] for k in ('status','total_intro_records','rewritten','unchanged')},ensure_ascii=False))
