@@ -60,7 +60,7 @@ def main():
 
     for rec in records:
         pid=rec['para_id'];p=prior[pid];current=plain(p)
-        old_text=rec.get('old',rec.get('source',''))
+        old_text=rec.get('old',rec.get('source',current))
         new_text=rec['new']
         genre=rec.get('genre','main')
         failures=[];warnings=[]
