@@ -58,6 +58,7 @@ class Paragraph:
     protected: bool = False
     protection_reasons: list[str] = field(default_factory=list)
     model_scores: dict[str, list[float]] = field(default_factory=lambda: defaultdict(list))
+    direct_scores: dict[str, list[float]] = field(default_factory=lambda: defaultdict(list))
 
     @property
     def words(self) -> int:
@@ -70,6 +71,7 @@ class Window:
     paragraph_indexes: list[int]
     text: str
     words: int
+    kind: str = "context"
 
 
 def ptext(p: ET.Element) -> str:
@@ -198,13 +200,22 @@ def build_windows(
                 j += 1
             if words >= min_words:
                 text = "\n".join(paras[i].text for i in members)
-                windows.append(Window(len(windows), members, text, words))
+                windows.append(Window(len(windows), members, text, words, "context"))
             if j >= len(block):
                 break
             advanced = 0
             while start < j and advanced < stride_words:
                 advanced += paras[block[start]].words
                 start += 1
+    return windows
+
+
+def build_direct_windows(paras: list[Paragraph], min_words: int = 15) -> list[Window]:
+    windows: list[Window] = []
+    for i, p in enumerate(paras):
+        if p.protected or p.words < min_words:
+            continue
+        windows.append(Window(len(windows), [i], p.text, p.words, "direct"))
     return windows
 
 
@@ -288,7 +299,8 @@ def aggregate(
     for model_id, scores in model_scores.items():
         for win, score in zip(windows, scores):
             for idx in win.paragraph_indexes:
-                paras[idx].model_scores[model_id].append(score)
+                target = paras[idx].direct_scores if win.kind == "direct" else paras[idx].model_scores
+                target[model_id].append(score)
 
     rows: list[dict] = []
     for p in paras:
@@ -296,19 +308,29 @@ def aggregate(
         votes = 0
         available = 0
         mean_scores: list[float] = []
-        for model_id, vals in p.model_scores.items():
-            if not vals:
+        model_ids = set(p.model_scores) | set(p.direct_scores)
+        for model_id in sorted(model_ids):
+            context_vals = p.model_scores.get(model_id, [])
+            direct_vals = p.direct_scores.get(model_id, [])
+            if not context_vals and not direct_vals:
                 continue
             available += 1
-            mean = statistics.mean(vals)
-            peak = max(vals)
+            context_mean = statistics.mean(context_vals) if context_vals else None
+            direct_mean = statistics.mean(direct_vals) if direct_vals else None
+            # For paragraph-level review, prefer the score of the exact paragraph.
+            # Context remains visible separately and is the fallback for short prose.
+            mean = direct_mean if direct_mean is not None else context_mean
+            peak = max([*context_vals, *direct_vals])
             mean_scores.append(mean)
             if mean >= threshold:
                 votes += 1
             model_summary[model_id] = {
                 "mean_ai_probability": round(mean, 6),
+                "direct_ai_probability": round(direct_mean, 6) if direct_mean is not None else None,
+                "context_mean_ai_probability": round(context_mean, 6) if context_mean is not None else None,
                 "max_ai_probability": round(peak, 6),
-                "windows": len(vals),
+                "context_windows": len(context_vals),
+                "direct_windows": len(direct_vals),
             }
         ensemble = statistics.mean(mean_scores) if mean_scores else None
         rows.append(
@@ -371,16 +393,22 @@ def main() -> None:
     ap.add_argument("--window-words", type=int, default=120)
     ap.add_argument("--stride-words", type=int, default=60)
     ap.add_argument("--min-window-words", type=int, default=45)
+    ap.add_argument("--min-direct-words", type=int, default=15)
     ap.add_argument("--top", type=int, default=300)
     args = ap.parse_args()
 
     paras = load_paragraphs(args.docx)
-    windows = build_windows(
+    context_windows = build_windows(
         paras,
         target_words=args.window_words,
         stride_words=args.stride_words,
         min_words=args.min_window_words,
     )
+    direct_windows = build_direct_windows(paras, min_words=args.min_direct_words)
+    windows = context_windows + [
+        Window(len(context_windows) + i, w.paragraph_indexes, w.text, w.words, w.kind)
+        for i, w in enumerate(direct_windows)
+    ]
 
     scores: dict[str, list[float]] = {}
     model_specs = [] if args.no_models else parse_model_specs(args.model)
@@ -406,6 +434,8 @@ def main() -> None:
         "protected_paragraphs": protected,
         "unprotected_prose_paragraphs": unprotected,
         "windows": len(windows),
+        "context_windows": len(context_windows),
+        "direct_windows": len(direct_windows),
         "scored_paragraphs": scored,
         "models": [m for m, _ in model_specs],
         "threshold": args.threshold,
