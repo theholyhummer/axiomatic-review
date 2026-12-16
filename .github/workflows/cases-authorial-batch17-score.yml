@@ -38,9 +38,11 @@ jobs:
           d=json.load(open('review/cases-authorial-batch17-scope-retry.json',encoding='utf-8'))
           safe=[]
           for r in d['records']:
-              gate=compare(src[r['para_id']],r['new'],lock,strict_scope=True)
-              print(r['para_id'],gate['ok'],gate['failures'])
-              if gate['ok']: safe.append({**r,'old':src[r['para_id']]})
+              gate=compare(src[r['para_id']],r['new'],lock)
+              scope_fail=[w for w in gate.get('warnings',[]) if w.get('kind')=='scope_markers_changed']
+              ok=gate['ok'] and not scope_fail
+              print(r['para_id'],ok,gate['failures'],scope_fail)
+              if ok: safe.append({**r,'old':src[r['para_id']]})
           json.dump({'records':safe},open('/tmp/cases-b17/safe.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
           assert len(safe)==2,len(safe)
           PY
