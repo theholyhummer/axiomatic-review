@@ -4,16 +4,7 @@ on:
   push:
     branches: [ai-arabic-model-audit]
     paths:
-      - review/cases-authorial-batch1-accepted.json
-      - review/cases-authorial-notes-accepted.json
-      - review/cases-authorial-objections-accepted.json
-      - review/cases-authorial-answers-accepted.json
-      - review/cases-authorial-batch6-accepted.json
-      - review/cases-authorial-batch7-accepted.json
-      - review/cases-authorial-batch8-accepted.json
-      - review/cases-authorial-batch9-accepted.json
-      - review/cases-authorial-batch10-accepted.json
-      - review/cases-authorial-batch11-accepted.json
+      - 'review/cases-authorial-*-accepted.json'
       - .github/workflows/publish-verified-cases.yml
   workflow_dispatch:
 
@@ -41,18 +32,8 @@ jobs:
           mkdir -p /tmp/cases-publish
           python3 - <<'PY'
           import json
-          paths=[
-            'review/cases-authorial-batch1-accepted.json',
-            'review/cases-authorial-notes-accepted.json',
-            'review/cases-authorial-objections-accepted.json',
-            'review/cases-authorial-answers-accepted.json',
-            'review/cases-authorial-batch6-accepted.json',
-            'review/cases-authorial-batch7-accepted.json',
-            'review/cases-authorial-batch8-accepted.json',
-            'review/cases-authorial-batch9-accepted.json',
-            'review/cases-authorial-batch10-accepted.json',
-            'review/cases-authorial-batch11-accepted.json',
-          ]
+          from pathlib import Path
+          paths=[str(p) for p in sorted(Path('review').glob('cases-authorial-*-accepted.json'))]
           merged={}
           origins={}
           source_counts={}
@@ -73,7 +54,7 @@ jobs:
                     open('/tmp/cases-publish/manifest-summary.json','w',encoding='utf-8'),
                     ensure_ascii=False,indent=2)
           print('merged verified case patches',len(records),source_counts)
-          assert len(records)==82,len(records)
+          assert len(records)>=131,len(records)
           PY
 
       - name: Scan complete cases before publish
