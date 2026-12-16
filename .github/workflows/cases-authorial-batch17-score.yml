@@ -1,0 +1,64 @@
+name: Score two strict-scope case retries
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-batch17-scope-retry.json
+      - .github/workflows/cases-authorial-batch17-score.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Strict semantic and model gate
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/cases-b17
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          src={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed-authorial-complete.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          d=json.load(open('review/cases-authorial-batch17-scope-retry.json',encoding='utf-8'))
+          safe=[]
+          for r in d['records']:
+              gate=compare(src[r['para_id']],r['new'],lock,strict_scope=True)
+              print(r['para_id'],gate['ok'],gate['failures'])
+              if gate['ok']: safe.append({**r,'old':src[r['para_id']]})
+          json.dump({'records':safe},open('/tmp/cases-b17/safe.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          assert len(safe)==2,len(safe)
+          PY
+          python3 scripts/score_authorial_patch_pairs.py /tmp/cases-b17/safe.json             --docx edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-b17/score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          safe={r['para_id']:r for r in json.load(open('/tmp/cases-b17/safe.json',encoding='utf-8'))['records']}
+          d=json.load(open('/tmp/cases-b17/score.json',encoding='utf-8'))
+          acc=[safe[row['para_id']] for row in d['records'] if row['accepted_by_detector']]
+          json.dump({'scope':'cases_b17_accepted','records':acc},open('/tmp/cases-b17/accepted.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          print('accepted ids',[r['para_id'] for r in acc])
+          PY
+      - name: Upload score
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-batch17-scope-retry
+          path: /tmp/cases-b17/
+          if-no-files-found: error
+          retention-days: 14
