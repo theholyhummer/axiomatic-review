@@ -133,6 +133,8 @@ jobs:
               assert 'word/document.xml' in z.namelist()
           print('word package verified',p.stat().st_size)
           PY
+          git fetch origin ai-arabic-model-audit
+          git reset --hard origin/ai-arabic-model-audit
           cp /tmp/cases-publish/candidate.docx edits/r2-reviewed-authorial-complete.docx
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
