@@ -1,0 +1,67 @@
+name: Score two scope-locked case retries
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-scope-retry.json
+      - .github/workflows/cases-authorial-scope-retry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Strict semantic scope gate
+        run: |
+          mkdir -p /tmp/cases-scope-retry
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          src={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed-authorial-complete.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          d=json.load(open('review/cases-authorial-scope-retry.json',encoding='utf-8'))
+          out=[]
+          for r in d['records']:
+              old=src[r['para_id']]
+              gate=compare(old,r['new'],lock)
+              assert gate['ok'],(r['para_id'],gate['failures'])
+              assert not gate['warnings'],(r['para_id'],gate['warnings'])
+              out.append({**r,'old':old})
+          json.dump({'scope':'cases_scope_retry_safe','records':out},open('/tmp/cases-scope-retry/safe.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print('strict-safe',len(out))
+          PY
+      - name: Real two-model pair score
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/cases-scope-retry/safe.json             --docx edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-scope-retry/score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/cases-scope-retry/score.json',encoding='utf-8'))
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          for r in d['records']:
+              print(r['para_id'],r['ensemble_drop'],r['model_deltas'],r['accepted_by_detector'])
+          assert d['accepted_count']==2,d['records']
+          PY
+      - name: Upload retry evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-scope-retry
+          path: /tmp/cases-scope-retry/
+          if-no-files-found: error
+          retention-days: 14

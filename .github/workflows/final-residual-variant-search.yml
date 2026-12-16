@@ -1,0 +1,48 @@
+name: Search final residual variants
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/final-residual-variants.json
+      - .github/workflows/final-residual-variant-search.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Score all variants against published Word
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/residual-variants
+          python3 scripts/score_authorial_patch_pairs.py review/final-residual-variants.json             --docx edits/r2-reviewed-authorial-complete.docx             --report /tmp/residual-variants/report.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/residual-variants/report.json',encoding='utf-8'))
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          by={}
+          for r in d['records']:
+              by.setdefault(r['para_id'],[]).append(r)
+          for pid,rows in sorted(by.items()):
+              rows=sorted(rows,key=lambda x:(x['accepted_by_detector'],x['ensemble_drop']),reverse=True)
+              print(pid,[{'drop':x['ensemble_drop'],'deltas':x['model_deltas'],'accepted':x['accepted_by_detector'],'new':x['new']} for x in rows])
+          PY
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: final-residual-variant-search
+          path: /tmp/residual-variants/report.json
+          if-no-files-found: error
+          retention-days: 14

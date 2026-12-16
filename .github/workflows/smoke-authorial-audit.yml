@@ -1,0 +1,45 @@
+name: Smoke authorial audit tools
+
+on:
+  pull_request:
+    paths:
+      - AGENTS.md
+      - review/AUTHORIAL-VOICE.md
+      - review/authorial-terminology-lock.json
+      - scripts/audit_arabic_ai_models.py
+      - scripts/check_authorial_semantic_lock.py
+      - scripts/apply_authorial_iteration.py
+      - scripts/compare_authorial_ai_audits.py
+      - .github/workflows/authorial-prose-iteration.yml
+      - .github/workflows/smoke-authorial-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile tools
+        run: |
+          python3 -m py_compile             scripts/audit_arabic_ai_models.py             scripts/check_authorial_semantic_lock.py             scripts/apply_authorial_iteration.py             scripts/compare_authorial_ai_audits.py
+      - name: Semantic lock positive and negative controls
+        run: |
+          python3 scripts/check_authorial_semantic_lock.py             --source "معيار الصدق شرط لهذا الوصف في القضية ١٢ ولا يقوم بتمام الوعي المعياري"             --candidate "في القضية ١٢ معيار الصدق شرط لهذا الوصف ولا يقوم بتمام الوعي المعياري"
+          if python3 scripts/check_authorial_semantic_lock.py             --source "معيار الصدق شرط لهذا الوصف في القضية ١٢ ولا يقوم بتمام الوعي المعياري"             --candidate "في القضية ١٣ معيار الصحة يفسر هذا الوصف ويقوم بالوعي"; then
+            echo "semantic negative control unexpectedly passed"
+            exit 1
+          fi
+      - name: Parse the real reviewed manuscript without model download
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/authorial-structural-smoke.json             --no-models
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/authorial-structural-smoke.json',encoding='utf-8'))
+          assert d['paragraphs'] > 20000, d['paragraphs']
+          assert d['protected_paragraphs'] > 0
+          assert d['direct_windows'] > 0
+          print({k:d[k] for k in ('paragraphs','protected_paragraphs','context_windows','direct_windows')})
+          PY

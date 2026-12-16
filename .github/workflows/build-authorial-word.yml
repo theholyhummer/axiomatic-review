@@ -1,0 +1,161 @@
+name: Build authorial Word candidate
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - .github/workflows/build-authorial-word.yml
+      - review/introduction-authorial-batch1.json
+      - review/introduction-authorial-retry.json
+      - review/preliminaries-authorial-retry.json
+      - review/preliminaries-authorial-accepted-*.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Score selectable patch sets
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/authorial-word
+          python3 scripts/score_authorial_patch_pairs.py review/preliminaries-authorial-retry.json             --report /tmp/authorial-word/prelim-retry-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 scripts/score_authorial_patch_pairs.py review/introduction-authorial-batch1.json             --report /tmp/authorial-word/intro-batch1-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 scripts/score_authorial_patch_pairs.py review/introduction-authorial-retry.json             --report /tmp/authorial-word/intro-retry-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+
+      - name: Build semantic-safe combined manifest
+        run: |
+          python3 - <<'PY'
+          import glob,json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+
+          source={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+
+          def semantic_ok(r):
+              old=source.get(r['para_id'],'')
+              gate=compare(old,r['new'],lock)
+              strict=r.get('genre','main') in {'main','proof','definition'}
+              return gate['ok'] and not (strict and gate['warnings']),gate
+
+          prelim={}
+          filtered=[]
+          for p in sorted(glob.glob('review/preliminaries-authorial-accepted-*.json')):
+              d=json.load(open(p,encoding='utf-8'))
+              for r in d['records']:
+                  ok,gate=semantic_ok(r)
+                  if ok: prelim[r['para_id']]=r
+                  else: filtered.append({'para_id':r['para_id'],'source':p,'gate':gate})
+          retry=json.load(open('review/preliminaries-authorial-retry.json',encoding='utf-8'))
+          retry_by={r['para_id']:r for r in retry['records']}
+          sc=json.load(open('/tmp/authorial-word/prelim-retry-score.json',encoding='utf-8'))
+          for row in sc['records']:
+              if row['accepted_by_detector']:
+                  r=retry_by[row['para_id']]
+                  ok,gate=semantic_ok(r)
+                  if ok: prelim[r['para_id']]=r
+
+          intro={}
+          for patch_file,score_file in [
+              ('review/introduction-authorial-batch1.json','/tmp/authorial-word/intro-batch1-score.json'),
+              ('review/introduction-authorial-retry.json','/tmp/authorial-word/intro-retry-score.json')]:
+              d=json.load(open(patch_file,encoding='utf-8'))
+              by={r['para_id']:r for r in d['records']}
+              sc=json.load(open(score_file,encoding='utf-8'))
+              for row in sc['records']:
+                  if row['accepted_by_detector']:
+                      r=by[row['para_id']]
+                      ok,gate=semantic_ok(r)
+                      if ok: intro[r['para_id']]=r
+
+          combined=list(prelim.values())+list(intro.values())
+          assert len({r['para_id'] for r in combined})==len(combined)
+          json.dump({'scope':'authorial_word','records':combined},
+                    open('/tmp/authorial-word/combined.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          json.dump({'scope':'introduction','records':list(intro.values())},
+                    open('/tmp/authorial-word/intro.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          json.dump({'scope':'preliminaries','records':list(prelim.values())},
+                    open('/tmp/authorial-word/prelim.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          json.dump({'prelim_count':len(prelim),'intro_count':len(intro),'total':len(combined),'filtered_legacy':filtered},
+                    open('/tmp/authorial-word/merge-report.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('prelim',len(prelim),'intro',len(intro),'total',len(combined))
+          PY
+
+      - name: Scan introduction before combined edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/authorial-word/intro-before.json             --source-index-min 74 --source-index-max 345             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Apply combined semantic-safe edit
+        run: |
+          python3 scripts/apply_authorial_iteration.py             edits/r2-reviewed.docx /tmp/authorial-word/r2-reviewed-authorial.docx             --patches /tmp/authorial-word/combined.json             --report /tmp/authorial-word/semantic.json
+
+      - name: Scan introduction after combined edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/authorial-word/r2-reviewed-authorial.docx             --report /tmp/authorial-word/intro-after.json             --source-index-min 74 --source-index-max 345             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Require full introduction before-after improvement
+        run: |
+          python3 scripts/compare_authorial_ai_audits.py             --before /tmp/authorial-word/intro-before.json             --after /tmp/authorial-word/intro-after.json             --patches /tmp/authorial-word/intro.json             --semantic-report /tmp/authorial-word/semantic.json             --report /tmp/authorial-word/intro-comparison.json             --min-drop 0.0 --max-model-regression 0.015
+
+      - name: Repository prose checks
+        run: |
+          python3 scripts/audit_ai_prose.py /tmp/authorial-word/r2-reviewed-authorial.docx             --report /tmp/authorial-word/local-prose-audit.json
+          python3 scripts/check_final_prose_variation.py /tmp/authorial-word/r2-reviewed-authorial.docx             --report /tmp/authorial-word/prose-variation.json
+
+      - name: Summarize
+        run: |
+          python3 - <<'PY'
+          import json
+          m=json.load(open('/tmp/authorial-word/merge-report.json',encoding='utf-8'))
+          b=json.load(open('/tmp/authorial-word/intro-before.json',encoding='utf-8'))
+          a=json.load(open('/tmp/authorial-word/intro-after.json',encoding='utf-8'))
+          print(m)
+          print('intro_before_candidates',b['review_candidate_count'])
+          print('intro_after_candidates',a['review_candidate_count'])
+          PY
+
+      - name: Upload Word candidate and evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: r2-reviewed-authorial-word
+          path: |
+            /tmp/authorial-word/r2-reviewed-authorial.docx
+            /tmp/authorial-word/combined.json
+            /tmp/authorial-word/prelim.json
+            /tmp/authorial-word/intro.json
+            /tmp/authorial-word/merge-report.json
+            /tmp/authorial-word/semantic.json
+            /tmp/authorial-word/intro-before.json
+            /tmp/authorial-word/intro-after.json
+            /tmp/authorial-word/intro-comparison.json
+            /tmp/authorial-word/local-prose-audit.json
+            /tmp/authorial-word/prose-variation.json
+          if-no-files-found: warn
+          retention-days: 14

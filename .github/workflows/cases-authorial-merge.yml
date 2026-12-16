@@ -1,0 +1,88 @@
+name: Merge verified case rewrites and rescan full cases
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-batch1-accepted.json
+      - review/cases-authorial-notes-accepted.json
+      - review/cases-authorial-objections-accepted.json
+      - .github/workflows/cases-authorial-merge.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Merge accepted case manifests
+        run: |
+          mkdir -p /tmp/cases-merge
+          python3 - <<'PY'
+          import json
+          paths=[
+            'review/cases-authorial-batch1-accepted.json',
+            'review/cases-authorial-notes-accepted.json',
+            'review/cases-authorial-objections-accepted.json',
+          ]
+          merged={}
+          for p in paths:
+              d=json.load(open(p,encoding='utf-8'))
+              for r in d['records']:
+                  if r['para_id'] in merged and merged[r['para_id']]['new']!=r['new']:
+                      raise SystemExit('conflicting patch '+r['para_id'])
+                  merged[r['para_id']]=r
+          records=list(merged.values())
+          json.dump({'scope':'cases_authorial_merged','records':records},
+                    open('/tmp/cases-merge/patches.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print('merged patches',len(records))
+          PY
+      - name: Scan complete cases before merged edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-merge/before.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+      - name: Apply merged semantic-safe case edits
+        run: |
+          python3 scripts/apply_authorial_iteration.py             edits/r2-reviewed-authorial-complete.docx             /tmp/cases-merge/candidate.docx             --patches /tmp/cases-merge/patches.json             --report /tmp/cases-merge/semantic.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/cases-merge/semantic.json',encoding='utf-8'))
+          print({k:d.get(k) for k in ('status','accepted','rejected')})
+          assert d['status']=='verified' and d['rejected']==0
+          PY
+      - name: Scan complete cases after merged edit
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/cases-merge/candidate.docx             --report /tmp/cases-merge/after.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/cases-merge/before.json             --after /tmp/cases-merge/after.json             --report /tmp/cases-merge/comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+      - name: Summarize merged case audit
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('/tmp/cases-merge')
+          for name in ['semantic.json','comparison.json']:
+              p=root/name
+              if p.exists(): print(name,json.load(open(p,encoding='utf-8')))
+          PY
+      - name: Upload merged case candidate
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-merged
+          path: /tmp/cases-merge/
+          if-no-files-found: error
+          retention-days: 14

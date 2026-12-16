@@ -1,0 +1,121 @@
+name: Finalize hybrid introduction from verified preliminaries
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - scripts/apply_authorial_introduction_full.py
+      - .github/workflows/finalize-hybrid-introduction.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BASELINE_RUN_ID: '49489321210'
+      BASELINE_ARTIFACT: r2-reviewed-authorial-complete
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors lxml
+
+      - name: Download verified preliminaries artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/hybrid-base /tmp/hybrid-final
+          gh run download "$BASELINE_RUN_ID" -n "$BASELINE_ARTIFACT" -D /tmp/hybrid-base
+          test -s /tmp/hybrid-base/step3.docx
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/hybrid-base/prelim-scope-comparison.json',encoding='utf-8'))
+          assert d['status']=='verified',d
+          print({k:d[k] for k in ('status','before_candidates','after_candidates','ensemble_drop')})
+          PY
+
+      - name: Generate complete introduction candidate set
+        run: |
+          python3 scripts/apply_authorial_introduction_full.py             /tmp/hybrid-base/step3.docx /tmp/hybrid-final/intro-all-candidate.docx             --report /tmp/hybrid-final/intro-candidate-apply.json             --patches /tmp/hybrid-final/intro-candidate-patches.json
+
+      - name: Score every changed introduction paragraph with both detectors
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/hybrid-final/intro-candidate-patches.json             --docx /tmp/hybrid-base/step3.docx             --report /tmp/hybrid-final/intro-pair-score.json             --min-ensemble-drop 0.0 --max-model-regression 0.002
+          python3 - <<'PY'
+          import json
+          p='/tmp/hybrid-final/intro-pair-score.json'
+          d=json.load(open(p,encoding='utf-8'))
+          accepted=[r['para_id'] for r in d['records'] if r['accepted_by_detector']]
+          json.dump({'accepted_para_ids':accepted,'source_report':p,
+                     'policy':'apply only semantically cleared authorial candidates with nonnegative ensemble drop and <=0.002 regression per detector'},
+                    open('/tmp/hybrid-final/intro-selection.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print({'candidate_patches':d['patch_count'],'accepted':len(accepted),
+                 'mean_candidate_ensemble_drop':d['mean_ensemble_drop']})
+          assert accepted
+          PY
+
+      - name: Apply detector-selected authorial introduction
+        run: |
+          python3 scripts/apply_authorial_introduction_full.py             /tmp/hybrid-base/step3.docx /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --selection /tmp/hybrid-final/intro-selection.json             --report /tmp/hybrid-final/introduction-apply.json             --patches /tmp/hybrid-final/introduction-patches.json
+
+      - name: Audit complete final introduction
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          cp /tmp/hybrid-base/intro-before.json /tmp/hybrid-final/intro-before.json
+          python3 scripts/audit_arabic_ai_models.py /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --report /tmp/hybrid-final/intro-after.json             --start-para-id 5502E895 --end-para-id 40BC3025             --threshold 0.75 --top 2000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/hybrid-final/intro-before.json             --after /tmp/hybrid-final/intro-after.json             --report /tmp/hybrid-final/intro-scope-comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Reuse verified preliminaries evidence
+        run: |
+          cp /tmp/hybrid-base/prelim-before.json /tmp/hybrid-final/prelim-before.json
+          cp /tmp/hybrid-base/prelim-after.json /tmp/hybrid-final/prelim-after.json
+          cp /tmp/hybrid-base/prelim-scope-comparison.json /tmp/hybrid-final/prelim-scope-comparison.json
+          cp /tmp/hybrid-base/proof-signals-check.json /tmp/hybrid-final/proof-signals-check.json
+
+      - name: Final prose and integrity gates
+        run: |
+          python3 scripts/check_preliminaries_proof_signals.py             /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --report /tmp/hybrid-final/proof-signals-final.json
+          python3 scripts/audit_ai_prose.py /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --report /tmp/hybrid-final/local-prose-audit.json
+          python3 scripts/check_final_prose_variation.py /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --report /tmp/hybrid-final/prose-variation.json
+          python3 scripts/clean_preliminary_book_prose.py /tmp/hybrid-final/r2-reviewed-authorial-complete.docx             --report /tmp/hybrid-final/prelim-clean-check.json
+
+      - name: Final summary
+        run: |
+          python3 - <<'PY'
+          import json
+          for label,path in [
+            ('prelim','/tmp/hybrid-final/prelim-scope-comparison.json'),
+            ('intro','/tmp/hybrid-final/intro-scope-comparison.json'),
+            ('intro_apply','/tmp/hybrid-final/introduction-apply.json'),
+            ('intro_pairs','/tmp/hybrid-final/intro-pair-score.json')]:
+              d=json.load(open(path,encoding='utf-8'))
+              if label in ('prelim','intro'):
+                  print(label,{k:d.get(k) for k in ('status','before_candidates','after_candidates','ensemble_drop','model_mean_deltas_after_minus_before')})
+              elif label=='intro_apply':
+                  print(label,{k:d.get(k) for k in ('status','total_intro_records','rewritten','unchanged','selected_records')})
+              else:
+                  print(label,{k:d.get(k) for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          PY
+
+      - name: Upload final Word and evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: r2-reviewed-authorial-hybrid-final
+          path: /tmp/hybrid-final/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,61 @@
+name: Scan introduction with Arabic AI models
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - .github/workflows/introduction-ai-scan.yml
+      - scripts/audit_arabic_ai_models.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Scan complete introduction
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/intro-ai
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx \
+            --report /tmp/intro-ai/introduction-before.json \
+            --source-index-min 74 --source-index-max 345 \
+            --threshold 0.75 --top 1000 \
+            --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 \
+            --min-window-words 45 --min-direct-words 10
+      - name: Print candidate summary
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/intro-ai/introduction-before.json',encoding='utf-8'))
+          print({k:d[k] for k in ('paragraphs','protected_paragraphs','direct_windows','context_windows','review_candidate_count')})
+          for x in d['review_candidates']:
+              print({
+                'para_id':x['para_id'],
+                'locator':x['locator'],
+                'source_index':x['source_index'],
+                'ensemble':x['ensemble_mean_ai_probability'],
+                'models':{k:v['mean_ai_probability'] for k,v in x['models'].items()},
+                'words':x['features']['word_count'],
+                'text':x['text'],
+              })
+          PY
+      - name: Upload scan
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: introduction-ai-before
+          path: /tmp/intro-ai/introduction-before.json
+          if-no-files-found: error
+          retention-days: 14

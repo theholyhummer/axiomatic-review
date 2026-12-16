@@ -1,0 +1,146 @@
+name: Final residual authorial polish
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/final-authorial-polish.json
+      - review/explanatory-sections.json
+      - .github/workflows/final-authorial-polish.yml
+  workflow_dispatch:
+
+# manifest-count driven final gate
+
+permissions:
+  contents: read
+
+jobs:
+  polish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Score retained residual rewrites against the published Word
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/final-polish
+          python3 scripts/score_authorial_patch_pairs.py review/final-authorial-polish.json \
+            --docx edits/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/pair-score.json \
+            --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/final-polish/pair-score.json',encoding='utf-8'))
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          expected=len(json.load(open('review/final-authorial-polish.json',encoding='utf-8'))['records'])
+          assert d['patch_count']==expected,(d['patch_count'],expected)
+          assert d['accepted_count']==expected,[(r['para_id'],r['ensemble_drop'],r['model_deltas']) for r in d['records'] if not r['accepted_by_detector']]
+          PY
+
+      - name: Apply detector-verified residual rewrites under semantic lock
+        run: |
+          python3 scripts/apply_authorial_iteration.py \
+            edits/r2-reviewed-authorial-complete.docx \
+            /tmp/final-polish/r2-reviewed-authorial-complete.docx \
+            --patches review/final-authorial-polish.json \
+            --report /tmp/final-polish/semantic.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/final-polish/semantic.json',encoding='utf-8'))
+          print({k:d.get(k) for k in ('status','accepted','rejected')})
+          assert d['status']=='verified'
+          assert d['rejected']==0
+          expected=len(json.load(open('review/final-authorial-polish.json',encoding='utf-8'))['records'])
+          assert d['accepted']==expected,(d['accepted'],expected)
+          PY
+
+      - name: Require zero residual local AI-prose markers
+        run: |
+          python3 scripts/audit_ai_prose.py /tmp/final-polish/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/local-prose-audit.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/final-polish/local-prose-audit.json',encoding='utf-8'))
+          print({'candidate_paragraphs':d['candidate_paragraphs'],'pattern_hits':d['pattern_hits']})
+          manifest=json.load(open('review/final-authorial-polish.json',encoding='utf-8'))
+          allowed=set(manifest.get('retained_after_detector_review',[]))
+          residual=[r for r in d['records'] if r.get('para_id') not in allowed]
+          observed_retained=sorted({r.get('para_id') for r in d['records'] if r.get('para_id') in allowed})
+          print({'detector_retained_regex_hits':observed_retained,'unexpected_local_hits':len(residual)})
+          assert not residual,residual
+          PY
+          python3 scripts/check_final_prose_variation.py /tmp/final-polish/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/prose-variation.json
+
+      - name: Recheck complete introduction scope
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/intro-before.json \
+            --start-para-id 5502E895 --end-para-id 40BC3025 \
+            --threshold 0.75 --top 2000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/audit_arabic_ai_models.py /tmp/final-polish/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/intro-after.json \
+            --start-para-id 5502E895 --end-para-id 40BC3025 \
+            --threshold 0.75 --top 2000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py \
+            --before /tmp/final-polish/intro-before.json \
+            --after /tmp/final-polish/intro-after.json \
+            --report /tmp/final-polish/intro-comparison.json \
+            --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Recheck complete preliminaries scope
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/prelim-before.json \
+            --start-para-id 40BC3025 --end-para-id 2533AD67 \
+            --threshold 0.75 --top 2000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/audit_arabic_ai_models.py /tmp/final-polish/r2-reviewed-authorial-complete.docx \
+            --report /tmp/final-polish/prelim-after.json \
+            --start-para-id 40BC3025 --end-para-id 2533AD67 \
+            --threshold 0.75 --top 2000 --batch-size 24 --max-length 256 \
+            --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py \
+            --before /tmp/final-polish/prelim-before.json \
+            --after /tmp/final-polish/prelim-after.json \
+            --report /tmp/final-polish/prelim-comparison.json \
+            --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Verify Word package
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          p=Path('/tmp/final-polish/r2-reviewed-authorial-complete.docx')
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              assert 'word/document.xml' in z.namelist()
+          print('word package verified',p.stat().st_size)
+          PY
+          sha256sum /tmp/final-polish/r2-reviewed-authorial-complete.docx | tee /tmp/final-polish/sha256.txt
+
+      - name: Upload visually reviewable candidate
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: r2-reviewed-authorial-final-polish
+          path: /tmp/final-polish/
+          if-no-files-found: warn
+          retention-days: 14

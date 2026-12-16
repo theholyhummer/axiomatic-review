@@ -1,0 +1,133 @@
+name: Finalize accepted preliminaries authorial pass
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/preliminaries-authorial-accepted-*.json
+      - review/preliminaries-authorial-retry.json
+      - .github/workflows/finalize-preliminaries-authorial.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Score repaired retry pairs
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p /tmp/prelim-final
+          python3 scripts/score_authorial_patch_pairs.py review/preliminaries-authorial-retry.json \
+            --report /tmp/prelim-final/retry-score.json \
+            --min-ensemble-drop 0.0 --max-model-regression 0.015
+
+      - name: Merge only semantic-safe and detector-improving patches
+        run: |
+          python3 - <<'PY'
+          import glob,json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          source={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          merged={};filtered=[]
+          for p in sorted(glob.glob('review/preliminaries-authorial-accepted-*.json')):
+              d=json.load(open(p,encoding='utf-8'))
+              for r in d['records']:
+                  old=source.get(r['para_id'],'')
+                  gate=compare(old,r['new'],lock)
+                  strict=r.get('genre','main') in {'main','proof','definition'}
+                  ok=gate['ok'] and not (strict and gate['warnings'])
+                  if ok:
+                      merged[r['para_id']]=r
+                  else:
+                      filtered.append({'para_id':r['para_id'],'source':p,'failures':gate['failures'],'warnings':gate['warnings']})
+          retry=json.load(open('review/preliminaries-authorial-retry.json',encoding='utf-8'))
+          retry_by={r['para_id']:r for r in retry['records']}
+          score=json.load(open('/tmp/prelim-final/retry-score.json',encoding='utf-8'))
+          detector_accepted={r['para_id'] for r in score['records'] if r['accepted_by_detector']}
+          for pid in detector_accepted:
+              r=retry_by[pid]
+              old=source.get(pid,'')
+              gate=compare(old,r['new'],lock)
+              strict=r.get('genre','main') in {'main','proof','definition'}
+              assert gate['ok'] and not (strict and gate['warnings']),(pid,gate)
+              merged[pid]=r
+          records=list(merged.values())
+          assert records
+          json.dump({'scope':'preliminaries_authorial_final','records':records},
+                    open('/tmp/prelim-final/patches.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          json.dump({'filtered_legacy':filtered,'detector_accepted_retry':sorted(detector_accepted),
+                     'final_patch_count':len(records)},
+                    open('/tmp/prelim-final/merge-report.json','w',encoding='utf-8'),
+                    ensure_ascii=False,indent=2)
+          print('legacy filtered',len(filtered))
+          print('retry accepted',len(detector_accepted))
+          print('final patches',len(records))
+          PY
+      - name: First full preliminaries scan
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed.docx             --report /tmp/prelim-final/before.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+      - name: Semantic gate and temporary Word edit
+        run: |
+          python3 scripts/apply_authorial_iteration.py edits/r2-reviewed.docx /tmp/prelim-final/candidate.docx             --patches /tmp/prelim-final/patches.json             --report /tmp/prelim-final/semantic.json
+      - name: Second full preliminaries scan
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/prelim-final/candidate.docx             --report /tmp/prelim-final/after.json             --source-index-min 374 --source-index-max 2952             --threshold 0.75 --top 1000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+      - name: Require full-document before-after improvement
+        run: |
+          python3 scripts/compare_authorial_ai_audits.py             --before /tmp/prelim-final/before.json             --after /tmp/prelim-final/after.json             --patches /tmp/prelim-final/patches.json             --semantic-report /tmp/prelim-final/semantic.json             --report /tmp/prelim-final/comparison.json             --min-drop 0.0 --max-model-regression 0.015
+      - name: Run repository prose lint on candidate
+        run: |
+          python3 scripts/audit_ai_prose.py /tmp/prelim-final/candidate.docx --report /tmp/prelim-final/local-prose-audit.json
+          python3 scripts/check_final_prose_variation.py /tmp/prelim-final/candidate.docx --report /tmp/prelim-final/prose-variation.json
+      - name: Summarize full result
+        run: |
+          python3 - <<'PY'
+          import json
+          b=json.load(open('/tmp/prelim-final/before.json',encoding='utf-8'))
+          a=json.load(open('/tmp/prelim-final/after.json',encoding='utf-8'))
+          c=json.load(open('/tmp/prelim-final/comparison.json',encoding='utf-8'))
+          print('before_candidates',b['review_candidate_count'])
+          print('after_candidates',a['review_candidate_count'])
+          print('changed',len(c['records']))
+          print('mean_drop',sum(x['ensemble_drop'] for x in c['records'])/len(c['records']))
+          print('min_drop',min(x['ensemble_drop'] for x in c['records']))
+          PY
+      - name: Upload candidate and all evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: preliminaries-authorial-final
+          path: |
+            /tmp/prelim-final/patches.json
+            /tmp/prelim-final/retry-score.json
+            /tmp/prelim-final/merge-report.json
+            /tmp/prelim-final/before.json
+            /tmp/prelim-final/semantic.json
+            /tmp/prelim-final/after.json
+            /tmp/prelim-final/comparison.json
+            /tmp/prelim-final/local-prose-audit.json
+            /tmp/prelim-final/prose-variation.json
+            /tmp/prelim-final/candidate.docx
+          if-no-files-found: warn
+          retention-days: 14

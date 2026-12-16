@@ -1,0 +1,133 @@
+name: Insert and verify missing case signals
+
+# final-word retrigger
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-missing-signals.json
+      - scripts/apply_missing_case_signals.py
+      - scripts/audit_case_signal_coverage.py
+      - .github/workflows/cases-missing-signals.yml
+      - edits/r2-reviewed-authorial-complete.docx
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cases-missing-signals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  signals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ai-arabic-model-audit
+          fetch-depth: 0
+
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+
+      - name: Audit signal coverage before insertion
+        run: |
+          mkdir -p /tmp/case-signals
+          python3 scripts/audit_case_signal_coverage.py edits/r2-reviewed-authorial-complete.docx             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --report /tmp/case-signals/coverage-before.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/case-signals/coverage-before.json',encoding='utf-8'))
+          expected={s['case_para_id'] for s in json.load(open('review/cases-missing-signals.json',encoding='utf-8'))['sections']}
+          actual={r['case_para_id'] for r in d['missing']}
+          print({'missing_before':len(actual),'actual':sorted(actual),'manifest':sorted(expected)})
+          assert actual==expected or not actual,(actual,expected)
+          PY
+
+      - name: Real-model full cases audit before signals
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py edits/r2-reviewed-authorial-complete.docx             --report /tmp/case-signals/before.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+
+      - name: Insert only missing signals with byte-preservation gate
+        run: |
+          python3 scripts/apply_missing_case_signals.py             edits/r2-reviewed-authorial-complete.docx             /tmp/case-signals/candidate.docx             --report /tmp/case-signals/apply.json
+          python3 scripts/audit_case_signal_coverage.py /tmp/case-signals/candidate.docx             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --report /tmp/case-signals/coverage-after.json --require-complete
+
+      - name: Real-model full cases audit after signals
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/audit_arabic_ai_models.py /tmp/case-signals/candidate.docx             --report /tmp/case-signals/after.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
+          python3 scripts/compare_scope_ai_audits.py             --before /tmp/case-signals/before.json             --after /tmp/case-signals/after.json             --report /tmp/case-signals/comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
+
+      - name: Reject any newly inserted signal flagged by both real models
+        run: |
+          python3 - <<'PY'
+          import json
+          m=json.load(open('review/cases-missing-signals.json',encoding='utf-8'))
+          a=json.load(open('/tmp/case-signals/apply.json',encoding='utf-8'))
+          d=json.load(open('/tmp/case-signals/after.json',encoding='utf-8'))
+          inserted=set(a['inserted_para_ids'])
+          headings={f"{0x78E10001+i*0x10:08X}" for i,_ in enumerate(m['sections'])}
+          body=inserted-headings
+          by={r.get('para_id'):r for r in d.get('paragraphs_detail',[]) if r.get('para_id')}
+          rows=[]
+          for pid in sorted(body):
+              r=by.get(pid)
+              assert r is not None,pid
+              rows.append({
+                'para_id':pid,
+                'review_candidate':r.get('review_candidate'),
+                'ensemble':r.get('ensemble_mean_ai_probability'),
+                'models':{k:v.get('mean_ai_probability') for k,v in r.get('models',{}).items()},
+                'text':r.get('text'),
+              })
+          bad=[r for r in rows if r['review_candidate']]
+          json.dump({'signal_body_count':len(body),'records':rows,'rejected':bad},
+                    open('/tmp/case-signals/signal-ai.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print(json.dumps({'signal_body_count':len(body),'flagged':len(bad),'rows':rows},ensure_ascii=False))
+          assert not bad,bad
+          PY
+
+      - name: Verify Word package and publish signals
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          p=Path('/tmp/case-signals/candidate.docx')
+          with ZipFile(p) as z:
+              assert z.testzip() is None
+              assert 'word/document.xml' in z.namelist()
+          print('word package verified',p.stat().st_size)
+          PY
+          git fetch origin ai-arabic-model-audit
+          git reset --hard origin/ai-arabic-model-audit
+          cp /tmp/case-signals/candidate.docx edits/r2-reviewed-authorial-complete.docx
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edits/r2-reviewed-authorial-complete.docx
+          if git diff --cached --quiet; then
+            echo "Verified signal Word already published"
+          else
+            git commit -m "Add verified proof and clarification signals to uncovered case sections"
+            git push origin HEAD:ai-arabic-model-audit
+          fi
+          sha256sum edits/r2-reviewed-authorial-complete.docx | tee /tmp/case-signals/sha256.txt
+
+      - name: Upload signal verification evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-missing-signals
+          path: /tmp/case-signals/
+          if-no-files-found: error
+          retention-days: 14
