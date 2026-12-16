@@ -1,0 +1,78 @@
+name: Score sixth post-publication structural cases batch
+
+on:
+  push:
+    branches: [ai-arabic-model-audit]
+    paths:
+      - review/cases-authorial-batch18-structural.json
+      - .github/workflows/cases-authorial-batch18-score.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install CPU inference dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install transformers sentencepiece safetensors
+      - name: Semantic lock filter
+        run: |
+          mkdir -p /tmp/cases-b18
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.audit_arabic_ai_models import load_paragraphs
+          from scripts.check_authorial_semantic_lock import compare
+          src={p.para_id:p.text for p in load_paragraphs(Path('edits/r2-reviewed-authorial-complete.docx')) if p.para_id}
+          lock=json.load(open('review/authorial-terminology-lock.json',encoding='utf-8'))
+          d=json.load(open('review/cases-authorial-batch18-structural.json',encoding='utf-8'))
+          safe=[];bad=[]
+          for r in d['records']:
+              old=src.get(r['para_id'])
+              if old is None:
+                  bad.append({'para_id':r['para_id'],'reason':'missing_source'});continue
+              gate=compare(old,r['new'],lock)
+              row={**r,'old':old}
+              if gate['ok']: safe.append(row)
+              else: bad.append({'para_id':r['para_id'],'failures':gate['failures'],'warnings':gate['warnings'],'old':old,'new':r['new']})
+          json.dump({'scope':'cases_b18_safe','records':safe},open('/tmp/cases-b18/safe.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          json.dump({'safe':len(safe),'rejected':len(bad),'records':bad},open('/tmp/cases-b18/semantic.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print('semantic safe',len(safe),'rejected',len(bad))
+          for x in bad: print(x['para_id'],x.get('failures'))
+          assert safe
+          PY
+      - name: Real two-model pair score
+        env:
+          HF_HOME: /tmp/hf-cache
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python3 scripts/score_authorial_patch_pairs.py /tmp/cases-b18/safe.json             --docx edits/r2-reviewed-authorial-complete.docx             --report /tmp/cases-b18/score.json             --min-ensemble-drop 0.0 --max-model-regression 0.015
+          python3 - <<'PY'
+          import json
+          safe=json.load(open('/tmp/cases-b18/safe.json',encoding='utf-8'))
+          by={r['para_id']:r for r in safe['records']}
+          d=json.load(open('/tmp/cases-b18/score.json',encoding='utf-8'))
+          acc=[];bad=[]
+          for row in d['records']:
+              if row['accepted_by_detector']: acc.append(by[row['para_id']])
+              else: bad.append({'para_id':row['para_id'],'ensemble_drop':row['ensemble_drop'],'model_deltas':row['model_deltas'],'new':by[row['para_id']]['new']})
+          json.dump({'scope':'cases_b18_accepted','records':acc},open('/tmp/cases-b18/accepted.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          json.dump({'accepted':len(acc),'rejected':len(bad),'records':bad},open('/tmp/cases-b18/detector.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print({k:d[k] for k in ('patch_count','accepted_count','improved_count','worsened_count','mean_ensemble_drop')})
+          print('accepted ids',[r['para_id'] for r in acc])
+          PY
+      - name: Upload batch score
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: cases-authorial-batch18-structural
+          path: /tmp/cases-b18/
+          if-no-files-found: error
+          retention-days: 14
