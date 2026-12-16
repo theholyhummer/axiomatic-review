@@ -90,6 +90,38 @@ jobs:
           python3 scripts/audit_arabic_ai_models.py /tmp/cases-publish/candidate.docx             --report /tmp/cases-publish/after.json             --start-para-id 2BAF6E24 --end-para-id 2DF4A8D8             --threshold 0.75 --top 4000 --batch-size 24 --max-length 256             --window-words 120 --stride-words 60 --min-window-words 45 --min-direct-words 10
           python3 scripts/compare_scope_ai_audits.py             --before /tmp/cases-publish/before.json             --after /tmp/cases-publish/after.json             --report /tmp/cases-publish/comparison.json             --max-model-mean-regression 0.01 --require-candidate-nonincreasing
 
+      - name: Summarize current untried case candidates
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          tried=set()
+          for p in sorted(Path('review').glob('cases-authorial-batch*.json')):
+              if p.name.endswith('-accepted.json'):
+                  continue
+              try:
+                  d=json.load(open(p,encoding='utf-8'))
+              except Exception:
+                  continue
+              for r in d.get('records',[]):
+                  pid=r.get('para_id')
+                  if pid:
+                      tried.add(pid)
+          after=json.load(open('/tmp/cases-publish/after.json',encoding='utf-8'))
+          rows=[]
+          for r in after.get('review_candidates',[]):
+              if r.get('para_id') not in tried:
+                  rows.append(r)
+          payload={
+              'tried_para_ids':len(tried),
+              'after_candidate_count':after.get('review_candidate_count'),
+              'untried_candidate_count':len(rows),
+              'records':rows,
+          }
+          json.dump(payload,open('/tmp/cases-publish/untried-candidates.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+          print({'tried_para_ids':len(tried),'after_candidate_count':after.get('review_candidate_count'),'untried_candidate_count':len(rows)})
+          PY
+
       - name: Verify Word package and publish
         run: |
           python3 - <<'PY'
