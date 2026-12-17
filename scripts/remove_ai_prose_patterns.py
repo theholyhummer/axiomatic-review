@@ -848,6 +848,48 @@ def exact_prose_v2(xml, check_only=False):
     return result,records,{'anchors':len(rows),'native_slots':14,'changed_slots':len(changes),
         'checked_immutable_original_claims':len(hold),'exact_byte_inverse':True,'manifest_sha256':V2_SOURCE_SHA}
 
+# Frozen O0/O1 prose-only edits; preserve the native text runs and owner boundaries.
+OBLIGATION_PROSE = {'3EE5867F': ('2 لنفرض ان ل يملك وعي س وذاكرته وبنيته فهذه اوصاف وحالات قابلة للنسخ من حيث المفهوم فان كفت للهوية عاد ق5 وان لم كفت احتاجت الى جهة فردية عينية.', 'وان لم كفت', 'وإن لم تكفِ'), '1BD13E04': ('3 لنفرض ان الترجيح الناقص يكفي لوقوع ف بلا وجوب فالترجيح إمّا كاف لخروج ف من التساوي أو غير كاف فان كان كافيا فقد تحقق م6 فيلزم م7 وان كان غير كاف بقي التعيين منتظرا متمما وان وقع مع انتفاء المتمم (وهذا يخالف م5) فدعوى رجحان كاف بلا وجوب تثبت الكفاية وتنفي لازمها وهذا (وهذا يخالف م7). (حصر) (هذا هو فرض الخلف لنقيض المطلوب).', 'تنفي لازمها وهذا (وهذا يخالف م7)', 'تنفي لازمها (وهذا يخالف م7)')}
+
+def exact_obligation_prose(xml):
+    from apply_verified_edits import source_paragraphs
+    boundaries = ("7D19EC85", "5741BC64", "5C2DE94B")
+    keys = set(OBLIGATION_PROSE) | set(boundaries)
+    for key in keys:
+        if xml.count(('w14:paraId="'+key+'"').encode()) != 1:
+            raise ValueError(("missing or duplicate obligation anchor", key))
+    nodes = source_paragraphs(xml, keys)
+    records, changes, states = [], [], set()
+    for i, (pid, (before, old, new)) in enumerate(OBLIGATION_PROSE.items()):
+        p = nodes[pid]
+        if (len(p.runs) != 1 or before.count(old) != 1 or
+                not nodes[boundaries[i]].ordinal < p.ordinal < nodes[boundaries[i+1]].ordinal):
+            raise ValueError(("obligation proof slot or owner changed", pid))
+        a,b = p.runs[0]
+        after = before.replace(old,new)
+        current = xml[a:b]
+        if current not in (before.encode(),after.encode()):
+            raise ValueError(("obligation proof text changed",pid))
+        states.add(current == after.encode())
+        if current == before.encode():
+            changes.append((a,b,current,after.encode()))
+            records.append(dict(key=pid,para_id=pid,ordinal=p.ordinal,kind="direct_style_cleanup",
+                                old=before,new=after,policy="exact-obligations-0-1-proof-prose"))
+    if len(states)!=1:
+        raise ValueError("partial obligation proof edit")
+    result = xml
+    ordered = sorted(changes,reverse=True)
+    for a,b,old,new in ordered:
+        result = result[:a]+new+result[b:]
+    reverse = result
+    for a,b,old,new in reversed(ordered):
+        if reverse[a:a+len(new)]!=new:
+            raise ValueError("obligation proof inverse slot mismatch")
+        reverse = reverse[:a]+old+reverse[a+len(new):]
+    if reverse!=xml:
+        raise ValueError("obligation proof exact inverse failed")
+    return result, records
+
 def patch(src:Path,dst:Path,report:Path):
     with ZipFile(src) as zin:
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
@@ -945,6 +987,10 @@ def patch(src:Path,dst:Path,report:Path):
             if any(row['para_id']==t5_record['para_id'] for row in records):
                 raise ValueError('Q28 T5 overlaps a stock/V2 prose cleanup record')
             records.append(t5_record)
+        revised,obligation_records=exact_obligation_prose(revised)
+        if {row['para_id'] for row in obligation_records} & {row['para_id'] for row in records}:
+            raise ValueError("obligation edits overlap another prose writer")
+        records.extend(obligation_records)
         assert structural(revised)==before
         with ZipFile(dst,'w') as zout:
             zout.comment=zin.comment
@@ -954,7 +1000,7 @@ def patch(src:Path,dst:Path,report:Path):
         assert b.testzip() is None and a.namelist()==b.namelist()
         for n in a.namelist():
             if n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records),
             'exact_q28_t5_header':t5_audit,
             'exact_proof_prose_v2':v2_audit,
             'contextual_full_rewrites':sum(x['kind']=='contextual_full' for x in records),
