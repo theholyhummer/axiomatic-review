@@ -6,6 +6,7 @@ from copy import deepcopy, copy
 from zipfile import ZipFile
 from lxml import etree as E
 import argparse, re, json
+from apply_w35_proof_signal import verify as check_w35_signal
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
@@ -14,6 +15,14 @@ DOC='word/document.xml'
 HEADER='58D60CBD'
 NEW_BASE=0x76ED1000
 NOTE_ID='76ED1FFF'
+PROOF_SIGNAL_ROW_SOURCE=Path(__file__).resolve().parents[1]/'review/preliminaries-proof-signals.json'
+
+def proof_signal_values():
+    vals=json.loads(PROOF_SIGNAL_ROW_SOURCE.read_text(encoding='utf-8'))['front_row']
+    assert len(vals)==4 and vals[:2]==['إشارة - برهان','القضايا ٠–٣٠']
+    assert vals[2]=='الوصل ٣٥، شرح القسم الرابع'
+    assert vals[3]=='مستعملة في القبليات والقضايا ٠–٣٠ من الباب الأول، ولشرح القسم الرابع من الوصل ٣٥ في الباب الثاني. شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.'
+    return vals[:3]+['غير مستعملة',vals[3]]
 NOTE='ملحوظة: يشترك الباب الثالث والملحق الجدلي في النظر في لوازم الفروض المعينة على جهة الإلزام الداخلي، ويختص الباب الثالث باستخراج التناقض من اجتماع مواد الحزمة، والملحق ببيان ما يلزم عن مباني الخصم وما يمتنع اشتقاقه منها.'
 FOURTH={
  '58D60CBD':'الباب الرابع',
@@ -43,6 +52,11 @@ def set_text(p,value):
     ts=list(p.iter(W+'t')); assert ts
     ts[0].text=value
     for t in ts[1:]: t.text=''
+def apply_proof_rank(cells):
+    assert len(cells)==5
+    for cell,val in zip(cells[1:],proof_signal_values()[1:]):
+        if txt(cell)!=val: set_text(first_p(cell),val)
+
 def first_p(cell):
     pp=cell.findall(W+'p'); assert len(pp)==1,ids(cell); return pp[0]
 def weight(p,bold):
@@ -83,14 +97,15 @@ def check(root):
         assert pid(first_p(cells[3]))==f'{NEW_BASE+i:08X}'
         assert txt(cells[3])==fourth_value(row),(i,txt(cells[3]),fourth_value(row))
         if txt(cells[0])=='إشارة - برهان':
-            assert [txt(c) for c in cells[1:4]]==['القضايا ٠–٣٠','غير مستعملة','غير مستعملة']
-            assert 'القبليات والقضايا ٠–٣٠' in txt(cells[4])
+            assert [txt(c) for c in cells]==proof_signal_values()
+            assert [pid(first_p(c)) for c in cells]==['76EBF000','76EBF001','76EBF002','76ED100C','76EBF003']
         for c,w in zip(cells,widths):
             tcw=c.find(W+'tcPr/'+W+'tcW')
             assert tcw is not None and int(tcw.get(W+'w'))==w
     n=t.getnext()
     assert n is not None and n.tag==W+'p' and pid(n)==NOTE_ID and txt(n)==NOTE
     all_ids=ids(root);assert len(all_ids)==len(set(all_ids))
+    check_w35_signal(root)
     return {'status':'verified','rows':len(rows),'columns':5,'note':NOTE,'column_widths_twips':widths}
 def expand(root):
     t=terms(root); rows=t.findall(W+'tr'); body=t.getparent()
@@ -99,10 +114,7 @@ def expand(root):
         for row in rows:
             cells=row.findall(W+'tc')
             if txt(cells[0])=='إشارة - برهان':
-                set_text(first_p(cells[1]),'القضايا ٠–٣٠')
-                set_text(first_p(cells[2]),'غير مستعملة')
-                set_text(first_p(cells[3]),'غير مستعملة')
-                set_text(first_p(cells[4]),'مستعملة في القبليات والقضايا ٠–٣٠ من الباب الأول. شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
+                apply_proof_rank(cells)
         return check(root)
     assert all(len(r.findall(W+'tc'))==4 for r in rows)
     head=[txt(c) for c in rows[0].findall(W+'tc')]
@@ -128,9 +140,7 @@ def expand(root):
         set_text(p,value);weight(p,i==0)
         row.insert(row.index(cells[3]),new)
         if txt(cells[0])=='إشارة - برهان':
-            set_text(first_p(cells[1]),'القضايا ٠–٣٠')
-            set_text(first_p(cells[2]),'غير مستعملة')
-            set_text(first_p(cells[3]),'مستعملة في القبليات والقضايا ٠–٣٠ من الباب الأول. شرح فلسفي لمسلك البرهان الفعلي من داخل مواضع عمله خارج رتبة خطواته.')
+            apply_proof_rank(row.findall(W+'tc'))
         if k=='027FCBDE':
             set_text(first_p(cells[2]),'٠–٤٦')
             set_text(first_p(cells[3]),'نتيجة برهانية في البابين الثاني والرابع. يعين رقم الوصل والقسم والخطوة عند الاستناد من نطاق آخر.')

@@ -939,6 +939,12 @@ def patch(src:Path,dst:Path,report:Path):
         for row in v2_records:
             row['ordinal']=ps[row['para_id']].ordinal
         records.extend(v2_records)
+        from q28_t5_exact import patch_q28_t5
+        revised,t5_record,t5_audit=patch_q28_t5(revised)
+        if t5_record:
+            if any(row['para_id']==t5_record['para_id'] for row in records):
+                raise ValueError('Q28 T5 overlaps a stock/V2 prose cleanup record')
+            records.append(t5_record)
         assert structural(revised)==before
         with ZipFile(dst,'w') as zout:
             zout.comment=zin.comment
@@ -948,7 +954,8 @@ def patch(src:Path,dst:Path,report:Path):
         assert b.testzip() is None and a.namelist()==b.namelist()
         for n in a.namelist():
             if n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots'],
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None),
+            'exact_q28_t5_header':t5_audit,
             'exact_proof_prose_v2':v2_audit,
             'contextual_full_rewrites':sum(x['kind']=='contextual_full' for x in records),
             'intro_prelim_conclusion_rewrites':sum(x['kind']=='intro_prelim_conclusion' for x in records),
