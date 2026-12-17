@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345",
-  "word_bytes": 24185642,
+  "word_sha256": "e5b4f9f98860d69d0e404cd2baea56bb76400cfcc1b163f951d869a126621bba",
+  "word_bytes": 24185645,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -40,7 +40,7 @@
     "section_terminal_chains_checked": 9,
     "section_backed_chapter_starts_checked": 2,
     "qabli4_title": "قبلي ٤ — انتظام الانتقال البرهاني",
-    "sha256": "9ac8f11b071caf70ab6fe9a0660e06a57d8c08e2545825c1951eb93eb9a1580c"
+    "sha256": "3e5da93e0c7f1053432ce67f7054d3486a530dfde2b5acdee88d6928ec379da5"
   },
   "fitch_restore": {
     "status": "restored",
@@ -1565,7 +1565,7 @@
     ],
     "unmatched_current_tables_preserved": 1542,
     "body_geometry": "preclassic",
-    "sha256": "9bc0960b962d8579e5294e7ead80dff420d2fa2190b451f8b4fdacdc29bde3b3"
+    "sha256": "4332d593365d29831b7810c581518bd507404eefff08ce551b7c5f15f81522a4"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -1712,7 +1712,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
+    "sha256": "e5b4f9f98860d69d0e404cd2baea56bb76400cfcc1b163f951d869a126621bba"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -1804,7 +1804,7 @@
       "45": "إشارة في مراتب الزمان",
       "46": "إشارة في النجاح العملي والحجية"
     },
-    "sha256": "fca0760b686911896a6a3475c7122c5c3d291224dcc3014ff96f3c92fc4e9fc4"
+    "sha256": "48495719cfba13125ceb020505a2d4541fed58e7cb0f27b129269eeddf6c5ed1"
   },
   "intro_discourse": {
     "matched": 257,
@@ -2192,7 +2192,7 @@
         ]
       }
     ],
-    "sha256": "5f26ffe83a01132a8880761522734ff9efcd161f04ea0d72d4de43a74644f912"
+    "sha256": "f03874e0d28fa63334984a9e631e7b552d045dbe79fdd6965f5ac9460005467b"
   },
   "inner_title": {
     "status": "verified",
@@ -2200,7 +2200,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
+    "sha256": "e5b4f9f98860d69d0e404cd2baea56bb76400cfcc1b163f951d869a126621bba"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49318,
@@ -2218,7 +2218,7 @@
       "word/footnotes.xml": 69,
       "word/endnotes.xml": 0
     },
-    "sha256": "21208aac8ff6178719ac8f33077b84e65866f4de5982facaeb0e7dc24bd29954"
+    "sha256": "977aa8478a49e9dc33685a3248edcc97495aa4932e3bd24de727c04afec1bab9"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -2236,7 +2236,7 @@
       "word/endnotes.xml": 0
     },
     "visible_fitch_terms": 0,
-    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
+    "sha256": "e5b4f9f98860d69d0e404cd2baea56bb76400cfcc1b163f951d869a126621bba"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -2268,7 +2268,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24185642
+    "word_bytes": 24185645
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -2307,11 +2307,11 @@
   },
   "ai_prose_cleanup": {
     "status": "verified",
-    "paragraphs_changed": 102,
-    "changes": 104,
+    "paragraphs_changed": 103,
+    "changes": 105,
     "exact_q28_t5_header": {
       "anchor": "0ACF4413",
-      "state": "applied",
+      "state": "already_exact",
       "proof_tail_sha256": "2331c15306387691f9bc54188ce727fa54c9a58f6ea6a3e7dd1487ffb87878d6"
     },
     "exact_proof_prose_v2": {
@@ -2325,7 +2325,7 @@
     "contextual_full_rewrites": 45,
     "intro_prelim_conclusion_rewrites": 0,
     "local_pattern_paragraphs": 0,
-    "direct_style_paragraphs": 1,
+    "direct_style_paragraphs": 2,
     "records": [
       {
         "key": "220B465D",
@@ -3136,13 +3136,22 @@
         "new": "يقع نجاح القاعدة في التنبؤ أو التدخل في رتبة الممارسة، وتبحث الحجية في صلاحية الانتقال من هذا النجاح إلى تقرير نظري عن صدق الحكم أو بنية الواقع. يفحص الوصل معيار التمييز بين البدائل والرابطة التي تجعل النجاح دليلا على النتيجة المطلوبة."
       },
       {
-        "key": "0ACF4413",
-        "para_id": "0ACF4413",
-        "ordinal": 12656,
+        "key": "3EE5867F",
+        "para_id": "3EE5867F",
+        "ordinal": 32133,
         "kind": "direct_style_cleanup",
-        "old": "ت5* التعريف بلا مستند سابقً وسيثبت بالخلف: التناقض القضوي هو تقابل إثبات وسلب على محل تعيين في رتبة القضية ولو كان ذهنياً، وإثباته: لنفرض تناقضاً قضوياً بلا محل تعيين في القضية، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون في القضية ما يثبت وينفى أو لا يكون، (حصر). فإن كان في القضية ما يثبت وينفى فقد ثبت المحل، وإن لم يكن لم توجد صورة قضوية للتقابل يجتمع تناقضٌ قضوي ولا تناقضٌ قضوي (وهذا يخالف ت3 وم1).",
-        "new": "ت5* تعريف مستحدث: التناقض القضوي هو تقابل إثبات وسلب على محل تعيين في رتبة القضية ولو كان ذهنياً، وإثباته: لنفرض تناقضاً قضوياً بلا محل تعيين في القضية، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون في القضية ما يثبت وينفى أو لا يكون، (حصر). فإن كان في القضية ما يثبت وينفى فقد ثبت المحل، وإن لم يكن لم توجد صورة قضوية للتقابل يجتمع تناقضٌ قضوي ولا تناقضٌ قضوي (وهذا يخالف ت3 وم1).",
-        "policy": "exact-q28-t5-new-definition-header"
+        "old": "2 لنفرض ان ل يملك وعي س وذاكرته وبنيته فهذه اوصاف وحالات قابلة للنسخ من حيث المفهوم فان كفت للهوية عاد ق5 وان لم كفت احتاجت الى جهة فردية عينية.",
+        "new": "2 لنفرض ان ل يملك وعي س وذاكرته وبنيته فهذه اوصاف وحالات قابلة للنسخ من حيث المفهوم فان كفت للهوية عاد ق5 وإن لم تكفِ احتاجت الى جهة فردية عينية.",
+        "policy": "exact-obligations-0-1-proof-prose"
+      },
+      {
+        "key": "1BD13E04",
+        "para_id": "1BD13E04",
+        "ordinal": 32208,
+        "kind": "direct_style_cleanup",
+        "old": "3 لنفرض ان الترجيح الناقص يكفي لوقوع ف بلا وجوب فالترجيح إمّا كاف لخروج ف من التساوي أو غير كاف فان كان كافيا فقد تحقق م6 فيلزم م7 وان كان غير كاف بقي التعيين منتظرا متمما وان وقع مع انتفاء المتمم (وهذا يخالف م5) فدعوى رجحان كاف بلا وجوب تثبت الكفاية وتنفي لازمها وهذا (وهذا يخالف م7). (حصر) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "new": "3 لنفرض ان الترجيح الناقص يكفي لوقوع ف بلا وجوب فالترجيح إمّا كاف لخروج ف من التساوي أو غير كاف فان كان كافيا فقد تحقق م6 فيلزم م7 وان كان غير كاف بقي التعيين منتظرا متمما وان وقع مع انتفاء المتمم (وهذا يخالف م5) فدعوى رجحان كاف بلا وجوب تثبت الكفاية وتنفي لازمها (وهذا يخالف م7). (حصر) (هذا هو فرض الخلف لنقيض المطلوب).",
+        "policy": "exact-obligations-0-1-proof-prose"
       }
     ],
     "protected_author_locked_paragraphs": 1003,
