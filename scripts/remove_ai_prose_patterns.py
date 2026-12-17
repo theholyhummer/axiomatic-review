@@ -6,6 +6,8 @@ sections, footnote references, and every package part outside word/document.xml.
 """
 from __future__ import annotations
 import argparse,json,re
+from base64 import b64decode
+from hashlib import sha256
 from copy import copy
 from dataclasses import dataclass,field
 from pathlib import Path
@@ -754,6 +756,98 @@ def structural(xml):
       'sections':[ET.tostring(x) for x in root.iter(W+'sectPr')],
     }
 
+
+# Author-reviewed V2: 14 frozen payloads in 12 native paragraph anchors.
+V2_SOURCE=ROOT/'review/exact-proof-prose-v2.json'
+V2_SOURCE_SHA='bfda73a7bb99d2c8a7dc87480aa1bf0875a780699e8e758b2b6826d2916f2514'
+V2_TEXT=re.compile(rb'<w:t(?=[ \t\r\n/>])(?:[ \t\r\n]+[^<>]*?)?(?:/>|(?<!/)>([^<]*)</w:t>)',re.S)
+
+def exact_prose_v2(xml, check_only=False):
+    manifest=V2_SOURCE.read_bytes()
+    digest=lambda x:sha256(x).hexdigest()
+    if digest(manifest)!=V2_SOURCE_SHA:
+        raise ValueError('V2 prose manifest digest differs')
+    v2=json.loads(manifest)
+    rows,hold=v2['rows'],v2['immutable_claim_text_sha256']
+    claim_ids=[r['para_id'] for r in json.loads((ROOT/'review/proposition-original-claim-restoration.json').read_bytes())['records']]
+    if (v2['schema']!='wasl-fasl-exact-prose-v2' or len(rows)!=12 or
+        sum(len(x['runs']) for x in rows.values())!=14 or len(claim_ids)!=36 or
+        len(set(claim_ids))!=36 or set(claim_ids)!=set(hold) or set(rows)&set(hold)):
+        raise ValueError('V2 scope or protected claim set differs')
+    ids=set(rows)|set(hold)
+    if not all(re.fullmatch(r'[0-9A-F]{8}',pid) for pid in ids):
+        raise ValueError('invalid controlled paragraph ID')
+    id_pattern=b'|'.join(pid.encode('ascii') for pid in sorted(ids))
+    pattern=re.compile(rb'<w:p(?=[ \t\r\n])[^<>]*\bw14:paraId="('+id_pattern+rb')"[^<>]*>.*?</w:p>',re.S)
+
+    def locate(raw):
+        found={}
+        for p in pattern.finditer(raw):
+            k=p[1].decode('ascii')
+            if k in found or re.search(rb'<w:p(?=[ \t\r\n>])',p[0][4:]):
+                raise ValueError(('duplicate or nested controlled paragraph',k))
+            found[k]=p
+        # Count ID attributes independently of the matched paragraph shells.
+        for k in ids:
+            if raw.count(b'w14:paraId="'+k.encode('ascii')+b'"')!=1:
+                raise ValueError(('missing or duplicate controlled ID',k))
+        if set(found)!=ids:
+            raise ValueError('missing controlled paragraph shell')
+        return found
+
+    def splice(raw,changes):
+        chunks=[];at=0
+        for start,end,data in sorted(changes):
+            if not at<=start<end<=len(raw):
+                raise ValueError('overlapping or empty V2 payload span')
+            chunks.extend((raw[at:start],data));at=end
+        return b''.join(chunks+[raw[at:]])
+
+    found=locate(xml);changes=[];records=[];reverse=[]
+    originals={k:p[0] for k,p in found.items() if k in hold}
+    payloads=lambda found:b''.join(t[1] or b'' for t in V2_TEXT.finditer(found[0]))
+    for k,expected in hold.items():
+        if digest(payloads(found[k]))!=expected:
+            raise ValueError(('V2 protected original-claim text differs',k))
+    for k,row in rows.items():
+        p=found[k];a=list(V2_TEXT.finditer(p[0]))
+        before=row['before_utf8_xml_payload_sha256'];after=row['after_utf8_xml_payload_sha256']
+        seen=set();local=[]
+        state=digest(payloads(p))
+        if len(a)!=row['native_text_nodes'] or state not in (before,after) or check_only and state!=after:
+            raise ValueError(('V2 payload context differs',k))
+        for op in row['runs']:
+            i=op['run']
+            if i in seen or not 0<=i<len(a) or a[i][1] is None:
+                raise ValueError(('V2 slot changed',k,i))
+            seen.add(i)
+            old=b64decode(op['before_b64'],validate=True);new=b64decode(op['after_b64'],validate=True)
+            if a[i][1]!=(old if state==before else new) or b'<' in new or old==new:
+                raise ValueError(('V2 slot bytes differ',k,i))
+            if state==before:
+                lo,hi=a[i].span(1);local.append((lo,hi,new))
+                changes.append((p.start()+lo,p.start()+hi,new))
+        if local:
+            new=p[0]
+            revised_local=splice(new,local)
+            body=lambda n:unescape(b''.join(t[1] or b'' for t in V2_TEXT.finditer(n)).decode('utf-8'))
+            records.append({'key':k,'para_id':k,'kind':'direct_style_cleanup','old':body(new),'new':body(revised_local),
+                            'policy':'exact-proof-prose-v2-native-slots'})
+    result=splice(xml,changes)
+    confirmed=locate(result) if changes else found
+    for k,row in rows.items():
+        if digest(payloads(confirmed[k]))!=row['after_utf8_xml_payload_sha256']:
+            raise ValueError(('V2 final text digest differs',k))
+        if confirmed[k][0]!=found[k][0]:
+            old=list(V2_TEXT.finditer(found[k][0]));new=list(V2_TEXT.finditer(confirmed[k][0]))
+            for op in row['runs']:
+                i=op['run'];lo,hi=new[i].span(1)
+                reverse.append((confirmed[k].start()+lo,confirmed[k].start()+hi,old[i][1]))
+    if any(confirmed[k][0]!=original for k,original in originals.items()) or splice(result,reverse)!=xml:
+        raise ValueError('V2 changed protected claims or unrelated XML')
+    return result,records,{'anchors':len(rows),'native_slots':14,'changed_slots':len(changes),
+        'checked_immutable_original_claims':len(hold),'exact_byte_inverse':True,'manifest_sha256':V2_SOURCE_SHA}
+
 def patch(src:Path,dst:Path,report:Path):
     with ZipFile(src) as zin:
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
@@ -838,6 +932,13 @@ def patch(src:Path,dst:Path,report:Path):
         for a,b,new in ordered:
             parts.extend((xml[end:a],new));end=b
         revised=b''.join([*parts,xml[end:]])
+        # Preserve the stock transformations, then apply the signed-off native text slots.
+        revised,v2_records,v2_audit=exact_prose_v2(revised)
+        if set(x['para_id'] for x in v2_records)&set(x['para_id'] for x in records):
+            raise ValueError('V2 overlaps a stock prose cleanup record')
+        for row in v2_records:
+            row['ordinal']=ps[row['para_id']].ordinal
+        records.extend(v2_records)
         assert structural(revised)==before
         with ZipFile(dst,'w') as zout:
             zout.comment=zin.comment
@@ -847,7 +948,8 @@ def patch(src:Path,dst:Path,report:Path):
         assert b.testzip() is None and a.namelist()==b.namelist()
         for n in a.namelist():
             if n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots'],
+            'exact_proof_prose_v2':v2_audit,
             'contextual_full_rewrites':sum(x['kind']=='contextual_full' for x in records),
             'intro_prelim_conclusion_rewrites':sum(x['kind']=='intro_prelim_conclusion' for x in records),
             'local_pattern_paragraphs':sum(x['kind']=='local_patterns' for x in records),
