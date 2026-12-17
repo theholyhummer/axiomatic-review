@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "bb9001d9406a5b17f20e1ea8b911c24698c51e58e5da86b12f16e68bdfe60cf6",
-  "word_bytes": 24185113,
+  "word_sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e",
+  "word_bytes": 24185261,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -40,13 +40,13 @@
     "section_terminal_chains_checked": 9,
     "section_backed_chapter_starts_checked": 2,
     "qabli4_title": "قبلي ٤ — انتظام الانتقال البرهاني",
-    "sha256": "fdd99e04b1b90224e75b0a289474f2b7874a85ae54b786ecc0d99c63c795233b"
+    "sha256": "b7595bacb61fb6118fbe85df0aa3c3f18cee60b61b41bc97c3f33dc42808bfd4"
   },
   "fitch_restore": {
     "status": "restored",
     "authored_tables_restored": 876,
-    "exact_text_matches": 386,
-    "identity_geometry_restores": 233,
+    "exact_text_matches": 385,
+    "identity_geometry_restores": 234,
     "flattened_body_runs_restored": 3,
     "current_text_preserved_in_identity_restores": true,
     "protected_logical_geometry_preserved": 159,
@@ -1258,6 +1258,7 @@
       "00BA545F",
       "00C4D9A4",
       "02017E53",
+      "033F9FA2",
       "03728556",
       "0378FD0B",
       "03CE3F0B",
@@ -1564,7 +1565,7 @@
     ],
     "unmatched_current_tables_preserved": 1542,
     "body_geometry": "preclassic",
-    "sha256": "34ea7180f31a8ee6d5d29b7677d1bb12117b13cddaa5ba520ef789e9e1d3b028"
+    "sha256": "211d35aee6b4e7e05f13087b3768063471da3428634c26c2a080a6fd0b28f3fa"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -1711,7 +1712,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "bb9001d9406a5b17f20e1ea8b911c24698c51e58e5da86b12f16e68bdfe60cf6"
+    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -1803,7 +1804,7 @@
       "45": "إشارة في مراتب الزمان",
       "46": "إشارة في النجاح العملي والحجية"
     },
-    "sha256": "1435a2764d75d572e601b668c8794cb2ea7dcf16271b63842c6cddf43c497a00"
+    "sha256": "c7b976d6a48893701c6d3a185064152f321937875177a014dc63172e49e5c864"
   },
   "intro_discourse": {
     "matched": 257,
@@ -2191,7 +2192,7 @@
         ]
       }
     ],
-    "sha256": "5f94f26065e5b4e7a2ecb4ec25fa522c17c95c57bd2a5afddc9457e4e0fc7b39"
+    "sha256": "696530248186716f6834be7c1a73433d6464204d5a0b85f8ba9c37bd91aa0c6f"
   },
   "inner_title": {
     "status": "verified",
@@ -2199,7 +2200,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "bb9001d9406a5b17f20e1ea8b911c24698c51e58e5da86b12f16e68bdfe60cf6"
+    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49317,
@@ -2217,7 +2218,7 @@
       "word/footnotes.xml": 69,
       "word/endnotes.xml": 0
     },
-    "sha256": "af609184691c9e219c8217a4d7d4565303f34ce6eee461625429b42908e93369"
+    "sha256": "62ff1ccf66a0b95fd457765db4fc6bfd9ea14ed554d75ab139f91780d61a4465"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -2235,7 +2236,7 @@
       "word/endnotes.xml": 0
     },
     "visible_fitch_terms": 0,
-    "sha256": "bb9001d9406a5b17f20e1ea8b911c24698c51e58e5da86b12f16e68bdfe60cf6"
+    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -2267,7 +2268,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24185113
+    "word_bytes": 24185261
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -2306,12 +2307,12 @@
   },
   "ai_prose_cleanup": {
     "status": "verified",
-    "paragraphs_changed": 113,
-    "changes": 117,
+    "paragraphs_changed": 101,
+    "changes": 103,
     "exact_proof_prose_v2": {
       "anchors": 12,
       "native_slots": 14,
-      "changed_slots": 14,
+      "changed_slots": 0,
       "checked_immutable_original_claims": 36,
       "exact_byte_inverse": true,
       "manifest_sha256": "bfda73a7bb99d2c8a7dc87480aa1bf0875a780699e8e758b2b6826d2916f2514"
@@ -2319,7 +2320,7 @@
     "contextual_full_rewrites": 45,
     "intro_prelim_conclusion_rewrites": 0,
     "local_pattern_paragraphs": 0,
-    "direct_style_paragraphs": 12,
+    "direct_style_paragraphs": 0,
     "records": [
       {
         "key": "220B465D",
@@ -3128,114 +3129,6 @@
         "kind": "status_or_scope_cleanup",
         "old": "يقع نجاح القاعدة في التنبؤ أو التدخل في رتبة الممارسة، وتبحث الحجية في صلاحية الانتقال من هذا النجاح إلى تقرير نظري عن صدق الحكم أو بنية الواقع. لذلك يفحص الوصل معيار التمييز بين البدائل والرابطة التي تجعل النجاح دليلا على النتيجة المطلوبة.",
         "new": "يقع نجاح القاعدة في التنبؤ أو التدخل في رتبة الممارسة، وتبحث الحجية في صلاحية الانتقال من هذا النجاح إلى تقرير نظري عن صدق الحكم أو بنية الواقع. يفحص الوصل معيار التمييز بين البدائل والرابطة التي تجعل النجاح دليلا على النتيجة المطلوبة."
-      },
-      {
-        "key": "029CAD51",
-        "para_id": "029CAD51",
-        "kind": "direct_style_cleanup",
-        "old": "29 جعل الجهتين عيناً واحدة يجعل الاتحاد المفهومي عين التغاير المفهومي في الجهة نفسها (وهذا يخالف الخطوة 27، الخطوة 28، م1).",
-        "new": "29 يقتضي توحيدُ الجهتين أن يكون الاتحاد المفهومي عينَ التغاير المفهومي في الجهة نفسها (وهذا يخالف الخطوة 27، الخطوة 28، م1).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11244
-      },
-      {
-        "key": "033F9FA2",
-        "para_id": "033F9FA2",
-        "kind": "direct_style_cleanup",
-        "old": "49 إن ارتفع برفع الجهة ثبت أن الجهة شرط قوامي رتبي للتمييز (بالاستناد إلى الخطوة 46).",
-        "new": "49 إن ارتفع التمييز برفع الجهة كانت الجهة شرطًا قواميًّا رتبيًّا له (بالاستناد إلى الخطوة 46).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 9079
-      },
-      {
-        "key": "16E5FC1D",
-        "para_id": "16E5FC1D",
-        "kind": "direct_style_cleanup",
-        "old": "3 هذه الإضافة من قبل الذهن فعل ذهني بالحد المثبت (بالاستناد إلى ت17).",
-        "new": "3 إضافة النسبة أو الجهة إلى موضوع من قبل الذهن فعلٌ ذهنيٌّ بالحدّ المثبت (بالاستناد إلى ت17).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 18122
-      },
-      {
-        "key": "225273D9",
-        "para_id": "225273D9",
-        "kind": "direct_style_cleanup",
-        "old": "٢ في هذا الأخذ يثبت لحاظ قيد الوجود. وأمّا ثبوته للمورد بالحمل الشائع فيتبع الجهة التي ينطبق فيها «موجود» حسب م٢ (خطوة، ١ وم٢ وت٥).",
-        "new": "٢ أخذُ م مع قيد الوجود في نفس الاعتبار يثبت لحاظَ القيد. وأمّا ثبوته للمورد بالحمل الشائع فيتبع الجهة التي ينطبق فيها «موجود» حسب م٢ (خطوة، ١ وم٢ وت٥).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 12118
-      },
-      {
-        "key": "39982744",
-        "para_id": "39982744",
-        "kind": "direct_style_cleanup",
-        "old": "2 في هذه القضية إما يراد لفظ موجود (أ) أو مفهوم موجود (ب) أو ثبوت التحقق لس (ج) (حصر بحسب ت5 وت6 وت7)",
-        "new": "2 المراد من «س موجود» إما لفظ موجود (أ) أو مفهوم موجود (ب) أو ثبوت التحقق لس (ج) (حصر بحسب ت5 وت6 وت7)",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11522
-      },
-      {
-        "key": "3B3B9581",
-        "para_id": "3B3B9581",
-        "kind": "direct_style_cleanup",
-        "old": "17 تدخل الوجود في حد الماهية وعدم دخوله في حدها في الجهة نفسها (بالاستناد إلى الخطوة 15، الخطوة 16) (وهذا يخالف م1).",
-        "new": "17 يجتمع دخول الوجود في حدّ الماهية وعدم دخوله في حدّها في الجهة نفسها (بالاستناد إلى الخطوة 15، الخطوة 16) (وهذا يخالف م1).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 19042
-      },
-      {
-        "key": "4B4899A8",
-        "para_id": "4B4899A8",
-        "kind": "direct_style_cleanup",
-        "old": "16 وقد ثبت أن الوجود يصح محمولاً شائعاً ولا يدخل في حد الماهية (بالاستناد إلى ت4).",
-        "new": "16 الوجود يصح محمولاً شائعاً ولا يدخل في حد الماهية (بالاستناد إلى ت4).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 19040
-      },
-      {
-        "key": "530C6C8B",
-        "para_id": "530C6C8B",
-        "kind": "direct_style_cleanup",
-        "old": "9 إن لم تصدق على كثيرين لم تكن جهة اشتراك بين ماهيات كثيرة، يجتمع اشتراك ولا اشتراك (بالاستناد إلى ت8)، (وهذا يخالف م1).",
-        "new": "9 إن لم تصدق جهة الاشتراك المقوّمة على كثيرين، لم تكن جهةَ اشتراك بين ماهيات كثيرة؛ يجتمع ثبوت الاشتراك وسلبه (بالاستناد إلى ت8)، (وهذا يخالف م1).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 9778
-      },
-      {
-        "key": "5677500E",
-        "para_id": "5677500E",
-        "kind": "direct_style_cleanup",
-        "old": "18 يجتمع ماهية مميزة بحدها ولا يصح حمل حدها عليها من جهة الحد، وهذا ثبوت التمييز وسلب ما به التمييز (وهذا يخالف م1).",
-        "new": "18 تتميّز ماهية بحدّها مع عدم صحّة حمل حدّها عليها من جهة الحدّ؛ يجتمع ثبوت التمييز وسلبُ ما به التمييز (وهذا يخالف م1).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11221
-      },
-      {
-        "key": "5D409765",
-        "para_id": "5D409765",
-        "kind": "direct_style_cleanup",
-        "old": "ت4* التعريف بلا مستند سابقً وسيثبت بالخلف: المفهوم هو معنى ثابت في الذهن يصح جعله موضوعاً لحكم وإثباته: لنفرض مفهوماً م بلا ثبوت ذهني، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يصح الحكم عليه أو لا يصح، (حصر). فإن صح الحكم عليه فقد ثبت للذهن بما يصح به الحكم وهو المطلوب، وإن لم يصح لم يكن مفهوماً محكوماً عليه، يجتمع مفهوم ولا مفهوم (وهذا يخالف م1).",
-        "new": "ت4* المفهوم هو معنى ثابت في الذهن يصح جعله موضوعاً لحكم وإثباته: لنفرض مفهوماً م بلا ثبوت ذهني، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يصح الحكم عليه أو لا يصح، (حصر). فإن صح الحكم عليه فقد ثبت للذهن بما يصح به الحكم وهو المطلوب، وإن لم يصح لم يكن مفهوماً محكوماً عليه، يجتمع مفهوم ولا مفهوم (وهذا يخالف م1).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11020
-      },
-      {
-        "key": "610CF4D8",
-        "para_id": "610CF4D8",
-        "kind": "direct_style_cleanup",
-        "old": "8 إن ثبت أن المراد هو التحقق (ج) ببرهان الخطوة 5، بطل أن يكون الحمل أولياً، وتعين أن حمل موجود على س هو حملٌ شائع (5 7 ت4 ت7)",
-        "new": "8 إن ثبت أن المراد هو التحقق (ج) ببرهان الخطوة 5، بطل أن يكون الحمل أولياً، وتعيّن أن يكون حملُ «موجود» على س شائعًا (5 7 ت4 ت7)",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11537
-      },
-      {
-        "key": "728E7758",
-        "para_id": "728E7758",
-        "kind": "direct_style_cleanup",
-        "old": "10 هذا الحمل إما له منشأ انطباق أو لا منشأ له (حصر) (بالاستناد إلى م2).",
-        "new": "10 الحمل الصادق لـ م على خارج خ إما له منشأ انطباق أو لا منشأ له (حصر) (بالاستناد إلى م2).",
-        "policy": "exact-proof-prose-v2-native-slots",
-        "ordinal": 11045
       }
     ],
     "protected_author_locked_paragraphs": 1003,
