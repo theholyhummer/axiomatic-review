@@ -108,6 +108,32 @@ def classify(body):
             if in_unit and not seen and re.match(r'^تمهيد',t.strip()):pass
             elif in_unit and seen:in_unit=False;seen=False
     return heads,cls
+Q0_ID='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+Q0_OUTLINE={'77A20001':2,'76E50000':3,'76E10000':3,
+            '76E00011':4,'76E10001':4,'76EB0000':9}
+Q0_CHILDREN={'76E50000':'DTocQabli0Section1','76E10000':'DToc0010'}
+
+def q0_hierarchy(body, *, before_classes=False):
+    for pid,level in Q0_OUTLINE.items():
+        hits=[p for p in body.iter(W+'p') if p.get(Q0_ID)==pid]
+        assert len(hits)==1,(pid,len(hits))
+        p=hits[0]
+        if before_classes:
+            if pid=='76E10000':
+                values=[x for x in p.iter(W+'t') if x.text]
+                assert len(values)==1 and values[0].text in {'قبلي حجية المنطق','حجية المنطق'},pid
+                values[0].text='حجية المنطق'
+        else:
+            pr=p.find(W+'pPr')
+            assert pr is not None,pid
+            outline=pr.find(W+'outlineLvl')
+            if outline is None:
+                outline=E.Element(W+'outlineLvl')
+                later={W+'divId',W+'cnfStyle',W+'rPr',W+'sectPr',W+'pPrChange'}
+                pos=next((i for i,n in enumerate(pr) if n.tag in later),len(pr))
+                pr.insert(pos,outline)
+            outline.set(W+'val',str(level))
+
 def preceding_next_page_section(body,p):
     if p.getparent() is not body:return False
     i=body.index(p)
@@ -218,18 +244,41 @@ def rebuild_toc(body,heads,cls):
     entries=[]
     for j,(_,p,_,t) in enumerate(heads):
         c=cls[id(p)]
+        pid=p.get(Q0_ID)
+        if pid=='77A20001':
+            entries.append((3,'قبلي ٠',p))
+            continue
+        if pid in Q0_CHILDREN:
+            entries.append((3,t,p))
+            continue
+        if pid in {'76E00011','76E10001','76EB0000'}:continue
         if c not in {'H1','H2','H3','UNIT'}:continue
         level={'H1':1,'H2':2,'H3':3,'UNIT':3}[c];title=t
         if c=='UNIT':
             parts=[]
             for k in range(j+1,min(len(heads),j+8)):
+                if heads[k][1].get(Q0_ID) in Q0_CHILDREN:break
                 c2=cls[id(heads[k][1])]
                 if c2=='UNIT_TITLE':parts.append(heads[k][3]);continue
                 if c2 in {'H1','H2','H3','UNIT'}:break
                 if c2=='NOTE' and parts:break
             if parts:title+=' — '+' '.join(parts)
         entries.append((level,title,p))
-    for n,(level,title,p) in enumerate(entries,1):mx+=1;bm=f'DToc{n:04d}';bookmark(p,bm,mx);content.append(toc_p(level,title,bm))
+    n=0
+    # Keep every legacy numeric bookmark id stable as well as its name.
+    extra_id=mx+len(entries)
+    for level,title,p in entries:
+        pid=p.get(Q0_ID)
+        if pid=='76E50000':
+            bm=Q0_CHILDREN[pid];bookmark_id=extra_id
+        else:
+            n+=1;mx+=1;bm=f'DToc{n:04d}';bookmark_id=mx
+        if pid in {'77A20001','76E10000'}:
+            assert bm=={'77A20001':'DToc0009','76E10000':'DToc0010'}[pid],(pid,bm)
+        row=toc_p(level,title,bm)
+        if pid=='77A20001':row.find(W+'pPr/'+W+'ind').set(W+'right','520')
+        if pid in Q0_CHILDREN:row.find(W+'pPr/'+W+'ind').set(W+'right','780')
+        bookmark(p,bm,bookmark_id);content.append(row)
     return len(entries)
 def patch_headers(z,changes):
     for name in ('word/headerClassicOdd.xml','word/headerClassicEven.xml'):
@@ -253,7 +302,7 @@ def patch_headers(z,changes):
 def main(src,out,report):
     src=Path(src);out=Path(out);report=Path(report)
     with ZipFile(src) as z:
-        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));wasl35_signal.take_out_for_stock_layout(root);body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_zero=chapter_zero_sections.apply(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);chapter_four=chapter_four_sections.apply(body);preliminary_cleanup=preliminary_prose.apply(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_zero_sections.verify(body);chapter_one_sections.verify(body);chapter_two_sections.verify(body);chapter_four_sections.verify(body,True);preliminary_prose.verify(body)
+        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));wasl35_signal.take_out_for_stock_layout(root);body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_zero=chapter_zero_sections.apply(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);chapter_four=chapter_four_sections.apply(body);preliminary_cleanup=preliminary_prose.apply(body);q0_hierarchy(body,before_classes=True);heads,cls=classify(body);counts=apply_classes(body,heads,cls);q0_hierarchy(body);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_zero_sections.verify(body);chapter_one_sections.verify(body);chapter_two_sections.verify(body);chapter_four_sections.verify(body,True);preliminary_prose.verify(body)
         wasl35=wasl35_signal.place_after_stock_layout(root)
         for i,s in enumerate(root.iter(W+'sectPr')):
             if i==0:continue

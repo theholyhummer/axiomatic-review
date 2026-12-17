@@ -34,6 +34,44 @@ def strip_proof_signal_row(t):
             assert PROOF_SIGNAL_ROW_IDS <= ids and len(ids-PROOF_SIGNAL_ROW_IDS)<=1,ids
             c.remove(tr)
     return c
+def check_qabli_zero_hierarchy(root):
+    specs = [
+        ("77A20001", "DToc0009", "2", "520", "قبلي ٠"),
+        ("76E50000", "DTocQabli0Section1", "3", "780", "أسبقية امتناع التناقض في إقامة الدليل"),
+        ("76E10000", "DToc0010", "3", "780", "حجية المنطق"),
+    ]
+    next_link = "DToc0011"
+    next_title = "قبلي ١ — الخلف اساسي في كل اثبات للضرورة وفي ان امتناع التناقض سابق على كل تأسيس (مذهب التأسيسية وسنوضحه في القسم الأخير)."
+    paragraphs = list(root.iter(W+"p"))
+    for pid, anchor, depth, indent, title in specs:
+        matches = [p for p in paragraphs if p.get(W14+"paraId") == pid]
+        assert len(matches) == 1, (pid, len(matches))
+        owner = matches[0]
+        assert style(owner) == "Heading3", (pid, style(owner))
+        assert owner.find(W+"pPr/"+W+"outlineLvl").get(W+"val") == depth, pid
+        anchors = [b for b in root.iter(W+"bookmarkStart") if b.get(W+"name") == anchor]
+        assert len(anchors) == 1 and anchors[0].getparent() is owner, (pid, anchor)
+        ends = [e for e in root.iter(W+"bookmarkEnd") if e.get(W+"id") == anchors[0].get(W+"id")]
+        assert len(ends) == 1 and ends[0].getparent() is owner, (pid, anchor)
+    toc = [s for s in root.iter(W+"sdt")
+           if s.find(W+"sdtPr/"+W+"tag") is not None and
+           s.find(W+"sdtPr/"+W+"tag").get(W+"val") == "ClassicDetailedTOC"]
+    assert len(toc) == 1
+    rows = list(toc[0].find(W+"sdtContent").findall(W+"p"))
+    loc = []
+    for pid, name, depth, indent, title in specs+[("",next_link,"","520",next_title)]:
+        hits = [(i, row, link) for i,row in enumerate(rows) for link in row.findall(W+"hyperlink")
+                if link.get(W+"anchor") == name]
+        assert len(hits) == 1, (name, len(hits))
+        i, row, link = hits[0]
+        loc.append(i)
+        assert style(row) == "TOC3", (name, style(row))
+        assert row.find(W+"pPr/"+W+"ind").get(W+"right") == indent, name
+        assert "".join(n.text or "" for n in link.iter(W+"t")) == title, name
+        field = [n.text.split() for n in row.iter(W+"instrText")]
+        assert len(field) == 1 and field[0][:2] == ["PAGEREF", name], (name, field)
+    assert loc == list(range(loc[0],loc[0]+4)), loc
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("docx",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("--report",type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z,ZipFile(a.baseline) as b:
@@ -45,6 +83,7 @@ def main():
             s=x.text or ""
             if "PAGEREF DToc" in s:refs.append(s.split("PAGEREF",1)[1].strip().split()[0])
         assert len(refs)>=180 and not [x for x in refs if x not in bm],(len(refs),[x for x in refs if x not in bm][:5])
+        check_qabli_zero_hierarchy(root)
         c=Counter(style(p) for p in root.iter(W+"p"))
         # The expanded ethics chapter and dynamic connection guidance change
         # detailed-TOC and Heading3 counts by construction. Preserve the stable

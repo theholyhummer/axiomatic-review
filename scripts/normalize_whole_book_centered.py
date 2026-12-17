@@ -44,7 +44,13 @@ def para_base(p,before=0,after=0,line=280,first=0):
     pr=p.find(W+'pPr')
     if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
     setv(pr,'bidi',1);setv(pr,'jc','center');setv(pr,'snapToGrid',0)
-    ind=q(pr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine',str(first));ind.attrib.pop(W+'hanging',None)
+    ind=q(pr,'ind')
+    # Preserve only the authored depth of the two Q0 child entries.
+    child_toc = style(p) == 'TOC3' and ind.get(W+'right') == '780' and any(
+        link.get(W+'anchor') in {'DTocQabli0Section1', 'DToc0010'}
+        for link in p.findall(W+'hyperlink')
+    )
+    ind.set(W+'left','0');ind.set(W+'right','780' if child_toc else '0');ind.set(W+'firstLine',str(first));ind.attrib.pop(W+'hanging',None)
     sp=q(pr,'spacing');sp.set(W+'before',str(before));sp.set(W+'after',str(after));sp.set(W+'line',str(line));sp.set(W+'lineRule','auto')
     return pr
 
