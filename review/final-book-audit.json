@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e",
-  "word_bytes": 24185261,
+  "word_sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345",
+  "word_bytes": 24185642,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -24,7 +24,7 @@
       "TOC1": 16,
       "TOC2": 25,
       "TOC3": 172,
-      "Heading3": 491
+      "Heading3": 492
     },
     "detailed_toc_entries": 203,
     "heading3_ornaments": 49,
@@ -40,7 +40,7 @@
     "section_terminal_chains_checked": 9,
     "section_backed_chapter_starts_checked": 2,
     "qabli4_title": "قبلي ٤ — انتظام الانتقال البرهاني",
-    "sha256": "b7595bacb61fb6118fbe85df0aa3c3f18cee60b61b41bc97c3f33dc42808bfd4"
+    "sha256": "9ac8f11b071caf70ab6fe9a0660e06a57d8c08e2545825c1951eb93eb9a1580c"
   },
   "fitch_restore": {
     "status": "restored",
@@ -1565,7 +1565,7 @@
     ],
     "unmatched_current_tables_preserved": 1542,
     "body_geometry": "preclassic",
-    "sha256": "211d35aee6b4e7e05f13087b3768063471da3428634c26c2a080a6fd0b28f3fa"
+    "sha256": "9bc0960b962d8579e5294e7ead80dff420d2fa2190b451f8b4fdacdc29bde3b3"
   },
   "ethics": {
     "status": "verified_derived_ethics_connections",
@@ -1712,7 +1712,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
+    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -1804,7 +1804,7 @@
       "45": "إشارة في مراتب الزمان",
       "46": "إشارة في النجاح العملي والحجية"
     },
-    "sha256": "c7b976d6a48893701c6d3a185064152f321937875177a014dc63172e49e5c864"
+    "sha256": "fca0760b686911896a6a3475c7122c5c3d291224dcc3014ff96f3c92fc4e9fc4"
   },
   "intro_discourse": {
     "matched": 257,
@@ -2192,7 +2192,7 @@
         ]
       }
     ],
-    "sha256": "696530248186716f6834be7c1a73433d6464204d5a0b85f8ba9c37bd91aa0c6f"
+    "sha256": "5f26ffe83a01132a8880761522734ff9efcd161f04ea0d72d4de43a74644f912"
   },
   "inner_title": {
     "status": "verified",
@@ -2200,12 +2200,12 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
+    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
   },
   "whole_book_normalization": {
-    "centered_paragraphs": 49317,
-    "body_paragraphs": 25043,
-    "title_paragraphs": 732,
+    "centered_paragraphs": 49318,
+    "body_paragraphs": 25044,
+    "title_paragraphs": 733,
     "intro_old_large_overrides_removed": 1,
     "fitch_table_text_paragraphs_normalized": 10193,
     "inline_fitch_rows_visible": 3766,
@@ -2218,7 +2218,7 @@
       "word/footnotes.xml": 69,
       "word/endnotes.xml": 0
     },
-    "sha256": "62ff1ccf66a0b95fd457765db4fc6bfd9ea14ed554d75ab139f91780d61a4465"
+    "sha256": "21208aac8ff6178719ac8f33077b84e65866f4de5982facaeb0e7dc24bd29954"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -2236,7 +2236,7 @@
       "word/endnotes.xml": 0
     },
     "visible_fitch_terms": 0,
-    "sha256": "75a9987a04adaa6ecb9fe5eeda590d6fcec7476300dfe3895b9c9c1db60a5c0e"
+    "sha256": "42e084104a402190a3599f943e6a22d106b2527453c27601de14e9e0dd49f345"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -2268,7 +2268,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24185261
+    "word_bytes": 24185642
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -2307,8 +2307,13 @@
   },
   "ai_prose_cleanup": {
     "status": "verified",
-    "paragraphs_changed": 101,
-    "changes": 103,
+    "paragraphs_changed": 102,
+    "changes": 104,
+    "exact_q28_t5_header": {
+      "anchor": "0ACF4413",
+      "state": "applied",
+      "proof_tail_sha256": "2331c15306387691f9bc54188ce727fa54c9a58f6ea6a3e7dd1487ffb87878d6"
+    },
     "exact_proof_prose_v2": {
       "anchors": 12,
       "native_slots": 14,
@@ -2320,7 +2325,7 @@
     "contextual_full_rewrites": 45,
     "intro_prelim_conclusion_rewrites": 0,
     "local_pattern_paragraphs": 0,
-    "direct_style_paragraphs": 0,
+    "direct_style_paragraphs": 1,
     "records": [
       {
         "key": "220B465D",
@@ -3117,7 +3122,7 @@
       {
         "key": "2F01DCB5",
         "para_id": "2F01DCB5",
-        "ordinal": 44766,
+        "ordinal": 44768,
         "kind": "contextual_full",
         "old": "المتحققات تقع موردا لحمل موجود أو متحقق كما ثبت في الوصلين ٨ و٩، والأنماط جهات حدية يعرف بها الظهور السيلاني. ويحرر الوصل ٣٩ وظيفة النمط في هذا الحد.",
         "new": "المتحققات تقع موردا لحمل موجود أو متحقق كما ثبت في الوصلين ٨ و٦٫٥، والأنماط جهات حدية يعرف بها الظهور السيلاني. ويحرر الوصل ٣٩ وظيفة النمط في هذا الحد."
@@ -3125,10 +3130,19 @@
       {
         "key": "7BAFCCFE",
         "para_id": "7BAFCCFE",
-        "ordinal": 49480,
+        "ordinal": 49482,
         "kind": "status_or_scope_cleanup",
         "old": "يقع نجاح القاعدة في التنبؤ أو التدخل في رتبة الممارسة، وتبحث الحجية في صلاحية الانتقال من هذا النجاح إلى تقرير نظري عن صدق الحكم أو بنية الواقع. لذلك يفحص الوصل معيار التمييز بين البدائل والرابطة التي تجعل النجاح دليلا على النتيجة المطلوبة.",
         "new": "يقع نجاح القاعدة في التنبؤ أو التدخل في رتبة الممارسة، وتبحث الحجية في صلاحية الانتقال من هذا النجاح إلى تقرير نظري عن صدق الحكم أو بنية الواقع. يفحص الوصل معيار التمييز بين البدائل والرابطة التي تجعل النجاح دليلا على النتيجة المطلوبة."
+      },
+      {
+        "key": "0ACF4413",
+        "para_id": "0ACF4413",
+        "ordinal": 12656,
+        "kind": "direct_style_cleanup",
+        "old": "ت5* التعريف بلا مستند سابقً وسيثبت بالخلف: التناقض القضوي هو تقابل إثبات وسلب على محل تعيين في رتبة القضية ولو كان ذهنياً، وإثباته: لنفرض تناقضاً قضوياً بلا محل تعيين في القضية، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون في القضية ما يثبت وينفى أو لا يكون، (حصر). فإن كان في القضية ما يثبت وينفى فقد ثبت المحل، وإن لم يكن لم توجد صورة قضوية للتقابل يجتمع تناقضٌ قضوي ولا تناقضٌ قضوي (وهذا يخالف ت3 وم1).",
+        "new": "ت5* تعريف مستحدث: التناقض القضوي هو تقابل إثبات وسلب على محل تعيين في رتبة القضية ولو كان ذهنياً، وإثباته: لنفرض تناقضاً قضوياً بلا محل تعيين في القضية، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن يكون في القضية ما يثبت وينفى أو لا يكون، (حصر). فإن كان في القضية ما يثبت وينفى فقد ثبت المحل، وإن لم يكن لم توجد صورة قضوية للتقابل يجتمع تناقضٌ قضوي ولا تناقضٌ قضوي (وهذا يخالف ت3 وم1).",
+        "policy": "exact-q28-t5-new-definition-header"
       }
     ],
     "protected_author_locked_paragraphs": 1003,
@@ -3139,7 +3153,7 @@
   },
   "prose_variation": {
     "status": "verified",
-    "paragraphs": 25792,
+    "paragraphs": 25794,
     "legacy_chapter25_template_hits": 0,
     "legacy_cross_scope_template_hits": 0,
     "removed_templated_answer_openings": {
@@ -3272,9 +3286,9 @@
       "chapter_two_continuation_para_id": "7ABC034D",
       "chapter_two_continuation_ordinal": 39249,
       "end_para_id_exclusive": "7E455330",
-      "end_ordinal": 49483
+      "end_ordinal": 49485
     },
-    "scanned_nonformal_paragraphs": 3003,
+    "scanned_nonformal_paragraphs": 3004,
     "formal_paragraphs_excluded": 14822,
     "chapter_stats": {
       "الباب الأول": {
@@ -3282,7 +3296,7 @@
         "formal_paragraphs_excluded": 3978
       },
       "الباب الثاني": {
-        "scanned_nonformal_paragraphs": 1597,
+        "scanned_nonformal_paragraphs": 1598,
         "formal_paragraphs_excluded": 9360
       },
       "الباب الثالث": {
