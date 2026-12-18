@@ -263,6 +263,7 @@ jobs:
           python3 scripts/apply_ethics_root_exhaustive_divisions.py /tmp/final-book/r2-all-divisions.docx /tmp/final-book/r2-all-root-divisions.docx --report /tmp/final-book/word-wasl-45-55-exhaustive-division-application.json
           python3 scripts/check_word_wasl_45_55_divisions.py /tmp/final-book/r2-all-root-divisions.docx --apply-report /tmp/final-book/word-wasl-45-55-exhaustive-division-application.json --out /tmp/final-book/word-wasl-45-55-exhaustive-division-verification.json --require-signal
           mv /tmp/final-book/r2-all-root-divisions.docx /tmp/final-book/r2-founded.docx
+          python3 scripts/apply_intro_qabli_review.py /tmp/final-book/r2-founded.docx
       - name: Apply exact full page cover
         run: |
           set -euo pipefail
@@ -334,7 +335,6 @@ jobs:
           python3 scripts/apply_chapter_one_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-one-sections-verification.json --structure-only
           python3 scripts/apply_chapter_zero_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-zero-sections-verification.json --structure-only
           python3 scripts/apply_chapter_four_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-four-sections-verification.json
-          python3 scripts/apply_intro_qabli_review.py /tmp/final-book/r2-reviewed.docx
           python3 scripts/clean_preliminary_book_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/preliminary-book-prose-verification.json
           python3 scripts/audit_material_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/material-foundation-verification.json --fail-on-unproved
           python3 scripts/audit_starred_definition_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/starred-definition-foundation-verification.json --fail-on-unproved
