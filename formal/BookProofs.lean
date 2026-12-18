@@ -757,6 +757,79 @@ theorem profile_realized (profile : Cell → Bool) (c : Cell) :
     obtain ⟨⟨k,hk⟩,eq⟩ := h
     exact eq ▸ hk
 
+-- Qabli 0, T4 (76E10011) and theorem 6, steps 6–8 (76E1008A–C).
+def CategoricalList (gs : List Condition) : Prop :=
+  ∀ s, s ∈ gs → ∃ f a b, s = categorical f a b
+
+def EachParticularHasAllowedCell (gs : List Condition) : Prop :=
+  ∀ s, s ∈ gs → s.universal = false →
+    ∃ c, allowed gs c = true ∧ s.pattern c = true
+
+theorem all_negative_allowed_categorical {gs : List Condition}
+    (hc : CategoricalList gs) : allowed gs (false, false, false) = true := by
+  apply (allTest_iff _ _).mpr
+  intro s hs
+  obtain ⟨f, a, b, heq⟩ := hc s hs
+  subst s
+  cases f <;> cases a <;> cases b <;> rfl
+
+theorem consistent_of_allowed_particulars {gs : List Condition}
+    (every : EachParticularHasAllowedCell gs) : consistent gs = true := by
+  apply (allTest_iff _ _).mpr
+  intro s hs
+  cases hu : s.universal with
+  | true => rfl
+  | false =>
+    obtain ⟨c, ac, hc⟩ := every s hs hu
+    have ex : anyTest cells (fun k => allowed gs k && s.pattern k) = true :=
+      (anyTest_iff _ _).mpr ⟨c, cells_complete c, (band _ _).mpr ⟨ac, hc⟩⟩
+    exact ex
+
+theorem categorical_allowed_model {gs : List Condition}
+    (hc : CategoricalList gs) (every : EachParticularHasAllowedCell gs) :
+    Nonempty {c : Cell // allowed gs c = true} ∧
+    (∀ c, allowed gs c = true ↔
+      ∃ x : {k : Cell // allowed gs k = true}, x.val = c) ∧
+    (∀ s, s ∈ gs → SatOn (fun x : {k : Cell // allowed gs k = true} => x.val) s) := by
+  have model := allowed_model (consistent_of_allowed_particulars every)
+  have realized := profile_realized (allowed gs)
+  refine ⟨⟨⟨(false, false, false), all_negative_allowed_categorical hc⟩⟩, realized, ?_⟩
+  intro s hs
+  exact (occupancy_transfer _ (allowed gs) realized s).mp (model s hs)
+
+theorem interpreted_model_has_allowed_particulars {X : Type u}
+    (interpret : X → Cell) {gs : List Condition}
+    (model : ∀ s, s ∈ gs → SatOn interpret s) :
+    EachParticularHasAllowedCell gs := by
+  intro s hs hu
+  have sat := model s hs
+  unfold SatOn at sat
+  rw [hu] at sat
+  obtain ⟨x, hx⟩ := sat
+  refine ⟨interpret x, ?_, hx⟩
+  apply (allTest_iff _ _).mpr
+  intro t ht
+  cases hv : t.universal with
+  | false => rfl
+  | true =>
+    have satUniversal := model t ht
+    unfold SatOn at satUniversal
+    rw [hv] at satUniversal
+    rw [satUniversal x]
+    rfl
+
+theorem categorical_inhabited_model_iff {gs : List Condition}
+    (hc : CategoricalList gs) :
+    (∃ X : Type, Nonempty X ∧
+      ∃ interpret : X → Cell, ∀ s, s ∈ gs → SatOn interpret s) ↔
+    EachParticularHasAllowedCell gs := by
+  constructor
+  · rintro ⟨_, _, interpret, model⟩
+    exact interpreted_model_has_allowed_particulars interpret model
+  · intro every
+    obtain ⟨inhabited, _, model⟩ := categorical_allowed_model hc every
+    exact ⟨{c : Cell // allowed gs c = true}, inhabited, Subtype.val, model⟩
+
 theorem invalid_mood_witness (extra : List Condition) (fig : Figure) (a b c : Form)
     (h : moodTest extra fig a b c = false) :
     ∃ profile : Cell → Bool,
@@ -865,6 +938,13 @@ theorem invalid_mood_witness (extra : List Condition) (fig : Figure) (a b c : Fo
 #print axioms occupancy_transfer
 #print axioms valid_on_interpreted_domain
 #print axioms profile_realized
+#print axioms CategoricalList
+#print axioms EachParticularHasAllowedCell
+#print axioms all_negative_allowed_categorical
+#print axioms consistent_of_allowed_particulars
+#print axioms categorical_allowed_model
+#print axioms interpreted_model_has_allowed_particulars
+#print axioms categorical_inhabited_model_iff
 #print axioms invalid_mood_witness
 
 end WaslFasl.PriorLogic
@@ -10255,6 +10335,127 @@ theorem identical_premises_do_not_fix_all_rule_admissibility :
     ∃ (premises : Unit → Prop) (ruleA ruleB : Prop),
       (∀ p, ¬ premises p) ∧ ruleA ∧ ¬ ruleB :=
   ⟨fun _ => False, True, False, fun _ h => h, True.intro, id⟩
+
+-- قبلي ١، 33FEA969، الخطوات ٤–٦: an actual minimal object-rule use.
+inductive ProjectionObject where
+  | leftAtom
+  | rightAtom
+  | conjunction (left right : ProjectionObject)
+
+def ProjectionObject.truth (valuation : Bool × Bool) : ProjectionObject → Bool
+  | .leftAtom => valuation.1
+  | .rightAtom => valuation.2
+  | .conjunction p q => p.truth valuation && q.truth valuation
+
+inductive ProjectionJudgment where
+  | object (p : ProjectionObject)
+  | projectionSound
+
+inductive ProjectionDerivation (Γ : List ProjectionJudgment) : ProjectionObject → Type where
+  | given {p} : ProjectionJudgment.object p ∈ Γ → ProjectionDerivation Γ p
+  | project {p q} :
+      ProjectionDerivation Γ (.conjunction p q) → ProjectionDerivation Γ p
+
+def ProjectionDerivation.leaves {Γ : List ProjectionJudgment} {p : ProjectionObject} :
+    ProjectionDerivation Γ p → List ProjectionJudgment
+  | @ProjectionDerivation.given _ o _ => [.object o]
+  | .project prior => prior.leaves
+
+def ProjectionDerivation.usesProjection {Γ : List ProjectionJudgment}
+    {p : ProjectionObject} : ProjectionDerivation Γ p → Bool
+  | .given _ => false
+  | .project _ => true
+
+def projectionPremise : ProjectionObject := .conjunction .leftAtom .rightAtom
+
+def projectionContext : List ProjectionJudgment := [.object projectionPremise]
+
+def projectionExample : ProjectionDerivation projectionContext .leftAtom :=
+  .project (.given List.mem_cons_self)
+
+theorem projection_boolean_pair_table (bits : Bool × Bool) :
+    (bits.1 && bits.2) = true → bits.1 = true := by
+  obtain ⟨a,b⟩ := bits
+  cases a <;> cases b
+  · exact fun h => Bool.noConfusion h
+  · exact fun h => Bool.noConfusion h
+  · exact fun _ => rfl
+  · exact fun _ => rfl
+
+theorem projection_table_preserves_truth (valuation : Bool × Bool)
+    (p q : ProjectionObject)
+    (h : (ProjectionObject.conjunction p q).truth valuation = true) :
+    p.truth valuation = true :=
+  projection_boolean_pair_table (p.truth valuation, q.truth valuation) h
+
+theorem projection_preservation_has_actual_singleton_example :
+    projectionExample.usesProjection = true ∧
+    projectionExample.leaves = [.object projectionPremise] ∧
+    projectionPremise.truth (true,true) = true ∧
+    ProjectionObject.leftAtom.truth (true,true) = true ∧
+    (∀ v, (∀ p, ProjectionJudgment.object p ∈ projectionContext → p.truth v = true) →
+      ProjectionObject.leftAtom.truth v = true) ∧
+    ¬ ProjectionJudgment.projectionSound ∈ projectionContext := by
+  refine ⟨rfl,rfl,rfl,rfl,?_,?_⟩
+  · intro v hp
+    exact projection_table_preserves_truth v .leftAtom .rightAtom
+      (hp projectionPremise List.mem_cons_self)
+  · intro ownJudgment
+    cases ownJudgment with
+    | tail _ absent => cases absent
+
+theorem not_every_projection_display_assumes_its_own_soundness :
+    ¬ (∀ (Γ : List ProjectionJudgment) (p : ProjectionObject)
+      (d : ProjectionDerivation Γ p), d.usesProjection = true →
+      (∀ v, (∀ q, ProjectionJudgment.object q ∈ Γ → q.truth v = true) →
+        p.truth v = true) →
+      ProjectionJudgment.projectionSound ∈ Γ) := by
+  intro universal
+  obtain ⟨used,_,_,_,preserves,notInPremises⟩ :=
+    projection_preservation_has_actual_singleton_example
+  exact notInPremises (universal _ _ projectionExample used preserves)
+
+-- The displayed judgement is soundness of this rule for every valuation and
+-- every pair of object formulas, not merely truth at the exhibited valuation.
+def ProjectionSound : Prop :=
+  ∀ (valuation : Bool × Bool) (p q : ProjectionObject),
+    (ProjectionObject.conjunction p q).truth valuation = true →
+    p.truth valuation = true
+
+def projectionPairContext (p q : ProjectionObject) : List ProjectionJudgment :=
+  [.object (.conjunction p q)]
+
+structure ProjectionUniformDisplay where
+  sound : ProjectionSound
+  derivation : ∀ p q, ProjectionDerivation (projectionPairContext p q) p
+  applies : ∀ p q, (derivation p q).usesProjection = true
+  soleLeaf : ∀ p q, (derivation p q).leaves = [.object (.conjunction p q)]
+
+def projection_uniform_display : ProjectionUniformDisplay where
+  sound := projection_table_preserves_truth
+  derivation := fun _ _ => .project (.given List.mem_cons_self)
+  applies := fun _ _ => rfl
+  soleLeaf := fun _ _ => rfl
+
+theorem projection_uniform_display_without_own_soundness_premise :
+    ∃ display : ProjectionUniformDisplay, ∀ p q,
+      (¬ ProjectionJudgment.projectionSound ∈ projectionPairContext p q) ∧
+      (¬ ProjectionJudgment.projectionSound ∈ (display.derivation p q).leaves) := by
+  refine ⟨projection_uniform_display, ?_⟩
+  intro p q
+  have absent : ¬ ProjectionJudgment.projectionSound ∈ projectionPairContext p q := by
+    intro appears
+    cases appears with
+    | tail _ rest => cases rest
+  exact ⟨absent, absent⟩
+
+#print axioms projection_boolean_pair_table
+#print axioms projection_table_preserves_truth
+#print axioms projection_preservation_has_actual_singleton_example
+#print axioms not_every_projection_display_assumes_its_own_soundness
+#print axioms ProjectionSound
+#print axioms projection_uniform_display
+#print axioms projection_uniform_display_without_own_soundness_premise
 
 end WaslFasl.PriorMinusOne.RuleDependencyAudit
 

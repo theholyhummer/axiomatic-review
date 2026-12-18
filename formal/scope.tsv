@@ -529,6 +529,11 @@ WaslFasl.PriorMinusOne.RuleDependencyAudit.denying_a_delivered_witness_refutes_t
 WaslFasl.PriorMinusOne.RuleDependencyAudit.no_self_dependency_in_ranked_presentation	1B91B921 717A843D	رد حافة استناد ذاتية في عرض يحفظ سبق المستند
 WaslFasl.PriorMinusOne.RuleDependencyAudit.no_two_way_dependency_in_ranked_presentation	1B91B921 55D12C26	رد حافتي الاستناد المتعاكستين في العرض المرقم
 WaslFasl.PriorMinusOne.RuleDependencyAudit.identical_premises_do_not_fix_all_rule_admissibility	33FEA969 615B2B77	اختبار الفرق بين خلو المقدمات القضوية وحجية كل قاعدة
+WaslFasl.PriorMinusOne.RuleDependencyAudit.projection_boolean_pair_table and projection_table_preserves_truth	33FEA969	الخطوة ٤: فحص الأزواج الأربعة واشتقاق حفظ الإسقاط للصدق في كلّ تقويم يثبت فيه الاقتران
+WaslFasl.PriorMinusOne.RuleDependencyAudit.projection_preservation_has_actual_singleton_example	1B91B921 33FEA969	الخطوتان ٤ و٥: تطبيق الإسقاط فعلًا على اقتران تامّ وورقة الاشتقاق هي عين الاقتران
+WaslFasl.PriorMinusOne.RuleDependencyAudit.projection_uniform_display	33FEA969	الخطوات ٤ إلى ٦: حكم الحفظ عام في الدلالة الثنائية المعينة، وعرض الإسقاط ذو الورقة الواحدة لكل صيغتين
+WaslFasl.PriorMinusOne.RuleDependencyAudit.projection_uniform_display_without_own_soundness_premise	33FEA969	الخطوتان ٥ و٦: غياب حكم سلامة القاعدة عن مقدمات التطبيق وعن أوراق الاشتقاق في كل عرض، دون تعميم حجّيّة القواعد
+WaslFasl.PriorMinusOne.RuleDependencyAudit.not_every_projection_display_assumes_its_own_soundness	33FEA969	الخطوات ١ و٥ و٦: رد ضرورة المصادرة بشاهد يتحقّق فيه التطبيق والحفظ ولا يحتوي الحكم بسلامتها في مواده
 WaslFasl.Q9Reconstruction.conceptual_poles_are_not_entailed	1A87CF53 6729677C 0AEC192B 1E8E3202 2796F042	نفي استلزام طرفي التحقق من نظرية مفهومية خالية من رمز التحقق ولها تقويم؛ لا يدعي نفي الضرورة العينية
 WaslFasl.Q9Reconstruction.actuality_mediates_the_negative_pole and denying_relation_while_preserving_both_tests_is_false	7310A483 407BEABE 6CE94221	الانتزاع بواسطة التحقق مع ضم نفي الوجوب كما في عنوان ق٩
 WaslFasl.Q9Reconstruction.actuality_alone_cannot_be_a_general_modal_rule	35052FE0	رد عموم قاعدة الاستدلال من مجرد تحقق المحمول إلى الإمكان المقابل للوجوب
@@ -1340,6 +1345,12 @@ WaslFasl.PriorMinusOne.contrary_at_member_impossible	1096EED1	استعمال ا�
 
 WaslFasl.PriorMinusTwo.Core.language_transport and equivalent_contents_preserve_prohibition	77A2000B	نقل الدليل والرد بين دلالات متكافئة في الاتجاهين دون افتراض اتحاد الألفاظ
 WaslFasl.PriorMinusTwo.Core.no_decisive_denial_of_prohibition and no_decisive_rejection_of_split	77A20004 77A20005 77A2000C	رد النفي القاطع للقضية المستنبطة ورد نفي طرفي الفصل دون استخراج الفصل الموجب
+WaslFasl.PriorLogic.CategoricalList and EachParticularHasAllowedCell	76E10011 76E1008A 76E1008B	تعيين مادة ت٤ في قائمة قضايا حملية، وتعيين شاهد مستقل لكل جزئية في مرتبة مسموحة
+WaslFasl.PriorLogic.all_negative_allowed_categorical	76E10011 76E1008C	مرتبة سلب العضويات الثلاث لا يرد عليها منع الكليات الحملية في قائمة هذا التمثيل
+WaslFasl.PriorLogic.consistent_of_allowed_particulars	76E10011 76E1008B	شرط الشاهد المسموح لكل جزئية يحقق اختبار الاتساق مع جميع الكليات الموضوعة
+WaslFasl.PriorLogic.categorical_allowed_model	76E10011 76E1008B 76E1008C	المجال القانوني غير خال وتفسر فيه القضايا الحملية على عين المراتب المسموحة
+WaslFasl.PriorLogic.interpreted_model_has_allowed_particulars	76E10011 76E1008A	كل شاهد في نموذج يحقق القضايا يعطي مرتبة مسموحة تحقق وصف جزئيته
+WaslFasl.PriorLogic.categorical_inhabited_model_iff	76E10011 76E1008A 76E1008B 76E1008C	التكافؤ بين شرط الشواهد المسموحة ووجود نموذج حملي غير خال في الدلالة المعيّنة
 
 WaslFasl.PreliminariesOneExactEvidence.clean_iff_no_open_use	5439BF61 466FE180 4D2ACF9B 7E6B3A8E 72B26433 40BAFA3A 601E6D18	تكافؤ السلامة وسلب الفرض المفتوح في الشجرة نفسها
 WaslFasl.PreliminariesOneExactEvidence.recover_prior_from_clean_trace	5439BF61 466FE180 4D2ACF9B 7E6B3A8E 72B26433 40BAFA3A 601E6D18	استرداد الاشتقاق السابق من شجرة مستقلة
