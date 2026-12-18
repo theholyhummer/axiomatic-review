@@ -1618,7 +1618,69 @@ def exact_intro_note_19(document, notes):
                  'status':'already_exact' if out==notes else 'applied',
                  'inverse_exact':True}
 
+
+# The standalone prose workflow starts from final Word, whereas the canonical
+# publisher has already removed this exact overlay before the stock gates.
+STANDALONE_OVERLAY_PIDS = {
+    '25FD8ABA', '2651364A', '76483EE4', '76E00012', '76E1000E',
+    '76E10019', '76E10036', '76EB0001', '7A25E8C0',
+}
+
+def reviewed_native_overlay(pid, actual, canonical, record):
+    if pid not in STANDALONE_OVERLAY_PIDS or record is None:
+        return None
+    from apply_intro_qabli_review import tokens
+    versions = tuple(record[k] for k in ('before', 'after', 'previous_after') if k in record)
+    if ''.join(canonical) not in versions or any(tokens(v) != tokens(versions[0]) for v in versions):
+        raise ValueError(('review overlay lineage changed', pid))
+    filled = [i for i, val in enumerate(canonical) if val]
+    if len(filled) == 1:
+        slot = filled[0]
+    elif len(filled) == 2 and re.fullmatch(r'\d+\s+', canonical[filled[0]]):
+        slot = filled[-1]
+    else:
+        raise ValueError(('review overlay native layout changed', pid))
+    prefix = ''.join(canonical[:slot])
+
+    def runs(text):
+        if not text.startswith(prefix):
+            raise ValueError(('review overlay step number changed', pid))
+        variant = list(canonical)
+        variant[slot] = text[len(prefix):]
+        return variant
+
+    if actual in tuple(runs(v) for v in versions):
+        return runs(record['after'])
+    return None
+
+def load_ordered_qabli_one_review(path):
+    manifest=json.loads(path.read_text(encoding='utf-8'))
+    out={}
+    for pid,row in manifest['paragraphs'].items():
+        if not re.fullmatch(r'[0-9A-F]{8}',pid):
+            raise ValueError(f'invalid ordered Qabli I identity: {pid}')
+        old,new=row['before'],row['after']
+        if (not isinstance(old,list) or not isinstance(new,list) or len(old)!=len(new)
+                or not all(isinstance(t,str) for t in old+new) or old==new
+                or any(not x or not y for x,y in zip(old,new) if x!=y)):
+            raise ValueError(f'invalid native-run review at {pid}')
+        out[pid]=(old,new)
+    if set(out)&set(REVIEWED_NATIVE_RUNS):
+        raise ValueError('ordered Qabli I review duplicates existing native-run ownership')
+    return out
+
+
+# Explicit native arrays take precedence over older contextual rewrites.
+# Reference changes are anchored and audited in this dedicated source, not
+# admitted to the immutable language-only introduction/Preliminaries overlay.
+REVIEWED_NATIVE_RUNS.update(load_ordered_qabli_one_review(
+    ROOT/'review/qabli-one-ordered-native-review.json'
+))
+
+
 def patch(src:Path,dst:Path,report:Path):
+    from apply_intro_qabli_review import LEDGER
+    review = json.loads(LEDGER.read_text(encoding="utf-8"))
     with ZipFile(src) as zin:
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
         changes=[];records=[]
@@ -1642,7 +1704,10 @@ def patch(src:Path,dst:Path,report:Path):
             if p.para_id in REVIEWED_NATIVE_RUNS:
                 before_runs, after_runs = REVIEWED_NATIVE_RUNS[p.para_id]
                 actual = [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
-                assert actual in (before_runs, after_runs), (p.para_id, actual)
+                if actual not in (before_runs, after_runs):
+                    overlay = reviewed_native_overlay(p.para_id, actual, after_runs, review.get(p.para_id))
+                    assert overlay is not None, (p.para_id, actual)
+                    after_runs = overlay
                 if actual != after_runs:
                     for (a,b),x,y in zip(p.runs,actual,after_runs,strict=True):
                         if x!=y:changes.append((a,b,escape(y).encode('utf-8')))
