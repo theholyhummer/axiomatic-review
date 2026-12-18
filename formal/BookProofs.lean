@@ -6312,6 +6312,81 @@ theorem withdrawal_preserves_prior_equal_occurrences {Occurrence Formula : Type}
 
 end WaslFasl.PriorMinusOne.AddedOccurrence
 
+namespace WaslFasl.PriorMinusOne.RetainedDerivation
+
+open T3 (Formula)
+
+-- Unlike a proof of List.Mem, Slot distinguishes equal formulas at different
+-- positions. The three proof constructors do not include the composite t3.
+inductive Slot : List Formula → Formula → Type where
+  | head {Γ P} : Slot (P :: Γ) P
+  | tail {Γ P Q} : Slot Γ P → Slot (Q :: Γ) P
+
+def Slot.index {Γ P} : Slot Γ P → Nat
+  | .head => 0
+  | .tail i => Nat.succ i.index
+
+inductive Core : List Formula → Formula → Type where
+  | premise {Γ P} : Slot Γ P → Core Γ P
+  | weaken {Γ P Q} : Core Γ P → Core (Q :: Γ) P
+  | reject {Γ P} : Core Γ P → Core Γ (.neg P) → Core Γ .bottom
+
+def Core.openSlots {Γ P} : Core Γ P → List Nat
+  | .premise i => [i.index]
+  | .weaken d => d.openSlots.map Nat.succ
+  | .reject witness rebuttal => witness.openSlots ++ rebuttal.openSlots
+
+-- A branch may be given, as in the original conditional claim Q0.7.
+structure Attached (Γ : List Formula) (P : Formula) where
+  previous : Core Γ P
+  branch : Core (.neg P :: Γ) .bottom
+
+def withdraw {Γ P} (b : Attached Γ P) : Core Γ P := b.previous
+
+theorem withdrawal_recovers_the_exact_given_derivation {Γ P} (d : Core Γ P)
+    (branch : Core (.neg P :: Γ) .bottom) :
+    withdraw ⟨d, branch⟩ = d :=
+  rfl
+
+-- Q0.7 and t3: the local construction uses ordinary weakening, the new head,
+-- and the already licensed response application, not a t3 rule.
+def attachFreshRefuter {Γ P} (d : Core Γ P) : Attached Γ P :=
+  ⟨d, .reject (.weaken d) (.premise .head)⟩
+
+theorem branch_uses_the_new_slot_beside_lifted_old_slots {Γ P} (d : Core Γ P) :
+    (attachFreshRefuter d).branch.openSlots = d.openSlots.map Nat.succ ++ [0] :=
+  rfl
+
+private theorem zero_not_in_shifted_slots (xs : List Nat) :
+    0 ∉ xs.map Nat.succ := by
+  induction xs with
+  | nil =>
+    intro h
+    cases h
+  | cons v rest ih =>
+    intro h
+    change List.Mem 0 (Nat.succ v :: rest.map Nat.succ) at h
+    cases h with
+    | tail _ old => exact ih old
+
+theorem the_lift_has_no_reference_to_the_new_slot {Γ P Q} (d : Core Γ P) :
+    0 ∉ (Core.weaken (Q := Q) d).openSlots :=
+  zero_not_in_shifted_slots d.openSlots
+
+-- The new refuter has index 0 even if the same formula was already in Γ.
+theorem equal_refuter_formulas_can_have_distinct_slots (P : Formula) :
+    let d : Core [.neg P, P] P := .premise (.tail .head)
+    (attachFreshRefuter d).branch.openSlots = [2, 0] ∧
+      (withdraw (attachFreshRefuter d)).openSlots = [1] :=
+  ⟨rfl, rfl⟩
+
+#print axioms withdrawal_recovers_the_exact_given_derivation
+#print axioms branch_uses_the_new_slot_beside_lifted_old_slots
+#print axioms the_lift_has_no_reference_to_the_new_slot
+#print axioms equal_refuter_formulas_can_have_distinct_slots
+
+end WaslFasl.PriorMinusOne.RetainedDerivation
+
 namespace WaslFasl.PreliminariesMinusOneAudit.Annex
 open ChapterOneFoundations
 open BookStatements

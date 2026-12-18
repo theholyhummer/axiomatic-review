@@ -1700,3 +1700,7 @@ WaslFasl.PriorMinusOne.PreservedResult.no_witness_of_a_result_preserving_both	08
 WaslFasl.PriorMinusOne.AddedOccurrence.removing_only_the_added_occurrence_blocks_its_route	0315B198 301443C6 1478C492 7819CD02 10DAB9DE 0E09D217 76EB01A1 76EB01A3	زوالُ مأخذ الطريق الذي استعمل عين الموضع المضاف عند حذف ذلك الموضع
 WaslFasl.PriorMinusOne.AddedOccurrence.withdrawal_keeps_independent_leaves	398B4CF6 10DAB9DE 3219421B 76EB01A4	استعادة موادّ م تحفظ أوراق الاستناد التي كانت قائمة في م
 WaslFasl.PriorMinusOne.AddedOccurrence.withdrawal_preserves_prior_equal_occurrences	7819CD02 76EB01A2	حذف موضع الإضافة يبقي موضعًا أقدم من م وإن حمل الصيغة نفسها
+WaslFasl.PriorMinusOne.RetainedDerivation.withdrawal_recovers_the_exact_given_derivation	41F03316 3767696F 37FC026B 59F586AE 3B3CA9D0 214B59EB 0BFD15C7 76EB01C3	ردّ فرع الفرض يترك نفس الدليل الموجب الذي سبق إضافته بمواضع استناده
+WaslFasl.PriorMinusOne.RetainedDerivation.branch_uses_the_new_slot_beside_lifted_old_slots	0412E381 63AE7CF1 53719AF1 4851FA53 07391BAF 76EB01C1 76EB01C2	إعمال شاهد الردّ من موضع الفرض الجديد في شاهد الدليل القديم داخل الفرع
+WaslFasl.PriorMinusOne.RetainedDerivation.the_lift_has_no_reference_to_the_new_slot	59F586AE 34E7B861 717A843D	عمليّة توسيع مواضع الدليل المعطى لا تضيف إلى أوراقه موضع الردّ الجديد
+WaslFasl.PriorMinusOne.RetainedDerivation.equal_refuter_formulas_can_have_distinct_slots	37FC026B 76EB01C3	اختبار تعيّن الموضع مع ورود صيغة الردّ نفسها في موضع قديم ومحفوظ
