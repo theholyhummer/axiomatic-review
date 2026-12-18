@@ -6127,6 +6127,21 @@ theorem shared_address_does_not_make_a_decisive_pair :
   exact ⟨a, a, rfl, fun opposed => given_contradictories_exclude_joint_evidence
     opposed trivial trivial⟩
 
+-- Q0.3 projects the two parts of the given conjunction at the same address.
+theorem extract_joint_witness_and_its_reverse {Address : Type}
+    {a b : JudgmentSpec Address} (typed : IsReversal a b)
+    (joint : a.evidence ∧ b.evidence) :
+    b.address = a.address ∧ (a.evidence ∧ (a.evidence → False)) :=
+  ⟨typed.1, joint.1, typed.2.mp joint.2⟩
+
+-- The pair which t2 names yields the earlier primitive output by application.
+theorem joint_pair_yields_primitive_output {A : Prop}
+    (joint : A ∧ (A → False)) : False :=
+  PriorMinusTwo.Core.apply_decisive_rejection joint.1 joint.2
+
+#print axioms extract_joint_witness_and_its_reverse
+#print axioms joint_pair_yields_primitive_output
+
 #print axioms determination_forms_a_reverse
 #print axioms a_decisive_reverse_acts_on_the_same_evidence
 #print axioms exact_reverse_and_original_form_contradictories
@@ -6217,6 +6232,39 @@ theorem positivity_at_included_member_survives_refutation_attempt {Case : Type}
   ⟨proof case member, fun denied => denied (proof case member)⟩
 
 end WaslFasl.PreliminariesMinusOneAudit.BookStatements
+
+-- Q0.4 concerns direct premise eligibility, not satisfaction of a context.
+namespace WaslFasl.PriorMinusOne.DirectPremiseAdmission
+
+def addAt {Address Occurrence : Type}
+    (context : Address → Occurrence → Prop) (origin : Address)
+    (premise : Occurrence) (target : Address) (claim : Occurrence) : Prop :=
+  (target = origin ∧ claim = premise) ∨ context target claim
+
+inductive DirectLeaf {Address Occurrence : Type}
+    (context : Address → Occurrence → Prop) :
+    Address → Occurrence → Prop where
+  | read {whereAt what} : context whereAt what → DirectLeaf context whereAt what
+
+theorem added_premise_remains_eligible_at_its_address {Address Occurrence : Type}
+    (context : Address → Occurrence → Prop) (origin : Address) (premise : Occurrence) :
+    DirectLeaf (addAt context origin premise) origin premise :=
+  .read (Or.inl ⟨rfl, rfl⟩)
+
+theorem fresh_direct_use_keeps_the_admitted_address {Address Occurrence : Type}
+    {context : Address → Occurrence → Prop} {origin target : Address}
+    {premise : Occurrence} (fresh : ¬ context target premise)
+    (eligible : DirectLeaf (addAt context origin premise) target premise) : target = origin := by
+  cases eligible with
+  | read entry =>
+    cases entry with
+    | inl newEntry => exact newEntry.1
+    | inr oldEntry => exact False.elim (fresh oldEntry)
+
+#print axioms added_premise_remains_eligible_at_its_address
+#print axioms fresh_direct_use_keeps_the_admitted_address
+
+end WaslFasl.PriorMinusOne.DirectPremiseAdmission
 
 namespace WaslFasl.PreliminariesMinusOneAudit.Annex
 open ChapterOneFoundations
