@@ -6078,6 +6078,64 @@ theorem application_of_refutation_requires_opposite_in_same_case
 
 end WaslFasl.PriorMinusOne.Completion
 
+-- قبلي ١، القضية صفر ٢ والتعريف ١*. Formation of a typed reversal on a
+-- given address does not assert that a proof or its reversal is supplied.
+namespace WaslFasl.PriorMinusOne.DeterminateReversal
+
+structure JudgmentSpec (Address : Type) where
+  address : Address
+  evidence : Prop
+
+def specifyReverse {Address : Type} (a : JudgmentSpec Address) :
+    JudgmentSpec Address :=
+  ⟨a.address, a.evidence → False⟩
+
+def IsReversal {Address : Type} (a b : JudgmentSpec Address) : Prop :=
+  b.address = a.address ∧ (b.evidence ↔ (a.evidence → False))
+
+theorem determination_forms_a_reverse {Address : Type} (a : JudgmentSpec Address) :
+    ∃ b, IsReversal a b :=
+  ⟨specifyReverse a, rfl, Iff.rfl⟩
+
+theorem a_decisive_reverse_acts_on_the_same_evidence {Address : Type}
+    {a b : JudgmentSpec Address} (typed : IsReversal a b)
+    (given : a.evidence) (reverseGiven : b.evidence) : False :=
+  PriorMinusTwo.Core.apply_decisive_rejection given (typed.2.mp reverseGiven)
+
+def Contradictories {Address : Type} (a b : JudgmentSpec Address) : Prop :=
+  IsReversal a b ∨ IsReversal b a
+
+theorem exact_reverse_and_original_form_contradictories {Address : Type}
+    (a : JudgmentSpec Address) : Contradictories a (specifyReverse a) :=
+  Or.inl ⟨rfl, Iff.rfl⟩
+
+theorem given_contradictories_exclude_joint_evidence {Address : Type}
+    {a b : JudgmentSpec Address} (opposed : Contradictories a b)
+    (left : a.evidence) (right : b.evidence) : False := by
+  cases opposed with
+  | inl typed => exact a_decisive_reverse_acts_on_the_same_evidence typed left right
+  | inr typed => exact a_decisive_reverse_acts_on_the_same_evidence typed right left
+
+theorem formation_does_not_supply_reverse_evidence :
+    ∃ a b : JudgmentSpec Unit, IsReversal a b ∧ a.evidence ∧ ¬ b.evidence := by
+  let a : JudgmentSpec Unit := ⟨(), True⟩
+  exact ⟨a, specifyReverse a, ⟨rfl, Iff.rfl⟩, trivial, fun reject => reject trivial⟩
+
+theorem shared_address_does_not_make_a_decisive_pair :
+    ∃ a b : JudgmentSpec Unit, a.address = b.address ∧ ¬ Contradictories a b := by
+  let a : JudgmentSpec Unit := ⟨(), True⟩
+  exact ⟨a, a, rfl, fun opposed => given_contradictories_exclude_joint_evidence
+    opposed trivial trivial⟩
+
+#print axioms determination_forms_a_reverse
+#print axioms a_decisive_reverse_acts_on_the_same_evidence
+#print axioms exact_reverse_and_original_form_contradictories
+#print axioms given_contradictories_exclude_joint_evidence
+#print axioms formation_does_not_supply_reverse_evidence
+#print axioms shared_address_does_not_make_a_decisive_pair
+
+end WaslFasl.PriorMinusOne.DeterminateReversal
+
 namespace WaslFasl.PreliminariesMinusOneAudit.BookStatements
 
 open ChapterOneFoundations
