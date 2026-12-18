@@ -1696,3 +1696,7 @@ WaslFasl.PriorMinusOne.DeterminateReversal.extract_joint_witness_and_its_reverse
 WaslFasl.PriorMinusOne.DeterminateReversal.joint_pair_yields_primitive_output	0BB38A5B 0098168D 725EBE15 77A20004 76EB0143 76EB0144	اسم بنية الاقتران لا يعيّن مخرج الردّ؛ ينتج المخرج المعيّن سابقًا بالإعمال
 WaslFasl.PriorMinusOne.DirectPremiseAdmission.added_premise_remains_eligible_at_its_address	49237528 23C81157 420B6E70 4B98972D 76EB0161 76EB0164	إدراج مقدّمة للعمل يجعلها صالحة للقراءة المباشرة في موضع إدراجها
 WaslFasl.PriorMinusOne.DirectPremiseAdmission.fresh_direct_use_keeps_the_admitted_address	4D4DF060 76EB0162 76E1000E 76E1001D 76E1001F	قراءة المقدّمة من هذا الإدراج نفسه لا تبيح استعمالها في موضع مغاير بلا مأخذ آخر
+WaslFasl.PriorMinusOne.PreservedResult.no_witness_of_a_result_preserving_both	080587D7 34551AA6 3FEC30DD 631B70F7 2EC9960A 76EB0182 76EB0183	ردّ كلّ شاهدٍ يدّعي حفظ طرفَي التقابل بإعمال الردّ المستخرج في نفس شاهد الثبوت المستخرج
+WaslFasl.PriorMinusOne.AddedOccurrence.removing_only_the_added_occurrence_blocks_its_route	0315B198 301443C6 1478C492 7819CD02 10DAB9DE 0E09D217 76EB01A1 76EB01A3	زوالُ مأخذ الطريق الذي استعمل عين الموضع المضاف عند حذف ذلك الموضع
+WaslFasl.PriorMinusOne.AddedOccurrence.withdrawal_keeps_independent_leaves	398B4CF6 10DAB9DE 3219421B 76EB01A4	استعادة موادّ م تحفظ أوراق الاستناد التي كانت قائمة في م
+WaslFasl.PriorMinusOne.AddedOccurrence.withdrawal_preserves_prior_equal_occurrences	7819CD02 76EB01A2	حذف موضع الإضافة يبقي موضعًا أقدم من م وإن حمل الصيغة نفسها

@@ -6266,6 +6266,52 @@ theorem fresh_direct_use_keeps_the_admitted_address {Address Occurrence : Type}
 
 end WaslFasl.PriorMinusOne.DirectPremiseAdmission
 
+namespace WaslFasl.PriorMinusOne.PreservedResult
+
+open DeterminateReversal
+
+-- Q0.5 quantifies over purported certificates of a result preserving both
+-- effective grounds, not over arbitrary output formulae of a syntax.
+theorem no_witness_of_a_result_preserving_both {Address : Type}
+    {a b : JudgmentSpec Address} (typed : IsReversal a b) {Result : Type}
+    (keepsA : Result → a.evidence) (keepsB : Result → b.evidence) :
+    ¬ Nonempty Result :=
+  fun ⟨w⟩ => a_decisive_reverse_acts_on_the_same_evidence typed (keepsA w) (keepsB w)
+
+#print axioms no_witness_of_a_result_preserving_both
+
+end WaslFasl.PriorMinusOne.PreservedResult
+
+namespace WaslFasl.PriorMinusOne.AddedOccurrence
+
+-- Q0.6 tracks open leaves of the exact route, not all routes to its output.
+def Backed {Occurrence : Type} (context leaves : List Occurrence) : Prop :=
+  ∀ i, i ∈ leaves → i ∈ context
+
+theorem removing_only_the_added_occurrence_blocks_its_route {Occurrence : Type}
+    {old leaves : List Occurrence} {added : Occurrence}
+    (fresh : added ∉ old) (cites : added ∈ leaves) :
+    ¬ Backed (added :: old).tail leaves :=
+  fun backed => fresh (backed added cites)
+
+theorem withdrawal_keeps_independent_leaves {Occurrence : Type}
+    {old leaves : List Occurrence} {added : Occurrence} (backed : Backed old leaves) :
+    Backed (added :: old).tail leaves :=
+  backed
+
+-- Distinct positions remain distinct even when their formulae are identical.
+theorem withdrawal_preserves_prior_equal_occurrences {Occurrence Formula : Type}
+    {old : List Occurrence} {added i : Occurrence} (formulaAt : Occurrence → Formula)
+    (prior : i ∈ old) (same : formulaAt i = formulaAt added) :
+    i ∈ (added :: old).tail ∧ formulaAt i = formulaAt added :=
+  ⟨prior, same⟩
+
+#print axioms removing_only_the_added_occurrence_blocks_its_route
+#print axioms withdrawal_keeps_independent_leaves
+#print axioms withdrawal_preserves_prior_equal_occurrences
+
+end WaslFasl.PriorMinusOne.AddedOccurrence
+
 namespace WaslFasl.PreliminariesMinusOneAudit.Annex
 open ChapterOneFoundations
 open BookStatements
