@@ -83,6 +83,8 @@ on:
       - 'scripts/extract_corpus.py'
       - 'scripts/polish_final_repeated_prose.py'
       - 'scripts/remove_ai_prose_patterns.py'
+      - 'scripts/apply_intro_qabli_review.py'
+      - 'review/intro-qabli-paragraphs.json'
       - 'scripts/audit_ai_prose.py'
       - 'scripts/check_intro_references.py'
       - 'scripts/check_final_prose_variation.py'
@@ -332,6 +334,7 @@ jobs:
           python3 scripts/apply_chapter_one_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-one-sections-verification.json --structure-only
           python3 scripts/apply_chapter_zero_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-zero-sections-verification.json --structure-only
           python3 scripts/apply_chapter_four_sections.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/chapter-four-sections-verification.json
+          python3 scripts/apply_intro_qabli_review.py /tmp/final-book/r2-reviewed.docx
           python3 scripts/clean_preliminary_book_prose.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/preliminary-book-prose-verification.json
           python3 scripts/audit_material_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/material-foundation-verification.json --fail-on-unproved
           python3 scripts/audit_starred_definition_foundation.py /tmp/final-book/r2-reviewed.docx --report /tmp/final-book/starred-definition-foundation-verification.json --fail-on-unproved
