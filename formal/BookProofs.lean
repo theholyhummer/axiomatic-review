@@ -1403,6 +1403,14 @@ theorem uniform_necessity_leaves_outside_scope_open :
 theorem witness_exists {r : Resource} (present : predicate r) : ∃ x, predicate x :=
   ⟨r, present⟩
 
+-- 76483EE4 and 56CAE37A. The hypothetical denial applies to the
+-- existential derived from the given witness, not to an unknown resource.
+theorem denying_existence_conflicts_with_its_witness {r : Resource}
+    (present : predicate r) (denial : ¬ ∃ x, predicate x) : False :=
+  denial (witness_exists predicate present)
+
+#print axioms denying_existence_conflicts_with_its_witness
+
 -- ق1 054D1B88 and 7A65BE70. This is negation introduction.
 theorem necessity_excludes_failure
     (necessary : NecessaryIn domain predicate) : ¬ DecisiveFailure domain predicate := by
@@ -7270,6 +7278,35 @@ theorem different_assessment_distinguishes_use {Reading Use Result : Type}
     (difference : assess (use first) ≠ assess (use second)) :
     use first ≠ use second :=
   fun same => difference (congrArg assess same)
+
+/-- 7603143C, step 4. When all other effective data remain the same,
+a different assessment forces a difference in the one operative input. -/
+theorem differing_assessment_distinguishes_isolated_input
+    {Other Input Result : Type} (assess : Other → Input → Result)
+    {otherBefore otherAfter : Other} {inputBefore inputAfter : Input}
+    (fixed : otherBefore = otherAfter)
+    (difference : assess otherBefore inputBefore ≠ assess otherAfter inputAfter) :
+    inputBefore ≠ inputAfter := by
+  intro sameInput
+  have sameOther : assess otherBefore inputBefore = assess otherAfter inputBefore :=
+    congrArg (fun other => assess other inputBefore) fixed
+  have sameValue : assess otherAfter inputBefore = assess otherAfter inputAfter :=
+    congrArg (assess otherAfter) sameInput
+  exact difference (sameOther.trans sameValue)
+
+/-- Diagnostic only: a discriminating assessment can exist with an actual
+act and no designated subject in a signature lacking a link between the two.
+This separates the observed effect from totality of a subject assignment. -/
+theorem discriminating_assessment_alone_does_not_supply_a_subject :
+    ∃ (actual : Bool → Prop) (assessment : Bool → Bool) (subject : Bool → Unit → Prop),
+      actual true ∧ assessment true ≠ assessment false ∧
+      ¬ (∀ act, actual act → ∃ candidate, subject act candidate) :=
+  ⟨fun bit => bit = true, fun bit => bit, fun _ _ => False,
+    rfl, (fun impossible => nomatch impossible), fun legacy =>
+      Exists.elim (legacy true rfl) (fun _ h => h)⟩
+
+#print axioms differing_assessment_distinguishes_isolated_input
+#print axioms discriminating_assessment_alone_does_not_supply_a_subject
 
 /-- An unresolved reading can still support any consequence common to
     its eligible resolutions. No canonical resolution is selected. -/

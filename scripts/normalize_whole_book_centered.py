@@ -12,6 +12,11 @@ DOC='word/document.xml';STYLES='word/styles.xml';FN='word/footnotes.xml';EN='wor
 BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=28;NOTE_SIZE=30
 FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous','QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof','PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','EthicsRootExhaustiveDivision','EthicsRootDivisionConnector','EthicsRootDivisionBranches'}
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
+# Q0-1 contains an attested witness and inline tests, but the reviewed
+# five-step derivation has no temporary multi-row Fitch scope.
+QABLI_ZERO_ONE_ROOT = frozenset({
+    '1D3B2888', '018EB59D', '5AD9F118', '7603143C', '6F2C4A63',
+})
 ASSUME=re.compile(r'فرض الخلف|فرض اختبار|فرض موقت|فرض مؤقت|لنفرض|لنفترض|افترض|نفترض|يضاف .* فرض')
 NOTE=re.compile(r'^(?:تمهيد|إشارة|اشارة|توضيح|ملحوظة|ملاحظة|تنبيه|تنبيهات|التنبيه|تنويه|المسلمات|البرهان|برهان|الاعتراضات والردود|ملحق|إثبات|اثبات|إثباتها|اثباتها)')
 
@@ -134,7 +139,10 @@ def normalize_doc(raw):
                 setv(rp,'vertAlign','superscript')
             else:
                 set_font(rp,font,size,bold)
-        if in_fitch(p) and t:
+        if p.get(W14+'paraId') in QABLI_ZERO_ONE_ROOT and not in_any_table(p):
+            assert NUM.match(t), (p.get(W14+'paraId'), t)
+            clear_border(pr)
+        elif in_fitch(p) and t:
             fitch_table_paras+=1
         elif t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3','Heading1','Heading2','Heading3','TOCHeading'} and not in_any_table(p):
             # Every numbered proof row outside an existing Fitch carrier gets
