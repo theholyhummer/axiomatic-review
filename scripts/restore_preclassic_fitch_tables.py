@@ -6,6 +6,7 @@ from collections import defaultdict
 from copy import deepcopy,copy
 import argparse,hashlib,json
 from repair_chapter25_governing import removed_index
+from apply_intro_qabli_review import LEDGER, tokens
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -117,6 +118,47 @@ def merge_current_content_into_baseline(base_t,current_t):
     assert sig(merged)==sig(current_t),(sig(merged)[:3],sig(current_t)[:3])
     return merged
 
+def restore_review_baselines(root, ledger):
+    """Strip the exact late review overlay before replaying upstream source checks.
+
+    The late review step reapplies the same ledger on each build. This does not
+    change the published text or let a third wording pass an upstream guard.
+    """
+    seen=set(); restored=[]
+    for para in root.iter(W+"p"):
+        key=para.get(W14+"paraId")
+        if key not in ledger:
+            continue
+        if key=="77A20008" or key in seen:
+            raise ValueError(f"Protected or duplicate paragraph {key}")
+        seen.add(key)
+        row=ledger[key]; before=row["before"]; after=row["after"]
+        previous=row.get("previous_after")
+        accepted=(after,) if previous is None else (after,previous)
+        if any(tokens(t)!=tokens(before) for t in accepted):
+            raise ValueError(f"Number, formula or quotation changed in {key}")
+        nodes=[t for t in para.iter(W+"t") if t.text]
+        current="".join(t.text for t in nodes)
+        if current==before:
+            continue
+        if current not in accepted:
+            raise ValueError(f"Unknown replay text at {key}")
+        if len(nodes)==1:
+            nodes[0].text=before
+        elif len(nodes)==2 and (nodes[0].text.strip().isdecimal() or key=="7F86FEE8") and before.startswith(nodes[0].text):
+            nodes[1].text=before[len(nodes[0].text):]
+        elif key=="3CDC7503" and len(nodes)==3 and nodes[-1].text==".":
+            nodes[0].text, nodes[1].text="حول التعريفات: ","خصوصاً في الباب الأول والثاني"
+        else:
+            raise ValueError(f"Run layout changed at {key} during replay")
+        if "".join(t.text for t in nodes)!=before:
+            raise ValueError(f"Restored text differs at {key}")
+        restored.append(key)
+    if seen!=set(ledger):
+        raise ValueError(f"Missing replay paragraphs {sorted(set(ledger)-seen)}")
+    return restored
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("current",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("output",type=Path)
@@ -125,6 +167,7 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(a.current) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -331,6 +374,7 @@ def main():
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
             "unmatched_current_tables_preserved":len(unmatched_current),
             "body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
+    report["intro_qabli_review_baselines"]=review_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
