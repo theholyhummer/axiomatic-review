@@ -14,6 +14,7 @@ FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuou
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
 # Exact groups in the early-Fitch audit with no temporary multi-row scope.
 REVIEWED_ROOT_ONLY_ROWS = frozenset({
+    '033A001B', '755D3EB3', '5700F28B', '5A658FDE',
     '1D3B2888', '018EB59D', '5AD9F118', '7603143C', '6F2C4A63',
     '49F5241E', '5C777C19', '6EE0A5D1', '3B4641DB', '11593D03', '27865663',
     '1CCB29BC', '390CC29A', '3992555A', '3DE13B82', '04B4AD97',
