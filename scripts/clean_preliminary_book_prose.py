@@ -34,6 +34,26 @@ def replace_span(p,old,new):
         pos=end
     assert inserted and text(p)==s[:a]+new+s[b:]
 
+def approved_translation(p, pid, old, new):
+    current=text(p)
+    if new in current:
+        return True
+    if pid!='50A61D6B':
+        return False
+    # The ordered native revision rewrites اعتراض أع, including this phrase.
+    # Admit only that exact reviewed run array, not an arbitrary third wording.
+    ledger=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    if not ledger.is_file():
+        return False
+    rec=json.loads(ledger.read_text(encoding='utf-8'))['paragraphs'].get(pid)
+    if not rec:
+        return False
+    before=''.join(rec['before'])
+    return (len(rec['before'])==len(rec['after'])
+            and new in before and old not in before
+            and not CODE.search(current)
+            and [t.text or '' for t in p.iter(W+'t')]==rec['after'])
+
 def apply(body):
     ps=region(body);by={p.get(W14+'paraId'):p for p in ps}
     math=[E.tostring(q) for q in body.iter(M+'oMath')]
@@ -43,7 +63,7 @@ def apply(body):
         if old in text(p):
             replace_span(p,old,new);modified.append(pid)
         elif new:
-            assert new in text(p),(pid,text(p))
+            assert approved_translation(p,pid,old,new),(pid,text(p))
     assert math==[E.tostring(q) for q in body.iter(M+'oMath')]
     # Also support an existing reviewed Word, not only a fresh manuscript build.
     # The reviewed ledger gives exact old/new paragraphs and stable anchors.
@@ -72,7 +92,9 @@ def verify(body):
     hits=[(p.get(W14+'paraId'),text(p)) for p in ps if CODE.search(text(p))]
     assert not hits,hits[:20]
     assert all(old not in text(by[pid]) for pid,(old,new) in REPLACEMENTS.items())
-    assert all(new in text(by[pid]) for pid,(old,new) in REPLACEMENTS.items() if new)
+    missing=[pid for pid,(old,new) in REPLACEMENTS.items()
+             if new and not approved_translation(by[pid],pid,old,new)]
+    assert not missing,missing
     return {'status':'verified','scanned_paragraphs':len(ps),'formal_implementation_hits':0,'transition_paragraph_ids':sorted(CHECK_IDS),'translation_paragraph_ids':sorted(REPLACEMENTS),'syllogistic_symbols_retained':True}
 
 if __name__=='__main__':
