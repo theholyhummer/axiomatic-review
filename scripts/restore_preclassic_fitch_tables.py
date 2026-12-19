@@ -8,6 +8,7 @@ import argparse,hashlib,json
 from repair_chapter25_governing import removed_index
 from apply_intro_qabli_review import LEDGER, tokens
 from reviewed_qabli_fitch import LEDGER as QABLI_LEDGER, locate_profile as locate_reviewed_qabli_profile
+from reviewed_qabli_fitch import published_b64_t2_carriers
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -249,7 +250,8 @@ def main():
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         # Verify published run fingerprints before stripping intro-owned late prose.
-        reviewed_qabli_tables=published_reviewed_qabli_carriers(cr)
+        reviewed_b64_t2=published_b64_t2_carriers(cr, QABLI_LEDGER)
+        reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2
         review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
@@ -461,6 +463,7 @@ def main():
             "unmatched_current_tables_preserved":len(unmatched_current),
             "body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
     report["reviewed_silence_fitch_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_at_tables]
+    report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 

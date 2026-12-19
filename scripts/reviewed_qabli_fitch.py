@@ -743,6 +743,204 @@ def locate_b63_qabli(root, ledger_path):
     return ordered
 
 
+# B64: fixed-order conditional sublemmas under one outer reductio; no case-table insertion.
+B64_T2_IDS = ("3233ADD8","03A0F7B0","514AC19A","3BF2004C","4E0224CC",
+       "434A80FF","1C439D24","68F03422","620CF62F")
+
+B64_T2_M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+
+B64_T2_NIL = {W+"val":"nil"}
+
+B64_T2_LINE = {W+"val":"single",W+"sz":"5",W+"color":"555555",W+"space":"0"}
+
+B64_T2_SCOPED = ((760, 1), (175, 1), (9531, 2))
+
+B64_T2_PHANTOM = ((760, 1), (175, 1), (175, 1), (9356, 1))
+
+B64_T2_ROOT = ((760, 1), (9706, 3))
+
+B64_T2_E0 = frozenset()
+
+B64_T2_R = frozenset({"right"})
+
+B64_T2_B = frozenset({"bottom"})
+
+B64_T2_RB = B64_T2_R | B64_T2_B
+
+B64_T2_LEGACY_SHAPE = (
+    (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_B)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)),
+    (B64_T2_PHANTOM,(B64_T2_E0,B64_T2_R,B64_T2_R,B64_T2_B)), (B64_T2_PHANTOM,(B64_T2_E0,B64_T2_R,B64_T2_R,B64_T2_B)),
+    (B64_T2_PHANTOM,(B64_T2_E0,B64_T2_R,B64_T2_R,B64_T2_E0)), (B64_T2_PHANTOM,(B64_T2_E0,B64_T2_R,B64_T2_R,B64_T2_E0)), (B64_T2_PHANTOM,(B64_T2_E0,B64_T2_R,B64_T2_R,B64_T2_E0)),
+    (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)), (B64_T2_ROOT,(B64_T2_E0,B64_T2_E0)),
+)
+
+B64_T2_CORRECT_SHAPE = (
+    (B64_T2_SCOPED,(B64_T2_E0,B64_T2_RB,B64_T2_B)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)),
+    (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)), (B64_T2_SCOPED,(B64_T2_E0,B64_T2_R,B64_T2_E0)),
+    (B64_T2_ROOT,(B64_T2_E0,B64_T2_E0)), (B64_T2_ROOT,(B64_T2_E0,B64_T2_E0)),
+)
+
+def _b64_t2_need(ok, problem):
+    if not ok:
+        raise ValueError(f"T2 conditional Fitch: {problem}")
+
+def _b64_t2_digest(v):
+    return hashlib.sha256(json.dumps(v,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+
+def _b64_t2_locator(root, expected_rows):
+    body = only(root,W+"body")
+    found = {}
+    for p in body.iter(W+"p"):
+        pid = p.get(PID)
+        if pid in B64_T2_IDS:
+            _b64_t2_need(pid not in found, f"duplicate anchor {pid}")
+            found[pid] = p
+    _b64_t2_need(tuple(found) == B64_T2_IDS, "missing or reordered proof paragraphs")
+    table = next(found[B64_T2_IDS[0]].iterancestors(W+"tbl"),None)
+    _b64_t2_need(table is not None and table.getparent() is body and
+         only(table,W+"tblPr/"+W+"tblCaption").get(W+"val")=="QabliFitch",
+         "not the direct native proof carrier")
+    _b64_t2_need([only(table,W+"tblPr/"+W+"tblW").get(W+"w"),
+          only(table,W+"tblPr/"+W+"tblLayout").get(W+"type")] == ["10466","fixed"],
+         "carrier width/layout drift")
+    bidi = only(table,W+"tblPr/"+W+"bidiVisual")
+    _b64_t2_need(bidi.get(W+"val","1") in ("1","true","on"), "carrier is not RTL")
+    _b64_t2_need([int(c.get(W+"w")) for c in table.findall(W+"tblGrid/"+W+"gridCol")] == [760,175,175,9356],
+         "grid mismatch")
+    rows = table.findall(W+"tr")
+    _b64_t2_need([n.tag for n in table]==[W+"tblPr",W+"tblGrid"]+[W+"tr"]*9 and len(rows)==9,
+         "carrier is not exactly nine direct linear rows")
+    observed = []
+    geometry = []
+    for i,(pid,row) in enumerate(zip(B64_T2_IDS,rows,strict=True),1):
+        cc=row.findall(W+"tc")
+        _b64_t2_need([n.tag for n in row]==[W+"trPr"]+[W+"tc"]*len(cc) and len(cc) in (2,3,4),
+             f"non-linear object in step {i}")
+        _b64_t2_need(all([n.tag for n in cell]==[W+"tcPr",W+"p"] for cell in cc),
+             f"non-linear cell content in step {i}")
+        number, proof = only(cc[0],W+"p"), only(cc[-1],W+"p")
+        _b64_t2_need(proof is found[pid] and not number.get(PID), f"proof/number carrier moved at step {i}")
+        _b64_t2_need(text_runs(number)==[str(i)+" "], f"printed number drift at step {i}")
+        _b64_t2_need(len(text_runs(proof))==3 and text_runs(proof)[:2]==["",""],
+             f"changed native proof runs at step {i}")
+        _b64_t2_need(not list(proof.iter(B64_T2_M+"oMath")) and
+             not list(proof.iter(W+"fldChar")) and not list(proof.iter(W+"instrText")),
+             f"unexpected formula or field in step {i}")
+        for e in cc[1:-1]:
+            empty_rail(e)
+        observed.append((pid,text_runs(number),text_runs(proof)))
+        geometry.append((tuple(measure(c) for c in cc),
+                         tuple(frozenset(visible_edges(c)) for c in cc)))
+    _b64_t2_need(_b64_t2_digest(observed)==expected_rows,"exact numbered text witness drift")
+    g=tuple(geometry)
+    _b64_t2_need(g in (B64_T2_LEGACY_SHAPE,B64_T2_CORRECT_SHAPE), "unknown or mixed old/new geometry")
+    return table,rows,g==B64_T2_CORRECT_SHAPE
+
+def _b64_t2_set_attrs(node,attrs):
+    node.attrib.clear()
+    node.attrib.update(attrs)
+
+def _b64_t2_text_span(cell,width,span):
+    props=only(cell,W+"tcPr")
+    size=only(props,W+"tcW")
+    size.set(W+"w",str(width))
+    nodes=props.findall(W+"gridSpan")
+    _b64_t2_need(len(nodes)<=1,"unexpected duplicate text span")
+    if nodes:
+        nodes[0].set(W+"val",str(span))
+    else:
+        node=props.makeelement(W+"gridSpan",{W+"val":str(span)})
+        props.insert(props.index(size)+1,node)
+
+def _b64_t2_apply(root, expected_rows, *, repair):
+    table,rows,already=_b64_t2_locator(root,expected_rows)
+    if already:
+        return []
+    _b64_t2_need(repair,"legacy shared inner rail or discharge still present")
+    # Preflight all nine rows before any mutation. The combined assumption in
+    # row 1 opens the sole rail; conditional lemmas 3–6 do not open scopes.
+    cc=rows[0].findall(W+"tc")
+    _b64_t2_set_attrs(edge_node(cc[1],"bottom"),B64_T2_LINE)
+    for i in range(2,7):
+        row=rows[i]
+        cc=row.findall(W+"tc")
+        _b64_t2_text_span(cc[-1],9531,2)
+        if i in (2,3):
+            _b64_t2_set_attrs(edge_node(cc[-1],"bottom"),B64_T2_NIL)
+        row.remove(cc[2])
+    row=rows[7]
+    cc=row.findall(W+"tc")
+    _b64_t2_text_span(cc[-1],9706,3)
+    row.remove(cc[1])
+    _b64_t2_need(_b64_t2_locator(root,expected_rows)[2],"postcondition failed")
+    return [B64_T2_IDS[i] for i in (0,2,3,4,5,6,7)]
+
+def _b64_t2_geometry_stamp(table):
+    def tree(n):
+        if n is None:
+            return None
+        at=dict(n.attrib)
+        if n.tag==W+"bidiVisual":
+            at[W+"val"]="1" if at.get(W+"val","1") in ("1","true","on") else "0"
+        return n.tag,sorted(at.items()),n.text or "",[tree(x) for x in n]
+    def props(n,key):
+        return tree(n.find(W+key))
+    structured = (props(table,"tblPr"), props(table,"tblGrid"), [
+        (props(row,"trPr"), [(props(cell,"tcPr"), props(cell.find(W+"p"),"pPr"))
+         for cell in row.findall(W+"tc")]) for row in table.findall(W+"tr")])
+    return _b64_t2_digest(structured)
+
+B64_T2_NUMBERED_AFTER = "2cfabfbeef86ea64f1e09994bac32bc365c6539177ed3aab1ef856e29f286abd"
+B64_T2_NUMBERED_BEFORE = "b6893f58d718b5f41809fc9bb3a164b54706fe7fa322d5a11897d3a3f20d3cfa"
+B64_T2_SOURCE = "e9aaeb70ade624c4ff1b1fa486a102ba7b40353e078607976928d9c12eabd3c2"
+B64_T2_COMPLETE_GEOMETRY = "f78623f04e9c86f1908b1a237c2f39df2ad8225d72ea74eb54019528f90ca651"
+
+def _b64_t2_source(ledger_path):
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))["paragraphs"]
+    enabled = set(B64_T2_IDS) & ledger.keys()
+    if not enabled:
+        return None
+    _b64_t2_need(enabled == set(B64_T2_IDS), "incomplete B64 T2 source")
+    for pid in B64_T2_IDS:
+        _b64_t2_need(isinstance(ledger[pid], dict) and
+                     all(isinstance(ledger[pid].get(k), list) and
+                         all(isinstance(r, str) for r in ledger[pid][k]) for k in ("before", "after")),
+                     f"invalid B64 T2 run arrays at {pid}")
+    actual = [(p, ledger[p]["before"], ledger[p]["after"]) for p in B64_T2_IDS]
+    _b64_t2_need(_b64_t2_digest(actual) == B64_T2_SOURCE, "B64 T2 source fingerprint drift")
+    return ledger
+
+
+def locate_b64_t2(root, ledger_path):
+    if _b64_t2_source(ledger_path) is None:
+        return None
+    return _b64_t2_locator(root, B64_T2_NUMBERED_AFTER)
+
+
+def published_b64_t2_carriers(root, ledger_path=LEDGER):
+    # Run before preclassic restore touches authored legacy table structures.
+    # Initial published baseline is old text + old geometry; a normal replay
+    # can also start with approved after text still in legacy geometry.
+    ledger = _b64_t2_source(ledger_path)
+    if ledger is None:
+        return set()
+    body = only(root, W + "body")
+    found = [p for p in body.iter(W + "p") if p.get(PID) in B64_T2_IDS]
+    _b64_t2_need(tuple(p.get(PID) for p in found) == B64_T2_IDS,
+                 "B64 T2 predecessor anchors incomplete or displaced")
+    actual = {p.get(PID): text_runs(p) for p in found}
+    state_before = all(actual[pid] == ledger[pid]["before"] for pid in B64_T2_IDS)
+    state_after = all(actual[pid] == ledger[pid]["after"] for pid in B64_T2_IDS)
+    _b64_t2_need(state_before or state_after, "B64 T2 successor prose is mixed or unknown")
+    proof, _, finished = _b64_t2_locator(
+        root, B64_T2_NUMBERED_BEFORE if state_before else B64_T2_NUMBERED_AFTER)
+    if not finished:
+        return set()
+    _b64_t2_need(state_after and _b64_t2_geometry_stamp(proof) == B64_T2_COMPLETE_GEOMETRY,
+                 "B64 T2 protected carrier lacks its exact approved prose or geometry")
+    return {proof}
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
@@ -750,7 +948,8 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     th14 = locate_theorem14(root, ledger_path)
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
     b63 = locate_b63_qabli(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None:
+    b64_t2 = locate_b64_t2(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None:
         return None
     todo = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (profile or []) if pending]
     todo6 = [(pid, cells, needs_body) for pid, cells, pending, needs_body in (th6 or []) if pending]
@@ -781,10 +980,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         edge_node(cells[1], "bottom").attrib.update(base)
         if needs_body:
             edge_node(cells[-1], "bottom").attrib.update(base)
+    changed_b64 = _b64_t2_apply(root, B64_T2_NUMBERED_AFTER, repair=True) if b64_t2 is not None else []
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63]}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -794,7 +994,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     th14 = locate_theorem14(root, ledger_path)
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
     b63 = locate_b63_qabli(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None:
+    b64_t2 = locate_b64_t2(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None:
         return None
     active = []
     ids = []
@@ -823,4 +1024,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         require(not any(pending for *_, pending in b63), "final B63 Qabli still has a legacy opening")
         active.append("B63-th20-25")
         ids.extend(pid for pid, *_ in b63)
+    if b64_t2 is not None:
+        _b64_t2_need(b64_t2[2], "final T2 still has the legacy shared branch or discharge")
+        active.append("B64-t2-conditional")
+        ids.extend(B64_T2_IDS[i] for i in (0, 2, 3, 4, 5, 6, 7))
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
