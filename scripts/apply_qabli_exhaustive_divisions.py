@@ -408,6 +408,76 @@ def close_reviewed_t2_branch_rails(root):
     if seen: assert seen==set(keys)
     return fixed
 
+def align_reviewed_qabli_t6_to_t8(root):
+    # The publisher applies the ordered native proof rewrite before this
+    # stage. An earlier layout-only document must keep its existing profile.
+    anchors=('4719B28D','1EFF0462','48FD652C','4CDFBD4D')
+    manifest=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    ledger=json.loads(manifest.read_text(encoding='utf-8'))['paragraphs']
+    present=[k for k in anchors if k in ledger]
+    if not present: return None
+    assert present==list(anchors),present
+    items={k:[n for n in root.iter(W+'p') if n.get(PID)==k] for k in anchors}
+    assert all(len(v)==1 for v in items.values())
+    def state(which):
+        return all([n.text or '' for n in items[k][0].iter(W+'t')]==ledger[k][which] for k in anchors)
+    if state('before'): return None
+    assert state('after'), 'mixed reviewed t6–t8 proof inputs'
+
+    # t6 is a single reductio with step 5 using step 4. t7's cases finish
+    # at 5 and 6; the distinctions in steps 7–10 are common under step 2.
+    # t8 retains the outer assumption for its two shared synthesis rows.
+    assert MANUAL_BINARY_BRANCHES.pop('4719B28D')==(3,5,7)
+    assert MANUAL_BINARY_BRANCHES['1EFF0462']==(4,6,11)
+    MANUAL_BINARY_BRANCHES['1EFF0462']=(4,6,7)
+    plans={
+        '66620DDD':(
+            ('66620DDD','5ABAD025','4BCFF4C1','03ED7DBD','48FD652C','3C1F1496','0F65A2E6','49271451'),
+            (1,1,1,1,0,0,0,0),(1,1,1,1,1,1,0,0)),
+    }
+    seen=set(); changed=[]
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='QabliFitch': continue
+        rs=rows(t)
+        if not rs or rs[0]['pid'] not in plans: continue
+        first=rs[0]['pid']; assert first not in seen;seen.add(first)
+        expected,before,after=plans[first]
+        assert [x['n'] for x in rs]==list(range(1,len(expected)+1))
+        assert tuple(x['pid'] for x in rs)==expected
+        assert all(row['depth'] in (b,a) for row,b,a in zip(rs,before,after,strict=True))
+        grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')]
+        assert len(grid) in (3,4)
+        for row,old,new in zip(rs,before,after,strict=True):
+            if row['depth']==new: continue
+            tr=row['tr']; cs=tr.findall(W+'tc')
+            assert old==0 and new==1 and len(cs)==2
+            restore_parent_rails(tr,1,grid)
+            width_cell(cs[-1],sum(grid[1+new:]),span=len(grid)-1-new)
+            changed.append(row['pid'])
+    assert seen==set(plans)
+    opening_rows=[]
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='QabliFitch': continue
+        rs=rows(t)
+        if not rs or rs[0]['pid']!='739A8753': continue
+        assert [x['pid'] for x in rs]==[
+            '739A8753','0A466062','48EC525D','2D208D8E',
+            '54E35D45','317E145B','4CDFBD4D','3E6E0F6F']
+        assert [x['depth'] for x in rs]==[0,0,0,0,0,0,1,0]
+        opening_rows.append(rs[6]['tr'])
+    assert len(opening_rows)==1
+    cs=opening_rows[0].findall(W+'tc')
+    assert edges(cs[0])==set() and edges(cs[1]) in ({'right'},{'right','bottom'})
+    assert edges(cs[2]) in (set(),{'bottom'}) and not txt(cs[1]).strip()
+    assert not any(n.get(PID) for n in cs[1].iter(W+'p'))
+    assert 'bottom' not in edges(cs[1]) or 'bottom' in edges(cs[2])
+    if 'bottom' not in edges(cs[1]):
+        borders(cs[1],{'right','bottom'})
+        if 'bottom' not in edges(cs[2]):
+            borders(cs[2],{'bottom'})
+        changed.append('4CDFBD4D')
+    return {'linear_reductio':'4719B28D','t7_first_common':'35A60E48','th3_opening':'4CDFBD4D','reconciled_rails':changed}
+
 def signature(root):
     return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 
@@ -418,8 +488,11 @@ def main():
         restored=strip_existing(root)
         repaired_numbers=canonicalize_number_cells(root)
         closed_reviewed_rails=close_reviewed_t2_branch_rails(root)
+        b58_profile=align_reviewed_qabli_t6_to_t8(root)
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
         report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'closed_reviewed_t2_rails':closed_reviewed_rails,'formatted':[],'skipped':[]}
+        if b58_profile is not None:
+            report['reviewed_t6_to_t8_scope']=b58_profile
         for t in q:
             pr=t.find(W+'tblPr');width=int(pr.find(W+'tblW').get(W+'w'))
             transform(t,width,report,0)
