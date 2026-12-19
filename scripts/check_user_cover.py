@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import apply_user_cover as cover
+from reviewed_qabli_fitch import check_reviewed_qabli_fitch
 
 W=cover.W
 WP=cover.WP
@@ -42,6 +43,7 @@ def main():
             if node is not None:
                 assert (node.text or "0").strip()=="0"
         assert len(list(root.iter(W+"sectPr")))>=2
+        reviewed_rails=check_reviewed_qabli_fitch(root)
 
     report={
         "status":"verified",
@@ -51,6 +53,8 @@ def main():
         "full_bleed_zero_margins":True,
         "cover_sha256":cover.EXPECTED_COVER_SHA256,
     }
+    if reviewed_rails is not None:
+        report["reviewed_qabli_fitch"]=reviewed_rails
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False))

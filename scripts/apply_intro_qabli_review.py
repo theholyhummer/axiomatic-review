@@ -6,6 +6,7 @@ from copy import copy
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as ET
+from reviewed_qabli_fitch import repair_reviewed_qabli_fitch
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
@@ -100,7 +101,8 @@ def apply(path, ledger):
             raise ValueError(f"Missing paragraphs {sorted(set(ledger) - seen)}")
         toc_changed = toc_heading is not None and sync_reviewed_toc_caption(
             root, toc_heading, ledger[REVIEWED_TOC_HEADING])
-        if not changed and not toc_changed:
+        geometry = repair_reviewed_qabli_fitch(root)
+        if not changed and not toc_changed and not (geometry and geometry["changed"]):
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")
         with ZipFile(tmp, "w") as out:
@@ -112,6 +114,8 @@ def apply(path, ledger):
         if out.testzip() is not None:
             raise ValueError("Word package failed CRC check")
     tmp.replace(path)
+    if geometry is not None:
+        print("Reviewed Qabli Fitch", json.dumps(geometry, ensure_ascii=False))
     return changed
 
 
