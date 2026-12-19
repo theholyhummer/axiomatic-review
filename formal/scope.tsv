@@ -1193,13 +1193,11 @@ WaslFasl.PreliminariesOneRankedSource.conservativity_in_every_context	2B368C17 0
 WaslFasl.PreliminariesOneRankedSource.erase_four_actual_sources	04636472 5439BF61 601E6D18	نشر الدلائل الأربعة عند تحقق شهاداتها
 WaslFasl.PreliminariesOneRankedSource.effect_division_recovery	71668562 0517E310 006E8401 2ACACDC4	ضم الفرعين مع الموجب المحفوظ
 WaslFasl.PreliminariesOneRankedSource.outside_effect_division_impossible	6E9817E0 71668562	رد الخارج عن الفصل
-WaslFasl.PreliminariesOneRankedSource.preservation_implies_ranked_certificates	2B368C17	استخراج شهادة النقلة من المحافظة
-WaslFasl.PreliminariesOneRankedSource.exact_contextual_preservation_criterion	2B368C17 012A874C	تكافؤ المحافظة وشهادات النقل
-WaslFasl.PreliminariesOneRankedSource.missing_rule_certificate_refutes_contextual_preservation	6C9BAC86 66A90820	تحقق الزيادة في سياق المقدمات
+WaslFasl.PreliminariesOneRankedSource.preservation_implies_ranked_certificates	66A90820	استخراج شهادة النقلة من المحافظة
+WaslFasl.PreliminariesOneRankedSource.exact_contextual_preservation_criterion	2B368C17 66A90820 7481FDDD 012A874C	تكافؤ المحافظة وشهادات النقل
+WaslFasl.PreliminariesOneRankedSource.missing_rule_certificate_refutes_contextual_preservation	6C9BAC86	تحقق الزيادة في سياق المقدمات
 WaslFasl.PreliminariesOneRankedSource.coverage_iff_material_after_refutations	498821E0 06887628	تكافؤ الاستيعاب والموجب تحت الرد
 WaslFasl.PreliminariesOneRankedSource.mere_negative_branch_does_not_establish_positive	06887628 3C297F99	امتناع استنتاج الموجب الاعتباطي من مجرد النفي
-WaslFasl.PreliminariesOneRankedSource.three_effect_leaves	57DE180A	حصر أوراق زيادة المضمون والقاعدة
-WaslFasl.PreliminariesOneRankedSource.no_outside_three_effect_leaves	57DE180A	رد الخارج عن أوراق الحصر
 WaslFasl.PreliminariesOneRankedSource.all_actual_sources_recover_original_basis	04636472 5439BF61 601E6D18	نشر الدلائل الأربعة إلى الأصول عند تحقق الشهادات
 WaslFasl.PreliminariesOneMaterialWitnesses.expanded_material_proof	33414861 08F4A7BB 230A9D7B 7CDB7084 04636472 35229A96 08C8512D 37BFAE9E	إثبات القوانين الثمانية المصورة دون افتراض صدقها
 WaslFasl.PreliminariesOneMaterialWitnesses.material_basis_sound	7C017890 5F7B2DB6 6C4D72A2	كل مادة في الأساس الصوري لها برهان
@@ -1728,3 +1726,4 @@ T4Witness.fails_at_present_resource	7CDB7084 3B2FDA00	تحقق الوصف الم
 T4Witness.necessary_condition_alone_does_not_identify_failure	46D1C876	انتفاء الحاصل المركب لا يثبت انتفاء شرط معيّن منه
 T4Witness.even_all_designated_conditions_need_not_locate_failure	46D1C876	قد تنتفي المادّة وتبقى الشروط المعيّنة ما لم يثبت أنها كافية
 T5CoverageCounterexample.partialRejectionDoesNotSuffice	768B9851	الحصر مع رد فرع واحد لا يعطي المادّة وبقاء فرع ثالث ممكن
+WaslFasl.QabliThreeExactRuleContext.closed_conservation_does_not_give_exact_local_conservation	66A90820	حفظ المبرهنات المغلقة لا يحفظ كل سياق محلّيّ

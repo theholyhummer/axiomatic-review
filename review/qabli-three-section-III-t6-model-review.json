@@ -1,0 +1,942 @@
+{
+  "farras": {
+    "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+    "labels": {
+      "0": "human",
+      "1": "ai"
+    },
+    "truncated": false,
+    "readings": [
+      {
+        "anchor": "57C82AE6",
+        "stage": "before",
+        "tokens": 6,
+        "sha256": "1b806fc29ecbd36e682855b27e4641b52c33f958abba131169cd51f558b41230",
+        "probabilities": [
+          0.01188760157674551,
+          0.9881123900413513
+        ]
+      },
+      {
+        "anchor": "57C82AE6",
+        "stage": "after",
+        "tokens": 6,
+        "sha256": "1b806fc29ecbd36e682855b27e4641b52c33f958abba131169cd51f558b41230",
+        "probabilities": [
+          0.01188760157674551,
+          0.9881123900413513
+        ]
+      },
+      {
+        "anchor": "35229A96",
+        "stage": "before",
+        "tokens": 61,
+        "sha256": "2bfdf929c93e84c59d28610247089138f0c9eab7901f4c0b6e43101dd74d8fe8",
+        "probabilities": [
+          9.022754238685593e-05,
+          0.9999097585678101
+        ]
+      },
+      {
+        "anchor": "35229A96",
+        "stage": "after",
+        "tokens": 61,
+        "sha256": "2bfdf929c93e84c59d28610247089138f0c9eab7901f4c0b6e43101dd74d8fe8",
+        "probabilities": [
+          9.022754238685593e-05,
+          0.9999097585678101
+        ]
+      },
+      {
+        "anchor": "0B914EF4",
+        "stage": "before",
+        "tokens": 9,
+        "sha256": "0ee758e5c9f9b8b149d45bb5fd9e9e509496b299a37300693f243d519a4160ae",
+        "probabilities": [
+          0.009343222714960575,
+          0.9906567335128784
+        ]
+      },
+      {
+        "anchor": "0B914EF4",
+        "stage": "after",
+        "tokens": 9,
+        "sha256": "0ee758e5c9f9b8b149d45bb5fd9e9e509496b299a37300693f243d519a4160ae",
+        "probabilities": [
+          0.009343222714960575,
+          0.9906567335128784
+        ]
+      },
+      {
+        "anchor": "visible-3",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "probabilities": [
+          0.7639865875244141,
+          0.23601344227790833
+        ]
+      },
+      {
+        "anchor": "visible-3",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "probabilities": [
+          0.7639865875244141,
+          0.23601344227790833
+        ]
+      },
+      {
+        "anchor": "608E8DAD",
+        "stage": "before",
+        "tokens": 49,
+        "sha256": "05fd80ff94172fe639629d9c9c3ba5874fe04f5bd54e8efa24ff34be6d831174",
+        "probabilities": [
+          0.8067024350166321,
+          0.19329753518104553
+        ]
+      },
+      {
+        "anchor": "608E8DAD",
+        "stage": "after",
+        "tokens": 86,
+        "sha256": "1810ac77f4eee729dbb25d2990b4417b2ec2c4c7d9f599b57caaabddff627365",
+        "probabilities": [
+          0.9711795449256897,
+          0.028820481151342392
+        ]
+      },
+      {
+        "anchor": "visible-5",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "537dcdbcaa60087c84a8eedd06b7b2e163f0b52af330ebabb15dd1cba9efe5bc",
+        "probabilities": [
+          0.6672060489654541,
+          0.3327939808368683
+        ]
+      },
+      {
+        "anchor": "visible-5",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "537dcdbcaa60087c84a8eedd06b7b2e163f0b52af330ebabb15dd1cba9efe5bc",
+        "probabilities": [
+          0.6672060489654541,
+          0.3327939808368683
+        ]
+      },
+      {
+        "anchor": "57DE180A",
+        "stage": "before",
+        "tokens": 124,
+        "sha256": "0bd780d1646c0a068512afd1f5319965631c94e5af09e5d7f4f1d066c73b333f",
+        "probabilities": [
+          9.415522799827158e-05,
+          0.9999058246612549
+        ]
+      },
+      {
+        "anchor": "57DE180A",
+        "stage": "after",
+        "tokens": 90,
+        "sha256": "3ffc104b90eb5ff03c50fe164e08a57fe24b5cae8d1b448816ed1e9cf0ccfaf2",
+        "probabilities": [
+          0.00410370621830225,
+          0.9958963394165039
+        ]
+      },
+      {
+        "anchor": "visible-7",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "probabilities": [
+          0.7296250462532043,
+          0.27037492394447327
+        ]
+      },
+      {
+        "anchor": "visible-7",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "probabilities": [
+          0.7296250462532043,
+          0.27037492394447327
+        ]
+      },
+      {
+        "anchor": "7E4D0A93",
+        "stage": "before",
+        "tokens": 27,
+        "sha256": "66ec4c6cba52641a95d507a0213b05d4492b4e8894e641f3e701620a303a4b71",
+        "probabilities": [
+          9.513981058262289e-05,
+          0.9999048709869385
+        ]
+      },
+      {
+        "anchor": "7E4D0A93",
+        "stage": "after",
+        "tokens": 94,
+        "sha256": "bcaede8ddec7c0bd82d70a1a420e33f2b533c1e2b1a2c1b90663808c61d72391",
+        "probabilities": [
+          0.00027828500606119633,
+          0.9997217059135437
+        ]
+      },
+      {
+        "anchor": "visible-9",
+        "stage": "before",
+        "tokens": 4,
+        "sha256": "17cd7f45b26f7804dfb39803d6b05581f92458f963d6bbafdb39992deef59219",
+        "probabilities": [
+          0.11882674694061279,
+          0.8811732530593872
+        ]
+      },
+      {
+        "anchor": "visible-9",
+        "stage": "after",
+        "tokens": 4,
+        "sha256": "17cd7f45b26f7804dfb39803d6b05581f92458f963d6bbafdb39992deef59219",
+        "probabilities": [
+          0.11882674694061279,
+          0.8811732530593872
+        ]
+      },
+      {
+        "anchor": "6C9BAC86",
+        "stage": "before",
+        "tokens": 81,
+        "sha256": "9ceb3f62c8e18e9ba5374e271c2fc46ffa99c9061414bbc66903c77ff9338ccb",
+        "probabilities": [
+          0.05791342630982399,
+          0.9420865178108215
+        ]
+      },
+      {
+        "anchor": "6C9BAC86",
+        "stage": "after",
+        "tokens": 125,
+        "sha256": "e36a8064451d1d8fe52751b4abc5246ec86f245e4797753df5010d7e434239b7",
+        "probabilities": [
+          0.0005621599266305566,
+          0.9994378685951233
+        ]
+      },
+      {
+        "anchor": "visible-11",
+        "stage": "before",
+        "tokens": 4,
+        "sha256": "398ca650b279b1d9d698b931592b4154cb769e7967fa799a8370cca28b75083a",
+        "probabilities": [
+          0.24721162021160126,
+          0.7527884244918823
+        ]
+      },
+      {
+        "anchor": "visible-11",
+        "stage": "after",
+        "tokens": 4,
+        "sha256": "398ca650b279b1d9d698b931592b4154cb769e7967fa799a8370cca28b75083a",
+        "probabilities": [
+          0.24721162021160126,
+          0.7527884244918823
+        ]
+      },
+      {
+        "anchor": "2B368C17",
+        "stage": "before",
+        "tokens": 239,
+        "sha256": "c5094bec72727e91f8ebc41a5e51d3c5fab009da9a4ded748f9b40f58dc63448",
+        "probabilities": [
+          9.24299456528388e-05,
+          0.9999076128005981
+        ]
+      },
+      {
+        "anchor": "2B368C17",
+        "stage": "after",
+        "tokens": 225,
+        "sha256": "5079cfbe37be1755586046833e677b37c9518b34f7fda4de735f824eaf4dd0b0",
+        "probabilities": [
+          0.9481540322303772,
+          0.05184592306613922
+        ]
+      },
+      {
+        "anchor": "visible-13",
+        "stage": "before",
+        "tokens": 4,
+        "sha256": "54083d9d008e2365cc7cdc21b6ed6eead5283a7d72a9cbb4737b703bcb00a850",
+        "probabilities": [
+          0.028658952564001083,
+          0.9713410139083862
+        ]
+      },
+      {
+        "anchor": "visible-13",
+        "stage": "after",
+        "tokens": 4,
+        "sha256": "54083d9d008e2365cc7cdc21b6ed6eead5283a7d72a9cbb4737b703bcb00a850",
+        "probabilities": [
+          0.028658952564001083,
+          0.9713410139083862
+        ]
+      },
+      {
+        "anchor": "66A90820",
+        "stage": "before",
+        "tokens": 67,
+        "sha256": "e0bd3e35a4faf7c3af166b127e63919b87709edabcb24a0c83d033d9fb185f33",
+        "probabilities": [
+          0.00029642615118063986,
+          0.999703586101532
+        ]
+      },
+      {
+        "anchor": "66A90820",
+        "stage": "after",
+        "tokens": 110,
+        "sha256": "b3b32d1bf76a069d76936ebaee00ffb3b781918f87e2274783ddd9bce75b4a5f",
+        "probabilities": [
+          0.6208370327949524,
+          0.3791629374027252
+        ]
+      },
+      {
+        "anchor": "visible-15",
+        "stage": "before",
+        "tokens": 4,
+        "sha256": "015ef630ee9b1bdd7ebfd511f0546d3b143af54ca74a665ba21c7067f9d89013",
+        "probabilities": [
+          0.09221924841403961,
+          0.9077807664871216
+        ]
+      },
+      {
+        "anchor": "visible-15",
+        "stage": "after",
+        "tokens": 4,
+        "sha256": "015ef630ee9b1bdd7ebfd511f0546d3b143af54ca74a665ba21c7067f9d89013",
+        "probabilities": [
+          0.09221924841403961,
+          0.9077807664871216
+        ]
+      },
+      {
+        "anchor": "7DA98F2F",
+        "stage": "before",
+        "tokens": 53,
+        "sha256": "f235684ad605224ce143f9e0881f9b140665c811a24b24781b2be4c1f504a4eb",
+        "probabilities": [
+          0.0001351648534182459,
+          0.9998648166656494
+        ]
+      },
+      {
+        "anchor": "7DA98F2F",
+        "stage": "after",
+        "tokens": 88,
+        "sha256": "d101e3b89c3a60bd6351812ccd8be744505d60f5908367eefece99c78f53bbdc",
+        "probabilities": [
+          0.00032355214352719486,
+          0.9996764659881592
+        ]
+      },
+      {
+        "anchor": "visible-17",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "probabilities": [
+          0.7790883183479309,
+          0.22091171145439148
+        ]
+      },
+      {
+        "anchor": "visible-17",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "probabilities": [
+          0.7790883183479309,
+          0.22091171145439148
+        ]
+      },
+      {
+        "anchor": "6CE6FCED",
+        "stage": "before",
+        "tokens": 18,
+        "sha256": "9b0cf1d62513251174c271dc508724b78ac451b3629e12be70c7245de88d70d6",
+        "probabilities": [
+          0.0004819254681933671,
+          0.9995180368423462
+        ]
+      },
+      {
+        "anchor": "6CE6FCED",
+        "stage": "after",
+        "tokens": 36,
+        "sha256": "8ebbe8a81a6a28d5eeb6d889dc8669627c02b678adbbccc3ff08d0a3623887f4",
+        "probabilities": [
+          0.0002303524815943092,
+          0.9997696280479431
+        ]
+      },
+      {
+        "anchor": "visible-19",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "probabilities": [
+          0.7731238603591919,
+          0.2268761694431305
+        ]
+      },
+      {
+        "anchor": "visible-19",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "probabilities": [
+          0.7731238603591919,
+          0.2268761694431305
+        ]
+      },
+      {
+        "anchor": "7481FDDD",
+        "stage": "before",
+        "tokens": 18,
+        "sha256": "56ec0d674a2d00e5269b64ce61278b834dc3d37f994ab1fbced94515d6f043fe",
+        "probabilities": [
+          0.0009829772170633078,
+          0.9990170001983643
+        ]
+      },
+      {
+        "anchor": "7481FDDD",
+        "stage": "after",
+        "tokens": 83,
+        "sha256": "cb149ccb3309d7a3f7c739d97578159306e567957f59a0d2497aeb27e9c95b36",
+        "probabilities": [
+          0.9869106411933899,
+          0.01308939978480339
+        ]
+      },
+      {
+        "anchor": "76EB0BA1",
+        "stage": "after",
+        "tokens": 103,
+        "sha256": "92c078d034c7c77857bf5b7673dd2aacff24f862372ff7731d080cb201498bbb",
+        "probabilities": [
+          0.002019788371399045,
+          0.9979801774024963
+        ]
+      },
+      {
+        "anchor": "76EB0BA2",
+        "stage": "after",
+        "tokens": 107,
+        "sha256": "5c73571fa2025c06169ee2cf17eceefe3f97a2c7e59c979eebc3046688dfb095",
+        "probabilities": [
+          9.289303852710873e-05,
+          0.9999071359634399
+        ]
+      },
+      {
+        "anchor": "76EB0BA3",
+        "stage": "after",
+        "tokens": 106,
+        "sha256": "a3205af57beaa0f3f016f83f8cf6d0a5263ab73250b0505658817edacb6ec479",
+        "probabilities": [
+          0.00015137788432184607,
+          0.9998486042022705
+        ]
+      },
+      {
+        "anchor": "76EB0BA4",
+        "stage": "after",
+        "tokens": 113,
+        "sha256": "12c94691c9275daac17ba87552fd20d25143f7de728dadf3e370ea27e29874be",
+        "probabilities": [
+          0.386669397354126,
+          0.6133305430412292
+        ]
+      }
+    ]
+  },
+  "arabert": {
+    "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+    "labels": {
+      "0": "Human-written",
+      "1": "AI-generated"
+    },
+    "truncated": false,
+    "readings": [
+      {
+        "anchor": "57C82AE6",
+        "stage": "before",
+        "tokens": 6,
+        "sha256": "1b806fc29ecbd36e682855b27e4641b52c33f958abba131169cd51f558b41230",
+        "probabilities": [
+          0.21565215289592743,
+          0.7843478322029114
+        ]
+      },
+      {
+        "anchor": "57C82AE6",
+        "stage": "after",
+        "tokens": 6,
+        "sha256": "1b806fc29ecbd36e682855b27e4641b52c33f958abba131169cd51f558b41230",
+        "probabilities": [
+          0.21565215289592743,
+          0.7843478322029114
+        ]
+      },
+      {
+        "anchor": "35229A96",
+        "stage": "before",
+        "tokens": 46,
+        "sha256": "2bfdf929c93e84c59d28610247089138f0c9eab7901f4c0b6e43101dd74d8fe8",
+        "probabilities": [
+          0.08495674282312393,
+          0.915043294429779
+        ]
+      },
+      {
+        "anchor": "35229A96",
+        "stage": "after",
+        "tokens": 46,
+        "sha256": "2bfdf929c93e84c59d28610247089138f0c9eab7901f4c0b6e43101dd74d8fe8",
+        "probabilities": [
+          0.08495674282312393,
+          0.915043294429779
+        ]
+      },
+      {
+        "anchor": "0B914EF4",
+        "stage": "before",
+        "tokens": 8,
+        "sha256": "0ee758e5c9f9b8b149d45bb5fd9e9e509496b299a37300693f243d519a4160ae",
+        "probabilities": [
+          0.2702012062072754,
+          0.7297987937927246
+        ]
+      },
+      {
+        "anchor": "0B914EF4",
+        "stage": "after",
+        "tokens": 8,
+        "sha256": "0ee758e5c9f9b8b149d45bb5fd9e9e509496b299a37300693f243d519a4160ae",
+        "probabilities": [
+          0.2702012062072754,
+          0.7297987937927246
+        ]
+      },
+      {
+        "anchor": "visible-3",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "probabilities": [
+          0.3577750027179718,
+          0.6422249674797058
+        ]
+      },
+      {
+        "anchor": "visible-3",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "probabilities": [
+          0.3577750027179718,
+          0.6422249674797058
+        ]
+      },
+      {
+        "anchor": "608E8DAD",
+        "stage": "before",
+        "tokens": 42,
+        "sha256": "05fd80ff94172fe639629d9c9c3ba5874fe04f5bd54e8efa24ff34be6d831174",
+        "probabilities": [
+          0.011432853527367115,
+          0.9885671138763428
+        ]
+      },
+      {
+        "anchor": "608E8DAD",
+        "stage": "after",
+        "tokens": 53,
+        "sha256": "1810ac77f4eee729dbb25d2990b4417b2ec2c4c7d9f599b57caaabddff627365",
+        "probabilities": [
+          0.027261676266789436,
+          0.9727382659912109
+        ]
+      },
+      {
+        "anchor": "visible-5",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "537dcdbcaa60087c84a8eedd06b7b2e163f0b52af330ebabb15dd1cba9efe5bc",
+        "probabilities": [
+          0.6717907786369324,
+          0.32820919156074524
+        ]
+      },
+      {
+        "anchor": "visible-5",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "537dcdbcaa60087c84a8eedd06b7b2e163f0b52af330ebabb15dd1cba9efe5bc",
+        "probabilities": [
+          0.6717907786369324,
+          0.32820919156074524
+        ]
+      },
+      {
+        "anchor": "57DE180A",
+        "stage": "before",
+        "tokens": 104,
+        "sha256": "0bd780d1646c0a068512afd1f5319965631c94e5af09e5d7f4f1d066c73b333f",
+        "probabilities": [
+          0.2159825563430786,
+          0.7840174436569214
+        ]
+      },
+      {
+        "anchor": "57DE180A",
+        "stage": "after",
+        "tokens": 57,
+        "sha256": "3ffc104b90eb5ff03c50fe164e08a57fe24b5cae8d1b448816ed1e9cf0ccfaf2",
+        "probabilities": [
+          0.04660675674676895,
+          0.953393280506134
+        ]
+      },
+      {
+        "anchor": "visible-7",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "probabilities": [
+          0.30825549364089966,
+          0.6917444467544556
+        ]
+      },
+      {
+        "anchor": "visible-7",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "probabilities": [
+          0.30825549364089966,
+          0.6917444467544556
+        ]
+      },
+      {
+        "anchor": "7E4D0A93",
+        "stage": "before",
+        "tokens": 20,
+        "sha256": "66ec4c6cba52641a95d507a0213b05d4492b4e8894e641f3e701620a303a4b71",
+        "probabilities": [
+          0.005730167962610722,
+          0.994269847869873
+        ]
+      },
+      {
+        "anchor": "7E4D0A93",
+        "stage": "after",
+        "tokens": 63,
+        "sha256": "bcaede8ddec7c0bd82d70a1a420e33f2b533c1e2b1a2c1b90663808c61d72391",
+        "probabilities": [
+          0.057475630193948746,
+          0.9425243139266968
+        ]
+      },
+      {
+        "anchor": "visible-9",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "17cd7f45b26f7804dfb39803d6b05581f92458f963d6bbafdb39992deef59219",
+        "probabilities": [
+          0.6462646126747131,
+          0.35373544692993164
+        ]
+      },
+      {
+        "anchor": "visible-9",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "17cd7f45b26f7804dfb39803d6b05581f92458f963d6bbafdb39992deef59219",
+        "probabilities": [
+          0.6462646126747131,
+          0.35373544692993164
+        ]
+      },
+      {
+        "anchor": "6C9BAC86",
+        "stage": "before",
+        "tokens": 63,
+        "sha256": "9ceb3f62c8e18e9ba5374e271c2fc46ffa99c9061414bbc66903c77ff9338ccb",
+        "probabilities": [
+          0.017158107832074165,
+          0.9828419089317322
+        ]
+      },
+      {
+        "anchor": "6C9BAC86",
+        "stage": "after",
+        "tokens": 71,
+        "sha256": "e36a8064451d1d8fe52751b4abc5246ec86f245e4797753df5010d7e434239b7",
+        "probabilities": [
+          0.009829048998653889,
+          0.9901710152626038
+        ]
+      },
+      {
+        "anchor": "visible-11",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "398ca650b279b1d9d698b931592b4154cb769e7967fa799a8370cca28b75083a",
+        "probabilities": [
+          0.5830963850021362,
+          0.41690364480018616
+        ]
+      },
+      {
+        "anchor": "visible-11",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "398ca650b279b1d9d698b931592b4154cb769e7967fa799a8370cca28b75083a",
+        "probabilities": [
+          0.5830963850021362,
+          0.41690364480018616
+        ]
+      },
+      {
+        "anchor": "2B368C17",
+        "stage": "before",
+        "tokens": 192,
+        "sha256": "c5094bec72727e91f8ebc41a5e51d3c5fab009da9a4ded748f9b40f58dc63448",
+        "probabilities": [
+          0.6143749356269836,
+          0.3856250047683716
+        ]
+      },
+      {
+        "anchor": "2B368C17",
+        "stage": "after",
+        "tokens": 140,
+        "sha256": "5079cfbe37be1755586046833e677b37c9518b34f7fda4de735f824eaf4dd0b0",
+        "probabilities": [
+          0.0676739364862442,
+          0.9323261380195618
+        ]
+      },
+      {
+        "anchor": "visible-13",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "54083d9d008e2365cc7cdc21b6ed6eead5283a7d72a9cbb4737b703bcb00a850",
+        "probabilities": [
+          0.6642067432403564,
+          0.3357933461666107
+        ]
+      },
+      {
+        "anchor": "visible-13",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "54083d9d008e2365cc7cdc21b6ed6eead5283a7d72a9cbb4737b703bcb00a850",
+        "probabilities": [
+          0.6642067432403564,
+          0.3357933461666107
+        ]
+      },
+      {
+        "anchor": "66A90820",
+        "stage": "before",
+        "tokens": 53,
+        "sha256": "e0bd3e35a4faf7c3af166b127e63919b87709edabcb24a0c83d033d9fb185f33",
+        "probabilities": [
+          0.04270835593342781,
+          0.9572916626930237
+        ]
+      },
+      {
+        "anchor": "66A90820",
+        "stage": "after",
+        "tokens": 71,
+        "sha256": "b3b32d1bf76a069d76936ebaee00ffb3b781918f87e2274783ddd9bce75b4a5f",
+        "probabilities": [
+          0.030154524371027946,
+          0.9698455333709717
+        ]
+      },
+      {
+        "anchor": "visible-15",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "015ef630ee9b1bdd7ebfd511f0546d3b143af54ca74a665ba21c7067f9d89013",
+        "probabilities": [
+          0.5475823879241943,
+          0.45241764187812805
+        ]
+      },
+      {
+        "anchor": "visible-15",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "015ef630ee9b1bdd7ebfd511f0546d3b143af54ca74a665ba21c7067f9d89013",
+        "probabilities": [
+          0.5475823879241943,
+          0.45241764187812805
+        ]
+      },
+      {
+        "anchor": "7DA98F2F",
+        "stage": "before",
+        "tokens": 45,
+        "sha256": "f235684ad605224ce143f9e0881f9b140665c811a24b24781b2be4c1f504a4eb",
+        "probabilities": [
+          0.11718181520700455,
+          0.8828181624412537
+        ]
+      },
+      {
+        "anchor": "7DA98F2F",
+        "stage": "after",
+        "tokens": 58,
+        "sha256": "d101e3b89c3a60bd6351812ccd8be744505d60f5908367eefece99c78f53bbdc",
+        "probabilities": [
+          0.061484355479478836,
+          0.9385156631469727
+        ]
+      },
+      {
+        "anchor": "visible-17",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "probabilities": [
+          0.2386884242296219,
+          0.7613115906715393
+        ]
+      },
+      {
+        "anchor": "visible-17",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "probabilities": [
+          0.2386884242296219,
+          0.7613115906715393
+        ]
+      },
+      {
+        "anchor": "6CE6FCED",
+        "stage": "before",
+        "tokens": 15,
+        "sha256": "9b0cf1d62513251174c271dc508724b78ac451b3629e12be70c7245de88d70d6",
+        "probabilities": [
+          0.009074779227375984,
+          0.9909251928329468
+        ]
+      },
+      {
+        "anchor": "6CE6FCED",
+        "stage": "after",
+        "tokens": 28,
+        "sha256": "8ebbe8a81a6a28d5eeb6d889dc8669627c02b678adbbccc3ff08d0a3623887f4",
+        "probabilities": [
+          0.0400562509894371,
+          0.9599437713623047
+        ]
+      },
+      {
+        "anchor": "visible-19",
+        "stage": "before",
+        "tokens": 3,
+        "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "probabilities": [
+          0.2434542030096054,
+          0.7565457224845886
+        ]
+      },
+      {
+        "anchor": "visible-19",
+        "stage": "after",
+        "tokens": 3,
+        "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "probabilities": [
+          0.2434542030096054,
+          0.7565457224845886
+        ]
+      },
+      {
+        "anchor": "7481FDDD",
+        "stage": "before",
+        "tokens": 15,
+        "sha256": "56ec0d674a2d00e5269b64ce61278b834dc3d37f994ab1fbced94515d6f043fe",
+        "probabilities": [
+          0.006723861210048199,
+          0.9932761192321777
+        ]
+      },
+      {
+        "anchor": "7481FDDD",
+        "stage": "after",
+        "tokens": 57,
+        "sha256": "cb149ccb3309d7a3f7c739d97578159306e567957f59a0d2497aeb27e9c95b36",
+        "probabilities": [
+          0.021843208000063896,
+          0.9781568050384521
+        ]
+      },
+      {
+        "anchor": "76EB0BA1",
+        "stage": "after",
+        "tokens": 65,
+        "sha256": "92c078d034c7c77857bf5b7673dd2aacff24f862372ff7731d080cb201498bbb",
+        "probabilities": [
+          0.12319940328598022,
+          0.8768005967140198
+        ]
+      },
+      {
+        "anchor": "76EB0BA2",
+        "stage": "after",
+        "tokens": 67,
+        "sha256": "5c73571fa2025c06169ee2cf17eceefe3f97a2c7e59c979eebc3046688dfb095",
+        "probabilities": [
+          0.020398559048771858,
+          0.9796013832092285
+        ]
+      },
+      {
+        "anchor": "76EB0BA3",
+        "stage": "after",
+        "tokens": 66,
+        "sha256": "a3205af57beaa0f3f016f83f8cf6d0a5263ab73250b0505658817edacb6ec479",
+        "probabilities": [
+          0.09879296272993088,
+          0.9012070298194885
+        ]
+      },
+      {
+        "anchor": "76EB0BA4",
+        "stage": "after",
+        "tokens": 64,
+        "sha256": "12c94691c9275daac17ba87552fd20d25143f7de728dadf3e370ea27e29874be",
+        "probabilities": [
+          0.03554597496986389,
+          0.9644540548324585
+        ]
+      }
+    ]
+  }
+}

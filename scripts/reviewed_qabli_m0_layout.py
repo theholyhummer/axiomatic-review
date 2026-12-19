@@ -63,6 +63,7 @@ def prepare(root):
     align_t3(root)
     align_t4(root)
     align_t5(root)
+    align_t6(root)
     by = state(root)
     if by is None:
         return False
@@ -118,6 +119,7 @@ def verify(root):
     check_t3(root)
     check_t4(root)
     check_t5(root)
+    check_t6(root)
     by = state(root)
     if by is None:
         return None
@@ -300,10 +302,10 @@ def check_t4(root):
 
 
 def published_section_three_linears(root):
-    """Protect the exact published T3/T4/T5 native carriers on replay."""
+    """Protect the exact published T3/T4/T5/T6 native carriers on replay."""
     ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
     result = set()
-    for current, verify_one in ((t3_rows(root,ledger),check_t3),(t4_rows(root),check_t4),(t5_rows(root),check_t5)):
+    for current, verify_one in ((t3_rows(root,ledger),check_t3),(t4_rows(root),check_t4),(t5_rows(root),check_t5),(t6_rows(root),check_t6)):
         if current is None or not current[1]:
             continue
         verify_one(root)
@@ -369,6 +371,58 @@ def check_t5(root):
         return
     assert tuple((r['depth'],r['opening']) for r in state[0])==T5_LINEAR
     for r,(depth,opening) in zip(state[0],T5_LINEAR,strict=True):
+        cs = r['tr'].findall(W+'tc')
+        assert edges(cs[0])==set()
+        assert edges(cs[-1])==({'bottom'} if opening else set())
+        assert [edges(c) for c in cs[1:-1]]==([{'right','bottom'} if opening else {'right'}] if depth else [])
+        pr = cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==str(9706-175*depth)
+        sp = pr.find(W+'gridSpan')
+        assert (1 if sp is None else int(sp.get(W+'val')))==2-depth
+
+
+# T6* has one temporary counterassumption; step 8 discharges it.
+T6_STEPS = ('608E8DAD', '57DE180A', '7E4D0A93', '6C9BAC86', '2B368C17', '66A90820', '7DA98F2F', '6CE6FCED', '7481FDDD')
+T6_GRID = (760,175,9531)
+T6_LINEAR = ((1,True),)+((1,False),)*6+((0,False),)*2
+
+def t6_rows(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    active = set(T6_STEPS) & set(ledger)
+    if not active:
+        return None
+    assert active == set(T6_STEPS), 'incomplete T6 proof approval'
+    anchor, = [p for p in root.iter(W+'p') if p.get(PID)==T6_STEPS[0]]
+    t = next(anchor.iterancestors(W+'tbl'))
+    assert cap(t)=='QabliFitch' and t.getparent().tag==W+'body'
+    assert tuple(int(n.get(W+'w')) for n in t.find(W+'tblGrid'))==T6_GRID
+    assert not any(cap(n)=='QabliExhaustiveDivision' for n in t.iter(W+'tbl'))
+    rs = rows(t)
+    assert tuple(x['pid'] for x in rs)==T6_STEPS
+    assert tuple(x['n'] for x in rs)==tuple(range(1,10))
+    by = {p.get(PID):p for p in t.iter(W+'p') if p.get(PID)}
+    version = [all([n.text or '' for n in by[k].iter(W+'t')]==ledger[k][v]
+                   for k in T6_STEPS) for v in ('before','after')]
+    assert sum(version)==1, 'mixed or unknown T6 proof text'
+    return rs, version[1]
+
+
+def align_t6(root):
+    state = t6_rows(root)
+    if not state or not state[1]:
+        return
+    first = state[0][0]['tr'].findall(W+'tc')
+    assert edges(first[1]) in ({'right'}, {'right','bottom'})
+    borders(first[1],{'right','bottom'})
+    check_t6(root)
+
+
+def check_t6(root):
+    state = t6_rows(root)
+    if not state or not state[1]:
+        return
+    assert tuple((r['depth'],r['opening']) for r in state[0])==T6_LINEAR
+    for r,(depth,opening) in zip(state[0],T6_LINEAR,strict=True):
         cs = r['tr'].findall(W+'tc')
         assert edges(cs[0])==set()
         assert edges(cs[-1])==({'bottom'} if opening else set())
