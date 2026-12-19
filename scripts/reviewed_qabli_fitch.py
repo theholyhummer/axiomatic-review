@@ -1893,6 +1893,83 @@ def _b73_theorem_scopes(root, ledger_path, repair=False):
     return changes
 
 
+B74_PROOFS = (
+    ("073B33AD","053A1831","20BEC6F3",
+     ("51E32621","123A8F44","6B96DDEC","15CC85BF",
+      "6233B026","73F991BF","48593476","213E783F")),
+)
+
+
+def _b74_theorem_scopes(root, ledger_path, repair=False):
+    approved = json.loads(Path(ledger_path).read_text(encoding="utf-8"))["paragraphs"]
+    wanted = {k for *_, keys in B74_PROOFS for k in keys}
+    if not wanted & approved.keys():
+        return None
+    require(wanted <= approved.keys(), "B74 partial ordered native scope")
+    targets = wanted | {k for h, s, r, _ in B74_PROOFS for k in (h, s, r)}
+    by = {}
+    for p in root.iter(W + "p"):
+        key = p.get(PID)
+        if key in targets:
+            require(key not in by, ("B74 repeated paragraph anchor", key))
+            by[key] = p
+    require(by.keys() == targets and all(text_runs(by[k]) == approved[k]["after"] for k in wanted),
+            "B74 geometry is limited to exact approved prose")
+    changes = []
+    for head, statement, rubric, keys in B74_PROOFS:
+        rows = [next(by[k].iterancestors(W + "tr")) for k in keys]
+        parent = next(rows[0].iterancestors(W + "tbl"))
+        require(parent.getparent().tag == W + "body"
+                and only(only(parent, W + "tblPr"), W + "tblCaption").get(W + "val") == "QabliFitch"
+                and tuple(n.get(W + "w") for n in only(parent, W + "tblGrid")) == ("760", "175", "9531")
+                and parent.findall(W + "tr") == rows
+                and tuple(n.get(PID) for n in parent.iter(W + "p") if n.get(PID)) == keys,
+                ("B74 carrier, order, or grid changed", head))
+        for i, row in enumerate(rows):
+            cells = row.findall(W + "tc")
+            require(len(cells) == (3 if i < len(rows) - 2 else 2),
+                    ("B74 discharge moved", keys[i]))
+            proof = cells[-1]
+            target = "9531" if i < len(rows) - 2 else "9706"
+            require(only(only(proof, W + "tcPr"), W + "tcW").get(W + "w") == target,
+                    ("B74 line width drift", keys[i]))
+            if i >= len(rows) - 2:
+                require(only(only(proof, W + "tcPr"), W + "gridSpan").get(W + "val") == "2",
+                        ("B74 discharged rows not full-width", keys[i]))
+                continue
+            rail = cells[1]
+            require(not "".join(text_runs(rail)).strip()
+                    and not any(p.get(PID) for p in rail.iter(W + "p")),
+                    ("B74 rail not empty", keys[i]))
+            if i == 0:
+                stroke, under = edge_node(rail, "bottom"), edge_node(proof, "bottom")
+                require(under.get(W + "val") == "single",
+                        ("B74 opening body missing stroke", keys[0]))
+                if stroke.attrib != under.attrib:
+                    require(repair and visible_edges(rail) == {"right"},
+                            ("B74 detached assumption opening", keys[0]))
+                    stroke.attrib.clear()
+                    stroke.attrib.update(under.attrib)
+                    changes.append(keys[0])
+                require(visible_edges(rail) == {"right", "bottom"},
+                        ("B74 malformed joined opening", keys[0]))
+            else:
+                require(visible_edges(rail) == {"right"},
+                        ("B74 open scope interrupted", keys[i]))
+        for key in (head, statement, rubric):
+            props = only(by[key], W + "pPr")
+            keep = props.findall(W + "keepNext")
+            if not keep:
+                require(repair, ("B74 heading not kept with proof", key))
+                index = 1 if len(props) and props[0].tag == W + "pStyle" else 0
+                props.insert(index, props.makeelement(W + "keepNext", {W + "val": "1"}))
+                changes.append(key)
+            else:
+                require(len(keep) == 1 and not len(keep[0]) and keep[0].get(W + "val", "1") == "1",
+                        ("B74 heading pagination shifted", key))
+    return changes
+
+
 def published_linear_qabli_carriers(root, ledger_path=LEDGER):
     """Keep reviewed carriers whose extra native rail is absent in preclassic."""
     # The legacy state has two cells at these exact closure anchors. Only
@@ -1982,10 +2059,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     changed_b71 = _b71_theorem_scopes(root, ledger_path, repair=True) or []
     changed_b72 = _b72_theorem_scopes(root, ledger_path, repair=True) or []
     changed_b73 = _b73_theorem_scopes(root, ledger_path, repair=True) or []
+    changed_b74 = _b74_theorem_scopes(root, ledger_path, repair=True) or []
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69 + changed_b70 + changed_b71 + changed_b72 + changed_b73}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69 + changed_b70 + changed_b71 + changed_b72 + changed_b73 + changed_b74}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -2057,4 +2135,7 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     if _b73_theorem_scopes(root, ledger_path) is not None:
         active.append("B73-M19--M21")
         ids.extend(k for *_, steps in B73_PROOFS for k in steps)
+    if _b74_theorem_scopes(root, ledger_path) is not None:
+        active.append("B74-M22")
+        ids.extend(k for *_, steps in B74_PROOFS for k in steps)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
