@@ -25,6 +25,60 @@ def caption(t):
 def has_protected_division_geometry(t):
     return any(caption(x) in PROTECTED_DIVISION_CAPTIONS for x in t.iter(W+"tbl"))
 
+# Only the individually reviewed silence-objection groups. Do not exempt
+# arbitrary EarlyFitchContinuous tables from the historical restoration.
+AT_REVIEWED_GROUPS={"6E4BDD07", "485417F9", "2D3B4090"}
+
+def reviewed_at_fitch_geometry(root):
+    manifest=Path(__file__).resolve().parents[1]/"review/early-fitch-repair.json"
+    groups=[g for g in json.loads(manifest.read_text(encoding="utf-8"))["groups"]
+            if g["first"] in AT_REVIEWED_GROUPS]
+    allowed={}
+    for g in groups:
+        run=[]
+        for k,n in g["steps"]:
+            active=[(lo,hi) for lo,hi in g["intervals"] if lo<=n<hi]
+            if active:
+                run.append((k,len(active),any(lo==n for lo,_ in active)))
+            elif run:
+                allowed[tuple(x[0] for x in run)]=run
+                run=[]
+        if run:
+            allowed[tuple(x[0] for x in run)]=run
+    recognized=set()
+    body=root.find(W+"body")
+    for t in body.findall(W+"tbl"):
+        if caption(t)!="EarlyFitchContinuous" or pid_sig(t) not in allowed:
+            continue
+        shape=allowed[pid_sig(t)]
+        rows=t.findall(W+"tr")
+        if len(rows)!=len(shape) or len(list(t.iter(W+"tbl")))!=1:
+            continue
+        def row_matches(tr,s):
+            k,depth,opening=s
+            cs=tr.findall(W+"tc")
+            if len(cs)!=depth+1 or pid_sig(cs[-1])!=(k,):
+                return False
+            # A rail cell is structural only; the proof payload lives in its
+            # identified paragraph in the final cell.
+            if any((x.text or "").strip() for c in cs[:-1] for x in c.iter(W+"t")):
+                return False
+            if any((x.text or "").strip() for p in cs[-1].iter(W+"p")
+                   if not p.get(W14+"paraId") for x in p.iter(W+"t")):
+                return False
+            for j,c in enumerate(cs):
+                borders=c.find(W+"tcPr/"+W+"tcBorders")
+                actual={E.QName(x).localname for x in borders
+                        if x.get(W+"val") not in ("none","nil")} if borders is not None else set()
+                expected=({"right"} if j<depth else set())|({"bottom"} if opening and j>=depth-1 else set())
+                if actual!=expected:
+                    return False
+            return True
+        if all(row_matches(tr,shape_row) for tr,shape_row in zip(rows,shape)):
+            recognized.add(t)
+    return recognized
+
+
 def sig(t):
     return tuple("".join(x.text or "" for x in tc.iter(W+"t")).strip() for tc in t.iter(W+"tc"))
 
@@ -184,7 +238,10 @@ def main():
                 pidset_pool[frozenset(ps)].append(t)
         used=set();restored=0;exact=0;identity=0;protected_geometry=0;unmatched_current=[]
         current_tables=list(cr.iter(W+"tbl"))
-        protected_current_tables=[t for t in current_tables if has_protected_division_geometry(t)]
+        reviewed_at_tables=reviewed_at_fitch_geometry(cr)
+        def protected(t):
+            return t in reviewed_at_tables or has_protected_division_geometry(t)
+        protected_current_tables=[t for t in current_tables if protected(t)]
         protected_current_maps=[(t,set(pid_sig(t)),pid_text_map(t)) for t in protected_current_tables]
         # Capture the current logical paragraph order before any restoration.
         # A q24 proof may legitimately split one historical linear Fitch table
@@ -204,7 +261,7 @@ def main():
                 "order":current_order,
                 "top":top,
                 "direct":top.tag==W+"p",
-                "protected":top.tag==W+"tbl" and has_protected_division_geometry(top),
+                "protected":top.tag==W+"tbl" and protected(top),
                 "text":"".join(x.text or "" for x in p.iter(W+"t")).strip(),
             }
             if k in current_pid_locations:
@@ -214,7 +271,7 @@ def main():
             current_order+=1
         assert not current_pid_duplicates,sorted(current_pid_duplicates)
         for t in current_tables:
-            if has_protected_division_geometry(t):
+            if protected(t):
                 ps=pid_sig(t)
                 candidates=[x for x in pid_pool.get(ps,[]) if id(x) not in used] if ps else []
                 if not candidates and ps:
@@ -374,6 +431,7 @@ def main():
             "excluded_table_para_ids":[list(pid_sig(t)) for t in excluded],
             "unmatched_current_tables_preserved":len(unmatched_current),
             "body_geometry":"preclassic","sha256":hashlib.sha256(a.output.read_bytes()).hexdigest()}
+    report["reviewed_silence_fitch_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_at_tables]
     report["intro_qabli_review_baselines"]=review_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
