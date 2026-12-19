@@ -1,6 +1,7 @@
 """Exact reviewed Qabli rail repairs after exhaustive layout; never change proof text."""
 import hashlib
 import json
+from copy import deepcopy
 from pathlib import Path
 
 
@@ -1331,6 +1332,115 @@ def _b66_connect(found):
     return changed
 
 
+B69_PROOFS = (
+    # (title, statement, rubric, ordered proof steps, fork start, common)
+    ("09ADAC4A", "66B75950", "22EA4860",
+     ("10E75D73", "16F8BEB3", "5FB89C29", "484BC781", "1E318E4F", "6E2D3C7F", "5876BF22"), 2, 5),
+    ("5E8F63E0", "3DF77120", "58BBAFEA",
+     ("3358954D", "68647706", "71370907", "6762484D", "407CAE6E", "0A3C807D", "4E19FCAC"), 2, 6),
+    ("55FF3457", "3A87CFFD", "0742E359",
+     ("2C1876EB", "4196E7F1", "554CE8D5", "028D1CE2", "7A99B3FC", "759AB8FE", "4BB7CF26"), 2, 6),
+)
+
+
+def _b69_definition_scopes(root, ledger_path, repair=False):
+    """Audit proof anchors first; repair only their native rails and pagination."""
+    approved = json.loads(Path(ledger_path).read_text(encoding="utf-8"))["paragraphs"]
+    steps = {k for _, _, _, rows, _, _ in B69_PROOFS for k in rows}
+    if not steps & approved.keys():
+        return None
+    require(steps <= approved.keys(), "B69 partial definition proof")
+    active = steps | {k for title, statement, rubric, _, _, _ in B69_PROOFS
+                      for k in (title, statement, rubric)}
+    by = {}
+    for p in root.iter(W + "p"):
+        key = p.get(PID)
+        if key in active:
+            require(key not in by, ("B69 duplicate anchor", key))
+            by[key] = p
+    require(set(by) == active, "B69 missing proof text")
+    require(all(text_runs(by[key]) == approved[key]["after"] for key in steps),
+            "B69 geometry applies only to exact approved text")
+    changed = []
+
+    def row(key):
+        return next(by[key].iterancestors(W + "tr"))
+
+    def true_keep(key):
+        props = only(by[key], W + "pPr")
+        tags = props.findall(W + "keepNext")
+        require(len(tags) <= 1, ("B69 duplicate keepNext", key))
+        if not tags:
+            require(repair, ("B69 missing keepNext", key))
+            p = props.makeelement(W + "keepNext", {W + "val": "1"})
+            props.insert(1 if len(props) and props[0].tag == W + "pStyle" else 0, p)
+            changed.append(key)
+        else:
+            require(not len(tags[0]) and tags[0].get(W + "val", "1") == "1",
+                    ("B69 keepNext changed", key))
+
+    for title, statement, rubric, keys, d_num, m_num in B69_PROOFS:
+        opening, divider, merge = keys[0], keys[d_num - 1], keys[m_num - 1]
+        fork = row(divider).getnext()
+        require(fork is not None and fork.tag == W + "tr", ("B69 missing fork", divider))
+        fork_ids = tuple(p.get(PID) for p in fork.iter(W + "p") if p.get(PID))
+        require(fork_ids == keys[d_num:m_num - 1] and fork.getnext() is row(merge),
+                ("B69 altered split or common row", divider, fork_ids))
+        require(all(row(i) is not row(merge) for i in fork_ids),
+                ("B69 branch leaked into common row", merge))
+        props = fork.find(W + "trPr")
+        lock = props.find(W + "cantSplit") if props is not None else None
+        if lock is None:
+            require(repair, ("B69 fork may be cut", divider))
+            if props is None:
+                props = fork.makeelement(W + "trPr")
+                fork.insert(0, props)
+            require(not len(props) and not props.attrib, ("B69 unexpected fork props", divider))
+            props.append(props.makeelement(W + "cantSplit"))
+            changed.append(divider)
+        else:
+            require(len(props) == 1 and not props.attrib and not lock.attrib and not len(lock),
+                    ("B69 unexpected fork lock", divider))
+
+        cells = row(opening).findall(W + "tc")
+        require(len(cells) == 3 and not "".join(text_runs(cells[1])).strip(),
+                ("B69 unexpected opening cells", opening))
+        sb, tb = edge_node(cells[1], "bottom"), edge_node(cells[-1], "bottom")
+        require(tb.get(W + "val") == "single", ("B69 missing opening line", opening))
+        if sb.attrib != tb.attrib:
+            require(repair and sb.get(W + "val") == "nil",
+                    ("B69 unexpected parent rail gap", opening))
+            sb.attrib.clear()
+            sb.attrib.update(tb.attrib)
+            changed.append(opening)
+
+        common_cells = row(merge).findall(W + "tc")
+        if len(common_cells) == 2 and merge == "0A3C807D":
+            require(repair, "B69 T6 parent ends before the contradiction")
+            div_cells = row(divider).findall(W + "tc")
+            require(len(div_cells) == 3 and not "".join(text_runs(div_cells[1])).strip()
+                    and not any(p.get(PID) for p in div_cells[1].iter(W + "p")),
+                    "B69 T6 divider parent rail changed")
+            body_props = only(common_cells[-1], W + "tcPr")
+            width = only(body_props, W + "tcW")
+            span = only(body_props, W + "gridSpan")
+            require(width.get(W + "w") == "9706" and span.get(W + "val") == "2",
+                    "B69 T6 common text cell geometry changed")
+            width.set(W + "w", "9531")
+            body_props.remove(span)
+            row(merge).insert(row(merge).index(common_cells[-1]), deepcopy(div_cells[1]))
+            changed.append(merge)
+        common_cells = row(merge).findall(W + "tc")
+        require(len(common_cells) == 3 and edge_node(common_cells[1], "right").get(W + "val") == "single",
+                ("B69 merge must stay within parent", merge))
+        discharge = keys[5] if d_num == 2 and m_num == 5 else keys[6]
+        require(len(row(discharge).findall(W + "tc")) == 2,
+                ("B69 unexpected parent rail at discharge", discharge))
+        for key in (title, statement, rubric, opening, divider, fork_ids[0], fork_ids[-1]):
+            true_keep(key)
+    return list(dict.fromkeys(changed))
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
@@ -1379,10 +1489,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     changed_b66 = _b66_connect(b66)
     changed_b66.extend(_b66_m3_keep_branch(b66, repair=True))
     changed_b67 = _b67_m6_keep(root, ledger_path, repair=True)
+    changed_b69 = _b69_definition_scopes(root, ledger_path, repair=True) or []
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -1439,4 +1550,7 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         active.append("B66-m2-m4")
         ids.extend(B66_OPENINGS)
     _b67_m6_keep(root, ledger_path)
+    if _b69_definition_scopes(root, ledger_path) is not None:
+        active.append("B69-T5--T7")
+        ids.extend(k for _, _, _, steps, _, _ in B69_PROOFS for k in steps)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
