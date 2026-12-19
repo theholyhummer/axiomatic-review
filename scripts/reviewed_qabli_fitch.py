@@ -1671,6 +1671,151 @@ def _b71_theorem_scopes(root, ledger_path, repair=False):
     return list(dict.fromkeys(changed))
 
 
+B72_PROOFS = (
+    ("023F422F","4FDAB507","145FB0FA",
+     ("361532B9","6647BD1E","692F26E6","50F44130","45759D0A","4C1650DD","0F290C06","34BEFE93")),
+    ("1E391051","0E33AEC6","6FC49002",
+     ("62D591C3","3645DB8E","310497C6","183F61D2","5298756D","3DDDC305","7F8F6A48","3BED59B2")),
+    ("1B96E027","0621ED85","5EA1C761",
+     ("7F6AB9B0","3C6292E4","2CAA1BB5","14F5B14B","309F491D","69C4A038","37437782","324C9709")),
+)
+
+
+def _b72_theorem_scopes(root, ledger_path, repair=False):
+    approved=json.loads(Path(ledger_path).read_text(encoding="utf-8"))["paragraphs"]
+    selected=[]
+    for headings in B72_PROOFS:
+        steps=set(headings[-1])
+        if steps & approved.keys():
+            require(steps <= approved.keys(), ("B72 partial single-theorem profile",headings[0]))
+            selected.append(headings)
+    if not selected:
+        return None
+    wanted={k for title,statement,rubric,steps in selected for k in (title,statement,rubric,*steps)}
+    # Allow the identical historical M17 Arm A rail as a template when M17 is not edited.
+    wanted.add("310497C6")
+    by={}
+    for p in root.iter(W+"p"):
+        k=p.get(PID)
+        if k in wanted:
+            require(k not in by, ("B72 duplicate",k))
+            by[k]=p
+    require(wanted==by.keys() and all(text_runs(by[k])==approved[k]["after"]
+            for *_,steps in selected for k in steps), "B72 text mismatch")
+    changed=[]
+    def row(k):
+        return next(by[k].iterancestors(W+"tr"))
+    def cells(k):
+        return row(k).findall(W+"tc")
+    def table(k):
+        return next(row(k).iterancestors(W+"tbl"))
+    def caption(t):
+        return only(only(t,W+"tblPr"),W+"tblCaption").get(W+"val")
+    def widths(t):
+        return tuple(c.get(W+"w") for c in only(t,W+"tblGrid"))
+    def width(c):
+        return only(only(c,W+"tcPr"),W+"tcW")
+    def empty(c):
+        return not "".join(text_runs(c)).strip() and not any(p.get(PID) for p in c.iter(W+"p"))
+    def join(k,w):
+        cs=cells(k)
+        require(len(cs)==3 and width(cs[1]).get(W+"w")==w and empty(cs[1]),
+                ("B72 opening rail shape",k))
+        own,body=edge_node(cs[1],"bottom"),edge_node(cs[-1],"bottom")
+        require(body.get(W+"val")=="single", ("B72 missing stroke",k))
+        if own.attrib!=body.attrib:
+            require(repair and visible_edges(cs[1])=={"right"}, ("B72 opening gap",k))
+            own.attrib.clear()
+            own.attrib.update(body.attrib)
+            changed.append(k)
+        require(visible_edges(cs[1])=={"right","bottom"}, ("B72 wrong opening rail",k))
+    def keep(k):
+        props=only(by[k],W+"pPr")
+        nodes=props.findall(W+"keepNext")
+        if not nodes:
+            require(repair,("B72 need next",k))
+            i=1 if len(props) and props[0].tag==W+"pStyle" else 0
+            props.insert(i,props.makeelement(W+"keepNext",{W+"val":"1"}))
+            changed.append(k)
+        else:
+            require(len(nodes)==1 and nodes[0].get(W+"val","1")=="1",("B72 unexpected keep",k))
+    for title,statement,rubric,steps in selected:
+        s1,s2,s3,s4,s5,s6,s7,s8=steps
+        join(s1,"175")
+        base=table(s1)
+        require(caption(base)=="QabliFitch" and base.getparent().tag==W+"body",
+                ("B72 native parent",title))
+        if title=="1B96E027":
+            require(widths(base)==("760","175","9531")
+                    and all(table(k) is base for k in steps)
+                    and all(len(cells(k))==3 and visible_edges(cells(k)[1])=={"right"}
+                            for k in steps[1:6])
+                    and all(len(cells(k))==2 for k in steps[6:]),
+                    "B72 M18 discharge/linear scope")
+            continue
+        require(widths(base)==("760","175","175","9356")
+                and table(s2) is table(s7) is table(s8) is base,("B72 parent branches",title))
+        require(len(cells(s2))==3 and visible_edges(cells(s2)[1])=={"right"},
+                ("B72 divider parent rail",title))
+        require(len(cells(s8))==2 and len(cells(s7))==(2 if title=="023F422F" else 3)
+                and (title=="023F422F" or visible_edges(cells(s7)[1])=={"right"}),
+                ("B72 common/discharge scope",title))
+        a,b=table(s3),table(s4)
+        require(caption(a)==caption(b)=="QabliDivisionBranchProof" and a is not b
+                and all(table(k) is b for k in (s5,s6)),("B72 sibling split structure",title))
+        if title=="023F422F" and widths(a)==("620","4025"):
+            require(repair and len(cells(s3))==2 and width(cells(s3)[1]).get(W+"w")=="4025",
+                    "B72 M16 A lacks native rail")
+            template=cells("310497C6")
+            require(len(template)==3 and width(template[1]).get(W+"w")=="125" and empty(template[1]),
+                    "B72 M16 native branch template changed")
+            source_bottom=edge_node(template[-1],"bottom")
+            source_rail=deepcopy(template[1])
+            r_edge=edge_node(source_rail,"bottom")
+            r_edge.attrib.clear(); r_edge.attrib.update(source_bottom.attrib)
+            grid=only(a,W+"tblGrid")
+            grid[1].set(W+"w","3900")
+            grid.insert(1,grid.makeelement(W+"gridCol",{W+"w":"125"}))
+            body=cells(s3)[-1]
+            width(body).set(W+"w","3900")
+            bottom=edge_node(body,"bottom")
+            bottom.attrib.clear()
+            bottom.attrib.update(source_bottom.attrib)
+            row(s3).insert(row(s3).index(body),source_rail)
+            changed.append(s3)
+        require(widths(a)==("620","125","3900") and widths(b)==("620","125","3901"),
+                ("B72 branch grid",title))
+        join(s3,"125")
+        join(s4,"125")
+        require(all(len(cells(k))==3 and visible_edges(cells(k)[1])=={"right"} for k in (s5,s6)),
+                ("B72 local branch persists",title))
+        carrier=row(s2).getnext()
+        require(carrier is not None and carrier.getnext() is row(s7),
+                ("B72 split/merge carrier shifted",title))
+        items=[(t,caption(t)) for t in carrier.iter(W+"tbl")]
+        known=[(t,name) for t,name in items if name in ("QabliDivisionConnector","QabliExhaustiveDivision")]
+        require([name for _,name in known]==["QabliDivisionConnector","QabliExhaustiveDivision","QabliDivisionConnector"],
+                ("B72 two connectors required",title))
+        halves=known[1][0].findall(W+"tr/"+W+"tc")
+        require([tuple(p.get(PID) for p in c.iter(W+"p") if p.get(PID)) for c in halves]==
+                [(s3,),(s4,s5,s6)],("B72 numbered branch ordering",title))
+        pr=carrier.find(W+"trPr")
+        if pr is None:
+            require(repair,("B72 no split lock",title))
+            pr=carrier.makeelement(W+"trPr")
+            carrier.insert(0,pr)
+        locks=pr.findall(W+"cantSplit")
+        if not locks:
+            require(repair and not len(pr) and not pr.attrib,("B72 split lock changed",title))
+            pr.append(pr.makeelement(W+"cantSplit"))
+            changed.append(s2)
+        else:
+            require(len(pr)==len(locks)==1 and not locks[0].attrib,("B72 split lock",title))
+        for k in (statement,rubric,s1,s2,s3,s6):
+            keep(k)
+    return list(dict.fromkeys(changed))
+
+
 def published_linear_qabli_carriers(root, ledger_path=LEDGER):
     """Keep reviewed carriers whose extra native rail is absent in preclassic."""
     # The legacy state has two cells at these exact closure anchors. Only
@@ -1758,10 +1903,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     changed_b69 = _b69_definition_scopes(root, ledger_path, repair=True) or []
     changed_b70 = _b70_theorem_scopes(root, ledger_path, repair=True) or []
     changed_b71 = _b71_theorem_scopes(root, ledger_path, repair=True) or []
+    changed_b72 = _b72_theorem_scopes(root, ledger_path, repair=True) or []
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69 + changed_b70 + changed_b71}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69 + changed_b70 + changed_b71 + changed_b72}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -1827,4 +1973,7 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     if _b71_theorem_scopes(root, ledger_path) is not None:
         active.append("B71-M13--M15")
         ids.extend(k for *_, steps in B71_PROOFS for k in steps)
+    if _b72_theorem_scopes(root, ledger_path) is not None:
+        active.append("B72-M16--M18")
+        ids.extend(k for *_, steps in B72_PROOFS for k in steps)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
