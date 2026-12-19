@@ -1187,7 +1187,7 @@ WaslFasl.PreliminariesOneRankedSource.own_token_at_own_rank_is_excluded	2578E2AB
 WaslFasl.PreliminariesOneRankedSource.mutual_rank_dependency_is_excluded	2578E2AB 299C9084 62C903E4	رد تقدم الرتبة على نفسها
 WaslFasl.PreliminariesOneRankedSource.coverage_refutes_outside	230A9D7B 6E9817E0 498821E0	رد الخارج من شاهد الاستيعاب
 WaslFasl.PreliminariesOneRankedSource.coverage_and_all_refutations_give_material	498821E0 3C297F99	استخراج الموجب من الاستيعاب ورد الفروع
-WaslFasl.PreliminariesOneRankedSource.actual_failure_of_condition	7CDB7084 3B2FDA00 46D1C876	تناقض الشرط اللازم مع خرقه
+WaslFasl.PreliminariesOneRankedSource.actual_failure_of_condition	7CDB7084 3B2FDA00 35CAF97C	تناقض الشرط اللازم مع خرقه
 WaslFasl.PreliminariesOneRankedSource.retain_prior_in_ranked_use	08C8512D 6E2796E9 012A874C	بقاء الاشتقاق السابق
 WaslFasl.PreliminariesOneRankedSource.conservativity_in_every_context	2B368C17 08C8512D 012A874C	المحافظة تحت عين السياق
 WaslFasl.PreliminariesOneRankedSource.erase_four_actual_sources	04636472 5439BF61 601E6D18	نشر الدلائل الأربعة عند تحقق شهاداتها
@@ -1724,3 +1724,6 @@ M0Replay.simultaneous_omission	09C4EC4B 779D232C	يُحذف كلّ ما لا ي�
 M0Boundary.same_result_node_cannot_supply_its_own_license	62A9C1B3 2578E2AB 299C9084 7660DBFC 23FB1EB8	امتناع رجوع سبق المآخذ إلى عين موضع الثبوت
 M0Boundary.later_ranked_dependence_without_cycle	7CE4500C 61FF29F2 76EB0065	الشاهد الفاصل: طريق من ثبوت سابق إلى إذن إلى استعمال فثبوت لاحق للمضمون نفسه من دون دورة
 M0Boundary.endpoint_replacement_is_not_local_replay	4CE50A32 296F0AB9	ثبوت نفس النتيجة بدليل أقدم لا يعطي الشاهد المحلّي على حفظ النقلة المعنيّة
+T4Witness.fails_at_present_resource	7CDB7084 3B2FDA00	تحقق الوصف المخالف للشرط اللازم في المورد نفسه
+T4Witness.necessary_condition_alone_does_not_identify_failure	46D1C876	انتفاء الحاصل المركب لا يثبت انتفاء شرط معيّن منه
+T4Witness.even_all_designated_conditions_need_not_locate_failure	46D1C876	قد تنتفي المادّة وتبقى الشروط المعيّنة ما لم يثبت أنها كافية

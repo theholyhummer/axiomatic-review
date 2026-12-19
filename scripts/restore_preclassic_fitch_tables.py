@@ -10,6 +10,7 @@ from apply_intro_qabli_review import LEDGER, tokens
 from proof_explanation_appendix import strip_published_appendix
 from reviewed_qabli_fitch import LEDGER as QABLI_LEDGER, locate_profile as locate_reviewed_qabli_profile
 from reviewed_qabli_fitch import published_b64_t2_carriers, published_linear_qabli_carriers
+from reviewed_qabli_m0_layout import published_section_three_linears
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -254,7 +255,7 @@ def main():
         # Verify published run fingerprints before stripping intro-owned late prose.
         reviewed_b64_t2=published_b64_t2_carriers(cr, QABLI_LEDGER)
         reviewed_linear=published_linear_qabli_carriers(cr, QABLI_LEDGER)
-        reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2 | reviewed_linear
+        reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2 | reviewed_linear | published_section_three_linears(cr)
         review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)

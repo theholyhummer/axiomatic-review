@@ -61,6 +61,7 @@ def _carrier(by):
 
 def prepare(root):
     align_t3(root)
+    align_t4(root)
     by = state(root)
     if by is None:
         return False
@@ -114,6 +115,7 @@ def prepare(root):
 def verify(root):
     """Preserve both sibling branches, the nested reductio, and the root join."""
     check_t3(root)
+    check_t4(root)
     by = state(root)
     if by is None:
         return None
@@ -224,3 +226,84 @@ def check_t3(root):
         pr = cs[-1].find(W+'tcPr')
         assert pr.find(W+'tcW').get(W+'w')==str(9706-175*depth)
         assert pr.find(W+'gridSpan').get(W+'val')==str(3-depth)
+
+# T4* retains one reductio; the offered witness's missing material is not
+# a branch that proves the contrary.
+T4_STEPS = ('6F2D56B0','39638D48','3B2FDA00','35CAF97C','46D1C876',
+            '79043C77','3290AD1F','734E5CE5')
+T4_GRID = (760,175,9531)
+T4_LEGACY = ((1,True),(1,False),(1,False))+((0,False),)*5
+T4_LINEAR = ((1,True),)+((1,False),)*6+((0,False),)
+
+
+def t4_rows(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    active = set(T4_STEPS) & set(ledger)
+    if not active:
+        return None
+    assert active == set(T4_STEPS), 'incomplete T4 proof approval'
+    anchor, = [p for p in root.iter(W+'p') if p.get(PID)==T4_STEPS[0]]
+    t = next(anchor.iterancestors(W+'tbl'))
+    assert cap(t)=='QabliFitch' and t.getparent().tag==W+'body'
+    assert tuple(int(n.get(W+'w')) for n in t.find(W+'tblGrid'))==T4_GRID
+    assert not any(cap(n)=='QabliExhaustiveDivision' for n in t.iter(W+'tbl'))
+    rs = rows(t)
+    assert tuple(x['pid'] for x in rs)==T4_STEPS
+    assert tuple(x['n'] for x in rs)==tuple(range(1,9))
+    by = {p.get(PID):p for p in t.iter(W+'p') if p.get(PID)}
+    version = [all([n.text or '' for n in by[k].iter(W+'t')]==ledger[k][v]
+                   for k in T4_STEPS) for v in ('before','after')]
+    assert sum(version)==1, 'mixed or unknown T4 proof text'
+    return rs, version[1]
+
+
+def align_t4(root):
+    state = t4_rows(root)
+    if not state or not state[1]:
+        return
+    rs = state[0]
+    profile = tuple((r['depth'],r['opening']) for r in rs)
+    if profile!=T4_LINEAR:
+        assert profile==T4_LEGACY, ('unknown original T4 scope',profile)
+        rail_template = deepcopy(rs[1]['tr'].findall(W+'tc')[1])
+        first = rs[0]['tr'].findall(W+'tc')
+        borders(first[1],{'right','bottom'})
+        borders(first[-1],{'bottom'})
+        for r in rs[3:7]:
+            tr = r['tr']
+            num,text = tr.findall(W+'tc')
+            assert edges(num)==set() and edges(text)==set()
+            rail = deepcopy(rail_template)
+            width_cell(rail,175)
+            borders(rail,{'right'})
+            tr.insert(tr.index(text),rail)
+            width_cell(text,9531,span=1)
+    check_t4(root)
+
+
+def check_t4(root):
+    state = t4_rows(root)
+    if not state or not state[1]:
+        return
+    assert tuple((r['depth'],r['opening']) for r in state[0])==T4_LINEAR
+    for r,(depth,opening) in zip(state[0],T4_LINEAR,strict=True):
+        cs = r['tr'].findall(W+'tc')
+        assert edges(cs[0])==set()
+        assert edges(cs[-1])==({'bottom'} if opening else set())
+        assert [edges(c) for c in cs[1:-1]]==([{'right','bottom'} if opening else {'right'}] if depth else [])
+        pr = cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==str(9706-175*depth)
+        sp = pr.find(W+'gridSpan')
+        assert (1 if sp is None else int(sp.get(W+'val')))==2-depth
+
+
+def published_section_three_linears(root):
+    """Protect the exact published T3/T4 native carriers on replay."""
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    result = set()
+    for current, verify_one in ((t3_rows(root,ledger),check_t3),(t4_rows(root),check_t4)):
+        if current is None or not current[1]:
+            continue
+        verify_one(root)
+        result.add(next(current[0][0]['tr'].iterancestors(W+'tbl')))
+    return result
