@@ -64,6 +64,7 @@ def prepare(root):
     align_t4(root)
     align_t5(root)
     align_t6(root)
+    align_t78(root)
     by = state(root)
     if by is None:
         return False
@@ -120,6 +121,7 @@ def verify(root):
     check_t4(root)
     check_t5(root)
     check_t6(root)
+    check_t78(root)
     by = state(root)
     if by is None:
         return None
@@ -302,7 +304,7 @@ def check_t4(root):
 
 
 def published_section_three_linears(root):
-    """Protect the exact published T3/T4/T5/T6 native carriers on replay."""
+    """Protect the exact published T3–T8 native carriers on replay."""
     ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
     result = set()
     for current, verify_one in ((t3_rows(root,ledger),check_t3),(t4_rows(root),check_t4),(t5_rows(root),check_t5),(t6_rows(root),check_t6)):
@@ -310,6 +312,10 @@ def published_section_three_linears(root):
             continue
         verify_one(root)
         result.add(next(current[0][0]['tr'].iterancestors(W+'tbl')))
+    for table in t78_state(root):
+        if table[1]:
+            check_t78_one(*table)
+            result.add(next(table[0][0]['tr'].iterancestors(W+'tbl')))
     return result
 
 
@@ -431,3 +437,85 @@ def check_t6(root):
         assert pr.find(W+'tcW').get(W+'w')==str(9706-175*depth)
         sp = pr.find(W+'gridSpan')
         assert (1 if sp is None else int(sp.get(W+'val')))==2-depth
+
+
+# T7* is one reductio. T8* is a direct test, with its local contrast in one row.
+T7_IDS = ('0E365DE3', '56BC74E0', '16DCA40C', '298E1EB4', '4C3C97A9', '4B93180B', '650E3C2E', '6E2796E9')
+T8_IDS = ('7B6F4074', '76089F31', '43D02126', '22947C82', '35794891', '08E1A524', '53890DF9', '4BE9F6A1')
+
+T78_SPECS = (
+    (T7_IDS, (760,175,175,9356), ((1,True),(1,False),(2,True),(2,True),(2,True),(2,False),(1,False),(0,False)),
+     ((1,True),)+((1,False),)*5+((0,False),)*2),
+    (T8_IDS, (760,175,9531), ((1,True),)+((1,False),)*4+((0,False),)*3,
+     ((0,False),)*8),
+)
+
+
+def t78_state(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    for ids, grid, old, new in T78_SPECS:
+        active = set(ids)&ledger.keys()
+        if not active:
+            continue
+        assert active==set(ids), 'incomplete T7/T8 profile release'
+        anchor, = [p for p in root.iter(W+'p') if p.get(PID)==ids[0]]
+        table = next(anchor.iterancestors(W+'tbl'))
+        assert cap(table)=='QabliFitch' and table.getparent().tag==W+'body'
+        assert tuple(int(n.get(W+'w')) for n in table.find(W+'tblGrid'))==grid
+        assert not any(cap(n)=='QabliExhaustiveDivision' for n in table.iter(W+'tbl'))
+        rr=rows(table)
+        assert tuple(r['pid'] for r in rr)==ids
+        assert tuple(r['n'] for r in rr)==tuple(range(1,9))
+        by={p.get(PID):p for p in table.iter(W+'p') if p.get(PID)}
+        ver=[all([n.text or '' for n in by[k].iter(W+'t')]==ledger[k][key]
+                 for k in ids) for key in ('before','after')]
+        assert sum(ver)==1, ('mixed or unknown T7/T8 proof text',ids[0])
+        yield rr,ver[1],grid,old,new
+
+
+def check_t78_one(rr,active,grid,old,new):
+    if not active:
+        return
+    assert tuple((r['depth'],r['opening']) for r in rr)==new
+    for r,(depth,opening) in zip(rr,new,strict=True):
+        cs=r['tr'].findall(W+'tc')
+        assert edges(cs[0])==set()
+        assert edges(cs[-1])==({'bottom'} if opening else set())
+        assert [edges(c) for c in cs[1:-1]]==([{'right','bottom'} if opening else {'right'}] if depth else [])
+        pr=cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==str(sum(grid[1:])-175*depth)
+        sp=pr.find(W+'gridSpan')
+        assert (1 if sp is None else int(sp.get(W+'val')))==len(grid)-1-depth
+
+
+def align_t78(root):
+    for rr,active,grid,old,new in t78_state(root):
+        if not active:
+            continue
+        current=tuple((r['depth'],r['opening']) for r in rr)
+        if current!=new:
+            assert current==old, (rr[0]['pid'],current)
+            for r,(depth,opening) in zip(rr,new,strict=True):
+                tr=r['tr']; cs=tr.findall(W+'tc'); text=cs[-1]
+                for i, rail in enumerate(cs[1:-1]):
+                    assert not any(p.get(PID) for p in rail.iter(W+'p'))
+                    assert not any((n.text or '').strip() for n in rail.iter(W+'t'))
+                    if i>=depth:
+                        tr.remove(rail)
+                    else:
+                        borders(rail,{'right','bottom'} if opening else {'right'})
+                width_cell(text,sum(grid[1:])-175*depth,span=len(grid)-1-depth)
+                borders(text,{'bottom'} if opening else set())
+        else:
+            # Strengthen the opening join if late restoration already has target depths.
+            for r,(d,opening) in zip(rr,new,strict=True):
+                if opening:
+                    cs=r['tr'].findall(W+'tc')
+                    borders(cs[1],{'right','bottom'})
+        # Reparse after mutation: the row dictionaries cache the former depths.
+    check_t78(root)
+
+
+def check_t78(root):
+    for state in t78_state(root):
+        check_t78_one(*state)

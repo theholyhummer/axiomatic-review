@@ -1188,8 +1188,8 @@ WaslFasl.PreliminariesOneRankedSource.mutual_rank_dependency_is_excluded	2578E2A
 WaslFasl.PreliminariesOneRankedSource.coverage_refutes_outside	230A9D7B 6E9817E0 498821E0	رد الخارج من شاهد الاستيعاب
 WaslFasl.PreliminariesOneRankedSource.coverage_and_all_refutations_give_material	498821E0 3C297F99	استخراج الموجب من الاستيعاب ورد الفروع
 WaslFasl.PreliminariesOneRankedSource.actual_failure_of_condition	7CDB7084 3B2FDA00 35CAF97C	تناقض الشرط اللازم مع خرقه
-WaslFasl.PreliminariesOneRankedSource.retain_prior_in_ranked_use	08C8512D 6E2796E9 012A874C	بقاء الاشتقاق السابق
-WaslFasl.PreliminariesOneRankedSource.conservativity_in_every_context	2B368C17 08C8512D 012A874C	المحافظة تحت عين السياق
+WaslFasl.PreliminariesOneRankedSource.retain_prior_in_ranked_use	08C8512D 012A874C	إدراج الاشتقاق السابق في الحساب الموسّع (الجهة العكسية)
+WaslFasl.PreliminariesOneRankedSource.conservativity_in_every_context	2B368C17 08C8512D 298E1EB4 4B93180B 6E2796E9 53890DF9 012A874C	المحافظة تحت عين السياق
 WaslFasl.PreliminariesOneRankedSource.erase_four_actual_sources	04636472 5439BF61 601E6D18	نشر الدلائل الأربعة عند تحقق شهاداتها
 WaslFasl.PreliminariesOneRankedSource.effect_division_recovery	71668562 0517E310 006E8401 2ACACDC4	ضم الفرعين مع الموجب المحفوظ
 WaslFasl.PreliminariesOneRankedSource.outside_effect_division_impossible	6E9817E0 71668562	رد الخارج عن الفصل
@@ -1199,7 +1199,7 @@ WaslFasl.PreliminariesOneRankedSource.missing_rule_certificate_refutes_contextua
 WaslFasl.PreliminariesOneRankedSource.coverage_iff_material_after_refutations	498821E0 06887628	تكافؤ الاستيعاب والموجب تحت الرد
 WaslFasl.PreliminariesOneRankedSource.mere_negative_branch_does_not_establish_positive	06887628 3C297F99	امتناع استنتاج الموجب الاعتباطي من مجرد النفي
 WaslFasl.PreliminariesOneRankedSource.all_actual_sources_recover_original_basis	04636472 5439BF61 601E6D18	نشر الدلائل الأربعة إلى الأصول عند تحقق الشهادات
-WaslFasl.PreliminariesOneMaterialWitnesses.expanded_material_proof	33414861 08F4A7BB 230A9D7B 7CDB7084 04636472 35229A96 08C8512D 37BFAE9E	إثبات القوانين الثمانية المصورة دون افتراض صدقها
+WaslFasl.PreliminariesOneMaterialWitnesses.expanded_material_proof	33414861 08F4A7BB 230A9D7B 7CDB7084 04636472 35229A96 08C8512D 37BFAE9E 4BE9F6A1	إثبات القوانين الثمانية المصورة دون افتراض صدقها
 WaslFasl.PreliminariesOneMaterialWitnesses.material_basis_sound	7C017890 5F7B2DB6 6C4D72A2	كل مادة في الأساس الصوري لها برهان
 WaslFasl.PreliminariesOneMaterialWitnesses.every_named_material_has_prior_derivation	296F0AB9 7233A74F	شهادة اشتقاق المادة المصورة
 WaslFasl.PreliminariesOneMaterialWitnesses.every_named_material_has_actual_witness	7233A74F	تحقق المواد الثماني المصورة
@@ -1373,7 +1373,7 @@ WaslFasl.QabliOneSemanticClosure.all_eight_boundaries	33414861 08F4A7BB 230A9D7B
 WaslFasl.QabliOneSemanticClosure.material_is_prior	08F4A7BB 296F0AB9	استرداد مادة الاسم قبل استعماله
 WaslFasl.QabliOneSemanticClosure.coverage_and_refutation_yield_material	52E4EFF0 097D65AD 230A9D7B	شاهد الاستيعاب ورد فروع الفشل
 WaslFasl.QabliOneSemanticClosure.failure_is_prior_condition_violation	291F2B75 7CDB7084	تعيين الفشل بخرق شرط سابق لازم
-WaslFasl.QabliOneSemanticClosure.deletion_is_contextual_expansion	35229A96 08C8512D	نشر الاستعمالات السابقة مع حفظ السياق والاشتقاق
+WaslFasl.QabliOneSemanticClosure.deletion_is_contextual_expansion	35229A96 08C8512D 298E1EB4 22947C82	نشر الاستعمالات السابقة مع حفظ السياق والاشتقاق
 WaslFasl.QabliOneSemanticClosure.d3_no_boundary_is_assumed	7C017890 5F7B2DB6 139593A2 6C4D72A2 7233A74F 42A688A5 09D50107 4B953046	إغلاق د٣ على الشواهد الفعلية دون فرض مفتوح
 WaslFasl.QabliOneSemanticClosure.erase_strictly_earlier_author	3C013542 2578E2AB 35229A96 08C8512D	نشر كل استعمال دون رتبة الإدخال إلى شهادة أسبق مع حفظ السياق
 WaslFasl.PropositionHalfClosure.indexed_binary_reading_preserves_application	6C677CB7 003D1730	يحفظ العرض الثنائي قيمة تطبيق العلاقة على اسرة مفهرسة اعتباطية من المواد بلا فرض تناهي او اختزال للمادة بعد الموضع الاول
