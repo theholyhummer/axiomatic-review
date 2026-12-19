@@ -222,7 +222,14 @@ def rebuild_toc(body,heads,cls):
         if tag is not None and tag.get(W+'val')==TOC_TAG:return True
         return any(style_id(p)=='TOCHeading' and text_of(p) in {'الفهرس','الفهرس التفصيلي'} for p in s.iter(W+'p'))
     sdt=next(s for s in body.findall(W+'sdt') if is_detailed_toc(s))
-    pr=sdt.find(W+'sdtPr') or E.SubElement(sdt,W+'sdtPr');tag=pr.find(W+'tag') or E.SubElement(pr,W+'tag');tag.set(W+'val',TOC_TAG);content=sdt.find(W+'sdtContent')
+    pr=sdt.find(W+'sdtPr')
+    if pr is None:
+        pr=E.SubElement(sdt,W+'sdtPr')
+    tag=pr.find(W+'tag')
+    if tag is None:
+        tag=E.SubElement(pr,W+'tag')
+    tag.set(W+'val',TOC_TAG)
+    content=sdt.find(W+'sdtContent')
     for x in list(content):content.remove(x)
     # A rerun on an already formatted book must not duplicate the DToc
     # bookmark names or leave stale page-reference anchors.

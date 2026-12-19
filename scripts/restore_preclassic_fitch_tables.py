@@ -7,6 +7,7 @@ from copy import deepcopy,copy
 import argparse,hashlib,json
 from repair_chapter25_governing import removed_index
 from apply_intro_qabli_review import LEDGER, tokens
+from reviewed_qabli_fitch import LEDGER as QABLI_LEDGER, locate_profile as locate_reviewed_qabli_profile
 
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W14="{http://schemas.microsoft.com/office/word/2010/wordml}"
@@ -24,6 +25,32 @@ def caption(t):
 
 def has_protected_division_geometry(t):
     return any(caption(x) in PROTECTED_DIVISION_CAPTIONS for x in t.iter(W+"tbl"))
+
+def published_reviewed_qabli_carriers(root):
+    """Keep both completed B59 carriers rather than reopening the inline hypothesis."""
+    body = root.find(W+"body")
+    wanted = {"4951E66D", "52126CBD"}
+    rows = {}
+    for p in body.iter(W+"p"):
+        key = p.get(W14+"paraId")
+        if key in wanted:
+            assert key not in rows, key
+            rows[key] = next(p.iterancestors(W+"tr"), None)
+    if set(rows) != wanted or any(row is None for row in rows.values()):
+        return set()
+    opening = rows["4951E66D"].findall(W+"tc")
+    inline = rows["52126CBD"].findall(W+"tc")
+    corner = opening[1].find(W+"tcPr/"+W+"tcBorders/"+W+"bottom") if len(opening) == 3 else None
+    opened = corner is not None and corner.get(W+"val") not in ("nil", "none")
+    closed = len(inline) == 2
+    if not (opened or closed):
+        return set()  # exact legacy inputs continue through the original restoration
+    profile = locate_reviewed_qabli_profile(root, QABLI_LEDGER)
+    assert profile and {pid for pid, *_ in profile} == wanted, "unknown reviewed Qabli carriers"
+    assert not any(pending for *_, pending in profile), "mixed legacy/reviewed Qabli carriers"
+    tables = {next(row.iterancestors(W+"tbl")) for _, _, row, _, _ in profile}
+    assert len(tables) == 2 and all(t.getparent() is body for t in tables), "invalid reviewed Qabli carriers"
+    return tables
 
 # Only the individually reviewed objection groups. Do not exempt
 # arbitrary EarlyFitchContinuous tables from the historical restoration.
@@ -221,6 +248,8 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(a.current) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        # Verify published run fingerprints before stripping intro-owned late prose.
+        reviewed_qabli_tables=published_reviewed_qabli_carriers(cr)
         review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
@@ -240,7 +269,7 @@ def main():
         current_tables=list(cr.iter(W+"tbl"))
         reviewed_at_tables=reviewed_at_fitch_geometry(cr)
         def protected(t):
-            return t in reviewed_at_tables or has_protected_division_geometry(t)
+            return t in reviewed_qabli_tables or t in reviewed_at_tables or has_protected_division_geometry(t)
         protected_current_tables=[t for t in current_tables if protected(t)]
         protected_current_maps=[(t,set(pid_sig(t)),pid_text_map(t)) for t in protected_current_tables]
         # Capture the current logical paragraph order before any restoration.
