@@ -941,6 +941,157 @@ def published_b64_t2_carriers(root, ledger_path=LEDGER):
     return {proof}
 
 
+# B65 owns only T3* and M1. T3* has one reductio (steps 1--5).
+# M1 has an outer reductio (2--13) and an independent nested one (4--9).
+# All text and the numbered/body cell geometry are preserved. M2 is not selected.
+B65_T3_IDS = ('5BE41E56', '596CB54A', '3A73AEE0', '03089CCC', '7C73F447', '076F5484', '4A238072')
+B65_M1_IDS = ('27A4F24F',
+ '7DF092D1',
+ '113D5F21',
+ '7A772A8F',
+ '48A8AB48',
+ '09BFC266',
+ '1C918358',
+ '15689AF7',
+ '690DC0F5',
+ '4FB05EEE',
+ '3C36A7D4',
+ '17D141EA',
+ '51DA75F0',
+ '44EB606A',
+ '1CD13A8F')
+B65_IDS = B65_T3_IDS + B65_M1_IDS
+B65_OPENINGS = ("5BE41E56", "7DF092D1", "7A772A8F")
+B65_LEDGER = "5f4351a1a737dff1bbeb3b8b78ec0216576cf51b5fc574308168dbefbb54c852"
+B65_T3_AFTER = "206ce3a06e1a4825745d4e970bf8a968261d1c9426e0345c04516a9b93c8d6ef"
+B65_M1_AFTER = "bafde6574a1e35a22baa7e6d879ba97bce2f954054a9a0554b140bcd01cb2bfa"
+
+
+def _b65_numbered_carrier(root, approved, ids, fingerprint, depths, grid, openers):
+    body = only(root, W + "body")
+    seen = {}
+    for p in body.iter(W + "p"):
+        pid = p.get(PID)
+        if pid in ids:
+            require(pid not in seen, f"B65 duplicate proof anchor {pid}")
+            seen[pid] = p
+    require(tuple(seen) == ids, "B65 proof anchors missing or out of order")
+    table = next(seen[ids[0]].iterancestors(W + "tbl"), None)
+    require(table is not None and table.getparent() is body and
+            only(table, W + "tblPr/" + W + "tblCaption").get(W + "val") == "QabliFitch",
+            "B65 proof is not a direct native carrier")
+    pr = only(table, W + "tblPr")
+    require(only(pr, W + "bidiVisual").get(W + "val", "1") in ("1", "true", "on") and
+            only(pr, W + "tblW").get(W + "w") == "10466" and
+            only(pr, W + "tblLayout").get(W + "type") == "fixed",
+            "B65 native RTL/fixed proof geometry drift")
+    require([int(n.get(W + "w")) for n in table.findall(W + "tblGrid/" + W + "gridCol")] == grid,
+            "B65 carrier columns changed")
+    rows = table.findall(W + "tr")
+    require(len(rows) == len(ids) and [n.tag for n in table] ==
+            [W+"tblPr", W+"tblGrid"] + [W+"tr"]*len(ids), "B65 not an exact linear/nested-scope carrier")
+    payload = []
+    opened = []
+    for step, (pid,row,depth) in enumerate(zip(ids,rows,depths,strict=True),1):
+        cc = row.findall(W + "tc")
+        require(len(cc)==depth+2 and [n.tag for n in row]==[W+"trPr"]+[W+"tc"]*len(cc),
+                f"B65 {pid}: unexpected row/scope depth")
+        require(all([n.tag for n in c] == [W+"tcPr",W+"p"] for c in cc),
+                f"B65 {pid}: non-native proof object or nested split")
+        number, p = only(cc[0],W+"p"), only(cc[-1],W+"p")
+        require(p is seen[pid] and not number.get(PID), f"B65 {pid}: body or number moved")
+        runs = text_runs(p)
+        require(runs == approved[pid]["after"], f"B65 {pid}: approved after-run missing")
+        number_runs = text_runs(number)
+        require(number_runs == [str(step)+" "], f"B65 {pid}: printed number drift")
+        payload.append((pid,number_runs,runs))
+        for rail in cc[1:-1]:
+            empty_rail(rail)
+        text_width = (sum(grid[depth+1:]), len(grid)-depth-1)
+        expect_width = [(grid[0],1)]+[(175,1)]*depth+[text_width]
+        require([measure(c) for c in cc] == expect_width, f"B65 {pid}: changed cell dimensions")
+        edges = [visible_edges(c) for c in cc]
+        expected = [set()]+[{"right"} for _ in range(depth)]+[set()]
+        if step in openers:
+            k = openers[step]
+            expected[-1] = {"bottom"}
+            finished = [set(a) for a in expected]
+            finished[k].add("bottom")
+            require(edges in (expected,finished), f"B65 {pid}: invalid opening geometry")
+            opened.append((pid,row,cc,k,edges==expected))
+        else:
+            require(edges == expected, f"B65 {pid}: interrupted rail or discharge drift")
+    require(hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            == fingerprint, "B65 exact numbered proof fingerprint drift")
+    return table, opened
+
+
+def locate_b65(root, ledger_path):
+    approved = json.loads(ledger_path.read_text(encoding="utf-8"))["paragraphs"]
+    active = set(B65_IDS) & approved.keys()
+    if not active:
+        return None
+    require(active==set(B65_IDS), "B65 partial T3/M1 source")
+    for pid in B65_IDS:
+        require(isinstance(approved[pid],dict) and
+                all(isinstance(approved[pid].get(key),list) and
+                    all(isinstance(t,str) for t in approved[pid][key]) for key in ("before","after")),
+                f"B65 {pid}: invalid source run arrays")
+    exact = [(pid,approved[pid]["before"],approved[pid]["after"]) for pid in B65_IDS]
+    require(hashlib.sha256(json.dumps(exact,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            == B65_LEDGER, "B65 exact source fingerprint drift")
+    t3, first = _b65_numbered_carrier(root, approved, B65_T3_IDS, B65_T3_AFTER,
+                                      (1,1,1,1,1,0,0), [760,175,9531], {1:1})
+    m1, second = _b65_numbered_carrier(root, approved, B65_M1_IDS, B65_M1_AFTER,
+                                       (0,1,1,2,2,2,2,2,2,1,1,1,1,0,0),
+                                       [760,175,175,9356], {2:1,4:2})
+    body = only(root,W+"body")
+    require(body.index(t3)<body.index(m1), "B65 swapped whole proof carriers")
+    findings=first+second
+    require(tuple(k for k,*_ in findings)==B65_OPENINGS, "B65 opening inventory changed")
+    pending=sum(p for *_,p in findings)
+    require(pending in (0,len(findings)), "B65 partial old/new T3/M1 rail state")
+    return findings
+
+
+def _b65_join(findings):
+    changed=[]
+    for pid, _, cells, k, pending in (findings or []):
+        if pending:
+            edge_node(cells[k], "bottom").attrib.update(edge_node(cells[-1], "bottom").attrib)
+            changed.append(pid)
+    return changed
+
+
+
+def _b65_keep_following(root, repair=False):
+    """Keep the two existing labels with their text after B65's pagination."""
+    body = only(root, W + "body")
+    layout = {"7A00C2FE": ("التعريف 4*:", "0A4593C5"),
+              "1722A873": ("برهانها بالخلف:", "27A4F24F")}
+    changed = []
+    for key, (expected_wording, following) in layout.items():
+        matches = [p for p in body.findall(W + "p") if p.get(PID) == key]
+        require(len(matches) == 1, f"B65 page label not unique: {key}")
+        p = matches[0]
+        successor = p.getnext()
+        require(successor is not None and
+                (successor.get(PID) == following or
+                 any(q.get(PID) == following for q in successor.iter(W + "p"))) and
+                "".join(text_runs(p)) == expected_wording, f"B65 page label ownership changed: {key}")
+        props = only(p, W + "pPr")
+        keeps = props.findall(W + "keepNext")
+        if not keeps:
+            require(repair, f"B65 page label can separate from its text: {key}")
+            e = props.makeelement(W + "keepNext", {W + "val": "1"})
+            style = props.find(W + "pStyle")
+            props.insert(props.index(style) + 1 if style is not None else 0, e)
+            changed.append(key)
+        else:
+            require(len(keeps) == 1 and keeps[0].attrib == {W + "val": "1"},
+                    f"B65 page label keepNext drift: {key}")
+    return changed
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
@@ -949,7 +1100,8 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
     b63 = locate_b63_qabli(root, ledger_path)
     b64_t2 = locate_b64_t2(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None:
+    b65 = locate_b65(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None:
         return None
     todo = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (profile or []) if pending]
     todo6 = [(pid, cells, needs_body) for pid, cells, pending, needs_body in (th6 or []) if pending]
@@ -981,10 +1133,13 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         if needs_body:
             edge_node(cells[-1], "bottom").attrib.update(base)
     changed_b64 = _b64_t2_apply(root, B64_T2_NUMBERED_AFTER, repair=True) if b64_t2 is not None else []
+    changed_b65 = _b65_join(b65)
+    if b65 is not None:
+        changed_b65.extend(_b65_keep_following(root, repair=True))
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -995,7 +1150,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
     b63 = locate_b63_qabli(root, ledger_path)
     b64_t2 = locate_b64_t2(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None:
+    b65 = locate_b65(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None:
         return None
     active = []
     ids = []
@@ -1028,4 +1184,9 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         _b64_t2_need(b64_t2[2], "final T2 still has the legacy shared branch or discharge")
         active.append("B64-t2-conditional")
         ids.extend(B64_T2_IDS[i] for i in (0, 2, 3, 4, 5, 6, 7))
+    if b65 is not None:
+        require(not any(pending for *_, pending in b65), "final B65 T3/M1 still has a legacy opening")
+        _b65_keep_following(root)
+        active.append("B65-t3-m1")
+        ids.extend(B65_OPENINGS)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
