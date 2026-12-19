@@ -373,6 +373,41 @@ def strip_existing(root):
             restored+=1
     return restored
 
+def close_reviewed_t2_branch_rails(root):
+    # t2's division at step 5 has branches 6 and 7. At steps 8 and 9
+    # both branches have been closed; the historical [7,10) rail must not
+    # mark the shared case conclusion or the following methodological note.
+    keys=('1AB303D7','60A71A8E')
+    fixed=[]
+    seen=set()
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='QabliFitch':
+            continue
+        rs=rows(t)
+        if not any(r['pid'] in keys for r in rs):
+            continue
+        assert [(r['n'],r['pid']) for r in rs]==list(enumerate((
+            '5EEA4360','5C279AC2','7668D8FE','2F598448','18348950',
+            '32847CA8','1FAF1485','1AB303D7','60A71A8E','05B2B66C'),1))
+        grid=[int(c.get(W+'w')) for c in t.findall(W+'tblGrid/'+W+'gridCol')]
+        assert len(grid)==3
+        assert all(r['depth']==d for r,d in zip(rs[:7],[0,0,0,0,0,1,1],strict=True))
+        assert rs[-1]['depth']==0
+        for r in rs[7:9]:
+            k=r['pid']
+            assert k not in seen
+            seen.add(k)
+            tr=r['tr']; cs=tr.findall(W+'tc')
+            if len(cs)==2:
+                continue
+            assert len(cs)==3 and edges(cs[1])=={'right'} and not txt(cs[1]).strip()
+            assert not any(q.get(PID) for q in cs[1].iter(W+'p'))
+            tr.remove(cs[1])
+            width_cell(cs[-1],sum(grid[1:]),span=len(grid)-1)
+            fixed.append(k)
+    if seen: assert seen==set(keys)
+    return fixed
+
 def signature(root):
     return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 
@@ -382,8 +417,9 @@ def main():
         root=E.fromstring(z.read('word/document.xml'));before=signature(root)
         restored=strip_existing(root)
         repaired_numbers=canonicalize_number_cells(root)
+        closed_reviewed_rails=close_reviewed_t2_branch_rails(root)
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
-        report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'formatted':[],'skipped':[]}
+        report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'closed_reviewed_t2_rails':closed_reviewed_rails,'formatted':[],'skipped':[]}
         for t in q:
             pr=t.find(W+'tblPr');width=int(pr.find(W+'tblW').get(W+'w'))
             transform(t,width,report,0)
