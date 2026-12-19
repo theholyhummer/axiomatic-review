@@ -390,13 +390,367 @@ def locate_theorems_16_18_19(root, ledger_path):
     return result
 
 
+# B63's direct carriers and M23's already-authored nested split have different
+# regeneration histories.  In later reruns the restore pass may keep M23's
+# completed parent opening while restoring the ordinary carriers to legacy.
+B63_ALL_IDS = ('22E48B28',
+ '34BB2FCF',
+ '0C25ED79',
+ '2613E332',
+ '63FFBD65',
+ '6511A96D',
+ '719D9D5A',
+ '46AA6EF8',
+ '137001E1',
+ '4B04C9CA',
+ '11BE14F1',
+ '509730F5',
+ '533E08DC',
+ '0DE6C24E',
+ '68B8F0C4',
+ '19F98584',
+ '1483EB87',
+ '23EF53F7',
+ '2F74EDDE',
+ '33D62DE6',
+ '3AAB98A3',
+ '640B7503',
+ '2E64EFAF',
+ '714BD793',
+ '059A1BCA',
+ '0428D1C1',
+ '2D038386',
+ '7AD97E2C',
+ '04CA5DAB',
+ '62780A03',
+ '32250B54',
+ '617BF9DA',
+ '6C2CFCE1',
+ '14EE3808',
+ '11E83ACA',
+ '15240D7C',
+ '23260712',
+ '04E9F9C9',
+ '1F2048FF',
+ '349D2239',
+ '0B36B868',
+ '4D4D1D23',
+ '515FBE49',
+ '6113D740',
+ '51359F32',
+ '11291F0D',
+ '7199000C',
+ '15A3D3C2',
+ '48FF75A5',
+ '771404B4',
+ '5605540B',
+ '2575FE24',
+ '3AA3843E',
+ '2E151E35',
+ '7B34AF5E',
+ '2F389A5E',
+ '2986CD4F',
+ '337F1C47')
+B63_IDS = ('22E48B28',
+ '34BB2FCF',
+ '0C25ED79',
+ '2613E332',
+ '63FFBD65',
+ '6511A96D',
+ '719D9D5A',
+ '46AA6EF8',
+ '137001E1',
+ '4B04C9CA',
+ '11BE14F1',
+ '509730F5',
+ '533E08DC',
+ '0DE6C24E',
+ '68B8F0C4',
+ '19F98584',
+ '1483EB87',
+ '23EF53F7',
+ '2F74EDDE',
+ '33D62DE6',
+ '3AAB98A3',
+ '640B7503',
+ '2E64EFAF',
+ '714BD793',
+ '059A1BCA',
+ '0428D1C1',
+ '2D038386',
+ '7AD97E2C',
+ '04CA5DAB',
+ '62780A03',
+ '32250B54',
+ '617BF9DA',
+ '6C2CFCE1',
+ '14EE3808',
+ '11E83ACA',
+ '15240D7C',
+ '23260712',
+ '04E9F9C9',
+ '1F2048FF',
+ '349D2239',
+ '0B36B868',
+ '4D4D1D23',
+ '515FBE49',
+ '6113D740',
+ '51359F32',
+ '11291F0D',
+ '7199000C',
+ '15A3D3C2',
+ '48FF75A5',
+ '771404B4',
+ '5605540B',
+ '2575FE24',
+ '3AA3843E',
+ '2E151E35',
+ '7B34AF5E',
+ '2F389A5E',
+ '2986CD4F',
+ '337F1C47')
+B63_ORDER = ('22E48B28', '509730F5', '2E64EFAF', '617BF9DA', '515FBE49', '771404B4')
+B63_LINEAR = (('22E48B28',
+  ('22E48B28',
+   '34BB2FCF',
+   '0C25ED79',
+   '2613E332',
+   '63FFBD65',
+   '6511A96D',
+   '719D9D5A',
+   '46AA6EF8',
+   '137001E1',
+   '4B04C9CA',
+   '11BE14F1'),
+  'b00b62c87037e6c71e1896ab149c7244da75405c0f9c90abbb0b7c5a8bdc35b1',
+  frozenset({0, 1, 2, 3, 4, 5, 6, 7, 8}),
+  'connect',
+  0),
+ ('509730F5',
+  ('509730F5',
+   '533E08DC',
+   '0DE6C24E',
+   '68B8F0C4',
+   '19F98584',
+   '1483EB87',
+   '23EF53F7',
+   '2F74EDDE',
+   '33D62DE6',
+   '3AAB98A3',
+   '640B7503'),
+  'cf666412cd263a51f8390376255fc70312b3c5267774d1a70f6abe6170b1893a',
+  frozenset({0, 1, 2, 3, 4, 5, 6, 7, 8}),
+  'connect',
+  0),
+ ('2E64EFAF',
+  ('2E64EFAF',
+   '714BD793',
+   '059A1BCA',
+   '0428D1C1',
+   '2D038386',
+   '7AD97E2C',
+   '04CA5DAB',
+   '62780A03',
+   '32250B54'),
+  '5aeacfe284167241f721997b0f33e959281e1954a99ba0bbb04940c4764112f3',
+  frozenset({0, 1, 2, 3, 4, 5, 6}),
+  'connect',
+  0),
+ ('515FBE49',
+  ('515FBE49', '6113D740', '51359F32', '11291F0D', '7199000C', '15A3D3C2', '48FF75A5'),
+  'd706614a02be288aa562496a6462fd04777973c9baaae672284b9101a25c4ca0',
+  frozenset({0, 1, 2, 3, 4}),
+  'connect',
+  0),
+ ('771404B4',
+  ('771404B4',
+   '5605540B',
+   '2575FE24',
+   '3AA3843E',
+   '2E151E35',
+   '7B34AF5E',
+   '2F389A5E',
+   '2986CD4F',
+   '337F1C47'),
+  '6d6c6ff8dfc07951fd4913e7d867acdc067b2bbd76d268320e9248eff63629cb',
+  frozenset({0, 1, 2, 3, 4, 5, 6}),
+  'connect',
+  0))
+B63_M23_IDS = ('617BF9DA',
+ '6C2CFCE1',
+ '14EE3808',
+ '11E83ACA',
+ '15240D7C',
+ '23260712',
+ '04E9F9C9',
+ '1F2048FF',
+ '349D2239',
+ '0B36B868',
+ '4D4D1D23')
+B63_M23_AFTER = "7019c9aee63b9511718e1092f3a1999128a348173d23b4cbcbbb8a42ee59eac3"
+B63_LEDGER = "5ca2cadc5a58b69215cecfe8b30d57be22f8d0ba1c03247ad677d54a5206ae34"
+
+
+def b63_caption(node):
+    return only(node, W + "tblPr/" + W + "tblCaption").get(W + "val")
+
+
+def b63_grid(node):
+    return [int(c.get(W + "w")) for c in node.findall(W + "tblGrid/" + W + "gridCol")]
+
+
+def b63_row(row, widths, shape, error):
+    cells = row.findall(W + "tc")
+    require([measure(c) for c in cells] == widths and
+            [visible_edges(c) for c in cells] == shape, error)
+    return cells
+
+
+def b63_locate_m23(root, approved_rows):
+    # The right-hand first branch witnesses no law for the specified transfer
+    # route. The left-hand second branch witnesses a law of prohibition there.
+    # Neither nested one-step case opens a locally persistent hypothesis.
+    body = only(root, W + "body")
+    seen = {}
+    for p in body.iter(W + "p"):
+        pid = p.get(PID)
+        if pid in B63_M23_IDS:
+            require(pid not in seen, f"B63 M23 duplicate {pid}")
+            seen[pid] = p
+    require(set(seen) == set(B63_M23_IDS), "B63 M23 incomplete proof anchors")
+    target = B63_M23_IDS[0]
+    carrier = next(seen[target].iterancestors(W + "tbl"), None)
+    require(carrier is not None and carrier.getparent() is body and
+            b63_caption(carrier) == "QabliFitch" and b63_grid(carrier) == [760, 175, 9531],
+            "B63 M23 parent carrier geometry changed")
+    require([p.get(PID) for p in carrier.iter(W + "p") if p.get(PID)] == list(B63_M23_IDS),
+            "B63 M23 branch order or proof-anchor inventory changed")
+    rows = carrier.findall(W + "tr")
+    require(len(rows) == 10, "B63 M23 expected nine direct rows and one split wrapper")
+
+    observed = []
+    def read_numbered(row, cells, pid):
+        require(all([n.tag for n in cell] == [W + "tcPr", W + "p"] for cell in cells),
+                f"B63 M23 {pid}: expected direct numbered cells")
+        number = only(cells[0], W + "p")
+        p = only(cells[-1], W + "p")
+        require(p is seen[pid], f"B63 M23 {pid}: misplaced proof paragraph")
+        runs = text_runs(p)
+        require(runs == approved_rows[pid]["after"], f"B63 M23 {pid}: Word differs from approved after-runs")
+        observed.append((pid, text_runs(number), runs))
+
+    scoped_widths = [(760, 1), (175, 1), (9531, 1)]
+    root_widths = [(760, 1), (9706, 2)]
+    open_cells = rows[0].findall(W + "tc")
+    opened = [visible_edges(c) for c in open_cells]
+    require(opened in ([set(), {"right"}, {"bottom"}], [set(), {"right", "bottom"}, {"bottom"}])
+            and [measure(c) for c in open_cells] == scoped_widths, "B63 M23 invalid parent opening")
+    empty_rail(open_cells[1])
+    read_numbered(rows[0], open_cells, target)
+    for row, pid in zip(rows[1:4], B63_M23_IDS[1:4], strict=True):
+        cells = b63_row(row, scoped_widths, [set(), {"right"}, set()],
+                        f"B63 M23 {pid}: interrupted parent rail before split")
+        empty_rail(cells[1])
+        read_numbered(row, cells, pid)
+
+    wrapper = b63_row(rows[4], scoped_widths, [set(), {"right"}, set()], "B63 M23 split parent rail changed")
+    empty_rail(wrapper[0])
+    empty_rail(wrapper[1])
+    require([n.tag for n in wrapper[-1]] == [W+"tcPr", W+"tbl", W+"tbl", W+"tbl", W+"p"] and
+            not any(text_runs(wrapper[-1][-1])) and wrapper[-1][-1].get(PID) is None,
+            "B63 M23 split wrapper expected two connectors and one division")
+    before, split, after = wrapper[-1].findall(W + "tbl")
+    require([b63_caption(t) for t in (before, split, after)] ==
+            ["QabliDivisionConnector", "QabliExhaustiveDivision", "QabliDivisionConnector"],
+            "B63 M23 native split topology changed")
+    connector_edges = (
+        [[set(), {"right"}, set(), set()], [{"right"}, {"top"}, {"top", "right"}, set()]],
+        [[{"right"}, {"bottom"}, {"bottom", "right"}, set()], [set(), {"right"}, set(), set()]],
+    )
+    for node, expected_edges in zip((before, after), connector_edges, strict=True):
+        require(b63_grid(node) == [2382, 2382, 2382, 2385], "B63 M23 connector widths changed")
+        connector_rows = node.findall(W + "tr")
+        require(len(connector_rows) == 2, "B63 M23 connector rows changed")
+        for r, shape in zip(connector_rows, expected_edges, strict=True):
+            cc = b63_row(r, [(2382, 1), (2382, 1), (2382, 1), (2385, 1)], shape,
+                         "B63 M23 connector line topology changed")
+            for cell in cc:
+                empty_rail(cell)
+    direction = only(split, W + "tblPr/" + W + "bidiVisual")
+    require(direction.get(W+"val", "1") in ("1", "true", "on") and b63_grid(split) == [4765, 4766],
+            "B63 M23 split RTL order or widths changed")
+    split_cells = b63_row(only(split, W+"tr"), [(4765, 1), (4766, 1)], [set(), set()],
+                          "B63 M23 split cells changed")
+    for cell, pid, width in zip(split_cells, B63_M23_IDS[4:6], (4025, 4026), strict=True):
+        require([n.tag for n in cell] == [W+"tcPr", W+"tbl", W+"p"] and not any(text_runs(cell[-1]))
+                and cell[-1].get(PID) is None, "B63 M23 nested native branch object changed")
+        table = only(cell, W+"tbl")
+        require(b63_caption(table) == "QabliDivisionBranchProof" and b63_grid(table) == [620, width],
+                "B63 M23 native one-step branch widths changed")
+        r = only(table, W+"tr")
+        cc = b63_row(r, [(620, 1), (width, 1)], [set(), set()],
+                     "B63 M23 introduced a local rail in a one-step branch")
+        read_numbered(r, cc, pid)
+
+    for j, (r, pid) in enumerate(zip(rows[5:], B63_M23_IDS[6:], strict=True)):
+        under = j < 3
+        cc = b63_row(r, scoped_widths if under else root_widths,
+                     [set(), {"right"}, set()] if under else [set(), set()],
+                     f"B63 M23 {pid}: broken resumed parent rail or root discharge")
+        if under:
+            empty_rail(cc[1])
+        read_numbered(r, cc, pid)
+
+    fingerprint = hashlib.sha256(json.dumps(observed, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    require(fingerprint == B63_M23_AFTER, "B63 M23 exact numbered proof/split fingerprint drift")
+    return target, "connect", rows[0], open_cells, "bottom" not in opened[1]
+
+
+def locate_b63_qabli(root, ledger_path):
+    rows = json.loads(ledger_path.read_text(encoding="utf-8"))["paragraphs"]
+    owned = set(B63_ALL_IDS) & rows.keys()
+    if not owned:
+        return None
+    require(owned == set(B63_IDS), "incomplete or unprofiled B63 source")
+    for pid in B63_IDS:
+        record = rows[pid]
+        require(isinstance(record, dict) and all(isinstance(record.get(k), list) and
+                all(isinstance(run, str) for run in record[k]) for k in ("before", "after")),
+                f"invalid B63 run arrays at {pid}")
+    exact = [(pid, rows[pid]["before"], rows[pid]["after"]) for pid in B63_IDS]
+    digest = hashlib.sha256(json.dumps(exact, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    require(digest == B63_LEDGER, "B63 exact source fingerprint drift")
+
+    linear = locate_linear_scopes(root, B63_LINEAR, rows)
+    for _, _, row, _, _ in linear:
+        table = row.getparent()
+        require([e.tag for e in table] == [W+"tblPr", W+"tblGrid"] + [W+"tr"] * len(table.findall(W+"tr")),
+                "B63 linear carrier contains a non-linear object")
+        for r in table.findall(W+"tr"):
+            require(all([e.tag for e in c] == [W+"tcPr", W+"p"] for c in r.findall(W+"tc")),
+                    "B63 linear row contains a non-linear cell object")
+    pending = sum(drift for *_, drift in linear)
+    require(pending in (0,len(linear)), "partial old/new B63 linear profile")
+    # M23's protected carrier may remain complete across restore.  Never
+    # require it to enter the same legacy/new state as the five linear proofs.
+    all_scopes = linear + [b63_locate_m23(root, rows)]
+    by_opening = {r[0]:r for r in all_scopes}
+    require(set(by_opening) == set(B63_ORDER), "B63 opening inventory changed")
+    ordered = [by_opening[k] for k in B63_ORDER]
+    body = only(root,W+"body")
+    positions = [body.index(x[2].getparent()) for x in ordered]
+    require(positions == sorted(set(positions)), "B63 proof carrier order changed")
+    return ordered
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
     th11_12 = locate_theorems_11_12(root, ledger_path)
     th14 = locate_theorem14(root, ledger_path)
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None:
+    b63 = locate_b63_qabli(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None:
         return None
     todo = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (profile or []) if pending]
     todo6 = [(pid, cells, needs_body) for pid, cells, pending, needs_body in (th6 or []) if pending]
@@ -407,7 +761,8 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     todo14 = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (th14 or []) if pending]
     todo16_18_19 = [(pid, kind, row, cells)
                    for pid, kind, row, cells, pending in (th16_18_19 or []) if pending]
-    for _, kind, row, cells in todo + todo11_12 + todo14 + todo16_18_19:
+    todo63 = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (b63 or []) if pending]
+    for _, kind, row, cells in todo + todo11_12 + todo14 + todo16_18_19 + todo63:
         body_bottom = edge_node(cells[-1], "bottom")
         if kind == "connect":
             edge_node(cells[1], "bottom").attrib.update(body_bottom.attrib)
@@ -429,7 +784,7 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19]}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63]}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -438,7 +793,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     th11_12 = locate_theorems_11_12(root, ledger_path)
     th14 = locate_theorem14(root, ledger_path)
     th16_18_19 = locate_theorems_16_18_19(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None:
+    b63 = locate_b63_qabli(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None:
         return None
     active = []
     ids = []
@@ -463,4 +819,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
                 "final B62 theorem 16/18/19 still has a legacy opening")
         active.append("B62-th16-th18-th19")
         ids.extend(pid for pid, *_ in th16_18_19)
+    if b63 is not None:
+        require(not any(pending for *_, pending in b63), "final B63 Qabli still has a legacy opening")
+        active.append("B63-th20-25")
+        ids.extend(pid for pid, *_ in b63)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
