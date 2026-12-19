@@ -1441,6 +1441,125 @@ def _b69_definition_scopes(root, ledger_path, repair=False):
     return list(dict.fromkeys(changed))
 
 
+B70_PROOFS = (
+    ("6592CDC7","4BED377D","66769B56",
+     ("6F3225C7","71E046F0","440E6AEF","78293580","5FF6782B","0D6CEF74","272AE2D9","334D7108","120991E4")),
+    ("44051713","0F828686","158B377C",
+     ("18DC53C9","57870149","7149415B","225D3938","6D68E83E","6CA276A0","2FADCBBE","396DF5FD","4A82CD11")),
+    ("1701DD12","3D8AB17D","0CC7D9DC",
+     ("69FD9167","3FC01D5F","48339024","7D2D8B9E","575224BB","05580F5A","1E519503","3ACE5919","193CF917")),
+)
+
+
+def _b70_theorem_scopes(root, ledger_path, repair=False):
+    approved = json.loads(Path(ledger_path).read_text(encoding="utf-8"))["paragraphs"]
+    steps = {k for *_, rows in B70_PROOFS for k in rows}
+    if not steps & approved.keys():
+        return None
+    require(steps <= approved.keys(), "B70 partial theorem scope")
+    wanted = steps | {k for title, statement, rubric, _ in B70_PROOFS for k in (title, statement, rubric)}
+    by = {}
+    for p in root.iter(W + "p"):
+        k = p.get(PID)
+        if k in wanted:
+            require(k not in by, ("B70 duplicated proof anchor", k))
+            by[k] = p
+    require(set(by) == wanted and all(text_runs(by[k]) == approved[k]["after"] for k in steps),
+            "B70 geometry requires exact reviewed paragraphs")
+    changed = []
+
+    def row(k):
+        return next(by[k].iterancestors(W + "tr"))
+
+    def cells(k):
+        return row(k).findall(W + "tc")
+
+    def keep(k):
+        pp = only(by[k], W + "pPr")
+        keeps = pp.findall(W + "keepNext")
+        require(len(keeps) <= 1, ("B70 duplicate keepNext", k))
+        if not keeps:
+            require(repair, ("B70 missing keepNext", k))
+            idx = 1 if len(pp) and pp[0].tag == W + "pStyle" else 0
+            pp.insert(idx, pp.makeelement(W + "keepNext", {W + "val": "1"}))
+            changed.append(k)
+        else:
+            require(keeps[0].get(W + "val", "1") == "1" and not len(keeps[0]),
+                    ("B70 bad keepNext", k))
+
+    for k, depth in (("6F3225C7",1),("18DC53C9",1),("69FD9167",1),("3FC01D5F",2)):
+        cs = cells(k)
+        require(len(cs) == depth + 2 and not "".join(text_runs(cs[depth])).strip(),
+                ("B70 opening row changed", k))
+        require(all(visible_edges(c)=={"right"} for c in cs[1:depth]),
+                ("B70 outer rail changed", k))
+        own, body = edge_node(cs[depth], "bottom"), edge_node(cs[-1], "bottom")
+        require(body.get(W + "val") == "single", ("B70 missing source opening stroke", k))
+        if own.attrib != body.attrib:
+            require(repair and visible_edges(cs[depth])=={"right"}, ("B70 missing rail connection", k))
+            own.attrib.clear()
+            own.attrib.update(body.attrib)
+            changed.append(k)
+        require(visible_edges(cs[depth])=={"right","bottom"}, ("B70 bad native opening", k))
+
+    div = row("71E046F0")
+    fork = div.getnext()
+    require(fork is not None and fork.tag == W + "tr" and
+            tuple(p.get(PID) for p in fork.iter(W + "p") if p.get(PID)) ==
+            ("440E6AEF","78293580","5FF6782B") and fork.getnext() is row("0D6CEF74"),
+            "B70 M10 native split no longer matches the proof")
+    carrier_tables = fork.findall(".//" + W + "tbl")
+    captions = [t.find(W + "tblPr/" + W + "tblCaption") for t in carrier_tables]
+    labelled = [(t, cap.get(W + "val")) for t, cap in zip(carrier_tables, captions, strict=True)
+                if cap is not None and cap.get(W + "val") in
+                ("QabliDivisionConnector", "QabliExhaustiveDivision")]
+    require([label for _, label in labelled] ==
+            ["QabliDivisionConnector", "QabliExhaustiveDivision", "QabliDivisionConnector"],
+            "B70 M10 connector geometry changed")
+    half = labelled[1][0].findall(W + "tr/" + W + "tc")
+    require([tuple(p.get(PID) for p in c.iter(W + "p") if p.get(PID)) for c in half] ==
+            [("440E6AEF",), ("78293580", "5FF6782B")], "B70 M10 branch identity changed")
+    require(len(cells("0D6CEF74"))==3 and len(cells("272AE2D9"))==3
+            and len(cells("334D7108"))==2, "B70 M10 merge/discharge scope changed")
+    pr = fork.find(W + "trPr")
+    lock = pr.find(W + "cantSplit") if pr is not None else None
+    if lock is None:
+        require(repair and (pr is None or not len(pr) and not pr.attrib), "B70 M10 fork may split")
+        if pr is None:
+            pr = fork.makeelement(W + "trPr")
+            fork.insert(0, pr)
+        pr.append(pr.makeelement(W + "cantSplit"))
+        changed.append("71E046F0")
+    else:
+        require(len(pr)==1 and not pr.attrib and not lock.attrib and not len(lock),
+                "B70 M10 unexpected fork pagination")
+    for k in ("6592CDC7","4BED377D","66769B56","6F3225C7","71E046F0","440E6AEF","5FF6782B"):
+        keep(k)
+
+    k="3ACE5919"
+    cs=cells(k)
+    if len(cs)==2:
+        require(repair,"B70 M12 outer premise discharged too soon")
+        source=cells("3FC01D5F")[1]
+        require(visible_edges(source)=={"right"} and not any(p.get(PID) for p in source.iter(W + "p")),
+                "B70 M12 preserved outer rail changed")
+        body = only(cs[-1], W + "tcPr")
+        width, span = (only(body, W+n) for n in ("tcW","gridSpan"))
+        require(width.get(W + "w")=="9706" and span.get(W + "val")=="3",
+                "B70 M12 legacy inner-discharge geometry changed")
+        width.set(W + "w","9531")
+        span.set(W + "val","2")
+        row(k).insert(row(k).index(cs[-1]),deepcopy(source))
+        changed.append(k)
+    cs=cells(k)
+    require(len(cs)==3 and visible_edges(cs[1])=={"right"} and
+            only(only(cs[-1],W+"tcPr"),W+"tcW").get(W+"w")=="9531" and
+            only(only(cs[-1],W+"tcPr"),W+"gridSpan").get(W+"val")=="2" and
+            len(cells("193CF917"))==2 and len(cells("396DF5FD"))==2,
+            "B70 outer proof scope changed")
+    return list(dict.fromkeys(changed))
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
@@ -1490,10 +1609,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     changed_b66.extend(_b66_m3_keep_branch(b66, repair=True))
     changed_b67 = _b67_m6_keep(root, ledger_path, repair=True)
     changed_b69 = _b69_definition_scopes(root, ledger_path, repair=True) or []
+    changed_b70 = _b70_theorem_scopes(root, ledger_path, repair=True) or []
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67 + changed_b69 + changed_b70}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -1553,4 +1673,7 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     if _b69_definition_scopes(root, ledger_path) is not None:
         active.append("B69-T5--T7")
         ids.extend(k for _, _, _, steps, _, _ in B69_PROOFS for k in steps)
+    if _b70_theorem_scopes(root, ledger_path) is not None:
+        active.append("B70-M10--M12")
+        ids.extend(k for *_, steps in B70_PROOFS for k in steps)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
