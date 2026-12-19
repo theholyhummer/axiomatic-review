@@ -1,0 +1,89 @@
+{
+  "target": "69FF4725",
+  "scope": "كل الفقرة القديمة والجديدة، بما فيه الاعتراض الأصلي المحفوظ؛ لا اقتطاع ولا إرسال نصوص إلى خدمة خارجية.",
+  "before_after": {
+    "farras": {
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "records": [
+        {
+          "version": "before",
+          "tokens": 571,
+          "windows": [
+            {
+              "start": 0,
+              "end": 510,
+              "probs": {
+                "human": 0.041765064001083374,
+                "ai": 0.9582349061965942
+              }
+            },
+            {
+              "start": 446,
+              "end": 571,
+              "probs": {
+                "human": 0.9949033260345459,
+                "ai": 0.005096698645502329
+              }
+            }
+          ]
+        },
+        {
+          "version": "after",
+          "tokens": 548,
+          "windows": [
+            {
+              "start": 0,
+              "end": 510,
+              "probs": {
+                "human": 0.01956958882510662,
+                "ai": 0.9804304242134094
+              }
+            },
+            {
+              "start": 446,
+              "end": 548,
+              "probs": {
+                "human": 0.9846307635307312,
+                "ai": 0.015369266271591187
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "arabert": {
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "records": [
+        {
+          "version": "before",
+          "tokens": 409,
+          "windows": [
+            {
+              "start": 0,
+              "end": 409,
+              "probs": {
+                "Human-written": 0.869318962097168,
+                "AI-generated": 0.13068106770515442
+              }
+            }
+          ]
+        },
+        {
+          "version": "after",
+          "tokens": 384,
+          "windows": [
+            {
+              "start": 0,
+              "end": 384,
+              "probs": {
+                "Human-written": 0.8149139881134033,
+                "AI-generated": 0.18508604168891907
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "قرينتان أسلوبيّتان، لا دليل على المؤلف ولا معيار اعتماد مستقل."
+}
