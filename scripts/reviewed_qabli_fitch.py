@@ -1,4 +1,4 @@
-"""Exact B59 theorem 4/5 rail repairs after the exhaustive layout pass; never change proof text."""
+"""Exact reviewed Qabli rail repairs after exhaustive layout; never change proof text."""
 import hashlib
 import json
 from pathlib import Path
@@ -300,11 +300,51 @@ def locate_theorems_11_12(root, ledger_path):
     return locate_linear_scopes(root, TH11_12_SCOPES, rows)
 
 
+# Theorem 14 (B61) owns one connected opening.  The first numbered step
+# is at root; 2–7 form one reductio and 8 discharges it back at root.
+# This profile is independent of the held theorem 13 and every B59/B60 profile.
+TH14_SEQUENCE = (
+    "43A683AB", "66160AAA", "76A409E6", "0E1CBD36", "7F936F72",
+    "56275668", "3E2AC67F", "0A0DD380", "4F77956A",
+)
+TH14_SCOPES = (
+    ("66160AAA", TH14_SEQUENCE,
+     "1fd6ececee20e5e0f1f1099750820e0838f405bc3ed4e644d58fc5940f0b8779",
+     frozenset(range(1, 7)), "connect", 1),
+)
+TH14_LEDGER = "5cd646a51f5fb2398a994188937a8f7689d727906f5a62e04b3a8e6e7a735956"
+
+
+def locate_theorem14(root, ledger_path):
+    rows = json.loads(ledger_path.read_text(encoding="utf-8"))["paragraphs"]
+    selected = set(TH14_SEQUENCE) & rows.keys()
+    if not selected:
+        return None
+    require(selected == set(TH14_SEQUENCE), "incomplete B61 theorem 14 source")
+    require(all(isinstance(rows[pid], dict) and
+                all(isinstance(rows[pid].get(k), list) and
+                    all(isinstance(v, str) for v in rows[pid][k])
+                    for k in ("before", "after"))
+                for pid in TH14_SEQUENCE), "invalid B61 theorem 14 run arrays")
+    exact = [(pid, rows[pid]["before"], rows[pid]["after"]) for pid in TH14_SEQUENCE]
+    digest = hashlib.sha256(json.dumps(exact, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    require(digest == TH14_LEDGER, "B61 theorem 14 exact source fingerprint drift")
+    result = locate_linear_scopes(root, TH14_SCOPES, rows)
+    table = result[0][2].getparent()
+    for row in table.findall(W + "tr"):
+        cells = row.findall(W + "tc")
+        require([n.tag for n in row] == [W + "trPr"] + [W + "tc"] * len(cells) and
+                all([n.tag for n in cell] == [W + "tcPr", W + "p"] for cell in cells),
+                "B61 theorem 14 found a non-linear proof object")
+    return result
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
     th11_12 = locate_theorems_11_12(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None:
+    th14 = locate_theorem14(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None:
         return None
     todo = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (profile or []) if pending]
     todo6 = [(pid, cells, needs_body) for pid, cells, pending, needs_body in (th6 or []) if pending]
@@ -312,7 +352,8 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     require(len(todo) in (0, len(profile or [])), "partial old/new geometry; refuse to normalize")
     require(len(todo6) in (0, len(th6 or [])), "partial old/new theorem 6 geometry; refuse to normalize")
     require(len(todo11_12) in (0, len(th11_12 or [])), "partial old/new theorem 11/12 geometry; refuse to normalize")
-    for _, kind, row, cells in todo + todo11_12:
+    todo14 = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (th14 or []) if pending]
+    for _, kind, row, cells in todo + todo11_12 + todo14:
         body_bottom = edge_node(cells[-1], "bottom")
         if kind == "connect":
             edge_node(cells[1], "bottom").attrib.update(body_bottom.attrib)
@@ -333,14 +374,15 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
             edge_node(cells[-1], "bottom").attrib.update(base)
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
-            + [pid for pid, *_ in todo11_12]}
+            + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
     th11_12 = locate_theorems_11_12(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None:
+    th14 = locate_theorem14(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None:
         return None
     active = []
     ids = []
@@ -356,4 +398,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         require(not any(pending for *_, pending in th11_12), "final theorem 11/12 still has a legacy opening")
         active.append("B60-th11-th12")
         ids.extend(pid for pid, *_ in th11_12)
+    if th14 is not None:
+        require(not any(pending for *_, pending in th14), "final theorem 14 still has a legacy opening")
+        active.append("B61-th14")
+        ids.extend(pid for pid, *_ in th14)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
