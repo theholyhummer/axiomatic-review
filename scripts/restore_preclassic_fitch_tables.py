@@ -25,9 +25,9 @@ def caption(t):
 def has_protected_division_geometry(t):
     return any(caption(x) in PROTECTED_DIVISION_CAPTIONS for x in t.iter(W+"tbl"))
 
-# Only the individually reviewed silence-objection groups. Do not exempt
+# Only the individually reviewed objection groups. Do not exempt
 # arbitrary EarlyFitchContinuous tables from the historical restoration.
-AT_REVIEWED_GROUPS={"6E4BDD07", "485417F9", "2D3B4090"}
+AT_REVIEWED_GROUPS={"6E4BDD07", "485417F9", "2D3B4090", "013C0899"}
 
 def reviewed_at_fitch_geometry(root):
     manifest=Path(__file__).resolve().parents[1]/"review/early-fitch-repair.json"
