@@ -7,6 +7,7 @@ from copy import deepcopy,copy
 import argparse,hashlib,json
 from repair_chapter25_governing import removed_index
 from apply_intro_qabli_review import LEDGER, tokens
+from proof_explanation_appendix import strip_published_appendix
 from reviewed_qabli_fitch import LEDGER as QABLI_LEDGER, locate_profile as locate_reviewed_qabli_profile
 from reviewed_qabli_fitch import published_b64_t2_carriers
 
@@ -249,6 +250,7 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(a.current) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        strip_published_appendix(cr)
         # Verify published run fingerprints before stripping intro-owned late prose.
         reviewed_b64_t2=published_b64_t2_carriers(cr, QABLI_LEDGER)
         reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2

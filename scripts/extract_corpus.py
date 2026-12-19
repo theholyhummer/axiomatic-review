@@ -151,7 +151,7 @@ def decorative_layout_paragraph(paragraph):
         if tag is None:
             continue
         value=tag.get(W+"val")
-        if value in {"ClassicParadoxDiagram","ClassicDetailedTOC"}:
+        if value in {"ClassicParadoxDiagram","ClassicDetailedTOC","AuthorProofExplanationAppendix"}:
             return True
         if value=="ClassicHeading3Rule":
             # Keep the actual centered heading paragraph; ignore only the

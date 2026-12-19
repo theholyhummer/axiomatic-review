@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
+from proof_explanation_appendix import TITLE, find_contents, verify_archive
 from apply_proposition_proof_signals_21_30 import index_by_pid,signal_ids,verify
 from remove_ai_prose_patterns import internal_status_cleanup,first_three_formulaic_cleanup,direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,9 +28,12 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     data=json.loads(MANIFEST.read_text(encoding='utf-8'))
     with ZipFile(a.docx) as z:root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
-    verify(root,data);by=index_by_pid(root);records=[];sentences=Counter()
+    archived=find_contents(root.find(W+"body")) is not None
+    if archived: verify_archive(root)
+    else: verify(root,data)
+    by=index_by_pid(root);records=[];sentences=Counter()
     for i,s in enumerate(data['sections']):
-        pids=signal_ids(i,len(s['paras']));expected=[data['title'],*s['paras']]
+        pids=signal_ids(i,len(s['paras']));expected=[TITLE if archived else data['title'],*s['paras']]
         assert 5<=len(s['paras'])<=7,(s['number'],'unexpected signal length')
         for k,e in zip(pids,expected):
             t=text_of(by[k]);assert t==e,(s['number'],k,'source drift')

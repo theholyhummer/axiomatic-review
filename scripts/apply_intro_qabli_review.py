@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as ET
 from reviewed_qabli_fitch import repair_reviewed_qabli_fitch
+from proof_explanation_appendix import publish as publish_proof_explanations
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
@@ -102,7 +103,8 @@ def apply(path, ledger):
         toc_changed = toc_heading is not None and sync_reviewed_toc_caption(
             root, toc_heading, ledger[REVIEWED_TOC_HEADING])
         geometry = repair_reviewed_qabli_fitch(root)
-        if not changed and not toc_changed and not (geometry and geometry["changed"]):
+        appendix_changed = publish_proof_explanations(root)
+        if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]):
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")
         with ZipFile(tmp, "w") as out:

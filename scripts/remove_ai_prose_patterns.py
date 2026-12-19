@@ -1680,7 +1680,12 @@ REVIEWED_NATIVE_RUNS.update(load_ordered_qabli_one_review(
 
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
+    from proof_explanation_appendix import rows as proof_explanation_rows
     review = json.loads(LEDGER.read_text(encoding="utf-8"))
+    # Manifest prose owns every proof explanation, including the older
+    # preliminaries once keyed in FULL or REVIEWED_NATIVE_RUNS.
+    proof_explanations = {pid:t for r in proof_explanation_rows(ROOT/'review')
+                          for pid,t in zip(r['pids'][1:],r['paras'],strict=True)}
     with ZipFile(src) as zin:
         xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
         changes=[];records=[]
@@ -1701,6 +1706,15 @@ def patch(src:Path,dst:Path,report:Path):
         for key,p in ps.items():
             old=text_of(xml,p)
             if not old:continue
+            if p.para_id in proof_explanations:
+                new = proof_explanations[p.para_id]
+                if old != new:
+                    assert len(p.runs)==1,(p.para_id,'proof explanation native text no longer single-run')
+                    (a,b), = p.runs
+                    changes.append((a,b,escape(new).encode('utf-8')))
+                    records.append({'key':key,'para_id':p.para_id,'ordinal':p.ordinal,
+                                    'kind':'proof_explanation_manifest','old':old,'new':new})
+                continue
             if p.para_id in REVIEWED_NATIVE_RUNS:
                 before_runs, after_runs = REVIEWED_NATIVE_RUNS[p.para_id]
                 actual = [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]

@@ -7,6 +7,7 @@ from zipfile import ZipFile
 from lxml import etree as E
 import argparse, re, json
 from apply_w35_proof_signal import verify as check_w35_signal
+from proof_explanation_appendix import TITLE, DESCRIPTION, find_contents, verify_archive
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
@@ -83,6 +84,9 @@ def set_width(cell,width):
     if w is None: w=E.Element(W+'tcW');pr.insert(0,w)
     w.set(W+'type','dxa');w.set(W+'w',str(width))
 def check(root):
+    archived=find_contents(root.find(W+'body')) is not None
+    want=proof_signal_values()
+    if archived: want[0],want[-1]=TITLE,DESCRIPTION
     t=terms(root);rows=t.findall(W+'tr')
     assert len(rows)>=11
     assert all(len(r.findall(W+'tc'))==5 for r in rows)
@@ -96,8 +100,8 @@ def check(root):
         cells=row.findall(W+'tc')
         assert pid(first_p(cells[3]))==f'{NEW_BASE+i:08X}'
         assert txt(cells[3])==fourth_value(row),(i,txt(cells[3]),fourth_value(row))
-        if txt(cells[0])=='إشارة - برهان':
-            assert [txt(c) for c in cells]==proof_signal_values()
+        if txt(cells[0])==want[0]:
+            assert [txt(c) for c in cells]==want
             assert [pid(first_p(c)) for c in cells]==['76EBF000','76EBF001','76EBF002','76ED100C','76EBF003']
         for c,w in zip(cells,widths):
             tcw=c.find(W+'tcPr/'+W+'tcW')
@@ -105,7 +109,8 @@ def check(root):
     n=t.getnext()
     assert n is not None and n.tag==W+'p' and pid(n)==NOTE_ID and txt(n)==NOTE
     all_ids=ids(root);assert len(all_ids)==len(set(all_ids))
-    check_w35_signal(root)
+    if archived: verify_archive(root)
+    else: check_w35_signal(root)
     return {'status':'verified','rows':len(rows),'columns':5,'note':NOTE,'column_widths_twips':widths}
 def expand(root):
     t=terms(root); rows=t.findall(W+'tr'); body=t.getparent()

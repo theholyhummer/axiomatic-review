@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
+from proof_explanation_appendix import TITLE, DESCRIPTION, find_contents, verify_archive
 from apply_preliminaries_proof_signals import index_by_pid, signal_ids, verify_signal_block
 from remove_ai_prose_patterns import internal_status_cleanup, first_three_formulaic_cleanup, direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
@@ -39,10 +40,12 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument('docx',type=Path); ap.add_argument('--report',type=Path,required=True); a=ap.parse_args()
     data=json.loads(MANIFEST.read_text(encoding='utf-8'))
     with ZipFile(a.docx) as z: root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
-    verify_signal_block(root, data)
+    archived=find_contents(root.find(W+"body")) is not None
+    if archived: verify_archive(root)
+    else: verify_signal_block(root, data)
     by=index_by_pid(root); records=[]; sentences=Counter()
     for i,s in enumerate(data['sections']):
-        pids=signal_ids(i,len(s['paras'])); expected=[data['title'],*s['paras']]; actual=[]
+        pids=signal_ids(i,len(s['paras'])); expected=[TITLE if archived else data['title'],*s['paras']]; actual=[]
         for pid,e in zip(pids,expected):
             assert pid in by,(i,pid); t=text_of(by[pid]); actual.append(t)
             cleaned=direct_style_cleanup(first_three_formulaic_cleanup(internal_status_cleanup(e)))
@@ -72,8 +75,10 @@ def main():
         if len(cells)==5: cells=cells[:3]+cells[4:]
         if len(cells)==4:
             vals=[text_of(c) for c in cells]
-            if vals and vals[0]=='إشارة - برهان': rows.append(vals)
-    assert rows==[data['front_row']],rows
+            if vals and vals[0]==(TITLE if archived else 'إشارة - برهان'): rows.append(vals)
+    front=list(data['front_row'])
+    if archived: front[0],front[3]=TITLE,DESCRIPTION
+    assert rows==[front],rows
     result={'status':'verified','sections':len(records),'front_row_verified':True,'records':records}
     a.report.parent.mkdir(parents=True,exist_ok=True); a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__': main()
