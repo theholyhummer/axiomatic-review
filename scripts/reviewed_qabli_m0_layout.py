@@ -60,6 +60,7 @@ def _carrier(by):
 
 
 def prepare(root):
+    align_t3(root)
     by = state(root)
     if by is None:
         return False
@@ -112,6 +113,7 @@ def prepare(root):
 
 def verify(root):
     """Preserve both sibling branches, the nested reductio, and the root join."""
+    check_t3(root)
     by = state(root)
     if by is None:
         return None
@@ -151,3 +153,74 @@ def verify(root):
         assert len(ks)==1 and ks[0].get(W+'val','1')=='1', 'T2 warrant detached'
     return {'status':'verified','division':STEPS[1],'branches':[3,4],'join':10,
             'nested_reductio':[5,8],'keep_next':list(HEADS),'t2_fresh_page':'6C6F67F9'}
+
+# T3* uses one reductio. The availability of a coverage witness is examined
+# before the two-resource counterexample; it is not a separate proof branch.
+T3_STEPS = ('151C027C','6E9817E0','5BD8DB7E','29695900','498821E0',
+            '06887628','3C297F99','1F10EAB9','67098263')
+T3_GRID = (760,175,175,9356)
+T3_LEGACY = tuple(zip((1,1,1,2,1,0,0,0,0),(True,False,False,True)+(False,)*5))
+T3_LINEAR = ((1,True),)+((1,False),)*7+((0,False),)
+
+
+def t3_rows(root, ledger):
+    approved = set(T3_STEPS) & set(ledger)
+    if not approved:
+        return None
+    assert approved == set(T3_STEPS), 'incomplete T3 proof approval'
+    anchor, = [p for p in root.iter(W+'p') if p.get(PID)==T3_STEPS[0]]
+    t = next(anchor.iterancestors(W+'tbl'))
+    assert cap(t)=='QabliFitch' and t.getparent().tag==W+'body'
+    assert tuple(int(n.get(W+'w')) for n in t.find(W+'tblGrid'))==T3_GRID
+    assert not any(cap(n)=='QabliExhaustiveDivision' for n in t.iter(W+'tbl'))
+    rs = rows(t)
+    assert tuple(r['pid'] for r in rs)==T3_STEPS
+    assert tuple(r['n'] for r in rs)==tuple(range(1,10))
+    by = {p.get(PID):p for p in t.iter(W+'p') if p.get(PID)}
+    version = [all([n.text or '' for n in by[k].iter(W+'t')]==ledger[k][v]
+                   for k in T3_STEPS) for v in ('before','after')]
+    assert sum(version)==1, 'mixed or unknown T3 proof text'
+    return rs, version[1]
+
+
+def align_t3(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    state = t3_rows(root,ledger)
+    if not state or not state[1]:
+        return
+    rs = state[0]
+    profile = tuple((r['depth'],r['opening']) for r in rs)
+    if profile!=T3_LINEAR:
+        assert profile==T3_LEGACY
+        rail_template = deepcopy(rs[0]['tr'].findall(W+'tc')[1])
+        for r,(depth,opening) in zip(rs,T3_LINEAR,strict=True):
+            tr = r['tr']
+            cs = tr.findall(W+'tc')
+            for rail in cs[1:-1]:
+                assert not any(p.get(PID) for p in rail.iter(W+'p'))
+                assert not any((n.text or '').strip() for n in rail.iter(W+'t'))
+                tr.remove(rail)
+            if depth:
+                rail = deepcopy(rail_template)
+                width_cell(rail,175)
+                borders(rail,{'right','bottom'} if opening else {'right'})
+                tr.insert(tr.index(cs[-1]),rail)
+            width_cell(cs[-1],9706-175*depth,span=3-depth)
+            borders(cs[-1],{'bottom'} if opening else set())
+    check_t3(root)
+
+
+def check_t3(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    state = t3_rows(root,ledger)
+    if not state or not state[1]:
+        return
+    assert tuple((r['depth'],r['opening']) for r in state[0])==T3_LINEAR
+    for r,(depth,opening) in zip(state[0],T3_LINEAR,strict=True):
+        cs = r['tr'].findall(W+'tc')
+        assert edges(cs[0])==set()
+        assert edges(cs[-1])==({'bottom'} if opening else set())
+        assert [edges(c) for c in cs[1:-1]]==([{'right','bottom'} if opening else {'right'}] if depth else [])
+        pr = cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==str(9706-175*depth)
+        assert pr.find(W+'gridSpan').get(W+'val')==str(3-depth)
