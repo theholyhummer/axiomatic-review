@@ -1271,6 +1271,57 @@ def _b66_m3_keep_branch(found, repair=False):
     row.insert(0,pr)
     return ["2A0A1528"]
 
+
+def _b67_m6_keep(root, ledger_path, repair=False):
+    """Keep the full binary branch row intact and the proof rubric with its first row."""
+    approved = json.loads(Path(ledger_path).read_text(encoding="utf-8"))["paragraphs"]
+    active = {"1D9EB8C0", "7E84D1D7", "4873229C", "04039E1B", "19D526B6", "213AD0BD"}
+    if not active & approved.keys():
+        return []
+    require(active <= approved.keys(), "B67 partial M6 proof scope")
+    wanted = active | {"54D8D636"}
+    by = {}
+    for paragraph in root.iter(W+"p"):
+        pid = paragraph.get(PID)
+        if pid in wanted:
+            require(pid not in by, ("B67 duplicate M6 paragraph", pid))
+            by[pid] = paragraph
+    require(set(by)==wanted, "B67 lost native M6 paragraphs")
+    for pid in active:
+        require(text_runs(by[pid]) == approved[pid]["after"], ("B67 unexpected M6 run", pid))
+    opening=by["7E84D1D7"]
+    row=next(opening.iterancestors(W+"tr"))
+    branch=row.getnext()
+    require(branch is not None and branch.tag == W+"tr", "B67 branch row lost")
+    require([p.get(PID) for p in branch.iter(W+"p") if p.get(PID)] ==
+            ["4873229C", "04039E1B", "19D526B6"], "B67 altered M6 two branches")
+    join=branch.getnext()
+    require(join is not None and [p.get(PID) for p in join.iter(W+"p") if p.get(PID)] ==
+            ["213AD0BD"], "B67 M6 branch join drift")
+    changed=[]
+    pr=branch.find(W+"trPr")
+    if pr is None:
+        require(repair, "B67 M6 opening connector split from its branch")
+        pr=branch.makeelement(W+"trPr")
+        pr.append(pr.makeelement(W+"cantSplit"))
+        branch.insert(0,pr)
+        changed.append("7E84D1D7")
+    require(len(pr)==1 and pr[0].tag==W+"cantSplit" and not pr.attrib
+            and not pr[0].attrib and len(pr[0])==0, "B67 branch pagination shape drift")
+    for pid in ("54D8D636", "7E84D1D7"):
+        pp=only(by[pid],W+"pPr")
+        tag=pp.find(W+"keepNext")
+        if tag is None:
+            require(repair, ("B67 M6 opening keep-with-next absent",pid))
+            tag=pp.makeelement(W+"keepNext",{W+"val":"1"})
+            idx=1 if len(pp) and pp[0].tag==W+"pStyle" else 0
+            pp.insert(idx,tag)
+            if pid not in changed:
+                changed.append(pid)
+        require(len(pp.findall(W+"keepNext"))==1 and dict(tag.attrib)=={W+"val":"1"}
+                and len(tag)==0, ("B67 M6 unexpected keep-with-next",pid))
+    return changed
+
 def _b66_connect(found):
     changed=[]
     for pid,rail,body,old in (found or []):
@@ -1327,10 +1378,11 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         changed_b65.extend(_b65_keep_following(root, repair=True))
     changed_b66 = _b66_connect(b66)
     changed_b66.extend(_b66_m3_keep_branch(b66, repair=True))
+    changed_b67 = _b67_m6_keep(root, ledger_path, repair=True)
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66 + changed_b67}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -1386,4 +1438,5 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         _b66_m3_keep_branch(b66)
         active.append("B66-m2-m4")
         ids.extend(B66_OPENINGS)
+    _b67_m6_keep(root, ledger_path)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}

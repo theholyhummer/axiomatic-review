@@ -230,6 +230,14 @@ def rebuild_toc(body,heads,cls):
         tag=E.SubElement(pr,W+'tag')
     tag.set(W+'val',TOC_TAG)
     content=sdt.find(W+'sdtContent')
+    # Qabli 3 has a reviewed explanatory caption separate from its short
+    # heading. Carry forward only its existing caption and reference.
+    qabli3_caption=None
+    published=[h for h in content.iter(W+'hyperlink') if h.get(W+'anchor')=='DToc0014']
+    if len(published)==1:
+        title=text_of(published[0])
+        if title.startswith('قبلي ٣ — '):
+            qabli3_caption=title
     for x in list(content):content.remove(x)
     # A rerun on an already formatted book must not duplicate the DToc
     # bookmark names or leave stale page-reference anchors.
@@ -282,6 +290,9 @@ def rebuild_toc(body,heads,cls):
             n+=1;mx+=1;bm=f'DToc{n:04d}';bookmark_id=mx
         if pid in {'77A20001','76E10000'}:
             assert bm=={'77A20001':'DToc0009','76E10000':'DToc0010'}[pid],(pid,bm)
+        if pid=='47EE5C14' and qabli3_caption is not None:
+            assert bm=='DToc0014' and title.startswith('قبلي ٣'), (pid,bm,title)
+            title=qabli3_caption
         row=toc_p(level,title,bm)
         if pid=='77A20001':row.find(W+'pPr/'+W+'ind').set(W+'right','520')
         if pid in Q0_CHILDREN:row.find(W+'pPr/'+W+'ind').set(W+'right','780')
