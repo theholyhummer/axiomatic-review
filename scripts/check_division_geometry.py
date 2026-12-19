@@ -29,7 +29,14 @@ def check_qabli_profile(report,root):
  expected={'linear_reductio':'4719B28D','t7_first_common':'35A60E48','th3_opening':'4CDFBD4D'}
  assert {key:profile.get(key) for key in expected}==expected,profile
  assert set(profile['reconciled_rails'])<={'48FD652C','3C1F1496','4CDFBD4D'},profile
- assert len(divisions)==56,len(divisions)
+ from reviewed_qabli_m0_layout import verify
+ m0=[d for d in divisions if d['pid']=='2C803103']
+ m0_shape=verify(root)
+ assert len(m0)==int(m0_shape is not None),m0
+ if m0_shape is not None:
+  assert (m0[0]['step'],m0[0]['branch1_first'],m0[0]['branch2_first'],m0[0]['synthesis_step'])==(2,3,4,10),m0
+  assert m0[0]['kind']=='scoped' and m0[0]['level']==0,m0
+ assert len(divisions)==56+len(m0),len(divisions)
  assert all(d['pid']!='4719B28D' for d in divisions), 't6 must be a linear reductio'
  t7=[d for d in divisions if d['pid']=='1EFF0462']
  assert len(t7)==1 and (t7[0]['branch1_first'],t7[0]['branch2_first'],t7[0]['synthesis_step'])==(4,6,7),t7

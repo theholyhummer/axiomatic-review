@@ -1717,3 +1717,10 @@ WaslFasl.PriorMinusOne.UniformNecessityCertificate.read_failure_material	153B44A
 WaslFasl.QabliThreeClosingObjection.actual_path_strict	69FF4725	خطوة ٢: سبق المأخذ المباشر يمتدّ بالتعدّي على سلسلة المآخذ الفعلية
 WaslFasl.QabliThreeClosingObjection.same_proof_result_cannot_be_its_own_source	69FF4725 3498D526 3E4881AA	خطوة ٢: اجتماع المسار إلى المطلوب ومسار العودة منه إلى الانتقال يناقض جهة التقدّم
 WaslFasl.QabliThreeClosingObjection.verified_erasure_reuses_the_same_inference	69FF4725	خطوة ٣: إعمال القاعدة بعد إحلال المدلول عند ثبوت حفظ عين المقدمات والقاعدة والحكم
+M0Replay.ranked_finite_search	47C35AD3 09C4EC4B	يقرّر البحث المتناهي عضويّة الموضع في مآخذ النتيجة إذا سُجّلت كل تبعيّة، ويحدّ سبق الرتبة طول الطريق
+M0Replay.filtered_ordered_cone	09C4EC4B	إعادة النقلات المستبقاة تحافظ على ترتيب صفوفها ومآخذها المباشرة والنتيجة
+M0Replay.dichotomy_including_goal	2C803103 4CE50A32 09C4EC4B 7CE4500C 5DDFE627	بعد ثبوت حصر التحويل في الحساب المعني، ينتج من انتفاء التحويل دعم فعلي لا من مجرّد عدم العثور
+M0Replay.simultaneous_omission	09C4EC4B 779D232C	يُحذف كلّ ما لا يقع في مآخذ النتيجة بعملية واحدة حين يحفظ المخروط جميع شروط النقلات
+M0Boundary.same_result_node_cannot_supply_its_own_license	62A9C1B3 2578E2AB 299C9084 7660DBFC 23FB1EB8	امتناع رجوع سبق المآخذ إلى عين موضع الثبوت
+M0Boundary.later_ranked_dependence_without_cycle	7CE4500C 61FF29F2 76EB0065	الشاهد الفاصل: طريق من ثبوت سابق إلى إذن إلى استعمال فثبوت لاحق للمضمون نفسه من دون دورة
+M0Boundary.endpoint_replacement_is_not_local_replay	4CE50A32 296F0AB9	ثبوت نفس النتيجة بدليل أقدم لا يعطي الشاهد المحلّي على حفظ النقلة المعنيّة

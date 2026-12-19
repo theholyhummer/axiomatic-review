@@ -1,0 +1,153 @@
+"""Prepare and verify the exact reviewed M0 case structure, without changing text."""
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from apply_qabli_exhaustive_divisions import W, PID, cap, edges, rows, width_cell, borders
+
+LEDGER = Path(__file__).resolve().parents[1] / 'review/qabli-one-ordered-native-review.json'
+STEPS = (
+    '47C35AD3','2C803103','4CE50A32','09C4EC4B','62A9C1B3','2578E2AB','299C9084',
+    '7660DBFC','7CE4500C','5DDFE627','718D4181','5316DBD0','2EFB8E69','03930F71',
+    '3BC4057E','6A138963','0A8A9A46','024D13D9','61FF29F2',
+)
+HEADS = ('1564F7DA','5D8515A0','559B7424','14F91903','33414861','6A82853B',
+         '6C6F67F9','08F4A7BB','2CD3768B')
+T2_START = '4ED701DB'
+GRID = (760,175,175,175,9181)
+LEGACY = (1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,3,0,0)
+DEPTHS = (0,0,1,1,2,2,2,2,1) + (0,)*10
+OPEN = frozenset((3,4,5))
+
+
+def state(root):
+    ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    active = set(STEPS) & set(ledger)
+    if not active:
+        return None
+    assert active == set(STEPS), 'incomplete M0 approved proof'
+    anchors = active | set(HEADS) | {T2_START}
+    by = {}
+    for p in root.iter(W+'p'):
+        k = p.get(PID)
+        if k in anchors:
+            assert k not in by, ('duplicate M0 anchor', k)
+            by[k] = p
+    assert set(by) == anchors, ('missing M0 anchors', anchors - set(by))
+    version = [all([n.text or '' for n in by[k].iter(W+'t')] == ledger[k][ver]
+                   for k in STEPS) for ver in ('before','after')]
+    assert sum(version) == 1, 'M0 layout cannot be applied to mixed or unknown text'
+    return by if version[1] else None
+
+
+def _keep(p):
+    pr = p.find(W+'pPr')
+    assert pr is not None
+    existing = pr.findall(W+'keepNext')
+    if existing:
+        assert len(existing) == 1 and existing[0].get(W+'val','1') == '1'
+        return
+    pr.insert(1 if len(pr) and pr[0].tag==W+'pStyle' else 0,
+              pr.makeelement(W+'keepNext',{W+'val':'1'}))
+
+
+def _carrier(by):
+    t = next(by[STEPS[0]].iterancestors(W+'tbl'))
+    assert t.getparent().tag == W+'body' and cap(t) == 'QabliFitch'
+    assert tuple(int(n.get(W+'w')) for n in t.find(W+'tblGrid')) == GRID
+    assert [p.get(PID) for p in t.iter(W+'p') if p.get(PID)] == list(STEPS)
+    return t
+
+
+def prepare(root):
+    by = state(root)
+    if by is None:
+        return False
+    t = _carrier(by)
+    if any(cap(c)=='QabliExhaustiveDivision' for c in t.iter(W+'tbl')):
+        verify(root)
+        return True
+    rs = rows(t)
+    assert [r['pid'] for r in rs] == list(STEPS)
+    assert [r['n'] for r in rs] == list(range(1,20))
+    profile = tuple(r['depth'] for r in rs)
+    assert profile in (LEGACY, DEPTHS), ('unexpected original M0 geometry',profile)
+    sample = deepcopy(next(r['tr'].findall(W+'tc')[1] for r in rs if r['depth']))
+    for i,(r,d) in enumerate(zip(rs,DEPTHS,strict=True),start=1):
+        tr = r['tr']
+        cs = tr.findall(W+'tc')
+        assert edges(cs[0]) == set()
+        for rail in cs[1:-1]:
+            assert not any(p.get(PID) for p in rail.iter(W+'p'))
+            assert not any((p.text or '').strip() for p in rail.iter(W+'t'))
+            tr.remove(rail)
+        for j in range(d):
+            rail = deepcopy(sample)
+            width_cell(rail,175)
+            borders(rail,{'right','bottom'} if j==d-1 and i in OPEN else {'right'})
+            tr.insert(tr.index(cs[-1]),rail)
+        width_cell(cs[-1],9706-175*d,span=4-d)
+        borders(cs[-1],{'bottom'} if i in OPEN else set())
+    for k in HEADS:
+        _keep(by[k])
+    # The following T2 fork is short, but the extra M0 page can leave
+    # its opening connector at the foot of the preceding page. Keep its
+    # warrant with the first line of both branches, not its entire proof.
+    for p in next(by[T2_START].iterancestors(W+'tr')).iter(W+'p'):
+        _keep(p)
+    # LibreOffice can ignore keepNext across this nested table boundary.
+    # Start T2 on a fresh page instead of divorcing its fork from the warrant
+    # at the foot of the preceding page, exactly at the reviewed heading.
+    pr = by['6C6F67F9'].find(W+'pPr')
+    page_break = pr.findall(W+'pageBreakBefore')
+    if not page_break:
+        after = [i for i,n in enumerate(pr) if n.tag in
+                 (W+'pStyle',W+'keepNext',W+'keepLines')]
+        pr.insert(max(after,default=-1)+1,
+                  pr.makeelement(W+'pageBreakBefore',{W+'val':'1'}))
+    else:
+        assert len(page_break)==1 and page_break[0].get(W+'val','1')=='1'
+    return True
+
+
+def verify(root):
+    """Preserve both sibling branches, the nested reductio, and the root join."""
+    by = state(root)
+    if by is None:
+        return None
+    t = _carrier(by)
+    direct = rows(t)
+    assert [r['n'] for r in direct] == [1,2,None,*range(10,20)]
+    assert all(r['depth']==0 and not r['opening'] for r in direct)
+    assert direct[1]['pid']==STEPS[1] and direct[3]['pid']==STEPS[9]
+    carrier = direct[2]['tr']
+    leaf = carrier.findall(W+'tc')[-1]
+    components = leaf.findall(W+'tbl')
+    assert [cap(c) for c in components] == [
+        'QabliDivisionConnector','QabliExhaustiveDivision','QabliDivisionConnector']
+    branch_cells = components[1].find(W+'tr').findall(W+'tc')
+    assert len(branch_cells)==2
+    profiles = ((STEPS[2:3],(1,),(True,)),(STEPS[3:9],(1,2,2,2,2,1),(True,True,False,False,False,False)))
+    for cell, (ids,depths,openers) in zip(branch_cells,profiles,strict=True):
+        nested, = cell.findall(W+'tbl')
+        assert cap(nested)=='QabliDivisionBranchProof'
+        rendered=rows(nested)
+        assert tuple(r['pid'] for r in rendered)==ids
+        assert tuple(r['depth'] for r in rendered)==depths
+        assert tuple(r['opening'] for r in rendered)==openers
+        for r,d,opening in zip(rendered,depths,openers,strict=True):
+            cs=r['tr'].findall(W+'tc')
+            assert edges(cs[0])==set()
+            assert edges(cs[-1])==({'bottom'} if opening else set())
+            assert [edges(c) for c in cs[1:-1]]==[{'right'}]*(d-1)+[
+                {'right','bottom'} if opening else {'right'}]
+    for k in HEADS:
+        ks=by[k].findall(W+'pPr/'+W+'keepNext')
+        assert len(ks)==1 and ks[0].get(W+'val','1')=='1', ('M0/T1/T2 heading orphan',k)
+    br = by['6C6F67F9'].findall(W+'pPr/'+W+'pageBreakBefore')
+    assert len(br)==1 and br[0].get(W+'val','1')=='1', 'T2 fork page break lost'
+    for p in next(by[T2_START].iterancestors(W+'tr')).iter(W+'p'):
+        ks = p.findall(W+'pPr/'+W+'keepNext')
+        assert len(ks)==1 and ks[0].get(W+'val','1')=='1', 'T2 warrant detached'
+    return {'status':'verified','division':STEPS[1],'branches':[3,4],'join':10,
+            'nested_reductio':[5,8],'keep_next':list(HEADS),'t2_fresh_page':'6C6F67F9'}

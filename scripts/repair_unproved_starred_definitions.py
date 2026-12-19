@@ -47,6 +47,8 @@ def main():
                 replace_text(p,row['new'])
                 status='repaired'
             records.append({'locator':row['locator'],'para_id':pid,'status':status,'old':old,'new':row['new']})
+        from reviewed_qabli_m0_layout import prepare
+        prepare(root)
         outxml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
         with ZipFile(a.dst,'w') as zout:
             zout.comment=zin.comment
