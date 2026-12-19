@@ -478,6 +478,100 @@ def align_reviewed_qabli_t6_to_t8(root):
         changed.append('4CDFBD4D')
     return {'linear_reductio':'4719B28D','t7_first_common':'35A60E48','th3_opening':'4CDFBD4D','reconciled_rails':changed}
 
+def align_reviewed_b68(root):
+    ledger_path=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    ledger=json.loads(ledger_path.read_text(encoding='utf-8'))['paragraphs']
+    plans={
+        '269798EF': ('20D2DD7F','1697B508','5508B2D8'),
+        '4B1E1B29': ('5D04DF6A','51F229F9','5241040E'),
+        '41DB2E65': ('0742087A',None,'03C5DE26'),
+    }
+    watched=set(plans)|{d for d,_,_ in plans.values()}
+    if not watched & ledger.keys():return None
+    assert watched <= ledger.keys(), 'partial B68 word scope'
+    by={}
+    for p in root.iter(W+'p'):
+        if p.get(PID) in watched:
+            assert p.get(PID) not in by
+            by[p.get(PID)]=p
+    assert set(by)==watched
+    def in_state(state):
+        return all([n.text or '' for n in p.iter(W+'t')]==ledger[k][state] for k,p in by.items())
+    if in_state('before'):return None
+    assert in_state('after'), 'mixed B68 word inputs'
+    out=[]
+    for t in root.iter(W+'tbl'):
+        if cap(t)!='QabliFitch':continue
+        rs=rows(t)
+        if not rs or rs[0]['pid'] not in plans:continue
+        start=rs[0]['pid'];d,merge,discharge=plans[start]
+        by_row={r['pid']:r for r in rs}
+        assert d in by_row and discharge in by_row and by_row[discharge]['depth']==0
+        cells=rs[0]['tr'].findall(W+'tc')
+        assert rs[0]['depth']==1 and edges(cells[1]) in ({'right'},{'right','bottom'})
+        rail=cells[1].find(W+'tcPr/'+W+'tcBorders/'+W+'bottom')
+        body=cells[-1].find(W+'tcPr/'+W+'tcBorders/'+W+'bottom')
+        assert 'bottom' in edges(cells[-1]) and rail is not None and body is not None and not txt(cells[1]).strip()
+        rail.attrib.clear()
+        rail.attrib.update(body.attrib)
+        if merge:
+            m=by_row[merge]; opening=by_row[d]
+            cs=m['tr'].findall(W+'tc')
+            assert opening['depth']==1 and m['depth'] in (0,1)
+            if m['depth']==0:
+                grid=[int(x.get(W+'w')) for x in t.findall(W+'tblGrid/'+W+'gridCol')]
+                assert len(cs)==2 and len(grid) in (3,4)
+                openrail=opening['tr'].findall(W+'tc')[1]
+                assert edges(openrail)=={'right'}
+                m['tr'].insert(m['tr'].index(cs[-1]),deepcopy(openrail))
+                width_cell(cs[-1],sum(grid[2:]),span=len(grid)-2)
+            else:
+                assert edges(cs[1])=={'right'}
+        out.append(start)
+    assert set(out)==set(plans) and len(out)==3
+    return {'opening_rail':out,'common_before_discharge':['1697B508','51F229F9']}
+
+def keep_reviewed_b68_forks(root):
+    # Let the native fork and convergence rows flow together without detaching
+    # their connectors at a page boundary. Keep the M8/M9 rubrics with step 1.
+    openings=('20D2DD7F','5D04DF6A','0742087A')
+    with_next=(*openings,'54880E5A','21ECDAEF','1EFBD873','51CD7444',
+               '49C1F87C','31669C18','487EFF8A','0B4BDA0F','77F92B97',
+               '23457BAF','3BA69FF2','0252E9AC')
+    wanted=set(with_next)
+    by={}
+    for p in root.iter(W+'p'):
+        if p.get(PID) in wanted:
+            assert p.get(PID) not in by
+            by[p.get(PID)]=p
+    assert set(by)==wanted
+    changed=[]
+    for pid in with_next:
+        pr=by[pid].find(W+'pPr')
+        assert pr is not None
+        keeps=pr.findall(W+'keepNext')
+        assert len(keeps)<=1
+        if keeps:
+            assert keeps[0].get(W+'val','1')=='1'
+        else:
+            idx=1 if len(pr) and pr[0].tag==W+'pStyle' else 0
+            pr.insert(idx,E.Element(W+'keepNext',{W+'val':'1'}))
+            changed.append(pid)
+    for pid,branch_ids in zip(openings,
+            (('54880E5A','029B7BE6','21ECDAEF'),
+             ('1EFBD873','3EAB7FAE','544E1020','51CD7444'),
+             ('0B4BDA0F','77F92B97')), strict=True):
+        branch=next(by[pid].iterancestors(W+'tr')).getnext()
+        assert branch is not None and branch.tag==W+'tr'
+        assert tuple(p.get(PID) for p in branch.iter(W+'p') if p.get(PID))==branch_ids
+        pr=branch.find(W+'trPr')
+        if pr is None:
+            pr=E.Element(W+'trPr')
+            branch.insert(0,pr)
+        assert pr.find(W+'cantSplit') is None
+        E.SubElement(pr,W+'cantSplit')
+    return {'keep_next_added':changed,'unsplittable_forks':list(openings)}
+
 def signature(root):
     return [(p.get(PID),txt(p)) for p in root.iter(W+'p') if p.get(PID) or txt(p)]
 
@@ -489,13 +583,18 @@ def main():
         repaired_numbers=canonicalize_number_cells(root)
         closed_reviewed_rails=close_reviewed_t2_branch_rails(root)
         b58_profile=align_reviewed_qabli_t6_to_t8(root)
+        b68_profile=align_reviewed_b68(root)
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
         report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'closed_reviewed_t2_rails':closed_reviewed_rails,'formatted':[],'skipped':[]}
         if b58_profile is not None:
             report['reviewed_t6_to_t8_scope']=b58_profile
+        if b68_profile is not None:
+            report['reviewed_b68_scope']=b68_profile
         for t in q:
             pr=t.find(W+'tblPr');width=int(pr.find(W+'tblW').get(W+'w'))
             transform(t,width,report,0)
+        if b68_profile is not None:
+            b68_profile.update(keep_reviewed_b68_forks(root))
         after=signature(root)
         if before!=after:
             for i,(x,y) in enumerate(zip(before,after)):
