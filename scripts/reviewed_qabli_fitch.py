@@ -1092,6 +1092,194 @@ def _b65_keep_following(root, repair=False):
                     f"B65 page label keepNext drift: {key}")
     return changed
 
+# B66 owns the opening corners of Qabli3 M2, M3 and M4 only.
+# M2/M3 keep their already-authorized native RTL divisions; M4 remains linear.
+# Ordinary restore retains both protected split carriers but may reopen M4.
+B66_M2_IDS = ('4FE83799',
+ '1AA9B888',
+ '7C190BF9',
+ '67ED561A',
+ '170D0D06',
+ '6AB95008',
+ '62402D3A',
+ '5314009B',
+ '416821C9')
+B66_M3_IDS = ('448128E1',
+ '2A0A1528',
+ '5FDA7C11',
+ '5BD67E87',
+ '4EC0DF87',
+ '584C19C1',
+ '7A84E789',
+ '57B37E96',
+ '1C0C183C')
+B66_M4_IDS = ('185672C3',
+ '477D7051',
+ '324AA639',
+ '74D7A787',
+ '1042E98C',
+ '72064AF1',
+ '7675EA65',
+ '24AE25CB',
+ '47ECB563',
+ '5EF76C3B')
+B66_IDS = B66_M2_IDS + B66_M3_IDS + B66_M4_IDS
+B66_OPENINGS = ("4FE83799", "448128E1", "477D7051")
+B66_APPROVAL = "a89bbae3a126aca93323ad90e8e599d578f017d6956606682cdaf375bf216020"
+B66_NUMBERED = ('6dba7f500eeae8df60c0ae3459a87c7832ef195b29e3904541258a3238989623',
+ 'b4e71cdd44e41760d6e330e18c64948874774b2993d3643bf318a0f6e5675173',
+ '0a7c6e236de294f053a186e34de041cccc3cc00c1181704a4ec922e43aef36fa')
+B66_GEOMETRY = ('acccbbe83646bf7b10e671a9d43bb4bf11e5040e2b3b84d1c530e99a5a617f5c',
+ '4ca7bbb70b5be97de8dd4dc22d2f2c964c4a7169848027ef3ec0e08ff2621805',
+ 'b4f95e3117f6126421ba1ab3b9cf87db617b16420c77f4119e1e190a275af441')
+
+
+def _b66_structural_digest(tree, exempt, keep_branch=None):
+    def local(n):
+        return n.tag.rsplit("}", 1)[-1]
+
+    def value(t, suffix, attr):
+        return only(t, W+"tblPr/"+W+suffix).get(W+attr)
+
+    def shape(t):
+        bidi=only(t,W+"tblPr/"+W+"bidiVisual") if t.findall(W+"tblPr/"+W+"bidiVisual") else None
+        rtl=bidi is not None and bidi.get(W+"val","1") in ("1","true","on")
+        rows=[]
+        for row in t.findall(W+"tr"):
+            cells=[]
+            for cell in row.findall(W+"tc"):
+                edges=visible_edges(cell)
+                if cell is exempt:
+                    edges.discard("bottom")
+                cells.append((measure(cell),sorted(edges),[local(n) for n in cell],
+                              [(p.get(PID),[local(n) for n in p]) for p in cell.findall(W+"p")],
+                              [shape(n) for n in cell.findall(W+"tbl")]))
+            physical=[local(n) for n in row]
+            if row is keep_branch and physical[:1]==["trPr"]:
+                rp=only(row,W+"trPr")
+                require(len(rp)==1 and rp[0].tag==W+"cantSplit" and not rp.attrib and
+                        not rp[0].attrib and len(rp[0])==0,"B66 introduced unsupported branch pagination properties")
+                physical=physical[1:]
+            rows.append((physical,cells))
+        return (value(t,"tblCaption","val"),value(t,"tblW","w"),value(t,"tblLayout","type"),rtl,
+                [n.get(W+"w") for n in t.findall(W+"tblGrid/"+W+"gridCol")],
+                [local(n) for n in t],rows)
+    return hashlib.sha256(json.dumps(shape(tree),ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+
+
+def _b66_table(root, approved, ids, opening, numbered_hash, geometry_hash):
+    body=only(root,W+"body")
+    seen={}
+    for p in body.iter(W+"p"):
+        pid=p.get(PID)
+        if pid in ids:
+            require(pid not in seen,f"B66 duplicate {pid}")
+            seen[pid]=p
+    require(tuple(seen)==ids,"B66 missing or displaced proof anchors")
+    table=next((t for t in seen[opening].iterancestors(W+"tbl") if t.getparent() is body),None)
+    require(table is not None and [p.get(PID) for p in table.iter(W+"p") if p.get(PID)]==list(ids),
+            "B66 carrier or branch anchor order changed")
+    row=next(seen[opening].iterancestors(W+"tr"))
+    require(row.getparent() is table,"B66 opening isn't directly in the linear parent scope")
+    cells=row.findall(W+"tc")
+    require(len(cells)==3 and [measure(c) for c in cells]==[(760,1),(175,1),(9531,1)],
+            "B66 opening dimensions changed")
+    empty_rail(cells[1])
+    opening_edges=[visible_edges(c) for c in cells]
+    require(opening_edges in ([set(),{"right"},{"bottom"}], [set(),{"right","bottom"},{"bottom"}]),
+            "B66 invalid opening geometry")
+    keep_branch=_b66_m3_split_row(table) if opening=="448128E1" else None
+    require(_b66_structural_digest(table,cells[1],keep_branch)==geometry_hash,
+            "B66 native RTL/branch/stem/discharge geometry drift")
+
+    observed=[]
+    numbers=set()
+    for i,pid in enumerate(ids,1):
+        p=seen[pid]
+        r=next(p.iterancestors(W+"tr"))
+        cs=r.findall(W+"tc")
+        require(p is only(cs[-1],W+"p"),f"B66 {pid} moved out of native text cell")
+        num=only(cs[0],W+"p")
+        require(not num.get(PID) and text_runs(num)==[str(i)+" "],f"B66 {pid} printed number drift")
+        runs=text_runs(p)
+        require(runs==approved[pid]["after"],f"B66 {pid} approved after-run mismatch")
+        numbers.add(num)
+        observed.append((pid,text_runs(num),runs))
+    for p in table.iter(W+"p"):
+        if p in numbers or p.get(PID) in seen:
+            continue
+        require(not p.get(PID) and not p.attrib and not any(text_runs(p)) and
+                not any(x.tag in {W+"drawing",W+"pict",W+"object",W+"fldChar",W+"instrText",
+                                  W+"bookmarkStart",W+"bookmarkEnd",W+"hyperlink",W+"sdt",
+                                  W+"footnoteReference",W+"commentReference"}
+                        for x in p.iter()),
+                "B66 hidden content in a geometry-only paragraph")
+    require(hashlib.sha256(json.dumps(observed,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            == numbered_hash,"B66 exact numbered proof fingerprint drift")
+    return table, (opening,cells[1],cells[-1],"bottom" not in opening_edges[1])
+
+
+def locate_b66(root, ledger_path):
+    approved=json.loads(ledger_path.read_text(encoding="utf-8"))["paragraphs"]
+    active=set(B66_IDS)&approved.keys()
+    if not active:
+        return None
+    require(active==set(B66_IDS),"B66 partial M2--M4 source")
+    for pid in B66_IDS:
+        require(isinstance(approved[pid],dict) and
+                all(isinstance(approved[pid].get(key),list) and
+                    all(isinstance(t,str) for t in approved[pid][key]) for key in ("before","after")),
+                f"B66 {pid} invalid source runs")
+    selected=[(pid,approved[pid]["before"],approved[pid]["after"]) for pid in B66_IDS]
+    require(hashlib.sha256(json.dumps(selected,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            == B66_APPROVAL, "B66 exact source fingerprint drift")
+    tables=[]
+    found=[]
+    for k,(ids,opening) in enumerate(zip((B66_M2_IDS,B66_M3_IDS,B66_M4_IDS),B66_OPENINGS,strict=True)):
+        t, state=_b66_table(root,approved,ids,opening,B66_NUMBERED[k],B66_GEOMETRY[k])
+        tables.append(t)
+        found.append(state)
+    body=only(root,W+"body")
+    require([body.index(t) for t in tables]==sorted({body.index(t) for t in tables}),
+            "B66 swapped whole proof carriers")
+    require(tuple(p for *_,p in found) in ((True,True,True),(False,False,True),(False,False,False)),
+            "B66 invalid mixed state; only simultaneous protection of M2/M3 can precede M4 repair")
+    return found
+
+
+
+def _b66_m3_split_row(table):
+    rows=table.findall(W+"tr")
+    require(len(rows)==6,"B66 M3 unexpected outer rows")
+    for i,ids in ((1,["2A0A1528"]),(2,list(B66_M3_IDS[2:6])),(3,["7A84E789"])):
+        actual=[p.get(PID) for p in rows[i].iter(W+"p") if p.get(PID)]
+        require(actual==ids,("B66 M3 pagination anchor drift",i,actual))
+    return rows[2]
+
+
+def _b66_m3_keep_branch(found, repair=False):
+    if not found:return []
+    m3=next(r for pid,r,_,_ in found if pid=="448128E1")
+    table=next(m3.iterancestors(W+"tbl"))
+    row=_b66_m3_split_row(table)
+    if row.find(W+"trPr") is not None:
+        # Exact structure and no additional properties checked by _b66_structural_digest.
+        return []
+    require(repair,"B66 M3 connector may separate from its own cases")
+    pr=row.makeelement(W+"trPr")
+    pr.append(row.makeelement(W+"cantSplit"))
+    row.insert(0,pr)
+    return ["2A0A1528"]
+
+def _b66_connect(found):
+    changed=[]
+    for pid,rail,body,old in (found or []):
+        if old:
+            edge_node(rail,"bottom").attrib.update(edge_node(body,"bottom").attrib)
+            changed.append(pid)
+    return changed
+
+
 def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     profile = locate_profile(root, ledger_path)
     th6 = locate_theorem6(root, ledger_path)
@@ -1101,7 +1289,8 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     b63 = locate_b63_qabli(root, ledger_path)
     b64_t2 = locate_b64_t2(root, ledger_path)
     b65 = locate_b65(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None:
+    b66 = locate_b66(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None and b66 is None:
         return None
     todo = [(pid, kind, row, cells) for pid, kind, row, cells, pending in (profile or []) if pending]
     todo6 = [(pid, cells, needs_body) for pid, cells, pending, needs_body in (th6 or []) if pending]
@@ -1136,10 +1325,12 @@ def repair_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     changed_b65 = _b65_join(b65)
     if b65 is not None:
         changed_b65.extend(_b65_keep_following(root, repair=True))
+    changed_b66 = _b66_connect(b66)
+    changed_b66.extend(_b66_m3_keep_branch(b66, repair=True))
     report = check_reviewed_qabli_fitch(root, ledger_path)
     return {**report, "changed": [pid for pid, *_ in todo] + [pid for pid, *_ in todo6]
             + [pid for pid, *_ in todo11_12] + [pid for pid, *_ in todo14]
-            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65}
+            + [pid for pid, *_ in todo16_18_19] + [pid for pid, *_ in todo63] + changed_b64 + changed_b65 + changed_b66}
 
 
 def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
@@ -1151,7 +1342,8 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
     b63 = locate_b63_qabli(root, ledger_path)
     b64_t2 = locate_b64_t2(root, ledger_path)
     b65 = locate_b65(root, ledger_path)
-    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None:
+    b66 = locate_b66(root, ledger_path)
+    if profile is None and th6 is None and th11_12 is None and th14 is None and th16_18_19 is None and b63 is None and b64_t2 is None and b65 is None and b66 is None:
         return None
     active = []
     ids = []
@@ -1189,4 +1381,9 @@ def check_reviewed_qabli_fitch(root, ledger_path=LEDGER):
         _b65_keep_following(root)
         active.append("B65-t3-m1")
         ids.extend(B65_OPENINGS)
+    if b66 is not None:
+        require(not any(pending for *_, pending in b66), "final B66 M2--M4 still has a legacy opening")
+        _b66_m3_keep_branch(b66)
+        active.append("B66-m2-m4")
+        ids.extend(B66_OPENINGS)
     return {"status": "verified", "profile": "+".join(active), "rows": ids}
