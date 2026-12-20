@@ -294,6 +294,68 @@ def restore_qabli_four_opening_baselines(root):
     return restored
 
 
+def restore_qabli_four_m2_baselines(root):
+    """Rewind only the exact reviewed text slots of Qabli IV's second proof."""
+    from apply_transition_word import render
+
+    targets = {f"{i:08X}" for i in range(0x76E3001C, 0x76E30029)} | {
+        "76E30029", "76E3002A"
+    }
+    native = json.loads((LEDGER.parent/"qabli-one-ordered-native-review.json")
+                        .read_text(encoding="utf-8"))["paragraphs"]
+    if not targets.intersection(native):
+        return []
+    if not targets.issubset(native):
+        raise ValueError("Partial Qabli IV M2 replay ledger")
+    found = defaultdict(list)
+    for p in root.iter(W+"p"):
+        key = p.get(W14+"paraId")
+        if key in targets:
+            found[key].append(p)
+    if not found:
+        return []
+    if any(len(found[k]) != 1 for k in targets):
+        raise ValueError("Missing or duplicate Qabli IV M2 replay anchor")
+
+    _, authored, _ = render()
+    body = root.find(W+"body")
+    restored = []
+    for key in sorted(targets):
+        p = found[key][0]
+        nodes = list(p.iter(W+"t"))
+        record = native[key]
+        before, after = record["before"], record["after"]
+        if key in ("76E30029", "76E3002A"):
+            expected = [authored[key]]
+            if p.getparent() is not body:
+                raise ValueError(f"Qabli IV M2 caution is not body-owned: {key}")
+        else:
+            number, _, suffix = authored[key].partition(" ")
+            row = next(p.iterancestors(W+"tr"), None)
+            cell = None if row is None else row.find(W+"tc")
+            actual_number = "" if cell is None else "".join(
+                t.text or "" for t in cell.iter(W+"t")).strip()
+            if actual_number != number:
+                raise ValueError(f"Qabli IV M2 printed number changed: {key}")
+            expected = ["", "", suffix]
+        accepted = [after]
+        if key == "76E30026":
+            accepted.append(record["previous_published"])
+        if (before != expected or len(nodes) != len(expected)
+                or any(len(v) != len(before) or v[:-1] != before[:-1]
+                       or not isinstance(v[-1], str) or not v[-1] or v == before
+                       for v in accepted)):
+            raise ValueError(f"Qabli IV M2 replay lost its baseline or slots: {key}")
+        current = [t.text or "" for t in nodes]
+        if current == before:
+            continue
+        if current not in accepted:
+            raise ValueError(f"Unknown Qabli IV M2 replay text at {key}")
+        nodes[-1].text = before[-1]
+        restored.append(key)
+    return restored
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("current",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("output",type=Path)
@@ -309,6 +371,7 @@ def main():
         reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2 | reviewed_linear | published_section_three_linears(cr)
         review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         transition_opening_baselines=restore_qabli_four_opening_baselines(cr)
+        transition_m2_baselines=restore_qabli_four_m2_baselines(cr)
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -523,6 +586,8 @@ def main():
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
     report["qabli_four_opening_review_baselines"]=transition_opening_baselines
+    if transition_m2_baselines:
+        report["qabli_four_m2_review_baselines"]=transition_m2_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
