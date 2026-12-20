@@ -834,6 +834,42 @@ def repair_qabli_four_m78_scopes(root):
     return changed
 
 
+def keep_reviewed_qabli_five_lam_together(root):
+    native = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native.read_text(encoding="utf-8"))["paragraphs"]
+    keys = ("67745EFF", "766D47A2", "5961FA60", "1ECF1DB4", "0AB33A4A",
+            "18CFEFB1", "7C2B25B9", "1E5334E7")
+    if not set(keys).intersection(records):
+        return 0
+    assert set(keys) <= records.keys(), "Incomplete L* native review"
+    body = root.find(W + "body")
+    found = {}
+    for p in body.iter(W + "p"):
+        pid = p.get(PID)
+        if pid in keys:
+            assert pid not in found
+            found[pid] = p
+    assert tuple(found) == keys
+    assert all([x.text or "" for x in found[k].iter(W+"t")] == records[k]["after"]
+               for k in keys), "Unreviewed L* wording"
+    title = found[keys[0]]
+    carrier = title.getnext()
+    assert title.getparent() is body and carrier.tag == W+"tbl"
+    assert carrier.find(W+"tblPr/"+W+"tblCaption").get(W+"val") == "QabliFitch"
+    assert tuple(tuple(p.get(PID) for p in tr.iter(W+"p") if p.get(PID))
+                 for tr in carrier.findall(W+"tr")) == (
+                     keys[1:2], keys[2:3], keys[3:6], keys[6:7], keys[7:])
+    pr = title.find(W+"pPr")
+    keeps = pr.findall(W+"pageBreakBefore")
+    if keeps:
+        assert len(keeps) == 1 and keeps[0].get(W+"val","1") == "1"
+        return 0
+    inds = [i for i,c in enumerate(pr)
+            if c.tag in {W+"pStyle",W+"keepNext",W+"keepLines"}]
+    pr.insert(max(inds)+1 if inds else 0, ET.Element(W+"pageBreakBefore",{W+"val":"1"}))
+    return 1
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -887,6 +923,7 @@ def apply(path, ledger):
         division_flow += repair_qabli_four_m5_scope(root)
         division_flow += repair_qabli_four_m6_scope(root)
         division_flow += repair_qabli_four_m78_scopes(root)
+        division_flow += keep_reviewed_qabli_five_lam_together(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

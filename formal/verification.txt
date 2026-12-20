@@ -965,6 +965,17 @@ Q7StrictReaudit.lean
 Q9ActualDomainClosure.lean
 'WaslFasl.Q9ActualDomainClosure.denied_necessity_has_same_domain_witness' does not depend on any axioms
 'WaslFasl.Q9ActualDomainClosure.actuality_and_denied_necessity_yield_same_domain_possibility' does not depend on any axioms
+QabliFiveLamReview.lean
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.licensed_trace_to_l' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.scoped_rule_sound' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.scoped_trace_to_l' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.nullary_is_not_a_free_leaf' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.unlicensed_transition_does_not_prove_l' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.constructive_binder_split' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.no_outside_tag_case' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.erase_tag' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.tagged_licensed_proof_gives_l' does not depend on any axioms
+'WaslFasl.PreliminariesFourTransition.General.LamAudit.tagged_scoped_proof_gives_l' does not depend on any axioms
 QabliOneSemanticClosure.lean
 'WaslFasl.QabliOneSemanticClosure.previous_language_excludes_own_name' does not depend on any axioms
 'WaslFasl.QabliOneSemanticClosure.erase_strictly_earlier_author' does not depend on any axioms
@@ -974,13 +985,111 @@ QabliOneSemanticClosure.lean
 'WaslFasl.QabliOneSemanticClosure.failure_is_prior_condition_violation' does not depend on any axioms
 'WaslFasl.QabliOneSemanticClosure.deletion_is_contextual_expansion' does not depend on any axioms
 'WaslFasl.QabliOneSemanticClosure.d3_no_boundary_is_assumed' does not depend on any axioms
+QabliThreeBareOpposition.lean
 QabliThreeClosingObjection.lean
 'WaslFasl.QabliThreeClosingObjection.actual_path_strict' does not depend on any axioms
 'WaslFasl.QabliThreeClosingObjection.same_proof_result_cannot_be_its_own_source' does not depend on any axioms
 'WaslFasl.QabliThreeClosingObjection.verified_erasure_reuses_the_same_inference' does not depend on any axioms
+QabliThreeCoverageWitness.lean
+'T3FixedRefutations.same_failure_formula' does not depend on any axioms
+'T3FixedRefutations.proper_failure' does not depend on any axioms
+'T3FixedRefutations.coverage_iff_material' does not depend on any axioms
+'T3FixedRefutations.two_resources' does not depend on any axioms
+'T3FixedRefutations.fixed_refutations_not_enough' does not depend on any axioms
+'T3CoverageRank.coverage_and_support_precede_name' does not depend on any axioms
+QabliThreeD1D2Review.lean
+'WaslFasl.QabliThreeD1D2Review.path_rank' does not depend on any axioms
+'WaslFasl.QabliThreeD1D2Review.no_actual_local_cycle' does not depend on any axioms
+'WaslFasl.QabliThreeD1D2Review.license_cannot_return_to_same_proof' does not depend on any axioms
+'WaslFasl.QabliThreeD1D2Review.no_unending_certificate_descent' does not depend on any axioms
+'WaslFasl.QabliThreeD1D2Review.named_proof_replays_at_its_own_context' does not depend on any axioms
+'WaslFasl.QabliThreeD1D2Review.an_unrelated_relation_admits_unending_predecessors' does not depend on any axioms
+QabliThreeEighteenReview.lean
+'WaslFasl.QabliThreeEighteenReview.certificates' does not depend on any axioms
+'WaslFasl.QabliThreeEighteenReview.actual_use_s' does not depend on any axioms
+'WaslFasl.QabliThreeEighteenReview.old_goal_same_hypotheses' does not depend on any axioms
+'WaslFasl.QabliThreeEighteenReview.cannot_drop_actual_p' does not depend on any axioms
+'WaslFasl.QabliThreeEighteenReview.cannot_drop_actual_q' does not depend on any axioms
+QabliThreeElevenTwelveReview.lean
+'WaslFasl.QabliThreeElevenTwelveReview.different_settlements_require_different_inputs' does not depend on any axioms
+'WaslFasl.QabliThreeElevenTwelveReview.same_mark_requires_distinguishing_ground' does not depend on any axioms
+'WaslFasl.QabliThreeElevenTwelveReview.implicit_package_exact_criterion' does not depend on any axioms
+'WaslFasl.QabliThreeElevenTwelveReview.actual_unrecoverable_implicit_use_refutes_preservation' does not depend on any axioms
+QabliThreeExactRuleContext.lean
+QabliThreeFailureWitness.lean
+'T4Witness.fails_at_present_resource' does not depend on any axioms
+'T4Witness.necessary_condition_alone_does_not_identify_failure' does not depend on any axioms
+'T4Witness.even_all_designated_conditions_need_not_locate_failure' does not depend on any axioms
+QabliThreeFifteenSixteenReview.lean
+'WaslFasl.QabliThreeFifteenSixteenReview.carried_independent_proof' does not depend on any axioms
+'WaslFasl.QabliThreeFifteenSixteenReview.independent_route_does_not_produce_another_target' does not depend on any axioms
+'WaslFasl.QabliThreeFifteenSixteenReview.opposed_and_covered_may_still_be_failure' does not depend on any axioms
+'WaslFasl.QabliThreeFifteenSixteenReview.local_coverage_and_actual_earlier_refutations' does not depend on any axioms
+QabliThreeM0Boundary.lean
+'M0Boundary.endpoint_replacement_is_not_local_replay' does not depend on any axioms
+'M0Boundary.later_ranked_dependence_without_cycle' does not depend on any axioms
+'M0Boundary.same_result_node_cannot_supply_its_own_license' does not depend on any axioms
+QabliThreeM0Replay.lean
+'M0Replay.filtered_ordered_cone' does not depend on any axioms
+'M0Replay.actual_path_of_no_replay' does not depend on any axioms
+'M0Replay.ranked_finite_search' does not depend on any axioms
+'M0Replay.dichotomy' does not depend on any axioms
+'M0Replay.dichotomy_including_goal' does not depend on any axioms
+'M0Replay.simultaneous_omission' does not depend on any axioms
+QabliThreeM0ReplayD3Audit.lean
+'WaslFasl.QabliThreeD3EarlierGroundsAudit.path_increases' does not depend on any axioms
+'WaslFasl.QabliThreeD3EarlierGroundsAudit.later_ground_is_not_in_this_actual_cone' does not depend on any axioms
+'WaslFasl.QabliThreeD3EarlierGroundsAudit.earlier_derivation_replays_without_later_grounds' does not depend on any axioms
+'WaslFasl.QabliThreeD3EarlierGroundsAudit.m25_conjunction_from_actual_obligations' does not depend on any axioms
+'WaslFasl.QabliThreeD3EarlierGroundsAudit.m25_refutes_denial_of_joint_support' does not depend on any axioms
+QabliThreeNineTenReview.lean
+'WaslFasl.QabliThreeNineTenReview.first_actual_step' does not depend on any axioms
+'WaslFasl.QabliThreeNineTenReview.name_has_no_path' does not depend on any axioms
+'WaslFasl.QabliThreeNineTenReview.changed_presentation_keeps_actual_prior_source' does not depend on any axioms
+'WaslFasl.QabliThreeNineTenReview.earlier_mention_alone_is_not_a_prior_source' does not depend on any axioms
+'WaslFasl.QabliThreeNineTenReview.trace_branch_with_decidable_path' does not depend on any axioms
+'WaslFasl.QabliThreeNineTenReview.two_ranked_names_preserve_same_old_strength' does not depend on any axioms
+QabliThreeNineteenTwentyReview.lean
+'WaslFasl.QabliThreeNineteenTwentyReview.replay_every_actual_reference' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.right_endpoint_does_not_supply_left_input' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.no_proof_from_empty_context' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.certified_name_reuses_its_ground' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.exact_partition' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.branches_do_not_overlap' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.no_outside_branch' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.extra_branch_cannot_be_name_alone' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.no_extra_branch_cannot_be_name_alone' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.no_reproof_from_bare_name' does not depend on any axioms
+'WaslFasl.QabliThreeNineteenTwentyReview.two_genuine_routes_are_not_excluded' does not depend on any axioms
+QabliThreePartialRefutation.lean
+'T5CoverageCounterexample.partialRejectionDoesNotSuffice' does not depend on any axioms
+QabliThreeSeventeenReview.lean
+'WaslFasl.QabliThreeSeventeenReview.repeated_reference_has_editorial_use' does not depend on any axioms
+'WaslFasl.QabliThreeSeventeenReview.named_referent_has_its_prior_proof' does not depend on any axioms
+'WaslFasl.QabliThreeSeventeenReview.repeated_reference_and_conservative_deletion' does not depend on any axioms
 QabliThreeTheorem22.lean
 'PreliminariesOneAudit.complete_law_and_empty_search_can_lack_external_match' does not depend on any axioms
 'PreliminariesOneAudit.no_found_counterexample_alone_does_not_entail_external_match' does not depend on any axioms
+QabliThreeThirteenFourteenReview.lean
+'WaslFasl.QabliThreeThirteenFourteenReview.added_old_consequence_refutes_ranked_certificates' does not depend on any axioms
+'WaslFasl.QabliThreeThirteenFourteenReview.active_role_warrants_precede_name' does not depend on any axioms
+QabliThreeTwentyOneTwentyTwoReview.lean
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.legitimate_discharge_not_bare_assumption' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.same_content_prior_proof_is_not_open_use' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.scoped_clean_iff_no_open' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.scoped_sound_from_actual_sources' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.four_scoped_roles' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.same_foundation_cannot_feed_itself' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.old_result_is_new_to_record' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyOneTwentyTwoReview.later_name_preserves_all_old_contexts' does not depend on any axioms
+QabliThreeTwentyThreeTwentyFourReview.lean
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.no_exemplar_for_joint_description' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.unchanged_descriptor_with_and_without_written_token' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.lexical_data_do_not_force_the_objective_conjunction' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.authorized_prior_conjunction' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.absence_of_token_blocks_that_conjunction' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.alias_preserves_same_old_context' does not depend on any axioms
+'WaslFasl.QabliThreeTwentyThreeTwentyFourReview.fresh_alias_after_proof_of_objective_conjunction' does not depend on any axioms
 QabliTwoFoundationRepair.lean
 'WaslFasl.QabliTwoFoundationRepair.theorem_eight_repaired' does not depend on any axioms
 'WaslFasl.QabliTwoFoundationRepair.no_direct_ground_refutes_material_binding' does not depend on any axioms
@@ -1452,4 +1561,4 @@ ZZZZEthicsReligiousSourceSignal.lean
 'WaslFasl.EthicsReligiousSourceSignal.successful_pure_argument_requires_bridge' does not depend on any axioms
 'WaslFasl.EthicsReligiousSourceSignal.no_success_under_bare_preservation' does not depend on any axioms
 'WaslFasl.EthicsReligiousSourceSignal.no_independent_religious_sourcehood' does not depend on any axioms
-4737 Lean source declarations audited with no axiom dependencies
+5051 Lean source declarations audited with no axiom dependencies
