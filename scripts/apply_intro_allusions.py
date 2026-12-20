@@ -6,7 +6,8 @@ from copy import copy
 from apply_explanatory_sections import pars, plain, paragraph, DOC, W, W14, splice
 from apply_verified_edits import source_paragraphs
 from xml.etree import ElementTree as ET
-import json
+import json,re
+from xml.sax.saxutils import escape
 
 ROOT=Path(__file__).resolve().parents[1]
 def patch(path):
@@ -29,7 +30,16 @@ def patch(path):
             # instead of comparing against a historical wording whitelist.
             if plain(prior[k])!=x['text']:
                 p=existing_loc[k]
-                patches.append((p.start,p.stop,paragraph(k,x['text'])))
+                if k=='76E60004' and prior[k].find(W+'pPr/'+W+'sectPr') is not None:
+                    # The last introductory paragraph now carries its closing section.
+                    # Keep its actual properties, section, and all nontext nodes.
+                    raw=old[p.start:p.stop]
+                    one=re.compile(rb'(<w:t(?:\s+[^<>]*?)?>)([^<>]+)(</w:t>)',re.DOTALL)
+                    assert len(list(one.finditer(raw)))==1, 'unexpected ending paragraph run shape'
+                    patch=one.sub(lambda m:m[1]+escape(x['text']).encode('utf-8')+m[3],raw)
+                    patches.append((p.start,p.stop,patch))
+                else:
+                    patches.append((p.start,p.stop,paragraph(k,x['text'])))
                 updated.add(k)
         else:
             p=loc[x['before']].start
@@ -43,6 +53,8 @@ def patch(path):
     for x in entries:
         p=ps[x['id']]
         assert plain(p)==x['text'] and p.find(W+'pPr/'+W+'pStyle').get(W+'val')=='Normal'
+        if x['id']=='76E60004' and x['id'] in prior and prior[x['id']].find(W+'pPr/'+W+'sectPr') is not None:
+            assert ET.tostring(p.find(W+'pPr'))==ET.tostring(prior[x['id']].find(W+'pPr'))
         if x.get('required_phrase'):
             assert x['required_phrase'] in plain(p),(x['id'],'required allusion missing')
         i=body.index(p)

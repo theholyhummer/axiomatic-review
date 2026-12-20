@@ -1,5 +1,5 @@
-"""Release-only placement of proof explanations in a back-matter appendix."""
-import argparse,hashlib,json
+"""Verify proof-explanation ownership and publish after each whole unit. Keep old archive readable for replay."""
+import argparse,hashlib,json,re,unicodedata
 from copy import copy,deepcopy
 from pathlib import Path
 from zipfile import ZipFile
@@ -43,11 +43,11 @@ def rows(path):
    label=(('القبليات، موضع '+str(i+1).translate(ARS)) if family=='قبليات' else
           'القضية '+str(j).translate(ARS))
    yield {'id':f'{k:08X}','pids':[f'{k+q:08X}' for q in range(len(s['paras'])+1)],
-          'before':s['before'],'label':label,'paras':s['paras']}
+          'before':s['before'],'label':label,'paras':s['paras'],'family':family,'number':j}
  s=json.loads((path/'w35-proof-signal-cites.json').read_bytes())['sections'][0]
  yield {'id':'78803500','pids':['78803500','78803501'],'before':s['before'],
-        'label':'الوصل ٣٥، القسم الرابع','paras':s['paras']}
-def find_contents(body):
+        'label':'الوصل ٣٥، القسم الرابع','paras':s['paras'],'family':'وصل','number':35}
+def find_legacy(body):
  sdts=[s for s in body.findall(W+'sdt') if (n:=s.find(W+'sdtPr/'+W+'tag')) is not None and n.get(W+'val')==TAG]
  same(len(sdts)<=1,'duplicate proof-appendix container')
  return sdts[0] if sdts else None
@@ -81,7 +81,9 @@ def proof_fence(b, archive=None):
     return tocs[0]
 
 def verify_archive(root,path=REVIEW,strict=True):
-    b=root.find(W+'body'); archive=find_contents(b)
+    b=root.find(W+'body')
+    if local_wrappers(b):return verify_local(root,path,strict=strict)
+    archive=find_legacy(b)
     same(archive is not None,'proof explanation appendix missing')
     proof_fence(b,archive)
     entries={r['id']:r for r in rows(path)}
@@ -120,10 +122,10 @@ def verify_archive(root,path=REVIEW,strict=True):
 
 def strip_published_appendix(root,path=REVIEW):
     b=root.find(W+'body')
-    archive=find_contents(b)
-    if archive is None:return False
+    archive=find_legacy(b); local=local_wrappers(b)
+    if archive is None and not local:return False
     verify_archive(root,path,strict=False)
-    b.remove(archive)
+    for s in ([archive] if archive is not None else local.values()):b.remove(s)
     cells=glossary(root,False)
     one_text(cells[ROW],OLD)
     one_text(cells[ROW_DESCRIPTION],old_glossary(path))
@@ -193,21 +195,174 @@ def place(root,path,labels=None):
  same(all(not any(p.get(A) in allids for p in x.iter(W+'p')) for x in b if x is not parent),'main text retains managed proof explanations')
  verify_archive(root,path,strict=labels is None)
  return {'note_count':len(order),'text_paragraphs':sum(len(x['paras']) for x in order),'inside_main':0,'exact_title':TITLE,'notes':[{k:r[k] for k in ('id','label','before')} for r in order]}
+LOCAL_TAG='AuthorProofExplanationsAtUnitEnd:'
+LOCAL_DESCRIPTION='تُلحق بكل قبليّ أو قضيّة أو وصل بعد تمام وحدته، خارج خطوات البرهان وترقيمه. وهي شرحٌ لمسلكه ومآخذه ومقدار ما يثبت بها.'
+LOCAL_PROSE_FORBIDDEN=re.compile(
+    r'(?<!\w)(?:[وف]?من\s+(?:جعل|قال|ذهب\s+الى|يرى|زعم|يجعل|يقول|ادعى|يدعي|يزعم|اراد|احتج|يحتج)|(?:فان|ان)\s+قيل|[وف]?الجواب(?=[:：])|هذا\s+(?:هو\s+)?موضع\s+النظر)(?!\w)'
+)
+def verify_local_prose(notes):
+    for t in notes:
+        norm=''.join(c for c in unicodedata.normalize('NFD',t) if unicodedata.category(c)!='Mn')
+        same('؟' not in norm and '?' not in norm and not LOCAL_PROSE_FORBIDDEN.search(norm),
+             ('forbidden formula in proof explanation',t))
+
+QABLI_OWNERS=(
+ ('77A20001','18849105'),
+ ('18849105','76E00021'),
+ ('0CC05974','76E00031'),
+ ('47EE5C14','76E00041'),
+ ('76E30000','6C0E0240'),
+ ('58E6B043','76E00051'),
+ ('0073B6D3','6BD3321C'),
+)
+
+def local_wrappers(b):
+    result={}
+    for s in b.findall(W+'sdt'):
+        tag=s.find(W+'sdtPr/'+W+'tag')
+        val=tag.get(W+'val','') if tag is not None else ''
+        if not val.startswith(LOCAL_TAG):continue
+        k=val[len(LOCAL_TAG):]
+        same(k and k not in result,('repeated proof explanation owner',k))
+        result[k]=s
+    return result
+
+def find_contents(b):
+    legacy=find_legacy(b)
+    local=local_wrappers(b)
+    same(not (legacy is not None and local),'mixed proof explanation placement')
+    return legacy if legacy is not None else next(iter(local.values()),None)
+
+def published_description(b):
+    return LOCAL_DESCRIPTION if local_wrappers(b) else DESCRIPTION
+
+def owner_plan(root,path):
+    import re
+    from apply_proposition_proof_signals import section_starts
+    b=root.find(W+'body'); labels=labels_from(path)
+    scopes=json.loads((path/'proof-explanation-appendix-index.json').read_bytes())['scope_anchors']
+    entries={r['id']:r for r in rows(path)}
+    same(set(labels)==set(scopes)==set(entries),'incomplete proof explanation association')
+    idx={}
+    for p in b.iter(W+'p'):
+        k=p.get(A)
+        if not k:continue
+        same(k not in idx,('duplicate native ID',k));idx[k]=p
+    def top(p):
+        while p.getparent() is not b:
+            p=p.getparent()
+            same(p is not None,'proof marker outside document body')
+        return p
+    prows=[r for r in entries.values() if r['family']=='قضايا']
+    same([r['number'] for r in prows]==list(range(31)),'unexpected case inventory')
+    starts=section_starts(); owners={}
+    for n,r in enumerate(prows):
+        start='2BAF6E24' if n==0 else prows[n-1]['before']
+        fence=starts.get(r['before'],r['before'])
+        same(tx(idx[start]).startswith('القضية '+str(n).translate(ARS)),('unexpected case heading',n,start))
+        owners[r['id']]=(start,fence)
+    for k,r in entries.items():
+        if r['family']=='قضايا':continue
+        if r['family']=='وصل':
+            owners[k]=('7576D546','73DA6216')
+            same(tx(idx['7576D546'])=='الوصل ٣٥' and tx(idx['73DA6216']).startswith('الوصل ٣٦'),'unexpected connection endpoints')
+        else:
+            match=re.match(r'^قبلي\s+([٠-٦])(?=،|\s|$)',labels[k])
+            same(match is not None,('unrecognized outer preliminaries owner',k,labels[k]))
+            owners[k]=QABLI_OWNERS[int(match[1].translate(str.maketrans('٠١٢٣٤٥٦','0123456')))]
+    result={}
+    for k,(s,f) in owners.items():
+        same(all(x in idx for x in (s,f,scopes[k])),('missing exact unit boundary',k,s,f,scopes[k]))
+        start,fence,scope=(top(idx[x]) for x in (s,f,scopes[k]))
+        same(b.index(start)<=b.index(scope)<b.index(fence),('proof explanation falls outside its named unit',k,s,f,scopes[k]))
+        result[k]=(s,fence)
+    same(len({v[0] for v in result.values()})==39 and len({b.index(v[1]) for v in result.values()})==39,'unexpected unit inventory')
+    return b,entries,labels,result
+
+def verify_local(root,path=REVIEW,strict=True):
+    b,entries,labels,plan=owner_plan(root,path)
+    wrappers=local_wrappers(b)
+    same(find_legacy(b) is None,'legacy appendix remains')
+    same(not any(p.get(A)==APP for p in b.iter(W+'p')),'legacy appendix heading remains')
+    proof_fence(b)
+    known={k for r in entries.values() for k in r['pids']}
+    seen=[]; text_count=0
+    expected={v[0] for v in plan.values()}
+    same(set(wrappers)<=expected and (not strict or set(wrappers)==expected),'local note owner inventory drift')
+    for owner,s in wrappers.items():
+        content=s.find(W+'sdtContent'); same(content is not None,'missing local content')
+        ps=list(content); i=0
+        same(ps and all(p.tag==W+'p' for p in ps),('nonparagraph in note wrapper',owner))
+        while i<len(ps):
+            k=ps[i].get(A)
+            same(k in entries and k not in seen and plan[k][0]==owner and s.getnext() is plan[k][1] and tx(ps[i])==TITLE,
+                 ('misplaced or duplicate explanation',k,owner))
+            r=entries[k]; n=len(r['pids']); packet=ps[i:i+n+1];loc=packet[1]
+            same(len(packet)==n+1 and loc.get(A)==f'{0x7BE90001+len(seen):08X}'
+                 and tx(loc).startswith('الموضع: ') and [p.get(A) for p in packet[2:]]==r['pids'][1:],('invalid local packet',k))
+            if strict:
+                same(tx(loc)=='الموضع: '+labels[k] and [tx(p) for p in packet[2:]]==r['paras'],('local note content drift',k))
+                verify_local_prose(r['paras'])
+            seen.append(k);text_count+=n-1;i+=n+1
+    if strict:same(set(seen)==set(entries),'one or more local explanations missing')
+    for child in b:
+        if child in wrappers.values():continue
+        same(all(p.get(A) not in known and tx(p)!=OLD and (tx(p)!=TITLE or p.get(A)==ROW)
+                 for p in child.iter(W+'p')),'unmanaged explanation in proof text')
+    cells=glossary(root,True)
+    same(tx(cells[ROW])==TITLE and tx(cells[ROW_DESCRIPTION])==LOCAL_DESCRIPTION,'glossary does not describe local placement')
+    return {'notes':len(seen),'paragraphs':text_count,'placement':'after-unit','units':len(wrappers)}
+
+def relocate_legacy(root,path=REVIEW):
+    old=verify_archive(root,path)
+    b,entries,labels,plan=owner_plan(root,path)
+    arch=find_legacy(b)
+    c=arch.find(W+'sdtContent'); source=list(c)[1:]
+    before=[c14n(p) for p in b if p is not arch]
+    original=[c14n(p) for p in source]
+    groups={}; order=[]
+    i=0
+    while i<len(source):
+        k=source[i].get(A); owner,fence=plan[k]
+        length=len(entries[k]['pids'])+1
+        if owner not in groups:
+            parent=E.Element(W+'sdt');pr=E.SubElement(parent,W+'sdtPr')
+            E.SubElement(pr,W+'alias',attrs(val='إشارات توضيح البرهان'))
+            E.SubElement(pr,W+'tag',attrs(val=LOCAL_TAG+owner))
+            groups[owner]=(parent,E.SubElement(parent,W+'sdtContent'))
+            b.insert(b.index(fence),parent)
+            order.append(owner)
+        same(order[-1]==owner,('non-contiguous original owner group',owner,k))
+        for node in source[i:i+length]: groups[owner][1].append(node)
+        i+=length
+    b.remove(arch)
+    same(before==[c14n(p) for p in b if p not in {a for a,_ in groups.values()}],'unmanaged content changed during placement')
+    same(original==[c14n(x) for owner in order for x in groups[owner][1]],'note XML changed during placement')
+    one_text(glossary(root,True)[ROW_DESCRIPTION],LOCAL_DESCRIPTION)
+    result=verify_local(root,path)
+    same((old['notes'],old['paragraphs'])==(result['notes'],result['paragraphs']),'note inventory changed')
+    return result
+
 def publish(root,path=REVIEW):
     b=root.find(W+'body')
     if not (path/'proof-explanation-appendix-index.json').exists():
         return False
-    if find_contents(b) is not None:
-        verify_archive(root,path)
+    if local_wrappers(b):
+        verify_local(root,path)
         return False
-    place(root,path)
+    if find_legacy(b) is None:place(root,path)
+    relocate_legacy(root,path)
     return True
 
 def main():
  a=argparse.ArgumentParser();a.add_argument('input',type=Path);a.add_argument('output',type=Path);a.add_argument('--review',type=Path,required=True);a.add_argument('--labels',type=Path);a.add_argument('--report',type=Path,required=True);v=a.parse_args()
  with ZipFile(v.input) as zi:
   root=E.fromstring(zi.read(DOCUMENT),E.XMLParser(huge_tree=True))
-  r=place(root,v.review,json.loads(v.labels.read_bytes()) if v.labels else None)
+  labels=json.loads(v.labels.read_bytes()) if v.labels else None
+  r=place(root,v.review,labels)
+  if labels is None:
+   local=relocate_legacy(root,v.review)
+   r.update(local)
   with ZipFile(v.output,'w') as zo:
    for n in zi.infolist():
     zo.writestr(copy(n),E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True) if n.filename==DOCUMENT else zi.read(n.filename))

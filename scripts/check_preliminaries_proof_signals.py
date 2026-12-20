@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
-from proof_explanation_appendix import TITLE, DESCRIPTION, find_contents, verify_archive
+from proof_explanation_appendix import TITLE, find_contents, verify_archive, published_description
 from apply_preliminaries_proof_signals import index_by_pid, signal_ids, verify_signal_block
 from remove_ai_prose_patterns import internal_status_cleanup, first_three_formulaic_cleanup, direct_style_cleanup
 ROOT=Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def main():
             vals=[text_of(c) for c in cells]
             if vals and vals[0]==(TITLE if archived else 'إشارة - برهان'): rows.append(vals)
     front=list(data['front_row'])
-    if archived: front[0],front[3]=TITLE,DESCRIPTION
+    if archived: front[0],front[3]=TITLE,published_description(root.find(W+'body'))
     assert rows==[front],rows
     result={'status':'verified','sections':len(records),'front_row_verified':True,'records':records}
     a.report.parent.mkdir(parents=True,exist_ok=True); a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(json.dumps(result,ensure_ascii=False))

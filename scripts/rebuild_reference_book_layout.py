@@ -319,10 +319,30 @@ def patch_headers(z,changes):
                 rtl=rp.find(W+'rtl')
                 if rtl is not None:rtl.set(W+'val','0')
         changes[name]=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+def close_complete_introduction(body):
+    pid='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+    names=('7797A281','76E60004','40BC3025')
+    nodes={a:[p for p in body if p.tag==W+'p' and p.get(pid)==a] for a in names}
+    if not any(nodes.values()):return False
+    assert all(len(nodes[a])==1 for a in names), 'intro section anchors changed'
+    previous,last,chapter=(nodes[a][0] for a in names)
+    assert previous.getnext() is last and last.getnext() is chapter, 'intro closing order changed'
+    pp,lp=(p.find(W+'pPr') for p in (previous,last))
+    assert pp is not None and lp is not None
+    old,new=(pr.findall(W+'sectPr') for pr in (pp,lp))
+    assert (len(old),len(new)) in ((1,0),(0,1)), 'intro section terminal is not unique'
+    section=(old or new)[0]
+    assert section.find(W+'type').get(W+'val')=='nextPage'
+    assert section.find(W+'pgNumType').get(W+'start')=='1'
+    assert text_of(last) and text_of(chapter)=='الباب صفر'
+    if old: lp.append(section)
+    return bool(old)
+
+
 def main(src,out,report):
     src=Path(src);out=Path(out);report=Path(report)
     with ZipFile(src) as z:
-        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));wasl35_signal.take_out_for_stock_layout(root);body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_zero=chapter_zero_sections.apply(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);chapter_four=chapter_four_sections.apply(body);preliminary_cleanup=preliminary_prose.apply(body);q0_hierarchy(body,before_classes=True);heads,cls=classify(body);counts=apply_classes(body,heads,cls);q0_hierarchy(body);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_zero_sections.verify(body);chapter_one_sections.verify(body);chapter_two_sections.verify(body);chapter_four_sections.verify(body,True);preliminary_prose.verify(body)
+        root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));wasl35_signal.take_out_for_stock_layout(root);body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_zero=chapter_zero_sections.apply(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);chapter_four=chapter_four_sections.apply(body);preliminary_cleanup=preliminary_prose.apply(body);q0_hierarchy(body,before_classes=True);intro_boundary_relocated=close_complete_introduction(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);q0_hierarchy(body);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_zero_sections.verify(body);chapter_one_sections.verify(body);chapter_two_sections.verify(body);chapter_four_sections.verify(body,True);preliminary_prose.verify(body)
         wasl35=wasl35_signal.place_after_stock_layout(root)
         for i,s in enumerate(root.iter(W+'sectPr')):
             if i==0:continue
@@ -333,6 +353,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'wasl35_proof_signal':wasl35,'hierarchy':dict(counts),'chapter_zero_sections':chapter_zero,'chapter_one_sections':chapter_one,'chapter_two_sections':chapter_two,'chapter_four_sections':chapter_four,'preliminary_prose_cleanup':preliminary_cleanup,'detailed_toc_entries':tocn,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'wasl35_proof_signal':wasl35,'hierarchy':dict(counts),'chapter_zero_sections':chapter_zero,'chapter_one_sections':chapter_one,'chapter_two_sections':chapter_two,'chapter_four_sections':chapter_four,'preliminary_prose_cleanup':preliminary_cleanup,'detailed_toc_entries':tocn,'intro_boundary_relocated':intro_boundary_relocated,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])

@@ -7,7 +7,8 @@ from zipfile import ZipFile
 from lxml import etree as E
 import argparse, re, json
 from apply_w35_proof_signal import verify as check_w35_signal
-from proof_explanation_appendix import TITLE, DESCRIPTION, find_contents, verify_archive
+from normalize_book_layout import RORDER, prop, props
+from proof_explanation_appendix import TITLE, DESCRIPTION, find_contents, verify_archive, published_description
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
@@ -83,10 +84,27 @@ def set_width(cell,width):
     w=pr.find(W+'tcW')
     if w is None: w=E.Element(W+'tcW');pr.insert(0,w)
     w.set(W+'type','dxa');w.set(W+'w',str(width))
+def terms_weights(t,apply=False):
+    counts={'bold_cells':0,'regular_cells':0}
+    for i,row in enumerate(t.findall(W+'tr')):
+        for j,cell in enumerate(row.findall(W+'tc')):
+            want='1' if i==0 or j==0 else '0'
+            counts['bold_cells' if want=='1' else 'regular_cells']+=1
+            for run in (r for r in cell.iter(W+'r') if txt(r)):
+                rp=props(run,'rPr') if apply else run.find(W+'rPr')
+                assert rp is not None
+                for tag in ('b','bCs'):
+                    before=[v.get(W+'val') for v in rp.findall(W+tag)]
+                    if before!=[want]:
+                        assert apply, ('terms weight',i,j,tag,before)
+                        prop(rp,tag,RORDER,val=want)
+    return counts
+
+
 def check(root):
     archived=find_contents(root.find(W+'body')) is not None
     want=proof_signal_values()
-    if archived: want[0],want[-1]=TITLE,DESCRIPTION
+    if archived: want[0],want[-1]=TITLE,published_description(root.find(W+'body'))
     t=terms(root);rows=t.findall(W+'tr')
     assert len(rows)>=11
     assert all(len(r.findall(W+'tc'))==5 for r in rows)
@@ -111,7 +129,7 @@ def check(root):
     all_ids=ids(root);assert len(all_ids)==len(set(all_ids))
     if archived: verify_archive(root)
     else: check_w35_signal(root)
-    return {'status':'verified','rows':len(rows),'columns':5,'note':NOTE,'column_widths_twips':widths}
+    return {'status':'verified','rows':len(rows),'columns':5,'note':NOTE,'column_widths_twips':widths,**terms_weights(t)}
 def expand(root):
     t=terms(root); rows=t.findall(W+'tr'); body=t.getparent()
     assert body.tag==W+'body'
@@ -120,6 +138,7 @@ def expand(root):
             cells=row.findall(W+'tc')
             if txt(cells[0])=='إشارة - برهان':
                 apply_proof_rank(cells)
+        terms_weights(t,apply=True)
         return check(root)
     assert all(len(r.findall(W+'tc'))==4 for r in rows)
     head=[txt(c) for c in rows[0].findall(W+'tc')]
@@ -172,6 +191,7 @@ def expand(root):
     assert old_table_ids==[x for x in ids(t) if x in old_ids]
     assert original_math==[E.tostring(x,with_tail=False) for x in root.iter(M+'oMath')]
     assert original_sections==[E.tostring(x,with_tail=False) for x in root.iter(W+'sectPr')]
+    terms_weights(t,apply=True)
     return check(root)
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx',type=Path);ap.add_argument('--check',action='store_true');ap.add_argument('--report',type=Path);a=ap.parse_args()
