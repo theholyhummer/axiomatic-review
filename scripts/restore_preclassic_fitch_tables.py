@@ -309,7 +309,14 @@ def restore_qabli_four_m34_baselines(root):
         root, "M3–M4", targets, set(), {"76E3002F", "76E30037", "76E3003A"})
 
 
-def restore_qabli_four_proof_baselines(root, group, targets, cautions, previous_ids):
+def restore_qabli_four_m5_baselines(root):
+    targets = {f"{i:08X}" for i in range(0x76E3003E, 0x76E3004C)}
+    return restore_qabli_four_proof_baselines(
+        root, "M5", targets, set(), {"76E30041", "76E30045"}, {"76E30049"})
+
+
+def restore_qabli_four_proof_baselines(
+        root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset()):
     """Rewind only the exact reviewed text slots of each Qabli IV proof group."""
     from apply_transition_word import render
 
@@ -349,7 +356,7 @@ def restore_qabli_four_proof_baselines(root, group, targets, cautions, previous_
                 t.text or "" for t in cell.iter(W+"t")).strip()
             if actual_number != number:
                 raise ValueError(f"Qabli IV {group} printed number changed: {key}")
-            expected = ["", "", suffix]
+            expected = [authored[key]] if key in inline_old_number_ids else ["", "", suffix]
         accepted = [after]
         if key in previous_ids:
             accepted.append(record["previous_published"])
@@ -366,6 +373,35 @@ def restore_qabli_four_proof_baselines(root, group, targets, cautions, previous_
         nodes[-1].text = before[-1]
         restored.append(key)
     return restored
+
+
+def published_qabli_four_m5_carrier(root, replayed):
+    """Keep the verified corrected M5 carrier when reopening published Word."""
+    if not replayed:
+        return None
+    keys = {f"{i:08X}" for i in range(0x76E3003E, 0x76E3004C)}
+    first = [p for p in root.iter(W+"p") if p.get(W14+"paraId") == "76E3003E"]
+    if len(first) != 1:
+        raise ValueError("Missing or duplicate reopened Qabli IV M5 carrier")
+    table = next(first[0].iterancestors(W+"tbl"))
+    sample = deepcopy(table)
+    seen = set()
+    for p in sample.iter(W+"p"):
+        key = p.get(W14+"paraId")
+        if key not in keys:
+            continue
+        if key in seen:
+            raise ValueError(f"Duplicate Qabli IV M5 payload at {key}")
+        seen.add(key)
+        list(p.iter(W+"t"))[-1].text = "__PAYLOAD__"
+    if seen != keys:
+        raise ValueError("Incomplete reopened Qabli IV M5 carrier")
+    digest = hashlib.sha256(E.tostring(sample, method="c14n", exclusive=True)).hexdigest()
+    if digest == "df4de3b053efa8d52c854fa4c4f02420862ac299c34c95783d4109d6c25207fa":
+        return table
+    if digest != "5e88e1fc5e1436e2fef9dcbd461dee1dd92950ef8dd1406fd7390b5e005cc709":
+        raise ValueError("Unexpected reopened Qabli IV M5 carrier geometry")
+    return None
 
 
 def main():
@@ -385,6 +421,10 @@ def main():
         transition_opening_baselines=restore_qabli_four_opening_baselines(cr)
         transition_m2_baselines=restore_qabli_four_m2_baselines(cr)
         transition_m34_baselines=restore_qabli_four_m34_baselines(cr)
+        transition_m5_baselines=restore_qabli_four_m5_baselines(cr)
+        published_m5=published_qabli_four_m5_carrier(cr, transition_m5_baselines)
+        if published_m5 is not None:
+            reviewed_qabli_tables.add(published_m5)
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -603,6 +643,8 @@ def main():
         report["qabli_four_m2_review_baselines"]=transition_m2_baselines
     if transition_m34_baselines:
         report["qabli_four_m34_review_baselines"]=transition_m34_baselines
+    if transition_m5_baselines:
+        report["qabli_four_m5_review_baselines"]=transition_m5_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()

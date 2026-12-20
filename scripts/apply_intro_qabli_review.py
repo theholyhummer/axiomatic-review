@@ -2,7 +2,7 @@
 import argparse
 import json
 import re
-from copy import copy
+from copy import copy, deepcopy
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as ET
@@ -493,6 +493,90 @@ def keep_qabli_three_closing_labels(root):
     return changed
 
 
+def repair_qabli_four_m5_scope(root):
+    """Close the strict-relation hypothesis after step 3, not after step 8."""
+    native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native_path.read_text(encoding="utf-8"))["paragraphs"]
+    ids = [f"{i:08X}" for i in range(0x76E3003E, 0x76E3004C)]
+    if not set(ids).intersection(records):
+        return 0
+    if not set(ids).issubset(records):
+        raise ValueError("Partial reviewed Qabli IV M5 carrier")
+    body = root.find(W+"body")
+    anchors = [p for p in body.iter(W+"p") if p.get(PID) == ids[0]]
+    if len(anchors) != 1:
+        raise ValueError("Missing or duplicate Qabli IV M5 carrier")
+    table = next(anchors[0].iterancestors(W+"tbl"))
+    caption = table.find(W+"tblPr/"+W+"tblCaption")
+    if (table.getparent() is not body or caption is None
+            or caption.get(W+"val") != "QabliFitch"
+            or [c.get(W+"w") for c in table.findall(W+"tblGrid/"+W+"gridCol")]
+            != ["760", "175", "9531"]):
+        raise ValueError("Unexpected Qabli IV M5 table grid")
+    rows = table.findall(W+"tr")
+    if len(rows) != len(ids):
+        raise ValueError("Unexpected Qabli IV M5 row count")
+
+    def text(p):
+        return "".join(n.text or "" for n in p.iter(W+"t"))
+
+    def shape(c):
+        props = c.find(W+"tcPr")
+        span = props.find(W+"gridSpan")
+        sides = props.find(W+"tcBorders")
+        return (props.find(W+"tcW").get(W+"w"),
+                None if span is None else span.get(W+"val"),
+                tuple((ET.QName(s).localname, s.get(W+"val")) for s in sides
+                      if s.get(W+"val") != "nil"))
+
+    root_shape = ("9706", "2", ())
+    active = ("175", None, (("right", "single"),))
+    continuation = ("9531", None, ())
+    opening = ("9531", None, (("bottom", "single"),))
+    old_profile = {2: opening, 4: opening, 5: continuation, 6: continuation,
+                   7: continuation, 8: continuation}
+    new_profile = {2: opening, 3: continuation}
+    scope_profile = {}
+    indic = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    for i, (row, key) in enumerate(zip(rows, ids, strict=True), 1):
+        cells = row.findall(W+"tc")
+        if (len(cells) not in (2, 3) or text(cells[0]).strip() != str(i).translate(indic)
+                or row.find(W+"trPr/"+W+"cantSplit") is None):
+            raise ValueError(f"Unexpected Qabli IV M5 number row {i}")
+        para = cells[-1].findall(W+"p")
+        if (len(para) != 1 or para[0].get(PID) != key
+                or [n.text or "" for n in para[0].iter(W+"t")] != records[key]["after"]):
+            raise ValueError(f"Unexpected Qabli IV M5 reviewed proof row {i}")
+        s = shape(cells[-1])
+        if len(cells) == 2:
+            if s != root_shape:
+                raise ValueError(f"Unexpected unscoped Qabli IV M5 row {i}")
+        else:
+            spacer = cells[1]
+            if (shape(spacer) != active or text(spacer).strip()
+                    or spacer.xpath('.//*[@w14:paraId] | .//w:bookmarkStart | .//w:drawing',
+                                    namespaces={'w14': PID[1:PID.index('}')],
+                                                'w': W[1:-1]})):
+                raise ValueError(f"Unexpected Qabli IV M5 rail cell at {i}")
+            scope_profile[i] = s
+    if scope_profile == new_profile:
+        return 0
+    if scope_profile != old_profile:
+        raise ValueError(f"Unexpected Qabli IV M5 Fitch profile: {scope_profile}")
+
+    r2 = rows[1].findall(W+"tc")
+    r3 = rows[2].findall(W+"tc")
+    root_props = deepcopy(r3[-1].find(W+"tcPr"))
+    later_props = deepcopy(rows[4].findall(W+"tc")[-1].find(W+"tcPr"))
+    rows[2].insert(rows[2].index(r3[-1]), deepcopy(r2[1]))
+    r3[-1].replace(r3[-1].find(W+"tcPr"), later_props)
+    for row in rows[3:8]:
+        _, spacer, prose = row.findall(W+"tc")
+        row.remove(spacer)
+        prose.replace(prose.find(W+"tcPr"), deepcopy(root_props))
+    return 6
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -541,6 +625,7 @@ def apply(path, ledger):
         division_flow += repair_m21_carrier(root)
         division_flow += keep_nearby_forks_after_m24(root)
         division_flow += keep_qabli_three_closing_labels(root)
+        division_flow += repair_qabli_four_m5_scope(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
