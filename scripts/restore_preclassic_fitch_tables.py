@@ -243,6 +243,57 @@ def restore_review_baselines(root, ledger):
     return restored
 
 
+def restore_qabli_four_opening_baselines(root):
+    """Expose the exact authored inputs to the upstream transition guard.
+
+    The final review passes reapply these openings. Proof rows, headings
+    and any later transition paragraphs are outside this replay.
+    """
+    from apply_transition_word import render
+
+    native_ids = ("76E30005", "76E30006", "76E30007", "76E30008",
+                  "76E3000C", "76E3000D", "76E3000E", "76E3000F")
+    early_id = "76E30003"
+    targets = (early_id, *native_ids)
+    found = defaultdict(list)
+    for p in root.iter(W+"p"):
+        key = p.get(W14+"paraId")
+        if key == "76E30000" or key in targets:
+            found[key].append(p)
+    if not found:
+        return []
+    if any(len(found[key]) != 1 for key in ("76E30000", *targets)):
+        raise ValueError("Missing or duplicate Qabli IV opening replay anchor")
+    _, authored, _ = render()
+    review = LEDGER.parent
+    early = json.loads((review/"preliminaries-prose-rewrite.json").read_text(encoding="utf-8"))["replacements"]
+    native = json.loads((review/"qabli-one-ordered-native-review.json").read_text(encoding="utf-8"))["paragraphs"]
+    restored = []
+    for key in targets:
+        before = authored[key]
+        if key == early_id:
+            after = early[key]
+        else:
+            record = native[key]
+            if record["before"] != [before] or len(record["after"]) != 1:
+                raise ValueError(f"Qabli IV opening review lost its authored baseline: {key}")
+            after = record["after"][0]
+        p = found[key][0]
+        nodes = list(p.iter(W+"t"))
+        style = p.find(W+"pPr/"+W+"pStyle")
+        if (p.getparent() is not root.find(W+"body") or len(nodes) != 1
+                or style is None or style.get(W+"val") != "Normal"
+                or not isinstance(after, str) or not after or after == before):
+            raise ValueError(f"Qabli IV opening replay changed slot or style: {key}")
+        if nodes[0].text == before:
+            continue
+        if nodes[0].text != after:
+            raise ValueError(f"Unknown Qabli IV opening replay text at {key}")
+        nodes[0].text = before
+        restored.append(key)
+    return restored
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("current",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("output",type=Path)
@@ -257,6 +308,7 @@ def main():
         reviewed_linear=published_linear_qabli_carriers(cr, QABLI_LEDGER)
         reviewed_qabli_tables=published_reviewed_qabli_carriers(cr) | reviewed_b64_t2 | reviewed_linear | published_section_three_linears(cr)
         review_baselines=restore_review_baselines(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
+        transition_opening_baselines=restore_qabli_four_opening_baselines(cr)
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -470,6 +522,7 @@ def main():
     report["reviewed_linear_qabli_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_linear]
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
+    report["qabli_four_opening_review_baselines"]=transition_opening_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
