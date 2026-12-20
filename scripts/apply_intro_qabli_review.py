@@ -457,6 +457,42 @@ def keep_nearby_forks_after_m24(root):
 
 
 
+def keep_qabli_three_closing_labels(root):
+    """Keep each reviewed closing heading with the start of its own note."""
+    native = LEDGER.with_name('qabli-one-ordered-native-review.json')
+    records = json.loads(native.read_text(encoding='utf-8'))['paragraphs']
+    if '676B1C18' not in records:
+        return 0
+    pairs = {
+        '4CBF7151':'676B1C18', '1321C599':'11A6423F',
+        '32481F30':'2A017598', '444899B1':'303CEDA6',
+        '2C75C4AF':'3D073D13', '59BED106':'0865CC31',
+        '445734B0':'608D2950', '2276D90D':'44718C48',
+        '531F87B6':'7BA63DFC',
+    }
+    body = root.find(W+'body')
+    by = {p.get(PID):p for p in body.findall(W+'p') if p.get(PID) in pairs}
+    assert set(by) == set(pairs)
+    changed = 0
+    for key,p in by.items():
+        assert p.getnext() is not None and p.getnext().tag == W+'p'
+        assert p.getnext().get(PID) == pairs[key], key
+        title = ''.join(t.text or '' for t in p.iter(W+'t'))
+        assert title == ('ملحق الاعتراضات.' if key=='531F87B6' else 'ملحوظة:'), (key,title)
+        prop = p.find(W+'pPr')
+        if prop is None:
+            prop = ET.Element(W+'pPr')
+            p.insert(0,prop)
+        keep = prop.find(W+'keepNext')
+        if keep is None:
+            index = int(bool(len(prop) and prop[0].tag==W+'pStyle'))
+            prop.insert(index,ET.Element(W+'keepNext',{W+'val':'1'}))
+            changed += 1
+        else:
+            assert keep.get(W+'val','1')=='1', key
+    return changed
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -504,6 +540,7 @@ def apply(path, ledger):
         division_flow += keep_m20_reviewed_fork(root)
         division_flow += repair_m21_carrier(root)
         division_flow += keep_nearby_forks_after_m24(root)
+        division_flow += keep_qabli_three_closing_labels(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
