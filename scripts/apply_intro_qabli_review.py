@@ -493,6 +493,36 @@ def keep_qabli_three_closing_labels(root):
     return changed
 
 
+def keep_qabli_four_closing_answer_label(root):
+    """Repair only the orphaned answer label after objection Z."""
+    native = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native.read_text(encoding="utf-8"))["paragraphs"]
+    if "76E30073" not in records:
+        return 0
+    body = root.find(W+"body")
+    found = [p for p in body.findall(W+"p") if p.get(PID) == "76E30075"]
+    if len(found) != 1:
+        raise ValueError("Missing or duplicate Qabli IV answer label")
+    label, = found
+    preceding, table = label.getprevious(), label.getnext()
+    if ("".join(t.text or "" for t in label.iter(W+"t")) != "الجواب:"
+            or preceding is None or preceding.get(PID) != "76E30074"
+            or table is None or table.tag != W+"tbl"
+            or "76E30076" not in {p.get(PID) for p in table.find(W+"tr").iter(W+"p")}):
+        raise ValueError("Unexpected Qabli IV closing answer layout")
+    pr = label.find(W+"pPr")
+    style = pr.find(W+"pStyle")
+    if style is None or style.get(W+"val") != "Normal":
+        raise ValueError("Qabli IV closing answer label does not have its native style")
+    keep = pr.find(W+"keepNext")
+    if keep is not None:
+        if keep.get(W+"val", "1") != "1":
+            raise ValueError("Qabli IV closing answer label explicitly detached")
+        return 0
+    pr.insert(pr.index(style)+1, ET.Element(W+"keepNext", {W+"val":"1"}))
+    return 1
+
+
 def repair_qabli_four_m5_scope(root):
     """Close the strict-relation hypothesis after step 3, not after step 8."""
     native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
@@ -796,6 +826,7 @@ def apply(path, ledger):
         division_flow += repair_m21_carrier(root)
         division_flow += keep_nearby_forks_after_m24(root)
         division_flow += keep_qabli_three_closing_labels(root)
+        division_flow += keep_qabli_four_closing_answer_label(root)
         division_flow += repair_qabli_four_m5_scope(root)
         division_flow += repair_qabli_four_m6_scope(root)
         division_flow += repair_qabli_four_m78_scopes(root)

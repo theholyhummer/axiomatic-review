@@ -328,6 +328,14 @@ def restore_qabli_four_m78_baselines(root):
         root, "M7–M8", targets, set(), {"76E3005D", "76E30068"})
 
 
+def restore_qabli_four_closing_body_baselines(root):
+    # The ordinary signal's first paragraph is owned by the late intro ledger.
+    # These exact body-owned successors also precede transition migration.
+    targets = {f"{i:08X}" for i in range(0x76E3006C, 0x76E30074)} - {"76E3006D"}
+    return restore_qabli_four_proof_baselines(
+        root, "closing prose A–F", targets, targets, set())
+
+
 def restore_qabli_four_proof_baselines(
         root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset()):
     """Rewind only the exact reviewed text slots of each Qabli IV proof group."""
@@ -360,7 +368,7 @@ def restore_qabli_four_proof_baselines(
         if key in cautions:
             expected = [authored[key]]
             if p.getparent() is not body:
-                raise ValueError(f"Qabli IV {group} caution is not body-owned: {key}")
+                raise ValueError(f"Qabli IV {group} paragraph is not body-owned: {key}")
         else:
             number, _, suffix = authored[key].partition(" ")
             row = next(p.iterancestors(W+"tr"), None)
@@ -452,6 +460,7 @@ def main():
         transition_m5_baselines=restore_qabli_four_m5_baselines(cr)
         transition_m6_baselines=restore_qabli_four_m6_baselines(cr)
         transition_m78_baselines=restore_qabli_four_m78_baselines(cr)
+        closing_body_baselines=restore_qabli_four_closing_body_baselines(cr)
         published_m5=published_qabli_four_m5_carrier(cr, transition_m5_baselines)
         if published_m5 is not None:
             reviewed_qabli_tables.add(published_m5)
@@ -693,6 +702,8 @@ def main():
         report["qabli_four_m6_review_baselines"]=transition_m6_baselines
     if transition_m78_baselines:
         report["qabli_four_m78_review_baselines"]=transition_m78_baselines
+    if closing_body_baselines:
+        report["qabli_four_closing_body_review_baselines"]=closing_body_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
