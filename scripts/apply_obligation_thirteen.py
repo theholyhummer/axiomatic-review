@@ -85,7 +85,12 @@ def new_paragraph(row,template):
     f.prop(pr,'keepNext',val=1 if heading or row['kind']=='material_title' else 0)
     f.prop(pr,'pageBreakBefore',val=0)
     f.prop(pr,'keepLines',val=0)
-    # Preserve source typography; explicitly override inherited weight.
+    # Preserve source typography; explicitly override inherited weight on
+    # the paragraph mark as well as every visible run. The source internal
+    # heading template can carry a bold marker even with regular text.
+    mark=pr.find(W+'rPr')
+    if mark is not None:
+        regular_rprops(mark,heading)
     p.append(pr)
     r=E.SubElement(p,W+'r')
     rp=first_rpr(template);regular_rprops(rp,heading)
