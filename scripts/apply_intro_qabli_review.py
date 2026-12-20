@@ -656,6 +656,98 @@ def repair_qabli_four_m6_scope(root):
     return 1
 
 
+def repair_qabli_four_m78_scopes(root):
+    """Mark the live premises of the two reviewed proofs, preserving their rows."""
+    from hashlib import sha256
+    from repair_ooxml_schema_order import patch_xml
+    native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native_path.read_text(encoding="utf-8"))["paragraphs"]
+    groups = [
+        ([f"{i:08X}" for i in range(0x76E3005B, 0x76E30061)],
+         "3087d9fa4627570c8de21823661344f143a30e3869deff9fb415c28a3d5879e9",
+         "6a5a7287f09091d354a4d3087521af983c4878017b07190b3da0b57e049660c5"),
+        ([f"{i:08X}" for i in range(0x76E30064, 0x76E30069)],
+         "51b804b2eb3fdd3d6562df84d86c94dcd2821ffceb23802b5411258a1d910707",
+         "be5cf720b809d5507b92b0d7e0f716d2ec3a21c83509908062aab86f1e46a585"),
+    ]
+    keys = {k for ids, _, _ in groups for k in ids}
+    if not keys.intersection(records):
+        return 0
+    if not keys.issubset(records):
+        raise ValueError("Partial reviewed Qabli IV M7–M8 carriers")
+
+    def digest(table, ids):
+        sample = deepcopy(table)
+        for p in sample.iter(W+"p"):
+            if p.get(PID) in ids:
+                list(p.iter(W+"t"))[-1].text = "__PAYLOAD__"
+        # This pass runs just before the normal OpenXML schema ordering pass.
+        # Fingerprint a copy in that same schema order, never rewrite live prose.
+        normalized, *_ = patch_xml(ET.tostring(sample), {})
+        return sha256(ET.tostring(ET.fromstring(normalized), method="c14n",
+                                 exclusive=True)).hexdigest()
+
+    body = root.find(W+"body")
+    holders = {k: [] for k in keys}
+    for p in body.iter(W+"p"):
+        if (k := p.get(PID)) in keys:
+            holders[k].append(p)
+    if any(len(ps) != 1 for ps in holders.values()):
+        raise ValueError("Missing or duplicate reviewed Qabli IV M7–M8 row")
+    found = []
+    for ids, legacy, reviewed in groups:
+        p = holders[ids[0]][0]
+        table = next(p.iterancestors(W+"tbl"))
+        if table.getparent() is not body:
+            raise ValueError("Unexpected Qabli IV M7–M8 body position")
+        for key in ids:
+            node = holders[key][0]
+            if (next(node.iterancestors(W+"tbl")) is not table
+                    or [t.text or "" for t in node.iter(W+"t")] != records[key]["after"]):
+                raise ValueError(f"Unexpected Qabli IV M7–M8 reviewed row at {key}")
+        h = digest(table, ids)
+        if h not in (legacy, reviewed):
+            raise ValueError(f"Unexpected Qabli IV M7–M8 geometry for {ids[0]}: {h}")
+        found.append((table, ids, h != reviewed, reviewed))
+    (m7, k7, old7, h7), (m8, k8, old8, h8) = found
+
+    donors = [r.findall(W+"tc") for r in m8.findall(W+"tr")]
+    rail = donors[1][1]
+    line = donors[0][-1].find(W+"tcPr/"+W+"tcBorders/"+W+"bottom")
+    changed = 0
+    if old7:
+        grid = m7.find(W+"tblGrid")
+        former = grid.findall(W+"gridCol")[1]
+        spacer = deepcopy(former)
+        spacer.set(W+"w", "175")
+        grid.insert(grid.index(former), spacer)
+        former.set(W+"w", "9531")
+        for i, row in enumerate(m7.findall(W+"tr")):
+            _, prose = row.findall(W+"tc")
+            props = prose.find(W+"tcPr")
+            width = props.find(W+"tcW")
+            if i < 2:
+                row.insert(row.index(prose), deepcopy(rail))
+                width.set(W+"w", "9531")
+                if i == 0:
+                    edges = props.find(W+"tcBorders")
+                    edges.replace(edges.find(W+"bottom"), deepcopy(line))
+            else:
+                props.insert(props.index(width)+1, ET.Element(W+"gridSpan", {W+"val": "2"}))
+        changed += 1
+    if old8:
+        row = m8.findall(W+"tr")[2]
+        _, prose = row.findall(W+"tc")
+        row.insert(row.index(prose), deepcopy(rail))
+        props = prose.find(W+"tcPr")
+        props.find(W+"tcW").set(W+"w", "9531")
+        props.remove(props.find(W+"gridSpan"))
+        changed += 1
+    if digest(m7, k7) != h7 or digest(m8, k8) != h8:
+        raise ValueError("Reviewed Qabli IV M7–M8 scope rebuild lost exact geometry")
+    return changed
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -706,6 +798,7 @@ def apply(path, ledger):
         division_flow += keep_qabli_three_closing_labels(root)
         division_flow += repair_qabli_four_m5_scope(root)
         division_flow += repair_qabli_four_m6_scope(root)
+        division_flow += repair_qabli_four_m78_scopes(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

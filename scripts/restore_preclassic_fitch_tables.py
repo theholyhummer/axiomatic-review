@@ -321,6 +321,13 @@ def restore_qabli_four_m6_baselines(root):
         root, "M6", targets, set(), {"76E30055"})
 
 
+def restore_qabli_four_m78_baselines(root):
+    targets = ({f"{i:08X}" for i in range(0x76E3005B, 0x76E30061)}
+               | {f"{i:08X}" for i in range(0x76E30064, 0x76E30069)})
+    return restore_qabli_four_proof_baselines(
+        root, "M7–M8", targets, set(), {"76E3005D", "76E30068"})
+
+
 def restore_qabli_four_proof_baselines(
         root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset()):
     """Rewind only the exact reviewed text slots of each Qabli IV proof group."""
@@ -444,12 +451,24 @@ def main():
         transition_m34_baselines=restore_qabli_four_m34_baselines(cr)
         transition_m5_baselines=restore_qabli_four_m5_baselines(cr)
         transition_m6_baselines=restore_qabli_four_m6_baselines(cr)
+        transition_m78_baselines=restore_qabli_four_m78_baselines(cr)
         published_m5=published_qabli_four_m5_carrier(cr, transition_m5_baselines)
         if published_m5 is not None:
             reviewed_qabli_tables.add(published_m5)
         published_m6=published_qabli_four_m6_carrier(cr, transition_m6_baselines)
         if published_m6 is not None:
             reviewed_qabli_tables.add(published_m6)
+        for group, start, end, legacy, reviewed in (
+                ("M7", 0x76E3005B, 0x76E30061,
+                 "3087d9fa4627570c8de21823661344f143a30e3869deff9fb415c28a3d5879e9",
+                 "6a5a7287f09091d354a4d3087521af983c4878017b07190b3da0b57e049660c5"),
+                ("M8", 0x76E30064, 0x76E30069,
+                 "51b804b2eb3fdd3d6562df84d86c94dcd2821ffceb23802b5411258a1d910707",
+                 "be5cf720b809d5507b92b0d7e0f716d2ec3a21c83509908062aab86f1e46a585")):
+            carrier = published_qabli_four_carrier(
+                cr, transition_m78_baselines, group, start, end, legacy, reviewed)
+            if carrier is not None:
+                reviewed_qabli_tables.add(carrier)
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -672,6 +691,8 @@ def main():
         report["qabli_four_m5_review_baselines"]=transition_m5_baselines
     if transition_m6_baselines:
         report["qabli_four_m6_review_baselines"]=transition_m6_baselines
+    if transition_m78_baselines:
+        report["qabli_four_m78_review_baselines"]=transition_m78_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
