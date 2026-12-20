@@ -1712,7 +1712,7 @@ WaslFasl.PriorMinusOne.UniformNecessityCertificate.empty_scope_admits_a_certific
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.local_pair_survives_its_hypothetical_refuter	1DC481AC 16AF6B45 62B2E9FD 04C78A65 7615055A 76EB0202	يبقى اقتران العضويّة بردّ المحمول من مأخذه المعطى بعد اختبار ردّ الاقتران
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.build_decisive_failure	153B44A1 1F7B4489 5700F28B 76EB0201	يدخل الوجود من العضو المعلوم وردّ المحمول فيه من نفس الجهة
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.read_failure_material	153B44A1 5A658FDE 76EB0201	تفكيك الشاهد الوجودي إلى فرد وعضويّته وردّ المحمول فيه
-WaslFasl.QabliThreeClosingObjection.actual_path_strict	69FF4725 3C013542 51F1D756 125380F3 2886A03A 4FBDA284 4AF66F10	خطوة ٢: سبق المأخذ المباشر يمتدّ بالتعدّي على سلسلة المآخذ الفعلية
+WaslFasl.QabliThreeClosingObjection.actual_path_strict	69FF4725 3C013542 51F1D756 125380F3 2886A03A 4FBDA284 4AF66F10 04BB2147 19F850E6	خطوة ٢: سبق المأخذ المباشر يمتدّ بالتعدّي على سلسلة المآخذ الفعلية
 WaslFasl.QabliThreeClosingObjection.same_proof_result_cannot_be_its_own_source	69FF4725 3498D526 3E4881AA	خطوة ٢: اجتماع المسار إلى المطلوب ومسار العودة منه إلى الانتقال يناقض جهة التقدّم
 WaslFasl.QabliThreeClosingObjection.verified_erasure_reuses_the_same_inference	69FF4725	خطوة ٣: إعمال القاعدة بعد إحلال المدلول عند ثبوت حفظ عين المقدمات والقاعدة والحكم
 M0Replay.ranked_finite_search	47C35AD3 09C4EC4B	يقرّر البحث المتناهي عضويّة الموضع في مآخذ النتيجة إذا سُجّلت كل تبعيّة، ويحدّ سبق الرتبة طول الطريق
@@ -1732,3 +1732,7 @@ WaslFasl.QabliThreeBareOpposition.bare_opposition_does_not_refute_position	09036
 PreliminariesOneAudit.exhaustiveDivisionWithReductio	21B4DAAA 449BF215	بقاء الاشتقاق الموجب من الاستيعاب والرد بعد رفع فرض السلب
 T3FixedRefutations.two_resources	06887628 78824454 3884355D	تقويمان تختلف فيهما المادّة مع بقاء ردود الفروع المعيّنة
 T3FixedRefutations.fixed_refutations_not_enough	4D07B3F6 43000B86 3161FB30	ردّ الفروع وحده لا يثبت المادّة دون شاهد استيعاب
+WaslFasl.QabliThreeNineTenReview.trace_branch_with_decidable_path	27806BFA	الحصر في تحقق عمل الورود في الطريق أو انتفائه عند تعين الاختبار
+WaslFasl.QabliThreeNineTenReview.changed_presentation_keeps_actual_prior_source	12ECF505 6644528E	شاهد استقلال موضع الذكر عن مأخذ الإثبات الفعلي
+WaslFasl.QabliThreeNineTenReview.earlier_mention_alone_is_not_a_prior_source	6428F933 66200AF8 7651AFD2 36D3026D	سبق ترتيب العرض وحده لا يستلزم سبق الاستناد
+WaslFasl.QabliThreeNineTenReview.two_ranked_names_preserve_same_old_strength	1AC44BC7 779BD04E 2F933753 3DBE2FB6 44393AAD 628CC55A 4D7C0AFA 2ABDE746	نقل اشتقاق القضية القديمة بين توسعتين عبر المآخذ والقواعد السابقة في السياق نفسه
