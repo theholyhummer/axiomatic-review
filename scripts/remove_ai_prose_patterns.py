@@ -1668,6 +1668,12 @@ def reviewed_native_overlay(pid, actual, canonical, record):
         return runs(record['after'])
     return None
 
+TRANSITION_PREVIOUS_PUBLISHED_IDS = frozenset({
+    "76E30026", "76E3002F", "76E30037", "76E3003A",
+})
+REVIEWED_NATIVE_PREVIOUS_PUBLISHED = {}
+
+
 def load_ordered_qabli_one_review(path):
     manifest=json.loads(path.read_text(encoding='utf-8'))
     out={}
@@ -1679,6 +1685,16 @@ def load_ordered_qabli_one_review(path):
                 or not all(isinstance(t,str) for t in old+new) or old==new
                 or any(not x or not y for x,y in zip(old,new) if x!=y)):
             raise ValueError(f'invalid native-run review at {pid}')
+        if 'previous_published' in row:
+            previous = row['previous_published']
+            if (pid not in TRANSITION_PREVIOUS_PUBLISHED_IDS
+                    or not isinstance(previous, list)
+                    or len(previous) != 3 or len(old) != 3
+                    or previous[:2] != old[:2] or old[:2] != ['', '']
+                    or not isinstance(previous[-1], str) or not previous[-1]
+                    or previous in (old, new)):
+                raise ValueError(f'invalid previous published native review at {pid}')
+            REVIEWED_NATIVE_PREVIOUS_PUBLISHED[pid] = previous
         out[pid]=(old,new)
     if set(out)&set(REVIEWED_NATIVE_RUNS):
         raise ValueError('ordered Qabli I review duplicates existing native-run ownership')
@@ -1733,7 +1749,8 @@ def patch(src:Path,dst:Path,report:Path):
             if p.para_id in REVIEWED_NATIVE_RUNS:
                 before_runs, after_runs = REVIEWED_NATIVE_RUNS[p.para_id]
                 actual = [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
-                if actual not in (before_runs, after_runs):
+                previous = REVIEWED_NATIVE_PREVIOUS_PUBLISHED.get(p.para_id)
+                if actual not in (before_runs, after_runs, previous):
                     overlay = reviewed_native_overlay(p.para_id, actual, after_runs, review.get(p.para_id))
                     assert overlay is not None, (p.para_id, actual)
                     after_runs = overlay
