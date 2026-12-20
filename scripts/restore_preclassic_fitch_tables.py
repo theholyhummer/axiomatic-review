@@ -468,6 +468,8 @@ def main():
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         strip_published_appendix(cr)
+        from reviewed_nun_direct import replay_published, check_replay
+        nun_replayed=replay_published(cr)
         # Verify published run fingerprints before stripping intro-owned late prose.
         reviewed_b64_t2=published_b64_t2_carriers(cr, QABLI_LEDGER)
         reviewed_linear=published_linear_qabli_carriers(cr, QABLI_LEDGER)
@@ -592,6 +594,7 @@ def main():
                 used.add(id(bt))
                 restored+=1
                 flattened_restores+=1
+        nun_review_baselines=check_replay(cr) if nun_replayed else None
         unused=[t for t in baseline_tables if id(t) not in used]
         excluded=[]
         superseded_by_protected_geometry=[]
@@ -729,6 +732,8 @@ def main():
         report["qabli_four_m78_review_baselines"]=transition_m78_baselines
     if closing_z_baselines:
         report["qabli_four_closing_z_review_baselines"]=closing_z_baselines
+    if nun_review_baselines:
+        report["qabli_five_nun_review_baselines"]=nun_review_baselines
     if closing_body_baselines:
         report["qabli_four_closing_body_review_baselines"]=closing_body_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))

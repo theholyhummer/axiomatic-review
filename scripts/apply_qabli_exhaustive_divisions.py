@@ -584,8 +584,13 @@ def main():
         closed_reviewed_rails=close_reviewed_t2_branch_rails(root)
         b58_profile=align_reviewed_qabli_t6_to_t8(root)
         b68_profile=align_reviewed_b68(root)
+        from reviewed_nun_direct import flatten, ROWS as nun_rows
+        nun=flatten(root, rows, cap)
+        nun_profile,nun_numbers=nun if nun is not None else (None,{})
         q=[t for t in root.iter(W+'tbl') if cap(t)=='QabliFitch']
         report={'qabli_tables':len(q),'existing_divisions_stripped':restored,'repaired_number_cells':repaired_numbers,'closed_reviewed_t2_rails':closed_reviewed_rails,'formatted':[],'skipped':[]}
+        if nun_profile is not None:
+            report['reviewed_nun_direct']=nun_profile
         if b58_profile is not None:
             report['reviewed_t6_to_t8_scope']=b58_profile
         if b68_profile is not None:
@@ -596,6 +601,11 @@ def main():
         if b68_profile is not None:
             b68_profile.update(keep_reviewed_b68_forks(root))
         after=signature(root)
+        if nun_profile is not None:
+            prefixes={k:str(i)+' ' for i,k in enumerate(nun_rows,1)}
+            assert all(v.startswith(prefixes[k]) for k,v in after if k in prefixes)
+            after=[pair for k,v in after for pair in
+                   ([(None,nun_numbers[k]),(k,v[len(prefixes[k]):])] if k in prefixes else [(k,v)])]
         if before!=after:
             for i,(x,y) in enumerate(zip(before,after)):
                 if x!=y:raise AssertionError(('visible text or paraId order changed',i,x,y))

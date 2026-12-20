@@ -23,8 +23,13 @@ def check_qabli_profile(report,root):
  profile=report.get('reviewed_t6_to_t8_scope')
  divisions=report['formatted']
  assert report['formatted_count']==len(divisions),report['formatted_count']
+ from reviewed_nun_direct import verify, PROFILE
+ from proof_explanation_appendix import find_contents
+ nun=verify(root,allow_staging=find_contents(root.find(W+'body')) is None)
+ assert report.get('reviewed_nun_direct')==nun,('nun report/Word mismatch',nun)
+ assert sum(d['pid']==PROFILE['removed_division'] for d in divisions)==int(nun is None),'nun historical or reviewed division mismatch'
  if profile is None:
-  assert len(divisions)==57,len(divisions)
+  assert len(divisions)==57-int(nun is not None),len(divisions)
   return
  expected={'linear_reductio':'4719B28D','t7_first_common':'35A60E48','th3_opening':'4CDFBD4D'}
  assert {key:profile.get(key) for key in expected}==expected,profile
@@ -36,7 +41,7 @@ def check_qabli_profile(report,root):
  if m0_shape is not None:
   assert (m0[0]['step'],m0[0]['branch1_first'],m0[0]['branch2_first'],m0[0]['synthesis_step'])==(2,3,4,10),m0
   assert m0[0]['kind']=='scoped' and m0[0]['level']==0,m0
- assert len(divisions)==56+len(m0),len(divisions)
+ assert len(divisions)==56+len(m0)-int(nun is not None),len(divisions)
  assert all(d['pid']!='4719B28D' for d in divisions), 't6 must be a linear reductio'
  t7=[d for d in divisions if d['pid']=='1EFF0462']
  assert len(t7)==1 and (t7[0]['branch1_first'],t7[0]['branch2_first'],t7[0]['synthesis_step'])==(4,6,7),t7
