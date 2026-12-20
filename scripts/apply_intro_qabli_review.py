@@ -154,6 +154,63 @@ def repair_m14_continuous_scope(root):
     return changed
 
 
+def repair_m18_continuous_scope(root):
+    """Remove just the two unused inner openings after the exact prose overlay."""
+    ids=('27C5FC23','71668562','0517E310','006E8401','2ACACDC4','4144A2E8','012A874C')
+    native=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    ledger=json.loads(native.read_text(encoding='utf-8'))['paragraphs']
+    if not any(key in ledger for key in ids):
+        return 0
+    hits=[p for p in root.iter(W+'p') if p.get(PID) in ids]
+    assert tuple(p.get(PID) for p in hits)==ids
+    assert all([n.text or '' for n in p.iter(W+'t')]==ledger[key]['after']
+               for p,key in zip(hits,ids,strict=True))
+    rr=[next(p.iterancestors(W+'tr')) for p in hits]
+    table=rr[0].getparent()
+    assert list(table.findall(W+'tr'))==rr
+    assert table.find(W+'tblPr/'+W+'tblCaption').get(W+'val')=='QabliFitch'
+    assert [n.get(W+'w') for n in table.findall(W+'tblGrid/'+W+'gridCol')]==['760','175','175','9356']
+    assert all(row.find(W+'trPr/'+W+'cantSplit') is not None for row in rr)
+    changed=0
+    width=lambda c: c.find(W+'tcPr/'+W+'tcW').get(W+'w')
+    side=lambda c,s: c.find(W+'tcPr/'+W+'tcBorders/'+W+s)
+    opening=rr[0].findall(W+'tc')
+    assert [width(c) for c in opening]==['760','175','9531']
+    assert side(opening[1],'right').get(W+'val')=='single'
+    rail_bottom=side(opening[1],'bottom')
+    body_bottom=side(opening[2],'bottom')
+    assert body_bottom.get(W+'val')=='single'
+    if rail_bottom.get(W+'val')=='nil':
+        rail_bottom.attrib.clear()
+        rail_bottom.attrib.update(body_bottom.attrib)
+        changed+=1
+    else:
+        assert dict(rail_bottom.attrib)==dict(body_bottom.attrib)
+    for row in rr[2:4]:
+        cells=row.findall(W+'tc')
+        body=cells[-1]
+        assert side(cells[1],'right').get(W+'val')=='single'
+        pr=body.find(W+'tcPr')
+        span=pr.find(W+'gridSpan')
+        bottom=side(body,'bottom')
+        if len(cells)==4:
+            assert [width(c) for c in cells]==['760','175','175','9356']
+            assert side(cells[2],'right').get(W+'val')=='single'
+            assert span is None and bottom.get(W+'val')=='single'
+            assert not any(n.text for n in cells[2].iter(W+'t'))
+            row.remove(cells[2])
+            w=pr.find(W+'tcW')
+            w.set(W+'w','9531')
+            pr.insert(pr.index(w)+1,ET.Element(W+'gridSpan',{W+'val':'2'}))
+            bottom.attrib.clear()
+            bottom.set(W+'val','nil')
+            changed+=1
+        else:
+            assert len(cells)==3 and [width(c) for c in cells]==['760','175','9531']
+            assert span is not None and span.get(W+'val')=='2' and bottom.get(W+'val')=='nil'
+    return changed
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -197,6 +254,7 @@ def apply(path, ledger):
         geometry = repair_reviewed_qabli_fitch(root)
         division_flow = keep_reviewed_m11_m12_forks(root) or 0
         division_flow += repair_m14_continuous_scope(root)
+        division_flow += repair_m18_continuous_scope(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
