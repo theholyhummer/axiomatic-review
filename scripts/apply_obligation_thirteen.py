@@ -213,6 +213,12 @@ def verify(path,require=True,write_report=True, require_toc=True):
             edges={E.QName(x).localname for x in cells[0].find(W+'tcPr/'+W+'tcBorders') if x.get(W+'val')=='single'}
             assert 'right' in edges and ('bottom' in edges)==(i==0),(pids[i],edges)
     assert got_scopes==expected_scopes
+    scoped_ids={pid for scope in expected_scopes.values() for pid in scope}
+    for row in numbered.values():
+        if row['pid'] not in scoped_ids:
+            pg=by[row['pid']]
+            assert pg.getparent() is body, (row['pid'],'artificial carrier')
+            assert pg.find(W+'pPr/'+W+'pBdr') is None, (row['pid'],'artificial root rail')
     # The old and new labels are native Heading3 headings, and the new
     # detailed-TOC entry must target the newly generated heading itself.
     if require_toc:
