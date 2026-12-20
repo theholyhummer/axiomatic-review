@@ -54,7 +54,7 @@ PreliminariesZeroAudit.conjunction_of_sections	179DD595 78575B61 4A599C56 6ACF72
 PreliminariesOneAudit.sameRuleExcludesContrary	6AEFAC4F 2BD2DFDA 5BE41E56 3A73AEE0	امتناع قبول الضد في عين حكم الدخول لانضمام منافاة الضد للدخول إلى أن القبول المدعى دخول تحت القانون نفسه
 PreliminariesOneAudit.affirmedAfterExhaustiveDivision and exhaustiveDivisionWithReductio	324AA639 74D7A787 24AE25CB 47ECB563	القسمة المستوعبة ورد الشق المضاد يثبتان الدخول لكل مورد من المجال ثم يحفظ الدليل الموجب في صيغة الخلف
 PreliminariesOneAudit.missingEvidenceDoesNotProduceAnAdmissibleContrary	2283FFB8	نموذج يفصل غياب دليل التمام عن إمكان تحقق الضد في جهة الحكم
-PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient	52E4EFF0 0C37A027 3161FB30	رد شق معيّن دون ثبوت شمول القسمة لا ينتج دخول المورد تحت الشق المعطى الباقي
+PreliminariesOneAudit.refutationWithoutCoverageIsInsufficient	52E4EFF0 0C37A027 3161FB30 4D07B3F6 78824454 3884355D 43000B86	رد شق معيّن دون ثبوت شمول القسمة لا ينتج دخول المورد تحت الشق المعطى الباقي
 PreliminariesTwoAudit.absent_source_precludes_attribution	0B4C26E2 0B4C26E2 4800AB70	غياب حق المصدر يسلب نسبة حق النتيجة إلى هذا النقل دون تعرّض لطريق آخر
 PreliminariesTwoAudit.no_gap_between_complementary_statuses and complementary_statuses_have_double_negated_disjunction	2FE205C5	الصورتان ن وسلب ن متقابلتان، ونفي نفي القسمة غير تعيين شق بالفعل
 PreliminariesTwoAudit.pure_links_do_not_entail_any_right and joint_links_do_not_entail_any_right	14CA81E0 15894243 339F5D13	صيغ النقل وحدها تحتمل التقويم الخالي من الحقوق ولو اشترك أكثر من مصدر في كل قاعدة
@@ -1186,7 +1186,7 @@ WaslFasl.PreliminariesOneRankedSource.nullary_material_is_established	08F4A7BB 2
 WaslFasl.PreliminariesOneRankedSource.own_token_at_own_rank_is_excluded	2578E2AB 299C9084 625B473E 62C903E4	امتناع تقدم النقلة على نفسها
 WaslFasl.PreliminariesOneRankedSource.mutual_rank_dependency_is_excluded	2578E2AB 299C9084 62C903E4	رد تقدم الرتبة على نفسها
 WaslFasl.PreliminariesOneRankedSource.coverage_refutes_outside	230A9D7B 6E9817E0 498821E0	رد الخارج من شاهد الاستيعاب
-WaslFasl.PreliminariesOneRankedSource.coverage_and_all_refutations_give_material	498821E0 3C297F99	استخراج الموجب من الاستيعاب ورد الفروع
+WaslFasl.PreliminariesOneRankedSource.coverage_and_all_refutations_give_material	498821E0 3C297F99 4B30539F 0CDB63EE 18697B88 5BF7E861	استخراج الموجب من الاستيعاب ورد الفروع
 WaslFasl.PreliminariesOneRankedSource.actual_failure_of_condition	7CDB7084 3B2FDA00 35CAF97C	تناقض الشرط اللازم مع خرقه
 WaslFasl.PreliminariesOneRankedSource.retain_prior_in_ranked_use	08C8512D 012A874C	إدراج الاشتقاق السابق في الحساب الموسّع (الجهة العكسية)
 WaslFasl.PreliminariesOneRankedSource.conservativity_in_every_context	2B368C17 08C8512D 298E1EB4 4B93180B 6E2796E9 53890DF9 012A874C	المحافظة تحت عين السياق
@@ -1729,3 +1729,6 @@ T5CoverageCounterexample.partialRejectionDoesNotSuffice	768B9851	الحصر مع
 WaslFasl.QabliThreeExactRuleContext.closed_conservation_does_not_give_exact_local_conservation	66A90820	حفظ المبرهنات المغلقة لا يحفظ كل سياق محلّيّ
 WaslFasl.QabliThreeBareOpposition.both_orientations	30532BF7 01CA6918 4D2E6056 073299F1	ثبوت الحكم المعروض في صورتَي الدخول والخروج مع بقاء صورة التقابل
 WaslFasl.QabliThreeBareOpposition.bare_opposition_does_not_refute_position	09036061 3B485CBC 2D1D88EE	امتناع اجتماع الحكمين لا يعيّن سقوط الحكم المقابل دون مأخذ آخر
+PreliminariesOneAudit.exhaustiveDivisionWithReductio	21B4DAAA 449BF215	بقاء الاشتقاق الموجب من الاستيعاب والرد بعد رفع فرض السلب
+T3FixedRefutations.two_resources	06887628 78824454 3884355D	تقويمان تختلف فيهما المادّة مع بقاء ردود الفروع المعيّنة
+T3FixedRefutations.fixed_refutations_not_enough	4D07B3F6 43000B86 3161FB30	ردّ الفروع وحده لا يثبت المادّة دون شاهد استيعاب
