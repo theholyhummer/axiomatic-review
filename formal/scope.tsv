@@ -68,7 +68,7 @@ PreliminariesThreeAudit.no_refutation_that_denies_its_own_condition	04F83188 055
 PreliminariesThreeAudit.universal_test_does_not_accept_untestable_instance and demarcation_does_not_require_every_accepted_claim_to_be_testable	13815D7F 604970F9	فصل استيعاب معيار اختبار كل مقبول من استعمال معيار لترسيم صنف مخصوص من القضايا
 PreliminariesOneAudit.eachLawExcludesItsOwnContrary	2BD2DFDA 4873229C 04039E1B 19D526B6	إجراء رد الضد تحت قانون كل حد من مقدماته من غير مقارنة امتداد القوانين
 PreliminariesOneAudit.nonentailmentRulesOutDefinitionAsWitness	22FC5248	رد اتخاذ الحد شاهدًا على المصداق عند ثبوت انتفاء لزوم المصداق من الحد وحده
-PreliminariesOneAudit.absentBreachEvidencePrecludesRefutation	5C8AC216 34070077 0BA9A209	رد التفنيد إذا كان يفتقر إلى دلالة على خرق عين القانون وانتفت تلك الدلالة في جهة الفحص
+PreliminariesOneAudit.absentBreachEvidencePrecludesRefutation	5C8AC216 34070077 0BA9A209 45F0E19F	رد التفنيد إذا كان يفتقر إلى دلالة على خرق عين القانون وانتفت تلك الدلالة في جهة الفحص
 PreliminariesOneAudit.eliminateNamePreservesOldClaim	35229A96 08C8512D 32E8FA8E 179FFEFA 1E32FF72	نشر الاسم من فرض الحذف الذي يحفظ الاشتقاق ينتج برهان عين القضية السابقة ويعارض فرض انتفائه
 PreliminariesThreeAudit.appliesDeclaredFoundationToActualBinding	2A3AF1C2 750A203C 3FAE7317 082E761B 1DF73D59 30F945B1 38873C4A	ضمّ تحقق الحق في الإلزام إلى المقدمة المعلنة م5 فينتج وجود أصل في شبكة ذلك الحق بشرط عين المقدمة المذكورة
 PreliminariesThreeAudit.blockingAnObjectionDoesNotEntailWarrant	432DA25D 48BA917E 386C6218	إمكان سقوط اعتراض بعد تعديل مع غياب تسويغ مستقل للتعديل يرد لزوم مسوّغ القبول من مجرد أثره في الاختبار
@@ -1372,7 +1372,7 @@ WaslFasl.QabliOneSemanticClosure.previous_language_excludes_own_name	3C013542 25
 WaslFasl.QabliOneSemanticClosure.all_eight_boundaries	33414861 08F4A7BB 230A9D7B 7CDB7084 04636472 35229A96 08C8512D 37BFAE9E	جمع المواد الحدية الثماني المثبتة في الحساب السابق
 WaslFasl.QabliOneSemanticClosure.material_is_prior	08F4A7BB 296F0AB9	استرداد مادة الاسم قبل استعماله
 WaslFasl.QabliOneSemanticClosure.coverage_and_refutation_yield_material	52E4EFF0 097D65AD 230A9D7B	شاهد الاستيعاب ورد فروع الفشل
-WaslFasl.QabliOneSemanticClosure.failure_is_prior_condition_violation	291F2B75 7CDB7084	تعيين الفشل بخرق شرط سابق لازم
+WaslFasl.QabliOneSemanticClosure.failure_is_prior_condition_violation	291F2B75 7CDB7084 4D325C98 4927DC06 45F0E19F	تعيين الفشل بخرق شرط سابق لازم
 WaslFasl.QabliOneSemanticClosure.deletion_is_contextual_expansion	35229A96 08C8512D 298E1EB4 22947C82	نشر الاستعمالات السابقة مع حفظ السياق والاشتقاق
 WaslFasl.QabliOneSemanticClosure.d3_no_boundary_is_assumed	7C017890 5F7B2DB6 139593A2 6C4D72A2 7233A74F 42A688A5 09D50107 4B953046	إغلاق د٣ على الشواهد الفعلية دون فرض مفتوح
 WaslFasl.QabliOneSemanticClosure.erase_strictly_earlier_author	3C013542 2578E2AB 35229A96 08C8512D	نشر كل استعمال دون رتبة الإدخال إلى شهادة أسبق مع حفظ السياق
@@ -1712,7 +1712,7 @@ WaslFasl.PriorMinusOne.UniformNecessityCertificate.empty_scope_admits_a_certific
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.local_pair_survives_its_hypothetical_refuter	1DC481AC 16AF6B45 62B2E9FD 04C78A65 7615055A 76EB0202	يبقى اقتران العضويّة بردّ المحمول من مأخذه المعطى بعد اختبار ردّ الاقتران
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.build_decisive_failure	153B44A1 1F7B4489 5700F28B 76EB0201	يدخل الوجود من العضو المعلوم وردّ المحمول فيه من نفس الجهة
 WaslFasl.PriorMinusOne.UniformNecessityCertificate.read_failure_material	153B44A1 5A658FDE 76EB0201	تفكيك الشاهد الوجودي إلى فرد وعضويّته وردّ المحمول فيه
-WaslFasl.QabliThreeClosingObjection.actual_path_strict	69FF4725	خطوة ٢: سبق المأخذ المباشر يمتدّ بالتعدّي على سلسلة المآخذ الفعلية
+WaslFasl.QabliThreeClosingObjection.actual_path_strict	69FF4725 3C013542 51F1D756 125380F3 2886A03A 4FBDA284 4AF66F10	خطوة ٢: سبق المأخذ المباشر يمتدّ بالتعدّي على سلسلة المآخذ الفعلية
 WaslFasl.QabliThreeClosingObjection.same_proof_result_cannot_be_its_own_source	69FF4725 3498D526 3E4881AA	خطوة ٢: اجتماع المسار إلى المطلوب ومسار العودة منه إلى الانتقال يناقض جهة التقدّم
 WaslFasl.QabliThreeClosingObjection.verified_erasure_reuses_the_same_inference	69FF4725	خطوة ٣: إعمال القاعدة بعد إحلال المدلول عند ثبوت حفظ عين المقدمات والقاعدة والحكم
 M0Replay.ranked_finite_search	47C35AD3 09C4EC4B	يقرّر البحث المتناهي عضويّة الموضع في مآخذ النتيجة إذا سُجّلت كل تبعيّة، ويحدّ سبق الرتبة طول الطريق
@@ -1720,9 +1720,9 @@ M0Replay.filtered_ordered_cone	09C4EC4B	إعادة النقلات المستبق
 M0Replay.dichotomy_including_goal	2C803103 4CE50A32 09C4EC4B 7CE4500C 5DDFE627	بعد ثبوت حصر التحويل في الحساب المعني، ينتج من انتفاء التحويل دعم فعلي لا من مجرّد عدم العثور
 M0Replay.simultaneous_omission	09C4EC4B 779D232C	يُحذف كلّ ما لا يقع في مآخذ النتيجة بعملية واحدة حين يحفظ المخروط جميع شروط النقلات
 M0Boundary.same_result_node_cannot_supply_its_own_license	62A9C1B3 2578E2AB 299C9084 7660DBFC 23FB1EB8	امتناع رجوع سبق المآخذ إلى عين موضع الثبوت
-M0Boundary.later_ranked_dependence_without_cycle	7CE4500C 61FF29F2 76EB0065	الشاهد الفاصل: طريق من ثبوت سابق إلى إذن إلى استعمال فثبوت لاحق للمضمون نفسه من دون دورة
+M0Boundary.later_ranked_dependence_without_cycle	7CE4500C 61FF29F2 76EB0065 4AF66F10	الشاهد الفاصل: طريق من ثبوت سابق إلى إذن إلى استعمال فثبوت لاحق للمضمون نفسه من دون دورة
 M0Boundary.endpoint_replacement_is_not_local_replay	4CE50A32 296F0AB9	ثبوت نفس النتيجة بدليل أقدم لا يعطي الشاهد المحلّي على حفظ النقلة المعنيّة
-T4Witness.fails_at_present_resource	7CDB7084 3B2FDA00	تحقق الوصف المخالف للشرط اللازم في المورد نفسه
+T4Witness.fails_at_present_resource	7CDB7084 3B2FDA00 19309FCF	تحقق الوصف المخالف للشرط اللازم في المورد نفسه
 T4Witness.necessary_condition_alone_does_not_identify_failure	46D1C876	انتفاء الحاصل المركب لا يثبت انتفاء شرط معيّن منه
 T4Witness.even_all_designated_conditions_need_not_locate_failure	46D1C876	قد تنتفي المادّة وتبقى الشروط المعيّنة ما لم يثبت أنها كافية
 T5CoverageCounterexample.partialRejectionDoesNotSuffice	768B9851	الحصر مع رد فرع واحد لا يعطي المادّة وبقاء فرع ثالث ممكن
