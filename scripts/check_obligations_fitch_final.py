@@ -30,6 +30,8 @@ def table_caption(tbl):
     return x.get(W+'val') if x is not None else None
 
 def check(docx,report_path=None):
+    from apply_obligation_thirteen import cfg,verify
+    newids={r['pid'] for r in cfg()['rows']}
     pids=obligation_pids()
     with ZipFile(docx) as z:
         root=E.fromstring(z.read(DOC))
@@ -43,6 +45,9 @@ def check(docx,report_path=None):
         if table_caption(tbl)!=CAP:
             continue
         ids={p.get(P) for p in tbl.iter(W+'p') if p.get(P)}
+        if ids & newids:
+            assert ids<=newids,('new carrier escaped scope',ids-newids)
+            continue
         assert ids<=pids,(CAP,'escaped obligation scope',sorted(ids-pids)[:20])
         rows=sum(1 for p in tbl.iter(W+'p') if p.get(P) in numbered_pids)
         assert rows>0,(CAP,'empty carrier')
@@ -72,6 +77,10 @@ def check(docx,report_path=None):
       'escaped_scope_paragraphs':0,
       'guidance_units':13
     }
+    addition=verify(docx,require=Path(docx).parent.name=='final-book',write_report=False)
+    if addition is not None:
+        result['added_obligation']=addition
+        result['total_obligations']=14
     print(json.dumps(result,ensure_ascii=False))
     return result
 

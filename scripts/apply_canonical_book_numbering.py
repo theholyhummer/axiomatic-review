@@ -288,7 +288,7 @@ def main():
             "already-integer connection declarations are not the canonical 0 through 55 series",
             integer_connection_labels,
         )
-    expected_counts={"preliminary":7,"proposition":36,"connection":56,"paradox":6,"dialectical_obligation":13}
+    expected_counts={"preliminary":7,"proposition":36,"connection":56,"paradox":6,"dialectical_obligation":14 if "7E130000" in current_by_pid else 13}
     canonical_sequences={}
     for k,n in expected_counts.items():
         actual=len(set(section_new[s["start"]] for s in sections if s["kind"]==k))

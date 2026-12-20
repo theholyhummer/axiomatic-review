@@ -84,3 +84,6 @@ if __name__=='__main__':
     ap.add_argument('--report',type=Path,default=Path('review/final-prose-variation-verification.json'))
     args=ap.parse_args()
     check(args.docx,args.report)
+    if args.docx.name=='r2-reviewed.docx' and args.docx.parent.name=='final-book':
+        from apply_obligation_thirteen import verify
+        verify(args.docx)

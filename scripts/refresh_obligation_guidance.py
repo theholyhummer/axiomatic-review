@@ -110,7 +110,10 @@ def main():
         assert z.namelist()==original_names
         assert all(z.read(k)==v for k,v in original_other.items())
 
+    from apply_obligation_thirteen import apply_docx
+    added_obligation=apply_docx(a.output)
     report={
+        'added_obligation':added_obligation,
         'status':'verified_chapter25_guidance_refreshed',
         'units':22,
         'obligations':13,

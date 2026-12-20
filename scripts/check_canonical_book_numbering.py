@@ -75,7 +75,7 @@ def main():
       "proposition":list(map(str,range(36))),
       "connection":list(map(str,range(56))),
       "paradox":list(map(str,range(6))),
-      "dialectical_obligation":list(map(str,range(13))),
+      "dialectical_obligation":list(map(str,range(14 if any(p.get("para_id")=="7E130000" for p in apars) else 13))),
     }
     series={}
     for kind,want in expected.items():

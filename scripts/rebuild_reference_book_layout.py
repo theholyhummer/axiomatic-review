@@ -286,6 +286,8 @@ def rebuild_toc(body,heads,cls):
         pid=p.get(Q0_ID)
         if pid=='76E50000':
             bm=Q0_CHILDREN[pid];bookmark_id=extra_id
+        elif pid=='7E130000':
+            bm='DTocObligation13';bookmark_id=extra_id+1
         else:
             n+=1;mx+=1;bm=f'DToc{n:04d}';bookmark_id=mx
         if pid in {'77A20001','76E10000'}:
