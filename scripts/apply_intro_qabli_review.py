@@ -523,6 +523,62 @@ def keep_qabli_four_closing_answer_label(root):
     return 1
 
 
+def repair_qabli_four_closing_z_scope(root):
+    """A direct pair of schematic evaluations has no single-row hypothesis rail."""
+    from hashlib import sha256
+    from repair_ooxml_schema_order import patch_xml
+    from restore_preclassic_fitch_tables import (QABLI_FOUR_Z_FIRST_SLOT,
+                                                QABLI_FOUR_Z_LEGACY, QABLI_FOUR_Z_LINEAR)
+    native = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native.read_text(encoding="utf-8"))["paragraphs"]
+    keys = {f"{i:08X}" for i in range(0x76E30076, 0x76E3007C)}
+    if not keys.intersection(records):
+        return 0
+    if not keys.issubset(records):
+        raise ValueError("Partial reviewed Qabli IV objection Z carrier")
+    body = root.find(W+"body")
+    holders = {k: [] for k in keys}
+    for p in body.iter(W+"p"):
+        if (k := p.get(PID)) in keys:
+            holders[k].append(p)
+    if any(len(v) != 1 for v in holders.values()):
+        raise ValueError("Missing or duplicate reviewed Qabli IV objection Z row")
+    table = next(holders["76E30076"][0].iterancestors(W+"tbl"))
+    if table.getparent() is not body or table.getprevious().get(PID) != "76E30075":
+        raise ValueError("Unexpected Qabli IV objection Z proof position")
+    for key, (p,) in holders.items():
+        if (next(p.iterancestors(W+"tbl")) is not table
+                or [t.text or "" for t in p.iter(W+"t")] != records[key]["after"]):
+            raise ValueError(f"Unexpected Qabli IV objection Z row: {key}")
+
+    def digest():
+        sample = deepcopy(table)
+        for p in sample.iter(W+"p"):
+            if (k := p.get(PID)) in keys:
+                list(p.iter(W+"t"))[0 if k in QABLI_FOUR_Z_FIRST_SLOT else -1].text = "__PAYLOAD__"
+        normalized, *_ = patch_xml(ET.tostring(sample), {})
+        return sha256(ET.tostring(ET.fromstring(normalized), method="c14n",
+                                   exclusive=True)).hexdigest()
+    actual = digest()
+    if actual == QABLI_FOUR_Z_LINEAR:
+        return 0
+    if actual != QABLI_FOUR_Z_LEGACY:
+        raise ValueError(f"Unexpected Qabli IV objection Z geometry: {actual}")
+    row = next(holders["76E30077"][0].iterancestors(W+"tr"))
+    number, rail, payload = row.findall(W+"tc")
+    row.remove(rail)
+    prop = payload.find(W+"tcPr")
+    width = prop.find(W+"tcW")
+    width.set(W+"w", "9706")
+    prop.insert(prop.index(width)+1, ET.Element(W+"gridSpan", {W+"val":"2"}))
+    bottom = prop.find(W+"tcBorders/"+W+"bottom")
+    bottom.attrib.clear()
+    bottom.set(W+"val", "nil")
+    if digest() != QABLI_FOUR_Z_LINEAR:
+        raise ValueError("Qabli IV objection Z did not rebuild as the reviewed linear table")
+    return 1
+
+
 def repair_qabli_four_m5_scope(root):
     """Close the strict-relation hypothesis after step 3, not after step 8."""
     native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
@@ -827,6 +883,7 @@ def apply(path, ledger):
         division_flow += keep_nearby_forks_after_m24(root)
         division_flow += keep_qabli_three_closing_labels(root)
         division_flow += keep_qabli_four_closing_answer_label(root)
+        division_flow += repair_qabli_four_closing_z_scope(root)
         division_flow += repair_qabli_four_m5_scope(root)
         division_flow += repair_qabli_four_m6_scope(root)
         division_flow += repair_qabli_four_m78_scopes(root)

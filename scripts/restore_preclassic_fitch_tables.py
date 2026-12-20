@@ -336,8 +336,21 @@ def restore_qabli_four_closing_body_baselines(root):
         root, "closing prose A–F", targets, targets, set())
 
 
+QABLI_FOUR_Z_FIRST_SLOT = frozenset({"76E30079", "76E3007B"})
+QABLI_FOUR_Z_LEGACY = "af452035e07253efb71e424b37d0d1ff735da36e36348c95f98172ec39d9f60c"
+QABLI_FOUR_Z_LINEAR = "432031225c5e6ebe78a2db5cb9ec56e315edfcc0c843f5e550b3b295c8d90956"
+
+
+def restore_qabli_four_z_baselines(root):
+    targets = {f"{i:08X}" for i in range(0x76E30076, 0x76E3007C)} | {"76E3007D"}
+    return restore_qabli_four_proof_baselines(
+        root, "closing objection Z", targets, {"76E3007D"}, set(),
+        first_payload_ids=QABLI_FOUR_Z_FIRST_SLOT)
+
+
 def restore_qabli_four_proof_baselines(
-        root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset()):
+        root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset(),
+        first_payload_ids=frozenset()):
     """Rewind only the exact reviewed text slots of each Qabli IV proof group."""
     from apply_transition_word import render
 
@@ -377,13 +390,18 @@ def restore_qabli_four_proof_baselines(
                 t.text or "" for t in cell.iter(W+"t")).strip()
             if actual_number != number:
                 raise ValueError(f"Qabli IV {group} printed number changed: {key}")
-            expected = [authored[key]] if key in inline_old_number_ids else ["", "", suffix]
+            if key in first_payload_ids:
+                expected = [suffix, "", ""]
+            else:
+                expected = [authored[key]] if key in inline_old_number_ids else ["", "", suffix]
+        slot = 0 if key in first_payload_ids else len(expected)-1
         accepted = [after]
         if key in previous_ids:
             accepted.append(record["previous_published"])
         if (before != expected or len(nodes) != len(expected)
-                or any(len(v) != len(before) or v[:-1] != before[:-1]
-                       or not isinstance(v[-1], str) or not v[-1] or v == before
+                or any(len(v) != len(before) or v[:slot] != before[:slot]
+                       or v[slot+1:] != before[slot+1:]
+                       or not isinstance(v[slot], str) or not v[slot] or v == before
                        for v in accepted)):
             raise ValueError(f"Qabli IV {group} replay lost its baseline or slots: {key}")
         current = [t.text or "" for t in nodes]
@@ -391,7 +409,7 @@ def restore_qabli_four_proof_baselines(
             continue
         if current not in accepted:
             raise ValueError(f"Unknown Qabli IV {group} replay text at {key}")
-        nodes[-1].text = before[-1]
+        nodes[slot].text = before[slot]
         restored.append(key)
     return restored
 
@@ -412,7 +430,8 @@ def published_qabli_four_m6_carrier(root, replayed):
         "271722ffae77115c64cb66ab7a205d7147d5d9c7f9d7bdc6262adcfae63b1cd6")
 
 
-def published_qabli_four_carrier(root, replayed, group, start, end, legacy_hash, reviewed_hash):
+def published_qabli_four_carrier(root, replayed, group, start, end, legacy_hash, reviewed_hash,
+                                first_payload_ids=frozenset()):
     if not replayed:
         return None
     keys = {f"{i:08X}" for i in range(start, end)}
@@ -429,7 +448,7 @@ def published_qabli_four_carrier(root, replayed, group, start, end, legacy_hash,
         if key in seen:
             raise ValueError(f"Duplicate Qabli IV {group} payload at {key}")
         seen.add(key)
-        list(p.iter(W+"t"))[-1].text = "__PAYLOAD__"
+        list(p.iter(W+"t"))[0 if key in first_payload_ids else -1].text = "__PAYLOAD__"
     if seen != keys:
         raise ValueError(f"Incomplete reopened Qabli IV {group} carrier")
     digest = hashlib.sha256(E.tostring(sample, method="c14n", exclusive=True)).hexdigest()
@@ -461,6 +480,12 @@ def main():
         transition_m6_baselines=restore_qabli_four_m6_baselines(cr)
         transition_m78_baselines=restore_qabli_four_m78_baselines(cr)
         closing_body_baselines=restore_qabli_four_closing_body_baselines(cr)
+        closing_z_baselines=restore_qabli_four_z_baselines(cr)
+        published_z=published_qabli_four_carrier(
+            cr, closing_z_baselines, "closing objection Z", 0x76E30076, 0x76E3007C,
+            QABLI_FOUR_Z_LEGACY, QABLI_FOUR_Z_LINEAR, QABLI_FOUR_Z_FIRST_SLOT)
+        if published_z is not None:
+            reviewed_qabli_tables.add(published_z)
         published_m5=published_qabli_four_m5_carrier(cr, transition_m5_baselines)
         if published_m5 is not None:
             reviewed_qabli_tables.add(published_m5)
@@ -702,6 +727,8 @@ def main():
         report["qabli_four_m6_review_baselines"]=transition_m6_baselines
     if transition_m78_baselines:
         report["qabli_four_m78_review_baselines"]=transition_m78_baselines
+    if closing_z_baselines:
+        report["qabli_four_closing_z_review_baselines"]=closing_z_baselines
     if closing_body_baselines:
         report["qabli_four_closing_body_review_baselines"]=closing_body_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
