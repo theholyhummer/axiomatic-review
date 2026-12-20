@@ -1,13 +1,13 @@
 {
-  "requested": 19,
-  "configured": 24,
+  "requested": 21,
+  "configured": 26,
   "disabled": 5,
-  "added": 0,
+  "added": 2,
   "updated": 2,
   "removed_disabled_definitions": 0,
   "removed_disabled_references": 0,
   "introduction": 5,
-  "preliminaries": 10,
+  "preliminaries": 12,
   "reattached": 3,
   "records": [
     {
@@ -148,6 +148,18 @@
       "anchor": "76E901C1",
       "section": "wasl-5-10",
       "status": "disabled"
+    },
+    {
+      "anchor": "230A9D7B",
+      "note_id": 108,
+      "section": "preliminaries",
+      "status": "added"
+    },
+    {
+      "anchor": "76E30002",
+      "note_id": 109,
+      "section": "preliminaries",
+      "status": "added"
     }
   ]
 }
