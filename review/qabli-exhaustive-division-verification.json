@@ -1,5 +1,5 @@
 {
-  "qabli_tables": 139,
+  "qabli_tables": 138,
   "existing_divisions_stripped": 57,
   "repaired_number_cells": 0,
   "closed_reviewed_t2_rails": [],
@@ -425,16 +425,6 @@
       "text": "رأسُ الاشتقاق ابتداءٌ أو نقلةٌ (حصر؛ قبلي ٤، ت٣). وفرضُ الخروج عنهما يردّه شاهدُ البناء: مع سلب باني الابتداء يعيّن الشاهدُ باني النقلة (قبلي ٤، المبرهنة ٢، ٨)، وهو مسلوبٌ بفرض الخروج."
     },
     {
-      "pid": "7AF79643",
-      "step": 2,
-      "kind": "manual_verified",
-      "level": 0,
-      "branch1_first": 3,
-      "branch2_first": 4,
-      "synthesis_step": 6,
-      "text": "٢ إما أن يكون حق النتيجة مستمدا من حق المقدمة بواسطة ل في عين شبكة الاعتماد أو يسلب هذا الاستمداد. (فصل على محمول الاستمداد، قبلي ١ ق٣، تعريف ن)."
-    },
-    {
       "pid": "2AE9889F",
       "step": 2,
       "kind": "manual_verified",
@@ -643,6 +633,19 @@
       "text": "ب اما يستعمل وظيفة التعيين والتمييز واللزوم او لا يستعملها (حصر)."
     }
   ],
+  "reviewed_nun_direct": {
+    "title": "037C5E15",
+    "rows": [
+      "55320506",
+      "7AF79643",
+      "074C7570",
+      "1B420F26",
+      "504BE6E4",
+      "0AE59A9D",
+      "25692E16"
+    ],
+    "removed_division": "7AF79643"
+  },
   "reviewed_t6_to_t8_scope": {
     "linear_reductio": "4719B28D",
     "t7_first_common": "35A60E48",
@@ -668,8 +671,8 @@
       "0742087A"
     ]
   },
-  "formatted_count": 57,
+  "formatted_count": 56,
   "skipped_count": 11,
   "visible_text_and_paraids_preserved": true,
-  "output_sha256": "6829f948e0ec9a0a4e104d7ba6d1763ea0a4e92ece320b251d7f6117d25e2366"
+  "output_sha256": "c7da96daaed4324e256e3020f090d67c717344d61c5c179f91d8ba5e41e6836f"
 }
