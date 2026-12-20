@@ -577,6 +577,85 @@ def repair_qabli_four_m5_scope(root):
     return 6
 
 
+def repair_qabli_four_m6_scope(root):
+    """Keep the two constructor arguments at the same depth, not nested."""
+    native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
+    records = json.loads(native_path.read_text(encoding="utf-8"))["paragraphs"]
+    ids = [f"{i:08X}" for i in range(0x76E3004F, 0x76E30058)]
+    if not set(ids).intersection(records):
+        return 0
+    if not set(ids).issubset(records):
+        raise ValueError("Partial reviewed Qabli IV M6 carrier")
+    body = root.find(W+"body")
+    anchors = [p for p in body.iter(W+"p") if p.get(PID) == ids[0]]
+    if len(anchors) != 1:
+        raise ValueError("Missing or duplicate Qabli IV M6 carrier")
+    table = next(anchors[0].iterancestors(W+"tbl"))
+    caption = table.find(W+"tblPr/"+W+"tblCaption")
+    if (table.getparent() is not body or caption is None
+            or caption.get(W+"val") != "QabliFitch"
+            or [c.get(W+"w") for c in table.findall(W+"tblGrid/"+W+"gridCol")]
+            != ["760", "175", "175", "9356"]):
+        raise ValueError("Unexpected Qabli IV M6 table grid")
+    rows = table.findall(W+"tr")
+    if len(rows) != len(ids):
+        raise ValueError("Unexpected Qabli IV M6 row count")
+
+    def text(p):
+        return "".join(n.text or "" for n in p.iter(W+"t"))
+
+    def shape(c):
+        props = c.find(W+"tcPr")
+        span = props.find(W+"gridSpan")
+        sides = props.find(W+"tcBorders")
+        return (props.find(W+"tcW").get(W+"w"),
+                None if span is None else span.get(W+"val"),
+                tuple((ET.QName(s).localname, s.get(W+"val")) for s in sides
+                      if s.get(W+"val") != "nil"))
+
+    orig = {2: (3, ("9531", "2", (("bottom", "single"),))),
+            3: (4, ("9356", None, (("bottom", "single"),))),
+            7: (3, ("9531", "2", (("bottom", "single"),)))}
+    amended = orig | {3: (3, ("9531", "2", ()))}
+    root_shape = (2, ("9706", "3", ()))
+    active = ("175", None, (("right", "single"),))
+    profile = {}
+    indic = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    for i, (row, key) in enumerate(zip(rows, ids, strict=True), 1):
+        cells = row.findall(W+"tc")
+        if (len(cells) not in (2, 3, 4) or text(cells[0]).strip() != str(i).translate(indic)
+                or row.find(W+"trPr/"+W+"cantSplit") is None):
+            raise ValueError(f"Unexpected Qabli IV M6 number row {i}")
+        para = cells[-1].findall(W+"p")
+        if (len(para) != 1 or para[0].get(PID) != key
+                or [n.text or "" for n in para[0].iter(W+"t")] != records[key]["after"]):
+            raise ValueError(f"Unexpected Qabli IV M6 reviewed proof row {i}")
+        for cell in cells[1:-1]:
+            if (shape(cell) != active or text(cell).strip()
+                    or cell.xpath('.//*[@w14:paraId] | .//w:bookmarkStart | .//w:drawing',
+                                  namespaces={'w14': PID[1:PID.index('}')],
+                                              'w': W[1:-1]})):
+                raise ValueError(f"Unexpected Qabli IV M6 rail cell at {i}")
+        if (s := (len(cells), shape(cells[-1]))) != root_shape:
+            profile[i] = s
+    if profile == amended:
+        return 0
+    if profile != orig:
+        raise ValueError(f"Unexpected Qabli IV M6 Fitch profile: {profile}")
+
+    r3 = rows[2].findall(W+"tc")
+    rows[2].remove(r3[2])
+    props = r3[-1].find(W+"tcPr")
+    width = props.find(W+"tcW")
+    width.set(W+"w", "9531")
+    span = ET.Element(W+"gridSpan", {W+"val": "2"})
+    props.insert(props.index(width)+1, span)
+    bottom = props.find(W+"tcBorders/"+W+"bottom")
+    bottom.attrib.clear()
+    bottom.set(W+"val", "nil")
+    return 1
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -626,6 +705,7 @@ def apply(path, ledger):
         division_flow += keep_nearby_forks_after_m24(root)
         division_flow += keep_qabli_three_closing_labels(root)
         division_flow += repair_qabli_four_m5_scope(root)
+        division_flow += repair_qabli_four_m6_scope(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

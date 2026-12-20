@@ -1670,6 +1670,7 @@ def reviewed_native_overlay(pid, actual, canonical, record):
 
 TRANSITION_PREVIOUS_PUBLISHED_IDS = frozenset({
     "76E30026", "76E3002F", "76E30037", "76E3003A", "76E30041", "76E30045",
+    "76E30055",
 })
 REVIEWED_NATIVE_PREVIOUS_PUBLISHED = {}
 

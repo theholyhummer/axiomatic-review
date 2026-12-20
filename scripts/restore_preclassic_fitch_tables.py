@@ -315,6 +315,12 @@ def restore_qabli_four_m5_baselines(root):
         root, "M5", targets, set(), {"76E30041", "76E30045"}, {"76E30049"})
 
 
+def restore_qabli_four_m6_baselines(root):
+    targets = {f"{i:08X}" for i in range(0x76E3004F, 0x76E30058)}
+    return restore_qabli_four_proof_baselines(
+        root, "M6", targets, set(), {"76E30055"})
+
+
 def restore_qabli_four_proof_baselines(
         root, group, targets, cautions, previous_ids, inline_old_number_ids=frozenset()):
     """Rewind only the exact reviewed text slots of each Qabli IV proof group."""
@@ -377,12 +383,27 @@ def restore_qabli_four_proof_baselines(
 
 def published_qabli_four_m5_carrier(root, replayed):
     """Keep the verified corrected M5 carrier when reopening published Word."""
+    return published_qabli_four_carrier(
+        root, replayed, "M5", 0x76E3003E, 0x76E3004C,
+        "5e88e1fc5e1436e2fef9dcbd461dee1dd92950ef8dd1406fd7390b5e005cc709",
+        "df4de3b053efa8d52c854fa4c4f02420862ac299c34c95783d4109d6c25207fa")
+
+
+def published_qabli_four_m6_carrier(root, replayed):
+    """Keep the verified M6 sibling-constructor scope on a new build."""
+    return published_qabli_four_carrier(
+        root, replayed, "M6", 0x76E3004F, 0x76E30058,
+        "be54f865bd9a1bab1ead23888bfc62ded598d2fdd7b60f620b22dec3dec66d4f",
+        "271722ffae77115c64cb66ab7a205d7147d5d9c7f9d7bdc6262adcfae63b1cd6")
+
+
+def published_qabli_four_carrier(root, replayed, group, start, end, legacy_hash, reviewed_hash):
     if not replayed:
         return None
-    keys = {f"{i:08X}" for i in range(0x76E3003E, 0x76E3004C)}
-    first = [p for p in root.iter(W+"p") if p.get(W14+"paraId") == "76E3003E"]
+    keys = {f"{i:08X}" for i in range(start, end)}
+    first = [p for p in root.iter(W+"p") if p.get(W14+"paraId") == f"{start:08X}"]
     if len(first) != 1:
-        raise ValueError("Missing or duplicate reopened Qabli IV M5 carrier")
+        raise ValueError(f"Missing or duplicate reopened Qabli IV {group} carrier")
     table = next(first[0].iterancestors(W+"tbl"))
     sample = deepcopy(table)
     seen = set()
@@ -391,16 +412,16 @@ def published_qabli_four_m5_carrier(root, replayed):
         if key not in keys:
             continue
         if key in seen:
-            raise ValueError(f"Duplicate Qabli IV M5 payload at {key}")
+            raise ValueError(f"Duplicate Qabli IV {group} payload at {key}")
         seen.add(key)
         list(p.iter(W+"t"))[-1].text = "__PAYLOAD__"
     if seen != keys:
-        raise ValueError("Incomplete reopened Qabli IV M5 carrier")
+        raise ValueError(f"Incomplete reopened Qabli IV {group} carrier")
     digest = hashlib.sha256(E.tostring(sample, method="c14n", exclusive=True)).hexdigest()
-    if digest == "df4de3b053efa8d52c854fa4c4f02420862ac299c34c95783d4109d6c25207fa":
+    if digest == reviewed_hash:
         return table
-    if digest != "5e88e1fc5e1436e2fef9dcbd461dee1dd92950ef8dd1406fd7390b5e005cc709":
-        raise ValueError("Unexpected reopened Qabli IV M5 carrier geometry")
+    if digest != legacy_hash:
+        raise ValueError(f"Unexpected reopened Qabli IV {group} carrier geometry")
     return None
 
 
@@ -422,9 +443,13 @@ def main():
         transition_m2_baselines=restore_qabli_four_m2_baselines(cr)
         transition_m34_baselines=restore_qabli_four_m34_baselines(cr)
         transition_m5_baselines=restore_qabli_four_m5_baselines(cr)
+        transition_m6_baselines=restore_qabli_four_m6_baselines(cr)
         published_m5=published_qabli_four_m5_carrier(cr, transition_m5_baselines)
         if published_m5 is not None:
             reviewed_qabli_tables.add(published_m5)
+        published_m6=published_qabli_four_m6_carrier(cr, transition_m6_baselines)
+        if published_m6 is not None:
+            reviewed_qabli_tables.add(published_m6)
         baseline_tables=list(br.iter(W+"tbl"))
         assert len(baseline_tables)==878,len(baseline_tables)
         source_rows=[json.loads(line) for line in (Path(__file__).resolve().parents[1]/"data/paragraphs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -645,6 +670,8 @@ def main():
         report["qabli_four_m34_review_baselines"]=transition_m34_baselines
     if transition_m5_baselines:
         report["qabli_four_m5_review_baselines"]=transition_m5_baselines
+    if transition_m6_baselines:
+        report["qabli_four_m6_review_baselines"]=transition_m6_baselines
     a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 
 if __name__=="__main__":main()
