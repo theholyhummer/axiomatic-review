@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from io import BytesIO
+from subprocess import check_output
 from zipfile import ZipFile
 from lxml import etree as E
 from collections import defaultdict
@@ -459,12 +461,34 @@ def published_qabli_four_carrier(root, replayed, group, start, end, legacy_hash,
     return None
 
 
+def canonical_replay_input(path):
+    """Undo one byte-identified noncanonical intro overlay before strict replay."""
+    intermediate = "5a80c024a29ce1c54e766ca9ccd9dedaa2bb79ba0a34ce57c76617a3aea3156e"
+    source = "cb028f97b61b06f1eb6ddbe1c223b5679ef8fb50"
+    clean_digest = "a1e3df31935730fc0cce2c0eda5735540c260d481d3ff63a0a3d9ffa8d7a4105"
+    if path.stat().st_size != 24057020:
+        return path, None
+    if hashlib.sha256(path.read_bytes()).hexdigest() != intermediate:
+        return path, None
+    # 38514eb ran the old allusions/polish overlay on this exact published
+    # source. Replay of those two scripts reproduces the intermediate byte
+    # for byte. Canonical processing below still runs every existing check.
+    repo = Path(__file__).resolve().parent.parent
+    clean = check_output(["git", "-C", str(repo), "show",
+                          f"{source}:edits/r2-reviewed.docx"])
+    if hashlib.sha256(clean).hexdigest() != clean_digest:
+        raise ValueError("Unexpected canonical Word source for exact intro-overlay recovery")
+    return BytesIO(clean), {"intermediate_sha256": intermediate,
+                            "source_commit": source, "source_sha256": clean_digest}
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("current",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("output",type=Path)
     ap.add_argument("--report",type=Path,required=True)
     a=ap.parse_args()
-    with ZipFile(a.baseline) as zb,ZipFile(a.current) as zc:
+    replay_input, intro_overlay_recovery=canonical_replay_input(a.current)
+    with ZipFile(a.baseline) as zb,ZipFile(replay_input) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         strip_published_appendix(cr)
@@ -719,6 +743,8 @@ def main():
     report["reviewed_linear_qabli_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_linear]
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
+    if intro_overlay_recovery:
+        report["intro_overlay_recovery"]=intro_overlay_recovery
     report["qabli_four_opening_review_baselines"]=transition_opening_baselines
     if transition_m2_baselines:
         report["qabli_four_m2_review_baselines"]=transition_m2_baselines
