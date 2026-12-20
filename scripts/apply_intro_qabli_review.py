@@ -211,6 +211,76 @@ def repair_m18_continuous_scope(root):
     return changed
 
 
+def keep_m20_reviewed_fork(root):
+    """Keep M20's native fork and join together under its parent opening."""
+    plan=('3AC3AA25','7F63155E','1737C5BD','51A9B09C','75E93F6A','1032B12F')
+    native=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    ledger=json.loads(native.read_text(encoding='utf-8'))['paragraphs']
+    ids=set(plan)
+    if not ids & ledger.keys():
+        return 0
+    assert ids <= ledger.keys()
+    ps=[p for p in root.iter(W+'p') if p.get(PID) in ids]
+    assert tuple(p.get(PID) for p in ps)==plan
+    assert all([n.text or '' for n in p.iter(W+'t')]==ledger[p.get(PID)]['after'] for p in ps)
+    changed=0
+    opening=next(ps[0].iterancestors(W+'tr'))
+    table=opening.getparent()
+    assert table.find(W+'tblPr/'+W+'tblCaption').get(W+'val')=='QabliFitch'
+    assert [n.get(W+'w') for n in table.findall(W+'tblGrid/'+W+'gridCol')]==['760','175','175','9356']
+    assert [p.get(PID) for p in table.iter(W+'p') if p.get(PID)]==list(plan)
+    c=opening.findall(W+'tc')
+    assert len(c)==3
+    border=lambda tc,s: tc.find(W+'tcPr/'+W+'tcBorders/'+W+s)
+    assert border(c[1],'right').get(W+'val')=='single'
+    rail,stroke=border(c[1],'bottom'),border(c[2],'bottom')
+    assert stroke.get(W+'val')=='single'
+    if rail.get(W+'val')=='nil':
+        rail.attrib.clear()
+        rail.attrib.update(stroke.attrib)
+        changed+=1
+    else:
+        assert dict(rail.attrib)==dict(stroke.attrib)
+    rows=table.findall(W+'tr')
+    assert len(rows)==5
+    pivot,wrapper,join=rows[1:4]
+    def rowids(row): return tuple(p.get(PID) for p in row.iter(W+'p') if p.get(PID))
+    assert rowids(pivot)==(plan[1],) and rowids(wrapper)==plan[2:4] and rowids(join)==(plan[4],)
+    captions=[n.get(W+'val') for n in wrapper.iter(W+'tblCaption')]
+    assert captions.count('QabliExhaustiveDivision')==1 and captions.count('QabliDivisionBranchProof')==2 and captions.count('QabliDivisionConnector')==2
+    trpr=wrapper.find(W+'trPr')
+    if trpr is None:
+        trpr=ET.Element(W+'trPr')
+        wrapper.insert(0,trpr)
+    if trpr.find(W+'cantSplit') is None:
+        ET.SubElement(trpr,W+'cantSplit')
+        changed+=1
+    headings=[]
+    previous=table.getprevious()
+    for key in ('2F0A574B','3F5806D1'):
+        while previous is not None and previous.tag==W+'p' and not previous.get(PID):
+            assert not ''.join(n.text or '' for n in previous.iter(W+'t')).strip()
+            previous=previous.getprevious()
+        assert previous is not None and previous.tag==W+'p' and previous.get(PID)==key
+        headings.append(previous)
+        previous=previous.getprevious()
+    chain=headings+[p for row in (opening,pivot,wrapper) for p in row.iter(W+'p')]
+    for p in chain:
+        prop=p.find(W+'pPr')
+        if prop is None:
+            prop=ET.Element(W+'pPr')
+            p.insert(0,prop)
+        keep=prop.find(W+'keepNext')
+        if keep is None:
+            idx=int(len(prop)>0 and prop[0].tag==W+'pStyle')
+            prop.insert(idx,ET.Element(W+'keepNext',{W+'val':'1'}))
+            changed+=1
+        else:
+            assert keep.get(W+'val','1')=='1'
+    return changed
+
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -255,6 +325,7 @@ def apply(path, ledger):
         division_flow = keep_reviewed_m11_m12_forks(root) or 0
         division_flow += repair_m14_continuous_scope(root)
         division_flow += repair_m18_continuous_scope(root)
+        division_flow += keep_m20_reviewed_fork(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

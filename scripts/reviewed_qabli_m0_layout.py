@@ -303,8 +303,42 @@ def check_t4(root):
         assert (1 if sp is None else int(sp.get(W+'val')))==2-depth
 
 
+def published_m18_carrier(root, ledger):
+    """M18 removes two empty legacy rail cells; match the new grid explicitly."""
+    ids=('27C5FC23','71668562','0517E310','006E8401','2ACACDC4','4144A2E8','012A874C')
+    if not set(ids) & ledger.keys():
+        return None
+    assert set(ids) <= ledger.keys()
+    ps=[p for p in root.iter(W+'p') if p.get(PID) in ids]
+    assert tuple(p.get(PID) for p in ps)==ids
+    by=[n for n in ps if [t.text or '' for t in n.iter(W+'t')]==ledger[n.get(PID)]['after']]
+    if not by:  # source immediately before the official M18 publication
+        assert all([t.text or '' for t in p.iter(W+'t')]==ledger[p.get(PID)]['before'] for p in ps)
+        return None
+    assert len(by)==len(ids), 'mixed M18 wording'
+    t=next(ps[0].iterancestors(W+'tbl'))
+    assert t.getparent().tag==W+'body' and cap(t)=='QabliFitch'
+    assert not any(cap(n)=='QabliExhaustiveDivision' for n in t.iter(W+'tbl'))
+    assert tuple(int(n.get(W+'w')) for n in t.find(W+'tblGrid'))==(760,175,175,9356)
+    rr=rows(t)
+    assert tuple(r['pid'] for r in rr)==ids and tuple(r['n'] for r in rr)==tuple(range(1,8))
+    assert tuple((r['depth'],r['opening']) for r in rr)==((1,True),)+((1,False),)*4+((0,False),)*2
+    for i,r in enumerate(rr):
+        tr=r['tr']
+        assert tr.find(W+'trPr/'+W+'cantSplit') is not None
+        cs=tr.findall(W+'tc')
+        pr=cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==('9531' if i<5 else '9706')
+        assert pr.find(W+'gridSpan').get(W+'val')==('2' if i<5 else '3')
+        assert edges(cs[0])==set() and edges(cs[-1])==({'bottom'} if i==0 else set())
+        rail_edges=[edges(c) for c in cs[1:-1]]
+        assert rail_edges==([{'right','bottom'}] if i==0 else [{'right'}] if i<5 else [])
+    return t
+
+
+
 def published_section_three_linears(root):
-    """Protect the exact published T3–T8 native carriers on replay."""
+    """Protect exact published linear carriers on replay."""
     ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
     result = set()
     for current, verify_one in ((t3_rows(root,ledger),check_t3),(t4_rows(root),check_t4),(t5_rows(root),check_t5),(t6_rows(root),check_t6)):
@@ -316,6 +350,9 @@ def published_section_three_linears(root):
         if table[1]:
             check_t78_one(*table)
             result.add(next(table[0][0]['tr'].iterancestors(W+'tbl')))
+    m18=published_m18_carrier(root,ledger)
+    if m18 is not None:
+        result.add(m18)
     return result
 
 
