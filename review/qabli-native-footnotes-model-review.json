@@ -1,0 +1,241 @@
+{
+  "scope": "Two native explanatory footnotes in Preliminaries",
+  "baseline": "2900ae1768a85df9375dc76724d3c39f31f01abe",
+  "diagnostic_only": true,
+  "paragraphs": [
+    {
+      "section": "preliminaries",
+      "anchor": "230A9D7B",
+      "text": "المجال هنا هو ما جرى عليه شاهد القسمة. وإذا أُريد إلحاق مورد به فإلحاقه حكم آخر، ومأخذه دليلٌ على دخوله في ذلك المجال. ومن القسمة بعد دخوله يُعرف أهو من المادّة أم من أحد فروع الفشل (القسم الأوّل، المبرهنة ٦، ١–٣).",
+      "basis": [
+        "230A9D7B",
+        "0CDB63EE",
+        "18697B88"
+      ]
+    },
+    {
+      "section": "preliminaries",
+      "anchor": "76E30002",
+      "text": "قد يُذكر المطلوب قبل المآخذ لكي يُعرف ما أبحث عن برهانه. وإذا دخل الحكم في الاستناد فالعبرة بمأخذ ثبوته في ذلك الاستعمال؛ فالشاهد الذي قام من قبل له طريقه، والدور أن يُبنى الطريق على حكم لا يثبت إلا بتمامه (قبلي ٣، المبرهنة التمهيديّة ٠).",
+      "basis": [
+        "76E30002",
+        "23FB1EB8",
+        "2DA747A1"
+      ]
+    }
+  ],
+  "initial": [
+    {
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "73a7eccfa3ce5729d0a7804463b1432139b8f0eb51dfddc5cff10c43f8c2c582",
+          "tokens": 70,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.0001198120298795402,
+            0.9998801946640015
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "c1fed5fe106457b4937f32b7758d5ddcee843d926b2cbad946b0e7ed8efc6dc6",
+          "tokens": 75,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.018641768023371696,
+            0.9813582301139832
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "73a7eccfa3ce5729d0a7804463b1432139b8f0eb51dfddc5cff10c43f8c2c582",
+          "tokens": 56,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.050091154873371124,
+            0.9499088525772095
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "c1fed5fe106457b4937f32b7758d5ddcee843d926b2cbad946b0e7ed8efc6dc6",
+          "tokens": 56,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.0552612766623497,
+            0.9447386860847473
+          ],
+          "truncated": false
+        }
+      ]
+    }
+  ],
+  "alternate": [
+    {
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "2dac522afde661d09f397649f9f0a42873158a0f9a4716963daeb5ec8f453023",
+          "tokens": 82,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.002044836524873972,
+            0.9979552030563354
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "eeb9b1ffe73006f36de55588a487647f9df0210d0de1a99e99481c9757fa2dc0",
+          "tokens": 66,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.0015264643589034677,
+            0.998473584651947
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "2dac522afde661d09f397649f9f0a42873158a0f9a4716963daeb5ec8f453023",
+          "tokens": 60,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.1610226035118103,
+            0.8389773964881897
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "eeb9b1ffe73006f36de55588a487647f9df0210d0de1a99e99481c9757fa2dc0",
+          "tokens": 44,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.04523712396621704,
+            0.9547629356384277
+          ],
+          "truncated": false
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "2dac522afde661d09f397649f9f0a42873158a0f9a4716963daeb5ec8f453023",
+          "tokens": 82,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.002044836524873972,
+            0.9979552030563354
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "1a9b2fb57e4ac02dec52f44a24b25a56761fe1420128a7513da7071b4a844cd3",
+          "tokens": 87,
+          "labels": {
+            "0": "human",
+            "1": "ai"
+          },
+          "scores": [
+            0.9931146502494812,
+            0.0068854112178087234
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "paragraphs": [
+        {
+          "anchor": "230A9D7B",
+          "text_sha256": "2dac522afde661d09f397649f9f0a42873158a0f9a4716963daeb5ec8f453023",
+          "tokens": 60,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.1610226035118103,
+            0.8389773964881897
+          ],
+          "truncated": false
+        },
+        {
+          "anchor": "76E30002",
+          "text_sha256": "1a9b2fb57e4ac02dec52f44a24b25a56761fe1420128a7513da7071b4a844cd3",
+          "tokens": 61,
+          "labels": {
+            "0": "Human-written",
+            "1": "AI-generated"
+          },
+          "scores": [
+            0.12563970685005188,
+            0.8743603825569153
+          ],
+          "truncated": false
+        }
+      ]
+    }
+  ],
+  "context_review": {
+    "230A9D7B": "Extent of the coverage witness follows the domain, and additional instances need an independent warrant of inclusion; cite the three verified displayed steps.",
+    "76E30002": "Separate the order of investigating a conclusion from the order of supporting it; an independent earlier witness is not a circular dependency."
+  }
+}

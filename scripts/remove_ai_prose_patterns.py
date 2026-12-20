@@ -1554,12 +1554,14 @@ INTRO_NOTE_18 = ('ثلاثية أغريبا هنا اسم لبنية رجوع ا
 
 def exact_intro_note_18(document, notes):
     P = '{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
-    nid, pid, anchor = '18', '76E03000', '07AB9E46'
+    pid, anchor = '76E03000', '07AB9E46'
     body, nt = ET.fromstring(document), ET.fromstring(notes)
     anchors = [e for e in body.iter(W+'p') if e.get(P)==anchor]
-    refs = [e for e in body.iter(W+'footnoteReference') if e.get(W+'id')==nid]
-    if len(anchors)!=1 or len(refs)!=1 or list(anchors[0].iter(W+'footnoteReference'))!=refs:
+    refs = list(anchors[0].iter(W+'footnoteReference')) if len(anchors)==1 else []
+    if len(refs)!=1 or not (nid:=refs[0].get(W+'id','')).isdecimal():
         raise ValueError('canonical note 18: body anchor or marker differs')
+    if sum(e.get(W+'id')==nid for e in body.iter(W+'footnoteReference'))!=1:
+        raise ValueError('canonical note 18: marker is not unique')
     definitions = [e for e in nt.iter(W+'footnote') if e.get(W+'id')==nid]
     paras = [e for e in nt.iter(W+'p') if e.get(P)==pid]
     if len(definitions)!=1 or len(paras)!=1 or list(definitions[0].iter(W+'p'))!=paras or len(list(paras[0].iter(W+'footnoteRef')))!=1:
@@ -1580,7 +1582,7 @@ def exact_intro_note_18(document, notes):
     out=notes[:a]+payload+notes[b:]
     if out[:a]+notes[a:b]+out[a+len(payload):]!=notes:
         raise ValueError('canonical note 18: inverse failed')
-    return out, {'anchor':anchor,'note_id':18,'para_id':pid,
+    return out, {'anchor':anchor,'note_id':int(nid),'para_id':pid,
                  'status':'already_exact' if out==notes else 'applied',
                  'inverse_exact':True}
 
@@ -1588,12 +1590,14 @@ INTRO_NOTE_19 = ('حق القبول اصطلاح معياري في هذا الك
 
 def exact_intro_note_19(document, notes):
     P = '{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
-    nid, pid, anchor = '19', '76E03001', '4DB5089D'
+    pid, anchor = '76E03001', '4DB5089D'
     body, nt = ET.fromstring(document), ET.fromstring(notes)
     anchors = [e for e in body.iter(W+'p') if e.get(P)==anchor]
-    refs = [e for e in body.iter(W+'footnoteReference') if e.get(W+'id')==nid]
-    if len(anchors)!=1 or len(refs)!=1 or list(anchors[0].iter(W+'footnoteReference'))!=refs:
+    refs = list(anchors[0].iter(W+'footnoteReference')) if len(anchors)==1 else []
+    if len(refs)!=1 or not (nid:=refs[0].get(W+'id','')).isdecimal():
         raise ValueError('canonical note 19: body anchor or marker differs')
+    if sum(e.get(W+'id')==nid for e in body.iter(W+'footnoteReference'))!=1:
+        raise ValueError('canonical note 19: marker is not unique')
     definitions = [e for e in nt.iter(W+'footnote') if e.get(W+'id')==nid]
     paras = [e for e in nt.iter(W+'p') if e.get(P)==pid]
     if len(definitions)!=1 or len(paras)!=1 or list(definitions[0].iter(W+'p'))!=paras or len(list(paras[0].iter(W+'footnoteRef')))!=1:
@@ -1614,7 +1618,7 @@ def exact_intro_note_19(document, notes):
     out=notes[:a]+payload+notes[b:]
     if out[:a]+notes[a:b]+out[a+len(payload):]!=notes:
         raise ValueError('canonical note 19: inverse failed')
-    return out, {'anchor':anchor,'note_id':19,'para_id':pid,
+    return out, {'anchor':anchor,'note_id':int(nid),'para_id':pid,
                  'status':'already_exact' if out==notes else 'applied',
                  'inverse_exact':True}
 

@@ -167,6 +167,7 @@ def normalize_doc(raw):
             # Fitch treatment after the global typography pass.
             fitch_border(pr,bool(ASSUME.search(t)));fitch_inline+=1
         centered+=1
+    normalize_native_reference_runs(root)
     after=[(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
     assert before==after
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
@@ -184,13 +185,66 @@ def normalize_notes(raw,size=24):
         if text(p):n+=1
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),n
 
+def normalize_native_reference_runs(root):
+    from normalize_footnote_layout import note_run, props, prop, RORDER
+    for marker in root.iter(W+'footnoteReference'):
+        run=marker.getparent()
+        assert run.tag==W+'r' and not in_math(run)
+        assert [x for x in run if x.tag!=W+'rPr']==[marker]
+        rp=props(run,'rPr')
+        prop(rp,'rStyle',RORDER,val='FootnoteReference')
+        note_run(rp,mark=True)
+
+def normalize_native_footnotes(raw):
+    from normalize_footnote_layout import normalize_notes as align, note_sig, prop, props, RORDER
+    root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
+    before=note_sig(root)
+    count=align(root)
+    for marker in root.iter(W+'footnoteRef'):
+        rp=props(marker.getparent(),'rPr')
+        prop(rp,'rStyle',RORDER,val='FootnoteReference')
+    assert note_sig(root)==before
+    return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),count
+
+def native_footnote_bindings(document, notes):
+    """Compare bindings in body order by the exact note payload, not numeric IDs."""
+    from normalize_footnote_layout import note_sig
+    refs=[x.get(W+'id') for x in document.iter(W+'footnoteReference')]
+    entries={}
+    for n,sig in zip(notes.findall(W+'footnote'),note_sig(notes),strict=True):
+        entries[sig[0]]=(tuple(p.get(W14+'paraId') for p in n.iter(W+'p')),sig[1:])
+    positive={k for k in entries if int(k)>0}
+    assert len(entries)==len(notes.findall(W+'footnote'))
+    assert len(refs)==len(set(refs)) and set(refs)==positive
+    return [entries[k] for k in refs]
+
+def native_footnote_reading_order(document, notes):
+    """Keep explicit OOXML links and physical note order consistent for Word/Writer."""
+    before=native_footnote_bindings(document,notes)
+    byid={n.get(W+'id'):n for n in notes.findall(W+'footnote')}
+    refs=list(document.iter(W+'footnoteReference'))
+    paired=[(r,byid[r.get(W+'id')]) for r in refs]
+    changes=0
+    for i,(ref,note) in enumerate(paired,1):
+        new=str(i)
+        changes+=int(ref.get(W+'id')!=new)
+        ref.set(W+'id',new);note.set(W+'id',new)
+        notes.remove(note);notes.append(note)
+    assert native_footnote_bindings(document,notes)==before
+    return changes
+
 def normalize_styles(raw):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
-    specs={'Normal':(BODY_FONT,BODY_SIZE,False),'BodyText':(BODY_FONT,BODY_SIZE,False),'ListParagraph':(BODY_FONT,BODY_SIZE,False),'Heading1':(TITLE_FONT,36,True),'Heading2':(TITLE_FONT,35,True),'Heading3':(TITLE_FONT,34,True),'TOCHeading':(TITLE_FONT,36,True),'TOC1':(BODY_FONT,28,True),'TOC2':(BODY_FONT,28,False),'TOC3':(BODY_FONT,28,False),'FootnoteText':(BODY_FONT,24,False)}
+    specs={'Normal':(BODY_FONT,BODY_SIZE,False),'BodyText':(BODY_FONT,BODY_SIZE,False),'ListParagraph':(BODY_FONT,BODY_SIZE,False),'Heading1':(TITLE_FONT,36,True),'Heading2':(TITLE_FONT,35,True),'Heading3':(TITLE_FONT,34,True),'TOCHeading':(TITLE_FONT,36,True),'TOC1':(BODY_FONT,28,True),'TOC2':(BODY_FONT,28,False),'TOC3':(BODY_FONT,28,False)}
     for st in root.findall(W+'style'):
         sid=st.get(W+'styleId')
         if sid not in specs:continue
         font,size,bold=specs[sid];ppr=q(st,'pPr');setv(ppr,'bidi',1);setv(ppr,'jc','center');ind=q(ppr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine','0');sp=q(ppr,'spacing');sp.set(W+'line','280');sp.set(W+'lineRule','auto');set_font(q(st,'rPr'),font,size,bold)
+    from normalize_footnote_layout import note_para, note_run
+    styles={st.get(W+'styleId'):st for st in root.findall(W+'style')}
+    note_para(q(styles['FootnoteText'],'pPr'),False,style=True)
+    note_run(q(styles['FootnoteText'],'rPr'))
+    note_run(q(styles['FootnoteReference'],'rPr'),mark=True)
     dd=q(root,'docDefaults');rpd=q(dd,'rPrDefault');set_font(q(rpd,'rPr'),BODY_FONT,BODY_SIZE,False);ppd=q(dd,'pPrDefault');ppr=q(ppd,'pPr');setv(ppr,'bidi',1);setv(ppr,'jc','center');ind=q(ppr,'ind');ind.set(W+'left','0');ind.set(W+'right','0');ind.set(W+'firstLine','0')
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 
@@ -198,12 +252,18 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.input) as z:
         doc,rep=normalize_doc(z.read(DOC));changes={DOC:doc,STYLES:normalize_styles(z.read(STYLES))};note_counts={}
-        for part in (FN,EN):
-            if part in z.namelist():changes[part],note_counts[part]=normalize_notes(z.read(part))
+        if FN in z.namelist():
+            fn,note_counts[FN]=normalize_native_footnotes(z.read(FN))
+            parser=lambda b:E.fromstring(b,E.XMLParser(remove_blank_text=False,huge_tree=True))
+            body,foot=parser(doc),parser(fn)
+            rep['footnote_ids_aligned_to_reading_order']=native_footnote_reading_order(body,foot)
+            for part,root in ((DOC,body),(FN,foot)):
+                changes[part]=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
+        if EN in z.namelist():changes[EN],note_counts[EN]=normalize_notes(z.read(EN))
         with ZipFile(a.output,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
     with ZipFile(a.output) as z:assert z.testzip() is None
-    rep.update(status='normalized',body_font=BODY_FONT,body_size_pt=14,title_font=TITLE_FONT,all_main_document_alignment='center',footnotes_endnotes_centered=note_counts,sha256=hashlib.sha256(a.output.read_bytes()).hexdigest())
+    rep.update(status='normalized',body_font=BODY_FONT,body_size_pt=14,title_font=TITLE_FONT,all_main_document_alignment='center',footnotes_rtl_start=note_counts.get(FN,0),endnotes_centered=note_counts.get(EN,0),sha256=hashlib.sha256(a.output.read_bytes()).hexdigest())
     a.report.write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(rep,ensure_ascii=False))
 if __name__=='__main__':main()

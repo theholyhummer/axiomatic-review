@@ -24364,3 +24364,39 @@ theorem intrinsic_root_excludes_distinct_ground_not_itself :
 
 end WaslFasl.PropositionAudit.Q23IdentityBoundary
 
+
+namespace WaslFasl.QabliFiveUntransferred
+
+universe a5u a5v
+variable {Network : Type a5u} {Right : Type a5v}
+
+/-- N carries the certified active prior grant in the fixed network.
+The indices distinguish the exact right from another warrant for the same judgment. -/
+def Incoming (N : Network → Right → Right → Prop) (g : Network) (r : Right) : Prop :=
+  ∃ earlier, N g earlier r
+
+def Origin (actual : Network → Right → Prop) (N : Network → Right → Right → Prop)
+    (g : Network) (r : Right) : Prop :=
+  actual g r ∧ ¬ Incoming N g r
+
+theorem origin_is_absence_on_actual_right
+    {actual : Network → Right → Prop} {N : Network → Right → Right → Prop}
+    {g : Network} {r : Right} (right : actual g r) :
+    Origin actual N g r ↔ ¬ Incoming N g r :=
+  ⟨fun h => h.2, fun noIncoming => ⟨right, noIncoming⟩⟩
+
+theorem origin_refutes_incoming_grant
+    {actual : Network → Right → Prop} {N : Network → Right → Right → Prop}
+    {g : Network} {earlier r : Right} (h : Origin actual N g r)
+    (edge : N g earlier r) : False :=
+  h.2 ⟨earlier, edge⟩
+
+theorem origin_and_transfer_disjoint
+    {actual : Network → Right → Prop} {N : Network → Right → Right → Prop}
+    (g : Network) (r : Right) :
+    ¬ (Origin actual N g r ∧ Incoming N g r) := by
+  intro both
+  obtain ⟨earlier, edge⟩ := both.2
+  exact origin_refutes_incoming_grant both.1 edge
+
+end WaslFasl.QabliFiveUntransferred
