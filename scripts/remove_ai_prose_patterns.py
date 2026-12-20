@@ -1378,13 +1378,24 @@ def multi_span_changes(xml,p,replacements):
             changes.append((a,b,escape(new).encode('utf-8')))
     return changes
 
-def split_intro_cause_note(xml, visible):
-    """Preserve source-native note #1; bind its lexical gloss to علة."""
+def split_intro_cause_note(xml, visible, notes):
+    """Preserve the frozen native cause gloss across note-ID normalization."""
     m=list(re.finditer(rb'<w:p\b[^>]*\bw14:paraId="3EEC2CC4"[^>]*>.*?</w:p>',xml,re.S))
     if len(m)!=1: raise ValueError('intro cause paragraph missing or ambiguous')
     m=m[0]; p=m[0]
     run=re.compile(rb'<w:r(?=[\s>])[^>]*>.*?</w:r>',re.S); rs=list(run.finditer(p))
-    assert len(rs)>=4 and b'<w:footnoteReference w:id="1"/>' in rs[1][0] and p.count(b'<w:footnoteReference')==1
+    assert len(rs)>=4 and p.count(b'<w:footnoteReference')==1
+    mark=re.search(rb'<w:footnoteReference w:id="([1-9][0-9]*)"/>',rs[1][0])
+    if mark is None: raise ValueError('intro cause note marker is not in the frozen run')
+    nid=mark[1].decode('ascii')
+    anchor='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+    f=ET.fromstring(notes)
+    defs=[n for n in f.iter(W+'footnote') if n.get(W+'id')==nid]
+    if len(defs)!=1 or [q.get(anchor) for q in defs[0].iter(W+'p')]!=['1A718552','10144F3E']:
+        raise ValueError('intro cause marker does not bind the frozen definition')
+    gloss=' '.join(''.join(t.text or '' for t in defs[0].iter(W+'t')).split())
+    if len(list(defs[0].iter(W+'footnoteRef')))!=1 or gloss!='تُطلق العِلَّة على المرض العارض الذي يطرق الجسد فيُضعفه وتطلق على السبب.':
+        raise ValueError('intro cause footnote payload differs')
     props=lambda r:re.search(rb'<w:rPr>.*?</w:rPr>',r,re.S)[0]
     assert props(rs[0][0])==props(rs[3][0])
     empty=b'<w:t xml:space="preserve"/>'; assert rs[2][0].count(empty)==1
@@ -1857,9 +1868,9 @@ def patch(src:Path,dst:Path,report:Path):
         if {row['para_id'] for row in obligation_records} & {row['para_id'] for row in records}:
             raise ValueError("obligation edits overlap another prose writer")
         records.extend(obligation_records)
-        revised=split_intro_cause_note(revised,FULL['3EEC2CC4'])
-        assert structural(revised)==before
         original_notes=zin.read(INTRO_NOTE_PART)
+        revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
+        assert structural(revised)==before
         revised_notes,note18_audit=exact_intro_note_18(revised,original_notes)
         revised_notes,note19_audit=exact_intro_note_19(revised,revised_notes)
         with ZipFile(dst,'w') as zout:
