@@ -282,6 +282,79 @@ def keep_m20_reviewed_fork(root):
 
 
 
+def keep_nearby_forks_after_m24(root):
+    """Keep new claims with their openings and protect adjacent fork junctions."""
+    native=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    ledger=json.loads(native.read_text(encoding='utf-8'))['paragraphs']
+    tail='04B82EA2'
+    if tail not in ledger:
+        return 0
+    plans={
+        '028EEB69':(('3FE9BAFD','04B75D53'),'0983E25E'),
+        '45E4BB26':(('72EC735F','74130A28','19798A1C','66B40519','23348160'),'30540BEE'),
+    }
+    by={p.get(PID):p for p in root.iter(W+'p') if p.get(PID) in ({tail}|plans.keys())}
+    assert set(by)==({tail}|plans.keys())
+    assert [n.text or '' for n in by[tail].iter(W+'t')]==ledger[tail]['after']
+    changes=0
+    chain=[]
+    def ids(row):
+        return tuple(p.get(PID) for p in row.iter(W+'p') if p.get(PID))
+    for opening,(branches,merge) in plans.items():
+        if opening in ledger:
+            continue  # Subsequent proof review owns its own geometry.
+        pivot=next(by[opening].iterancestors(W+'tr'))
+        table=pivot.getparent()
+        assert table.find(W+'tblPr/'+W+'tblCaption').get(W+'val')=='QabliFitch'
+        fork=pivot.getnext()
+        assert fork is not None and fork.tag==W+'tr'
+        assert ids(pivot)==(opening,) and ids(fork)==branches
+        assert ids(fork.getnext())==(merge,)
+        captions=[n.get(W+'val') for n in fork.iter(W+'tblCaption')]
+        assert captions.count('QabliExhaustiveDivision')==1
+        assert captions.count('QabliDivisionConnector')==captions.count('QabliDivisionBranchProof')==2
+        trpr=fork.find(W+'trPr')
+        if trpr is None:
+            trpr=ET.Element(W+'trPr')
+            fork.insert(0,trpr)
+        if trpr.find(W+'cantSplit') is None:
+            ET.SubElement(trpr,W+'cantSplit')
+            changes+=1
+        chain.extend(p for row in (pivot,fork) for p in row.iter(W+'p'))
+    heads={
+        '61914A61':('1DDF48AD','19F3DBBC'),
+        '0482705C':('1B1D2C4D','49394643'),
+    }
+    section='28E1B679'
+    if '028EEB69' not in ledger:
+        heads['76220D94']=('136FEDDD','4804FDF1')
+    if '45E4BB26' not in ledger:
+        heads['69CA0396']=('05F873E0','27821ECF')
+    by={p.get(PID):p for p in root.iter(W+'p')
+        if p.get(PID) in (set(heads)|{section}|{k for x in heads.values() for k in x})}
+    for title,(claim,first) in heads.items():
+        start=next(by[first].iterancestors(W+'tbl'))
+        assert start.getprevious() is by[claim] and by[claim].getprevious() is by[title]
+        chain.extend((by[title],by[claim]))
+    if '76220D94' in heads:
+        assert by[section].getnext() is by['76220D94']
+        chain.append(by[section])
+    for p in chain:
+        pr=p.find(W+'pPr')
+        if pr is None:
+            pr=ET.Element(W+'pPr')
+            p.insert(0,pr)
+        keep=pr.find(W+'keepNext')
+        if keep is None:
+            idx=int(bool(len(pr) and pr[0].tag==W+'pStyle'))
+            pr.insert(idx,ET.Element(W+'keepNext',{W+'val':'1'}))
+            changes+=1
+        else:
+            assert keep.get(W+'val','1')=='1'
+    return changes
+
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -328,6 +401,7 @@ def apply(path, ledger):
         division_flow += repair_m18_continuous_scope(root)
         division_flow += keep_m20_reviewed_fork(root)
         division_flow += repair_m21_carrier(root)
+        division_flow += keep_nearby_forks_after_m24(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
