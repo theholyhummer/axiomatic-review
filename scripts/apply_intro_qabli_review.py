@@ -113,6 +113,47 @@ def keep_reviewed_m11_m12_forks(root):
         keep_with_next(p)
     return changed
 
+def repair_m14_continuous_scope(root):
+    # The fourth step now completes a conditional test inside its prose.
+    # Only step one opens a Fitch scope in this proof.
+    k='6F6C490E'
+    native=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
+    rec=json.loads(native.read_text(encoding='utf-8'))['paragraphs'].get(k)
+    if rec is None:
+        return 0
+    ps=[p for p in root.iter(W+'p') if p.get(PID)==k]
+    assert len(ps)==1 and [n.text or '' for n in ps[0].iter(W+'t')]==rec['after']
+    row=next(ps[0].iterancestors(W+'tr'))
+    table=row.getparent()
+    assert table.find(W+'tblPr/'+W+'tblCaption').get(W+'val')=='QabliFitch'
+    assert tuple(p.get(PID) for p in table.iter(W+'p') if p.get(PID))==(
+        '148888EF','54F9F823','14B14337','6F6C490E','283B8125','0DD62104','6ABD4F3F')
+    cells=row.findall(W+'tc')
+    assert len(cells)==3
+    borders=lambda cell: cell.find(W+'tcPr/'+W+'tcBorders')
+    assert borders(cells[1]).find(W+'right').get(W+'val')=='single'
+    changed=0
+    for cell in cells[1:]:
+        rule=borders(cell).find(W+'bottom')
+        assert rule.get(W+'val') in ('single','nil')
+        if rule.get(W+'val')=='single':
+            rule.attrib.clear()
+            rule.set(W+'val','nil')
+            changed+=1
+    claims=[p for p in root.iter(W+'p') if p.get(PID)=='0E7AB543']
+    assert len(claims)==1
+    pr=claims[0].find(W+'pPr')
+    assert pr is not None
+    keep=pr.find(W+'keepNext')
+    if keep is None:
+        idx=int(len(pr)>0 and pr[0].tag==W+'pStyle')
+        pr.insert(idx,ET.Element(W+'keepNext',{W+'val':'1'}))
+        changed+=1
+    else:
+        assert keep.get(W+'val','1')=='1'
+    return changed
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
@@ -154,7 +195,8 @@ def apply(path, ledger):
         toc_changed = toc_heading is not None and sync_reviewed_toc_caption(
             root, toc_heading, ledger[REVIEWED_TOC_HEADING])
         geometry = repair_reviewed_qabli_fitch(root)
-        division_flow = keep_reviewed_m11_m12_forks(root)
+        division_flow = keep_reviewed_m11_m12_forks(root) or 0
+        division_flow += repair_m14_continuous_scope(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

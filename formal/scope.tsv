@@ -1719,7 +1719,7 @@ M0Replay.ranked_finite_search	47C35AD3 09C4EC4B	يقرّر البحث المتن
 M0Replay.filtered_ordered_cone	09C4EC4B	إعادة النقلات المستبقاة تحافظ على ترتيب صفوفها ومآخذها المباشرة والنتيجة
 M0Replay.dichotomy_including_goal	2C803103 4CE50A32 09C4EC4B 7CE4500C 5DDFE627	بعد ثبوت حصر التحويل في الحساب المعني، ينتج من انتفاء التحويل دعم فعلي لا من مجرّد عدم العثور
 M0Replay.simultaneous_omission	09C4EC4B 779D232C	يُحذف كلّ ما لا يقع في مآخذ النتيجة بعملية واحدة حين يحفظ المخروط جميع شروط النقلات
-M0Boundary.same_result_node_cannot_supply_its_own_license	62A9C1B3 40609BC7 2578E2AB 299C9084 7660DBFC 23FB1EB8	امتناع رجوع سبق المآخذ إلى عين موضع الثبوت
+M0Boundary.same_result_node_cannot_supply_its_own_license	62A9C1B3 40609BC7 2578E2AB 299C9084 7660DBFC 23FB1EB8 6F6C490E 51DBBEE4	امتناع رجوع سبق المآخذ إلى عين موضع الثبوت
 M0Boundary.later_ranked_dependence_without_cycle	7CE4500C 61FF29F2 76EB0065 4AF66F10	الشاهد الفاصل: طريق من ثبوت سابق إلى إذن إلى استعمال فثبوت لاحق للمضمون نفسه من دون دورة
 M0Boundary.endpoint_replacement_is_not_local_replay	4CE50A32 296F0AB9	ثبوت نفس النتيجة بدليل أقدم لا يعطي الشاهد المحلّي على حفظ النقلة المعنيّة
 T4Witness.fails_at_present_resource	7CDB7084 3B2FDA00 19309FCF	تحقق الوصف المخالف للشرط اللازم في المورد نفسه
@@ -1739,3 +1739,5 @@ WaslFasl.QabliThreeNineTenReview.two_ranked_names_preserve_same_old_strength	1AC
 WaslFasl.QabliThreeElevenTwelveReview.same_mark_requires_distinguishing_ground	0066F930 48900C0F 592B7E75 749F2DBC 23D2322D	اختلاف التعيينين تحت اسم مشترك يستلزم اختلاف مأخذ الحسم العامل
 WaslFasl.QabliThreeElevenTwelveReview.implicit_package_exact_criterion	10490CE5 20F532B3 0F0F8586 58A412D6	شهادات الاشتقاق المحلي في ترجمات المآخذ الفعلية تكافئ المحافظة في السياق
 WaslFasl.QabliThreeElevenTwelveReview.actual_unrecoverable_implicit_use_refutes_preservation	618223CB	تطبيق مأذون ترجمت نتيجته وامتنع اشتقاقها من نفس المآخذ السابقة
+WaslFasl.QabliThreeThirteenFourteenReview.added_old_consequence_refutes_ranked_certificates	172FBBC1 1D429316 2085CDE0 1F1BF31E 2C23814E 362C47F6	شاهد الزيادة في عين السياق يناقض نشر النقلة من المآخذ نفسها
+WaslFasl.QabliThreeThirteenFourteenReview.active_role_warrants_precede_name	0E7AB543 54F9F823 14B14337 283B8125	استرداد أدلة أدوار البرهان العاملة في الرتبة السابقة للاسم
