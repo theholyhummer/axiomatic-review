@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as ET
 from reviewed_qabli_fitch import repair_reviewed_qabli_fitch
+from apply_qabli_exhaustive_divisions import edges, resize_proof, rows
 from reviewed_qabli_m0_layout import repair_m21_carrier
 from proof_explanation_appendix import publish as publish_proof_explanations
 
@@ -282,6 +283,85 @@ def keep_m20_reviewed_fork(root):
 
 
 
+def remove_obsolete_d2_subproofs(fork):
+    """The positive branch replays the certificates directly; it has no inner split."""
+    records = []
+    for table in fork.iter(W+'tbl'):
+        caption = table.find(W+'tblPr/'+W+'tblCaption')
+        if caption is None or caption.get(W+'val') != 'QabliDivisionBranchProof':
+            continue
+        rr = rows(table)
+        if tuple(r['pid'] for r in rr) == ('74130A28', '19798A1C', '66B40519', '23348160'):
+            records.append((table, rr))
+    assert len(records) == 1
+    table, rr = records[0]
+    state = tuple((r['depth'], r['opening']) for r in rr)
+    assert tuple(r['n'] for r in rr) == (4, 5, 6, 7)
+    if state == ((1, True),(1, False),(1, False),(1, False)):
+        return 0
+    assert state == ((1, True),(2, True),(2, True),(2, False)), state
+    assert table.find(W+'tblPr/'+W+'tblW').get(W+'w') == '4646'
+    for r in rr[1:]:
+        tr = r['tr']
+        cs = tr.findall(W+'tc')
+        rail = cs[2]
+        assert len(cs) == 4 and edges(rail) == {'right'}
+        assert all(not (t.text or '').strip() for t in rail.iter(W+'t'))
+        tr.remove(rail)
+        if r['opening']:
+            border = cs[-1].find(W+'tcPr/'+W+'tcBorders/'+W+'bottom')
+            assert border is not None
+            border.getparent().remove(border)
+    assert resize_proof(table, 4646) == 1
+    assert tuple((r['depth'],r['opening']) for r in rows(table)) == (
+        (1, True),(1, False),(1, False),(1, False))
+    return 1
+
+
+def make_d2_division_continuable(fork):
+    """Allow a page break between native proof rows, never inside a row."""
+    changes=0
+    trpr=fork.find(W+'trPr')
+    if trpr is not None:
+        cant=trpr.find(W+'cantSplit')
+        if cant is not None:
+            trpr.remove(cant)
+            changes+=1
+            if not len(trpr) and not trpr.attrib:
+                fork.remove(trpr)
+    connectors=[]
+    for table in fork.iter(W+'tbl'):
+        cap=table.find(W+'tblPr/'+W+'tblCaption')
+        if cap is None:
+            continue
+        cap=cap.get(W+'val')
+        if cap=='QabliDivisionConnector':
+            connectors.append(table)
+        if cap=='QabliDivisionBranchProof':
+            for row in table.findall(W+'tr'):
+                pr=row.find(W+'trPr')
+                if pr is None:
+                    pr=ET.Element(W+'trPr')
+                    row.insert(0,pr)
+                if pr.find(W+'cantSplit') is None:
+                    ET.SubElement(pr,W+'cantSplit')
+                    changes+=1
+    assert len(connectors)==2
+    top=list(connectors[0].iter(W+'p'))
+    for p in fork.iter(W+'p'):
+        if p in top:
+            continue
+        pr=p.find(W+'pPr')
+        if pr is not None:
+            keep=pr.find(W+'keepNext')
+            if keep is not None:
+                pr.remove(keep)
+                if not len(pr) and not pr.attrib:
+                    p.remove(pr)
+                changes+=1
+    return changes,top
+
+
 def keep_nearby_forks_after_m24(root):
     """Keep new claims with their openings and protect adjacent fork junctions."""
     native=Path(__file__).resolve().parents[1]/'review/qabli-one-ordered-native-review.json'
@@ -301,8 +381,6 @@ def keep_nearby_forks_after_m24(root):
     def ids(row):
         return tuple(p.get(PID) for p in row.iter(W+'p') if p.get(PID))
     for opening,(branches,merge) in plans.items():
-        if opening in ledger:
-            continue  # Subsequent proof review owns its own geometry.
         pivot=next(by[opening].iterancestors(W+'tr'))
         table=pivot.getparent()
         assert table.find(W+'tblPr/'+W+'tblCaption').get(W+'val')=='QabliFitch'
@@ -313,6 +391,15 @@ def keep_nearby_forks_after_m24(root):
         captions=[n.get(W+'val') for n in fork.iter(W+'tblCaption')]
         assert captions.count('QabliExhaustiveDivision')==1
         assert captions.count('QabliDivisionConnector')==captions.count('QabliDivisionBranchProof')==2
+        if opening in ledger:
+            assert [n.text or '' for n in by[opening].iter(W+'t')]==ledger[opening]['after']
+        if opening=='45E4BB26' and opening in ledger:
+            changes+=remove_obsolete_d2_subproofs(fork)
+            n,top=make_d2_division_continuable(fork)
+            changes+=n
+            chain.extend(pivot.iter(W+'p'))
+            chain.extend(top)
+            continue
         trpr=fork.find(W+'trPr')
         if trpr is None:
             trpr=ET.Element(W+'trPr')
@@ -326,10 +413,8 @@ def keep_nearby_forks_after_m24(root):
         '0482705C':('1B1D2C4D','49394643'),
     }
     section='28E1B679'
-    if '028EEB69' not in ledger:
-        heads['76220D94']=('136FEDDD','4804FDF1')
-    if '45E4BB26' not in ledger:
-        heads['69CA0396']=('05F873E0','27821ECF')
+    heads['76220D94']=('136FEDDD','4804FDF1')
+    heads['69CA0396']=('05F873E0','27821ECF')
     by={p.get(PID):p for p in root.iter(W+'p')
         if p.get(PID) in (set(heads)|{section}|{k for x in heads.values() for k in x})}
     for title,(claim,first) in heads.items():
@@ -339,6 +424,23 @@ def keep_nearby_forks_after_m24(root):
     if '76220D94' in heads:
         assert by[section].getnext() is by['76220D94']
         chain.append(by[section])
+    if '45E4BB26' in ledger:
+        title=by['69CA0396']
+        pr=title.find(W+'pPr')
+        assert pr is not None
+        if pr.find(W+'pageBreakBefore') is None:
+            prior={'pStyle','keepNext','keepLines'}
+            i=0
+            while i<len(pr) and ET.QName(pr[i]).localname in prior:
+                i+=1
+            pr.insert(i,ET.Element(W+'pageBreakBefore',{W+'val':'1'}))
+            changes+=1
+        adjacent={p.get(PID):p for p in root.iter(W+'p') if p.get(PID) in
+                  {'621B2234','45FC10A3','72171EB2'}}
+        first=next(adjacent['72171EB2'].iterancestors(W+'tbl'))
+        assert first.getprevious() is adjacent['45FC10A3']
+        assert adjacent['45FC10A3'].getprevious() is adjacent['621B2234']
+        chain.extend((adjacent['621B2234'],adjacent['45FC10A3']))
     for p in chain:
         pr=p.find(W+'pPr')
         if pr is None:
