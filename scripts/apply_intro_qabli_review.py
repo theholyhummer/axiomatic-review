@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as ET
 from reviewed_qabli_fitch import repair_reviewed_qabli_fitch
+from reviewed_qabli_m0_layout import repair_m21_carrier
 from proof_explanation_appendix import publish as publish_proof_explanations
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -326,6 +327,7 @@ def apply(path, ledger):
         division_flow += repair_m14_continuous_scope(root)
         division_flow += repair_m18_continuous_scope(root)
         division_flow += keep_m20_reviewed_fork(root)
+        division_flow += repair_m21_carrier(root)
         appendix_changed = publish_proof_explanations(root)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0

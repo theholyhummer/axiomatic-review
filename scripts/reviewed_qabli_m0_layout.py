@@ -337,6 +337,67 @@ def published_m18_carrier(root, ledger):
 
 
 
+def m21_carrier(root, ledger, *, apply=False):
+    """Keep M21's one licensed assumption through its actual contradiction."""
+    ids=('353BDA7D','5439BF61','466FE180','4D2ACF9B','7E6B3A8E','72B26433',
+         '40BAFA3A','601E6D18','0A4C0C63','2283DD33')
+    if not set(ids) & ledger.keys():
+        return None,0
+    assert set(ids) <= ledger.keys()
+    ps=[p for p in root.iter(W+'p') if p.get(PID) in ids]
+    assert tuple(p.get(PID) for p in ps)==ids
+    versions=[all([n.text or '' for n in p.iter(W+'t')]==ledger[p.get(PID)][v]
+                  for p in ps) for v in ('before','after')]
+    assert sum(versions)==1,'mixed M21 wording'
+    if not versions[1]:
+        assert not apply,'old M21 wording in final layout'
+        return None,0
+    t=next(ps[0].iterancestors(W+'tbl'))
+    assert cap(t)=='QabliFitch' and t.getparent().tag==W+'body'
+    assert tuple(int(c.get(W+'w')) for c in t.find(W+'tblGrid'))==(760,175,9531)
+    rr=rows(t)
+    assert tuple(x['pid'] for x in rr)==ids and tuple(x['n'] for x in rr)==tuple(range(1,11))
+    profile=tuple((x['depth'],x['opening']) for x in rr)
+    legacy=((1,True),(1,False),(0,False),(1,True),(1,False),(1,True))+((0,False),)*4
+    final=((1,True),)+((1,False),)*7+((0,False),)*2
+    assert profile in (legacy,final) if apply else profile==final
+    changed=0
+    if profile==legacy:
+        assert apply
+        rail=rr[1]['tr'].findall(W+'tc')[1]
+        assert edges(rail)=={'right'} and not any(q.get(PID) for q in rail.iter(W+'p'))
+        for i in (2,6,7):
+            tr=rr[i]['tr']
+            num,body=tr.findall(W+'tc')
+            tr.insert(tr.index(body),deepcopy(rail))
+            width_cell(body,9531)
+            changed+=1
+        for i in (3,5):
+            last=rr[i]['tr'].findall(W+'tc')[-1]
+            assert edges(last)=={'bottom'}
+            borders(last)
+            changed+=1
+    rs=rows(t)
+    assert tuple((r['depth'],r['opening']) for r in rs)==final
+    assert not any(cap(c)=='QabliExhaustiveDivision' for c in t.iter(W+'tbl'))
+    for i,r in enumerate(rs):
+        tr=r['tr']; cs=tr.findall(W+'tc')
+        assert tr.find(W+'trPr/'+W+'cantSplit') is not None
+        assert edges(cs[0])==set() and edges(cs[-1])==({'bottom'} if i==0 else set())
+        assert [edges(c) for c in cs[1:-1]]==([{'right'}] if i<8 else [])
+        pr=cs[-1].find(W+'tcPr')
+        assert pr.find(W+'tcW').get(W+'w')==('9531' if i<8 else '9706')
+        span=pr.find(W+'gridSpan')
+        assert (1 if span is None else int(span.get(W+'val')))==(1 if i<8 else 2)
+    return t,changed
+
+
+def repair_m21_carrier(root):
+    ledger=json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
+    return m21_carrier(root,ledger,apply=True)[1]
+
+
+
 def published_section_three_linears(root):
     """Protect exact published linear carriers on replay."""
     ledger = json.loads(LEDGER.read_text(encoding='utf-8'))['paragraphs']
@@ -353,6 +414,9 @@ def published_section_three_linears(root):
     m18=published_m18_carrier(root,ledger)
     if m18 is not None:
         result.add(m18)
+    m21,_=m21_carrier(root,ledger)
+    if m21 is not None:
+        result.add(m21)
     return result
 
 
