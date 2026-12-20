@@ -1,0 +1,222 @@
+{
+  "baseline": "4a4dad47a5359aa27c4f191ccaa97baa5174ad1e",
+  "scope": "Final prose paragraph of the proof explanation after Preliminary Six; eight baseline context paragraphs and exact new paragraph read separately by both pinned local models.",
+  "anchor": "76EB00C8",
+  "unit": "0073B6D3",
+  "before": "تعيينُ منشأ انطباق المحمول على الموجود الخارجيّ جزءٌ من مادّة الاحتجاج الخاصّة بتلك القضيّة، متى حُمِل الحكم عليه. ولسلامة الاستتباع وحدها حدّ في هذا الحكم. فقد يحفظ الانتقال ما في المقدمات من قوة، ثم يقع النزاع في الشاهد الذي يمنح المقدمة الخارجية حقّ قبولها (قبلي ٦، القسم الخامس، الخطوة ٣١، وتنبيه الانطباق).",
+  "after": "ثبوتُ اللزوم في دليلٍ على العلّة يجري بحسب المادّة المأخوذة فيه. وأمّا الحكم على موجودٍ بعينه فيحتاج إلى شاهدٍ على أنّه علّةٌ بالمعنى الذي عمل في المقدّمة. فلو غاب هذا الشاهد لبقي الانتقال صالحًا على تقدير المقدّمة، وبقي إعماله في الخارج محتاجًا إلى دليل الانطباق (القسم الخامس، الخطوة ٣١، وتنبيه الانطباق).",
+  "source_step_anchors": [
+    "5377AEFC",
+    "3180D4F6",
+    "00256040"
+  ],
+  "authorial_checks": {
+    "analysis": "The entailment from the materials retains its conditional validity when no witness has established that the existing case falls under the premise. Applying the conclusion to the external case requires a witness of that applicability, distinct from preservation of the conditions of argument.",
+    "style": "Topic-first opening and an example drawn from the author’s express mention of causality. Scores did not determine acceptance. Neighboring paragraphs were read for repetition and logical continuity.",
+    "proof_and_geometry": "Exactly one native text span changed. Reversing it restores document XML byte for byte, all other package entries are byte-identical, and all 71 note bindings hold. Placement verified: 169 notes, 768 prose paragraphs, 39 owners. Both prose gates passed locally; no local PDF, requiring canonical render checks before reporting publication."
+  },
+  "scores_are_diagnostic_only": true,
+  "nontruncated_local_readings_per_model": 9,
+  "models": [
+    {
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "labels": {
+        "0": "human",
+        "1": "ai"
+      },
+      "records": [
+        {
+          "anchor": "76EB00C1",
+          "phase": "published",
+          "sha256": "b1f09eb19dd21f39e1314159f8f69f66bf6145500a2c88f3e146669b36503895",
+          "tokens": 158,
+          "probabilities": [
+            0.0013656314695253968,
+            0.998634397983551
+          ]
+        },
+        {
+          "anchor": "76EB00C2",
+          "phase": "published",
+          "sha256": "113eefe9ac8fc8ffb9d507d1a3dcca090c964dffc9f83abab82e8e862531b4d1",
+          "tokens": 229,
+          "probabilities": [
+            9.195205348078161e-05,
+            0.9999080896377563
+          ]
+        },
+        {
+          "anchor": "76EB00C3",
+          "phase": "published",
+          "sha256": "68a12836fcf7d34bbdeb1da96b093a1fa0f0fc58241619c76cf1c331b23d626f",
+          "tokens": 145,
+          "probabilities": [
+            9.342988050775602e-05,
+            0.9999065399169922
+          ]
+        },
+        {
+          "anchor": "76EB00C4",
+          "phase": "published",
+          "sha256": "02a17bacd0282091386d2ab643f2653be89a250ef5c82296ee3bd769db8ac73f",
+          "tokens": 148,
+          "probabilities": [
+            0.00017282414773944765,
+            0.9998272061347961
+          ]
+        },
+        {
+          "anchor": "76EB00C5",
+          "phase": "published",
+          "sha256": "66fb1005e6ecb83fec8bb2a7313293d6474f23fe3f915eb95fd6d3c4c000a405",
+          "tokens": 221,
+          "probabilities": [
+            0.9844927787780762,
+            0.015507274307310581
+          ]
+        },
+        {
+          "anchor": "76EB00C6",
+          "phase": "published",
+          "sha256": "afb19334ba2092ff03933c496398f6ab8e1314c83c552bdc582e463e1fe35999",
+          "tokens": 150,
+          "probabilities": [
+            0.00016813378897495568,
+            0.9998317956924438
+          ]
+        },
+        {
+          "anchor": "76EB00C7",
+          "phase": "published",
+          "sha256": "0c0d7fd6f8f3e2bd23b545252bb229ca4ea6aa08f63dcf9459373527744b2f3e",
+          "tokens": 139,
+          "probabilities": [
+            0.07144244760274887,
+            0.9285576343536377
+          ]
+        },
+        {
+          "anchor": "76EB00C8",
+          "phase": "published",
+          "sha256": "a8cebfc1972e97577385015c5588a61cb92d2f6477bac4e1e0b3489d14aac336",
+          "tokens": 107,
+          "probabilities": [
+            0.030810657888650894,
+            0.9691893458366394
+          ]
+        },
+        {
+          "anchor": "76EB00C8",
+          "phase": "candidate",
+          "sha256": "7187de7aabe053d3de417b95e12697c4eaacf88f948c343df23078c3a8486f47",
+          "tokens": 112,
+          "probabilities": [
+            0.022339003160595894,
+            0.9776610136032104
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "labels": {
+        "0": "Human-written",
+        "1": "AI-generated"
+      },
+      "records": [
+        {
+          "anchor": "76EB00C1",
+          "phase": "published",
+          "sha256": "b1f09eb19dd21f39e1314159f8f69f66bf6145500a2c88f3e146669b36503895",
+          "tokens": 107,
+          "probabilities": [
+            0.12003105878829956,
+            0.8799688816070557
+          ]
+        },
+        {
+          "anchor": "76EB00C2",
+          "phase": "published",
+          "sha256": "113eefe9ac8fc8ffb9d507d1a3dcca090c964dffc9f83abab82e8e862531b4d1",
+          "tokens": 162,
+          "probabilities": [
+            0.09562226384878159,
+            0.9043776988983154
+          ]
+        },
+        {
+          "anchor": "76EB00C3",
+          "phase": "published",
+          "sha256": "68a12836fcf7d34bbdeb1da96b093a1fa0f0fc58241619c76cf1c331b23d626f",
+          "tokens": 102,
+          "probabilities": [
+            0.03736446425318718,
+            0.9626355171203613
+          ]
+        },
+        {
+          "anchor": "76EB00C4",
+          "phase": "published",
+          "sha256": "02a17bacd0282091386d2ab643f2653be89a250ef5c82296ee3bd769db8ac73f",
+          "tokens": 100,
+          "probabilities": [
+            0.02942904829978943,
+            0.970570981502533
+          ]
+        },
+        {
+          "anchor": "76EB00C5",
+          "phase": "published",
+          "sha256": "66fb1005e6ecb83fec8bb2a7313293d6474f23fe3f915eb95fd6d3c4c000a405",
+          "tokens": 129,
+          "probabilities": [
+            0.10669615864753723,
+            0.8933038115501404
+          ]
+        },
+        {
+          "anchor": "76EB00C6",
+          "phase": "published",
+          "sha256": "afb19334ba2092ff03933c496398f6ab8e1314c83c552bdc582e463e1fe35999",
+          "tokens": 94,
+          "probabilities": [
+            0.02325896918773651,
+            0.9767409563064575
+          ]
+        },
+        {
+          "anchor": "76EB00C7",
+          "phase": "published",
+          "sha256": "0c0d7fd6f8f3e2bd23b545252bb229ca4ea6aa08f63dcf9459373527744b2f3e",
+          "tokens": 91,
+          "probabilities": [
+            0.21586835384368896,
+            0.784131646156311
+          ]
+        },
+        {
+          "anchor": "76EB00C8",
+          "phase": "published",
+          "sha256": "a8cebfc1972e97577385015c5588a61cb92d2f6477bac4e1e0b3489d14aac336",
+          "tokens": 72,
+          "probabilities": [
+            0.07761562615633011,
+            0.9223843812942505
+          ]
+        },
+        {
+          "anchor": "76EB00C8",
+          "phase": "candidate",
+          "sha256": "7187de7aabe053d3de417b95e12697c4eaacf88f948c343df23078c3a8486f47",
+          "tokens": 68,
+          "probabilities": [
+            0.06585086137056351,
+            0.9341491460800171
+          ]
+        }
+      ]
+    }
+  ]
+}
