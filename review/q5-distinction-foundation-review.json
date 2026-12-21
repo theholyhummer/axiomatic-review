@@ -57,7 +57,7 @@
     },
     "65B718B9": {
       "old": "ت13* التعريف بلا مستند سابقً وسيثبت بالخلف: الاتحاد من كل وجه في مقام التمييز هو ارتفاع كل حيثية يصح بها إثبات هذا لطرف أو سلبه عن آخر في تلك الرتبة. وإثباته: لنفرض اتحاداً من كل وجه مع ثبوت حيثية امتياز في الرتبة نفسها، (هذا هو فرض الخلف لنقيض المطلوب) فإما أن تبقى الحيثية أو ترتفع، (حصر). فإن بقيت لم يكن الاتحاد من كل وجه وهو التعريف المطلوب (بالاستناد إلى ت8)، وإن ارتفعت فقد ثبت معنى الاتحاد المذكور يتحد من كل وجه ولا اتحاد من كل وجه (وهذا يخالف م1).",
-      "new": "ت١٣* الاتحاد من كل وجه في مقام التمييز ارتفاع كلّ حيثية يصحّ بها الإثبات لأحد الطرفين والسلب عن الآخر في تلك الرتبة. فإذا ثبت وصف لأحدهما وانتفى عن الآخر في عين جهة الأخذ، ثبتت حيثية من جنس ما يفترض الاتحاد ارتفاعه (ت٨). ومورد الاتحاد المفروض سلب الفرق في هذه الرتبة، ولو بقي وصف التغاير أو الاتحاد في جهة أخرى موقوفًا على دليله."
+      "new": "ت١٣* الاتحادُ من كلّ وجه في مقام التمييز ارتفاعُ كلّ حيثية امتياز في الرتبة المأخوذة. وإثبات الحدّ بالخلف: لنفرض حفظ الاتحاد في جهات الأخذ كلّها، مع ثبوت وصفٍ لأحد الطرفين وسلبه عن الآخر في جهة بعينها. يثبت بهذا الفرقُ في تلك الجهة (التعريف ١، الخطوات ٢–٤؛ ت٨)، وعمومُ فرض الاتحاد يسلب الفرق منها، فيجتمع ثبوته وسلبه في عين الجهة (م١). وإذا انتفت حيثيّات الفرق جميعًا في هذه الرتبة، امتنع وقوع التمييز فيها، إذ يستلزم التمييز ثبوتَ فرق في مأخذه (ت١). والجهل بتفصيل الحيثيّة قد يبقى مع ثبوت أصلها (ت١٢)."
     },
     "638DEE9E": {
       "old": "4 التمييز إدراك اختلاف بين شيئين يوجب تصور كل منهما مبايناً للآخر (بالاستناد إلى ت1).",
@@ -398,11 +398,11 @@
             }
           },
           "new": {
-            "tokens": 104,
-            "sha256": "eb386b75d6e308c836651673d4ae31ffa6f19195e732f9688fc20e6bd3a1e7f7",
+            "tokens": 179,
+            "sha256": "e47e73b51825b40dbaebce36d82f927e19cce792b7b8553f59a9f04936967206",
             "labels": {
-              "human": 0.00012276573397684842,
-              "ai": 0.9998772144317627
+              "human": 0.0010452370624989271,
+              "ai": 0.9989547729492188
             }
           }
         },
@@ -927,11 +927,11 @@
             }
           },
           "new": {
-            "tokens": 83,
-            "sha256": "eb386b75d6e308c836651673d4ae31ffa6f19195e732f9688fc20e6bd3a1e7f7",
+            "tokens": 134,
+            "sha256": "e47e73b51825b40dbaebce36d82f927e19cce792b7b8553f59a9f04936967206",
             "labels": {
-              "human-written": 0.2073071300983429,
-              "ai-generated": 0.7926928400993347
+              "human-written": 0.35382574796676636,
+              "ai-generated": 0.6461742520332336
             }
           }
         },
@@ -1208,5 +1208,14 @@
       }
     }
   },
-  "model_interpretation": "Exact full text on both versions and checkpoints with no truncation. No score used as evidence of authorship. Contextual review of inferential transitions and canonical prose gates separately."
+  "model_interpretation": "Exact full text on both versions and checkpoints with no truncation. No score used as evidence of authorship. Contextual review of inferential transitions and canonical prose gates separately.",
+  "publication_repair": {
+    "prior_source": "6827254e1fc46965d3d3c8483804dffa8629e8b5",
+    "failed_publisher": 50744080273,
+    "only_changed_para_id": "65B718B9",
+    "intermediate": "ت١٣* الاتحاد من كل وجه في مقام التمييز ارتفاع كلّ حيثية يصحّ بها الإثبات لأحد الطرفين والسلب عن الآخر في تلك الرتبة. فإذا ثبت وصف لأحدهما وانتفى عن الآخر في عين جهة الأخذ، ثبتت حيثية من جنس ما يفترض الاتحاد ارتفاعه (ت٨). ومورد الاتحاد المفروض سلب الفرق في هذه الرتبة، ولو بقي وصف التغاير أو الاتحاد في جهة أخرى موقوفًا على دليله.",
+    "failure": "unproved_starred_definitions",
+    "warrant": "Both directions are explicit: a fixed-register separating attribution contradicts claimed absence throughout that domain; absence of every such attribution precludes discrimination by actual discrimination warrant in Def1, not numerical identity. Ignorance of any aspect is not itself the universal negative.",
+    "model_check": "Same pinned checkpoints on both versions, exact text read in full and diagnostic scores recorded. The edit addresses the argument, not the model scores."
+  }
 }
