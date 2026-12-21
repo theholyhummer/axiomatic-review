@@ -2177,13 +2177,60 @@ def patch_q6_canonical_given_rank(xml):
     return xml, records
 
 
+def verify_q6_aspect_explanation_lock(xml, expected):
+    """Recognize the renderer's exact input and published Q6 proof packet."""
+    from lxml import etree as E
+    from apply_proposition_proof_signals import boundary, body_child, section_starts
+    from proof_explanation_appendix import A, LOCAL_TAG, OLD, ROW, TITLE, labels_from, rows
+    review = ROOT / "review"
+    assert expected == TITLE
+    packet = next(r for r in rows(review) if r["id"] == "77E900C0")
+    assert packet["before"] == "40916570" and packet["number"] == 6
+    root = E.fromstring(xml, E.XMLParser(huge_tree=True))
+    body = root.find(W+"body")
+    by = {}
+    for p in root.iter(W+"p"):
+        k = p.get(A)
+        if k is not None:
+            assert k not in by, k
+            by[k] = p
+    def exact(p):
+        return "".join(x.text or "" for x in p.iter(W+"t"))
+    heading = by[packet["id"]]
+    assert len(list(heading.iter(W+"t"))) == 1, packet["id"]
+    fence = body_child(body, boundary(by, packet["before"], section_starts()))
+    ids = packet["pids"]
+    loc = "7BE90090"
+    label = "الموضع: " + labels_from(review)[packet["id"]]
+    assert [exact(by[k]) for k in ids[1:]] == packet["paras"], packet["id"]
+    if exact(heading) == OLD:
+        # The canonical publisher regenerates a direct, pre-placement replay
+        # packet before apply_intro_qabli_review publishes the owned wrapper.
+        assert loc not in by and exact(by[ROW]) == OLD, packet["id"]
+        i = body.index(fence)
+        assert i >= len(ids) and list(body)[i-len(ids):i] == [by[k] for k in ids], packet["id"]
+    else:
+        assert exact(heading) == TITLE and exact(by[ROW]) == TITLE, packet["id"]
+        wrapped = heading.getparent()
+        assert wrapped.tag == W+"sdtContent", packet["id"]
+        owner = wrapped.getparent()
+        assert owner.tag == W+"sdt" and owner.getparent() is body and owner.getnext() is fence
+        tag = owner.find(W+"sdtPr/"+W+"tag")
+        assert tag is not None and tag.get(W+"val") == LOCAL_TAG+"664C52E6"
+        assert loc in by and exact(by[loc]) == label
+        assert list(wrapped) == [heading, by[loc], *[by[k] for k in ids[1:]]], packet["id"]
+
+
 def patch_q6_canonical_aspect_target(xml):
     d = json.loads((ROOT / "review/q6-canonical-aspect-target-review.json").read_text(encoding="utf-8"))
     ps = all_paragraphs(xml)
     start, main_end, end = (ps[k].ordinal for k in ("49E81621", "446FD561", "40916570"))
     replies = frozenset({"39BBACC1", "623A0796", "185B1A4B", "477C2D28", "1CF863FB"})
     for pid, expected in d["locked"].items():
-        assert text_of(xml, ps[pid]) == expected, pid
+        if pid == "77E900C0":
+            verify_q6_aspect_explanation_lock(xml, expected)
+        else:
+            assert text_of(xml, ps[pid]) == expected, pid
     patches, records = [], []
     for pid, row in d["changed"].items():
         p = ps[pid]
