@@ -491,6 +491,9 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(replay_input) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        from apply_qabli_circular_displays import restore_source_tables_for_replay
+        circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
+        detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
         strip_published_appendix(cr)
         from reviewed_nun_direct import replay_published, check_replay
         nun_replayed=replay_published(cr)
@@ -725,7 +728,12 @@ def main():
         a.output.parent.mkdir(parents=True,exist_ok=True)
         with ZipFile(a.output,"w") as out:
             out.comment=zc.comment
-            for info in zc.infolist():out.writestr(copy(info),xml if info.filename==DOC else zc.read(info.filename))
+            for info in zc.infolist():
+                name = info.filename
+                if name in dropped_parts:
+                    continue
+                payload = xml if name == DOC else detached_parts[name] if name in detached_parts else zc.read(name)
+                out.writestr(copy(info), payload)
     report={"status":"restored","authored_tables_restored":restored+protected_geometry+len(superseded_by_protected_geometry),"exact_text_matches":exact,
             "identity_geometry_restores":identity,"flattened_body_runs_restored":flattened_restores,
             "current_text_preserved_in_identity_restores":True,

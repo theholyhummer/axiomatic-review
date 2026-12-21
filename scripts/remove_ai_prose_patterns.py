@@ -2690,6 +2690,39 @@ def patch_q8_canonical_reply_support(xml):
     return xml, reports
 
 
+def patch_q9_qabli1_scoped_replies(xml):
+    """Repair only verified source spans; never promote a conditional warrant to a thesis."""
+    d = json.loads((ROOT / "review/q9-qabli1-scoped-reply-review.json").read_text(encoding="utf-8"))
+    ids = {"075105EB", "4A5CCAFB", "71C75692", "64E3EB61", "0AA51FE4", "7603143C", "68DD08D6"}
+    assert set(d["changed"]) == set(d["warrants"]) == ids
+    assert set(d["locked"]) == {"717677DC", "7001088A"}
+    ps = all_paragraphs(xml)
+    start, stop = (ps[k].ordinal for k in ("3F887828", "1F9F01CE"))
+    assert all(start < ps[k].ordinal < stop for k in ids - {"7603143C"})
+    assert ps["7001088A"].ordinal < ps["7603143C"].ordinal < start
+    replay = d["evidence_replay"]
+    assert set(replay) == {"76E30048", "76E30049", "76E3004A", "76E3004B"}
+    for k, v in (d["locked"] | d["evidence"]).items():
+        assert text_of(xml, ps[k]) in (v, replay.get(k)), (k, "source or protected claim drift")
+    rows, edits = [], []
+    for k, row in d["changed"].items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, k
+        if old.startswith("اعتراض "):
+            assert old[:lo].endswith("الجواب: ") and hi == len(old), k
+        actual = text_of(xml, ps[k])
+        if actual == new:
+            continue
+        assert actual == old or (k == "075105EB" and actual == row.get("prior_old") and len(actual) == len(old)), (k, actual)
+        edits.extend(multi_span_changes(xml, ps[k], [(lo, hi, patch)]))
+        rows.append({"key": k, "para_id": k, "ordinal": ps[k].ordinal,
+                     "kind": "q9_qabli1_scoped_reply", "old": old, "new": new})
+    for a, b, replacement in sorted(edits, reverse=True):
+        xml = xml[:a] + replacement + xml[b:]
+    return xml, rows
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -2971,6 +3004,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q8_exhaustion_records)
         revised,q8_reply_support_records=patch_q8_canonical_reply_support(revised)
         records.extend(q8_reply_support_records)
+        revised,q9_qabli1_scoped_replies=patch_q9_qabli1_scoped_replies(revised)
+        records.extend(q9_qabli1_scoped_replies)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2993,6 +3028,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q8_canonical_closure_signal_paragraphs':sum(r.get('para_id') in q8_explanation_rows and r['kind']=='proof_explanation_manifest' for r in records),
             'q8_canonical_exhaustion_paragraphs':len(q8_exhaustion_records),
             'q8_canonical_reply_support_paragraphs':len(q8_reply_support_records),
+            'q9_qabli1_scoped_reply_paragraphs':len(q9_qabli1_scoped_replies),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),

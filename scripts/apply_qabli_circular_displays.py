@@ -39,6 +39,47 @@ def tables(body):
 def chart_parts(i):
     return (f'word/charts/qabli-zero-{i}.xml',f'word/charts/_rels/qabli-zero-{i}.xml.rels',f'word/embeddings/qabli-zero-{i}.xlsx')
 
+def restore_source_tables_for_replay(root, package, asset):
+    """Reverse just the two publication-only displays before strict Fitch reconstruction."""
+    body = root.find(W+'body')
+    installed = tables(body)
+    if not installed:
+        return {}, set()
+    assert set(installed) == {1, 2}
+    rels, types = (E.fromstring(package.read(n)) for n in (RELS, TYPES))
+    drop = set()
+    def semantic(el):
+        return (el.tag, tuple(sorted(el.attrib.items())), el.text, tuple(semantic(c) for c in el))
+    with ZipFile(asset) as a:
+        for key, (before, after, i) in SCOPE.items():
+            current = installed[i]
+            assert (current.getprevious().get(A), current.getnext().get(A)) == (before, after), key
+            assert not any(header(x) == key for x in body.findall(W+'tbl')), key
+            expected = E.fromstring(a.read(f'frame{i}.xml'))
+            cp, ep = (next(el.iter(P+'docPr')) for el in (current, expected))
+            ec = next(expected.iter(C+'chart'))
+            rid = next(current.iter(C+'chart')).get(R+'id')
+            ep.set('id', cp.get('id'))
+            ec.set(R+'id', rid)
+            assert semantic(current) == semantic(expected), (i, 'published display drift')
+            [r] = [x for x in rels if x.get('Id') == rid]
+            assert r.get('Target') == f'charts/qabli-zero-{i}.xml' and r.get('Type') == R[1:-1]+'/chart'
+            assert len([x for x in rels if x.get('Target') == r.get('Target')]) == 1
+            rels.remove(r)
+            for n in chart_parts(i):
+                assert package.read(n) == a.read(n), n
+                if not n.endswith('.xml.rels'):
+                    [t] = [x for x in types if x.get('PartName') == '/'+n]
+                    types.remove(t)
+                drop.add(n)
+            source = E.fromstring(a.read(f'original{i}.xml'))
+            assert header(source) == key
+            ids = [p.get(A) for p in source.iter(W+'p') if p.get(A)]
+            assert ids and not set(ids) & {p.get(A) for p in body.iter(W+'p')}
+            current.addprevious(source)
+            body.remove(current)
+    return {RELS: dump(rels), TYPES: dump(types)}, drop
+
 def install(src,dst,asset):
     with ZipFile(src) as z, ZipFile(asset) as a:
         root=E.fromstring(z.read(DOC)); body=root.find(W+'body')
