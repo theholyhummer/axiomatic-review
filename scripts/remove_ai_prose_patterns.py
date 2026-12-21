@@ -1845,6 +1845,39 @@ def patch_q2_references_and_withdrawal(xml):
     return xml, records
 
 
+
+def patch_q3_references_and_repetition(xml):
+    manifest = json.loads((ROOT / "review/q3-reference-and-repetition-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("2908C105", "1FCC841B"))
+    proof_note = ps["77E90060"].ordinal
+    for pid, prefix in manifest["destinations"].items():
+        assert text_of(xml, ps[pid]).startswith(prefix), (pid, prefix)
+    changes, records = [], []
+    for row in manifest["rows"]:
+        pid = row["para_id"]
+        p = ps[pid]
+        assert start < p.ordinal < end or (pid in ("09FD83EE", "76E000A2") and end < p.ordinal < proof_note), pid
+        old = text_of(xml, p)
+        if old == row["new"]:
+            continue
+        spans = []
+        for source, target, count in row["spans"]:
+            matches = tuple(re.finditer(re.escape(source), old))
+            assert len(matches) == count and target not in old, (pid, source, old)
+            spans.extend((m.start(), m.end(), target) for m in matches)
+        changes.extend(multi_span_changes(xml, p, spans))
+        new = old
+        for i, j, target in sorted(spans, reverse=True):
+            new = new[:i] + target + new[j:]
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q3_reference_and_repetition" if pid == "1B305B23" else "q3_verified_reference",
+                        "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -1992,6 +2025,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q1_records)
         revised,q2_records=patch_q2_references_and_withdrawal(revised)
         records.extend(q2_records)
+        revised,q3_records=patch_q3_references_and_repetition(revised)
+        records.extend(q3_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2009,7 +2044,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records),
+            'q3_reviewed_paragraphs':len(q3_records),
             'q1_verified_reference_paragraphs':len(q1_records),
             'q2_verified_reference_paragraphs':sum(x['kind']=='q2_verified_reference' for x in q2_records),
             'q2_exact_withdrawal':any(x['kind']=='q2_exact_withdrawal' for x in q2_records),
