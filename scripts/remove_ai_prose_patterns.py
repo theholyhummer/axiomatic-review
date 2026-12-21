@@ -2024,6 +2024,35 @@ def patch_q5_foundations(xml):
     return xml,records
 
 
+
+def patch_q5_closure(xml):
+    data = json.loads((ROOT / "review/q5-closure-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("6A83B5B5", "76E000C1"))
+    claim = ps[data["immutable_claim"]]
+    assert start < claim.ordinal < end and text_of(xml, claim) == data["immutable_text"]
+    changes, records = [], []
+    for pid, row in data["changed"].items():
+        if pid in tuple(f"77E900A{i}" for i in range(1, 7)):
+            continue  # after-unit explanations have a separate source
+        p = ps[pid]
+        assert start < p.ordinal < end and pid != claim.para_id
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        step = re.match(r"^[0-9٠-٩]+ ", old)
+        if step:
+            assert new.startswith(step[0]), pid
+        i = step.end() if step else 0
+        changes.extend(multi_span_changes(xml, p, [(i, len(old), new[i:])]))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q5_operativity_and_constitutive_rank", "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2181,6 +2210,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q4_closure_records)
         revised,q5_records=patch_q5_foundations(revised)
         records.extend(q5_records)
+        revised,q5_closure_records=patch_q5_closure(revised)
+        records.extend(q5_closure_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2198,7 +2229,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records),
+            'q5_constitutive_rank_paragraphs':len(q5_closure_records),
             'q5_operative_difference_paragraphs':len(q5_records),
             'q4_same_designation_and_predication_paragraphs':len(q4_closure_records),
             'q4_foundation_paragraphs':len(q4_records),
