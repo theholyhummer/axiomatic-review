@@ -1853,13 +1853,14 @@ def patch_q3_references_and_repetition(xml):
     proof_note = ps["77E90060"].ordinal
     for pid, prefix in manifest["destinations"].items():
         assert text_of(xml, ps[pid]).startswith(prefix), (pid, prefix)
+    completed = json.loads((ROOT / "review/q3-role-and-slot-review.json").read_text(encoding="utf-8"))["changed"]
     changes, records = [], []
     for row in manifest["rows"]:
         pid = row["para_id"]
         p = ps[pid]
         assert start < p.ordinal < end or (pid in ("09FD83EE", "76E000A2") and end < p.ordinal < proof_note), pid
         old = text_of(xml, p)
-        if old == row["new"]:
+        if old == row["new"] or (pid in completed and old == completed[pid]["new"]):
             continue
         spans = []
         for source, target, count in row["spans"]:
@@ -1873,6 +1874,41 @@ def patch_q3_references_and_repetition(xml):
         records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
                         "kind": "q3_reference_and_repetition" if pid == "1B305B23" else "q3_verified_reference",
                         "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
+
+def patch_q3_roles_and_slots(xml, reference_records):
+    data = json.loads((ROOT / "review/q3-role-and-slot-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("2908C105", "1FCC841B"))
+    assert text_of(xml, ps[data["immutable_claim"]]).startswith("النسبة العقلية لا تقوم إلا بين متحققين")
+    changes, records = [], []
+    for pid in ("6C677CB7", "1540379A", "1492E046"):
+        p = ps[pid]
+        old = text_of(xml, p)
+        row = data["changed"][pid]
+        assert start < p.ordinal < end, pid
+        if old == row["new"]:
+            continue
+        assert old == row["old"], (pid, old)
+        if pid == "6C677CB7":
+            spans = [(0, len(old), row["new"])]
+        else:
+            source, target = "قبلي ١، ق٧", "قبلي ١، المسلك الأول في حساب المتتاليات ودلالة النفي"
+            assert old.count(source) == 1 and old.replace(source, target) == row["new"]
+            i = old.index(source)
+            spans = [(i, i + len(source), target)]
+        changes.extend(multi_span_changes(xml, p, spans))
+        earlier = next((record for record in reference_records if record["para_id"] == pid), None)
+        if earlier is not None:
+            assert earlier["new"] == old
+            reference_records.remove(earlier)
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q3_actual_roles_and_slot_presentation" if pid == "6C677CB7" else "q3_verified_split_reference",
+                        "old": earlier["old"] if earlier else old, "new": row["new"]})
     for i, j, new in sorted(changes, reverse=True):
         xml = xml[:i] + new + xml[j:]
     return xml, records
@@ -2026,7 +2062,9 @@ def patch(src:Path,dst:Path,report:Path):
         revised,q2_records=patch_q2_references_and_withdrawal(revised)
         records.extend(q2_records)
         revised,q3_records=patch_q3_references_and_repetition(revised)
+        revised,q3_role_records=patch_q3_roles_and_slots(revised,q3_records)
         records.extend(q3_records)
+        records.extend(q3_role_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2044,7 +2082,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records),
+            'q3_role_and_slot_paragraphs':len(q3_role_records),
             'q3_reviewed_paragraphs':len(q3_records),
             'q1_verified_reference_paragraphs':len(q1_records),
             'q2_verified_reference_paragraphs':sum(x['kind']=='q2_verified_reference' for x in q2_records),
