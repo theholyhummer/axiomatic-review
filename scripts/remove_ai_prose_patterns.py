@@ -1427,6 +1427,15 @@ def structural(xml):
 # Author-reviewed V2: 14 frozen payloads in 12 native paragraph anchors.
 V2_SOURCE=ROOT/'review/exact-proof-prose-v2.json'
 V2_SOURCE_SHA='bfda73a7bb99d2c8a7dc87480aa1bf0875a780699e8e758b2b6826d2916f2514'
+# The published Proposition Five reconstruction supersedes only V2 §49.
+# Fingerprint each ordered native payload, including empty-slot state. This
+# does not accept arbitrary text at that anchor or alter the frozen V2 manifest.
+V2_Q5_SUCCESSOR_ID = "033F9FA2"
+V2_Q5_SUCCESSOR_SLOTS = (
+    "bec2e18680bbeaa88dd0f7e9367613a156a36b2f6bc9e40f4a951ce7601f0237",
+    "ef6976fdb5f8b9fa9601a4d41f4569850ad36cf5b2a3872da1ed41c60a1dc4d4",
+    None, None, None, None,
+)
 V2_TEXT=re.compile(rb'<w:t(?=[ \t\r\n/>])(?:[ \t\r\n]+[^<>]*?)?(?:/>|(?<!/)>([^<]*)</w:t>)',re.S)
 
 def exact_prose_v2(xml, check_only=False):
@@ -1470,7 +1479,7 @@ def exact_prose_v2(xml, check_only=False):
             chunks.extend((raw[at:start],data));at=end
         return b''.join(chunks+[raw[at:]])
 
-    found=locate(xml);changes=[];records=[];reverse=[]
+    found=locate(xml);changes=[];records=[];reverse=[];successors=set()
     originals={k:p[0] for k,p in found.items() if k in hold}
     payloads=lambda found:b''.join(t[1] or b'' for t in V2_TEXT.finditer(found[0]))
     for k,expected in hold.items():
@@ -1481,6 +1490,11 @@ def exact_prose_v2(xml, check_only=False):
         before=row['before_utf8_xml_payload_sha256'];after=row['after_utf8_xml_payload_sha256']
         seen=set();local=[]
         state=digest(payloads(p))
+        if (k == V2_Q5_SUCCESSOR_ID and len(a) == row['native_text_nodes']
+                and tuple(digest(t[1]) if t[1] is not None else None for t in a)
+                    == V2_Q5_SUCCESSOR_SLOTS):
+            successors.add(k)
+            continue
         if len(a)!=row['native_text_nodes'] or state not in (before,after) or check_only and state!=after:
             raise ValueError(('V2 payload context differs',k))
         for op in row['runs']:
@@ -1503,6 +1517,10 @@ def exact_prose_v2(xml, check_only=False):
     result=splice(xml,changes)
     confirmed=locate(result) if changes else found
     for k,row in rows.items():
+        if k in successors:
+            if confirmed[k][0] != found[k][0]:
+                raise ValueError(('V2 reviewed successor shell changed', k))
+            continue
         if digest(payloads(confirmed[k]))!=row['after_utf8_xml_payload_sha256']:
             raise ValueError(('V2 final text digest differs',k))
         if confirmed[k][0]!=found[k][0]:
@@ -1513,7 +1531,7 @@ def exact_prose_v2(xml, check_only=False):
     if any(confirmed[k][0]!=original for k,original in originals.items()) or splice(result,reverse)!=xml:
         raise ValueError('V2 changed protected claims or unrelated XML')
     return result,records,{'anchors':len(rows),'native_slots':14,'changed_slots':len(changes),
-        'checked_immutable_original_claims':len(hold),'exact_byte_inverse':True,'manifest_sha256':V2_SOURCE_SHA}
+        'checked_immutable_original_claims':len(hold),'verified_reviewed_successors':sorted(successors),'exact_byte_inverse':True,'manifest_sha256':V2_SOURCE_SHA}
 
 # Frozen O0/O1 prose-only edits; preserve the native text runs and owner boundaries.
 OBLIGATION_PROSE = {'3EE5867F': ('2 لنفرض ان ل يملك وعي س وذاكرته وبنيته فهذه اوصاف وحالات قابلة للنسخ من حيث المفهوم فان كفت للهوية عاد ق5 وان لم كفت احتاجت الى جهة فردية عينية.', 'وان لم كفت', 'وإن لم تكفِ'), '1BD13E04': ('3 لنفرض ان الترجيح الناقص يكفي لوقوع ف بلا وجوب فالترجيح إمّا كاف لخروج ف من التساوي أو غير كاف فان كان كافيا فقد تحقق م6 فيلزم م7 وان كان غير كاف بقي التعيين منتظرا متمما وان وقع مع انتفاء المتمم (وهذا يخالف م5) فدعوى رجحان كاف بلا وجوب تثبت الكفاية وتنفي لازمها وهذا (وهذا يخالف م7). (حصر) (هذا هو فرض الخلف لنقيض المطلوب).', 'تنفي لازمها وهذا (وهذا يخالف م7)', 'تنفي لازمها (وهذا يخالف م7)')}
