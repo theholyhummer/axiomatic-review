@@ -2040,7 +2040,11 @@ def patch_q5_closure(xml):
         old, new = text_of(xml, p), row["new"]
         if old == new:
             continue
-        assert old == row["old"], (pid, old)
+        follow = data.get("publication_follow_up", {})
+        assert old == row["old"] or (
+            pid == "3ADBAC8B" == follow.get("para_id")
+            and old == follow.get("published_intermediate")
+        ), (pid, old)
         step = re.match(r"^[0-9٠-٩]+ ", old)
         if step:
             assert new.startswith(step[0]), pid

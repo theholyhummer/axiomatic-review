@@ -69,7 +69,7 @@
     },
     "3ADBAC8B": {
       "old": "50 يقتضي كونها غير لازمة ولازمة للتمييز من الجهة نفسها (بالاستناد إلى الخطوة 45، الخطوة 49) (وهذا يخالف م1).",
-      "new": "50 جهة الفرق في ٤٩ جزء من تعيين ما به يحصل التمييز؛ وفرض بقائه مع ارتفاع كل مأخذ للفرق يثبت له ما به يتمّ ويسلبه عنه في الجهة عينها (٤٥ و٤٩، م١)."
+      "new": "50 ما به تعيّن الفرق في هذا الأخذ داخلٌ في قوام التمييز الحاصل به (٤٩)، وفرض ٤٥ يخرجه مع سائر جهات الفرق عن قوام التمييز نفسه؛ فيجتمع دخوله وخروجه في عين الجهة (م١)."
     },
     "18772E29": {
       "old": "51 إذن جهة الامتياز شرط رتبي لقوام التمييز (بالاستناد إلى الخطوة 45، الخطوة 46، الخطوة 47، الخطوة 48، الخطوة 49، الخطوة 50) بالخلف.",
@@ -458,11 +458,11 @@
             }
           },
           "new": {
-            "tokens": 56,
-            "sha256": "d0fbc5c7f008d091eabc661b6832a49d30c5e9a4b07b391146d3e2cf05ba6a90",
+            "tokens": 65,
+            "sha256": "366452a2bc83a3772dad12beff86131fddd859480d384098ad1d430ed87aefb3",
             "labels": {
-              "human": 0.8639326691627502,
-              "ai": 0.13606731593608856
+              "human": 0.9605274796485901,
+              "ai": 0.03947260603308678
             }
           }
         },
@@ -1060,10 +1060,10 @@
           },
           "new": {
             "tokens": 47,
-            "sha256": "d0fbc5c7f008d091eabc661b6832a49d30c5e9a4b07b391146d3e2cf05ba6a90",
+            "sha256": "366452a2bc83a3772dad12beff86131fddd859480d384098ad1d430ed87aefb3",
             "labels": {
-              "human-written": 0.0655287653207779,
-              "ai-generated": 0.9344712495803833
+              "human-written": 0.1650950163602829,
+              "ai-generated": 0.8349050283432007
             }
           }
         },
@@ -1358,5 +1358,30 @@
       }
     }
   },
-  "model_interpretation": "Exact text before and after with no truncation, diagnostic only. Individual paragraphs and contextual flow reviewed."
+  "model_interpretation": "Exact text before and after with no truncation, diagnostic only. Individual paragraphs and contextual flow reviewed.",
+  "publication_follow_up": {
+    "para_id": "3ADBAC8B",
+    "published_intermediate": "50 جهة الفرق في ٤٩ جزء من تعيين ما به يحصل التمييز؛ وفرض بقائه مع ارتفاع كل مأخذ للفرق يثبت له ما به يتمّ ويسلبه عنه في الجهة عينها (٤٥ و٤٩، م١).",
+    "previous_source": "3ba8d5a273cf09ebd34f88ac2d6e5a59ea17cb60",
+    "previous_word": "3d4fb4cba1a3aa4f397ab69c3ee85c1a297468b5",
+    "reason": "In branch 49–50, specialize the outer assumption 45 to the same operative respect established in 49. The persistence premise in sibling branch 47–48 is not in scope. Claim, branches, numbering, and Word structure remain unchanged.",
+    "models": {
+      "farras": {
+        "tokens": 56,
+        "sha256": "d0fbc5c7f008d091eabc661b6832a49d30c5e9a4b07b391146d3e2cf05ba6a90",
+        "labels": {
+          "human": 0.8639326691627502,
+          "ai": 0.13606731593608856
+        }
+      },
+      "arabert": {
+        "tokens": 47,
+        "sha256": "d0fbc5c7f008d091eabc661b6832a49d30c5e9a4b07b391146d3e2cf05ba6a90",
+        "labels": {
+          "human-written": 0.0655287653207779,
+          "ai-generated": 0.9344712495803833
+        }
+      }
+    }
+  }
 }
