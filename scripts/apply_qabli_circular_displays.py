@@ -1,0 +1,93 @@
+"""Install the two native Prior Zero charts; validate against the original tables."""
+import sys
+from copy import copy, deepcopy
+from pathlib import Path
+from re import fullmatch
+from zipfile import ZipFile, ZIP_DEFLATED
+from lxml import etree as E
+
+W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+A='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+P='{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
+C='{http://schemas.openxmlformats.org/drawingml/2006/chart}'
+M='{http://schemas.openxmlformats.org/markup-compatibility/2006}'
+R='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+PR='{http://schemas.openxmlformats.org/package/2006/relationships}'
+CT='{http://schemas.openxmlformats.org/package/2006/content-types}'
+SCOPE={'76E10038':('76E10037','76E10065',2),'76E1006F':('76E1006E','76E10083',1)}
+DOC='word/document.xml'
+RELS='word/_rels/document.xml.rels'
+TYPES='[Content_Types].xml'
+def dump(x):
+    return E.tostring(x,xml_declaration=True,encoding='UTF-8',standalone=True)
+def header(el):
+    return next((p.get(A) for p in el.iter(W+'p') if p.get(A)),None)
+def table_values(el):
+    return [[ ''.join(t.text or '' for t in cell.iter(W+'t')).strip()
+              for cell in row.findall(W+'tc')] for row in el.findall(W+'tr')]
+def install(src,dst,asset):
+    with ZipFile(src) as z, ZipFile(asset) as a:
+        root=E.fromstring(z.read(DOC)); body=root.find(W+'body')
+        rels=E.fromstring(z.read(RELS)); types=E.fromstring(z.read(TYPES))
+        wrappers={}
+        for node in body.findall(W+'tbl'):
+            dp=next(node.iter(P+'docPr'),None)
+            if dp is not None and dp.get('name','').startswith('رسم الجدول '):
+                wrappers[dp.get('name')]=node
+        if wrappers:
+            assert set(wrappers)=={'رسم الجدول 1','رسم الجدول 2'}
+            assert all(len(list(x.iter(C+'chart')))==1 for x in wrappers.values())
+            dst.write_bytes(src.read_bytes())
+            return
+        nextid=max(int(n.get('id')) for n in root.iter(P+'docPr'))+1
+        nextrel=max(int(x.get('Id')[3:]) for x in rels if fullmatch(r'rId\d+',x.get('Id','')))+1
+        extra={}
+        for key,(before,after,i) in SCOPE.items():
+            [original]=[t for t in body.findall(W+'tbl') if header(t)==key]
+            assert (original.getprevious().get(A),original.getnext().get(A))==(before,after),key
+            assert table_values(original)==table_values(E.fromstring(a.read(f'original{i}.xml'))),key
+            frame=E.fromstring(a.read(f'frame{i}.xml'))
+            dp=next(frame.iter(P+'docPr'))
+            dp.set('id',str(nextid));nextid+=1
+            rid=f'rId{nextrel}';nextrel+=1
+            next(frame.iter(C+'chart')).set(R+'id',rid)
+            E.SubElement(rels,PR+'Relationship',Id=rid,Type=R[1:-1]+'/chart',Target=f'charts/qabli-zero-{i}.xml')
+            for n,ctype in ((f'charts/qabli-zero-{i}.xml','application/vnd.openxmlformats-officedocument.drawingml.chart+xml'),
+                            (f'embeddings/qabli-zero-{i}.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')):
+                E.SubElement(types,CT+'Override',PartName='/word/'+n,ContentType=ctype)
+            for n in (f'word/charts/qabli-zero-{i}.xml',f'word/charts/_rels/qabli-zero-{i}.xml.rels',f'word/embeddings/qabli-zero-{i}.xlsx'):
+                assert n not in z.namelist()
+                extra[n]=a.read(n)
+            original.addprevious(frame)
+            body.remove(original)
+        replacements={DOC:dump(root),RELS:dump(rels),TYPES:dump(types)}
+        with ZipFile(dst,'w',compression=ZIP_DEFLATED,compresslevel=6) as out:
+            out.comment=z.comment
+            for inf in z.infolist():
+                n=inf.filename
+                out.writestr(copy(inf), replacements[n] if n in replacements else z.read(n))
+            for n,s in extra.items():
+                out.writestr(n,s)
+    with ZipFile(src) as x,ZipFile(dst) as y:
+        assert y.testzip() is None
+        for n in x.namelist():
+            if n not in replacements:
+                assert x.read(n)==y.read(n),n
+        # Reverting the two displays must recover every original body node,
+        # including the exact proof text and formatting.
+        r=E.fromstring(y.read(DOC))
+        for n in r.find(W+'body').findall(W+'tbl'):
+            dp=next(n.iter(P+'docPr'),None)
+            if dp is None or not dp.get('name','').startswith('رسم الجدول '):
+                continue
+            i=int(dp.get('name').split()[-1])
+            key=next(key for key,(_,_,j) in SCOPE.items() if i==j)
+            source_root=E.fromstring(x.read(DOC))
+            [original]=[t for t in source_root.find(W+'body').findall(W+'tbl') if header(t)==key]
+            n.addprevious(original);n.getparent().remove(n)
+        assert dump(r)==dump(E.fromstring(x.read(DOC)))
+    print('Verified two native Word charts and exact preservation of all surrounding original proof content and formatting.')
+if __name__=='__main__':
+    src,dst=map(Path,sys.argv[1:3])
+    assert src.resolve()!=dst.resolve()
+    install(src,dst,Path(__file__).resolve().parents[1]/'assets/qabli-circular-displays.zip')

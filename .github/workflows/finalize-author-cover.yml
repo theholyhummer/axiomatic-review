@@ -509,6 +509,11 @@ jobs:
           Path('/tmp/final-book/final-book-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print(audit)
           PY
+      - name: Install the two native Prior Zero displays after structural checks
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_qabli_circular_displays.py /tmp/final-book/r2-reviewed.docx /tmp/final-book/r2-with-circular-displays.docx
+          mv /tmp/final-book/r2-with-circular-displays.docx /tmp/final-book/r2-reviewed.docx
       - name: Commit final covered Word
         run: |
           set -euo pipefail

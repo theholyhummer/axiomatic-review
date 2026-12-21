@@ -1,0 +1,36 @@
+name: Publish native Prior Zero circular charts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-qabli-circles.yml', 'assets/qabli-circular-displays.zip']
+permissions:
+  contents: write
+concurrency:
+  group: publish-prior-zero-circular-charts
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Update official Word with the two verified diagrams
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-lxml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            /usr/bin/python3 scripts/apply_qabli_circular_displays.py edits/r2-reviewed.docx /tmp/r2-with-circular-displays.docx
+            cp /tmp/r2-with-circular-displays.docx edits/r2-reviewed.docx
+            if git diff --quiet -- edits/r2-reviewed.docx; then exit 0; fi
+            git add edits/r2-reviewed.docx
+            git commit -m "Publish smaller circular nodes in the two Prior Zero charts"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
