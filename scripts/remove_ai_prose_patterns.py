@@ -2723,6 +2723,39 @@ def patch_q9_qabli1_scoped_replies(xml):
     return xml, rows
 
 
+def patch_q9_qabli5_scoped_objections(xml):
+    """Correct the scope of local replies, without changing a claim or deriving global priority."""
+    data = json.loads((ROOT / "review/q9-scoped-objections-review.json").read_text(encoding="utf-8"))
+    known = {"5EC78C5C", "28608ED9", "1B54E41D", "39B63A16", "1EDF2627", "16C9CD2B", "3629FD3E", "2BECE24E"}
+    assert set(data["changed"]) == known
+    ps = all_paragraphs(xml)
+    begin, end = (ps[k].ordinal for k in ("3F887828", "1F9F01CE"))
+    assert data["expected_case"] == "3F887828"
+    assert set(data["locked_claims"]) == {"717677DC", "63CB8F66"}
+    for k, exact in data["locked_claims"].items():
+        assert text_of(xml, ps[k]) == exact, ("claim drift", k)
+    for k in ("68DD08D6", "6F42BB1C", "6E110426", "1DD92410", "29F3A7A1", "37AAD9B7", "6D40DFB0"):
+        assert text_of(xml, ps[k]) == data["evidence"][k], ("Q9 warrant drift", k)
+    edits, reports = [], []
+    for k,row in data["changed"].items():
+        p = ps[k]
+        if k == "2BECE24E":
+            assert ps["58E6B043"].ordinal < p.ordinal < ps["0073B6D3"].ordinal
+        else:
+            assert begin < ps["0E9E0236"].ordinal < p.ordinal < end
+        cur = text_of(xml, p)
+        old, new, lo = row["old"], row["new"], row["prefix_len"]
+        assert old[:lo] == new[:lo] and old.startswith("اعتراض ") and old != new
+        if cur == new:
+            continue
+        assert cur == old, (k, cur)
+        edits.extend(multi_span_changes(xml, p, [(lo, len(old), new[lo:])]))
+        reports.append({"key": k, "para_id": k, "ordinal": p.ordinal,
+                        "kind": "q9_qabli5_scoped_objection", "old": old, "new": new})
+    for a, b, replacement in sorted(edits, reverse=True):
+        xml = xml[:a] + replacement + xml[b:]
+    return xml, reports
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -2794,6 +2827,8 @@ def patch(src:Path,dst:Path,report:Path):
         for k in json.loads((ROOT / "review" / filename).read_text(encoding="utf-8"))["changed"]
         if k not in proof_explanations
     )
+    q9_qabli5_owned = json.loads((ROOT / "review/q9-scoped-objections-review.json").read_text(encoding="utf-8"))["changed"]
+    published_role_row = json.loads((ROOT / "review/q9-qabli1-scoped-reply-review.json").read_text(encoding="utf-8"))["changed"]["7603143C"]
     q6_explanation_rows = {k: q6_closure["changed"][k] for k in q6_closure["explanation_paragraphs"]}
     assert tuple(q6_explanation_rows) == tuple(f"{0x77E900C1 + i:08X}" for i in range(6))
     assert all(proof_explanations[k] == v["new"] for k, v in q6_explanation_rows.items())
@@ -2829,6 +2864,8 @@ def patch(src:Path,dst:Path,report:Path):
             if not old:continue
             if p.para_id in exact_owned_ids:
                 continue
+            if p.para_id in q9_qabli5_owned and old == q9_qabli5_owned[p.para_id]["new"]:
+                continue
             if p.para_id in proof_explanations:
                 new = proof_explanations[p.para_id]
                 if p.para_id in q6_explanation_rows:
@@ -2853,6 +2890,15 @@ def patch(src:Path,dst:Path,report:Path):
             if p.para_id in REVIEWED_NATIVE_RUNS:
                 before_runs, after_runs = REVIEWED_NATIVE_RUNS[p.para_id]
                 actual = [unescape(xml[a:b].decode('utf-8')) for a,b in p.runs]
+                if p.para_id == "7603143C":
+                    # The preceding release owns a later, exact native-run successor.
+                    # On independent replay it is already installed in published Word.
+                    assert "".join(after_runs) == published_role_row["old"]
+                    prefix = "".join(after_runs[:-1])
+                    assert published_role_row["new"].startswith(prefix)
+                    successor = [*after_runs[:-1], published_role_row["new"][len(prefix):]]
+                    if actual == successor:
+                        continue
                 if p.para_id in NUN_ROWS and actual == [f'{NUN_ROWS.index(p.para_id)+1} ', *after_runs]:
                     # The independent prose gate reads the published Word, not
                     # the preclassic carrier consumed by the canonical build.
@@ -3006,6 +3052,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q8_reply_support_records)
         revised,q9_qabli1_scoped_replies=patch_q9_qabli1_scoped_replies(revised)
         records.extend(q9_qabli1_scoped_replies)
+        revised,q9_qabli5_scoped_objections=patch_q9_qabli5_scoped_objections(revised)
+        records.extend(q9_qabli5_scoped_objections)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3029,6 +3077,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q8_canonical_exhaustion_paragraphs':len(q8_exhaustion_records),
             'q8_canonical_reply_support_paragraphs':len(q8_reply_support_records),
             'q9_qabli1_scoped_reply_paragraphs':len(q9_qabli1_scoped_replies),
+            'q9_qabli5_scoped_objection_paragraphs':len(q9_qabli5_scoped_objections),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
