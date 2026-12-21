@@ -2347,6 +2347,34 @@ def patch_q6_canonical_residual_replies(xml):
     return xml, records
 
 
+def patch_q7_canonical_foundations(xml):
+    d = json.loads((ROOT / "review/q7-canonical-foundations-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[k].ordinal for k in ("24ED3E06", "0F3047FD"))
+    own = {k for ids in d["partition"].values() for k in ids}
+    assert set(d["changed"]) == own and d["partition"]["ordinary"] == ["3C7138D5"]
+    for pid, expected in d["locked"].items():
+        assert text_of(xml, ps[pid]) == expected, pid
+    patches, records = [], []
+    for pid, row in d["changed"].items():
+        p = ps[pid]
+        assert start < p.ordinal < end and pid not in d["locked"]
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        m = re.match(r"^[مت][0-9٠-٩]+:? ", old)
+        if pid not in d["partition"]["ordinary"]:
+            assert m and new.startswith(m[0]), pid
+        keep = m.end() if m else 0
+        patches.extend(multi_span_changes(xml, p, [(keep, len(old), new[keep:])]))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q7_canonical_foundations", "old": old, "new": new})
+    for a, b, new in sorted(patches, reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2358,6 +2386,14 @@ def patch(src:Path,dst:Path,report:Path):
     proof_explanations = {pid:t for r in proof_explanation_rows(ROOT/'review')
                           for pid,t in zip(r['pids'][1:],r['paras'],strict=True)}
     q6_closure = json.loads((ROOT / "review/q6-canonical-closure-review.json").read_text(encoding="utf-8"))
+    # These exact rows are validated by their own overlays below. A generic
+    # prefix rule would strip the literal dative «لهذا» in the published Q6
+    # reply on replay. Preserve source bytes here; the exact guards and the
+    # independent mandatory final prose audit still apply.
+    exact_owned_ids = frozenset(
+        k for filename in ("q6-canonical-residual-replies-review.json", "q7-canonical-foundations-review.json")
+        for k in json.loads((ROOT / "review" / filename).read_text(encoding="utf-8"))["changed"]
+    )
     q6_explanation_rows = {k: q6_closure["changed"][k] for k in q6_closure["explanation_paragraphs"]}
     assert tuple(q6_explanation_rows) == tuple(f"{0x77E900C1 + i:08X}" for i in range(6))
     assert all(proof_explanations[k] == v["new"] for k, v in q6_explanation_rows.items())
@@ -2381,6 +2417,8 @@ def patch(src:Path,dst:Path,report:Path):
         for key,p in ps.items():
             old=text_of(xml,p)
             if not old:continue
+            if p.para_id in exact_owned_ids:
+                continue
             if p.para_id in proof_explanations:
                 new = proof_explanations[p.para_id]
                 if p.para_id in q6_explanation_rows:
@@ -2529,6 +2567,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q6_closure_records)
         revised,q6_replies_records=patch_q6_canonical_residual_replies(revised)
         records.extend(q6_replies_records)
+        revised,q7_foundation_records=patch_q7_canonical_foundations(revised)
+        records.extend(q7_foundation_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2546,7 +2586,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records)+len(q6_form_records)+len(q6_rank_records)+len(q6_aspect_records)+len(q6_priority_records)+len(q6_closure_records)+len(q6_replies_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records)+len(q6_form_records)+len(q6_rank_records)+len(q6_aspect_records)+len(q6_priority_records)+len(q6_closure_records)+len(q6_replies_records)+len(q7_foundation_records),
+            'q7_canonical_foundations_paragraphs':len(q7_foundation_records),
             'q6_canonical_residual_replies_paragraphs':len(q6_replies_records),
             'q6_canonical_closure_body_paragraphs':len(q6_closure_records),
             'q6_canonical_closure_explanation_paragraphs':sum(r.get('para_id') in q6_explanation_rows and r['kind']=='proof_explanation_manifest' for r in records),
