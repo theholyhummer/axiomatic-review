@@ -1,0 +1,74 @@
+{
+  "changed": {
+    "6C0E0202": {
+      "old": "عند البرهنة على صحّة البرهان قد نستعمل بعض ما نطلب إثباته. فبأيّ وجه يصحّ الاحتجاج بهذا الفعل؟ وتتأكد المشكلة عند الكلام في الضرورة؛ لأن المدعى حينئذ أن النقيض ممتنع، ويطلب منا بيان ما يسوّغ هذا الحكم. ولفحص هذا المسوّغ قدّمنا بحث امتناع التناقض على بحث التأسيسيّة. وفي الردّ القاطع على الحكم تُعيّن جهة التقابل، ويُعمل الردّ في الدليل على عين ما أثبته في تلك الجهة.",
+      "new": "قد نستعمل في فحص صحّة البرهان انتقالًا نحن بصدد النظر في حجّيّته. وفي دعوى الضرورة نطلب ما به يمتنع النقيض. قدّمنا بحث امتناع التناقض على التأسيسيّة لننظر في الردّ قبل البحث في أصول الدليل. والردّ القاطع يعمل في شاهد الحكم على عين ما أثبته، وفي الجهة التي ثبت فيها."
+    }
+  },
+  "location": "تمهيد القسم الأول من الباب صفر",
+  "approval_message": "Sentinel_0a688e00b9108191af0575e06651ce7f",
+  "models": {
+    "farras": {
+      "repository": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+      "id2label": {
+        "0": "human",
+        "1": "ai"
+      },
+      "max_tokens": 131,
+      "scores": {
+        "6C0E0202": {
+          "old": {
+            "text_sha256": "7a49a7df81f67813d6e202d95287150565252756ced9cc45b7be4a7cf42acd4a",
+            "tokens": 131,
+            "probabilities": [
+              0.9731312990188599,
+              0.026868630200624466
+            ]
+          },
+          "new": {
+            "text_sha256": "af006cf668b44d12fa4716eac6f78151e622fca1d5b8fd451c36ec8da8ebf6e5",
+            "tokens": 95,
+            "probabilities": [
+              0.011486818082630634,
+              0.988513171672821
+            ]
+          }
+        }
+      }
+    },
+    "arabert": {
+      "repository": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+      "id2label": {
+        "0": "Human-written",
+        "1": "AI-generated"
+      },
+      "max_tokens": 84,
+      "scores": {
+        "6C0E0202": {
+          "old": {
+            "text_sha256": "7a49a7df81f67813d6e202d95287150565252756ced9cc45b7be4a7cf42acd4a",
+            "tokens": 84,
+            "probabilities": [
+              0.338497519493103,
+              0.661502480506897
+            ]
+          },
+          "new": {
+            "text_sha256": "af006cf668b44d12fa4716eac6f78151e622fca1d5b8fd451c36ec8da8ebf6e5",
+            "tokens": 60,
+            "probabilities": [
+              0.060530487447977066,
+              0.9394695162773132
+            ]
+          }
+        }
+      }
+    }
+  },
+  "truncation": false,
+  "style_scope": "Full paragraphs, before and after; diagnostic only, not an authorship test."
+}

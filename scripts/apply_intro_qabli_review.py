@@ -663,7 +663,7 @@ def repair_qabli_four_m5_scope(root):
     return 6
 
 
-def repair_qabli_four_m6_scope(root):
+def repair_qabli_four_m6_scope(root, ledger):
     """Keep the two constructor arguments at the same depth, not nested."""
     native_path = LEDGER.with_name("qabli-one-ordered-native-review.json")
     records = json.loads(native_path.read_text(encoding="utf-8"))["paragraphs"]
@@ -713,8 +713,19 @@ def repair_qabli_four_m6_scope(root):
                 or row.find(W+"trPr/"+W+"cantSplit") is None):
             raise ValueError(f"Unexpected Qabli IV M6 number row {i}")
         para = cells[-1].findall(W+"p")
+        expected = records[key]["after"]
+        if key == "76E30054" and key in ledger:
+            # This exact late review changes only the single proof text slot,
+            # after the early native owner has restored the M6 carrier.
+            overlay = ledger[key]
+            if (len(expected) != 3 or expected[:2] != ["", ""]
+                    or overlay["before"] != expected[2]
+                    or overlay.get("previous_after") != expected[2]
+                    or tokens(overlay["after"]) != tokens(expected[2])):
+                raise ValueError("Unexpected Qabli IV M6 row-six review lineage")
+            expected = ["", "", overlay["after"]]
         if (len(para) != 1 or para[0].get(PID) != key
-                or [n.text or "" for n in para[0].iter(W+"t")] != records[key]["after"]):
+                or [n.text or "" for n in para[0].iter(W+"t")] != expected):
             raise ValueError(f"Unexpected Qabli IV M6 reviewed proof row {i}")
         for cell in cells[1:-1]:
             if (shape(cell) != active or text(cell).strip()
@@ -921,7 +932,7 @@ def apply(path, ledger):
         division_flow += keep_qabli_four_closing_answer_label(root)
         division_flow += repair_qabli_four_closing_z_scope(root)
         division_flow += repair_qabli_four_m5_scope(root)
-        division_flow += repair_qabli_four_m6_scope(root)
+        division_flow += repair_qabli_four_m6_scope(root,ledger)
         division_flow += repair_qabli_four_m78_scopes(root)
         division_flow += keep_reviewed_qabli_five_lam_together(root)
         appendix_changed = publish_proof_explanations(root)

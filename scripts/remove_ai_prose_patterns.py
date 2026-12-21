@@ -1665,7 +1665,10 @@ def exact_intro_note_19(document, notes):
 # publisher has already removed this exact overlay before the stock gates.
 STANDALONE_OVERLAY_PIDS = {
     '25FD8ABA', '2651364A', '76483EE4', '76E00012', '76E1000E',
-    '76E10019', '76E10036', '76EB0001', '7A25E8C0',
+    '76E10019', '76E10036', '76EB0001', '7A25E8C0', '6EA4992B', '76E30054',
+    # Five narrowly scoped Prior Zero rows are restored before canonical
+    # replay but remain present on the independent publisher-style check.
+    '76E10006', '76E10022', '76E10026', '76E10027', '76E1002D', '77A20003',
 }
 
 def reviewed_native_overlay(pid, actual, canonical, record):
@@ -2611,6 +2614,9 @@ def patch_q8_canonical_closure(xml):
     group = ((anchor, locator) if title == TITLE else (anchor,)) + ordered
     assert [ps[k].ordinal for k in group] == list(range(ps[anchor].ordinal, ps[anchor].ordinal + len(group))), anchor
     successors = q8_exhaustion_manifest()["changed"]
+    reply_support = q8_reply_support_manifest()["changed"]
+    assert not successors.keys() & reply_support.keys()
+    successors = successors | reply_support
     for pid in ordered:
         previous = d["changed"][pid]["new"]
         if pid in successors:
@@ -2650,6 +2656,38 @@ def patch_q8_canonical_closure(xml):
 
 def q8_exhaustion_manifest():
     return json.loads((ROOT / "review/q8-canonical-exhaustion-review.json").read_text(encoding="utf-8"))
+
+
+def q8_reply_support_manifest():
+    return json.loads((ROOT / "review/q8-canonical-reply-support.json").read_text(encoding="utf-8"))
+
+
+def patch_q8_canonical_reply_support(xml):
+    record = q8_reply_support_manifest()
+    prior = json.loads((ROOT / "review/q8-canonical-closure-review.json").read_text(encoding="utf-8"))
+    wanted = {"68A9661B": "4A9C4900", "499B2FF2": "73E23F16"}
+    assert set(record["changed"]) == set(record["replies"]) == set(wanted)
+    ps = all_paragraphs(xml)
+    start, stop = (ps[k].ordinal for k in ("3146FC66", "76E70011"))
+    assert text_of(xml, ps["36B18302"]) == prior["locked"]["36B18302"]
+    edits, reports = [], []
+    for pid, objection in wanted.items():
+        row, a = record["changed"][pid], record["replies"][pid]
+        assert a == prior["replies"][pid] and a["pid"] == objection, pid
+        assert row["old"] == prior["changed"][pid]["new"] != row["new"], pid
+        assert start < ps[objection].ordinal == ps[pid].ordinal - 1 < stop - 1, pid
+        assert text_of(xml, ps[objection]) == a["text"], objection
+        old, new = text_of(xml, ps[pid]), row["new"]
+        if old == new:
+            continue
+        prefix = "الجواب: "
+        assert old == row["old"] and old.startswith(prefix) and new.startswith(prefix), (pid, old)
+        edits.extend(multi_span_changes(xml, ps[pid], [(len(prefix), len(old), new[len(prefix):])]))
+        reports.append({"key":pid,"para_id":pid,"ordinal":ps[pid].ordinal,
+                        "kind":"q8_canonical_reply_support","old":old,"new":new})
+    for a, b, new in sorted(edits, reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    return xml, reports
 
 
 def patch_q8_canonical_exhaustion(xml):
@@ -2931,6 +2969,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q8_closure_records)
         revised,q8_exhaustion_records=patch_q8_canonical_exhaustion(revised)
         records.extend(q8_exhaustion_records)
+        revised,q8_reply_support_records=patch_q8_canonical_reply_support(revised)
+        records.extend(q8_reply_support_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2952,6 +2992,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q8_canonical_closure_paragraphs':len(q8_closure_records),
             'q8_canonical_closure_signal_paragraphs':sum(r.get('para_id') in q8_explanation_rows and r['kind']=='proof_explanation_manifest' for r in records),
             'q8_canonical_exhaustion_paragraphs':len(q8_exhaustion_records),
+            'q8_canonical_reply_support_paragraphs':len(q8_reply_support_records),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
