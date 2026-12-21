@@ -106,7 +106,10 @@ def main():
   for i,(x,y) in enumerate(zip(bt,ft)):
    assert text(x)==text(y),(i,'table text');assert geom(x)==geom(y),(i,cap(x),'table geometry')
   bad_align=[];bad_mixed=[];traditional=0;fitch_paras=0;bad_fitch=0;rails=0;intro_large=[];intro=False;visible_terms=[]
-  for p in root.iter(W+'p'):
+  from normalize_whole_book_centered import front_matter_bounds
+  paragraphs=list(root.iter(W+'p'))
+  front_start, first_qabli=front_matter_bounds(paragraphs)
+  for i,p in enumerate(paragraphs):
    t=text(p);sid=style(p);pid=p.get(W14+'paraId') or '';pr=p.find(W+'pPr');jc=pr.find(W+'jc') if pr is not None else None
    if 'Fitch' in t or 'فيتش' in t:visible_terms.append((DOC,pid,t[:160]))
    # Inner title page intentionally has its own alignments and four font families.
@@ -126,6 +129,10 @@ def main():
    if intro and sid not in {'Heading1','Heading2','Heading3','TOCHeading'} and t and any(int(x)>30 for x in sizes if x and x.isdigit()):intro_large.append((p.get(W14+'paraId'),t[:100],sizes))
    inf=False
    for tbl in p.iterancestors(W+'tbl'):inf=cap(tbl) in FITCH;break
+   if front_start <= i < first_qabli:
+    border=p.find(W+'pPr/'+W+'pBdr')
+    assert not inf and (border is None or all(side.tag==W+'top' for side in border)), (pid,'unexpected Fitch in front matter')
+    if pid=='3CDC7503':assert val(pr,'keepLines')=='1', (pid,'heading may split across pages')
    if inf and t:
     fitch_paras+=1
     if jc is None or jc.get(W+'val')!='center':bad_fitch+=1
@@ -148,6 +155,6 @@ def main():
       jc=p.find(W+'pPr/'+W+'jc');assert jc is not None and jc.get(W+'val')=='center';count+=1
     notes[part]=count
   assert not visible_terms,visible_terms[:20]
- report={'status':'verified','paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'native_footnotes_rtl_start':notes.get(FN,0),'endnotes_centered':notes.get(EN,0),'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+ report={'status':'verified','paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'front_matter_without_fitch':True,'native_footnotes_rtl_start':notes.get(FN,0),'endnotes_centered':notes.get(EN,0),'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

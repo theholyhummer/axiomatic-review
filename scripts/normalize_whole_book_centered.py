@@ -113,12 +113,47 @@ def current_large_body(p):
                 except:pass
     return False
 
+def front_matter_bounds(paragraphs):
+    # The Introduction and the prefatory material of Chapter Zero are prose,
+    # even when their paragraphs carry digits. The first Qabli starts proof
+    # territory; do not exempt any of its paragraphs.
+    anchors = {'5502E895': 'المقدمة', '40BC3025': 'الباب صفر', '77A20001': 'قبلي ٠'}
+    positions = {}
+    for i, p in enumerate(paragraphs):
+        key = p.get(W14+'paraId')
+        if key in anchors:
+            if key in positions or text(p) != anchors[key] or p.getparent().tag != W+'body':
+                raise ValueError(f'Unexpected front-matter boundary: {key}')
+            positions[key] = i
+    if set(positions) != set(anchors):
+        raise ValueError(f'Missing front-matter boundaries: {set(anchors) - set(positions)}')
+    start, chapter_zero, first_qabli = (positions[key] for key in anchors)
+    if not start < chapter_zero < first_qabli:
+        raise ValueError('Front-matter boundaries are out of order')
+    return start, first_qabli
+
+
+def keep_front_definition_heading_together(pr):
+    # After the shorter numbered note, this two-line heading can reach
+    # a page foot. Keep both lines together without forcing a page break.
+    rule = pr.find(W+'keepLines')
+    if rule is None:
+        rule = E.Element(W+'keepLines')
+        i = 0
+        while i < len(pr) and pr[i].tag in {W+'pStyle', W+'keepNext'}:
+            i += 1
+        pr.insert(i, rule)
+    rule.set(W+'val', '1')
+
+
 def normalize_doc(raw):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
     intro=False;intro_leads=0;fitch_inline=0;fitch_table_paras=0;centered=0;body_paras=0;title_paras=0
     before=[(p.get(W14+'paraId'),text(p)) for p in root.iter(W+'p') if p.get(W14+'paraId')]
     math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
-    for p in root.iter(W+'p'):
+    paragraphs = list(root.iter(W+'p'))
+    front_start, first_qabli = front_matter_bounds(paragraphs)
+    for i, p in enumerate(paragraphs):
         t=text(p);sid=style(p)
         pid=p.get(W14+'paraId') or ''
         # The editable inner title page has its own deliberately heterogeneous
@@ -135,6 +170,9 @@ def normalize_doc(raw):
         if role:
             kind,font,size,bold,before_sp,after_sp,line=role
             pr=para_base(p,before_sp,after_sp,line,0);clear_border(pr)
+            if pid == '3CDC7503':
+                assert front_start < i < first_qabli and sid == 'Heading3'
+                keep_front_definition_heading_together(pr)
             if kind=='intro_title':
                 bd=E.SubElement(pr,W+'pBdr');top=E.SubElement(bd,W+'top');top.set(W+'val','single');top.set(W+'sz','4');top.set(W+'space','3');top.set(W+'color','777777')
             title_paras+=1
@@ -161,7 +199,7 @@ def normalize_doc(raw):
             clear_border(pr)
         elif in_fitch(p) and t:
             fitch_table_paras+=1
-        elif t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3','Heading1','Heading2','Heading3','TOCHeading'} and not in_any_table(p):
+        elif not (front_start <= i < first_qabli) and t and NUM.match(t) and sid not in {'TOC1','TOC2','TOC3','Heading1','Heading2','Heading3','TOCHeading'} and not in_any_table(p):
             # Every numbered proof row outside an existing Fitch carrier gets
             # the same visible right rail so no proof block silently loses its
             # Fitch treatment after the global typography pass.
