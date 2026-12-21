@@ -1789,6 +1789,62 @@ def patch_q1_references(xml):
     return xml, records
 
 
+# Exact verified references and the scope of the final withdrawal in
+# Proposition Two.  The latter follows premise 17, not the conjunction in 16.
+Q2_REFERENCE_FIXES = {
+    "69B180F3": (("القضية ناقص ١", "القضية ١"), ("القضية ناقص ٢", "القضية ٠")),
+    "5470BE9F": (("التعريف ٨، ٣", "التعريف ٩، ٣"), ("التعريف ٨، ٧", "التعريف ٩، ٧")),
+    "044DB567": (("التعريف ١١، ١٨", "التعريف ١٢ في العقل، ١٨"), ("التعريف ١١، ٥–١٤", "التعريف ١٢ في العقل، ٥–١٤")),
+    "3434E984": (("التعريف ٩، ٤ و٧", "التعريف ١٠، ٤ و٧"),),
+    "7C6BA247": (("التعريف ٨، ٧", "التعريف ٩، ٧"),),
+    "0A6CA06C": (("القضية ناقص ١، ١٣ و١٤", "القضية ١، ١٣ و١٤"),),
+    "4037DB9E": (("القضية ناقص ١", "القضية ١"), ("القضية ناقص ٢", "القضية ٠")),
+    "6E1A946B": (("التعريف ٨، ٧", "التعريف ٩، ٧"), ("التعريف ٩، ٨ و٩", "التعريف ١٠، ٨ و٩")),
+    "7C5D603A": (("القضية ناقص ٢", "القضية ٠"),),
+    "76E00092": (("مورد القضية صفر", "مورد القضية ٢"),),
+}
+Q2_WITHDRAWAL = ("، وأنّ رفع ذلك يرفع الموضوع والنسبة والحكم (١٧).",
+                 ". ورفعُ ثبوت ق الذهني في عين جهة الأخذ يسلب كونها متعلَّقًا فيه؛ فتزول النسبة الحكميّة المعيّنة ويمتنع بقاء عين الحكم عليها في تلك الجهة (١٧).")
+
+
+def patch_q2_references_and_withdrawal(xml):
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("4AFFBD32", "2908C105"))
+    for pid, prefix in {
+        "500A1682": "لا يصح الحكم على ق بانها صادقة او غير صادقة",
+        "5D602B1F": "تعريف ٩:",
+        "6049CE81": "تعريف ١٠:",
+        "04A2C17C": "تعريف ١٢: الشيئ الذي يحكم",
+        "57F882D6": "14 إذن رفع الموضوع يرفع ح",
+        "14EAAFF2": "١٦ القسمان مستوعبان",
+        "0A6CA06C": "١٧ لنفرض رفع الثبوت الذهني لق",
+    }.items():
+        assert text_of(xml, ps[pid]).startswith(prefix), (pid, prefix)
+    changes, records = [], []
+    for pid, pairs in {**Q2_REFERENCE_FIXES, "7A8B0D2E": (Q2_WITHDRAWAL,)}.items():
+        p = ps[pid]
+        assert start < p.ordinal < end, pid
+        old = text_of(xml, p)
+        spans = []
+        for source, target in pairs:
+            if source not in old and old.count(target) == 1:
+                continue
+            assert old.count(source) == 1 and target not in old, (pid, source, old)
+            i = old.index(source)
+            spans.append((i, i + len(source), target))
+        if spans:
+            changes.extend(multi_span_changes(xml, p, spans))
+            new = old
+            for i, j, target in sorted(spans, reverse=True):
+                new = new[:i] + target + new[j:]
+            kind = "q2_exact_withdrawal" if pid == "7A8B0D2E" else "q2_verified_reference"
+            records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                            "kind": kind, "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -1934,6 +1990,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(obligation_records)
         revised,q1_records=patch_q1_references(revised)
         records.extend(q1_records)
+        revised,q2_records=patch_q2_references_and_withdrawal(revised)
+        records.extend(q2_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -1951,8 +2009,10 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records),
             'q1_verified_reference_paragraphs':len(q1_records),
+            'q2_verified_reference_paragraphs':sum(x['kind']=='q2_verified_reference' for x in q2_records),
+            'q2_exact_withdrawal':any(x['kind']=='q2_exact_withdrawal' for x in q2_records),
             'canonical_intro_note_18':note18_audit,
             'canonical_intro_note_19':note19_audit,
             'exact_q28_t5_header':t5_audit,
