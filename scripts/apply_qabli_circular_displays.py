@@ -25,29 +25,50 @@ def header(el):
 def table_values(el):
     return [[ ''.join(t.text or '' for t in cell.iter(W+'t')).strip()
               for cell in row.findall(W+'tc')] for row in el.findall(W+'tr')]
+def tables(body):
+    found={}
+    for node in body.findall(W+'tbl'):
+        dp=next(node.iter(P+'docPr'),None)
+        m=fullmatch(r'رسم الجدول ([12])(?: إصدار [٠-٩]+)?',dp.get('name','')) if dp is not None else None
+        if m:
+            i=int(m[1])
+            assert i not in found and len(list(node.iter(C+'chart')))==1
+            found[i]=node
+    return found
+
+def chart_parts(i):
+    return (f'word/charts/qabli-zero-{i}.xml',f'word/charts/_rels/qabli-zero-{i}.xml.rels',f'word/embeddings/qabli-zero-{i}.xlsx')
+
 def install(src,dst,asset):
     with ZipFile(src) as z, ZipFile(asset) as a:
         root=E.fromstring(z.read(DOC)); body=root.find(W+'body')
         rels=E.fromstring(z.read(RELS)); types=E.fromstring(z.read(TYPES))
-        wrappers={}
-        for node in body.findall(W+'tbl'):
-            dp=next(node.iter(P+'docPr'),None)
-            if dp is not None and dp.get('name','').startswith('رسم الجدول '):
-                wrappers[dp.get('name')]=node
-        if wrappers:
-            assert set(wrappers)=={'رسم الجدول 1','رسم الجدول 2'}
-            assert all(len(list(x.iter(C+'chart')))==1 for x in wrappers.values())
-            dst.write_bytes(src.read_bytes())
-            return
+        wrappers=tables(body)
+        assert not wrappers or set(wrappers)=={1,2}
+        changed_parts={}
         nextid=max(int(n.get('id')) for n in root.iter(P+'docPr'))+1
         nextrel=max(int(x.get('Id')[3:]) for x in rels if fullmatch(r'rId\d+',x.get('Id','')))+1
         extra={}
         for key,(before,after,i) in SCOPE.items():
+            frame=E.fromstring(a.read(f'frame{i}.xml'))
+            dp=next(frame.iter(P+'docPr'))
+            if wrappers:
+                old=wrappers[i]
+                prior=next(old.iter(P+'docPr'))
+                if prior.get('name')==dp.get('name') and all(z.read(n)==a.read(n) for n in chart_parts(i)):
+                    continue
+                assert (old.getprevious().get(A),old.getnext().get(A))==(before,after),key
+                dp.set('id',prior.get('id'))
+                keep_rid=next(old.iter(C+'chart')).get(R+'id')
+                assert any(x.get('Id')==keep_rid and x.get('Target')==f'charts/qabli-zero-{i}.xml' for x in rels)
+                next(frame.iter(C+'chart')).set(R+'id',keep_rid)
+                old.addprevious(frame);body.remove(old)
+                for n in chart_parts(i):
+                    if z.read(n)!=a.read(n):changed_parts[n]=a.read(n)
+                continue
             [original]=[t for t in body.findall(W+'tbl') if header(t)==key]
             assert (original.getprevious().get(A),original.getnext().get(A))==(before,after),key
             assert table_values(original)==table_values(E.fromstring(a.read(f'original{i}.xml'))),key
-            frame=E.fromstring(a.read(f'frame{i}.xml'))
-            dp=next(frame.iter(P+'docPr'))
             dp.set('id',str(nextid));nextid+=1
             rid=f'rId{nextrel}';nextrel+=1
             next(frame.iter(C+'chart')).set(R+'id',rid)
@@ -60,7 +81,12 @@ def install(src,dst,asset):
                 extra[n]=a.read(n)
             original.addprevious(frame)
             body.remove(original)
-        replacements={DOC:dump(root),RELS:dump(rels),TYPES:dump(types)}
+        if wrappers and not changed_parts:
+            dst.write_bytes(src.read_bytes())
+            return
+        replacements={DOC:dump(root),**changed_parts}
+        if not wrappers:
+            replacements.update({RELS:dump(rels),TYPES:dump(types)})
         with ZipFile(dst,'w',compression=ZIP_DEFLATED,compresslevel=6) as out:
             out.comment=z.comment
             for inf in z.infolist():
@@ -76,15 +102,11 @@ def install(src,dst,asset):
         # Reverting the two displays must recover every original body node,
         # including the exact proof text and formatting.
         r=E.fromstring(y.read(DOC))
-        for n in r.find(W+'body').findall(W+'tbl'):
-            dp=next(n.iter(P+'docPr'),None)
-            if dp is None or not dp.get('name','').startswith('رسم الجدول '):
-                continue
-            i=int(dp.get('name').split()[-1])
+        source_root=E.fromstring(x.read(DOC))
+        for i,n in tables(r.find(W+'body')).items():
             key=next(key for key,(_,_,j) in SCOPE.items() if i==j)
-            source_root=E.fromstring(x.read(DOC))
-            [original]=[t for t in source_root.find(W+'body').findall(W+'tbl') if header(t)==key]
-            n.addprevious(original);n.getparent().remove(n)
+            [original]=[wrappers[i]] if wrappers else [t for t in source_root.find(W+'body').findall(W+'tbl') if header(t)==key]
+            n.addprevious(deepcopy(original));n.getparent().remove(n)
         assert dump(r)==dump(E.fromstring(x.read(DOC)))
     print('Verified two native Word charts and exact preservation of all surrounding original proof content and formatting.')
 if __name__=='__main__':
