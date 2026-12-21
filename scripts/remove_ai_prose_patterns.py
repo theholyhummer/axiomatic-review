@@ -1914,6 +1914,45 @@ def patch_q3_roles_and_slots(xml, reference_records):
     return xml, records
 
 
+
+def patch_q4_foundations(xml):
+    data = json.loads((ROOT / "review/q4-foundation-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("04D21B42", "62B26A66"))
+    claim = ps[data["immutable_claim"]]
+    assert text_of(xml, claim) == data["immutable_text"] and start < claim.ordinal < end
+    changes, records = [], []
+    references = {
+        "59C58DD6": ("التعريف 5", "التعريف ٦"),
+        "0ADF433B": ("التعريف 8", "التعريف ٩"),
+        "3222F05F": ("التعريف 10", "التعريف ١١"),
+        "016C405C": ("التعريف 13", "التعريف ١٤"),
+    }
+    for pid, row in data["changed"].items():
+        p = ps[pid]
+        assert start < p.ordinal < end and pid != claim.para_id, pid
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        if pid in references:
+            source, target = references[pid]
+            assert old.count(source) == 1 and old.replace(source, target) == new, pid
+            i = old.index(source)
+            spans = [(i, i + len(source), target)]
+        else:
+            i = 3 if pid == "3DAA0116" else 0
+            assert not i or old[:i] == new[:i] == "33 ", pid
+            spans = [(i, len(old), new[i:])]
+        changes.extend(multi_span_changes(xml, p, spans))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q4_verified_reference" if pid in references else "q4_foundation",
+                        "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2065,6 +2104,8 @@ def patch(src:Path,dst:Path,report:Path):
         revised,q3_role_records=patch_q3_roles_and_slots(revised,q3_records)
         records.extend(q3_records)
         records.extend(q3_role_records)
+        revised,q4_records=patch_q4_foundations(revised)
+        records.extend(q4_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2082,7 +2123,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records),
+            'q4_foundation_paragraphs':len(q4_records),
             'q3_role_and_slot_paragraphs':len(q3_role_records),
             'q3_reviewed_paragraphs':len(q3_records),
             'q1_verified_reference_paragraphs':len(q1_records),
