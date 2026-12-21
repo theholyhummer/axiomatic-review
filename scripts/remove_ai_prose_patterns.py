@@ -2075,6 +2075,29 @@ def patch_q5_closure(xml):
     return xml, records
 
 
+
+def patch_q6_canonical_foundations(xml):
+    d = json.loads((ROOT / "review/q6-canonical-foundations-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    claim, end = (ps[k] for k in (d["immutable_claim"], "6CB4018B"))
+    assert ps["664C52E6"].ordinal < claim.ordinal < end.ordinal
+    assert text_of(xml, claim) == d["immutable_text"]
+    changes, records = [], []
+    for pid, row in d["changed"].items():
+        p = ps[pid]
+        assert claim.ordinal < p.ordinal < end.ordinal
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        changes.extend(multi_span_changes(xml, p, [(0, len(old), new)]))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q6_canonical_foundations", "old": old, "new": new})
+    for a, b, new in sorted(changes, reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2234,6 +2257,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q5_records)
         revised,q5_closure_records=patch_q5_closure(revised)
         records.extend(q5_closure_records)
+        revised,q6_canonical_records=patch_q6_canonical_foundations(revised)
+        records.extend(q6_canonical_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2251,7 +2276,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records),
+            'q6_canonical_foundation_paragraphs':len(q6_canonical_records),
             'q5_constitutive_rank_paragraphs':len(q5_closure_records),
             'q5_operative_difference_paragraphs':len(q5_records),
             'q4_same_designation_and_predication_paragraphs':len(q4_closure_records),
