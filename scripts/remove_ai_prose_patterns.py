@@ -2768,7 +2768,10 @@ def patch(src:Path,dst:Path,report:Path):
                     assert old in (row["old"], row["new"]), (p.para_id, old)
                 if p.para_id in q8_explanation_rows:
                     row = q8_explanation_rows[p.para_id]
-                    assert old in (row["old"], row["new"]), (p.para_id, old)
+                    successor = q8_exhaustion_rows.get(p.para_id, row)
+                    # The publisher's canonical signal stage can already have
+                    # installed the exact successor before prose cleanup.
+                    assert old in (row["old"], row["new"], successor["new"]), (p.para_id, old)
                 if old != new:
                     assert len(p.runs)==1,(p.para_id,'proof explanation native text no longer single-run')
                     (a,b), = p.runs
