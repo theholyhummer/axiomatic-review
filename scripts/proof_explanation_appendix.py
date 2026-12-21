@@ -80,9 +80,9 @@ def proof_fence(b, archive=None):
     if archive is not None:same(archive.getnext() is tocs[0], 'appendix misplaced')
     return tocs[0]
 
-def verify_archive(root,path=REVIEW,strict=True,*,allow_legacy_q8=False):
+def verify_archive(root,path=REVIEW,strict=True,*,allow_legacy_q8=False,allow_legacy_q9=False):
     b=root.find(W+'body')
-    if local_wrappers(b):return verify_local(root,path,strict=strict,allow_legacy_q8=allow_legacy_q8)
+    if local_wrappers(b):return verify_local(root,path,strict=strict,allow_legacy_q8=allow_legacy_q8,allow_legacy_q9=allow_legacy_q9)
     archive=find_legacy(b)
     same(archive is not None,'proof explanation appendix missing')
     proof_fence(b,archive)
@@ -124,7 +124,7 @@ def strip_published_appendix(root,path=REVIEW):
     b=root.find(W+'body')
     archive=find_legacy(b); local=local_wrappers(b)
     if archive is None and not local:return False
-    verify_archive(root,path,strict=False,allow_legacy_q8=True)
+    verify_archive(root,path,strict=False,allow_legacy_q8=True,allow_legacy_q9=True)
     for s in ([archive] if archive is not None else local.values()):b.remove(s)
     cells=glossary(root,False)
     one_text(cells[ROW],OLD)
@@ -242,6 +242,12 @@ Q8_LAST='4AA362E1'
 Q8_END_SPACER='5D7AEB6D'
 Q9_HEADING='3F887828'
 Q9_PRELUDE=('76E70011','76E70012','76E70013')
+Q9_PACKET='77E90120'
+Q9_LAST='7B368409'
+Q10_HEADING='1F9F01CE'
+Q10_EDGE='6C1E0240'
+Q10_FIRST_NOTE='0DB0E199'
+Q10_OPENING=(Q10_FIRST_NOTE,'55CB60FB','0ADC3697','76E70021','76E70022','76E70023')
 
 def q8_prelude_fence(body,idx,path):
     # Only this typed prelude opens the next unit here. Ordinary clarification
@@ -262,6 +268,25 @@ def q8_prelude_fence(body,idx,path):
     same(window in (nodes,[*nodes[:2],wrapper,*nodes[2:]],[*nodes[:-1],wrapper,nodes[-1]]),
          'unexpected Q8–Q9 adjacency')
     return Q9_PRELUDE[0]
+
+def q9_prelude_fence(body,idx,path):
+    manifest=json.loads((path/'chapter-one-q2-q12-explanations.json').read_bytes())
+    note=[r for r in manifest['sections'] if r['id']==Q10_OPENING[3]]
+    same(len(note)==1 and note[0]['before']==Q10_HEADING and
+         note[0]['title']=='إشارة - توضيح' and len(note[0]['paras'])==2,
+         'unexpected Q10 clarification source')
+    keys=(Q9_LAST,)+Q10_OPENING+(Q10_EDGE,)
+    same(all(k in idx for k in keys),'missing Q9–Q10 transition')
+    nodes=[idx[k] for k in keys]
+    same(all(p.getparent() is body for p in nodes) and
+         tx(nodes[1])=='ملحوظة سابقة لقضية ١٠' and bool(tx(nodes[2])) and not tx(nodes[3]) and
+         tx(nodes[4])=='إشارة - توضيح' and all(tx(p) for p in nodes[5:7]) and
+         tx(nodes[-1]).startswith('القسم الثالث:'),'unexpected Q9–Q10 transition')
+    wrapper=local_wrappers(body).get(Q9_HEADING)
+    window=list(body)[body.index(nodes[0]):body.index(nodes[-1])+1]
+    same(window in (nodes,[nodes[0],wrapper,*nodes[1:]],[*nodes[:-1],wrapper,nodes[-1]]),
+         'unexpected Q9–Q10 adjacency')
+    return Q10_FIRST_NOTE
 
 def owner_plan(root,path):
     import re
@@ -289,6 +314,9 @@ def owner_plan(root,path):
         if r['id']==Q8_PACKET:
             same((n,start,fence)==(8,Q8_OWNER,Q9_HEADING),'unexpected Q8 endpoints')
             fence=q8_prelude_fence(b,idx,path)
+        if r['id']==Q9_PACKET:
+            same((n,start,fence)==(9,Q9_HEADING,Q10_EDGE),'unexpected Q9 endpoints')
+            fence=q9_prelude_fence(b,idx,path)
         same(tx(idx[start]).startswith('القضية '+str(n).translate(ARS)),('unexpected case heading',n,start))
         owners[r['id']]=(start,fence)
     for k,r in entries.items():
@@ -309,7 +337,7 @@ def owner_plan(root,path):
     same(len({v[0] for v in result.values()})==39 and len({b.index(v[1]) for v in result.values()})==39,'unexpected unit inventory')
     return b,entries,labels,result
 
-def verify_local(root,path=REVIEW,strict=True,*,allow_legacy_q8=False):
+def verify_local(root,path=REVIEW,strict=True,*,allow_legacy_q8=False,allow_legacy_q9=False):
     b,entries,labels,plan=owner_plan(root,path)
     wrappers=local_wrappers(b)
     same(find_legacy(b) is None,'legacy appendix remains')
@@ -328,8 +356,10 @@ def verify_local(root,path=REVIEW,strict=True,*,allow_legacy_q8=False):
             successor=s.getnext()
             legacy_q8=(allow_legacy_q8 and k==Q8_PACKET and owner==Q8_OWNER and
                        successor is not None and successor.get(A)==Q9_HEADING)
+            legacy_q9=(allow_legacy_q9 and k==Q9_PACKET and owner==Q9_HEADING and
+                       successor is not None and successor.get(A)==Q10_EDGE)
             same(k in entries and k not in seen and plan[k][0]==owner and
-                 (successor is plan[k][1] or legacy_q8) and tx(ps[i])==TITLE,
+                 (successor is plan[k][1] or legacy_q8 or legacy_q9) and tx(ps[i])==TITLE,
                  ('misplaced or duplicate explanation',k,owner))
             r=entries[k]; n=len(r['pids']); packet=ps[i:i+n+1];loc=packet[1]
             same(len(packet)==n+1 and loc.get(A)==f'{0x7BE90001+len(seen):08X}'
@@ -383,11 +413,15 @@ def publish(root,path=REVIEW):
         return False
     wrappers=local_wrappers(b)
     if wrappers:
-        q8=wrappers.get(Q8_OWNER)
-        if q8 is not None and (next_node:=q8.getnext()) is not None and next_node.get(A)==Q9_HEADING:
-            verify_local(root,path,allow_legacy_q8=True)
+        migrate=[]
+        for owner,packet,legacy_before in ((Q8_OWNER,Q8_PACKET,Q9_HEADING),(Q9_HEADING,Q9_PACKET,Q10_EDGE)):
+            wrapper=wrappers.get(owner)
+            if wrapper is not None and (next_node:=wrapper.getnext()) is not None and next_node.get(A)==legacy_before:
+                migrate.append((packet,wrapper))
+        if migrate:
+            verify_local(root,path,allow_legacy_q8=True,allow_legacy_q9=True)
             _,_,_,plan=owner_plan(root,path)
-            plan[Q8_PACKET][1].addprevious(q8)
+            for packet,wrapper in migrate:plan[packet][1].addprevious(wrapper)
             verify_local(root,path)
             return True
         verify_local(root,path)
