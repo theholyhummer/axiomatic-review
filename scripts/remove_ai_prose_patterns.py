@@ -2125,6 +2125,32 @@ def patch_q6_canonical_first_proof(xml):
     return xml, records
 
 
+
+def patch_q6_canonical_acquired_form(xml):
+    d = json.loads((ROOT / "review/q6-canonical-acquired-form-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[k].ordinal for k in ("1DC98E9D", "348F7D78"))
+    for pid, expected in d["locked"].items():
+        assert text_of(xml, ps[pid]) == expected, pid
+    patches, records = [], []
+    for pid, row in d["changed"].items():
+        p = ps[pid]
+        assert start < p.ordinal < end and pid not in d["locked"]
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        number = re.match(r"^[0-9٠-٩]+ ", old)
+        assert number and new.startswith(number[0]), pid
+        keep = number.end()
+        patches.extend(multi_span_changes(xml, p, [(keep, len(old), new[keep:])]))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q6_canonical_acquired_form", "old": old, "new": new})
+    for a, b, new in sorted(patches, reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2288,6 +2314,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q6_canonical_records)
         revised,q6_first_records=patch_q6_canonical_first_proof(revised)
         records.extend(q6_first_records)
+        revised,q6_form_records=patch_q6_canonical_acquired_form(revised)
+        records.extend(q6_form_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2305,7 +2333,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records)+len(q6_form_records),
+            'q6_canonical_acquired_form_paragraphs':len(q6_form_records),
             'q6_canonical_first_proof_paragraphs':len(q6_first_records),
             'q6_canonical_foundation_paragraphs':len(q6_canonical_records),
             'q5_constitutive_rank_paragraphs':len(q5_closure_records),
