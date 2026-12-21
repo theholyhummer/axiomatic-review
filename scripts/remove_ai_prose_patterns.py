@@ -2785,6 +2785,37 @@ def patch_q10_opening_references(xml):
     return xml, reports
 
 
+def patch_q10_intentional_terms(xml):
+    """Fix distinguishing respect and the scope of intentional determination."""
+    data = json.loads((ROOT / "review/q10-intentional-terms-review.json").read_text(encoding="utf-8"))
+    rows = data["changed"]
+    assert set(rows) == {"37AE559F", "361777C0", "3D59C310", "379D0D23"}
+    assert set(data["locked"]) == {"1F9F01CE", "3214F156", "687B3E3E", "0388DDA4"}
+    ps = all_paragraphs(xml)
+    start = ps["1F9F01CE"].ordinal
+    assert all(start < ps[key].ordinal < ps["42462640"].ordinal for key in rows)
+    for key, value in (data["locked"] | data["evidence"]).items():
+        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+    edits, reports = [], []
+    for key, row in rows.items():
+        old, new = row["old"], row["new"]
+        spans = row["spans"]
+        rebuilt = old
+        for lo, hi, patch in reversed(spans):
+            rebuilt = rebuilt[:lo] + patch + rebuilt[hi:]
+        assert rebuilt == new and old != new, key
+        cur = text_of(xml, ps[key])
+        if cur == new:
+            continue
+        assert cur == old, (key, cur)
+        edits.extend(multi_span_changes(xml, ps[key], spans))
+        reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
+                        "kind":"q10_intentional_term", "old":old, "new":new})
+    for a, b, patch in sorted(edits, reverse=True):
+        xml = xml[:a] + patch + xml[b:]
+    return xml, reports
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3085,6 +3116,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q9_qabli5_scoped_objections)
         revised,q10_opening_references=patch_q10_opening_references(revised)
         records.extend(q10_opening_references)
+        revised,q10_intentional_terms=patch_q10_intentional_terms(revised)
+        records.extend(q10_intentional_terms)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3110,6 +3143,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q9_qabli1_scoped_reply_paragraphs':len(q9_qabli1_scoped_replies),
             'q9_qabli5_scoped_objection_paragraphs':len(q9_qabli5_scoped_objections),
             'q10_opening_reference_paragraphs':len(q10_opening_references),
+            'q10_intentional_term_paragraphs':len(q10_intentional_terms),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
