@@ -1,0 +1,94 @@
+{
+  "baseline": "dfc7328021df39fb49ffacbdaa175866bdb3060e",
+  "anchor": "76E00063",
+  "scope": "Second and last prose paragraph of the ordinary clarification at 76E00061 after Preliminary Six, before Chapter One.",
+  "before": "تقديم القبليات على الباب الأول تابع لوظيفتها في الصناعة والاستناد. الباب الأول يبدأ بالأحكام والموضوعات التي تقع عليها الصناعة ابتداء من الظهور والحكم. مشكلة الشرط التي عرضتها المقدمة تعود هنا إلى ما يتقوم به الحكم قبل إثبات المحمول على متعلقه.",
+  "after": "في مقدّمة الكتاب كان النظر في المعيار الذي يُحتجّ به للحكم. وأوّل الباب الآتي يبحث في الحكم من جهة قوامه؛ فعند إسناد المحمول إلى شيءٍ يكون لذلك الشيء ظهورٌ في رتبة الإدراك يصحّ معه توجّه الإسناد إليه (القضيّة ٠). وسبقُ الظهور من جهة التوقّف في نفس الحكم، وأمّا صدقُ الإسناد فله مأخذه في القضيّة المعيّنة.",
+  "sources": [
+    "07AB9E46",
+    "6C1E0202",
+    "6C1E0203",
+    "6C1E0204",
+    "04212317",
+    "636271A4"
+  ],
+  "interpretation": "The introduction considers warrant for invoking a criterion; Proposition Zero concerns the rank of appearance as a condition for predicating of a subject. Neither temporal anteriority nor truth from conceivability is inferred.",
+  "semantic_checks": "Independent entry-point comparison of the two source plans on the prior native fixture found exact delta at 76E00063. Current published Word: exact local paragraph delta with byte-exact inverse, all other ZIP parts equal, all native footnotes and proof-explanation placements unchanged. Canonical visual/layout checks required before reporting publication.",
+  "scores_are_diagnostic_only": true,
+  "models": [
+    {
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "local_untruncated": true,
+      "records": [
+        {
+          "anchor": "76E00062",
+          "phase": "published-context",
+          "tokens": 144,
+          "sha256": "660eae75e85aa63800f6fc692d7b6aef7d355ad0f0839e935ef60919ab700dfd",
+          "probabilities": [
+            0.967435359954834,
+            0.032564666122198105
+          ]
+        },
+        {
+          "anchor": "76E00063",
+          "phase": "published",
+          "tokens": 64,
+          "sha256": "7330755d12b38260a95fd4e3fc4954c51e27fc2392d96382690681ab6cdb9a6c",
+          "probabilities": [
+            9.006017353385687e-05,
+            0.9999098777770996
+          ]
+        },
+        {
+          "anchor": "76E00063",
+          "phase": "candidate",
+          "tokens": 117,
+          "sha256": "39259b999e04e07730c4c41a32ffc2ba8c36dad1f07df8064e7495a400f7615b",
+          "probabilities": [
+            0.9966760873794556,
+            0.003323966171592474
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "local_untruncated": true,
+      "records": [
+        {
+          "anchor": "76E00062",
+          "phase": "published-context",
+          "tokens": 86,
+          "sha256": "660eae75e85aa63800f6fc692d7b6aef7d355ad0f0839e935ef60919ab700dfd",
+          "probabilities": [
+            0.2867957353591919,
+            0.7132042646408081
+          ]
+        },
+        {
+          "anchor": "76E00063",
+          "phase": "published",
+          "tokens": 53,
+          "sha256": "7330755d12b38260a95fd4e3fc4954c51e27fc2392d96382690681ab6cdb9a6c",
+          "probabilities": [
+            0.07628323882818222,
+            0.9237167239189148
+          ]
+        },
+        {
+          "anchor": "76E00063",
+          "phase": "candidate",
+          "tokens": 67,
+          "sha256": "39259b999e04e07730c4c41a32ffc2ba8c36dad1f07df8064e7495a400f7615b",
+          "probabilities": [
+            0.316405326128006,
+            0.6835947036743164
+          ]
+        }
+      ]
+    }
+  ]
+}
