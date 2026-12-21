@@ -73,6 +73,81 @@ ANY_LABEL_RE=re.compile(
     rf"(?:صفر|ال[اأ]?ول[ىي]?|الثاني(?:ة|ه)?|الثالث(?:ة|ه)?|الرابع(?:ة|ه)?|الخامس(?:ة|ه)?|السادس(?:ة|ه)?){DIAC})"
 )
 
+# Audited by target identity in Proposition 0.  These printed references
+# survived global renumbering; a blanket numerical shift would redirect them.
+# Apply after legacy graph resolution, including on already-numbered inputs.
+Q0_CITATIONS = {
+    "6CE94BEE": (("التعريف 13،", "التعريف ١٤،"),),
+    "669E52E7": (("التعريف 8،", "التعريف ٩،"),),
+    "34F0A001": (("التعريف 8 الخطوة", "التعريف ٩، الخطوة"),),
+    "52AE93AB": (("التعريف 8،", "التعريف ٩،"),),
+    "0E63E0F7": (("التعريف 9، 4 و7", "التعريف ١٠، 4 و7"), ("التعريف 8،", "التعريف ٩،")),
+    "7192C939": (("التعريف 8،", "التعريف ٩،"),),
+    "273E8FE9": (("التعريف 9، 4 و7", "التعريف ١٠، 4 و7"), ("التعريف 8،", "التعريف ٩،")),
+    "210FA2AD": (("التعريف 8 هنا", "التعريف ٩ هنا"),),
+    "43350089": (("التعريف 5)", "التعريف ٦)"),),
+    "09C59DA3": (("التعريف 5 يثبت", "التعريف ٦ يثبت"),),
+    "636271A4": (("التعريف 9،", "التعريف ١٠،"),),
+    "4728ED6E": (("التعريف 9،", "التعريف ١٠،"),),
+    "290F3236": (("التعريف 9،", "التعريف ١٠،"),),
+    "4B30C489": (("التعريف 9،", "التعريف ١٠،"),),
+    "2ACFE80D": (("التعريف 7.", "التعريف ٨."),),
+    "62DF5E4E": (("وقد ثبت في التعريف 12 وت3* التابع له", "التعريف ١٣* في التقدم الرتبي، ت٣* من التمهيد، والخطوتان ٦ و٨"),),
+    "28BA0F0A": (("التعريف 12 ت0 وت3*، والخطوات 2 إلى 8 من برهانه", "التعريف ١٣* في التقدم الرتبي، ت٠* وت٣* من التمهيد، والخطوات ٢ إلى ٨ من البرهان"),),
+    "312CDDAD": (("الخطوة 18، التعريف 12، الخطوة 8", "الخطوة ١٨ هنا؛ والتعريف ١٣* في التقدم الرتبي، الخطوة ٨"),),
+    "0E4FA8E9": (("التعريف 12، 6 و8؛ و18 هنا", "التعريف ١٣* في التقدم الرتبي، الخطوتان ٦ و٨؛ والخطوة ١٨ هنا"),),
+    "233ADB20": (("القضية ناقص 1، الخطوات 7 إلى 9", "القضية ١، الخطوات ٧ إلى ٩"),),
+    "76E00072": (("المبرهن في القضية ناقص ٢.", "المبرهن في القضية ٠."),),
+}
+Q0_DESTINATIONS = {
+    "2BAF6E24": "القضية ٠", "04212317": "الظهور سابق رتبة على الحكم",
+    "463A885C": "القضية ١", "77FCF7F8": "تعريف ٦",
+    "063675FD": "تعريف ٨: الكلي", "5D602B1F": "تعريف ٩:",
+    "6049CE81": "تعريف ١٠:", "09A21523": "تعريف ١٣* التقدم الرتبي",
+    "5FD2B7A4": "تعريف ١٤ ",
+}
+
+
+def correct_q0_citations(xml):
+    from remove_ai_prose_patterns import all_paragraphs, multi_span_changes, text_of
+
+    paragraphs = all_paragraphs(xml)
+    for pid, prefix in Q0_DESTINATIONS.items():
+        assert text_of(xml, paragraphs[pid]).startswith(prefix), (pid, prefix)
+    start, end = (paragraphs[k].ordinal for k in ("2BAF6E24", "463A885C"))
+    changes, report = [], []
+    for pid, pairs in Q0_CITATIONS.items():
+        para = paragraphs[pid]
+        assert start < para.ordinal < end, pid
+        current = text_of(xml, para)
+        spans = []
+        for old, new in pairs:
+            hits = current.count(old)
+            if hits == 0 and current.count(new) == 1:
+                continue
+            assert hits == 1 and new not in current, (pid, old, current)
+            i = current.index(old)
+            spans.append((i, i + len(old), new))
+            report.append({"para_id": pid, "old": old, "new": new})
+        changes.extend(multi_span_changes(xml, para, spans))
+    for a, b, replacement in sorted(changes, reverse=True):
+        xml = xml[:a] + replacement + xml[b:]
+    return xml, report
+
+
+def copy_with_q0_citations(srcpath, dstpath):
+    with ZipFile(srcpath) as src:
+        xml, report = correct_q0_citations(src.read(DOC))
+        if report:
+            with ZipFile(dstpath, "w") as dst:
+                dst.comment = src.comment
+                for member in src.infolist():
+                    dst.writestr(copy(member), xml if member.filename == DOC else src.read(member.filename))
+        else:
+            shutil.copyfile(srcpath, dstpath)
+    return report
+
+
 def load_jsonl(path):
     with Path(path).open(encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
@@ -324,13 +399,14 @@ def main():
           "stable_anchor_notes":{"77A20001":"inserted preliminary becomes 0","76E30000":"transition preliminary becomes 4"},
         }
         args.output.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(args.input,args.output)
+        q0_edits = copy_with_q0_citations(args.input, args.output)
         report={
-          "status":"already_canonical",
+          "status":"applied" if q0_edits else "already_canonical",
+          "q0_citation_edits":q0_edits,
           "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
           "output_sha256":hashlib.sha256(args.output.read_bytes()).hexdigest(),
-          "paragraph_edits":0,
-          "replacement_operations":0,
+          "paragraph_edits":len({r["para_id"] for r in q0_edits}),
+          "replacement_operations":len(q0_edits),
           "major_series_counts":expected_counts,
           "local_numbered_proof_steps_changed":0,
           "mapping":mapping,
@@ -777,6 +853,8 @@ def main():
             out.comment=src.comment
             for info in src.infolist():
                 data=E.tostring(roots[info.filename],encoding="UTF-8",xml_declaration=True,standalone=True) if info.filename in roots else src.read(info.filename)
+                if info.filename == DOC:
+                    data, q0_edits = correct_q0_citations(data)
                 out.writestr(copy(info),data)
     with ZipFile(args.output) as z:
         assert z.testzip() is None
@@ -814,8 +892,9 @@ def main():
       "status":"applied",
       "input_sha256":hashlib.sha256(args.input.read_bytes()).hexdigest(),
       "output_sha256":hashlib.sha256(args.output.read_bytes()).hexdigest(),
-      "paragraph_edits":len(clean),
-      "replacement_operations":sum(len(v) for v in clean.values()),
+      "q0_citation_edits":q0_edits,
+      "paragraph_edits":len(set(k[1] for k in clean) | {current_by_pid[r["para_id"]]["id"] for r in q0_edits}),
+      "replacement_operations":sum(len(v) for v in clean.values())+len(q0_edits),
       "major_series_counts":expected_counts,
       "local_numbered_proof_steps_changed":0,
       "edit_manifest":edit_manifest,
