@@ -2828,7 +2828,13 @@ def patch_q10_local_reference_witness(xml):
     assert ps["071D1274"].ordinal < ps["6196D8B9"].ordinal < ps["73050A72"].ordinal
     assert "(خطوة، ١١، ت٨)" in data["evidence"]["0DE01DCE"]
     for key, value in (data["locked"] | data["evidence"]).items():
-        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+        actual = text_of(xml, ps[key])
+        replay = None
+        if key == "6D0D3F92":
+            pair = json.loads((ROOT / "review/q10-criterion-foundation-review.json").read_text(encoding="utf-8"))["changed"][key]
+            assert pair["old"] == value and pair["new"] != value
+            replay = pair["new"]
+        assert actual == value or (replay is not None and actual == replay), ("Q10 claim or source drift", key)
     edits, reports = [], []
     for key, row in rows.items():
         old, new = row["old"], row["new"]
@@ -2843,6 +2849,38 @@ def patch_q10_local_reference_witness(xml):
         edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
         reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
                         "kind":"q10_local_reference_witness", "old":old, "new":new})
+    for a, b, patch in sorted(edits, reverse=True):
+        xml = xml[:a] + patch + xml[b:]
+    return xml, reports
+
+
+def patch_q10_criterion_foundation(xml):
+    """Repair criterion failure and sync the exact owned proof explanation."""
+    data = json.loads((ROOT / "review/q10-criterion-foundation-review.json").read_text(encoding="utf-8"))
+    rows = data["changed"]
+    assert set(rows) == {"6D0D3F92", "6E8F18E1", "77E90204", "77E90205"}
+    assert set(data["locked"]) == {"1F9F01CE", "3214F156", "687B3E3E", "0388DDA4", "0F0A7A63", "071D1274"}
+    ps = all_paragraphs(xml)
+    start = ps["1F9F01CE"].ordinal
+    assert start < ps["6D0D3F92"].ordinal < ps["6E8F18E1"].ordinal < ps["42462640"].ordinal
+    plan = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][0]
+    assert plan["number"] == 10
+    assert plan["paras"][3:5] == [rows[key]["new"] for key in ("77E90204", "77E90205")]
+    assert ps["071D1274"].ordinal < ps["77E90204"].ordinal < ps["77E90205"].ordinal < ps["5CAADBD4"].ordinal
+    for key, value in (data["locked"] | data["evidence"]).items():
+        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+    edits, reports = [], []
+    for key, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, key
+        cur = text_of(xml, ps[key])
+        if cur == new:
+            continue
+        assert cur == old, (key, cur)
+        edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
+        reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
+                        "kind":"q10_criterion_foundation", "old":old, "new":new})
     for a, b, patch in sorted(edits, reverse=True):
         xml = xml[:a] + patch + xml[b:]
     return xml, reports
@@ -3152,6 +3190,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_intentional_terms)
         revised,q10_local_reference_witness=patch_q10_local_reference_witness(revised)
         records.extend(q10_local_reference_witness)
+        revised,q10_criterion_foundation=patch_q10_criterion_foundation(revised)
+        records.extend(q10_criterion_foundation)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3179,6 +3219,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_opening_reference_paragraphs':len(q10_opening_references),
             'q10_intentional_term_paragraphs':len(q10_intentional_terms),
             'q10_local_reference_witness_paragraphs':len(q10_local_reference_witness),
+            'q10_criterion_foundation_paragraphs':len(q10_criterion_foundation),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
