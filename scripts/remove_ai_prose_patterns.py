@@ -1725,6 +1725,70 @@ REVIEWED_NATIVE_RUNS.update(load_ordered_qabli_one_review(
 ))
 
 
+# Exact inherited print references in Proposition One. Resolve by the
+# referenced declaration/objection, never by a chapter-wide numeric shift.
+Q1_REFERENCE_FIXES = {
+    "5479312A": (("التعريف 13 الخطوات", "التعريف ١٤، الخطوات"),),
+    "23E5DA1C": (("التعريف 13)", "التعريف ١٤، الخطوة ٧)"),),
+    "43ED28F5": (("في التعريف 12 والخطوة 8 من برهانها ت12", "التعريف ١٣* في التقدم الرتبي، الخطوة ٨"),),
+    "7C490F19": (("التعريف 8،", "التعريف ٩،"), ("م3 من القضية ناقص 2", "م3 من القضية ٠")),
+    "23F6C0AF": (("التعريف 8)", "التعريف ٩)"),),
+    "6A532112": (("القضية ناقص 2،", "القضية ٠،"),),
+    "3AD46143": (("التعريف 8،", "التعريف ٩،"),),
+    "30E4F28D": (("التعريف 12 ت3 والخطوة 8", "التعريف ١٣* في التقدم الرتبي، ت٣* من التمهيد، والخطوة ٨ من البرهان"),),
+    "5A39E057": (("التعريف 12 ت3 والخطوات 2 إلى 8", "التعريف ١٣* في التقدم الرتبي، ت٣* من التمهيد، والخطوات ٢ إلى ٨ من البرهان"),),
+    "63ED62F1": (("التعريف 8،", "التعريف ٩،"),),
+    "04BE7BD5": (("التعريف 12، 8", "التعريف ١٣* في التقدم الرتبي، الخطوة ٨"),),
+    "1AA14B89": (("التعريف 12، 8", "التعريف ١٣* في التقدم الرتبي، الخطوة ٨"),),
+    "0E268593": (("القضية ناقص 2 ت4", "القضية ٠، ت4"),),
+    "212BA490": (("اعتراض ج في ناقص 2", "اعتراض ج في القضية ٠"),),
+    "308B7780": (("اعتراض هـ في ناقص 2", "اعتراض هـ في القضية ٠"),),
+    "105A1F8B": (("القضية ناقص 2", "القضية ٠"),),
+    "6C78E173": (("اعتراض ق من ناقص 2", "اعتراض ق من القضية ٠"),),
+    "746DDD54": (("اعتراض ت من ناقص 2", "اعتراض ت من القضية ٠"),),
+    "71C7ACF1": (("التعريف 8،", "التعريف ٩،"),),
+    "71AC6C11": (("التعريف 10،", "التعريف ١١،"),),
+    "713FF841": (("التعريف 8،", "التعريف ٩،"),),
+    "0EAB61EA": (("التعريف 8)", "التعريف ٩)"),),
+}
+
+
+def patch_q1_references(xml):
+    ps = all_paragraphs(xml)
+    start, end = (ps[pid].ordinal for pid in ("463A885C", "4AFFBD32"))
+    for pid, prefix in {
+        "52AE93AB": "ت4: ما عليه الحكم متعلّق تقريره",
+        "669E52E7": "م3 تقرير الحكم المنجَز",
+        "5D602B1F": "تعريف ٩:",
+        "3333087F": "الهوهوية كون الشيء عين نفسه.",
+        "09A21523": "تعريف ١٣* التقدم الرتبي",
+        "5FD2B7A4": "تعريف ١٤ ",
+    }.items():
+        assert text_of(xml, ps[pid]).startswith(prefix), (pid, prefix)
+    changes, records = [], []
+    for pid, pairs in Q1_REFERENCE_FIXES.items():
+        p = ps[pid]
+        assert start < p.ordinal < end, pid
+        old = text_of(xml, p)
+        spans = []
+        for source, target in pairs:
+            if source not in old and old.count(target) == 1:
+                continue
+            assert old.count(source) == 1 and target not in old, (pid, source, old)
+            i = old.index(source)
+            spans.append((i, i + len(source), target))
+        if spans:
+            changes.extend(multi_span_changes(xml, p, spans))
+            new = old
+            for i, j, target in sorted(spans, reverse=True):
+                new = new[:i] + target + new[j:]
+            records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                            "kind": "q1_verified_reference", "old": old, "new": new})
+    for i, j, new in sorted(changes, reverse=True):
+        xml = xml[:i] + new + xml[j:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -1868,6 +1932,8 @@ def patch(src:Path,dst:Path,report:Path):
         if {row['para_id'] for row in obligation_records} & {row['para_id'] for row in records}:
             raise ValueError("obligation edits overlap another prose writer")
         records.extend(obligation_records)
+        revised,q1_records=patch_q1_references(revised)
+        records.extend(q1_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -1885,7 +1951,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records),
+            'q1_verified_reference_paragraphs':len(q1_records),
             'canonical_intro_note_18':note18_audit,
             'canonical_intro_note_19':note19_audit,
             'exact_q28_t5_header':t5_audit,
