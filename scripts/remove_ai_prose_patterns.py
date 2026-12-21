@@ -2458,7 +2458,24 @@ def patch_q7_canonical_closure(xml):
     start, end, proof_note = (ps[k].ordinal for k in ("724C18F4", "51AFE713", "77E900E0"))
     steps, replies, notice = set(d["proof_steps"]), d["replies"], set(d["notice"])
     assert notice == {"310CE104"}
+    # The publisher runs this pass after inserting plain proof signals and
+    # before the appendix publisher localizes them. The independent prose
+    # check instead starts with the already localized Word. Verify both
+    # exact representations without changing the signal heading or locator.
+    from proof_explanation_appendix import OLD, TITLE
+    heading, locator = "77E900E0", "7BE90091"
+    title = text_of(xml, ps[heading])
+    assert d["locked"][heading] == TITLE and title in (OLD, TITLE), heading
+    assert (locator in ps) == (title == TITLE), locator
+    signal = tuple(d["explanation_paragraphs"])
+    assert signal == tuple(f"{0x77E900E1 + j:08X}" for j in range(6))
+    expected_block = ((heading, locator) if title == TITLE else (heading,)) + signal
+    assert [ps[k].ordinal for k in expected_block] == list(range(proof_note, proof_note + len(expected_block))), heading
+    for pid in signal:
+        assert text_of(xml, ps[pid]) == d["changed"][pid]["new"], pid
     for pid, expected in (d["locked"] | d["locked_reviewed_middle"]).items():
+        if pid == heading or (pid == locator and title == OLD):
+            continue
         assert text_of(xml, ps[pid]) == expected, pid
     patches, records = [], []
     for pid, row in d["changed"].items():
