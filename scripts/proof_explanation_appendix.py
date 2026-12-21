@@ -80,9 +80,9 @@ def proof_fence(b, archive=None):
     if archive is not None:same(archive.getnext() is tocs[0], 'appendix misplaced')
     return tocs[0]
 
-def verify_archive(root,path=REVIEW,strict=True):
+def verify_archive(root,path=REVIEW,strict=True,*,allow_legacy_q8=False):
     b=root.find(W+'body')
-    if local_wrappers(b):return verify_local(root,path,strict=strict)
+    if local_wrappers(b):return verify_local(root,path,strict=strict,allow_legacy_q8=allow_legacy_q8)
     archive=find_legacy(b)
     same(archive is not None,'proof explanation appendix missing')
     proof_fence(b,archive)
@@ -124,7 +124,7 @@ def strip_published_appendix(root,path=REVIEW):
     b=root.find(W+'body')
     archive=find_legacy(b); local=local_wrappers(b)
     if archive is None and not local:return False
-    verify_archive(root,path,strict=False)
+    verify_archive(root,path,strict=False,allow_legacy_q8=True)
     for s in ([archive] if archive is not None else local.values()):b.remove(s)
     cells=glossary(root,False)
     one_text(cells[ROW],OLD)
@@ -236,6 +236,33 @@ def find_contents(b):
 def published_description(b):
     return LOCAL_DESCRIPTION if local_wrappers(b) else DESCRIPTION
 
+Q8_OWNER='51048D67'
+Q8_PACKET='77E90100'
+Q8_LAST='4AA362E1'
+Q8_END_SPACER='5D7AEB6D'
+Q9_HEADING='3F887828'
+Q9_PRELUDE=('76E70011','76E70012','76E70013')
+
+def q8_prelude_fence(body,idx,path):
+    # Only this typed prelude opens the next unit here. Ordinary clarification
+    # notes are not next-unit fences.
+    manifest=json.loads((path/'chapter-one-q2-q12-explanations.json').read_bytes())
+    prelude=[s for s in manifest['sections'] if s['id']==Q9_PRELUDE[0]]
+    same(len(prelude)==1 and prelude[0]['before']==Q9_HEADING and
+         prelude[0]['title']=='تمهيد' and len(prelude[0]['paras'])==2,
+         'unexpected Q9 prelude source')
+    keys=(Q8_LAST,Q8_END_SPACER)+Q9_PRELUDE+(Q9_HEADING,)
+    same(all(k in idx for k in keys),'missing Q8–Q9 transition')
+    nodes=[idx[k] for k in keys]
+    same(all(p.getparent() is body for p in nodes) and not tx(nodes[1]) and
+         tx(nodes[2])=='تمهيد' and all(tx(p) for p in nodes[3:5]) and
+         tx(nodes[-1]).startswith('القضية ٩'),'unexpected Q8–Q9 transition')
+    wrapper=local_wrappers(body).get(Q8_OWNER)
+    window=list(body)[body.index(nodes[0]):body.index(nodes[-1])+1]
+    same(window in (nodes,[*nodes[:2],wrapper,*nodes[2:]],[*nodes[:-1],wrapper,nodes[-1]]),
+         'unexpected Q8–Q9 adjacency')
+    return Q9_PRELUDE[0]
+
 def owner_plan(root,path):
     import re
     from apply_proposition_proof_signals import section_starts
@@ -259,6 +286,9 @@ def owner_plan(root,path):
     for n,r in enumerate(prows):
         start='2BAF6E24' if n==0 else prows[n-1]['before']
         fence=starts.get(r['before'],r['before'])
+        if r['id']==Q8_PACKET:
+            same((n,start,fence)==(8,Q8_OWNER,Q9_HEADING),'unexpected Q8 endpoints')
+            fence=q8_prelude_fence(b,idx,path)
         same(tx(idx[start]).startswith('القضية '+str(n).translate(ARS)),('unexpected case heading',n,start))
         owners[r['id']]=(start,fence)
     for k,r in entries.items():
@@ -279,7 +309,7 @@ def owner_plan(root,path):
     same(len({v[0] for v in result.values()})==39 and len({b.index(v[1]) for v in result.values()})==39,'unexpected unit inventory')
     return b,entries,labels,result
 
-def verify_local(root,path=REVIEW,strict=True):
+def verify_local(root,path=REVIEW,strict=True,*,allow_legacy_q8=False):
     b,entries,labels,plan=owner_plan(root,path)
     wrappers=local_wrappers(b)
     same(find_legacy(b) is None,'legacy appendix remains')
@@ -295,7 +325,11 @@ def verify_local(root,path=REVIEW,strict=True):
         same(ps and all(p.tag==W+'p' for p in ps),('nonparagraph in note wrapper',owner))
         while i<len(ps):
             k=ps[i].get(A)
-            same(k in entries and k not in seen and plan[k][0]==owner and s.getnext() is plan[k][1] and tx(ps[i])==TITLE,
+            successor=s.getnext()
+            legacy_q8=(allow_legacy_q8 and k==Q8_PACKET and owner==Q8_OWNER and
+                       successor is not None and successor.get(A)==Q9_HEADING)
+            same(k in entries and k not in seen and plan[k][0]==owner and
+                 (successor is plan[k][1] or legacy_q8) and tx(ps[i])==TITLE,
                  ('misplaced or duplicate explanation',k,owner))
             r=entries[k]; n=len(r['pids']); packet=ps[i:i+n+1];loc=packet[1]
             same(len(packet)==n+1 and loc.get(A)==f'{0x7BE90001+len(seen):08X}'
@@ -347,7 +381,15 @@ def publish(root,path=REVIEW):
     b=root.find(W+'body')
     if not (path/'proof-explanation-appendix-index.json').exists():
         return False
-    if local_wrappers(b):
+    wrappers=local_wrappers(b)
+    if wrappers:
+        q8=wrappers.get(Q8_OWNER)
+        if q8 is not None and (next_node:=q8.getnext()) is not None and next_node.get(A)==Q9_HEADING:
+            verify_local(root,path,allow_legacy_q8=True)
+            _,_,_,plan=owner_plan(root,path)
+            plan[Q8_PACKET][1].addprevious(q8)
+            verify_local(root,path)
+            return True
         verify_local(root,path)
         return False
     if find_legacy(b) is None:place(root,path)
