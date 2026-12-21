@@ -2507,6 +2507,40 @@ def patch_q7_canonical_closure(xml):
     return xml, records
 
 
+def patch_q8_canonical_foundations(xml):
+    d = json.loads((ROOT / "review/q8-canonical-foundations-review.json").read_text(encoding="utf-8"))
+    ps = all_paragraphs(xml)
+    start, end = (ps[k].ordinal for k in ("36B18302", "5F57C1AE"))
+    assert set(d["changed"]) == {k for group in d["partition"].values() for k in group}
+    for pid, expected in d["locked"].items():
+        if pid == "7BE90092" and pid not in ps:
+            from proof_explanation_appendix import OLD
+            assert text_of(xml, ps["77E90100"]) == OLD, pid
+        elif pid in ("77E900E0", "77E90100"):
+            from proof_explanation_appendix import OLD, TITLE
+            assert expected == TITLE and text_of(xml, ps[pid]) in (OLD, TITLE), pid
+        else:
+            assert text_of(xml, ps[pid]) == expected, pid
+    patches, records = [], []
+    for pid, row in d["changed"].items():
+        p = ps[pid]
+        assert start < p.ordinal < end and pid not in d["locked"], pid
+        old, new = text_of(xml, p), row["new"]
+        if old == new:
+            continue
+        assert old == row["old"], (pid, old)
+        marker = re.match(r"^[مت][0-9٠-٩]+\*? ", old)
+        assert (marker is None) == (pid in d["partition"]["opening"]), pid
+        keep = marker.end() if marker else 0
+        assert new.startswith(old[:keep]), pid
+        patches.extend(multi_span_changes(xml, p, [(keep, len(old), new[keep:])]))
+        records.append({"key": pid, "para_id": pid, "ordinal": p.ordinal,
+                        "kind": "q8_canonical_foundations", "old": old, "new": new})
+    for a, b, new in sorted(patches, reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    return xml, records
+
+
 def patch(src:Path,dst:Path,report:Path):
     from apply_intro_qabli_review import LEDGER
     from proof_explanation_appendix import rows as proof_explanation_rows
@@ -2525,7 +2559,7 @@ def patch(src:Path,dst:Path,report:Path):
     exact_owned_ids = frozenset(
         k for filename in ("q6-canonical-residual-replies-review.json", "q7-canonical-foundations-review.json",
                          "q7-canonical-first-arguments-review.json", "q7-canonical-middle-arguments-review.json",
-                         "q7-canonical-closure-review.json")
+                         "q7-canonical-closure-review.json", "q8-canonical-foundations-review.json")
         for k in json.loads((ROOT / "review" / filename).read_text(encoding="utf-8"))["changed"]
         if k not in proof_explanations
     )
@@ -2717,6 +2751,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q7_middle_records)
         revised,q7_closure_records=patch_q7_canonical_closure(revised)
         records.extend(q7_closure_records)
+        revised,q8_foundation_records=patch_q8_canonical_foundations(revised)
+        records.extend(q8_foundation_records)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -2734,7 +2770,8 @@ def patch(src:Path,dst:Path,report:Path):
                 assert exact_intro_note_18(b.read(DOC),b.read(n))[0]==b.read(n)
                 assert exact_intro_note_19(b.read(DOC),b.read(n))[0]==b.read(n)
             elif n!=DOC:assert a.read(n)==b.read(n),n
-    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records)+len(q6_form_records)+len(q6_rank_records)+len(q6_aspect_records)+len(q6_priority_records)+len(q6_closure_records)+len(q6_replies_records)+len(q7_foundation_records)+len(q7_argument_records)+len(q7_middle_records)+len(q7_closure_records),
+    result={'status':'verified','paragraphs_changed':len(records),'changes':len(changes)+v2_audit['changed_slots']+int(t5_record is not None)+len(obligation_records)+len(q1_records)+len(q2_records)+len(q3_records)+len(q3_role_records)+len(q4_records)+len(q4_closure_records)+len(q5_records)+len(q5_closure_records)+len(q6_canonical_records)+len(q6_first_records)+len(q6_form_records)+len(q6_rank_records)+len(q6_aspect_records)+len(q6_priority_records)+len(q6_closure_records)+len(q6_replies_records)+len(q7_foundation_records)+len(q7_argument_records)+len(q7_middle_records)+len(q7_closure_records)+len(q8_foundation_records),
+            'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
             'q7_canonical_closure_signal_paragraphs':sum(r.get('para_id') in q7_explanation_rows and r['kind']=='proof_explanation_manifest' for r in records),
             'q7_canonical_middle_arguments_paragraphs':len(q7_middle_records),
