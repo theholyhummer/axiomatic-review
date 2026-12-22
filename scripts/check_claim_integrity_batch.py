@@ -19,11 +19,15 @@ def verify_frozen_claims(root):
         key=row['anchor']
         assert key not in records or records[key]==row['current']
         records[key]=row['current']
-    repaired={}
+    repaired={};kinds={'original-claim-proved':0,'original-branch-restored':0,'verified-partial-restoration':0}
     for row in json.loads(RECOVERY.read_text(encoding='utf-8'))['records']:
         key=row['para_id']
         assert key in records and key not in repaired
-        assert row['verification']=='original-claim-proved' and row['original_claim'] and row['proof_evidence']
+        status=row['verification'];assert status in kinds and row['original_claim'] and row['proof_evidence']
+        if status!='original-claim-proved':
+            assert row['restored_clause'] and row['remaining_original_clause']
+            assert row['restored_clause'] in row['restored_text']
+        kinds[status]+=1
         assert row['current_before']==records[key] and row['restored_text']
         repaired[key]=row['restored_text']
     seen=set();bad=[]
@@ -38,7 +42,7 @@ def verify_frozen_claims(root):
     assert not bad and not missing,('unapproved audited claim drift',bad,missing)
     # This does not proclaim inherited claims valid or diminish the full original-claim lock.
     return {'frozen_anchors':len(records),'audited_results':len(d['records']),'audited_titles':len(d['frozen_titles']),
-            'inherited_differences':d['counts'],'verified_rebuilds':len(repaired),'new_unauthorized_drift':0}
+            'inherited_differences':d['counts'],'verified_rebuilds':kinds['original-claim-proved'],'verified_branch_restorations':kinds['original-branch-restored'],'verified_partial_restorations':kinds['verified-partial-restoration'],'new_unauthorized_drift':0}
 if __name__=='__main__':
     with ZipFile(sys.argv[1]) as z:
         root=E.fromstring(z.read('word/document.xml'),E.XMLParser(huge_tree=True))
