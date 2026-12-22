@@ -111,6 +111,9 @@ def main():
   front_start, first_qabli=front_matter_bounds(paragraphs)
   from review_running_topic_headers import verify_running_topics
   running_topic_count=verify_running_topics(z,root)
+  from review_intro_drop_cap import verify as verify_intro_cap, CAP as INTRO_CAP
+  intro_drop_cap_count=verify_intro_cap(root)
+  assert intro_drop_cap_count==verify_intro_cap(base)
   level=intro_numbering_level(root,E.fromstring(z.read(NUMBERING)))
   assert val(level,'suff')=='space', 'numbered introduction heading suffix must be a space'
   for i,p in enumerate(paragraphs):
@@ -130,7 +133,7 @@ def main():
     if rf is not None:fonts.append(rf.get(W+'cs') or rf.get(W+'hAnsi') or rf.get(W+'ascii'))
    if len(set(sizes))>1:bad_mixed.append((p.get(W14+'paraId'),sid,t[:100],sorted(set(sizes))))
    traditional+=sum(1 for x in fonts if x=='Traditional Arabic')
-   if intro and sid not in {'Heading1','Heading2','Heading3','TOCHeading'} and t and any(int(x)>30 for x in sizes if x and x.isdigit()):intro_large.append((p.get(W14+'paraId'),t[:100],sizes))
+   if intro and not (pid==INTRO_CAP and intro_drop_cap_count==1) and sid not in {'Heading1','Heading2','Heading3','TOCHeading'} and t and any(int(x)>30 for x in sizes if x and x.isdigit()):intro_large.append((p.get(W14+'paraId'),t[:100],sizes))
    inf=False
    for tbl in p.iterancestors(W+'tbl'):inf=cap(tbl) in FITCH;break
    if front_start <= i < first_qabli:
@@ -160,6 +163,6 @@ def main():
       jc=p.find(W+'pPr/'+W+'jc');assert jc is not None and jc.get(W+'val')=='center';count+=1
     notes[part]=count
   assert not visible_terms,visible_terms[:20]
- report={'status':'verified','running_topic_anchors':running_topic_count,'paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'front_matter_without_fitch':True,'native_footnotes_rtl_start':notes.get(FN,0),'endnotes_centered':notes.get(EN,0),'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
+ report={'status':'verified','running_topic_anchors':running_topic_count,'paragraph_text_and_ids_preserved':True,'math_preserved':True,'table_geometry_preserved':len(ft),'all_text_paragraphs_centered':True,'mixed_size_paragraphs':0,'traditional_arabic_direct_runs':0,'intro_large_body_overrides':0,'intro_drop_cap_count':intro_drop_cap_count,'fitch_table_text_paragraphs':fitch_paras,'inline_fitch_right_rails':rails,'front_matter_without_fitch':True,'native_footnotes_rtl_start':notes.get(FN,0),'endnotes_centered':notes.get(EN,0),'visible_fitch_terms':0,'sha256':hashlib.sha256(a.docx.read_bytes()).hexdigest()}
  a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

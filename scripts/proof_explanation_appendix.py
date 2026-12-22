@@ -264,8 +264,12 @@ def q8_prelude_fence(body,idx,path):
          tx(nodes[2])=='تمهيد' and all(tx(p) for p in nodes[3:5]) and
          tx(nodes[-1]).startswith('القضية ٩'),'unexpected Q8–Q9 transition')
     wrapper=local_wrappers(body).get(Q8_OWNER)
+    from review_ibn_taymiyya_genus_signal import exact_nodes
+    ordinary=exact_nodes(body)
     window=list(body)[body.index(nodes[0]):body.index(nodes[-1])+1]
-    same(window in (nodes,[*nodes[:2],wrapper,*nodes[2:]],[*nodes[:-1],wrapper,nodes[-1]]),
+    same(window in ([*nodes[:2],*ordinary,*nodes[2:]],
+                    [*nodes[:2],*ordinary,wrapper,*nodes[2:]],
+                    [*nodes[:2],*ordinary,*nodes[2:-1],wrapper,nodes[-1]]),
          'unexpected Q8–Q9 adjacency')
     return Q9_PRELUDE[0]
 

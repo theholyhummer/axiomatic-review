@@ -142,6 +142,8 @@ def merge_old_and_current(old,current):
     return (old if not novel else old+' '+' '.join(novel)),len(novel)
 def patch(path):
     path=Path(path)
+    from review_intro_drop_cap import restore_for_prose_file
+    restore_for_prose_file(path)
     payload=json.loads((ROOT/'review/intro-polish.json').read_text(encoding='utf-8'))
     assert payload.get('scope')=='intro',payload.get('scope')
     data=payload['records']

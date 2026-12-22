@@ -46,7 +46,8 @@ def main():
                 else:
                     status='already_repaired'
             else:
-                assert old.strip()==row['old'].strip(),(pid,'unexpected source text',old,row['old'])
+                accepted_previous = (pid=='3E3782BA' and old==row.get('previous_exact'))
+                assert old.strip()==row['old'].strip() or accepted_previous,(pid,'unexpected source text',old,row['old'])
                 replace_text(p,row['new'])
                 status='repaired'
             records.append({'para_id':pid,'status':status,'old':old,'new':row['new']})

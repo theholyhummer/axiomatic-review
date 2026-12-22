@@ -554,6 +554,12 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_intro_drop_cap import apply as apply_intro_drop_cap
+        intro_drop_cap_replay=apply_intro_drop_cap(cr,reverse=True)
+        from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
+        syllogism_objection_replay=apply_prior_logic_syllogism(cr,reverse=True)
+        from review_round11_overlay import apply_round11
+        round11_body_replay=apply_round11(cr,"body",reverse=True)
         from review_round10_overlay import apply_round10
         from review_q24_q25_geometry import apply_geometry as apply_q24_q25_geometry
         q24_q25_geometry_replay=apply_q24_q25_geometry(cr,reverse=True)
@@ -566,6 +572,8 @@ def main():
         round8_body_replay=apply_round8(cr,"body",reverse=True)
         from review_first_section_prelude import apply_prelude
         prelude_replay=apply_prelude(cr,reverse=True)
+        from review_ibn_taymiyya_genus_signal import apply_signal as apply_genus_signal
+        genus_signal_replay=apply_genus_signal(cr,reverse=True)
         from review_philosopher_differentiation import apply_comparison
         differentiation_comparison_replay=apply_comparison(cr,reverse=True)
         from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
@@ -595,9 +603,11 @@ def main():
         round5_proof_replay=[]
         round7_proof_replay=[]
         round8_proof_replay=[]
+        round11_proof_replay=[]
         round10_proof_replay=[]
         round9_proof_replay=[]
         if local_wrappers(cr.find(W+"body")):
+            round11_proof_replay=apply_round11(cr,"proof-explanation",reverse=True)
             round10_proof_replay=apply_round10(cr,"proof-explanation",reverse=True)
             round9_proof_replay=apply_round9(cr,"proof-explanation",reverse=True)
             round8_proof_replay=apply_round8(cr,"proof-explanation",reverse=True)
@@ -866,6 +876,11 @@ def main():
     report["differentiation_intro_baseline"]=differentiation_intro_replay
     report["differentiation_return_baseline"]=differentiation_return_replay
     report["q20_page_flow_baselines"]=q20_page_flow_replay
+    report["intro_drop_cap_replay"]=intro_drop_cap_replay
+    report["syllogism_objection_replay"]=syllogism_objection_replay
+    report["ordinary_q8_genus_signal_replay"]=genus_signal_replay
+    report["round11_body_review_baselines"]=round11_body_replay
+    report["round11_proof_review_baselines"]=round11_proof_replay
     report["round10_body_review_baselines"]=round10_body_replay
     report["round10_proof_review_baselines"]=round10_proof_replay
     report["q24_q25_geometry_replay"]=q24_q25_geometry_replay

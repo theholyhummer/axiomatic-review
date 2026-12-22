@@ -20,6 +20,9 @@ from review_round7_overlay import apply_round7
 from review_round8_overlay import apply_round8, native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
 from review_round9_overlay import apply_round9
 from review_round10_overlay import apply_round10
+from review_round11_overlay import apply_round11
+from review_intro_drop_cap import apply as apply_intro_drop_cap
+from review_ibn_taymiyya_genus_signal import apply_signal as apply_genus_signal
 from review_q24_q25_geometry import apply_geometry as apply_q24_q25_geometry
 from review_q20_page_flow import apply_q20_page_flow
 from review_first_section_prelude import apply_prelude
@@ -982,6 +985,15 @@ def apply_parenthetical_editorial_rows(root, manifest, scopes, *, reverse=False)
                 assert [n.text or "" for n in p.iter(W+"t")]==after
                 assert "(من حيث هي مأخوذة مع القيد)" in new and "(من حيث هي مأخوذة مع القيد)" in current
                 continue
+        if not reverse and k=="77E904C1":
+            from review_round11_overlay import SOURCE as ROUND11_SOURCE, native_pair as round11_native_pair
+            successor=json.loads(ROUND11_SOURCE.read_text(encoding="utf-8"))["changed"][k]
+            assert successor["scope"]=="proof-explanation" and successor["old"]==new
+            _,after=round11_native_pair(successor)
+            if current==successor["new"]:
+                assert [n.text or "" for n in p.iter(W+"t")]==after
+                assert "(أي باعتبار اختصاص الظهور بطرف معيّن)" in new and "(أي باعتبار اختصاص الظهور بطرف معيّن)" in current
+                continue
         assert current==old,("parenthetical exact predecessor differs",k,current)
         pos=0; found=False
         for node in p.iter(W+"t"):
@@ -1035,12 +1047,17 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_intro_drop_cap(root,reverse=True)
+        from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
+        apply_prior_logic_syllogism(root,reverse=True)
+        apply_round11(root,"body",reverse=True)
         apply_q24_q25_geometry(root,reverse=True)
         apply_round10(root,"body",reverse=True)
         apply_round9(root,"body",reverse=True)
         apply_q20_page_flow(root,reverse=True)
         apply_round8(root,"body",reverse=True)
         apply_prelude(root,reverse=True,canonical_entry=True)
+        apply_genus_signal(root,reverse=True)
         apply_comparison(root,reverse=True)
         apply_differentiation_intro(root,reverse=True)
         apply_differentiation_return(root,reverse=True)
@@ -1112,10 +1129,14 @@ def apply(path, ledger):
         round8_proof_changed=apply_round8(root,"proof-explanation")
         round9_proof_changed=apply_round9(root,"proof-explanation")
         round10_proof_changed=apply_round10(root,"proof-explanation")
+        round11_proof_changed=apply_round11(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
         appendix_changed = publish_proof_explanations(root)
+        genus_signal_changed=apply_genus_signal(root)
+        changed+=genus_signal_changed
+        print("Ordinary Q8 Ibn Taymiyya genus/differentia signal:",genus_signal_changed)
         nominal_changed = apply_nominal_intro_openings(root, nominal)
         changed += nominal_changed
         prose_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"})
@@ -1133,9 +1154,13 @@ def apply(path, ledger):
         round8_body_changed=apply_round8(root,"body")
         round9_body_changed=apply_round9(root,"body")
         round10_body_changed=apply_round10(root,"body")
+        round11_body_changed=apply_round11(root,"body")
         q24_q25_geometry=apply_q24_q25_geometry(root)
         q20_page_flow=apply_q20_page_flow(root)
         differentiation_return=apply_differentiation_return(root)
+        syllogism_objection_review=apply_prior_logic_syllogism(root)
+        changed+=len(syllogism_objection_review)
+        print("Anonymous syllogism objection and ordinary signal:",len(syllogism_objection_review))
         prelude_review=apply_prelude(root)
         round4_geometry_changed=apply_qabli6_page_geometry(root)
         round5_row12_geometry=apply_qabli6_row12_geometry(root)
@@ -1146,6 +1171,8 @@ def apply(path, ledger):
         print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
         changed+=len(round8_body_changed)+len(round8_proof_changed)+q20_page_flow
         print("Q20 exact page-flow/root-rail corrections:",q20_page_flow)
+        changed+=len(round11_body_changed)+len(round11_proof_changed)
+        print("Round 11 review:",len(round11_body_changed),"body;",len(round11_proof_changed),"signals")
         changed+=len(round10_body_changed)+len(round10_proof_changed)+q24_q25_geometry
         print("Round 10 review:",len(round10_body_changed),"body;",len(round10_proof_changed),"signals; geometry",q24_q25_geometry)
         changed+=len(round9_body_changed)+len(round9_proof_changed)
@@ -1165,6 +1192,9 @@ def apply(path, ledger):
         print("Opening independence notice:",front_notice,"updated")
         print("Explanatory parentheticals:", prose_parentheticals + proof_parentheticals, "updated; 57 exact slots checked")
         print("Introduction nominal openings:", nominal_changed, "updated; 271 checked")
+        drop_cap=apply_intro_drop_cap(root)
+        changed+=drop_cap
+        print("Native intro drop cap:",drop_cap)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")
