@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "29bf095c1132333e45be8d33651e54ec934793443262752fc77adb71796874ce",
-  "word_bytes": 24349354,
+  "word_sha256": "e8d7dd0afb96cdb12372bee9384c44588858715a1205117acd6330e0e62f18fe",
+  "word_bytes": 24354530,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -2528,9 +2528,16 @@
     "q20_page_flow_baselines": 3,
     "authorial_scope_replay": [
       "7A8B0D2E",
+      "04CDA4D3",
+      "5DC75121",
       "5EC41675",
+      "4791103C",
+      "07665986",
+      "081C24BF",
       "06A75DD1",
-      "TOC/DToc0095"
+      "TOC/DToc0095",
+      "TOC/DToc0092",
+      "TOC/DToc0093"
     ],
     "author_style_replay": [
       "095EE405",
@@ -2549,13 +2556,39 @@
       "59BBE667",
       "4214FBB3",
       "06063164",
+      "6C1E0002",
+      "6C1E0003",
+      "6C1E0004",
+      "6C1E0005",
+      "23DCB60B",
+      "404DA9D5",
+      "6C1E0202",
+      "6C1E0203",
+      "6C1E0204",
+      "6C1E0205",
       "0D1F91D4",
       "7D1A48F3",
       "385C7A3B",
+      "6C1E0222",
+      "6C1E0223",
+      "6C1E0224",
+      "6C1E0225",
       "6582150D",
+      "6C1E0242",
+      "6C1E0243",
+      "6C1E0244",
+      "6C1E0245",
+      "6C1E0262",
+      "6C1E0263",
+      "6C1E0264",
+      "6C1E0265",
       "6F780727",
       "44A6F3B5",
       "5955EFC6",
+      "6C1E0282",
+      "6C1E0283",
+      "6C1E0284",
+      "6C1E0285",
       "6C2E0002",
       "6C2E0004",
       "6C2E0005",
@@ -2575,6 +2608,7 @@
     "q34_intro_voice_replay": 1,
     "intro_drop_cap_replay": 1,
     "newton_method_replay": 1,
+    "jabri_critique_replay": 0,
     "kant_portrait_replay": 1,
     "kant_photo_replay": 1,
     "title_list_replay": 1,
@@ -3359,7 +3393,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "29bf095c1132333e45be8d33651e54ec934793443262752fc77adb71796874ce"
+    "sha256": "e8d7dd0afb96cdb12372bee9384c44588858715a1205117acd6330e0e62f18fe"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -3468,9 +3502,9 @@
   },
   "intro_references": {
     "status": "verified",
-    "paragraphs_checked": 259,
-    "reference_bearing_paragraphs": 85,
-    "reference_atoms": 131,
+    "paragraphs_checked": 260,
+    "reference_bearing_paragraphs": 86,
+    "reference_atoms": 132,
     "missing_para_ids": [],
     "mismatches": [],
     "basis": "historical source projected exactly once inside merge_old_and_current through the immutable legacy-to-canonical map; checker and actual Word then remain in canonical label space"
@@ -3853,7 +3887,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "29bf095c1132333e45be8d33651e54ec934793443262752fc77adb71796874ce"
+    "sha256": "e8d7dd0afb96cdb12372bee9384c44588858715a1205117acd6330e0e62f18fe"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49789,
@@ -3890,7 +3924,7 @@
     "native_footnotes_rtl_start": 71,
     "endnotes_centered": 0,
     "visible_fitch_terms": 0,
-    "sha256": "29bf095c1132333e45be8d33651e54ec934793443262752fc77adb71796874ce"
+    "sha256": "e8d7dd0afb96cdb12372bee9384c44588858715a1205117acd6330e0e62f18fe"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -3922,7 +3956,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24349354
+    "word_bytes": 24354530
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -7436,7 +7470,7 @@
   },
   "prose_variation": {
     "status": "verified",
-    "paragraphs": 26720,
+    "paragraphs": 26721,
     "legacy_chapter25_template_hits": 0,
     "legacy_cross_scope_template_hits": 0,
     "removed_templated_answer_openings": {
@@ -7558,18 +7592,18 @@
     "status": "verified",
     "range": {
       "start_heading": "الباب الأول",
-      "start_ordinal": 8350,
+      "start_ordinal": 8351,
       "second_heading": "الباب الثاني",
-      "second_ordinal": 16507,
+      "second_ordinal": 16508,
       "third_heading": "الباب الثالث",
       "third_para_id": "421FE9E6",
-      "third_ordinal": 24202,
+      "third_ordinal": 24203,
       "appendix_para_id_excluded": "3E56F3E9",
-      "appendix_ordinal": 32766,
+      "appendix_ordinal": 32767,
       "chapter_two_continuation_para_id": "7ABC034D",
-      "chapter_two_continuation_ordinal": 40057,
+      "chapter_two_continuation_ordinal": 40058,
       "end_para_id_exclusive": "7E455330",
-      "end_ordinal": 50294
+      "end_ordinal": 50295
     },
     "scanned_nonformal_paragraphs": 3045,
     "formal_paragraphs_excluded": 14819,
