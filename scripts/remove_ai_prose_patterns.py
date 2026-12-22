@@ -3000,6 +3000,16 @@ def q11_exact_ground_kind_successor(anchor, actual, expected, permitted):
     return row["old"] == expected and row["new"] != expected and actual == row["new"]
 
 
+def q11_exact_participation_successor(anchor, actual, expected, permitted):
+    """Allow only the exact later material approved for this Q11 lock."""
+    if actual == expected:
+        return True
+    if anchor not in permitted:
+        return False
+    row = json.loads((ROOT / "review/q11-participation-review.json").read_text(encoding="utf-8"))["changed"][anchor]
+    return row["old"] == expected and row["new"] != expected and actual == row["new"]
+
+
 def patch_q11_ocular_application(xml):
     """Separate an object-level condition from its verified application witness."""
     m = json.loads((ROOT / "review/q11-ocular-application-review.json").read_text(encoding="utf-8"))
@@ -3086,7 +3096,7 @@ def patch_q11_disclosure_proof(xml):
     s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
     assert s["number"] == 11 and (s["paras"][4],) == tuple(rows[k]["new"] for k in notes)
     for k, v in (m["locked"] | m["evidence"]).items():
-        assert q11_exact_ground_kind_successor(k, text_of(xml, ps[k]), v, {"0F42B9CE", "5C6E4A89"}), ("Q11 disclosure premise or claim drift", k)
+        assert (q11_exact_ground_kind_successor(k, text_of(xml, ps[k]), v, {"0F42B9CE", "5C6E4A89"}) or q11_exact_participation_successor(k, text_of(xml, ps[k]), v, {"508D52A9"})), ("Q11 disclosure premise or claim drift", k)
     edits, reports = [], []
     for k, row in rows.items():
         old, new = row["old"], row["new"]
@@ -3120,7 +3130,7 @@ def patch_q11_ground_kind(xml):
     s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
     assert s["number"] == 11 and (s["paras"][2],) == tuple(rows[k]["new"] for k in notes)
     for k, v in (m["locked"] | m["evidence"]).items():
-        assert text_of(xml, ps[k]) == v, ("Q11 correspondence premise or claim drift", k)
+        assert q11_exact_participation_successor(k, text_of(xml, ps[k]), v, {"38CFFFDF", "39120E03", "04B05F90", "508D52A9"}), ("Q11 ground kind premise or claim drift", k)
     edits, reports = [], []
     for k, row in rows.items():
         old, new = row["old"], row["new"]
@@ -3137,6 +3147,35 @@ def patch_q11_ground_kind(xml):
     return xml, reports
 
 
+
+
+def patch_q11_participation(xml):
+    m = json.loads((ROOT / "review/q11-participation-review.json").read_text(encoding="utf-8"))
+    rows = m["changed"]
+    keys = ("634B4EAA","0DDED64D","38CFFFDF","7D4B9DF2","58F74F96","39120E03","04B05F90","508D52A9")
+    assert set(rows) == set(keys)
+    ps = all_paragraphs(xml)
+    order = ("5CAADBD4","21C03400","6045FF4C") + keys[:5] + ("348301B1","74B0D254","222D25DB") + keys[5:7] + ("7D4EBBF3",keys[7],"31541BBA","77E90224","55C030DE")
+    ordinals = [ps[k].ordinal for k in order]
+    assert sorted(ordinals) == ordinals and len(set(ordinals)) == len(ordinals)
+    for k, v in (m["locked"] | m["evidence"]).items():
+        assert text_of(xml, ps[k]) == v, ("Q11 participation premise or claim drift", k)
+    edits, reports = [], []
+    for k, row in rows.items():
+        old, new, spans = row["old"], row["new"], row["spans"]
+        reconstructed = old
+        for lo, hi, patch in sorted(spans, reverse=True):
+            reconstructed = reconstructed[:lo] + patch + reconstructed[hi:]
+        assert reconstructed == new and old != new, k
+        cur = text_of(xml, ps[k])
+        if cur == new:
+            continue
+        assert cur == old, (k, cur)
+        edits.extend(multi_span_changes(xml, ps[k], spans))
+        reports.append({"key":k,"para_id":k,"ordinal":ps[k].ordinal,"kind":"q11_participation","old":old,"new":new})
+    for lo, hi, patch in sorted(edits,reverse=True):
+        xml = xml[:lo] + patch + xml[hi:]
+    return xml, reports
 
 
 def patch_q8_canonical_exhaustion(xml):
@@ -3459,6 +3498,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q11_disclosure_proof)
         revised,q11_ground_kind=patch_q11_ground_kind(revised)
         records.extend(q11_ground_kind)
+        revised,q11_participation=patch_q11_participation(revised)
+        records.extend(q11_participation)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3494,6 +3535,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q11_correspondence_proof_paragraphs':len(q11_correspondence_proof),
             'q11_disclosure_proof_paragraphs':len(q11_disclosure_proof),
             'q11_ground_kind_paragraphs':len(q11_ground_kind),
+            'q11_participation_paragraphs':len(q11_participation),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
