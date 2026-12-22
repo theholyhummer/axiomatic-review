@@ -309,7 +309,7 @@ def patch_headers(z,changes):
         if tbl is None:continue
         tw=q(q(tbl,'tblPr'),'tblW');tw.set(W+'w',str(BODY_CONTENT_W));tw.set(W+'type','dxa');grid=tbl.find(W+'tblGrid');cols=grid.findall(W+'gridCol') if grid is not None else []
         if len(cols)==2:
-            widths=[620,BODY_CONTENT_W-620] if 'Odd' in name else [BODY_CONTENT_W-620,620]
+            widths=[1100,BODY_CONTENT_W-1100] if 'Odd' in name else [BODY_CONTENT_W-1100,1100]
             for col,w in zip(cols,widths):col.set(W+'w',str(w))
         # Keep PAGE typography and use the rule cell for a live running topic.
         for p in root.iter(W+'p'):
