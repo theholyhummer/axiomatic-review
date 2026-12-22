@@ -3300,6 +3300,10 @@ def patch(src:Path,dst:Path,report:Path):
     from reviewed_nun_direct import ROWS as NUN_ROWS, verify as verify_nun_final
     nun_verified = False
     review = json.loads(LEDGER.read_text(encoding="utf-8"))
+    # Final Word may already contain the exact late editorial overlays.
+    # Preserve only their signed-off native text, not an arbitrary successor.
+    late_parentheticals = json.loads((ROOT / "review/parenthetical-editorial-review.json").read_text(encoding="utf-8"))["changed"]
+    round1_owned = json.loads((ROOT / "review/q12-qabli-round1-review.json").read_text(encoding="utf-8"))["changed"]
     # Manifest prose owns every proof explanation, including the older
     # preliminaries once keyed in FULL or REVIEWED_NATIVE_RUNS.
     proof_explanations = {pid:t for r in proof_explanation_rows(ROOT/'review')
@@ -3351,6 +3355,25 @@ def patch(src:Path,dst:Path,report:Path):
         for key,p in ps.items():
             old=text_of(xml,p)
             if not old:continue
+            late = late_parentheticals.get(p.para_id)
+            if late is not None and late["scope"]=="ordinary" and old==late["new"]:
+                from apply_intro_qabli_review import tokens
+                a,b,part=late["span"]
+                assert late["old"][:a]+part+late["old"][b:]==old
+                assert tokens(late["old"])==tokens(old)
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==[old], (p.para_id, "late ordinary signal native slot differs")
+                if p.para_id in REVIEWED_NATIVE_RUNS:
+                    native_before,native_after=REVIEWED_NATIVE_RUNS[p.para_id]
+                    predecessor=[late["old"]]
+                    assert predecessor in (native_before,native_after,REVIEWED_NATIVE_PREVIOUS_PUBLISHED.get(p.para_id)) or reviewed_native_overlay(p.para_id,predecessor,native_after,review.get(p.para_id))==predecessor
+                continue
+            round1 = round1_owned.get(p.para_id)
+            if round1 is not None and round1["scope"]=="body" and old==round1["new"]:
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert [v for v in actual if v]==round1["new_slots"]
+                assert "".join(round1["old_slots"])==round1["old"]
+                continue
             if p.para_id in exact_owned_ids:
                 continue
             if p.para_id in q9_qabli5_owned and old == q9_qabli5_owned[p.para_id]["new"]:

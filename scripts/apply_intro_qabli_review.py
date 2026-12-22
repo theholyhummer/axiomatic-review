@@ -10,6 +10,7 @@ from reviewed_qabli_fitch import repair_reviewed_qabli_fitch
 from apply_qabli_exhaustive_divisions import edges, resize_proof, rows
 from reviewed_qabli_m0_layout import repair_m21_carrier
 from proof_explanation_appendix import publish as publish_proof_explanations
+from review_round1_overlay import apply_round1
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
@@ -1001,6 +1002,7 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_round1(root,"body",reverse=True,prior_ledger=ledger)
         apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"}, reverse=True)
         seen = set()
         changed = 0
@@ -1057,6 +1059,7 @@ def apply(path, ledger):
         division_flow += repair_qabli_four_m78_scopes(root)
         division_flow += keep_reviewed_qabli_five_lam_together(root)
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
+        round1_proof_changed=apply_round1(root,"proof-explanation")
         appendix_changed = publish_proof_explanations(root)
         nominal_changed = apply_nominal_intro_openings(root, nominal)
         changed += nominal_changed
@@ -1064,6 +1067,9 @@ def apply(path, ledger):
         changed += prose_parentheticals + proof_parentheticals
         front_notice=apply_front_independence_notice(root,parentheticals["front_notice"])
         changed+=front_notice
+        round1_body_changed=apply_round1(root,"body")
+        changed+=len(round1_body_changed)+len(round1_proof_changed)
+        print("Round 1 Q12/preliminary review:",len(round1_body_changed),"body;",len(round1_proof_changed),"signals")
         print("Opening independence notice:",front_notice,"updated")
         print("Explanatory parentheticals:", prose_parentheticals + proof_parentheticals, "updated; 57 exact slots checked")
         print("Introduction nominal openings:", nominal_changed, "updated; 271 checked")

@@ -1839,7 +1839,23 @@ def _b73_theorem_scopes(root, ledger_path, repair=False):
         if k in targets:
             require(k not in by, ("B73 repeated paragraph anchor",k))
             by[k]=p
-    require(by.keys()==targets and all(text_runs(by[k])==approved[k]["after"] for k in wanted),
+    def exact_approved(k):
+        old=approved[k]["after"]
+        actual=text_runs(by[k])
+        if actual==old:
+            return True
+        if k!="575A5698":
+            return False
+        # The late Q12/prelim round corrects only the citation in this
+        # one existing carrier. Verify its exact predecessor and native
+        # slots, leaving the two original empty runs untouched.
+        from review_round1_overlay import SOURCE
+        row=json.loads(SOURCE.read_text(encoding="utf-8"))["changed"][k]
+        assert [x for x in old if x]==row["old_slots"]
+        assert "".join(old)==row["old"] and old[:2]==["",""]
+        assert len(row["new_slots"])==1 and row["new_slots"][0]==row["new"]
+        return actual==["","",row["new_slots"][0]]
+    require(by.keys()==targets and all(exact_approved(k) for k in wanted),
             "B73 geometry is limited to exact approved prose")
     changes=[]
     for head,statement,rubric,keys in B73_PROOFS:
