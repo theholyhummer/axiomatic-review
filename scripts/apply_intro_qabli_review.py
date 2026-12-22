@@ -881,9 +881,52 @@ def keep_reviewed_qabli_five_lam_together(root):
     return 1
 
 
+def apply_nominal_intro_openings(root, manifest):
+    """Apply after the canonical intro ledger, which otherwise restores older openings."""
+    def ptext(p):
+        return "".join(n.text or "" for n in p.iter(W+"t"))
+    all_ps = list(root.iter(W+"p"))
+    boundaries = [next(i for i,p in enumerate(all_ps) if p.get(PID)==manifest[k])
+                  for k in ("boundary_before", "boundary_after")]
+    lo,hi = boundaries
+    assert lo < hi
+    intro = [p for p in all_ps[lo+1:hi] if ptext(p).strip()]
+    inv = manifest["opening_inventory"]
+    rows = manifest["changed"]
+    assert len(intro)==len(inv)==manifest["count_intro"]==271 and len(rows)==130
+    assert [p.get(PID) for p in intro]==[r["anchor"] for r in inv]
+    ps={p.get(PID):p for p in intro}
+    changed=0
+    for k,row in rows.items():
+        p=ps[k]; old,new=row["old"],row["new"]; a,b,part=row["span"]
+        assert old[:a]+part+old[b:]==new and old!=new
+        current=ptext(p)
+        if current==new:
+            continue
+        assert current==old,("intro nominal opening exact slot differs",k,current)
+        pos=0; found=False
+        for node in p.iter(W+"t"):
+            t=node.text or ""; end=pos+len(t)
+            if pos<=a<b<=end:
+                assert not found
+                node.text=t[:a-pos]+part+t[b-pos:]; found=True
+            pos=end
+        assert found and ptext(p)==new,("intro opening left original native text slot",k)
+        changed+=1
+    for r in inv:
+        t=ptext(ps[r["anchor"]]).strip()
+        head=re.split(r'(?<=\.)\s+|(?<=؟)\s+',t,maxsplit=1)[0].strip()
+        assert head==r["opening"],("intro opening audit mismatch",r["anchor"],head)
+        if r["body_opening"] is not None:
+            parts=re.split(r'(?<=\.)\s+',t,maxsplit=2)
+            assert parts[1].strip()==r["body_opening"],("intro inline body opening mismatch",r["anchor"])
+    return changed
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
+        nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         seen = set()
         changed = 0
         toc_heading = None
@@ -903,6 +946,9 @@ def apply(path, ledger):
             if any(tokens(before) != tokens(t) for t in (after, previous)):
                 raise ValueError(f"Number, formula or quotation changed in {key}")
             if current == after:
+                continue
+            successor=nominal["changed"].get(key)
+            if successor is not None and successor["old"]==after and current==successor["new"]:
                 continue
             if current not in (before, previous):
                 raise ValueError(f"Review changed source at {key} before applying this edit")
@@ -936,6 +982,9 @@ def apply(path, ledger):
         division_flow += repair_qabli_four_m78_scopes(root)
         division_flow += keep_reviewed_qabli_five_lam_together(root)
         appendix_changed = publish_proof_explanations(root)
+        nominal_changed = apply_nominal_intro_openings(root, nominal)
+        changed += nominal_changed
+        print("Introduction nominal openings:", nominal_changed, "updated; 271 checked")
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")
