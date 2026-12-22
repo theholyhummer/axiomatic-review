@@ -2729,8 +2729,15 @@ def patch_q9_qabli1_scoped_replies(xml):
     assert ps["7001088A"].ordinal < ps["7603143C"].ordinal < start
     replay = d["evidence_replay"]
     assert set(replay) == {"76E30048", "76E30049", "76E3004A", "76E3004B"}
+    from review_author_style_safe17 import load as load_exact_author_style
+    approved_style = load_exact_author_style()
     for k, v in (d["locked"] | d["evidence"]).items():
-        assert text_of(xml, ps[k]) in (v, replay.get(k)), (k, "source or protected claim drift")
+        actual = text_of(xml, ps[k])
+        recognized = (v, replay.get(k))
+        if actual not in recognized:
+            row = approved_style.get(k)
+            assert row is not None and row["old_text"] in recognized and actual == row["new_text"], (k, "source or protected claim drift")
+            assert [unescape(xml[a:b].decode("utf-8")) for a,b in ps[k].runs] == row["new_slots"], (k, "native style slots drift")
     rows, edits = [], []
     for k, row in d["changed"].items():
         old, new = row["old"], row["new"]
