@@ -1583,7 +1583,18 @@ def _b71_theorem_scopes(root, ledger_path, repair=False):
         if k in wanted:
             require(k not in by, ("B71 duplicate proof anchor", k))
             by[k] = p
-    require(set(by) == wanted and all(text_runs(by[k]) == approved[k]["after"] for k in steps),
+    def exact_round2(k):
+        actual=text_runs(by[k]); old=approved[k]["after"]
+        if actual==old:
+            return True
+        if repair or k not in {"2B79917C","22FC5248","44ED4695"}:
+            return False
+        from review_round2_overlay import SOURCE
+        row=json.loads(SOURCE.read_text(encoding="utf-8"))["changed"][k]
+        assert old == ["","",row["old"]] and row["old_slots"]==[row["old"]]
+        assert row["new_slots"]==[row["new"]]
+        return actual==["","",row["new"]]
+    require(set(by) == wanted and all(exact_round2(k) for k in steps),
             "B71 geometry requires exact reviewed paragraphs")
     changed = []
 

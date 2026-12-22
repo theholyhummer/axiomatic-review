@@ -554,6 +554,8 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_round2_overlay import apply_round2
+        round2_replay=apply_round2(cr,"body",reverse=True)
         from review_round1_overlay import apply_round1
         round1_replay=apply_round1(cr,"body",reverse=True)
         editorial_overlays=restore_editorial_overlays(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
@@ -815,6 +817,7 @@ def main():
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
     report["editorial_overlays"]=editorial_overlays
+    report["round2_review_baselines"]=round2_replay
     report["round1_review_baselines"]=round1_replay
     if intro_overlay_recovery:
         report["intro_overlay_recovery"]=intro_overlay_recovery
