@@ -923,10 +923,85 @@ def apply_nominal_intro_openings(root, manifest):
     return changed
 
 
+def apply_parenthetical_editorial_rows(root, manifest, scopes, *, reverse=False):
+    """Apply exactly one explanatory span, without altering text runs or proof boundaries."""
+    def ptext(p):
+        return "".join(n.text or "" for n in p.iter(W+"t"))
+    rows=manifest["changed"]
+    assert manifest["counts"]=={"intro":33,"ordinary":8,"proof-explanation":17}
+    assert len(rows)==58
+    by={p.get(PID):p for p in root.iter(W+"p") if p.get(PID) in rows}
+    assert set(by)==set(rows)
+    changed=0
+    for k,row in rows.items():
+        if row["scope"] not in scopes:
+            continue
+        old,new=row["old"],row["new"]; a,b,part=row["span"]
+        assert old[:a]+part+old[b:]==new and old!=new
+        assert tokens(old)==tokens(new),("parenthetical may not change formal atoms",k)
+        if reverse:
+            old,new=new,old; a,b,part=a,a+len(part),row["old"][a:b]
+        p=by[k]; current=ptext(p)
+        if current==new:
+            continue
+        # When undoing a previous final pass, historical pre-ledger wording is
+        # left to its existing exact guard; all writes require the exact successor.
+        if reverse and current!=old:
+            continue
+        assert current==old,("parenthetical exact predecessor differs",k,current)
+        pos=0; found=False
+        for node in p.iter(W+"t"):
+            t=node.text or ""; end=pos+len(t)
+            if pos<=a<b<=end:
+                assert not found
+                node.text=t[:a-pos]+part+t[b-pos:]; found=True
+            pos=end
+        assert found and ptext(p)==new,("parenthetical text span changed native run",k)
+        changed+=1
+    return changed
+
+
+def apply_front_independence_notice(root, notice):
+    """The opening explanation immediately above the terminology table."""
+    body=root.find(W+"body")
+    by={p.get(PID):p for p in root.iter(W+"p") if p.get(PID)}
+    def body_child(p):
+        while p.getparent() is not body:
+            p=p.getparent()
+            assert p is not None
+        return p
+    after=body_child(by[notice["after"]]);before=body_child(by[notice["before"]])
+    assert before.tag==W+"tbl"
+    assert "".join(n.text or "" for n in by[notice["after"]].iter(W+"t"))=="توضيح المصطلحات / الرموز الأساسية للتتبع."
+    key=notice["para_id"]
+    if key in by:
+        note=by[key]
+        assert note.getparent() is body and note.getprevious() is after and note.getnext() is before
+        assert "".join(n.text or "" for n in note.iter(W+"t"))==notice["text"]
+        assert note.find(W+"pPr/"+W+"pageBreakBefore") is None
+        return 0
+    assert after.getnext() is before
+    template=by[notice["template"]];note=deepcopy(template)
+    note.set(PID,key)
+    note.set("{http://schemas.microsoft.com/office/word/2010/wordml}textId","77777777")
+    assert not list(note.iter(W+"bookmarkStart")) and not list(note.iter(W+"fldChar"))
+    assert not list(note.iter(W+"footnoteReference"))
+    nodes=list(note.iter(W+"t"));assert len(nodes)==1
+    nodes[0].text=notice["text"]
+    pr=note.find(W+"pPr");assert pr.find(W+"pStyle").get(W+"val")=="Normal"
+    assert all(pr.find(W+t) is None for t in ("keepNext","keepLines","pageBreakBefore"))
+    for i,tag in enumerate(("keepNext","keepLines"),1):pr.insert(i,ET.Element(W+tag))
+    pr.find(W+"spacing").set(W+"after","180")
+    body.insert(body.index(before),note)
+    return 1
+
+
 def apply(path, ledger):
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
+        parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"}, reverse=True)
         seen = set()
         changed = 0
         toc_heading = None
@@ -981,9 +1056,16 @@ def apply(path, ledger):
         division_flow += repair_qabli_four_m6_scope(root,ledger)
         division_flow += repair_qabli_four_m78_scopes(root)
         division_flow += keep_reviewed_qabli_five_lam_together(root)
+        proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         appendix_changed = publish_proof_explanations(root)
         nominal_changed = apply_nominal_intro_openings(root, nominal)
         changed += nominal_changed
+        prose_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"})
+        changed += prose_parentheticals + proof_parentheticals
+        front_notice=apply_front_independence_notice(root,parentheticals["front_notice"])
+        changed+=front_notice
+        print("Opening independence notice:",front_notice,"updated")
+        print("Explanatory parentheticals:", prose_parentheticals + proof_parentheticals, "updated; 58 exact slots checked")
         print("Introduction nominal openings:", nominal_changed, "updated; 271 checked")
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
