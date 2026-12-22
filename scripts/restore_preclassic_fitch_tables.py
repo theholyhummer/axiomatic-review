@@ -204,6 +204,66 @@ def merge_current_content_into_baseline(base_t,current_t):
     assert sig(merged)==sig(current_t),(sig(merged)[:3],sig(current_t)[:3])
     return merged
 
+def restore_editorial_overlays(root, ledger):
+    """Undo only exact published late wording before the original replay guards.
+
+    The canonical final review reapplies these manifests after all upstream
+    checks. In particular nominal openings supersede older intro-ledger text,
+    and explanatory parentheticals may supersede nominal openings.
+    """
+    from apply_intro_qabli_review import apply_front_independence_notice
+    nominal=json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
+    parenth=json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+    nm=nominal["changed"]; pm=parenth["changed"]
+    assert len(nm)==130 and len(pm)==57
+    want=set(nm)|set(pm)|{parenth["front_notice"]["para_id"]}
+    by={}
+    for p in root.iter(W+"p"):
+        k=p.get(W14+"paraId")
+        if k in want:
+            assert k not in by, ("duplicate editorial anchor",k)
+            by[k]=p
+    def reverse(k,row,other,*,nominal=False):
+        p=by[k]; old,new=row["old"],row["new"]; a,b,part=row["span"]
+        assert old[:a]+part+old[b:]==new and old!=new
+        assert (sorted(tokens(old))==sorted(tokens(new)) if nominal else tokens(old)==tokens(new)), ("editorial overlay changed formal atoms",k)
+        current="".join(t.text or "" for t in p.iter(W+"t"))
+        if current==old or current in other:
+            return False
+        if current!=new:
+            raise ValueError(f"Unknown editorial replay text at {k}")
+        pos=0; found=False; endspan=a+len(part)
+        for t in p.iter(W+"t"):
+            v=t.text or ""; end=pos+len(v)
+            if pos<=a<endspan<=end:
+                assert not found
+                t.text=v[:a-pos]+old[a:b]+v[endspan-pos:]
+                found=True
+            pos=end
+        assert found and "".join(t.text or "" for t in p.iter(W+"t"))==old, k
+        return True
+    def historical(k):
+        row=ledger.get(k,{})
+        return {row[x] for x in ("before","previous_after","after") if x in row}
+    prose=[]
+    for k,row in pm.items():
+        if row["scope"]=="proof-explanation":
+            continue  # these packets are stripped and regenerated from their source
+        other=historical(k)
+        if k in nm:
+            other.add(nm[k]["old"])
+        if reverse(k,row,other):
+            prose.append(k)
+    openings=[k for k,row in nm.items() if reverse(k,row,historical(k),nominal=True)]
+    note=parenth["front_notice"]; key=note["para_id"]
+    removed=False
+    if key in by:
+        assert apply_front_independence_notice(root,note)==0
+        by[key].getparent().remove(by[key])
+        removed=True
+    return {"parentheticals":prose,"nominal_openings":openings,"front_notice":removed}
+
+
 def restore_review_baselines(root, ledger):
     """Strip the exact late review overlay before replaying upstream source checks.
 
@@ -494,6 +554,7 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        editorial_overlays=restore_editorial_overlays(cr,json.loads(LEDGER.read_text(encoding="utf-8")))
         strip_published_appendix(cr)
         from reviewed_nun_direct import replay_published, check_replay
         nun_replayed=replay_published(cr)
@@ -751,6 +812,7 @@ def main():
     report["reviewed_linear_qabli_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_linear]
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
+    report["editorial_overlays"]=editorial_overlays
     if intro_overlay_recovery:
         report["intro_overlay_recovery"]=intro_overlay_recovery
     report["qabli_four_opening_review_baselines"]=transition_opening_baselines

@@ -26,7 +26,7 @@
   "counts": {
     "intro": 33,
     "ordinary": 8,
-    "proof-explanation": 17
+    "proof-explanation": 16
   },
   "changed": {
     "220B465D": {
@@ -552,20 +552,6 @@
       ],
       "manifest": "preliminaries-proof-signals.json"
     },
-    "76EB0481": {
-      "scope": "proof-explanation",
-      "index": 36,
-      "owner": "76EB0480",
-      "family": "قبليات",
-      "old": "البنية التي تعمل في حكم قبلي ١ لها مورد معروف. من تعيين الحكم يؤخذ موضوعه والجهة التي يقع فيها (قبلي ١، القضية صفر ١، ٣–٥). ومادة الرفع في القضية التالية شرطٌ يطبّق على شاهد الحكم في الجهة نفسها (قبلي ١، القضية صفر ٢، ٢–٤). هاتان عمليتان معيّنتان في دليليهما؛ وتقع أيّ واحدة منهما قبل الكلام على ما يلزم كل نظام معرفي.",
-      "new": "البنية التي تعمل في حكم قبلي ١ لها مورد معروف. من تعيين الحكم يؤخذ موضوعه والجهة التي يقع فيها (قبلي ١، القضية صفر ١، ٣–٥). ومادة الرفع في القضية التالية شرطٌ يطبّق على شاهد الحكم (في عين ما وقع عليه الحكم) في الجهة نفسها (قبلي ١، القضية صفر ٢، ٢–٤). هاتان عمليتان معيّنتان في دليليهما؛ وتقع أيّ واحدة منهما قبل الكلام على ما يلزم كل نظام معرفي.",
-      "span": [
-        154,
-        179,
-        "شرطٌ يطبّق على شاهد الحكم (في عين ما وقع عليه الحكم)"
-      ],
-      "manifest": "preliminaries-proof-signals.json"
-    },
     "76EB0581": {
       "scope": "proof-explanation",
       "index": 44,
@@ -746,11 +732,13 @@
   "baseline_word_commit": "8db9f139ec9415aaf8ad60e757815b3fd55e5c17",
   "baseline_word_sha256": "c109348ec4cba5464c13d340c5269a74de55cfa3052e818e8786b19c7cbadb8d",
   "verification": {
-    "candidate_sha256": "f71d49aa0dc1355bbb61ede94c82dedbb72320dc497a6843e64fa7911f5662b7",
-    "direct_comparison": "58 exact existing text changes and one new native paragraph; no changes to any other normalized XML or proof content; 71 footnotes, 2 charts, 169 note packets, 768 note paragraphs, 39 owners",
-    "render": "43 introduction pages and 28 scoped signal pages examined; 7 front pages before/after, cover title and index images unchanged, opening terminology page displays notice above original native table",
+    "candidate_sha256": "597e39613c5067d921c0cbe740ce97f075cf8217be28b8602d92b53da8e134c8",
+    "direct_comparison": "57 exact existing text changes and one new native paragraph; no changes to any other normalized XML or proof content; 71 footnotes, 2 charts, 169 note packets, 768 note paragraphs, 39 owners",
+    "render": "Prior 58-row candidate rendered 43 intro pages, 28 signal pages and 7 front pages. Final candidate removes the redundant aside at 76EB0481, retaining its original paragraph; front layout unchanged.",
     "reference_atoms": 128,
-    "nontruncated_detector_reads": 234,
-    "proof_source_replay": "passed early independent replay, exact source manifests retain all proof references"
+    "nontruncated_detector_reads": 230,
+    "proof_source_replay": "Preliminary proof checker passed after the redundant aside was removed; all existing formal references retained.",
+    "excluded_during_replay": "76EB0481: redundant aside removed; original canonical explanation remains",
+    "revalidated_model_rows": 230
   }
 }

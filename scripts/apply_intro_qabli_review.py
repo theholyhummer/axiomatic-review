@@ -928,8 +928,8 @@ def apply_parenthetical_editorial_rows(root, manifest, scopes, *, reverse=False)
     def ptext(p):
         return "".join(n.text or "" for n in p.iter(W+"t"))
     rows=manifest["changed"]
-    assert manifest["counts"]=={"intro":33,"ordinary":8,"proof-explanation":17}
-    assert len(rows)==58
+    assert manifest["counts"]=={"intro":33,"ordinary":8,"proof-explanation":16}
+    assert len(rows)==57
     by={p.get(PID):p for p in root.iter(W+"p") if p.get(PID) in rows}
     assert set(by)==set(rows)
     changed=0
@@ -1065,7 +1065,7 @@ def apply(path, ledger):
         front_notice=apply_front_independence_notice(root,parentheticals["front_notice"])
         changed+=front_notice
         print("Opening independence notice:",front_notice,"updated")
-        print("Explanatory parentheticals:", prose_parentheticals + proof_parentheticals, "updated; 58 exact slots checked")
+        print("Explanatory parentheticals:", prose_parentheticals + proof_parentheticals, "updated; 57 exact slots checked")
         print("Introduction nominal openings:", nominal_changed, "updated; 271 checked")
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
