@@ -3002,7 +3002,14 @@ def patch_q11_ocular_application(xml):
     s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
     assert s["number"] == 11 and s["paras"][5] == rows[keys[-1]]["new"]
     for k, v in (m["locked"] | m["evidence"]).items():
-        assert text_of(xml, ps[k]) == v, ("Q11 premise or claim drift", k)
+        actual = text_of(xml, ps[k])
+        if k == "77E90220":
+            # Q11's manifest regenerates the working heading before final placement.
+            # The official Word instead carries the standardized, relocated heading.
+            assert v == "إشارة توضيح برهان", (k, v)
+            assert actual in (v, "إشارة - برهان"), ("Q11 working/published heading drift", k, actual)
+        else:
+            assert actual == v, ("Q11 premise or claim drift", k)
     edits, reports = [], []
     for k, row in rows.items():
         old, new = row["old"], row["new"]
