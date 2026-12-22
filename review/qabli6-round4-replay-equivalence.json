@@ -1,0 +1,92 @@
+{
+  "status": "verified local exact prefix reuse and final late replay",
+  "actual_parent_word_sha256": "f5e06afef663f1997a9cd668347219a2a5d65acb62cbf439b897749a6ec1459d",
+  "restored_byte_sha256": "74e71888e99aa1041e2f4c1371adcbb220c72387e58dcf66baba57adf8255a73",
+  "identical_restored_inputs": true,
+  "source_early_cleanup_difference_only_exact_new_successor_branch": true,
+  "new_successor_branch_never_taken_on_early_input": true,
+  "cached_stages": {
+    "r2-prose-polished.docx": {
+      "sha256": "e6a829ec9ca9df345725042e6a77e1e5bd3de022b0854f7a2eef3af0af1f831d",
+      "exact_old_native_slots": 10
+    },
+    "r2-ai-clean.docx": {
+      "sha256": "71711524caac452491702bbfb69526405b6a993f232eff31cc768f177b5a4aec",
+      "exact_old_native_slots": 10
+    }
+  },
+  "ten_anchors": [
+    "0ED80046",
+    "02263389",
+    "14017B1F",
+    "59865451",
+    "115D7FC5",
+    "28E9F974",
+    "604970F9",
+    "7C7FEEC0",
+    "30FC0BF6",
+    "50639CA8"
+  ],
+  "completed_cached_source_commit": "5b9de948e3b3d858d1869893fc4b242e23ae3d77",
+  "cached_pre_schema_word_sha256": "af3ec4095fa4deb8bd763254ea7403d7e50d39acb1f0cab2452ded518521577c",
+  "cached_canonical_pipeline_completed": true,
+  "expected_pre_schema_sha256_from_prior_verified_round3": "af3ec4095fa4deb8bd763254ea7403d7e50d39acb1f0cab2452ded518521577c",
+  "policy": "Reuse the completed exact prefix only: identical restored bytes, unchanged generators, and the sole early style difference is an exact-successor condition that is false for all ten anchors on early input. Reapply the complete late review, including the new guarded page-row overlay, then cover, schema and native charts. Independently validate the generated Word against the actual parent.",
+  "late_pre_schema_xml_sha256": "11fc25a7ad052c0642adfecc89983f8b92d6e45e6e88ee358a40dc63b9b823da",
+  "schema_overlay_xml_sha256": "2eaa8b63c9fc0aadb33a909b37f71c695656f7b3623e02e72a9484b9628053b2",
+  "final_local_word_sha256": "b7801f578c04f46bf869d21e3ebd896617486b3266a4759b529aea311bfa0ed6",
+  "actual_parent_word_verified_changes": 10,
+  "page_safe_replacement_rows": 6,
+  "all_other_proof_geometry_preserved": true,
+  "footnotes": 71,
+  "native_charts": 2,
+  "standalone_old_and_new_prose_gates": "verified",
+  "independent_two_stage_guard_test": {
+    "source_sha256": "af3ec4095fa4deb8bd763254ea7403d7e50d39acb1f0cab2452ded518521577c",
+    "pre_schema_base_xml_sha256": "b1c1c4e83cccdcc17885c26e4966e37dc3c34854a2581f12b23368aaf277715d",
+    "pre_schema_text_xml_sha256": "ba34ada68d54b09ab0775683e2835a79f5fd98dbb6365fed0f52d6cbdcbc3688",
+    "pre_schema_overlay_xml_sha256": "11fc25a7ad052c0642adfecc89983f8b92d6e45e6e88ee358a40dc63b9b823da",
+    "pre_schema_inverse_text_byte_exact": true,
+    "pre_schema_inverse_original_byte_exact": true,
+    "schema_base_xml_sha256": "c0cea0b5248f7f34f50322b4131f357913d9a98763b88405ef2a27f3af25b0f9",
+    "schema_text_xml_sha256": "e67f534f5b48a670c77d3a4bfd1e457518e28a44cf02395285e312fbc2143b05",
+    "schema_overlay_xml_sha256": "2eaa8b63c9fc0aadb33a909b37f71c695656f7b3623e02e72a9484b9628053b2",
+    "schema_inverse_text_byte_exact": true,
+    "schema_inverse_original_byte_exact": true,
+    "both_idempotent": true
+  },
+  "division_geometry_check": {
+    "status": "ok",
+    "qabli_divisions": 56,
+    "proposition_divisions": 99,
+    "continuation_divisions": 142,
+    "page_safe_linear": 126,
+    "report_covers_all_continuation_geometry": false,
+    "preserved_unmanaged_continuation_geometry": {
+      "ContinuationExhaustiveDivision": 21,
+      "ContinuationDivisionConnector": 25,
+      "ContinuationDivisionBranchProof": 42
+    },
+    "managed_continuation_geometry": {
+      "ContinuationExhaustiveDivision": 142,
+      "ContinuationDivisionConnector": 234,
+      "ContinuationDivisionBranchProof": 284
+    },
+    "standalone_ethics_signal_divisions": 1,
+    "standalone_ethics_signal_connectors": 2,
+    "total_divisions": 298,
+    "word_sha256": "aaaa7e6e1a5493605326a45c1fb1133d89cb03f94bf1a9d95894b7be013a7be3",
+    "QabliFitch": 138,
+    "QabliExhaustiveDivision": 56,
+    "QabliDivisionConnector": 112,
+    "QabliDivisionBranchProof": 112,
+    "PropositionExhaustiveDivision": 99,
+    "PropositionDivisionConnector": 143,
+    "PropositionDivisionBranchProof": 198,
+    "ContinuationExhaustiveDivision": 163,
+    "ContinuationDivisionConnector": 259,
+    "ContinuationDivisionBranchProof": 326,
+    "EthicsSignalExhaustiveDivision": 1,
+    "EthicsSignalDivisionConnector": 2
+  }
+}

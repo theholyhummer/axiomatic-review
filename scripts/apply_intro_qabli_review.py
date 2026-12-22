@@ -13,6 +13,8 @@ from proof_explanation_appendix import publish as publish_proof_explanations
 from review_round1_overlay import apply_round1
 from review_round2_overlay import apply_round2
 from review_round3_overlay import apply_round3
+from review_round4_overlay import apply_round4
+from reviewed_qabli6_page_rows import apply_geometry as apply_qabli6_page_geometry, restore_for_replay as restore_qabli6_page_geometry
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
@@ -1004,6 +1006,8 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        restore_qabli6_page_geometry(root)
+        apply_round4(root,reverse=True)
         apply_round3(root,reverse=True)
         apply_round2(root,"body",reverse=True,canonical_entry=True)
         apply_round1(root,"body",reverse=True,prior_ledger=ledger)
@@ -1075,6 +1079,10 @@ def apply(path, ledger):
         round1_body_changed=apply_round1(root,"body")
         round2_body_changed=apply_round2(root,"body")
         round3_body_changed=apply_round3(root)
+        round4_body_changed=apply_round4(root)
+        round4_geometry_changed=apply_qabli6_page_geometry(root)
+        changed+=len(round4_body_changed)+round4_geometry_changed
+        print("Round 4 Qabli VI review:",len(round4_body_changed),"body; page rows",round4_geometry_changed)
         changed+=len(round3_body_changed)
         print("Round 3 Q13–Q15 review:",len(round3_body_changed),"body")
         changed+=len(round2_body_changed)+len(round2_proof_changed)
