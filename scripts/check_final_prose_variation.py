@@ -28,6 +28,27 @@ def check(docx:Path,report:Path):
     paras=[para_text(p) for p in root.iter(W+'p')]
     paras=[p for p in paras if p]
     joined='\n'.join(paras)
+    # Author's explicit editorial rule: questions are reserved for the actual
+    # objections and proof apparatus, never for expository routing.  Check the
+    # final native document, not merely the source replacement ledger.
+    pid='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
+    body=list(root.find(W+'body'))
+    first=next(i for i,p in enumerate(body) if p.get(pid)=='5502E895')
+    last=next(i for i,p in enumerate(body) if p.get(pid)=='40BC3025')
+    assert first<last
+    scoped={'intro':[para_text(p) for p in body[first:last] if p.tag==W+'p'],
+            'prefaces':[para_text(p) for p in root.iter(W+'p') if (p.get(pid) or '').startswith(('6C0E','6C1E','6C2E','6C4E','76EE'))],
+            'explanation_packets':[]}
+    for sdt in root.iter(W+'sdt'):
+        tag=sdt.find(W+'sdtPr/'+W+'tag')
+        if tag is not None and (tag.get(W+'val') or '').startswith('AuthorProofExplanationsAtUnitEnd'):
+            scoped['explanation_packets'].extend(para_text(p) for p in sdt.iter(W+'p'))
+    assert all(scoped.values())
+    rhetorical_questions={k:sum(p.count('؟')+p.count('?') for p in v) for k,v in scoped.items()}
+    forbidden_routing=['الآن يصير السؤال','يبدأ القسم بتحرير','الحق لا يضاد الحق']
+    routing_hits={k:sum(p.count(q) for p in v for q in forbidden_routing) for k,v in scoped.items()}
+    assert not any(rhetorical_questions.values()),rhetorical_questions
+    assert not any(routing_hits.values()),routing_hits
 
     opening_counts={k:joined.count(f'الجواب: {k} الاعتراض') for k in TEMPLATED_ANSWER_OPENINGS}
     ai_pattern_counts={cat:sum(len(rg.findall(p)) for p in paras for rg in regs) for cat,regs in COMPILED.items()}
@@ -63,6 +84,8 @@ def check(docx:Path,report:Path):
     result={
       'status':'verified',
       'paragraphs':len(paras),
+      'editorial_question_marks':rhetorical_questions,
+      'forbidden_expository_routing_hits':routing_hits,
       'legacy_chapter25_template_hits':legacy_ch25,
       'legacy_cross_scope_template_hits':legacy_xscope,
       'removed_templated_answer_openings':opening_counts,

@@ -147,7 +147,9 @@ def check(docx:Path,report:Path):
     if jabri_paras:
         assert len(jabri_paras)==len(jabri_rows)
         body=list(root.find(W+'body'));i=body.index(jabri_paras[0])
-        assert body[i-1].get(W14+'paraId')==jabri['after'] and body[i+len(jabri_paras)].get(W14+'paraId')==jabri['before']
+        assert body[i-1].get(W14+'paraId')==jabri['after']
+        assert body[i+len(jabri_paras)].get(W14+'paraId')==newton['para_id']
+        assert body[i+len(jabri_paras)+1].get(W14+'paraId')==jabri['before']
         assert body[i:i+len(jabri_paras)]==jabri_paras
         for p,row in zip(jabri_paras,jabri_rows,strict=True):
             assert p.get(W14+'paraId')==row['para_id'] and ptext(p)==row['text']

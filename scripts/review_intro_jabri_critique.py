@@ -18,7 +18,13 @@ def apply(root,*,reverse=False):
         assert list(body)[body.index(a)+1:body.index(b)]==found
         assert [p.get(A) for p in found]==[r['para_id'] for r in rows]
         for p,q in zip(found,expected,strict=True):
-            assert E.tostring(p,method='c14n',exclusive=True)==E.tostring(q,method='c14n',exclusive=True),(p.get(A),'intro exact native paragraph differs')
+            actual=E.tostring(p,method='c14n',exclusive=True)
+            recognized=[E.tostring(q,method='c14n',exclusive=True)]
+            row=next(r for r in rows if r['para_id']==p.get(A))
+            if reverse and row.get('prior_text') is not None:
+                prior=expected_intro(root,{**row,'text':row['prior_text']})
+                recognized.append(E.tostring(prior,method='c14n',exclusive=True))
+            assert actual in recognized,(p.get(A),'intro exact native paragraph differs')
         if reverse:
             for p in found:body.remove(p)
             return len(found)

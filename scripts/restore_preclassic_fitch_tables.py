@@ -565,10 +565,10 @@ def main():
         author_style_replay=apply_author_style(cr,reverse=True,strict=True)
         from review_intro_drop_cap import apply as apply_intro_drop_cap
         intro_drop_cap_replay=apply_intro_drop_cap(cr,reverse=True)
-        from review_intro_jabri_critique import apply as apply_jabri_critique
-        jabri_critique_replay=apply_jabri_critique(cr,reverse=True)
         from review_newton_method import apply as apply_newton_method
         newton_method_replay=apply_newton_method(cr,reverse=True)
+        from review_intro_jabri_critique import apply as apply_jabri_critique
+        jabri_critique_replay=apply_jabri_critique(cr,reverse=True)
         from review_title_list import apply as apply_title_list
         title_list_replay=apply_title_list(cr,reverse=True)
         from review_kant_portrait import apply as apply_kant_portrait

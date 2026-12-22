@@ -9,18 +9,20 @@ def apply(root,*,reverse=False):
     d=load();b=root.find(W+'body')
     found=[p for p in root.iter(W+'p') if p.get(A)==d['para_id']]
     if reverse and not found:return 0
-    after,before=unique(root,d['after']),unique(root,d['before'])
-    assert after.getparent() is before.getparent() is b
     exact=expected_intro(root,d)
     if found:
         assert len(found)==1
-        p=found[0]
-        assert p.getparent() is b and p.getprevious() is after and p.getnext() is before
+        p=found[0];assert p.getparent() is b
+        pair=(p.getprevious().get(A),p.getnext().get(A))
+        if reverse:
+            assert pair in ((d['after'],d['before']),(d['legacy_after'],d['legacy_before'])),pair
+        else:assert pair==(d['after'],d['before']),pair
         assert E.tostring(p,method='c14n',exclusive=True)==E.tostring(exact,method='c14n',exclusive=True)
         if reverse:
             b.remove(p)
             return 1
         return 0
-    assert after.getnext() is before
+    after,before=unique(root,d['after']),unique(root,d['before'])
+    assert after.getparent() is before.getparent() is b and after.getnext() is before
     after.addnext(exact)
     return 1
