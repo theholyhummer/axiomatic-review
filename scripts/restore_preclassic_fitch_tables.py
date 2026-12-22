@@ -556,8 +556,16 @@ def main():
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
         from review_intro_drop_cap import apply as apply_intro_drop_cap
         intro_drop_cap_replay=apply_intro_drop_cap(cr,reverse=True)
+        from review_kant_portrait import apply as apply_kant_portrait
+        kant_portrait_replay=apply_kant_portrait(cr,reverse=True)
         from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
         syllogism_objection_replay=apply_prior_logic_syllogism(cr,reverse=True)
+        from review_round12_overlay import apply_round12
+        round12_body_replay=apply_round12(cr,"body",reverse=True)
+        from review_q28_geometry import apply_geometry as apply_q28_geometry
+        from review_q29_geometry import apply_geometry as apply_q29_geometry
+        q28_geometry_replay=apply_q28_geometry(cr,reverse=True)
+        q29_geometry_replay=apply_q29_geometry(cr,reverse=True)
         from review_round11_overlay import apply_round11
         round11_body_replay=apply_round11(cr,"body",reverse=True)
         from review_round10_overlay import apply_round10
@@ -603,10 +611,12 @@ def main():
         round5_proof_replay=[]
         round7_proof_replay=[]
         round8_proof_replay=[]
+        round12_proof_replay=[]
         round11_proof_replay=[]
         round10_proof_replay=[]
         round9_proof_replay=[]
         if local_wrappers(cr.find(W+"body")):
+            round12_proof_replay=apply_round12(cr,"proof-explanation",reverse=True)
             round11_proof_replay=apply_round11(cr,"proof-explanation",reverse=True)
             round10_proof_replay=apply_round10(cr,"proof-explanation",reverse=True)
             round9_proof_replay=apply_round9(cr,"proof-explanation",reverse=True)
@@ -877,8 +887,12 @@ def main():
     report["differentiation_return_baseline"]=differentiation_return_replay
     report["q20_page_flow_baselines"]=q20_page_flow_replay
     report["intro_drop_cap_replay"]=intro_drop_cap_replay
+    report["kant_portrait_replay"]=kant_portrait_replay
     report["syllogism_objection_replay"]=syllogism_objection_replay
     report["ordinary_q8_genus_signal_replay"]=genus_signal_replay
+    report["round12_body_review_baselines"]=round12_body_replay
+    report["q28_q29_geometry_replay"]=[q28_geometry_replay,q29_geometry_replay]
+    report["round12_proof_review_baselines"]=round12_proof_replay
     report["round11_body_review_baselines"]=round11_body_replay
     report["round11_proof_review_baselines"]=round11_proof_replay
     report["round10_body_review_baselines"]=round10_body_replay

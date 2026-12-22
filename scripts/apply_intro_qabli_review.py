@@ -20,6 +20,7 @@ from review_round7_overlay import apply_round7
 from review_round8_overlay import apply_round8, native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
 from review_round9_overlay import apply_round9
 from review_round10_overlay import apply_round10
+from review_round12_overlay import apply_round12
 from review_round11_overlay import apply_round11
 from review_intro_drop_cap import apply as apply_intro_drop_cap
 from review_ibn_taymiyya_genus_signal import apply_signal as apply_genus_signal
@@ -1048,11 +1049,18 @@ def apply(path, ledger):
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
         apply_intro_drop_cap(root,reverse=True)
+        from review_kant_portrait import apply as apply_kant_portrait
+        apply_kant_portrait(root,reverse=True)
         from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
         # An early source reconstruction may not contain local note packets yet.
         # Remove only an actually installed objection/signal; the forward pass
         # below validates its precise boundary after packet publication.
         apply_prior_logic_syllogism(root,reverse=True)
+        apply_round12(root,"body",reverse=True)
+        from review_q28_geometry import apply_geometry as apply_q28_geometry
+        from review_q29_geometry import apply_geometry as apply_q29_geometry
+        apply_q28_geometry(root,reverse=True)
+        apply_q29_geometry(root,reverse=True)
         apply_round11(root,"body",reverse=True)
         apply_q24_q25_geometry(root,reverse=True)
         apply_round10(root,"body",reverse=True)
@@ -1133,6 +1141,7 @@ def apply(path, ledger):
         round9_proof_changed=apply_round9(root,"proof-explanation")
         round10_proof_changed=apply_round10(root,"proof-explanation")
         round11_proof_changed=apply_round11(root,"proof-explanation")
+        round12_proof_changed=apply_round12(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
@@ -1158,6 +1167,9 @@ def apply(path, ledger):
         round9_body_changed=apply_round9(root,"body")
         round10_body_changed=apply_round10(root,"body")
         round11_body_changed=apply_round11(root,"body")
+        q29_geometry=apply_q29_geometry(root)
+        q28_geometry=apply_q28_geometry(root)
+        round12_body_changed=apply_round12(root,"body")
         q24_q25_geometry=apply_q24_q25_geometry(root)
         q20_page_flow=apply_q20_page_flow(root)
         differentiation_return=apply_differentiation_return(root)
@@ -1174,6 +1186,8 @@ def apply(path, ledger):
         print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
         changed+=len(round8_body_changed)+len(round8_proof_changed)+q20_page_flow
         print("Q20 exact page-flow/root-rail corrections:",q20_page_flow)
+        changed+=len(round12_body_changed)+len(round12_proof_changed)+q28_geometry+q29_geometry
+        print("Round 12 review:",len(round12_body_changed),"body;",len(round12_proof_changed),"signals")
         changed+=len(round11_body_changed)+len(round11_proof_changed)
         print("Round 11 review:",len(round11_body_changed),"body;",len(round11_proof_changed),"signals")
         changed+=len(round10_body_changed)+len(round10_proof_changed)+q24_q25_geometry
@@ -1198,6 +1212,9 @@ def apply(path, ledger):
         drop_cap=apply_intro_drop_cap(root)
         changed+=drop_cap
         print("Native intro drop cap:",drop_cap)
+        kant_portrait=apply_kant_portrait(root)
+        changed+=kant_portrait
+        print("Native Kant Braille portrait:",kant_portrait)
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")

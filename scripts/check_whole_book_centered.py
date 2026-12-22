@@ -114,6 +114,8 @@ def main():
   from review_intro_drop_cap import verify as verify_intro_cap, CAP as INTRO_CAP
   intro_drop_cap_count=verify_intro_cap(root)
   assert intro_drop_cap_count==verify_intro_cap(base)
+  from review_kant_portrait import verify as verify_kant_portrait
+  assert verify_kant_portrait(root)==verify_kant_portrait(base)
   level=intro_numbering_level(root,E.fromstring(z.read(NUMBERING)))
   assert val(level,'suff')=='space', 'numbered introduction heading suffix must be a space'
   for i,p in enumerate(paragraphs):

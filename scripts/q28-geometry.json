@@ -1,0 +1,348 @@
+{
+  "source_sha": "88747a9e045e0dccb28aa4c91acb9da3e7e5a703feead1d8e3c3cef272bbb30f",
+  "scope_source": "review/chapter-one-q2-q24-inline-fitch-audit.json actual old starts/members; Q28 15/20,36/43/47 open; independent conclusions 19,42,46,51.",
+  "groups": [
+    {
+      "ids": [
+        "284EAC00",
+        "6D2945F4",
+        "636D8631",
+        "7BC1FD02",
+        "5C14358E",
+        "0E575DEF",
+        "48BB4907",
+        "53ED7C04",
+        "58BB8390",
+        "2CB30A8C"
+      ],
+      "before": "5D949616",
+      "after": "6BA87187",
+      "sequence": [
+        [
+          "table",
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "root",
+          4
+        ],
+        [
+          "table",
+          [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "profiles": {
+        "canonical": {
+          "old_hash": "75231f669b9a5bdfce443e58cac6f009bda04565cf028f8a3ab2e2e394934d1a",
+          "new_hashes": [
+            "773e9aaa5b14209e344810e4ef6b97162fe03b73cf991f996fcffce5702ddc26",
+            "96f40a7dd023c5ea61cf5e422af7578dd9ed612dd336aa8da62fc4c98dac7bd1",
+            "a23e2581c7b9c190d444029d76ad57d742e0c0f63fc951b8c9572d2fd3599c87"
+          ],
+          "slots": [
+            [
+              "١٥ لنفرض تقابلًا في قضيّة لا تشتمل على موضوع نحوي (فرض اعتراض، ١٤)."
+            ],
+            [
+              "١٦ يُستخرج محلّ التقابل هنا بتطبيق ت٣ على مضمون الصيغة: يُعكس فعل الإثبات، ويُحفظ مضمون القضية وجهتها، ثمّ يُنظر هل وقع السلب عليهما بعينهما (خطوة، ١٥ وت٣ وت٤)."
+            ],
+            [
+              "١٧ إن وقع السلب على عين المضمون ثبت محلّ التعيين بتلك الصيغة، سواء اشتملت على اسم يتقدّم على المحمول أم انتظم مضمونها بوجه آخر (خطوة، ١٦ وت٣)."
+            ],
+            [
+              "١٨ وإن عاد السلب إلى مضمون آخر، ففرض أنه نقيض الإثبات الأول يقتضي اتحاد المضمونين بحسب ت٤، مع اختلافهما في الفرض (خطوة، ١٦ وت٤ وم١)."
+            ],
+            [
+              "١٩ فمحلّ التعيين في القضية غير الحملية يتبع مضمونها المحفوظ عند عكس القطبيّة. ويحصل الخلف عند إعمال نفي التقابل في المضمون الذي تحقّق فيه، أو إعمال وصف التقابل في زوج اختلف مضمونه (نتيجة، ١٦–١٨ وت٣ وت٤)."
+            ],
+            [
+              "20 لنفرض تناقضاً في علاقة أو دالة أو مجموعة بلا محل تعيين (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "21 العلاقة تحتاج حدوداً والدالة تحتاج مجالاً والصيغة تحتاج موضع صدق وبطلان والمجموعة تحتاج عنواناً أو ضابطاً في رتبة الحكم (بالاستناد إلى م3، ق٣)."
+            ],
+            [
+              "22 إن وجدت الحدود أو المجال أو العنوان أو الضابط فقد ثبت محل التعيين (بالاستناد إلى ت3)."
+            ],
+            [
+              "23 وإن لم توجد لم يبق موضع يثبت فيه الانتماء وينفى، أو يثبت فيه الحكم ويسلب (بالاستناد إلى ت4)."
+            ],
+            [
+              "24 يجتمع تناقضٌ ولا تناقض (بالاستناد إلى الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23) (وهذا يخالف م1)."
+            ]
+          ],
+          "snapshot": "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",
+          "donor_hash": "2953226378f122d8bb552be6f3711ab12450b2c0e221eb8ba1616e77b7268712"
+        },
+        "preschema": {
+          "old_hash": "7404c257050a3ae169d5b9a8bb4aea99ef09ea5329a1fea6198c77e1f6abbb5f",
+          "new_hashes": [
+            "a64df998e1fafcd33988ee3dda123885a7b86e4b8a35f3d96cd22df48a472a89",
+            "cab2253b20f7bfde36529f68838953f76d860b06e3ce5d2a219f0051064f7bdf",
+            "d57e6a6813ff9ff5c398eb29233cb59b6c380de607a0538c79ae465a85ae0a4c"
+          ],
+          "slots": [
+            [
+              "١٥ لنفرض تقابلًا في قضيّة لا تشتمل على موضوع نحوي (فرض اعتراض، ١٤)."
+            ],
+            [
+              "١٦ يُستخرج محلّ التقابل هنا بتطبيق ت٣ على مضمون الصيغة: يُعكس فعل الإثبات، ويُحفظ مضمون القضية وجهتها، ثمّ يُنظر هل وقع السلب عليهما بعينهما (خطوة، ١٥ وت٣ وت٤)."
+            ],
+            [
+              "١٧ إن وقع السلب على عين المضمون ثبت محلّ التعيين بتلك الصيغة، سواء اشتملت على اسم يتقدّم على المحمول أم انتظم مضمونها بوجه آخر (خطوة، ١٦ وت٣)."
+            ],
+            [
+              "١٨ وإن عاد السلب إلى مضمون آخر، ففرض أنه نقيض الإثبات الأول يقتضي اتحاد المضمونين بحسب ت٤، مع اختلافهما في الفرض (خطوة، ١٦ وت٤ وم١)."
+            ],
+            [
+              "١٩ فمحلّ التعيين في القضية غير الحملية يتبع مضمونها المحفوظ عند عكس القطبيّة. ويحصل الخلف عند إعمال نفي التقابل في المضمون الذي تحقّق فيه، أو إعمال وصف التقابل في زوج اختلف مضمونه (نتيجة، ١٦–١٨ وت٣ وت٤)."
+            ],
+            [
+              "20 لنفرض تناقضاً في علاقة أو دالة أو مجموعة بلا محل تعيين (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "21 العلاقة تحتاج حدوداً والدالة تحتاج مجالاً والصيغة تحتاج موضع صدق وبطلان والمجموعة تحتاج عنواناً أو ضابطاً في رتبة الحكم (بالاستناد إلى م3، ق٣)."
+            ],
+            [
+              "22 إن وجدت الحدود أو المجال أو العنوان أو الضابط فقد ثبت محل التعيين (بالاستناد إلى ت3)."
+            ],
+            [
+              "23 وإن لم توجد لم يبق موضع يثبت فيه الانتماء وينفى، أو يثبت فيه الحكم ويسلب (بالاستناد إلى ت4)."
+            ],
+            [
+              "24 يجتمع تناقضٌ ولا تناقض (بالاستناد إلى الخطوة 20، الخطوة 21، الخطوة 22، الخطوة 23) (وهذا يخالف م1)."
+            ]
+          ],
+          "snapshot": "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",
+          "donor_hash": "fd0ff756b8505f8f23c30e4eae9a8636a518c908e33f5d0c543f7bd0efc1d9f5"
+        }
+      }
+    },
+    {
+      "ids": [
+        "7ED1B5CD",
+        "4E388344",
+        "6910A30A",
+        "3E4BA095",
+        "765C47D2",
+        "4D3C3F5F",
+        "1B57F190",
+        "17DAD0D2",
+        "4089C1E9",
+        "7FE0D544",
+        "6F6298CC",
+        "348CB722",
+        "155A51EB",
+        "4505718C",
+        "7CE1E524",
+        "01209BC1"
+      ],
+      "before": "6435CBA0",
+      "after": "5B03F063",
+      "sequence": [
+        [
+          "table",
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          "root",
+          6
+        ],
+        [
+          "table",
+          [
+            7,
+            8,
+            9
+          ]
+        ],
+        [
+          "root",
+          10
+        ],
+        [
+          "table",
+          [
+            11,
+            12,
+            13,
+            14
+          ]
+        ],
+        [
+          "root",
+          15
+        ]
+      ],
+      "profiles": {
+        "canonical": {
+          "old_hash": "e3e8455fc773a5d5a28e447775bee1c291064020e13b5a58434946c5d180d234",
+          "new_hashes": [
+            "99f8dc1f2c060c1b8f8cd904cd0adbef94781ee3827ff71f468633e55bb6a8c4",
+            "b7cf5265d478ced50d32359f460df3159709c01ee0a640dc3fcb9fbfb863fc0d",
+            "016ff4eb709c02b772ff7873a18063266c049f6cb6025dc4ae620c64278548ba",
+            "23e8b95f70c39067aec517ba589b10e15a2a8a8780b605ee021c57906f1e1af7",
+            "9c83c7c1c3b4a7c8d0b4bc0bcd653cd1ec3d492f80070cdfb6238fc3dbe8d8f8",
+            "eccd9ff95f1773fee19c2af0534db633656fa9ae1dea96ff9b7eba7a2a156d9d"
+          ],
+          "slots": [
+            [
+              "36 لنفرض أن العدم المحض موضوع للتناقض بذاته لا بعنوان ذهني (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "37 العدم المحض لا تعين له ولا ذات له (بالاستناد إلى ق٢٥)."
+            ],
+            [
+              "38 التناقض يحتاج محل تعيين (بالاستناد إلى الخطوة 10)."
+            ],
+            [
+              "39 فإن أُخِذَ العدم المحض بعنوان حاضر فالذي صار محلاً هو العنوان الذهني لا العدم المحض بما هو سلب كل ثبوت (بالاستناد إلى ق١٥، ق٢٥)."
+            ],
+            [
+              "40 وإن لم يؤخذ بعنوان حاضر لم يوجد محل تعيين (بالاستناد إلى ت3)."
+            ],
+            [
+              "41 يصير إما انتقال الحكم إلى العنوان (بالاستناد إلى الخطوة 39) وإما بطلان التناقض بلا محل (بالاستناد إلى الخطوة 40) (حصر)."
+            ],
+            [
+              "42 إذن العدم المحض لا يكون محلاً للتناقض بذاته، وإنما يكون الكلام عليه قضوياً بعنوانه الذهني (بالاستناد إلى الخطوة 36، الخطوة 41)."
+            ],
+            [
+              "43 لنفرض أن قولنا العدم المحض لا يجتمع فيه النقيضان حكم على ذات العدم لا على عنوانه (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "44 توجيه الحكم إليه يقتضي ثبوته بما يصح أن يقال عليه هذا (بالاستناد إلى ت2، ت3)."
+            ],
+            [
+              "45 فإن حضر فهو عنوان ذهني محكوم عليه (بالاستناد إلى القضية ٠، ت2، ت3)، وإن لم يحضر لم يتوجه الحكم أصلاً (بالاستناد إلى القضية ٠، م3) (حصر)."
+            ],
+            [
+              "46 إذن الدعوى إما قضوية على العنوان (بالاستناد إلى الخطوة 44، الخطوة 45) وإما بلا موضوع حكم فتسقط (بالاستناد إلى الخطوة 44، الخطوة 45) (حصر)."
+            ],
+            [
+              "47 لنفرض تناقضاً تحققياً بلا موضوع متحصل في جهة التحقق (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "48 التناقض التحققي إثبات وسلب في جهة تحقق محل متحصل (بالاستناد إلى ت6)."
+            ],
+            [
+              "49 إذا رُفِعَ المحل المتحصل رُفِعتْ جهة ثبوت الإثبات والسلب في تلك الرتبة (بالاستناد إلى ت6)."
+            ],
+            [
+              "50 يجتمع تناقض تحققي ولا تناقض تحققي (بالاستناد إلى الخطوة 47، الخطوة 48، الخطوة 49) (وهذا يخالف م1)."
+            ],
+            [
+              "51 إذن التناقض التحققي يحتاج موضوعاً متحصلاً في تلك ",
+              "الجهة ",
+              "(بالاستناد إلى الخطوة 47، الخطوة 50)."
+            ]
+          ],
+          "snapshot": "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",
+          "donor_hash": "2953226378f122d8bb552be6f3711ab12450b2c0e221eb8ba1616e77b7268712"
+        },
+        "preschema": {
+          "old_hash": "9fa613d5ddd5b5c4feab1d163b6f16e4f10ea806c101eb19b9f105873994ca7f",
+          "new_hashes": [
+            "04b86b747f60eac94ba0452e449835956f2f4efa2b11790a8d3aef12d5e7210f",
+            "2b115b7bbb705725e8191b0b36ac49adfad0ad1e126d234a565dbaf69158ce34",
+            "8b278910497c0a82e6de798c2a7c1428d99f4cadaef28827122c39d3e1e46da8",
+            "03d3816bc1c053fac1a431e1f68e4f02dd37b374e52f48f66d2b7144b739dd17",
+            "12b10196176dba4e57d7c24560d9328061c2f5e34ed8f65c0ef5461972f5e54e",
+            "12c415bcd477fa50263aa59288f497007413a9a46f965e52907341c377b77504"
+          ],
+          "slots": [
+            [
+              "36 لنفرض أن العدم المحض موضوع للتناقض بذاته لا بعنوان ذهني (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "37 العدم المحض لا تعين له ولا ذات له (بالاستناد إلى ق٢٥)."
+            ],
+            [
+              "38 التناقض يحتاج محل تعيين (بالاستناد إلى الخطوة 10)."
+            ],
+            [
+              "39 فإن أُخِذَ العدم المحض بعنوان حاضر فالذي صار محلاً هو العنوان الذهني لا العدم المحض بما هو سلب كل ثبوت (بالاستناد إلى ق١٥، ق٢٥)."
+            ],
+            [
+              "40 وإن لم يؤخذ بعنوان حاضر لم يوجد محل تعيين (بالاستناد إلى ت3)."
+            ],
+            [
+              "41 يصير إما انتقال الحكم إلى العنوان (بالاستناد إلى الخطوة 39) وإما بطلان التناقض بلا محل (بالاستناد إلى الخطوة 40) (حصر)."
+            ],
+            [
+              "42 إذن العدم المحض لا يكون محلاً للتناقض بذاته، وإنما يكون الكلام عليه قضوياً بعنوانه الذهني (بالاستناد إلى الخطوة 36، الخطوة 41)."
+            ],
+            [
+              "43 لنفرض أن قولنا العدم المحض لا يجتمع فيه النقيضان حكم على ذات العدم لا على عنوانه (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "44 توجيه الحكم إليه يقتضي ثبوته بما يصح أن يقال عليه هذا (بالاستناد إلى ت2، ت3)."
+            ],
+            [
+              "45 فإن حضر فهو عنوان ذهني محكوم عليه (بالاستناد إلى القضية ٠، ت2، ت3)، وإن لم يحضر لم يتوجه الحكم أصلاً (بالاستناد إلى القضية ٠، م3) (حصر)."
+            ],
+            [
+              "46 إذن الدعوى إما قضوية على العنوان (بالاستناد إلى الخطوة 44، الخطوة 45) وإما بلا موضوع حكم فتسقط (بالاستناد إلى الخطوة 44، الخطوة 45) (حصر)."
+            ],
+            [
+              "47 لنفرض تناقضاً تحققياً بلا موضوع متحصل في جهة التحقق (فرض خلف) (هذا هو فرض الخلف لنقيض المطلوب)."
+            ],
+            [
+              "48 التناقض التحققي إثبات وسلب في جهة تحقق محل متحصل (بالاستناد إلى ت6)."
+            ],
+            [
+              "49 إذا رُفِعَ المحل المتحصل رُفِعتْ جهة ثبوت الإثبات والسلب في تلك الرتبة (بالاستناد إلى ت6)."
+            ],
+            [
+              "50 يجتمع تناقض تحققي ولا تناقض تحققي (بالاستناد إلى الخطوة 47، الخطوة 48، الخطوة 49) (وهذا يخالف م1)."
+            ],
+            [
+              "51 إذن التناقض التحققي يحتاج موضوعاً متحصلاً في تلك ",
+              "الجهة ",
+              "(بالاستناد إلى الخطوة 47، الخطوة 50)."
+            ]
+          ],
+          "snapshot": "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",
+          "donor_hash": "fd0ff756b8505f8f23c30e4eae9a8636a518c908e33f5d0c543f7bd0efc1d9f5"
+        }
+      }
+    }
+  ],
+  "break": {
+    "anchor": "3D0FCE4D",
+    "slots": [
+      [
+        "32 الثبوت الذهني إما له حد في الحكم يميز هذا عن غيره وإما لا حد له (حصر)."
+      ]
+    ],
+    "profiles": {
+      "canonical": {
+        "old": "d289b0c6f7500ac9bf81753502b88fac6e0faf10a7f821ff88d5c4a811485fa7",
+        "new": "82d1db52e63d6a066492ad560a5738a2fe145076cf5e1ac4d74f7d9ad979c102"
+      },
+      "preschema": {
+        "old": "23123f6a8b60eb197f4f121cbae6874726f212f9a89870b7a6c0c6278a856b5f",
+        "new": "1e485dfcb70c8e9dbd3926573832ddac494e0e373c8cb7e6e2c59dc9fbf92749"
+      }
+    }
+  },
+  "preschema_source_sha": "c1276cd458542e6d1a6bd9aa74b68369a984dd374fed17991f41a5516844fafb"
+}
