@@ -18,6 +18,13 @@ MEDIA='word/media/kant-statue-user.jpg';TARGET='media/kant-statue-user.jpg';RID=
 SOURCE=Path(__file__).resolve().parents[1]/'assets/kant-statue-user.jpg.b64'
 FRAME_MEDIA='word/media/kant-botanical-frame-user.png';FRAME_TARGET='media/kant-botanical-frame-user.png';FRAME_RID='rIdKantBotanicalFrame'
 FRAME_SOURCE=SOURCE.with_name('kant-botanical-frame-user.png.b64')
+VECTOR_MEDIA='word/media/kant-botanical-vector.png';VECTOR_TARGET='media/kant-botanical-vector.png';VECTOR_RID='rIdKantBotanicalVector'
+VECTOR_SOURCE=SOURCE.with_name('kant-botanical-vector.png.b64')
+VECTOR_SHA='4467adafc5de60ca57a75501e1f999f34a21769e176f43c07aa97f0d2bbfac22'
+def bytes_vector():
+    b=base64.b64decode(VECTOR_SOURCE.read_text().strip(),validate=True)
+    assert len(b)==245137 and hashlib.sha256(b).hexdigest()==VECTOR_SHA
+    return b
 FRAME_SHA='c9e7fba4f3856bad56970139d384af87bf2c0bbfced554a11d3f78156a17ce2a'
 def bytes_frame():
     b=base64.b64decode(FRAME_SOURCE.read_text().strip(),validate=True)
@@ -58,7 +65,7 @@ def blank(*,sep=False):
     w(pp,'spacing',before=0,after=0,line=330 if sep else 20,lineRule='exact')
     w(pp,'ind',left=0,right=0,firstLine=0);w(pp,'jc',val='center')
     return p
-def botanical_picture():
+def prior_botanical_picture():
     # The supplied frame and photo remain distinct Word picture objects.
     # The frame reserves the full inline height; the photograph floats
     # centered inside this same paragraph, without displacing any text.
@@ -82,7 +89,37 @@ def botanical_picture():
     drawing.replace(inl,anch)
     p.append(r);p.set(A,PID)
     return p
-def corner_frame():
+def botanical_picture():
+    # Keep both supplied images intact. Native Word transparency lets
+    # the portrait fill the complete opening rather than sit on a mat.
+    p=photo_para();inline=next(p.iter(WP+'inline'))
+    cx=3291840;cy=cx*497//500
+    inline.find(WP+'extent').attrib.update({'cx':str(cx),'cy':str(cy)})
+    next(p.iter(D+'xfrm')).find(D+'ext').attrib.update({'cx':str(cx),'cy':str(cy)})
+    q=prior_botanical_picture();r=q.find(W+'r');drawing=r.find(W+'drawing');inl=drawing[0]
+    # Slight overhang keeps the frame ornament visible around the photo.
+    fx=cx;fy=cy
+    inl.find(WP+'extent').attrib.update({'cx':str(fx),'cy':str(fy)})
+    next(r.iter(D+'xfrm')).find(D+'ext').attrib.update({'cx':str(fx),'cy':str(fy)})
+    blip=next(r.iter(D+'blip'));blip.set(R+'embed',VECTOR_RID)
+    anch=E.Element(WP+'anchor',{'distT':'0','distB':'0','distL':'0','distR':'0','simplePos':'0','relativeHeight':'251658240','behindDoc':'0','locked':'0','layoutInCell':'1','allowOverlap':'1'})
+    add(anch,WP,'simplePos',{'x':'0','y':'0'})
+    h=add(anch,WP,'positionH',{'relativeFrom':'column'});add(h,WP,'align').text='center'
+    v=add(anch,WP,'positionV',{'relativeFrom':'paragraph'});add(v,WP,'posOffset').text='0'
+    for child in list(inl):
+        if child.tag==WP+'docPr':add(anch,WP,'wrapNone')
+        anch.append(child)
+    drawing.replace(inl,anch);p.append(r)
+    p.find(W+'pPr/'+W+'keepNext').set(W+'val','1')
+    return p
+def caption(pid, txt, size, bold=False, before=0):
+    p=E.Element(W+'p',{A:pid});pp=w(p,'pPr');w(pp,'pStyle',val='Normal');w(pp,'keepNext',val=int(bold));w(pp,'keepLines',val=1);w(pp,'bidi',val=1);w(pp,'snapToGrid',val=0)
+    w(pp,'spacing',before=before,after=0,line=300 if bold else 255,lineRule='exact')
+    w(pp,'ind',left=0,right=0,firstLine=0);w(pp,'jc',val='center')
+    r=w(p,'r');rp=w(r,'rPr');w(rp,'rFonts',ascii='Arial',hAnsi='Arial',cs='Arial',eastAsia='Arial');w(rp,'b',val=int(bold));w(rp,'bCs',val=int(bold));w(rp,'color',val='000000');w(rp,'sz',val=size);w(rp,'szCs',val=size);w(rp,'rtl',val=1)
+    w(r,'t').text=txt
+    return p
+def corner_frame(*,prior=False):
     t=E.Element(W+'tbl');pr=w(t,'tblPr');w(pr,'tblW',type='dxa',w=5500);w(pr,'jc',val='center')
     borders=w(pr,'tblBorders')
     for side in ('top','left','bottom','right','insideH','insideV'):w(borders,side,val='nil')
@@ -92,12 +129,16 @@ def corner_frame():
     grid=w(t,'tblGrid');w(grid,'gridCol',w=5500)
     row=w(t,'tr');rp=w(row,'trPr');w(rp,'cantSplit')
     cell=w(row,'tc');cp=w(cell,'tcPr');w(cp,'tcW',w=5500,type='dxa');w(cp,'vAlign',val='center')
-    p=botanical_picture();cell.append(p)
+    p=prior_botanical_picture() if prior else botanical_picture();cell.append(p)
+    if not prior:
+        cell.append(caption('700B5018','تمثال إيمانويل كانط',26,True,100))
+        cell.append(caption('700B5019','تصميم كريستيان دانييل راوخ (١٨٥٧)',22))
+        cell.append(caption('700B501A','النصب القائم: جامعة كانط، كالينينغراد، روسيا (١٩٩٢)',20))
     return t,p
 def frame_and_spacer(p):
     t=next(x for x in p.iterancestors(W+'tbl'))
     sep=t.getprevious();assert sep is not None and sep.get(A)==SPACER
-    assert normalized(t)==normalized(corner_frame()[0]),'corner frame differs'
+    assert any(normalized(t)==normalized(corner_frame(prior=q)[0]) for q in (True,False)),'botanical frame differs'
     assert normalized(sep)==normalized(blank(sep=True)),'photo spacer differs'
     assert t.getnext() is not None and t.getnext().get(A)=='700B5014'
     return t,sep
@@ -108,17 +149,20 @@ def locate(root):
 def verify(root,z):
     p=locate(root);photo=p is not None and p.find(W+'r/'+W+'drawing') is not None
     rel=E.fromstring(z.read(RELS));rr=[x for x in rel if x.get('Id')==RID]
-    fr=[x for x in rel if x.get('Id')==FRAME_RID]
+    fr=[x for x in rel if x.get('Id') in (FRAME_RID,VECTOR_RID)]
     assert bool(rr)==photo and (MEDIA in z.namelist())==photo
-    assert bool(fr)==photo and (FRAME_MEDIA in z.namelist())==photo
+    assert bool(fr)==photo and ((FRAME_MEDIA in z.namelist()) or (VECTOR_MEDIA in z.namelist()))==photo
     if not photo:
         assert not any(q.get(A)==SPACER for q in root.iter(W+'p'))
         return 0
     assert len(rr)==1 and rr[0].get('Target')==TARGET and rr[0].get('Type')==R[1:-1]+'/image'
     assert z.read(MEDIA)==bytes_photo()
-    assert len(fr)==1 and fr[0].get('Target')==FRAME_TARGET and fr[0].get('Type')==R[1:-1]+'/image'
-    assert z.read(FRAME_MEDIA)==bytes_frame()
-    assert normalized(p)==normalized(botanical_picture()),'unexpected picture layout'
+    assert len(fr)==1 and fr[0].get('Type')==R[1:-1]+'/image'
+    if fr[0].get('Id')==FRAME_RID:
+        assert fr[0].get('Target')==FRAME_TARGET and z.read(FRAME_MEDIA)==bytes_frame()
+    else:
+        assert fr[0].get('Target')==VECTOR_TARGET and z.read(VECTOR_MEDIA)==bytes_vector()
+    assert any(normalized(p)==normalized(q()) for q in (botanical_picture,prior_botanical_picture)),'unexpected picture layout'
     assert len([x for x in root.iter(WP+'docPr') if x.get('id')=='7015015'])==1
     # Confirm the quote frame, separation and original compact title geometry
     # without mistaking the user-approved image for the superseded character art.
@@ -143,20 +187,20 @@ def convert(src,*,reverse=False):
         rel=E.fromstring(z.read(RELS))
         if reverse:
             rel.remove(next(x for x in rel if x.get('Id')==RID))
-            rel.remove(next(x for x in rel if x.get('Id')==FRAME_RID))
+            rel.remove(next(x for x in rel if x.get('Id') in (FRAME_RID,VECTOR_RID)))
         else:
             add(rel,REL,'Relationship',{'Id':RID,'Type':R[1:-1]+'/image','Target':TARGET})
-            add(rel,REL,'Relationship',{'Id':FRAME_RID,'Type':R[1:-1]+'/image','Target':FRAME_TARGET})
+            add(rel,REL,'Relationship',{'Id':VECTOR_RID,'Type':R[1:-1]+'/image','Target':VECTOR_TARGET})
         mods={DOC:E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),
               RELS:E.tostring(rel,encoding='UTF-8',xml_declaration=True,standalone=True)}
         out=BytesIO()
         with ZipFile(out,'w') as zz:
             zz.comment=z.comment
             for item in z.infolist():
-                if reverse and item.filename in (MEDIA,FRAME_MEDIA):continue
+                if reverse and item.filename in (MEDIA,FRAME_MEDIA,VECTOR_MEDIA):continue
                 zz.writestr(copy(item),mods[item.filename] if item.filename in mods else z.read(item))
             if not reverse:
-                zz.writestr(MEDIA,bytes_photo());zz.writestr(FRAME_MEDIA,bytes_frame())
+                zz.writestr(MEDIA,bytes_photo());zz.writestr(VECTOR_MEDIA,bytes_vector())
         out.seek(0)
         return out
 def apply_file(path,*,reverse=False):
