@@ -1049,6 +1049,9 @@ def apply(path, ledger):
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
         apply_intro_drop_cap(root,reverse=True)
         from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
+        # An early source reconstruction may not contain local note packets yet.
+        # Remove only an actually installed objection/signal; the forward pass
+        # below validates its precise boundary after packet publication.
         apply_prior_logic_syllogism(root,reverse=True)
         apply_round11(root,"body",reverse=True)
         apply_q24_q25_geometry(root,reverse=True)

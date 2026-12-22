@@ -53,10 +53,15 @@ def location(root,block):
 def apply_prior_logic_syllogism(root,*,reverse=False):
     d=load();ids=[];changed=[]
     for block in (d['objection'],d['signal']):
-        body,after,before=location(root,block)
         rows=block['records'];keys=[r['para_id'] for r in rows]
         assert not set(ids)&set(keys);ids+=keys
         hits=[p for p in root.iter(W+'p') if p.get(A) in keys]
+        # Early pipeline replay has unpacked proof-explanation paragraphs at
+        # the unit boundary. Absence is an exact no-op for reverse replay;
+        # placement is still verified strictly when any addition exists or
+        # when installing after publish_proof_explanations restores packets.
+        if reverse and not hits:continue
+        body,after,before=location(root,block)
         exact=[paragraph(r) for r in rows]
         if hits:
             assert [p.get(A) for p in hits]==keys
