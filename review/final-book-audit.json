@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "235488cd23d6d0f1792a7c9538338b902b13c4e2cd5823db87d6412867c8b6c2",
-  "word_bytes": 24101771,
+  "word_sha256": "66ff0b1b6720e8c96a14b8bedbeb9fa84f71115757b295c7873e7d496dba6422",
+  "word_bytes": 24350384,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -2526,8 +2526,14 @@
     "differentiation_intro_baseline": 1,
     "differentiation_return_baseline": 1,
     "q20_page_flow_baselines": 3,
+    "authorial_scope_replay": [],
+    "author_style_replay": [],
+    "q34_intro_voice_replay": 0,
     "intro_drop_cap_replay": 1,
-    "kant_portrait_replay": 0,
+    "newton_method_replay": 0,
+    "kant_portrait_replay": 1,
+    "kant_photo_replay": 0,
+    "title_list_replay": 0,
     "syllogism_objection_replay": [
       "76E1F001",
       "76E1F002",
@@ -2538,12 +2544,65 @@
       "76E1F007"
     ],
     "ordinary_q8_genus_signal_replay": 8,
-    "round12_body_review_baselines": [],
-    "q28_q29_geometry_replay": [
-      0,
-      0
+    "round12_body_review_baselines": [
+      "0EF2E634",
+      "17760ACC",
+      "6D00F8F9",
+      "595C552D",
+      "463C8EC4",
+      "7FE0D544",
+      "7F535545",
+      "3AFB2DA1",
+      "5112532D",
+      "470DCF72",
+      "77DC2A0B",
+      "5445DBD6",
+      "170F73B1",
+      "46D603B3",
+      "1B58BEEC",
+      "36A135DB",
+      "619BEF65",
+      "363BD18E",
+      "4D91FAEB",
+      "3981800D",
+      "4145D28A",
+      "58537915",
+      "3EA0B044",
+      "7AE8A5BE",
+      "4A2B747E",
+      "25076FD8",
+      "2457A57F",
+      "52F159F7",
+      "175BE70F",
+      "3496383B",
+      "561D4ECD",
+      "6C626E89",
+      "4405CC84",
+      "31D88923",
+      "5314F44E",
+      "5A4A40E7",
+      "7D8734AB",
+      "6216A2C2",
+      "4B4A711F",
+      "6B78EF5D",
+      "6E217510"
     ],
-    "round12_proof_review_baselines": [],
+    "q28_q29_geometry_replay": [
+      3,
+      1
+    ],
+    "round12_proof_review_baselines": [
+      "77E904E1",
+      "77E904E2",
+      "77E904E3",
+      "77E904E4",
+      "77E904E5",
+      "77E90501",
+      "77E90502",
+      "77E90503",
+      "77E90504",
+      "77E90505"
+    ],
     "round11_body_review_baselines": [
       "70C2E83D",
       "423E1890",
@@ -3256,7 +3315,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "235488cd23d6d0f1792a7c9538338b902b13c4e2cd5823db87d6412867c8b6c2"
+    "sha256": "66ff0b1b6720e8c96a14b8bedbeb9fa84f71115757b295c7873e7d496dba6422"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -3365,7 +3424,7 @@
   },
   "intro_references": {
     "status": "verified",
-    "paragraphs_checked": 258,
+    "paragraphs_checked": 259,
     "reference_bearing_paragraphs": 85,
     "reference_atoms": 131,
     "missing_para_ids": [],
@@ -3750,7 +3809,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "235488cd23d6d0f1792a7c9538338b902b13c4e2cd5823db87d6412867c8b6c2"
+    "sha256": "66ff0b1b6720e8c96a14b8bedbeb9fa84f71115757b295c7873e7d496dba6422"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49789,
@@ -3775,7 +3834,7 @@
     "running_topic_anchors": 308,
     "paragraph_text_and_ids_preserved": true,
     "math_preserved": true,
-    "table_geometry_preserved": 2341,
+    "table_geometry_preserved": 2342,
     "all_text_paragraphs_centered": true,
     "mixed_size_paragraphs": 0,
     "traditional_arabic_direct_runs": 0,
@@ -3787,14 +3846,14 @@
     "native_footnotes_rtl_start": 71,
     "endnotes_centered": 0,
     "visible_fitch_terms": 0,
-    "sha256": "235488cd23d6d0f1792a7c9538338b902b13c4e2cd5823db87d6412867c8b6c2"
+    "sha256": "66ff0b1b6720e8c96a14b8bedbeb9fa84f71115757b295c7873e7d496dba6422"
   },
   "render": {
     "status": "verified_native_word_layout",
     "all_text_centered": true,
     "mixed_size_paragraphs": 0,
     "intro_large_body_overrides": 0,
-    "table_geometry_preserved": 2341,
+    "table_geometry_preserved": 2342,
     "fitch_table_text_paragraphs": 10170,
     "inline_fitch_right_rails": 3681,
     "detailed_toc_entries": 205,
@@ -3819,7 +3878,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24101771
+    "word_bytes": 24350384
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -7333,7 +7392,7 @@
   },
   "prose_variation": {
     "status": "verified",
-    "paragraphs": 26717,
+    "paragraphs": 26720,
     "legacy_chapter25_template_hits": 0,
     "legacy_cross_scope_template_hits": 0,
     "removed_templated_answer_openings": {
@@ -7455,18 +7514,18 @@
     "status": "verified",
     "range": {
       "start_heading": "الباب الأول",
-      "start_ordinal": 8345,
+      "start_ordinal": 8350,
       "second_heading": "الباب الثاني",
-      "second_ordinal": 16502,
+      "second_ordinal": 16507,
       "third_heading": "الباب الثالث",
       "third_para_id": "421FE9E6",
-      "third_ordinal": 24197,
+      "third_ordinal": 24202,
       "appendix_para_id_excluded": "3E56F3E9",
-      "appendix_ordinal": 32761,
+      "appendix_ordinal": 32766,
       "chapter_two_continuation_para_id": "7ABC034D",
-      "chapter_two_continuation_ordinal": 40052,
+      "chapter_two_continuation_ordinal": 40057,
       "end_para_id_exclusive": "7E455330",
-      "end_ordinal": 50289
+      "end_ordinal": 50294
     },
     "scanned_nonformal_paragraphs": 3045,
     "formal_paragraphs_excluded": 14819,
