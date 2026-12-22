@@ -2956,6 +2956,39 @@ def patch_q10_intentional_creation_proof(xml):
     return xml, reports
 
 
+def patch_q10_determination_in_the_act(xml):
+    """Constrain three further arguments to determination in the same act."""
+    data = json.loads((ROOT / "review/q10-determination-in-the-act.json").read_text(encoding="utf-8"))
+    rows = data["changed"]
+    body_ids = ('2C71912E', '1BDB6230', '4A52820F', '5A54633F', '72705401', '5A53AEAF', '57616762', '4EC80573', '6A85E75D', '2E09CBC7', '48DB67D6', '242B4EB7', '2C779162', '02111A59', '652C6F38', '74B39B99', '29652EC6', '29C034E1')
+    assert set(rows) == set(body_ids) | {'77E90203', '77E90202'}
+    assert set(data["locked"]) == {'1F9F01CE', '3214F156', '0F0A7A63', '0388DDA4', '1836405E', '071D1274', '687B3E3E', '77E90201', '3D818253'}
+    ps = all_paragraphs(xml)
+    start = ps["1F9F01CE"].ordinal
+    ordinals = [ps[key].ordinal for key in body_ids]
+    assert start < ps["3D818253"].ordinal < ordinals[0] and sorted(ordinals) == ordinals
+    assert ordinals[-1] < ps["071D1274"].ordinal < ps["77E90201"].ordinal < ps["77E90202"].ordinal < ps["77E90203"].ordinal < ps["5CAADBD4"].ordinal
+    plan = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][0]
+    assert plan["number"] == 10 and plan["paras"][1:3] == [rows[k]["new"] for k in ("77E90202", "77E90203")]
+    for key, value in (data["locked"] | data["evidence"]).items():
+        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+    edits, reports = [], []
+    for key, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, key
+        cur = text_of(xml, ps[key])
+        if cur == new:
+            continue
+        assert cur == old, (key, cur)
+        edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
+        reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
+                        "kind":"q10_determination_in_the_act", "old":old, "new":new})
+    for a, b, patch in sorted(edits, reverse=True):
+        xml = xml[:a] + patch + xml[b:]
+    return xml, reports
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3266,6 +3299,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_making_disclosure)
         revised,q10_intentional_creation_proof=patch_q10_intentional_creation_proof(revised)
         records.extend(q10_intentional_creation_proof)
+        revised,q10_determination_in_the_act=patch_q10_determination_in_the_act(revised)
+        records.extend(q10_determination_in_the_act)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3296,6 +3331,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_criterion_foundation_paragraphs':len(q10_criterion_foundation),
             'q10_making_disclosure_paragraphs':len(q10_making_disclosure),
             'q10_intentional_creation_proof_paragraphs':len(q10_intentional_creation_proof),
+            'q10_determination_in_the_act_paragraphs':len(q10_determination_in_the_act),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
