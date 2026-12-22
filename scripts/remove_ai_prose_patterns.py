@@ -2886,6 +2886,37 @@ def patch_q10_criterion_foundation(xml):
     return xml, reports
 
 
+def patch_q10_making_disclosure(xml):
+    """Distinguish making, targeted determination, and verified disclosure."""
+    data = json.loads((ROOT / "review/q10-making-disclosure-review.json").read_text(encoding="utf-8"))
+    rows = data["changed"]
+    assert set(rows) == {"1F0DC6C4", "02BA5B1D", "248F4998", "056A1714", "236E9E11"}
+    assert set(data["locked"]) == {"1F9F01CE", "3214F156", "687B3E3E", "0388DDA4", "1836405E", "3D818253", "0F0A7A63", "071D1274"}
+    ps = all_paragraphs(xml)
+    start = ps["1F9F01CE"].ordinal
+    assert start < ps["1F0DC6C4"].ordinal < ps["02BA5B1D"].ordinal < ps["1836405E"].ordinal
+    assert ps["071D1274"].ordinal < ps["248F4998"].ordinal < ps["056A1714"].ordinal < ps["236E9E11"].ordinal < ps["77E90200"].ordinal
+    for key, value in (data["locked"] | data["evidence"]).items():
+        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+    edits, reports = [], []
+    for key, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, key
+        if key in {"248F4998", "056A1714", "236E9E11"}:
+            assert old[:lo].endswith("الجواب: ") and hi == len(old), key
+        cur = text_of(xml, ps[key])
+        if cur == new:
+            continue
+        assert cur == old, (key, cur)
+        edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
+        reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
+                        "kind":"q10_making_disclosure", "old":old, "new":new})
+    for a, b, patch in sorted(edits, reverse=True):
+        xml = xml[:a] + patch + xml[b:]
+    return xml, reports
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3192,6 +3223,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_local_reference_witness)
         revised,q10_criterion_foundation=patch_q10_criterion_foundation(revised)
         records.extend(q10_criterion_foundation)
+        revised,q10_making_disclosure=patch_q10_making_disclosure(revised)
+        records.extend(q10_making_disclosure)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3220,6 +3253,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_intentional_term_paragraphs':len(q10_intentional_terms),
             'q10_local_reference_witness_paragraphs':len(q10_local_reference_witness),
             'q10_criterion_foundation_paragraphs':len(q10_criterion_foundation),
+            'q10_making_disclosure_paragraphs':len(q10_making_disclosure),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
