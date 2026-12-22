@@ -3313,6 +3313,12 @@ def patch(src:Path,dst:Path,report:Path):
     differentiation=load_differentiation()
     from review_philosopher_differentiation import load as load_comparison
     comparison=load_comparison()
+    from review_newton_method import load as load_newton
+    newton_comparison=load_newton()
+    from review_author_style_safe17 import load as load_safe18
+    safe18=load_safe18()
+    from review_q34_intro_author_voice import load as load_q34_intro_voice
+    q34_intro_voice=load_q34_intro_voice()
     from review_round12_overlay import native_pair as round12_native_pair, SOURCE as ROUND12_SOURCE
     round12_owned=json.loads(ROUND12_SOURCE.read_text(encoding="utf-8"))["changed"]
     from review_round11_overlay import native_pair as round11_native_pair, SOURCE as ROUND11_SOURCE
@@ -3397,6 +3403,20 @@ def patch(src:Path,dst:Path,report:Path):
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 assert actual==prelude["new_slots"],(p.para_id,"first-section prelude successor differs")
                 continue
+            if p.para_id==q34_intro_voice["para_id"] and old=="".join(q34_intro_voice["new_slots"]):
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==q34_intro_voice["new_slots"]
+                continue
+            author_style=safe18.get(p.para_id)
+            if author_style is not None and old==author_style["new_text"]:
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==author_style["new_slots"]
+                continue
+            if p.para_id==newton_comparison["para_id"]:
+                assert old==newton_comparison["text"]
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==[old]
+                continue
             if p.para_id==differentiation["intro"]["para_id"]:
                 assert old in (differentiation["intro"]["text"],comparison["new"])
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
@@ -3407,10 +3427,10 @@ def patch(src:Path,dst:Path,report:Path):
                 assert actual==differentiation["reciprocal"]["new_slots"]
                 continue
             round12=round12_owned.get(p.para_id)
-            if round12 is not None and old==round12["new"]:
+            if round12 is not None and old in (round12["new"],"".join(round12.get("published_predecessor_slots",[]))):
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 _,after=round12_native_pair(round12)
-                assert actual==after,(p.para_id,"round12 native successor differs")
+                assert actual in (after,round12.get("published_predecessor_slots")),(p.para_id,"round12 native successor differs")
                 continue
             round11=round11_owned.get(p.para_id)
             if round11 is not None and old==round11["new"]:

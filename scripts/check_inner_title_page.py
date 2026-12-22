@@ -22,6 +22,8 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('docx');ap.add_argument('--report',required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True))
+        from review_title_list import verify as verify_title_list, IDS as TITLE_LIST_IDS
+        title_list=verify_title_list(root)
         seen={};lotus=[];jannat=[];chapter_label_specs=[]
         chapter_label_ids={'700B5005','700B5007','700B5009','700B500B','700B500D','700B500F'}
         for p in root.iter(W+'p'):
@@ -38,6 +40,7 @@ def main():
                 else:assert i in ('0','false','off'),(pid,t,i)
                 assert b in ('0','false','off'),(pid,t,'bold',b)
                 assert bcs in ('0','false','off'),(pid,t,'boldCs',bcs)
+            if title_list and pid in TITLE_LIST_IDS:align="start" if TITLE_LIST_IDS.index(pid)%2==0 else "center"
             pp=p.find(W+'pPr');jc=pp.find(W+'jc');assert jc is not None and jc.get(W+'val')==align,(pid,t)
             seen[t]=(font,size)
             if pid in chapter_label_ids:chapter_label_specs.append((font,size))

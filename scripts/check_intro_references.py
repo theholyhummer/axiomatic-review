@@ -128,6 +128,18 @@ def check(docx:Path,report:Path):
         extra=Counter({(r['kind'],r['label']):r['count'] for r in entry['refs']})
         assert canonicalize_actual_references(references(entry['text']))==extra
         expected[entry['para_id']]=extra
+    from review_newton_method import load as load_newton
+    newton=load_newton()
+    newton_paras=[p for p in root.iter(W+'p') if p.get(W14+'paraId')==newton['para_id']]
+    assert len(newton_paras)<=1
+    if newton_paras:
+        newton_p=newton_paras[0]
+        body=list(root.find(W+"body"));i=body.index(newton_p)
+        assert body[i-1].get(W14+"paraId")==newton["after"] and body[i+1].get(W14+"paraId")==newton["before"]
+        assert ptext(newton_p)==newton["text"] and [t.text or "" for t in newton_p.iter(W+"t")]==[newton["text"]]
+        # The external date/title is not an internal book reference.
+        assert not canonicalize_actual_references(references(newton['text']))
+        expected[newton['para_id']]=Counter()
     actual={}
     for p in root.iter(W+'p'):
         pid=p.get(W14+'paraId')

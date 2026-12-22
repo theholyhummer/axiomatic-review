@@ -548,14 +548,25 @@ def main():
     ap.add_argument("--report",type=Path,required=True)
     a=ap.parse_args()
     replay_input, intro_overlay_recovery=canonical_replay_input(a.current)
+    from review_kant_photo import convert as convert_kant_photo
+    photo_replay=convert_kant_photo(replay_input,reverse=True)
+    if photo_replay is not None:replay_input=photo_replay
     with ZipFile(a.baseline) as zb,ZipFile(replay_input) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_q34_intro_author_voice import apply as apply_q34_intro_voice
+        q34_intro_voice_replay=apply_q34_intro_voice(cr,reverse=True,strict=True)
+        from review_author_style_safe17 import apply as apply_author_style
+        author_style_replay=apply_author_style(cr,reverse=True,strict=True)
         from review_intro_drop_cap import apply as apply_intro_drop_cap
         intro_drop_cap_replay=apply_intro_drop_cap(cr,reverse=True)
+        from review_newton_method import apply as apply_newton_method
+        newton_method_replay=apply_newton_method(cr,reverse=True)
+        from review_title_list import apply as apply_title_list
+        title_list_replay=apply_title_list(cr,reverse=True)
         from review_kant_portrait import apply as apply_kant_portrait
         kant_portrait_replay=apply_kant_portrait(cr,reverse=True)
         from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
@@ -886,8 +897,13 @@ def main():
     report["differentiation_intro_baseline"]=differentiation_intro_replay
     report["differentiation_return_baseline"]=differentiation_return_replay
     report["q20_page_flow_baselines"]=q20_page_flow_replay
+    report["author_style_replay"]=author_style_replay
+    report["q34_intro_voice_replay"]=q34_intro_voice_replay
     report["intro_drop_cap_replay"]=intro_drop_cap_replay
+    report["newton_method_replay"]=newton_method_replay
     report["kant_portrait_replay"]=kant_portrait_replay
+    report["kant_photo_replay"]=int(photo_replay is not None)
+    report["title_list_replay"]=title_list_replay
     report["syllogism_objection_replay"]=syllogism_objection_replay
     report["ordinary_q8_genus_signal_replay"]=genus_signal_replay
     report["round12_body_review_baselines"]=round12_body_replay

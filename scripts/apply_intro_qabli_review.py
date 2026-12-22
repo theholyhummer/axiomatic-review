@@ -1044,11 +1044,21 @@ def apply_front_independence_notice(root, notice):
 
 
 def apply(path, ledger):
+    from review_kant_photo import apply_file as apply_kant_photo
+    apply_kant_photo(path,reverse=True)
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        from review_q34_intro_author_voice import apply as apply_q34_intro_voice
+        apply_q34_intro_voice(root,reverse=True)
+        from review_author_style_safe17 import apply as apply_author_style
+        apply_author_style(root,reverse=True)
         apply_intro_drop_cap(root,reverse=True)
+        from review_newton_method import apply as apply_newton_method
+        apply_newton_method(root,reverse=True)
+        from review_title_list import apply as apply_title_list
+        apply_title_list(root,reverse=True)
         from review_kant_portrait import apply as apply_kant_portrait
         apply_kant_portrait(root,reverse=True)
         from review_prior_logic_syllogism_objection import apply_prior_logic_syllogism
@@ -1215,6 +1225,19 @@ def apply(path, ledger):
         kant_portrait=apply_kant_portrait(root)
         changed+=kant_portrait
         print("Native Kant Braille portrait:",kant_portrait)
+        title_list=apply_title_list(root)
+        changed+=title_list
+        print("Uniform Arabic title list:",title_list)
+        newton_method=apply_newton_method(root)
+        changed+=newton_method
+        print("Newton methodological comparison:",newton_method)
+        q34_intro_voice=apply_q34_intro_voice(root)
+        changed+=q34_intro_voice
+        author_style=apply_author_style(root)
+        changed+=len(author_style)
+        print("Author style-only corrections:",len(author_style))
+        from check_claim_integrity_batch import verify_frozen_claims
+        print("Claim integrity batch gate:",json.dumps(verify_frozen_claims(root),ensure_ascii=False))
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")
@@ -1227,6 +1250,9 @@ def apply(path, ledger):
         if out.testzip() is not None:
             raise ValueError("Word package failed CRC check")
     tmp.replace(path)
+    photo=apply_kant_photo(path)
+    changed+=photo
+    print("Author-supplied Kant photograph:",photo)
     if geometry is not None:
         print("Reviewed Qabli Fitch", json.dumps(geometry, ensure_ascii=False))
     return changed

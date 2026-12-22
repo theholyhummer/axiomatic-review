@@ -27,6 +27,10 @@ def apply_round12(root,scope,*,reverse=False):
         if reverse:old,new=new,old
         nodes=list(p.iter(W+'t'));actual=[n.text or '' for n in nodes]
         if actual==new:continue
+        predecessor=rows[k].get('published_predecessor_slots')
+        if predecessor is not None:
+            assert k=='7AE8A5BE' and len(predecessor)==len(old)==len(new)
+            if actual==predecessor:old=predecessor
         if actual!=old:raise ValueError(('unknown exact round12 input',k,actual))
         assert not list(p.iter(W+'footnoteReference')) and not list(p.iter(W+'fldChar'))
         for node,value in zip(nodes,new):
