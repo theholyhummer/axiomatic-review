@@ -5,6 +5,7 @@ from pathlib import Path
 from re import fullmatch
 from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree as E
+from refine_qabli_circular_displays import refined_asset
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 A='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
@@ -50,7 +51,12 @@ def restore_source_tables_for_replay(root, package, asset):
     drop = set()
     def semantic(el):
         return (el.tag, tuple(sorted(el.attrib.items())), el.text, tuple(semantic(c) for c in el))
-    with ZipFile(asset) as a:
+    versions={next(node.iter(P+'docPr')).get('name') for node in installed.values()}
+    old_names={f'رسم الجدول {i} إصدار ٢' for i in (1,2)}
+    new_names={f'رسم الجدول {i} إصدار ٣' for i in (1,2)}
+    assert versions in (old_names,new_names), ('unrecognized display version',versions)
+    recognized_asset=asset if versions==old_names else refined_asset(asset)
+    with ZipFile(recognized_asset) as a:
         for key, (before, after, i) in SCOPE.items():
             current = installed[i]
             assert (current.getprevious().get(A), current.getnext().get(A)) == (before, after), key
@@ -81,7 +87,7 @@ def restore_source_tables_for_replay(root, package, asset):
     return {RELS: dump(rels), TYPES: dump(types)}, drop
 
 def install(src,dst,asset):
-    with ZipFile(src) as z, ZipFile(asset) as a:
+    with ZipFile(src) as z, ZipFile(refined_asset(asset)) as a:
         root=E.fromstring(z.read(DOC)); body=root.find(W+'body')
         rels=E.fromstring(z.read(RELS)); types=E.fromstring(z.read(TYPES))
         wrappers=tables(body)
@@ -97,6 +103,11 @@ def install(src,dst,asset):
                 old=wrappers[i]
                 prior=next(old.iter(P+'docPr'))
                 if prior.get('name')==dp.get('name') and all(z.read(n)==a.read(n) for n in chart_parts(i)):
+                    dp.set('id',prior.get('id'))
+                    next(frame.iter(C+'chart')).set(R+'id',next(old.iter(C+'chart')).get(R+'id'))
+                    def semantic(el):
+                        return (el.tag,tuple(sorted(el.attrib.items())),el.text,tuple(semantic(c) for c in el))
+                    assert semantic(old)==semantic(frame), (i,'same-version frame drift')
                     continue
                 assert (old.getprevious().get(A),old.getnext().get(A))==(before,after),key
                 dp.set('id',prior.get('id'))
