@@ -166,3 +166,5 @@ if __name__=='__main__':
     src,dst=map(Path,sys.argv[1:3])
     assert src.resolve()!=dst.resolve()
     install(src,dst,Path(__file__).resolve().parents[1]/'assets/qabli-circular-displays.zip')
+    from review_author_navigation_final import patch as apply_author_navigation_final
+    apply_author_navigation_final(dst)

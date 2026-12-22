@@ -1048,6 +1048,12 @@ def apply(path, ledger):
     apply_kant_photo(path,reverse=True)
     with ZipFile(path) as src:
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
+        from review_frontmatter_notice import apply as apply_frontmatter_notice
+        from review_detailed_index_columns import apply as apply_detailed_index_columns
+        from review_system_terminology import apply as apply_system_terminology, deployed as system_terminology_deployed
+        terms_replay=apply_system_terminology(root,reverse=True) if system_terminology_deployed(root) else 0
+        front_replay=apply_frontmatter_notice(root,reverse=True)
+        columns_replay=apply_detailed_index_columns(root,reverse=True)
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
         from review_authorial_scope_recovery import apply as apply_authorial_scope
@@ -1248,6 +1254,13 @@ def apply(path, ledger):
         print("Authorial scope recovery:",recovered)
         from check_claim_integrity_batch import verify_frozen_claims
         print("Claim integrity batch gate:",json.dumps(verify_frozen_claims(root),ensure_ascii=False))
+        # Reapply only overlays present on standalone re-edits of an official
+        # Word. Fresh publishing installs this navigation after structural
+        # checks, using exact reversible XML and source references.
+        frontmatter=apply_frontmatter_notice(root) if front_replay else 0
+        columns=apply_detailed_index_columns(root) if columns_replay else 0
+        terms=apply_system_terminology(root) if terms_replay else 0
+        changed+=frontmatter+columns+terms
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:
             return 0
         tmp = path.with_suffix(".paragraphs.tmp")

@@ -34,6 +34,12 @@ def main():
     a=ap.parse_args()
     with ZipFile(a.docx) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(huge_tree=True))
+    # The author explicitly requested the two resource notices. They are
+    # front/back matter, not proof prose. Verify their exact native anchors
+    # and wording; exempt only the word Lean in these two notices.
+    from review_frontmatter_notice import verify as verify_frontmatter, NOTICE_ID, APPENDIX_TEXT_ID, NOTICE, APPENDIX_TEXT
+    frontmatter=verify_frontmatter(root)
+    authorized={NOTICE_ID:NOTICE,APPENDIX_TEXT_ID:APPENDIX_TEXT} if frontmatter else {}
     hits=[]
     ordinal=0
     counts={k:0 for k in PATTERNS}
@@ -45,6 +51,10 @@ def main():
         n=norm(text)
         cats={}
         for name,rg in PATTERNS.items():
+            if name=="formal_tool_metalanguage" and p.get(W14+'paraId') in authorized:
+                assert text==authorized[p.get(W14+'paraId')]
+                assert [m.group(0) for m in rg.finditer(n)]==["Lean"]
+                continue
             ms=[m.group(0) for m in rg.finditer(n)]
             if ms:
                 cats[name]=ms

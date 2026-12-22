@@ -39,10 +39,19 @@ def check(docx:Path,report:Path):
     scoped={'intro':[para_text(p) for p in body[first:last] if p.tag==W+'p'],
             'prefaces':[para_text(p) for p in root.iter(W+'p') if (p.get(pid) or '').startswith(('6C0E','6C1E','6C2E','6C4E','76EE'))],
             'explanation_packets':[]}
-    for sdt in root.iter(W+'sdt'):
-        tag=sdt.find(W+'sdtPr/'+W+'tag')
-        if tag is not None and (tag.get(W+'val') or '').startswith('AuthorProofExplanationsAtUnitEnd'):
-            scoped['explanation_packets'].extend(para_text(p) for p in sdt.iter(W+'p'))
+    # The pre-cover document holds the same exact packet anchors as flat
+    # paragraphs; the final document groups them into local SDTs. Audit the
+    # full manifest of native anchors in both layouts, with no missing ids.
+    from proof_explanation_appendix import rows as explanation_rows, REVIEW
+    expected={k for row in explanation_rows(REVIEW) for k in row['pids']}
+    actual={}
+    for p in root.iter(W+'p'):
+        k=p.get(pid)
+        if k in expected:
+            assert k not in actual,('duplicate proof explanation anchor',k)
+            actual[k]=para_text(p)
+    assert set(actual)==expected,('missing proof explanation anchors',expected-set(actual))
+    scoped['explanation_packets']=list(actual.values())
     assert all(scoped.values())
     rhetorical_questions={k:sum(p.count('؟')+p.count('?') for p in v) for k,v in scoped.items()}
     forbidden_routing=['الآن يصير السؤال','يبدأ القسم بتحرير','الحق لا يضاد الحق']

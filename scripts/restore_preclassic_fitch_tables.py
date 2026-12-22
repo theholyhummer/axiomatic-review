@@ -554,6 +554,12 @@ def main():
     with ZipFile(a.baseline) as zb,ZipFile(replay_input) as zc:
         br=E.fromstring(zb.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
         cr=E.fromstring(zc.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True))
+        from review_frontmatter_notice import apply as apply_frontmatter_notice
+        from review_detailed_index_columns import apply as apply_detailed_index_columns
+        from review_system_terminology import apply as apply_system_terminology, deployed as system_terminology_deployed
+        if system_terminology_deployed(cr):apply_system_terminology(cr,reverse=True)
+        apply_frontmatter_notice(cr,reverse=True)
+        apply_detailed_index_columns(cr,reverse=True)
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)

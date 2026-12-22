@@ -3332,6 +3332,8 @@ def patch(src:Path,dst:Path,report:Path):
     jabri_critique={r["para_id"]:r for r in load_jabri_critique()["paragraphs"]}
     from review_author_style_safe17 import load as load_safe18
     safe18=load_safe18()
+    precanonical_style={r["paraId"]:r["actual_slots"] for r in json.loads((ROOT/"review/author-style-precanonical-replay.json").read_text(encoding="utf-8"))["rows"]}
+    assert set(precanonical_style)<=set(safe18) and len(precanonical_style)==65
     from review_authorial_scope_recovery import load as load_scope_recovery
     scope_recovery=load_scope_recovery()
     from review_q34_intro_author_voice import load as load_q34_intro_voice
@@ -3383,7 +3385,25 @@ def patch(src:Path,dst:Path,report:Path):
     assert all(q8_exhaustion_rows[k]["old"] == v["new"] for k, v in q8_explanation_rows.items() if k in q8_exhaustion_rows)
     assert all(proof_explanations[k] == q8_exhaustion_rows.get(k, v)["new"] for k, v in q8_explanation_rows.items())
     with ZipFile(src) as zin:
-        xml=zin.read(DOC);before=structural(xml);ps=all_paragraphs(xml)
+        xml=zin.read(DOC);before=structural(xml)
+        # Rebuild the reviewed source predecessor before older, literal
+        # reference repairs run. They must see their original exact wording.
+        early=all_paragraphs(xml);replay=[]
+        for p in early.values():
+            row=safe18.get(p.para_id)
+            if row is None:continue
+            actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+            if actual==row["new_slots"]:
+                predecessor=row.get("prior_new_slots",row["old_slots"])
+                assert len(actual)==len(predecessor)
+                for (a,b),x,y in zip(p.runs,actual,predecessor):
+                    if x!=y:replay.append((a,b,escape(y).encode("utf-8")))
+        pieces=[];tail=0
+        for a,b,v in sorted(replay):
+            assert a>=tail
+            pieces.extend((xml[tail:a],v));tail=b
+        xml=b''.join([*pieces,xml[tail:]])
+        ps=all_paragraphs(xml)
         changes=[];records=[]
         first_chapter=[p.ordinal for p in ps.values() if text_of(xml,p).strip()=='الباب الأول']
         appendix=[p.ordinal for p in ps.values() if p.para_id=='3E56F3E9']
@@ -3430,14 +3450,20 @@ def patch(src:Path,dst:Path,report:Path):
                 assert actual==repaired_scope["native_new_slots"]
                 continue
             author_style=safe18.get(p.para_id)
-            if author_style is not None and old==author_style["new_text"]:
+            if author_style is not None and old in (author_style["new_text"],author_style["old_text"],author_style.get("prior_new_text")):
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
-                assert actual==author_style["new_slots"]
+                assert actual in (author_style["new_slots"],author_style["old_slots"],author_style.get("prior_new_slots")),(p.para_id,"unknown exact style slots")
+                # Apply the successor only after the earlier reference
+                # repairs, which name exact fragments in its predecessor.
                 continue
             if p.para_id in jabri_critique:
                 row=jabri_critique[p.para_id]
-                assert old==row["text"]
+                assert old in (row["text"],row.get("prior_text")),(p.para_id,"unknown exact introductory predecessor")
                 assert [unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]==[old]
+                if old!=row["text"]:
+                    a,b=p.runs[0]
+                    changes.append((a,b,escape(row["text"]).encode("utf-8")))
+                    records.append({"key":key,"para_id":p.para_id,"ordinal":p.ordinal,"kind":"exact_intro_critique_successor","old":old,"new":row["text"]})
                 continue
             if p.para_id==newton_comparison["para_id"]:
                 assert old==newton_comparison["text"]
@@ -3744,6 +3770,26 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q11_foundation_replies)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
+        # Applying text-only authored overlays last preserves compatibility
+        # with each earlier exact citation repair. Some pre-canonical slots
+        # acquire their exact predecessor only during canonical numbering;
+        # these remain subject to the strict late apply_author_style gate.
+        final_ps=all_paragraphs(revised);late_changes=[]
+        for key,p in final_ps.items():
+            row=safe18.get(p.para_id)
+            if row is None:continue
+            actual=[unescape(revised[a:b].decode("utf-8")) for a,b in p.runs]
+            if actual==row["new_slots"]:continue
+            if actual not in (row["old_slots"],row.get("prior_new_slots"),precanonical_style.get(p.para_id)):continue
+            assert len(actual)==len(row["new_slots"])
+            for (a,b),x,y in zip(p.runs,actual,row["new_slots"]):
+                if x!=y:late_changes.append((a,b,escape(y).encode("utf-8")))
+            records.append({"key":key,"para_id":p.para_id,"ordinal":p.ordinal,"kind":"exact_author_style_successor","old":"".join(actual),"new":row["new_text"]})
+        pieces=[];tail=0
+        for a,b,v in sorted(late_changes):
+            assert a>=tail
+            pieces.extend((revised[tail:a],v));tail=b
+        revised=b''.join([*pieces,revised[tail:]])
         assert structural(revised)==before
         revised_notes,note18_audit=exact_intro_note_18(revised,original_notes)
         revised_notes,note19_audit=exact_intro_note_19(revised,revised_notes)
