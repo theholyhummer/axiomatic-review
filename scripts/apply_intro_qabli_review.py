@@ -1057,6 +1057,8 @@ def apply(path, ledger):
         from review_author_style_safe17 import apply as apply_author_style
         apply_author_style(root,reverse=True)
         apply_intro_drop_cap(root,reverse=True)
+        from review_intro_jabri_critique import apply as apply_jabri_critique
+        apply_jabri_critique(root,reverse=True)
         from review_newton_method import apply as apply_newton_method
         apply_newton_method(root,reverse=True)
         from review_title_list import apply as apply_title_list
@@ -1233,6 +1235,9 @@ def apply(path, ledger):
         newton_method=apply_newton_method(root)
         changed+=newton_method
         print("Newton methodological comparison:",newton_method)
+        jabri_critique=apply_jabri_critique(root)
+        changed+=jabri_critique
+        print("Authorial introductory critique:",jabri_critique)
         q34_intro_voice=apply_q34_intro_voice(root)
         changed+=q34_intro_voice
         author_style=apply_author_style(root)

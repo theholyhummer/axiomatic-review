@@ -3328,6 +3328,8 @@ def patch(src:Path,dst:Path,report:Path):
     comparison=load_comparison()
     from review_newton_method import load as load_newton
     newton_comparison=load_newton()
+    from review_intro_jabri_critique import load as load_jabri_critique
+    jabri_critique={r["para_id"]:r for r in load_jabri_critique()["paragraphs"]}
     from review_author_style_safe17 import load as load_safe18
     safe18=load_safe18()
     from review_authorial_scope_recovery import load as load_scope_recovery
@@ -3431,6 +3433,11 @@ def patch(src:Path,dst:Path,report:Path):
             if author_style is not None and old==author_style["new_text"]:
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 assert actual==author_style["new_slots"]
+                continue
+            if p.para_id in jabri_critique:
+                row=jabri_critique[p.para_id]
+                assert old==row["text"]
+                assert [unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]==[old]
                 continue
             if p.para_id==newton_comparison["para_id"]:
                 assert old==newton_comparison["text"]

@@ -565,6 +565,8 @@ def main():
         author_style_replay=apply_author_style(cr,reverse=True,strict=True)
         from review_intro_drop_cap import apply as apply_intro_drop_cap
         intro_drop_cap_replay=apply_intro_drop_cap(cr,reverse=True)
+        from review_intro_jabri_critique import apply as apply_jabri_critique
+        jabri_critique_replay=apply_jabri_critique(cr,reverse=True)
         from review_newton_method import apply as apply_newton_method
         newton_method_replay=apply_newton_method(cr,reverse=True)
         from review_title_list import apply as apply_title_list
@@ -904,6 +906,7 @@ def main():
     report["q34_intro_voice_replay"]=q34_intro_voice_replay
     report["intro_drop_cap_replay"]=intro_drop_cap_replay
     report["newton_method_replay"]=newton_method_replay
+    report["jabri_critique_replay"]=jabri_critique_replay
     report["kant_portrait_replay"]=kant_portrait_replay
     report["kant_photo_replay"]=int(photo_replay is not None)
     report["title_list_replay"]=title_list_replay

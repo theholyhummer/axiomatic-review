@@ -140,6 +140,24 @@ def check(docx:Path,report:Path):
         # The external date/title is not an internal book reference.
         assert not canonicalize_actual_references(references(newton['text']))
         expected[newton['para_id']]=Counter()
+    from review_intro_jabri_critique import load as load_jabri_critique
+    jabri=load_jabri_critique();jabri_rows=jabri['paragraphs']
+    jabri_ids={r['para_id'] for r in jabri_rows}
+    jabri_paras=[p for p in root.iter(W+'p') if p.get(W14+'paraId') in jabri_ids]
+    if jabri_paras:
+        assert len(jabri_paras)==len(jabri_rows)
+        body=list(root.find(W+'body'));i=body.index(jabri_paras[0])
+        assert body[i-1].get(W14+'paraId')==jabri['after'] and body[i+len(jabri_paras)].get(W14+'paraId')==jabri['before']
+        assert body[i:i+len(jabri_paras)]==jabri_paras
+        for p,row in zip(jabri_paras,jabri_rows,strict=True):
+            assert p.get(W14+'paraId')==row['para_id'] and ptext(p)==row['text']
+            assert [t.text or '' for t in p.iter(W+'t')]==[row['text']]
+            declared=Counter({(r['kind'],r['label']):r['count'] for r in row['canonical_references']})
+            assert declared==Counter({('connection','51'):1}),declared
+            assert canonicalize_actual_references(references(row['text']))==declared
+            headings=[v for v in root.iter(W+'p') if v.get(W14+'paraId')==jabri['psychology_reference']['heading_para_id']]
+            assert len(headings)==1 and ptext(headings[0])=='الوصل ٥١'
+            expected[row['para_id']]=declared
     actual={}
     for p in root.iter(W+'p'):
         pid=p.get(W14+'paraId')
