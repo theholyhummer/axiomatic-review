@@ -1,0 +1,146 @@
+{
+  "farras": {
+    "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+    "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+    "rows": [
+      {
+        "id": "06927E9C",
+        "side": "old",
+        "n_tokens": 103,
+        "sha256": "deb3d3fb428be94bd85036370474b2392a2bb3188aed7654251684191ab04d7d",
+        "scores": {
+          "human": 0.0001346927892882377,
+          "ai": 0.9998652935028076
+        },
+        "truncated": false
+      },
+      {
+        "id": "06927E9C",
+        "side": "new",
+        "n_tokens": 146,
+        "sha256": "2ad952a4765d66bf319999b594b58f89848a1082e5b550092fcddc6153c49008",
+        "scores": {
+          "human": 0.2082885205745697,
+          "ai": 0.7917115092277527
+        },
+        "truncated": false
+      },
+      {
+        "id": "366DE567",
+        "side": "old",
+        "n_tokens": 125,
+        "sha256": "0669cd15e7ac56c786ca0636af851e3553e333e7e587e62be6bf52c718968799",
+        "scores": {
+          "human": 0.0008035348728299141,
+          "ai": 0.999196469783783
+        },
+        "truncated": false
+      },
+      {
+        "id": "366DE567",
+        "side": "new",
+        "n_tokens": 201,
+        "sha256": "202a523771d4a9e6d78c3240a75ac9819b5de3c9577099f8a9651cc81134995c",
+        "scores": {
+          "human": 0.6860085129737854,
+          "ai": 0.3139915466308594
+        },
+        "truncated": false
+      },
+      {
+        "id": "77E90226",
+        "side": "old",
+        "n_tokens": 79,
+        "sha256": "031b5549752c1f252e3ca66f0db4de78d74a94beddbeae227ee7867509707109",
+        "scores": {
+          "human": 8.941343548940495e-05,
+          "ai": 0.9999105930328369
+        },
+        "truncated": false
+      },
+      {
+        "id": "77E90226",
+        "side": "new",
+        "n_tokens": 106,
+        "sha256": "0ebb0fd71520864a71c5c00a513acc634cc976562bff51c8e2e57f1571be2dd7",
+        "scores": {
+          "human": 0.055944353342056274,
+          "ai": 0.9440556168556213
+        },
+        "truncated": false
+      }
+    ]
+  },
+  "arabert": {
+    "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+    "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+    "rows": [
+      {
+        "id": "06927E9C",
+        "side": "old",
+        "n_tokens": 87,
+        "sha256": "deb3d3fb428be94bd85036370474b2392a2bb3188aed7654251684191ab04d7d",
+        "scores": {
+          "Human-written": 0.12530022859573364,
+          "AI-generated": 0.8746997714042664
+        },
+        "truncated": false
+      },
+      {
+        "id": "06927E9C",
+        "side": "new",
+        "n_tokens": 97,
+        "sha256": "2ad952a4765d66bf319999b594b58f89848a1082e5b550092fcddc6153c49008",
+        "scores": {
+          "Human-written": 0.22699637711048126,
+          "AI-generated": 0.7730035781860352
+        },
+        "truncated": false
+      },
+      {
+        "id": "366DE567",
+        "side": "old",
+        "n_tokens": 100,
+        "sha256": "0669cd15e7ac56c786ca0636af851e3553e333e7e587e62be6bf52c718968799",
+        "scores": {
+          "Human-written": 0.10491487383842468,
+          "AI-generated": 0.8950850963592529
+        },
+        "truncated": false
+      },
+      {
+        "id": "366DE567",
+        "side": "new",
+        "n_tokens": 132,
+        "sha256": "202a523771d4a9e6d78c3240a75ac9819b5de3c9577099f8a9651cc81134995c",
+        "scores": {
+          "Human-written": 0.5598880052566528,
+          "AI-generated": 0.44011199474334717
+        },
+        "truncated": false
+      },
+      {
+        "id": "77E90226",
+        "side": "old",
+        "n_tokens": 51,
+        "sha256": "031b5549752c1f252e3ca66f0db4de78d74a94beddbeae227ee7867509707109",
+        "scores": {
+          "Human-written": 0.1327841579914093,
+          "AI-generated": 0.8672158122062683
+        },
+        "truncated": false
+      },
+      {
+        "id": "77E90226",
+        "side": "new",
+        "n_tokens": 68,
+        "sha256": "0ebb0fd71520864a71c5c00a513acc634cc976562bff51c8e2e57f1571be2dd7",
+        "scores": {
+          "Human-written": 0.05677635595202446,
+          "AI-generated": 0.9432237148284912
+        },
+        "truncated": false
+      }
+    ]
+  }
+}

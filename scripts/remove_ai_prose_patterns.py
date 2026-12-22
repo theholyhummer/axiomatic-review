@@ -2989,6 +2989,36 @@ def patch_q10_determination_in_the_act(xml):
     return xml, reports
 
 
+def patch_q11_ocular_application(xml):
+    """Separate an object-level condition from its verified application witness."""
+    m = json.loads((ROOT / "review/q11-ocular-application-review.json").read_text(encoding="utf-8"))
+    rows = m["changed"]
+    keys = ("06927E9C", "366DE567", "77E90226")
+    assert set(rows) == set(keys)
+    ps = all_paragraphs(xml)
+    anchors = ("5CAADBD4", "21C03400", "31541BBA", "0BFD116F", keys[0], "0580BA0B", keys[1], "77E90220", keys[2], "55C030DE")
+    ordinals = [ps[k].ordinal for k in anchors]
+    assert sorted(ordinals) == ordinals and len(set(ordinals)) == len(anchors)
+    s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
+    assert s["number"] == 11 and s["paras"][5] == rows[keys[-1]]["new"]
+    for k, v in (m["locked"] | m["evidence"]).items():
+        assert text_of(xml, ps[k]) == v, ("Q11 premise or claim drift", k)
+    edits, reports = [], []
+    for k, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, k
+        cur = text_of(xml, ps[k])
+        if cur == new:
+            continue
+        assert cur == old, (k, cur)
+        edits.extend(multi_span_changes(xml, ps[k], [(lo, hi, patch)]))
+        reports.append({"key":k, "para_id":k, "ordinal":ps[k].ordinal, "kind":"q11_ocular_application", "old":old, "new":new})
+    for lo, hi, patch in sorted(edits, reverse=True):
+        xml = xml[:lo] + patch + xml[hi:]
+    return xml, reports
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3301,6 +3331,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_intentional_creation_proof)
         revised,q10_determination_in_the_act=patch_q10_determination_in_the_act(revised)
         records.extend(q10_determination_in_the_act)
+        revised,q11_ocular_application=patch_q11_ocular_application(revised)
+        records.extend(q11_ocular_application)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3332,6 +3364,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_making_disclosure_paragraphs':len(q10_making_disclosure),
             'q10_intentional_creation_proof_paragraphs':len(q10_intentional_creation_proof),
             'q10_determination_in_the_act_paragraphs':len(q10_determination_in_the_act),
+            'q11_ocular_application_paragraphs':len(q11_ocular_application),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
