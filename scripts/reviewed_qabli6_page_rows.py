@@ -143,7 +143,25 @@ def restore_for_replay(root):
  m=stage_profile(root,load());t,i,rows=locate(root)
  if mask(rows[i])==m['old_masked_sha']:
   assert anchors(rows[i+1])==[AFTER]
-  assert [n.text for n in rows[i].iter(W+'t') if n.text] in (m['old_row_slots'],m['new_row_slots'])
+  actual=[n.text for n in rows[i].iter(W+'t') if n.text]
+  if actual not in (m['old_row_slots'],m['new_row_slots']):
+   # Fresh generation reaches this before intro-qabli-paragraphs.json
+   # reapplies its earlier, exact §28 wording. One enumerated pre-schema
+   # input only; leave it untouched for the prior ledger. The overlay and
+   # inverse still require the regular reviewed slots.
+   assert m['stage']=='pre_schema'
+   early=m['pre_schema']['early_prior_ledger']
+   assert early['anchor']=='28404650' and early['slot_index']==13
+   assert len(early['row_slots'])==len(m['old_row_slots'])==14
+   assert [j for j,(a,b) in enumerate(zip(early['row_slots'],m['old_row_slots'])) if a!=b]==[13]
+   assert m['old_row_slots'][13]==m['new_row_slots'][13]
+   assert actual==early['row_slots']
+   pp=[p for p in rows[i].iter(W+'p') if p.get(A)==early['anchor']]
+   assert len(pp)==1 and [n.text or '' for n in pp[0].iter(W+'t')]==early['native_slots']
+   assert [x for x in early['native_slots'] if x]==[actual[13]]
+   text_state(root,m,'old')
+   c=counts(root)
+   for k,n in m['original_counts'].items():assert c[k]==n
   return 0
  verify(root,m);inverse(root,m)
  assert mask(locate(root)[2][i])==m['old_masked_sha']
