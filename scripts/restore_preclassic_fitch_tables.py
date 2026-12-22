@@ -548,6 +548,18 @@ def main():
     ap.add_argument("--report",type=Path,required=True)
     a=ap.parse_args()
     replay_input, intro_overlay_recovery=canonical_replay_input(a.current)
+    from review_intro_project_scale import convert as convert_scope
+    scope_replay_intro=convert_scope(replay_input,reverse=True)
+    if scope_replay_intro is not None:replay_input=scope_replay_intro
+    from review_proof_lexical_style import convert as convert_proof_prose
+    proof_replay=convert_proof_prose(replay_input,reverse=True)
+    if proof_replay is not None:replay_input=proof_replay
+    from review_connected_philosophical_prose import convert as convert_prose
+    prose_replay=convert_prose(replay_input,reverse=True)
+    if prose_replay is not None:replay_input=prose_replay
+    from review_comparative_philosophy_notes import convert as convert_comparative
+    comparative_replay=convert_comparative(replay_input,reverse=True)
+    if comparative_replay is not None:replay_input=comparative_replay
     from review_kant_photo import convert as convert_kant_photo
     photo_replay=convert_kant_photo(replay_input,reverse=True)
     if photo_replay is not None:replay_input=photo_replay

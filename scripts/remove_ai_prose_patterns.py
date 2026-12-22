@@ -3790,6 +3790,42 @@ def patch(src:Path,dst:Path,report:Path):
             assert a>=tail
             pieces.extend((revised[tail:a],v));tail=b
         revised=b''.join([*pieces,revised[tail:]])
+        # The complete publisher replay (ff938) exposed five prefaces
+        # with six stale rhetorical questions and one introductory cliché.  These
+        # are the exact reviewed author successors already installed later
+        # by the original native overlay. Install them here as well so the
+        # precover audit examines the very wording destined for final Word.
+        precover_rows=json.loads((ROOT/'review/precover-five-prefaces-author-replay.json').read_text(encoding='utf-8'))['rows']
+        precover_ps=all_paragraphs(revised);precover_edits=[]
+        assert len(precover_rows)==6
+        for row in precover_rows:
+            k=row['paraId']; p=precover_ps[k]
+            actual=[unescape(revised[a:b].decode('utf-8')) for a,b in p.runs]
+            if actual==row['new_slots']:continue
+            if not any('؟' in t or '?' in t or 'الحق لا يضاد الحق' in t for t in actual):continue
+            assert actual==row['old_slots'],(k,'unrecognized precover question predecessor',actual)
+            for (a,b),x,y in zip(p.runs,actual,row['new_slots'],strict=True):
+                if x!=y:precover_edits.append((a,b,escape(y).encode('utf-8')))
+            records.append({'key':k,'para_id':k,'ordinal':p.ordinal,'kind':'exact_precover_preface_replay','old':''.join(actual),'new':''.join(row['new_slots'])})
+        for a,b,v in sorted(precover_edits,reverse=True):revised=revised[:a]+v+revised[b:]
+        # The separate style run starts from the previous published Word, as
+        # opposed to the reconstructed publisher input. Move the exact
+        # author-approved Newton paragraph after the updated critique here
+        # when that old placement is present, preserving every native byte.
+        np=all_paragraphs(revised)
+        ni=newton_comparison["para_id"]
+        jabri_id=next(iter(jabri_critique))
+        if ni in np and jabri_id in np:
+            n=np[ni];j=np[jabri_id]
+            assert text_of(revised,n)==newton_comparison["text"]
+            assert text_of(revised,j)==jabri_critique[jabri_id]["text"]
+            if n.start!=j.stop:
+                assert np[newton_comparison["legacy_after"]].stop==n.start
+                assert n.stop==np[newton_comparison["legacy_before"]].start
+                assert j.stop==np[newton_comparison["before"]].start
+                block=revised[n.start:n.stop]
+                assert n.stop<j.stop
+                revised=revised[:n.start]+revised[n.stop:j.stop]+block+revised[j.stop:]
         assert structural(revised)==before
         revised_notes,note18_audit=exact_intro_note_18(revised,original_notes)
         revised_notes,note19_audit=exact_intro_note_19(revised,revised_notes)

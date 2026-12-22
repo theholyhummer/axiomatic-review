@@ -1044,6 +1044,18 @@ def apply_front_independence_notice(root, notice):
 
 
 def apply(path, ledger):
+    from review_intro_project_scale import convert as convert_scope
+    scope_intro_replay=convert_scope(path,reverse=True)
+    if scope_intro_replay is not None:path.write_bytes(scope_intro_replay.getvalue())
+    from review_proof_lexical_style import convert as convert_proof_prose
+    proof_replay=convert_proof_prose(path,reverse=True)
+    if proof_replay is not None:path.write_bytes(proof_replay.getvalue())
+    from review_connected_philosophical_prose import convert as convert_prose
+    prose_replay=convert_prose(path,reverse=True)
+    if prose_replay is not None:path.write_bytes(prose_replay.getvalue())
+    from review_comparative_philosophy_notes import convert as convert_comparative
+    comparative_replay=convert_comparative(path,reverse=True)
+    if comparative_replay is not None:path.write_bytes(comparative_replay.getvalue())
     from review_kant_photo import apply_file as apply_kant_photo
     apply_kant_photo(path,reverse=True)
     with ZipFile(path) as src:
@@ -1276,6 +1288,22 @@ def apply(path, ledger):
     photo=apply_kant_photo(path)
     changed+=photo
     print("Author-supplied Kant photograph:",photo)
+    if comparative_replay is not None:
+        updated=convert_comparative(path)
+        assert updated is not None
+        path.write_bytes(updated.getvalue())
+    if prose_replay is not None:
+        updated=convert_prose(path)
+        assert updated is not None
+        path.write_bytes(updated.getvalue())
+    if proof_replay is not None:
+        updated=convert_proof_prose(path)
+        assert updated is not None
+        path.write_bytes(updated.getvalue())
+    if scope_intro_replay is not None:
+        updated=convert_scope(path)
+        assert updated is not None
+        path.write_bytes(updated.getvalue())
     if geometry is not None:
         print("Reviewed Qabli Fitch", json.dumps(geometry, ensure_ascii=False))
     return changed

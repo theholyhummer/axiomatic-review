@@ -12,6 +12,18 @@ from check_claim_integrity_batch import verify_frozen_claims
 DOC='word/document.xml'
 def patch(path):
     path=Path(path)
+    from review_intro_project_scale import convert as project_scope
+    prior_scope=project_scope(path,reverse=True)
+    if prior_scope is not None:path.write_bytes(prior_scope.getvalue())
+    from review_proof_lexical_style import convert as proof_prose
+    prior_proof=proof_prose(path,reverse=True)
+    if prior_proof is not None:path.write_bytes(prior_proof.getvalue())
+    from review_connected_philosophical_prose import convert as prose
+    prior_prose=prose(path,reverse=True)
+    if prior_prose is not None:path.write_bytes(prior_prose.getvalue())
+    from review_comparative_philosophy_notes import convert as comparative
+    prior= comparative(path,reverse=True)
+    if prior is not None:path.write_bytes(prior.getvalue())
     with ZipFile(path) as z:
         root=E.fromstring(z.read(DOC))
         # Normalize any already-published overlays first, enabling idempotence.
@@ -37,4 +49,12 @@ def patch(path):
             assert f.testzip() is None and f.namelist()==z.namelist()
             assert all(z.read(n)==f.read(n) for n in z.namelist() if n!=DOC)
     tmp.replace(path)
+    notes= comparative(path)
+    if notes is not None:path.write_bytes(notes.getvalue())
+    final_prose=prose(path)
+    if final_prose is not None:path.write_bytes(final_prose.getvalue())
+    final_proof=proof_prose(path)
+    if final_proof is not None:path.write_bytes(final_proof.getvalue())
+    scope_final=project_scope(path)
+    if scope_final is not None:path.write_bytes(scope_final.getvalue())
     print(json.dumps({'status':'verified','terminology_occurrences':count,'contents_rows_added':4,'detailed_index':result,'exact_inverse':True,'protected_claims':g['frozen_anchors'],'explanation_units':s['units']},ensure_ascii=False))
