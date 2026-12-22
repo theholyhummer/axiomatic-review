@@ -1445,6 +1445,27 @@ V2_Q8_SUCCESSOR_SLOTS = (
 )
 V2_TEXT=re.compile(rb'<w:t(?=[ \t\r\n/>])(?:[ \t\r\n]+[^<>]*?)?(?:/>|(?<!/)>([^<]*)</w:t>)',re.S)
 
+def restore_q11_canonical_claim(xml):
+    """Recover the exact protected source conclusion, never accept other text."""
+    anchor = "5C6E4A89"
+    m = json.loads((ROOT / "review/q11-ground-kind-review.json").read_text(encoding="utf-8"))
+    row = m["changed"][anchor]
+    record, = [r for r in json.loads((ROOT / "review/proposition-original-claim-restoration.json").read_text(encoding="utf-8"))["records"] if r["para_id"] == anchor]
+    assert record["basis"] == "canonical-source-claim" and row["old"] == record["target_text"]
+    ps = all_paragraphs(xml)
+    actual = text_of(xml, ps[anchor])
+    if actual == row["old"]:
+        return xml, []
+    assert actual == row["new"], ("Q11 protected source conclusion differs", anchor)
+    lo, hi, replacement = row["span"]
+    assert row["old"][:lo] + replacement + row["old"][hi:] == actual
+    changes = multi_span_changes(xml, ps[anchor], [(lo, lo+len(replacement), row["old"][lo:hi])])
+    for a,b,new in sorted(changes,reverse=True):
+        xml = xml[:a] + new + xml[b:]
+    assert text_of(xml, all_paragraphs(xml)[anchor]) == row["old"]
+    return xml, [{"key":anchor,"para_id":anchor,"ordinal":ps[anchor].ordinal,"kind":"q11_original_claim_restoration","old":actual,"new":row["old"]}]
+
+
 def exact_prose_v2(xml, check_only=False):
     manifest=V2_SOURCE.read_bytes()
     digest=lambda x:sha256(x).hexdigest()
@@ -3137,6 +3158,9 @@ def patch_q11_ground_kind(xml):
         lo, hi, patch = row["span"]
         assert old[:lo] + patch + old[hi:] == new and old != new, k
         cur = text_of(xml, ps[k])
+        if k == "5C6E4A89":
+            assert cur == old, ("Q11 protected conclusion restored before V2", k)
+            continue
         if cur == new:
             continue
         assert cur == old, (k, cur)
@@ -3159,7 +3183,12 @@ def patch_q11_participation(xml):
     ordinals = [ps[k].ordinal for k in order]
     assert sorted(ordinals) == ordinals and len(set(ordinals)) == len(ordinals)
     for k, v in (m["locked"] | m["evidence"]).items():
-        assert text_of(xml, ps[k]) == v, ("Q11 participation premise or claim drift", k)
+        actual = text_of(xml, ps[k])
+        if k == "5C6E4A89":
+            row = json.loads((ROOT / "review/q11-ground-kind-review.json").read_text(encoding="utf-8"))["changed"][k]
+            assert v == row["new"] and actual == row["old"], ("Q11 protected conclusion exact restoration", k)
+        else:
+            assert actual == v, ("Q11 participation premise or claim drift", k)
     edits, reports = [], []
     for k, row in rows.items():
         old, new, spans = row["old"], row["new"], row["spans"]
@@ -3406,6 +3435,8 @@ def patch(src:Path,dst:Path,report:Path):
             parts.extend((xml[end:a],new));end=b
         revised=b''.join([*parts,xml[end:]])
         # Preserve the stock transformations, then apply the signed-off native text slots.
+        revised,q11_original_claim=restore_q11_canonical_claim(revised)
+        records.extend(q11_original_claim)
         revised,v2_records,v2_audit=exact_prose_v2(revised)
         if set(x['para_id'] for x in v2_records)&set(x['para_id'] for x in records):
             raise ValueError('V2 overlaps a stock prose cleanup record')
