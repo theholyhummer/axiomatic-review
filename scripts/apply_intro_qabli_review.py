@@ -18,6 +18,7 @@ from review_round5_overlay import apply_round5
 from review_round6_overlay import apply_round6
 from review_round7_overlay import apply_round7
 from review_round8_overlay import apply_round8, native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
+from review_round9_overlay import apply_round9
 from review_q20_page_flow import apply_q20_page_flow
 from review_first_section_prelude import apply_prelude
 from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
@@ -970,6 +971,15 @@ def apply_parenthetical_editorial_rows(root, manifest, scopes, *, reverse=False)
                 assert [n.text or "" for n in p.iter(W+"t")]==after
                 assert "(أي بالنظر إلى صورته العقلية)" in new and "(أي بالنظر إلى صورته العقلية)" in current
                 continue
+        if not reverse and k=="77E90441":
+            from review_round9_overlay import SOURCE as ROUND9_SOURCE, native_pair as round9_native_pair
+            successor=json.loads(ROUND9_SOURCE.read_text(encoding="utf-8"))["changed"][k]
+            assert successor["scope"]=="proof-explanation" and successor["old"]==new
+            _,after=round9_native_pair(successor)
+            if current==successor["new"]:
+                assert [n.text or "" for n in p.iter(W+"t")]==after
+                assert "(من حيث هي مأخوذة مع القيد)" in new and "(من حيث هي مأخوذة مع القيد)" in current
+                continue
         assert current==old,("parenthetical exact predecessor differs",k,current)
         pos=0; found=False
         for node in p.iter(W+"t"):
@@ -1023,6 +1033,7 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_round9(root,"body",reverse=True)
         apply_q20_page_flow(root,reverse=True)
         apply_round8(root,"body",reverse=True)
         apply_prelude(root,reverse=True,canonical_entry=True)
@@ -1095,6 +1106,7 @@ def apply(path, ledger):
         round5_proof_changed=apply_round5(root,"proof-explanation")
         round7_proof_changed=apply_round7(root,"proof-explanation")
         round8_proof_changed=apply_round8(root,"proof-explanation")
+        round9_proof_changed=apply_round9(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
@@ -1114,6 +1126,7 @@ def apply(path, ledger):
         round6_body_changed=apply_round6(root)
         round7_body_changed=apply_round7(root,"body")
         round8_body_changed=apply_round8(root,"body")
+        round9_body_changed=apply_round9(root,"body")
         q20_page_flow=apply_q20_page_flow(root)
         differentiation_return=apply_differentiation_return(root)
         prelude_review=apply_prelude(root)
@@ -1126,6 +1139,8 @@ def apply(path, ledger):
         print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
         changed+=len(round8_body_changed)+len(round8_proof_changed)+q20_page_flow
         print("Q20 exact page-flow/root-rail corrections:",q20_page_flow)
+        changed+=len(round9_body_changed)+len(round9_proof_changed)
+        print("Round 9 review:",len(round9_body_changed),"body;",len(round9_proof_changed),"signals")
         print("Round 8 review:",len(round8_body_changed),"body;",len(round8_proof_changed),"signals")
         print("Round 7 review:",len(round7_body_changed),"body;",len(round7_proof_changed),"signals")
         print("Round 6 Q16–Q17 and late Qabli VI review:",len(round6_body_changed),"body")

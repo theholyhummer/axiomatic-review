@@ -554,6 +554,8 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_round9_overlay import apply_round9
+        round9_body_replay=apply_round9(cr,"body",reverse=True)
         from review_q20_page_flow import apply_q20_page_flow
         q20_page_flow_replay=apply_q20_page_flow(cr,reverse=True)
         from review_round8_overlay import apply_round8
@@ -589,7 +591,9 @@ def main():
         round5_proof_replay=[]
         round7_proof_replay=[]
         round8_proof_replay=[]
+        round9_proof_replay=[]
         if local_wrappers(cr.find(W+"body")):
+            round9_proof_replay=apply_round9(cr,"proof-explanation",reverse=True)
             round8_proof_replay=apply_round8(cr,"proof-explanation",reverse=True)
             round7_proof_replay=apply_round7(cr,"proof-explanation",reverse=True)
             round5_proof_replay=apply_round5(cr,"proof-explanation",reverse=True)
@@ -856,6 +860,8 @@ def main():
     report["differentiation_intro_baseline"]=differentiation_intro_replay
     report["differentiation_return_baseline"]=differentiation_return_replay
     report["q20_page_flow_baselines"]=q20_page_flow_replay
+    report["round9_body_review_baselines"]=round9_body_replay
+    report["round9_proof_review_baselines"]=round9_proof_replay
     report["round8_body_review_baselines"]=round8_body_replay
     report["round8_proof_review_baselines"]=round8_proof_replay
     report["round7_body_review_baselines"]=round7_body_replay

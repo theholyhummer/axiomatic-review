@@ -3313,6 +3313,8 @@ def patch(src:Path,dst:Path,report:Path):
     differentiation=load_differentiation()
     from review_philosopher_differentiation import load as load_comparison
     comparison=load_comparison()
+    from review_round9_overlay import native_pair as round9_native_pair, SOURCE as ROUND9_SOURCE
+    round9_owned=json.loads(ROUND9_SOURCE.read_text(encoding="utf-8"))["changed"]
     from review_round8_overlay import native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
     round8_owned=json.loads(ROUND8_SOURCE.read_text(encoding="utf-8"))["changed"]
     from review_round7_overlay import native_pair as round7_native_pair
@@ -3397,6 +3399,12 @@ def patch(src:Path,dst:Path,report:Path):
             if p.para_id==differentiation["reciprocal"]["para_id"] and old==differentiation["reciprocal"]["new"]:
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 assert actual==differentiation["reciprocal"]["new_slots"]
+                continue
+            round9=round9_owned.get(p.para_id)
+            if round9 is not None and old==round9["new"]:
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                _,after=round9_native_pair(round9)
+                assert actual==after,(p.para_id,"round9 native successor differs")
                 continue
             round8=round8_owned.get(p.para_id)
             if round8 is not None and old==round8["new"]:
