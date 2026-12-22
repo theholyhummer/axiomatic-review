@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "word_sha256": "6dd1fdef5c8adac84504e915463b31c3355d6f25851d7a7572383f93ddc2ddd3",
-  "word_bytes": 24083886,
+  "word_sha256": "f0f819dd491ba0879621f2dc60fafddabfc0b6255b30741d27d4aee3bb803c81",
+  "word_bytes": 24085041,
   "cover": {
     "status": "verified",
     "cover_media": "word/media/author-cover.png",
@@ -207,7 +207,7 @@
     "section_terminal_chains_checked": 9,
     "section_backed_chapter_starts_checked": 3,
     "qabli4_title": "قبلي ٤ — انتظام الانتقال البرهاني",
-    "sha256": "c4f93bd953f200514964413c76873af7c733a788d2325d6c517fba1df4bcfae3"
+    "sha256": "3a61505a57520e16e47ec5e1e3c46922b4fceda43cd86dcaa915af21c1f3b356"
   },
   "fitch_restore": {
     "status": "restored",
@@ -2522,12 +2522,94 @@
       "6C0E0204",
       "6C0E0205"
     ],
-    "differentiation_comparison_baseline": 0,
+    "differentiation_comparison_baseline": 1,
     "differentiation_intro_baseline": 1,
     "differentiation_return_baseline": 1,
-    "q20_page_flow_baselines": 0,
-    "round8_body_review_baselines": [],
-    "round8_proof_review_baselines": [],
+    "q20_page_flow_baselines": 3,
+    "round9_body_review_baselines": [],
+    "round9_proof_review_baselines": [],
+    "round8_body_review_baselines": [
+      "2F5F3061",
+      "71CFD459",
+      "537013CB",
+      "0DB42E50",
+      "54616530",
+      "3773D022",
+      "71047F31",
+      "430B66DF",
+      "27764631",
+      "7F6F7CB8",
+      "7310A483",
+      "226BB4C3",
+      "500F1FBE",
+      "6F41AD3D",
+      "2ADEE208",
+      "6B83F5DC",
+      "0118ACEF",
+      "78EABC08",
+      "0D7904B7",
+      "5542D094",
+      "2717166C",
+      "67A4145A",
+      "79E041DC",
+      "300861B3",
+      "4AFB209B",
+      "79BAF2E9",
+      "701D12EB",
+      "65E2A7C6",
+      "3BB98C44",
+      "5846E6B1",
+      "330CF3E9",
+      "12F602CC",
+      "02D5F4B9",
+      "651A21EA",
+      "3693FD81",
+      "66711321",
+      "1AF7CDF4",
+      "2A4AC94F",
+      "029BCB0A",
+      "44615174",
+      "5F7A1CB5",
+      "6DF95289",
+      "10E0526D",
+      "08C6CE6E",
+      "4DEA1998",
+      "541679BB",
+      "705C277A",
+      "703D5C80",
+      "5121B923",
+      "3F17E07C",
+      "68ED3911",
+      "495349C2",
+      "37910E84",
+      "7420A6B7",
+      "17DE420D"
+    ],
+    "round8_proof_review_baselines": [
+      "77E90301",
+      "77E90302",
+      "77E90303",
+      "77E90304",
+      "77E90305",
+      "77E90306",
+      "77E90321",
+      "77E90322",
+      "77E90323",
+      "77E90324",
+      "77E90325",
+      "77E90326",
+      "77E90341",
+      "77E90342",
+      "77E90343",
+      "77E90344",
+      "77E90345",
+      "77E90346",
+      "77E90401",
+      "77E90402",
+      "77E90403",
+      "77E90404",
+      "77E90405"
+    ],
     "round7_body_review_baselines": [
       "4F24C7E5",
       "412CADC2",
@@ -2991,7 +3073,7 @@
         "fitch_scopes": 1
       }
     ],
-    "sha256": "6dd1fdef5c8adac84504e915463b31c3355d6f25851d7a7572383f93ddc2ddd3"
+    "sha256": "f0f819dd491ba0879621f2dc60fafddabfc0b6255b30741d27d4aee3bb803c81"
   },
   "ethics_formal_scope": {
     "status": "verified",
@@ -3485,7 +3567,7 @@
     "lotus_on_inner_title": 0,
     "a_jannat_on_inner_title": 0,
     "chapter_labels_uniform_regular": true,
-    "sha256": "6dd1fdef5c8adac84504e915463b31c3355d6f25851d7a7572383f93ddc2ddd3"
+    "sha256": "f0f819dd491ba0879621f2dc60fafddabfc0b6255b30741d27d4aee3bb803c81"
   },
   "whole_book_normalization": {
     "centered_paragraphs": 49789,
@@ -3502,7 +3584,7 @@
     "all_main_document_alignment": "center",
     "footnotes_rtl_start": 71,
     "endnotes_centered": 0,
-    "sha256": "62661b259d0d99ee32f04bdc509b80aa2004b8ef3fe26f1d770373a5bd7f9b0b"
+    "sha256": "dcec598c46bc85b9cc25a512d7acf413e176e8b16b63aa4f6387b827463211c2"
   },
   "whole_book_final_verification": {
     "status": "verified",
@@ -3519,7 +3601,7 @@
     "native_footnotes_rtl_start": 71,
     "endnotes_centered": 0,
     "visible_fitch_terms": 0,
-    "sha256": "6dd1fdef5c8adac84504e915463b31c3355d6f25851d7a7572383f93ddc2ddd3"
+    "sha256": "f0f819dd491ba0879621f2dc60fafddabfc0b6255b30741d27d4aee3bb803c81"
   },
   "render": {
     "status": "verified_native_word_layout",
@@ -3551,7 +3633,7 @@
       "ProofHeading": 15
     },
     "exact_cover_verified": true,
-    "word_bytes": 24083886
+    "word_bytes": 24085041
   },
   "typography_preview": {
     "status": "verified_native_word_typography",
@@ -7238,7 +7320,7 @@
       },
       {
         "count": 4,
-        "text": "ت2 الاعتبار الذهني إضافة نسبة أو جهة إلى موضوع من قبل الذهن (التعريف 4)."
+        "text": "ت2 الاعتبار الذهني إضافة نسبة أو جهة إلى موضوع من قبل الذهن (التعريف ٥)."
       },
       {
         "count": 4,
