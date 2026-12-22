@@ -2897,7 +2897,13 @@ def patch_q10_making_disclosure(xml):
     assert start < ps["1F0DC6C4"].ordinal < ps["02BA5B1D"].ordinal < ps["1836405E"].ordinal
     assert ps["071D1274"].ordinal < ps["248F4998"].ordinal < ps["056A1714"].ordinal < ps["236E9E11"].ordinal < ps["77E90200"].ordinal
     for key, value in (data["locked"] | data["evidence"]).items():
-        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+        actual = text_of(xml, ps[key])
+        replay = None
+        if key == "3D818253":
+            pair = json.loads((ROOT / "review/q10-intentional-creation-proof-review.json").read_text(encoding="utf-8"))["changed"][key]
+            assert pair["old"] == value and pair["new"] != value
+            replay = pair["new"]
+        assert actual == value or (replay is not None and actual == replay), ("Q10 claim or source drift", key)
     edits, reports = [], []
     for key, row in rows.items():
         old, new = row["old"], row["new"]
@@ -2912,6 +2918,39 @@ def patch_q10_making_disclosure(xml):
         edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
         reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
                         "kind":"q10_making_disclosure", "old":old, "new":new})
+    for a, b, patch in sorted(edits, reverse=True):
+        xml = xml[:a] + patch + xml[b:]
+    return xml, reports
+
+
+def patch_q10_intentional_creation_proof(xml):
+    """Distinguish intentional determination from strict constitutive priority."""
+    data = json.loads((ROOT / "review/q10-intentional-creation-proof-review.json").read_text(encoding="utf-8"))
+    rows = data["changed"]
+    body_ids = ("33956CDE", "067E62E2", "39A43099", "6AE935C5", "0FC0BEC1", "7062B313", "157CCC40", "6FB47FE6", "7A9B93C9", "3D818253")
+    assert set(rows) == set(body_ids) | {"77E90201"}
+    assert set(data["locked"]) == {"1F9F01CE", "3214F156", "687B3E3E", "0388DDA4", "1836405E", "74501BD4", "4048915F", "3AFDBF01", "0F0A7A63", "071D1274"}
+    ps = all_paragraphs(xml)
+    start = ps["1F9F01CE"].ordinal
+    ordinals = [ps[key].ordinal for key in body_ids]
+    assert start < ps["1836405E"].ordinal < ordinals[0] and sorted(ordinals) == ordinals
+    assert ordinals[-1] < ps["071D1274"].ordinal < ps["77E90201"].ordinal < ps["5CAADBD4"].ordinal
+    plan = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][0]
+    assert plan["number"] == 10 and plan["paras"][0] == rows["77E90201"]["new"]
+    for key, value in (data["locked"] | data["evidence"]).items():
+        assert text_of(xml, ps[key]) == value, ("Q10 claim or source drift", key)
+    edits, reports = [], []
+    for key, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, key
+        cur = text_of(xml, ps[key])
+        if cur == new:
+            continue
+        assert cur == old, (key, cur)
+        edits.extend(multi_span_changes(xml, ps[key], [(lo, hi, patch)]))
+        reports.append({"key":key, "para_id":key, "ordinal":ps[key].ordinal,
+                        "kind":"q10_intentional_creation_proof", "old":old, "new":new})
     for a, b, patch in sorted(edits, reverse=True):
         xml = xml[:a] + patch + xml[b:]
     return xml, reports
@@ -3225,6 +3264,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_criterion_foundation)
         revised,q10_making_disclosure=patch_q10_making_disclosure(revised)
         records.extend(q10_making_disclosure)
+        revised,q10_intentional_creation_proof=patch_q10_intentional_creation_proof(revised)
+        records.extend(q10_intentional_creation_proof)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3254,6 +3295,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_local_reference_witness_paragraphs':len(q10_local_reference_witness),
             'q10_criterion_foundation_paragraphs':len(q10_criterion_foundation),
             'q10_making_disclosure_paragraphs':len(q10_making_disclosure),
+            'q10_intentional_creation_proof_paragraphs':len(q10_intentional_creation_proof),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
