@@ -12,6 +12,7 @@ from reviewed_qabli_m0_layout import repair_m21_carrier
 from proof_explanation_appendix import publish as publish_proof_explanations
 from review_round1_overlay import apply_round1
 from review_round2_overlay import apply_round2
+from review_round3_overlay import apply_round3
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 PID = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
@@ -1003,6 +1004,7 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_round3(root,reverse=True)
         apply_round2(root,"body",reverse=True,canonical_entry=True)
         apply_round1(root,"body",reverse=True,prior_ledger=ledger)
         apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"}, reverse=True)
@@ -1072,6 +1074,9 @@ def apply(path, ledger):
         changed+=front_notice
         round1_body_changed=apply_round1(root,"body")
         round2_body_changed=apply_round2(root,"body")
+        round3_body_changed=apply_round3(root)
+        changed+=len(round3_body_changed)
+        print("Round 3 Q13–Q15 review:",len(round3_body_changed),"body")
         changed+=len(round2_body_changed)+len(round2_proof_changed)
         changed+=len(round1_body_changed)+len(round1_proof_changed)
         print("Round 2 Q12/preliminary review:",len(round2_body_changed),"body;",len(round2_proof_changed),"signals")
