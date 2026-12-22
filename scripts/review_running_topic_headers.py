@@ -80,7 +80,15 @@ def set_header_topic(root,odd):
     # Mirror on the inner edge opposite the existing PAGE number;
     # physical alignment preserved from the original two-cell header.
     sp=q(ppr,'spacing');sp.set(W+'line','240');sp.set(W+'lineRule','exact');sp.set(W+'after','45')
-    topic_cell.find(W+'tcPr/'+W+'tcW').set(W+'w','9846')
+    # The old 620-twip field cell wraps 3- and 4-digit page numbers.
+    # Keep a 55pt field cell plus a generous one-line topic cell.
+    widths=[1100,9366] if odd else [9366,1100]
+    for col,width in zip(tbl.find(W+'tblGrid'),widths):col.set(W+'w',str(width))
+    for cell,width in zip(cells,widths):cell.find(W+'tcPr/'+W+'tcW').set(W+'w',str(width))
+    page_pr=page_cell.find(W+'tcPr');nowrap=page_pr.find(W+'noWrap')
+    if nowrap is None:
+        nowrap=E.SubElement(page_pr,W+'noWrap')
+    nowrap.set(W+'val','1')
     for child in list(p):
         if child.tag==W+'r':p.remove(child)
     for tag,txt,value in [('fldChar',None,'begin'),('instrText',f' STYLEREF "{TOPIC_NAME}" \\l ',None),('fldChar',None,'separate'),('t','المقدمة',None),('fldChar',None,'end')]:
@@ -116,5 +124,7 @@ def verify_running_topics(package, root):
         assert [n.text.strip() for n in t.iter(W+'instrText')]==[f'STYLEREF "{TOPIC_NAME}" \\l']
         assert [e.get(W+'fldCharType') for e in t.iter(W+'fldChar')]==['begin','separate','end']
         assert t.find(W+'tcPr/'+W+'tcBorders/'+W+'bottom').get(W+'val')=='single'
-        assert t.find(W+'tcPr/'+W+'tcW').get(W+'w')=='9846'
+        assert t.find(W+'tcPr/'+W+'tcW').get(W+'w')=='9366'
+        assert p.find(W+'tcPr/'+W+'tcW').get(W+'w')=='1100'
+        assert p.find(W+'tcPr/'+W+'noWrap').get(W+'val')=='1'
     return len(ids)
