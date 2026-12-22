@@ -557,6 +557,8 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_authorial_scope_recovery import apply as apply_authorial_scope
+        scope_replay=apply_authorial_scope(cr,reverse=True,strict=True)
         from review_q34_intro_author_voice import apply as apply_q34_intro_voice
         q34_intro_voice_replay=apply_q34_intro_voice(cr,reverse=True,strict=True)
         from review_author_style_safe17 import apply as apply_author_style
@@ -897,6 +899,7 @@ def main():
     report["differentiation_intro_baseline"]=differentiation_intro_replay
     report["differentiation_return_baseline"]=differentiation_return_replay
     report["q20_page_flow_baselines"]=q20_page_flow_replay
+    report["authorial_scope_replay"]=scope_replay
     report["author_style_replay"]=author_style_replay
     report["q34_intro_voice_replay"]=q34_intro_voice_replay
     report["intro_drop_cap_replay"]=intro_drop_cap_replay

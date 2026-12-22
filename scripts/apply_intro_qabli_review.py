@@ -1050,6 +1050,8 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        from review_authorial_scope_recovery import apply as apply_authorial_scope
+        apply_authorial_scope(root,reverse=True)
         from review_q34_intro_author_voice import apply as apply_q34_intro_voice
         apply_q34_intro_voice(root,reverse=True)
         from review_author_style_safe17 import apply as apply_author_style
@@ -1236,6 +1238,9 @@ def apply(path, ledger):
         author_style=apply_author_style(root)
         changed+=len(author_style)
         print("Author style-only corrections:",len(author_style))
+        recovered=apply_authorial_scope(root)
+        changed+=len(recovered)
+        print("Authorial scope recovery:",recovered)
         from check_claim_integrity_batch import verify_frozen_claims
         print("Claim integrity batch gate:",json.dumps(verify_frozen_claims(root),ensure_ascii=False))
         if not changed and not toc_changed and not appendix_changed and not (geometry and geometry["changed"]) and not division_flow:

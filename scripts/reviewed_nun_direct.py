@@ -97,7 +97,11 @@ def verify(root, ledger=None, *, allow_staging=False):
     for i,k in enumerate(ROWS,1):
         q=found[k]
         assert p.getnext() is q and q.getparent() is body,(k,'not a consecutive direct body proof row')
-        assert texts(q)==[str(i)+' ',*ledger[k]['after']],(k,'nun number/native prose drift')
+        old=[str(i)+' ',*ledger[k]['after']];actual=texts(q)
+        if actual!=old:
+            from review_author_style_safe17 import load as exact_author_style
+            r=exact_author_style().get(k)
+            assert r is not None and r['old_slots']==old and r['new_slots']==actual,(k,'nun number/native prose drift')
         prop=q.find(W+'pPr')
         assert prop is not None and prop.find(W+'bidi') is not None,(k,'nun direction drift')
         assert not list(q.iter(W+'pBdr')) and not list(q.iter(W+'numPr')),(k,'nun proof rail or automatic number')

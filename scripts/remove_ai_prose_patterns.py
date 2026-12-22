@@ -1876,6 +1876,12 @@ def patch_q2_references_and_withdrawal(xml):
         p = ps[pid]
         assert start < p.ordinal < end, pid
         old = text_of(xml, p)
+        if pid == "7A8B0D2E":
+            from review_authorial_scope_recovery import load as load_scope
+            r=load_scope()[pid]
+            if old=="".join(r["native_new_slots"]):
+                assert [unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]==r["native_new_slots"]
+                continue
         spans = []
         for source, target in pairs:
             if source not in old and old.count(target) == 1:
@@ -3317,6 +3323,8 @@ def patch(src:Path,dst:Path,report:Path):
     newton_comparison=load_newton()
     from review_author_style_safe17 import load as load_safe18
     safe18=load_safe18()
+    from review_authorial_scope_recovery import load as load_scope_recovery
+    scope_recovery=load_scope_recovery()
     from review_q34_intro_author_voice import load as load_q34_intro_voice
     q34_intro_voice=load_q34_intro_voice()
     from review_round12_overlay import native_pair as round12_native_pair, SOURCE as ROUND12_SOURCE
@@ -3406,6 +3414,11 @@ def patch(src:Path,dst:Path,report:Path):
             if p.para_id==q34_intro_voice["para_id"] and old=="".join(q34_intro_voice["new_slots"]):
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 assert actual==q34_intro_voice["new_slots"]
+                continue
+            repaired_scope=scope_recovery.get(p.para_id)
+            if repaired_scope is not None and old=="".join(repaired_scope["native_new_slots"]):
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==repaired_scope["native_new_slots"]
                 continue
             author_style=safe18.get(p.para_id)
             if author_style is not None and old==author_style["new_text"]:

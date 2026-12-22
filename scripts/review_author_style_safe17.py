@@ -4,9 +4,12 @@ from pathlib import Path
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 A='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
 SOURCE=Path(__file__).resolve().parents[1]/'review/author-style-safe17.json'
-def load():return {r['paraId']:r for r in json.loads(SOURCE.read_text(encoding='utf-8'))['rows']}
+def load():
+    rows=[r for source in (SOURCE,SOURCE.with_name('author-style-safe21.json')) for r in json.loads(source.read_text(encoding='utf-8'))['rows']]
+    d={r['paraId']:r for r in rows};assert len(d)==len(rows)==38
+    return d
 def apply(root,*,reverse=False,strict=False):
-    d=load();assert len(d)==17
+    d=load();assert len(d)==38
     seen=set();changed=[]
     for p in root.iter(W+'p'):
         k=p.get(A)
