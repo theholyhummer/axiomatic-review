@@ -3059,6 +3059,40 @@ def patch_q11_correspondence_proof(xml):
     return xml, reports
 
 
+def patch_q11_disclosure_proof(xml):
+    """Preserve particular sense when testing correctness of a true predication."""
+    m = json.loads((ROOT / "review/q11-disclosure-proof-review.json").read_text(encoding="utf-8"))
+    rows = m["changed"]
+    steps = ("65273781","2C894B0C","2A10D684","6302408C","68731658","22DB6734","5613017E","322D232E","08AB5E7A")
+    notes = ("77E90225",)
+    assert set(rows) == set(steps + notes)
+    ps = all_paragraphs(xml)
+    before = ("5CAADBD4","21C03400","348301B1","3744CADC")
+    after = ("31541BBA","77E90222","77E90224",*notes,"77E90226","55C030DE")
+    ordered = before + steps[:5] + ("222D25DB","7D4EBBF3","508D52A9","0E2E5765") + steps[5:] + after
+    ordinals = [ps[k].ordinal for k in ordered]
+    assert sorted(ordinals) == ordinals and len(set(ordinals)) == len(ordered)
+    s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
+    assert s["number"] == 11 and (s["paras"][4],) == tuple(rows[k]["new"] for k in notes)
+    for k, v in (m["locked"] | m["evidence"]).items():
+        assert text_of(xml, ps[k]) == v, ("Q11 correspondence premise or claim drift", k)
+    edits, reports = [], []
+    for k, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, k
+        cur = text_of(xml, ps[k])
+        if cur == new:
+            continue
+        assert cur == old, (k, cur)
+        edits.extend(multi_span_changes(xml, ps[k], [(lo, hi, patch)]))
+        reports.append({"key":k, "para_id":k, "ordinal":ps[k].ordinal, "kind":"q11_disclosure_proof", "old":old, "new":new})
+    for lo, hi, patch in sorted(edits, reverse=True):
+        xml = xml[:lo] + patch + xml[hi:]
+    return xml, reports
+
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3375,6 +3409,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q11_ocular_application)
         revised,q11_correspondence_proof=patch_q11_correspondence_proof(revised)
         records.extend(q11_correspondence_proof)
+        revised,q11_disclosure_proof=patch_q11_disclosure_proof(revised)
+        records.extend(q11_disclosure_proof)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3408,6 +3444,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_determination_in_the_act_paragraphs':len(q10_determination_in_the_act),
             'q11_ocular_application_paragraphs':len(q11_ocular_application),
             'q11_correspondence_proof_paragraphs':len(q11_correspondence_proof),
+            'q11_disclosure_proof_paragraphs':len(q11_disclosure_proof),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
