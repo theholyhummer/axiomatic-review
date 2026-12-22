@@ -8,7 +8,8 @@ import re, json, hashlib, argparse
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 W14='{http://schemas.microsoft.com/office/word/2010/wordml}'
 M='{http://schemas.openxmlformats.org/officeDocument/2006/math}'
-DOC='word/document.xml';STYLES='word/styles.xml';FN='word/footnotes.xml';EN='word/endnotes.xml'
+DOC='word/document.xml';STYLES='word/styles.xml';NUMBERING='word/numbering.xml';FN='word/footnotes.xml';EN='word/endnotes.xml'
+INTRO_NUMBERED_HEADINGS={'23A8DD06','49C2658B','00E7AFC8','08324001'}
 BODY_FONT='Lotus Light';TITLE_FONT='A Jannat LT';BODY_SIZE=28;NOTE_SIZE=30
 FITCH_CAPS={'EthicsFitch','QabliFitch','MainFitchContinuous','WaslFitchContinuous','WaslFitchThroughTen','WaslFitchTenToTwenty','WaslFitchTwentyToThirtyFive','ChapterTwoHalfFitch','ChapterTwoHalfParallelFitch','ObligationFitch','ObligationParallelFitch','EarlyFitchContinuous','QabliExhaustiveDivision','QabliDivisionConnector','QabliDivisionBranchProof','PropositionExhaustiveDivision','PropositionDivisionConnector','PropositionDivisionBranchProof','ContinuationExhaustiveDivision','ContinuationDivisionConnector','ContinuationDivisionBranchProof','EthicsRootExhaustiveDivision','EthicsRootDivisionConnector','EthicsRootDivisionBranches'}
 NUM=re.compile(r'^\s*[0-9٠-٩]+(?:[.)،:\-]\s*|\s+)')
@@ -173,8 +174,8 @@ def normalize_doc(raw):
             if pid == '3CDC7503':
                 assert front_start < i < first_qabli and sid == 'Heading3'
                 keep_front_definition_heading_together(pr)
-            if kind=='intro_title':
-                bd=E.SubElement(pr,W+'pBdr');top=E.SubElement(bd,W+'top');top.set(W+'val','single');top.set(W+'sz','4');top.set(W+'space','3');top.set(W+'color','777777')
+            # The running header already supplies the upper rule. Keep the
+            # introduction title clear of a second, redundant body rule.
             title_paras+=1
             for r in p.iter(W+'r'):
                 rp=r.find(W+'rPr')
@@ -211,6 +212,47 @@ def normalize_doc(raw):
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     report={'centered_paragraphs':centered,'body_paragraphs':body_paras,'title_paragraphs':title_paras,'intro_old_large_overrides_removed':intro_leads,'fitch_table_text_paragraphs_normalized':fitch_table_paras,'inline_fitch_rows_visible':fitch_inline}
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True),report
+
+def intro_numbering_level(document, numbering):
+    # These four authored introductory headings are the only users of
+    # numbered list 1. Guard the scope before changing its abstract level.
+    paragraphs=list(document.iter(W+'p'))
+    start,_=front_matter_bounds(paragraphs)
+    chapter_zero=next(i for i,p in enumerate(paragraphs) if p.get(W14+'paraId')=='40BC3025')
+    users=[]
+    for i,p in enumerate(paragraphs):
+        num=p.find(W+'pPr/'+W+'numPr/'+W+'numId')
+        if num is not None and num.get(W+'val')=='1':
+            assert start<i<chapter_zero and style(p)=='ListParagraph'
+            assert p.find(W+'pPr/'+W+'numPr/'+W+'ilvl').get(W+'val')=='0'
+            users.append(p.get(W14+'paraId'))
+    assert len(users)==4 and set(users)==INTRO_NUMBERED_HEADINGS,users
+    [num]=[n for n in numbering.findall(W+'num') if n.get(W+'numId')=='1']
+    aid=num.find(W+'abstractNumId').get(W+'val')
+    assert aid=='1'
+    assert [n.get(W+'numId') for n in numbering.findall(W+'num')
+            if n.find(W+'abstractNumId').get(W+'val')==aid]==['1']
+    assert num.find(W+'lvlOverride') is None
+    [abstract]=[n for n in numbering.findall(W+'abstractNum') if n.get(W+'abstractNumId')==aid]
+    [level]=[n for n in abstract.findall(W+'lvl') if n.get(W+'ilvl')=='0']
+    assert level.find(W+'lvlText').get(W+'val')=='%1-'
+    assert level.find(W+'numFmt').get(W+'val')=='decimal'
+    assert level.find(W+'start').get(W+'val')=='1'
+    return level
+
+
+def normalize_intro_numbering(raw, document):
+    numbering=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True))
+    level=intro_numbering_level(document,numbering)
+    suffix=level.find(W+'suff')
+    if suffix is None:
+        suffix=E.Element(W+'suff')
+        level.insert(level.index(level.find(W+'lvlText')),suffix)
+    else:
+        assert suffix.get(W+'val') in {'tab','space'}
+    suffix.set(W+'val','space')
+    return E.tostring(numbering,encoding='UTF-8',xml_declaration=True,standalone=True)
+
 
 def normalize_notes(raw,size=24):
     root=E.fromstring(raw,E.XMLParser(remove_blank_text=False,huge_tree=True));n=0
@@ -290,6 +332,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('input',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--report',type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.input) as z:
         doc,rep=normalize_doc(z.read(DOC));changes={DOC:doc,STYLES:normalize_styles(z.read(STYLES))};note_counts={}
+        document=E.fromstring(doc,E.XMLParser(remove_blank_text=False,huge_tree=True))
+        changes[NUMBERING]=normalize_intro_numbering(z.read(NUMBERING),document)
+        rep['intro_numbered_headings_space_suffix']=len(INTRO_NUMBERED_HEADINGS)
         if FN in z.namelist():
             fn,note_counts[FN]=normalize_native_footnotes(z.read(FN))
             parser=lambda b:E.fromstring(b,E.XMLParser(remove_blank_text=False,huge_tree=True))

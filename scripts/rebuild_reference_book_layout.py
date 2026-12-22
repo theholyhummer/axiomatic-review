@@ -10,6 +10,7 @@ import apply_chapter_zero_sections as chapter_zero_sections
 import apply_chapter_four_sections as chapter_four_sections
 import clean_preliminary_book_prose as preliminary_prose
 import apply_w35_proof_signal as wasl35_signal
+from review_running_topic_headers import ensure_topic_style, mark_topics, set_header_topic
 
 W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 DOC='word/document.xml'; STYLES='word/styles.xml'; SETTINGS='word/settings.xml'
@@ -72,6 +73,7 @@ def patch_styles(raw):
     ensure_style(root,'TOC1','TOC 1',font=BODY_FONT,size=30,bold=True,jc='right',before=30,after=50,line=280)
     ensure_style(root,'TOC2','TOC 2',font=BODY_FONT,size=29,jc='right',before=15,after=42,line=275)
     ensure_style(root,'TOC3','TOC 3',font=BODY_FONT,size=28,jc='right',before=5,after=35,line=270)
+    ensure_topic_style(root)
     return E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 def unwrap_h3(body):
     n=0
@@ -309,8 +311,7 @@ def patch_headers(z,changes):
         if len(cols)==2:
             widths=[620,BODY_CONTENT_W-620] if 'Odd' in name else [BODY_CONTENT_W-620,620]
             for col,w in zip(cols,widths):col.set(W+'w',str(w))
-        # Page-number typography belongs to the book scale.  The empty rule
-        # cell remains a layout carrier; only PAGE-field runs are normalized.
+        # Keep PAGE typography and use the rule cell for a live running topic.
         for p in root.iter(W+'p'):
             instr=''.join((x.text or '') for x in p.iter(W+'instrText'))
             if 'PAGE' not in instr:continue
@@ -318,6 +319,7 @@ def patch_headers(z,changes):
                 set_rfont(rp,BODY_FONT,24,True)
                 rtl=rp.find(W+'rtl')
                 if rtl is not None:rtl.set(W+'val','0')
+        set_header_topic(root,odd='Odd' in name)
         changes[name]=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
 def close_complete_introduction(body):
     pid='{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
@@ -344,6 +346,7 @@ def main(src,out,report):
     with ZipFile(src) as z:
         root=E.fromstring(z.read(DOC),E.XMLParser(remove_blank_text=False,huge_tree=True));wasl35_signal.take_out_for_stock_layout(root);body=root.find(W+'body');unwrapped=unwrap_h3(body);chapter_zero=chapter_zero_sections.apply(body);chapter_one=chapter_one_sections.apply(body);chapter_two=chapter_two_sections.apply(body);chapter_four=chapter_four_sections.apply(body);preliminary_cleanup=preliminary_prose.apply(body);q0_hierarchy(body,before_classes=True);intro_boundary_relocated=close_complete_introduction(body);heads,cls=classify(body);counts=apply_classes(body,heads,cls);q0_hierarchy(body);section_terminal_chains_cleared=clear_section_terminal_chains(body);tocn=rebuild_toc(body,heads,cls);chapter_zero_sections.verify(body);chapter_one_sections.verify(body);chapter_two_sections.verify(body);chapter_four_sections.verify(body,True);preliminary_prose.verify(body)
         wasl35=wasl35_signal.place_after_stock_layout(root)
+        running_topics=mark_topics(body,E.fromstring(z.read(STYLES)))
         for i,s in enumerate(root.iter(W+'sectPr')):
             if i==0:continue
             pg=q(s,'pgSz');pg.set(W+'w',str(BODY_W));pg.set(W+'h',str(BODY_H));pg.set(W+'code','9');mar=q(s,'pgMar')
@@ -353,6 +356,6 @@ def main(src,out,report):
         with ZipFile(out,'w') as o:
             o.comment=z.comment
             for info in z.infolist():o.writestr(copy(info),changes.get(info.filename,z.read(info.filename)))
-    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'wasl35_proof_signal':wasl35,'hierarchy':dict(counts),'chapter_zero_sections':chapter_zero,'chapter_one_sections':chapter_one,'chapter_two_sections':chapter_two,'chapter_four_sections':chapter_four,'preliminary_prose_cleanup':preliminary_cleanup,'detailed_toc_entries':tocn,'intro_boundary_relocated':intro_boundary_relocated,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+    result={'status':'applied','unwrapped_old_heading3_ornaments':unwrapped,'wasl35_proof_signal':wasl35,'hierarchy':dict(counts),'chapter_zero_sections':chapter_zero,'chapter_one_sections':chapter_one,'chapter_two_sections':chapter_two,'chapter_four_sections':chapter_four,'preliminary_prose_cleanup':preliminary_cleanup,'detailed_toc_entries':tocn,'intro_boundary_relocated':intro_boundary_relocated,'section_terminal_keep_chains_cleared':section_terminal_chains_cleared,'chapter_start_double_breaks_suppressed':sum(1 for _,p,_,_ in heads if cls[id(p)]=='H1' and preceding_next_page_section(body,p)),'body_font':BODY_FONT,'title_font':TITLE_FONT,'body_size_pt':14,'heading_sizes_pt':{'Heading1':18,'Heading2':17.5,'Heading3':17,'UnitHeading':16,'UnitTitle':16,'ProofHeading':15},'fitch_authored_tables_untouched':True,'canonical_heading_style_ids_preserved':True,'body_page':'A4','running_topic_anchors':running_topics,'sha256':hashlib.sha256(out.read_bytes()).hexdigest()};report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':
     import sys;main(sys.argv[1],sys.argv[2],sys.argv[3])

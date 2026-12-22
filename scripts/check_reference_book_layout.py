@@ -72,6 +72,8 @@ def check_qabli_zero_hierarchy(root):
         assert len(field) == 1 and field[0][:2] == ["PAGEREF", name], (name, field)
     assert loc == list(range(loc[0],loc[0]+4)), loc
 
+from review_running_topic_headers import verify_running_topics
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("docx",type=Path);ap.add_argument("baseline",type=Path);ap.add_argument("--report",type=Path,required=True);a=ap.parse_args()
     with ZipFile(a.docx) as z,ZipFile(a.baseline) as b:
@@ -84,6 +86,7 @@ def main():
             if "PAGEREF DToc" in s:refs.append(s.split("PAGEREF",1)[1].strip().split()[0])
         assert len(refs)>=180 and not [x for x in refs if x not in bm],(len(refs),[x for x in refs if x not in bm][:5])
         check_qabli_zero_hierarchy(root)
+        running_topic_count=verify_running_topics(z,root)
         c=Counter(style(p) for p in root.iter(W+"p"))
         # The expanded ethics chapter and dynamic connection guidance change
         # detailed-TOC and Heading3 counts by construction. Preserve the stable

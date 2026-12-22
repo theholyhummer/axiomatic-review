@@ -1,5 +1,5 @@
 """Deterministic native-chart refinement; no proof or label text changes."""
-from copy import copy
+from copy import copy, deepcopy
 from io import BytesIO
 from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree as E
@@ -27,11 +27,12 @@ def margins(node, name, left, right, top=0,bottom=0):
     for side,amount in [('top',top),('left',left),('bottom',bottom),('right',right)]:
         E.SubElement(m,W+side,{W+'w':str(amount),W+'type':'dxa'})
 
-def frame_xml(payload,i):
+def frame_xml(payload,i,version=3):
+    assert version in (3,4)
     root=E.fromstring(payload)
     dp=next(root.iter(P+'docPr'))
     assert dp.get('name')==f'رسم الجدول {i} إصدار ٢'
-    dp.set('name',f'رسم الجدول {i} إصدار ٣')
+    dp.set('name',f'رسم الجدول {i} إصدار '+('٣' if version==3 else '٤'))
     row=root.find(W+'tr');cells=row.findall(W+'tc')
     assert len(cells)==3
     # Explicit cell margins prevent the inner 2-col legend exceeding its host.
@@ -120,7 +121,70 @@ def chart_refine(payload,i):
                 sv=format(v,'.15g');t.text=sv;changed[f'{col}{start+q}']=sv
     return dump(root),changed
 
-def workbook_refine(payload,i,changed):
+def align_label_text(payload):
+    """Explicit center at chart, series and point; preserve the chart series.
+
+    Office scatter charts otherwise fall back to Right (MS-OI29500
+    2.1.1456). The previous point and series c:dLblPos were centered but
+    chart-level defaults, label-object text properties and script fonts were
+    implicit. Avoid absolute chart coordinates or empirical x offsets: they
+    diverge in Word-compatible renderers. The manual Factor offset is zero
+    relative to the center, rather than an absolute edge location.
+    """
+    root=E.fromstring(payload)
+    scatter=list(root.iter(C+'scatterChart'));assert len(scatter)==1
+    chart=scatter[0];assert chart.find(C+'dLbls') is None
+    default=E.Element(C+'dLbls')
+    chart.insert(chart.index(chart.find(C+'axId')),default)
+    # All structural edges/rings remain unlabeled. Their data do not appear.
+    for name,val in [('dLblPos','ctr'),('showLegendKey','0'),('showVal','0'),
+                     ('showCatName','0'),('showSerName','0'),('showPercent','0'),
+                     ('showBubbleSize','0'),('showLeaderLines','0')]:
+        E.SubElement(default,C+name,val=val)
+    labels=[]
+    for ser in chart.findall(C+'ser'):
+        dl=ser.find(C+'dLbls')
+        if dl is None:continue
+        node=dl.find(C+'dLbl');rich=node.find(C+'tx/'+C+'rich')
+        assert rich is not None
+        label=''.join(t.text or '' for t in rich.iter(A+'t'));assert label
+        labels.append(label)
+        font=dl.find(C+'txPr');size=font.find('.//'+A+'defRPr').get('sz')
+        # Explicit text layout both in the custom run and its series text
+        # properties. Preserve native font size and make script font explicit.
+        rtl='1' if any('\u0600'<=ch<='\u06ff' for ch in label) else '0'
+        for bp in dl.iter(A+'bodyPr'):
+            for key,val in dict(anchor='ctr',anchorCtr='1',lIns='0',rIns='0',tIns='0',bIns='0',wrap='none').items():
+                bp.set(key,val)
+        for pp in dl.iter(A+'pPr'):
+            pp.set('algn','ctr');pp.set('rtl',rtl)
+        for rp in dl.iter(A+'rPr'):
+            rp.set('lang','ar-SA' if rtl=='1' else 'en-US');rp.set('sz',size)
+            for tag in ('latin','ea','cs'):
+                assert rp.find(A+tag) is None
+                E.SubElement(rp,A+tag,typeface='Noto Naskh Arabic')
+        for rp in dl.iter(A+'defRPr'):
+            rp.set('lang','ar-SA' if rtl=='1' else 'en-US')
+            for tag in ('ea','cs'):
+                assert rp.find(A+tag) is None
+                E.SubElement(rp,A+tag,typeface='Noto Naskh Arabic')
+        # Point properties should not have to inherit alignment from the
+        # series (especially for mixed Arabic / neutral star characters).
+        assert node.find(C+'txPr') is None
+        node.insert(node.index(node.find(C+'dLblPos')),deepcopy(font))
+        assert node.find(C+'dLblPos').get('val')=='ctr'
+        assert dl.find(C+'dLblPos').get('val')=='ctr'
+        # Only c:tx is displayed; do not also request the numeric y value.
+        node.find(C+'showVal').set('val','0')
+        layout=node.find(C+'layout');assert len(layout)==0
+        ml=E.SubElement(layout,C+'manualLayout')
+        for tag,val in [('xMode','factor'),('yMode','factor'),('x','0'),('y','0')]:
+            E.SubElement(ml,C+tag,val=val)
+        E.SubElement(dl,C+'showLeaderLines',val='0')
+    assert len(labels) in (13,16)
+    return dump(root)
+
+def workbook_refine(payload,i,changed,version=3):
     b=BytesIO()
     with ZipFile(BytesIO(payload)) as z,ZipFile(b,'w',compression=ZIP_DEFLATED,compresslevel=6) as out:
         sheet=E.fromstring(z.read('xl/worksheets/sheet1.xml'));seen=set()
@@ -131,20 +195,23 @@ def workbook_refine(payload,i,changed):
         assert seen==set(changed)
         chart,updated=chart_refine(z.read('xl/charts/chart1.xml'),i)
         assert updated==changed
+        if version==4:chart=align_label_text(chart)
         repl={'xl/worksheets/sheet1.xml':dump(sheet),'xl/charts/chart1.xml':chart}
         for item in z.infolist():out.writestr(copy(item),repl.get(item.filename,z.read(item.filename)))
     return b.getvalue()
 
-def refined_asset(asset):
-    """Build the deterministic version 3 payload from the pinned version 2."""
+def refined_asset(asset,version=4):
+    """Build deterministic v3/v4 payloads from the pinned version 2."""
+    assert version in (3,4)
     b=BytesIO()
     with ZipFile(asset) as z,ZipFile(b,'w',compression=ZIP_DEFLATED,compresslevel=6) as out:
         repl={}
         for i in [1,2]:
             frame=f'frame{i}.xml';path=f'word/charts/qabli-zero-{i}.xml';book=f'word/embeddings/qabli-zero-{i}.xlsx'
-            repl[frame]=frame_xml(z.read(frame),i)
+            repl[frame]=frame_xml(z.read(frame),i,version)
             repl[path],changed=chart_refine(z.read(path),i)
-            repl[book]=workbook_refine(z.read(book),i,changed)
+            if version==4:repl[path]=align_label_text(repl[path])
+            repl[book]=workbook_refine(z.read(book),i,changed,version)
         for item in z.infolist():out.writestr(copy(item),repl.get(item.filename,z.read(item.filename)))
     b.seek(0)
     return b

@@ -54,8 +54,9 @@ def restore_source_tables_for_replay(root, package, asset):
     versions={next(node.iter(P+'docPr')).get('name') for node in installed.values()}
     old_names={f'رسم الجدول {i} إصدار ٢' for i in (1,2)}
     new_names={f'رسم الجدول {i} إصدار ٣' for i in (1,2)}
-    assert versions in (old_names,new_names), ('unrecognized display version',versions)
-    recognized_asset=asset if versions==old_names else refined_asset(asset)
+    v4_names={f'رسم الجدول {i} إصدار ٤' for i in (1,2)}
+    assert versions in (old_names,new_names,v4_names), ('unrecognized display version',versions)
+    recognized_asset=asset if versions==old_names else refined_asset(asset,version=3 if versions==new_names else 4)
     with ZipFile(recognized_asset) as a:
         for key, (before, after, i) in SCOPE.items():
             current = installed[i]
