@@ -554,6 +554,13 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_first_section_prelude import apply_prelude
+        prelude_replay=apply_prelude(cr,reverse=True)
+        from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
+        differentiation_intro_replay=apply_differentiation_intro(cr,reverse=True)
+        differentiation_return_replay=apply_differentiation_return(cr,reverse=True)
+        from review_round7_overlay import apply_round7
+        round7_body_replay=apply_round7(cr,"body",reverse=True)
         from review_round6_overlay import apply_round6
         round6_replay=apply_round6(cr,reverse=True)
         from reviewed_qabli6_row12 import restore_for_replay as restore_qabli6_row12_geometry
@@ -574,7 +581,9 @@ def main():
         from proof_explanation_appendix import local_wrappers
         from review_round5_overlay import apply_round5
         round5_proof_replay=[]
+        round7_proof_replay=[]
         if local_wrappers(cr.find(W+"body")):
+            round7_proof_replay=apply_round7(cr,"proof-explanation",reverse=True)
             round5_proof_replay=apply_round5(cr,"proof-explanation",reverse=True)
         strip_published_appendix(cr)
         from reviewed_nun_direct import replay_published, check_replay
@@ -834,6 +843,11 @@ def main():
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
     report["editorial_overlays"]=editorial_overlays
+    report["first_section_prelude_baselines"]=prelude_replay
+    report["differentiation_intro_baseline"]=differentiation_intro_replay
+    report["differentiation_return_baseline"]=differentiation_return_replay
+    report["round7_body_review_baselines"]=round7_body_replay
+    report["round7_proof_review_baselines"]=round7_proof_replay
     report["round6_review_baselines"]=round6_replay
     report["round5_row12_geometry_baseline"]=round5_row12_geometry_replay
     report["round4_page_geometry_baseline"]=round4_geometry_replay

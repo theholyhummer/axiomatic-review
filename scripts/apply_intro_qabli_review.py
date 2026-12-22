@@ -16,6 +16,9 @@ from review_round3_overlay import apply_round3
 from review_round4_overlay import apply_round4
 from review_round5_overlay import apply_round5
 from review_round6_overlay import apply_round6
+from review_round7_overlay import apply_round7
+from review_first_section_prelude import apply_prelude
+from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
 from reviewed_qabli6_row12 import apply_geometry as apply_qabli6_row12_geometry, restore_for_replay as restore_qabli6_row12_geometry
 from reviewed_qabli6_page_rows import apply_geometry as apply_qabli6_page_geometry, restore_for_replay as restore_qabli6_page_geometry
 
@@ -1009,6 +1012,10 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_prelude(root,reverse=True,canonical_entry=True)
+        apply_differentiation_intro(root,reverse=True)
+        apply_differentiation_return(root,reverse=True)
+        apply_round7(root,"body",reverse=True)
         apply_round6(root,reverse=True)
         restore_qabli6_row12_geometry(root)
         restore_qabli6_page_geometry(root)
@@ -1072,6 +1079,7 @@ def apply(path, ledger):
         division_flow += repair_qabli_four_m78_scopes(root)
         division_flow += keep_reviewed_qabli_five_lam_together(root)
         round5_proof_changed=apply_round5(root,"proof-explanation")
+        round7_proof_changed=apply_round7(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
@@ -1080,6 +1088,7 @@ def apply(path, ledger):
         changed += nominal_changed
         prose_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"})
         changed += prose_parentheticals + proof_parentheticals
+        differentiation_intro=apply_differentiation_intro(root)
         front_notice=apply_front_independence_notice(root,parentheticals["front_notice"])
         changed+=front_notice
         round1_body_changed=apply_round1(root,"body")
@@ -1087,9 +1096,16 @@ def apply(path, ledger):
         round3_body_changed=apply_round3(root)
         round4_body_changed=apply_round4(root)
         round6_body_changed=apply_round6(root)
+        round7_body_changed=apply_round7(root,"body")
+        differentiation_return=apply_differentiation_return(root)
+        prelude_review=apply_prelude(root)
         round4_geometry_changed=apply_qabli6_page_geometry(root)
         round5_row12_geometry=apply_qabli6_row12_geometry(root)
-        changed+=len(round4_body_changed)+round4_geometry_changed+len(round5_proof_changed)+round5_row12_geometry+len(round6_body_changed)
+        changed+=len(round4_body_changed)+round4_geometry_changed+len(round5_proof_changed)+round5_row12_geometry+len(round6_body_changed)+len(round7_body_changed)+len(round7_proof_changed)+differentiation_intro+differentiation_return
+        changed+=len(prelude_review)
+        print("First-section prelude (all four paragraphs):",len(prelude_review))
+        print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
+        print("Round 7 review:",len(round7_body_changed),"body;",len(round7_proof_changed),"signals")
         print("Round 6 Q16–Q17 and late Qabli VI review:",len(round6_body_changed),"body")
         print("Round 5 Qabli VI row12 page rows:",round5_row12_geometry)
         print("Round 5 Q13–Q15 proof explanations:",len(round5_proof_changed),"signals")

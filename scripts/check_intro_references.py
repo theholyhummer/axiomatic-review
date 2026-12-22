@@ -113,6 +113,18 @@ def check(docx:Path,report:Path):
         final_text=FULL.get(r['id'],merged)
         expected[r['id']]=canonicalize_actual_references(references(final_text))
     with ZipFile(docx) as z:root=ET.fromstring(z.read(DOC))
+    # Author-requested late insertion has a separately frozen reference plan.
+    # The upstream introduction stage precedes this insertion; when present,
+    # validate its exact text and its predeclared canonical reference atoms.
+    from review_differentiation_intro import load as load_differentiation
+    entry=load_differentiation()['intro']
+    added=[p for p in root.iter(W+'p') if p.get(W14+'paraId')==entry['para_id']]
+    assert len(added)<=1
+    if added:
+        assert ptext(added[0])==entry['text']
+        extra=Counter({(r['kind'],r['label']):r['count'] for r in entry['refs']})
+        assert canonicalize_actual_references(references(entry['text']))==extra
+        expected[entry['para_id']]=extra
     actual={}
     for p in root.iter(W+'p'):
         pid=p.get(W14+'paraId')
@@ -121,7 +133,7 @@ def check(docx:Path,report:Path):
     mismatches=[]
     for pid in sorted(set(expected)&set(actual)):
         if expected[pid]!=actual[pid]:
-            row=next(x for x in plan['records'] if x['id']==pid)
+            row=next((x for x in plan['records'] if x['id']==pid),{'id':pid})
             mismatches.append({'para_id':pid,'index':row.get('index'),
               'expected':sorted([list(k)+[v] for k,v in expected[pid].items()]),
               'actual':sorted([list(k)+[v] for k,v in actual[pid].items()])})

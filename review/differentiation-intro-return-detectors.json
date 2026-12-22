@@ -1,0 +1,145 @@
+{
+  "farras": {
+    "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+    "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+    "rows": [
+      {
+        "id": "76DF0010",
+        "side": "new",
+        "n_tokens_full": 530,
+        "sha256": "846e6f6dd2b7b48c749c98375648c69a81c1438e41741c5b02541822fdab7cda",
+        "segments": [
+          {
+            "start": 0,
+            "end": 655,
+            "n_tokens": 259,
+            "sha256": "b5388280be2f82b9a6edaea18dfea1c01d2b118e7ef14a6416e2b95de7f48fea",
+            "scores": {
+              "human": 0.996504545211792,
+              "ai": 0.003495462005957961
+            },
+            "truncated": false
+          },
+          {
+            "start": 655,
+            "end": 1411,
+            "n_tokens": 273,
+            "sha256": "dd0334626c50a89855aac408ce501e822fb2f93f3bb94ea20367f3918727aa7d",
+            "scores": {
+              "human": 0.9716554880142212,
+              "ai": 0.028344539925456047
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "44D35545",
+        "side": "old",
+        "n_tokens_full": 172,
+        "sha256": "79e53df0ae85d6ec6826c806559fbb757f086b9b440252253c730d7ac1c0ad0c",
+        "segments": [
+          {
+            "start": 0,
+            "end": 552,
+            "n_tokens": 172,
+            "sha256": "79e53df0ae85d6ec6826c806559fbb757f086b9b440252253c730d7ac1c0ad0c",
+            "scores": {
+              "human": 0.000890221621375531,
+              "ai": 0.9991098046302795
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "44D35545",
+        "side": "new",
+        "n_tokens_full": 262,
+        "sha256": "c866f7d6603e27699e3cbd7d7dca6bbbfba9271ff147b32943dda47090cfbe9d",
+        "segments": [
+          {
+            "start": 0,
+            "end": 841,
+            "n_tokens": 262,
+            "sha256": "c866f7d6603e27699e3cbd7d7dca6bbbfba9271ff147b32943dda47090cfbe9d",
+            "scores": {
+              "human": 0.030679140239953995,
+              "ai": 0.9693208336830139
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      }
+    ]
+  },
+  "arabert": {
+    "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+    "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+    "rows": [
+      {
+        "id": "76DF0010",
+        "side": "new",
+        "n_tokens_full": 332,
+        "sha256": "846e6f6dd2b7b48c749c98375648c69a81c1438e41741c5b02541822fdab7cda",
+        "segments": [
+          {
+            "start": 0,
+            "end": 1411,
+            "n_tokens": 332,
+            "sha256": "846e6f6dd2b7b48c749c98375648c69a81c1438e41741c5b02541822fdab7cda",
+            "scores": {
+              "Human-written": 0.9038053750991821,
+              "AI-generated": 0.09619464725255966
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "44D35545",
+        "side": "old",
+        "n_tokens_full": 134,
+        "sha256": "79e53df0ae85d6ec6826c806559fbb757f086b9b440252253c730d7ac1c0ad0c",
+        "segments": [
+          {
+            "start": 0,
+            "end": 552,
+            "n_tokens": 134,
+            "sha256": "79e53df0ae85d6ec6826c806559fbb757f086b9b440252253c730d7ac1c0ad0c",
+            "scores": {
+              "Human-written": 0.641274631023407,
+              "AI-generated": 0.3587254583835602
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "44D35545",
+        "side": "new",
+        "n_tokens_full": 189,
+        "sha256": "c866f7d6603e27699e3cbd7d7dca6bbbfba9271ff147b32943dda47090cfbe9d",
+        "segments": [
+          {
+            "start": 0,
+            "end": 841,
+            "n_tokens": 189,
+            "sha256": "c866f7d6603e27699e3cbd7d7dca6bbbfba9271ff147b32943dda47090cfbe9d",
+            "scores": {
+              "Human-written": 0.7087631821632385,
+              "AI-generated": 0.2912367582321167
+            },
+            "truncated": false
+          }
+        ],
+        "truncated": false
+      }
+    ]
+  }
+}
