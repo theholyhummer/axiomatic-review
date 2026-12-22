@@ -554,6 +554,8 @@ def main():
         from apply_qabli_circular_displays import restore_source_tables_for_replay
         circular_assets = Path(__file__).resolve().parent.parent / "assets/qabli-circular-displays.zip"
         detached_parts, dropped_parts = restore_source_tables_for_replay(cr, zc, circular_assets)
+        from review_round6_overlay import apply_round6
+        round6_replay=apply_round6(cr,reverse=True)
         from reviewed_qabli6_row12 import restore_for_replay as restore_qabli6_row12_geometry
         round5_row12_geometry_replay=restore_qabli6_row12_geometry(cr)
         from reviewed_qabli6_page_rows import restore_for_replay as restore_qabli6_page_geometry
@@ -832,6 +834,7 @@ def main():
     report["reviewed_b64_t2_carriers_preserved"]=[list(pid_sig(t)) for t in current_tables if t in reviewed_b64_t2]
     report["intro_qabli_review_baselines"]=review_baselines
     report["editorial_overlays"]=editorial_overlays
+    report["round6_review_baselines"]=round6_replay
     report["round5_row12_geometry_baseline"]=round5_row12_geometry_replay
     report["round4_page_geometry_baseline"]=round4_geometry_replay
     report["round5_proof_review_baselines"]=round5_proof_replay

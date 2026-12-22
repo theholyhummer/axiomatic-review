@@ -15,6 +15,7 @@ from review_round2_overlay import apply_round2
 from review_round3_overlay import apply_round3
 from review_round4_overlay import apply_round4
 from review_round5_overlay import apply_round5
+from review_round6_overlay import apply_round6
 from reviewed_qabli6_row12 import apply_geometry as apply_qabli6_row12_geometry, restore_for_replay as restore_qabli6_row12_geometry
 from reviewed_qabli6_page_rows import apply_geometry as apply_qabli6_page_geometry, restore_for_replay as restore_qabli6_page_geometry
 
@@ -1008,6 +1009,7 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_round6(root,reverse=True)
         restore_qabli6_row12_geometry(root)
         restore_qabli6_page_geometry(root)
         apply_round4(root,reverse=True)
@@ -1084,9 +1086,11 @@ def apply(path, ledger):
         round2_body_changed=apply_round2(root,"body")
         round3_body_changed=apply_round3(root)
         round4_body_changed=apply_round4(root)
+        round6_body_changed=apply_round6(root)
         round4_geometry_changed=apply_qabli6_page_geometry(root)
         round5_row12_geometry=apply_qabli6_row12_geometry(root)
-        changed+=len(round4_body_changed)+round4_geometry_changed+len(round5_proof_changed)+round5_row12_geometry
+        changed+=len(round4_body_changed)+round4_geometry_changed+len(round5_proof_changed)+round5_row12_geometry+len(round6_body_changed)
+        print("Round 6 Q16–Q17 and late Qabli VI review:",len(round6_body_changed),"body")
         print("Round 5 Qabli VI row12 page rows:",round5_row12_geometry)
         print("Round 5 Q13–Q15 proof explanations:",len(round5_proof_changed),"signals")
         print("Round 4 Qabli VI review:",len(round4_body_changed),"body; page rows",round4_geometry_changed)

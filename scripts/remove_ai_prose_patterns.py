@@ -3307,6 +3307,8 @@ def patch(src:Path,dst:Path,report:Path):
     round2_owned = json.loads((ROOT / "review/q12-qabli-round2-review.json").read_text(encoding="utf-8"))["changed"]
     from review_round3_overlay import native_pair
     round3_owned = json.loads((ROOT / "review/q13-q15-round3-review.json").read_text(encoding="utf-8"))["changed"]
+    from review_round6_overlay import native_pair as round6_native_pair
+    round6_owned = json.loads((ROOT / "review/q16-q17-qabli6-round6-review.json").read_text(encoding="utf-8"))["changed"]
     round4_owned = json.loads((ROOT / "review/qabli6-round4-review.json").read_text(encoding="utf-8"))["changed"]
     # Manifest prose owns every proof explanation, including the older
     # preliminaries once keyed in FULL or REVIEWED_NATIVE_RUNS.
@@ -3371,6 +3373,12 @@ def patch(src:Path,dst:Path,report:Path):
                     native_before,native_after=REVIEWED_NATIVE_RUNS[p.para_id]
                     predecessor=[late["old"]]
                     assert predecessor in (native_before,native_after,REVIEWED_NATIVE_PREVIOUS_PUBLISHED.get(p.para_id)) or reviewed_native_overlay(p.para_id,predecessor,native_after,review.get(p.para_id))==predecessor
+                continue
+            round6 = round6_owned.get(p.para_id)
+            if round6 is not None and old==round6["new"]:
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                _,after=round6_native_pair(round6)
+                assert actual==after,(p.para_id,"round6 native successor differs")
                 continue
             round4 = round4_owned.get(p.para_id)
             if round4 is not None and old==round4["new"]:
