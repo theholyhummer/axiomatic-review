@@ -3026,6 +3026,39 @@ def patch_q11_ocular_application(xml):
     return xml, reports
 
 
+def patch_q11_correspondence_proof(xml):
+    """Preserve particular sense when testing correctness of a true predication."""
+    m = json.loads((ROOT / "review/q11-correspondence-proof-review.json").read_text(encoding="utf-8"))
+    rows = m["changed"]
+    steps = ("010B0D55", "200B339F", "68C82803", "61B3EAD8", "4E454A44", "533EFED3", "32C2C29D", "3E81E3CA", "180C9F37", "3744CADC")
+    notes = ("77E90222", "77E90224")
+    assert set(rows) == set(steps + notes)
+    ps = all_paragraphs(xml)
+    before = ("5CAADBD4", "21C03400", "6045FF4C", "348301B1", "20E4B546")
+    after = ("7D4EBBF3", "31541BBA", "06927E9C", "366DE567", *notes, "77E90226", "55C030DE")
+    ordered = before + steps[:7] + ("74B0D254",) + steps[7:] + after
+    ordinals = [ps[k].ordinal for k in ordered]
+    assert sorted(ordinals) == ordinals and len(set(ordinals)) == len(ordered)
+    s = json.loads((ROOT / "review/proposition-proof-signals-10-20.json").read_text(encoding="utf-8"))["sections"][1]
+    assert s["number"] == 11 and (s["paras"][1], s["paras"][3]) == tuple(rows[k]["new"] for k in notes)
+    for k, v in (m["locked"] | m["evidence"]).items():
+        assert text_of(xml, ps[k]) == v, ("Q11 correspondence premise or claim drift", k)
+    edits, reports = [], []
+    for k, row in rows.items():
+        old, new = row["old"], row["new"]
+        lo, hi, patch = row["span"]
+        assert old[:lo] + patch + old[hi:] == new and old != new, k
+        cur = text_of(xml, ps[k])
+        if cur == new:
+            continue
+        assert cur == old, (k, cur)
+        edits.extend(multi_span_changes(xml, ps[k], [(lo, hi, patch)]))
+        reports.append({"key":k, "para_id":k, "ordinal":ps[k].ordinal, "kind":"q11_correspondence_proof", "old":old, "new":new})
+    for lo, hi, patch in sorted(edits, reverse=True):
+        xml = xml[:lo] + patch + xml[hi:]
+    return xml, reports
+
+
 def patch_q8_canonical_exhaustion(xml):
     d = q8_exhaustion_manifest()
     prior_proof = json.loads((ROOT / "review/q8-canonical-proof-review.json").read_text(encoding="utf-8"))
@@ -3340,6 +3373,8 @@ def patch(src:Path,dst:Path,report:Path):
         records.extend(q10_determination_in_the_act)
         revised,q11_ocular_application=patch_q11_ocular_application(revised)
         records.extend(q11_ocular_application)
+        revised,q11_correspondence_proof=patch_q11_correspondence_proof(revised)
+        records.extend(q11_correspondence_proof)
         original_notes=zin.read(INTRO_NOTE_PART)
         revised=split_intro_cause_note(revised,FULL['3EEC2CC4'],original_notes)
         assert structural(revised)==before
@@ -3372,6 +3407,7 @@ def patch(src:Path,dst:Path,report:Path):
             'q10_intentional_creation_proof_paragraphs':len(q10_intentional_creation_proof),
             'q10_determination_in_the_act_paragraphs':len(q10_determination_in_the_act),
             'q11_ocular_application_paragraphs':len(q11_ocular_application),
+            'q11_correspondence_proof_paragraphs':len(q11_correspondence_proof),
             'q8_canonical_proof_paragraphs':len(q8_proof_records),
             'q8_canonical_foundations_paragraphs':len(q8_foundation_records),
             'q7_canonical_closure_body_paragraphs':len(q7_closure_records),
