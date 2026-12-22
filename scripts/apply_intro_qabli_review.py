@@ -17,8 +17,11 @@ from review_round4_overlay import apply_round4
 from review_round5_overlay import apply_round5
 from review_round6_overlay import apply_round6
 from review_round7_overlay import apply_round7
+from review_round8_overlay import apply_round8, native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
+from review_q20_page_flow import apply_q20_page_flow
 from review_first_section_prelude import apply_prelude
 from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
+from review_philosopher_differentiation import apply_comparison
 from reviewed_qabli6_row12 import apply_geometry as apply_qabli6_row12_geometry, restore_for_replay as restore_qabli6_row12_geometry
 from reviewed_qabli6_page_rows import apply_geometry as apply_qabli6_page_geometry, restore_for_replay as restore_qabli6_page_geometry
 
@@ -959,6 +962,14 @@ def apply_parenthetical_editorial_rows(root, manifest, scopes, *, reverse=False)
         # left to its existing exact guard; all writes require the exact successor.
         if reverse and current!=old:
             continue
+        if not reverse and k=="77E90321":
+            successor=json.loads(ROUND8_SOURCE.read_text(encoding="utf-8"))["changed"][k]
+            assert successor["scope"]=="proof-explanation" and successor["old"]==new
+            _,after=round8_native_pair(successor)
+            if current==successor["new"]:
+                assert [n.text or "" for n in p.iter(W+"t")]==after
+                assert "(أي بالنظر إلى صورته العقلية)" in new and "(أي بالنظر إلى صورته العقلية)" in current
+                continue
         assert current==old,("parenthetical exact predecessor differs",k,current)
         pos=0; found=False
         for node in p.iter(W+"t"):
@@ -1012,7 +1023,10 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_q20_page_flow(root,reverse=True)
+        apply_round8(root,"body",reverse=True)
         apply_prelude(root,reverse=True,canonical_entry=True)
+        apply_comparison(root,reverse=True)
         apply_differentiation_intro(root,reverse=True)
         apply_differentiation_return(root,reverse=True)
         apply_round7(root,"body",reverse=True)
@@ -1080,6 +1094,7 @@ def apply(path, ledger):
         division_flow += keep_reviewed_qabli_five_lam_together(root)
         round5_proof_changed=apply_round5(root,"proof-explanation")
         round7_proof_changed=apply_round7(root,"proof-explanation")
+        round8_proof_changed=apply_round8(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
@@ -1089,6 +1104,7 @@ def apply(path, ledger):
         prose_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"intro","ordinary"})
         changed += prose_parentheticals + proof_parentheticals
         differentiation_intro=apply_differentiation_intro(root)
+        differentiation_comparison=apply_comparison(root)
         front_notice=apply_front_independence_notice(root,parentheticals["front_notice"])
         changed+=front_notice
         round1_body_changed=apply_round1(root,"body")
@@ -1097,14 +1113,20 @@ def apply(path, ledger):
         round4_body_changed=apply_round4(root)
         round6_body_changed=apply_round6(root)
         round7_body_changed=apply_round7(root,"body")
+        round8_body_changed=apply_round8(root,"body")
+        q20_page_flow=apply_q20_page_flow(root)
         differentiation_return=apply_differentiation_return(root)
         prelude_review=apply_prelude(root)
         round4_geometry_changed=apply_qabli6_page_geometry(root)
         round5_row12_geometry=apply_qabli6_row12_geometry(root)
         changed+=len(round4_body_changed)+round4_geometry_changed+len(round5_proof_changed)+round5_row12_geometry+len(round6_body_changed)+len(round7_body_changed)+len(round7_proof_changed)+differentiation_intro+differentiation_return
-        changed+=len(prelude_review)
+        changed+=len(prelude_review)+differentiation_comparison
+        print("Leibniz and Descartes substantive comparisons:",differentiation_comparison)
         print("First-section prelude (all four paragraphs):",len(prelude_review))
         print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
+        changed+=len(round8_body_changed)+len(round8_proof_changed)+q20_page_flow
+        print("Q20 exact page-flow/root-rail corrections:",q20_page_flow)
+        print("Round 8 review:",len(round8_body_changed),"body;",len(round8_proof_changed),"signals")
         print("Round 7 review:",len(round7_body_changed),"body;",len(round7_proof_changed),"signals")
         print("Round 6 Q16–Q17 and late Qabli VI review:",len(round6_body_changed),"body")
         print("Round 5 Qabli VI row12 page rows:",round5_row12_geometry)

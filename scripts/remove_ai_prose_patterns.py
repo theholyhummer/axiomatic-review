@@ -3311,6 +3311,10 @@ def patch(src:Path,dst:Path,report:Path):
     prelude_owned=load_prelude()["changed"]
     from review_differentiation_intro import load as load_differentiation
     differentiation=load_differentiation()
+    from review_philosopher_differentiation import load as load_comparison
+    comparison=load_comparison()
+    from review_round8_overlay import native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
+    round8_owned=json.loads(ROUND8_SOURCE.read_text(encoding="utf-8"))["changed"]
     from review_round7_overlay import native_pair as round7_native_pair
     round7_owned = json.loads((ROOT / "review/q18-q19-q16-q17-qabli6-round7-review.json").read_text(encoding="utf-8"))["changed"]
     from review_round6_overlay import native_pair as round6_native_pair
@@ -3386,11 +3390,19 @@ def patch(src:Path,dst:Path,report:Path):
                 assert actual==prelude["new_slots"],(p.para_id,"first-section prelude successor differs")
                 continue
             if p.para_id==differentiation["intro"]["para_id"]:
-                assert old==differentiation["intro"]["text"]
+                assert old in (differentiation["intro"]["text"],comparison["new"])
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                assert actual==([old]+[""]*3)
                 continue
             if p.para_id==differentiation["reciprocal"]["para_id"] and old==differentiation["reciprocal"]["new"]:
                 actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
                 assert actual==differentiation["reciprocal"]["new_slots"]
+                continue
+            round8=round8_owned.get(p.para_id)
+            if round8 is not None and old==round8["new"]:
+                actual=[unescape(xml[a:b].decode("utf-8")) for a,b in p.runs]
+                _,after=round8_native_pair(round8)
+                assert actual==after,(p.para_id,"round8 native successor differs")
                 continue
             round7 = round7_owned.get(p.para_id)
             if round7 is not None and round7["scope"]=="body" and old==round7["new"]:

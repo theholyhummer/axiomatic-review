@@ -121,7 +121,10 @@ def check(docx:Path,report:Path):
     added=[p for p in root.iter(W+'p') if p.get(W14+'paraId')==entry['para_id']]
     assert len(added)<=1
     if added:
-        assert ptext(added[0])==entry['text']
+        from review_philosopher_differentiation import load as load_comparison
+        comparison=load_comparison()
+        assert ptext(added[0]) in (entry['text'],comparison['new'])
+        assert [x.text or '' for x in added[0].iter(W+'t')]==[ptext(added[0]),'','','']
         extra=Counter({(r['kind'],r['label']):r['count'] for r in entry['refs']})
         assert canonicalize_actual_references(references(entry['text']))==extra
         expected[entry['para_id']]=extra
