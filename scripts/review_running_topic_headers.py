@@ -88,7 +88,9 @@ def set_header_topic(root,odd):
     page_pr=page_cell.find(W+'tcPr');nowrap=page_pr.find(W+'noWrap')
     if nowrap is None:
         nowrap=E.SubElement(page_pr,W+'noWrap')
-    nowrap.set(W+'val','1')
+    # The element's presence is true; omit the optional enumeration attribute.
+    # Word's header validator rejects the numeric lexical form on noWrap.
+    nowrap.attrib.pop(W+'val',None)
     for child in list(p):
         if child.tag==W+'r':p.remove(child)
     for tag,txt,value in [('fldChar',None,'begin'),('instrText',f' STYLEREF "{TOPIC_NAME}" \\l ',None),('fldChar',None,'separate'),('t','المقدمة',None),('fldChar',None,'end')]:
@@ -126,5 +128,6 @@ def verify_running_topics(package, root):
         assert t.find(W+'tcPr/'+W+'tcBorders/'+W+'bottom').get(W+'val')=='single'
         assert t.find(W+'tcPr/'+W+'tcW').get(W+'w')=='9366'
         assert p.find(W+'tcPr/'+W+'tcW').get(W+'w')=='1100'
-        assert p.find(W+'tcPr/'+W+'noWrap').get(W+'val')=='1'
+        nowrap=p.find(W+'tcPr/'+W+'noWrap')
+        assert nowrap is not None and nowrap.get(W+'val') is None
     return len(ids)

@@ -19,6 +19,8 @@ from review_round6_overlay import apply_round6
 from review_round7_overlay import apply_round7
 from review_round8_overlay import apply_round8, native_pair as round8_native_pair, SOURCE as ROUND8_SOURCE
 from review_round9_overlay import apply_round9
+from review_round10_overlay import apply_round10
+from review_q24_q25_geometry import apply_geometry as apply_q24_q25_geometry
 from review_q20_page_flow import apply_q20_page_flow
 from review_first_section_prelude import apply_prelude
 from review_differentiation_intro import apply_intro as apply_differentiation_intro, apply_reciprocal as apply_differentiation_return
@@ -1033,6 +1035,8 @@ def apply(path, ledger):
         root = ET.fromstring(src.read(DOCUMENT), ET.XMLParser(huge_tree=True))
         nominal = json.loads(LEDGER.with_name("intro-nominal-openings-review.json").read_text(encoding="utf-8"))
         parentheticals = json.loads(LEDGER.with_name("parenthetical-editorial-review.json").read_text(encoding="utf-8"))
+        apply_q24_q25_geometry(root,reverse=True)
+        apply_round10(root,"body",reverse=True)
         apply_round9(root,"body",reverse=True)
         apply_q20_page_flow(root,reverse=True)
         apply_round8(root,"body",reverse=True)
@@ -1107,6 +1111,7 @@ def apply(path, ledger):
         round7_proof_changed=apply_round7(root,"proof-explanation")
         round8_proof_changed=apply_round8(root,"proof-explanation")
         round9_proof_changed=apply_round9(root,"proof-explanation")
+        round10_proof_changed=apply_round10(root,"proof-explanation")
         proof_parentheticals = apply_parenthetical_editorial_rows(root, parentheticals, {"proof-explanation"})
         round1_proof_changed=apply_round1(root,"proof-explanation")
         round2_proof_changed=apply_round2(root,"proof-explanation")
@@ -1127,6 +1132,8 @@ def apply(path, ledger):
         round7_body_changed=apply_round7(root,"body")
         round8_body_changed=apply_round8(root,"body")
         round9_body_changed=apply_round9(root,"body")
+        round10_body_changed=apply_round10(root,"body")
+        q24_q25_geometry=apply_q24_q25_geometry(root)
         q20_page_flow=apply_q20_page_flow(root)
         differentiation_return=apply_differentiation_return(root)
         prelude_review=apply_prelude(root)
@@ -1139,6 +1146,8 @@ def apply(path, ledger):
         print("Differentiation introduction and reciprocal W7 note:",differentiation_intro,differentiation_return)
         changed+=len(round8_body_changed)+len(round8_proof_changed)+q20_page_flow
         print("Q20 exact page-flow/root-rail corrections:",q20_page_flow)
+        changed+=len(round10_body_changed)+len(round10_proof_changed)+q24_q25_geometry
+        print("Round 10 review:",len(round10_body_changed),"body;",len(round10_proof_changed),"signals; geometry",q24_q25_geometry)
         changed+=len(round9_body_changed)+len(round9_proof_changed)
         print("Round 9 review:",len(round9_body_changed),"body;",len(round9_proof_changed),"signals")
         print("Round 8 review:",len(round8_body_changed),"body;",len(round8_proof_changed),"signals")
