@@ -1,4 +1,4 @@
-"""Explanations at the ten unit boundaries, after the upstream text passes."""
+"""Explanations at the unit boundaries, after the upstream text passes."""
 import json
 from pathlib import Path
 from collections import defaultdict
@@ -10,17 +10,22 @@ SOURCE = Path(__file__).resolve().parents[1] / 'review/wasl-ten-explanatory-fitc
 def packets():
     groups = defaultdict(list)
     proof_units = []
-    for rec in json.loads(SOURCE.read_text(encoding='utf8'))['opening_explanations']:
+    opening = json.loads(SOURCE.read_text(encoding='utf8'))['opening_explanations']
+    continuation = SOURCE.with_name('wasl-9-20-explanations.json')
+    revised = json.loads(continuation.read_text(encoding='utf8'))['opening_explanations']
+    units = [r for r in opening if r['unit'] < 9] + revised
+    digits = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+    for rec in units:
         u = rec['unit']
         if rec['title'] == 'إشارة توضيح برهان':
             proof_units.append(u)
-            assert rec['paras'][0] == 'الموضع: الوصل ' + chr(0x660 + u)
+            assert rec['paras'][0] == 'الموضع: الوصل ' + str(u).translate(digits)
         else:
             assert rec['title'] == 'إشارة - توضيح' and rec['background']['url']
         key = rec['owner'], rec['before']
         for j, s in enumerate([rec['title'], *rec['paras']]):
             groups[key].append((f"{int(rec['id'],16)+j:08X}", s, j == 0))
-    assert proof_units == list(range(10)) and len(groups) == 10
+    assert proof_units == list(range(21)) and len(groups) == 21
     return groups
 
 

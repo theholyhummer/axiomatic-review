@@ -1,4 +1,4 @@
-"""Exact reversible editing of the ten opening connections, 0–9."""
+"""Exact reversible editing of the opening connections, 0–20."""
 from copy import copy
 from io import BytesIO
 from pathlib import Path
@@ -12,8 +12,10 @@ W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 PID = '{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
 
 
-def apply_text(root, reverse=False):
-    rows = json.loads(SOURCE.read_text(encoding='utf8'))['rows']
+def apply_text(root, reverse=False, *, continuation=False):
+    source = SOURCE.with_name('wasl-9-20-authorial.json') if continuation else SOURCE
+    start, end = ('0631F1F9', '79701067') if continuation else ('2DF4A8D8', '6C2E0220')
+    rows = json.loads(source.read_text(encoding='utf8'))['rows']
     by = {r['paraId']: r for r in rows}
     assert len(by) == len(rows) > 0
     # The previous publication predates the philosophical prose overlay.
@@ -41,7 +43,7 @@ def apply_text(root, reverse=False):
     pending = []
     for n, p, row in targets:
         key = p.get(PID)
-        assert at['2DF4A8D8'] < n < at['6C2E0220'], key
+        assert at[start] < n < at[end], key
         assert not any(p.find('.//'+W+k) is not None for k in ('instrText','fldChar','drawing')), key
         old = row['staged_slots'] if staged and 'staged_slots' in row else row['old_slots']
         new = row['new_slots']
@@ -65,10 +67,17 @@ def apply_text(root, reverse=False):
 
 
 def apply(root, reverse=False):
-    from wasl_opening_notes import apply_notes
+    from wasl_opening_notes import apply_notes, check_notes
     if reverse:
-        return apply_notes(root, True) + apply_text(root, True)
-    return apply_text(root) + apply_notes(root)
+        return (apply_notes(root, True) + apply_text(root, True, continuation=True)
+                + apply_text(root, True))
+    # The second pass revises Wasl 9 again. Validate the underlying readings
+    # without treating an already published second pass as a mixed first pass.
+    if check_notes(root):
+        if apply_text(root, continuation=True):
+            raise ValueError('Explanations present without their revision')
+        return 0
+    return apply_text(root) + apply_text(root, continuation=True) + apply_notes(root)
 
 
 def convert(src, reverse=False):
