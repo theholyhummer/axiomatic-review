@@ -12,7 +12,7 @@ W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 PID = '{http://schemas.microsoft.com/office/word/2010/wordml}paraId'
 
 
-def apply(root, reverse=False):
+def apply_text(root, reverse=False):
     rows = json.loads(SOURCE.read_text(encoding='utf8'))['rows']
     by = {r['paraId']: r for r in rows}
     assert len(by) == len(rows) > 0
@@ -62,6 +62,13 @@ def apply(root, reverse=False):
             if (node.text or '') != val:
                 node.text = val
     return len(pending)
+
+
+def apply(root, reverse=False):
+    from wasl_opening_notes import apply_notes
+    if reverse:
+        return apply_notes(root, True) + apply_text(root, True)
+    return apply_text(root) + apply_notes(root)
 
 
 def convert(src, reverse=False):

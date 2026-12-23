@@ -373,8 +373,10 @@ def verify_local(root,path=REVIEW,strict=True,*,allow_legacy_q8=False,allow_lega
                 verify_local_prose(r['paras'])
             seen.append(k);text_count+=n-1;i+=n+1
     if strict:same(set(seen)==set(entries),'one or more local explanations missing')
+    from wasl_opening_notes import check_notes
+    wasl_nodes = set(check_notes(root))
     for child in b:
-        if child in wrappers.values():continue
+        if child in wrappers.values() or child in wasl_nodes:continue
         same(all(p.get(A) not in known and tx(p)!=OLD and (tx(p)!=TITLE or p.get(A)==ROW)
                  for p in child.iter(W+'p')),'unmanaged explanation in proof text')
     cells=glossary(root,True)
