@@ -90,8 +90,25 @@ def process(root,manifest):
             b.insert(i,ps[0]);i+=1
         b.remove(t)
     allps={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
+    # A standalone formatting pass may receive the published book, where
+    # the original notices already have later authorial readings. Preserve
+    # those blocks and the following explanations as a single boundary.
+    from wasl_opening_notes import check_notes
+    published = check_notes(root)
+    preserved = set()
+    if published:
+        # An older section can target the next Wasl across a section break.
+        # Use its actual heading position, not the next Wasl's anchor.
+        notes = manifest['opening_explanations']
+        start = b.index(allps[notes[0]['owner']])
+        end = b.index(allps[notes[-1]['before']])
+        for notice in manifest['sections']:
+            if notice['id'] in allps and start < b.index(allps[notice['id']]) < end:
+                preserved.add(notice['before'])
     reserved=set()
-    for sec in manifest['sections']:reserved.update(reserved_notice_ids(sec))
+    for sec in manifest['sections']:
+        if sec['before'] not in preserved:
+            reserved.update(reserved_notice_ids(sec))
     removed_old=[]
     for p in list(b):
         if p.tag==W+'p' and p.get(P) in reserved:
@@ -99,7 +116,8 @@ def process(root,manifest):
     allps={p.get(P):p for p in root.iter(W+'p') if p.get(P)}
     new_ids=set()
     for sec in manifest['sections']:
-        new_ids.update(pid for pid,_,_ in section_items(sec))
+        if sec['before'] not in preserved:
+            new_ids.update(pid for pid,_,_ in section_items(sec))
     before=[x for x in f.signature(root) if x[0] not in new_ids]
     math_before=[E.tostring(x) for x in root.iter(M+'oMath')]
     sections_before=[E.tostring(x) for x in root.iter(W+'sectPr')]
@@ -192,12 +210,17 @@ def process(root,manifest):
         if not items:
             inserted.append({'wasl':sec['wasl'],'before':sec['before'],'selected':False,'paragraphs':0,'words':0,'ids':[]})
             continue
-        i=b.index(by[sec['before']])
-        for pid,value,h in items:
-            assert pid not in allps
-            p=paragraph(pid,value,h);b.insert(i,p);i+=1;by[pid]=p
+        if sec['before'] in preserved:
+            items = [(key, f.txt(by[key]), h) for key, _, h in items]
+        else:
+            i=b.index(by[sec['before']])
+            for pid,value,h in items:
+                assert pid not in allps
+                p=paragraph(pid,value,h);b.insert(i,p);i+=1;by[pid]=p
         prose=[value for _,value,heading in items if not heading]
         inserted.append({'wasl':sec['wasl'],'before':sec['before'],'selected':True,'title':sec['title'],'paragraphs':len(prose),'words':sum(len(t.split()) for t in prose),'ids':[pid for pid,_,_ in items]})
+    if published:
+        assert check_notes(root) == published
     assert [x for x in f.signature(root) if x[0] not in new_ids]==before,'authored text or anchor/order changed'
     assert [E.tostring(x) for x in root.iter(M+'oMath')]==math_before
     assert [E.tostring(x) for x in root.iter(W+'sectPr')]==sections_before
