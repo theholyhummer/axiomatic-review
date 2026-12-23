@@ -28,7 +28,11 @@ def apply(root, reverse=False):
         targets = [(n, p, r) for n, p, r in targets
                    if r.get('staged_slots', r['old_slots']) != r['new_slots']]
         rows = [r for r in rows if r.get('staged_slots', r['old_slots']) != r['new_slots']]
-    if reverse and not any([x.text or '' for x in p.iter(W+'t')][:len(r['new_slots'])] == r['new_slots']
+    # An earlier build step already supplies some final readings (e.g.
+    # heading 45B9A059). Only unique edits establish that this pass ran.
+    # Once detected, the full set is still checked before writing anything.
+    if reverse and not any(r.get('staged_slots') != r['new_slots']
+                           and [x.text or '' for x in p.iter(W+'t')][:len(r['new_slots'])] == r['new_slots']
                            for _, p, r in targets):
         return 0
     assert len(targets) == len(rows) == len({p.get(PID) for _, p, _ in targets})

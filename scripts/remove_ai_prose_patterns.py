@@ -1443,6 +1443,12 @@ V2_Q8_SUCCESSOR_SLOTS = (
     "45acb03f5f8e1c506741bb6178b986d0ddcbd7a7433225243e8b6457d448d8e9",
     None,
 )
+# Exact native slots for the three shortened references in Wasl 0–9 (ca3b7db).
+V2_WASL_SUCCESSORS = {
+    "16E5FC1D": ('cd5e5b74a53cf77b1c14f66732f5b9605b64efd2372a9a332a9ce2b8886ab426',),
+    "4B4899A8": ('bbc699a8e65acee542cc0720fb9a4b16b351e7a538afce8ada19ff3f7874e8d5',),
+    "3B3B9581": ('d5f2ff9d713e03893499fb356f4cb629348e3bb8c06c7a9a2f25ccef5c7d05c5', None, None),
+}
 V2_TEXT=re.compile(rb'<w:t(?=[ \t\r\n/>])(?:[ \t\r\n]+[^<>]*?)?(?:/>|(?<!/)>([^<]*)</w:t>)',re.S)
 
 def restore_q11_canonical_claim(xml):
@@ -1519,7 +1525,8 @@ def exact_prose_v2(xml, check_only=False):
         seen=set();local=[]
         state=digest(payloads(p))
         reviewed_slots = {V2_Q5_SUCCESSOR_ID: V2_Q5_SUCCESSOR_SLOTS,
-                          V2_Q8_SUCCESSOR_ID: V2_Q8_SUCCESSOR_SLOTS}.get(k)
+                          V2_Q8_SUCCESSOR_ID: V2_Q8_SUCCESSOR_SLOTS,
+                          **V2_WASL_SUCCESSORS}.get(k)
         if (reviewed_slots is not None and len(a) == row['native_text_nodes']
                 and tuple(digest(t[1]) if t[1] is not None else None for t in a)
                     == reviewed_slots):
