@@ -21,13 +21,17 @@ def apply(root, reverse=False):
     paragraphs = list(root.iter(W+'p'))
     at = {p.get(PID): n for n, p in enumerate(paragraphs) if p.get(PID)}
     targets = [(n, p, by[p.get(PID)]) for n, p in enumerate(paragraphs) if p.get(PID) in by]
+    # Comparative notes are already installed at this point in a rebuild.
+    # The old prose marker itself is now edited by this pass.
+    staged = len(list(paragraphs[at['76E900A1']].iter(W+'t'))) == 2
+    if staged:
+        targets = [(n, p, r) for n, p, r in targets
+                   if r.get('staged_slots', r['old_slots']) != r['new_slots']]
+        rows = [r for r in rows if r.get('staged_slots', r['old_slots']) != r['new_slots']]
     if reverse and not any([x.text or '' for x in p.iter(W+'t')][:len(r['new_slots'])] == r['new_slots']
                            for _, p, r in targets):
         return 0
     assert len(targets) == len(rows) == len({p.get(PID) for _, p, _ in targets})
-    active = json.loads(SOURCE.with_name('connected-philosophical-prose.json').read_text(encoding='utf8'))
-    marker = next(x for x in active['rows'] if x['paraId'] == '2C874211')
-    staged = [t.text or '' for t in paragraphs[at[marker['paraId']]].iter(W+'t')] == marker['new_slots']
     comparisons = json.loads(SOURCE.with_name('comparative-philosophy-notes.json').read_text(encoding='utf8'))
     extras = {r['para_id']: ' '+r['comparison'] for r in comparisons['rows']}
     pending = []
