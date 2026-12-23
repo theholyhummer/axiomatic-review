@@ -58,8 +58,14 @@ def apply_notes(root, reverse=False):
         return 0
     by = {p.get(P): p for p in body if p.get(P)}
     for (_, edge), items in packets().items():
+        ordinary = False
         for key, value, heading in items:
             p = paragraph(key, value, heading)
+            if heading:
+                ordinary = value == 'إشارة - توضيح'
+            if ordinary:
+                from repair_early_fitch import notice
+                notice(p, heading)
             if value.startswith('الموضع: '):
                 p.find(W+'pPr').insert(1, p.makeelement(W+'keepNext'))
             by[edge].addprevious(p)
