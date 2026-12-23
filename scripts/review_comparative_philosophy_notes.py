@@ -79,14 +79,24 @@ def apply(root,notes,*,reverse=False):
     for p in root.iter(W+'p'):
         k=p.get(A)
         if k in pids:assert k not in by;by[k]=p
-    assert set(by)==pids
     note_ids={str(row['note_id']) for row in rows}
     defs={n.get(W+'id'):n for n in notes.findall(W+'footnote') if n.get(W+'id') in note_ids}
     assert len(defs)==sum(n.get(W+'id') in note_ids for n in notes.findall(W+'footnote'))
     existing_refs=[n.get(W+'id') for n in root.iter(W+'footnoteReference') if n.get(W+'id') in note_ids]
     assert (not defs and not existing_refs) or (set(defs)==note_ids and Counter(existing_refs)==Counter(note_ids)), 'partial comparative apparatus'
     already=bool(defs)
-    if reverse and not already:return 0
+    if reverse and not already:
+        # The early publisher replay precedes reconstruction of some native
+        # explanation anchors. No apparatus exists to reverse at this stage.
+        # Prove absence of every added note and ref and preserve the initial
+        # original notes exactly; forward installation and deployed reversal
+        # still require every registered paragraph and exact slots.
+        assert not any(new_id(n) for n in positive)
+        ids=[n.get(W+'id') for n in positive]
+        refs=[n.get(W+'id') for n in root.iter(W+'footnoteReference')]
+        assert len(ids)==71 and Counter(ids)==Counter(refs) and len(set(ids))==71
+        return 0
+    assert set(by)==pids,('comparative anchors missing',sorted(pids-set(by)))
     # Four author-requested lexical changes in the original notes, reversible
     # along with the comparative apparatus. No citation or marker is moved.
     original_terms=json.loads(SOURCE.read_text(encoding='utf-8'))['existing_footnote_terminology']
