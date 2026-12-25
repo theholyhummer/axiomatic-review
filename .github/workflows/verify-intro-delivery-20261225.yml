@@ -1,0 +1,32 @@
+name: Verify and deliver exact introduction Word
+on:
+  push:
+    branches: [delivery/intro-20261225-verified]
+    paths:
+      - '.github/workflows/verify-intro-delivery-20261225.yml'
+      - 'review/intro-delivery-20261225/**'
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: delivery/intro-20261225-verified
+          fetch-depth: 1
+          sparse-checkout: |
+            /edits/r2-reviewed.docx
+            /review/intro-delivery-20261225/
+          sparse-checkout-cone-mode: false
+      - name: Replay only the approved introduction patch and verify every native part
+        run: python3 review/intro-delivery-20261225/replay.py edits/r2-reviewed.docx review/intro-delivery-20261225/patch.json
+      - name: Commit the verified Word on delivery branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse edits/r2-reviewed.docx
+          git diff --cached --stat
+          git commit -m "Replay verified introduction-only Word overlay"
+          git push origin HEAD:refs/heads/delivery/intro-20261225-verified
