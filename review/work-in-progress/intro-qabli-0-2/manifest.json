@@ -1,0 +1,73 @@
+{
+  "status": "WORK IN PROGRESS — NOT APPROVED; no Word replacement; apply only via verified scoped patch",
+  "base_main": "47daa6134649085d290435277df75a37dfe8cdab",
+  "original_word_blob": "14a661ba7d0ee69ea6c2dfde80684e3621587929",
+  "base_word_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+  "candidate_sha256": "33977bc46782561571149ea3ba3c6dab129ff94a7c8059f27ccd837e4407cf39",
+  "patch_sha256": "7c60010c8a48453051ca2e79d2a518d4a0d5a8c4a1520b9abe7bbdaefe42359c",
+  "pending_bundle_sha256": "1b7cd8b4d0f17fa68b34724e1e6981a1196e0fe506fe659a8804974cef6ddb06",
+  "scope": "Introduction and preliminaries 0–2: 1523 edits, 16 additions, notes and known Fitch repairs. New Qabli7 and additional objection drafts stored separately, not applied.",
+  "instructions": "Concatenate ordered .partNNN files for each archive and verify SHA256. Run scoped_word_patch.py apply on a copy of latest Word. It rejects changed or ambiguous target ranges. Independently check semantic dependencies and footnotes before approval. The replay was tested against exact candidate XML, not necessarily exact byte packaging. Do not merge this checkpoint as final; selectively apply approved patch changes.",
+  "files": [
+    {
+      "name": "intro-qabli0-2-native-patch.json.gz.part000",
+      "size": 196608,
+      "git_sha": "5b4fc10f2ec60baaf0063f0e2f254b08de2ba119",
+      "sha256": "3e177fdb7c04e85c1975098bd6ef61e76959bafd9365e10eddb5704f94f1bb44"
+    },
+    {
+      "name": "intro-qabli0-2-native-patch.json.gz.part001",
+      "size": 196608,
+      "git_sha": "c97c7fa3b9027bf415f5a8f438e46e87c52f0a71",
+      "sha256": "695c73d5e05136676c54124b364b736511008d85cf53d6f5ea92a5fe67e8e0d4"
+    },
+    {
+      "name": "intro-qabli0-2-native-patch.json.gz.part002",
+      "size": 89123,
+      "git_sha": "8bfac90bf4d7e1529baeaa24d8e2efa576f96cf0",
+      "sha256": "8bf20ff5e51e6396cd7df7d890bf0f9b94fbd0a19c0f6368096d7b1247b35167"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part000",
+      "size": 196608,
+      "git_sha": "1f6da43a96ab407dcc3df99dd991c1553c34db24",
+      "sha256": "e9541b24acd24b6f1f28d62a842d29b3119a03ccb164ad6d8b95301c41cbf95f"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part001",
+      "size": 196608,
+      "git_sha": "dbd013e99b4357e68472cd21bc30e6541b3e7612",
+      "sha256": "33e7cf2963b6c2ab3612f347b14a222f735695b864fc4919224e78f92810667f"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part002",
+      "size": 196608,
+      "git_sha": "8f4fc86cceaecd705b4e560fa67a59a443c5da7e",
+      "sha256": "fedcb263da358c4c47c136905c7ae6038a1225bd9116e6beeb73e3b02e9e0a0e"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part003",
+      "size": 196608,
+      "git_sha": "75277c3ae630ded893f5d59f9fe1b580ca800493",
+      "sha256": "d76a42b54546efd2ddffe9d518f7bc3f74069d8a21193e1f1491aaf267ddc3ec"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part004",
+      "size": 196608,
+      "git_sha": "81bc0a0da2a6add5de71ebec51930ae63d1c2ec7",
+      "sha256": "e55b292043d531d5e29d8955950585e1c0f62a567e0b8ccb71e55dc55e0bc1b2"
+    },
+    {
+      "name": "pending-drafts-and-verification.tar.gz.part005",
+      "size": 173287,
+      "git_sha": "3ad78404afe51d364fc837a1a22471800c949592",
+      "sha256": "353bac816c2f760bb788c221e6849e8bc2b52cd2746d975629072ab701e811d3"
+    },
+    {
+      "name": "scoped_word_patch.py",
+      "size": 6201,
+      "git_sha": "b7149bc2c6acbef6e0ecf5038b43a7d06af8717e",
+      "sha256": "ac4b50b8b0796d0e0f9669752da36c463f66a813ab2302172785d608109a2a2d"
+    }
+  ]
+}
