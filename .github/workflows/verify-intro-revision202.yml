@@ -1,0 +1,33 @@
+name: Verify final revised introduction Word
+on:
+  push:
+    branches: [delivery/intro-20261225-revision202]
+    paths:
+      - '.github/workflows/verify-intro-revision202.yml'
+      - 'review/intro-revision202/**'
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: delivery/intro-20261225-revision202
+          fetch-depth: 1
+          sparse-checkout: |
+            /edits/r2-reviewed.docx
+            /review/intro-revision202/
+          sparse-checkout-cone-mode: false
+      - name: Replay and verify exact native Word archive
+        run: |
+          python3 review/intro-revision202/replay.py edits/r2-reviewed.docx review/intro-revision202/patch.json
+          echo "66cf27e5b18dee3d8c18e28fb0b921359baf850db9a46ada9c3572519f56246c  edits/r2-reviewed.docx" | sha256sum -c -
+      - name: Commit verified Word on delivery branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse edits/r2-reviewed.docx
+          git commit -m "Replay revised introduction 202 paragraphs"
+          git push origin HEAD:refs/heads/delivery/intro-20261225-revision202
