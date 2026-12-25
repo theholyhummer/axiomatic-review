@@ -1,0 +1,33 @@
+name: Verify introduction nonexistence revision
+on:
+  push:
+    branches: [delivery/intro-nonexistence-20261225]
+    paths:
+      - '.github/workflows/verify-intro-nonexistence.yml'
+      - 'review/intro-nonexistence/**'
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: delivery/intro-nonexistence-20261225
+          fetch-depth: 1
+          sparse-checkout: |
+            /edits/r2-reviewed.docx
+            /review/intro-nonexistence/
+          sparse-checkout-cone-mode: false
+      - name: Replay and verify exact native Word archive
+        run: |
+          python3 review/intro-nonexistence/replay.py edits/r2-reviewed.docx review/intro-nonexistence/patch.json
+          echo "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4  edits/r2-reviewed.docx" | sha256sum -c -
+      - name: Commit verified Word on delivery branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse edits/r2-reviewed.docx
+          git commit -m "Replay introduction nonexistence argument"
+          git push origin HEAD:refs/heads/delivery/intro-nonexistence-20261225
