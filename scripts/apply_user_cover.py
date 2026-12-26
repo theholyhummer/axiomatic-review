@@ -23,8 +23,8 @@ M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 DOC="word/document.xml"
 RELS="word/_rels/document.xml.rels"
 CONTENT_TYPES="[Content_Types].xml"
-EXPECTED_COVER_SHA256="d85ad1b459fda5965bc11876bfefbdf47c0e08d62a56d066f95d9ce616e92233"
-EXPECTED_PIXELS=(1024,1536)
+EXPECTED_COVER_SHA256="8a975365d89ecd8473dbf93c1e188cce13dd4775d0c9d478c4993590b59570ca"
+EXPECTED_PIXELS=(1365,2048)
 COVER_MEDIA="word/media/author-cover.jpg"
 EMU_PER_TWIP=635
 
@@ -80,7 +80,7 @@ def main():
 
         relation.set("Target","media/author-cover.jpg")
         height=int(pg.get(W+"h"))
-        width=round(height*EXPECTED_PIXELS[0]/EXPECTED_PIXELS[1])
+        width=round(height*2/3)  # Keep the 2:3 cover page despite pixel rounding in the source.
         pg.set(W+"w",str(width))
         pg.set(W+"h",str(height))
         for key in ("top","right","bottom","left","header","footer","gutter"):
