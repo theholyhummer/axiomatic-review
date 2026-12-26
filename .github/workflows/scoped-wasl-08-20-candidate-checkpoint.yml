@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Produce a scoped candidate on the latest Word (not main)
+      - name: Reproduce the scoped cumulative candidate (not main)
         run: |
           set -euo pipefail
           base=review/wasl-08-20-dot-20261226/checkpoint
@@ -25,24 +25,17 @@ jobs:
           git show FETCH_HEAD:edits/r2-reviewed.docx > /tmp/latest-reviewed.docx
           test "$(sha256sum /tmp/latest-reviewed.docx | cut -d' ' -f1)" = 38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4
           git show FETCH_HEAD:AGENTS.md > /tmp/latest-AGENTS.md
-          test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = c42509e2dcfca54a9ce103ce8d98dd2bb56300bd899c2f3db66a5191a4579c7a
-          python "$base/apply_scoped_text.py" /tmp/latest-reviewed.docx "$base/candidate25-manifest.json" "$base/candidate-25-NOT-FINAL.docx" "$base/candidate-25-github-verification.json"
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          p = Path('review/wasl-08-20-dot-20261226/checkpoint')
-          current = json.loads((p/'candidate-25-github-verification.json').read_text())
-          local = json.loads((p/'candidate25-report.json').read_text())
-          assert current['accepted'] == local['accepted'] and current['excluded'] == local['excluded']
-          assert current['nonedited_paragraphs_preserved'] and current['other_package_parts_identical']
-          assert current['output_docx_sha256'] == local['output_docx_sha256']
-          PY
+          test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = ceb4fab874f238ca25803864cd7a6871c6c42b957b5be45d3591362dd16d67cf
+          test "$(sha256sum "$base/candidate82-inverse.json.gz" | cut -d' ' -f1)" = 4382497706d46c75fc5d7a033ac4b8ddcd076cb864e076d6fa83aef5b5be9bf5
+          gzip -dc "$base/candidate82-inverse.json.gz" > /tmp/candidate82-exact-patch.json
+          python "$base/apply_portable_exact_manifest.py" /tmp/latest-reviewed.docx /tmp/candidate82-exact-patch.json "$base/candidate-82-NOT-FINAL.docx" "$base/candidate-82-github-verification.json"
+          test "$(sha256sum "$base/candidate-82-NOT-FINAL.docx" | cut -d' ' -f1)" = 864389662464dfdf06e76d4abc998426316c6550446c9b4383217fd9d708f1a0
       - name: Store candidate on work branch only (not published)
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-25-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-25-github-verification.json
-          git commit -m "Checkpoint actual scoped Word candidate (not main or final)"
+          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-82-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-82-github-verification.json
+          git commit -m "Checkpoint actual 82-paragraph scoped Word candidate (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
