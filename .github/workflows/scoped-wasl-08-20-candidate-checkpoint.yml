@@ -1,0 +1,47 @@
+name: Scoped Wasl 08-20 candidate checkpoint
+on:
+  push:
+    branches: [review/wasl-08-20-dot-20261226-0123]
+    paths: [.github/workflows/scoped-wasl-08-20-candidate-checkpoint.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    if: github.ref == 'refs/heads/review/wasl-08-20-dot-20261226-0123'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/wasl-08-20-dot-20261226-0123
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Produce a scoped candidate on the latest Word (not main)
+        run: |
+          set -euo pipefail
+          base=review/wasl-08-20-dot-20261226/checkpoint
+          pip install lxml
+          git fetch --depth=1 origin main
+          git show FETCH_HEAD:edits/r2-reviewed.docx > /tmp/latest-reviewed.docx
+          test "$(sha256sum /tmp/latest-reviewed.docx | cut -d' ' -f1)" = 38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4
+          git show FETCH_HEAD:AGENTS.md > /tmp/latest-AGENTS.md
+          test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = 57be4e7e9279ccf9f9ca70640ef5717b09be98ee947bcb3290f9c50b99c59a6b
+          python "$base/apply_scoped_text.py" /tmp/latest-reviewed.docx "$base/candidate-17-manifest.json" "$base/candidate-17-NOT-FINAL.docx" "$base/candidate-17-github-verification.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('review/wasl-08-20-dot-20261226/checkpoint')
+          current = json.loads((p/'candidate-17-github-verification.json').read_text())
+          local = json.loads((p/'candidate-17-word-verification.json').read_text())
+          assert current['accepted'] == local['accepted'] and current['excluded'] == local['excluded']
+          assert current['nonedited_paragraphs_preserved'] and current['other_package_parts_identical']
+          PY
+      - name: Store candidate on work branch only (not published)
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-17-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-17-github-verification.json
+          git commit -m "Checkpoint actual scoped Word candidate (not main or final)"
+          git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
