@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: review/wasl-08-20-dot-20261226-0123
+          sparse-checkout: |
+            /review/wasl-08-20-dot-20261226/checkpoint/apply_portable_regions_and_paragraphs_v7.py
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate2166-inverse.json.gz
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2166-NOT-FINAL.docx
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2166-github-verification.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,16 +32,16 @@ jobs:
           test "$(sha256sum /tmp/latest-reviewed.docx | cut -d' ' -f1)" = 38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4
           git show FETCH_HEAD:AGENTS.md > /tmp/latest-AGENTS.md
           test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = 490d3013911843912a92f58c6a67cecc174a628f7cc4ba8efe2e8c84f02431fc
-          test "$(sha256sum "$base/candidate2124-inverse.json.gz" | cut -d' ' -f1)" = f48d33c4e87d902c013645b3ebd42f996127c69b475f9025f72301a20c5df969
-          gzip -dc "$base/candidate2124-inverse.json.gz" > /tmp/candidate2124-exact-patch.json
-          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate2124-exact-patch.json "$base/candidate-2124-NOT-FINAL.docx" "$base/candidate-2124-github-verification.json"
-          test "$(sha256sum "$base/candidate-2124-NOT-FINAL.docx" | cut -d' ' -f1)" = e97ed4e2b6885631b411d0621006d877fbb928982d34c5c403543eda7774135c
+          test "$(sha256sum "$base/candidate2166-inverse.json.gz" | cut -d' ' -f1)" = 3ed1461bc74c568f1059e3ce9ceeb08bc2775a8970331d4caa41d07de7574178
+          gzip -dc "$base/candidate2166-inverse.json.gz" > /tmp/candidate2166-exact-patch.json
+          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate2166-exact-patch.json "$base/candidate-2166-NOT-FINAL.docx" "$base/candidate-2166-github-verification.json"
+          test "$(sha256sum "$base/candidate-2166-NOT-FINAL.docx" | cut -d' ' -f1)" = 000975c81d8373f05fa3603ed223c2490d4a3f41826d2fdb61f73786e68f42c5
       - name: Store candidate on work branch only (not published)
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-2124-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-2124-github-verification.json
-          git commit -m "Checkpoint actual 2124-paragraph scoped Word candidate (not final)"
+          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate-2166-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-2166-github-verification.json
+          git commit -m "Checkpoint actual 2166-paragraph scoped Word candidate (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
