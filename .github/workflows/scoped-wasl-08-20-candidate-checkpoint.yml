@@ -26,16 +26,16 @@ jobs:
           test "$(sha256sum /tmp/latest-reviewed.docx | cut -d' ' -f1)" = 38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4
           git show FETCH_HEAD:AGENTS.md > /tmp/latest-AGENTS.md
           test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = 490d3013911843912a92f58c6a67cecc174a628f7cc4ba8efe2e8c84f02431fc
-          test "$(sha256sum "$base/candidate1606-inverse.json.gz" | cut -d' ' -f1)" = 4e6fdbdafaa4e6666f97492252d3aa3fd4ea85d8460a9ca7dd0d1d87c2ab5bc1
-          gzip -dc "$base/candidate1606-inverse.json.gz" > /tmp/candidate1606-exact-patch.json
-          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate1606-exact-patch.json "$base/candidate-1606-NOT-FINAL.docx" "$base/candidate-1606-github-verification.json"
-          test "$(sha256sum "$base/candidate-1606-NOT-FINAL.docx" | cut -d' ' -f1)" = c2c9af9336c3cecb408c10f38956b95e8d30d6e70384c48a577e8e8a5882788c
+          test "$(sha256sum "$base/candidate1661-inverse.json.gz" | cut -d' ' -f1)" = cce156b231108f7b4a85b970c4c4222873ac36eb62d28613718868645873a5a7
+          gzip -dc "$base/candidate1661-inverse.json.gz" > /tmp/candidate1661-exact-patch.json
+          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate1661-exact-patch.json "$base/candidate-1661-NOT-FINAL.docx" "$base/candidate-1661-github-verification.json"
+          test "$(sha256sum "$base/candidate-1661-NOT-FINAL.docx" | cut -d' ' -f1)" = cf8054b316bdd0147bacf4c062634e810f80efa946f00fa5e7522016dc382df7
       - name: Store candidate on work branch only (not published)
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-1606-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-1606-github-verification.json
-          git commit -m "Checkpoint actual 1606-paragraph scoped Word candidate (not final)"
+          git add review/wasl-08-20-dot-20261226/checkpoint/candidate-1661-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-1661-github-verification.json
+          git commit -m "Checkpoint actual 1661-paragraph scoped Word candidate (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
