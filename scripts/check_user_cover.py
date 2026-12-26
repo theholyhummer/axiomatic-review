@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact author PNG is the full first-page cover and later geometry is intact."""
+"""Verify the exact author JPEG is the full first-page cover and later geometry is intact."""
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
@@ -34,7 +34,7 @@ def main():
         extent=first.find(".//"+WP+"extent")
         assert extent is not None
         assert (int(extent.get("cx")),int(extent.get("cy")))==(width*cover.EMU_PER_TWIP,height*cover.EMU_PER_TWIP)
-        assert relation.get("Target")=="media/author-cover.png"
+        assert relation.get("Target")=="media/author-cover.jpg"
         assert media==cover.COVER_MEDIA
         assert z.read(media)==expected
         assert hashlib.sha256(z.read(media)).hexdigest()==cover.EXPECTED_COVER_SHA256
@@ -42,6 +42,12 @@ def main():
             node=first.find(query)
             if node is not None:
                 assert (node.text or "0").strip()=="0"
+        assert width*3==height*2
+        for axis in ("positionH","positionV"):
+            pos=first.find(".//"+WP+axis)
+            assert pos.get("relativeFrom")=="page" and pos.findtext(WP+"posOffset")=="0"
+        crop=first.find(".//"+cover.A+"srcRect")
+        assert crop is None or all(int(v)==0 for v in crop.attrib.values())
         assert len(list(root.iter(W+"sectPr")))>=2
         reviewed_rails=check_reviewed_qabli_fitch(root)
 

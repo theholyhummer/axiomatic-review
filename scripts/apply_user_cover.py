@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Replace the existing first-page cover with the exact author supplied PNG."""
+"""Replace the existing first-page cover with the exact author supplied JPEG."""
 from __future__ import annotations
 
 import argparse
 import base64
 import hashlib
 import json
-import struct
+from io import BytesIO
+from PIL import Image
 from copy import copy
 from pathlib import Path
 from zipfile import ZipFile
@@ -22,21 +23,18 @@ M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 DOC="word/document.xml"
 RELS="word/_rels/document.xml.rels"
 CONTENT_TYPES="[Content_Types].xml"
-EXPECTED_COVER_SHA256="76da08c4b40f5cfb56498bb8ac1ebcd7ad0d2f493885bd6363d2fa28894c4206"
+EXPECTED_COVER_SHA256="1d4b405841b9cedbea4663d63d193e70aea8343fdfaed60b9eac7eabb018cbda"
 EXPECTED_PIXELS=(1024,1536)
-COVER_MEDIA="word/media/author-cover.png"
+COVER_MEDIA="word/media/author-cover.jpg"
 EMU_PER_TWIP=635
-
-def png_size(data:bytes):
-    assert data[:8]==b"\x89PNG\r\n\x1a\n","cover is not PNG"
-    assert data[12:16]==b"IHDR","PNG IHDR missing"
-    return struct.unpack(">II",data[16:24])
 
 def load_cover(path:Path):
     raw="".join(path.read_text(encoding="ascii").split())
     data=base64.b64decode(raw,validate=True)
     assert hashlib.sha256(data).hexdigest()==EXPECTED_COVER_SHA256
-    assert png_size(data)==EXPECTED_PIXELS
+    with Image.open(BytesIO(data)) as image:
+        assert image.format=="JPEG" and image.size==EXPECTED_PIXELS
+        image.verify()
     return data
 
 def first_cover(root,rels):
@@ -73,13 +71,14 @@ def main():
         rels=E.fromstring(src.read(RELS),E.XMLParser(remove_blank_text=False))
         first,sect,pg,mar,relation,old_media=first_cover(root,rels)
         assert old_media in src.namelist(),old_media
-        assert b'Extension="png"' in src.read(CONTENT_TYPES) or b'Extension="PNG"' in src.read(CONTENT_TYPES)
+        assert any(t.get("Extension")=="jpg" and t.get("ContentType")=="image/jpeg"
+                   for t in E.fromstring(src.read(CONTENT_TYPES)))
 
         later_sections_before=[E.tostring(x) for x in root.iter(W+"sectPr")][1:]
         text_before=[(p.get(W14+"paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root.iter(W+"p")]
         math_before=[E.tostring(x) for x in root.iter(M+"oMath")]
 
-        relation.set("Target","media/author-cover.png")
+        relation.set("Target","media/author-cover.jpg")
         height=int(pg.get(W+"h"))
         width=round(height*EXPECTED_PIXELS[0]/EXPECTED_PIXELS[1])
         pg.set(W+"w",str(width))
@@ -118,6 +117,13 @@ def main():
                     data=document_xml
                 elif info.filename==RELS:
                     data=rels_xml
+                elif info.filename==old_media=="word/media/author-cover.png":
+                    assert COVER_MEDIA not in src.namelist()
+                    assert src.read(RELS).count(b'media/author-cover.png')==1
+                    info=copy(info)
+                    info.filename=COVER_MEDIA
+                    data=cover
+                    wrote_cover=True
                 elif info.filename==COVER_MEDIA:
                     data=cover
                     wrote_cover=True
@@ -133,7 +139,7 @@ def main():
         rels2=E.fromstring(out.read(RELS),E.XMLParser(remove_blank_text=False))
         first2,sect2,pg2,mar2,relation2,media2=first_cover(root2,rels2)
         assert media2==COVER_MEDIA
-        assert relation2.get("Target")=="media/author-cover.png"
+        assert relation2.get("Target")=="media/author-cover.jpg"
         assert out.read(COVER_MEDIA)==cover
         assert [E.tostring(x) for x in root2.iter(W+"sectPr")][1:]==later_sections_before
         assert [(p.get(W14+"paraId"),"".join(t.text or "" for t in p.iter(W+"t"))) for p in root2.iter(W+"p")]==text_before
