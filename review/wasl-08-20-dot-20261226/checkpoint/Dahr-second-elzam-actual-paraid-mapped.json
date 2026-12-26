@@ -1,0 +1,1361 @@
+{
+ "status": "complete_after_precision",
+ "models": {
+  "farras": {
+   "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+   "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+   "rows": [
+    {
+     "id": "63D40040",
+     "side": "word_actual",
+     "sha256": "9ed59887ced44197ee753d30f483c393ad6f134163d50a87c5845018b2e62da3",
+     "n_tokens_full": 17,
+     "segments": [
+      {
+       "start": 0,
+       "end": 51,
+       "sha256": "9ed59887ced44197ee753d30f483c393ad6f134163d50a87c5845018b2e62da3",
+       "n_tokens": 19,
+       "scores": {
+        "human": 0.05226651951670647,
+        "ai": 0.947733461856842
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-01"
+    },
+    {
+     "id": "63D40041",
+     "side": "word_actual",
+     "sha256": "ed8b7860b73028bd8ce72f4d8afae1af79ec002e4bc62ada4ccb40e195f484cb",
+     "n_tokens_full": 110,
+     "segments": [
+      {
+       "start": 0,
+       "end": 322,
+       "sha256": "ed8b7860b73028bd8ce72f4d8afae1af79ec002e4bc62ada4ccb40e195f484cb",
+       "n_tokens": 112,
+       "scores": {
+        "human": 0.9969764947891235,
+        "ai": 0.003023518482223153
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-02"
+    },
+    {
+     "id": "63D40042",
+     "side": "word_actual",
+     "sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+     "n_tokens_full": 7,
+     "segments": [
+      {
+       "start": 0,
+       "end": 22,
+       "sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+       "n_tokens": 9,
+       "scores": {
+        "human": 0.007130510173738003,
+        "ai": 0.9928694367408752
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-03"
+    },
+    {
+     "id": "63D40043",
+     "side": "word_actual",
+     "sha256": "08ad60868f9479511e5b4236ef1e26f362823498fa5d6e97cac5a3c62621080e",
+     "n_tokens_full": 55,
+     "segments": [
+      {
+       "start": 0,
+       "end": 166,
+       "sha256": "08ad60868f9479511e5b4236ef1e26f362823498fa5d6e97cac5a3c62621080e",
+       "n_tokens": 57,
+       "scores": {
+        "human": 0.911806583404541,
+        "ai": 0.08819341659545898
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-04"
+    },
+    {
+     "id": "63D40044",
+     "side": "word_actual",
+     "sha256": "ccea574747ad56a533a67fed0ec2bc4f1a1f4443318d1191cf649044393d165e",
+     "n_tokens_full": 128,
+     "segments": [
+      {
+       "start": 0,
+       "end": 372,
+       "sha256": "ccea574747ad56a533a67fed0ec2bc4f1a1f4443318d1191cf649044393d165e",
+       "n_tokens": 130,
+       "scores": {
+        "human": 0.9679781198501587,
+        "ai": 0.03202185034751892
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-05"
+    },
+    {
+     "id": "63D40045",
+     "side": "word_actual",
+     "sha256": "8e58a10a4e1257abc40cf2a26db21cc5ecc089d125bfbc5f7ad656809886ec42",
+     "n_tokens_full": 117,
+     "segments": [
+      {
+       "start": 0,
+       "end": 358,
+       "sha256": "8e58a10a4e1257abc40cf2a26db21cc5ecc089d125bfbc5f7ad656809886ec42",
+       "n_tokens": 119,
+       "scores": {
+        "human": 0.004863137379288673,
+        "ai": 0.9951369166374207
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-06"
+    },
+    {
+     "id": "63D40046",
+     "side": "word_actual",
+     "sha256": "40bee9d591fb7b9ea581003b137e0f72830c5be19ff4885538a99629ba05ebac",
+     "n_tokens_full": 103,
+     "segments": [
+      {
+       "start": 0,
+       "end": 319,
+       "sha256": "40bee9d591fb7b9ea581003b137e0f72830c5be19ff4885538a99629ba05ebac",
+       "n_tokens": 105,
+       "scores": {
+        "human": 0.000290955911623314,
+        "ai": 0.9997090697288513
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-07"
+    },
+    {
+     "id": "63D40047",
+     "side": "word_actual",
+     "sha256": "547318221e1b61b18f58ea2b949713031a714fdaed9a1e66aae24da99435138b",
+     "n_tokens_full": 137,
+     "segments": [
+      {
+       "start": 0,
+       "end": 426,
+       "sha256": "547318221e1b61b18f58ea2b949713031a714fdaed9a1e66aae24da99435138b",
+       "n_tokens": 139,
+       "scores": {
+        "human": 0.9872233867645264,
+        "ai": 0.012776612304151058
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-08"
+    },
+    {
+     "id": "63D40048",
+     "side": "word_actual",
+     "sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+     "n_tokens_full": 4,
+     "segments": [
+      {
+       "start": 0,
+       "end": 18,
+       "sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+       "n_tokens": 6,
+       "scores": {
+        "human": 0.003482795087620616,
+        "ai": 0.9965171813964844
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-09"
+    },
+    {
+     "id": "63D40049",
+     "side": "word_actual",
+     "sha256": "b3e4ffcf7b01f78cfafb4aa00984557dc1a0cf306aa3f2e48a5acbcf2d57683a",
+     "n_tokens_full": 109,
+     "segments": [
+      {
+       "start": 0,
+       "end": 356,
+       "sha256": "b3e4ffcf7b01f78cfafb4aa00984557dc1a0cf306aa3f2e48a5acbcf2d57683a",
+       "n_tokens": 111,
+       "scores": {
+        "human": 0.9384253025054932,
+        "ai": 0.06157475337386131
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-10"
+    },
+    {
+     "id": "63D4004A",
+     "side": "word_actual",
+     "sha256": "72bbc4afd3537d050fc3f97a5a702759b681312beab428feb225b69210ca2029",
+     "n_tokens_full": 113,
+     "segments": [
+      {
+       "start": 0,
+       "end": 365,
+       "sha256": "72bbc4afd3537d050fc3f97a5a702759b681312beab428feb225b69210ca2029",
+       "n_tokens": 115,
+       "scores": {
+        "human": 0.9181995987892151,
+        "ai": 0.08180039376020432
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-11"
+    },
+    {
+     "id": "63D4004B",
+     "side": "word_actual",
+     "sha256": "7c85f2d2e3cb4717343603ce8fdab8709bbdabcd5a7fe104279dd97ea9f84c7f",
+     "n_tokens_full": 16,
+     "segments": [
+      {
+       "start": 0,
+       "end": 56,
+       "sha256": "7c85f2d2e3cb4717343603ce8fdab8709bbdabcd5a7fe104279dd97ea9f84c7f",
+       "n_tokens": 18,
+       "scores": {
+        "human": 0.00040180498035624623,
+        "ai": 0.9995982050895691
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-12"
+    },
+    {
+     "id": "63D4004D",
+     "side": "word_actual",
+     "sha256": "88aa5b4446f507758d2d435627200b49d0e2c370dcaf03828472c365883808a8",
+     "n_tokens_full": 94,
+     "segments": [
+      {
+       "start": 0,
+       "end": 279,
+       "sha256": "88aa5b4446f507758d2d435627200b49d0e2c370dcaf03828472c365883808a8",
+       "n_tokens": 96,
+       "scores": {
+        "human": 0.9245516657829285,
+        "ai": 0.07544833421707153
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-14"
+    },
+    {
+     "id": "63D4004E",
+     "side": "word_actual",
+     "sha256": "fdefb47b4f7d2af3536f06e8ffc4fe9388791f0a0fb8c623ccbd7690e0425ecb",
+     "n_tokens_full": 51,
+     "segments": [
+      {
+       "start": 0,
+       "end": 151,
+       "sha256": "fdefb47b4f7d2af3536f06e8ffc4fe9388791f0a0fb8c623ccbd7690e0425ecb",
+       "n_tokens": 53,
+       "scores": {
+        "human": 0.986697256565094,
+        "ai": 0.013302772305905819
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-15"
+    },
+    {
+     "id": "63D4004F",
+     "side": "word_actual",
+     "sha256": "9278281fc8c4bfee140f8dc2c0b12ece658444c5d5a57fce4e0dc8eca40e0703",
+     "n_tokens_full": 67,
+     "segments": [
+      {
+       "start": 0,
+       "end": 194,
+       "sha256": "9278281fc8c4bfee140f8dc2c0b12ece658444c5d5a57fce4e0dc8eca40e0703",
+       "n_tokens": 69,
+       "scores": {
+        "human": 0.002007819013670087,
+        "ai": 0.9979921579360962
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-16"
+    },
+    {
+     "id": "63D40050",
+     "side": "word_actual",
+     "sha256": "bcca2084d744bd6437aa20426994b8164d0c775988094752da1f8314307ec4b4",
+     "n_tokens_full": 34,
+     "segments": [
+      {
+       "start": 0,
+       "end": 105,
+       "sha256": "bcca2084d744bd6437aa20426994b8164d0c775988094752da1f8314307ec4b4",
+       "n_tokens": 36,
+       "scores": {
+        "human": 0.022055834531784058,
+        "ai": 0.9779441356658936
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-17"
+    },
+    {
+     "id": "63D40051",
+     "side": "word_actual",
+     "sha256": "4bb9ba163716f95906be9445a68673b6f5bf05b56de9149c5e4ad77e4e221bac",
+     "n_tokens_full": 87,
+     "segments": [
+      {
+       "start": 0,
+       "end": 280,
+       "sha256": "4bb9ba163716f95906be9445a68673b6f5bf05b56de9149c5e4ad77e4e221bac",
+       "n_tokens": 89,
+       "scores": {
+        "human": 0.008484152145683765,
+        "ai": 0.9915158748626709
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-18"
+    },
+    {
+     "id": "63D40052",
+     "side": "word_actual",
+     "sha256": "8f2f2095b85f6d73af334ed3019d99cc3824d73e0ebb9811e0d6668ba6c9b796",
+     "n_tokens_full": 104,
+     "segments": [
+      {
+       "start": 0,
+       "end": 336,
+       "sha256": "8f2f2095b85f6d73af334ed3019d99cc3824d73e0ebb9811e0d6668ba6c9b796",
+       "n_tokens": 106,
+       "scores": {
+        "human": 0.9958517551422119,
+        "ai": 0.004148213192820549
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-19"
+    },
+    {
+     "id": "63D40053",
+     "side": "word_actual",
+     "sha256": "874c23281445b448b96de4d3cb970da7fccbb32c42910d69f049d0e83e0b7a49",
+     "n_tokens_full": 16,
+     "segments": [
+      {
+       "start": 0,
+       "end": 56,
+       "sha256": "874c23281445b448b96de4d3cb970da7fccbb32c42910d69f049d0e83e0b7a49",
+       "n_tokens": 18,
+       "scores": {
+        "human": 0.0021535390987992287,
+        "ai": 0.9978464841842651
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-20"
+    },
+    {
+     "id": "63D40054",
+     "side": "word_actual",
+     "sha256": "c334eb1c47e7acb242e3c87ce9d6fbb496bb3e2877ff5a9f351f6d2be871a8d3",
+     "n_tokens_full": 79,
+     "segments": [
+      {
+       "start": 0,
+       "end": 231,
+       "sha256": "c334eb1c47e7acb242e3c87ce9d6fbb496bb3e2877ff5a9f351f6d2be871a8d3",
+       "n_tokens": 81,
+       "scores": {
+        "human": 0.99662846326828,
+        "ai": 0.003371516475453973
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-21"
+    },
+    {
+     "id": "63D40055",
+     "side": "word_actual",
+     "sha256": "ea3a44dc12278cf8a06639a2cd6865fdad9990561d86b4193c7aca661ab083e5",
+     "n_tokens_full": 84,
+     "segments": [
+      {
+       "start": 0,
+       "end": 248,
+       "sha256": "ea3a44dc12278cf8a06639a2cd6865fdad9990561d86b4193c7aca661ab083e5",
+       "n_tokens": 86,
+       "scores": {
+        "human": 0.20850715041160583,
+        "ai": 0.7914928197860718
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-22"
+    },
+    {
+     "id": "63D40056",
+     "side": "word_actual",
+     "sha256": "a8091e2d92b3c15cf7014f3fe1256466ca5678b33883a9bff404679e35c16669",
+     "n_tokens_full": 58,
+     "segments": [
+      {
+       "start": 0,
+       "end": 172,
+       "sha256": "a8091e2d92b3c15cf7014f3fe1256466ca5678b33883a9bff404679e35c16669",
+       "n_tokens": 60,
+       "scores": {
+        "human": 0.947151780128479,
+        "ai": 0.05284819006919861
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-23"
+    },
+    {
+     "id": "63D40057",
+     "side": "word_actual",
+     "sha256": "3256896899d471e6f302f6df18f2ef78c558519a3b66ac51ed873fbed746e413",
+     "n_tokens_full": 58,
+     "segments": [
+      {
+       "start": 0,
+       "end": 187,
+       "sha256": "3256896899d471e6f302f6df18f2ef78c558519a3b66ac51ed873fbed746e413",
+       "n_tokens": 60,
+       "scores": {
+        "human": 0.8176608085632324,
+        "ai": 0.1823391616344452
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-24"
+    },
+    {
+     "id": "63D40058",
+     "side": "word_actual",
+     "sha256": "3c1e4617763e307fe77556190861601517be0a0880aaa323e41bf929567d80fd",
+     "n_tokens_full": 86,
+     "segments": [
+      {
+       "start": 0,
+       "end": 262,
+       "sha256": "3c1e4617763e307fe77556190861601517be0a0880aaa323e41bf929567d80fd",
+       "n_tokens": 88,
+       "scores": {
+        "human": 0.017351597547531128,
+        "ai": 0.9826483726501465
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-25"
+    },
+    {
+     "id": "63D40059",
+     "side": "word_actual",
+     "sha256": "2ab6aa6e78614ab95e4aee65bbcc91deef9cb0d2e619ce33a0c2177ae857e306",
+     "n_tokens_full": 94,
+     "segments": [
+      {
+       "start": 0,
+       "end": 308,
+       "sha256": "2ab6aa6e78614ab95e4aee65bbcc91deef9cb0d2e619ce33a0c2177ae857e306",
+       "n_tokens": 96,
+       "scores": {
+        "human": 0.9830560684204102,
+        "ai": 0.016944007948040962
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-26"
+    },
+    {
+     "id": "63D4005A",
+     "side": "word_actual",
+     "sha256": "855a61164b0909b4eb6ac737365ec44295bc20aa915a12d9fad1ff9e0e030b52",
+     "n_tokens_full": 62,
+     "segments": [
+      {
+       "start": 0,
+       "end": 206,
+       "sha256": "855a61164b0909b4eb6ac737365ec44295bc20aa915a12d9fad1ff9e0e030b52",
+       "n_tokens": 64,
+       "scores": {
+        "human": 0.7260820865631104,
+        "ai": 0.27391788363456726
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-27"
+    },
+    {
+     "id": "63D4005B",
+     "side": "word_actual",
+     "sha256": "1f6b828e98b015740f83904fb4730739ebfe98b188159e764e5db729ad1f10d4",
+     "n_tokens_full": 131,
+     "segments": [
+      {
+       "start": 0,
+       "end": 414,
+       "sha256": "1f6b828e98b015740f83904fb4730739ebfe98b188159e764e5db729ad1f10d4",
+       "n_tokens": 133,
+       "scores": {
+        "human": 0.9867238402366638,
+        "ai": 0.013276198878884315
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-28"
+    },
+    {
+     "id": "63D4005C",
+     "side": "word_actual",
+     "sha256": "581ff1c49dde46c8e673cdd54e62f14923d167f239b2b7e769241ffa576acfb2",
+     "n_tokens_full": 61,
+     "segments": [
+      {
+       "start": 0,
+       "end": 188,
+       "sha256": "581ff1c49dde46c8e673cdd54e62f14923d167f239b2b7e769241ffa576acfb2",
+       "n_tokens": 63,
+       "scores": {
+        "human": 9.77328309090808e-05,
+        "ai": 0.9999022483825684
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-29"
+    },
+    {
+     "id": "63D4005D",
+     "side": "word_actual",
+     "sha256": "42b647eab7b2138c7442ef2f7325b006213e723b0fce3f6dbfdaf7fcd8d8ab15",
+     "n_tokens_full": 106,
+     "segments": [
+      {
+       "start": 0,
+       "end": 349,
+       "sha256": "42b647eab7b2138c7442ef2f7325b006213e723b0fce3f6dbfdaf7fcd8d8ab15",
+       "n_tokens": 108,
+       "scores": {
+        "human": 0.9198449850082397,
+        "ai": 0.08015505224466324
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-30"
+    },
+    {
+     "id": "63D4005E",
+     "side": "word_actual",
+     "sha256": "316f3bf708d44e66439eea9992e010a56390b12b267c219be0cf1efdfe86b373",
+     "n_tokens_full": 245,
+     "segments": [
+      {
+       "start": 0,
+       "end": 779,
+       "sha256": "316f3bf708d44e66439eea9992e010a56390b12b267c219be0cf1efdfe86b373",
+       "n_tokens": 247,
+       "scores": {
+        "human": 0.91669100522995,
+        "ai": 0.08330906182527542
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-31"
+    },
+    {
+     "id": "63D4005F",
+     "side": "word_actual_footnote",
+     "sha256": "7b655a505a448414d85ae1128ea904d5e43c4e0bb98ad4cda64af51125a4a670",
+     "n_tokens_full": 135,
+     "segments": [
+      {
+       "start": 0,
+       "end": 393,
+       "sha256": "7b655a505a448414d85ae1128ea904d5e43c4e0bb98ad4cda64af51125a4a670",
+       "n_tokens": 137,
+       "scores": {
+        "human": 0.1562182903289795,
+        "ai": 0.8437817096710205
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "60706"
+    },
+    {
+     "id": "63D4004C",
+     "side": "word_actual",
+     "sha256": "b33c4e4e5f86e52c78eacf4fef0cf0f876e75b7d1a9699a4d3baad8005b8fc30",
+     "n_tokens_full": 63,
+     "segments": [
+      {
+       "start": 0,
+       "end": 179,
+       "sha256": "b33c4e4e5f86e52c78eacf4fef0cf0f876e75b7d1a9699a4d3baad8005b8fc30",
+       "n_tokens": 65,
+       "scores": {
+        "human": 0.6337522864341736,
+        "ai": 0.3662477135658264
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-13"
+    }
+   ]
+  },
+  "arabert": {
+   "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+   "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+   "rows": [
+    {
+     "id": "63D40040",
+     "side": "word_actual",
+     "sha256": "9ed59887ced44197ee753d30f483c393ad6f134163d50a87c5845018b2e62da3",
+     "n_tokens_full": 13,
+     "segments": [
+      {
+       "start": 0,
+       "end": 51,
+       "sha256": "9ed59887ced44197ee753d30f483c393ad6f134163d50a87c5845018b2e62da3",
+       "n_tokens": 15,
+       "scores": {
+        "Human-written": 0.780761182308197,
+        "AI-generated": 0.21923884749412537
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-01"
+    },
+    {
+     "id": "63D40041",
+     "side": "word_actual",
+     "sha256": "ed8b7860b73028bd8ce72f4d8afae1af79ec002e4bc62ada4ccb40e195f484cb",
+     "n_tokens_full": 73,
+     "segments": [
+      {
+       "start": 0,
+       "end": 322,
+       "sha256": "ed8b7860b73028bd8ce72f4d8afae1af79ec002e4bc62ada4ccb40e195f484cb",
+       "n_tokens": 75,
+       "scores": {
+        "Human-written": 0.1693231612443924,
+        "AI-generated": 0.830676794052124
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-02"
+    },
+    {
+     "id": "63D40042",
+     "side": "word_actual",
+     "sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+     "n_tokens_full": 4,
+     "segments": [
+      {
+       "start": 0,
+       "end": 22,
+       "sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+       "n_tokens": 6,
+       "scores": {
+        "Human-written": 0.07040417939424515,
+        "AI-generated": 0.9295958876609802
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-03"
+    },
+    {
+     "id": "63D40043",
+     "side": "word_actual",
+     "sha256": "08ad60868f9479511e5b4236ef1e26f362823498fa5d6e97cac5a3c62621080e",
+     "n_tokens_full": 41,
+     "segments": [
+      {
+       "start": 0,
+       "end": 166,
+       "sha256": "08ad60868f9479511e5b4236ef1e26f362823498fa5d6e97cac5a3c62621080e",
+       "n_tokens": 43,
+       "scores": {
+        "Human-written": 0.16458024084568024,
+        "AI-generated": 0.835419774055481
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-04"
+    },
+    {
+     "id": "63D40044",
+     "side": "word_actual",
+     "sha256": "ccea574747ad56a533a67fed0ec2bc4f1a1f4443318d1191cf649044393d165e",
+     "n_tokens_full": 85,
+     "segments": [
+      {
+       "start": 0,
+       "end": 372,
+       "sha256": "ccea574747ad56a533a67fed0ec2bc4f1a1f4443318d1191cf649044393d165e",
+       "n_tokens": 87,
+       "scores": {
+        "Human-written": 0.19603487849235535,
+        "AI-generated": 0.8039650917053223
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-05"
+    },
+    {
+     "id": "63D40045",
+     "side": "word_actual",
+     "sha256": "8e58a10a4e1257abc40cf2a26db21cc5ecc089d125bfbc5f7ad656809886ec42",
+     "n_tokens_full": 91,
+     "segments": [
+      {
+       "start": 0,
+       "end": 358,
+       "sha256": "8e58a10a4e1257abc40cf2a26db21cc5ecc089d125bfbc5f7ad656809886ec42",
+       "n_tokens": 93,
+       "scores": {
+        "Human-written": 0.397201806306839,
+        "AI-generated": 0.6027982234954834
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-06"
+    },
+    {
+     "id": "63D40046",
+     "side": "word_actual",
+     "sha256": "40bee9d591fb7b9ea581003b137e0f72830c5be19ff4885538a99629ba05ebac",
+     "n_tokens_full": 81,
+     "segments": [
+      {
+       "start": 0,
+       "end": 319,
+       "sha256": "40bee9d591fb7b9ea581003b137e0f72830c5be19ff4885538a99629ba05ebac",
+       "n_tokens": 83,
+       "scores": {
+        "Human-written": 0.10394839197397232,
+        "AI-generated": 0.8960516452789307
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-07"
+    },
+    {
+     "id": "63D40047",
+     "side": "word_actual",
+     "sha256": "547318221e1b61b18f58ea2b949713031a714fdaed9a1e66aae24da99435138b",
+     "n_tokens_full": 115,
+     "segments": [
+      {
+       "start": 0,
+       "end": 426,
+       "sha256": "547318221e1b61b18f58ea2b949713031a714fdaed9a1e66aae24da99435138b",
+       "n_tokens": 117,
+       "scores": {
+        "Human-written": 0.5216207504272461,
+        "AI-generated": 0.4783793091773987
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-08"
+    },
+    {
+     "id": "63D40048",
+     "side": "word_actual",
+     "sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+     "n_tokens_full": 3,
+     "segments": [
+      {
+       "start": 0,
+       "end": 18,
+       "sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+       "n_tokens": 5,
+       "scores": {
+        "Human-written": 0.016289323568344116,
+        "AI-generated": 0.9837107062339783
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-09"
+    },
+    {
+     "id": "63D40049",
+     "side": "word_actual",
+     "sha256": "b3e4ffcf7b01f78cfafb4aa00984557dc1a0cf306aa3f2e48a5acbcf2d57683a",
+     "n_tokens_full": 81,
+     "segments": [
+      {
+       "start": 0,
+       "end": 356,
+       "sha256": "b3e4ffcf7b01f78cfafb4aa00984557dc1a0cf306aa3f2e48a5acbcf2d57683a",
+       "n_tokens": 83,
+       "scores": {
+        "Human-written": 0.30454570055007935,
+        "AI-generated": 0.6954542994499207
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-10"
+    },
+    {
+     "id": "63D4004A",
+     "side": "word_actual",
+     "sha256": "72bbc4afd3537d050fc3f97a5a702759b681312beab428feb225b69210ca2029",
+     "n_tokens_full": 87,
+     "segments": [
+      {
+       "start": 0,
+       "end": 365,
+       "sha256": "72bbc4afd3537d050fc3f97a5a702759b681312beab428feb225b69210ca2029",
+       "n_tokens": 89,
+       "scores": {
+        "Human-written": 0.17360588908195496,
+        "AI-generated": 0.8263941407203674
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-11"
+    },
+    {
+     "id": "63D4004B",
+     "side": "word_actual",
+     "sha256": "7c85f2d2e3cb4717343603ce8fdab8709bbdabcd5a7fe104279dd97ea9f84c7f",
+     "n_tokens_full": 12,
+     "segments": [
+      {
+       "start": 0,
+       "end": 56,
+       "sha256": "7c85f2d2e3cb4717343603ce8fdab8709bbdabcd5a7fe104279dd97ea9f84c7f",
+       "n_tokens": 14,
+       "scores": {
+        "Human-written": 0.11663828045129776,
+        "AI-generated": 0.8833617568016052
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-12"
+    },
+    {
+     "id": "63D4004D",
+     "side": "word_actual",
+     "sha256": "88aa5b4446f507758d2d435627200b49d0e2c370dcaf03828472c365883808a8",
+     "n_tokens_full": 70,
+     "segments": [
+      {
+       "start": 0,
+       "end": 279,
+       "sha256": "88aa5b4446f507758d2d435627200b49d0e2c370dcaf03828472c365883808a8",
+       "n_tokens": 72,
+       "scores": {
+        "Human-written": 0.12445271760225296,
+        "AI-generated": 0.8755472898483276
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-14"
+    },
+    {
+     "id": "63D4004E",
+     "side": "word_actual",
+     "sha256": "fdefb47b4f7d2af3536f06e8ffc4fe9388791f0a0fb8c623ccbd7690e0425ecb",
+     "n_tokens_full": 41,
+     "segments": [
+      {
+       "start": 0,
+       "end": 151,
+       "sha256": "fdefb47b4f7d2af3536f06e8ffc4fe9388791f0a0fb8c623ccbd7690e0425ecb",
+       "n_tokens": 43,
+       "scores": {
+        "Human-written": 0.07711576670408249,
+        "AI-generated": 0.9228842258453369
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-15"
+    },
+    {
+     "id": "63D4004F",
+     "side": "word_actual",
+     "sha256": "9278281fc8c4bfee140f8dc2c0b12ece658444c5d5a57fce4e0dc8eca40e0703",
+     "n_tokens_full": 50,
+     "segments": [
+      {
+       "start": 0,
+       "end": 194,
+       "sha256": "9278281fc8c4bfee140f8dc2c0b12ece658444c5d5a57fce4e0dc8eca40e0703",
+       "n_tokens": 52,
+       "scores": {
+        "Human-written": 0.16562829911708832,
+        "AI-generated": 0.8343716859817505
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-16"
+    },
+    {
+     "id": "63D40050",
+     "side": "word_actual",
+     "sha256": "bcca2084d744bd6437aa20426994b8164d0c775988094752da1f8314307ec4b4",
+     "n_tokens_full": 28,
+     "segments": [
+      {
+       "start": 0,
+       "end": 105,
+       "sha256": "bcca2084d744bd6437aa20426994b8164d0c775988094752da1f8314307ec4b4",
+       "n_tokens": 30,
+       "scores": {
+        "Human-written": 0.062214963138103485,
+        "AI-generated": 0.9377850294113159
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-17"
+    },
+    {
+     "id": "63D40051",
+     "side": "word_actual",
+     "sha256": "4bb9ba163716f95906be9445a68673b6f5bf05b56de9149c5e4ad77e4e221bac",
+     "n_tokens_full": 70,
+     "segments": [
+      {
+       "start": 0,
+       "end": 280,
+       "sha256": "4bb9ba163716f95906be9445a68673b6f5bf05b56de9149c5e4ad77e4e221bac",
+       "n_tokens": 72,
+       "scores": {
+        "Human-written": 0.11934328079223633,
+        "AI-generated": 0.8806567788124084
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-18"
+    },
+    {
+     "id": "63D40052",
+     "side": "word_actual",
+     "sha256": "8f2f2095b85f6d73af334ed3019d99cc3824d73e0ebb9811e0d6668ba6c9b796",
+     "n_tokens_full": 82,
+     "segments": [
+      {
+       "start": 0,
+       "end": 336,
+       "sha256": "8f2f2095b85f6d73af334ed3019d99cc3824d73e0ebb9811e0d6668ba6c9b796",
+       "n_tokens": 84,
+       "scores": {
+        "Human-written": 0.4219594895839691,
+        "AI-generated": 0.5780405402183533
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-19"
+    },
+    {
+     "id": "63D40053",
+     "side": "word_actual",
+     "sha256": "874c23281445b448b96de4d3cb970da7fccbb32c42910d69f049d0e83e0b7a49",
+     "n_tokens_full": 13,
+     "segments": [
+      {
+       "start": 0,
+       "end": 56,
+       "sha256": "874c23281445b448b96de4d3cb970da7fccbb32c42910d69f049d0e83e0b7a49",
+       "n_tokens": 15,
+       "scores": {
+        "Human-written": 0.30429762601852417,
+        "AI-generated": 0.6957023739814758
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-20"
+    },
+    {
+     "id": "63D40054",
+     "side": "word_actual",
+     "sha256": "c334eb1c47e7acb242e3c87ce9d6fbb496bb3e2877ff5a9f351f6d2be871a8d3",
+     "n_tokens_full": 60,
+     "segments": [
+      {
+       "start": 0,
+       "end": 231,
+       "sha256": "c334eb1c47e7acb242e3c87ce9d6fbb496bb3e2877ff5a9f351f6d2be871a8d3",
+       "n_tokens": 62,
+       "scores": {
+        "Human-written": 0.1783571094274521,
+        "AI-generated": 0.8216428756713867
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-21"
+    },
+    {
+     "id": "63D40055",
+     "side": "word_actual",
+     "sha256": "ea3a44dc12278cf8a06639a2cd6865fdad9990561d86b4193c7aca661ab083e5",
+     "n_tokens_full": 66,
+     "segments": [
+      {
+       "start": 0,
+       "end": 248,
+       "sha256": "ea3a44dc12278cf8a06639a2cd6865fdad9990561d86b4193c7aca661ab083e5",
+       "n_tokens": 68,
+       "scores": {
+        "Human-written": 0.0796741470694542,
+        "AI-generated": 0.9203258156776428
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-22"
+    },
+    {
+     "id": "63D40056",
+     "side": "word_actual",
+     "sha256": "a8091e2d92b3c15cf7014f3fe1256466ca5678b33883a9bff404679e35c16669",
+     "n_tokens_full": 45,
+     "segments": [
+      {
+       "start": 0,
+       "end": 172,
+       "sha256": "a8091e2d92b3c15cf7014f3fe1256466ca5678b33883a9bff404679e35c16669",
+       "n_tokens": 47,
+       "scores": {
+        "Human-written": 0.13537132740020752,
+        "AI-generated": 0.8646286129951477
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-23"
+    },
+    {
+     "id": "63D40057",
+     "side": "word_actual",
+     "sha256": "3256896899d471e6f302f6df18f2ef78c558519a3b66ac51ed873fbed746e413",
+     "n_tokens_full": 48,
+     "segments": [
+      {
+       "start": 0,
+       "end": 187,
+       "sha256": "3256896899d471e6f302f6df18f2ef78c558519a3b66ac51ed873fbed746e413",
+       "n_tokens": 50,
+       "scores": {
+        "Human-written": 0.1227196753025055,
+        "AI-generated": 0.8772803544998169
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-24"
+    },
+    {
+     "id": "63D40058",
+     "side": "word_actual",
+     "sha256": "3c1e4617763e307fe77556190861601517be0a0880aaa323e41bf929567d80fd",
+     "n_tokens_full": 65,
+     "segments": [
+      {
+       "start": 0,
+       "end": 262,
+       "sha256": "3c1e4617763e307fe77556190861601517be0a0880aaa323e41bf929567d80fd",
+       "n_tokens": 67,
+       "scores": {
+        "Human-written": 0.39941683411598206,
+        "AI-generated": 0.6005831360816956
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-25"
+    },
+    {
+     "id": "63D40059",
+     "side": "word_actual",
+     "sha256": "2ab6aa6e78614ab95e4aee65bbcc91deef9cb0d2e619ce33a0c2177ae857e306",
+     "n_tokens_full": 77,
+     "segments": [
+      {
+       "start": 0,
+       "end": 308,
+       "sha256": "2ab6aa6e78614ab95e4aee65bbcc91deef9cb0d2e619ce33a0c2177ae857e306",
+       "n_tokens": 79,
+       "scores": {
+        "Human-written": 0.26359421014785767,
+        "AI-generated": 0.7364058494567871
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-26"
+    },
+    {
+     "id": "63D4005A",
+     "side": "word_actual",
+     "sha256": "855a61164b0909b4eb6ac737365ec44295bc20aa915a12d9fad1ff9e0e030b52",
+     "n_tokens_full": 50,
+     "segments": [
+      {
+       "start": 0,
+       "end": 206,
+       "sha256": "855a61164b0909b4eb6ac737365ec44295bc20aa915a12d9fad1ff9e0e030b52",
+       "n_tokens": 52,
+       "scores": {
+        "Human-written": 0.05577622726559639,
+        "AI-generated": 0.9442238211631775
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-27"
+    },
+    {
+     "id": "63D4005B",
+     "side": "word_actual",
+     "sha256": "1f6b828e98b015740f83904fb4730739ebfe98b188159e764e5db729ad1f10d4",
+     "n_tokens_full": 94,
+     "segments": [
+      {
+       "start": 0,
+       "end": 414,
+       "sha256": "1f6b828e98b015740f83904fb4730739ebfe98b188159e764e5db729ad1f10d4",
+       "n_tokens": 96,
+       "scores": {
+        "Human-written": 0.2329985797405243,
+        "AI-generated": 0.7670014500617981
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-28"
+    },
+    {
+     "id": "63D4005C",
+     "side": "word_actual",
+     "sha256": "581ff1c49dde46c8e673cdd54e62f14923d167f239b2b7e769241ffa576acfb2",
+     "n_tokens_full": 48,
+     "segments": [
+      {
+       "start": 0,
+       "end": 188,
+       "sha256": "581ff1c49dde46c8e673cdd54e62f14923d167f239b2b7e769241ffa576acfb2",
+       "n_tokens": 50,
+       "scores": {
+        "Human-written": 0.05161058530211449,
+        "AI-generated": 0.94838947057724
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-29"
+    },
+    {
+     "id": "63D4005D",
+     "side": "word_actual",
+     "sha256": "42b647eab7b2138c7442ef2f7325b006213e723b0fce3f6dbfdaf7fcd8d8ab15",
+     "n_tokens_full": 83,
+     "segments": [
+      {
+       "start": 0,
+       "end": 349,
+       "sha256": "42b647eab7b2138c7442ef2f7325b006213e723b0fce3f6dbfdaf7fcd8d8ab15",
+       "n_tokens": 85,
+       "scores": {
+        "Human-written": 0.2379516363143921,
+        "AI-generated": 0.7620483636856079
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-30"
+    },
+    {
+     "id": "63D4005E",
+     "side": "word_actual",
+     "sha256": "316f3bf708d44e66439eea9992e010a56390b12b267c219be0cf1efdfe86b373",
+     "n_tokens_full": 195,
+     "segments": [
+      {
+       "start": 0,
+       "end": 779,
+       "sha256": "316f3bf708d44e66439eea9992e010a56390b12b267c219be0cf1efdfe86b373",
+       "n_tokens": 197,
+       "scores": {
+        "Human-written": 0.8615288138389587,
+        "AI-generated": 0.13847117125988007
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-31"
+    },
+    {
+     "id": "63D4005F",
+     "side": "word_actual_footnote",
+     "sha256": "7b655a505a448414d85ae1128ea904d5e43c4e0bb98ad4cda64af51125a4a670",
+     "n_tokens_full": 106,
+     "segments": [
+      {
+       "start": 0,
+       "end": 393,
+       "sha256": "7b655a505a448414d85ae1128ea904d5e43c4e0bb98ad4cda64af51125a4a670",
+       "n_tokens": 108,
+       "scores": {
+        "Human-written": 0.059212569147348404,
+        "AI-generated": 0.9407873749732971
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "60706"
+    },
+    {
+     "id": "63D4004C",
+     "side": "word_actual",
+     "sha256": "b33c4e4e5f86e52c78eacf4fef0cf0f876e75b7d1a9699a4d3baad8005b8fc30",
+     "n_tokens_full": 45,
+     "segments": [
+      {
+       "start": 0,
+       "end": 179,
+       "sha256": "b33c4e4e5f86e52c78eacf4fef0cf0f876e75b7d1a9699a4d3baad8005b8fc30",
+       "n_tokens": 47,
+       "scores": {
+        "Human-written": 0.12857913970947266,
+        "AI-generated": 0.8714208006858826
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "local_original_id": "dahr-second-elzam-13"
+    }
+   ]
+  }
+ }
+}
