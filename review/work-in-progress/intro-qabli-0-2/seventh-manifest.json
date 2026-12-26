@@ -1,0 +1,18 @@
+{
+  "status": "draft_not_final_main",
+  "parent_checkpoint": "52e01d8974a0806d001c4501aa4bad1c3c0bcecd",
+  "patch_order": 7,
+  "base_word_sha256": "622dd2baaa0b11242c31df6fd586ede088406f0b95dc9a9772fbd9dd965a81d4",
+  "candidate_sha256": "66065039f9c955ec7e2d1e0a34eca4b8ef0e5662937d2f66648aec0b69025ee7",
+  "generic_patch_replay_sha256": "c1fecbf02974993f27b262b0d2cbdbd02346cc87ffcb0e9a9b9c57bbdcf5cbb7",
+  "generic_patch_canonical_xml_exact": true,
+  "exact_byte_replay_verified": true,
+  "exact_replay_order": [
+    "qabli5-root-work/fix-q5-split.py (base -> q5)",
+    "publication-work/repo/scripts/apply_native_intro_ledger.py --ledger introduction-root-work/carnap-native-frozen.json.gz (q5 -> carnap)",
+    "publication-work/repo/scripts/apply_native_intro_ledger.py --ledger introduction-root-work/zero-foundation/native-frozen.json.gz (carnap -> zero)",
+    "publication-work/repo/scripts/apply_native_intro_ledger.py --ledger q0-root-work/integration/q1-10-idealism-frozen.json.gz (zero -> q1-10)"
+  ],
+  "scoped_patch_sha256": "c5a98cb6db9d3e03084da987da2339338a3665c591c9292d7da00b71ce313909",
+  "scope": "Q5 cantSplit actually verified; four Carnap critique paragraphs and note; explicit book doctrine in existing 59294601; foundation from zero with 5 replacements+5 insertions incl 4 expanded objections and 8 Lean actual; Q1–10 1076 original replacements and 20 additional idealism/realism paragraphs plus 12 native notes. Actual native exact dual model 1096 anchors, 2172 text versions each no truncation. Geometry and material proof gaps not final; no main Word publication."
+}
