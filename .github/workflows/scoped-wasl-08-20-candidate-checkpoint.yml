@@ -15,9 +15,9 @@ jobs:
           ref: review/wasl-08-20-dot-20261226-0123
           sparse-checkout: |
             /review/wasl-08-20-dot-20261226/checkpoint/apply_portable_regions_and_paragraphs_v7.py
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate2446-inverse.json.gz
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2446-NOT-FINAL.docx
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2446-github-verification.json
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate2514-inverse.json.gz
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2514-NOT-FINAL.docx
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate-2514-github-verification.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -32,16 +32,16 @@ jobs:
           test "$(sha256sum /tmp/latest-reviewed.docx | cut -d' ' -f1)" = 38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4
           git show FETCH_HEAD:AGENTS.md > /tmp/latest-AGENTS.md
           test "$(sha256sum /tmp/latest-AGENTS.md | cut -d' ' -f1)" = 490d3013911843912a92f58c6a67cecc174a628f7cc4ba8efe2e8c84f02431fc
-          test "$(sha256sum "$base/candidate2446-inverse.json.gz" | cut -d' ' -f1)" = 0e36469f4c9db214c531d76c3db7edc6b003fbf7aa8e48afd26e822bc0da3a5d
-          gzip -dc "$base/candidate2446-inverse.json.gz" > /tmp/candidate2446-exact-patch.json
-          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate2446-exact-patch.json "$base/candidate-2446-NOT-FINAL.docx" "$base/candidate-2446-github-verification.json"
-          test "$(sha256sum "$base/candidate-2446-NOT-FINAL.docx" | cut -d' ' -f1)" = 47fc63fff22495b2e8a0e9c490ed324f1cdadb4dfa3e137e50bb78653bf9d178
+          test "$(sha256sum "$base/candidate2514-inverse.json.gz" | cut -d' ' -f1)" = 4a95bf2d90665c6f123095b913c379582027438d2006990abc788e15f47042e9
+          gzip -dc "$base/candidate2514-inverse.json.gz" > /tmp/candidate2514-exact-patch.json
+          python "$base/apply_portable_regions_and_paragraphs_v7.py" /tmp/latest-reviewed.docx /tmp/candidate2514-exact-patch.json "$base/candidate-2514-NOT-FINAL.docx" "$base/candidate-2514-github-verification.json"
+          test "$(sha256sum "$base/candidate-2514-NOT-FINAL.docx" | cut -d' ' -f1)" = 8ce59fc41fd00b952f3a54c14b36ea9186b045cc80b1c7cfb50f48014c26de5d
       - name: Store candidate on work branch only (not published)
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate-2446-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-2446-github-verification.json
-          git commit -m "Checkpoint actual 2446-paragraph scoped Word candidate (not final)"
+          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate-2514-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate-2514-github-verification.json
+          git commit -m "Checkpoint actual 2514-paragraph scoped Word candidate (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
