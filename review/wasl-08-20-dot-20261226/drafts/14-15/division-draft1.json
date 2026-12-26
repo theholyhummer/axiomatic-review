@@ -1,0 +1,203 @@
+{
+  "base": "d81c9cda94eb27d196c677c8ec439ead8b9d5cba",
+  "scope": "الوصل ١٥ القسم الأول ٢–٨",
+  "phase": "draft1",
+  "edits": [
+    {
+      "paraId": "689D9F80",
+      "location": "/w:document/w:body/w:p[8107]",
+      "unit": "الوصل ١٥",
+      "before": "2 جهة البحث إما جهة وجود س أو جهة ظهوره للعقل أو هما معاً من حيث الاجتماع أو سلبهما معاً من حيث المورد (حصر، م2، ت6).",
+      "before_sha256": "d5fa9934e5b4192250f6f62ad26c7119a97847e8087a7fa73b1eaf4c84b73c7b",
+      "before_xml_sha256": "6b1a415285fcdcff201047a8df43846d9833e1d6927cc4360040dacde9a93e89",
+      "draft1": "2 نأخذ الشرطية في وجود س قضية، ونأخذ الشرطية في ظهوره للعقل قضية أخرى؛ فالجهة في الأولى تحقق س وفي الثانية تمام ظهوره (ت٦، ت١٧، ت١٨). ولكل قضية إثبات وسلب في عين جهتها (م٢).",
+      "draft1_sha256": "215abd1abd7e638fe533c3467b316fae912a7b1226d8ac878010ec3188190059",
+      "reason": "أخذ جهتي الشرطية قضيتين منفصلتين يحفظ الأصل ويعين عقدتي الفصل من مادتي ت١٧ وت١٨.",
+      "dependencies": [
+        "59172970",
+        "555A8B43",
+        "62832ED2",
+        "1AFBC75C",
+        "16E346FD"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        843,
+        844,
+        845
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "01FCEE56",
+      "location": "/w:document/w:body/w:p[8108]",
+      "unit": "الوصل ١٥",
+      "before": "3 نسبة الهيولى إلى س في هاتين الجهتين إما: ا شرط وجود فقط ب شرط ظهور عقلي فقط ج شرط وجود وظهور عقلي معاً د شرط لشيء منهما (حصر).",
+      "before_sha256": "07369ed4f252a03cc8cb7c72c99679efaec815a2efc866e4e2522de401b78b98",
+      "before_xml_sha256": "f7965ca6b9d01236965ec346dea5e65dda23d9d217b8d45c7e1dd2a7007d8feb",
+      "draft1": "3 ثبوت الشرطية في الوجود مع سلبها في الظهور هو أ، وسلبها في الوجود مع ثبوتها في الظهور هو ب، واجتماع الإثباتين ج، واجتماع السلبين د (حصر، الخطوة ٢).",
+      "draft1_sha256": "593d2b451b8f72ff9ab228d89669986e46809ab8340a76b3f5e7fadd74637e3a",
+      "reason": "تصحيح السقط النصي «شرط لشيء منهما» إلى اقتران السلبين المتعين في الخطوة ٦ وفي الخاتمة ١٣٧.",
+      "dependencies": [
+        "689D9F80",
+        "0FE491FF",
+        "38F601FD"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        1551,
+        1552,
+        1553
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "5F4FFDE1",
+      "location": "/w:document/w:body/w:tbl[725]/w:tr[1]/w:tc[2]/w:p",
+      "unit": "الوصل ١٥",
+      "before": "4 نفرض قسماً خامسا (فرض الخلف).",
+      "before_sha256": "45fa37a6c572d7299706ca6567e5c4c196d9dfc1d982af0f0c36bbfd713c7a34",
+      "before_xml_sha256": "6f3d44b50840697a6f4a4205dd981f9e864e2024137e671ce1e669ce52a8f30c",
+      "draft1": "4 لنفرض نسبة شرطية إلى س خارجة عن الأقسام الأربعة (فرض الخلف، نقيض الحصر في ٣).",
+      "draft1_sha256": "247f267ac46d9d24892e39929eb23ce3d1fbab7ce7f60957a5e8eeb1d1696a5f",
+      "reason": "تعيين نقيض الحصر كفرض خارج بدلا من اسم القسم الخامس.",
+      "dependencies": [
+        "01FCEE56"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        496,
+        497,
+        498
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "1ACB9A21",
+      "location": "/w:document/w:body/w:tbl[725]/w:tr[2]/w:tc[2]/w:p",
+      "unit": "الوصل ١٥",
+      "before": "5 القسم الخامس إما يثبت الشرطية في الوجود أو يسلبها وإما يثبت الشرطية في الظهور أو يسلبها (حصر، م2).",
+      "before_sha256": "fefe06491750492afebcd62b8a0201c06947dfcaba3a15c9571cb71fd8bf36ca",
+      "before_xml_sha256": "314bf795ca3c1312b3ccf56272042c591e7c9a9566c321934b515344fd503862",
+      "draft1": "5 الشرطية المفروضة في الوجود إما ثابتة وإما مسلوبة (م٢)، ومع كل واحد منهما إما تثبت الشرطية في الظهور وإما تسلب (م٢).",
+      "draft1_sha256": "c2d486045d85aad7f4f60e7c32d44f4a6d100fc1b88cd3603466e79ba48dadc4",
+      "reason": "التطبيق الثنائي المتداخل مع حفظ كلا فرعي القضية الأولى.",
+      "dependencies": [
+        "689D9F80",
+        "16E346FD",
+        "5F4FFDE1"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        761,
+        762,
+        763
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "0FE491FF",
+      "location": "/w:document/w:body/w:p[8109]",
+      "unit": "الوصل ١٥",
+      "before": "6 إن أثبت الوجود فقط رجع إلى ا وإن أثبت الظهور فقط رجع إلى ب وإن أثبتهما رجع إلى ج وإن سلبهما رجع إلى د (الخطوة 3، الخطوة 5).",
+      "before_sha256": "f9022bfc453c2b54adf61d4245cfb6c96475fa1dca51cce12920e63a90a32eac",
+      "before_xml_sha256": "1cf627b84bdbdd37b1ec96617e1d0f0c7c7d8bbc2e635acc0d56ee22e193abc1",
+      "draft1": "6 فإن ثبتت الشرطية في الوجود مع سلبها في الظهور تحقق القسم أ، ومع ثبوتها فيه تحقق القسم ج (٣ و٥). وإن سلبت في الوجود مع ثبوتها في الظهور تحقق القسم ب، ومع سلبها فيه تحقق القسم د (٣ و٥).",
+      "draft1_sha256": "1efcc41b934c484cacb16bd753b18e59128f101f784039860174ea53f3d740d4",
+      "reason": "توزيع الشقين الداخليين تحت كل شق أبوي بحسب formal four_case_coverage.",
+      "dependencies": [
+        "01FCEE56",
+        "1ACB9A21"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        1310,
+        1311,
+        1312
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "4EC1AB58",
+      "location": "/w:document/w:body/w:p[8110]",
+      "unit": "الوصل ١٥",
+      "before": "7 دعوى قسم خامس تعطي قسماً ليس قسماً (م1).",
+      "before_sha256": "74aa34f6ee6dcbbb8cf57f1db707e62640202a39cd570b3a74f5f5a18f655de0",
+      "before_xml_sha256": "c66ecd80f4e38488a75f2f9412ff386accd50e2da2b5c7b8a3cc9ab6b2a96ec3",
+      "draft1": "7 فرض الخارج يسلب اندراج المفروض في كل واحد من الأقسام (٤)، وقد ثبت اندراجه في أحدها (٦). فلا يجتمع الاندراج وسلبه في القسم نفسه (م١). ولو اجتمع قسمان مختلفان لثبتت إحدى الشرطيتين وسلبت في عين جهتها بحسب أول وجه افتراقهما (٣، م١).",
+      "draft1_sha256": "e72fda252382408c9308a913865d59c751fddfaaef132256eff4fff912876f4c",
+      "reason": "برهنة رد الخارج والتنافي الفعلي، والثاني تفصيل جديد يقتضي الجولة الثانية.",
+      "dependencies": [
+        "5F4FFDE1",
+        "0FE491FF",
+        "01FCEE56",
+        "16CECEE1"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        1537,
+        1538,
+        1539
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    },
+    {
+      "paraId": "0CCCDA9A",
+      "location": "/w:document/w:body/w:p[8111]",
+      "unit": "الوصل ١٥",
+      "before": "8 فالحصر تام.",
+      "before_sha256": "763c7b3385442b1524fc845b5c70065f8ab340903fdb9551725283c1c239c167",
+      "before_xml_sha256": "af889373722e11dffa4177be5764268cd58ca1f1c9a420369821a695bbbe3991",
+      "draft1": "8 أقسام الشرطية في الجهتين مستوعبة لمقسمها ومتباينة (٣، ٦، ٧).",
+      "draft1_sha256": "89e363d26dc8fce8c69751146af6e0195ae60e2f7672e33b4e6be7480340b28c",
+      "reason": "نتيجة الحصر المطابق بالتنافي والاستيعاب وفق Lean.",
+      "dependencies": [
+        "01FCEE56",
+        "0FE491FF",
+        "4EC1AB58"
+      ],
+      "footnote_ids": [],
+      "kant_indices": [
+        2054,
+        2055,
+        2056
+      ],
+      "status": "draft1_pending_model_checks",
+      "lean": [
+        "Wasl14_15Audit.four_case_coverage",
+        "Wasl14_15Audit.four_case_no_outside",
+        "Wasl14_15Audit.four_case_exclusive"
+      ]
+    }
+  ]
+}
