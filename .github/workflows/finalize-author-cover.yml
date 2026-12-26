@@ -196,8 +196,8 @@ jobs:
           import base64,hashlib
           raw=''.join(open('/tmp/final-book/cover.b64',encoding='ascii').read().split())
           data=base64.b64decode(raw,validate=True)
-          assert len(data)==371018,len(data)
-          assert hashlib.sha256(data).hexdigest()=='160e2f1ec326e2ebed47ed092af1f9fd39598635da98a26367f4d24d716df041'
+          assert len(data)==357995,len(data)
+          assert hashlib.sha256(data).hexdigest()=='d85ad1b459fda5965bc11876bfefbdf47c0e08d62a56d066f95d9ce616e92233'
           assert data.startswith(b'\xff\xd8\xff')
           print({'cover_bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
           PY
@@ -538,7 +538,7 @@ jobs:
             'intro_body_uniform':True,
             'detailed_toc_entries':json.load(open('/tmp/final-book/reference-layout-verification.json',encoding='utf-8'))['detailed_toc_entries'],
             'body_page':'A4',
-            'cover_exact_source_sha256':'160e2f1ec326e2ebed47ed092af1f9fd39598635da98a26367f4d24d716df041',
+            'cover_exact_source_sha256':'d85ad1b459fda5965bc11876bfefbdf47c0e08d62a56d066f95d9ce616e92233',
             'canonical_numbering_byte_stable_after_cover':True,
             'formal_check':'verified',
             'obligation_fitch_gate':'verified',
