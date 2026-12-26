@@ -1,0 +1,9 @@
+{
+  "status": "draft_not_final_main",
+  "parent_checkpoint": "32d2ece4ad6aa7f9712b910db749009b4bd5a894",
+  "native_base_sha256": "3cb00e2cbd139934b85d7ab08c153083b7614d339d9e3ddf183f5f4cc6b9acbd",
+  "native_candidate_sha256": "0769e7b1c660100598d4b0dd8ee98b10cb84c3942eb415435912c5d4908f2a1e",
+  "native_replay": "apply_native_intro_ledger.py <11-exact> <candidate> --ledger source-lock-root-work/qabli5-7/batch1-exact-rebase.json.gz --report <report>",
+  "archive_sha256": "2c7e11260b7b55910eea9ec46647b00973a751df74159dad6b199859cc60f27f",
+  "scope": "16 precise Qabli5 sources, dual exact 32/32, native inverse exact. User continuity instructions + 2 UNMERGED new \u00a7 note drafts only. No main overwrite."
+}
