@@ -1,0 +1,27 @@
+{
+  "native_pilot_sha": "917004f1520a84e4dea63fc2aa1c568442a9b44e41c514f5b916fbbc8ebdcc12",
+  "model_report_sha": "71c3ccc7cd01a20b3d9126ac53346f17529567c54cda718e95adc3df6c9469de",
+  "models": {
+    "farras": {
+      "rows": 220,
+      "new": 110,
+      "no_truncation": true,
+      "hash_mismatches": 0,
+      "old_median": 0.569781631231308,
+      "old_above_half": 56,
+      "new_median": 0.9995268285274506,
+      "new_above_half": 92
+    },
+    "arabert": {
+      "rows": 220,
+      "new": 110,
+      "no_truncation": true,
+      "hash_mismatches": 0,
+      "old_median": 0.09459282085299492,
+      "old_above_half": 2,
+      "new_median": 0.9207535088062286,
+      "new_above_half": 108
+    }
+  },
+  "note": "model diagnostics only, no authorship or global quality pass; native exact text coverage"
+}
