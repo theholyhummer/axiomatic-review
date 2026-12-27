@@ -19,6 +19,11 @@ def para(role,txt,key):
  tmp=index[a]; p=E.Element(w('p')); p.set(w14('paraId'),fresh(key));p.set(w14('textId'),'77777777')
  pp=clone(q(tmp,'pPr'));p.append(pp)
  if role=='S' and q(pp,'pBdr') is not None:pp.remove(q(pp,'pBdr'))
+ if role in ('H','HS','SH'):
+  k=q(pp,'keepNext')
+  if k is None:
+   k=E.Element(w('keepNext')); ix=1 if q(pp,'pStyle') is not None else 0; pp.insert(ix,k)
+  k.set(w('val'),'1')
  r=E.SubElement(p,w('r')); rr=q(tmp.findall('w:r',N)[-1],'rPr')
  if rr is not None:r.append(clone(rr))
  t=E.SubElement(r,w('t'));t.set('{http://www.w3.org/XML/1998/namespace}space','preserve');t.text=txt
