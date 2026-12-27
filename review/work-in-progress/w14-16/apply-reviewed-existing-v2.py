@@ -2,7 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
 from xml.sax.saxutils import escape
-import re,json,hashlib,html,sys
+import re,json,hashlib,html,sys,copy
 D=Path('colleague-w14-16');src=Path('recovery/r2-reviewed.docx');out=D/'w14-16-native-existing-pilot.docx'
 sha=lambda b:hashlib.sha256(b).hexdigest();sh=lambda s:sha(s.encode())
 assert sha(src.read_bytes())=='38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4'
@@ -10,7 +10,7 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}';A='{http://sc
 PAT=rb'(<w:t(?:\s[^>]*?)?(?<!/)>)(.*?)(</w:t>)|(<w:t(?:\s[^>]*?)?\s*/>)'
 pre=json.load(open(D/'native-preflight.json'));rows={r['id']:r for r in pre['safe']+pre['held']}
 cor=json.load(open(D/'batch32-minor-gates.json'))['rows'];
-for r in cor:rows[r['anchor']]['new']=r['new']
+for r in cor+json.load(open(D/'batch34-split-stacked-local-references.json'))['rows']:rows[r['anchor']]['new']=r['new']
 headings=json.load(open(D/'batch33-headings.json'))['rows']
 for r in headings:rows[r['anchor']]={'id':r['anchor'],'new':r['new'],'old_slots':['فَصِل / لازمة ','1'] if r['anchor']=='0AB0757F' else [r['old']]}
 manifest=json.load(open(D/'model-final-manifest.json'));locks={r['id']:r for r in manifest['rows']}
@@ -70,7 +70,7 @@ with ZipFile(src) as z:
  nroot=E.fromstring(y);nparas={p.get(A):p for p in nroot.iter(W+'p') if p.get(A) in set(changes)}
  for k,(ss,ns,r) in changes.items():assert text(nparas[k])==r['new']
  with ZipFile(out,'w') as o:
-  for info in z.infolist():o.writestr(info,y if info.filename=='word/document.xml' else z.read(info.filename))
+  for info in z.infolist():o.writestr(copy.copy(info),y if info.filename=='word/document.xml' else z.read(info.filename))
  with ZipFile(out) as o:
   assert o.testzip() is None;assert set(o.namelist())==set(z.namelist());assert all(o.read(n)==z.read(n) for n in z.namelist() if n!='word/document.xml')
  report={'base_sha256':sha(src.read_bytes()),'candidate_sha256':sha(out.read_bytes()),'changed_count':len(changes),'holds':holds,'exact_inverse_document_xml':True,'other_zip_parts_byte_identical':True,'geometry':geometry,'changes':[{'id':k,'old_sha':sh(''.join(ss)),'new_sha':sh(r['new'])} for k,(ss,ns,r) in changes.items()],'note':'native existing paragraph pilot only; new signals/footnotes not yet inserted; not final manuscript'}
