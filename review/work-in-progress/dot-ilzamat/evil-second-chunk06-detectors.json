@@ -1,0 +1,526 @@
+{
+ "current_sha": "5f4e5813cfd96578d8e861108d61309bc835611028dfd7743e1e365adf0866f5",
+ "base_sha": null,
+ "requested_ids": 12,
+ "non_arabic_or_empty": [],
+ "text_versions": 12,
+ "models": {
+  "farras": {
+   "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+   "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+   "rows": [
+    {
+     "id": "7B2E000F",
+     "side": "new",
+     "sha256": "ae0d1ad7332a4691628dbd83f7c172017a51ae83f27860c892d6e5e1b2ae94ea",
+     "n_tokens_full": 166,
+     "segments": [
+      {
+       "start": 0,
+       "end": 468,
+       "sha256": "ae0d1ad7332a4691628dbd83f7c172017a51ae83f27860c892d6e5e1b2ae94ea",
+       "n_tokens": 168,
+       "scores": {
+        "human": 0.9868213534355164,
+        "ai": 0.013178695924580097
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0010",
+     "side": "new",
+     "sha256": "06e0a133f91c4698337de98fa4b9755f13373b86d9ea721acf346e28747a1692",
+     "n_tokens_full": 138,
+     "segments": [
+      {
+       "start": 0,
+       "end": 375,
+       "sha256": "06e0a133f91c4698337de98fa4b9755f13373b86d9ea721acf346e28747a1692",
+       "n_tokens": 140,
+       "scores": {
+        "human": 0.018354518339037895,
+        "ai": 0.9816454648971558
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0011",
+     "side": "new",
+     "sha256": "cfea84db7328fbb794e4e426c8e0a38e4d068c58aff161e1dba0eb51794cd523",
+     "n_tokens_full": 153,
+     "segments": [
+      {
+       "start": 0,
+       "end": 469,
+       "sha256": "cfea84db7328fbb794e4e426c8e0a38e4d068c58aff161e1dba0eb51794cd523",
+       "n_tokens": 155,
+       "scores": {
+        "human": 0.10830927640199661,
+        "ai": 0.891690731048584
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0013",
+     "side": "new",
+     "sha256": "0544b93812c609aa4dd386f2ab61238fea68e35bc7471ab23abbcc026923d4a4",
+     "n_tokens_full": 157,
+     "segments": [
+      {
+       "start": 0,
+       "end": 498,
+       "sha256": "0544b93812c609aa4dd386f2ab61238fea68e35bc7471ab23abbcc026923d4a4",
+       "n_tokens": 159,
+       "scores": {
+        "human": 0.7569164037704468,
+        "ai": 0.24308356642723083
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0016",
+     "side": "new",
+     "sha256": "1219c7fbdb6e9b9f108dcd3bff09a9b406b8b431acb6d2cabec30710b6fd001b",
+     "n_tokens_full": 191,
+     "segments": [
+      {
+       "start": 0,
+       "end": 578,
+       "sha256": "1219c7fbdb6e9b9f108dcd3bff09a9b406b8b431acb6d2cabec30710b6fd001b",
+       "n_tokens": 193,
+       "scores": {
+        "human": 0.30787333846092224,
+        "ai": 0.6921266317367554
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0017",
+     "side": "new",
+     "sha256": "a9df2fa901e453a39106a092f573c15775a47bd2dc57cb6b30663e28ecc99846",
+     "n_tokens_full": 167,
+     "segments": [
+      {
+       "start": 0,
+       "end": 607,
+       "sha256": "a9df2fa901e453a39106a092f573c15775a47bd2dc57cb6b30663e28ecc99846",
+       "n_tokens": 169,
+       "scores": {
+        "human": 0.0001095367842935957,
+        "ai": 0.9998904466629028
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0018",
+     "side": "new",
+     "sha256": "1d9afd5d0f95e3a7375ff11616b868f2c8c67931e27a4e805caf96cf88b0bf2a",
+     "n_tokens_full": 151,
+     "segments": [
+      {
+       "start": 0,
+       "end": 497,
+       "sha256": "1d9afd5d0f95e3a7375ff11616b868f2c8c67931e27a4e805caf96cf88b0bf2a",
+       "n_tokens": 153,
+       "scores": {
+        "human": 0.00017033563926815987,
+        "ai": 0.9998296499252319
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0019",
+     "side": "new",
+     "sha256": "8dbc4dd7d5a503c68616a36927711d60e48828a4180d670b2c163a7f2afc5967",
+     "n_tokens_full": 178,
+     "segments": [
+      {
+       "start": 0,
+       "end": 634,
+       "sha256": "8dbc4dd7d5a503c68616a36927711d60e48828a4180d670b2c163a7f2afc5967",
+       "n_tokens": 180,
+       "scores": {
+        "human": 0.007272176910191774,
+        "ai": 0.9927278757095337
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001A",
+     "side": "new",
+     "sha256": "dfbd5537455fd7beb55e281c0cb969fb262fcc274b72dbb85149f439de5a15a2",
+     "n_tokens_full": 161,
+     "segments": [
+      {
+       "start": 0,
+       "end": 509,
+       "sha256": "dfbd5537455fd7beb55e281c0cb969fb262fcc274b72dbb85149f439de5a15a2",
+       "n_tokens": 163,
+       "scores": {
+        "human": 0.10045135766267776,
+        "ai": 0.8995486497879028
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001B",
+     "side": "new",
+     "sha256": "08c54e3b923e3a4b2d7773bed6ccd0e65781c5c5eae6e8914db0aae35659713b",
+     "n_tokens_full": 189,
+     "segments": [
+      {
+       "start": 0,
+       "end": 632,
+       "sha256": "08c54e3b923e3a4b2d7773bed6ccd0e65781c5c5eae6e8914db0aae35659713b",
+       "n_tokens": 191,
+       "scores": {
+        "human": 0.00023124460130929947,
+        "ai": 0.9997687935829163
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001C",
+     "side": "new",
+     "sha256": "5d0f1c4c002454dd5336d45280b2e5954a2d19e1555d672ed47af90cc18a65f8",
+     "n_tokens_full": 181,
+     "segments": [
+      {
+       "start": 0,
+       "end": 617,
+       "sha256": "5d0f1c4c002454dd5336d45280b2e5954a2d19e1555d672ed47af90cc18a65f8",
+       "n_tokens": 183,
+       "scores": {
+        "human": 0.2946261465549469,
+        "ai": 0.7053738832473755
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001D",
+     "side": "new",
+     "sha256": "ee5770a8287cc9116e9ee9962ebbeab6b28510881f0b094f5641619dcd1a9709",
+     "n_tokens_full": 194,
+     "segments": [
+      {
+       "start": 0,
+       "end": 624,
+       "sha256": "ee5770a8287cc9116e9ee9962ebbeab6b28510881f0b094f5641619dcd1a9709",
+       "n_tokens": 196,
+       "scores": {
+        "human": 0.012360594235360622,
+        "ai": 0.9876393675804138
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    }
+   ]
+  },
+  "arabert": {
+   "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+   "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+   "rows": [
+    {
+     "id": "7B2E000F",
+     "side": "new",
+     "sha256": "ae0d1ad7332a4691628dbd83f7c172017a51ae83f27860c892d6e5e1b2ae94ea",
+     "n_tokens_full": 139,
+     "segments": [
+      {
+       "start": 0,
+       "end": 468,
+       "sha256": "ae0d1ad7332a4691628dbd83f7c172017a51ae83f27860c892d6e5e1b2ae94ea",
+       "n_tokens": 141,
+       "scores": {
+        "Human-written": 0.5403209328651428,
+        "AI-generated": 0.4596790373325348
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0010",
+     "side": "new",
+     "sha256": "06e0a133f91c4698337de98fa4b9755f13373b86d9ea721acf346e28747a1692",
+     "n_tokens_full": 120,
+     "segments": [
+      {
+       "start": 0,
+       "end": 375,
+       "sha256": "06e0a133f91c4698337de98fa4b9755f13373b86d9ea721acf346e28747a1692",
+       "n_tokens": 122,
+       "scores": {
+        "Human-written": 0.49438661336898804,
+        "AI-generated": 0.505613386631012
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0011",
+     "side": "new",
+     "sha256": "cfea84db7328fbb794e4e426c8e0a38e4d068c58aff161e1dba0eb51794cd523",
+     "n_tokens_full": 132,
+     "segments": [
+      {
+       "start": 0,
+       "end": 469,
+       "sha256": "cfea84db7328fbb794e4e426c8e0a38e4d068c58aff161e1dba0eb51794cd523",
+       "n_tokens": 134,
+       "scores": {
+        "Human-written": 0.605255126953125,
+        "AI-generated": 0.394744873046875
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0013",
+     "side": "new",
+     "sha256": "0544b93812c609aa4dd386f2ab61238fea68e35bc7471ab23abbcc026923d4a4",
+     "n_tokens_full": 121,
+     "segments": [
+      {
+       "start": 0,
+       "end": 498,
+       "sha256": "0544b93812c609aa4dd386f2ab61238fea68e35bc7471ab23abbcc026923d4a4",
+       "n_tokens": 123,
+       "scores": {
+        "Human-written": 0.14282457530498505,
+        "AI-generated": 0.8571754097938538
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0016",
+     "side": "new",
+     "sha256": "1219c7fbdb6e9b9f108dcd3bff09a9b406b8b431acb6d2cabec30710b6fd001b",
+     "n_tokens_full": 158,
+     "segments": [
+      {
+       "start": 0,
+       "end": 578,
+       "sha256": "1219c7fbdb6e9b9f108dcd3bff09a9b406b8b431acb6d2cabec30710b6fd001b",
+       "n_tokens": 160,
+       "scores": {
+        "Human-written": 0.5524176359176636,
+        "AI-generated": 0.44758233428001404
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0017",
+     "side": "new",
+     "sha256": "a9df2fa901e453a39106a092f573c15775a47bd2dc57cb6b30663e28ecc99846",
+     "n_tokens_full": 139,
+     "segments": [
+      {
+       "start": 0,
+       "end": 607,
+       "sha256": "a9df2fa901e453a39106a092f573c15775a47bd2dc57cb6b30663e28ecc99846",
+       "n_tokens": 141,
+       "scores": {
+        "Human-written": 0.2618876099586487,
+        "AI-generated": 0.7381124496459961
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0018",
+     "side": "new",
+     "sha256": "1d9afd5d0f95e3a7375ff11616b868f2c8c67931e27a4e805caf96cf88b0bf2a",
+     "n_tokens_full": 123,
+     "segments": [
+      {
+       "start": 0,
+       "end": 497,
+       "sha256": "1d9afd5d0f95e3a7375ff11616b868f2c8c67931e27a4e805caf96cf88b0bf2a",
+       "n_tokens": 125,
+       "scores": {
+        "Human-written": 0.4969896972179413,
+        "AI-generated": 0.5030103325843811
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E0019",
+     "side": "new",
+     "sha256": "8dbc4dd7d5a503c68616a36927711d60e48828a4180d670b2c163a7f2afc5967",
+     "n_tokens_full": 148,
+     "segments": [
+      {
+       "start": 0,
+       "end": 634,
+       "sha256": "8dbc4dd7d5a503c68616a36927711d60e48828a4180d670b2c163a7f2afc5967",
+       "n_tokens": 150,
+       "scores": {
+        "Human-written": 0.4286678433418274,
+        "AI-generated": 0.5713322162628174
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001A",
+     "side": "new",
+     "sha256": "dfbd5537455fd7beb55e281c0cb969fb262fcc274b72dbb85149f439de5a15a2",
+     "n_tokens_full": 126,
+     "segments": [
+      {
+       "start": 0,
+       "end": 509,
+       "sha256": "dfbd5537455fd7beb55e281c0cb969fb262fcc274b72dbb85149f439de5a15a2",
+       "n_tokens": 128,
+       "scores": {
+        "Human-written": 0.23186282813549042,
+        "AI-generated": 0.7681371569633484
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001B",
+     "side": "new",
+     "sha256": "08c54e3b923e3a4b2d7773bed6ccd0e65781c5c5eae6e8914db0aae35659713b",
+     "n_tokens_full": 147,
+     "segments": [
+      {
+       "start": 0,
+       "end": 632,
+       "sha256": "08c54e3b923e3a4b2d7773bed6ccd0e65781c5c5eae6e8914db0aae35659713b",
+       "n_tokens": 149,
+       "scores": {
+        "Human-written": 0.4856182336807251,
+        "AI-generated": 0.5143817067146301
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001C",
+     "side": "new",
+     "sha256": "5d0f1c4c002454dd5336d45280b2e5954a2d19e1555d672ed47af90cc18a65f8",
+     "n_tokens_full": 141,
+     "segments": [
+      {
+       "start": 0,
+       "end": 617,
+       "sha256": "5d0f1c4c002454dd5336d45280b2e5954a2d19e1555d672ed47af90cc18a65f8",
+       "n_tokens": 143,
+       "scores": {
+        "Human-written": 0.6809779405593872,
+        "AI-generated": 0.3190220296382904
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    },
+    {
+     "id": "7B2E001D",
+     "side": "new",
+     "sha256": "ee5770a8287cc9116e9ee9962ebbeab6b28510881f0b094f5641619dcd1a9709",
+     "n_tokens_full": 152,
+     "segments": [
+      {
+       "start": 0,
+       "end": 624,
+       "sha256": "ee5770a8287cc9116e9ee9962ebbeab6b28510881f0b094f5641619dcd1a9709",
+       "n_tokens": 154,
+       "scores": {
+        "Human-written": 0.5460529327392578,
+        "AI-generated": 0.4539470672607422
+       },
+       "truncated": false
+      }
+     ],
+     "truncated": false,
+     "short": false
+    }
+   ]
+  }
+ },
+ "status": "complete"
+}
