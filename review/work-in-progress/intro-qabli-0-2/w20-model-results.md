@@ -1,0 +1,1 @@
+Archive SHA256 604ff7a9b519c1a13475086ac27f3a342d2e820177b9b776c0ba54557f849151. 42/42 text versions in each pinned model, exact hashes, no truncation. 10 Farras and 11 AraBERT long flagged candidates, hence not style final. AGENTS main 8eeea44e design requirement for unboxed editable tree diagrams, final formatting only. No main Word change.
