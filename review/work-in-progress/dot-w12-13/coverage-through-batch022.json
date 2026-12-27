@@ -1,0 +1,45 @@
+{
+  "status": "Complete anchor-level audit; no Word or main changed; not final; unresolved scientific holds retained",
+  "base_ref": "24ddc77283e4e9fb61452c70d81b8b57dfa5c4b2",
+  "coverage": {
+    "12": {
+      "target": 517,
+      "found": 517,
+      "missing": [],
+      "counts": {
+        "reviewed_heading": 45,
+        "protected_claim": 1,
+        "reviewed_local": 305,
+        "hold_gap": 67,
+        "hold_dependency": 35,
+        "hold_material": 44,
+        "local rewrite": 12,
+        "hold": 3,
+        "heading": 4,
+        "hold dependency": 1
+      }
+    },
+    "13": {
+      "target": 118,
+      "found": 118,
+      "missing": [],
+      "counts": {
+        "reviewed_heading": 17,
+        "protected_claim": 1,
+        "hold_gap": 25,
+        "hold_dep": 1,
+        "reviewed_local": 39,
+        "hold_material": 5,
+        "hold_dependency": 30
+      }
+    }
+  },
+  "last_checkpoint": "cc3ad6a91052d0482bc19fa0a1cbb6939e14dde4",
+  "scope_specific_findings": [
+    "W12 global numerical identity of prime matter remains unestablished: primitive numerical difference not refuted solely by contradiction or absence of an extra individuator; formal distinction between common predicate and identity.",
+    "W13 original categorical title preserved. Steps 33 and 34 introduce unproved assumptions of firstness at every stage and identity over all stages; per-stage uniqueness does not entail trans-stage identity.",
+    "W13 complete negation of efficient causality does not follow solely from the impossibility of actuality alone as complete ground of receptivity or a strict same-respect dependence cycle.",
+    "Atomism critique requires verified commitments and genuine inference regarding spatial extension, occupying a location, potential divisibility and individuation; distinguish mathematical countervaluation from reality.",
+    "No direct Word application or final Lean/local detector verification; holds outside manuscript rather than deferred-proof prose."
+  ]
+}
