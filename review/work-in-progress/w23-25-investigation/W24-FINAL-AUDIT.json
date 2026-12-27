@@ -1,0 +1,34 @@
+{
+ "candidate_sha256": "88590eb5a344751d678b29570f7163df657016ed681cbfaabb6c0fb1ccae3782",
+ "base_sha256": "7a283dd2a3182342c1f9ded30f97a9d14ca5ce112cd966045d17e5f2d2df4018",
+ "original_scope": 148,
+ "reviewed_scope": 151,
+ "broad_scope": 160,
+ "shared_W25_W26_preserved": 9,
+ "main_scope": 151,
+ "local_edited_body": 85,
+ "restored_author_headings": 2,
+ "held_body_anchors": 38,
+ "held_subset_native_repaired_or_quarantined": 7,
+ "unchanged_nonheld_including_9_shared": 35,
+ "native_textual_changes": 94,
+ "footnote_native_repaired": 175,
+ "all_outside_text_exact": true,
+ "models": {
+  "farras": {
+   "versions": 172,
+   "final_unique_texts": 161,
+   "untruncated": true,
+   "candidate_local_median_ai": 0.997441291809082,
+   "candidate_local_max_ai": 0.9998970031738281
+  },
+  "arabert": {
+   "versions": 172,
+   "final_unique_texts": 161,
+   "untruncated": true,
+   "candidate_local_median_ai": 0.7747782468795776,
+   "candidate_local_max_ai": 0.9908801317214966
+  }
+ },
+ "status": "local scope applied, 38 W20/related logical proof holds, not final publication"
+}
