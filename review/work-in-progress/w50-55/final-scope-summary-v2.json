@@ -1,0 +1,339 @@
+{
+  "source_sha": "326899c9f7ae7e29626873a8daceaca2f9f4600cb5141f373e23a992204ffd02",
+  "base_sha": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+  "scope": "W50–55, 213 unique paragraphs; W55 is last W in actual body",
+  "counts": {
+    "local_candidate": 110,
+    "protected": 46,
+    "structural_candidate": 44,
+    "substantive_hold": 13
+  },
+  "scope_note": "all 65 native religion signal paragraphs remain untouched; 44 local structural candidates are not accepted as broad thesis proof",
+  "v2_native_model_coverage": {
+    "native_pilot_sha": "0f7553531d939d6d3a0169f64d9db12ed8bc2a5b4d8cd9af0529254846b498b8",
+    "model_report_sha": "8abbbbfab535bfa7f534458c8b2e2bf268555fbb7f439ae03b75a9d0dce88a8a",
+    "models": {
+      "farras": {
+        "rows": 220,
+        "new": 110,
+        "no_truncation": true,
+        "hash_mismatches": 0,
+        "old_median": 0.569781631231308,
+        "old_above_half": 56,
+        "new_median": 0.9995145797729492,
+        "new_above_half": 93
+      },
+      "arabert": {
+        "rows": 220,
+        "new": 110,
+        "no_truncation": true,
+        "hash_mismatches": 0,
+        "old_median": 0.09459282085299492,
+        "old_above_half": 2,
+        "new_median": 0.9315540790557861,
+        "new_above_half": 108
+      }
+    },
+    "note": "independent second-form diagnostics only, no authorship or quality approval"
+  },
+  "native_rail": {
+    "source_sha": "0f7553531d939d6d3a0169f64d9db12ed8bc2a5b4d8cd9af0529254846b498b8",
+    "pilot_sha": "311348501bf1617fac2f92786c6ff3d8b27d6105d3d77658e4b3b478278434f0",
+    "inverse_xml_byte_exact": true,
+    "all_other_parts_exact": true,
+    "text_and_anchor_sequence_exact": true,
+    "status": "Fitch XML structure repaired; neither Word nor PDF visual geometry available here, NOT RELEASE",
+    "rows": [
+      {
+        "scope": "W50 proof 3-5",
+        "anchors": [
+          "49365852",
+          "3C0FEDF5",
+          "2DC363C5"
+        ],
+        "before_sha": "46456161d1bb7cdbcbd498e6b50cc55feb1918bfe2058d2a7c187208f403873f",
+        "after_sha": "ab8246a3a367d349fb6193648e1a3852e3e0f47683668090266495e900708c2d"
+      },
+      {
+        "scope": "W53 proof 2-9",
+        "anchors": [
+          "408F2DF0",
+          "187561A4",
+          "4781E0C3",
+          "63EBAF34",
+          "6927FAA8",
+          "05F4DF4A",
+          "57BFEFB1",
+          "70C37CE7"
+        ],
+        "before_sha": "3efa57c26874c83e8cd0a234c3dc48edd3e6b1f2366960941fc6c21a4aba358d",
+        "after_sha": "d889674e624e3e8466e23ba5055ce9572302d7fa577f3d9afb4906f456c9f2f1"
+      },
+      {
+        "scope": "W54 proof 3-6",
+        "anchors": [
+          "4E33A42F",
+          "235753B1",
+          "02EDF431",
+          "180CD856"
+        ],
+        "before_sha": "8d0ecbb4867628198bb1d603a00b043499f152207504f5efd5ce71ed1ec67b6e",
+        "after_sha": "ea3928313590f6ede41389b1514bd1a7b8e71335e42331df96e00a2e43702832"
+      }
+    ]
+  },
+  "title": {
+    "old_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+    "candidate_sha256": "e81457e22db09d3038ac81a9ce7b297beec3ab73de3792aada58491fbceba15f",
+    "changed": 1,
+    "anchors": [
+      "0983184C"
+    ],
+    "inverse_document_xml_byte_exact": true,
+    "all_other_parts_exact": true,
+    "candidate_status": "NOT RELEASE: isolated local edits; held original paragraphs untouched"
+  },
+  "formal_results": {
+    "W50W51": 6,
+    "ReligionProofAudit": 5,
+    "CentersAudit": 8,
+    "BodySoulAudit": 7,
+    "all_zero_axioms": true
+  },
+  "new_drafts": {
+    "body_soul": "7a6f85077a3731270d6e570ee13bc87b27061070",
+    "comparative": "a2a1c384ec7b8111a6ca907d8f8b8204d130a3d3",
+    "supplement": "ce43a8160c9948077ca5736e9d7a730f5d2f9ba4",
+    "second_preludes_after_Kant": "56f02fd07e7911de3d7163c7de78461fc34bf875"
+  },
+  "release_status": "NOT RELEASE: exact scoped text, native anchors, footnotes, rail structure, logical skeletons verified to documented extent. Visual Word/PDF unsupported here; style scores high and dependencies on earlier W17, W46–48 and W52 still require final integrated review.",
+  "existing_v3_manual_review": {
+    "old_sha256": "98c1c365854b3c44048243a486b427f5f4197007f3d40b0dd17f3798ba6d89fc",
+    "candidate_sha256": "341a0019cb49e33dd998aa6940039fdc7fe543ce0cad6857a3174121ab77f84c",
+    "changed": 3,
+    "anchors": [
+      "6C4E0241",
+      "6C4E0242",
+      "445C56E6"
+    ],
+    "inverse_document_xml_byte_exact": true,
+    "all_other_parts_exact": true,
+    "candidate_status": "NOT RELEASE: isolated local edits; held original paragraphs untouched"
+  },
+  "manual_long_review": {
+    "count": 14,
+    "revised": 3,
+    "preserved": 11,
+    "ledger": "fa9ee725"
+  },
+  "new_native_all": {
+    "base_sha": "311348501bf1617fac2f92786c6ff3d8b27d6105d3d77658e4b3b478278434f0",
+    "candidate_sha": "98c1c365854b3c44048243a486b427f5f4197007f3d40b0dd17f3798ba6d89fc",
+    "native_insertions": 184,
+    "new_native_footnotes": 8,
+    "fitch": [
+      {
+        "wasl": "الوصل ٥٦",
+        "ids": [
+          "B0560019"
+        ],
+        "depth": [
+          1
+        ],
+        "assumption": [
+          true
+        ]
+      },
+      {
+        "wasl": "الوصل ٥٦",
+        "ids": [
+          "B056001E",
+          "B056001F"
+        ],
+        "depth": [
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          false
+        ]
+      },
+      {
+        "wasl": "الوصل ٥٦",
+        "ids": [
+          "B0560025",
+          "B0560026",
+          "B0560027",
+          "B0560028"
+        ],
+        "depth": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "assumption": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "wasl": "الوصل ٥٦",
+        "ids": [
+          "B056002C",
+          "B056002D"
+        ],
+        "depth": [
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          false
+        ]
+      },
+      {
+        "wasl": "الوصل ٥٧",
+        "ids": [
+          "B056004A",
+          "B056004B",
+          "B056004C",
+          "B056004D",
+          "B056004E",
+          "B056004F"
+        ],
+        "depth": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "assumption": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "wasl": "إشارة-1",
+        "ids": [
+          "B0580015",
+          "B0580016",
+          "B0580017"
+        ],
+        "depth": [
+          1,
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "wasl": "إشارة-2",
+        "ids": [
+          "B0580029"
+        ],
+        "depth": [
+          1
+        ],
+        "assumption": [
+          true
+        ]
+      },
+      {
+        "wasl": "إشارة-2",
+        "ids": [
+          "B058002B",
+          "B058002C",
+          "B058002D"
+        ],
+        "depth": [
+          1,
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "wasl": "إشارة-3",
+        "ids": [
+          "B0580041",
+          "B0580042"
+        ],
+        "depth": [
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          true
+        ]
+      },
+      {
+        "wasl": "إشارة-4",
+        "ids": [
+          "B0580054",
+          "B0580055",
+          "B0580056"
+        ],
+        "depth": [
+          1,
+          1,
+          1
+        ],
+        "assumption": [
+          true,
+          false,
+          true
+        ]
+      }
+    ],
+    "inverse_document_and_footnotes_xml_exact": true,
+    "all_other_package_parts_exact": true,
+    "visible_text_verified": true,
+    "status": "isolated draft; Word visual inspection & model diagnostics pending; does not claim absolute soul denial"
+  },
+  "new_w56_w57_models": {
+    "models": {
+      "farras": {
+        "n": 95,
+        "no_truncation": true,
+        "exact_hashes": true,
+        "median": 0.9982341527938843,
+        "above_half": 83
+      },
+      "arabert": {
+        "n": 95,
+        "no_truncation": true,
+        "exact_hashes": true,
+        "median": 0.9055696725845337,
+        "above_half": 80
+      }
+    },
+    "excluded_one_nonArabic_note": [
+      "B057F003"
+    ],
+    "exact_native_text_hashes_all_96": true,
+    "model_report_sha": "5847f3cd72182bfd3ff5fe082064d9df3b4fccbe87de9589b5f86f26685eee94",
+    "status": "diagnostics only; no visual approval or global claim"
+  },
+  "external_witness_commit": "20bf83b7735e560a8d90c2e189d7342e174d541b",
+  "current_final_pilot_sha": "341a0019cb49e33dd998aa6940039fdc7fe543ce0cad6857a3174121ab77f84c",
+  "new_scope_holds": "New W56/W57 and comparative signal are actual drafts; absolute ontological soul denial remains held; existing religion signal 65 untouched and substantive 13+structural 44 held. No global approval. 184 new paragraphs and 8 new notes, title separately authored."
+}
