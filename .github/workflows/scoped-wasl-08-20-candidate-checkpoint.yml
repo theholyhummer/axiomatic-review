@@ -15,10 +15,10 @@ jobs:
           ref: review/wasl-08-20-dot-20261226-0123
           sparse-checkout: |
             /review/wasl-08-20-dot-20261226/checkpoint/apply_portable_regions_v8_reorder_guard.py
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r20-NOT-FINAL.docx
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate3219-r21-delta.json.gz
             /review/wasl-08-20-dot-20261226/checkpoint/candidate3219-r21-NOT-FINAL.docx
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate3219-r21-github-verification.json
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r22-delta.json.gz
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r22-NOT-FINAL.docx
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r22-github-verification.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -30,17 +30,17 @@ jobs:
           pip install lxml==6.1.1
           git fetch --depth=1 origin main
           test "$(git rev-parse FETCH_HEAD)" = 52d2fb13a1b23bb46f239b0f53c070d756d5c93a
-          test "$(sha256sum "$base/candidate3215-r20-NOT-FINAL.docx" | cut -d' ' -f1)" = b17115f9de39d2d02e7b220984f03a099d35ac78934a61fabe1a33717159dba9
-          test "$(sha256sum "$base/candidate3219-r21-delta.json.gz" | cut -d' ' -f1)" = 2d5038eb473cfe9c9d32a1bc5ee031d594e53b0a413d1b496b3c7b869c391536
-          gzip -dc "$base/candidate3219-r21-delta.json.gz" > /tmp/delta.json
-          python "$base/apply_portable_regions_v8_reorder_guard.py" "$base/candidate3215-r20-NOT-FINAL.docx" /tmp/delta.json "$base/candidate3219-r21-NOT-FINAL.docx" "$base/candidate3219-r21-github-verification.json"
           test "$(sha256sum "$base/candidate3219-r21-NOT-FINAL.docx" | cut -d' ' -f1)" = 3bf7815cfbcba94732cb990d8537c5da18232c58f16796625bc55bd674d96b37
+          test "$(sha256sum "$base/candidate3215-r22-delta.json.gz" | cut -d' ' -f1)" = 31573cb8ca8ab1b7e1f78d384c47501e7bd9418b6f0376487765b2e3e8770863
+          gzip -dc "$base/candidate3215-r22-delta.json.gz" > /tmp/delta.json
+          python "$base/apply_portable_regions_v8_reorder_guard.py" "$base/candidate3219-r21-NOT-FINAL.docx" /tmp/delta.json "$base/candidate3215-r22-NOT-FINAL.docx" "$base/candidate3215-r22-github-verification.json"
+          test "$(sha256sum "$base/candidate3215-r22-NOT-FINAL.docx" | cut -d' ' -f1)" = f30c755e2e138a12f5e2c0d28573ef59aa88eeb6957e0f0227bdadde24e717d6
       - name: Store actual candidate only on independent scoped branch
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate3219-r21-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate3219-r21-github-verification.json
-          git commit -m "Checkpoint candidate3219-r21-NOT-FINAL actual scoped Word (not final)"
+          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r22-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate3215-r22-github-verification.json
+          git commit -m "Checkpoint candidate3215-r22-NOT-FINAL actual scoped Word (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
