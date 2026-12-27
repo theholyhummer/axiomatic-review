@@ -1,0 +1,27 @@
+{
+ "candidate_sha256": "11870f5deb04045e557fc0d755cf37e7fcd5e88a65f2185799a2d3db2ecc9a4b",
+ "base_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+ "body_ids": 766,
+ "body_versions": 1387,
+ "models": [
+  {
+   "model": "farras",
+   "pinned_revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+   "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+   "actual_native_body_versions_exact": 1387,
+   "actual_native_footnotes_exact": 7,
+   "no_truncation": true
+  },
+  {
+   "model": "arabert",
+   "pinned_revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+   "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+   "actual_native_body_versions_exact": 1387,
+   "actual_native_footnotes_exact": 7,
+   "no_truncation": true
+  }
+ ],
+ "raw_diagnostic_sha256": "e2b31106ae2000c7c7735a25f7836eb1032fc840c53e067f7c1863f5c5921d00",
+ "fitch_structural_audit": "zero explicit hypothesis marker mismatch; 10 implicit openings assigned roles",
+ "status": "actual native text and structural checks complete; visual render and full philosophical/formal verification pending"
+}
