@@ -1,0 +1,23 @@
+{
+ "native_docx_sha256": "7fb08d7add190ed046631bcded17b31e88fcd8f2351d0e09652ca7a28e5ded22",
+ "base_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+ "body_ids": 766,
+ "body_versions_per_model": 1387,
+ "models": [
+  {
+   "model": "farras",
+   "body_versions_exact_reused": 1387,
+   "native_footnotes_exact": 7,
+   "zero_truncation": true
+  },
+  {
+   "model": "arabert",
+   "body_versions_exact_reused": 1387,
+   "native_footnotes_exact": 7,
+   "zero_truncation": true
+  }
+ ],
+ "native_note_text_sha_exact": 7,
+ "raw_prior_sha256": "e2b31106ae2000c7c7735a25f7836eb1032fc840c53e067f7c1863f5c5921d00",
+ "status": "all actual body paragraphs and footnotes exactly match local raw diagnostic hashes; Fitch audit flags and layout validation pending"
+}
