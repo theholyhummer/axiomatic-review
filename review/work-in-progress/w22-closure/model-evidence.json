@@ -1,0 +1,46 @@
+{
+ "candidate_sha256": "12a3b328631667685a35a3152e7e7713f61a42cc4e92964224644a3006abdedf",
+ "model_evidence": {
+  "farras": {
+   "versions": 604,
+   "actual_visible": 588,
+   "all_hashes_match": true,
+   "untruncated": true,
+   "median_actual": 0.9987477362155914,
+   "median_candidate_local": 0.9989713430404663,
+   "median_original_protected": 0.994773805141449,
+   "median_held_original_broad": 0.9515304565429688,
+   "windows_actual": 588,
+   "raw_chunks_sha256": {
+    "model-output-00.json": "0c9ae3e414861b095104531a2b29ca1d6ee2345ef4a4cf5aab2d640f12989c44",
+    "model-output-01.json": "18f2f06bb123f179236df662f27e3631db09d0d2a2889fd0a4c403b5512a13f5",
+    "model-output-02.json": "f9e5e52f705d30d03f36d4693ad314a10382390d1483d682b9913b9d43fadd6d",
+    "model-output-03.json": "c81955810081906843cece95f2ff36b23919a598f8bf708d5c74f002e8f93be6",
+    "model-output-04.json": "8456ed2a2c1f599aea90ccd9270a6cbb4defc673387f79d8119fe756852ad028",
+    "model-output-05.json": "048d299c212efb849f8a953d44247c435e2d4111c75b478760e7af091640ad34",
+    "model-output-06.json": "3e37b7c3095d84623eab68d197f58e3b8fc3e15b3f0056f551e63e62fc86723b"
+   }
+  },
+  "arabert": {
+   "versions": 604,
+   "actual_visible": 588,
+   "all_hashes_match": true,
+   "untruncated": true,
+   "median_actual": 0.8781217634677887,
+   "median_candidate_local": 0.86765056848526,
+   "median_original_protected": 0.9656243324279785,
+   "median_held_original_broad": 0.810642659664154,
+   "windows_actual": 588,
+   "raw_chunks_sha256": {
+    "model-output-00.json": "0c9ae3e414861b095104531a2b29ca1d6ee2345ef4a4cf5aab2d640f12989c44",
+    "model-output-01.json": "18f2f06bb123f179236df662f27e3631db09d0d2a2889fd0a4c403b5512a13f5",
+    "model-output-02.json": "f9e5e52f705d30d03f36d4693ad314a10382390d1483d682b9913b9d43fadd6d",
+    "model-output-03.json": "c81955810081906843cece95f2ff36b23919a598f8bf708d5c74f002e8f93be6",
+    "model-output-04.json": "8456ed2a2c1f599aea90ccd9270a6cbb4defc673387f79d8119fe756852ad028",
+    "model-output-05.json": "048d299c212efb849f8a953d44247c435e2d4111c75b478760e7af091640ad34",
+    "model-output-06.json": "3e37b7c3095d84623eab68d197f58e3b8fc3e15b3f0056f551e63e62fc86723b"
+   }
+  }
+ },
+ "note": "diagnostic only; not evidence of authorship, semantic correctness or approval; held rows tested only for coverage and no acceptance"
+}
