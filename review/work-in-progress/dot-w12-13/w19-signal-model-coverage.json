@@ -1,0 +1,87 @@
+{
+  "native_pilot_sha": "4ec349089ddf92148ee095fcf95743c1577f01d4a2b854329dd23abe4c3fc5d9",
+  "model_report_sha": "9eaeddbab1facf655384f73f40acc825b294d61cb3ef969cd69bc79687f3c00c",
+  "models": {
+    "farras": {
+      "rows": 4,
+      "new": 2,
+      "no_truncation": true,
+      "hash_mismatches": 0,
+      "scores": [
+        {
+          "id": "7BC71CF0",
+          "side": "old",
+          "scores": {
+            "human": 0.06537653505802155,
+            "ai": 0.9346234202384949
+          }
+        },
+        {
+          "id": "7BC71CF0",
+          "side": "new",
+          "scores": {
+            "human": 0.9962098598480225,
+            "ai": 0.0037901466712355614
+          }
+        },
+        {
+          "id": "63E6A4BA",
+          "side": "old",
+          "scores": {
+            "human": 0.9941328167915344,
+            "ai": 0.005867181811481714
+          }
+        },
+        {
+          "id": "63E6A4BA",
+          "side": "new",
+          "scores": {
+            "human": 0.0722726508975029,
+            "ai": 0.9277273416519165
+          }
+        }
+      ]
+    },
+    "arabert": {
+      "rows": 4,
+      "new": 2,
+      "no_truncation": true,
+      "hash_mismatches": 0,
+      "scores": [
+        {
+          "id": "7BC71CF0",
+          "side": "old",
+          "scores": {
+            "Human-written": 0.17573370039463043,
+            "AI-generated": 0.8242663145065308
+          }
+        },
+        {
+          "id": "7BC71CF0",
+          "side": "new",
+          "scores": {
+            "Human-written": 0.12348050624132156,
+            "AI-generated": 0.876519501209259
+          }
+        },
+        {
+          "id": "63E6A4BA",
+          "side": "old",
+          "scores": {
+            "Human-written": 0.19995227456092834,
+            "AI-generated": 0.800047755241394
+          }
+        },
+        {
+          "id": "63E6A4BA",
+          "side": "new",
+          "scores": {
+            "Human-written": 0.18005535006523132,
+            "AI-generated": 0.8199446797370911
+          }
+        }
+      ]
+    }
+  },
+  "note": "diagnostics only; no authorship judgment"
+}
