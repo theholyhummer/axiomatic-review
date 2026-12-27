@@ -1,0 +1,240 @@
+{
+  "status": "exact scoped logical plan; no physical native rail claimed; compound paragraph branches require separate Word numbered rows before application",
+  "source": "contradictions-kant-proof-second.json",
+  "source_sha": "7a283dd2a3182342c1f9ded30f97a9d14ca5ce112cd966045d17e5f2d2df4018",
+  "sections": [
+    {
+      "section": "I",
+      "outer": [
+        1,
+        9
+      ],
+      "subproofs": [
+        {
+          "open": 1,
+          "close": 4,
+          "premise": "universal identity of appearance and actuality",
+          "witness": 3,
+          "discharge_output": 4,
+          "rule": "reductio"
+        },
+        {
+          "open": 5,
+          "close": 5,
+          "premise": "identity of appearance and truth, distinct assumption",
+          "discharge_output": 5,
+          "rule": "reductio; split clauses into opening and discharge native rows"
+        }
+      ],
+      "outside": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "notes": "5 may not inherit assumption discharged at 4; 4 conclusion and 5 conclusion may be cited outside."
+    },
+    {
+      "section": "II",
+      "outer": [
+        1,
+        8
+      ],
+      "subproofs": [
+        {
+          "open": 2,
+          "close": 2,
+          "premise": "same predicate and respect",
+          "rule": "first case; split clause"
+        },
+        {
+          "open": 3,
+          "close": 3,
+          "premise": "distinct respect",
+          "rule": "second case; split clause"
+        },
+        {
+          "open": 4,
+          "close": 4,
+          "premise": "common condition q",
+          "rule": "two nested cases q / not q; each native paragraph separate, merge after"
+        }
+      ],
+      "outside": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "section": "III",
+      "outer": [
+        1,
+        9
+      ],
+      "subproofs": [
+        {
+          "open": 1,
+          "close": 2,
+          "premise": "all rational inference necessitates contradictory truths in same respect",
+          "rule": "reductio"
+        },
+        {
+          "open": 5,
+          "close": 5,
+          "premise": "universal generalization from a particular antinomy",
+          "rule": "counterinstance h→h; split native witness and conclusion"
+        },
+        {
+          "open": 7,
+          "close": 7,
+          "premise": "claim of incapacity alleged as binding",
+          "rule": "case split two alternatives; split clauses"
+        }
+      ],
+      "outside": [
+        3,
+        4,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "section": "IV",
+      "outer": [
+        1,
+        14
+      ],
+      "subproofs": [
+        {
+          "open": 1,
+          "close": 3,
+          "premise": "denial of all reductio dependence on dichotomy",
+          "rule": "reductio on determinacy only, not unrestricted validity of all purported reductio"
+        },
+        {
+          "open": 5,
+          "close": 5,
+          "premise": "b and neg q",
+          "rule": "reductio if contradiction; split actual witness and entailment"
+        },
+        {
+          "open": 6,
+          "close": 6,
+          "premise": "possible b and neg q",
+          "rule": "counterinstance; no access to discharged 5 premise"
+        },
+        {
+          "open": 7,
+          "close": 8,
+          "premise": "multiway partition exhaustive / not exhaustive",
+          "rule": "two cases split; 8 follows second case only after discharge"
+        },
+        {
+          "open": 9,
+          "close": 10,
+          "premise": "third instance outside q and neg q",
+          "rule": "dichotomy q / not q; split branches"
+        }
+      ],
+      "outside": [
+        4,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "section": "V",
+      "outer": [
+        1,
+        8
+      ],
+      "subproofs": [
+        {
+          "open": 3,
+          "close": 4,
+          "premise": "regularity of all A with hypothetical principle outside A",
+          "rule": "witness falsifies claimed entailment, does not establish actual external principle"
+        },
+        {
+          "open": 5,
+          "close": 5,
+          "premise": "expanded target B within domain",
+          "rule": "separate case; split"
+        },
+        {
+          "open": 6,
+          "close": 6,
+          "premise": "principle belongs to A",
+          "rule": "universal instantiation; separate case"
+        }
+      ],
+      "outside": [
+        1,
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "section": "VI",
+      "outer": [
+        1,
+        11
+      ],
+      "subproofs": [
+        {
+          "open": 3,
+          "close": 4,
+          "premise": "opposing strict rank requirements for practice and validity",
+          "rule": "reductio by transitivity and irreflexivity"
+        },
+        {
+          "open": 5,
+          "close": 5,
+          "premise": "validity persists absent particular practice",
+          "rule": "separate witness; split"
+        },
+        {
+          "open": 7,
+          "close": 7,
+          "premise": "denial of validity plus practice qua valid",
+          "rule": "reductio; split"
+        },
+        {
+          "open": 10,
+          "close": 10,
+          "premise": "genesis means reciprocal strict prior rank",
+          "rule": "reductio by established 4 outside assumption"
+        }
+      ],
+      "outside": [
+        1,
+        2,
+        6,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "section": "VII",
+      "outer": [
+        "أ",
+        "د"
+      ],
+      "subproofs": [],
+      "outside": [
+        "أ",
+        "ب",
+        "ج",
+        "د"
+      ],
+      "notes": "applications and appendices outside original proof boxes. No new external book premises."
+    }
+  ]
+}
