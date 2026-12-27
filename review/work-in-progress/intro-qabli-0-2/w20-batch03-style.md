@@ -1,0 +1,1 @@
+SHA256 2494347376ebe9534c4df37e7dca17febdbb668e852881520eb6748088f83f6b. Third independent prose edits of 13 flagged paragraphs among existing 21 native edits (not 13 additional unique anchors), base a7ed6ac to 93be4e32ddf214efe1aa5e74517c4a76157df9f42d9a1626a116f45c75924e41, exact inverse and ZIP parts. Model rerun queued. No main Word change.
