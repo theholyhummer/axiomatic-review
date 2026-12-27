@@ -64,6 +64,25 @@ for group,nums in [('Koons',[1,2]),('Koons',[4,5]),('Ibn',[1,2]),('Ibn',[4,5])]:
  ps=[newsteps[(group,n)] for n in nums];ids=[p.get(P) for p in ps];t=C.make_grid(body,ps,{k:1 for k in ids},{ids[0]},width);C.prop(t.find(W+'tblPr'),'tblCaption',val=f'W17_inner_{group}_{nums[0]}')
  for p in ps:inserted.remove(p)
  inserted.append(t);tables.append({'group':group,'numbers':nums,'anchors':ids})
+# For Word/LibreOffice interoperability, own inserted W17 note IDs are
+# normalized to monotonic reference order. All pre-existing BASE note IDs
+# (<=80) are preserved. Original 9 doctrine note identities by paraId and
+# text remain, their numeric internal references are remapped reversibly.
+own_ids={str(i) for i in range(81,96)}
+refs=[q for q in r.iter(W+'footnoteReference') if q.get(I) in own_ids]
+assert len(refs)==15 and len({q.get(I) for q in refs})==15
+remap={q.get(I):str(81+j) for j,q in enumerate(refs)}
+reverse={v:k for k,v in remap.items()}; assert len(reverse)==15
+original_new_ids={str(x['note_id']) for x in note_map}
+own_nodes=[n for n in fn if n.get(I) in own_ids]
+assert len(own_nodes)==15
+for q in refs:q.set(I,remap[q.get(I)])
+for q in own_nodes:q.set(I,remap[q.get(I)])
+# Own entries were appended after all base notes; replace same block
+# in body-order. Restore old numeric order before inverse check.
+for q in own_nodes:fn.remove(q)
+for q in sorted(own_nodes,key=lambda n:int(n.get(I))):fn.append(q)
+for q in note_map:q['note_id']=int(remap[str(q['note_id'])])
 def xml(n):return E.tostring(n,encoding='UTF-8',xml_declaration=True,standalone=True)
 with ZipFile(out,'w') as zo:
  for zi in z.infolist():zo.writestr(copy.deepcopy(zi),xml(r) if zi.filename==DOC else xml(fn) if zi.filename==FN else z.read(zi.filename))
@@ -73,9 +92,16 @@ with ZipFile(out) as zo:
 # Reversible no deletion of old content, all outside exact.
 for elem in inserted:elem.getparent().remove(elem)
 for p,old,e in changes:p.getparent().replace(p,old)
+for q in r.iter(W+'footnoteReference'):
+ if q.get(I) in reverse:q.set(I,reverse[q.get(I)])
+for q in list(fn):
+ if q.get(I) in reverse:q.set(I,reverse[q.get(I)])
 for n in list(fn):
- if int(n.get(I)) in {x['note_id'] for x in note_map}:fn.remove(n)
+ if n.get(I) in original_new_ids:fn.remove(n)
+remaining_own=[n for n in fn if n.get(I) in own_ids]
+for q in remaining_own:fn.remove(q)
+for q in sorted(remaining_own,key=lambda n:int(n.get(I))):fn.append(q)
 assert canon(body)==oldbody
 assert canon(fn)==oldfn
-report={'base_sha256':sha(src.read_bytes()),'candidate_sha256':sha(out.read_bytes()),'replacements':[e for _,_,e in changes],'insertions':newlist,'new_notes':note_map,'tables':tables,'inverse_body_canonical_exact':True,'inverse_footnotes_canonical_exact':True,'other_zip_parts_byte_exact':True}
+report={'base_sha256':sha(src.read_bytes()),'candidate_sha256':sha(out.read_bytes()),'replacements':[e for _,_,e in changes],'insertions':newlist,'new_notes':note_map,'own_note_id_remap':remap,'tables':tables,'inverse_body_canonical_exact':True,'inverse_footnotes_canonical_exact':True,'other_zip_parts_byte_exact':True}
 (D/'reconciliation-native.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(len(changes),len(newlist),len(note_map),len(tables),report['candidate_sha256'])
