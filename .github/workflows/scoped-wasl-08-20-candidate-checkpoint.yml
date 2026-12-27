@@ -31,7 +31,7 @@ jobs:
           git fetch --depth=1 origin main
           test "$(git rev-parse FETCH_HEAD)" = 8eeea44e4ddb8d15400b5ed2c1685ac48d1dec1f
           test "$(sha256sum "$base/candidate2945-r9-NOT-FINAL.docx" | cut -d' ' -f1)" = e07ccdf1f3a6578c0322d8db91b7f7227cfeb44ebddfc51dc4010286299617f4
-          test "$(sha256sum "$base/candidate3004-r10-delta.json.gz" | cut -d' ' -f1)" = eb4a8d64101958b172e964f569a2f511931d239ce54604a6a286a37dba858689
+          test "$(sha256sum "$base/candidate3004-r10-delta.json.gz" | cut -d' ' -f1)" = 72d9f12c4501c62c49488a2e64c51ca208e2f2558bd31b47741b3ed78a066407
           gzip -dc "$base/candidate3004-r10-delta.json.gz" > /tmp/r10-delta.json
           python "$base/apply_portable_regions_v8_reorder_guard.py" "$base/candidate2945-r9-NOT-FINAL.docx" /tmp/r10-delta.json "$base/candidate3004-r10-NOT-FINAL.docx" "$base/candidate3004-r10-github-verification.json"
           test "$(sha256sum "$base/candidate3004-r10-NOT-FINAL.docx" | cut -d' ' -f1)" = 126520d2bfb1604483939d28d848e89b95744d2ff7576755806ddafb75fa3136
