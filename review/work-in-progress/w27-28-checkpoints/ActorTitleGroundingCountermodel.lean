@@ -6,9 +6,9 @@ def height : Role → Nat
   | .actualEffect => 2
   | .agencyTitle => 3
 def StrictGround (cause effect : Role) : Prop := height cause < height effect
-theorem subject_grounds_acceptance : StrictGround .actorSubject .acceptance := by decide
-theorem acceptance_grounds_completion : StrictGround .acceptance .actualEffect := by decide
-theorem completion_grounds_title : StrictGround .actualEffect .agencyTitle := by decide
+theorem subject_grounds_acceptance : StrictGround .actorSubject .acceptance := by unfold StrictGround height; decide
+theorem acceptance_grounds_completion : StrictGround .acceptance .actualEffect := by unfold StrictGround height; decide
+theorem completion_grounds_title : StrictGround .actualEffect .agencyTitle := by unfold StrictGround height; decide
 theorem no_strict_cycle (x y : Role) : StrictGround x y → ¬ StrictGround y x := by
   intro h k
   exact Nat.lt_asymm h k
@@ -41,4 +41,14 @@ theorem dependent_acceptance : (∀ w, Ready w) ∧ Accept true ∧ ¬ Accept fa
 #print axioms dependent_acceptance
 end ActorTitleGroundingCountermodel
 
--- Not yet run after environment reset; no claim of Lean verification until output is captured.
+-- Lean 4.19.0 --trust=0 output:
+-- 'ActorTitleGroundingCountermodel.subject_grounds_acceptance' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.acceptance_grounds_completion' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.completion_grounds_title' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.no_strict_cycle' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.subject_not_title' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.accept_requires_subject' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.complete_requires_accept' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.title_requires_effect' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.ready_without_subject' does not depend on any axioms
+-- 'ActorTitleGroundingCountermodel.dependent_acceptance' does not depend on any axioms
