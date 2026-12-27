@@ -1,0 +1,53 @@
+{
+  "state": "C3 225 substantive +2 structural native replacements; one duplicate 46-row table removed after exact reference audit; two external adjacent reference anchors; old note 54 and four primary source notes; fully reversible XML only; native Fitch reconstruction/visual/model remain pending",
+  "source": "ilzamat-work/e4-group-isolated.docx",
+  "base_sha": "e3c22508c0e45c33d3371b00785a8dd81f1191f76830d8a0ddb7ca397abd029b",
+  "candidate": "ilzamat-work/c3-native-dedup-isolated.docx",
+  "candidate_sha": "df6adb6b9fc651e2b8c3a82b2143f0ea37942869332edebc1fee23174099c1b7",
+  "old_xml_sha": "70c790806f56e86b276d0ee031e7cee84a5ea8d4cc141739a3459d6759ad791c",
+  "new_xml_sha": "2886c33a13d0104de7acbcfd2d83b59f47135547cd6dc6a05606a76aec5653e0",
+  "old_footnotes_sha": "fb84861eca1e0b0df6ccb43afc4634e42b7363372f9b035cb298eaf7881080ee",
+  "new_footnotes_sha": "b9f208b6cc897ff88cc294edeccd5722dc8ed11f1880ee36efe7e21bee2caa1c",
+  "inverse_exact": true,
+  "all_other_parts_exact": true,
+  "fragment_old_sha": "1e8207c9d4282b1596f72717f83cc8fa0cedd1cb7b6e2eae55ecc2ed3286e526",
+  "fragment_new_sha": "f031563ff34f0546550c9b4f8a98907008a8d679b489c36ca631c7ac3735380b",
+  "full_report_sha256": "18faa38cfcd0e072e3152c39b6c20e87ff34cf033ae8edd0e987d6fa9631739d",
+  "compressed_b64_parts": 2,
+  "replacements": 227,
+  "external_replacements": 2,
+  "duplicate_table_removed_sha": "7992a53f7d391560eeb92b355fed70c3cecb6560d837cb9d9ccfb01f3ade93f7",
+  "duplicate_rows_removed": 46,
+  "new_source_notes": [
+    {
+      "id": 7501,
+      "anchor": "7B500001",
+      "body_anchor": "7758D625",
+      "text": "ابن تيمية، درء تعارض العقل والنقل، ج٨، ص٣٢٧ وص٣٢٨."
+    },
+    {
+      "id": 7502,
+      "anchor": "7B500002",
+      "body_anchor": "261C38C9",
+      "text": "ابن تيمية، درء تعارض العقل والنقل، ج٢، فصل دلالة السمع على أفعال الله تعالى."
+    },
+    {
+      "id": 7503,
+      "anchor": "7B500003",
+      "body_anchor": "31A9E0E9",
+      "text": "ابن تيمية، درء تعارض العقل والنقل، ج٨، ص٣٢٧ وص٣٢٨."
+    },
+    {
+      "id": 7504,
+      "anchor": "7B500004",
+      "body_anchor": "1918A5F2",
+      "text": "ابن تيمية، درء تعارض العقل والنقل، ج٣، ص٤٢١ وص٤٢٢."
+    }
+  ],
+  "old_note54_rebuilt": true,
+  "held": [
+    "full exact native Fitch scope audit after changed assumptions",
+    "models on all native replacements except prior exact 28",
+    "visual preview after geometry"
+  ]
+}
