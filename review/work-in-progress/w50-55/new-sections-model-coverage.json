@@ -1,0 +1,24 @@
+{
+  "models": {
+    "farras": {
+      "n": 95,
+      "no_truncation": true,
+      "exact_hashes": true,
+      "median": 0.9982341527938843,
+      "above_half": 83
+    },
+    "arabert": {
+      "n": 95,
+      "no_truncation": true,
+      "exact_hashes": true,
+      "median": 0.9055696725845337,
+      "above_half": 80
+    }
+  },
+  "excluded_one_nonArabic_note": [
+    "B057F003"
+  ],
+  "exact_native_text_hashes_all_96": true,
+  "model_report_sha": "5847f3cd72182bfd3ff5fe082064d9df3b4fccbe87de9589b5f86f26685eee94",
+  "status": "diagnostics only; no visual approval or global claim"
+}
