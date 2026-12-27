@@ -4,7 +4,7 @@
   "original_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
   "colleague_sha256": "5b9fcca276703ba6ecd2d15ee541a195eec1ff911a32b2b4da3dbcf4e284322f",
   "agents_blob": "1ed5dbf97970e01406550421a6fbfaf866a3ae52",
-  "agents_full_read": false,
+  "agents_full_read": true,
   "rows": [
     {
       "id": "4A7AC155",
@@ -72,8 +72,8 @@
       "original_sha256": "90cc31968018ae8ecc37cc62a4167daf6d3238e3b05373699596ece86c8b0ecc",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "م5 اختلاف الحكمين على موضوع واحد في عين جهة المقارنة يقتضي جهة امتياز في مادتهما (م٤). ويتناول هذا اللزوم ما به التمييز الحكمي؛ فلا يتعين من إثبات الفرق وحده ما به صدور أحد الحكمين في جهة الوجود.",
-      "audit": "1BB23040; logical distinction, not causal proof",
+      "proposed": "م5 إذا اختلف حكمان مخصوصان مع حفظ الموضوع وجهة المقارنة كان لتميزهما ما به امتياز أحدهما عن الآخر (القضية ٥، ١٧). ويقتصر مأخذ امتيازهما في هذا الحكم على جهة الفرق الحكمي؛ فإن جهة تمام الإسناد لا تستلزم إثبات علة فاعلة (التعريف ١٢ في العقل، ١٨).",
+      "audit": "1BB23040; 7C50B0D6; preserves contrast with causal ground",
       "stage": "proposed_not_model_checked"
     },
     {
@@ -142,8 +142,8 @@
       "original_sha256": "4988186bfad04fa94349a2ff9de85b10eb838f2835c86e37d9cc9ed59703fff0",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "م10 إمكان الظهور عدم امتناع الانتقال إلى فعل الظهور (الوصل ١٦، ٣٩). وثبوت الإمكان مع عدم حصول الفعل لا يخرج الممكن عن حد الإمكان؛ فلا يستخرج فعل الظهور من ثبوت هذا الصلوح وحده.",
-      "audit": "3420FF79; modal consistency; not an actuality source",
+      "proposed": "م10 إمكان الظهور عدم امتناع الانتقال إلى فعل الظهور (الوصل ١٦، ٣٩). والظهور التحصيلي خروج من قوة التلقي إلى فعل الثبوت (الوصل ١٦، ١٢٠). فقبل حصول الفعل يكون الصلوح حاصلا في المورد التحصيلي مع انتفاء فعل الظهور المقصود (تعريف ٤ للظهور التحصيلي في خاتمة الوصل ١٥).",
+      "audit": "3420FF79; 5C25293B; 60CD800E; actual modal distinction",
       "stage": "proposed_not_model_checked"
     },
     {
@@ -240,9 +240,9 @@
       "original_sha256": "bdd6d0d649b93b5a7ec504add9b771cc36d3af7ed04dfeb2e20dedf68cbd3cfe",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت1 الحكم تقرير ثبوت النسبة المعيّنة أو رفعها في جهة معيّنة (التعريف العام ٩، ٧).",
-      "audit": "retain candidate pending exact general definition 9 locator; shared definition scope",
-      "stage": "hold_not_approved"
+      "proposed": "ت1 الحكم: تقرير ثبوت نسبة معينة أو تقرير رفعها في جهة معينة (التعريف ٩، ٧).",
+      "audit": "419E8036",
+      "stage": "proposed_not_model_checked"
     },
     {
       "id": "6A63A426",
@@ -254,9 +254,9 @@
       "original_sha256": "181e9e63221329c6b04eda9c21045cf8ef4e857b2f2d5e61d74c3723fe32e48e",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت2 الظهور ثبوت طرف في رتبة الإدراك ثبوتًا أوليًّا (التعريف العام ١٠، ١٠)، صالحًا لورود التقرير عليه (الخطوة ٨).",
-      "audit": "retain candidate pending exact general definition 10 locator; shared definition scope",
-      "stage": "hold_not_approved"
+      "proposed": "ت2 الظهور: ثبوت طرف في رتبة الإدراك ثبوتا أوليا (التعريف ١٠، ١٠)، صالحا لورود الحكم عليه (٨).",
+      "audit": "0E8816D9;7912857A",
+      "stage": "proposed_not_model_checked"
     },
     {
       "id": "0B9D3CA5",
@@ -268,9 +268,9 @@
       "original_sha256": "df2b291e7f496a721d06a2c0929d7b423d4f729a926818d808972ed43f2cb930",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت3 الظهور التحصيليّ حصول طرف في رتبة الإدراك بعد قوّة تلقّي فعله في المدرك، على وجه يصلح معه الطرف لورود الحكم عليه (الوصل ١٥، التعريف ٤ للظهور التحصيليّ).",
-      "audit": "material/source hold: cited W15 ت4 at 6265FEC5 defines appearance generally, not acquisition; locate actual separate definition before adopting",
-      "stage": "hold_not_approved"
+      "proposed": "ت3 الظهور التحصيلي: حصول طرف في رتبة الإدراك بعد قوة التلقي بحيث يصير صالحا للحكم (الوصل ١٥، تعريف ٤ للظهور التحصيلي).",
+      "audit": "60CD800E; distinguish 6265FEC5 general",
+      "stage": "proposed_not_model_checked"
     },
     {
       "id": "2A2C3C91",
@@ -310,8 +310,8 @@
       "original_sha256": "f23d95a28f4db3194ba373f218d19a2dc90662ac44aed9a7d5bb81aca4ac6fe9",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت6 العقل محلّ فعل الإدراك من جهة حصول الطرف الذي يُتلقّى (الوصل ١٥، ت٢٤* وتعريف الظهور التحصيليّ ٤). ويُستعمل في الحكم من حيث إتيان التقرير (القضيّة ٢، ت٢؛ الخطوتان ٧ و١٢). ويُعرف في تمام مادّة الحكم ما عليه التقرير من جهة موضوعه (القضيّة ١، ٦)، وما به التقرير من جهة محموله (القضيّة نفسها، ٩). وقيام التقرير بهما معًا هو تركيبه الحكميّ (الخطوة ٢٠). ويتعيّن الامتياز بما ثبت من الفرق في المأخوذين (القضيّة ٥، ١٢). ففعل العقل مأخوذ هنا من جهات التلقّي والتمييز والتركيب والإسناد.",
-      "audit": "material hold: W15 ت24 0D4D65E3 establishes generic محل فعل الإدراك, not its identity with عقل in all functions; verify Q2 and exact source",
+      "proposed": "ت6 العقل محل فعل الإدراك من جهة حصول الطرف في الظهور التحصيلي (الوصل ١٥، ت٢٤*). ويقع الحكم باستعمال العقل في تقرير النسبة (القضية ٢، ٧) وفي تقرير رفعها (١٢). وتدخل في مادة التمام المعرفي وظائف التلقي والتوجه والتمييز والتركيب والإسناد بحسب تفصيل حدودها المحلية.",
+      "audit": "0D4D65E3 generic محل not identity; 07EF6BC5,1AF2BA67; HOLD first sentence would conflate generic substrate with intellect; latter requires W15 body proof",
       "stage": "hold_not_approved"
     },
     {
@@ -338,9 +338,9 @@
       "original_sha256": "28817562df997ae0acce727fb9d459a742462ed52f082bc7229e353a480f0dc1",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت8 الظهور الأدنى أقلّ حضور للطرف في رتبة الإدراك يصحّ به أن يكون طرفًا لتقرير ما، بحسب التعريف العام ١٠، ١٠، ونتيجة الوصل ١٦، ٩٥. فلا يتعيّن بمجرد هذا القدر تمام مضمون نسبة مخصوصة ولا إيقاع التقرير عليها.",
-      "audit": "hold exact: W16 95 73066D6D refers ت20, inspect actual definition before source grant",
-      "stage": "hold_not_approved"
+      "proposed": "ت8 الظهور الأدنى: أقل حصول إدراكي يصلح به الشيء طرفا لتقرير ما (الوصل ١٦، ٩٥).",
+      "audit": "73066D6D applying 17C4C6AC",
+      "stage": "proposed_not_model_checked"
     },
     {
       "id": "633F1506",
@@ -352,9 +352,11 @@
       "original_sha256": "79df87b77cd0769aeab480f77e5103ab2f317a73e037f0326cb5948fd3b24787",
       "footnote_ids": [],
       "omml_count": 0,
-      "proposed": "ت10* فعل التلقّي حصول الطرف للعقل في جهة الظهور التحصيليّ بعد قوّة تلقّي فعله في المدرك. برهان التعريف: قد ثبت الحدّ المخصوص للظهور التحصيليّ باعتبار حصول الطرف بعد قوّة تلقّي فعله في المدرك (الوصل ١٥، التعريف ٤ للظهور التحصيليّ). وأصل ثبوت الطرف في رتبة الإدراك غير إيقاع الإسناد عليه (التعريف العام ١٠، ٩). فمادّة الفعل الذي نسمّيه التلقّي هنا هي حصول ذلك الطرف من جهة الانتقال التحصيليّ؛ وبسلب هذا الحصول في عين جهته يُسلب نفس فعل التلقّي المعنيّ، وإن بقي للشيء أخذ آخر في العقل أو صلوح لحصول هذا الأخذ. ولهذا لا يُتخذ فعل التلقّي وحده دليلًا على تمام التقرير.",
-      "audit": "hold exact: same false W15 definition locator as 0B9D3CA5; definition proof requires noncircular enacted reception",
-      "stage": "hold_not_approved"
+      "proposed": "ت10* فعل التلقي: حصول الطرف للعقل على وجه يصير قابلا للثبوت الإدراكي. برهان التعريف: لنفرض حصول الظهور التحصيلي مع سلب حصول الطرف بعد قوة التلقي (فرض الخلف). من شأن الظهور التحصيلي حصول الطرف بعد قوة تلقيه (ت٣)؛ وفرض سلب ذلك الحصول ينفي عين ما شمله الحد (م١). فعل التلقي اسم لحصول الطرف من جهة خروجه إلى الثبوت التحصيلي.",
+      "audit": "60CD800E; proof of naming function, not independent multiplicity of operations; needs both new formulations if substantive",
+      "stage": "proposed_not_model_checked"
     }
-  ]
+  ],
+  "agents_full_read_blob": "1ed5dbf97970e01406550421a6fbfaf866a3ae52",
+  "reaudit": "lines 1–end, recovery 630–675 after truncated chunk; latest 8a216b6e additional no-deferral instruction received from coordinator. Draft only. No Word/native/model/Lean gate."
 }
