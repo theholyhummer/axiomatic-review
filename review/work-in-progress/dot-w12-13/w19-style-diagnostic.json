@@ -1,0 +1,45 @@
+{
+  "results": {
+    "farras": {
+      "old": {
+        "median": 0.999681830406189,
+        "above_0_5": 39,
+        "short_lt50_words": 41,
+        "range": [
+          0.08754026144742966,
+          0.9999030828475952
+        ]
+      },
+      "new": {
+        "median": 0.9925886988639832,
+        "above_0_5": 35,
+        "short_lt50_words": 34,
+        "range": [
+          0.02897801250219345,
+          0.9997603297233582
+        ]
+      }
+    },
+    "arabert": {
+      "old": {
+        "median": 0.9160189032554626,
+        "above_0_5": 40,
+        "short_lt50_words": 41,
+        "range": [
+          0.3432692289352417,
+          0.9897831082344055
+        ]
+      },
+      "new": {
+        "median": 0.8978976607322693,
+        "above_0_5": 41,
+        "short_lt50_words": 34,
+        "range": [
+          0.4667090177536011,
+          0.9695491194725037
+        ]
+      }
+    }
+  },
+  "decision": "diagnostic only, no blanket quality pass or authorship inference; all local 42 remain review candidate; do not tune prose to score at cost of proof"
+}
