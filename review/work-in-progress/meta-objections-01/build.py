@@ -18,6 +18,7 @@ def para(role,txt,key):
  a={'H':'499152EC','HS':'499152EC','SH':'4AC7EA12','P':'4AD2C4C2','M':'726BA275','T':'5D409765','S':'4C53E96B','O':'4DDD7AA1','A':'7294C8C6'}[role]
  tmp=index[a]; p=E.Element(w('p')); p.set(w14('paraId'),fresh(key));p.set(w14('textId'),'77777777')
  pp=clone(q(tmp,'pPr'));p.append(pp)
+ if role=='S' and q(pp,'pBdr') is not None:pp.remove(q(pp,'pBdr'))
  r=E.SubElement(p,w('r')); rr=q(tmp.findall('w:r',N)[-1],'rPr')
  if rr is not None:r.append(clone(rr))
  t=E.SubElement(r,w('t'));t.set('{http://www.w3.org/XML/1998/namespace}space','preserve');t.text=txt
@@ -79,6 +80,8 @@ def add(anchor,part,lines):
    block.append(p)
    if num==end:
     node=rail_block(block,blockkey);target.addprevious(node);inserted_nodes.append(node);block=None
+  elif section==1 and role=='S' and num in (4,5):
+   node=rail_block([p],key);target.addprevious(node);inserted_nodes.append(node)
   else:target.addprevious(p);inserted_nodes.append(p)
  assert block is None
 add('50E75362','host',(dir/'host-B.txt').read_text().splitlines())
