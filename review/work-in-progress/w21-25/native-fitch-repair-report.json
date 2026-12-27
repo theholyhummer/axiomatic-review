@@ -1,0 +1,248 @@
+{
+ "base_sha256": "4bf99b3f8db18c82bf39bb1b1fdea3cdc098987c1a8b083e006e6d5376a167d4",
+ "candidate_sha256": "6086871ca8ecdfca7a5de420ca9764aad308f7ebc60db6aa5b316ead2e7bfaed",
+ "blocks": [
+  {
+   "name": "رد خارج القسمة",
+   "first": "3E9288A4",
+   "last": "0308AAF3",
+   "numbers": [
+    9,
+    17
+   ],
+   "scopes": [
+    [
+     9,
+     16
+    ]
+   ],
+   "why": "١٧ نتيجة عامة عن الأدوار بعد رد خارج الحصر في ١٦",
+   "old_nodes": 1,
+   "new_nodes": 2,
+   "old_canonical_sha256": [
+    "fcb6833cb884a2ef207ac5e85fb805a6689083b290581934caca60a0a93511f1"
+   ],
+   "new_canonical_sha256": [
+    "28710b15a14eacc0c476ddaf0008c882629fa1897c83bed3dcf2226841503152",
+    "6540dff234214f48085ffec369c9d192649b2cdc4fc99a13cfe6c7f098da4be2"
+   ],
+   "anchors": [
+    "3E9288A4",
+    "1690C41D",
+    "4AC0396B",
+    "4B679024",
+    "5F119FD9",
+    "422E41D1",
+    "039FBDAE",
+    "223C6C04",
+    "0308AAF3"
+   ],
+   "text_sha256": [
+    "6ce8ca0c3a82b2208352beb7f0e107d814bd78bff60810a1c09f727fc78dcd9e",
+    "55cf8266986facc2407d963e9ee9c06a9219af16bb85e3d6c58cfb7d08b58e1e",
+    "58777fbe7b314d3893f4795b1e0a22c61be14a43733d4a446aae35c4b02c721b",
+    "c66eeb4cab7163642104baf71974927a7388d3827276963a3c90311040825ba1",
+    "5097e8e40f3534c4648a3848c03d59fda5dc48c63ae71c9a48a2e0c1f0ff76f3",
+    "0bdc637d413a83cab376fc935783eaeac53dedadd1e420dda6fca913f64a59b1",
+    "eed6c82f8af8ab959cae75aeaf1214247c9a53a41a57a7230cc1d65247efe260",
+    "1ce8712579b9d9a2b9631885007566ef76c5e0296833d21b02bf8161fbbb0d32",
+    "28a7c77fdc48e63fdf919c648dd4e8850673e41b341c14da9b12a3fb260641aa"
+   ],
+   "tables": 1
+  },
+  {
+   "name": "انقلاب العرضي",
+   "first": "4C559A05",
+   "last": "00B66A1C",
+   "numbers": [
+    44,
+    50
+   ],
+   "scopes": [
+    [
+     44,
+     49
+    ]
+   ],
+   "why": "رد الفرض في ٤٩ والنتيجة ٥٠ خارج السكة",
+   "old_nodes": 1,
+   "new_nodes": 2,
+   "old_canonical_sha256": [
+    "6e67673413b3eaeca09efd4de95e2b841ebf6df3cb4c2158b4d9d13bc77b190d"
+   ],
+   "new_canonical_sha256": [
+    "4b004600474e8d303de612afb383640f9a1c336af4150df211e23a1e3838b942",
+    "958ee6445ed7aac97957dd3c176ca4e630693e89186b4f0b6118818e0e1262e4"
+   ],
+   "anchors": [
+    "4C559A05",
+    "0B028524",
+    "7ABA68F4",
+    "5C593F4A",
+    "66DDF463",
+    "6BF5797E",
+    "00B66A1C"
+   ],
+   "text_sha256": [
+    "1bf4ac36e6f8c0624274c52b7f6aca96c8066809f8594f303cec0b16f4de1c76",
+    "5068797b26962480566cddca473cbf1938c2718567828a3f89f3f76ad98e63fe",
+    "8fa68c3fbe10eb555e75ac781eb27f4c9b5faddbb992ce202c72391e8e4ba356",
+    "fe6428c0b0a4b66189c7d3880b6a89945ee5fd61ed5a966b7c529c8b4615fbb6",
+    "d179060bef7479d1d267e45ac01f08e10962b21737759de6890c776b58b39993",
+    "e2687dfd2f3a2be106ed96494fc4e35175d62d53efbf50b222c9c2d7194e8c26",
+    "152a30253f45de20a61754dad6eedd0b77805e9a841b9a7bf8d685c58fde8ac9"
+   ],
+   "tables": 1
+  },
+  {
+   "name": "استخراج الترجيح الوجودي",
+   "first": "1D633060",
+   "last": "41B134C6",
+   "numbers": [
+    51,
+    70
+   ],
+   "scopes": [
+    [
+     51,
+     69
+    ]
+   ],
+   "why": "السكة الأصلية انقطعت بعد ٥٨، والخلف في ٦٩، ثم ٧٠ النتيجة",
+   "old_nodes": 13,
+   "new_nodes": 2,
+   "old_canonical_sha256": [
+    "e5dea9441606cffbd77eb93d752488c9f0a57104f64c586cdea8830a3d1d2eae",
+    "1721f4939a0d3915136fc8965bda402a4f591ff3f6b9765d230e31b608ee9393",
+    "811ddfa0bc0972d3f8e427018620738ba1dd97c6b985033ab05f387ca8351726",
+    "c62e877e96da37c9c75964b715b0961177839f69c0936c627d5636d802b74367",
+    "ac82d4d4afe3a9e31e54d259e7a17013a8e59f87333aef140263d367472d5612",
+    "843d67ad3ac12a2b3c00a808abb6af3af894825f81bc8a33141ca07ee47c454f",
+    "8b4336f9ea7cb91497223e5bf715ec2dfa4feabb370745bdd1acd9688f03b7cf",
+    "e0b75f0c525d0e9124dcbbf04895bb37fe6995d153ed6a1afa85c6aeb5be8556",
+    "5d2d81fdb88b3c40a2096931129060b3324e3a11437bc2b2ee95f955d1d35eba",
+    "d6f173f9b63cde36c2b793d4b61d218df7d2eff28ad8ae8dbb1f6fb931c700ec",
+    "167052b3bdfa64a5b3cf98ea90017bf6e06402151b82dcf44d7ae67ff2c34775",
+    "17b231b354c62c50790fe2a2450ab4e31907bae1e30522a8ad052bf1aedd043b",
+    "829f85528b445506021d55fa546d451f28b70c2d34e47327a4a123959348f962"
+   ],
+   "new_canonical_sha256": [
+    "3b23c982febc5e6477f0a24d197ad8729bf435fcf75f424185428f39577485cb",
+    "049305049c0750fd7c6c227cc8c3f60900a8418f812ae4743aabba235ceb05cd"
+   ],
+   "anchors": [
+    "1D633060",
+    "014398DD",
+    "194BFC6D",
+    "131FA689",
+    "404498F1",
+    "22AC3C78",
+    "44987A65",
+    "289C5460",
+    "105DBEFE",
+    "7774E120",
+    "59ED7412",
+    "058AC2AA",
+    "375AAB5B",
+    "2C6C935B",
+    "5C5DE6F8",
+    "19729AED",
+    "5CAE3FFA",
+    "23D93768",
+    "5F2F6599",
+    "41B134C6"
+   ],
+   "text_sha256": [
+    "45c7c7e86864a9a4057bccd3038b38ac54095405ed6967701ad518461d8ce9e6",
+    "984b0e2c14a11c71889f2326f465ce30bfc9f087309e8b72d575defc113c67a3",
+    "9befeabe68c2c374f81c7f3ebf35931ec94c1f1d92284553817e2ca4801c0f84",
+    "c1be0923d9e2b682d27206e850d20e9e22917409cf8d72bad57f2396bbac3965",
+    "72be0638b20704643899f0f545145e4dd6bc2619b89e5c183bd4f8400fedd6ff",
+    "a01dc9d4632ca46611aad0d3854ffc29905518dea653b9c8209f08a07e06ff93",
+    "d12fe0f7cd7c022573eb679577491156d050486eb8c4169f99aba93241f3007a",
+    "15ece3d129bbaddac797c7598ca6d39056107076f04c08b3491780b2a7af920f",
+    "3d0ac3b630c656db0143b0f36f0956e810d921c7b32e24ce35cd6e78674e3919",
+    "17783b6e404d49854e4797cc119c3961148d2207d8ec01178a5d6df05290b554",
+    "5786a4b0435811ed4a79c8812c4ab78dd392f2a6ba47442ec587b1ede8c8bcdf",
+    "965a64ee347e7c0202a35416799eedd7951dde6a9a442d5209e30bc6d72ef5bf",
+    "6866a2882b966abdd20ca77556c37e4bc2294a19a0c875f75bc9ab7771be454e",
+    "1d920b2b2289a2f280f1461342be6ecca609bf19c4876a847da5294992ed52d7",
+    "cfbf1343187ef87877a5aa0ac4f7161aa8ba619f55192b2f36eb5de8e8e79e88",
+    "68722d91ae766fe402fd9f0329283dca85944a9a08cb922bf0ee68f046ddc710",
+    "3f1e00cb1796c19b3d0e42596ca2e844dd31f396a4b0c648bf06823eb1fe09a0",
+    "a30b87836f3eeef7775ddd076898f5fbc8ab3ef952ab79ec835d32373d626e93",
+    "ecc2c85be27f0ebdf244f1f78b7c885fe99c0dca00a455e2da88f6e25b1b7002",
+    "d0f9eaefcfc6e3cebc2a0c82635e39292284ab968696ef0a3aee20103a090b4c"
+   ],
+   "tables": 1
+  },
+  {
+   "name": "رد المصادرة ثم كفاية الظهور للزوم",
+   "first": "1569DF38",
+   "last": "631CB7EB",
+   "numbers": [
+    79,
+    90
+   ],
+   "scopes": [
+    [
+     79,
+     84
+    ],
+    [
+     86,
+     89
+    ]
+   ],
+   "why": "٨٥ نتيجة إبطال فرض ٧٩، ثم ٨٦ فرض مستقل لا تابع له و٩٠ نتيجة خارج السكة",
+   "old_nodes": 2,
+   "new_nodes": 4,
+   "old_canonical_sha256": [
+    "3cfa13964320d10a890c0d10d4c3710240bf916957d2392b3168a44d87dd0e0e",
+    "c41d28fc2db7ec4acb104014b824c5155f7c2205337ec924ede65db98ef77bad"
+   ],
+   "new_canonical_sha256": [
+    "217d0f8d1daad8575ffb71d064a94cc779782a035fe02ebf7a15387fdfc77a27",
+    "7d6a07f69c33a5059efa0640148d0a794ebdfaad2e1806796d16f383d942b6eb",
+    "c01e20218e40a3d263a1b2b8b697c82ebf8bc38a6f0e65d1476fe19a0c9c00c8",
+    "fe70ae19c4990be583ecda8c7e304ff462467a270371f86e8c0459360d55e4c3"
+   ],
+   "anchors": [
+    "1569DF38",
+    "19A52E9A",
+    "70F999D1",
+    "328ED8E5",
+    "2D23874F",
+    "470AAB6E",
+    "7F5F6A9B",
+    "0A89BFBD",
+    "618D59D9",
+    "06BCCFC6",
+    "147B8EA9",
+    "631CB7EB"
+   ],
+   "text_sha256": [
+    "811224cac1dd2b0853663d7ffdc43e04a9a8afbe4b75f4e4473041f88d2f97d5",
+    "6084ff6063ac369bd1603df272de798d4c4241fa05e84aad5ffa7d3661d6c0a6",
+    "e939223446e830ff6dc360253d79c8fc2d944a327019e99563d2f2d56eb15278",
+    "53cec0c18b8bdbe4c8deaf9d7b9fc62cce9276a19d7267e6481849bca1dfa8e6",
+    "78595d42e1953184e06abc169ae8963a66f62ed6b8b0f82a9f295682d1ba2bff",
+    "ad5fddb0cbc088109fba5dd29b3c07daf807f185e73928d0a79ded93167f1717",
+    "e5903c3894d353a354b484129464e06b01726f75c132a10b1d889b688159597b",
+    "31f4ab8a8251577be566a6f163c51a879aad11b4c582c272985be479679a8053",
+    "3017162b62e65b7b6a51b142668ac6338f49aa9e60f8527153d57ad60dbb3146",
+    "1c70090ff882d1589ef20fa917038d0081ef9c03effb3f086ee3c8383b154254",
+    "cbd271139d3af6e4ce61789fc8a9c2ef18d9108b4f176937a4688306a2b46cb2",
+    "85c77386f958cec9028414bc89c4c255175fd78e1772443cc91285684af126b1"
+   ],
+   "tables": 2
+  }
+ ],
+ "proof_paragraphs_preserved": 48,
+ "new_fitch_tables": 5,
+ "all_paragraph_ids_and_text_exact": true,
+ "outside_nodes_canonical_exact": true,
+ "reverse_body_canonical_exact": true,
+ "other_zip_parts_byte_exact": true,
+ "status": "Fitch repair candidate; subsequent structural audit and full visual check required"
+}
