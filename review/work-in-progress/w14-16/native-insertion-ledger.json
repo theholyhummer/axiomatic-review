@@ -1,6 +1,6 @@
 {
  "base_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
- "status": "portable ledger; native rendered proof rails and 7 native footnotes pending; model text must be retested without literal note superscripts",
+ "status": "portable native ledger 75 substantive/formal nodes plus 6 structural headings; Word render and exact diagnostic retest pending",
  "entries": [
   {
    "id": "94AB9082",
@@ -124,7 +124,10 @@
       "citation": "ابن سينا، الشفاء، الإلهيات، المقالة الأولى، الفصل السادس، ص٢٩، الفقرة ١٤، ضاد.",
       "url": "https://dhadproject.org/books/ibn-sina-shifa-ilahiyyat/3",
       "role": "تمييز الواجب والممكن باعتبار الذات من الموجود فعلا"
-     }
+     },
+     "paraId": "BEBC66B5",
+     "visible_text": " ابن سينا، الشفاء، الإلهيات، المقالة الأولى، الفصل السادس، ص٢٩، الفقرة ١٤، ضاد.",
+     "sha256": "715d2271b091ba402c11ee072f77a15694f667f71d05acfe438d7bcdc4e8577e"
     }
    ],
    "template": "4AD2C4C2",
@@ -150,7 +153,10 @@
       "citation": "ابن سينا، الشفاء، الإلهيات، المقالة الأولى، الفصل السادس، ص٣٠ (الفقرتان ١٧، ١٨)، ص٣١ (الفقرة ١٩).",
       "url": "https://dhadproject.org/books/ibn-sina-shifa-ilahiyyat/3",
       "role": "مادة الفصل وثبوت المخصص، وجوب الممكن بعلته التامة"
-     }
+     },
+     "paraId": "B782EF52",
+     "visible_text": " ابن سينا، الشفاء، الإلهيات، المقالة الأولى، الفصل السادس، ص٣٠ (الفقرتان ١٧، ١٨)، ص٣١ (الفقرة ١٩).",
+     "sha256": "5a7ea1ed05efe1662e1908044c3b40017da17b412d8cde5ac1c3e95cbcf871c6"
     }
    ],
    "template": "4AD2C4C2",
@@ -176,7 +182,10 @@
       "citation": "ابن سينا، الشفاء، المنطق، المقولات، فصل المضاف، ص١٠١، الفقرة ١٠.",
       "url": "https://dhadproject.org/books/ibn-sina-shifa-mantiq/19",
       "role": "فرق ماهية الشيء المأخوذة بالقياس إلى غيره من افتقاره في الوجود؛ مثال العالم والباري من النص الأصلي"
-     }
+     },
+     "paraId": "329D68D5",
+     "visible_text": " ابن سينا، الشفاء، المنطق، المقولات، فصل المضاف، ص١٠١، الفقرة ١٠.",
+     "sha256": "b71f26cef28a3cb0f06df993f6950e91a7cdfd7b9843c422529a3fa1761ffc04"
     }
    ],
    "template": "4AD2C4C2",
@@ -214,6 +223,21 @@
     "after_original": "79AB1089",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "E49CC496",
+   "batch": 29,
+   "sequence": 5.5,
+   "kind": "heading",
+   "visible_text": "التعريفات",
+   "sha256": "94fed025cb495f9b6aea7eb9b07c63e9722bcb15678d57fda8dbad0365ac3471",
+   "footnotes": [],
+   "template": "045FC176",
+   "boundary": {
+    "after_original": "79AB1089",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "54CD03B8",
@@ -259,6 +283,21 @@
     "after_original": "79AB1089",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "5E0F7F04",
+   "batch": 29,
+   "sequence": 8.5,
+   "kind": "heading",
+   "visible_text": "المسلمات",
+   "sha256": "dde961a1786fb067a5572bd06c2c2b7d86f7dea827c0149254ca45d12f91d725",
+   "footnotes": [],
+   "template": "358A543F",
+   "boundary": {
+    "after_original": "79AB1089",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "373C327F",
@@ -349,6 +388,21 @@
     "after_original": "79AB1089",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "A7D3CFC6",
+   "batch": 29,
+   "sequence": 14.5,
+   "kind": "heading",
+   "visible_text": "البرهان",
+   "sha256": "3bc7280882ad97a7962349b19e775c55ac0888f366f16adbacf24fbaedbbcde8",
+   "footnotes": [],
+   "template": "602F5681",
+   "boundary": {
+    "after_original": "79AB1089",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "0B392BE0",
@@ -703,7 +757,10 @@
       "citation": "صدر الدين الشيرازي، الشواهد الربوبية في المناهج السلوكية، المشهد الأول، الإشراق الحادي عشر، ص٤٩.",
       "url": "https://najafdesertlibrary.com/book/الشواهد-الربوبية-في-المناهج-السلوكية/v/1/p/49",
       "role": "الجعل البسيط متعلق بنفس وجود المعلول، وعينية المجعولية المدعاة"
-     }
+     },
+     "paraId": "EEDABA8E",
+     "visible_text": " صدر الدين الشيرازي، الشواهد الربوبية في المناهج السلوكية، المشهد الأول، الإشراق الحادي عشر، ص٤٩.",
+     "sha256": "8d8fcf3aeb4f7ca4d51d04504fc4f44aa21074a67a97b50af7c83fb870a6e90f"
     }
    ],
    "template": "4AD2C4C2",
@@ -729,7 +786,10 @@
       "citation": "المصدر نفسه، ص٤٩، وفي ص٥٠ ينتقل إلى نفي الحقيقة المتأصلة وراء الارتباط.",
       "url": "https://najafdesertlibrary.com/book/الشواهد-الربوبية-في-المناهج-السلوكية/v/1/p/50",
       "role": "حجة نفي تقدم ذات مستقلة على وصف المجعولية والاستنتاج من ذلك"
-     }
+     },
+     "paraId": "9A8ECE58",
+     "visible_text": " المصدر نفسه، ص٤٩، وفي ص٥٠ ينتقل إلى نفي الحقيقة المتأصلة وراء الارتباط.",
+     "sha256": "e67843db5057df0f9931f45375cd2fbe9dce246961942aab33bf9d4f0c08c8d7"
     }
    ],
    "template": "4AD2C4C2",
@@ -755,7 +815,10 @@
       "citation": "صدر الدين الشيرازي، المشاعر، المشعر الثامن، الفقرتان ١١٥ و١١٦، ص١٠٣.",
       "url": "https://traditionalhikma.com/wp-content/uploads/2015/08/Kitab-al-Mashair-by-Mulla-Sadra.pdf#page=52",
       "role": "الفرق الصريح بين التصور الماهوي والإشارة الحضورية إلى الهوية الوجودية؛ تصحيح إحالة الأسفار غير المطابقة"
-     }
+     },
+     "paraId": "AE2A1455",
+     "visible_text": " صدر الدين الشيرازي، المشاعر، المشعر الثامن، الفقرتان ١١٥ و١١٦، ص١٠٣.",
+     "sha256": "a2078ea11944697b64e7ffb42041b41380fc0115e7f578f45f07b29a04ae3ff1"
     }
    ],
    "template": "4AD2C4C2",
@@ -781,7 +844,10 @@
       "citation": "المشاعر، المشعر الثامن، الفقرة ١١٧، ص١٠٤؛ والشواهد الربوبية، ص٥٠.",
       "url": "https://traditionalhikma.com/wp-content/uploads/2015/08/Kitab-al-Mashair-by-Mulla-Sadra.pdf#page=53",
       "role": "نفي الحلول والاتحاد؛ ارتباط انتقال الوحدة إلى انتهاء السلسلة في الشواهد"
-     }
+     },
+     "paraId": "CEBB182B",
+     "visible_text": " المشاعر، المشعر الثامن، الفقرة ١١٧، ص١٠٤؛ والشواهد الربوبية، ص٥٠.",
+     "sha256": "bdee73ec924466c7b5b37ec378fa599cf18089ef5cf39c58a94bec25cd279b31"
     }
    ],
    "template": "4AD2C4C2",
@@ -804,6 +870,21 @@
     "after_signal": "batch29-w16-ibnsina-formal-signal",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "629D60E2",
+   "batch": 30,
+   "sequence": 5.5,
+   "kind": "heading",
+   "visible_text": "التعريفات",
+   "sha256": "94fed025cb495f9b6aea7eb9b07c63e9722bcb15678d57fda8dbad0365ac3471",
+   "footnotes": [],
+   "template": "045FC176",
+   "boundary": {
+    "after_signal": "batch29-w16-ibnsina-formal-signal",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "07F1DFA8",
@@ -849,6 +930,21 @@
     "after_signal": "batch29-w16-ibnsina-formal-signal",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "4E8F490C",
+   "batch": 30,
+   "sequence": 8.5,
+   "kind": "heading",
+   "visible_text": "المسلمات",
+   "sha256": "dde961a1786fb067a5572bd06c2c2b7d86f7dea827c0149254ca45d12f91d725",
+   "footnotes": [],
+   "template": "358A543F",
+   "boundary": {
+    "after_signal": "batch29-w16-ibnsina-formal-signal",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "7654F5F9",
@@ -939,6 +1035,21 @@
     "after_signal": "batch29-w16-ibnsina-formal-signal",
     "before_original": "5F71591A"
    }
+  },
+  {
+   "id": "46651BA0",
+   "batch": 30,
+   "sequence": 14.5,
+   "kind": "heading",
+   "visible_text": "البرهان",
+   "sha256": "3bc7280882ad97a7962349b19e775c55ac0888f366f16adbacf24fbaedbbcde8",
+   "footnotes": [],
+   "template": "602F5681",
+   "boundary": {
+    "after_signal": "batch29-w16-ibnsina-formal-signal",
+    "before_original": "5F71591A"
+   },
+   "structural_heading": true
   },
   {
    "id": "EE296386",
