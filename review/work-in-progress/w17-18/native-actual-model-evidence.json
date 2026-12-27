@@ -1,0 +1,26 @@
+{
+ "native_candidate_sha256": "61a55edb6e0cd2bba30c293675528f1c352d37b5bac651e7e5f196bd5334a681",
+ "source_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+ "local_model_evidence_sha256": "6567913cfc95543a312386c79a517e315a1257eb6566817809c4d431726975c0",
+ "coverage": {
+  "farras": {
+   "versions": 740,
+   "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+   "weights_sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b",
+   "all_actual_text_hashes_exact": true,
+   "no_truncation": true,
+   "body_versions": 731,
+   "footnote_versions": 9
+  },
+  "arabert": {
+   "versions": 740,
+   "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+   "weights_sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8",
+   "all_actual_text_hashes_exact": true,
+   "no_truncation": true,
+   "body_versions": 731,
+   "footnote_versions": 9
+  }
+ },
+ "note": "Actual native first/last text versions exact hash matches raw local model inference. No rerun needed for unchanged text. Detector scores diagnostic only; no claim human authorship."
+}
