@@ -15,32 +15,32 @@ jobs:
           ref: review/wasl-08-20-dot-20261226-0123
           sparse-checkout: |
             /review/wasl-08-20-dot-20261226/checkpoint/apply_portable_regions_and_paragraphs_v7.py
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate2755-r2-NOT-FINAL.docx
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate2792-r3-delta.json.gz
             /review/wasl-08-20-dot-20261226/checkpoint/candidate2792-r3-NOT-FINAL.docx
-            /review/wasl-08-20-dot-20261226/checkpoint/candidate2792-r3-github-verification.json
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate2808-r4-delta.json.gz
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate2808-r4-NOT-FINAL.docx
+            /review/wasl-08-20-dot-20261226/checkpoint/candidate2808-r4-github-verification.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Reproduce 64 text updates and two geometry-only anchors
+      - name: Reproduce 17 individually verified revisions
         run: |
           set -euo pipefail
           base=review/wasl-08-20-dot-20261226/checkpoint
           pip install lxml==6.1.1
           git fetch --depth=1 origin main
           test "$(git rev-parse FETCH_HEAD)" = 8eeea44e4ddb8d15400b5ed2c1685ac48d1dec1f
-          test "$(sha256sum "$base/candidate2755-r2-NOT-FINAL.docx" | cut -d' ' -f1)" = 5842e46a2e3397325ff39e2ee8cfff719c8a4d05feed22528da651a3633ab06b
-          test "$(sha256sum "$base/candidate2792-r3-delta.json.gz" | cut -d' ' -f1)" = e0a645bbb0aca60db49a771c13f281151c4e0f5cb8bd62b20c2fd6ab80d65b5f
-          gzip -dc "$base/candidate2792-r3-delta.json.gz" > /tmp/r3-delta.json
-          python "$base/apply_portable_regions_and_paragraphs_v7.py" "$base/candidate2755-r2-NOT-FINAL.docx" /tmp/r3-delta.json "$base/candidate2792-r3-NOT-FINAL.docx" "$base/candidate2792-r3-github-verification.json"
           test "$(sha256sum "$base/candidate2792-r3-NOT-FINAL.docx" | cut -d' ' -f1)" = 699889c707512762de99f7ec66bc86188d313268dc1dcb773c3112a876ddc078
+          test "$(sha256sum "$base/candidate2808-r4-delta.json.gz" | cut -d' ' -f1)" = 2858bd849ad9efe9cfd4dd3954b1eb69b4e2e01a4f26fe69854351f169c36741
+          gzip -dc "$base/candidate2808-r4-delta.json.gz" > /tmp/r4-delta.json
+          python "$base/apply_portable_regions_and_paragraphs_v7.py" "$base/candidate2792-r3-NOT-FINAL.docx" /tmp/r4-delta.json "$base/candidate2808-r4-NOT-FINAL.docx" "$base/candidate2808-r4-github-verification.json"
+          test "$(sha256sum "$base/candidate2808-r4-NOT-FINAL.docx" | cut -d' ' -f1)" = 1cf17bfed680d7d332ad5c8ff827903fa57438406923df35bfa2424d404dd592
       - name: Store candidate only on scoped branch
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = review/wasl-08-20-dot-20261226-0123
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate2792-r3-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate2792-r3-github-verification.json
-          git commit -m "Checkpoint 2792 scoped native Word positions (not final)"
+          git add --sparse review/wasl-08-20-dot-20261226/checkpoint/candidate2808-r4-NOT-FINAL.docx review/wasl-08-20-dot-20261226/checkpoint/candidate2808-r4-github-verification.json
+          git commit -m "Checkpoint 2808 scoped native Word positions (not final)"
           git push origin HEAD:refs/heads/review/wasl-08-20-dot-20261226-0123
