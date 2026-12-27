@@ -1,0 +1,31 @@
+{
+  "status": "Correction of prior shorthand 502+4. The four inserted prelude anchors are not present in author's source/r2 but are already in the actual v9 502-anchor inventory. Do not count 506.",
+  "candidateSHA": "9808ccb841b3e0c653029593cbe2236c5695d2dc394d826031edccd56de7d429",
+  "actualAnchors": 502,
+  "sections": {
+    "W27": {
+      "anchors": 260,
+      "changedVsOriginalMain": 160,
+      "changedVsLatestBase": 160,
+      "matchArchivedCandidate": 156
+    },
+    "W28": {
+      "anchors": 242,
+      "changedVsOriginalMain": 141,
+      "changedVsLatestBase": 114,
+      "matchArchivedCandidate": 174
+    }
+  },
+  "totalChangedVsOriginalMain": 301,
+  "totalChangedVsLatestBase": 274,
+  "matchArchivedCandidate": 330,
+  "changedFromArchivedCandidate": 172,
+  "preludes": [
+    "6C2E0262",
+    "6C2E0263",
+    "6C2E0264",
+    "6C2E0265"
+  ],
+  "method": "read actual centralized style-v3 Word document.xml anchor texts, compare v9 full-502-reconstruction-handoff-recreated.json fields; no model/semantic approval implied.",
+  "warning": "302 or 301 changes are not completed proof approvals; held source and claim statuses remain separate. Earlier shorthand 502+4 meant additional reassessment work, not extra unique anchors."
+}
