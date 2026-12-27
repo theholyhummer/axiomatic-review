@@ -91,7 +91,7 @@ beforen=E.fromstring(z.read('word/footnotes.xml'))
 with ZipFile(dst,'w') as out:
  for zi in z.infolist():
   data=xml(doc) if zi.filename=='word/document.xml' else xml(notes) if zi.filename=='word/footnotes.xml' else z.read(zi.filename)
-  out.writestr(zi,data)
+  out.writestr(clone(zi),data)
 with ZipFile(dst) as out:
  for n in z.namelist():
   if n not in ('word/document.xml','word/footnotes.xml'):assert z.read(n)==out.read(n),n
