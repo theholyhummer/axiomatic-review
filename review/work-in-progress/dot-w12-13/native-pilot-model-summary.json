@@ -1,0 +1,52 @@
+{
+ "scope": "354 exact native candidate edits prior to independent style round 2",
+ "candidate_sha": "fd0da52b74bce7eeaabde316b470a280862bfe03eb6234a8d2cad8195075b7ce",
+ "models": {
+  "farras": {
+   "rows": 708,
+   "before": {
+    "rows": 354,
+    "score_max_mean": 0.850470771600024,
+    "AI_score_at_least_0_5": 301,
+    "AI_score_at_least_0_8": 294,
+    "short_rows": 335
+   },
+   "after": {
+    "rows": 354,
+    "score_max_mean": 0.8591415658119624,
+    "AI_score_at_least_0_5": 305,
+    "AI_score_at_least_0_8": 300,
+    "short_rows": 279
+   },
+   "all_exact_hashes": true,
+   "truncated": 0
+  },
+  "arabert": {
+   "rows": 708,
+   "before": {
+    "rows": 354,
+    "score_max_mean": 0.8257376822500916,
+    "AI_score_at_least_0_5": 310,
+    "AI_score_at_least_0_8": 265,
+    "short_rows": 335
+   },
+   "after": {
+    "rows": 354,
+    "score_max_mean": 0.831214877171705,
+    "AI_score_at_least_0_5": 326,
+    "AI_score_at_least_0_8": 260,
+    "short_rows": 279
+   },
+   "all_exact_hashes": true,
+   "truncated": 0
+  }
+ },
+ "not_release": true,
+ "style_round2_anchors": [
+  "786B0109",
+  "79AB0C84",
+  "79AB0C88",
+  "79AB0C89"
+ ],
+ "limitation": "High detector values are diagnostics only. The style pass must be independently reviewed and retested; W12/W13 conclusions remain held due substantive source defects."
+}
