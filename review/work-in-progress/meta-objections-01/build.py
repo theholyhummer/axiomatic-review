@@ -2,7 +2,7 @@ import re, hashlib, json, sys, copy
 from pathlib import Path
 from zipfile import ZipFile
 from lxml import etree as E
-dir=Path(__file__).resolve().parent; src=Path(sys.argv[1]); dst=Path(sys.argv[2])
+dir=Path(__file__).resolve().parent; src=Path(sys.argv[1]); dst=Path(sys.argv[2]); version=sys.argv[3] if len(sys.argv)>3 else 'C'
 N={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main','w14':'http://schemas.microsoft.com/office/word/2010/wordml'}
 w=lambda s:'{'+N['w']+'}'+s
 w14=lambda s:'{'+N['w14']+'}'+s
@@ -22,6 +22,8 @@ def para(role,txt,key):
  r=E.SubElement(p,w('r')); rr=q(tmp.findall('w:r',N)[-1],'rPr')
  if rr is not None:r.append(clone(rr))
  t=E.SubElement(r,w('t'));t.set('{http://www.w3.org/XML/1998/namespace}space','preserve');t.text=txt
+ if role=='S' and 'وصورتها (س ∧ أ) ∨ (¬س ∧ ب)' in txt:
+  lead, formula=txt.split('وصورتها ',1);t.text=lead;E.SubElement(r,w('br'));t2=E.SubElement(r,w('t'));t2.set('{http://www.w3.org/XML/1998/namespace}space','preserve');t2.text='وصورتها '+formula
  return p
 nt=json.loads((dir/'notes.json').read_text()); fid=max(int(x.get(w('id'))) for x in notes.findall('w:footnote',N))+1
 orig_note=notes.xpath('.//w:footnote[@w:id="1"]',namespaces=N)[0]
@@ -84,8 +86,8 @@ def add(anchor,part,lines):
    node=rail_block([p],key);target.addprevious(node);inserted_nodes.append(node)
   else:target.addprevious(p);inserted_nodes.append(p)
  assert block is None
-add('50E75362','host',(dir/'host-B.txt').read_text().splitlines())
-add('4313AB85','signal',(dir/'draft-B.txt').read_text().splitlines())
+add('50E75362','host',(dir/f'host-{version}.txt').read_text().splitlines())
+add('4313AB85','signal',(dir/f'draft-{version}.txt').read_text().splitlines())
 def xml(e):return E.tostring(e,encoding='UTF-8',xml_declaration=True,standalone=True)
 # Preserve original nodes and byte-identical untouched ZIP members. Reversible
 # by removing newly inserted nodes and notes; normalized original C14N must match.
