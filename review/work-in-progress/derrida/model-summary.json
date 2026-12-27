@@ -1,0 +1,58 @@
+{
+  "input_sha256": "18fb90f32b7b6242b6cddce55fa9a0fd8c6e2e4ce8007d8c5b16a532a73371e6",
+  "model_manifest": [
+    {
+      "name": "farras",
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+    },
+    {
+      "name": "arabert",
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+    }
+  ],
+  "count": 333,
+  "verified_all": true,
+  "groups": {
+    "farras": {
+      "native-v2": {
+        "count": 174,
+        "median_ai": 0.9968490600585938,
+        "gt_0.8": 132,
+        "max": 0.9999104738235474,
+        "windows": 174,
+        "truncated": 0
+      },
+      "draft-v1": {
+        "count": 159,
+        "median_ai": 0.997473418712616,
+        "gt_0.8": 124,
+        "max": 0.9999104738235474,
+        "windows": 159,
+        "truncated": 0
+      }
+    },
+    "arabert": {
+      "native-v2": {
+        "count": 174,
+        "median_ai": 0.8393032252788544,
+        "gt_0.8": 98,
+        "max": 0.9907359480857849,
+        "windows": 174,
+        "truncated": 0
+      },
+      "draft-v1": {
+        "count": 159,
+        "median_ai": 0.8453782200813293,
+        "gt_0.8": 90,
+        "max": 0.9905741810798645,
+        "windows": 159,
+        "truncated": 0
+      }
+    }
+  },
+  "style_gate": "HOLD elevated model indicators; manual re-check still required; not a determination of authorship"
+}
