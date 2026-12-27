@@ -1,0 +1,576 @@
+{
+  "scope": "w09",
+  "base_sha256": "38382a6246d335ae4376d88e7f5c1be74e4adc7dde369094be4bc91263f9c6d4",
+  "status": "Native test only, no approval or merge; models still required",
+  "rows": [
+    {
+      "paraId": "665FE378",
+      "ordinal": 4,
+      "old": "م1 يمتنع اجتماع الإيجاب والسلب في موضوع واحد من جهة واحدة. فلو حكمنا على الشيء بثبوت ق له وسلبنا عنه ق بعينه، لكان ما رفعه الحكم الثاني هو الذي حفظه الأوّل. وتصحيح الحكمين معًا يستدعي التفرقة بين الإثبات والرفع ليكون أحدهما سلبًا، ثمّ يبطلها بإبقاء عين ما رُفع من حيث رُفع.",
+      "new": "م1 يمتنع اجتماع الإثبات وسلبه القاطع في عين الموضوع والجهة (قبلي ٠، أسبقية امتناع التناقض، الخطوة ٢).",
+      "old_sha256": "bd16f85ab4a442bf65aefdbec700c436469064adb9fe9ae214e51e434c2f5840",
+      "original_index": 19819,
+      "source_locks": [
+        {
+          "anchor": "77A20004",
+          "index": 526,
+          "sha256": "9f682e0d757f4240ffd194d42ebf1f2449603df14a6c31346d4934a3cd8b147e",
+          "text": "٢ لنفرض اجتماع شاهدٍ على ق وردٍّ قاطعٍ عليه (فرض الخلف). من الاقتران نأخذ الشاهد والردّ. ومدخل الردّ هو عينُ نوع الشاهد المأخوذ (١). نُعمل الردّ في الشاهد فينتج المحال، ثمّ نطوي فرض الاجتماع بإدخال النفي. امتناعُ الاجتماع نتيجة هذا الاشتقاق؛ ومادّته استخراج الطرفين وإعمال الردّ في مدخله وطيّ الفرض."
+        },
+        {
+          "anchor": "2CA1352B",
+          "index": 8831,
+          "sha256": "884ae0ed25513cda58d8ea7d554395a2414f9c14d2d326f1305f51b42719112d",
+          "text": "امتناع اجتماع النقيضين.أي أن الشيء (التعريف ٦) الواحد لا يكون موجودًا وغير موجودٍ في آنٍ واحدٍ ومن الجهة نفسها. (بالاستناد إلى قبلي ٠ بند 1)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "14BA6E60",
+      "ordinal": 6,
+      "old": "م3 كلّ حكم يقتضي ما يقع عليه. الإثبات بغير ما يثبت عليه إثبات وغير إثبات، والنفي بغير ما ينفى عنه نفي وغير نفي (القضية ٠، التعريف 4).",
+      "new": "م3 لكل إثبات أو نفي متعلق يقع عليه (القضية ٠، ت٤). وسلب المتعلق يرفع صفة الإثبات أو النفي عن التقرير (القضية ٠، الخطوة ١٥).",
+      "old_sha256": "70a831aaba283c67ca93b1bffbfac01bc4969055fdc1cc69888c5b1f1c412aa0",
+      "original_index": 19821,
+      "source_locks": [
+        {
+          "anchor": "52AE93AB",
+          "index": 8865,
+          "sha256": "e1a2f76e70bb9e1fed28981e7081b4b54d9c9e489b9b5474d7753aa04c0a8352",
+          "text": "ت4: ما عليه الحكم متعلّق تقريره (قبلي ١، القضية صفر 1، 2؛ والتعريف ٩، 3). لنفرض تقريرًا منجَزًا بلا متعلّق، فقد سُلب عنه متعلّق التقرير الذي عيّنه له المستندان المذكوران، فيثبت تعلّق التقرير ويُسلب من الجهة نفسها (م2 وت1)."
+        },
+        {
+          "anchor": "33802F82",
+          "index": 8899,
+          "sha256": "718f747e244f6662b5b87ab829e0584ebefe31e920719bb04dce5b948a510680",
+          "text": "15 رفع ما عليه الإثبات أو النفي يرفع الحكم بما هو إثبات أو نفي لأن الإثبات بلا ما يثبت عليه إثبات لا يثبت والنفي بلا ما ينفى عنه نفي لا ينفي (بالاستناد إلى ت4)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "7521E67C",
+      "ordinal": 8,
+      "old": "م5 لكلّ انتزاع صادق منشأ يصحّ به الانتزاع (القضية ١٥، الخطوة 21).",
+      "new": "م5 لكل انتزاع صادق منشأ يصح أخذ المعنى منه (القضية ١٥، الخطوة ٢١).",
+      "old_sha256": "cca8af233ef2f512db73e7e2a1d22127ec1d76b31c26d91db8244ea71650a788",
+      "original_index": 19823,
+      "source_locks": [
+        {
+          "anchor": "07F2006B",
+          "index": 11797,
+          "sha256": "0ac3b3e341a251cc4c93688458d0203866a2ebcb5ad1f5fd89b8df19f8ed9d11",
+          "text": "21 إذن كل انتزاع صادق يحتاج منشأ انتزاع (بالاستناد إلى الخطوة 18، الخطوة 19، الخطوة 20)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "3441DE63",
+      "ordinal": 9,
+      "old": "م6 يتقدّم الشرط على المشروط رتبة لا زمانًا (من القضيّة ٣٠).",
+      "new": "م6 يتقدم الشرط على المشروط في رتبة توقفه عليه (القضية ٣٠، الخطوة ١٣)، ولا يستلزم ذلك تقدمًا زمانيًا (القضية ٣٠، الخطوة ٢٠).",
+      "old_sha256": "566f6c8b5b88f11b5384f1ebe9ea10214ca24b2d83400d2e6affc205b41dfe53",
+      "original_index": 19824,
+      "source_locks": [
+        {
+          "anchor": "4C0E9233",
+          "index": 13743,
+          "sha256": "189fd506c6942c74feece12368adb81890cf179d0a152d7b884334e9bb8153f9",
+          "text": "13 فالشرط متقدم على المشروط رتبة (بالاستناد إلى الخطوة 5، الخطوة 12)."
+        },
+        {
+          "anchor": "0BF0670C",
+          "index": 13763,
+          "sha256": "ed8d107d778eb6e67c4105fa6911ef6457b11e18ca4e8e19ee82eed93b3ab19d",
+          "text": "20 إذن التقدم الرتبي تابع للتوقف لا للزمان (بالاستناد إلى الخطوة 14، الخطوة 19)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "74DCBD68",
+      "ordinal": 11,
+      "old": "ت1 الحكم إسناد بإيجاب أو سلب (الباب الأوّل، التعريف 8).",
+      "new": "ت1 الحكم إسناد الإثبات أو النفي (الباب الأول، التعريف ٩).",
+      "old_sha256": "e6968ce4e045f899b9bca77e5ce902c8d58d0ed69d597ac43463deccd2fe506e",
+      "original_index": 19826,
+      "source_locks": [
+        {
+          "anchor": "5D602B1F",
+          "index": 8630,
+          "sha256": "73e336c7cbc7920bf7c98573caedb053e29109ce635ccbc3c097068df1d1ccbd",
+          "text": "تعريف ٩: الإسناد بالنفي/الإثبات هو حكم."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "535B31DF",
+      "ordinal": 12,
+      "old": "ت2 مناط الحمل الشائع الاتّحاد في التحقّق أو المصداق (القضيّة ١٦).",
+      "new": "ت2 مناط الحمل الشائع الاتحاد المصداقي أو التحققي (القضية ١٦، ت٧*).",
+      "old_sha256": "99bd280d2c44e183672796dc5c73c8326a309341246878d02c8cfbf233529406",
+      "original_index": 19827,
+      "source_locks": [
+        {
+          "anchor": "03411FC9",
+          "index": 11914,
+          "sha256": "67f53503edab0d95e1350d5993cb9c4f84dd58ddadca8e16fedd0f7aa1e5ffb8",
+          "text": "ت7* التعريف بلا مستند سابقً وسيثبت بالخلف: الحمل الشائع هو حمل من حيث الاتحاد المصداقي أو التحققي، وإثباته: لنفرض حملاً شائعاً بلا اتحاد مصداقي، فإن صح من جهة التحقق فقد ثبت الاتحاد المصداقي، وإن لم يصح من جهته لم يكن شائعاً، يجتمع حملٌ شائع ولا حملٌ شائع (وهذا يخالف ت5 وم1)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "6C9511D9",
+      "ordinal": 13,
+      "old": "ت3 يُؤخذ المفهوم محمولًا في الحمل الشائع من حيث انطباقه على متحقق (القضيّة ١٧).",
+      "new": "ت3 المحمول في الحمل الشائع هو المفهوم من حيث انطباقه على المتحقق (القضية ١٧، الخطوة ١٢).",
+      "old_sha256": "5e4cc930115961b8b90333dbeb43c370eec9bac7252da5c1a3aec810802d2eb2",
+      "original_index": 19828,
+      "source_locks": [
+        {
+          "anchor": "7D43E84A",
+          "index": 12041,
+          "sha256": "ad5feea968b056bf3fb18bcd0179f0d159b4ad3b9d93215748f7fc2612b45e85",
+          "text": "١٢ المحمول في الحمل الشائع هو المفهوم من حيث يصحّ إسناده إلى متحقّق. فالمفهوم هو المسند، والمتحقّق مورد صدقه، وتعيين المورد يُفحَص مع حفظ دلالة المسند، لأنّ الشاهد هو ثبوت المفهوم لذلك المورد بعينه (نتيجة، ٩–١١، والقضية ١٦، الخطوة ١٠)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    },
+    {
+      "paraId": "2DDAA9DE",
+      "ordinal": 14,
+      "old": "ت4 يصحّ حمل الوجود حملًا شائعًا ولا يدخل في حدّ الماهيّة (القضيّة ١٩).",
+      "new": "ت4 يصح حمل الوجود حملًا شائعًا على المتحقق، ويخرج انطباقه بتلك الجهة عن حد الماهية (القضية ١٩، الخطوة ١٦).",
+      "old_sha256": "2f565d663bfebcc50435fb7a55c0868d3b73c1ecb3f09fc0e5437928c3471899",
+      "original_index": 19829,
+      "source_locks": [
+        {
+          "anchor": "7623C847",
+          "index": 12299,
+          "sha256": "9f54c74dca2f9bab5d676e221e2705ed0bc6369ec362b2e6f5d54f82dd620ea7",
+          "text": "١٦ يثبت حمل الوجود شائعًا حيث يثبت المتحقّق، ودليل خروجه بهذه الجهة عن الحدّ أنّ الحدّ محفوظ عند اختلاف نتيجة اختبار الانطباق في ١٢. يثبت الفصل في رتبة تعقّل الماهية بحسب جهة الحمل (نتيجة، ٥ و١٢ و١٤ و١٥)."
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "batch": "w09-batch01.json",
+      "status": "semantic-source locked; native and model verification pending"
+    }
+  ],
+  "held": [
+    {
+      "paraId": "70A9E372",
+      "ordinal": 2,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "7B938B9C",
+      "ordinal": 3,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "07A65FEB",
+      "ordinal": 5,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "4F290E99",
+      "ordinal": 7,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "33EBB71E",
+      "ordinal": 10,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "38B38330",
+      "ordinal": 15,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "59BCA499",
+      "ordinal": 16,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "59FFBAF3",
+      "ordinal": 17,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "70669545",
+      "ordinal": 18,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "2A79701A",
+      "ordinal": 19,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "0FCE6EFD",
+      "ordinal": 20,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "7D8495B5",
+      "ordinal": 21,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "62702AA0",
+      "ordinal": 22,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "04202F4B",
+      "ordinal": 23,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "61C30AB0",
+      "ordinal": 24,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "127DF5DB",
+      "ordinal": 25,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "054D85F7",
+      "ordinal": 26,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "0A18F913",
+      "ordinal": 27,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "7B18050C",
+      "ordinal": 28,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "63869192",
+      "ordinal": 29,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "3C8B83C0",
+      "ordinal": 30,
+      "batch": "w09-batch01.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "4F4A444D",
+      "ordinal": 31,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6F2B18DC",
+      "ordinal": 32,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6365966C",
+      "ordinal": 33,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "4B4899A8",
+      "ordinal": 34,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "3B3B9581",
+      "ordinal": 35,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "77E336AC",
+      "ordinal": 36,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "62B56941",
+      "ordinal": 37,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6493DDB8",
+      "ordinal": 38,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "17ADC665",
+      "ordinal": 39,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "00A0CF69",
+      "ordinal": 40,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "3441A3E5",
+      "ordinal": 41,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "55395D3C",
+      "ordinal": 42,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "072FF9D3",
+      "ordinal": 43,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "66C2988B",
+      "ordinal": 45,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "3DB88B3D",
+      "ordinal": 47,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6BC28803",
+      "ordinal": 48,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "20E8C7AA",
+      "ordinal": 49,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "1D407FE1",
+      "ordinal": 50,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "4E769A47",
+      "ordinal": 51,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "370970D5",
+      "ordinal": 52,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "003A6975",
+      "ordinal": 53,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "5BEC6B52",
+      "ordinal": 54,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "17DDFD03",
+      "ordinal": 55,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "2B1DAA0A",
+      "ordinal": 56,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "4BFD8F7C",
+      "ordinal": 58,
+      "batch": "w09-batch02.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "76E90121",
+      "ordinal": 60,
+      "batch": "w09-batch02.json",
+      "reason": "protected structure: requires native-specific treatment"
+    },
+    {
+      "paraId": "76E90122",
+      "ordinal": 61,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "79AB0901",
+      "ordinal": 63,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0982",
+      "ordinal": 66,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0983",
+      "ordinal": 67,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0984",
+      "ordinal": 68,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0985",
+      "ordinal": 69,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0986",
+      "ordinal": 70,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0987",
+      "ordinal": 71,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "78DA0988",
+      "ordinal": 72,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6C2E0222",
+      "ordinal": 75,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6C2E0223",
+      "ordinal": 76,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6C2E0224",
+      "ordinal": 77,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    },
+    {
+      "paraId": "6C2E0225",
+      "ordinal": 78,
+      "batch": "w09-batch03.json",
+      "reason": "source/semantic verification incomplete"
+    }
+  ],
+  "unchanged": 11,
+  "all_original_count": 79,
+  "draft_batches": [
+    {
+      "path": "w09-batch01.json",
+      "blob_sha": "8f99bec3e63d00a6449516267ca0f4b25f48e1be",
+      "unresolved": [
+        "الشرط في أصل الوصل هو جهة التحقق التي يتوقف عليها صدق حمل «متحقق» لا كل مصحح شخصي مفروض يمكن استبداله. يجب إثبات الفرق في الإشارة الجديدة بالشاهد الثلاثي للاختيارات.",
+        "م4 أزلت وعد الإثبات المعلق الموروث في آخرها؛ وظيفتها بيان وجود منشأ صدق الحمل، لا استنتاج ماهية أو موجود مستقل من مجرد مناط الصدق."
+      ]
+    },
+    {
+      "path": "w09-batch02.json",
+      "blob_sha": "53c58b55d219207779513fdb5900434a6960a011",
+      "unresolved": [
+        "نموذج نفي لزوم الجامع في الخطوة١٦ تقويم صوري، لا ادعاء وجود عينين بلا اشتراك مقوم. المطلوب نفي الاستلزام من المادة لا نفي السنخ العيني في كل مورد.",
+        "لإحكام جهة التصحيح في W09 تستكمل الإشارة اللاحقة بنموذج البدائل الذي يرد لزوم شخص المصحح من مجرد عمله في المورد."
+      ]
+    },
+    {
+      "path": "w09-batch03.json",
+      "blob_sha": "2ff9b83d751dc7bcce315a8fc24e41f61ed4b6db",
+      "unresolved": [
+        "لم يعتمد Word أو النموذجان بعد؛ نصوص البدلية صورية وشواهد محددة.",
+        "إشارة البدلية بنيت تقويمين وثالثًا ينقض قصر التصحيح على البديلين من مجرد كفايتهما، ثم رد لزوم شخص المصحح وتقدمه القوامي العام من الكفاية. يلزم مقابلة Wasl09AlternativeCorrection.lean أو إعادة تشغيل صورنة هذه الشواهد."
+      ]
+    }
+  ],
+  "note": "Source locks resolved against actual original DOCX XML. Every original row matched old_sha256. This subset deliberately excludes materially disputed claim rewrites, Fitch and protected footnote/math rows. All proposed old/new remain in referenced batches. Do not use the held rows without separate review."
+}
