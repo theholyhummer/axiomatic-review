@@ -22,5 +22,10 @@ with zipfile.ZipFile(old) as z:
   k=p.get('{'+A+'}paraId')
   if k in changes:
    t=list(p.iter('{'+W+'}t'));assert len(t)==1;t[0].text=changes[k]
+ for a in json.load(open(D/'native-insertion-ledger.json'))['entries']:
+  for note in a.get('footnotes',[]):
+   body=root.find('{'+W+'}body');p=E.SubElement(body,'{'+W+'}p',{'{'+A+'}paraId':note['paraId']});r=E.SubElement(p,'{'+W+'}r');t=E.SubElement(r,'{'+W+'}t');t.text=note['visible_text'];m['supplemental'].append({'id':note['paraId'],'batch':'native-footnote','kind':'inserted-final','paragraph_kind':'footnote','sequence':note['number'],'text':note['visible_text'],'sha256':note['sha256']})
+  if not a.get('structural_heading'):continue
+  body=root.find('{'+W+'}body');p=E.SubElement(body,'{'+W+'}p',{'{'+A+'}paraId':a['id']});r=E.SubElement(p,'{'+W+'}r');t=E.SubElement(r,'{'+W+'}t');t.text=a['visible_text'];m['supplemental'].append({'id':a['id'],'batch':'native-structural','kind':'inserted-final','paragraph_kind':'heading','sequence':a['sequence'],'text':a['visible_text'],'sha256':a['sha256']})
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as o:o.writestr('word/document.xml',E.tostring(root,encoding='utf-8'))
 (D/'model-final-manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=1));print('corrected',len(changes))
