@@ -10,7 +10,7 @@ W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}';A='{http://sc
 PAT=rb'(<w:t(?:\s[^>]*?)?(?<!/)>)(.*?)(</w:t>)|(<w:t(?:\s[^>]*?)?\s*/>)'
 pre=json.load(open(D/'native-preflight.json'));rows={r['id']:r for r in pre['safe']+pre['held']}
 cor=json.load(open(D/'batch32-minor-gates.json'))['rows'];
-for r in cor+json.load(open(D/'batch34-split-stacked-local-references.json'))['rows']:rows[r['anchor']]['new']=r['new']
+for r in cor+json.load(open(D/'batch34-split-stacked-local-references.json'))['rows']+json.load(open(D/'batch35-w15-context-repairs.json'))['rows']+json.load(open(D/'batch36-split-textual-internal-citations.json'))['rows']+json.load(open(D/'batch37-w16-author-law-consistency.json'))['rows']:rows[r['anchor']]['new']=r['new']
 headings=json.load(open(D/'batch33-headings.json'))['rows']
 for r in headings:rows[r['anchor']]={'id':r['anchor'],'new':r['new'],'old_slots':['فَصِل / لازمة ','1'] if r['anchor']=='0AB0757F' else [r['old']]}
 manifest=json.load(open(D/'model-final-manifest.json'));locks={r['id']:r for r in manifest['rows']}
@@ -38,6 +38,9 @@ with ZipFile(src) as z:
   elif k=='7A69AC91':
    h,tail=s.split(' (الوصل ٦، ',1);label,body=h.split(' ',1);assert tail.endswith(').');ns=[label,' ',body,' ','(الوصل ٦، '+tail[:-2],')','.']
   elif k in {'25D9994A','28776E60'}:ns=[s[:-1],'.']
+  elif k=='44EE1F99':
+   h,tail=s.split('توقف ب على أ ',1);ns=[h,'توقف ب',' ','على أ ',tail]
+  elif k=='72BB78FE':ns=[s[0],s[1:-1],s[-1]]
   elif k=='0AB0757F':ns=[s[:-1],s[-1]]
   elif k=='71A28DB9':
    h,tail=s.split('١٧',1);ns=[h,'١٧',tail]
