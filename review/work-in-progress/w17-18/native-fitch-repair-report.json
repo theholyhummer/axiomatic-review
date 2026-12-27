@@ -1,0 +1,119 @@
+{
+ "base_sha256": "d70e09560adb4f717b796de9f24046cef9e37262e205091bd4653dc6f8ec9852",
+ "candidate_sha256": "61a55edb6e0cd2bba30c293675528f1c352d37b5bac651e7e5f196bd5334a681",
+ "blocks": [
+  {
+   "name": "W17 تحقق فعل الظهور",
+   "first": "2119930D",
+   "last": "2FB7B971",
+   "numbers": [
+    19,
+    27
+   ],
+   "scopes": [
+    [
+     19,
+     27
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     26,
+     26
+    ]
+   ],
+   "why": "١٩ فرض موضوع؛ ٢١ شق السلب وتخرج نتيجته في ٢٣، ثم ٢٤ و٢٥ و٢٦ فروض شقيقة داخل موضوع البحث، ٢٧ يغلق الفصل و٢٨ نتيجة خارجة",
+   "old_nodes": 1,
+   "new_nodes": 1,
+   "old_canonical_sha256": [
+    "cf2f358b29d8eee1774f600e492f6d7e8765bfee258000a2942888bbef6d7b9a"
+   ],
+   "new_canonical_sha256": [
+    "c9f561101fe7d7d8136038f8f57f43fa6f67be87e255a6044c90d16ee247791d"
+   ],
+   "anchors": [
+    "2119930D",
+    "6D2B1909",
+    "296C5AC4",
+    "3CE2EBA4",
+    "6876D5A2",
+    "31EE86A3",
+    "26AFEC70",
+    "460E5AA1",
+    "2FB7B971"
+   ],
+   "text_sha256": [
+    "1d782daea83f3e0b264944cfe902544df06045a395a993515d3de74592d89f24",
+    "f7b6ec9b99497103331aefeab5c5ad481630666bbbd4b3803817980dcdaa4c11",
+    "74e0f7377e62ba8624e6f5a14f025c82f8ccef1b0979fff7fbcc55a3dc864c3a",
+    "0e01d469ba4a4e958e491689aad8f31a98ed1bd38c768a62607296e04180e595",
+    "77bb8469b79357954077e606364782af2f9258a9288da601dbb61e8f01fe0087",
+    "c6a730a00d2ce8d7c2c1d574fbc483a0a8dfa13699a87a778febd164dc2585d6",
+    "977131136ff47fa2731a4cfb07aef04852040cb73b66127b6ccb70d472cd60a1",
+    "9d342a7f82f3da284766003b084cc4ae63f73f0d622dbcdaa7a96d3829161498",
+    "6c6b07b4f961820e7c7ba52aedf1aa2d2ee99b3ab5ac5db8e9503fc7446ef357"
+   ],
+   "tables": 1
+  },
+  {
+   "name": "W18 سلب الاستعداد",
+   "first": "212AEB62",
+   "last": "29B34E6F",
+   "numbers": [
+    50,
+    53
+   ],
+   "scopes": [
+    [
+     50,
+     51
+    ],
+    [
+     52,
+     53
+    ]
+   ],
+   "why": "فرض ثبوت عين المسلوب في ٥٠ وردّه في ٥١، ثم الشق السالب ٥٢ و٥٣ مستقل؛ النتيجة ٥٤ خارج الفرضين",
+   "old_nodes": 3,
+   "new_nodes": 1,
+   "old_canonical_sha256": [
+    "93c0a042fa6620aba0cfeb4fdb642be7a75fcaa7f42aa1d46b3378838290cce4",
+    "ccfe5fe841f868d66d6a075287b152e5e97f235f0fd5b61ce76c5849076c9b4a",
+    "792ea7b8c59678ff11fc04c461eed3fb9a3422bb09f4d345bf5c12d248b9c461"
+   ],
+   "new_canonical_sha256": [
+    "8b4d1ceb1602effa84354cc35ccaa3ef02feaeca876d5a424876ab6bb5c5eb60"
+   ],
+   "anchors": [
+    "212AEB62",
+    "0694D81C",
+    "173364EB",
+    "29B34E6F"
+   ],
+   "text_sha256": [
+    "197a07b70c363ee9248029203d5767748fd943538191841920d70c8d8db31224",
+    "e9a54016b29e4bc5e1f0e74ca01a5f4883b0e7779678ebb6e37f5fee2154c0ea",
+    "396f121363197f5ee8d88099d1e646ee21c3106f23fff07a2a70b8db7a3bca6a",
+    "8619a1443d216490810f9e1e1570fd09f6648d55ecae52883d710bfad4d31b1c"
+   ],
+   "tables": 1
+  }
+ ],
+ "proof_paragraphs_preserved": 13,
+ "new_fitch_tables": 2,
+ "all_paragraph_ids_and_text_exact": true,
+ "outside_nodes_canonical_exact": true,
+ "reverse_body_canonical_exact": true,
+ "other_zip_parts_byte_exact": true,
+ "status": "Fitch repair candidate; subsequent structural audit and full visual check required"
+}
