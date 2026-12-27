@@ -1,0 +1,436 @@
+{
+  "scope": "W30 ordinals 123..136",
+  "rows": [
+    {
+      "ordinal": 123,
+      "paraId": "2D96766E",
+      "old": "87 لنفرض أنَّ قوّة الظهور لا تلزم مع تضايف الهيولى وقوّة الظهور وفعل الظهور في جهة التحقّق الرتبي (هذا هو فرض الخلف لنقيض المطلوب).",
+      "old_sha256": "4b53fe250a85118dd75efdd8a70ee0ffd4909e1efcf914e4de69a0a84fbdf70e",
+      "current_index": 45111,
+      "reviewed_original": "87 لنفرض أنَّ قوّة الظهور لا تلزم مع تضايف الهيولى وقوّة الظهور وفعل الظهور في جهة التحقّق الرتبي (هذا هو فرض الخلف لنقيض المطلوب).",
+      "reviewed_original_sha256": "4b53fe250a85118dd75efdd8a70ee0ffd4909e1efcf914e4de69a0a84fbdf70e",
+      "original_index": 43874,
+      "author_original": "87 لنفرض أنَّ قوّة الظهور لا تلزم مع تضايف الهيولى وقوّة الظهور وفعل الظهور في جهة التحقّق الرتبي (هذا هو فرض الخلف لنقيض المطلوب).",
+      "author_original_sha256": "4b53fe250a85118dd75efdd8a70ee0ffd4909e1efcf914e4de69a0a84fbdf70e",
+      "author_original_index": 20051,
+      "new": "٨٧ لنفرض ثبوت التضايف الرتبي بين القابل وقوّة الظهور وفعله من جهة الانتقال المخصوص مع سلب قوّة الظهور من نفس النسبة (فرض الخلف).",
+      "source_locks": [],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "Given relation, tests consistency; actual global mutual entailment W23 is separate proof.",
+      "kant_read": null
+    },
+    {
+      "ordinal": 124,
+      "paraId": "004A3694",
+      "old": "88 التضايف إمَّا يحفظ قبليّة القوّة ولحوق الفعل أو يرفع أحدهما أو لفظ (حصر).",
+      "old_sha256": "ee2ab45f075bc7353662f86717aa637c54c5cb1d7bbdf5ea37053cf3f25322c3",
+      "current_index": 45113,
+      "reviewed_original": "88 التضايف إمَّا يحفظ قبليّة القوّة ولحوق الفعل أو يرفع أحدهما أو لفظ (حصر).",
+      "reviewed_original_sha256": "ee2ab45f075bc7353662f86717aa637c54c5cb1d7bbdf5ea37053cf3f25322c3",
+      "original_index": 43876,
+      "author_original": "88 التضايف إمَّا يحفظ قبليّة القوّة ولحوق الفعل أو يرفع أحدهما أو لفظ (حصر).",
+      "author_original_sha256": "ee2ab45f075bc7353662f86717aa637c54c5cb1d7bbdf5ea37053cf3f25322c3",
+      "author_original_index": 20052,
+      "new": "٨٨ إما أن تحفظ النسبة المأخوذة في ٨٧ بجهة ما منه الانتقال وما إليه وإما أن يرتفع ما تتعين به تلك الطرفية (حصر بم٢؛ م٥).",
+      "source_locks": [
+        {
+          "id": "206FC35E",
+          "index": 44914,
+          "text": "م2 ارتفاع الإثبات والسلب عن محل مأخوذ للحكم محال (المسلمة 2).",
+          "sha": "7fca04563d747896f6199bbdae02139c982b863a90144d1dacad7c467fbf0276",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "7CF3654F",
+          "index": 44917,
+          "text": "م5 لا نسبة بلا طرفين (القضية ٣).",
+          "sha": "ce791c6d9798bd1cd6f37a877ee1395e528b3bca7c91572781b470d90559eb6d",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 125,
+      "paraId": "3A1C6C5C",
+      "old": "89 حفظ القبليّة واللحوق يثبت قوّة الظهور وفعل الظهور (بالاستناد إلى ت9، ت10).",
+      "old_sha256": "1968d5b9f91bdab0e9492102d3f5c3b8f7962110713c62ab1aa781add6941de9",
+      "current_index": 45115,
+      "reviewed_original": "89 حفظ القبليّة واللحوق يثبت قوّة الظهور وفعل الظهور (بالاستناد إلى ت9، ت10).",
+      "reviewed_original_sha256": "1968d5b9f91bdab0e9492102d3f5c3b8f7962110713c62ab1aa781add6941de9",
+      "original_index": 43878,
+      "author_original": "89 حفظ القبليّة واللحوق يثبت قوّة الظهور وفعل الظهور (بالاستناد إلى ت9، ت10).",
+      "author_original_sha256": "1968d5b9f91bdab0e9492102d3f5c3b8f7962110713c62ab1aa781add6941de9",
+      "author_original_index": 20053,
+      "new": "٨٩ إذا حفظت النسبة من جهة الانتقال إلى ظهور مخصوص ثبت صلوح ذلك الظهور قبل حصوله بجهة ما منه، وثبت فعل الظهور من جهة ما إليه بحسب ت٩ وت١٠*.",
+      "source_locks": [
+        {
+          "id": "3025CBFA",
+          "index": 44934,
+          "text": "ت9 قوة الظهور هي صلوح السيلان لان يقع طرفا لظهور او تصور مخصوص في رتبة الادراك ولو لم يقع ذلك الظهور بالفعل بعد. ويثبت اصل هذا الصلوح لكل سيلان داخل في محل الحكم من تعريف الشيء في الباب الاول بان الشيء ما يمكن تصوره ومن الوصل ١٦ في جعل هذا الصلوح امكان ظهور لا امكان وجود",
+          "sha": "42b910a19075d855f480ced5599b508eaa02e024479d8cc2b69d50c8619a16d3",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "350EF596",
+          "index": 44935,
+          "text": "ت10 فعل الظهور حد لم يثبت بهذا اللفظ الآن في ت 18 من الوصل ١٦ ثبت فِعْلُ الظهور لكن ليس من هذه الجهة لهذا يبرهن بالخلف: هو حمل الظهور المخصوص بالفعل على موضوع محفوظ في رتبة لاحقة. لنفرض فعلاً بلا حمل (هذا هو فرض الخلف لنقيض المطلوب) فقد سقط الظهور بالفعل (وهذا يخالف م4)، ولنفرض حملاً بلا موضوع (هذا هو فرض الخلف لنقيض المطلوب) فقد بطل الحمل (وهذا يخالف م4)، ولنفرض حملاً بلا ظهور مخصوص (هذا هو فرض الخلف لنقيض المطلوب) فقد بطل التعيين (وهذا يخالف م5)، ولنفرض حمل الظهور المخصوص بالفعل (حصر) ثبت الحد.",
+          "sha": "3f13a139c13924d819cd7a55dacbdcce84159664aa442505294500a14c05c7a2",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 126,
+      "paraId": "6F75DFC9",
+      "old": "90 رفع قبليّة القوّة يرفع طرف التضايف (وهذا يخالف م5).",
+      "old_sha256": "a8ac4aa762e38547139d678246a0f0b3e05969d70813978ae1bbe4dfd651a222",
+      "current_index": 45117,
+      "reviewed_original": "90 رفع قبليّة القوّة يرفع طرف التضايف (وهذا يخالف م5).",
+      "reviewed_original_sha256": "a8ac4aa762e38547139d678246a0f0b3e05969d70813978ae1bbe4dfd651a222",
+      "original_index": 43880,
+      "author_original": "90 رفع قبليّة القوّة يرفع طرف التضايف (وهذا يخالف م5).",
+      "author_original_sha256": "a8ac4aa762e38547139d678246a0f0b3e05969d70813978ae1bbe4dfd651a222",
+      "author_original_index": 20054,
+      "new": "٩٠ وإذا رفع صلوح الظهور من جهة قبليّته في الانتقال فقد رفع أحد الطرفين اللذين تعينت بهما النسبة المفروضة (م٥).",
+      "source_locks": [
+        {
+          "id": "7CF3654F",
+          "index": 44917,
+          "text": "م5 لا نسبة بلا طرفين (القضية ٣).",
+          "sha": "ce791c6d9798bd1cd6f37a877ee1395e528b3bca7c91572781b470d90559eb6d",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 127,
+      "paraId": "18170C7F",
+      "old": "91 رفع لحوق الفعل يرفع الطرف الآخر (وهذا يخالف م5).",
+      "old_sha256": "e4f46f59c97ab287d076d5931d448e2ae6c42fadce6e6336fc9032c18454def9",
+      "current_index": 45119,
+      "reviewed_original": "91 رفع لحوق الفعل يرفع الطرف الآخر (وهذا يخالف م5).",
+      "reviewed_original_sha256": "e4f46f59c97ab287d076d5931d448e2ae6c42fadce6e6336fc9032c18454def9",
+      "original_index": 43882,
+      "author_original": "91 رفع لحوق الفعل يرفع الطرف الآخر (وهذا يخالف م5).",
+      "author_original_sha256": "e4f46f59c97ab287d076d5931d448e2ae6c42fadce6e6336fc9032c18454def9",
+      "author_original_index": 20055,
+      "new": "٩١ وإذا رفع ما به تعين الفعل طرفا للانتقال ارتفع المتعلق الآخر من جهة ما إليه، مع فرض حفظ عين الربط في ٨٧ (م٥؛ م١).",
+      "source_locks": [
+        {
+          "id": "7CF3654F",
+          "index": 44917,
+          "text": "م5 لا نسبة بلا طرفين (القضية ٣).",
+          "sha": "ce791c6d9798bd1cd6f37a877ee1395e528b3bca7c91572781b470d90559eb6d",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "492EB8AE",
+          "index": 44913,
+          "text": "م1 اجتماع الإثبات والسلب في جهة واحدة محال (المسلمة 1).",
+          "sha": "22736442f38a6e63f219d5ef07d2560e5192c30ca4ac24fb4d96eda2f2f46a74",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "2D96766E",
+          "index": 45111,
+          "text": "87 لنفرض أنَّ قوّة الظهور لا تلزم مع تضايف الهيولى وقوّة الظهور وفعل الظهور في جهة التحقّق الرتبي (هذا هو فرض الخلف لنقيض المطلوب).",
+          "sha": "4b53fe250a85118dd75efdd8a70ee0ffd4909e1efcf914e4de69a0a84fbdf70e",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 128,
+      "paraId": "47471BF5",
+      "old": "92 اللفظ لا حكم له (بالاستناد إلى الباب الأول: التعريف 8، والتعريف 13 المسلمة 3؛ لأن اللفظ المجرد عن الإسناد والجهة يخرج عن كونـه حكـماً برهانياً).",
+      "old_sha256": "d915bd7b267504d637819e8b7ef710924c612c3113f32e92f6e82fa3d519b6cf",
+      "current_index": 45121,
+      "reviewed_original": "92 اللفظ لا حكم له (بالاستناد إلى الباب الأول: التعريف 8، والتعريف 13 المسلمة 3؛ لأن اللفظ المجرد عن الإسناد والجهة يخرج عن كونـه حكـماً برهانياً).",
+      "reviewed_original_sha256": "d915bd7b267504d637819e8b7ef710924c612c3113f32e92f6e82fa3d519b6cf",
+      "original_index": 43884,
+      "author_original": "92 اللفظ لا حكم له (بالاستناد إلى الباب الأول: التعريف 8، والتعريف 13 المسلمة 3؛ لأن اللفظ المجرد عن الإسناد والجهة يخرج عن كونـه حكـماً برهانياً).",
+      "author_original_sha256": "d915bd7b267504d637819e8b7ef710924c612c3113f32e92f6e82fa3d519b6cf",
+      "author_original_index": 20056,
+      "new": "٩٢ فحفظ التضايف مع رفع طرفه لا يتحقق من عين الجهة بحسب ٩٠ و٩١، ومجرد اسمه لا يثبت به طرفية.",
+      "source_locks": [
+        {
+          "id": "6F75DFC9",
+          "index": 45117,
+          "text": "90 رفع قبليّة القوّة يرفع طرف التضايف (وهذا يخالف م5).",
+          "sha": "a8ac4aa762e38547139d678246a0f0b3e05969d70813978ae1bbe4dfd651a222",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "18170C7F",
+          "index": 45119,
+          "text": "91 رفع لحوق الفعل يرفع الطرف الآخر (وهذا يخالف م5).",
+          "sha": "e4f46f59c97ab287d076d5931d448e2ae6c42fadce6e6336fc9032c18454def9",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 129,
+      "paraId": "0E086C36",
+      "old": "93 إذن التضايف الرتبي يؤكّد ثبوت قوّة الظهور للسيلان من حيث الظهور (بالاستناد إلى الخطوة 87 إلى 92).",
+      "old_sha256": "19329039a043285091c10f786c6141cf00cca42ac290571658ba443e1ebf8fb7",
+      "current_index": 45123,
+      "reviewed_original": "93 إذن التضايف الرتبي يؤكّد ثبوت قوّة الظهور للسيلان من حيث الظهور (بالاستناد إلى الخطوة 87 إلى 92).",
+      "reviewed_original_sha256": "19329039a043285091c10f786c6141cf00cca42ac290571658ba443e1ebf8fb7",
+      "original_index": 43886,
+      "author_original": "93 إذن التضايف الرتبي يؤكّد ثبوت قوّة الظهور للسيلان من حيث الظهور (بالاستناد إلى الخطوة 87 إلى 92).",
+      "author_original_sha256": "19329039a043285091c10f786c6141cf00cca42ac290571658ba443e1ebf8fb7",
+      "author_original_index": 20057,
+      "new": "٩٣ وإذا فرض التضايف الرتبي المتناول قوّة الظهور وفعله ثبتت قوّة الظهور من حيث طرفيتها في نسبة الانتقال بحسب ٨٩، وقد امتنع سلبها مع حفظ الربط (٩٢؛ طي فرض ٨٧).",
+      "source_locks": [
+        {
+          "id": "3A1C6C5C",
+          "index": 45115,
+          "text": "89 حفظ القبليّة واللحوق يثبت قوّة الظهور وفعل الظهور (بالاستناد إلى ت9، ت10).",
+          "sha": "1968d5b9f91bdab0e9492102d3f5c3b8f7962110713c62ab1aa781add6941de9",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "47471BF5",
+          "index": 45121,
+          "text": "92 اللفظ لا حكم له (بالاستناد إلى الباب الأول: التعريف 8، والتعريف 13 المسلمة 3؛ لأن اللفظ المجرد عن الإسناد والجهة يخرج عن كونـه حكـماً برهانياً).",
+          "sha": "d915bd7b267504d637819e8b7ef710924c612c3113f32e92f6e82fa3d519b6cf",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "Conditional role, not independent actual proof of universal hylomorphic relation.",
+      "kant_read": null
+    },
+    {
+      "ordinal": 130,
+      "paraId": "742BFDCD",
+      "old": "94 لنفرض أنَّ بقاء الإمكان في القابل مع الفعل يوجب تناقضاً مطلقاً (هذا هو فرض الخلف لنقيض المطلوب).",
+      "old_sha256": "60bc4fed107e9877c91648ce60f2b33dff05d95895a96acd492943edac3d3dbd",
+      "current_index": 45126,
+      "reviewed_original": "94 لنفرض أنَّ بقاء الإمكان في القابل مع الفعل يوجب تناقضاً مطلقاً (هذا هو فرض الخلف لنقيض المطلوب).",
+      "reviewed_original_sha256": "60bc4fed107e9877c91648ce60f2b33dff05d95895a96acd492943edac3d3dbd",
+      "original_index": 43889,
+      "author_original": "94 لنفرض أنَّ بقاء الإمكان في القابل مع الفعل يوجب تناقضاً مطلقاً (هذا هو فرض الخلف لنقيض المطلوب).",
+      "author_original_sha256": "60bc4fed107e9877c91648ce60f2b33dff05d95895a96acd492943edac3d3dbd",
+      "author_original_index": 20058,
+      "new": "٩٤ لنفرض أن بقاء إمكان في القابل مع حصول فعل مخصوص يستلزم تناقضا في كل تقدير (فرض الخلف).",
+      "source_locks": [],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 131,
+      "paraId": "56B4856D",
+      "old": "95 البقاء إمَّا في الجهة نفسها أو في جهتين أو بلا جهة (حصر).",
+      "old_sha256": "67a543e7fd2f23bde632cb12ed8433056788af581ef21fa11fec85067276c0c2",
+      "current_index": 45129,
+      "reviewed_original": "95 البقاء إمَّا في الجهة نفسها أو في جهتين أو بلا جهة (حصر).",
+      "reviewed_original_sha256": "67a543e7fd2f23bde632cb12ed8433056788af581ef21fa11fec85067276c0c2",
+      "original_index": 43892,
+      "author_original": "95 البقاء إمَّا في الجهة نفسها أو في جهتين أو بلا جهة (حصر).",
+      "author_original_sha256": "67a543e7fd2f23bde632cb12ed8433056788af581ef21fa11fec85067276c0c2",
+      "author_original_index": 20059,
+      "new": "٩٥ متعلق الإمكان إما عين الفعل المخصوص الحاصل في الجهة التي أخذ فيها القابل مستعدا له، وإما غيره (حصر بم٢).",
+      "source_locks": [
+        {
+          "id": "206FC35E",
+          "index": 44914,
+          "text": "م2 ارتفاع الإثبات والسلب عن محل مأخوذ للحكم محال (المسلمة 2).",
+          "sha": "7fca04563d747896f6199bbdae02139c982b863a90144d1dacad7c467fbf0276",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 132,
+      "paraId": "666F8C6C",
+      "old": "96 في الجهة نفسها يبطل بحسب الوصل ٢٩ لأنَّ الاستعداد لا يبقى بعد حصول الفعل في الجهة نفسها (وهذا يخالف ت8).",
+      "old_sha256": "8a047f7b01d2368cb9de5654577269c746d545f1173ea0ba6390e68c1ca3a794",
+      "current_index": 45132,
+      "reviewed_original": "96 في الجهة نفسها يبطل بحسب الوصل ٢٩ لأنَّ الاستعداد لا يبقى بعد حصول الفعل في الجهة نفسها (وهذا يخالف ت8).",
+      "reviewed_original_sha256": "8a047f7b01d2368cb9de5654577269c746d545f1173ea0ba6390e68c1ca3a794",
+      "original_index": 43895,
+      "author_original": "96 في الجهة نفسها يبطل بحسب الوصل 21 لأنَّ الاستعداد لا يبقى بعد حصول الفعل في الجهة نفسها (وهذا يخالف ت8).",
+      "author_original_sha256": "bcb7d490f0fe602113ba9379c64b87687ef3db755412f57ce2c9b7b7c138bf5c",
+      "author_original_index": 20060,
+      "new": "٩٦ إذا بقي الاستعداد الخاص بالفعل الحاصل من عين جهة الحصول اجتمع سلب حصوله وإثباته، وقد امتنع في الوصل ٢٩، الخطوة ١٧.",
+      "source_locks": [
+        "2B8354A0"
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 133,
+      "paraId": "606B05AA",
+      "old": "97 في جهتين يثبت الفرق بين جهة الإمكان وجهة الفعل (بالاستناد إلى ت13).",
+      "old_sha256": "c5b6cf290fb3c5a082030f603b67dd04c3961d9609672c15ef2e0aab2855d357",
+      "current_index": 45135,
+      "reviewed_original": "97 في جهتين يثبت الفرق بين جهة الإمكان وجهة الفعل (بالاستناد إلى ت13).",
+      "reviewed_original_sha256": "c5b6cf290fb3c5a082030f603b67dd04c3961d9609672c15ef2e0aab2855d357",
+      "original_index": 43898,
+      "author_original": "97 في جهتين يثبت الفرق بين جهة الإمكان وجهة الفعل (بالاستناد إلى ت13).",
+      "author_original_sha256": "c5b6cf290fb3c5a082030f603b67dd04c3961d9609672c15ef2e0aab2855d357",
+      "author_original_index": 20061,
+      "new": "٩٧ وإذا تعلق الاستعداد بفعل آخر لم يحصل في عين تلك الجهة، وتحقق الفعل الأول بالفعل، لم يتناول كل من الحكمين عين متعلق الآخر (ت٧). ففرض اجتماع القابلية لذلك الفعل مع حصول الأول لا يجمع إثبات مضمون وسلب عينه بحسب م١٠.",
+      "source_locks": [
+        {
+          "id": "10621FD1",
+          "index": 44932,
+          "text": "ت7 الاستعداد المتعيّن قابليّة مضافة إلى فعل مخصوص والفعل طرف تعيين لا حصول (الوصل ١٨).",
+          "sha": "40c12f3f9507c3d968954444f1e6168ff9cc5bb78399942c7849731b5b99b1b5",
+          "fn": [],
+          "math": 0
+        },
+        {
+          "id": "07B4DF27",
+          "index": 44921,
+          "text": "م10 اتحاد الموضوع والمحمول والجهة شرط انعقاد التناقض (القضية ٢٨).",
+          "sha": "cbdb183b601496b8e81e319f8c7c5471a4df437bb541c8b2572006e40c80744a",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "Compatibility witness, not proof actual universal same first matter persistence.",
+      "kant_read": null
+    },
+    {
+      "ordinal": 134,
+      "paraId": "04C54352",
+      "old": "98 بلا جهة لا حكم (وهذا يخالف م3).",
+      "old_sha256": "aaea1725ee725f476d886816ac2b79a6cc3528d004304ddf40c1ec2c25914206",
+      "current_index": 45138,
+      "reviewed_original": "98 بلا جهة لا حكم (وهذا يخالف م3).",
+      "reviewed_original_sha256": "aaea1725ee725f476d886816ac2b79a6cc3528d004304ddf40c1ec2c25914206",
+      "original_index": 43901,
+      "author_original": "98 بلا جهة لا حكم (وهذا يخالف م3).",
+      "author_original_sha256": "aaea1725ee725f476d886816ac2b79a6cc3528d004304ddf40c1ec2c25914206",
+      "author_original_index": 20062,
+      "new": "٩٨ وعدم تعين متعلق الإمكان لا يثبت به تقابل الحكمين من جهة واحدة (م٣).",
+      "source_locks": [
+        {
+          "id": "7AA6A857",
+          "index": 44915,
+          "text": "م3 لا حكم بلا جهة (الباب الأول التعريف ١٣*).",
+          "sha": "28a953e9b909515fe7e1e42a4b8616e62e1a625212344e5d2bb96fa4b3101cb3",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 135,
+      "paraId": "2039B46A",
+      "old": "99 إذن بقاء الإمكان في القابل مع الفعل لا يوجب تناقضاً عند اختلاف الجهة (بالاستناد إلى الخطوة 94 إلى 98).",
+      "old_sha256": "3de21062b0cd7a9d22a18825b533cc22daa4827e96a410bb51d6234cccb91a09",
+      "current_index": 45139,
+      "reviewed_original": "99 إذن بقاء الإمكان في القابل مع الفعل لا يوجب تناقضاً عند اختلاف الجهة (بالاستناد إلى الخطوة 94 إلى 98).",
+      "reviewed_original_sha256": "3de21062b0cd7a9d22a18825b533cc22daa4827e96a410bb51d6234cccb91a09",
+      "original_index": 43902,
+      "author_original": "99 إذن بقاء الإمكان في القابل مع الفعل لا يوجب تناقضاً عند اختلاف الجهة (بالاستناد إلى الخطوة 94 إلى 98).",
+      "author_original_sha256": "3de21062b0cd7a9d22a18825b533cc22daa4827e96a410bb51d6234cccb91a09",
+      "author_original_index": 20063,
+      "new": "٩٩ فبقاء إمكان في القابل من جهة فعل مغاير للحاصل لا يستلزم التناقض عند اختلاف المتعلق (٩٧؛ طي فرض ٩٤).",
+      "source_locks": [
+        {
+          "id": "606B05AA",
+          "index": 45135,
+          "text": "97 في جهتين يثبت الفرق بين جهة الإمكان وجهة الفعل (بالاستناد إلى ت13).",
+          "sha": "c5b6cf290fb3c5a082030f603b67dd04c3961d9609672c15ef2e0aab2855d357",
+          "fn": [],
+          "math": 0
+        }
+      ],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "second-pass source/semantic candidate",
+      "native_note": "",
+      "kant_read": null
+    },
+    {
+      "ordinal": 136,
+      "paraId": "10F1EDBA",
+      "old": "ملحق الاعتراضات:",
+      "old_sha256": "f218fda17a3ad11c00581d6aaca6d384b5845d589c86efa5555ad1e2b44bbf8f",
+      "current_index": 45140,
+      "reviewed_original": "ملحق الاعتراضات:",
+      "reviewed_original_sha256": "f218fda17a3ad11c00581d6aaca6d384b5845d589c86efa5555ad1e2b44bbf8f",
+      "original_index": 43903,
+      "author_original": "ملحق الاعتراضات:",
+      "author_original_sha256": "f218fda17a3ad11c00581d6aaca6d384b5845d589c86efa5555ad1e2b44bbf8f",
+      "author_original_index": 20064,
+      "new": "ملحق الاعتراضات:",
+      "source_locks": [],
+      "footnote_ids": [],
+      "omml_count": 0,
+      "status": "read retained",
+      "native_note": "عنوان ملحق محفوظ",
+      "kant_read": null
+    }
+  ],
+  "base": "root-no-deferral/broad-native-pilot.docx",
+  "status": "local source/semantic candidate, native/Fitch/model pending",
+  "notes": "No inference from mutual relational roles to existence of first matter. W29 local step17 sufficient for excluding same-target readiness after actualization; no reliance on held W29 global persistence."
+}
