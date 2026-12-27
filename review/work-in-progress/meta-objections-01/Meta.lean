@@ -53,4 +53,18 @@ theorem independenceNonExplosion :
 #print axioms suspensionNotAssent
 #print axioms LPnonExplosion
 #print axioms independenceNonExplosion
+-- Independent observation propositions a,b and sentence s.
+def J (s a b : Bool) := (s && a) || ((!s) && b)
+theorem directWitness (s a b : Bool) (h : J s a b = true) (hn : a = false) : b = true := by
+  cases s <;> cases a <;> cases b <;> first | rfl | contradiction
+theorem directNonEntailment :
+    ∃ (a b : Bool), a = false ∧ b = false := ⟨false,false,rfl,rfl⟩
+theorem indirectWitness (s a b : Bool) (h : J s a b = true) (hs : s = true) : a = true := by
+  cases s <;> cases a <;> cases b <;> first | rfl | contradiction
+theorem indirectNonEntailment :
+    ∃ s a b : Bool, J s a b = true ∧ a = false := ⟨false,false,true,rfl,rfl⟩
+#print axioms directWitness
+#print axioms directNonEntailment
+#print axioms indirectWitness
+#print axioms indirectNonEntailment
 end Meta
