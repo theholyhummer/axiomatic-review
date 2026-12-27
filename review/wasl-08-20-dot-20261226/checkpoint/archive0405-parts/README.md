@@ -1,0 +1,1 @@
+Archive 0405: concatenate part-000 through part-018 in ascending order; SHA256 0af8bda326403a3e2cc5f4e29c11b5e9683b877a70fa871539e07d8a4a587583, 265 files; tar gzip incremental after archive0353. Exact source records, drafts and local proof/model/geometry results. Reference actual remote r23, not final. Recreate Word from checked exact patches, not stale full copies.
