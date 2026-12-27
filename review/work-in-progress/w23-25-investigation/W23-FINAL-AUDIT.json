@@ -1,0 +1,48 @@
+{
+ "candidate_sha256": "a3f1cf2310673db6211a40ffa6e29e698d8d5ef234e71a791a9ac12d0c39d5f9",
+ "actual_body_count": 195,
+ "existing_native_edits": 158,
+ "existing_protected": 33,
+ "new_native_objections": 4,
+ "actual_notes": 2,
+ "all_actual_exact": true,
+ "footnote_refs": {
+  "7B9610CB": [
+   "173"
+  ],
+  "1BDAB1FB": [
+   "174"
+  ]
+ },
+ "both_models": {
+  "farras": {
+   "versions": 214,
+   "actual_exact": 197,
+   "untruncated": true,
+   "median_actual": 0.9972098469734192,
+   "median_local_edits": 0.9968521296977997,
+   "median_protected": 0.9975548386573792,
+   "median_new_objections": 0.9801803231239319
+  },
+  "arabert": {
+   "versions": 214,
+   "actual_exact": 197,
+   "untruncated": true,
+   "median_actual": 0.854762613773346,
+   "median_local_edits": 0.8519679605960846,
+   "median_protected": 0.9058305025100708,
+   "median_new_objections": 0.7426848709583282
+  }
+ },
+ "raw_models": {
+  "w23-model-output.json": "d1cdbd8e12161ac8cfcb9c6bd354e9e4e2ea8e8f952882b5e1563431fba60e71",
+  "w23-model-title-note-output.json": "77d2b96f51b2742ab0c7111c55d04be32546785629ba438bd3610be781c3bf79",
+  "source-final/model-output.json": "b2619bd146b36b03659b1caed92d5f95fecd3d2b19c28354f9b86396042e4072",
+  "style-final/model-output.json": "7e3dffcf383f7a08d65a932ab9161ef8822d7b31c179105478aec38e29051dab"
+ },
+ "lexical_flags": [],
+ "scope_rows": 91,
+ "openings": 12,
+ "hypothesis_mismatches": [],
+ "note": "model results diagnostics only; author source-scope theorem preserved, no universal W20 renewal asserted, parent integration must normalize broad global footnote IDs/order before whole-book render."
+}
