@@ -1,0 +1,2916 @@
+{
+  "base": "68e5de0702aae31a0f3d8fe5f4fddde8ef94f0d966dcad6ca11878f6ef866e3b",
+  "status": "first scientific audit, no final acceptance",
+  "counts": {
+    "retain": 227,
+    "edit": 29,
+    "hold": 84
+  },
+  "files": [
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-001-030-audit.json",
+      "blob": "cfbeb0123c820370a597ce585dba99665dcdf004",
+      "n": 30,
+      "counts": {
+        "retain": 26,
+        "hold": 2,
+        "edit": 2
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-031-060-audit.json",
+      "blob": "51678b952e2a1cfac55ec0c6448f98b9d780e7ce",
+      "n": 30,
+      "counts": {
+        "retain": 19,
+        "edit": 4,
+        "hold": 7
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-061-090-audit.json",
+      "blob": "54f7fdedefcb61ce52d4363f411a87034d2ce2f1",
+      "n": 30,
+      "counts": {
+        "retain": 17,
+        "hold": 12,
+        "edit": 1
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-091-120-audit.json",
+      "blob": "22115f12c0ba6627d868342b442cbf03bff3a9fc",
+      "n": 30,
+      "counts": {
+        "retain": 14,
+        "hold": 15,
+        "edit": 1
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-121-150-audit.json",
+      "blob": "0fe676057fde7c7df45d03b7d6cd8a8cd74b0f2d",
+      "n": 30,
+      "counts": {
+        "retain": 13,
+        "edit": 3,
+        "hold": 14
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-151-180-audit.json",
+      "blob": "6fa8b4f4901b7ae0295de058dc94d13cbdd8fe6f",
+      "n": 30,
+      "counts": {
+        "retain": 25,
+        "edit": 4,
+        "hold": 1
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-181-210-audit.json",
+      "blob": "09ec7ac8f8c49bafe5618bd5c1a506f5888a4a2f",
+      "n": 30,
+      "counts": {
+        "edit": 4,
+        "retain": 22,
+        "hold": 4
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-211-240-audit.json",
+      "blob": "505d177fc3ea233ef149ca7a35f91945c5f90b45",
+      "n": 30,
+      "counts": {
+        "retain": 18,
+        "edit": 2,
+        "hold": 10
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-241-270-audit.json",
+      "blob": "4c6b8a822c6aaf17bf70067460bc65f63cacc0c4",
+      "n": 30,
+      "counts": {
+        "retain": 23,
+        "edit": 3,
+        "hold": 4
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-271-300-audit.json",
+      "blob": "11157e6fba5f4f2526e4fd231469956cb450820a",
+      "n": 30,
+      "counts": {
+        "retain": 23,
+        "hold": 5,
+        "edit": 2
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-other340-301-340-audit.json",
+      "blob": "5acd97c07e8cefbdfcdb34b1cc7688b13b200a22",
+      "n": 40,
+      "counts": {
+        "retain": 27,
+        "hold": 10,
+        "edit": 3
+      }
+    }
+  ],
+  "rows": [
+    {
+      "anchor": "788B7EFF",
+      "decision": "retain",
+      "reason": "م1 نفس نواة الامتناع في الجهة الواحدة.",
+      "author_sha256": "4ba186b64388e5e3d3641316689affda5f69a7e6bf32685651e263d70b147601",
+      "reviewed_sha256": "4ba186b64388e5e3d3641316689affda5f69a7e6bf32685651e263d70b147601",
+      "current_sha256": "d4811d03629807b9c55df872bea4d0377ea5b43d33171e82d1f3463bbd970b62",
+      "proposed": null
+    },
+    {
+      "anchor": "1A940396",
+      "decision": "retain",
+      "reason": "م2 الفصل بين الإثبات والسلب في محل الحكم الواحد.",
+      "author_sha256": "17c544784aaeaa12c96047ae4045bff246ae6163a3ee81dda91045e50df8abad",
+      "reviewed_sha256": "cc68cb23eaa5534b44512ea88800cb6a136c7b05d2187a09a2dfa20df2f33ea3",
+      "current_sha256": "d03232212302a8ca15b560d4250407e6bbb1905aa5e63242ad750e821a6dc5df",
+      "proposed": null
+    },
+    {
+      "anchor": "11DDE6B7",
+      "decision": "retain",
+      "reason": "م5 العدم المحض سلب كل تحقق، فلا يثبت له طرفية عينية أو استعداد أو فعل في عين عدمه؛ Q25/17,19,25,46. لا ينفي سبق عدم قبل فعل.",
+      "author_sha256": "1d7c2c8095de0fd30398a194528c20577094d94b4c94b47fc06abbad36820316",
+      "reviewed_sha256": "3e50aa25232e8911a0a6f3f113d7f101b6ecb14f9c0842c514c41a3dd768ac77",
+      "current_sha256": "d297fe273926701f312948e2fa3c144fad50d781c3cb9d57977eed35d2b302aa",
+      "proposed": null
+    },
+    {
+      "anchor": "4DE9A65E",
+      "decision": "retain",
+      "reason": "م11 علة تمام فعل الظهور، لا استلزام إيجاد المحكي؛ W17/90.",
+      "author_sha256": "3059bec3aad3d236daefa227fe20bda37a1334b747b46205d07b17dc7fd6ea0e",
+      "reviewed_sha256": "8cbf490c1946b6b808ed7bb207dbdea1219f0d82e6d1d2ac65ad1c46faa2e47e",
+      "current_sha256": "fd3192629ab2e0fcfdba7c6048cabb50ad45238856fc0470facf7e9a2a0c8bf0",
+      "proposed": null
+    },
+    {
+      "anchor": "17A03A65",
+      "decision": "retain",
+      "reason": "م12 رفع الشرط الحقيقي يرفع المشروط في عين الجهة؛ Q9 المسألة1، لا يثبت تحقق الشرط لمورد بعينه.",
+      "author_sha256": "49902d2508c374ae06f2878bec58badceb9b6a49c55ddb0db0214d5173dc9988",
+      "reviewed_sha256": "27c527765763b4b3f1906b6f543d373beab40dcd8ccc2e3cbf064d863cde8f82",
+      "current_sha256": "aed2cda265bf9f1a93c5f744e24ed507b4fe852d8ea35e16c43a316b99c43ca9",
+      "proposed": null
+    },
+    {
+      "anchor": "33F826C5",
+      "decision": "retain",
+      "reason": "م14 تقسيم جهة دعوى السبب، قد تجتمع أوصاف في ذات واحدة، لا حصر الموجودات ولا نفي جهة إعطاء واقعي. أ–ح قياس ترتيب ثنائي مع ز يشمل سائر الربط.",
+      "author_sha256": "5270d9287c3ddf8340afbf6eb20a19988d65e2739983989ffcd3a1ff01edb5de",
+      "reviewed_sha256": "287ac844efac946d21f603742cef7019afb9d6bd729bd9e64c7ef683715b334d",
+      "current_sha256": "c983448c318cc8c68d8873a5ba0135607ec18851d4833c1214aada3c30363692",
+      "proposed": null
+    },
+    {
+      "anchor": "1B123369",
+      "decision": "retain",
+      "reason": "/1 فرض خروج الدعوى، تعيين المتعلق والسبب والجهة. W17 ت14* معيار الجهة.",
+      "author_sha256": "69e1ace8e3e5899534282a1e655829978ae767d560864e349301b9e0652a0c43",
+      "reviewed_sha256": "3f33db09d8d1186cd3374f8611e64d329163f0ca281be19092014df074b217e2",
+      "current_sha256": "9a93882cbee20d1f03c5122969d332baee648368d1029f78ec3bbb61136ebba0",
+      "proposed": null
+    },
+    {
+      "anchor": "3466C139",
+      "decision": "retain",
+      "reason": "/4 يدخل كل ما ادعي له مدخل في actual قوام المعطى، بما فيه فاعل/جزء/شرط/غاية؛ نفي كفاية الشرط وحده Q30/26. تصنيف لا إثبات انطباق.",
+      "author_sha256": "c6248dd291776d65c944fb2bc33da2086c3bfb867ba2f087e62c6f524e170d84",
+      "reviewed_sha256": "49895df66d6a950402e2315ece9bc5648ad9a23a2edb85b9257c8d950fd79c0e",
+      "current_sha256": "54b8f8cbd49d4d9b2ed9226d57c812ac3933d8ca13ac5a4debd52b10986cfe7e",
+      "proposed": null
+    },
+    {
+      "anchor": "650F6539",
+      "decision": "retain",
+      "reason": "/5 جهة تمام الظهور لا تحقق المحكي، وإذا اعتبر نفس فعل الإدراك موضوع إيجاد يدخل أ. يقيم الاندراج.",
+      "author_sha256": "901cb1a3eb1d2e6c3f7cf6bb1a960527aaba269b96b5d34cd91007e2cb7c115f",
+      "reviewed_sha256": "4db859ae4519027461bee99c7b668d2c2c028bebf678293f9483c8b80102ad78",
+      "current_sha256": "0edb86c46106188ebbf211375229c425e8b0c25ff93cbaa9f90a03a60e6a15d9",
+      "proposed": null
+    },
+    {
+      "anchor": "1AAB1A6B",
+      "decision": "retain",
+      "reason": "/6 شرط صلوح القابل لا كفاية حصول الفعل أو أولية الحامل؛ W10t10, Q30/3. لا يسقط علية القابل المادية.",
+      "author_sha256": "c647cbffe3bdae1450465ed6c879a7376a76b186e96c7d6d1f1c8552f50fff02",
+      "reviewed_sha256": "9288f528505118099f3f4406335543b43cfb5973fcd1cfd65422dc6ebf735d97",
+      "current_sha256": "eb11fa25903f0e7467f8e091e9c2e01e0e362b15e66b9f9561b6512e72a4e241",
+      "proposed": null
+    },
+    {
+      "anchor": "31214520",
+      "decision": "retain",
+      "reason": "/7 الواجب من وصف ضرورة موضوعه، لا يعطى أثر من ضرورة نفسه؛ التخصيص رتبي بحسب التوقف Q30/13 لا يستخرج من زمان /26.",
+      "author_sha256": "e3cac77929b0b52fed6886e56ab341950f13fa1c441c6e51c29ebfd492219361",
+      "reviewed_sha256": "daced39e72dab78a7a750896b8f1023fc6f95c5b6e9349c37285eb3bc304ae40",
+      "current_sha256": "97ca1b2c5b09584e3b8d670809c09e5bcf396ad2c4b1a00bbb5bbefd1e34322a",
+      "proposed": null
+    },
+    {
+      "anchor": "6131B770",
+      "decision": "retain",
+      "reason": "م24 تعريف الحركة الأخص يقيدها باستعداد في قابل، لا يثبت مطلق فعل بلا حامل محال.",
+      "author_sha256": "f335a41203a09881fd37b5230be74e644b8865d49231cf8e8afb5416df17a049",
+      "reviewed_sha256": "345d6982b656c8e56019786ee3d216f02ec6e191432f675c40011e94a16c9234",
+      "current_sha256": "9f7082e86a2e575c94eea4066ceb5bc7cd61adb5af8c18c2149e977bd131bbd2",
+      "proposed": null
+    },
+    {
+      "anchor": "6CDA3EC0",
+      "decision": "hold",
+      "reason": "م26 الأصل يقول الوجود في قوة الظهور المحدد لا في قوته؛ الحالي يجعله موضوع بحث القوة المعرفية. نفي كل قوة وجود من عين حصوله صحيح محليا، لكن نفي قابلية حصول فعل آخر أو قوام عيني لا يثبت من W17/78.",
+      "author_sha256": "f767b565cd07b506e98302a277ceb0b0e0328931ad414a64c006fd6b2891f8b7",
+      "reviewed_sha256": "aac4b466f41a7db66d7355e2777a7f6b2f25833999186e412f6def8af6d61b49",
+      "current_sha256": "55e1281eece8f71586bbd546d7f330ee05897a0938009fbc0674a8c7961e76bb",
+      "proposed": null
+    },
+    {
+      "anchor": "4CC0067A",
+      "decision": "retain",
+      "reason": "م29 تعيين رتبة القوام وتمييزها من ترتيب الزمان، توقف بحسب التعريف13* /8. لا يستخرج تحقق توقف من ترتيب.",
+      "author_sha256": "10d53808a20937b5b4658e2de8ae8d308841a487ee40929053710c93843aa2e1",
+      "reviewed_sha256": "745a4cddadec72b4815ce34d1fa8e42ff6584798f83746bb165424e4e8c7ce49",
+      "current_sha256": "3b1d88604edd893d9bc0782bccd61bdd85bef28e711aa073a70f8e4573561368",
+      "proposed": null
+    },
+    {
+      "anchor": "7A6C7DE8",
+      "decision": "retain",
+      "reason": "ت1 المتحقق الذي يصدق عليه موجود بالحمل الشائع Q19/5.",
+      "author_sha256": "8487e6371dd353a9d5f25d3ba992b6c339490f5acb8f3bf3395a8fa38507a621",
+      "reviewed_sha256": "2d225d90aa9776dad51514eb79b7d368a3bb9de38417ac0783a21d6c709b703f",
+      "current_sha256": "24074e25c7f7f1d05eb4c20c28e825c7f3d271d16998891e74b056c0ac82eb73",
+      "proposed": null
+    },
+    {
+      "anchor": "2F272086",
+      "decision": "retain",
+      "reason": "ت2 حد كمال أول لما بالقوة من حيث هو كذلك، باب2 ت3/8.",
+      "author_sha256": "f1ed0344f4cc9288106b9df499cb4108278c5356d94c715c64713077396d7829",
+      "reviewed_sha256": "8d1c143e3a03a227a5823f29ee6efeee990073cb808dc9f26b293c221a5805d9",
+      "current_sha256": "ff1136feb8b892a06ff8b4a8dd664cbb4d9d27ee858da95cbb225ab3582fb546",
+      "proposed": null
+    },
+    {
+      "anchor": "1E1FFFE4",
+      "decision": "retain",
+      "reason": "ت4 علة معرفية تمام الظهور W17/90. لا يحكم على علة المحكي.",
+      "author_sha256": "59051265ee51c27d98db1f595a4d46b4bba3053f64957f684337b5b55856a21a",
+      "reviewed_sha256": "ebdbc91d5c0f59bb18001f0f276b2ba87ada7f10e14ea43929d4b897e9dec9d5",
+      "current_sha256": "3c576efa3adf5cffbf38c36d1436db99062007b723ea4fd8573950aa22b41744",
+      "proposed": null
+    },
+    {
+      "anchor": "4CA89FB9",
+      "decision": "edit",
+      "reason": "ت5 الأصل «ما يطلب لتحقق...» اسم دعوى العلة، الحالي «ما به تحقق» يوهم ثبوتها في الواقع من التعريف. Restore exact hypothetical function.",
+      "author_sha256": "44485649419e0ae6a82b6b49c92a3d548d040fa45d6c5ead2247f615f30f2314",
+      "reviewed_sha256": "dcb47269a60975a7a933f8f5cbc49a2f0245f9e2aa1f9a18cf67dc08f9503eac",
+      "current_sha256": "18874be7fda9f9fc4e86d16f5451340b067ab7a159705b2f7aa1b2aa541d45d7",
+      "proposed": "ت5: العلّة الوجوديّة اسم ما يُدّعى له إعطاء تحقّق الوجود أو الموجود من حيث تحقّقه."
+    },
+    {
+      "anchor": "0BA21CA6",
+      "decision": "retain",
+      "reason": "/15 علة الظهور لا تستوفي تحقق عين الحركة من هذه الوظيفة. لا ينفي علة مختلفة.",
+      "author_sha256": "68d7efcac4e9edbba789653cd78bd284e591ab5e69d54bdfe08293445b1d8690",
+      "reviewed_sha256": "81e68a7c6319abfcc486b0e643dec8fbec7e76959e101b344b1ab6cc0227c4b4",
+      "current_sha256": "0ef3a974f6224675808813639bce035a6bf218c2416ac34c681ef9ef44fe35a0",
+      "proposed": null
+    },
+    {
+      "anchor": "627DBF2C",
+      "decision": "retain",
+      "reason": "/20 تصنيف تخصيص رتبي حسب تعلقه بالإعطاء أو التعيين. لا يستفاد الأول من الثاني بمجرده؛ م7.",
+      "author_sha256": "03a4eed7f1939f59b7966bb0effa735843fbeff12f82c1506fb7b9f9ff771734",
+      "reviewed_sha256": "61ee83beaae2c490d7402c6e5badb29b869935ded1ddc763cda0d0a97aab222f",
+      "current_sha256": "cf13f96fb464a413873ff99348f3d911beb0b4b610fdf598705814c1ef2aa423",
+      "proposed": null
+    },
+    {
+      "anchor": "30EC43DF",
+      "decision": "retain",
+      "reason": "/23 فرض تحقق مع سلب عين الامتياز عن عدمه.",
+      "author_sha256": "c89115b8a2d645a17427380398fe651ff3c9c5ba41ac9f64c9b2b81100c566d3",
+      "reviewed_sha256": "c8f55059a85ff3c7a4f9b3572630f9573e59274e3c50ace8740da3b790d70f89",
+      "current_sha256": "105e9cb724f9240b227f27fc8ed898606f3a032436bfbeec51e50df6fb47ce44",
+      "proposed": null
+    },
+    {
+      "anchor": "72F49E05",
+      "decision": "retain",
+      "reason": "/24 طرفا الإثبات والسلب؛ الاجتماع/الارتفاع فرضا الخلف.",
+      "author_sha256": "ae0195741f8392e45ae1e8bb31dab34d5ce80d87c8504bcc17e31ae7872b9b0f",
+      "reviewed_sha256": "ae0195741f8392e45ae1e8bb31dab34d5ce80d87c8504bcc17e31ae7872b9b0f",
+      "current_sha256": "a04300538af27ae4e94c00abdfb4853ef98183fca4edb346e43a62dadc2d985d",
+      "proposed": null
+    },
+    {
+      "anchor": "2D5F281E",
+      "decision": "retain",
+      "reason": "/25 الفعلية تثبت نقيض سلبها؛ يمتاز الإثبات من السلب في الجهة نفسها. لا يثبت استقلالها القوامي.",
+      "author_sha256": "3f8fad8667a48a349dcd92dd97cdfea87305a0e1af412c6e5d52e09f955e8fa8",
+      "reviewed_sha256": "db2b2736c59395617059dab39b115efb0bcfc4334486f8dba24de80bf806285f",
+      "current_sha256": "e07fba5295a992219991f7f946b8542527c7c11dc6b9e4c7bc09f12943f985d2",
+      "proposed": null
+    },
+    {
+      "anchor": "3692DBF1",
+      "decision": "retain",
+      "reason": "/26 سلب التحقق يناقض /23.",
+      "author_sha256": "90170edd62475df6020a50dd062385d73f583a8954f32d175517071eca721510",
+      "reviewed_sha256": "0404f0a8f1293f86341c00b6f2ff68b62e3fc0c7ef722a863cbb1f4f4deed66a",
+      "current_sha256": "8bdbdba2cdc54a2f4f44a15e823f9ca9ef0ded59c5b5f5f4db7e2ecb2950496f",
+      "proposed": null
+    },
+    {
+      "anchor": "3B0C8C9C",
+      "decision": "retain",
+      "reason": "/27 ارتفاع النقيضين.",
+      "author_sha256": "c760cfe3a691f450e16ed1997b921be8f23575789f7919b76e1e3cffee40545f",
+      "reviewed_sha256": "70635b42f045b23722690a0baf51c646f3b0067c02802b1d1b2e3503e980f9cf",
+      "current_sha256": "811979fa871c91af839385bda8cee030536072a81fabcad987d8e38fd1d0248e",
+      "proposed": null
+    },
+    {
+      "anchor": "6B7B1143",
+      "decision": "retain",
+      "reason": "/28 اجتماع النقيضين.",
+      "author_sha256": "df97d309c461bfa3c1a2f27f50f1a062a944749175c622cbdcf730610ed48132",
+      "reviewed_sha256": "f40bd42a4795ce44d5c0e0cf144cf5464cd1d6c9ac75f1a67b7fe531b3f8d268",
+      "current_sha256": "2be2cb73a6c69442711ff39bf4fec551f277ff657d9b16c6a38c0e6206e14975",
+      "proposed": null
+    },
+    {
+      "anchor": "44298E80",
+      "decision": "retain",
+      "reason": "/68 فرض حالين متنافيين في عين الجهة.",
+      "author_sha256": "e121f43575ef6aa34afaafd18a598609b4f2c832631a75a526f4b1a9f82857b5",
+      "reviewed_sha256": "60113bfd6c98cde78522b6a965e255bfd5c1cc908a94de1552bd774b3e0f4bdb",
+      "current_sha256": "13c4f0e14d94b67219f82e62aeb7c68a21d3ef77a7ff9eebaa91d1e03660ec11",
+      "proposed": null
+    },
+    {
+      "anchor": "59BF9428",
+      "decision": "edit",
+      "reason": "/70 م21 يعيّن الدخول وسلبه، م1 يرد الجمع؛ فصل immediate citation.",
+      "author_sha256": "0fcb23b49a21c8d2d5cc839bbf71f998fec146823b11ba066299ee196bddf9a5",
+      "reviewed_sha256": "5cf5f84a166f5d161b66a8f977c67759b792b4f4d80e4208a58369dff6f8f53e",
+      "current_sha256": "98b77ace10a835bc928c19494441c22ee7038b142f14e0f4c8130472359a03a1",
+      "proposed": "70 (أ) إحدى الحالين تثبت الدخول والأخرى تسلب عين الدخول في تلك الجهة (م٢١)، واجتماع ثبوت الدخول وسلبه محال (م١)."
+    },
+    {
+      "anchor": "38BECF39",
+      "decision": "hold",
+      "reason": "/81 أصل الفرض فعل الحركة يحتاج مرجحا، current يضيقه بعموم مناط الفعلية إلى كل متحقق وبتمام الشهادة. نفي الحاجة في فرد لا يثبت من هذا. القوام التام لكل مورد غير مثبت Q9.",
+      "author_sha256": "7d35b84c89522799b6784c8ed7d89563f62038eb8ab8736a5553e5e6565eb15c",
+      "reviewed_sha256": "e5d2454305d04a51ab0f54a307a53c28f0c8de324f6a83e42fa1d7b7acb78983",
+      "current_sha256": "947fcdf071bcbc9f00f520277c5039f4146dce9f62adc6d4d8398ab9e6de816b",
+      "proposed": null
+    },
+    {
+      "anchor": "0B208BDC",
+      "decision": "retain",
+      "reason": "/82 الحصر الثلاثي فعلي أو غير، ثم نفسه أو غيره. لا يثبت انتفاء غيره الفعلي.",
+      "author_sha256": "7acf5e96c3160d7d1af78020ad35dd377851f214dc18860c78f2f6fc8e172b1e",
+      "reviewed_sha256": "b940fc0e3bcf35421a90f607c9576e9aa4f228697a7866ac731e9c4b0346c197",
+      "current_sha256": "5c6133ec04aea11a4a96ef24dc26df41c14b7d3d4380176d9ead87a575c1adef",
+      "proposed": null
+    },
+    {
+      "anchor": "7AA23BB4",
+      "decision": "retain",
+      "reason": "/83 عين المرجح أو غيره، قسمة الطرفين.",
+      "author_sha256": "0cb0623efc41534e958e6214be1f892307ce7b7b57055f8e5b190469ed82bdaf",
+      "reviewed_sha256": "0cb0623efc41534e958e6214be1f892307ce7b7b57055f8e5b190469ed82bdaf",
+      "current_sha256": "7d0db33b3fd7b8e03fb7363204654eee29064b64d6ed5214125806cb5e36c1ad",
+      "proposed": null
+    },
+    {
+      "anchor": "3CD95EDA",
+      "decision": "edit",
+      "reason": "/84 م23 يعيّن القوام، Q9/5 يرد نفس السبق؛ immediate citation.",
+      "author_sha256": "10aa8507c1cab69c867536ec21f7bcbb5bfadb2cc81e42951735c4aa5a6b2c68",
+      "reviewed_sha256": "50c82493119b6bc8cddc7c168c7f6750cefb6b0a3208f54643a0152b6618ddd7",
+      "current_sha256": "23aa9fd2cf900a76178fc40448723f3a3fbec267e713a6b2e3e2f8784b851421",
+      "proposed": "84 في شقّ عينيّة المرجّح والفعل إن ثبت للمرجّح سبق قواميّ على الفعل الذي يعطيه (م٢٣)، كان ذلك سبق شيء على نفسه، وهو محال (القضيّة ٩، برهان الدور، الخطوة ٥)."
+    },
+    {
+      "anchor": "7A18B1C6",
+      "decision": "hold",
+      "reason": "/85 نفي المرجح المختلف من عموم مناط الفعلية في أصل منجز، لا يثبت نفي علة فرد ولا شمول تمام القوام. original universal held.",
+      "author_sha256": "0b9e76d0c2b7a90fececfdef446b3598c3cdd68cf3766443a810f11170044bfc",
+      "reviewed_sha256": "3bee7f3c16d1b0784a55534dd0e9f40ee98487ddf22e2db713e77d9cf4b11944",
+      "current_sha256": "06aac22bfe62f8286e5d32cbf4b0ceec5a73122d2ddef28b8559f4a335dfe200",
+      "proposed": null
+    },
+    {
+      "anchor": "2068FE4E",
+      "decision": "hold",
+      "reason": "/86 الأصل غير الفعلي بالقوة مطلقا، الحالي يفرض استعدادا قبل الحمل؛ لا يثبت وجود الاستعداد من عدم الفعلية وحدها.",
+      "author_sha256": "3bdea46ecba6d91300b02f57ea12e1a2d2bd4a87714592dabe19c4f6a21d2dbe",
+      "reviewed_sha256": "71d20f5ed17e23a6431a9563efd71f68202e5b2d9502d8b76222740ca8ac4865",
+      "current_sha256": "f12e738cb6ebdca60fd61b4ab52b047141857e6f931059342aee60030f6813e6",
+      "proposed": null
+    },
+    {
+      "anchor": "76F0B619",
+      "decision": "edit",
+      "reason": "/87 م22 تعريف قوة عين الفعل، م1 يرد الجمع؛ split.",
+      "author_sha256": "703af7ca9c1f05d95f1b773907ae2b5d48993e5def9f5265fe8e70120f9e31fa",
+      "reviewed_sha256": "d4f6c5f062b3c6d78d9058838d344200e2a8d197e9b498a06886e362d4c64627",
+      "current_sha256": "39576fa7895ec9c35366bfd1df15a86e2eafddbbfc847d139f6f33b3007c8c2f",
+      "proposed": "87 في الفرع الذي ثبتت فيه القوّة المحضة بالنسبة إلى فعل الإعطاء يكون حصول عين ذلك الفعل مسلوبًا في تلك الجهة (م٢٢)، فإن ثبت له حصوله فيها مع حفظ السلب اجتمع النقيضان (م١)."
+    },
+    {
+      "anchor": "4D744768",
+      "decision": "retain",
+      "reason": "/89 فرض مرجح لعين فعل معين، لا يدعي إثباته.",
+      "author_sha256": "43be9fd3bdd6afca9e82b71476cbe226d716645578de671460ab6c82f4307dc5",
+      "reviewed_sha256": "cd767880bc7909fe665347021ae057dfd99c6af163acffcb368f2771acf21c0c",
+      "current_sha256": "a2bd0a378a332794fcc5b210fd14420857f58ca72cc3273f5f01f4431594c4e8",
+      "proposed": null
+    },
+    {
+      "anchor": "00E42DA9",
+      "decision": "retain",
+      "reason": "/90 المرجح عين الحركة أو مغايرها.",
+      "author_sha256": "dd167e98908c18588fb83526a7feb8d3c4bb19a900027d1230671a6026f7e3d0",
+      "reviewed_sha256": "dd167e98908c18588fb83526a7feb8d3c4bb19a900027d1230671a6026f7e3d0",
+      "current_sha256": "e5e7de295c9e36c0c50cfda2c74d6553428f995ac32fa71552e0eee076c2916e",
+      "proposed": null
+    },
+    {
+      "anchor": "4CB86DCE",
+      "decision": "retain",
+      "reason": "/91 نفي سبق الفعل على نفسه في فرض قوامه الذاتي.",
+      "author_sha256": "8a1b370e06401b37a0e83698947477d7240e09e100f36bca98e5671af1d05a90",
+      "reviewed_sha256": "4ca2c892b10ebe383ba0ebd22c0c7e825aa2a3d1f2f6bdf94aa7583f85404d57",
+      "current_sha256": "db14104c239cee3b9e7a871fa7b73a5dfa0d34ceee87af9356d88e9d803a7e3c",
+      "proposed": null
+    },
+    {
+      "anchor": "5A5967A1",
+      "decision": "hold",
+      "reason": "/92 الاصل ينفي المرجح المغاير من منع كل تسلسل؛ الحالي يرد مناط الفعلية العام بشرط Q9 شهادة تامة. لا يحقق الأصل.",
+      "author_sha256": "523cf1d53f6e8fca6388da5fe3aecb959cc407d28381194a4c715f55effdc658",
+      "reviewed_sha256": "1b36c9c804271f6bfc93a2e90fe1ddcd783ec3abe3b879af24d0781de788a21d",
+      "current_sha256": "368699a0608df709363fcadb69974f900be87c9d157015290b26e80b191ac070",
+      "proposed": null
+    },
+    {
+      "anchor": "32E97118",
+      "decision": "hold",
+      "reason": "/93 صراحة نفي الأصل العام استبدل بشاهد افتقار مغاير؛ material hold preserved, no accepted substitute.",
+      "author_sha256": "9974e6e46b1ce6c4d096da77c2708e853a30988384fbba464fbfc39aa01fa0bc",
+      "reviewed_sha256": "fd6d28e9ef955019631a595147ed638daffdce15881dec437f4eefbde202026e",
+      "current_sha256": "bd3c1b4dd760aea222b70f5e7817f813c82ebef28986958fa51ca1ac13803592",
+      "proposed": null
+    },
+    {
+      "anchor": "48EF6115",
+      "decision": "retain",
+      "reason": "/119 فرض استيفاء حقيقة السيلان بمجرد تعاقب آنات.",
+      "author_sha256": "1d45c096d991358a722c4c7fb95d085714880930586319e47e35d8e7fc4854b1",
+      "reviewed_sha256": "f99106cf18f5bcae36580fa94cec1901b8f7daf6b15d97699bfcde7dc8bcd3a9",
+      "current_sha256": "38c2f7f1a57ae8c5ab2e918ae1c45bb3d71ecfd851206c418b6bbcc7e2bc3ecb",
+      "proposed": null
+    },
+    {
+      "anchor": "226C50DA",
+      "decision": "retain",
+      "reason": "/120 قسمة ذاتية/عدمها، ثم صور أخذ آنات؛ لا يثبت استيعاب كل معنى بلا حصر.",
+      "author_sha256": "ecfa4cc407d903ab2917aa9ddb1f18c8981ac870fe687c05dacbab13a0d6974c",
+      "reviewed_sha256": "fc9031c5e7405382544532e63af1d5e87f0fc45c0899a69ff0ec43c3e3d5d7f4",
+      "current_sha256": "faddb98e77b6423169a5bece1911177aa47393e6e92d4e0039936e663611e487",
+      "proposed": null
+    },
+    {
+      "anchor": "30667617",
+      "decision": "retain",
+      "reason": "/121 عين اتصال فعل واحد لا تستخرج من مجرد تعدد أفعال، والحد المفروض في متصل لا يستلزم فعل مستقل. t20* definitional.",
+      "author_sha256": "a8e6eb0707f26c2af6aa86a432b9b8dec83fbf30cb923701142661987dfa34d1",
+      "reviewed_sha256": "1cc3dae9658a9d3bf8f6cb08163368a7fc105ef931430f0b3018c7b317963038",
+      "current_sha256": "8c4f9da7d73b6772be0383f13e1ad92ab5fcace28aa7c5db7457a945f2285208",
+      "proposed": null
+    },
+    {
+      "anchor": "65CD215A",
+      "decision": "retain",
+      "reason": "/122 التعيين التمثيلي لا يستلزم مصداقا مستقلا.",
+      "author_sha256": "85d91fd05e7f15ab7ce297cf4c0ee501d740742b09983296f98c1e03391fd73e",
+      "reviewed_sha256": "96088d0d7a38672006337cdc9a13dc866b7b9046d0bb5cd23042b010a30b0e77",
+      "current_sha256": "1d025c7adb14a23ca7463f6d2313c0ac5c3636815aaba153467bbf059927424d",
+      "proposed": null
+    },
+    {
+      "anchor": "0985611A",
+      "decision": "retain",
+      "reason": "/123 النسبة من جهة الربط تحتاج طرفين في وعائها، لا تثبت قوام الموجودين خارجيا.",
+      "author_sha256": "1b5246542147e5f42a9ce9f41b1a0a9b79f9bc34cbd98df67f903ba37f82487a",
+      "reviewed_sha256": "fa5f8a62edd80a62cb36d00b7fd3068eb5b3d1fbd239a33c37c31e671e1a6c91",
+      "current_sha256": "231b5f6cc53ff38a0af26de69a2e19d9c392aef0c8413197640081ccce209604",
+      "proposed": null
+    },
+    {
+      "anchor": "5CEAC908",
+      "decision": "retain",
+      "reason": "/124 السلب المحض لا يثبت مادة تقوم بها فعلية الاتصال؛ السلب المضاف لا يقتضي ثبوت سبب عيني.",
+      "author_sha256": "3070d680a18dd6874b4e0263a594000f5f427b20444acafd3dfbf1d429084314",
+      "reviewed_sha256": "9fd8de9eebe15e8482c685a78414a50aab0ee1e349e9d1c0e78c257d525f41a5",
+      "current_sha256": "dc6590619ece85eea04af1df986e6393d00f5fb1eacff671197ab7c5decdbbe0",
+      "proposed": null
+    },
+    {
+      "anchor": "362F26A7",
+      "decision": "retain",
+      "reason": "/125 خلو جهة الاسناد لا ينعقد حكم.",
+      "author_sha256": "369f931ef1ca51c75534dd21838c77f2c631056a4b0711154eff4701db299686",
+      "reviewed_sha256": "363a2d95e2a30604feade4245f14936ffcda8cb8798f20a6a6a0aaa37ff5db3a",
+      "current_sha256": "41becf7af3660745f559b4199b305619785ff0c3b0a8cfb317d2a95000e82b11",
+      "proposed": null
+    },
+    {
+      "anchor": "49EA99FA",
+      "decision": "hold",
+      "reason": "/126 أصل دعوى السيلان اتصال في فعل التحقق، current مقيّد بثبوت اتصال ويصرح تأجيل تبرير العموم. يحفظ المؤلف ولا يستبدل.",
+      "author_sha256": "18d1841735d09419a468633a1efb1f347663275000c6496187ab3b532640869b",
+      "reviewed_sha256": "bde61da2b10ba946731f2af8cdf5d35a8ddc05e63ac8fcfb879e8143740512fe",
+      "current_sha256": "32e34a5f0b62a66bcb2b81dc84095eaf4aa2383bec1428e6b65a8574c4ee902e",
+      "proposed": null
+    },
+    {
+      "anchor": "4821E655",
+      "decision": "retain",
+      "reason": "/127 فرض خلف حصول سيلان بعد عدمه، يفرق سبق عدم عن إعطاء.",
+      "author_sha256": "b53ad1bd2135758b26adfa6304103c5faefe2ed67eae0dec3914f2e432a6ce85",
+      "reviewed_sha256": "2ad44ba0dad945891418b6b523b8a88b43316dac405fcced57838ca22e402bf5",
+      "current_sha256": "9c78ae693f8d477202acc4492cb704088953b0013736b128b3311d610f8b12ec",
+      "proposed": null
+    },
+    {
+      "anchor": "578E34E7",
+      "decision": "retain",
+      "reason": "/128 سلب الإعطاء أو إثباته، ثم العدم المحض/المضاف/عنوان ذهني. exact Q25.",
+      "author_sha256": "d9f2a67b438128e94aae68fbb4bbbc8d8d632cf9885d12c25434b272aa1d95e2",
+      "reviewed_sha256": "049b3c61a14c36faf9df830b09a1de71aa84cab4c421ec26d0a72246f851498f",
+      "current_sha256": "36bd97b4074e2389c41fe79fd15c2921bfe0f749c3b60c38b31c3f79bf3e073b",
+      "proposed": null
+    },
+    {
+      "anchor": "05905C96",
+      "decision": "retain",
+      "reason": "/129 العدم المحض لا يعطي بحسب عموم السلب.",
+      "author_sha256": "4fc6e9e2d59eccd5cb1f8a9db9764105a78c0d5d0e3852e4d53876e6bfc6e74e",
+      "reviewed_sha256": "c6c11f1a36d01414f79caf9e1612c81567d089cf4f526fbf154953c53a31cd92",
+      "current_sha256": "50cdca41000e23435139bb34860b583e2919daa539bbc9b106229a748953e872",
+      "proposed": null
+    },
+    {
+      "anchor": "0E3C91BB",
+      "decision": "hold",
+      "reason": "/130 أصل يطلب مؤثرا آخر ثم ينفيه، current لا يستلزم من سلب سبب العدم ثبوت/سلب الآخر؛ صحيح nonentailment لكن لا يقيم عموم نفي الحدوث أو المغاير.",
+      "author_sha256": "1a7911682d5f0e3ede61d704bd048e5fe89a01fd73eadfd0fa64fd229f57a691",
+      "reviewed_sha256": "3259cd39207a20c21ba1778c8467aedeaff55c8624445148ae2055b7bb9ad4a4",
+      "current_sha256": "0d8744fd80df218c9237a6e1bbb2d0d7f2f0beb491e9775d7868559a551f2170",
+      "proposed": null
+    },
+    {
+      "anchor": "44AF5EFE",
+      "decision": "retain",
+      "reason": "/131 قسمة الفعل من جهة إعطاء فعلي أو غير، وصف الواجب والربط بحسب وظيفة الدعوى.",
+      "author_sha256": "44220ba6446ee69746a07071243d79ec06765e505be03999ee199f36c969b281",
+      "reviewed_sha256": "91b1d110347efa74ee069593dfd1db355d1c161062e2742bee6a58d1070efb2f",
+      "current_sha256": "f1a41b20a52b755411bfc79caf1c60a6c6fae46451526bf27abce7e307c8e166",
+      "proposed": null
+    },
+    {
+      "anchor": "16DC089F",
+      "decision": "hold",
+      "reason": "/132 النفي العام للتسلسل من المغاير غير ثابت، الحالي يصحح عين السبق الذاتي ويترك افتقار مخصوص. يحتوي ترحيل محظور؛ preserve original claim hold.",
+      "author_sha256": "2b66e54d6fc8a784f2aa6bae5697e4de49e653741f2d060c086a5a61425d8630",
+      "reviewed_sha256": "1c8e46b87a425fd71fa831ce991ac3e7f42681073753bff80209dcbec6b650f5",
+      "current_sha256": "85fb92f0850e683cc8dfeabad3e02ff2a1710518d60f47a5a11699182be3968b",
+      "proposed": null
+    },
+    {
+      "anchor": "12438725",
+      "decision": "edit",
+      "reason": "/133 فصل definition عن الخلف.",
+      "author_sha256": "5a2a0db69ecd863f609b7606d3dd3b818daa005216a92c830440d2e968e9fd27",
+      "reviewed_sha256": "ddfaa540c23b94dd6a7935d5b3f879f63e9a44d0d676cc5430dc6b01bc6a9f0d",
+      "current_sha256": "19f7a6583b70146223a6b39723406afb17aea652125749b04a37af3fff2922c6",
+      "proposed": "133 ما فرض بالقوّة المحضة من جهة الإعطاء فقد سُلب حصول عين فعل الإعطاء من تلك الجهة (م٢٢). وإثبات حصوله فيها مع حفظ السلب اجتماع للنقيضين (م١)."
+    },
+    {
+      "anchor": "43A43F94",
+      "decision": "edit",
+      "reason": "/134 ت6 يحدد الموضوع والجهة، م13 يرد الاستنتاج من فعليّة مجردة؛ source roles separate.",
+      "author_sha256": "f5df3978ecfcc37df343bd8ee2c68fe77fcfb9ab92ec7ac61af3f0e5c0d80a37",
+      "reviewed_sha256": "0bb96a8f413ce0e7087b8fce0c546d9d13bdd392861787e967d8b99bad79952c",
+      "current_sha256": "a73c2e9abe0c5645206e93fe2f9ff411433c21d52144fa49e50e515c925560c7",
+      "proposed": "134 الواجب ما ثبتت له ضرورة الوجود بتمام موضوعها وجهتها (ت٦). وامتناع سلب الفعليّة من جهة حصولها لا يستلزم الضرورة المذكورة (م١٣)."
+    },
+    {
+      "anchor": "0F27DFE5",
+      "decision": "retain",
+      "reason": "/135 يفرق الربط العقلي من الإعطاء العيني؛ /108 held actual no cause beyond universal potency, citation can refer classification only.",
+      "author_sha256": "7cac1ee5e02780796918606b753cbfdd76d3753674d8455797e8c7c0aed434a0",
+      "reviewed_sha256": "ea246acf1c3d9f9a68210d1691ea702d900d42fc9c7bc89a826a1fb45826eced",
+      "current_sha256": "7cc2b5062f17169f7913f1ca2fe4b8c9fae502a40625ce5015d6650864b514a2",
+      "proposed": null
+    },
+    {
+      "anchor": "07C5007A",
+      "decision": "retain",
+      "reason": "/136 لفظ تأثير بلا مادّة حكم.",
+      "author_sha256": "d288cbab87b1955b93f6de35020f8e6acb280853dfa7977a4e320877f6e2fd20",
+      "reviewed_sha256": "4a7c9530192e27be638054ca3119fe497705bcf6b54d482c3d025ec55b297b33",
+      "current_sha256": "9da380929cf8a55c35d291dc0f061ef91a907cafd8a50b9c06f6883497e444e4",
+      "proposed": null
+    },
+    {
+      "anchor": "2BB00936",
+      "decision": "retain",
+      "reason": "/137 التمثيل الذهني لا يعطي من نفسه تحقق مصداق.",
+      "author_sha256": "387cf8521a0b440703f3582a00c9cd05987ef6057446c5540380cd04457f1a54",
+      "reviewed_sha256": "deb824d080b74a0959aba6f8751cc9c9c12b961d732c2702c78d2182fbab6b15",
+      "current_sha256": "537f00d15503d0519769e5141da89b3f48130dab2443a6ebf42a51b00790b566",
+      "proposed": null
+    },
+    {
+      "anchor": "0456E67A",
+      "decision": "retain",
+      "reason": "/139 فرض وجود موضوع ثابت قائم به التجدّد، يعرض موضوع الدعوى دون إثبات أن كل وجود متجدد.",
+      "author_sha256": "a456f6aaaee9d2e12a813b7c7cdf1adf71ac862e3511376e9aba3673d26a17dc",
+      "reviewed_sha256": "57c47c021ce9ce40b426fac689ec10827ae4c459de9d0f6b4cfb74590c2144fd",
+      "current_sha256": "73fcb08b74208635b2ebb0aef9f8d616f8eae6e7f056dfaae426f0aee55abce7",
+      "proposed": null
+    },
+    {
+      "anchor": "14D49AE2",
+      "decision": "retain",
+      "reason": "/140 موضوع عين المتحقق أو غيره، وصرف عنوان ذهني لا يثبت قيام التجدّد بعين.",
+      "author_sha256": "a313f05d6137d7ffd86fcb207da66ab29f6ae809c6327e9c772376b1450e8685",
+      "reviewed_sha256": "a313f05d6137d7ffd86fcb207da66ab29f6ae809c6327e9c772376b1450e8685",
+      "current_sha256": "b3d1464251b1cf3c3f6f22d452cb4e0eb2224d6243717b38a6349eaa859ab8e4",
+      "proposed": null
+    },
+    {
+      "anchor": "3B468B4C",
+      "decision": "hold",
+      "reason": "/141 الأصل ينفي موضوعا قارا وراء السيلان، الحالي يثبت فرق مفهوم/عدد ويترك القوام؛ يتضمن ترحيل محظور. W5/38 actual subject preserved not proof no bearer.",
+      "author_sha256": "fdc4536d94efd7e34d063438eff9320305a353a67125d1bfbb28a4ec022b6423",
+      "reviewed_sha256": "c91dc2cb38ac7213c75b1e572d4803a3eb70906cc8362ba04afa41fdfdcf58b8",
+      "current_sha256": "70101771d234c9e900dd4219cc5f396735b48a5747e0a044532f8d2c78d5bc4e",
+      "proposed": null
+    },
+    {
+      "anchor": "1C5AA91F",
+      "decision": "retain",
+      "reason": "/142 ماهية ذهنية محفوظة لا تستلزم subject خارجي.",
+      "author_sha256": "de0bc2dd72319beaf62b71fe7a1ad7bb051911ecc32503704b4e60a22f1a83cd",
+      "reviewed_sha256": "3b4f247187c3bdc804647a2ab6b15a084ec718bf315cb2dba93081388b88e101",
+      "current_sha256": "9093b13849f93effbb270749ef12ffdb860023f5df5d22fd8bfd6b2a2350f756",
+      "proposed": null
+    },
+    {
+      "anchor": "5D16BAD0",
+      "decision": "retain",
+      "reason": "/143 المفهوم لا يستلزم تحقق مصداق.",
+      "author_sha256": "8c59194a63b77b01717f29c7274b2a9ccfb00c8c79130213e77da2f30c898c54",
+      "reviewed_sha256": "238c1194311a052a5937d907d045c4166d81f6dd7efe9903852ffd9a9981e9fe",
+      "current_sha256": "88f9c6d7a9f7a8019baf3d831025c506d4b0324f37c0f0780dfc8ad2938417a0",
+      "proposed": null
+    },
+    {
+      "anchor": "4C09B260",
+      "decision": "retain",
+      "reason": "/144 لفظ الموضوع لا يعين حيثية الحكم.",
+      "author_sha256": "c76ca461aa692a990f85e200a2ad13ea7c26bd282da5e5b872ac1597eb077dfe",
+      "reviewed_sha256": "b5275e473f75212255259bf2fd04f87abbb9d3e522755ac818670cb8d6b21dfe",
+      "current_sha256": "29e6c5daeb6ac50c016deb99df40cbb9000326465df3b856ed39172b83cfe4eb",
+      "proposed": null
+    },
+    {
+      "anchor": "2A016063",
+      "decision": "retain",
+      "reason": "/146 فرض إيجاد مستقل لكل آن، لا يقرر وقوعه.",
+      "author_sha256": "43b628d987c63d324ee89fcd92ddb8859156cbf206bd14593eabedf7373fbd18",
+      "reviewed_sha256": "f3412f5c923574fd362485d09bacb6ed728dfbdcecfa21da56af5d1e7ae7185e",
+      "current_sha256": "76497d9c5029967b9a76902c47f54bf627e85b9d98e6a8b1e46ba3ed393b4d5e",
+      "proposed": null
+    },
+    {
+      "anchor": "11DB719C",
+      "decision": "hold",
+      "reason": "/147 قسمة فعليّة الآن أو سلبها صحيحة، لكن حصر الإيجاد في أصل المؤلف معروض لا مستوفى؛ current ترحيل إلى إثبات.",
+      "author_sha256": "ba19d0c3d732754c134dc1ce237414b263d3fae5da4a9a6f84bfc18af56b305e",
+      "reviewed_sha256": "c827ab8f5c7fc1d4b373ec97e6edb6a27b96355c026487588678bbb71273b9db",
+      "current_sha256": "8ab9b917714219c120435bca50593e244bc49c8b77bf76acf07d7f2c0e6ae690",
+      "proposed": null
+    },
+    {
+      "anchor": "2AA237A1",
+      "decision": "hold",
+      "reason": "/148 أصل نفي كل آن متعين، current نفي استلزام التعيين للاستقلال فقط. لا يثبت كل آن غير فعلي من هذا.",
+      "author_sha256": "4bd4c49547be593d1dd8f6abbd8561a7410a5c16628422d23ffbc7263d32fb36",
+      "reviewed_sha256": "380227f756ee151489b0e7cd2ee38ff6ca1983760373411adea9736a2c2a7578",
+      "current_sha256": "8768c5e52fee9db0528f15ae1e288e5fbde399758fd32b86de727f76d47c3c73",
+      "proposed": null
+    },
+    {
+      "anchor": "2C3CD9AE",
+      "decision": "retain",
+      "reason": "/149 العدم المحض لا يقوّم الاتصال من جهة عدمه.",
+      "author_sha256": "846ad151d8557a51b8db4b5ffdd211ba5e2ab7517eac7cfa9bb078da96034406",
+      "reviewed_sha256": "95ce34b33753948e4c678773fe9c02aa5b3da38fcd02cee6fe82981aa7760b8c",
+      "current_sha256": "797c5509958cca2c3a9c370d6f18e701e9eb9dd8b42611781e7c1c1e02e460e0",
+      "proposed": null
+    },
+    {
+      "anchor": "4CFD8E2C",
+      "decision": "retain",
+      "reason": "/151 فرض اتصال السيلان مع حد إدراكي لا يستلزم استقلال آن خارجي.",
+      "author_sha256": "8e4e0ca70a30c8d61aaedcdfa3244bbbff30c0dd6f7487af5b614f96e62c5fd6",
+      "reviewed_sha256": "418f1799d5cabbc128b6803cfb8a609c89df16cefd7a1b23bf6ba8700d2f0397",
+      "current_sha256": "828b766dc962a50211caa27119c140e1300badfeecaba96c9f746c436a6a1544",
+      "proposed": null
+    },
+    {
+      "anchor": "36440B6C",
+      "decision": "retain",
+      "reason": "/152 لفظ لا يعين السؤال.",
+      "author_sha256": "a8e3acb3727a405e999ac68d978a0abfd6b1ae68bd8dd3c177c494b85fd25c31",
+      "reviewed_sha256": "6737652869cb76cf1395df8bba0ca3c1496a276105181d9b8f5bb3dabe9bce3d",
+      "current_sha256": "1219220a405448a582deefa44f489d4d1fca982f908a30f413609a92f47caa40",
+      "proposed": null
+    },
+    {
+      "anchor": "6B76F51D",
+      "decision": "hold",
+      "reason": "/153 يستبدل نفي السؤال مطلقا بنفي استلزام تعيين الحد للإيجاد المستأنف؛ يبقى ادعاء المعطي لأصل السيلان والعين المستقل غير مردود. preserve original theorem.",
+      "author_sha256": "419404218c3581c838eb6bfe3ec9e2bda76f13963bbda59f335e91dc9fca11e9",
+      "reviewed_sha256": "bcc815e0dcc9e0761c01c269cfdb4a860fdc9acd9e29d6fc6769879dcbb0fdf1",
+      "current_sha256": "9edba85037670b33f5c6d5af8637962bfbd81e8fadbcd7e7c5a7cf9f66c74412",
+      "proposed": null
+    },
+    {
+      "anchor": "00D64488",
+      "decision": "retain",
+      "reason": "/154 عرض مواضع انقطاع الفعل ورفع القابل وعوده على التحقيق، لا يدعي بالفعل.",
+      "author_sha256": "287a41c24a8efc35023e09593ce1980cfe103cf07efaaaebfbe255677adbd2d1",
+      "reviewed_sha256": "907ded64e567a68915fb884401d189268f1c6cdd6623bf8f9004bba634a18811",
+      "current_sha256": "a1fcdbbe3bec9c6e762bc3958bbbc1a16ec176aa9d6a28362de3e67bd8b44b26",
+      "proposed": null
+    },
+    {
+      "anchor": "370FD88B",
+      "decision": "retain",
+      "reason": "/155 تقسيم حفظ جهة القبول ورفعها، ثم الصور المتعددة والعود؛ لا يستنتج دوامها.",
+      "author_sha256": "2bfc06c578463d72af8e034c321bf821b68afd0decee8ff5659c3cdf6e6005ae",
+      "reviewed_sha256": "2bfc06c578463d72af8e034c321bf821b68afd0decee8ff5659c3cdf6e6005ae",
+      "current_sha256": "88e11e126aa489f2061b2903552b7758db71e17db4c06bc107d4876f04a095f4",
+      "proposed": null
+    },
+    {
+      "anchor": "0AA29EEF",
+      "decision": "hold",
+      "reason": "/157 W19/55 قد يثبت أصل الصلوح تحت حفظ جهة القبول، لكن نفي كل متعلقات الاستعداد لا يناقض نفس القبول إلا جسر وجود استعداد نوعي بالفعل في كل رتبة. لا يسلب كل صورة تالية من عدم صورة واحدة.",
+      "author_sha256": "2e627d40922219118b0675de18c7484805a8114e70de63b23f4f02a6efc0f0d0",
+      "reviewed_sha256": "4564342eacc3142e0c3179ef35b65122dfc7d266e0a602becc70b5da25104ece",
+      "current_sha256": "94230113a979cf4b24b25aa1353200e69d56319690f7ba83a0af040c9f4ea32c",
+      "proposed": null
+    },
+    {
+      "anchor": "1BB7FEAF",
+      "decision": "retain",
+      "reason": "/158 حفظ فعل معين مع رفع شرط تمامه تناقض، لا انقضاء فعل.",
+      "author_sha256": "51e76a0dad6150cab49cdd112d0820083de78749ee1f3c14a884b5c4ac391245",
+      "reviewed_sha256": "8b8b6b45fb27d38df548324a866e7320722405425739e84749e20410385fcfed",
+      "current_sha256": "2555d2dd61a40acae600d545313017a132543ff3729167e0293d222fece09b5f",
+      "proposed": null
+    },
+    {
+      "anchor": "7CB23A77",
+      "decision": "hold",
+      "reason": "/159 فرض استعداد حامل نفسه قد يولد سبق ذاته إذا عين الجهة صارمة، وغير الحامل ممكن. نفي عود الهيولى مطلقا من Q9 terminal held؛ الجزء الأخير صيغة ترحيل محظورة.",
+      "author_sha256": "ac20301c7064ee0afc897e3380916ca2557edf0aa2588a1c5835e04c02fa95e6",
+      "reviewed_sha256": "4b5198eea84145d92158a2fdd93cb4f1d5b47ba937c505fc3a453c830f9b2c99",
+      "current_sha256": "4c8755e75656e83194fd92f615c9eb70831f7f9040e2f34b7abafcc7d60f2c45",
+      "proposed": null
+    },
+    {
+      "anchor": "5C79DE97",
+      "decision": "retain",
+      "reason": "/160 اللفظ لا يثبت الانقطاع أو العود.",
+      "author_sha256": "34a8fbba3ece8bed88e635639b481e420583c17ea842dd5c18f3f20f52480c35",
+      "reviewed_sha256": "592412b4e9973c156ee8efef2b0f6418a0b840e1c9fc3793eefd8a9bbd605f9d",
+      "current_sha256": "5cb1d94023d82f150a4eb892a306cf955409cc1db6ad579473f02c0784d8cf0b",
+      "proposed": null
+    },
+    {
+      "anchor": "73C746CC",
+      "decision": "retain",
+      "reason": "/162 فرض رفع شرط قوام الحركة مع حفظها في عين الجهة.",
+      "author_sha256": "2c9a92fe0b2d5112dc34dd8cc6504d79b08a5fb191bdf2e1c5aa96e5ff5b1b92",
+      "reviewed_sha256": "5264842556d1d850d0119d1cf717af55666827a4b96d8b56cd192e0fabfbf1ec",
+      "current_sha256": "17f544a3a059241a519f27e925129573c0779f336e5f2b80cfe2df5376008107",
+      "proposed": null
+    },
+    {
+      "anchor": "3EF3EABC",
+      "decision": "retain",
+      "reason": "/163 رفع العامل الذي يتوقف عليه الفعل، م12.",
+      "author_sha256": "c863ff10d4ca87b5b983d2422ad76fa2202b7eadd7d2ee885e3e2a65f7e873e3",
+      "reviewed_sha256": "829ee2f01bc6dfc834a9f492058f992a1695292bc0483b5f0f3b8fadb2e6e110",
+      "current_sha256": "c1da784cb54a0cd7d038ce296fa6befd5bad076d198225a41ef7cf1fa899b16f",
+      "proposed": null
+    },
+    {
+      "anchor": "2E80F40E",
+      "decision": "edit",
+      "reason": "/164 فصل م12 و م1 بالاستناد المباشر.",
+      "author_sha256": "e6d29690a6dd13ef2e7634d6a5c6871f867b737e9e99dd8250e9b2f58ceace60",
+      "reviewed_sha256": "1132cfc34b9e73aa78fadef42907fc859d0f3311ea8dffff0ea1b1f562deda38",
+      "current_sha256": "3b9f3982b0c29d78e554ce17dd5610b7f87731347b5b14340bd92286756dda36",
+      "proposed": "164 ولو بقيت الحركة من جهة قوامها بعد رفع ما به تحقّقت سُلب المشروط برفع شرطه (م١٢)، وثبت المشروط بحسب فرض ١٦٢، وهو الخلف (م١)."
+    },
+    {
+      "anchor": "241F9B0C",
+      "decision": "hold",
+      "reason": "/165 غياب حركة أخص بالفعل لا يسلب قابلية فعل آخر. أصل دعوى دوام فعلية التجدد مقابل قابلية محفوظة لا يستنتج من W19/55. Preserve no narrowing.",
+      "author_sha256": "d5ef9ae78d75611e3ceb9c3d95c6e44499d9d092b9f984a2419dadf2486f84a9",
+      "reviewed_sha256": "55135223953af58ac0290cedf2081442dadda20de96ff67bfc72200dd7aaa7f6",
+      "current_sha256": "c327aa478d851661223fb3ccc231d0165e68a34a2dff5d5539c0cc064e149d58",
+      "proposed": null
+    },
+    {
+      "anchor": "6B8BECA7",
+      "decision": "hold",
+      "reason": "/166 الأصل امتناع سلب التجدد من جهة القوام لا الوجوب المطلق، current يقرر شرطا عاما ويصرح عدم دوام حركة، لا يثبت أن كل هذا التحقق متجدد. Original categorical local movement identity remains held.",
+      "author_sha256": "bbca2e4f3c0c1ca46621bbdc7dfedb3e34a4ef26732c589590e6ad006c81ddca",
+      "reviewed_sha256": "da98e5489c254b14fb7dc121ccff3a4e4873be6c759114b8edd3a309d1fad715",
+      "current_sha256": "4a89df58e1f1368644785973d46fc38a5174a7d4d77de7f1bd1fbca8d9d7e7b1",
+      "proposed": null
+    },
+    {
+      "anchor": "0268E7A7",
+      "decision": "hold",
+      "reason": "/169 أصل سبعة فروع exhaustive، current يعلن عدم الحصر قبل مادة مستوفاة. يحتوي defer؛ لا يثبت الحصر الأصلي.",
+      "author_sha256": "06e9aaa62cadc68fe4d2c5ea6358a52764c695d62bd05e68083cc0375bd57ab8",
+      "reviewed_sha256": "7973d98af0b9f5e596cda6e7ca032147ab56c4688363ccda48aa044d2040f70c",
+      "current_sha256": "e80f927c3cd434aaa56690b37c123a642f5cff524fd83f6448e41cdeb528bd56",
+      "proposed": null
+    },
+    {
+      "anchor": "0D8B92B7",
+      "decision": "retain",
+      "reason": "/170 concept≠actual instantiation.",
+      "author_sha256": "37a4db7964c2a9a44d61010024dc6e3abf0800072d87027b9464d5915b0c62c8",
+      "reviewed_sha256": "82ea8234ed5caab955ec66fb4d8356f7b02d198ba2931f02cbac88ba4532050c",
+      "current_sha256": "db20e60e18e191944ffb3d92b2603f3dcb20112a31aeb4939d64a955cddd147b",
+      "proposed": null
+    },
+    {
+      "anchor": "3E882DEE",
+      "decision": "retain",
+      "reason": "/171 الحمل الشائع من جهة التحقق، Q19/16.",
+      "author_sha256": "b81617b8a035e188068c879d41432771eca56653774b604ea6e6f4a1f4a24b08",
+      "reviewed_sha256": "71b40cb142ffff1bc0b265830d063a7827f09375611fb4814ab1d094ec8a8843",
+      "current_sha256": "ec4e29c121953ddcebd4d044614d93462ef68b522d6ac5a9f0288b255c132669",
+      "proposed": null
+    },
+    {
+      "anchor": "0956DDD4",
+      "decision": "retain",
+      "reason": "/172 خروج نفس الانطباق من مادة الحد Q19/16.",
+      "author_sha256": "2827aeea0cc0dee41521d89bda8cb812bf0ea6cf209c24f453987eea932e03b5",
+      "reviewed_sha256": "15376bff9863a2b8595b0bab7f04fd5baccb222d690453cfd5ac33381d771350",
+      "current_sha256": "0d173b9513150ea449a624e6c6d3049cc7c6865f2e020e42eb8020398047c73f",
+      "proposed": null
+    },
+    {
+      "anchor": "6488C3BD",
+      "decision": "hold",
+      "reason": "/173 نفي عرض الوجود القائم بالمحل مطلقا لا يتبع قيام العرض؛ الخلف فقط عند فرض توقف متبادل صارم، أصل دعوى التقدم على نفسه غير مثبت. Local proof valid as different.",
+      "author_sha256": "f49e0ce60768d08d0a91f917753f90b971cea169749b8f01ce5a5c65b35ca3aa",
+      "reviewed_sha256": "53fa985ca78eadefdd3f8bc5154c2f1a6c5a4385c686576ee33d5f14107a1f47",
+      "current_sha256": "a98528546642154485be58c4fcd6fbc215114767be0da1b3a2305acd02083aa8",
+      "proposed": null
+    },
+    {
+      "anchor": "6DCA0C90",
+      "decision": "hold",
+      "reason": "/174 امتناع جعل العدم المحض موضوعا لفعل لا ينفي إعطاء المعلول المغاير. ترحيل محظور آخر. الأصل محفوظ في حجز scientific.",
+      "author_sha256": "05f22766bf4eee0223cf95313bedb607ac8c74573a1b815c9aa569f6b996e094",
+      "reviewed_sha256": "dab1e5c9b261afdf6a5ded43a2f2ac92e6620f7e9c97d305a93035a5fc451c95",
+      "current_sha256": "9a5eceba174d9853ba1fff79f4651900e4c7a36cd53391e0ab5997696136a38f",
+      "proposed": null
+    },
+    {
+      "anchor": "7B50E785",
+      "decision": "hold",
+      "reason": "/175 أصل حصر الرابط، current يفرق نسبة عقلية من قوام عيني لكنه لا يحصر جميع الجهات، ويطلب إثبات postponed. لا يقبل كإصلاح شامل.",
+      "author_sha256": "a3f79c2289fd6f8a5409bdec60bfc7197dc9ff9e9a3904ff393c392374940c3e",
+      "reviewed_sha256": "65c1c1dbce772a660db26eedc4a09350a5a82a767a72a14e7eefea050d58de5c",
+      "current_sha256": "b075ac222ad6ce2c1296a9c4231b4b525bfd9922625c7f998a1092ef2a9e94b8",
+      "proposed": null
+    },
+    {
+      "anchor": "69CED937",
+      "decision": "retain",
+      "reason": "/176 لفظ الوجود بلا حكم لا يعطي مصداقا.",
+      "author_sha256": "7bc560374fdd3b1d3fd5c8f1f9600a5011d735bdc4dca4c41582e89de3829df3",
+      "reviewed_sha256": "bcd469e74a82830029deab268b47a1992bc5efa05cecc342c9628b6bd4b99201",
+      "current_sha256": "b49abe10a5a97b6e408333db470ee26d62169f124a3a61df2a4c68af7d4cac8d",
+      "proposed": null
+    },
+    {
+      "anchor": "17FF64B8",
+      "decision": "hold",
+      "reason": "/177 الأصل ينفي عرضية الوجود على الماهية مطلقا ويحدد الحمل؛ current يترك جميع افتقار مغاير بلا حسم. حمل Q19/16 صحيح، العارض/Q13/Q9 bridge held.",
+      "author_sha256": "db570247546f7f017779a7dc5c9885a8da50619be48d48e59498be4e2f09134a",
+      "reviewed_sha256": "3fda577221a624e555d75438a3e6bd784b6fab3ce0f92406a8ce14a3dafbbb1c",
+      "current_sha256": "cfcb6f5e04b4f4aa0917afb8d1b430cddbd775cad9294133c5f79377b88e0ed5",
+      "proposed": null
+    },
+    {
+      "anchor": "4D4128F0",
+      "decision": "hold",
+      "reason": "/249 الأصل مجرد فرض موجود، current يقدم طلب إثبات causal scope في صيغة ترحيل محظورة. لا يبدّل افتتاح البرهان إلى طلب مفتوح.",
+      "author_sha256": "9c9968e6fe34f8c8eb013f8c458ce88d91e2b5a70970293d7ef6ace7fe3985cb",
+      "reviewed_sha256": "c2ad3f64bca7ebe7dcaaf6bcac5d06597ca1780497726c4d96c7381371d1310c",
+      "current_sha256": "306d9612863d5ada2bce136aa37b273b8e9b0442d14656b84601953cabefe198",
+      "proposed": null
+    },
+    {
+      "anchor": "57CC4C36",
+      "decision": "hold",
+      "reason": "/250 الحصر الأصلي 8 فروع استبدل بتعداد غير exhaustive مع طلب إثبات؛ لا closure.",
+      "author_sha256": "6985caa21eb9fa690e48a9acd4fa11ae9fe0079e9138a3bb8e06fa00176d0cda",
+      "reviewed_sha256": "6985caa21eb9fa690e48a9acd4fa11ae9fe0079e9138a3bb8e06fa00176d0cda",
+      "current_sha256": "07e7d6eb271a46147843f70c0495c11d40c2e4a32c51ccc7ed24a0cef37453c5",
+      "proposed": null
+    },
+    {
+      "anchor": "5394A954",
+      "decision": "hold",
+      "reason": "/251 الأصل categorical no cause، current يثبت ∀ مناط افتقار في جهة تمام الشهادة ثم يترك مخصوصا. /180 held, cannot accept.",
+      "author_sha256": "3b09086a08c7f640d505868bfee17090336f99a08a1c798be2e2042e77403ba8",
+      "reviewed_sha256": "38a3d425c6701480e4eebef254796051ddc4ef041592b53e12d9643c951c2f65",
+      "current_sha256": "e92c99e1a17e36a4146f465ce8a4fbbf710187f50cf8a646b92d967a6c920dff",
+      "proposed": null
+    },
+    {
+      "anchor": "0930E312",
+      "decision": "retain",
+      "reason": "/252 فعل الظهور مع علته المعرفية من جهة تمامه.",
+      "author_sha256": "56e0e7e0a6c1c62ea48de25729ee08839e6b171d710491758f98b76df53166b6",
+      "reviewed_sha256": "0bfd63e12355eee700a16fb16d92131cd8409f13f32f3edb8ba918dbc5312bf4",
+      "current_sha256": "e74d0fca8007711d74a129e0c941860efcff3aa0deb63fd6c8589af811ff6fa5",
+      "proposed": null
+    },
+    {
+      "anchor": "3383DE11",
+      "decision": "retain",
+      "reason": "/253 خروج الوجود المحمول عن حد الماهية Q19/16.",
+      "author_sha256": "93e0a7959c13c30f756d76bd805bf231cd3fe4d31ec00b0562c45f7082bff4b4",
+      "reviewed_sha256": "04c3520543210b5ee4ee56a3fcd7c520f6f7044cc04837ddc060981e2a156536",
+      "current_sha256": "9fdd17d266a78968f87db83c193138e77a18689d956f5e73fb0cbdffcf61f579",
+      "proposed": null
+    },
+    {
+      "anchor": "64EAF250",
+      "decision": "edit",
+      "reason": "/254 نفي استلزام اختلاف العدد لوجود جزء عيني مغاير لا يحتاج عبارة «يثبت بأمر وراء».",
+      "author_sha256": "d4fbbf2ddbf25526e8f53ecda0107c4ecf80b19c52e9137745d89e475df97e75",
+      "reviewed_sha256": "70f3b596df99d73d8b49f34b5dac96edefb294f6f0cd7243722d7ee98e5d8985",
+      "current_sha256": "ec54acd92cf1a4c37714a46be95b43e13633d567af5964d83e865ceeb1e6db4d",
+      "proposed": "254 (د) متى ثبت تغاير متحقّقين بحسب هويّتيهما العدديّتين ثبت اختلافهما بحسب ذلك التعيّن (م١٦). وتغاير ماصدق المحمولين مفهومًا لا يستلزم من هذه المغايرة ثبوت متحققين مغايرين بالعدد (القضيّة ١٣، ٣٦)."
+    },
+    {
+      "anchor": "245ED37C",
+      "decision": "hold",
+      "reason": "/255 الأصل categorical منشأ الانطباق ليس علة تحقق؛ current local no entailment from criterion. If author's intended meaning «من حيث كونه منشأ» local valid; original broader categorical denial held externally.",
+      "author_sha256": "ee6d51628cfc4a8d5dd1129c464cb7c38fc6a4be460a7852014d676558afb480",
+      "reviewed_sha256": "4f295cc09ae48241f1574375d2a1cc60fd9d5a038cedaa611c7d4ba006557f53",
+      "current_sha256": "a1efc764b1daf976225fc5d0fdcaa00318cc4c5b38c133131acc202ac2bce68f",
+      "proposed": null
+    },
+    {
+      "anchor": "64E40F84",
+      "decision": "hold",
+      "reason": "/256 أصل كل نسبة طرفين ولا تحقق الطرفين، current النسبة العقلية تحتاج طرفين فقط، لا يرد الوجود الرابط الخارجي. preserve source broad.",
+      "author_sha256": "38e03db8a9c0273e07e10f7fdbd82f9dfb4ee53be7dae8784149989c5be839d3",
+      "reviewed_sha256": "c7cb4709fdbf6a42e2b524689bf9c1e8a4526ad3b0c1d0db0fd6e0fa5689ca33",
+      "current_sha256": "d79b1153aa984d1f2eb1081434f272c58e1d7956c51edf14a368252ca328bda4",
+      "proposed": null
+    },
+    {
+      "anchor": "1C342222",
+      "decision": "hold",
+      "reason": "/257 أصل حصر الوجود الرابط، current طلب إثبات القوام. Deferral explicit.",
+      "author_sha256": "f1dd17ab528e520cbff4e5129107f46570a98b798a08caa0edf81f3e5abc4d1c",
+      "reviewed_sha256": "5b360931265bae9ef0ea989060056848ca16db5c9d38a6e9259fa6b11c9c075d",
+      "current_sha256": "461c7498b3639b025254474b6a7b3863e2f33711d936f7aee4a00791a8e03964",
+      "proposed": null
+    },
+    {
+      "anchor": "170E2A67",
+      "decision": "retain",
+      "reason": "/258 اللفظ دون مادة لا ينعقد به حكم.",
+      "author_sha256": "077fcd0732036803ec5c93642946d4fb3c777ccc1cbe2bc72e447e87e12f236c",
+      "reviewed_sha256": "545f2b45e0d5a09d608e10c9cbef5085f4c424b6f43da5cc9634ad091ff03cce",
+      "current_sha256": "1354c0ebbef364f1b77c819d7e79126c32e742fed7486d4f6d804267d34f56fb",
+      "proposed": null
+    },
+    {
+      "anchor": "3DECB51C",
+      "decision": "retain",
+      "reason": "/260 فرض تغيير جهة التقرير مع حفظ عينها.",
+      "author_sha256": "361a48d295619d848c3d3c87d644cdb7249e787d0385afb8d62224301f600097",
+      "reviewed_sha256": "1481443eb57b11b2193acc5e718bb5fff1c7815ca7890b95d7aac6e68b9c45e6",
+      "current_sha256": "9a2c3ea618687198d00c3688e23dc4a7c921f61cae6a2fe58ed81097b071a583",
+      "proposed": null
+    },
+    {
+      "anchor": "3CECCE49",
+      "decision": "retain",
+      "reason": "/261 حفظ الجهة أو تبدلها قسمة؛ m7 شهادة نقل لازمة. لا تقول «افتقر» كترحيل إذا معناها شرط transport.",
+      "author_sha256": "b4c93df469c4f6688b361832bb06c822279d6073a40e3080ec12738ffc30ead8",
+      "reviewed_sha256": "d9d5e669a083ce4edde98002238878e9ad55a3667a60264872de10b886f7fbf5",
+      "current_sha256": "9188d7e6a814da944be24bc210c550535a7145668510b026e6a0ca93a572dcbf",
+      "proposed": null
+    },
+    {
+      "anchor": "63B29B90",
+      "decision": "retain",
+      "reason": "/262 جهة تحقّق الموضوع المحمولة شائعا محفوظة. t0/t1 exact.",
+      "author_sha256": "df9942342e4a013af3bceec7f25770b7dae36040f5111ba0abfd4a5fa6878722",
+      "reviewed_sha256": "f5c51ce82659b2dd639cd0b112595712e8d5e5522a236c16ce0f73d2eda0bf0b",
+      "current_sha256": "1d7fa96f0c4e0af97f6c8d4d78290a301580b4cd2efe7bf7c617282396afaa6a",
+      "proposed": null
+    },
+    {
+      "anchor": "5606C35F",
+      "decision": "retain",
+      "reason": "/263 منشأ انطباق بحسب جهة الحمل m9. صيغة «طلب» definitional criterion.",
+      "author_sha256": "f0545ad427f7ec5e169c28ba84d51bc41b5b35344af8d27a5eb9697d373080e5",
+      "reviewed_sha256": "4fb1a3c5c9e054cb9448da1e57160b381a1e202370d7ac41fdeeaa985379a5c1",
+      "current_sha256": "ba8163d84ffc3eae7d11b64645b7840ce1621d9972010f9589b09b63b4d7a3d4",
+      "proposed": null
+    },
+    {
+      "anchor": "5C81E81B",
+      "decision": "retain",
+      "reason": "/264 Q19/16 حمل موجود شائعا.",
+      "author_sha256": "10a550bfbc1a97a64203744c376bab472da26f9db43b9b41f261c934b2511204",
+      "reviewed_sha256": "751a06556e53dc02efde52c6e22fd0b208502d53e3a38c16570b87576f78ba14",
+      "current_sha256": "aa735874e361213a254c872f053c400af67f7820112298055a788efc7dd0adb2",
+      "proposed": null
+    },
+    {
+      "anchor": "7EB2306B",
+      "decision": "hold",
+      "reason": "/265 نفي كل تسلسل/رابط زائد في الأصل استبدل برد self-rank وتمام الشهادة المنجزة مشروطا؛ no universal closure.",
+      "author_sha256": "6e76deccdbf0476a8e94b76f98fae1bd03db61379ce5f0c9c752277ddf46487f",
+      "reviewed_sha256": "4e9df5820cf7b0d5641a36dafbd44a4a282937082ee735f1a59496c325e70bca",
+      "current_sha256": "a8c582a32e094e536285b692eaca80f5cfeb9aa7b63ca6f0937ccc977799ca16",
+      "proposed": null
+    },
+    {
+      "anchor": "14F86632",
+      "decision": "retain",
+      "reason": "/266 no report from mere لفظ.",
+      "author_sha256": "e28c5bb627a2beb9f4659e69c9813ebc41baa92f47a5d4bee4ea4f92b65b77fc",
+      "reviewed_sha256": "9c1004fe7f611cb00012a8706c5209ebd826727284226343c08f867100af7eb6",
+      "current_sha256": "27438be92166520fdd6489d4727566654874983b7f6640eb1e7c7d90792291e1",
+      "proposed": null
+    },
+    {
+      "anchor": "652E4737",
+      "decision": "hold",
+      "reason": "/268 الأصل فرض عين ب تعلل عين أ خارج الحصر؛ current يبحث ويطلب تحديد مادة المغاير؛ يترك نفيه.",
+      "author_sha256": "217362ad7af21604c1eb42afea764257822e31f6e19de13c83ea1d8120490957",
+      "reviewed_sha256": "396dac4733c7ec05fef9959c432f300ad0281e0b35b15e1f44bf35d97edd66a7",
+      "current_sha256": "fddec15811a7570c20f9fb938b1212452e6b6a18f5bc1d88c3b17634e7262854",
+      "proposed": null
+    },
+    {
+      "anchor": "3B6EE7C4",
+      "decision": "hold",
+      "reason": "/269 الأصل حصر الجهات، current يصرح بنقصه «يحتاج…دليل حصر» prohibited and noncoverage.",
+      "author_sha256": "858bf17ca6d00182d233480b819eaff9226162b1c63461c254c9807dee01c8e7",
+      "reviewed_sha256": "858bf17ca6d00182d233480b819eaff9226162b1c63461c254c9807dee01c8e7",
+      "current_sha256": "c0392229761989a34325f9d7a2d08b1af26f4923e39fbf92bf00154327e3621a",
+      "proposed": null
+    },
+    {
+      "anchor": "28BE1B6D",
+      "decision": "hold",
+      "reason": "/270 أصل علّة ب لوجود أ محصورة، current Q9 completion + universal need and explicitly defers particular. Main material issue.",
+      "author_sha256": "8694a7393014f02e6c4896cd743ea4df9848af36eeb8c36178d220a7cb306e0a",
+      "reviewed_sha256": "120844c0800ddd8d12220c48b8a46513fb461195cb685e60dd5e8ad1b460eecd",
+      "current_sha256": "44e75ee81d30f16f1efa1a132f8939a59740a3b6f2e940241e114717ef322e3a",
+      "proposed": null
+    },
+    {
+      "anchor": "202EFA8B",
+      "decision": "hold",
+      "reason": "/271 الأصل خاصية تعين أ ليس علّة تحقق; current says no transport from another aspect but leaves actual same cause untested. Local valid nonentailment; categorical broader hold.",
+      "author_sha256": "028eaf348fea2071a121a72190b85bcf5c7210d791f1f9d9b0fc4fc890a35112",
+      "reviewed_sha256": "af6e81feededbd0813a1da7c176d97bc73a7f71940fbc0c5862901a1e3dd6ea5",
+      "current_sha256": "15b3d304f35f44dd585edab382dac6ad6fd30cfdd37f5353f88bedcd80505ac9",
+      "proposed": null
+    },
+    {
+      "anchor": "454E6716",
+      "decision": "retain",
+      "reason": "/272 تعريف العلة المعرفية من تمام الظهور فقط.",
+      "author_sha256": "7145e49ef3f0b49b1fec2e664d46a39ec0980c18a1cdbc814692f2e2789f9417",
+      "reviewed_sha256": "81e1ccf93288025bb37b7475d8a8bea0f72209a8067a83fda59ce9cfb739e0a2",
+      "current_sha256": "d94e3952c15f6d3bbc7b34e7a3c6d80032b9cd238b6cc26b30ed296e1f37266e",
+      "proposed": null
+    },
+    {
+      "anchor": "6BD5807F",
+      "decision": "retain",
+      "reason": "/273 النسبة العقلية تحتاج الطرفين في وعائها.",
+      "author_sha256": "9e9a87abb755028b5e3d6b560841e2d52ce508b9912e809e280d9f95890d719b",
+      "reviewed_sha256": "72f6dd9b423ec60d697983a17fccb952e575aa1fd015ab8decf1c1fdcd5b4f8c",
+      "current_sha256": "5161fa31b0daafe81b283f9e5dc40ca1612257629dec1abc8b06749665cd2f88",
+      "proposed": null
+    },
+    {
+      "anchor": "78AF693E",
+      "decision": "retain",
+      "reason": "/274 منشأ صدق الحكم لا يستلزم مصدر التحقق؛ local m10, matches author's from truthmaker function.",
+      "author_sha256": "382d00cde5ab0be55bb7b5f4c6d69af16a83a09487f18a302f560d008e38a8e9",
+      "reviewed_sha256": "04b150ee41578739a5e1f969e0ce5a395deab53d229197f3c319f65f5d0e6b59",
+      "current_sha256": "a43fd1612e80dcb2b79620d5c9b7f9932f7b162d0f6e3d65367046794fa478f1",
+      "proposed": null
+    },
+    {
+      "anchor": "7C6558F2",
+      "decision": "retain",
+      "reason": "/275 لفظ علّة لا يثبت حكم ب لأ.",
+      "author_sha256": "cd5216f316fa34baa03c059e1824e53b24e0d67163463582d6e07eaf4cf87f21",
+      "reviewed_sha256": "e191b665f552220e0b305a110dd58c287a662141551200cab51bada859fad9c8",
+      "current_sha256": "3ed2ba98bb4bf3e42b367d37d348ce55f8eadfcc0fbe7834beaec9a7fcc6def6",
+      "proposed": null
+    },
+    {
+      "anchor": "57122BA2",
+      "decision": "hold",
+      "reason": "/276 الأصل تعليل عين لعين داخل الحصر؛ current nonentailment + incomplete proof /270. لا يغلق categorical denial.",
+      "author_sha256": "93e86d35775f6c16842685fb9f17c6c07e1252be4e668f97b9369059ba1c04f0",
+      "reviewed_sha256": "20b9e873d6d49b3ec8e438b613f39780190152891f82d4b0398c7c36ede9ad13",
+      "current_sha256": "f6804b4fccb36639da02e371dbbd87dd0c780202380bff5f5d7dbc3798505776",
+      "proposed": null
+    },
+    {
+      "anchor": "08E8B753",
+      "decision": "hold",
+      "reason": "/292 original wide exhaustive hypothesis against creator, cause, necessary, form, etc; current narrows to 2 modes without actual classification. Do not accept as proof.",
+      "author_sha256": "021cffe095d5c5a2ffd664202d0c45a11e6fa9a4529512174aeea1448309575d",
+      "reviewed_sha256": "c434bf71c92f8d8c78821a0cc51af0235fb1ef8dd5f3f501e1084dae369189ca",
+      "current_sha256": "b347e031e4cfff9bd8c9a7fd8ae80654c11212e406d17d3da5560c20d97bffcf",
+      "proposed": null
+    },
+    {
+      "anchor": "62CD9AF4",
+      "decision": "hold",
+      "reason": "/293 categorical negation of creator/causes in original, replaced by no identity appearance and explicit need proof. Actual /180 quantifier issue held.",
+      "author_sha256": "66a8fe78ea00d344b759a27f04700dcf35d981af819579a019b6b6222103443c",
+      "reviewed_sha256": "58672848d47d068f45f532d220b67b83bfae32bff78c42bf9468bbb18479ac72",
+      "current_sha256": "9303c0495dac8db7fac0c55a0fd842c8f0aa475725f58479e3a263ead4b7d0c4",
+      "proposed": null
+    },
+    {
+      "anchor": "1B07B1A5",
+      "decision": "retain",
+      "reason": "/295 فعل الظهور لا يستلزم تحقق المحكي من جهة ظهوره.",
+      "author_sha256": "d108d47c6a3036178d5bd46d494dd0445e1c2ef64d22644c7ae4045034b07f74",
+      "reviewed_sha256": "a490e3ef3ec907de9d87434c68cb61e74580164daa598622a8bc05d061e04ba3",
+      "current_sha256": "1adee1f041cb25a54c2a536c796224f114d7ee12c053dacb5837a1463971be10",
+      "proposed": null
+    },
+    {
+      "anchor": "1136C2D0",
+      "decision": "edit",
+      "reason": "/296 split cites m11 and m7; show actual witness appearance of impossible instead of 'رابط' broad rule.",
+      "author_sha256": "3d1e7d157f1bf199e4eb0ac322ba3ee517df57b0afbad9fafc747329a1441f3b",
+      "reviewed_sha256": "e7a055932ff3b515b67bbb97456737355ba990d9f4dd11bfab45f4733e56d062",
+      "current_sha256": "57756edf3f24235d0e5931c31defd577bdcec64fae738297acf3a9538d60d9aa",
+      "proposed": "296 ما يعمل من القالب في إتمام فعل الظهور يندرج في علّة ذلك الفعل (م١١). وثبوت صورة الممتنع في رتبة الظهور مع انتفاء انطباق محكيّها في العين ينقض استلزام وجوده من ظهور صورته (الوصل ١٦، الخطوة ٥٦)."
+    },
+    {
+      "anchor": "7CDC5E0E",
+      "decision": "hold",
+      "reason": "/297 original classification of mخصص to real cause vs rank vs relation replaced with need proof of actual causal branch. Preserve author classification in local proof; actual categorical denial remains held.",
+      "author_sha256": "e76de71e6da17c92cae3f4e9ee56088ce3577dd4958a921f02cd8c883376ac06",
+      "reviewed_sha256": "dddd0d20574645324d1bec35114f0091bc3ad9b4a22e3d37ee276ce3eca2fb02",
+      "current_sha256": "7db9b975f90e457a26accbcb0ef8d4d2c23880d2ec9c0ed5949d1d90336488af",
+      "proposed": null
+    },
+    {
+      "anchor": "2D113DA4",
+      "decision": "hold",
+      "reason": "/298 original الرابط محصور, current explicit proof request, no categorical proof. Preserve original target, no delayed wording.",
+      "author_sha256": "18d5b65cc75867b6cdbfb6f5f30a36fc381ce9581dc38b0028fa6725b8da015c",
+      "reviewed_sha256": "ccf6cc659164675c10b2b0c9265354c1bf208525574a82eeedda4543a0a5264b",
+      "current_sha256": "b00e5ebcd0a50cfb30b5f9065cf7bdd485b87e11d2e38d451aa21ffcdb9b369f",
+      "proposed": null
+    },
+    {
+      "anchor": "79AB148C",
+      "decision": "hold",
+      "reason": "79AB148C new explanatory paragraph reiterates universal vs particular cause and 'المطلوب ما يبين' deferred; protected proof-explanation signal likely do not edit; cannot approve substantive false global proof.",
+      "reviewed_sha256": "95358db5cb144cd6a9ba1dfbc19901d676be2507f81b7d349745caf727b881fc",
+      "current_sha256": "2861843ba4682d64ab36074e53ae1c11dae119f9f2aaaa4016e23079a0ecc328",
+      "proposed": null
+    },
+    {
+      "anchor": "330739C4",
+      "decision": "hold",
+      "reason": "330739C4 original no two poles and all laws of hylomorphic motion absent; current merely first actuality vs potential. The universal no bearer/recipient is not established.",
+      "author_sha256": "c10e9df74c907c2f9b5a827a0fa465c0c7d5624e2480cb258e5d481c778f5227",
+      "reviewed_sha256": "c10e9df74c907c2f9b5a827a0fa465c0c7d5624e2480cb258e5d481c778f5227",
+      "current_sha256": "5f98d0009d8f3dea2fcda1b58c8be8c20d41fd803f23b8d291f97044785d1c8f",
+      "proposed": null
+    },
+    {
+      "anchor": "1EB1D4CC",
+      "decision": "hold",
+      "reason": "1EB1D4CC original claims universal identity all actuality=renewal, current defines renewal only; cannot accept reduction as proof.",
+      "author_sha256": "0da9baf479d8fd36eae1f4923e41dbd013e7cc54a8ca5ce03e06d23061f3b79b",
+      "reviewed_sha256": "3fc16ba7693a6fdebefd44ff18cf4aa1058e697f336ca8b809c3d25c5956bb78",
+      "current_sha256": "41b02e1f602f6a7d30d1d2ea1860e319cde42250aa286c708be45193c6857d9d",
+      "proposed": null
+    },
+    {
+      "anchor": "44541306",
+      "decision": "retain",
+      "reason": "44541306 concept existing true of actual subject Q19t8*.",
+      "author_sha256": "cdd61bc4c61b4aa100aa8e96b4cf9b04fa07b32b88359cf170bad7d281d94405",
+      "reviewed_sha256": "cdd61bc4c61b4aa100aa8e96b4cf9b04fa07b32b88359cf170bad7d281d94405",
+      "current_sha256": "2c3e7f65e202621d5d1f08a59048422e3e3d5be7b41ba15579b1ee91631416e8",
+      "proposed": null
+    },
+    {
+      "anchor": "22E608D8",
+      "decision": "hold",
+      "reason": "22E608D8 long author categorical no cause replaced with negative fixed giver/same respect self causation only plus deferred actual causal claim. Major global hold. Q9 complete certificate limited. Preserve original thesis.",
+      "author_sha256": "f864c7e692942ef151f3a7bcf4907010b448c7e97fc4169695dca2fda5ab3db7",
+      "reviewed_sha256": "e7a4a9824263a05d7349604f57ad8a6bf7e7287bc9b5dc7a4c570a466c16b15a",
+      "current_sha256": "33d714836d7c4ace61c61c3cb56d1d6d4aa206c357e744f86039516244f71ba2",
+      "proposed": null
+    },
+    {
+      "anchor": "0127645C",
+      "decision": "retain",
+      "reason": "0127645C definitional relation renewal and continuity; does not assert occurrence in all actuality. Original wording local method; ensure not treated as universal proof.",
+      "author_sha256": "d9dd97c2e7a1ee541d49ba44964b7860852c1c46709a9bd0f5c236b28dc10625",
+      "reviewed_sha256": "d9dd97c2e7a1ee541d49ba44964b7860852c1c46709a9bd0f5c236b28dc10625",
+      "current_sha256": "6b5037464eef0d66e578e5101a2be78a54b36a30278fe17fc47639ec8c560902",
+      "proposed": null
+    },
+    {
+      "anchor": "513C3881",
+      "decision": "hold",
+      "reason": "513C3881 original identity motion broad with existence, current conditional identity if proved, no full proof. preserve global target separately.",
+      "author_sha256": "6eadc692ecbfae8fe5b5ba2da4c95fdb9fe5c6f7ef7332143ad774e9e3e83368",
+      "reviewed_sha256": "1ab22374123218ef000d889f2a7f259c37535c44a4efb530d70ae54321a9b3ed",
+      "current_sha256": "0ef699863a35c56005387afb7b7c4110c0011ef6a5cebaf22a819bf217899148",
+      "proposed": null
+    },
+    {
+      "anchor": "6C741B2A",
+      "decision": "hold",
+      "reason": "6C741B2A original special movement merely manifestation and bearer no role in occurrence; current says condition of actual movement itself. This reverses substantive author thesis; not accept.",
+      "author_sha256": "1b2c3ae534b314f5943d1053e75b85d79bccf46e8487893332d81817f7cc8ead",
+      "reviewed_sha256": "1a337e20ffd97f1e9d225813c97b16ef4ff35786763e2ec5e468a5dce237dba0",
+      "current_sha256": "171a24e4c05b393914d182f420387eb931b4fe102b27f6e3a35a35c89db76d02",
+      "proposed": null
+    },
+    {
+      "anchor": "785CAE97",
+      "decision": "hold",
+      "reason": "785CAE97 original explicitly bearer condition of appearance not actual act. Current distinguishes condition of receiving from productive actuality but does not prove external condition irrelevant to existence; hold author claim, no substitute.",
+      "author_sha256": "87fbed49e93336b8c09d1939477029cc9dcc1747f350bdb1a8cd8b4dca9aa1ce",
+      "reviewed_sha256": "00a856db1830b902b9a19bc8f4d4dd861a99b0de4efff4bc0339b428485a40f5",
+      "current_sha256": "f31ea8ea63049449a4e727bb49a9d122c6bba9fcf8cc796c69506783e2c83ff3",
+      "proposed": null
+    },
+    {
+      "anchor": "6AB20001",
+      "decision": "hold",
+      "reason": "6AB20001 new historical attribution to Suhrawardi needs primary text full, no exact note provided here. Local distinction nonphysical predicate vs causal existence correct; doctrine attribution pending.",
+      "current_sha256": "78797da751999e729c7ffd16a979f5ab5d2f7d7a26ae4c94a37f00995a50e8ec",
+      "proposed": null
+    },
+    {
+      "anchor": "6AB20002",
+      "decision": "hold",
+      "reason": "6AB20002 new attribution Sadr Asfar and simple making needs exact primary and citation; true conceptual distinction in previous independent agent draft but not same text.",
+      "current_sha256": "4992ab81a103cb7e6955b80d79fb1f755f7903f5a932b4e49a36e497093aa606",
+      "proposed": null
+    },
+    {
+      "anchor": "682DA173",
+      "decision": "hold",
+      "reason": "682DA173 original asala no need for agent, current defines actualization and omits categorical no cause. preserve author claim held.",
+      "author_sha256": "7b7517930fbd31ad37475f56832df88950732f4a79180bbcef12b0138f2391d0",
+      "reviewed_sha256": "7b7517930fbd31ad37475f56832df88950732f4a79180bbcef12b0138f2391d0",
+      "current_sha256": "77c2cfd6a962c13c6e52450a7b2e2cb02bffd6f09f1d638d09d6945c849954b8",
+      "proposed": null
+    },
+    {
+      "anchor": "39979683",
+      "decision": "retain",
+      "reason": "39979683 W17/90 actual distinction knowledge occurrence versus object actual.",
+      "author_sha256": "c616c54f633d3878f9f0a91470efa3debe223ef846914ba8712ede76609ce400",
+      "reviewed_sha256": "de896b0a183caaa481cc7b07cf1f8fd690472a19d151ca030c925fffc86991a5",
+      "current_sha256": "2de97ab7a2d238259bb1bff5d9b85eb57717fc3ccfec25b3ec4ed991c7cbb770",
+      "proposed": null
+    },
+    {
+      "anchor": "07760259",
+      "decision": "hold",
+      "reason": "07760259 original negation of emanative relational being, necessary etc absolute in W20, current restricted to pure potential in same aspect and defers distinct causation. Not accept narrowed result.",
+      "author_sha256": "41a584070cb48f68484f8fa50dacb7bd75d132b25a8f1620486764102cb95c52",
+      "reviewed_sha256": "7897b97915d179e38e7c3d472a62930f23e1f04a182337f60f88fc6b524e1c27",
+      "current_sha256": "000449d8c1a83d0bb2d666ce54c5b5f260ec18cb9ab715fe6157e2eb7335add1",
+      "proposed": null
+    },
+    {
+      "anchor": "5DA071DB",
+      "decision": "retain",
+      "reason": "5DA071DB elaborates real objection from condition of appearance to agent's existence; does not affirm as proven.",
+      "author_sha256": "eb3709a843e8699d971f1dc9fb5a59de472522b13f21073b031803e48037ccbb",
+      "reviewed_sha256": "6c73b85d59df875f486f8ea6247ef9dd43a0b86edb35736f461e08d561b1fc54",
+      "current_sha256": "e1383b19022d8ece90de937920325017ebcf104f958e03ca922ff05fcdaa9e83",
+      "proposed": null
+    },
+    {
+      "anchor": "4EDA6E36",
+      "decision": "edit",
+      "reason": "4EDA6E36 explicitly future deferred «وسيأتي». Earlier /115 already local witness coexistence, can cite exact.",
+      "author_sha256": "804011d2eaac326e1fd8e5482306f478e92c9e5aae290a2407ff21082218166b",
+      "reviewed_sha256": "e64c1e3d3d47a0eec3c8e1863a8f33a29075b7729a9e6f099971572dddb05bd2",
+      "current_sha256": "9bf09ffdde30315d5de72209ece50a1825a530e34bbf17bc61ecd1deebb9e369",
+      "proposed": "وقد اجتمعت فعليّة المتحقّق وقوّة ظهوره في مورد ثبوت المتحقّق مع انتفاء فعل الظهور المخصوص (البرهان الكلّيّ الأوّل، ١١٥). فرفع قوّة نفس الفعل من جهة وقوعه لا يرفع صلوح ظهوره من جهته (١١٨)."
+    },
+    {
+      "anchor": "2479E7EC",
+      "decision": "edit",
+      "reason": "2479E7EC rhetorical question, use direct source and preserve issue.",
+      "author_sha256": "66c79b7776e2d70e27dd1e361b194b1d7cc3387525a3d5430be726443bea858d",
+      "reviewed_sha256": "66c79b7776e2d70e27dd1e361b194b1d7cc3387525a3d5430be726443bea858d",
+      "current_sha256": "a66b0844f71f4f84657468a8300edd8ed0fe88e11cc774176fa7539df1105ccc",
+      "proposed": "ثبات مفهوم «موجود» المحمول شائعًا يتعلّق بمادة دلالته، وتجدّد المتحقّق يتعلّق بموضوع الحمل من جهة ما ثبت له في العين."
+    },
+    {
+      "anchor": "5294AA29",
+      "decision": "retain",
+      "reason": "5294AA29 Q19 t8* label actual subject.",
+      "author_sha256": "298367aa43753be705c9cfd31d9c66b6c3895e4bb51f606d4c43d7b5e20d0058",
+      "reviewed_sha256": "298367aa43753be705c9cfd31d9c66b6c3895e4bb51f606d4c43d7b5e20d0058",
+      "current_sha256": "771bea2033ce0a40ebb544589f4344075de25dbc7d30500f4c9dcc4bc6e18da0",
+      "proposed": null
+    },
+    {
+      "anchor": "3E53C79C",
+      "decision": "retain",
+      "reason": "3E53C79C Q35/6 holds concept across variability of instances; no inference universal external stability/change.",
+      "author_sha256": "48835d80bd822989ff8cd8f24952be8716b707a03e6ff25f09295835120beb70",
+      "reviewed_sha256": "cce5c6a4eddd4da06ca6bfbb25a72351e4ed4e107a127273d5830486d08ff3d2",
+      "current_sha256": "05b5ee9dd76c5e943fe07533c547d0cbf51529547d23284d44edbaf6956a4918",
+      "proposed": null
+    },
+    {
+      "anchor": "17F6E90F",
+      "decision": "retain",
+      "reason": "17F6E90F proof of actual judgment requires truthmaker at subject under Q11/12.",
+      "author_sha256": "0851539c2aa9b6ab53ccd526fede59b5bd60e3ea991eb63713a70533b811eabc",
+      "reviewed_sha256": "0851539c2aa9b6ab53ccd526fede59b5bd60e3ea991eb63713a70533b811eabc",
+      "current_sha256": "7172c0ae9c00e5735bc9e1452c99f45dad165cb69827c71ac9a731d871d75038",
+      "proposed": null
+    },
+    {
+      "anchor": "184F9D93",
+      "decision": "retain",
+      "reason": "184F9D93 change referred subject needn't change stable sign, Q35.",
+      "author_sha256": "71036beb68383cd5e18e5b8473d2a601c115e3ec7e59d845ccea33d337ef806f",
+      "reviewed_sha256": "71036beb68383cd5e18e5b8473d2a601c115e3ec7e59d845ccea33d337ef806f",
+      "current_sha256": "32c3c03b243f2b1e5f7cd60579b25eeac227390bca28c3890a571aa53d2b3f8c",
+      "proposed": null
+    },
+    {
+      "anchor": "1E88FB69",
+      "decision": "retain",
+      "reason": "1E88FB69 judging change in actual referent need not change concept, exact source Q11/12 Q35/6.",
+      "author_sha256": "e2bc401afec18422bf8b70cba79e3c2fd5ab71dfd8eb9dd868f4a2d67cd18dbd",
+      "reviewed_sha256": "e2bc401afec18422bf8b70cba79e3c2fd5ab71dfd8eb9dd868f4a2d67cd18dbd",
+      "current_sha256": "09dedb5e504cc68815e39004c36e01680305a881c47d8296dbf5591e3051ab1d",
+      "proposed": null
+    },
+    {
+      "anchor": "218E454C",
+      "decision": "retain",
+      "reason": "218E454C actual objection transition from preceding state absence to occurrence.",
+      "author_sha256": "313f583dec03ec2b885a2740173578424af0c607223e7cc688c5473e37fb8dfa",
+      "reviewed_sha256": "313f583dec03ec2b885a2740173578424af0c607223e7cc688c5473e37fb8dfa",
+      "current_sha256": "e975c598c4cea01081841c54fa3992f287fddee6ed35398ff03833afecddb567",
+      "proposed": null
+    },
+    {
+      "anchor": "6F1BC249",
+      "decision": "retain",
+      "reason": "6F1BC249 spells objection's claimed requirement of receptive subject; not actual proof.",
+      "author_sha256": "d3408d0bca30e2b34b49a0b2bb1cd9303386f3b42dc130ac276d52b5d03ea0cb",
+      "reviewed_sha256": "54c0247cf491239737250a7617784dcb538b582be0345a1cfe56487cd068bfd9",
+      "current_sha256": "68bb8e9b2bbe66a886ce4e660c84b485e3943fe04e0e094c3ba35fc748518028",
+      "proposed": null
+    },
+    {
+      "anchor": "392C6555",
+      "decision": "hold",
+      "reason": "392C6555 original rejects atoms and interstitial absence categorically; current mere distinct limits do not imply hiatus, no actual proof of continuity. preserve full claim held.",
+      "author_sha256": "feb35fd6f6ed2505d8f2ef99b8d1bf57fb1d0d863569f5ccb92ae28bf249dfb1",
+      "reviewed_sha256": "3cc68a0ae55d75bc14d85f00f52e64ba3594fb07c42cc2510e829e2b9beac376",
+      "current_sha256": "373a5a359254f2df29c0e8503c52ffcb5d7ec3a08e716eda5d7e59592a93c755",
+      "proposed": null
+    },
+    {
+      "anchor": "28507752",
+      "decision": "retain",
+      "reason": "28507752 correct heading orthography; no proof change.",
+      "author_sha256": "03bc00321d07455da1888bf31c93eab609a3e63dabaebe7df07a8f7d54ff53a0",
+      "reviewed_sha256": "03bc00321d07455da1888bf31c93eab609a3e63dabaebe7df07a8f7d54ff53a0",
+      "current_sha256": "1c955ba6944b7a6f106750b06ff7f761a6497371b3cb68faa3890d9ad033329a",
+      "proposed": null
+    },
+    {
+      "anchor": "35EE256E",
+      "decision": "retain",
+      "reason": "منهج النقض الداخلي يبدأ من مقدمات الدليل لا نتائج الكتاب؛ مطابق للأصل.",
+      "author_sha256": "98331e8235379c54a08c0efe2a27e1428be68f1f7de6946f251cb111a5848a31",
+      "reviewed_sha256": "5849eca5ff401bc698e6d24b9034e780667e5649c98c9ddf7b15aee415255199",
+      "current_sha256": "66df85fd770a30fc9621c23c52947ab7bdc7f74149509d09d308e0518d1da507",
+      "proposed": null
+    },
+    {
+      "anchor": "1BC14AA1",
+      "decision": "retain",
+      "reason": "حفظ الحصر وفق الجهة واستعمال ن وحدها، لا مصادرة حدوث/قدم.",
+      "author_sha256": "cf8cd486da5398b89a9806ce7ca9ffa719cec994b31fa74868a908c31c0a2395",
+      "reviewed_sha256": "cf8cd486da5398b89a9806ce7ca9ffa719cec994b31fa74868a908c31c0a2395",
+      "current_sha256": "83421affec709cbd17d9e987636ab957c35123f787ed09b096b420b99108b206",
+      "proposed": null
+    },
+    {
+      "anchor": "237D5414",
+      "decision": "retain",
+      "reason": "ت1* تحديد جهة حمل الموضوع.",
+      "author_sha256": "3c0f894a91519a897d6a424181d6b429185acab20666a2e7993a0b019dbbabd1",
+      "reviewed_sha256": "b110c6fe75d8ce4f4607d3eef427972a181c8a9640a3556ff0e2d1a5dadba99e",
+      "current_sha256": "064302f8aed384c2d85c614d2118fded3060182c967191f6e64aaa9985c234bd",
+      "proposed": null
+    },
+    {
+      "anchor": "1A0F38D8",
+      "decision": "retain",
+      "reason": "عنوان برهان التعريف بعد فصل المتن.",
+      "author_sha256": "86a12be2618743d1774b956524136e78774117098cc59a7122587de678afb78a",
+      "reviewed_sha256": "86a12be2618743d1774b956524136e78774117098cc59a7122587de678afb78a",
+      "current_sha256": "8abfff1cc3207235dc8d916b1507fc3d6ed4af4f3ceb28fc24b391d578fd772c",
+      "proposed": null
+    },
+    {
+      "anchor": "55046513",
+      "decision": "retain",
+      "reason": "فرض خلف تعيين الحمل مع رفع كل ما به تحديده.",
+      "author_sha256": "5c771bbb33382877743dd1223bcf12b4f3d1e63b560ab02a23b3d080a7199e19",
+      "reviewed_sha256": "d5841d612a213138533ba4b0a4740e3f3132cedeb8b3544cf34fef8f85991afe",
+      "current_sha256": "976919034b61852dd9aa2215731c88e9aa17bd9a812f22d194a52297b49f843f",
+      "proposed": null
+    },
+    {
+      "anchor": "24A662FE",
+      "decision": "edit",
+      "reason": "source stack (ت1* وفرض السلب) ليس سوء استناد لكن يلزم direct function.",
+      "author_sha256": "b3efcc923fbda7894a019f1efeb1d82bc1165c539a8b462a7c322c2536b11156",
+      "reviewed_sha256": "b3efcc923fbda7894a019f1efeb1d82bc1165c539a8b462a7c322c2536b11156",
+      "current_sha256": "435dbabcddaa90bd9b26b1eff8926afbe47ee6fd5e879cf160d691ba56bf8845",
+      "proposed": "ما دام الحكم بعينه مأخوذًا في الفرض فقد ثبت اختصاصه بالاعتبار الذي تحدد به. وفرض ارتفاع كل ما به يتحدد ذلك الاعتبار يرفع تعين الحمل بحسب ت١*. فثبت تعين الحمل بالإيجاب المفروض وسُلب بعين فرض ارتفاعه، وهو الخلف (ن)."
+    },
+    {
+      "anchor": "1E3082FE",
+      "decision": "retain",
+      "reason": "نتيجة تعيّن الجهة يحدد البرهان؛ لا نفي أي شكل منطقي آخر.",
+      "author_sha256": "2a5e94c5a1a7d50f8227b8e0530840d341f9f13bd1d00e6d28ac978316bef0cc",
+      "reviewed_sha256": "2a5e94c5a1a7d50f8227b8e0530840d341f9f13bd1d00e6d28ac978316bef0cc",
+      "current_sha256": "17560b961ea723f640d3258f0d7692cac55898bc36e0ee430a0d1c1a595dec0d",
+      "proposed": null
+    },
+    {
+      "anchor": "461E0026",
+      "decision": "retain",
+      "reason": "ت2* التقدم الصارم يستلزم تغاير مواضعه؛ فرق زمني/قوامي. لا يستخرج الصرامة من كل علاقة.",
+      "author_sha256": "b86dcabcd321e4a3db4433e049627b25cc2538b33e08f6a159befc489b9de4db",
+      "reviewed_sha256": "b86dcabcd321e4a3db4433e049627b25cc2538b33e08f6a159befc489b9de4db",
+      "current_sha256": "d158f02c785c078b47b4ae6937781e22bae96f05ba59641a5279479e93e253d3",
+      "proposed": null
+    },
+    {
+      "anchor": "07F87C4A",
+      "decision": "retain",
+      "reason": "عنوان برهان التعريف.",
+      "author_sha256": "f0e963503ccaf3ffada76fc07e7840dda5d69b24b868a86b2805784f2df247e0",
+      "reviewed_sha256": "f0e963503ccaf3ffada76fc07e7840dda5d69b24b868a86b2805784f2df247e0",
+      "current_sha256": "8abfff1cc3207235dc8d916b1507fc3d6ed4af4f3ceb28fc24b391d578fd772c",
+      "proposed": null
+    },
+    {
+      "anchor": "62C4C520",
+      "decision": "retain",
+      "reason": "فرض نفس الرتبة سابقة على نفسها في ترتيب صارم خلاف ت2*.",
+      "author_sha256": "459cbf381741baa9c7b3f49acd37c295a6365ed69e262a60e2dfdeb6730be659",
+      "reviewed_sha256": "459cbf381741baa9c7b3f49acd37c295a6365ed69e262a60e2dfdeb6730be659",
+      "current_sha256": "efba48d469b097ffe06738c689274cc28b81ea263b328b269c08f0dbdffab0cd",
+      "proposed": null
+    },
+    {
+      "anchor": "31CB36D7",
+      "decision": "edit",
+      "reason": "فصل فرض السبق وسبب اتحاد الرتبة؛ source stack removed.",
+      "author_sha256": "2fe9ab0850cbe718667484bdae9989b2736290b2e06adcd92d2ab80db3688fac",
+      "reviewed_sha256": "2fe9ab0850cbe718667484bdae9989b2736290b2e06adcd92d2ab80db3688fac",
+      "current_sha256": "c41587cc174bbcecf236f4cd75052cb11e24e3267632f865a329f81722fe5881",
+      "proposed": "اختلاف الرتبتين لازِم عن السبق الصارم بحسب ت٢*. وفي فرض السبق المأخوذ على رتبة س نفسها ثبت اتحاد الرتبتين في عين الجهة، فثبت الاختلاف وسُلب."
+    },
+    {
+      "anchor": "5C03A441",
+      "decision": "retain",
+      "reason": "نفي strict self-rank. شرط القوام بحسب نفس مادة التوقف.",
+      "author_sha256": "495c58dba0c608f07d9e389c00fc0ea7f447e4e3e63822efac91c0587a9d4833",
+      "reviewed_sha256": "c0759beb364e89fb0a4f5deb3d4744b0999aafed1912bada9bf47913be767406",
+      "current_sha256": "686022bf9e0e9def850b0073a89003fae4abc5ba994b7f1fd8bf2b1937fb882e",
+      "proposed": null
+    },
+    {
+      "anchor": "12C13CC4",
+      "decision": "retain",
+      "reason": "ت3* أول التحقق من جهة ترتيب الزمن، لا فرض سبق زماني وراء أول جميع رتب زمانه.",
+      "author_sha256": "47a28f73d1db95ef4560c47856450f02d531d161626c00da3499a78dc5f5ef90",
+      "reviewed_sha256": "47a28f73d1db95ef4560c47856450f02d531d161626c00da3499a78dc5f5ef90",
+      "current_sha256": "3e372402b589f035514234b607435b8c1e79ade9fd30dceb4fedd57ec3f28a75",
+      "proposed": null
+    },
+    {
+      "anchor": "1A44D4F1",
+      "decision": "retain",
+      "reason": "عنوان برهان التعريف.",
+      "author_sha256": "3d990ba2ae422aaaa55cc9d90f9cf2226838c1151f1575e78289985fb52cd99b",
+      "reviewed_sha256": "3d990ba2ae422aaaa55cc9d90f9cf2226838c1151f1575e78289985fb52cd99b",
+      "current_sha256": "8abfff1cc3207235dc8d916b1507fc3d6ed4af4f3ceb28fc24b391d578fd772c",
+      "proposed": null
+    },
+    {
+      "anchor": "337E9768",
+      "decision": "edit",
+      "reason": "إزالة «يفتقر إلى ما يوجب» بطريق شاهد ترتيبين (قادم في نفس proof, لا مقدمات من نتائج لاحقة).",
+      "author_sha256": "01633fefe32256a4ce7e1127f4bb0905433792c5d0429fe4722d004db3894dc4",
+      "reviewed_sha256": "01633fefe32256a4ce7e1127f4bb0905433792c5d0429fe4722d004db3894dc4",
+      "current_sha256": "c0611464be218a36b01efac3ae4a0109e06d371c5be4243bd72bcfe382a61eea",
+      "proposed": "هذه الحدود تعيّن موضوع الحدوث وجهة الأولية بحسب مدلول كل منهما. وفرض أحد حكمي الأولية أو انتفائها غير داخل في نفس مادة هذه الحدود: في ت٣* أُخذ معنى الأول الزماني، لا ثبوت الأول للعالم بالفعل."
+    },
+    {
+      "anchor": "386B4E9A",
+      "decision": "retain",
+      "reason": "عرض ف1–5 يعين قياس حجة الحدوث؛ صدق مقدماته مفروض للمخالف.",
+      "author_sha256": "3c7130c2184b8221b0217e015d875d4dd9aa87151d1144c69e678b4f61b88394",
+      "reviewed_sha256": "3c7130c2184b8221b0217e015d875d4dd9aa87151d1144c69e678b4f61b88394",
+      "current_sha256": "6a6f5d577f5ce87804592e066c9bb79488d7acaebca004b78cb69312b1fc0779",
+      "proposed": null
+    },
+    {
+      "anchor": "0444BBCC",
+      "decision": "retain",
+      "reason": "توزيع أولية كل فرد لا يستوفي أول ترتيب الجميع.",
+      "author_sha256": "ccee71f5fed83ba7c5b40bf462f1594fc7b01f8f6ad9f557943724531386c2a5",
+      "reviewed_sha256": "ccee71f5fed83ba7c5b40bf462f1594fc7b01f8f6ad9f557943724531386c2a5",
+      "current_sha256": "a7f0f839e93bc4a066465d2ebf6692fda358b63af6ef46164bd5d825e53bf76f",
+      "proposed": null
+    },
+    {
+      "anchor": "2161EABF",
+      "decision": "retain",
+      "reason": "نموذج reverse ℕ أول كل فرد وانتفاء أول الجميع؛ لا تناقض لاختلاف الكم.",
+      "author_sha256": "2692af8e917768f673a04d159b8cbb8db8e6b4d1d98b4c6d1893407e983a96b0",
+      "reviewed_sha256": "076a14d2c9e653d8e227e5d136070983b28757ddb5cf976327ebb5945efbbafd",
+      "current_sha256": "152ecef3aea6ab726a9bde5e4f0f892dc3465378589adc5721108ceb995b0a96",
+      "proposed": null
+    },
+    {
+      "anchor": "303D933C",
+      "decision": "retain",
+      "reason": "أولية الفرد من جهة حصوله ت3، والشاهد يرد نقلها للترتيب.",
+      "author_sha256": "5ef8ed583380a5aaea4851181b01bfddc36a447b81e3c5d84d3c279726974240",
+      "reviewed_sha256": "5ef8ed583380a5aaea4851181b01bfddc36a447b81e3c5d84d3c279726974240",
+      "current_sha256": "86ecc241c87702a25d270f799a35c349396e44a599f1db429397c8fec3ad5b04",
+      "proposed": null
+    },
+    {
+      "anchor": "4546418F",
+      "decision": "retain",
+      "reason": "أول مجموعة أفراد نوع لا يستنتج من أولية كل فرد، نفس الشاهد.",
+      "author_sha256": "0cbf81a1751c7e654373b9d5e87b7653df62f0829fd639970c8b75835588db25",
+      "reviewed_sha256": "0cbf81a1751c7e654373b9d5e87b7653df62f0829fd639970c8b75835588db25",
+      "current_sha256": "02c21cd5ed84281afb9a69f86ee0e06f9e0c8ff5c7293963a360f2a5f0f523a4",
+      "proposed": null
+    },
+    {
+      "anchor": "7A77CD26",
+      "decision": "retain",
+      "reason": "اعتراض اختيار الفاعل له متعلق أول زمان نفسه دون زمن سابق للفاعل.",
+      "author_sha256": "f104c685e94ad8214a7118587f4bea383f53e3927c58dba2a909d4475607b111",
+      "reviewed_sha256": "f104c685e94ad8214a7118587f4bea383f53e3927c58dba2a909d4475607b111",
+      "current_sha256": "e410f444fbbf41ef19cbab721de10089f96ea049fc13310ea1572d9125d38130",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D001",
+      "decision": "edit",
+      "reason": "آخر جملة defer «مطلوب في جهة أخرى»؛ الرد من actual د يميز تأسيس/أولية في نموذجين.",
+      "current_sha256": "731f43819b7e5a0e4cad18354ae8a793fc9d884b90ea043a46e87d00faae8fca",
+      "proposed": "وتحصيل هذا النقض في مقدمات القياس المعروض أن ف١ إن سُلّمت على معنى ثبوت أول لجميع الحوادث، وسُلّمت ف٢ بهذا المعنى، لزم منهما ف٣. وإذا ثبت إسناد المحدِث لكل ذي أول بحسب ف٤ ثبتت ف٥ من ف٣. وفي الفرع أ صدقت أولية آحاد الحوادث مع انتفاء أول الترتيب، فانتقض استخراج ف١ من حدوث كل فرد. وقد حُفظ التأسيس في ترتيب ذي أول وفي ترتيب لا أول له بحسب الفرضين من د؛ فتغاير حكم الأولية مع حفظ مادة الافتقار في الفرضين."
+    },
+    {
+      "anchor": "6F60C852",
+      "decision": "retain",
+      "reason": "حجة التمام والعبور ت1–4 display; united meanings essential to conditional validity.",
+      "author_sha256": "ce2120650e74f8491b37bbbe7ba3076f4e38a1ecf01870e69dbcebad72e49bd8",
+      "reviewed_sha256": "ce2120650e74f8491b37bbbe7ba3076f4e38a1ecf01870e69dbcebad72e49bd8",
+      "current_sha256": "7a01523056834de5ffebbd7a16fb092ddb324221e1139f6aacdc86db13bbe9a7",
+      "proposed": null
+    },
+    {
+      "anchor": "533F2A9F",
+      "decision": "retain",
+      "reason": "انقضاء موزع لا يعيّن أول لجميع السوابق.",
+      "author_sha256": "2bca6f597a31e9dbef61718249681e41a8e5a7b9268a60d1c813f3e818a6f5b2",
+      "reviewed_sha256": "2bca6f597a31e9dbef61718249681e41a8e5a7b9268a60d1c813f3e818a6f5b2",
+      "current_sha256": "6d143a4bd15d92778894535af3917c4acbca44125b6c71280e13c328071334c5",
+      "proposed": null
+    },
+    {
+      "anchor": "39530388",
+      "decision": "retain",
+      "reason": "actual n>0 past, n+1 earlier; finite step countermodel.",
+      "author_sha256": "1533b1cb8e1dc9ca6444568bba8e6a6f56937ab065a7de8adba3a1a8a0df0dc1",
+      "reviewed_sha256": "1533b1cb8e1dc9ca6444568bba8e6a6f56937ab065a7de8adba3a1a8a0df0dc1",
+      "current_sha256": "0bec6a1f68655945eaa3854fd0079260e0f04b2eb8f5e45c1f03a72898ed4f4f",
+      "proposed": null
+    },
+    {
+      "anchor": "1AB80B27",
+      "decision": "retain",
+      "reason": "فرق الحد الأخير من استيفاء عد من أول.",
+      "author_sha256": "ab82ab3b02f2dd11b4b738f9df54b053fa39f4c307d33c57b852d5f1aef2d5ac",
+      "reviewed_sha256": "ab82ab3b02f2dd11b4b738f9df54b053fa39f4c307d33c57b852d5f1aef2d5ac",
+      "current_sha256": "dfe6257b89651e2a8e9286c665c1b07f443c7ce1dd52351cd7b2ed57c36bd7d1",
+      "proposed": null
+    },
+    {
+      "anchor": "45AFD93C",
+      "decision": "retain",
+      "reason": "اختيار فعل عد مبتدأ يفرض أول، لا يستفاد من وقوع كل فرد.",
+      "author_sha256": "29b2325626ec196f4cae14eb56239b69cf5ed1cbd983a5da0f4f100e2347b9bf",
+      "reviewed_sha256": "29b2325626ec196f4cae14eb56239b69cf5ed1cbd983a5da0f4f100e2347b9bf",
+      "current_sha256": "b4be34346620ff415acea286050db23b430612a806c6e60ad31727c1bbb4984a",
+      "proposed": null
+    },
+    {
+      "anchor": "3841BA51",
+      "decision": "retain",
+      "reason": "عرض حجة اللا متناهي الفعلي conditional valid on premise semantics.",
+      "author_sha256": "015a141037a8bec6a5f78e48376235d715c3bc321c76cd64bc3ad81e1db490aa",
+      "reviewed_sha256": "015a141037a8bec6a5f78e48376235d715c3bc321c76cd64bc3ad81e1db490aa",
+      "current_sha256": "1b43d9f9bb495df0ab6edaf069b89190fece074b06851c0a9566305fc9bb8961",
+      "proposed": null
+    },
+    {
+      "anchor": "1DBA9701",
+      "decision": "retain",
+      "reason": "حضور الجمع لا يستلزم من وقوع الأفراد في رتبها الماضية; contradiction only if same time.",
+      "author_sha256": "32bd626a71f73675cdcf9dac089e47baf6fb7ec79aa0efde09e6e2154276b0c3",
+      "reviewed_sha256": "02f0d9cd2c9c820e4b25a4dd9c4c9440db7e40dda559d393946c8b65324448d2",
+      "current_sha256": "75b77258878c11d72ac627bab11dca09bd2b2a8da7048029098b440f3667ef92",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D003",
+      "decision": "hold",
+      "reason": "6A20D003 الغزالي تهافت المسألة1 attribution exact primary not verified; direct mathematical bijection valid, but final «برهان مستقل» prohibited, repair only source-verified and proof-style; no claim actual infinite.",
+      "current_sha256": "9dae618273a977dd45a0d5596e157c551c0d64333c97f5daff8e5dc95d619f07",
+      "proposed": null
+    },
+    {
+      "anchor": "35639349",
+      "decision": "edit",
+      "reason": "/d «يحتاج إلى مادة» replace exact counterordering, prior actual n+1.",
+      "author_sha256": "037d0958abf1480a4b7c182a48772441e753eca5e6da66ba57cf3ad0a6a173e3",
+      "reviewed_sha256": "037d0958abf1480a4b7c182a48772441e753eca5e6da66ba57cf3ad0a6a173e3",
+      "current_sha256": "0fac77ce4adc7b3ae1590ca87df42516b521ef4d21c8d0c355f04eef8ea00d65",
+      "proposed": "د: وباعتبار الترتيب تقع ن بعد ن+١ لكل رتبة ن في شاهد نقض ف١. ففرض رتبة أولى يثبت فيها انتفاء كل سابق ويثبت سابقها بحسب عين العلاقة، وهو الخلف (ن)."
+    },
+    {
+      "anchor": "18B8530E",
+      "decision": "retain",
+      "reason": "/هـ foundation scope differs from temporal first; same order model.",
+      "author_sha256": "60359b951853a046289ee639da60d4abd2cd4260cd22f197f7739cdbf04c5302",
+      "reviewed_sha256": "60359b951853a046289ee639da60d4abd2cd4260cd22f197f7739cdbf04c5302",
+      "current_sha256": "6d3182b7660b6312b02b9b58d4f1035987fc379b2ba2d9912dbcea940098aef0",
+      "proposed": null
+    },
+    {
+      "anchor": "0E4A2E0B",
+      "decision": "retain",
+      "reason": "ك1–3 display explicit condition same meaning of successive addition.",
+      "author_sha256": "ed16e05cee8a014a0bf6af46dcfeb1191a8b9c7e8652e1fd3d951d18d5c896ed",
+      "reviewed_sha256": "ed16e05cee8a014a0bf6af46dcfeb1191a8b9c7e8652e1fd3d951d18d5c896ed",
+      "current_sha256": "b49346f2215c8bf908fe34a3af639cb98ea5371be9b1eefbfbb915247abc21a9",
+      "proposed": null
+    },
+    {
+      "anchor": "5F5A9FA5",
+      "decision": "retain",
+      "reason": "أ first individual not first series, actual witness.",
+      "author_sha256": "e5f7306ccf2fb32af0c40a5b240bb6227ad29a5540021be48df67b2a395c6ed3",
+      "reviewed_sha256": "e5f7306ccf2fb32af0c40a5b240bb6227ad29a5540021be48df67b2a395c6ed3",
+      "current_sha256": "bc5e365a3f3204b3d2745cdcd9c0163a2c18e1baa03119dfd70add8b21c8f9a6",
+      "proposed": null
+    },
+    {
+      "anchor": "32AB5DFA",
+      "decision": "retain",
+      "reason": "ب local predecessor n+1 exists for each n, no first.",
+      "author_sha256": "7f7ddbb29b2d019328d1a242989133fe4ed18a9af918656e29d77be7e399b6ee",
+      "reviewed_sha256": "7f7ddbb29b2d019328d1a242989133fe4ed18a9af918656e29d77be7e399b6ee",
+      "current_sha256": "2e38fe1cd74c783f642f88ec539af780c96eb24d202378b6933371517f9a3888",
+      "proposed": null
+    },
+    {
+      "anchor": "7245AD11",
+      "decision": "retain",
+      "reason": "د foundational vs temporal beginning, not automatic first.",
+      "author_sha256": "217645bf84e0db7cdb989fedc95c041f45a85bafcf86c3f79bcadaee8ca01103",
+      "reviewed_sha256": "217645bf84e0db7cdb989fedc95c041f45a85bafcf86c3f79bcadaee8ca01103",
+      "current_sha256": "30f2ea6c567f4a9e7f329353c0ac9edc55bc1e0518e0bb3c194b87d362f8e838",
+      "proposed": null
+    },
+    {
+      "anchor": "7A47B3F2",
+      "decision": "edit",
+      "reason": "rhetorical question at end replaced by affirmative category already t4*.",
+      "author_sha256": "14220bf16dbc74d79265a056532d1e0114141a408f7f58171ddc47064f4ed352",
+      "reviewed_sha256": "14220bf16dbc74d79265a056532d1e0114141a408f7f58171ddc47064f4ed352",
+      "current_sha256": "a798c11d03a4b2ee9ca168a9d9d7044061f118f9a575ebed82f10364dbe8e1ba",
+      "proposed": "وإذا فرض للفعل المؤسس مفعول مخصوص ذو وقت ابتداء ثبت له حكم الحدوث الزماني (ت٣*). وقد يتناول الحكم فردًا من الحوادث بعينه، أو أفراد نوع موزعًا، أو نفس ترتيبها بجملته بحسب موضوع الحمل المحدد في ت٤*."
+    },
+    {
+      "anchor": "6A20D004",
+      "decision": "hold",
+      "reason": "6A20D004 Craig (2007) actual primary not verified here, long exact math local valid; last «وجب…اثبات» deferral; source-specific actual critique formal body pending.",
+      "current_sha256": "9eefc64eb4b8aa96cb9096a2866d21f5e35309a2e49ff920a15db3e1df376c4d",
+      "proposed": null
+    },
+    {
+      "anchor": "53ADA2AE",
+      "decision": "retain",
+      "reason": "م1–6 actual argument bodies/accidents; m3 and relation of world subject necessary, conditional display.",
+      "author_sha256": "edb0e9667d6d82362a4d4f5c93aab1023cc8ebad3357c7f296d28296ebcd598c",
+      "reviewed_sha256": "edb0e9667d6d82362a4d4f5c93aab1023cc8ebad3357c7f296d28296ebcd598c",
+      "current_sha256": "8656591bf2ad9158ecbd76c5af12e25204240ce964fb8367740e61d4e956f4d1",
+      "proposed": null
+    },
+    {
+      "anchor": "0331F9AC",
+      "decision": "edit",
+      "reason": "«ويبقى ... مطلوبا» replace direct witness extant eternal subject with new accident, source exact prior A.",
+      "author_sha256": "03577d16150b7fec5ef11171ed550e27d41b86ac7eb0536e07bd03bb7dd281d2",
+      "reviewed_sha256": "03577d16150b7fec5ef11171ed550e27d41b86ac7eb0536e07bd03bb7dd281d2",
+      "current_sha256": "b507e54923b6d0eb2a67626019715438f402bc855b5227145f5ba0c39e88313c",
+      "proposed": "أ: قيام العرض بمحل يثبت وجود المحل حين تحقق العرض فيه. وأولية العرض تتناول ابتداء حصوله للمحل من جهة ذلك الوصف (ت٣*). وفي فرض الموضوع المحفوظ في جميع رتب الشاهد يقوم به في كل رتبة عرض مخصوص؛ فثبت أول العرض من جهة قيامه فيه مع انتفاء أول لوجود المحل (أ، فرض الموضوع المحفوظ وع(ن))."
+    },
+    {
+      "anchor": "76BD99BE",
+      "decision": "retain",
+      "reason": "فرض body present before first of all accidents contradicts m1; first of whole accidents if proved needed intrinsically.",
+      "author_sha256": "0de3ddd530af4a1cca96db02844b46e7d5029ede121f9513586a26c656b17275",
+      "reviewed_sha256": "0de3ddd530af4a1cca96db02844b46e7d5029ede121f9513586a26c656b17275",
+      "current_sha256": "5cdde0f06ed3e6d56f33c48b25ab41848ca98e647421b2e15475895360b7c09e",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D005",
+      "decision": "hold",
+      "reason": "6A20D005 Juwayni source actual Irshad / four principles; citation primary not read in this pass, final deferral. Local witness correct.",
+      "current_sha256": "869348fa02edd40a2056b80a87e420178c27f29e1b1d100df53ad204adb8ef7b",
+      "proposed": null
+    },
+    {
+      "anchor": "1D61597B",
+      "decision": "retain",
+      "reason": "display ق4 ق5 ق7 ق8 ق9 all distinct quantified conditions and conditional conclusion.",
+      "author_sha256": "eacb1f3e2dc05cb4bc64a326072354ea4573cf92d4cfcf4ef51fe8b6e1b81966",
+      "reviewed_sha256": "10786f1f6b015811f3ff6dda2c388d7c70cf22f7c6f76e1de60f080127f15d76",
+      "current_sha256": "ccce2d5f89b79c75c76b3db5ddb6a363d75e5b15d78e56c4b10414a20986ea50",
+      "proposed": null
+    },
+    {
+      "anchor": "1160E5AC",
+      "decision": "retain",
+      "reason": "prior preserved subject with actual specific capacity contradicts first of subject identical first act.",
+      "author_sha256": "2d7cb04c45341259587e378cd81c7c048a2bcc9d78d66dde0e45393c19b731fa",
+      "reviewed_sha256": "2d7cb04c45341259587e378cd81c7c048a2bcc9d78d66dde0e45393c19b731fa",
+      "current_sha256": "375fbdf82d2aeb343f5d6f4420dec8ce4ec65e299c7bf3269497b24d7114a121",
+      "proposed": null
+    },
+    {
+      "anchor": "4D57A2DE",
+      "decision": "edit",
+      "reason": "«يجب تعيين ... قبل نقل» replace direct difference via d model and A.",
+      "author_sha256": "258f89ad0846e65f436823b6b7a70abad6b0460e4ba60d7210a1020a51fe8e7c",
+      "reviewed_sha256": "258f89ad0846e65f436823b6b7a70abad6b0460e4ba60d7210a1020a51fe8e7c",
+      "current_sha256": "15c8a6b4b619f57043e1a0de8ecfcb983d2abccdc752e41395289180bc6e1b8e",
+      "proposed": "ب: المادة المأخوذة من حيث قيام الاستعداد بها قد تكون موجودة في رتبة زمنية قبل حصول الصورة، كما في فرض الموضوع المحفوظ في أ. وأما الشرط الذي يتقوم به وجود المعلول من جهة تأسيسه، فقد حُفظ التأسيس في الفرضين من د في نقض ف١ مع اختلاف أولية ترتيب الحوادث. فتعيّن ما به قيام الاستعداد بالموضوع من جهة قبوله غير تعيين ما به حصول موضوع المعلول من جهة تأسيسه."
+    },
+    {
+      "anchor": "2894FFAF",
+      "decision": "retain",
+      "reason": "د absolute nothing cannot subject capacity, mere absence before occurrence doesn't establish.",
+      "author_sha256": "207d0a990a412211cde98b1e3cea603af172cff7ebc113d1c4dd402ab24b120d",
+      "reviewed_sha256": "207d0a990a412211cde98b1e3cea603af172cff7ebc113d1c4dd402ab24b120d",
+      "current_sha256": "aa20cfa3a6520292e827c55a2a4ad5d3de309555b10c8041ed647f8f755da2c7",
+      "proposed": null
+    },
+    {
+      "anchor": "7CC4C6D6",
+      "decision": "retain",
+      "reason": "boundaries in connected act can be taken conceptually without division actual, distinction episodes and whole order.",
+      "author_sha256": "11cfc0139902d18f56d47de413d773b60d7f2edec93787f31815c71e8a4b8bd7",
+      "reviewed_sha256": "11cfc0139902d18f56d47de413d773b60d7f2edec93787f31815c71e8a4b8bd7",
+      "current_sha256": "01f99317be202b84c4d1602bfc4584d8564312a15699935a5e0caf1ec4338c1d",
+      "proposed": null
+    },
+    {
+      "anchor": "5A9643D1",
+      "decision": "retain",
+      "reason": "ي1–5 current correctly applies first individual to known specific world, not whole sequence; last «needs application» is explanation of missing premise in displayed opponent argument, not a deferred claim.",
+      "author_sha256": "17cb87776f605b7ad2cf67821cb5f938cef747e69a8a2b0b584f58e921ea0e20",
+      "reviewed_sha256": "17cb87776f605b7ad2cf67821cb5f938cef747e69a8a2b0b584f58e921ea0e20",
+      "current_sha256": "f50ca3e8f129cdf8c24a52943d4da8645fcc420cb59b1a4fa6aedfe94e95948f",
+      "proposed": null
+    },
+    {
+      "anchor": "153D288D",
+      "decision": "retain",
+      "reason": "أ first specific world's individuation if known mفعول, compatible duration type.",
+      "author_sha256": "0a9356c91f2d45c58468149c53844891e89e3b7c6ea8e471fb235ca50f093065",
+      "reviewed_sha256": "d1573769e32b706c0f0526abb126f8e8b09f040191c3642b14edfeadd4c48cf4",
+      "current_sha256": "7bdccabfa4d8296bb9627540bb461ebbfa69b6e056b55737f1f7474aef7ab841",
+      "proposed": null
+    },
+    {
+      "anchor": "66495ECB",
+      "decision": "retain",
+      "reason": "ب first of all plus no first same topic contradictory; first of each not.",
+      "author_sha256": "a43cd10494a8c38c17163d88362c5825a875663c941f4833a4308938784a0e5c",
+      "reviewed_sha256": "a43cd10494a8c38c17163d88362c5825a875663c941f4833a4308938784a0e5c",
+      "current_sha256": "d4f6bf662829ce4625a0a8b0bb61aa866761f08ee613b7df9f8d2803114a6f5d",
+      "proposed": null
+    },
+    {
+      "anchor": "071F115C",
+      "decision": "retain",
+      "reason": "distributed first plus predecessor each shows no first all.",
+      "author_sha256": "10b29e5aa468076bb6df131b8bf47493bb3ab57e3c138f36a7da6764b3475be7",
+      "reviewed_sha256": "10b29e5aa468076bb6df131b8bf47493bb3ab57e3c138f36a7da6764b3475be7",
+      "current_sha256": "e7897071ed8c152db05b22a5bac22a8a4bc515c6c2fcb5f16821328422072f64",
+      "proposed": null
+    },
+    {
+      "anchor": "17FC902B",
+      "decision": "retain",
+      "reason": "if creation of entire series interpreted firstness, conflicts no-first premise; merely foundational or individual not.",
+      "author_sha256": "6aab6317c7c03065d04b9e2fce6785385338a83923dc2464d4943d593dd7348f",
+      "reviewed_sha256": "6aab6317c7c03065d04b9e2fce6785385338a83923dc2464d4943d593dd7348f",
+      "current_sha256": "05dbe5867a29329466ea6999a0300848324acd8acff3790d678df77cc1ef6712",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D007",
+      "decision": "hold",
+      "reason": "6A20D007 Ibn Taymiyya Dar' volume9 cited p137–147,182–183. Primary not checked this pass, likely earlier root independent reference. Exact proposition distinction; final deferred phrasing, formal signal if actual critique.",
+      "current_sha256": "f8ed3ba15bdf5ec5b6509dbb152d9f4fe8d7df4829b483f02e08992300b36f39",
+      "proposed": null
+    },
+    {
+      "anchor": "39C93B57",
+      "decision": "retain",
+      "reason": "اعتراض أ strong first time created without external preceding time.",
+      "author_sha256": "3e4e8afeff73b40c0e0ed09a5f8c3f067c45372c2c387923572d611dbc043585",
+      "reviewed_sha256": "3e4e8afeff73b40c0e0ed09a5f8c3f067c45372c2c387923572d611dbc043585",
+      "current_sha256": "e2b70ffa09bfe2b001c0c0a7646cd74c408ca6d466f6d877d30231684859233f",
+      "proposed": null
+    },
+    {
+      "anchor": "3C9DF56D",
+      "decision": "retain",
+      "reason": "اعتراض ب time depends on changing existence, first time needn't empty earlier time.",
+      "author_sha256": "403f8d71dd160588ef8944907635510ad422a28286b1aec77bad53fc45909420",
+      "reviewed_sha256": "403f8d71dd160588ef8944907635510ad422a28286b1aec77bad53fc45909420",
+      "current_sha256": "6d0602f7e347344f2bc9f56b8304419b21bb7aaec443725a343bdbc662f075fc",
+      "proposed": null
+    },
+    {
+      "anchor": "4B9ABEB8",
+      "decision": "retain",
+      "reason": "اعتراض ج abstract witness does not establish actual ontology.",
+      "author_sha256": "06b8f3476de1319cda854baac66f663e896a0a195ecde64a8d5c29f70c8c1619",
+      "reviewed_sha256": "06b8f3476de1319cda854baac66f663e896a0a195ecde64a8d5c29f70c8c1619",
+      "current_sha256": "4d6f9ffddcbd0c84ce5cf67cd22fc49eeec8f194cff1c1f8e5a2f088ce4c63f1",
+      "proposed": null
+    },
+    {
+      "anchor": "577AE009",
+      "decision": "retain",
+      "reason": "اعتراض د traversal of infinite past, explicit actual demand.",
+      "author_sha256": "1afa0490f6f6331991c1ba93d4ef113c9e6810e86b280a50bfd24b90cc88f6fd",
+      "reviewed_sha256": "1afa0490f6f6331991c1ba93d4ef113c9e6810e86b280a50bfd24b90cc88f6fd",
+      "current_sha256": "b6cdcb28d8b9ac71061ae054be762a77881d085f29918b89c8fa515bd10c70a9",
+      "proposed": null
+    },
+    {
+      "anchor": "13C79246",
+      "decision": "retain",
+      "reason": "اعتراض هـ change implies composition/need, without overreading.",
+      "author_sha256": "0331b147af7537d06f465f0e52de163727caa4417b9d9417760c4e827c2c4a4f",
+      "reviewed_sha256": "0331b147af7537d06f465f0e52de163727caa4417b9d9417760c4e827c2c4a4f",
+      "current_sha256": "ca7a3bc72481660dbf92df386c9925f04bb1004200358ce75e6a01c92cd6076e",
+      "proposed": null
+    },
+    {
+      "anchor": "338A81AC",
+      "decision": "retain",
+      "reason": "اعتراض و sufficient reason total despite infinite past, strongest alternative.",
+      "author_sha256": "1050eb508ca95d804a8d217c41ac68a193edc0c6f2f47ec4d1bbc2b931ea0753",
+      "reviewed_sha256": "1050eb508ca95d804a8d217c41ac68a193edc0c6f2f47ec4d1bbc2b931ea0753",
+      "current_sha256": "03b280bfb313b2f0553168d710eac2a028423eec8b88de389b09872056f8e02a",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D008",
+      "decision": "hold",
+      "reason": "6A20D008 Leibniz Principles of Nature and Grace §7–8 primary source must verify; local distinction founding vs first order sound, final «لا بد…إثبات» is material deferral; actual proof external causation unresolved.",
+      "current_sha256": "825fd0971a36aa1ee2033536947df477d9f708fc4828c0aff4d45f8b0f1cbaed",
+      "proposed": null
+    },
+    {
+      "anchor": "6A20D009",
+      "decision": "retain",
+      "reason": "6A20D009 temporal proof conclusion exact local, source proof preserved; no ontic actual firstless or no cause claim from mathematics.",
+      "current_sha256": "0f221a8368b275c01ac8b909b8e6b5c9905b66acb27f00d446cc5e080ffca0e4",
+      "proposed": null
+    },
+    {
+      "anchor": "67535F04",
+      "decision": "edit",
+      "reason": "67535F04 transitional generic/warning style, replace direct actual requirement if needed.",
+      "author_sha256": "754ea82e090ff78559959a4f8ba098e8a4679e849783049bd332a397d9cd6358",
+      "reviewed_sha256": "c8687052058fcd875154a0b2e5532347cd3c691f5945822d0e9a5ce5b5e54a8e",
+      "current_sha256": "dde0fcb116a11f19c8e269a4e9388e9bbc97c1ccf2f18754d3881dc483500112",
+      "proposed": "وتتبع دلالة الخلاصة ما ثبت من فروع البرهان: فقد انتقض استلزام أول الجميع من أول الآحاد في شاهد نقض ف١، وتميز عنه اشتراط وجود رتبة أولى في العبور المبتدأ (حجة التمام والعبور، ب)."
+    },
+    {
+      "anchor": "55854D47",
+      "decision": "hold",
+      "reason": "55854D47 original universal renewal and no bearer, current conditional on established universal and deferral. Can locally refute simultaneity from renewal alone by distinct phase origins, but original universality not proved.",
+      "author_sha256": "ab77282565df178e8b993141ef386c36fe9694fe68765c00a493de3d5a2bff96",
+      "reviewed_sha256": "ab77282565df178e8b993141ef386c36fe9694fe68765c00a493de3d5a2bff96",
+      "current_sha256": "e19a651c3eb15ba27305246126cc1d2b77dff22912be8a7f9b82cda36b5de300",
+      "proposed": null
+    },
+    {
+      "anchor": "730B6785",
+      "decision": "retain",
+      "reason": "730B6785 actual objection from same-direction impossibility of absence to necessary being.",
+      "author_sha256": "50cb593d440f71b1a3f4d05d3258706f4d93963360adcecb6e1e37323ec51b8f",
+      "reviewed_sha256": "50cb593d440f71b1a3f4d05d3258706f4d93963360adcecb6e1e37323ec51b8f",
+      "current_sha256": "bc92ee733e24c2f17f0c943236d3aac0efa9597fbd4eb75b1148d2f4c442587b",
+      "proposed": null
+    },
+    {
+      "anchor": "3E76E1AA",
+      "decision": "hold",
+      "reason": "3E76E1AA original invokes act-agent relata and preponderator objection; current conditional and future proof to affirm/deny. Restore strongest objection and actual reply, not defer.",
+      "author_sha256": "a23945999d5abd9d06e1115058b791143de0b3b03ab5018f7de64019bb2667d6",
+      "reviewed_sha256": "76fb71676b2f35cbcbed20e650d283ef5b001f89c436d819c254b58542ecca42",
+      "current_sha256": "3c205c8b04b0f32ba351d0313473a251d90785629b226f7d6352f240eaa39792",
+      "proposed": null
+    },
+    {
+      "anchor": "72AE7FC9",
+      "decision": "hold",
+      "reason": "72AE7FC9 original all extra dahr collapses into Avicennian framework; current explicit missing proof in expanded comparison. Root independent Dâmâd critique takes precedence. Do not overwrite it.",
+      "author_sha256": "ebdd8147d2488606d140ca3dd7514545d5b9b59c1256751aaccd9c5baa4f7baa",
+      "reviewed_sha256": "ebdd8147d2488606d140ca3dd7514545d5b9b59c1256751aaccd9c5baa4f7baa",
+      "current_sha256": "672f6072ea6685c6b9555a80acb5cec500c97b00d6f3dcf0ac5b94c4943c5224",
+      "proposed": null
+    },
+    {
+      "anchor": "66CAD059",
+      "decision": "hold",
+      "reason": "66CAD059 new source attribution to Dâmâd Qabasat, root independent version; primary text required and exact citations. Conceptual distinction valid.",
+      "current_sha256": "2e002e7ae382a5a23a89299ef6ca11ebe09a53b6e2e44c7ac7a71553db992496",
+      "proposed": null
+    },
+    {
+      "anchor": "73650175",
+      "decision": "retain",
+      "reason": "73650175 accurate formal distinction: same respect P and ¬P impossible; distinct respect no contradiction. Attribution to Dâmâd source separately held; no alternate signal merge.",
+      "current_sha256": "aa72bbdb76d6ab07cd685ecd1d3b0bfb8be1bfa0d9d05cc1e100ca8d5afc07dc",
+      "proposed": null
+    },
+    {
+      "anchor": "14088390",
+      "decision": "retain",
+      "reason": "14088390 if temporally/extra-temporal actual rank is itself possible and total possible absence in same rank includes it, contradiction. No inference from whole/part alone.",
+      "current_sha256": "f7f1b4fd8b4e58859699cf663027fdaf724f7e8e5114284a3845546e76dd12ee",
+      "proposed": null
+    },
+    {
+      "anchor": "39CF0B30",
+      "decision": "hold",
+      "reason": "39CF0B30 source attribution to Dâmâd saramad/dehr, actual primary needed. Local nonentailment from distinct domains valid.",
+      "current_sha256": "c273b8598e1a3f80055cac02cbd65f22f4ec633fd6e7613a228284d471413b4c",
+      "proposed": null
+    },
+    {
+      "anchor": "37E400AC",
+      "decision": "hold",
+      "reason": "37E400AC source attribution about دوام تأثير، source locked original root independent; conditional sufficiency local valid. Do not merge over independent proof.",
+      "current_sha256": "e6359fe51e9dd5e955134ded6855dd9a03af9ac993ed730991a9901c2538e4b2",
+      "proposed": null
+    },
+    {
+      "anchor": "1DC889AA",
+      "decision": "hold",
+      "reason": "1DC889AA summary conditional and explicitly deferred comprehensive theory; root independent Dâmâd proof is relevant, don't create duplicate.",
+      "current_sha256": "7865f208377d562387c0cfbb9acf65526ebf7db9f44f4bb131adcb3fdf5db95d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40001",
+      "decision": "retain",
+      "reason": "63D40001 heading ordinary critical signal, separate root version precedence.",
+      "current_sha256": "674af29d50bfcfd601d63d0bdb32cc43077d552841e924f2ea4b81f0ebbda956",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40003",
+      "decision": "retain",
+      "reason": "63D40003 heading doctrine materials; actual doctrine proofs must be verified, not bare attribution.",
+      "current_sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40004",
+      "decision": "retain",
+      "reason": "63D40004 formal m1 same respect contradiction, explicit object/predicate/condition; no empirical assumption.",
+      "current_sha256": "d71ff6ad51a44834e35d87e784096cf43300829e7c100d3acd192f08f0a9f345",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40005",
+      "decision": "hold",
+      "reason": "63D40005 attribution to alQabasat requires exact source and constitutive proof; existing root version separate.",
+      "current_sha256": "5363cd20b0a3755afa26e8bddcb4f53c59e93a3fc51a050e8587a7b4dc2785db",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40006",
+      "decision": "hold",
+      "reason": "63D40006 attribution universal dehr to possibles, saramad first, needs actual source; logical test clearly hypothetical and excludes mental knowledge.",
+      "current_sha256": "8eb2fa5e021b154429045945ff0d567a56a35391fac82d2e07158d9426a2f95f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40007",
+      "decision": "hold",
+      "reason": "63D40007 attribution duration of making due to causality; last requests clarification. Verify actual source and material proof.",
+      "current_sha256": "d6dec79f0bbbc402cfbc65de3ec8ab4046e4a53d475df8df4722dcaa81d2efb2",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40008",
+      "decision": "retain",
+      "reason": "63D40008 definitions title.",
+      "current_sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40009",
+      "decision": "retain",
+      "reason": "63D40009 define complete respect of judgment; varying rank affects truth condition, not assert kind/ground.",
+      "current_sha256": "c5bfd854c31b6082e49884d2e525c583b3af0f63d8253baa4e25dee09ad5fbba",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000A",
+      "decision": "retain",
+      "reason": "63D4000A total absence of actual possible beings in stipulated rank; excludes first, does not cover mental knowledge.",
+      "current_sha256": "79acededa142a3a4033948776c84a25e28641ffdbcdd2ac0fdb51ed5a562cb1b",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000B",
+      "decision": "retain",
+      "reason": "63D4000B shared container means common generic description, not all complete truth conditions.",
+      "current_sha256": "04bf8b284b5aefde7742c1fecc65c7d2e83501de21a8fbca612df9918a162661",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000C",
+      "decision": "retain",
+      "reason": "63D4000C sufficiency in given respect means entails occurrence, absent after same condition contradictory; not every condition sufficient.",
+      "current_sha256": "79e9d66bb951453ba6dde2991c568eb04e87aaa76bfec9943812739a599ddf18",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000D",
+      "decision": "retain",
+      "reason": "63D4000D section title.",
+      "current_sha256": "e32dd08a33aa37aeb1cc5dc0d3da9cd9310f1af55ba2c07a491729114a3c898f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000E",
+      "decision": "retain",
+      "reason": "63D4000E stipulated one possible P in creation rank and not P in absence rank; distinct full truth conditions.",
+      "current_sha256": "22baa3f2bc07251943a73b3856bdcd5331941c032b64b1bb2d66bc7a1979a3df",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4000F",
+      "decision": "retain",
+      "reason": "63D4000F local hypothetical identity of total truth respects.",
+      "current_sha256": "648568da6f65988a4f26524bc0eb05fa184f3e054f108b34548faa8c9fe0033f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40010",
+      "decision": "retain",
+      "reason": "63D40010 applying substitution on identical respect yields positive and negative at same respect; direct contradiction.",
+      "current_sha256": "3e20f65b946ca247e3d58bcfdd4c870b4713d43f5a76136bac0c88667963c77a",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40011",
+      "decision": "retain",
+      "reason": "63D40011 closes identity, proves distinction of truth conditions, no assertion numerical rank or actual ontic difference from same generic 'container'.",
+      "current_sha256": "03680b98903bca0e86c139923de2d2bf6f61d53fe1577f29a60b429035a71edb",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40012",
+      "decision": "edit",
+      "reason": "63D40012 final «يبقى… مطلوبا» deferral; direct proof contrast same/cross respect, but root says independent Dâmâd signal, retain outside ordinary merge.",
+      "current_sha256": "209e930b77226c612d51103f0c23e75ae0522a7717c10f681ffacd74c578bb15",
+      "proposed": "5 وفي مادة م٢ سلب كون الجهتين مفصولتين بامتداد. وقد ثبت اختلاف تمام جهتي الحكم في ٤. فلو استلزم سلب الامتداد سلب كل اختلاف بين الجهتين لاتحدتا بحسب فرض ٢، ولزم صدق العقدين المتقابلين على عين الموضوع من الجهة نفسها (٣). فعدم المقدار محفوظ في الفرض، وسلب كل مغايرة بين الجهتين هو الممتنع (م١)."
+    },
+    {
+      "anchor": "63D40013",
+      "decision": "retain",
+      "reason": "63D40013 next section distinct rank as possible and universal absence.",
+      "current_sha256": "64ad5c4ed1e865578d8309c66ada742c5e2e4d0f9d4d806801760f3dcc3352bb",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40014",
+      "decision": "retain",
+      "reason": "/6 فرض رتبة السلب تقوم بفرد ممكن موجود في عينها؛ المادة فرض محدد مخالفة عموم السلب.",
+      "current_sha256": "197d2203ea4c7a7843502de341b9f24f5cc64f8cc688152d13c4fd621dea1056",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40015",
+      "decision": "retain",
+      "reason": "/7 ثبوت الفرد في س واندراجه في سلب الجميع في عين س تناقض.",
+      "current_sha256": "afc148935b6926edabb48f3120ed9dc299787ab8b4a00847c23a457dfd27d838",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40016",
+      "decision": "retain",
+      "reason": "/8 إغلاق فرض 6، لا يسلب كل ترتيب بلا موضوع ممكن متحقق في رتبة سلبه.",
+      "current_sha256": "37d9c1f40e21d2aceaad814d64082abd7f89bb253e90f1cba76a4906a7a32b13",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40017",
+      "decision": "retain",
+      "reason": "عنوان فصل.",
+      "current_sha256": "3e4e3280e6d8885241a064d6adfaa1b5bc9cd142aaa22be6b6e8d6c97d9fe8e6",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40018",
+      "decision": "retain",
+      "reason": "/9 فرض تمام العلة لحصول عين الفرد في رتبة سلبه.",
+      "current_sha256": "e836899eeac810958cf5ca869a5c0866ffcfecb74f5e858ada4a52b94ef7aac1",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40019",
+      "decision": "retain",
+      "reason": "/10 ثبوت الفرد من الكفاية وسلبه بحسب 1، نفس الجهة.",
+      "current_sha256": "2421dbd2a345b17251c7650632cf561cd3c57349adc550fc84af8559b5e7d3ac",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4001A",
+      "decision": "edit",
+      "reason": "/11 «قبل تعيين … بحجة خاصة» defer. State actual contrast of sufficiency scope directly.",
+      "current_sha256": "0272e374c1544988deaccdd1e689449852cad96788e76be485c0947cd96a962d",
+      "proposed": "11 انتفى فرض 9 لمانع 10. وقد تناول تمام العلّة فيه حصول الفرد في عين الجهة س. ودوام التأثير في جملة نظام المعلولات يتناول حصول كل فرد في الجهة الداخلة في ترتيب ذلك النظام؛ فلا يستلزم حصول الفرد في س إذا كان متعلق التأثير المفروض حصوله في جهة أخرى."
+    },
+    {
+      "anchor": "63D4001B",
+      "decision": "retain",
+      "reason": "عنوان فصل.",
+      "current_sha256": "ac48ea31cd91667babb2bc9cc502a77bc7dfb3462cff0065b50739ae6226288f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4001C",
+      "decision": "retain",
+      "reason": "/12 تلخيص ثلاث قضايا ثابتة بمعنى محال في عين الفروض، لا نفي كل dehr.",
+      "current_sha256": "f0dcf1f65bc643919f7efad4312a12d9cfe567afaa9d8f3b73b81dfd6ed8516e",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4001D",
+      "decision": "retain",
+      "reason": "/13 قسمة فرض استلزام واحد من الثلاث، لا جميع معاني التفسير.",
+      "current_sha256": "fb2fdae94ac9f51cf1bc542c1599057897911cda653fbfe249e4477291593c38",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4001E",
+      "decision": "retain",
+      "reason": "/14 إثبات مادة محجوزة وسلبها من شقوق ثلاث، صحيح.",
+      "current_sha256": "80ce7d86f5ccb99e414079b52403922c92188665fe0357e3f2b672e945ec829f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4001F",
+      "decision": "retain",
+      "reason": "/15 صرف فرض 13 واستنتاج عدم استلزام الثلاث المتناقضة؛ لا حصر كل dehr.",
+      "current_sha256": "2e7a47c94faa89e742ee694c0c86934919084c10e0228520fc6256fed508cd45",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40022",
+      "decision": "retain",
+      "reason": "عنوان فصل.",
+      "current_sha256": "98d7a1fd9beca7adab1f7918b2d5204ab6aaa55a991b33b0a39f497632fa6ee7",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40024",
+      "decision": "retain",
+      "reason": "/16 a grounding/non-temporal first vs b prior negation; تختلف القضيتان في مادة الإسناد؛ attribution source held elsewhere.",
+      "current_sha256": "bb8840b47def5cff49f1a668d7302a38109bdb8aa9774b7f08d610e3eac32ade",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40025",
+      "decision": "retain",
+      "reason": "/17 supposition implication a→b in all satisfying a, clear.",
+      "current_sha256": "49817fdafec3568c5a9acab17bf0b915413b73a40a320e855cd62650cc8fe7ec",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40027",
+      "decision": "retain",
+      "reason": "/19 model /18 a true and b false contradict assumption a→b.",
+      "current_sha256": "6486f5a6d20c19337f6c569b779b59800c53bf475c507ed75c07751d993f9065",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40028",
+      "decision": "edit",
+      "reason": "/20 end «يحتاج إلى مادة» replaced exact witness conclusion.",
+      "current_sha256": "16044b35c6623e77584b89e25a8a0d396a28abe6a86a9e81fae8fbc21465f60b",
+      "proposed": "20 امتنع فرض 17 لمانع 19. فتقدم الأول العيني وسلب المقدار عنه محفوظان في التقدير 18 مع انتفاء سبق العدم الصريح المأخوذ في ب. وينتقض بذلك استلزام ب من عين مادة أ."
+    },
+    {
+      "anchor": "63D40029",
+      "decision": "retain",
+      "reason": "عنوان فصل.",
+      "current_sha256": "cfc47a787b6e657a5f8ff0c9ff1d07cc44bc3487bda0d8cb2b4e5d6fd2fdb597",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4002A",
+      "decision": "retain",
+      "reason": "/21 classification of validator same negation or other; mental relation not actual affirmative predicate. Q3/12 exact.",
+      "current_sha256": "5bf47ee7d63faaf9d365be2abff09e673c270fbf3bf2402836a0b3e20f95e222",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4002C",
+      "decision": "retain",
+      "reason": "/23 possible bearer under total possible absence, and absolute nothing affirmative predicate, both contradiction.",
+      "current_sha256": "3cc2ec0d4758650f3ae2f970e401ab0ca8a1765a26b453c3218c18df453014eb",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4002D",
+      "decision": "retain",
+      "reason": "/24 actual additive absence refers to positive subject not absence itself; does not dictate actual causal relation.",
+      "current_sha256": "c171e69c6e06ccd8fd722c56057a40a25bd489ed48cef60bd886776710b6a801",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4002E",
+      "decision": "edit",
+      "reason": "/25 remove deferred phrase «وجب تعيين… وبيان»; retain actual positive comparison.",
+      "current_sha256": "ac903c9bddda4453de77c9245b8f49624b037eb094f5b1c9c9edbf1e596fa0db",
+      "proposed": "25 نأخذ المصحح من حيث استناده إلى غير نفس السلب (21)، وليكن في المبدأ أو الجملة اللاحقة. فإذا كان مدلوله عين الحصول من الأول مع نفي حصول الأول من الممكنات، ثبتت مادّة أ بحسب 16. وقد حُفظت تلك المادة في التقدير 18 مع انتفاء ب، فينتقض استلزام القبليّة الدهريّة من نفس ذلك المأخذ (20). وفرض ثبوت ب في وصف المصحح إثبات لنفس المحمول الذي وقع عليه النزاع."
+    },
+    {
+      "anchor": "63D4002F",
+      "decision": "hold",
+      "reason": "/26 Q9 /25,31 conditional terminal local, no actual universal. Last deferral and dehr full closure unresolved. Keep local admissible branch only as diagnostic, root independent proof.",
+      "current_sha256": "466843393979a57861d6552360982f633e0140ffa43c043858c285af0fe1793d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40030",
+      "decision": "retain",
+      "reason": "/27 mental relation with no real ground doesn't imply an actual precedence; same purported real ground both negated/affirmed contradiction.",
+      "current_sha256": "bfad721e6c56cedd55cb571b49205a43d7af67975a354f31e0813dc923ebf4f6",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40036",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "1cd3d90cbdf879cfcb0a65b988809f33e67f0d22c3696fec0d0287f675f88c36",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40037",
+      "decision": "hold",
+      "reason": "63D40037 quote Iymadat second, page accurate primary root other signal, this version no citation detail verified in pass. local arguments sound but source-specific.",
+      "current_sha256": "0db36bc7ca823296a17a196d2dc71634177bc109886fd074b1fcc1a3dca8f594",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40038",
+      "decision": "hold",
+      "reason": "63D40038 primary Iymad4,6,8 & fifteen Ishraq; actual source verify. Distinct respect property and relation changes not equivalent.",
+      "current_sha256": "9680fa120e6830044af77772654e8154aaafe45e967d2e0084ff38a39519d5cc",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40039",
+      "decision": "hold",
+      "reason": "63D40039 attribution Dâmâd marginalia and Qabasat, need exact edition; valid nonentailment only.",
+      "current_sha256": "e477a7982d826e456fbdae88e1013b926d122b848880b5c728834202a31d3d6f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40040",
+      "decision": "retain",
+      "reason": "heading ordinary critical signal; root independent signal precedence.",
+      "current_sha256": "9ed59887ced44197ee753d30f483c393ad6f134163d50a87c5845018b2e62da3",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40042",
+      "decision": "retain",
+      "reason": "heading source materials.",
+      "current_sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40043",
+      "decision": "retain",
+      "reason": "م1 same-respect noncontradiction from definition of negation.",
+      "current_sha256": "08ad60868f9479511e5b4236ef1e26f362823498fa5d6e97cac5a3c62621080e",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40044",
+      "decision": "hold",
+      "reason": "م2 exact quote Iymad7 and attribution to Dâmâd requires primary original verification; root independent version supersedes.",
+      "current_sha256": "ccea574747ad56a533a67fed0ec2bc4f1a1f4443318d1191cf649044393d165e",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40046",
+      "decision": "hold",
+      "reason": "م4 attribution h15 distinction effusion and correlation, primary source gate. Local logical distinction separate.",
+      "current_sha256": "40bee9d591fb7b9ea581003b137e0f72830c5be19ff4885538a99629ba05ebac",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40047",
+      "decision": "hold",
+      "reason": "م5 attribution to Dâmâd actual doctrine and reason to exclude only some eternal; source proof not verified. No unconditional closure.",
+      "current_sha256": "547318221e1b61b18f58ea2b949713031a714fdaed9a1e66aae24da99435138b",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40048",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40049",
+      "decision": "retain",
+      "reason": "ت1 simple negative statement does not assert independent real bearer in same rank; distinguishes mental topic from extramental.",
+      "current_sha256": "b3e4ffcf7b01f78cfafb4aa00984557dc1a0cf306aa3f2e48a5acbcf2d57683a",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004A",
+      "decision": "retain",
+      "reason": "ت2 total sufficiency for effect at exact rank not sufficient for each arbitrary rank; generative condition defined.",
+      "current_sha256": "72bbc4afd3537d050fc3f97a5a702759b681312beab428feb225b69210ca2029",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004B",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "7c85f2d2e3cb4717343603ce8fdab8709bbdabcd5a7fe104279dd97ea9f84c7f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004C",
+      "decision": "retain",
+      "reason": "/1 suppose possible absent at one rank and present at another; source hypothesis m2 pending attribution.",
+      "current_sha256": "b33c4e4e5f86e52c78eacf4fef0cf0f876e75b7d1a9699a4d3baad8005b8fc30",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004D",
+      "decision": "retain",
+      "reason": "/2 bivalent divide scope of requirement actual subject in exact absence rank, not general logical subject.",
+      "current_sha256": "88aa5b4446f507758d2d435627200b49d0e2c370dcaf03828472c365883808a8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004E",
+      "decision": "retain",
+      "reason": "/3 assume real actual bearer in absence rank, precise premise for reductio.",
+      "current_sha256": "fdefb47b4f7d2af3536f06e8ffc4fe9388791f0a0fb8c623ccbd7690e0425ecb",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4004F",
+      "decision": "retain",
+      "reason": "/4 contradiction actual P and ¬P same rank under /3 and /1.",
+      "current_sha256": "9278281fc8c4bfee140f8dc2c0b12ece658444c5d5a57fce4e0dc8eca40e0703",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40050",
+      "decision": "retain",
+      "reason": "/5 discharge /3, not every negative statement untrue.",
+      "current_sha256": "bcca2084d744bd6437aa20426994b8164d0c775988094752da1f8314307ec4b4",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40051",
+      "decision": "retain",
+      "reason": "/6 mental subject and actual two-party relation distinct; both outside exact /3 false premise.",
+      "current_sha256": "4bb9ba163716f95906be9445a68673b6f5bf05b56de9149c5e4ad77e4e221bac",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40052",
+      "decision": "edit",
+      "reason": "/7 end deferred phrase; close distinction with direct countermodel /1 and /6.",
+      "current_sha256": "8f2f2095b85f6d73af334ed3019d99cc3824d73e0ebb9811e0d6668ba6c9b796",
+      "proposed": "7 فشرط الثبوت في م٣ لا يعم السالبة المأخوذة في م٢ بمعنى تحقق موضوعها عينا في عين رتبة سلبه (٥). ومورد النسبة العقلية يثبت طرفيها في وعاء الحكم، لا في رتبة السلب العيني (٦). واختصاص الشرط بالإضافة العينية يتناول قيام تلك الإضافة بطرفيها، دون سالبة الوجود البسيطة من حيث سلبها (ت١)."
+    },
+    {
+      "anchor": "63D40053",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "874c23281445b448b96de4d3cb970da7fccbb32c42910d69f049d0e83e0b7a49",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40054",
+      "decision": "retain",
+      "reason": "/8 two effects, first eternal/second created; hypothesized doctrine m5 source separately held. Exact disputed entailment.",
+      "current_sha256": "c334eb1c47e7acb242e3c87ce9d6fbb496bb3e2877ff5a9f351f6d2be871a8d3",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40055",
+      "decision": "retain",
+      "reason": "/9 assume total identical effect sufficiency across every dehr rank; strong universal assumption not attributed without source.",
+      "current_sha256": "ea3a44dc12278cf8a06639a2cd6865fdad9990561d86b4193c7aca661ab083e5",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40056",
+      "decision": "retain",
+      "reason": "/10 deriving effect in own absence rank from /9 and immutability m4; fine.",
+      "current_sha256": "a8091e2d92b3c15cf7014f3fe1256466ca5678b33883a9bff404679e35c16669",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40057",
+      "decision": "retain",
+      "reason": "/11 contradict same rank absence; exact scope unaffected by negative assertion about first.",
+      "current_sha256": "3256896899d471e6f302f6df18f2ef78c558519a3b66ac51ed873fbed746e413",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40058",
+      "decision": "retain",
+      "reason": "/12 discharge /9, incompatibility of same-rank universal production and dehr absence.",
+      "current_sha256": "3c1e4617763e307fe77556190861601517be0a0880aaa323e41bf929567d80fd",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40059",
+      "decision": "retain",
+      "reason": "/13 system-relative sufficiency not entails effect at all ranks; separate condition.",
+      "current_sha256": "2ab6aa6e78614ab95e4aee65bbcc91deef9cb0d2e619ce33a0c2177ae857e306",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4005A",
+      "decision": "retain",
+      "reason": "/14 new test entailment varying outcomes implies intrinsic variation of effusion, precisely.",
+      "current_sha256": "855a61164b0909b4eb6ac737365ec44295bc20aa915a12d9fad1ff9e0e030b52",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4005B",
+      "decision": "retain",
+      "reason": "/15 countervaluation of fixed effusion to ordered whole, two different effect conditions. Does not establish actual system.",
+      "current_sha256": "1f6b828e98b015740f83904fb4730739ebfe98b188159e764e5db729ad1f10d4",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4005C",
+      "decision": "retain",
+      "reason": "/16 assumed implication yields intrinsic variation despite fixed premise, contradiction.",
+      "current_sha256": "581ff1c49dde46c8e673cdd54e62f14923d167f239b2b7e769241ffa576acfb2",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4005D",
+      "decision": "edit",
+      "reason": "/17 final deferred phrase; use /15 witness and /12 direct conclusion.",
+      "current_sha256": "42b647eab7b2138c7442ef2f7325b006213e723b0fce3f6dbfdaf7fcd8d8ab15",
+      "proposed": "17 امتنع بتصريف 14 استخراج تغير الصفة من مجرد تفاوت أحكام الآثار (16). وأما تمام الإفاضة الذي فرض موجبا لكل أثر في عين رتبة سلبه فقد عاد منه خلف 12 في تقدير حدوث الجملة نفسها. وفي تقدير 15 حُفظ تفاوت أحكام الآثار مع دوام صفة الإفاضة، فانتقض الاستلزام في صورة تسرمد البعض من عين المادة التي اختبرناها."
+    },
+    {
+      "anchor": "63D4005E",
+      "decision": "hold",
+      "reason": "/summary explicitly admits impossibility of all dehr separation needs proof; user forbids deferral. Correct local test results, but original comprehensive negation unresolved; root independent version holds. No use as final.",
+      "current_sha256": "316f3bf708d44e66439eea9992e010a56390b12b267c219be0cf1efdfe86b373",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40062",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "7dbb680aeda522c73ad3624f8d3cb7aad3828dd2ced4af2f15d92caac5aebd43",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40063",
+      "decision": "hold",
+      "reason": "new preamble on actual Dâmâd reasoning from temporal to dahr and possible nature and goodness hierarchy: primary source exact not yet verified, root independent treatment precedence.",
+      "current_sha256": "f831980cf726d339ebb1202371b5f6d753eed179e9a371018e273fea4619cad7",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40064",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40065",
+      "decision": "retain",
+      "reason": "م1 same-respect contradiction with full topic/predicate/conditions; different respect not logical contradictories.",
+      "current_sha256": "75bf9a00698370b4f4ca71b137a4afb0a663cb328174659c9c9fa73aeffe4ad1",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40066",
+      "decision": "hold",
+      "reason": "م2 Dâmâd Iymad12/Tashriq13 source attribution and fitriyyat issue, exact primary not independently verified this pass; root Dâmâd/fitriyyat separate.",
+      "current_sha256": "c541cf09610ae2406e1075b66a9ca38a57ea9a3622374f2d4f4698e5dad099c6",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40067",
+      "decision": "hold",
+      "reason": "م3 attribution precise personal identity with temporal/dahr onset and separate cause, source must verify; do not confuse necessity from individuation under description with necessity of all possibles.",
+      "current_sha256": "a707d4d59bb97e78353e2e6dfbcdaf9182237369ca78a960acb6928e0f0d8a5f",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40068",
+      "decision": "hold",
+      "reason": "م4 Dâmâd Iymad17,19: modal dependence vs caused necessary after absence; source primary gate. Logical difference valid.",
+      "current_sha256": "7253d3e67114c7ece319ebf837090a4067af25994531976eaf61ae15916ca0ab",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40069",
+      "decision": "hold",
+      "reason": "م5 exact quote about tabāʿ imkān and tashriq24: doctrinal attribution and constitutive premise require actual source, not quote only.",
+      "current_sha256": "b57c7a320a11d699a9bcc1758cdea84347d5cd4534f1db48a9c13dc1413a3cc7",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40087",
+      "decision": "hold",
+      "reason": "م6 Ishraq16 argument completeness of order and goodness, exact primary source and possible vs actual ranks not verified.",
+      "current_sha256": "0bfbfd79d4139798d379f8f6cbaea94f86c9757b3a87397259e5688530da84fc",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4006A",
+      "decision": "retain",
+      "reason": "heading.",
+      "current_sha256": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4006B",
+      "decision": "retain",
+      "reason": "ت1 distinguishes temporal absence by time from absolute dahr anterior absence.",
+      "current_sha256": "c9499719b6aaed1d48c9d52942e3fa6a6f48950c08f791bdf4dcd45f2c3fc3ad",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4006C",
+      "decision": "edit",
+      "reason": "ت2 last «يطلب دليلا» replace by actual distinction countermodel already in /9 instead of future promise if ordinary critique. Don't cite later result as premise; can state at definition that universal predicate is different from personal.",
+      "current_sha256": "d4708ec58a6d525755900db3b822fdc4daa5dd8dc48b86e2d136a5e3c44b3333",
+      "proposed": "ت2 لزوم الوصف لتحقّق شخصي مأخوذ بخصوصه هو امتناع حفظ عين ذلك التحقّق مع نفي ما تعيّن به في جهة الأخذ. ولزوم الوصف لطبيعة كلية في جميع أفرادها هو امتناع تحقق فرد منها في الجهة المعينة مع انتفاء الوصف. فموضوع الحكم في الأول عين الشخص بما أخذ من قيده، وفي الثاني كل فرد من الطبيعة من حيث هي مشتركة."
+    },
+    {
+      "anchor": "63D4006D",
+      "decision": "edit",
+      "reason": "ت3 final «يحتاج» deferred-like; direct statement definition plus distinguish conjunction not sufficient.",
+      "current_sha256": "08f92afa1993230c0557c9012ea440d47b921998cf6db905d74d046128530e43",
+      "proposed": "ت3 كفاية المشترك لاستيجاب وصف تعني استتباع ثبوت الملاك المشترك ذلك الوصف في كل مورد يتعين فيه بحسب الجهة التي تناولها الحكم. وثبوت المشترك والوصف في موارد معدودة حكم باجتماعهما في تلك الموارد، وأما الكفاية فموردها كل فرد من المشترك بحسب الحد المذكور."
+    },
+    {
+      "anchor": "63D4006E",
+      "decision": "retain",
+      "reason": "heading section1.",
+      "current_sha256": "9cb83a870dfe8c1bfcd6cd846fd0e5ac5803a5aa6d36612ea8a20720dc6c9fe6",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4006F",
+      "decision": "retain",
+      "reason": "/1 actual precondition temporal absence and current occurrence, distinguish dahr proposition; explicit Dâmâd attribution source held.",
+      "current_sha256": "6412cbac0fd9504e385598cd56b26cfb49b1f07b43610f4ed61b60e8045ddffa",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40070",
+      "decision": "retain",
+      "reason": "/2 assume universal entailment from temporal specificity to prior dahr absence.",
+      "current_sha256": "b026e866f2f055b049e6e04c4dc288523e94893ce89a393e62d9cc06de92f6df",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40071",
+      "decision": "retain",
+      "reason": "/3 countervaluation temporal event in time with no prior dahr negated rank; only logical test.",
+      "current_sha256": "99c9b95f1987c6fa39b8064ff8be44fdc415d98660680a9b10157f06c989d4bc",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40072",
+      "decision": "retain",
+      "reason": "/4 same model contradiction if universal entailment.",
+      "current_sha256": "7f78976ffdfa27c5e4c042c7f2c73c43625dd0803d468e5297478ef66850a214",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40073",
+      "decision": "edit",
+      "reason": "/5 final deferred; witness 3–4 direct closure.",
+      "current_sha256": "e9f398ffbadec91dc8484c452912f5cf67863ab6b34073f3fc06857ecba77d43",
+      "proposed": "5 امتنع فرض 2 لخلف 4. وقد حفظ التخصص الزماني بحسب 1 في التقدير 3، وانتفى سبق العدم في متن الدهر فيه. فانتقض استلزام السبق المذكور من عين مادة التخصص الزماني."
+    },
+    {
+      "anchor": "63D40074",
+      "decision": "retain",
+      "reason": "/6 truth of time-relative absence in fact is distinct from prior dahr absence; no equivocation.",
+      "current_sha256": "4662950f21424329455b732d0ae8f691dc8889eeaa07f8c039e162280ebacb34",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40075",
+      "decision": "retain",
+      "reason": "heading section2.",
+      "current_sha256": "7cfd5e9bf20ff4d90df6965f7f70023b610298d7991519fb7ecda965441be829",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40076",
+      "decision": "retain",
+      "reason": "/7 necessary predicate of specifically described event x is definitional, not universal; handles Dâmâd attribution source separately.",
+      "current_sha256": "1eea144d1460b65ffbff0e657ebcc023f63c8db80be7a4f4e283cd34133ad66d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40077",
+      "decision": "retain",
+      "reason": "/8 assume transfer individual essence described by onset to every possible.",
+      "current_sha256": "c88a1002f875beaab7ae48dbda5baac726c143b2ff042ed0aa42246ef5c9f922",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40078",
+      "decision": "retain",
+      "reason": "/9 countervaluation two possible beings, one by specific onset and other caused but no extra dahr absence, no ontic realization asserted.",
+      "current_sha256": "eda906421d92e5a32bbaa24f6d468053ca6dcd283bbeadd8c5735fd5c334ff7d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40079",
+      "decision": "retain",
+      "reason": "/10 contradiction in second model if /8 assumption.",
+      "current_sha256": "05381c0dc1b079b05c74923f0f2f201630df7dba2f182018301ae7a774b42ec6",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007A",
+      "decision": "retain",
+      "reason": "/11 closes universal entailment from particular description; not categorical negative dahr existence.",
+      "current_sha256": "da426d7e8d77021823cc5e18f1d3b7dd2804037de67b062472b5a6220041401e",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007B",
+      "decision": "retain",
+      "reason": "/12 non-intrinsic trait not imply actual subject first realized without trait then added; ordered causal system can realize person only at specified stage, without trait of common nature.",
+      "current_sha256": "f780fa2e4d7752232f3deec3a52fcdfdde9fe77dc9b6c0e584c0e1383840418d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007C",
+      "decision": "hold",
+      "reason": "/13 explicit «يبقى إثباته» deferred broad original conclusion. Local result: semantic possibility/poverty does not entail prior dahr absence. Exact wider Dâmâd refutation separately root scope.",
+      "current_sha256": "3d6c2e0783bc6e5492c937fcf9ae48a484325b02b0b20abb5c61580c1670f286",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007D",
+      "decision": "retain",
+      "reason": "heading3.",
+      "current_sha256": "d1e9b8f65965a09fc88dbec243b3261920aea588efb864e4990e059fb403ec04",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007E",
+      "decision": "hold",
+      "reason": "/14 source Dâmâd m5 attribution needs verification; defines proposed inference sufficiency shared nature.",
+      "current_sha256": "68a87b10a14669a03c1c728a730c285610eea4b7c43f1042e1d75e6e20cc5d94",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4007F",
+      "decision": "retain",
+      "reason": "/15 assume diversified instances sharing A plus neither individual condition sufficient, hence A alone criterion; exact inference target.",
+      "current_sha256": "0047b7774d6ffcfa890861b083b7313488938192497ce23a9405a3ce5a502492",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40080",
+      "decision": "retain",
+      "reason": "/16 countervaluation A shared all, K shared positive instances, third lacks K and P; correct logical witness no ontic realization.",
+      "current_sha256": "7891039964c4f6879194a6f83bd040ba6b24666f70cbd8411275687a9d431307",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40081",
+      "decision": "retain",
+      "reason": "/17 contradiction with assumed A→P in third.",
+      "current_sha256": "8e478e99b31d68e3034d537d33ea1774c5a4c8e31176c95c2d0a07e208f79d63",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40082",
+      "decision": "retain",
+      "reason": "/18 particular differences not necessary globally does not show shared A sufficient (same K countermodel).",
+      "current_sha256": "f21b75c7c6a9dced9c0c19066fe475b625fd8b480c50a9cedaf55fdd7cbd124e",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40083",
+      "decision": "retain",
+      "reason": "/19 exclusion of some temporal/material factors does not exhaust other factors; same witness. No deferred phrase necessary.",
+      "current_sha256": "493c98501108eba73e539444f7a9ed46e4a56e06183ed4a6d78021e11af7d0df",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40084",
+      "decision": "hold",
+      "reason": "/20 original broad no prior dahr for all not settled; current explicitly awaits relation of poverty to prior absence. Witness demonstrates local nonentailment not full cause refusal.",
+      "current_sha256": "8da87bece3daaa0231b0e3dd9d9e79e6c1ff22e2d4c70f457dfb50405dbc701d",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40088",
+      "decision": "retain",
+      "reason": "heading4.",
+      "current_sha256": "8b8b262dd934aa31782526f19b33375782b5c6e6a99a9d44fbb6ea33bd82d249",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40089",
+      "decision": "hold",
+      "reason": "/21 source m6 completeness argument Dâmâd actual primary and premise of compossibility; local distinction between possible rank and actual realization correct, but wording «احتاج إثبات…» deferred.",
+      "current_sha256": "1864ea9056469ca0d978190a94e53806dcc3d961cf97a6b12cbb97c5da59ac72",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4008A",
+      "decision": "retain",
+      "reason": "/22 precise assumption individual possibility + complete order entails all individually possible goods in same system independent compossibility.",
+      "current_sha256": "04ade4ba16e621c438587d857ab15bf54a2f8d51441120a50c6ac8e5719645ee",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4008B",
+      "decision": "retain",
+      "reason": "/23 differing complete systems with mutually incompatible goods correct abstract countermodel; no actual ontic impossibility asserted.",
+      "current_sha256": "1dd11ed62a0ac9300db71388a80141c7ed7c379e25720c1211d08fa187bef4b5",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4008C",
+      "decision": "retain",
+      "reason": "/24 contradictory result joint actuality if assumption 22.",
+      "current_sha256": "90b87649e5126488c4a3fb06fd71400b36770619a80562871e484744f76d06b3",
+      "proposed": null
+    },
+    {
+      "anchor": "63D4008D",
+      "decision": "retain",
+      "reason": "/25 local result no joint completion from possibility alone; if compossibility and completeness entail grade then existence of some, not all. No broad categorical claim.",
+      "current_sha256": "e934353e1062bc8b5d0f967705bc97e37f5cd76821496578d37c27278967d582",
+      "proposed": null
+    },
+    {
+      "anchor": "63D40085",
+      "decision": "hold",
+      "reason": "/final 63D40085 summarizes local nonentailments and explicitly defers full dahr doctrine impossibility; original comprehensive claim not proved, separate root independent critique. Do not publish as final.",
+      "current_sha256": "f0e19a73b44eecae9ffd3cc7d093c3908ffc402768ac038d0bcfaad81547d00a",
+      "proposed": null
+    }
+  ]
+}
