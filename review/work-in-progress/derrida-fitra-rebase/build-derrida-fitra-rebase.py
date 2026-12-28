@@ -74,7 +74,7 @@ with ZipFile(src) as z:
   grid=tbl.find(W+'tblGrid');cols=[int(q.get(W+'w')) for q in grid.findall(W+'gridCol')]
   assert sum(cols)<=10466,(ps[0],cols)
   tables.append({'first':ps[0],'last':ps[-1],'rows':len(tbl.findall(W+'tr')),'grid_width':sum(cols),'cols':cols,'rails':len(tbl.findall('.//'+W+'tcBorders/'+W+'right'))})
- assert len(tables)==9+len(fs['manifest']['fitch']),(len(tables),fs['manifest']['fitch'])
+ assert len(tables)==16 and sum(t['rows'] for t in tables[:7])==len(fs['manifest']['fitch']),(len(tables),sum(t['rows'] for t in tables[:7]))
  with ZipFile(dest,'w') as out:
   out.comment=z.comment
   for zi in z.infolist():out.writestr(copy(zi),new if zi.filename=='word/document.xml' else newf if zi.filename=='word/footnotes.xml' else z.read(zi.filename))
