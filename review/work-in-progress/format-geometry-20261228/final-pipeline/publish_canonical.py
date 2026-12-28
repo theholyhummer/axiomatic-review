@@ -41,6 +41,12 @@ def main(a):
  assert audit['source_sha']==stages[0]['output_sha']  # Exact post-authorized-cover source baseline.
  assert stages[0]['name']=='01-cover' and stages[-1]['name']=='13-boxless-tree-figures'
  assert j['structural_audit']['returncode']==0
+ # Mandatory independent owner-requested full original linear text gate.
+ assert j.get('linear_text_audit',{}).get('returncode')==0
+ lp=Path(j['linear_text_audit']['report']);linear=jsonload(lp)
+ assert linear['source_docx_sha']==source_sha and linear['formatted_docx_sha']==format_sha and linear['entire_original_text_exact'] is True
+ assert linear['all_comparable_original_different_characters']==0 and linear['all_comparable_original_different_paragraphs']==0
+ assert linear['body']['source_comparable']==linear['body']['formatted_comparable_original']
  ROOT.mkdir(parents=True,exist_ok=True);(ROOT/'backups').mkdir(exist_ok=True)
  canonical=ROOT/NAME;mf=ROOT/'manifest.json';pending=ROOT/'.pending-publication.json';lock=ROOT/'.publish.lock'
  with open(lock,'a+b')as lf:
@@ -71,7 +77,7 @@ def main(a):
    if backup.exists():assert H(backup)==prior['formatted_sha256']
    else:atomic_copy(canonical,backup,prior['formatted_sha256'])
    atomic_write(bm,payload(prior))
-  manifest={'schema_version':1,'generation':generation,'canonical_file':str(canonical),'semantic_source_sha256':source_sha,'formatted_sha256':format_sha,'byte_count':candidate.stat().st_size,'source_input':str(source),'formatted_build_input':str(candidate),'status':'authoritative formatted working file; not final publication','source_freshness':'behind_known_pending_merges' if a.pending_source_prefix else 'latest_verified_merged_generation_at_publication','known_pending_semantic_source_prefix':a.pending_source_prefix,'pending_global_pagination_and_official_indexes':True,'visual_release_gate':'still pending complete latest global visual and final scientific investigation','independent_structural_gate':{'pass':True,'report':str(auditfile),'sha256':H(auditfile),'source_post_cover_sha256':audit['source_sha'],'original_global_paraIDs':audit.get('original_global_paraIDs'),'formatted_global_paraIDs':audit.get('final_global_paraIDs'),'footnotes':audit.get('footnotes')},'workflow_journal':{'path':str(journal),'sha256':H(journal)},'lineage':lineage,'previous_generation_backup':str(backup)if backup else None,'published_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+  manifest={'schema_version':1,'generation':generation,'canonical_file':str(canonical),'semantic_source_sha256':source_sha,'formatted_sha256':format_sha,'byte_count':candidate.stat().st_size,'source_input':str(source),'formatted_build_input':str(candidate),'status':'authoritative formatted working file; not final publication','source_freshness':'behind_known_pending_merges' if a.pending_source_prefix else 'latest_verified_merged_generation_at_publication','known_pending_semantic_source_prefix':a.pending_source_prefix,'pending_global_pagination_and_official_indexes':True,'visual_release_gate':'still pending complete latest global visual and final scientific investigation','independent_structural_gate':{'pass':True,'report':str(auditfile),'sha256':H(auditfile),'source_post_cover_sha256':audit['source_sha'],'original_global_paraIDs':audit.get('original_global_paraIDs'),'formatted_global_paraIDs':audit.get('final_global_paraIDs'),'footnotes':audit.get('footnotes')},'workflow_journal':{'path':str(journal),'sha256':H(journal)},'independent_linear_text_gate':{'pass':True,'report':str(lp),'sha256':H(lp),'source_comparable_body':linear['body']['source_comparable'],'different_characters':0,'different_paragraphs':0,'authorized_added_blocks':len(linear['authorized_additions'])},'lineage':lineage,'previous_generation_backup':str(backup)if backup else None,'published_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
   atomic_write(pending,payload({'old_format_sha':prior['formatted_sha256']if prior else None,'new_manifest':manifest}))
   atomic_copy(candidate,canonical,format_sha)
   atomic_write(mf,payload(manifest));pending.unlink();fsyncdir(ROOT)

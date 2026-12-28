@@ -14,7 +14,7 @@ def cover_hash(src):
 def main(a):
  base=a.workspace.resolve();src=a.source.resolve();out=a.output.resolve();ref=a.reference.resolve();cov=a.cover.resolve();font=a.font.resolve();out.mkdir(parents=True,exist_ok=True)
  assert H(src)==a.sha256 and H(cov)=='95db3a62716f59b7217ff18fcb64f1f8c670d691bd1ad243bc12280d4e25100b'
- assert H(ref)=='ab19b12287f582a4dfa45105fedbf58ed950c375e9acf50acc8e16427ed04c42' and H(font)=='eec231c282e6eaca00b795b2edba91264344ab7fa243b4691ef3b713a09b3648'
+ assert H(ref)=='ab19b12287f582a4dfa45105fedbf58ed950c375e9acf50acc8e16427ed04c42' and H(font)=='eec231c282e6eaca00b795b2edba91264344ab7fa243b4691ef3b713a09b3648' and H(base/'restored-root/renderer/fonts/ReemKufi.ttf')=='33ead1986cd48c138c4d906c9e5a6341877268461f97623409a2014de1cd4aa4'
  jfile=out/'workflow-journal.json';report={'frozen_content':str(src),'source_sha':H(src),'reference_sha':H(ref),'cover_sha':H(cov),'font_sha':H(font),'stages':[]}
  if jfile.exists():
   old=json.loads(jfile.read_text());assert all(old[k]==report[k]for k in ('source_sha','reference_sha','cover_sha','font_sha'));report=old
@@ -28,9 +28,13 @@ def main(a):
  ('05-native-connector-arrows','geometry-work/connector_arrows.py',[]),
  ('06-fitch-widths','geometry-work/normalize_fitch_widths.py',[]),
  ('07-native-figures','geometry-work/add_semantic_diagrams.py',[]),
+ ('07b-contents-tabs','final-format-work/fit_contents_tabs.py',[]),
  ('08-chapter-openers','chapter-work/build_openers.py',[]),
  ('09-reference-fonts','chapter-work/font_transfer.py',[ref]),
- ('10-title-font','chapter-work/embed_thuluth.py',[font])]
+ ('10-title-font','chapter-work/embed_thuluth.py',[font]),
+ ('11-small-figures','final-format-work/fit_small_figure_cells.py',[]),
+ ('12-reem-kufi','final-format-work/embed_reem_kufi.py',[base/'restored-root/renderer/fonts/ReemKufi.ttf']),
+ ('13-boxless-tree-figures','final-format-work/unbox_tree_figures.py',[])]
  for name,script,extras in stages:
   target=out/(name+'.docx');sc=base/script;log=out/(name+'.log');inp=H(last);sch=H(sc)
   if target.exists():
@@ -42,6 +46,7 @@ def main(a):
    import shutil;shutil.copyfile(last,target);log.write_text('Cover already exact; no package changes.\n')
   else:
    cmd=[sys.executable,str(sc),str(last),*[str(x)for x in extras],str(target)]
+   if name=='02-reference-style':cmd=[sys.executable,str(sc),str(last),str(target),str(ref)]
    # embed_thuluth positional order is SOURCE FONT OUTPUT; all other stages same.
    with open(log,'w')as lf:res=subprocess.run(cmd,cwd=base,stdout=lf,stderr=subprocess.STDOUT)
    if res.returncode!=0:
@@ -49,9 +54,16 @@ def main(a):
   assert target.exists();report['stages'].append({'name':name,'input_sha':inp,'script_sha':sch,'output_sha':H(target),'path':str(target),'duration_s':round(time.time()-start,2),'log':str(log)});save();last=target;print('DONE',name,H(last),flush=True)
  print('START independent structural audit',flush=True)
  audit=out/'structural-audit.json';log=out/'structural-audit.log'
- with open(log,'w')as lf:res=subprocess.run([sys.executable,str(base/'final-format-work/structural_audit.py'),str(out/'01-cover.docx'),str(last),str(ref),str(audit)],stdout=lf,stderr=subprocess.STDOUT,cwd=base)
+ with open(log,'w')as lf:res=subprocess.run([sys.executable,str(base/'final-format-work/structural_audit_streaming.py'),str(out/'01-cover.docx'),str(last),str(ref),str(audit)],stdout=lf,stderr=subprocess.STDOUT,cwd=base)
  report['structural_audit']={'returncode':res.returncode,'report':str(audit),'log':str(log)};report['final_sha']=H(last);report['final_path']=str(last);save()
  print(log.read_text()[-6000:],flush=True)
  if res.returncode:raise RuntimeError('Independent structural audit held')
+ # Owner-required independent full linear text equivalent of CTRL+A for all original content.
+ linear=out/'linear-text-audit.json';llog=out/'linear-text-audit.log'
+ print('START independent full original linear text comparison',flush=True)
+ with open(llog,'w')as lf:lr=subprocess.run([sys.executable,str(base/'final-format-work/linear_text_audit.py'),str(src),str(last),str(jfile),str(linear)],stdout=lf,stderr=subprocess.STDOUT,cwd=base)
+ report['linear_text_audit']={'returncode':lr.returncode,'report':str(linear),'log':str(llog)};save()
+ print(llog.read_text()[-5000:],flush=True)
+ if lr.returncode:raise RuntimeError('Independent original linear text audit held')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('sha256');p.add_argument('output',type=Path);p.add_argument('--workspace',type=Path,default=Path.cwd());p.add_argument('--reference',type=Path,default=Path('owner-design-reference-20261228/الوصل-والفصل-تحرير.docx'));p.add_argument('--cover',type=Path,default=Path('owner-design-reference-20261228/1798493796449.jpg'));p.add_argument('--font',type=Path,default=Path('restored-root/renderer/fonts/Khatt-Thuluthy-Samt.ttf'));main(p.parse_args())
