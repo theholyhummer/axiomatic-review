@@ -1,0 +1,843 @@
+{
+  "range": "241–275",
+  "counts": {
+    "hold": 25,
+    "retain": 2,
+    "repair-needed": 8
+  },
+  "status": "first audit; local repair pending; no native closure",
+  "rows": [
+    {
+      "a": "74312DEF",
+      "author": {
+        "i": 13887,
+        "kind": "body",
+        "sha": "23f87c57752550579a622f7a172fcadac759c161bfba8cc9bc2e5e3e23da3775"
+      },
+      "reviewed": {
+        "i": 28021,
+        "kind": "tc",
+        "sha": "3d15099d42949d2ec5081caff76ae23f35421ee3054d501c82fd0839ef8ff006"
+      },
+      "broad": {
+        "i": 29216,
+        "kind": "tc",
+        "sha": "3d15099d42949d2ec5081caff76ae23f35421ee3054d501c82fd0839ef8ff006"
+      },
+      "original": "6 وإن كان الخلو بلا جهة ثبت خلو رتبة الفعل عن أثره مع نفي جهة الخلو فيلزم ثبوت الخلو ونفي ما به الخلو (وهذا يخالف اصل 1، م2).",
+      "reviewed_text": "6 وإن كان الخلو بلا جهة ثبت خلو رتبة الفعل عن أثره مع نفي جهة الخلو فيجتمع ثبوت الخلو ونفي ما به الخلو (وهذا يخالف اصل 1، م2).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original final 'خلو بلا جهة' assumes every absence has determining ground (PSR). Earlier m2 repair complete actual giving from t4/t10 avoids this; current unchanged line in author proof needs local replacement, no blanket acceptance."
+    },
+    {
+      "a": "1C22D1CB",
+      "author": {
+        "i": 14206,
+        "kind": "body",
+        "sha": "e14c0772800155c4c16b5dc325c9eac814b1caf2f301cfc7b44df1b434eaab45"
+      },
+      "reviewed": {
+        "i": 28157,
+        "kind": "body",
+        "sha": "2e97f9c8767fa64e6b8946776b9ededfb2be87d8f49fcd59107a958dc15707fb"
+      },
+      "broad": {
+        "i": 29352,
+        "kind": "body",
+        "sha": "2e97f9c8767fa64e6b8946776b9ededfb2be87d8f49fcd59107a958dc15707fb"
+      },
+      "original": "التناقض الرابع في الكثرة من واحد",
+      "reviewed_text": "التناقض ٣ امتناع الواحد البسيط مع رجوع تغاير الآثار المباشرة إلى تغاير داخلي فيه",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original broad one-many contradiction title rewritten conditional internal differentiators. User original categorical demand remains held."
+    },
+    {
+      "a": "76EE0040",
+      "author": null,
+      "reviewed": {
+        "i": 28158,
+        "kind": "body",
+        "sha": "60f43088d2bae93e19d90d139c6d37427705975bbff187b98a029c05744874b1"
+      },
+      "broad": {
+        "i": 29353,
+        "kind": "body",
+        "sha": "60f43088d2bae93e19d90d139c6d37427705975bbff187b98a029c05744874b1"
+      },
+      "original": null,
+      "reviewed_text": "تمهيد",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Ordinary section title inserted, no claim."
+    },
+    {
+      "a": "76EE0041",
+      "author": null,
+      "reviewed": {
+        "i": 28159,
+        "kind": "body",
+        "sha": "d1afc1f8fe9b52d8b587d6c1b552a6b24697ba198c882e340bf82d41f6e5c2fd"
+      },
+      "broad": {
+        "i": 29354,
+        "kind": "body",
+        "sha": "d1afc1f8fe9b52d8b587d6c1b552a6b24697ba198c882e340bf82d41f6e5c2fd"
+      },
+      "original": null,
+      "reviewed_text": "تتعلق الحجة بصدور اثار متغايرة مباشرة عن مبدأ مفروض البساطة. وينعقد الخلف عند رد تغاير الاثار الى تغاير داخلي في ذلك المبدأ تحت قيد المباشرة ونفي الوسائط.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Added introduction equates contradiction with added internal-tagas condition. Local result true but can't replace source universal without proving all direct plurality returns to intrinsic source aspects."
+    },
+    {
+      "a": "5681464A",
+      "author": {
+        "i": 14211,
+        "kind": "body",
+        "sha": "506771dc81262449490d683d8cf2ff6221f167a0491b2a7e8d12f072de0304d3"
+      },
+      "reviewed": {
+        "i": 28164,
+        "kind": "body",
+        "sha": "b238197ad0c5faaabdba307bffe9c27a512f7785797dc81d4e209a57dfe1268d"
+      },
+      "broad": {
+        "i": 29359,
+        "kind": "body",
+        "sha": "b238197ad0c5faaabdba307bffe9c27a512f7785797dc81d4e209a57dfe1268d"
+      },
+      "original": "م1: الحصر بين الإثبات والنفي لازم كذلك تم برهنته سابقا لكن مرة أخرى، وبرهانه بالخلف: لنفرض قسما ثالثا بين ثبوت الحكم ونفيه، فيلزم رفع الثبوت ورفع النفي معا، ورفع النفي إثبات، فيجتمع الإثبات ونفيه في الجهة نفسها، وهو نقض أصل 1.",
+      "reviewed_text": "م1: الحصر بين الإثبات والنفي لازم كذلك تم برهنته سابقا لكن مرة أخرى، وبرهانه بالخلف: لنفرض قسما ثالثا بين ثبوت الحكم ونفيه، فيجتمع رفع الثبوت ورفع النفي معا، ورفع النفي إثبات، فيجتمع الإثبات ونفيه في الجهة نفسها، وهو نقض أصل 1.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "LEM in current language proved by logic theorem9/9, not by bare noncontradiction. Actual same source repair and eliminate filler."
+    },
+    {
+      "a": "1D185835",
+      "author": {
+        "i": 14212,
+        "kind": "body",
+        "sha": "f68aa73511d6cd9b8506b43d52d5b7042ca76ee4c15c34261c97d546355e0865"
+      },
+      "reviewed": {
+        "i": 28165,
+        "kind": "body",
+        "sha": "e0c524f0ebd83786a71d2c622265a260d45ef6d1700d81dcf52125db400fb1b2"
+      },
+      "broad": {
+        "i": 29360,
+        "kind": "body",
+        "sha": "e0c524f0ebd83786a71d2c622265a260d45ef6d1700d81dcf52125db400fb1b2"
+      },
+      "original": "م2: الواحد الحقيقي ينفي الكثرة الحقيقية في مبدأه، وبرهانه بالخلف: لنفرض واحدا حقيقيا مع كثرة حقيقية في ما به هو هو أو في ما به فعله، فيلزم ثبوت الوحدة الحقيقية وثبوت تغاير حقيقي داخل في مناطها، فيثبت كونه واحدا وينتفى كونه واحدا من الجهة نفسها.",
+      "reviewed_text": "م2: الواحد الحقيقي ينفي الكثرة الحقيقية في مبدأه، وبرهانه بالخلف: لنفرض واحدا حقيقيا مع كثرة حقيقية في ما به هو هو أو في ما به فعله، فيجتمع ثبوت الوحدة الحقيقية مع تغاير حقيقي داخل في مناطها، فيثبت كونه واحدا وينتفى كونه واحدا من الجهة نفسها.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "m2 author no genuine plurality within truly-one's own aspect of activity follows definition t3. Restore with direct prior definition in ordering, distinguish from mere plurality of effects or relations. Do not use as universal origin-of-plurality proof."
+    },
+    {
+      "a": "285C1335",
+      "author": {
+        "i": 14213,
+        "kind": "body",
+        "sha": "11930825b544851b7f7ada8b9cf3f8da2779b003733725a318955567c88d5e23"
+      },
+      "reviewed": {
+        "i": 28166,
+        "kind": "body",
+        "sha": "9ad117bf722440578684736e2379e604154ae8c6eec29aa031136bf5abc6a9a8"
+      },
+      "broad": {
+        "i": 29361,
+        "kind": "body",
+        "sha": "9ad117bf722440578684736e2379e604154ae8c6eec29aa031136bf5abc6a9a8"
+      },
+      "original": "م3: الكثير الحقيقي يستلزم مائزا حقيقيا، وبرهانه بالخلف: لنفرض كثرة حقيقية بلا مائز حقيقي، فيلزم ثبوت الكثرة ونفي ما به الكثرة، وهو نقض أصل 1.",
+      "reviewed_text": "م3: الكثير الحقيقي يستلزم مائزا حقيقيا، وبرهانه بالخلف: لنفرض كثرة حقيقية بلا مائز حقيقي، فيجتمع ثبوت الكثرة ونفي ما به الكثرة، وهو نقض أصل 1.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "m3 author real plurality entails actual distinction of its units (t4 and t9); identity-level genuine distinction, not claim a distinct prior source for each. Correct direct source with definition established before premise."
+    },
+    {
+      "a": "3ED262D1",
+      "author": {
+        "i": 14214,
+        "kind": "body",
+        "sha": "be42a15dd64902dff66174b3ea9a21016538cc1ca46b206682a3f1d508e8f857"
+      },
+      "reviewed": {
+        "i": 28167,
+        "kind": "body",
+        "sha": "a226232eb474da02007eba6371c9b3819f1decd1ab3fbb63d4a8a7f1e52fd869"
+      },
+      "broad": {
+        "i": 29362,
+        "kind": "body",
+        "sha": "a226232eb474da02007eba6371c9b3819f1decd1ab3fbb63d4a8a7f1e52fd869"
+      },
+      "original": "م4: المائز الحقيقي في جهة الصدور إن رجع إلى المبدأ أوجب كثرة في مبدأ الصدور، وبرهانه بالخلف: لنفرض مائزات حقيقية راجعة إلى المبدأ بلا كثرة في جهة المبدأ، فيلزم ثبوت مائزات المبدأ ونفيها.",
+      "reviewed_text": "م4: المائز الحقيقي في جهة الصدور إن رجع إلى المبدأ أوجب كثرة في مبدأ الصدور، وبرهانه بالخلف: لنفرض مائزات حقيقية راجعة إلى المبدأ بلا كثرة في جهة المبدأ، فيجتمع ثبوت مائزات المبدأ ونفيها.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "m4 singular real differentiator claimed sufficient for internal plurality; proof silently assumes plural differentiators that return to source. A single common source aspect may support two output relations; not shown. Exact original categorical proposition remains held."
+    },
+    {
+      "a": "3B486E44",
+      "author": {
+        "i": 14215,
+        "kind": "body",
+        "sha": "2bb17509d67cd96bd36356f6ff04fe855c7e03e1cc9e5c6c222e2bb87a93c803"
+      },
+      "reviewed": {
+        "i": 28168,
+        "kind": "body",
+        "sha": "f8029f832b93e8eca989b1ae5fb4a17fdd9afe81c99f2a5610f70c7d393acebf"
+      },
+      "broad": {
+        "i": 29363,
+        "kind": "body",
+        "sha": "f8029f832b93e8eca989b1ae5fb4a17fdd9afe81c99f2a5610f70c7d393acebf"
+      },
+      "original": "م5: المائز الحقيقي إن لم يرجع إلى المبدأ ولا إلى قابل سابق ولا إلى شرط خارج ولا إلى واسطة، لزم تميز بلا مميز، وبرهانه بالخلف: لنفرض صدور كثير متميز بلا ما به التميز، فيلزم ثبوت التميز ونفي جهة التميز.",
+      "reviewed_text": "م5: المائز الحقيقي إن لم يرجع إلى المبدأ ولا إلى قابل سابق ولا إلى شرط خارج ولا إلى واسطة، لزم تميز بلا مميز، وبرهانه بالخلف: لنفرض صدور كثير متميز بلا ما به التميز، فيجتمع ثبوت التميز ونفي جهة التميز.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "m5 actual crucial four-location exhaustive disjunction not proved: distinct effects themselves and plural relation/law to one source can supply differences. Single source function outputs a pair, no distinct aspects internal. Prior Lean W20OneManyLocusAudit exact countermodel; full original target unresolved."
+    },
+    {
+      "a": "3124C7A3",
+      "author": {
+        "i": 14216,
+        "kind": "body",
+        "sha": "6f1aecbc516b3e528d058a76de497b48a702a9d2933b3359b33e5c1f17607878"
+      },
+      "reviewed": {
+        "i": 28169,
+        "kind": "body",
+        "sha": "91bcfae313f115bdf39ab757eefb7ce25eb69e764411eafbd390d6ec99d9c0fd"
+      },
+      "broad": {
+        "i": 29364,
+        "kind": "body",
+        "sha": "91bcfae313f115bdf39ab757eefb7ce25eb69e764411eafbd390d6ec99d9c0fd"
+      },
+      "original": "م6: الكثرة الحقيقية في ما به الفعل تركيب، وبرهانه بالخلف: لنفرض كثرة حقيقية في ما به الفعل بلا تركيب، فيلزم ثبوت جهات متغايرة في المبدأ ونفي تغايرها التركيبي في الجهة نفسها.",
+      "reviewed_text": "م6: الكثرة الحقيقية في ما به الفعل تركيب، وبرهانه بالخلف: لنفرض كثرة حقيقية في ما به الفعل بلا تركيب، فيجتمع ثبوت جهات متغايرة في المبدأ ونفي تغايرها التركيبي في الجهة نفسها.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "m6 genuine multiplicity of real aspects in what constitutes an act is composition in author t5. Direct definitional proof; not claim number of effects imposes composition."
+    },
+    {
+      "a": "672CA5B0",
+      "author": {
+        "i": 14246,
+        "kind": "tc",
+        "sha": "44b78d86273f8efa7c9fd22761e7243c57d50b58daa611564a134ba0d06ecceb"
+      },
+      "reviewed": {
+        "i": 28199,
+        "kind": "tc",
+        "sha": "da22b211fc347670fcfd0e1d314a725e0539ade77fd52fa5c43a3aa25f29d39e"
+      },
+      "broad": {
+        "i": 29394,
+        "kind": "tc",
+        "sha": "da22b211fc347670fcfd0e1d314a725e0539ade77fd52fa5c43a3aa25f29d39e"
+      },
+      "original": "7 (إثبات): وبذلك يثبت بالخلف أن مبدأ صدور فعل الواحد لا يشتمل على كثرة حقيقية (من 2 إلى 6).",
+      "reviewed_text": "7 (إثبات): يثبت بالخلف أن مبدأ صدور فعل الواحد لا يشتمل على كثرة حقيقية (من 2 إلى 6).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Local no real plurality within truly-one principle follows t3 and t14 directly; prior /2–6 broad range unnecessary and uses m2. Restore precise immediate proof no global effect implication."
+    },
+    {
+      "a": "4B85A045",
+      "author": {
+        "i": 14251,
+        "kind": "tc",
+        "sha": "bfe9281fdb4da3fa576b5da1cb1db70d82c2ee3fd8517d028fd4734adcc61510"
+      },
+      "reviewed": {
+        "i": 28204,
+        "kind": "tc",
+        "sha": "ad06bd06193f503c7fdc75c0212fc89f73ac631e024481f29ce118eac9711651"
+      },
+      "broad": {
+        "i": 29399,
+        "kind": "tc",
+        "sha": "ad06bd06193f503c7fdc75c0212fc89f73ac631e024481f29ce118eac9711651"
+      },
+      "original": "11 (إثبات): وبذلك يثبت بالخلف أن فعل الواحد من حيث صدوره عن الواحد فعل واحد من جهة واحدة (من 8 إلى 10).",
+      "reviewed_text": "11 (إثبات): يثبت بالخلف أن فعل الواحد من حيث صدوره عن الواحد فعل واحد من جهة واحدة (من 8 إلى 10).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original \u0011 one act from one aspect; context fixed act, its aspect plurality prohibited by t3. But cannot infer numerical singularity of all acts from conceptual one aspect. Verify original exact fixed-act scope before restoring."
+    },
+    {
+      "a": "49526309",
+      "author": {
+        "i": 14252,
+        "kind": "tc",
+        "sha": "0c084d5955e10a9f867df864666a8fac9d4460ecd698a29085caa1951a7a6cea"
+      },
+      "reviewed": {
+        "i": 28205,
+        "kind": "tc",
+        "sha": "ab2e3c27b02fb6d73d41a68e04a6cfde3f4c25cb2da35fe23898f18174a47c07"
+      },
+      "broad": {
+        "i": 29400,
+        "kind": "tc",
+        "sha": "ab2e3c27b02fb6d73d41a68e04a6cfde3f4c25cb2da35fe23898f18174a47c07"
+      },
+      "original": "12 (إثبات): ما توصلنا إليه فرض الواحد الحقيقي يستلزم نفي التركيب، لأن الواحد الحقيقي لا يتم إلا بنفي الكثرة الحقيقية عن ذاته وصفته ونسبة فعله ومناط صدوره، وما لا يتم الواحد إلا به لازم في حفظ الواحدية الحقيقية (بالاستناد إلى التعريف 3 والتعريف 14).",
+      "reviewed_text": "12 (اثبات): الواحد الحقيقي من حيث وحدته خال من كثرة اجزاء او جهات داخلية مباينة (بالاستناد الى التعريف 3 والتعريف 14). رجوع كل كثرة اثرية الى كثرة داخلية في ذات المبدأ قاعدة زائدة تمثل قيد الجسر.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original categorical local unity excludes composition in its own essence/attribute/act relation/principle of issuing. Review narrowed and replaced tail with added bridge. Restore exact local from t3/t5/t14, not universal causal plurality theorem."
+    },
+    {
+      "a": "42B32237",
+      "author": {
+        "i": 14262,
+        "kind": "tc",
+        "sha": "8ba0da7c3ff7b3e914117d4cc7b036af21510ce43b5e6fe29d425093d2c45498"
+      },
+      "reviewed": {
+        "i": 28215,
+        "kind": "tc",
+        "sha": "02bfa40a1398ee2955a3ddbd1ab7bb4264f595468e7f048e8654e373352600c8"
+      },
+      "broad": {
+        "i": 29410,
+        "kind": "tc",
+        "sha": "02bfa40a1398ee2955a3ddbd1ab7bb4264f595468e7f048e8654e373352600c8"
+      },
+      "original": "7 (نفي): وبذلك يثبت بالخلف أن مبدأ صدور الكثير يشتمل على كثرة حقيقية (من 2 إلى 6).",
+      "reviewed_text": "7 (نفي): يثبت بالخلف أن مبدأ صدور الكثير يشتمل على كثرة حقيقية (من 2 إلى 6).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original positive plurality in origin of many relies on m5 four-locus assumption; proof not closed."
+    },
+    {
+      "a": "5E08D974",
+      "author": {
+        "i": 14267,
+        "kind": "tc",
+        "sha": "68c9c97d79fe9aae1ba07206b3d9a94ca7f1a7b4e40ff259b85727fe22919e4d"
+      },
+      "reviewed": {
+        "i": 28220,
+        "kind": "tc",
+        "sha": "2f48707d06a682c7657553d92a8508bc4bcb1213d5fd969d23a5b5f355d92931"
+      },
+      "broad": {
+        "i": 29415,
+        "kind": "tc",
+        "sha": "2f48707d06a682c7657553d92a8508bc4bcb1213d5fd969d23a5b5f355d92931"
+      },
+      "original": "11 (نفي): وبذلك يثبت بالخلف أن صدور الكثير من حيث صدوره عن الواحد يقتضي جهات كثيرة في مبدأ الصدور (من 8 إلى 10).",
+      "reviewed_text": "11 (نفي): يثبت بالخلف أن صدور الكثير من حيث صدوره عن الواحد يقتضي جهات كثيرة في مبدأ الصدور (من 8 إلى 10).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Derivative claim direct many needs many aspects in source unproved by m3; same bridge."
+    },
+    {
+      "a": "0B5F9F17",
+      "author": {
+        "i": 14268,
+        "kind": "tc",
+        "sha": "81d782248fa96ec77acd8817e3343143a6e6e6028c57aafe5a6c9bdc08db247b"
+      },
+      "reviewed": {
+        "i": 28221,
+        "kind": "tc",
+        "sha": "ca10e2533881ed87fd2c35849a1a6e8cec21fb4f8ff979e8aba4b0d2b5cce788"
+      },
+      "broad": {
+        "i": 29416,
+        "kind": "tc",
+        "sha": "ca10e2533881ed87fd2c35849a1a6e8cec21fb4f8ff979e8aba4b0d2b5cce788"
+      },
+      "original": "12 (نفي): ما توصلنا إليه فرض صدور الكثير الحقيقي المباشر عن الواحد الحقيقي يستلزم إثبات التركيب، لأن الكثير الحقيقي لا يتم إلا بمائز حقيقي، والمائز الحقيقي في الصدور المباشر يرجع إلى جهة الصدور، وكثرة جهة الصدور تركيب (بالاستناد إلى التعريف 5 والتعريف 9 والتعريف 13 والتعريف 15).",
+      "reviewed_text": "12 (نفي): صدور كثير حقيقي مباشرة يقرر كثرة الاثار. نقل هذه الكثرة الى ذات المبدأ يتوقف على مبدأ يجعل كل تغاير بين الاثار المباشرة تغايرا في مبادئ داخلية للمصدر نفسه. خارج هذا الجسر تبقى كثرة الاثر مغايرة لتركيب المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Correct reviewer countermodel but rewrote full author claim into conditional. Preserve original categorical target; m5 missing."
+    },
+    {
+      "a": "51CDA72C",
+      "author": {
+        "i": 14270,
+        "kind": "body",
+        "sha": "b46d9ad6b2bf88a2a2443a127b51efa86c556f9882aa8bd0d8880431e092ced5"
+      },
+      "reviewed": {
+        "i": 28223,
+        "kind": "body",
+        "sha": "204acf87fd1d50286ace5e1d585c47aa1673d0f81a902d62b944b5d44ceb0e7b"
+      },
+      "broad": {
+        "i": 29418,
+        "kind": "body",
+        "sha": "204acf87fd1d50286ace5e1d585c47aa1673d0f81a902d62b944b5d44ceb0e7b"
+      },
+      "original": "القسم الثالث: البارادوكس الناتج من فرض صدور الكثير من الواحد",
+      "reviewed_text": "القسم الثالث: موضع التناقض عند اضافة جسر التمايز الداخلي",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Heading changed from original direct many paradox to conditional added bridge. Preserve scope."
+    },
+    {
+      "a": "599321D8",
+      "author": {
+        "i": 14271,
+        "kind": "body",
+        "sha": "f8e42c072d58be1699c5b00fcd51bf902070aff9dcdc0a8369e614ba5b1ebafa"
+      },
+      "reviewed": {
+        "i": 28225,
+        "kind": "tc",
+        "sha": "1fda5097a0fec611e94f88cd2124f05da1414ad360ea9ca2510b55260bbaacce"
+      },
+      "broad": {
+        "i": 29420,
+        "kind": "tc",
+        "sha": "1fda5097a0fec611e94f88cd2124f05da1414ad360ea9ca2510b55260bbaacce"
+      },
+      "original": "1: لنفرض واحدا حقيقيا وفعلا صادرا عنه وكثيرا حقيقيا صادرا عنه مباشرة، أي إن الفرض يجمع واحدا حقيقيا من جهة المبدأ وكثيرا حقيقيا من جهة الصادر بلا قابل مكثر سابق ولا شرط خارج مكثر ولا واسطة مكثره (بالاستناد إلى التعريف 3 والتعريف 4 والتعريف 13).",
+      "reviewed_text": "1: لنفرض واحدا حقيقيا يصدر عنه كثير حقيقي مباشرة. قيد الجسر هو ان كل تغاير حقيقي بين الاثار المباشرة يقتضي تغايرا حقيقيا داخليا في مبدأ الصدور نفسه.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Author direct many without recipient/condition/medium replaced with extra all-difference-in-source assumption not derived; strongest countermodel primitive single source returns tuple."
+    },
+    {
+      "a": "7C8633A8",
+      "author": {
+        "i": 14272,
+        "kind": "body",
+        "sha": "82291d6c497d2f0972fa85f0b71a0ea1783fab9fc5ad17ec13e4a9a674ef9d83"
+      },
+      "reviewed": {
+        "i": 28227,
+        "kind": "tc",
+        "sha": "053d84d87d8700173137f8e7da34f755e80fbb182db1bc0651e9ecefc4e236ec"
+      },
+      "broad": {
+        "i": 29422,
+        "kind": "tc",
+        "sha": "053d84d87d8700173137f8e7da34f755e80fbb182db1bc0651e9ecefc4e236ec"
+      },
+      "original": "2: من جهة كون المبدأ واحدا حقيقيا يثبت الحكم (إثبات): مبدأ الصدور لا يشتمل على كثرة حقيقية، ونفي التركيب لازم لحفظ الواحدية (بالاستناد إلى نتيجة القسم الأول).",
+      "reviewed_text": "2: من الواحدية الحقيقية ينتفي التركيب الداخلي في المبدأ من حيث هو واحد (بالاستناد الى نتيجة القسم الاول).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Local truly-simple excludes inner composition, same author target; positive proof drafted separately. Not closure of premise many."
+    },
+    {
+      "a": "4378AC37",
+      "author": {
+        "i": 14273,
+        "kind": "body",
+        "sha": "e2bf22bc2bf1a4671395ac2514e524a5cdbfdffd2355f739e4fbb689752262e6"
+      },
+      "reviewed": {
+        "i": 28229,
+        "kind": "tc",
+        "sha": "20512d676b6f4ff8e60a819a37d2cf8dc7e5e946299305109da7079fcb2fca35"
+      },
+      "broad": {
+        "i": 29424,
+        "kind": "tc",
+        "sha": "20512d676b6f4ff8e60a819a37d2cf8dc7e5e946299305109da7079fcb2fca35"
+      },
+      "original": "3: من جهة كون الصادر كثيرا حقيقيا يثبت الحكم (نفي): مبدأ الصدور يشتمل على كثرة حقيقية، وإثبات التركيب لازم لحفظ الكثرة المباشرة (بالاستناد إلى نتيجة القسم الثاني).",
+      "reviewed_text": "3: من كثرة الاثار مع قيد الجسر يثبت تركيب داخلي في المبدأ (بالاستناد الى 1).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Composition asserted only after added bridge in review; original from many alone remains unresolved."
+    },
+    {
+      "a": "0773A14F",
+      "author": {
+        "i": 14274,
+        "kind": "body",
+        "sha": "c5f0bdc4e581dfcfd8f962fd99b8eb43a46b42bc0314a4e45eef678703fc796a"
+      },
+      "reviewed": {
+        "i": 28231,
+        "kind": "tc",
+        "sha": "9e035cd55a80d11b3df267df366c88e77ff1650640a7706f19387219c170b2fd"
+      },
+      "broad": {
+        "i": 29426,
+        "kind": "tc",
+        "sha": "9e035cd55a80d11b3df267df366c88e77ff1650640a7706f19387219c170b2fd"
+      },
+      "original": "4: إذن فرض صدور الكثير الحقيقي المباشر من الواحد الحقيقي ينتج حكمين في مبدأ واحد: (إثبات) نفي الكثرة الحقيقية في مبدأ الصدور، و(نفي) إثبات الكثرة الحقيقية في مبدأ الصدور.",
+      "reviewed_text": "4: من 2 و3 يجتمع نفي التركيب واثباته في المبدأ من الجهة نفسها فيحصل التناقض (بالاستناد الى اصل عدم التناقض).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Local same-respect positive and negative composition contradictory; global antecedent conjunction unproved. Current changed inferential source."
+    },
+    {
+      "a": "7A0019AE",
+      "author": {
+        "i": 14275,
+        "kind": "body",
+        "sha": "66bd9ec4da5c4a6921826466e974234b14cbaec51462adf3b80c5628700441b7"
+      },
+      "reviewed": {
+        "i": 28233,
+        "kind": "tc",
+        "sha": "8789d67245ca14d6b85ec8051c736e94aa10d16713e14d0f21b2ec0706705279"
+      },
+      "broad": {
+        "i": 29428,
+        "kind": "tc",
+        "sha": "8789d67245ca14d6b85ec8051c736e94aa10d16713e14d0f21b2ec0706705279"
+      },
+      "original": "5: حال مبدأ الصدور إما نفي التركيب فقط، وإما إثبات التركيب فقط، وإما نفي التركيب وإثباته معا، وإما رفعهما معا (بالاستناد إلى م1 وأصل 1).",
+      "reviewed_text": "5: اذا رفض قيد الجسر لم يثبت من كثرة الاثر تركيب المصدر وبطل الانتقال المنتج للتناقض (بالاستناد الى 3 و4).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original 4-fold cases replaced with bridge-failure diagnostic. Actual composition predicates complements only after relevant proof; do not accept replacement as original."
+    },
+    {
+      "a": "70E61B13",
+      "author": {
+        "i": 14276,
+        "kind": "body",
+        "sha": "f520f8a572ac61a8d216fa94d62a8dc99927551244d9d363234f1dbc336af49a"
+      },
+      "reviewed": {
+        "i": 28235,
+        "kind": "tc",
+        "sha": "d489addb5b9209c55ee2fc5058802ca40cf37a0ac37480841a164e6d0bfef96a"
+      },
+      "broad": {
+        "i": 29430,
+        "kind": "tc",
+        "sha": "d489addb5b9209c55ee2fc5058802ca40cf37a0ac37480841a164e6d0bfef96a"
+      },
+      "original": "6: إن كان الحال نفي التركيب فقط، ثبت مقتضى (إثبات)، وبقي مقتضى (نفي) طالبا إثبات كثرة الجهة لحفظ الكثير الحقيقي المباشر، فيلزم نفي التركيب وإثباته في مبدأ واحد.",
+      "reviewed_text": "6: يمكن من حيث الصورة المنطقية ان ترتبط علة واحدة بعلاقات متعددة او ينتج قانون واحد مخرجات متغايرة من غير ان يثبت بذلك تركيب ذات العلة (بالاستناد الى 5).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Review presents valid function multiple outputs countermodel but removes original first branch. Material bridge remains absent."
+    },
+    {
+      "a": "46A99346",
+      "author": {
+        "i": 14277,
+        "kind": "body",
+        "sha": "e3d3655b9183f0499955db0b307e5eb7d574e3f0bc0f7d0c9f88a8b5140331d3"
+      },
+      "reviewed": {
+        "i": 28237,
+        "kind": "tc",
+        "sha": "e9a5cbc2f46abfef59caea0f71c45834b7d0940bb59147877c7692b265a69831"
+      },
+      "broad": {
+        "i": 29432,
+        "kind": "tc",
+        "sha": "e9a5cbc2f46abfef59caea0f71c45834b7d0940bb59147877c7692b265a69831"
+      },
+      "original": "7: إن كان الحال إثبات التركيب فقط، ثبت مقتضى (نفي)، وبقي مقتضى (إثبات) طالبا نفي كثرة الجهة لحفظ الواحد الحقيقي، فيلزم إثبات التركيب ونفيه في مبدأ واحد.",
+      "reviewed_text": "7: وجود قابل او شرط خارجي او علاقة مغايرة قد يفسر التغاير من غير ادخاله في ذات المبدأ ويكون البحث حينئذ في كفاية ذلك المفسر لا في اصل التناقض (بالاستناد الى 5).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Review says external condition explains many; original directness excluded multiplying external conditions. Need explicit effect-intrinsic or relational alternative that still respects directness, previously found. Original branch held."
+    },
+    {
+      "a": "7283C981",
+      "author": {
+        "i": 14278,
+        "kind": "body",
+        "sha": "747dd4c89f39007ca95fcc23c58adfbf48b22ffdb463adf7988d6e473c10135e"
+      },
+      "reviewed": {
+        "i": 28239,
+        "kind": "tc",
+        "sha": "8425c24f2cc109cbea2aa977a27a699005b6591ee3075db975c02e99b2656f76"
+      },
+      "broad": {
+        "i": 29434,
+        "kind": "tc",
+        "sha": "8425c24f2cc109cbea2aa977a27a699005b6591ee3075db975c02e99b2656f76"
+      },
+      "original": "8: إن كان الحال نفي التركيب وإثباته معا، ثبتت صورة البارادوكس صريحة: مبدأ الصدور بسيط بلا كثرة من جهة الواحدية، ومركب بكثرة جهة من جهة صدور الكثير المباشر.",
+      "reviewed_text": "8: اذا ادعى المذهب ان كل مائز يجب ان يكون داخليا في المبدأ لزمه اثبات هذه الدعوى مستقلة ولا تكفي تسمية الصدور مباشرا (بالاستناد الى 1).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Current includes prohibited «اثبات هذه الدعوى مستقلة» and abandons author third case. Genuine global proof obligation."
+    },
+    {
+      "a": "44D65B57",
+      "author": {
+        "i": 14279,
+        "kind": "body",
+        "sha": "5d7895c43d03a269b2deab92d125826c11c53b04017a12d8aa94d31a13e916ea"
+      },
+      "reviewed": {
+        "i": 28241,
+        "kind": "tc",
+        "sha": "12e6e625f6ae0406b8a2b91f65d30ff1e0436252799b054a83f3d0cf2ca965ce"
+      },
+      "broad": {
+        "i": 29436,
+        "kind": "tc",
+        "sha": "12e6e625f6ae0406b8a2b91f65d30ff1e0436252799b054a83f3d0cf2ca965ce"
+      },
+      "original": "9: إن رفع نفي التركيب وإثبات التركيب معا، لزم رفع النقيضين في مبدأ الصدور، وهو نقض أصل 1.",
+      "reviewed_text": "9: رفع نفي التركيب واثباته معا لا يطرح قبل ثبوت ان المحمول نفسه مسند الى الذات من الجهة نفسها (بالاستناد الى اصل عدم التناقض).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original both absent branch from NContr alone needs LEM; same predicate 'composition' can be handled locally by prior classical proof, but overall cross-branch proof unresolved."
+    },
+    {
+      "a": "6E7AEDA6",
+      "author": {
+        "i": 14280,
+        "kind": "body",
+        "sha": "3e9c0f4b9eee6e1bd27239826e50df64e79d49733c023822216a2084cbc40ac7"
+      },
+      "reviewed": {
+        "i": 28243,
+        "kind": "tc",
+        "sha": "6944a07861fbc6b5fdc8e0d32ad40d713ae532eb4d88e0ce5a675aa364e83ab1"
+      },
+      "broad": {
+        "i": 29438,
+        "kind": "tc",
+        "sha": "6944a07861fbc6b5fdc8e0d32ad40d713ae532eb4d88e0ce5a675aa364e83ab1"
+      },
+      "original": "10: فصورة البارادوكس لازمة من فرض صدور الكثير الحقيقي المباشر من الواحد الحقيقي نفسه: الواحدية تطلب نفي كثرة الجهة ، والكثرة الحقيقية تطلب إثبات كثرة الجهة .",
+      "reviewed_text": "10: مصدر البارادوكس اجتماع الواحد والكثير مع جسر التمايز الداخلي (بالاستناد الى 4 و5).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original broad direct-many paradox narrowed to added bridge; preserve demand."
+    },
+    {
+      "a": "7CFBD95C",
+      "author": {
+        "i": 14281,
+        "kind": "body",
+        "sha": "8218dc68b7c614530ff56eef98a06e538f5f80ebec0847843a53d3de64a9688c"
+      },
+      "reviewed": {
+        "i": 28245,
+        "kind": "tc",
+        "sha": "54cd0a5c76448c4e205fc48975fdff699cc33deebd920484c4d023b34ffe7fc2"
+      },
+      "broad": {
+        "i": 29440,
+        "kind": "tc",
+        "sha": "54cd0a5c76448c4e205fc48975fdff699cc33deebd920484c4d023b34ffe7fc2"
+      },
+      "original": "11: هذا البارادوكس من جنس التناقضات، لأن صورته الحدية: مبدأ الصدور لا يشتمل على كثرة حقيقية من حيث هو واحد حقيقي، ويشتمل على كثرة حقيقية من حيث صدور الكثير الحقيقي عنه مباشرة، والمبدأ واحد، والصدور واحد، ورتبة البحث رتبة ما به الصدور.",
+      "reviewed_text": "11: كل اعتراض يقدم مصدرا لتغاير الاثار لا يوجب كثرة ذات المبدأ يرد الصيغة المطلقة ما لم يثبت بطلان ذلك المصدر (بالاستناد الى 5 و8).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original universal conjunction replaced with warning about objections. No proven elimination of independent source alternatives; no generic 'ما لم يثبت' accepted."
+    },
+    {
+      "a": "64CE9987",
+      "author": {
+        "i": 14282,
+        "kind": "body",
+        "sha": "1fbe40ecaf40aac21c172ccab1096c39bdcb23ae3443d12994ab07e4b6234e2b"
+      },
+      "reviewed": {
+        "i": 28247,
+        "kind": "tc",
+        "sha": "9a55f4c323957402d1b73da6bdc84196802fc2c1c70c98fb902b6f8a5bde222b"
+      },
+      "broad": {
+        "i": 29442,
+        "kind": "tc",
+        "sha": "9a55f4c323957402d1b73da6bdc84196802fc2c1c70c98fb902b6f8a5bde222b"
+      },
+      "original": "12: اسم الصورة: بارادوكس الواحد والكثير، لأن الواحد من حيث وحدته ينفي التركيب، والكثير من حيث كثرته يثبت مناطات متغايرة، والجمع في صدور مباشر واحد يعطي الحكمين المتقابلين.",
+      "reviewed_text": "12: اسم الصورة بعد التحرير بارادوكس الواحد والكثير تحت جسر التمايز الداخلي وهو برهان شرطي على فساد الجسر مع فرض البساطة (بالاستناد الى 4 و10).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original named paradox direct one-many conditional narrowed. Preserve author title pending repair."
+    },
+    {
+      "a": "35D9F7CE",
+      "author": {
+        "i": 14284,
+        "kind": "body",
+        "sha": "14d89dd8dcdb61a02f3e4ded090134847c2064eb11815a0d450d79f6b584a5f7"
+      },
+      "reviewed": {
+        "i": 28249,
+        "kind": "body",
+        "sha": "377f67f53f5685cd4b2ff1681fb35629e2f5be5737978559b73a02b02163e048"
+      },
+      "broad": {
+        "i": 29444,
+        "kind": "body",
+        "sha": "377f67f53f5685cd4b2ff1681fb35629e2f5be5737978559b73a02b02163e048"
+      },
+      "original": "اعتراض أ: يقال إن الكثرة في المبدأ. الجواب: لنفرض أن الكثرة في المبدأ. هذه الكثرة إما حقيقية، وإما غير حقيقية. إن كانت حقيقية ثبت التركيب، فعاد (نفي). وإن لم تكن حقيقية لم تفسر صدور الكثير الحقيقي. فإثبات الكثرة في المبدأ يعيد عكس القضية.",
+      "reviewed_text": "اعتراض أ: يقال إن الكثرة في المبدأ. الجواب: لنفرض أن الكثرة في المبدأ. هذه الكثرة إما حقيقية، وإما غير حقيقية. مورد الكثرة في المبدأ هو رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ فتحقق الجسر يجيز تطبيق المبرهنة وسلبه يعني ان يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original local answer if real plurality in constitutive source then composition by t5; if merely conceptual plurality not intrinsically real, that classification does not itself explain actual multiplicity. Restore exact two branches without asserting all other sources excluded."
+    },
+    {
+      "a": "060470D5",
+      "author": {
+        "i": 14285,
+        "kind": "body",
+        "sha": "a245383028d2daac219363ffbe0ca90dbbe342bcd9582e541a432d3f55cf653a"
+      },
+      "reviewed": {
+        "i": 28250,
+        "kind": "body",
+        "sha": "b8408ec4fe505cb78bd3c8b07208de6ee6853ad46e0c1677f38f03500752cd89"
+      },
+      "broad": {
+        "i": 29445,
+        "kind": "body",
+        "sha": "b8408ec4fe505cb78bd3c8b07208de6ee6853ad46e0c1677f38f03500752cd89"
+      },
+      "original": "اعتراض ب: يقال إن الكثرة في الأثر بلا رجوع إلى المبدأ. الجواب: لنفرض كثرة في الأثر بلا رجوع إلى المبدأ. تميز الآثار إما له مائز حقيقي، وإما لا مائز له. إن كان له مائز حقيقي رجع السؤال إلى منشئه، وإن لم يكن له مائز ثبتت كثرة بلا ما به الكثرة. فالكثرة الأثرية بلا رجوع إلى المبدأ تعيد التميز بلا مميز.",
+      "reviewed_text": "اعتراض ب: يقال إن الكثرة في الأثر بلا رجوع إلى المبدأ. الجواب: لنفرض كثرة في الأثر بلا رجوع إلى المبدأ. تميز الآثار إما له مائز حقيقي، وإما لا مائز له. دعوى الكثرة في الأثر بلا رجوع إلى المبدأ تتناول الرابط رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ ويعمل الخلف عند ثبوته اما سقوطه فيعني ان يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original asks whether differentiation exists, then assumes real differentiator must be source; no elimination of difference in effects themselves. Current generic bridge. Preserve strongest objection."
+    },
+    {
+      "a": "73694A6E",
+      "author": {
+        "i": 14286,
+        "kind": "body",
+        "sha": "211850cad76031cd307bbf64cbb1614e79e2e3660a4c6761eeacc549d67a5730"
+      },
+      "reviewed": {
+        "i": 28251,
+        "kind": "body",
+        "sha": "a7798fa4c193bd647e1bec52cd67a1f13314de44dc4f5b48a0bff82ada877ee4"
+      },
+      "broad": {
+        "i": 29446,
+        "kind": "body",
+        "sha": "a7798fa4c193bd647e1bec52cd67a1f13314de44dc4f5b48a0bff82ada877ee4"
+      },
+      "original": "اعتراض ج: يقال إن الكثرة في النسب الإضافية. الجواب: لنفرض نسبا إضافية كثيرة. هذه النسب إما بلا منشأ عيني، وإما بمنشأ عيني. إن كانت بلا منشأ عيني لم تفسر الصدور الحقيقي. وإن كانت بمنشأ عيني ثبتت كثرة المناشئ. فإن رجعت إلى المبدأ عاد التركيب، وإن رجعت إلى غيره خرج الفرض عن الصدور المباشر من الواحد وحده.",
+      "reviewed_text": "اعتراض ج: يقال إن الكثرة في النسب الإضافية. الجواب: لنفرض نسبا إضافية كثيرة. هذه النسب إما بلا منشأ عيني، وإما بمنشأ عيني. اثر الكثرة في النسب الإضافية محصور في رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ وثبوت الرابط يدخل المورد في الحجة وانتفاؤه يعني ان يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Multiplicity of relational facts has distinct grounds possibly distinct effects without source composition. Original rejects any external referent as directness violation, unjustified under t13 exclusions (only multiplying intermediaries). Real source required; no final answer."
+    },
+    {
+      "a": "295960DD",
+      "author": {
+        "i": 14287,
+        "kind": "body",
+        "sha": "850ffe4ca7a0fb1ff86f3d574ee75a0224666840c444d5e540582768f0c517d9"
+      },
+      "reviewed": {
+        "i": 28252,
+        "kind": "body",
+        "sha": "2f1d044cf9142d7edaed2c40acfbc81cb9e2d89477a9b9afcb5b8b6bc3dd77ee"
+      },
+      "broad": {
+        "i": 29447,
+        "kind": "body",
+        "sha": "2f1d044cf9142d7edaed2c40acfbc81cb9e2d89477a9b9afcb5b8b6bc3dd77ee"
+      },
+      "original": "اعتراض د: يقال إن الكثرة في القوابل. الجواب: لنفرض قوابل مكثره. القوابل إما سابقة على الصدور، وإما صادرة عن الواحد. إن كانت سابقة خرج الفرض عن صدور الكثير من الواحد وحده. وإن كانت صادرة عنه عاد السؤال عن صدور كثرتها. فإن صدرت مباشرة عاد البارادوكس، وإن صدرت بواسطة ارتفعت المباشرة.",
+      "reviewed_text": "اعتراض د: يقال إن الكثرة في القوابل. الجواب: لنفرض قوابل مكثره. القوابل إما سابقة على الصدور، وإما صادرة عن الواحد. يفحص الكثرة في القوابل من جهة رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ فصحة الرابط تحفظ مورد البرهان وفساده يعني ان يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Recipient prior/directly created distinction valid local, but all direct plurality of recipients follows same global unproved bridge. No blind restoration."
+    },
+    {
+      "a": "64E5BE59",
+      "author": {
+        "i": 14288,
+        "kind": "body",
+        "sha": "c51058e2b51bea75c2cbc92642cf292544dc22f22ba92be1f0ec838715f90717"
+      },
+      "reviewed": {
+        "i": 28253,
+        "kind": "body",
+        "sha": "9d6526733cf3a9d859f96bc017152099ac46aa241a52cac9f9c3975c5d4a5e89"
+      },
+      "broad": {
+        "i": 29448,
+        "kind": "body",
+        "sha": "9d6526733cf3a9d859f96bc017152099ac46aa241a52cac9f9c3975c5d4a5e89"
+      },
+      "original": "اعتراض هـ: يقال إن الصدور بالوسائط. الجواب: لنفرض وسائط. الوسائط إما كثيرة، وإما واحدة. إن كانت كثيرة عاد السؤال في كثرتها عن الواحد. وإن كانت واحدة عاد صدور الواحد عن الواحد. وإن جعلت الوسائط مكثره فقد رفع الفرض، لأن الكلام في الصدور المباشر بلا مكثر.",
+      "reviewed_text": "اعتراض هـ: يقال إن الصدور بالوسائط. الجواب: لنفرض وسائط. الوسائط إما كثيرة، وإما واحدة. جهة العمل في الصدور بالوسائط هي رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ وعند قيامها يجري الخلف وعند سقوطها يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original local intermediary classification: many intermediaries need their own derivation, one intermediary makes direct output to it one, multiplying intermediary falls outside the *defined immediate* issue t13. No inference all eventual plurality impossible."
+    },
+    {
+      "a": "5CC441C9",
+      "author": {
+        "i": 14289,
+        "kind": "body",
+        "sha": "695893947b59c064509e61a87fdd14d75353c65f1320f8eb5e17702f8ae46bae"
+      },
+      "reviewed": {
+        "i": 28254,
+        "kind": "body",
+        "sha": "95b32e232853df7720d11b9717d5277e38027b7ed7794c8c82f6bd5725cd8b72"
+      },
+      "broad": {
+        "i": 29449,
+        "kind": "body",
+        "sha": "95b32e232853df7720d11b9717d5277e38027b7ed7794c8c82f6bd5725cd8b72"
+      },
+      "original": "اعتراض و: يقال بسيط الحقيقة كل الأشياء. الجواب: لنفرض بسيط الحقيقة كل الأشياء. الكثرة فيه إما حقيقية، وإما واحدة بسيطة، وإما اعتبارية عقلية. إن كانت حقيقية ثبت التركيب. وإن كانت واحدة بسيطة لم تفسر اختلاف الصوادر الحقيقية. وإن كانت اعتبارية عقلية لم تفسر الكثرة الواقعية. فالدعوى تعود إلى (إثبات) أو (نفي) أو رفع واقعية الكثير.",
+      "reviewed_text": "اعتراض و: يقال بسيط الحقيقة كل الأشياء. الجواب: لنفرض بسيط الحقيقة كل الأشياء. الكثرة فيه إما حقيقية، وإما واحدة بسيطة، وإما اعتبارية عقلية. صلة يقال بسيط الحقيقة كل الأشياء بالنتيجة تمر عبر رجوع تغاير الاثار المباشرة الى تغاير داخلي في ذات المبدأ وثبوت هذا الرابط ينتج مورد التناقض وسلبه يعني ان يبقى المائز في القابل او العلاقة او القانون خارج ذات المبدأ.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Specific doctrine 'بسيط الحقيقة كل الأشياء' requires primary source and meaning distinction between containing perfection essentially vs plurality; original branch treats all conceptual distinctions as unable to explain real plurality. Source exact critic under separate school work, no generic bridge."
+    }
+  ]
+}
