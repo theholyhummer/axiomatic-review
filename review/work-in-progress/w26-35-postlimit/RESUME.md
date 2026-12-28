@@ -1,0 +1,6 @@
+W26–35 post-limit exact guarded recovery archive.
+Base branch work/dot-spinoza-01-20261228 b14a04b2ef0f80a222b713fb79a85e9981930d63.
+Parts 000–036 concatenate in order, base64-decode to tar.gz SHA256 ce531318e7acab878232c4070a41fcbb6a6ad7c56b38deda775c17b2e42bd92b.
+Current exact V5 SHA7490729187cd4678ba3c4f1eb0eae7fbec1695916b240f5f816b649d683ec27d; W26–35 historical restored on V5 SHA758dbf2471de237016864393032abe9af4f83553eee8973430edb764e4146698. Current W31–35 compact guard preserves original current Reem Kufi and W32 diagram, all archived semantic holds.
+V6d local W26–30 candidate SHA086298bd6c6c7d0d436089e9ca93be1d68884f4bada9cf5383cd28ba45a7fb0e, 14 text edits +1 geometry only, two exact model final hash checks, 7 Lean local lemmas trust0 zero axioms, actual rendering inspected. No global W27/W28 categorical closure.
+W31–35 source role corrections SHA b4cac5227405a9c27b9c79bd7a89c6e08bdb8e4ab55636ccf60c5d31394bf9da, new W35 t11 text sha9f735508da2f4e7cfaaf93e8e56343383720ab7ed18d07effd4c79aa1578a2dc, explicit current source role drift ledger. W35 t5/125 cognitive-vs-actual appearance bridge held. Historical scope source gates and proof holds remain. No official manuscript publication or main overwrite.
