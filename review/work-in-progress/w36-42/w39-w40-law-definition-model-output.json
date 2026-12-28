@@ -1,0 +1,108 @@
+{
+  "input_sha256": "a6975968a687f08ed3c889807a901ceba7f38334921261950c1d8e6dec853694",
+  "model_manifest": [
+    {
+      "name": "farras",
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+    },
+    {
+      "name": "arabert",
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+    }
+  ],
+  "count": 2,
+  "models": {
+    "farras": [
+      {
+        "anchor": "58AE7CCF",
+        "version": "native-law-delta",
+        "text_sha256": "c1f08b58dfeb12f27230ed2015ba2d9fbf81f7e776b95c520bef3662fc68d4cf",
+        "characters": 109,
+        "body_tokens": 40,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 40,
+            "start_char": 0,
+            "end_char": 109,
+            "input_tokens": 42,
+            "scores": {
+              "human": 0.00011958376126131043,
+              "ai": 0.9998804330825806
+            }
+          }
+        ],
+        "untruncated": true
+      },
+      {
+        "anchor": "05142BBF",
+        "version": "native-law-delta",
+        "text_sha256": "9bb69fa2fbf6e72d1034382f2862720eec0c4d45933fab3c04f66f48b5811aa0",
+        "characters": 108,
+        "body_tokens": 39,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 39,
+            "start_char": 0,
+            "end_char": 108,
+            "input_tokens": 41,
+            "scores": {
+              "human": 0.00013462449715007097,
+              "ai": 0.9998654127120972
+            }
+          }
+        ],
+        "untruncated": true
+      }
+    ],
+    "arabert": [
+      {
+        "anchor": "58AE7CCF",
+        "version": "native-law-delta",
+        "text_sha256": "c1f08b58dfeb12f27230ed2015ba2d9fbf81f7e776b95c520bef3662fc68d4cf",
+        "characters": 109,
+        "body_tokens": 31,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 31,
+            "start_char": 0,
+            "end_char": 109,
+            "input_tokens": 33,
+            "scores": {
+              "Human-written": 0.016411874443292618,
+              "AI-generated": 0.9835880994796753
+            }
+          }
+        ],
+        "untruncated": true
+      },
+      {
+        "anchor": "05142BBF",
+        "version": "native-law-delta",
+        "text_sha256": "9bb69fa2fbf6e72d1034382f2862720eec0c4d45933fab3c04f66f48b5811aa0",
+        "characters": 108,
+        "body_tokens": 30,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 30,
+            "start_char": 0,
+            "end_char": 108,
+            "input_tokens": 32,
+            "scores": {
+              "Human-written": 0.016968194395303726,
+              "AI-generated": 0.9830318689346313
+            }
+          }
+        ],
+        "untruncated": true
+      }
+    ]
+  }
+}
