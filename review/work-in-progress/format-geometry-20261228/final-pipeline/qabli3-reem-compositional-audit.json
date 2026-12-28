@@ -1,0 +1,31 @@
+{
+  "structural_gate_pass": true,
+  "compositional_basis": {
+    "previous_full_independent_audit_sha": "a640893073763e2a90e5019c46b9e0a0ea0ae2aabc491f40db77cca89ab1b548",
+    "previous_docx_sha": "964e1cdb94667402b2c4eaec97e78ffe83eac42d7e3804c96085d8d0a2482afa",
+    "current_docx_sha": "40bd85aa6796071a6c693463a0f5364c6759e3d7c8c25d6f8cd84a8cdd1c65c0",
+    "all_non_font_parts_streamingly_byte_exact": true,
+    "changed_only": [
+      "word/fontTable.xml",
+      "word/_rels/fontTable.xml.rels"
+    ],
+    "new_parts": [
+      "word/fonts/owner-reem-kufi-bold.odttf",
+      "word/fonts/owner-reem-kufi-regular.odttf"
+    ]
+  },
+  "embedded_instances_independently_decoded": [
+    {
+      "role": "embedRegular",
+      "weight": 400,
+      "name": "Reem Kufi",
+      "decoded_sha": "78bbb5213414f1d6b674f54ab34cd57e17765050317c67a016ac447021fcfdb8"
+    },
+    {
+      "role": "embedBold",
+      "weight": 700,
+      "name": "Reem Kufi",
+      "decoded_sha": "1c15b4333d1ad7f03a2ccb1c035498f8626d9db195f7bbdf88422f398d92e469"
+    }
+  ]
+}
