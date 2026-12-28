@@ -1,0 +1,102 @@
+{
+  "unit": "الوصل ١٩",
+  "branch": "work/dot-w19-closure",
+  "status": "complete scoped text and deterministic tested in memory; native disk, model and visual gates pending root; one semantic gate documented",
+  "commits": {
+    "inventory": "7a2dc444a00c5cdae0b329b0f59e7a52ed555ba4",
+    "premises_v1": "5fff5818d5b620329944974d4171b9a1eed46871",
+    "premises_v2": "f11b7f248a697457dcfc9d956e4c5b257d435300",
+    "steps1to34_v1": "dd001de82bddc099e117fd58d3c7f5d90a077d4c",
+    "steps1to34_v2": "6a4e5c220b933c14a89d6ebc651230965d808c0f",
+    "steps35to71_v1": "cca3f7070ef5d6a908e98f1b86c8afdf41338a7f",
+    "steps35to71_v2": "eae72e87f12dcc43e9c913a9e45896c219bd2767",
+    "objections_v1": "d24faf033803a27ee8444e1dfa88d3649b50d8e5",
+    "objections_v2": "00030c92356ca52b8a0fabb7ffb783bf33469c29",
+    "notes_ordinary_two": "ea53acbe438ea9ade90fb522e3023faa308baa11",
+    "lean": "44d53d43e44afe4661e5a7a2bb74544a7eb3c4ac",
+    "final_ledger": "5c29b81bb29289f192d14dc2a02cd1b3b83caca3",
+    "source_locks": "64f565e1d1288de3fbc7f1d6bcf51d6097706efa",
+    "model_input": "7f2ffd69edb70d28f7cd5ce89584a233f51d1e84",
+    "native_builder": "af6a5b6f167b9fa38e01cdd6b873b3d819cb3152"
+  },
+  "source_counts": {
+    "author_native": 139,
+    "author_nonempty": 137,
+    "reviewed_native": 176,
+    "reviewed_nonempty": 148,
+    "broad_native": 176,
+    "broad_nonempty": 148,
+    "prior_layout_native": 183,
+    "prior_nonempty": 155,
+    "prior_actual_updates": 82,
+    "prior_additions": 7,
+    "all_footnotes_endnotes_zero": true
+  },
+  "current": {
+    "mutated_text_rows": 129,
+    "retained_structural": 18,
+    "locked_explanation": 8,
+    "nonempty": 155,
+    "full_anchors_including_two_blank": 157,
+    "objections": 24,
+    "nested_reply_rows": 1,
+    "actual_proof_steps": 71,
+    "flags_zero": true,
+    "external_W19_named_objection_refs_zero_in_latest_scanned": true
+  },
+  "native_memory_test": {
+    "source_sha256": "5d79f271c170352fa22a682cd031dafc4b670409a19147d1c807bfea01c0a0b9",
+    "candidate_bytes_sha256": "89c58b8595885bd4dafb903f30f1700486914ae2c4f0a40ecc8d82d4c1b79aed",
+    "scope_before_sha256": "d27f0862cfc96f2a2c8fcca4540f94c1fe9ebf41b238a69ab9c9789fa89f9571",
+    "scope_after_sha256": "1241869c9adf7e240cb816fd920075f10dcb3eff726c88c26cbf18a5b5228043",
+    "raw_explanation_sha256": "c8b2670e95b455e66499a104192ac239c328b8d5c42468e9e4f8589adeacdf9d",
+    "fitch_old": 7,
+    "fitch_new": 10,
+    "scope_rows": 35,
+    "assumption_openings": 30,
+    "exact_inverse": true,
+    "all_other_zip_parts_exact": true,
+    "authentic_bookmarks_and_fields_exact": true,
+    "cloned_front_index_bookmark_and_field_removed": "743626A4 duplicate 2481 FrontIndexTerms, 2482 _Toc241424905; copied unrelated TC field",
+    "test_exit": 0,
+    "filesystem_write": false,
+    "limitations": "Memory-only test substituted the actual prior anchor text for the identical ledger before fields, used live root lock set rather than all variants (all 41 anchors verified), exact builders compile; no disk artifact, no visual or model result."
+  },
+  "formal_check": {
+    "lean_version": "4.19",
+    "trust": 0,
+    "actual_exit0": true,
+    "axioms": 0,
+    "kernels": 5,
+    "scope": "Abstract typed constitutive argument and countermodel if term-level appearance premise absent; not a proof of book-level semantics."
+  },
+  "style": {
+    "original_and_prior_full_row_read": true,
+    "actual_kan_reference_sha256": "a8e68f944c9b2349c641b0d46e8083e27a1aa97dba74724842d162220d4ef8d2",
+    "sample_full_paras": [
+      376,
+      570,
+      726,
+      955,
+      1275,
+      1472,
+      1746,
+      2003,
+      2342
+    ],
+    "source_style_only": true,
+    "both_formulations": true,
+    "exact_model_versions": 258,
+    "models_pending": true
+  },
+  "semantic_gate": "Original t9 retained verbatim in substance. The source material supports conceptual availability of the determinate readiness term, and therefore the receptive subject's relational capacity with respect to an act which can be taken in judgment. W16/43 explicitly precludes reacquisition of an identical already-completed epistemic appearance in the same respect. If the intended categorical thesis instead requires every capacity to entail possibility of a fresh transition from actual privation in one fixed epistemic respect, even if the object necessarily already appears there, this is a stronger claim not established by existing sources, and the semantic gate remains for parent review. No weakening of the author-reviewed title or statement 71.",
+  "remaining": [
+    "Parent revalidate earlier source variants when actual W10/W17/18 integrated; builder fails if source hash changed.",
+    "Run native on writable root with full actual ledger/source locks (v4) and recovered layout prior. Confirm actual SHA varies with rebase host and exact inverse.",
+    "Run both models on 258 exact texts; contextual manual findings only, no acceptance by scores.",
+    "Render W19 excerpt actual Word/PDF and check every 10 Fitch table pages, headings, index fields.",
+    "Review author-level interpretation of possible presentation vs strict transition from lack, avoid either weakening claim or claiming impossible strict sense proved.",
+    "Final book index regenerated after other ranges."
+  ],
+  "run": "python build-W19-scoped-native-v2.py --source spinoza-merge/broad-root-recent-thicker-figures.docx --source-sha 5d79f271c170352fa22a682cd031dafc4b670409a19147d1c807bfea01c0a0b9 --prior w19-recovery/w19-motion-objections-layout-NOT-FINAL.docx --ledger W19-final-text-fitch-ledger-v4.json --source-locks source-locks-W19-v4.json --output <isolated-candidate.docx> --report <isolated-report.json>"
+}
