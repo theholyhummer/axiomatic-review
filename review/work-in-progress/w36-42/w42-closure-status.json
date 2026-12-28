@@ -1,0 +1,48 @@
+{
+  "scope": "W42",
+  "candidate_sha": "69dde720cc3b746680f86a944fdff3bca9219e8bdbbf94048f23619163162a2b",
+  "covered_original": 299,
+  "native": 280,
+  "retain": 19,
+  "new_signal_native": 61,
+  "actual_total": 360,
+  "holds_locally_identified": 0,
+  "source_base": "7a283dd2a3182342c1f9ded30f97a9d14ca5ce112cd966045d17e5f2d2df4018",
+  "source_dependency": "Q10/Q11 exact source anchors; W35 functional t10, W36.105 local, W38.t14 local, W39.t20 local, W40 and W41 final actual; no W20 or W32 ontic held claims. Exact source rebase is mandatory.",
+  "main_proof_numbered_steps": 138,
+  "main_objections": 48,
+  "signal_numbered_steps": 30,
+  "signal_objections": 10,
+  "signal_counterreplies": 2,
+  "native_fitch_tables": 15,
+  "ordinary_summary_rails_removed": 19,
+  "inverse_exact": true,
+  "strict_xml": true,
+  "visual": "50-page final fallback PDF. All initial and relevant adjusted pages checked, two orphan headings repaired, 48 objection titles keepNext; Lotus font unavailable. W40 figure not imported separately.",
+  "visual_pdf_sha": "ad0e2fef0987e33abaf0e87691a20f6088bde3a216001a013181da79a0325b62",
+  "lean": {
+    "trust": 0,
+    "theorems": 14,
+    "axioms": 0,
+    "scope": "local implication, role distinction and finite counterexamples; no ontic carrier theorem"
+  },
+  "model": {
+    "farras": {
+      "exact_native": 360,
+      "untruncated": 360,
+      "windows": 360,
+      "median_AI_diagnostic": 0.9989424347877502
+    },
+    "arabert": {
+      "exact_native": 360,
+      "untruncated": 360,
+      "windows": 360,
+      "median_AI_diagnostic": 0.8727886080741882
+    }
+  },
+  "W46_m11_source": {
+    "anchor": "2D185ADA",
+    "text_sha": "fea787fddfaecad5bef4f7b9830e5fb520eeef9b71f60c8496ae0df4741979c8"
+  },
+  "status": "STAGED NOT RELEASE; models diagnostic, full manuscript source rebase and style acceptance outstanding"
+}
