@@ -10,7 +10,12 @@ def r1 : Report := ⟨true,true⟩
 def r2 : Report := ⟨true,false⟩
 def correct (r : Report) : Prop := r.affirmsPhrase=q
 theorem occurrenceSame : r1.uttered=r2.uttered := rfl
-theorem oppositeReports : correct r1 ∧ ¬ correct r2 := by decide
+theorem oppositeReports : correct r1 ∧ ¬ correct r2 := by
+ constructor
+ · rfl
+ · intro h
+   change false = true at h
+   cases h
 theorem noTruthFromOccurrence : ¬ (∀ r : Report, r.uttered=true → correct r) := by
  intro h
  exact oppositeReports.2 (h r2 rfl)
