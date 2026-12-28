@@ -47,6 +47,14 @@ def main(a):
  assert linear['source_docx_sha']==source_sha and linear['formatted_docx_sha']==format_sha and linear['entire_original_text_exact'] is True
  assert linear['all_comparable_original_different_characters']==0 and linear['all_comparable_original_different_paragraphs']==0
  assert linear['body']['source_comparable']==linear['body']['formatted_comparable_original']
+ extra={}
+ if a.connector_audit:
+  c=jsonload(a.connector_audit);assert c['changed_sha']==format_sha and c['all_native_connector_paths_verified'] is True and c['all_blank_cells_paragraphs_preserved'] is True and c['no_duplicate_connector_docPr_ids'] is True
+  assert c['tables']==c['split']+c['return'] and c['native_shapes']==2*c['split']+4*c['return']
+  extra['independent_native_connector_gate']={'pass':True,'report':str(a.connector_audit.resolve()),'sha256':H(a.connector_audit),'tables':c['tables'],'split':c['split'],'return':c['return'],'native_shapes':c['native_shapes']}
+ if a.changed_visual:
+  v=jsonload(a.changed_visual);assert v['final_word_sha']==format_sha and all(x['pixel_differences']==0 and x['pilot_png_sha']==x['final_png_sha']for x in v['actual_rendered_owner_split_merge_pages'])
+  extra['changed_scope_visual_gate']={'pass':True,'report':str(a.changed_visual.resolve()),'sha256':H(a.changed_visual),'owner_source_anchor':v['source_anchor'],'exact_pilot_final_pixels':True}
  ROOT.mkdir(parents=True,exist_ok=True);(ROOT/'backups').mkdir(exist_ok=True)
  canonical=ROOT/NAME;mf=ROOT/'manifest.json';pending=ROOT/'.pending-publication.json';lock=ROOT/'.publish.lock'
  with open(lock,'a+b')as lf:
@@ -78,10 +86,11 @@ def main(a):
    else:atomic_copy(canonical,backup,prior['formatted_sha256'])
    atomic_write(bm,payload(prior))
   manifest={'schema_version':1,'generation':generation,'canonical_file':str(canonical),'semantic_source_sha256':source_sha,'formatted_sha256':format_sha,'byte_count':candidate.stat().st_size,'source_input':str(source),'formatted_build_input':str(candidate),'status':'authoritative formatted working file; not final publication','source_freshness':'behind_known_pending_merges' if a.pending_source_prefix else 'latest_verified_merged_generation_at_publication','known_pending_semantic_source_prefix':a.pending_source_prefix,'pending_global_pagination_and_official_indexes':True,'visual_release_gate':'still pending complete latest global visual and final scientific investigation','independent_structural_gate':{'pass':True,'report':str(auditfile),'sha256':H(auditfile),'source_post_cover_sha256':audit['source_sha'],'original_global_paraIDs':audit.get('original_global_paraIDs'),'formatted_global_paraIDs':audit.get('final_global_paraIDs'),'footnotes':audit.get('footnotes')},'workflow_journal':{'path':str(journal),'sha256':H(journal)},'independent_linear_text_gate':{'pass':True,'report':str(lp),'sha256':H(lp),'source_comparable_body':linear['body']['source_comparable'],'different_characters':0,'different_paragraphs':0,'authorized_added_blocks':len(linear['authorized_additions'])},'lineage':lineage,'previous_generation_backup':str(backup)if backup else None,'published_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+  manifest.update(extra)
   atomic_write(pending,payload({'old_format_sha':prior['formatted_sha256']if prior else None,'new_manifest':manifest}))
   atomic_copy(candidate,canonical,format_sha)
   atomic_write(mf,payload(manifest));pending.unlink();fsyncdir(ROOT)
   assert H(canonical)==manifest['formatted_sha256'] and jsonload(mf)==manifest
   print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('candidate',type=Path);p.add_argument('journal',type=Path);p.add_argument('audit',type=Path);p.add_argument('--init',action='store_true');p.add_argument('--expected-generation',type=int);p.add_argument('--expected-parent-source');p.add_argument('--lineage',type=Path);p.add_argument('--pending-source-prefix');main(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('candidate',type=Path);p.add_argument('journal',type=Path);p.add_argument('audit',type=Path);p.add_argument('--init',action='store_true');p.add_argument('--expected-generation',type=int);p.add_argument('--expected-parent-source');p.add_argument('--lineage',type=Path);p.add_argument('--pending-source-prefix');p.add_argument('--connector-audit',type=Path);p.add_argument('--changed-visual',type=Path);main(p.parse_args())
