@@ -1,0 +1,27 @@
+{
+  "source_sha": "7d10f07a0e06f9cf835e339592c946132fe6bb48bf46e17e137f22be29fe8ca4",
+  "candidate_sha": "3e1f62cedc7583af5f139117a678ef48075f9c1b7fb534edb50628808ef6ac64",
+  "patch": [
+    {
+      "anchor": "5B4819C0",
+      "before": "43781062da29a628eb89420cd48be7ef2be9a1dbd8e99e7c0246d60f6f8242a8",
+      "after": "c01f0e10047546c2e3e520f83aa156ede193ceef4329dd68a9e58480116fc4b9",
+      "inverse": true
+    },
+    {
+      "anchor": "16F82223",
+      "before": "b45b36e6b2e77da01c2e6b8eef8045f5f1b0faebbc2999baf7cb7bde36263a44",
+      "after": "9280be185caa0819ba454a649d66945042f7e058b4fd8702716d433b102c6467",
+      "inverse": true
+    },
+    {
+      "anchor": "70352F96",
+      "before": "9afd947b7818a18284b31ec761972d20c35a5587ce1c297f137bb0e83152067f",
+      "after": "50a9bb078090c7f3a555026519eb9c0b70adf4ce1a2b1606fba45917b99eb29a",
+      "inverse": true
+    }
+  ],
+  "reason": "Observed orphaned section headings in visual pages 8,16,29; explicit page starts for W41 only. No text changed.",
+  "strict_xml": true,
+  "other_parts_exact": true
+}
