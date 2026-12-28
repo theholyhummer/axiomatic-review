@@ -1,0 +1,46 @@
+{
+  "scope": "W39",
+  "actual_sha": "8f350b06fc82658fcb1d93faacd60155d384765454b864b150757de60a85d13c",
+  "native": 257,
+  "retained": 24,
+  "holds": 56,
+  "model": {
+    "farras": {
+      "exact_native": 337,
+      "untruncated": 337,
+      "windows": 337,
+      "median_AI_diagnostic": 0.9989941716194153
+    },
+    "arabert": {
+      "exact_native": 337,
+      "untruncated": 337,
+      "windows": 337,
+      "median_AI_diagnostic": 0.8751046657562256
+    }
+  },
+  "delta": {
+    "scope": "w39",
+    "source_sha": "ddf107093d7d30e449cbaa5608887d484491e7e08a15f5e8f72d24e80b23f387",
+    "candidate_sha": "8f350b06fc82658fcb1d93faacd60155d384765454b864b150757de60a85d13c",
+    "anchor": "58AE7CCF",
+    "old": "ت14 قانون الظهور نسبة لازمة بين النمط بالقوة وظهوره بالفعل (التعريف 11 في الوصل ٣٥).",
+    "old_text_sha": "352e60a2a94d89dc6cd3aebefd55128797e860081decce2a0770beaeb18ca321",
+    "new_text": "ت١٤: قانون الظهور النسبة اللازمة بين النمط بالقوة في جهة القبول وظهوره بالفعل في جهة الظهور (الوصل ٣٥، ت١١*).",
+    "new_sha": "c1f08b58dfeb12f27230ed2015ba2d9fbf81f7e776b95c520bef3662fc68d4cf",
+    "witness": {
+      "id": "31CAD4B1",
+      "source_sha": "5753c9b032e6d4d526808fd1cf59268a1d4fbbb2a92f91eddb59cf2a6de7a791",
+      "text": "ت١١* قانون الظهور النسبة اللازمة بين نمط بالقوة في جهة القبول وظهوره بالفعل في جهة الظهور. برهان التعريف: تعين الاستعداد لفعل مخصوص هو إضافته إليه من جهة كونه فعل ما تعين له الاستعداد (الوصل ١٨، ت١٠*). وللحركة الأخص نسبة انتقال من ذلك الاستعداد إلى الفعل المتعين طرفا له (الوصل ١٩، ت١١*). فإذا أخذ الفعل الحاصل بما هو نفس ما انتهى إليه الخروج من الاستعداد المفروض، فإما أن يبقى متعلقه بعينه أو يستبدل بفعل مغاير له (حصر). في الأول حفظ تعين الفعل في الإضافة وطرف انتهاء الحركة، وفي الثاني خرج الفعل المغاير عن كونه عين الطرف الذي تعين له ذلك الاستعداد. فاختصاص النمط المتعين بظهوره من هذه الجهة لازم ما دامت النسبة بعينها محفوظة. وثبوت النسبة في جهة تعيين الطرف لا يساوي حصول الفعل في رتبة الاستعداد (الوصل ١٩، ت١٠).",
+      "text_sha": "fe18664c3d7add372eba3b7050b7c8db49a626023a7be2972c9357247120806f"
+    },
+    "reason": "Actual proved conditional constitutive definition in W35; not the existential law theorem or universal claim.",
+    "inverse_byte_exact": true,
+    "strict_xml": true,
+    "other_parts_exact": true
+  },
+  "source_commit": "a6be8f119dfac34df175d4620f96b670b8d59663",
+  "visual": "41 pages previously inspected, delta page 3 verified",
+  "geometry": "4 complete nonheld Fitch scopes; previous held geometry unchanged",
+  "lean_axiom_free": 13,
+  "status": "STAGED, exact source rebase and global gates pending; model diagnostic not style certification"
+}
