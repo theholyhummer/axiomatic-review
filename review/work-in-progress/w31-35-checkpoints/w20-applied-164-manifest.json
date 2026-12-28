@@ -1,0 +1,1216 @@
+{
+  "source_pilot_sha256": "1355ea3b0209f156ff27517f3624da8d59c1a7a3eb580cd7d8e520edae90a519",
+  "coverage": 164,
+  "unique": 164,
+  "counts": {
+    "hold": 33,
+    "retain": 131
+  },
+  "files": [
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-001-030-audit.json",
+      "blob": "70036918a2fbbba58e178d0090a96baca85ce0b9",
+      "n": 30,
+      "counts": {
+        "hold": 10,
+        "retain": 20
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-031-060-audit.json",
+      "blob": "3eda431c49d2222fb6cab90620ea278142300dcc",
+      "n": 30,
+      "counts": {
+        "retain": 27,
+        "hold": 3
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-061-090-audit.json",
+      "blob": "8bb53e69ca79f648db1e33b155a59350704b52c8",
+      "n": 30,
+      "counts": {
+        "retain": 21,
+        "hold": 9
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-091-120-audit.json",
+      "blob": "786693cc9cf12f0e743fe6a0d9597f74c2da5531",
+      "n": 30,
+      "counts": {
+        "retain": 26,
+        "hold": 4
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-121-150-audit.json",
+      "blob": "bbdff5463b59f168f0550cd44cc84aed97a8220b",
+      "n": 30,
+      "counts": {
+        "retain": 26,
+        "hold": 4
+      }
+    },
+    {
+      "path": "review/work-in-progress/w31-35-checkpoints/w20-applied-151-164-audit.json",
+      "blob": "b3271073e4064523e42671a7d9a7fd83980a12d5",
+      "n": 14,
+      "counts": {
+        "retain": 11,
+        "hold": 3
+      }
+    }
+  ],
+  "rows": [
+    {
+      "anchor": "554FEADB",
+      "decision": "hold",
+      "reason": "التمهيد الجديد قرر هوية تجدد الفعلية والوجود بلا برهان العموم. الأصل مجرد إعلان الطرق؛ لا يحمل التمهيد قضية محجوزة على أنها ثابتة.",
+      "current_sha256": "ea6b654d815cfd39ced0ef4675d41332226d2f5880b70042920532102f57eb17",
+      "author_sha256": "df8684ce227d0c188e257dcad87a9f27550939fe41dc6499ddd648b5c2845f1a"
+    },
+    {
+      "anchor": "3B5A4A37",
+      "decision": "hold",
+      "reason": "م3 أصل نفي التسلسل والدور؛ الجديد يثبت عدم سبق الذات ويحصر انتهاء القوام في تمام الشهادة. هذا الجزء صحيح لكنه لا يحقق نفي التسلسل لكل قوام عيني. Q9 /25,31 shared hold.",
+      "current_sha256": "3214f428c69579f6bc16025a50e5087a5d631f778ba6715b724c2487afb9a69b",
+      "author_sha256": "086010856556a9258fe1c9a6868b7de251efa59b6c9baa3a8e0f3ebeaecd17f1"
+    },
+    {
+      "anchor": "78ECEAC9",
+      "decision": "retain",
+      "reason": "م13 نفي استلزام الوجوب من امتناع العدم في جهة الفعلية؛ Q34/24 countermodel. لا يستخرج نفي كل واجب.",
+      "current_sha256": "ff61d74223791715956356c540f123286b0092ea09c548e2d8d1a87ab85c5c38",
+      "author_sha256": "235f983c365fc45e47f8005fd3329a83cd497817794734ae5fa1b284ffdad22b"
+    },
+    {
+      "anchor": "6CAFEEBD",
+      "decision": "retain",
+      "reason": "قسمة ordered test بحسب أول شرط مثبت، مانعة الجمع والخلو على مستوى التصنيف؛ يجب مقابلة /2 لتأمين استقلال شروط الفصول.",
+      "current_sha256": "68e392111e26f8d3bf4215aaea6357b2790a1fab0c780a5395961d7740cae2c6",
+      "author_sha256": "984ad32a37f5c7da7afb5eb7347e4414442c6a1bae74df25bdcbc9fcfdf33824"
+    },
+    {
+      "anchor": "2D1E6484",
+      "decision": "hold",
+      "reason": "الشعبة الثامنة تسلب كل ربط ثم تزعم استيعاب الأقسام. نفي كل ربط ليس نتيجة سلب القائمة المحددة إلا إذا ثبت استيعابها. افحص م14/2–9؛ لا تفترضه.",
+      "current_sha256": "16b606105d4330bb4518971afd6f6e1a789144d4d6bf66652b07fd395a01d50f",
+      "author_sha256": "cef1b5ed78c52715e99df934b5525164b7fa1185cb3879b2e92d35f664f0511c"
+    },
+    {
+      "anchor": "4A0AACF6",
+      "decision": "retain",
+      "reason": "نفي الوحدة العددية بين المتكثرات من عين جهة كونها اثنين، تواطؤ المحمول؛ لا ينقل إلى نفي كل جامع ذاتي.",
+      "current_sha256": "ed5c24c57831dd8b6669f97790d489b40feb4eadd55e6ff233d6a61b1993a71f",
+      "author_sha256": "aade71ea281304f3d4e0c226df627d0abdf6eb92a4c47ff44b70fd9d156cbe0f"
+    },
+    {
+      "anchor": "63B6E15E",
+      "decision": "retain",
+      "reason": "موضوع العارض محفوظ من حيث قيامه به؛ Q13/37، واختلاف المفاهيم لا يعني تعدد المصاديق /36.",
+      "current_sha256": "277d31296e514592f19f0c03934175d4119d3cd9dfafec54e0ceb5aab0797da7",
+      "author_sha256": "f21b5e70e1be05fb14dbb51a9a6db97e9cc777ef7a8c4a24bdfeea5de9d8e97d"
+    },
+    {
+      "anchor": "25F1C07E",
+      "decision": "retain",
+      "reason": "قسمة مطابقة النقيض بين الدخول وسلبه في جهة واحدة؛ حفظ حد الأصل.",
+      "current_sha256": "1ecff084a9c21a0199b19ca9d3b400c538a687b20d292d05eb5ae801a3eda311",
+      "author_sha256": "7c48f2a5877af03c8bf6c5b5196925cc028d948924881bd000fef84ea7b23f17"
+    },
+    {
+      "anchor": "46725DF1",
+      "decision": "hold",
+      "reason": "الأصل يصرح بالفاعل قبل فعله بالقوة مطلقا؛ الحالي يجعل الحكم في فرض الاستعداد فقط. لا يثبت كل فاعل بالضرورة سابقا على فعله زمانا أو بالقوة.",
+      "current_sha256": "c2b68b7b2e089d4c8e3bfcac9082a51d4cbe6aa4b1081ea6b73d3f3a2da1ceb1",
+      "author_sha256": "33dd3123f7fc0d8af2fb1bf53f3a7220594e8b17212be2d0507a11f6a3f9b768"
+    },
+    {
+      "anchor": "2C8ABAEC",
+      "decision": "retain",
+      "reason": "صحح معنى فعل قبل الفعل إلى سبق عين الفعل على نفسه في عين جهة القوام؛ Q9/5.",
+      "current_sha256": "3cb6b440ad3fd0faff86085d73953c4e5fb4469de17275feed1af5cd79304c6b",
+      "author_sha256": "22d880957eac24f5f866862e89d6d9c539ff47d8243075a3fac722f9e13dec60"
+    },
+    {
+      "anchor": "0BA63268",
+      "decision": "hold",
+      "reason": "أصل م27 يتناول مطلق النسبة؛ الحالي يثبت only نسبة عقلية وطرفين في وعائها. لا يتناول النسبة العينية المزعومة مقومة لطرفها. لازم إصلاح المأخذ أو حفظ المطلب الأصلي في الحجز.",
+      "current_sha256": "0f14aa96c5dd3ff476a7441a0d7a75b01a58b18c9e3a25f4ac384669d54d5fd4",
+      "author_sha256": "4aca684fee793195bf2b9781c1e590e047beaa67cf37cf3d7c3499479b7ebec4"
+    },
+    {
+      "anchor": "01E86D91",
+      "decision": "retain",
+      "reason": "علامة النجمة موضع برهان التعريف، ومادّة الحد محفوظة مع اختلاف الانطباق؛ لا تجعل كل تعريف نجمي بالضرورة ماهويا.",
+      "current_sha256": "8d6804a0c1202d592f73a647e0b1960287e37a80302e28ecaf23769283b04429",
+      "author_sha256": "22795f6bd9576e92e3e45c50a4fa13f3d6f28200801e89c5e9490975a687d1dc"
+    },
+    {
+      "anchor": "1681537C",
+      "decision": "retain",
+      "reason": "ت0 يعيّن جهة الحمل الشائع؛ Q19/5 وت8*. لا يعطي نفي العلة.",
+      "current_sha256": "6142158f6838d988a853306b8ccee3077c270b3079111082afbd2fc218fdfd39",
+      "author_sha256": "bf6ec6f12950a1d686e9e0aee291a7f6f02aad8d7d89f37d0374b0f92851005f"
+    },
+    {
+      "anchor": "70CDE485",
+      "decision": "retain",
+      "reason": "ت8 تمييز هوية عددية متغايرة؛ لا ينفي جهة عامّة متواطئة.",
+      "current_sha256": "43dc8a1e7b1977e32f9d8add405990796947626ca1f1d594fbac9f5116dc2158",
+      "author_sha256": "f5818167a80e6a5d3324c698e057515ab018c918a4ccb3ef247a394ae879c783"
+    },
+    {
+      "anchor": "25C4B110",
+      "decision": "retain",
+      "reason": "ت9 جهة تصحيح الحمل في الخارج، لا يستخرج جعلا عينيا من نفس التصحيح. Q15 ت6, Q19. وجوب التحقق من م18 قيام عام.",
+      "current_sha256": "22362906f0797bbec1fd02401de4f7481932e1cf65fa61908c118d31651700a6",
+      "author_sha256": "ed9533aa16539d9f8e820a69cfba8b77a437c1a29049e28ebc0f5a6012ff839c"
+    },
+    {
+      "anchor": "05C97846",
+      "decision": "retain",
+      "reason": "Q15/13 منشأ الانطباق وQ13/36–37 تغاير المفاهيم عن تغاير المصاديق/قيام الوجه الفعلي على موضوعه.",
+      "current_sha256": "c69ace9523fa2f30d8573ddadb55e35e6ce77c2acd8a7fda3346d1df39669ac7",
+      "author_sha256": "cbd4d871ab409216b17f7f0684d051d81877540d880afbeaabf95565ef418512"
+    },
+    {
+      "anchor": "1D17D785",
+      "decision": "hold",
+      "reason": "ت10* يجمع تعريف الحركة الأعم/برهان تجدّد كل فعليّة؛ الحصر الحالي يثبت actual حصول/سلب ولا يثبت حصول التجدّد من مجرد حصول الحال الثابتة. original proposition preserved pending actual proof.",
+      "current_sha256": "4521a09059eec375320e2ba463b5cf57d2c56a3dc529ac6c3832acc46c9cb8e0",
+      "author_sha256": "2f257cb9da04fc134260eccec3fd3247f867d339b0119feb02ca7851f241dcab"
+    },
+    {
+      "anchor": "5E2F4518",
+      "decision": "hold",
+      "reason": "القسمة 2 تتنازل عن عشرة أقسام المؤلف إلى فحص جهات مغايرة بلا استيعاب برهاني؛ ثم أصل حصر الحركة يتوقف على نفي الثبات، محجوز.",
+      "current_sha256": "d885881118209dac8f2a5faac696fd0d6a4ad4f0bfc3ee4eca0882bcd6a059e4",
+      "author_sha256": "956641c28b44211fbbd3736404c2a44393689ddcffd23b53fcdce5b4765ab219"
+    },
+    {
+      "anchor": "443D22A1",
+      "decision": "retain",
+      "reason": "/6 يثبت الحاصل بالفعل في الثبات أو سلب حصوله. لا يبرهن تجدده؛ مادة صحيحة منفصلة.",
+      "current_sha256": "cbc8f634d84c23fcdb8ab63e57d8e4fc8c1965478bef3d14439f49db3db058e6",
+      "author_sha256": "54213d79b90cffda3656c8998a00b0b87ebd56164ee065e072c780a81cb9fe6e"
+    },
+    {
+      "anchor": "786650E1",
+      "decision": "retain",
+      "reason": "/7 ثبات وتغير في الجهة نفسها متناقضان، ويجتمعان من جهتين. يثبت countermodel ضد التجدّد العام من مجرد تغير النسبة.",
+      "current_sha256": "7d2688e25b532fc6dfb621a24c19344f0466dbcc53e1ec7a866696b9b3721ec4",
+      "author_sha256": "eb8596c7d09e554a041233972a0658259d86d0b499450b0ece9c9c778f4bb899"
+    },
+    {
+      "anchor": "7B66404D",
+      "decision": "hold",
+      "reason": "/11 النتيجة الأصلية عين تجدّد كل تحصّل؛ الحالي يعرّف الحركة بأنها حصول الفعليك فقط بعد ثبوت الحال في الثبات. لا يغلق الحجة ولا يحفظ المحمول التجدد.",
+      "current_sha256": "39ea1571e748d6ac147c6b999ed0f13f6cee0cdc041da71fecce4aa089dbbbd4",
+      "author_sha256": "5c4a509b201e7474551e395eae062310dfc90b7f2e1b81b025817c561207a515"
+    },
+    {
+      "anchor": "6FC860AF",
+      "decision": "retain",
+      "reason": "/32 التحقق والسلب، ثم نفس الفرق أو سلبه؛ لا يستخرج علة الفرق من نفس الثنائية.",
+      "current_sha256": "79c40cd3779bc1bb268c904570c329018c07283e4d5c6ec5261edfad08ed2d85",
+      "author_sha256": "fe2a035d5ae2c07746ba0b1b37b3fd4d8aadf0e62b6db467e794f51b4ab25804"
+    },
+    {
+      "anchor": "1F462BA2",
+      "decision": "retain",
+      "reason": "/36 مجرد تسمية بلا جهة لا تثبت الحكم.",
+      "current_sha256": "a9e0ab3c2e05437a1e0621e37496486dc84e85b6852e7a56c2ff7be28e152a7e",
+      "author_sha256": "d0f69c9bb889d5c6fa5109808adc76fe2092bf8367e13239e7c8eda437551f91"
+    },
+    {
+      "anchor": "68385DA1",
+      "decision": "retain",
+      "reason": "/38 يعرض فرض الخلف على الحركة والتغاير؛ لا يثبته.",
+      "current_sha256": "26359ec4b302622f0443ab4f3e40658910a140e2aa45e70a0c69215347703a7e",
+      "author_sha256": "95de5bd422504352bd7a420fb4054e8092eae1da2229fb142f6833ad11f7f511"
+    },
+    {
+      "anchor": "556CE126",
+      "decision": "hold",
+      "reason": "/39 حصر المختلف بالنظر إلى القابل أو الظهور يسقط شقوقا أخرى (مثل فرض حال ثابتة أو نسبة) ما لم يثبت استيعاب. لا يعتمد لإثبات هوية التغاير والحركة.",
+      "current_sha256": "f77c247f99637f511a0ecdb6637007034675592d879e4d7ed3817ae1f69c044c",
+      "author_sha256": "fe9a65c2d51eff87fe102a8e8c86a4cb5dde951fe99475d6750f2a9f96c181a4"
+    },
+    {
+      "anchor": "4D064BB7",
+      "decision": "retain",
+      "reason": "/40 حد الحركة الأخص، والاستعداد المخصوص؛ فعلية الانتقال من جهة الحمل الشائع.",
+      "current_sha256": "f1d6e9e4767c7abbec843ab36d09e6ed8401f9672e038085cb3a72c92e6ed66d",
+      "author_sha256": "d0a44faf4f7d4e22adb4e21a83a26243faf7cd74d566e143cdb15445b530ed6a"
+    },
+    {
+      "anchor": "05938E51",
+      "decision": "retain",
+      "reason": "/41 فعل إدراك مخصوص يمكن رفعه مع بقاء محكيه؛ مباينة جهة الظهور عن التحقق. ت17* مصدر يحتاج تثبيت من root.",
+      "current_sha256": "a05d2616a7a687fe0f2693e2f5e7c15a6b8124e6eaba425987b4ff05d4d3c1ec",
+      "author_sha256": "da8a12a57d47fb5737bc66e4e94145e6e30b6f7e3491de74e8a8ea16a4e611ee"
+    },
+    {
+      "anchor": "08C75CF2",
+      "decision": "retain",
+      "reason": "/42 لا حكم من محض لفظ دون جهة.",
+      "current_sha256": "a8ec4858338955d5d69116504063ae99250bcfbb1f9252964077f18dbf2189f5",
+      "author_sha256": "b4597a0d243c036a646fa0c0b38c10c3f2160ce2ab64b81384a793f4edbe8d8c"
+    },
+    {
+      "anchor": "63456722",
+      "decision": "hold",
+      "reason": "/43 يثبت امتياز التحقق من عدمه، لكنه يسمي حصوله حركة أعم دون إثبات التجدد. لا يثبت هوية الأصل.",
+      "current_sha256": "97c7d74eb7a75eb86a55f4c1bef6be37199ee5553753d65170293590e30cdb6f",
+      "author_sha256": "8f877e90aa8f9af55a183c40a2e4d184ba6796e4e5f231eb41e8dec11737cf21"
+    },
+    {
+      "anchor": "270D18ED",
+      "decision": "retain",
+      "reason": "/45 فرض الخلف دقيق في العطاء للمائز، لا يثبته.",
+      "current_sha256": "2bd954b8a44a35470cf086cfdb58b44942f50c90e56eb80343d63931ad37dc8f",
+      "author_sha256": "87b7277cfec03b769652d837050aeabda9418c43bcea78ce49084fcf97ca008b"
+    },
+    {
+      "anchor": "3C81F6C4",
+      "decision": "retain",
+      "reason": "حصر المعطي عين المعطى أو مغاير؛ المواصفات اللاحقة قد تجتمع ولا تدعي مانع الجمع.",
+      "current_sha256": "9394c8c799e6d684d960e3a7b526f61bbf07b9a06840f091896d3084de99c062",
+      "author_sha256": "c0ebb278544cd9e9bb75dd02bd23937f8d6008758dde2936657c5656c3cf32dc"
+    },
+    {
+      "anchor": "60E49FA8",
+      "decision": "hold",
+      "reason": "/47 ينقل من فرض معط للمائز في كل متحقق إلى أن نفس المعطي يعطي مائز نفسه. إذا لكل متحقق معط مستقل فلا يلزم عين المعطي في كل مورد؛ وإذا علة مختصة بمعلول لا يلزم أن تكون علة نفسها.",
+      "current_sha256": "d017d5705640d57333fffc02afc4c83d92adad284ed4efc8e14785b6de3fb1d9",
+      "author_sha256": "c6f8f3ff35b366c7bda53cc4c0dbcf0da69e9a3bb6905938fb83ab2869f57791"
+    },
+    {
+      "anchor": "3DCDE3CC",
+      "decision": "retain",
+      "reason": "/48 عدم لزوم الانطباق العيني من مفهوم؛ الإعطاء العيني فرع مستقل، /47 held فلا يعتمد في نفيه.",
+      "current_sha256": "fe8fbc5f8621daa992b7788651316a66b44b7de0ba46372eb5f824500670f620",
+      "author_sha256": "671ad2fa02414a29dcfed9700390c5d465c457e66242c5326ec2c243de1a0ecb"
+    },
+    {
+      "anchor": "1EA8D4F0",
+      "decision": "hold",
+      "reason": "/49 إذا كان قيام العارض يتوقف على هوية المحل في نفس الجهة التي يدعي تأسيسها، ينشأ دور؛ لا يثبت ذلك من كل قيام عام. Q13/37 يثبت حفظ الموضوع عند القيام لا رتبة اشتراط متبادلة لكل قائم.",
+      "current_sha256": "43dde0be7fb568908263c1e8f77b2a15a27cc41bbff51a3a22c0087a2f56c8db",
+      "author_sha256": "f88ef295ea5d8d1c139e2a0ba6db687135e90e01afae919485251be1d6f4506e"
+    },
+    {
+      "anchor": "4DFDCE22",
+      "decision": "retain",
+      "reason": "/50 عين التغاير إذا أعطى قوام نفسه في سبق صارم يناقض Q9/5. لا ينقل لمغاير.",
+      "current_sha256": "e46a5d8355e6c72f03ecef2a3b60f9cc6fecd578f999057cee88d74d748f3ae1",
+      "author_sha256": "3dfed79f75f3221265267c65de1c318b075be6fb1dc14ab7578fe1d3d0848517"
+    },
+    {
+      "anchor": "1CD9CB1E",
+      "decision": "hold",
+      "reason": "/51 الواجب محقق بحسب تعريفه، لكن إرجاعه إلى /47 يعتمد فرض عموم الإعطاء الذاتي غير المستفاد. لا يثبت نفي الواجب المعطي من هذا.",
+      "current_sha256": "11f78556e8eab31a563869480d69607fb1d1047ddf285ccb808c53be9a0bd91f",
+      "author_sha256": "dba9f2ec68f30313a88c1a4e581d37ac017cabda31a32f39001b47a5e7eee9c5"
+    },
+    {
+      "anchor": "6A51EC6D",
+      "decision": "retain",
+      "reason": "/52 لفظ بلا تعيّن لا ينعقد به حكم.",
+      "current_sha256": "3790379306ab56b22cdb5a06210cf2510d1ea21e415c560d5500554aa08d492d",
+      "author_sha256": "6796781e5df4744456319047c7806d673af07957a23f9239c51f3eed1f8c5705"
+    },
+    {
+      "anchor": "7DBF10A8",
+      "decision": "retain",
+      "reason": "/94 صرح بفرض قوة عين وقوع التجدد، لا ينفي قابلية فعل آخر.",
+      "current_sha256": "a2143db2042734a212ecb5e1c4c3984381b42d37670acef3cc535fe0f205f67a",
+      "author_sha256": "f06ea9d4abeecfcdd2ad6d20662936ad1767a247715c38a22ad3170706f3c101"
+    },
+    {
+      "anchor": "25EF0614",
+      "decision": "retain",
+      "reason": "/95 قوة عين الحصول أو مغايرها؛ في المغاير يذكر مورد الظهور والقبول دون ادعاء استيعاب كل قوة ممكنة. أصل حصر القوى غير مثبت هنا.",
+      "current_sha256": "829ce1c51d5916909f1c2bac894e675323a1e02220b4a2a65f08fa49d349f53d",
+      "author_sha256": "fae83f555d722023405ace2b6828db4b59c6c4ae4cee74f9babbf1253b1ed993"
+    },
+    {
+      "anchor": "45966F97",
+      "decision": "retain",
+      "reason": "/98 يرد اجتماع الفعليّة مع سلب عينها بالقوة المحضة.",
+      "current_sha256": "6f69d6cf134db1842345c2cd513e23e0e3ec025f2898bb2ffedf81cfe754dc1c",
+      "author_sha256": "82437d89dcdc8821808ea3b03e81eccebbf156c6b29f5a79538f4af9e5bb3a9c"
+    },
+    {
+      "anchor": "3743C681",
+      "decision": "retain",
+      "reason": "/99 المخرج نفسه أو مغاير أو لا مخرج؛ اللفظ لا يصنع فرضا ثبوتيا.",
+      "current_sha256": "ccf449d54e02377d96ae6a4b62acf7778723e378d781c362cab52d673699fcaf",
+      "author_sha256": "ee6b202d51f0cfa6c3fb322c2bec6e521383f6481167337a1b7b7386ac881144"
+    },
+    {
+      "anchor": "3E2303C0",
+      "decision": "retain",
+      "reason": "/100 تمييز فعالية فعل الإعطاء من متعلّق الاستعداد، يمنع الخلط بينهما.",
+      "current_sha256": "6b78a1f7dbca7cfae68c8f17835228802f48dc89b0359a4e56f7187b95b62e11",
+      "author_sha256": "4ca4d004c46bc2b315d4a71e31e26c611abbf543764514bf4f93fac800b11f57"
+    },
+    {
+      "anchor": "6053C220",
+      "decision": "retain",
+      "reason": "/101 تناقض عين الفعل الحاصل وقوته المحضة في نفس الجهة، لا استناد وجودي مطلق.",
+      "current_sha256": "a0121ab786e40d7377eae2712b84d9984ff02d3da9d82f4a7702afb27f6fc7ee",
+      "author_sha256": "62ad6ce4d5c490d42d0cbb199a9d4cbd49a04730a41e17a1796ef48a1afbc053"
+    },
+    {
+      "anchor": "49611798",
+      "decision": "retain",
+      "reason": "/103 انحلال فرض الخلف بتغاير جهة الفعل والاستعداد. شاهد الظهور والقبول.",
+      "current_sha256": "8036f2375394df53b03cb5dafd7c788be46eedaf5752eb0c8319257e65395d63",
+      "author_sha256": "956fda8ea62a29b928be1c20087b5bde288067b80f4cf96303d05a230f124216"
+    },
+    {
+      "anchor": "2CD303C7",
+      "decision": "retain",
+      "reason": "/104 المخرج متحقّق أو غير متحقق، والواجب والربط يفسران كل بحسب دعواه. لا ينفي المتحقق المغاير.",
+      "current_sha256": "5bc1baecb6dcc4cbd6b1d97d41361b31997af277baf0c2063e68a735b5fcdcfd",
+      "author_sha256": "bb1e4674ea756638d7b7392b17ab14c8e5bcd7b8f0bd1a1b13e02c129b86cae1"
+    },
+    {
+      "anchor": "3644AFCD",
+      "decision": "retain",
+      "reason": "/105 استلزام التناقض من فرض كل وجود بالقوة بما هو وجود ووجود المخرج بالفعل. لا يسلب فاعلا مغايرا لمعلول متحقق.",
+      "current_sha256": "cda693207633d8a0927c9f512136e6ffef3bdcdbd5520f0ed523be1a8bdc67df",
+      "author_sha256": "8d16f92e2cbd218e0edcf6fc7ccfe1777adc8363f4603b5c68c0406b2d0cbb16"
+    },
+    {
+      "anchor": "04192265",
+      "decision": "retain",
+      "reason": "/106 العدم المحض لا يفعل بما هو عدم؛ لا يتناول سابقة عدم الشيء قبل فعل صادر عن غيره.",
+      "current_sha256": "44f0b5061b23241e0dd66e5164d6236f49393f1e08d69248cadefc7d0ba82d55",
+      "author_sha256": "1960cd5a399e52c6e1ca1f5a497430d52a72893b0b6d79b235218b74625107b0"
+    },
+    {
+      "anchor": "534924C7",
+      "decision": "retain",
+      "reason": "/107 وجود المفهوم لا يستلزم تحقق فرد؛ لا يجعل الذهنية سببا وجوديا بنفسها.",
+      "current_sha256": "c1eba261c0e42a34805446cc630cc6bbbc48d01670b15fb04b7af33ce25934e3",
+      "author_sha256": "9afb9a195c5b3ae3f25186b2cedd27638bec0af8f70ea1d66063e4fc07d333a3"
+    },
+    {
+      "anchor": "3814C6F4",
+      "decision": "retain",
+      "reason": "/108 فرض واجب متحقق يدخل تحت فرض الوجود الشامل في /105. نفي ما يفرض غير فعلي في عين الوجوب فحسب.",
+      "current_sha256": "617afe38ca2843044ea090c22c61ed03cae40fa4e44cf669bc2e9d6714befac5",
+      "author_sha256": "df13222dceeb44d8a997f707f6613ff05a105d51cee309a5a5644e376e1e1376"
+    },
+    {
+      "anchor": "10213E42",
+      "decision": "retain",
+      "reason": "/109 الربط العقلي لا يثبت إيجاد الطرفين عينيا؛ ما يؤخذ عينيّا داخل فرض القوة العامة في /105. لا يسلب كل ربط وجودي.",
+      "current_sha256": "f37606380334955ddbad4a6ce4e03c0b50684a84f63909f62869c64e92eb7749",
+      "author_sha256": "b0a052d9753958ed305f488a78abb2279f2a41f7f4c462f7bf65ef4fd227a4fa"
+    },
+    {
+      "anchor": "665E259E",
+      "decision": "retain",
+      "reason": "/110 انتفاء مادة القضية يرفع الإسناد.",
+      "current_sha256": "3fe84cebfd65d9ab6f718c78e5d2bff8e0187e8e0504844bdc59288c3a3fa278",
+      "author_sha256": "303ba7973ea96db083afbef8d79e41562300347daf8fc1fd4bf0f7703e1b094b"
+    },
+    {
+      "anchor": "44D60EB7",
+      "decision": "retain",
+      "reason": "/111 فرض التجدّد واقع فعلا بالقوة المحضة بلا مخرج يثبت/sلب وقوعه في الجهة نفسها. النص المؤلفي «لا مخرج يبقي القوة قوة» يحتاج مرجع root restored original عند تطبيق.",
+      "current_sha256": "8c43b08d8c32b158f74fad785083e1aa916ed46053cfb540e406be656bd7c41e",
+      "author_sha256": "c7382f96b6975370cf80105759cc29ca7659a6bced38b78e6f587e94de86a73e"
+    },
+    {
+      "anchor": "62FF6708",
+      "decision": "retain",
+      "reason": "/112 النتيجة المحلية فعليّة التجدد حين وقوعه ونفي القوة المحضة لعينه، لا أن كل تحقق متجدد. لا تستعمل لإثبات عموم الوجود عين الحركة.",
+      "current_sha256": "2547e279973945ced5f089c0cecbe66d541e4686bac09702baf724673402a342",
+      "author_sha256": "b3be2f56fe6720a13d4d30a6e3af9352679b2171f8c9c49a1a52292830403ae9"
+    },
+    {
+      "anchor": "7B2094F7",
+      "decision": "retain",
+      "reason": "/113 فرض عموم سلب القوة من الظهور والقبول، مع أن المنفي عين الفعل الواقع.",
+      "current_sha256": "5ba4789255f5f6e6d3134aad9b2ce0f0b4488d6e97c729ea0834eedfde0406b4",
+      "author_sha256": "3d3d6d9afa48cccf2e74b501881ced4094fc0cbd6ceca933bf6d82d282babd6b"
+    },
+    {
+      "anchor": "2BFFB99F",
+      "decision": "retain",
+      "reason": "/114 صلوح الظهور والاستعداد في الموضوع جهتان مستقلتان.",
+      "current_sha256": "6acbb5c9718db71215c62df272d67634e0c3cea08504ad6db4df726b4932434f",
+      "author_sha256": "44924013238030f7c679ac7e95b3f8ff719f93c3c374e59b8afb6d1717ff327b"
+    },
+    {
+      "anchor": "0C80E633",
+      "decision": "retain",
+      "reason": "/115 ثبوت المحكي مع انتفاء ظهور خاص يجتمع مع صلوح ذلك الظهور، إن ثبت الصلوح في مادته /96.",
+      "current_sha256": "d3a80575f250f2feeb4ebd8bc61042575726b0ed6e1ded4d7dcad4690d0654cc",
+      "author_sha256": "3d5dbac271cabff68b163fc08ae0366408e9ed9d3cbc1df5c38061ab64acbfe4"
+    },
+    {
+      "anchor": "480BF969",
+      "decision": "retain",
+      "reason": "/116 ثبوت استعداد فعل آخر يجتمع مع فعليّة التجدد المفروض. لا دعوى بقاء كل استعداد أو حامل بعينه.",
+      "current_sha256": "0db0769fda34fcfcaf8e3a489874ba23a00de8620a5fa7dadc5439d6030962e2",
+      "author_sha256": "1245e4cda7d9c1bd0f7db795f3df5607fc138a06241c97de8463b5420a9eb0b8"
+    },
+    {
+      "anchor": "0E6C048B",
+      "decision": "retain",
+      "reason": "/117 نفي القوة المحضة لعين الوجود الحاصل من /98,101.",
+      "current_sha256": "fd356d3b277a95131acb2f1f643cf45c6f6377528acfe916aa2873f47290fdd1",
+      "author_sha256": "523ce9345255f9e6791a1f240ab5f3bad7eafc7a931bb5655581c7e1af0bfa3f"
+    },
+    {
+      "anchor": "60F70257",
+      "decision": "retain",
+      "reason": "/118 لا يسلب الظهور والقبول من نفي قوة عين الفعليّة. لا ينفي مستقلات أخرى أو علة وجودية.",
+      "current_sha256": "09111e81fa694b91dd6be8c01c57959f70daf31b7087f69b87e0d2a7969894fb",
+      "author_sha256": "7d126657c207ee329a9578cd872d47dfa68a56b844feb131803ea71df6141c24"
+    },
+    {
+      "anchor": "66DB8C46",
+      "decision": "retain",
+      "reason": "/178 فرض الخلف يعرض علة الفعلية في كل مورد؛ يلزم ضبط ∀x∃y مقابل ∃y∀x عند برهنة النتيجة.",
+      "current_sha256": "7d43134e61bce1e9ccffef59be992d7b72345ff5191b6199b4c51ff441ed6b88",
+      "author_sha256": "d267253ccf711114fb570cc5cfcdc6208c769424df8e82f729e063223c3a9354"
+    },
+    {
+      "anchor": "0FA15A03",
+      "decision": "retain",
+      "reason": "/179 فصل التحقق وسلبه مستوعب؛ الأوصاف المذكورة ليست قسمة مانعة اجتماعها، ولا يكفي وصف المعطي لإثبات وجوده.",
+      "current_sha256": "235b5f3a9f5f9ce64b295c6ed97a3f481130db21a4af9ba1aaf8199bef737d95",
+      "author_sha256": "006128db0795b1af4bda9868112f2106261d027a5f5c69744fd182ae648da43d"
+    },
+    {
+      "anchor": "3C06CCE1",
+      "decision": "hold",
+      "reason": "/180 من عموم افتقار كل متحقق لا يلزم معط واحد معط لنفس فعليته؛ فرض /178 يحتمل ∀x∃y. حتى نفي ∃y∀x لا ينفي سبب كل مفعول. لا يستعمل Q9 انتهاء القوام غير مثبت للشمول.",
+      "current_sha256": "e20df28bc00bd6f328e13981e566be0281e497ac87bc6e7d73ba8cbd53ebade4",
+      "author_sha256": "8400d06e94b529ca6d2d0d39d7cdf68341be418a61521845fe6da92d70d25737"
+    },
+    {
+      "anchor": "6BEE9885",
+      "decision": "retain",
+      "reason": "/181 العدم المحض مسلوب الجهات الثبوتية، فلا يكون معطيا من عين عدمه.",
+      "current_sha256": "078336bb241e2f5449f406c9830cc3f1c0aebc90a1777fa1361760eeb9fb9bda",
+      "author_sha256": "0fdcf760c1f0a8b187165bfa3188b4784a1d07ba29bac80302c69dca42028f91"
+    },
+    {
+      "anchor": "3B5E1CC7",
+      "decision": "retain",
+      "reason": "/182 لا يلزم من ثبوت مفهوم تحقّق مصداق؛ فرع إعطاء عيني منفصل ويعتمد /180 المحجوز فلا يستعمل. أصل الرد الذهني صحيح.",
+      "current_sha256": "82fef0e2cc2662e4e6dcee80ad29e54e4e957db4c405db95a38ab9fec94261fc",
+      "author_sha256": "54d2a6bf054139619a0e6271b2a26407bd30465a117d344f64cb96cbab226067"
+    },
+    {
+      "anchor": "2482DEE1",
+      "decision": "hold",
+      "reason": "/183 يرد الوجوب المفروض معط مطلق من نفس تعميم /180؛ نفي لزوم الوجوب من امتناع سلب الفعليّة مستقل صحيح. لا يستنتج نفي المعطي الواجب.",
+      "current_sha256": "c01aad5468e7971c9ca1f158a06b215c2ce5b334acceab72e33814baadb20a75",
+      "author_sha256": "aba412a828459afb8ef5587894e6fa70a0a6324d42cd061c475dce4e555541e2"
+    },
+    {
+      "anchor": "4BAD1662",
+      "decision": "hold",
+      "reason": "/184 الحكم المعرفي صحيح؛ نفي قالب عيني معط لكل فعليّة hinges /180، لا يثبت.",
+      "current_sha256": "9cd131cd0e44a9606fb39649b45f80770a3c03658569b38dd7f0bccb5898845c",
+      "author_sha256": "284311f53dec566dd0410db1574666e061d9d08a92da7e84b54fc6dda34edf46"
+    },
+    {
+      "anchor": "4A4093BB",
+      "decision": "hold",
+      "reason": "/185 اندراج المفيض في ت13* صحيح تصنيفيا، لا نفي المفيض من /180. الربط العقلي منفصل.",
+      "current_sha256": "0695865f4296da2b6138c73eaadb3ea9ae39d83c8460e7c9d80e9aecd8b75145",
+      "author_sha256": "0ebc4f75490e40d4373fb032f952629beccd2ae720cc1141208d4c534a3cc897"
+    },
+    {
+      "anchor": "2DE827AB",
+      "decision": "retain",
+      "reason": "/187 انتفاء مادة الحكم لا يبني معنى الإعطاء.",
+      "current_sha256": "2928d309a73d059e503cf8baf3cc9adeac46a7a1eda516d6e0bb45a929319acb",
+      "author_sha256": "28b9b5ee53d702f3a542ba6a0c903ab7e8c978f74cf0ffb4078f53316e473e49"
+    },
+    {
+      "anchor": "1FE13147",
+      "decision": "retain",
+      "reason": "/189 يعرض فرض خروج علّة منشأ الانطباق عن الحصر، لا يثبته.",
+      "current_sha256": "f9b1e9ca49713075304ad075e51a3d1209c57d0984a4cb18a53ca5f76011f7ed",
+      "author_sha256": "dd0bdb13263decffe401cc657001f2e56afcfca50f1a9394f7a5781df5755ad3"
+    },
+    {
+      "anchor": "1D2C2B9D",
+      "decision": "retain",
+      "reason": "/190 إثبات الإعطاء وسلبه قسمة، والجهات المذكورة بحسب محل الحكم. م14 المتنازع استيعاب أقسامه لا يعتمد له لوحده.",
+      "current_sha256": "4ebcfc4b76aadeeaf7e71e6ca4de80b4cd6372954cf907f82efca23d1304a70f",
+      "author_sha256": "94b33005da6fe951cd3ae6b8d320fb76bd43357f9cbe19919f553ca5eca495c8"
+    },
+    {
+      "anchor": "4291F011",
+      "decision": "hold",
+      "reason": "/191 تصنيف علّة أصل التحقق في ت5 صحيح، لكن نفيها من /180 محجوز.",
+      "current_sha256": "a46cfce5f25eaed6a70ed57cc68a104e3976eca7d349d9f24c67841380d616ff",
+      "author_sha256": "caf19e2493dc56ef8eb9060b30bac1b227ff3774c081f33bf0ca9903ba3276c7"
+    },
+    {
+      "anchor": "48758CD2",
+      "decision": "retain",
+      "reason": "/193 تمييز تخصيص رتبي وجهة إعطاء الفعلية؛ لا ينفي الاتصاف بهما معا.",
+      "current_sha256": "d34c9df73e8e3583190579a71885dc1b0abaf77bc3712329a36a036ea44012be",
+      "author_sha256": "7a54500791b581e00368f393f9da197044ec2f30a4d59c20043db033de9fde02"
+    },
+    {
+      "anchor": "60A82057",
+      "decision": "retain",
+      "reason": "/194 النسبة العقلية تحتاج طرفيها في وعائها ولا تثبت إيجادهما في الخارج؛ الربط المدعى عينا في ت5، لا نفيه.",
+      "current_sha256": "f409578d8c6bb301900e2b74f63226a791b9fe664d86b5e08098ab24a4fd1d5f",
+      "author_sha256": "c4e058a4fa63f7c5bdf132a624c97f58527c87c00d9d4887beb4c526d9632ca4"
+    },
+    {
+      "anchor": "2CED9175",
+      "decision": "retain",
+      "reason": "/195 للاستعداد الثابت موضوع من جهة قبوله، ثم إدراج إعطاء أصل الفعلية في ت5. لا يثبت دوام عين القابل.",
+      "current_sha256": "d7b68a2a2c1c7f513af23bb4b7af6b587fb81e1db39b71c6b9ca33a72abe6494",
+      "author_sha256": "9bb76b3e9c23dd6bab52147db2ddb9d4e9f8fbbae687981e694b0ef785733353"
+    },
+    {
+      "anchor": "30F205E7",
+      "decision": "hold",
+      "reason": "/196 الوجوب يعيّن موضوعا تاما، لكن الخلف المزعوم في الإعطاء من /183 غير ثابت.",
+      "current_sha256": "ca8bf9b5d0515b9b1641c2029fd169e43ce51f3a8a5b738ff25b6ec24c2ba803",
+      "author_sha256": "c89cfa5b8ae6da51c75ea427d2e3cc8f08aee36e395fcc47b98b07a6db20c602"
+    },
+    {
+      "anchor": "4FD944EF",
+      "decision": "hold",
+      "reason": "/197 تعريف الوجود الرابط العيني ت14* يتناول الهوية المزعومة لا النسبة الذهنية، ولا يبطل بنفس إدراجه في /180 المحجوز.",
+      "current_sha256": "2b5ceedcbc4f6d8ba9a47bb60efa835d7e7de0800b72f891d12d9fbda9881ba7",
+      "author_sha256": "ca871802117f3adb3d0cf6e2c3f24a9e25f9891ff08022868368672dcf5b6d8f"
+    },
+    {
+      "anchor": "5D3672BE",
+      "decision": "retain",
+      "reason": "/198 انتفاء موضوع الحكم ومحموله وجهته يرفع الحكم، لا مدلول الاسم.",
+      "current_sha256": "de4ff0d8fd655b1744bc5aa80b06dac7f1132f7f449a2c4a67af5edc450a0096",
+      "author_sha256": "70825bebf7235085a88ccbe0788ae7859f320ce56eedacb06ee477cee8b62216"
+    },
+    {
+      "anchor": "0CDCCEC6",
+      "decision": "retain",
+      "reason": "/199 تصنيف ما يدعي إعطاء منشأ الانطباق في علّة الوجود لا ينفيه؛ الشق الثاني تصحيح الحكم أو شرط التخصص لا يثبت م14 exhaustive beyond those given.",
+      "current_sha256": "adece021b5253d8c17f6daac613a21dd259371b71776a467865a5adae097abaa",
+      "author_sha256": "33d4c3e3e8ae02abb2537ab5da14363b85272a12db012d7541f90e29543861ea"
+    },
+    {
+      "anchor": "0DF53D0D",
+      "decision": "retain",
+      "reason": "/200 فرض خلف على سلب منشأ الصدق، لا يجعل نفي علّة الوجود مقدمة ثابتة.",
+      "current_sha256": "401ee19bd592e739a10f8e12ca756c65f77eb6a60140345cf831f8b571150683",
+      "author_sha256": "00e263779a426577a53fb486abae158f5d3b4154e9cbacf84b23e107ec235635"
+    },
+    {
+      "anchor": "1433DB44",
+      "decision": "retain",
+      "reason": "/201 فصل الإعطاء وسلبه من جهة المنشأ؛ م9 معيار الصدق.",
+      "current_sha256": "3ca1ab0d89e61bd552e4a002609ba210f2f94278cad11f68cf5307b37ea9200a",
+      "author_sha256": "7a4a8b467834123b49eb235e7551f00864e341a2cd6c534abadf184d53b087a2"
+    },
+    {
+      "anchor": "246F7461",
+      "decision": "hold",
+      "reason": "/202 يبنى على /188 نفي كل علة مطلقة؛ ثبوت منشأ الانطباق لا يثبت شاهدا عينا بلا علّة وجودية.",
+      "current_sha256": "23d8d43e9caef77fca1f40bff2d7fe4b5f058fb4a85c9e055dd6a0b73359add8",
+      "author_sha256": "4f5f9a5252b1b4dfd71c897f97b97ade77a0dbe5f5883112c9df1f4385d63151"
+    },
+    {
+      "anchor": "62D07B50",
+      "decision": "retain",
+      "reason": "/203 شاهد السلب الصادق يفرق تصحيح الحمل من إعطاء محمول الحكم؛ رد استلزام، لا نفي علة تحقق المنشأ نفسه.",
+      "current_sha256": "a8e347d9a5ca01798da8c808c0dbfe84c2fa5f38b5371664eb3025523e0326b8",
+      "author_sha256": "a3fff2ed2d2fe39c0f31f15c4f5956adaaf11099cda23822ce29df967f3584d1"
+    },
+    {
+      "anchor": "7317903D",
+      "decision": "retain",
+      "reason": "/204 تمييز الموجودين العدديا يمنع اتحاد عين تحققهم من نفس الجهة.",
+      "current_sha256": "f82255e8f3378375896709f25c7fe2e5bacf209c44f5a1f31d5349899c5868ce",
+      "author_sha256": "e6903ef44dbc6fa3acb87983265123c0c751a5e400cb4b94b5721e12eaece4e9"
+    },
+    {
+      "anchor": "6A056EBE",
+      "decision": "retain",
+      "reason": "/205 م27 على النسبة من جهة الربط العقلي فقط، لا كل ربط وجودي.",
+      "current_sha256": "bdbd6d85dac127fb2f34ef8cd90705b59a3ec2aa5eb03e680d68fe5ef8bacdac",
+      "author_sha256": "6240e2d0378c2c2948a30279a84d931edf5303622fb5599feb4ce15a46d98ca4"
+    },
+    {
+      "anchor": "6D764F27",
+      "decision": "retain",
+      "reason": "/206 شاهد ت7 اجتماع حمل الوجود وعدم ضرورة فرد؛ يلزم تثبيت شاهد Q34/24 نفسه.",
+      "current_sha256": "5db9eb8a8b6a0239c17ece1bcfc95f41af6b14eca5d340b17455697d17fc4506",
+      "author_sha256": "70ad2932897d2e78484abed38dfdf4c80ddc33c82ddcf9d46bb6189a57816267"
+    },
+    {
+      "anchor": "6EC78D17",
+      "decision": "retain",
+      "reason": "/207 لا حكم صدق من مجرد لفظ بلا مادة.",
+      "current_sha256": "3e60a90fbde2fd802597c0d194fcd2967abbd35b0e8aae1c941161c990db71f0",
+      "author_sha256": "225a85d7d7717b2fcd602aa97d520cc4bc0ecc5cf71ccb9912459a67c2559acb"
+    },
+    {
+      "anchor": "787CAA5B",
+      "decision": "hold",
+      "reason": "/208 يعتمد ثبوت مورد عيني مع نفي العلة من /202 على /188 المحجوز. لا يستنتج نفي الفعلية علة.",
+      "current_sha256": "c55095e6fe4f390e4c50cb5140f228a766f76bf3c4a37756841ada6d736c08fc",
+      "author_sha256": "d237aa674f9c7caab94e0f6cbdddc089713f438c7d0370ef1172afb1dd83a9d3"
+    },
+    {
+      "anchor": "60AD14D8",
+      "decision": "retain",
+      "reason": "/209 فرض كل وجود شائع يستلزم الوجوب لنفس الموضوع، يضبط الاستلزام موضع الرد.",
+      "current_sha256": "6770dc92346066f9cf463802bb724ba61b6506ad7d4182d8392f4c9715ba4c18",
+      "author_sha256": "e3233663fb59095b260a94a615d8d4172ec3cf7c3dd20992c2e571e329c728c6"
+    },
+    {
+      "anchor": "6B0593E8",
+      "decision": "retain",
+      "reason": "/210 ضرورة وجود الفرد في جميع الموارد أو سلبها, والوجوب/العينية/التعلق قد تعرض على نفس الموضوع.",
+      "current_sha256": "74b4ae6090d10eee4abfdc6a11b9466bb4fe8929934b1c0a79277709dfa26823",
+      "author_sha256": "93bea30118db3122d95f0f88801e6e80486ea33a685197f1ea1b5ddecd1f912d"
+    },
+    {
+      "anchor": "50082BA2",
+      "decision": "retain",
+      "reason": "/211 شاهد اختلاف أفراد المتحقق بين الموارد يثبت حمل الوجود دون ضرورة الفرد؛ Q34/24 no necessary individual, لا ينفي وجوب الذات في كل المذاهب.",
+      "current_sha256": "7d0cdf69891011738b00899b08921d0b0e07ab43688ff935623937b46c555258",
+      "author_sha256": "aaa90a4a13e957c4705092ee52416f5e9734469ecd3d6cb655f92360e6e22395"
+    },
+    {
+      "anchor": "647EC588",
+      "decision": "retain",
+      "reason": "/212 شاهد الفرد الذي يصدق عليه الوجود في مورد ويغيب في آخر يرد الضرورة من مجرد الفعليّة.",
+      "current_sha256": "b87d754a0dc06d61c7ca518ffa8d6640527f092de38ce5a7c7f8db89428a8cde",
+      "author_sha256": "3321ebca2d85ff7e49d3e8945c5ad3ee7e53d97c719a08d7be63d097aeeba1f7"
+    },
+    {
+      "anchor": "6E6CF0E2",
+      "decision": "retain",
+      "reason": "/213 عينية الوجوب للذات لا تستلزم من حمل موجود عليها؛ الشاهد /211 يرد النقل من الحمل إلى الضرورة.",
+      "current_sha256": "357fa668abd6faf057578e89f17ebd87f6e6cf84b8cf67cff95dde5d73f76201",
+      "author_sha256": "b310767d1a67fd73e7ec0dcf6b5201799b19ef4bd411505b10163baa76f8cd03"
+    },
+    {
+      "anchor": "6461FF51",
+      "decision": "hold",
+      "reason": "/214 الجزء الوجوبي يعتمد /183 held؛ نفي استلزام الوجوب من محض الفعليّة صحيح منفصلا.",
+      "current_sha256": "571d542b0ea528a5c20c8a195d8640deb48e1fdc0b6b9cc9745e9cc456df70b8",
+      "author_sha256": "daa39421261c4b4c7eae112e2af1b81fa3f43bc5534e6c1bb122eb68765a486d"
+    },
+    {
+      "anchor": "1E8CB1F3",
+      "decision": "retain",
+      "reason": "/215 لفظ الوجوب دون مادة لا ينعقد به حكم.",
+      "current_sha256": "6d8c1a6fb6766e6155ee9339e35ce00a5d2cdf9b08fdf64a77de23e38f5d7d44",
+      "author_sha256": "7c5f49fa5dcc471394841d9574806108e6ffb8399988b1294e680631989b187e"
+    },
+    {
+      "anchor": "34363476",
+      "decision": "retain",
+      "reason": "/217 فرض الخلف في خروج الوجود الرابط عن حصر العلل.",
+      "current_sha256": "24aaec59f1eab7378c4d397b927060385c747a2c17c5ae84d2a2ca3f25655b86",
+      "author_sha256": "02b17509efd004def7e87159f7c1e662f3f8e9a4b343986519a6bfd73c24611b"
+    },
+    {
+      "anchor": "1E876CC9",
+      "decision": "retain",
+      "reason": "/218 الإعطاء في الرابط أو سلبه قسمة؛ لا يثبت بذلك أن جميع أنحاء العلاقة العينية عقلية.",
+      "current_sha256": "03790728af5596ceaa5aa9d739d55dfcf2a571dae61b92b0bdceb7822a751dda",
+      "author_sha256": "c6748ab8f4e0e9f0d3a3071da74ce4a6abc6f5e8261ad97255bfff86e4c0b8a9"
+    },
+    {
+      "anchor": "4C650D4C",
+      "decision": "hold",
+      "reason": "/219 إدراجه في ت5 صحيح، لكن نفي الإعطاء من /180 خطأ quantifier.",
+      "current_sha256": "9677d1b447f0326660394eda58f5aff65e6ac6bef95f8d4f9072a25378183291",
+      "author_sha256": "33df6b6c67fbff5c11b9c2886b050c0248f0c76aeb5157028faf7221bec44bd7"
+    },
+    {
+      "anchor": "5BBBF1E0",
+      "decision": "retain",
+      "reason": "/220 النسبة العقلية تستوفي طرفيها في الربط لا تحقق مصداقيهما.",
+      "current_sha256": "1cde2760a99c1482f9f0849839e066052cc97cce4dd255e700ff1887455106e9",
+      "author_sha256": "7e2115203238804be8cec6d8e9413e8df78cde926a33a67390fb477d569932c8"
+    },
+    {
+      "anchor": "543B1356",
+      "decision": "retain",
+      "reason": "/221 تصور الربط لا يستلزم تحقق مصداقه.",
+      "current_sha256": "81810199f8db04ba5711fb321a4772ab8c36c9a098dbb044e0539f6d6c39ba25",
+      "author_sha256": "7c48182b602b7130428c2c9f0c0edf20966f9d6fe14f618a9c0593f48f0cca81"
+    },
+    {
+      "anchor": "7961B8D5",
+      "decision": "hold",
+      "reason": "/222 الواجب المعطي في /183 held؛ لا يثبت نفيه من التعريف.",
+      "current_sha256": "1baee0cf87b3378caf18a42e0311af3c5e8ed6374a838675971cdce0d2cb52fe",
+      "author_sha256": "2c936385e02417c352a3824bb449d1f5725698a2bccc1144ca7cbda1a85f90e1"
+    },
+    {
+      "anchor": "34FCC77A",
+      "decision": "retain",
+      "reason": "/223 اللفظ لا يثبت ربطا.",
+      "current_sha256": "369025c2b1a6f0c85a069858bdae6db0a58ddfae1817d2210a32145b19c22095",
+      "author_sha256": "76509507be50d0af4b3925d7976908bd233f55448fae9b2bf67bc9129ee9456a"
+    },
+    {
+      "anchor": "607D7626",
+      "decision": "retain",
+      "reason": "/224 تصنيف الرابط العيني داخل العلة الوجودية؛ لا ينفيه. استيعاب بقية الأقسام مشروط بصحة م14.",
+      "current_sha256": "11b8241751ead9095de26422fc21383c0e1a90e875cf814919d7b0434c3a84b7",
+      "author_sha256": "78fe578b6ba86f8962073659935bebbc4dde16e6c5d8f07053672941601c0036"
+    },
+    {
+      "anchor": "217F29F2",
+      "decision": "retain",
+      "reason": "/225 فرض دخول الحمل الشائع للوجود في حد ماهوي.",
+      "current_sha256": "c1a07784ae9bea20ca142dbda2ec39b53faf0ccd7d842e8c4dcc94b067631445",
+      "author_sha256": "917b17fe1adc3a017c3859c68ff948a03c62f32c817ad7e44734663ea1da76fc"
+    },
+    {
+      "anchor": "2678FDBC",
+      "decision": "retain",
+      "reason": "/226 إثبات الدخول أو سلبه، وبيان جهة تعريف الماهية/الحمل.",
+      "current_sha256": "786b8848df274b8d89e4afa9907821587c8afc90d6838f243dbea767ca9f64f5",
+      "author_sha256": "b9b4db32f5416121f00c81d4d896f0c39ae334878237f74d04a57ea1c292dfc4"
+    },
+    {
+      "anchor": "0AAAE074",
+      "decision": "retain",
+      "reason": "/227 Q19/16 خروج نفس الانطباق من جنس وفصل الماهية.",
+      "current_sha256": "d34ed8403d5a81e7bbe467ff1ae3bd43e0ebac3ea62417984c77311cf704d03e",
+      "author_sha256": "e4f01337a6f57d78a024770087d65b7e4cf68c548da26441a1a503e147b95080"
+    },
+    {
+      "anchor": "58717CBC",
+      "decision": "retain",
+      "reason": "/228 ذاتيات الماهية أيضا لا تتضمن نفس الانطباق المتغير بحسب Q19/16.",
+      "current_sha256": "f6cb880cbadade733ebdf3547f9b4cbe0ae1a66d69476e239778aa54dc0de7b7",
+      "author_sha256": "a811164e687fdc7a8064e7997982fd02269fbf4d49bab6d64e8a854cc0938ede"
+    },
+    {
+      "anchor": "14CB13CA",
+      "decision": "retain",
+      "reason": "/229 الرسم اللفظي لا يحكم بلا معنى محدد.",
+      "current_sha256": "e153e8db7dba6902ba5cbe58ed2aae6b39e2e82a2f5ccba096f01c38d7da24c6",
+      "author_sha256": "a87f7defb6cde1fa5fbb822d2863a569af46ba2471a7c1c6870bb43abe32aff4"
+    },
+    {
+      "anchor": "4DC2D78A",
+      "decision": "retain",
+      "reason": "/230 ت0 يحدد الحمل الوجودي على المتحقق Q19/5.",
+      "current_sha256": "0da95b925e0bb5f4d00df398fc220a516176673f9039ed2808a5885a71b8f7bf",
+      "author_sha256": "9dab251c513f704fd1f10ef8b5012400f39cb11e3b1a46810462643c9158fc73"
+    },
+    {
+      "anchor": "46D3BAF3",
+      "decision": "retain",
+      "reason": "/231 الاصطلاح على جهة الحمل لا يجعلها جنسا أو فصلا، Q19/16.",
+      "current_sha256": "e10d74d6f1f719c4b6545c0f96bd03cae9b81cac699184909c33fbb8fac75ec6",
+      "author_sha256": "4bfa1531191b4e35df4e6e0798b6469c2b6c9f717c5cd19cad2f967f8c17145f"
+    },
+    {
+      "anchor": "43B7D2BF",
+      "decision": "retain",
+      "reason": "/232 مجرد لفظ مع رفع مادة الحكم.",
+      "current_sha256": "73104b1611725a075dafd33303b1e1c6bd54eb2b889cdf7162be36d66e6208c3",
+      "author_sha256": "78e39a25097e861a7117210f282491b86f5269c00a1700305ff0507c78cff2c5"
+    },
+    {
+      "anchor": "7E1CB463",
+      "decision": "retain",
+      "reason": "/233 نتيجة حد الجهة لا حد الماهية، /230 و227.",
+      "current_sha256": "d83c02b52f3cb8b88c579269cd280a6b6d8c7436c98614b937a788cfe2e1d106",
+      "author_sha256": "01a6437a4bc63be48713c837e2a77c4fe2895a7d0d51a74aa000c72ad1b32686"
+    },
+    {
+      "anchor": "2E41335A",
+      "decision": "retain",
+      "reason": "/234 فرض المصادرة بأن نفي العلة داخل تعريف ت0، لا يدعي وقوعها.",
+      "current_sha256": "4b7fbd395552965e4c0d0b98c752fdb998f6d1b5f01a737b4cb015da8cee7123",
+      "author_sha256": "229709d5732fa4ba9698ff15fa6e4051d3ec1b709d86c3cf826702ab722f8de1"
+    },
+    {
+      "anchor": "165BC111",
+      "decision": "retain",
+      "reason": "/235 دخول نفي العلة في مادة التعريف أو سلبه.",
+      "current_sha256": "a7832138ea7f048f3128432f1900b0d6cb8dadd7ca636e3f3464769023c67ca2",
+      "author_sha256": "759ccbe9b11dc229042089c6e6cd7c6d9d5bf6d36aa176437c5d8af02597c60a"
+    },
+    {
+      "anchor": "590A5396",
+      "decision": "retain",
+      "reason": "/236 مغايرة تعريف ت0 للحد الماهوي ثبتت /233.",
+      "current_sha256": "4b786ff510ceb4e96830a1c40950f38d286d1e5d2a8896d64534b3b47f06019d",
+      "author_sha256": "4c878f54c99f4bf1dc15eb99a68060b9eff7240c255dfa9163fd107df13e4536"
+    },
+    {
+      "anchor": "7C3573FC",
+      "decision": "retain",
+      "reason": "/237 جهة الانطباق هي ت0، لا نفي العلة.",
+      "current_sha256": "62361752016091eb4f21ffd1bf229270257f1c4f30fa157b0db52f81d95a50a9",
+      "author_sha256": "b004dc945c61c42d8b4099e16ed934fc863df1c2bbefdcfbb606e0dc3467d26e"
+    },
+    {
+      "anchor": "4E569A54",
+      "decision": "retain",
+      "reason": "/239 المتعين موضوعا ومحمولا لا يعود لفظا بلا حكم؛ source /238 exact pending.",
+      "current_sha256": "c0fbbab7ef3e31e504fdb9591a7d67a9db1144473287190ef2ad4f14b15df879",
+      "author_sha256": "7689bdfee71d433e83ebe487db6b5f43f9f8348ad46f507908539f5057e9d04a"
+    },
+    {
+      "anchor": "6B6B5863",
+      "decision": "hold",
+      "reason": "/240 يعتمد /180 في نفي العلة، الفرض يفيد نفي إعطاء المعطي نفسه، لا كل علة مختلفة. لا يقبل خاتمة مطلقة.",
+      "current_sha256": "8a1e6c433634a94198f7e735c5178cd54514a5c382373db2d48bb9a89a36aa74",
+      "author_sha256": "a854e4bbd7de4029797140b81973022d3e4504620ba64224929552cd95d9989e"
+    },
+    {
+      "anchor": "5311F1F0",
+      "decision": "retain",
+      "reason": "/242 فرض محدد الإخراج بأن المعدوم موضوع قائم به نفس الفعل؛ لا يحصر كل إيجاد.",
+      "current_sha256": "f86ed819b7192ac8f5b41c810b96921cfe18f40233693229d6fffcafa3bf4689",
+      "author_sha256": "799e49185c57d771c9f03fd3bb8e06759a2220578a71e09bf3d779c617029cbb"
+    },
+    {
+      "anchor": "727B7447",
+      "decision": "retain",
+      "reason": "/243 موضوع الإخراج نفسه من حيث القيام إما ثابت أو مسلوب. لا تستوعب القسمة مجرد سبق عدم المعلول وصدور فعله عن مغاير، لذلك لا تستخدم لنفي العلة كلها.",
+      "current_sha256": "8b9b1327eb9dc4b997c9c60c228660a41d7b685bcf9fe0fb2492da049aa77c65",
+      "author_sha256": "5497f2e5d8d7cb3fc81f2f881e72200a699a3803df2479fde20460ba50e1890d"
+    },
+    {
+      "anchor": "0528BDCF",
+      "decision": "retain",
+      "reason": "/244 العدم المحض لا يكون موضوع فعل قائم به في عين جهة عدمه؛ صحيح.",
+      "current_sha256": "de840300314d70cce9028386df04beaf0260c01c5611fe8955bc6c1135c6e529",
+      "author_sha256": "e895be61c54ad6202182579bf1b2762c4d4084f175ced8625f529bf60343dcc3"
+    },
+    {
+      "anchor": "070664FA",
+      "decision": "retain",
+      "reason": "/245 منشأ صدق الوجود هو تحقق الموضوع من جهة حمله، لا سببيته.",
+      "current_sha256": "3a843357584197ed05db71dcbb3117a4f63b5accf3a8aed0753565dae6e3168a",
+      "author_sha256": "977c50460315f0b00fd5b9427180a72b2c6f2d4f9996e95646ba707878ec5f3d"
+    },
+    {
+      "anchor": "1B5C75D5",
+      "decision": "retain",
+      "reason": "/246 الانتقال من عدم فعل ظهور مخصوص إلى حصوله يتبع علّته المعرفية.",
+      "current_sha256": "0aa47ce044a59a626dc65eb2c95e3f306e999542548e79ab5154b3951be38d4c",
+      "author_sha256": "c2849decde29a360a65f8a56b4735576c1bb5c92555a6a42c5eea239b71a0497"
+    },
+    {
+      "anchor": "452129E5",
+      "decision": "retain",
+      "reason": "/247 رفع مادة الإخراج يرفع الحكم.",
+      "current_sha256": "3e04c90a1d5e2303dcbefad69693c7ec99b7392e3b3b9539aea3c567976505fb",
+      "author_sha256": "7d29c6693fc82eb5e838444df023972b2d930f2375763be1ddcf96744e5d8a9c"
+    },
+    {
+      "anchor": "245114E7",
+      "decision": "retain",
+      "reason": "/248 الرد موضعه ادعاء أن ت0 يتضمن انتقال نفس المعدوم المحض بكونه موضوع الفعل. لا ينفي كل إيجاد مسبوق بالعدم.",
+      "current_sha256": "e29b5df63c7ea6875f91b14d0e9bdb653313b8c167303687bce1f1c486edb872",
+      "author_sha256": "3bf2c065f4ee92cdd210cb41828e438914d8a098a5388658861d33419eaf4099"
+    },
+    {
+      "anchor": "5569C65A",
+      "decision": "retain",
+      "reason": "/277 فرض وجود محفوظ قبل ظهور مخصوص.",
+      "current_sha256": "774b964082e82991324f7ce7cc3896cb84be910c9fc972ebf8d2b09cbd8b33e7",
+      "author_sha256": "bd053d8fe205740bb1757a60e0fddf6f46d5e7cdad4711c27d9c40b6e507dc2a"
+    },
+    {
+      "anchor": "55EB559E",
+      "decision": "retain",
+      "reason": "/278 فصل سلب فعل الظهور من سلب تحقق المحكي ومن جهة التعيّن؛ لا يثبت جهة قوام المحكي.",
+      "current_sha256": "1bfe1feda2beba57bca651de7798154af37e6d2494fcc44e693547dd1a924cee",
+      "author_sha256": "0f036c7123a754eed74c26fbca6018670bf5ad29e1ae6104c0a803eb8e154135"
+    },
+    {
+      "anchor": "40406FF5",
+      "decision": "retain",
+      "reason": "/279 سلب ظهور مخصوص لا يسلب مباشرة تحقق المحكي المفروض.",
+      "current_sha256": "0e3b2f9a214f682aa4738cbdbd706112e48d60889890afa3711ac6779738dd79",
+      "author_sha256": "13fc48ca93573ce79228b89c370fb3568d193195adfa9d4e53cf1a08a15a02cd"
+    },
+    {
+      "anchor": "0313D084",
+      "decision": "retain",
+      "reason": "/280 سلب تحقق المحكي يناقض ثبوته من عين الجهة بحسب /277.",
+      "current_sha256": "ce37815ee7014a85b3563215b7d79ca594917edc6c8e83f4d840bbfb48c6dbd7",
+      "author_sha256": "fbde613bd1012628816558697fba3df77b44ea45bb4af6c44dc10a5e77c4a77a"
+    },
+    {
+      "anchor": "2A330882",
+      "decision": "retain",
+      "reason": "/281 حفظ عين الموجود مع سلب عين هويته تناقض؛ تعين فعل الظهور جهة أخرى.",
+      "current_sha256": "7783d6c09ebb1be47bf35e1e63f697ea75130ccad034ff8624291cd367824364",
+      "author_sha256": "82870a1d9a4c229d8af5da371ac7da89e1d78684303c769d2566777e04ca1371"
+    },
+    {
+      "anchor": "02DA31AF",
+      "decision": "retain",
+      "reason": "/282 سبق الطرفين في وعاء الربط العقلي؛ لا ينقل إلى الوجود الرابط.",
+      "current_sha256": "faea06610e6a782c072144719da8232dfa516efda36c4648dd9e8252f6aed6ab",
+      "author_sha256": "b3ce6dc7c70116e0fb3e42f5d02375570af9f0dd8e5ff6be2ed8f69ca648f94e"
+    },
+    {
+      "anchor": "07B0B183",
+      "decision": "retain",
+      "reason": "/283 انتفاء مادة القضية.",
+      "current_sha256": "c4e7eef0b7bc20a234c0564d477acf52ce9c149a26a7cad40448cd391500a8a0",
+      "author_sha256": "0b7320f6192d23151a6b64b2ae1f55c66055616a358afd562be346add699c7eb"
+    },
+    {
+      "anchor": "2096A524",
+      "decision": "retain",
+      "reason": "/284 Q10/42 الإحالة محفوظة مع فقد تقرير مخصوص، يرد توقف المحكي على فعل أخذه. لا يثبت كل مجهول في الخارج.",
+      "current_sha256": "f218b4ffc20b8259cfc9e2b6dbecae3a474abcb9d53a572cb0d6ed71e955474a",
+      "author_sha256": "0da007348ba114f8c17567bf07f9db39d007fcf38cb786345368b95c1d7a8a44"
+    },
+    {
+      "anchor": "4E4A298A",
+      "decision": "retain",
+      "reason": "/285 فرض الهوية في نفس الجهة بين فعل الظهور ومتعلقه.",
+      "current_sha256": "9281d5efc10406b192e85f699555e2157f0985fe4e52e307169ced8124e445d3",
+      "author_sha256": "fd3945c9d0f80fb871f5fa09aa831162f945691b779b4e2bf49f8be21c9658e0"
+    },
+    {
+      "anchor": "0E286B11",
+      "decision": "retain",
+      "reason": "/286 الحصر عينية في جهة الوجود أو عدمها.",
+      "current_sha256": "8689b02ae92afb25e6004b99ab96f8e873d3d8811aa08db0b53e5a90369e4678",
+      "author_sha256": "af9e31c420305234ad95a89698786a8954e0370ad2411cbd4582689c29f5a0ea"
+    },
+    {
+      "anchor": "3FA01164",
+      "decision": "retain",
+      "reason": "/287 فعل الظهور يقع في الإدراك، م11.",
+      "current_sha256": "ccb5347f5dc69682a5e503cdb7b5cfa703a04973ab8fb79e557d81577ac2300c",
+      "author_sha256": "368dc7664e1b2bb0ec5366ad5bd9e642c92e915a216485400132c24c614ef6e5"
+    },
+    {
+      "anchor": "7AC7F53A",
+      "decision": "retain",
+      "reason": "/288 تحقق مفهوم ممتنع مع امتناع تحقق محكيه ينقض تطابق فعل الظهور وتحقيق المحكي. W16/56 exact.",
+      "current_sha256": "61ec3499fe386a838516279499904c6b6cc8e87402b235066dee81a499183095",
+      "author_sha256": "6307ea33ab0e2924e97b537f692d75dffc8e1e67ef449275a237ea7a60f3e823"
+    },
+    {
+      "anchor": "6417B258",
+      "decision": "retain",
+      "reason": "/289 صدق الحكم بالإحالة يعتمد ثبوتها لا نفس التقرير؛ فصل فعل الحكم ومتعلقه.",
+      "current_sha256": "51d169dd427b15132c3d534dd92ade580b8543723a338e901f927d739328ceee",
+      "author_sha256": "dd66650ed9d05e92d0b6153b38e9ad8d8ebed280fc2cfa0510e64cbbdbde1746"
+    },
+    {
+      "anchor": "7C21D8F8",
+      "decision": "retain",
+      "reason": "/290 لفظ العينية بلا مادة لا ينعقد به حكم.",
+      "current_sha256": "b479d402d1c3f348854bacf7d96b4125382bc255831a01f82ac39ee8012233d1",
+      "author_sha256": "c60579d6b56252065f6b8cfed7df513d168ee02793850bf62be9fc9894897d5c"
+    },
+    {
+      "anchor": "398D9DBA",
+      "decision": "retain",
+      "reason": "/291 يبطل اتحاد كل ظهور وتحقيق محكيه بشاهد ممتنع.",
+      "current_sha256": "13655b9463fc2a2f20bb9383e18f7b1237b833bccc9cb0f241510249d7893729",
+      "author_sha256": "3d7ebae3c6d8f3460d058ea5db3cc6b3f3a94eecc871d744b97e3b6899fabed6"
+    },
+    {
+      "anchor": "78AACD79",
+      "decision": "retain",
+      "reason": "/300 فرض مخصص آخر للتكثر، لا يثبته.",
+      "current_sha256": "0c1f7666dfbc01662bb07f980cd708ce9e3d208f5f5df2e041dba81416c0a26a",
+      "author_sha256": "4af3fdc539c6140b36fee1d84c2d18818155ff1d2fcebe0363c8c52011293cd8"
+    },
+    {
+      "anchor": "4B998E32",
+      "decision": "retain",
+      "reason": "/301 المخصص عين جهة التعيّن أو مغاير، والجهات المذكورة بحث تصنيفي لا حصر مستوفى تلقائيا.",
+      "current_sha256": "2181280bf51e2103a2aea938295770220ae72abf2e8ea125ce2341b966759da5",
+      "author_sha256": "f26c1b0a72abfe2a5140168bb115d16709def57b60b62a3024ffd71b089f529d"
+    },
+    {
+      "anchor": "5CF0FC17",
+      "decision": "retain",
+      "reason": "/302 تغاير عددي يمنع عين التحقق واحدا من جهة التمييز، لا ينفي جهة مشتركة أخرى.",
+      "current_sha256": "2bc830ab26ddfe7684a48582ebf0228eca6f7f5ab6a305cb3e37424aabee7231",
+      "author_sha256": "b066df8191547186e907af82a771f269b8d182fafcf51821b2f8b0ea9c13cc25"
+    },
+    {
+      "anchor": "2403D5B9",
+      "decision": "hold",
+      "reason": "/303 إدراج إعطاء أصل الفعلية في ت5 صحيح، لكن النفي من /180 held. وجود التغاير نفسه لا ينفي علته المغايرة.",
+      "current_sha256": "a9a3ed67bdc1668adbcbcfd0e4e2a5adaace6d2e0808920232a156809c4b5ff4",
+      "author_sha256": "5a5dd2ecfb1843fa402f70c1ef490a9e38bc797b63b1c5f9eed2b81ff84de8c8"
+    },
+    {
+      "anchor": "422AEC1B",
+      "decision": "hold",
+      "reason": "/304 انتزاع الماهية المفهومية من آحاد يقتضي وجودها جهة الأخذ، أما كون ماهية عينية مقومة لعين الآحاد فلا يساوي كون المفهوم المنتزع علّة. لا يستخرج دور من ذلك الوصف فقط.",
+      "current_sha256": "3760c37ef74ef460eb3c137952c9ac55f7848fee859c456c6bc122cafb335576",
+      "author_sha256": "315ee65fa0df06a8a37e9f386ca9442834560fe2f122e1b6f1f4bcb2781c5e34"
+    },
+    {
+      "anchor": "03B08FBE",
+      "decision": "retain",
+      "reason": "/305 الربط العقلي لا يوجد طرفيه عينيا؛ لا يتناول الرابطة الوجودية.",
+      "current_sha256": "cf3542a1d1d2449d21a1e1c4e8dbe5764b68729f78b4fdc812a5edc02e08bb5b",
+      "author_sha256": "12a66df0d270cb959a113bd8668e11b11d82b0ae2b22f3f20579b8c8141a8c49"
+    },
+    {
+      "anchor": "27872DE3",
+      "decision": "retain",
+      "reason": "/306 وحدة مفهوم موجود لا توحد مصاديقه عدديا. لا يستلزم أن المفهوم المشترك مخصص عيني.",
+      "current_sha256": "985b11a239f7891d04cfcd0797ad81c7a7f488948f32518cbea46ca78c80b8d0",
+      "author_sha256": "c66282fb5144a75e6a874042184324f9e6c5712dcd5c829093cf4860dc895e4c"
+    },
+    {
+      "anchor": "07F82A58",
+      "decision": "hold",
+      "reason": "/307 نفي المعطي الواجب يعتمد /183 held؛ ذات التمايز لا تسلب المغاير في القوام.",
+      "current_sha256": "66dd11aa91d1739f9384d3c93fd49d76e09ea93eee67ad53c82a318576c219ab",
+      "author_sha256": "47d98ebcca2ff0657ab4cd21a310cd5dc89f62d195ba5afaea50c7f1ea8b5314"
+    },
+    {
+      "anchor": "567D3361",
+      "decision": "retain",
+      "reason": "/308 لفظ المخصص بدون مادة لا يعين الحكم.",
+      "current_sha256": "7af5fe814d2852319e0b3b2834877398bcaefd3c1d87d4da28fdd9d30fd891ac",
+      "author_sha256": "67ba2076b5fa45efa1afd91428e30d2bffe44ee0f4115d482d6b3c2dd16d4f0f"
+    },
+    {
+      "anchor": "1C290009",
+      "decision": "hold",
+      "reason": "/309 نفي علّة التكثر ومفيضه مطلقا لا يستفاد من التصنيف ولا مغايرة مفهوم الربط، ولا نفس التعيّن. /303,304,307 held. preserve categorical original.",
+      "current_sha256": "4b53c060a0f23d80f2880b13627dafd7416e95331af829717b26d6a41d6d8245",
+      "author_sha256": "c71ee8173975094f7df55d551536e790553ab125f146989d9c1764325f41ddba"
+    },
+    {
+      "anchor": "6BF30D0B",
+      "decision": "retain",
+      "reason": "/310 يضبط فرض أن سلب علة مخصوصة يرفع مناط التعيّن، لا يدعي ثبوت ذلك النفي.",
+      "current_sha256": "049b7e5103241c0cd1966ca17b4e54d4cac1cc1754a8080761240efffa3b506f",
+      "author_sha256": "551d463bd30e9c9135329db4cac71d28a07da0001607beb964f27caf417e551b"
+    },
+    {
+      "anchor": "66484C8A",
+      "decision": "retain",
+      "reason": "/311 الصدفة بحسب سلب المنشأ أو العلة أو رابط النظام أو الوجوب؛ لا تدعي القسمة أن كل تفسير الصدفة يندرج فيها بلا مادة. محل النفي في فرضنا.",
+      "current_sha256": "c311416eee7591d3e05dccf7acb8461898379d441dd1c6b1fa138bc76f0f1559",
+      "author_sha256": "1b972207cf57dd2f8166cfa638360963557e934ccc3b9b6f31c92e5801df00d1"
+    },
+    {
+      "anchor": "7EAD398C",
+      "decision": "hold",
+      "reason": "/312 يعتمد /202 و208 لإثبات مورد فعلي بلا علّة، وهما held /188. صدق الانطباق لا يستلزم بذاته نفي قوامه.",
+      "current_sha256": "8143fa2a1a068b9685ce959da2a06af5e1a3ee1312ea409a1500dbc3156000a4",
+      "author_sha256": "3c39b9dc52e45f8226483a4bec7a337915f541f22fdbe9de66b66072419f7de4"
+    },
+    {
+      "anchor": "5685B3E2",
+      "decision": "hold",
+      "reason": "/313 صرّح بأن نفي العلة ثبت /188، غير متحقق. لا يثبت سقوط مناط الصدق من مجرد اسم الصدفة لكن لا يثبت الأصل الكلي.",
+      "current_sha256": "dba8ccac8b98feb701da9da4e97079352b80cd803711135562c7cafef7f4a7e6",
+      "author_sha256": "bffcbf70107c937d57ea7052e6a44bb804df8594bfad62faa2ab5515267e9cb6"
+    },
+    {
+      "anchor": "6252C109",
+      "decision": "retain",
+      "reason": "/314 شاهد افتراضي يحفظ تمايز فردين ونسبة التغاير مع فرض سلب الإعطاء؛ يرد لزوم الوحدة/انعدام كل ربط على مستوى الفرض. لا يثبت noncausal reality.",
+      "current_sha256": "07ee8358d2322336bec0bcff12cde6074a51eed5c97fb1808a76cfd453139d46",
+      "author_sha256": "bd53e5f293ea41c5871eb6da6552f0a56507a71fd1ebe7699fe50fa52f32141e"
+    },
+    {
+      "anchor": "1BC4719B",
+      "decision": "retain",
+      "reason": "/315 شاهد /211 تحقق فرد مع انتفاء ضرورة وجوده في جميع الموارد؛ لا يثبت انتفاء كل واجب.",
+      "current_sha256": "463568d9a72852c20fbffcf85fa22a37078631eb213d3ed4d725547dda3ee57a",
+      "author_sha256": "5bab66438526d4d33dabe6aa09cacdd8674c787142c84674d4527cfee6cb8b6f"
+    },
+    {
+      "anchor": "5A46FA09",
+      "decision": "retain",
+      "reason": "/316 لفظ الصدفة دون مادة الحكم لا ينتج الحكم.",
+      "current_sha256": "7ec28049046200830c764afa2e2b1dfe307f8bac396c63bba78a0e5eb3f5da64",
+      "author_sha256": "90e5a7e8b5df61a9f50767e0da601db9196ead3c2fbd620758b536bc1aaa81db"
+    },
+    {
+      "anchor": "6FF303FB",
+      "decision": "hold",
+      "reason": "/317 يعتمد /312 الذي يثبت قضية واقعية محجوزة. النموذج /314 يصلح فقط لنفي استلزام السلب انعدام كل رابط؛ لا يثبت تنزه الواقع فعلا عن الصدفة.",
+      "current_sha256": "8e22c7b9613de648b34ac2f3b4c4cb526fab85425322018bea96accb3476d240",
+      "author_sha256": "2a14bcafaf3e2884c6c807e1b893ae0fbed25ecb28c5981764c5a4a6115898bb"
+    },
+    {
+      "anchor": "0C2D0794",
+      "decision": "retain",
+      "reason": "/318 فرض الخلف علاقة نفي العلة بوحدة الوجود.",
+      "current_sha256": "e21bda974643da24bf659b8ea89b7db8b2111a4cdae11962e3363e67878f2391",
+      "author_sha256": "e46299923ce462b5e22cea8d605841f55dcd30e418766f73814b93ea9ceaae59"
+    },
+    {
+      "anchor": "368861FA",
+      "decision": "retain",
+      "reason": "/319 إثبات الوحدة العددية في عين محل الكثرة أو عدمه؛ وحدة المفهوم جهة أخرى.",
+      "current_sha256": "6416252a32e0d0d01ca3071c50b57c9bc59649e6a282abe50f0ea7611e992048",
+      "author_sha256": "9f323d3c77ef662939fc9923aa486c2e3e8da3759329704b640e44a6809cf9e7"
+    },
+    {
+      "anchor": "292389EA",
+      "decision": "retain",
+      "reason": "/320 تواطؤ مفهوم موجود لا يستلزم وحدة مصداقاته عدديا.",
+      "current_sha256": "904e398e6be0e26f8b6da5599de9bfee47369a9eb7d4da9baa75c3f348f51df1",
+      "author_sha256": "3de1147cd80bd7cd0f51fd4d610a47fd1145cf12da1709b32ed9e1b7a50845ea"
+    },
+    {
+      "anchor": "536EA488",
+      "decision": "retain",
+      "reason": "/321 نموذج متغايرين مع فرض عدم علاقة الإعطاء، لا يقتضي اتحاد عينهما. شاهد منطقي على نفي الملازمة لا دليل وقوع عالم بلا علة.",
+      "current_sha256": "19f6a046c673e696592f183a9034595f6c9dbb2c64ee23b1fa69e59e09d8833d",
+      "author_sha256": "15a8ddfd916f815b3a9244fc32cc1823568b8b093a5f6b0a6f19e8fb27decce6"
+    },
+    {
+      "anchor": "56AADD08",
+      "decision": "retain",
+      "reason": "/322 سلب التعيّن العددي من المتغايرين من جهة تغايرهما يتناقض مع أصل الفرض.",
+      "current_sha256": "fdf45445f82a8c70acdd17b9d66901711ca4622f64a12bdccd2e21a671748fa4",
+      "author_sha256": "29372bcdbc823978f92efa6c54805973e90e1649cfc24745dd7a17974d01487f"
+    },
+    {
+      "anchor": "73EE5DC2",
+      "decision": "retain",
+      "reason": "/323 عدم انعقاد حكم من اللفظ وحده.",
+      "current_sha256": "e587bcba4c85b554342021924561739c16462f5c151fd86b4fdb03fd76475e91",
+      "author_sha256": "0d541da0c9fe8199f311cd89c72abf3715014af4ad4072ac928c89d28a9c22b1"
+    },
+    {
+      "anchor": "1A8FE439",
+      "decision": "retain",
+      "reason": "/324 محصور في نفي الاستلزام من نفي العلة إلى الوحدة، ويتم بنموذج فردين متميزين وعلاقة الإعطاء الفارغة، لا دعوى صدق الحال خارجيا.",
+      "current_sha256": "ae9773d9cf1f4fe1922868fcc3ce069481a624c75e8844f7b4dc3266bede741d",
+      "author_sha256": "b736481a67be1ceeb0cc4df0f0761b92eddd11485e25ce014ee2f7696febf5b2"
+    }
+  ],
+  "gate": "first scientific pass; no published closure, no rebuilding protected signals; maintain actual original claims where holds"
+}
