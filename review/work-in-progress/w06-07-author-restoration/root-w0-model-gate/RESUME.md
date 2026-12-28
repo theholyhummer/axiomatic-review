@@ -1,0 +1,1 @@
+Root W0 model gate independently verified exact: 15/15 Farras, 15/15 AraBERT, all ordered anchor/version/text-SHA exact, all untruncated. Input SHA256 f587433fb3bdd667b1e299fc4920c3db40aafda017c7ae0678f660d762dd33d1. These files are byte-exact original root artifacts. No claim of full W0 semantic closure.
