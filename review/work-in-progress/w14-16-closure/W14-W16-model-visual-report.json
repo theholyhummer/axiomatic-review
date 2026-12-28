@@ -1,0 +1,269 @@
+{
+  "candidate_sha256": "e4ecd00f8ad3c114e207602d32cfcb3deed597df35313635139993db71592fad",
+  "source_sha256": "29124d2e0ebabaea71fb4227beb1d8f9925c81a40d7615460b602fa790b9037c",
+  "coverage": {
+    "actual_paragraphs": 865,
+    "actual_footnotes": 7,
+    "versions_each_model": 1025
+  },
+  "batches": [
+    {
+      "input": "W14-model-input-v3.json",
+      "input_sha256": "64e4b5363f5ea9a982b5cfb6c0305fa7775c4052062ee0f06c789e645e80c902",
+      "report": "W14-model-input-v3-report.json",
+      "report_sha256": "9d964baff083f0fffc9e5c9d0185d1f10720c09cac6fc35575ca3a193caabc6e",
+      "count": 170,
+      "model_manifest": [
+        {
+          "name": "farras",
+          "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+          "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+          "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+        },
+        {
+          "name": "arabert",
+          "repo": "nawaf11570/arabic-ai-arabert",
+          "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+          "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+        }
+      ],
+      "models": {
+        "farras": {
+          "all_hashes_match": true,
+          "untruncated": 170,
+          "versions": {
+            "current": {
+              "count": 85,
+              "median_max_window_AI_score": 0.9973763227462769,
+              "scores_ge_0.9": 64
+            },
+            "first": {
+              "count": 85,
+              "median_max_window_AI_score": 0.9957455992698669,
+              "scores_ge_0.9": 56
+            }
+          }
+        },
+        "arabert": {
+          "all_hashes_match": true,
+          "untruncated": 170,
+          "versions": {
+            "current": {
+              "count": 85,
+              "median_max_window_AI_score": 0.847440779209137,
+              "scores_ge_0.9": 28
+            },
+            "first": {
+              "count": 85,
+              "median_max_window_AI_score": 0.8474187254905701,
+              "scores_ge_0.9": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "W14-retained-native-model-input.json",
+      "input_sha256": "fc1d23a141aabd3297b054daceb4d2fa31702d394bf113f821c59f7ebad43890",
+      "report": "W14-retained-native-model-report.json",
+      "report_sha256": "6558e1d57b3d1e2e274abf9784c37ead48bd4d99d6fc65c866dd95e28b32d6db",
+      "count": 103,
+      "model_manifest": [
+        {
+          "name": "farras",
+          "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+          "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+          "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+        },
+        {
+          "name": "arabert",
+          "repo": "nawaf11570/arabic-ai-arabert",
+          "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+          "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+        }
+      ],
+      "models": {
+        "farras": {
+          "all_hashes_match": true,
+          "untruncated": 103,
+          "versions": {
+            "W14_actual_native_retained": {
+              "count": 103,
+              "median_max_window_AI_score": 0.9970322847366333,
+              "scores_ge_0.9": 80
+            }
+          }
+        },
+        "arabert": {
+          "all_hashes_match": true,
+          "untruncated": 103,
+          "versions": {
+            "W14_actual_native_retained": {
+              "count": 103,
+              "median_max_window_AI_score": 0.8833541870117188,
+              "scores_ge_0.9": 45
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "W15-proposed-model-input-v3.json",
+      "input_sha256": "ffe824d2cc01a94751c1e1e39b1a027964660382a545971cbfe02c55897a99f9",
+      "report": "W15-proposed-model-input-v3-report.json",
+      "report_sha256": "a58f2b580eaab0282cae3a897903c8b0c2b4e596d8ef700bc19f6c2500780e37",
+      "count": 336,
+      "model_manifest": [
+        {
+          "name": "farras",
+          "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+          "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+          "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+        },
+        {
+          "name": "arabert",
+          "repo": "nawaf11570/arabic-ai-arabert",
+          "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+          "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+        }
+      ],
+      "models": {
+        "farras": {
+          "all_hashes_match": true,
+          "untruncated": 336,
+          "versions": {
+            "W15_actual_first_new_draft": {
+              "count": 7,
+              "median_max_window_AI_score": 0.9988821148872375,
+              "scores_ge_0.9": 5
+            },
+            "W15_final_scoped_proposed": {
+              "count": 329,
+              "median_max_window_AI_score": 0.9844709634780884,
+              "scores_ge_0.9": 202
+            }
+          }
+        },
+        "arabert": {
+          "all_hashes_match": true,
+          "untruncated": 336,
+          "versions": {
+            "W15_actual_first_new_draft": {
+              "count": 7,
+              "median_max_window_AI_score": 0.8667138814926147,
+              "scores_ge_0.9": 3
+            },
+            "W15_final_scoped_proposed": {
+              "count": 329,
+              "median_max_window_AI_score": 0.8247406482696533,
+              "scores_ge_0.9": 84
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "W16-proposed-model-input-v3.json",
+      "input_sha256": "85f2b4611cd5977f0d6dbcd44b941bdc23e9a8f89de2a6377787219249babc08",
+      "report": "W16-proposed-model-input-v3-report.json",
+      "report_sha256": "b36d6ce70d595a42675a326743fecb18dcc98f4aa81733c0dc6d41e81a652350",
+      "count": 416,
+      "model_manifest": [
+        {
+          "name": "farras",
+          "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+          "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+          "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+        },
+        {
+          "name": "arabert",
+          "repo": "nawaf11570/arabic-ai-arabert",
+          "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+          "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+        }
+      ],
+      "models": {
+        "farras": {
+          "all_hashes_match": true,
+          "untruncated": 416,
+          "versions": {
+            "W16_actual_first_new_draft": {
+              "count": 60,
+              "median_max_window_AI_score": 0.9491125047206879,
+              "scores_ge_0.9": 31
+            },
+            "W16_final_scoped_proposed": {
+              "count": 348,
+              "median_max_window_AI_score": 0.9726035892963409,
+              "scores_ge_0.9": 195
+            },
+            "W16_note_prior_before_correction": {
+              "count": 1,
+              "median_max_window_AI_score": 0.9998573064804077,
+              "scores_ge_0.9": 1
+            },
+            "W16_note_proposed_final": {
+              "count": 7,
+              "median_max_window_AI_score": 0.9998378753662109,
+              "scores_ge_0.9": 7
+            }
+          }
+        },
+        "arabert": {
+          "all_hashes_match": true,
+          "untruncated": 416,
+          "versions": {
+            "W16_actual_first_new_draft": {
+              "count": 60,
+              "median_max_window_AI_score": 0.8320289850234985,
+              "scores_ge_0.9": 14
+            },
+            "W16_final_scoped_proposed": {
+              "count": 348,
+              "median_max_window_AI_score": 0.8231504261493683,
+              "scores_ge_0.9": 107
+            },
+            "W16_note_prior_before_correction": {
+              "count": 1,
+              "median_max_window_AI_score": 0.989680826663971,
+              "scores_ge_0.9": 1
+            },
+            "W16_note_proposed_final": {
+              "count": 7,
+              "median_max_window_AI_score": 0.9880701899528503,
+              "scores_ge_0.9": 7
+            }
+          }
+        }
+      }
+    }
+  ],
+  "visual": {
+    "raw_excerpt_pdf_sha256": "da102df466b30eafc148f6e788b68f935f46ab00ac06e9c0b03d9044963e1518",
+    "note_normalized_pdf_sha256": "a16c0bd124cf502d3c47cff8c950caf944e54934e38146f87fc41478c4249b9a",
+    "scope_pages": 134,
+    "verified_visual_pages": [
+      1,
+      28,
+      78,
+      98,
+      114,
+      117
+    ],
+    "note_normalized_visual_pages": [
+      112,
+      113,
+      123,
+      124
+    ],
+    "fitch": "100ب/100ج open and discharge rails visible on p98; actual native unchanged",
+    "notes": "7 source notes displayed with correct contents and clause anchors after render-only consecutive ID normalization; native actual references and note XML verified independently. Raw LibreOffice excerpt sparse IDs show old unrelated notes, not actual note XML.",
+    "holds": [
+      "A Jannat LT and Traditional Arabic absent; fallback typography, Reem Kufi embedded",
+      "Some literal U+002A stars render enlarged in fallback",
+      "Running header remains earlier signal title for new W16 headings; update fields/index at final stage",
+      "Visual excerpt is isolated rendering, not final full Word pagination"
+    ]
+  },
+  "status": "Diagnostic only. No final philosophical approval. Exact native lock protected proof-explanation; source holds remain."
+}
