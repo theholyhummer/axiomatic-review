@@ -1,0 +1,850 @@
+{
+  "range": "171–205",
+  "counts": {
+    "repair-needed": 26,
+    "hold": 9
+  },
+  "status": "first scope audit; no native claims; 26 local answer restoration candidates and 9 genuine holds",
+  "rows": [
+    {
+      "a": "75C34545",
+      "author": {
+        "i": 13710,
+        "kind": "body",
+        "sha": "03e5a7f2360dc354097be924ded090c2efbfafd0fe370dd61d7af3ac3ee6ac6e"
+      },
+      "reviewed": {
+        "i": 27818,
+        "kind": "body",
+        "sha": "ed978b636916e8a4a76f0ba501879513e3ba1aef82269986682fac52b1205c65"
+      },
+      "broad": {
+        "i": 29013,
+        "kind": "body",
+        "sha": "ed978b636916e8a4a76f0ba501879513e3ba1aef82269986682fac52b1205c65"
+      },
+      "original": "اعتراض ت: يقال إن الخلق عين المخلوق (هذا هو فرض الخلف لنقيض المطلوب). الجواب: عين المخلوق إما حاصل أو غير حاصل (حصر). الحاصل لا يطلب حصوله من جهة الإيجاد (وهذا يخالف م5، ت13). وغير الحاصل لا يكون خلقا متحققا بعد.",
+      "reviewed_text": "اعتراض ت: يقال إن الخلق عين المخلوق. الجواب: عين المخلوق إما حاصل أو غير حاصل (حصر). الحاصل لا يطلب حصوله من جهة الإيجاد (وهذا يخالف م5، ت13). اثر الخلق عين المخلوق محصور في مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت الرابط يدخل المورد في الحجة وانتفاؤه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original local two branches (already achieved same respect vs not yet achieved); no categorical ban sustaining cause or event acquisition."
+    },
+    {
+      "a": "5F456CB0",
+      "author": {
+        "i": 13711,
+        "kind": "body",
+        "sha": "62a2ad0c1cf3c60035495a6637b14629ba50d1a7cc004838c4e52577c58ef26f"
+      },
+      "reviewed": {
+        "i": 27819,
+        "kind": "body",
+        "sha": "644580f76e977b91fe3c6e9605ad9e3d44cd9cb292006cc6ba0d1fb47a3e3e97"
+      },
+      "broad": {
+        "i": 29014,
+        "kind": "body",
+        "sha": "644580f76e977b91fe3c6e9605ad9e3d44cd9cb292006cc6ba0d1fb47a3e3e97"
+      },
+      "original": "اعتراض ث: يقال إن الخلق غير المخلوق ولكنه إضافة (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الإضافة إما قبل حصول المخلوق أو بعده أو مع حصوله (حصر). قبل حصوله تحتاج طرفا متعينا بوجه ما. وبعده لا توجد المخلوق. ومع حصوله إما تكون ما به حصوله فيعود حصر الإيجاد أو ليست ما به حصوله فلا تكون إيجادا.",
+      "reviewed_text": "اعتراض ث: يقال إن الخلق غير المخلوق ولكنه إضافة. الجواب: الإضافة إما قبل حصول المخلوق أو بعده أو مع حصوله (حصر). قبل حصوله تحتاج طرفا متعينا بوجه ما. يفحص الخلق غير المخلوق ولكنه إضافة من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فصحة الرابط تحفظ مورد البرهان وفساده يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore before/after/coincident relation branches; simultaneous relation if productive belongs t8 and otherwise no production. Do not infer general no causality or temporality of every act."
+    },
+    {
+      "a": "05678943",
+      "author": {
+        "i": 13712,
+        "kind": "body",
+        "sha": "412400cbae405a1aee89ef55aba482e08d5c5e24d807e84ef187f7db23af9365"
+      },
+      "reviewed": {
+        "i": 27820,
+        "kind": "body",
+        "sha": "aa63132dce4084c4ae3a62e22d36cee50e28f1382cd56e4fc4772d18a5d69d59"
+      },
+      "broad": {
+        "i": 29015,
+        "kind": "body",
+        "sha": "aa63132dce4084c4ae3a62e22d36cee50e28f1382cd56e4fc4772d18a5d69d59"
+      },
+      "original": "اعتراض خ: يقال إن الحدوث بعد العدم يحل الإشكال (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الحدوث إما لهذا المحدث بعينه أو لغير معين (حصر). الأول يثبت الطرف المخصوص. والثاني لا يثبت هذا الحادث. وعدم الحادث إما زماني فقط أو عدم من جهة الإيجاد (حصر). الأول لا يمس ت11 والثاني يعيد القسم الثاني.",
+      "reviewed_text": "اعتراض خ: يقال إن الحدوث بعد العدم يحل الإشكال. الجواب: الحدوث إما لهذا المحدث بعينه أو لغير معين (حصر). الأول يثبت الطرف المخصوص. جهة العمل في الحدوث بعد العدم يحل الإشكال هي مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وعند قيامها يجري الخلف وعند سقوطها يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original two levels: specified/unfixed target, mere temporal absence vs productive absence (including temporal+productive). Both explicit results local."
+    },
+    {
+      "a": "70098356",
+      "author": {
+        "i": 13713,
+        "kind": "body",
+        "sha": "36227b57f748d3f83694b69d41795e9c94957da227a81c87266c7c281ff3c57b"
+      },
+      "reviewed": {
+        "i": 27821,
+        "kind": "body",
+        "sha": "df542370fcfb6510c25b5c8e6cccc9b8cb89a6be2cd7071638d9150563d2333b"
+      },
+      "broad": {
+        "i": 29016,
+        "kind": "body",
+        "sha": "df542370fcfb6510c25b5c8e6cccc9b8cb89a6be2cd7071638d9150563d2333b"
+      },
+      "original": "اعتراض ذ: يقال إن القدم يحل الإشكال (هذا هو فرض الخلف لنقيض المطلوب). الجواب: القدم يرفع العدم الزماني فقط. العدم الإيجادي إما محفوظ أو مرفوع (حصر). إن حفظ عاد القسم الثاني. وإن رفع صار المعلول حاصلا من جهة الإيجاد، فيلزم تحصيل الحاصل.",
+      "reviewed_text": "اعتراض ذ: يقال إن القدم يحل الإشكال. الجواب: القدم يرفع العدم الزماني فقط. العدم الإيجادي إما محفوظ أو مرفوع (حصر). صلة القدم يحل الإشكال بالنتيجة تمر عبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت هذا الرابط ينتج مورد التناقض وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original distinction temporal beginninglessness and absence qua production; if already given in identical respect, acquisition-as-defined superfluous. Do not assert eternal sustaining causes impossible."
+    },
+    {
+      "a": "38007CB1",
+      "author": {
+        "i": 13714,
+        "kind": "body",
+        "sha": "19380f89eaf84f0a195d81663d4b4a66cc4f0f2d1d91ed336f59b59413e3d08a"
+      },
+      "reviewed": {
+        "i": 27822,
+        "kind": "body",
+        "sha": "46169c4167f187d8f8f15b83ce8a753029ecff87e2af73aec5f71051ab88d2d6"
+      },
+      "broad": {
+        "i": 29017,
+        "kind": "body",
+        "sha": "46169c4167f187d8f8f15b83ce8a753029ecff87e2af73aec5f71051ab88d2d6"
+      },
+      "original": "اعتراض ض: يقال إن العلة لا تتعلق بالمعلول وإنما المعلول يصدر عنها (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الصدور إما صدور هذا بعينه أو صدور غير معين (حصر). الأول يثبت نسبة اختصاص فعلية بين المصدر وهذا الصادر وهي القدر الأدنى من التعلق. والثاني لا يفسر هذا الصادر.",
+      "reviewed_text": "اعتراض ض: يقال إن العلة لا تتعلق بالمعلول وإنما المعلول يصدر عنها. الجواب: الصدور إما صدور هذا بعينه أو صدور غير معين (حصر). الأول يثبت نسبة اختصاص فعلية بين المصدر وهذا الصادر وهي القدر الأدنى من التعلق. مادة الاعتراض العلة لا تتعلق بالمعلول وإنما المعلول يصدر عنها تختص بمساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فحفظه يبقي الحجة عاملة ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original exact specificity of emanation relation with both branches; no external relation standing beyond definition."
+    },
+    {
+      "a": "05BC7549",
+      "author": {
+        "i": 13715,
+        "kind": "body",
+        "sha": "ac94c6f42fe8c061fdcec54feb36dea26ff24b17f38ea3c8ac3d5af7dab7663a"
+      },
+      "reviewed": {
+        "i": 27823,
+        "kind": "body",
+        "sha": "7ab50d18253a1a798c9f2541b9eee60e781dc512f71a05b739a38c26665b439b"
+      },
+      "broad": {
+        "i": 29018,
+        "kind": "body",
+        "sha": "7ab50d18253a1a798c9f2541b9eee60e781dc512f71a05b739a38c26665b439b"
+      },
+      "original": "اعتراض ظ: يقال إن الفيض لا تعلق فيه (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الفيض إما لهذا بعينه أو غير معين (حصر). إن كان لهذا ثبت الاختصاص والطرفية بوجه ما. وإن لم يكن لهذا لم يفسر هذا الفائض. ثم حصول الفائض بالفيض يعيد حصر الحاصل وغير الحاصل.",
+      "reviewed_text": "اعتراض ظ: يقال إن الفيض لا تعلق فيه. الجواب: الفيض إما لهذا بعينه أو غير معين (حصر). إن كان لهذا ثبت الاختصاص والطرفية بوجه ما. دعوى الفيض لا تعلق فيه تمس مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وبقيام هذا الرابط يبقى مورد الخلف وبسقوطه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore both target branches and productive/nonproductive attained state classification, no inference to universal contradiction."
+    },
+    {
+      "a": "29EC22F9",
+      "author": {
+        "i": 13716,
+        "kind": "body",
+        "sha": "0d3ad1c5ab771a1494bcfb76e50fd35d2923b77a27ce4d07eade66a1963efe7a"
+      },
+      "reviewed": {
+        "i": 27824,
+        "kind": "body",
+        "sha": "20fbdf1f2d10a3222756aa850f083571149f105f44a451fc4dd5a9fd8acef2a2"
+      },
+      "broad": {
+        "i": 29019,
+        "kind": "body",
+        "sha": "20fbdf1f2d10a3222756aa850f083571149f105f44a451fc4dd5a9fd8acef2a2"
+      },
+      "original": "اعتراض غ: يقال إن التجلي عين ظهور المعلول فلا إيجاد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الظهور إما فعل حصول حقيقي أو مجرد وصف لحاصل (حصر). إن كان فعل حصول دخل تحت ت8. وإن كان وصفا لحاصل لم يكن إيجادا وخرج عن دعوى الإيجاد الحقيقي.",
+      "reviewed_text": "اعتراض غ: يقال إن التجلي عين ظهور المعلول فلا إيجاد. الجواب: الظهور إما فعل حصول حقيقي أو مجرد وصف لحاصل (حصر). إن كان فعل حصول دخل تحت ت8. مادة التجلي عين ظهور المعلول فلا إيجاد تتجه الى مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فيعمل التناقض بقدر ثبوت الرابط وعند انتفائه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original local response: appearance if production of external actuality falls under t8; if merely disclosure or description not so. Explicitly include cognitive appearing as a non-creation branch without changing target."
+    },
+    {
+      "a": "63067FCC",
+      "author": {
+        "i": 13717,
+        "kind": "body",
+        "sha": "e3d52dc6b10ca1c3d22efc5a10015e7a4f6b17e444014005c5985c1fd9a8ca8e"
+      },
+      "reviewed": {
+        "i": 27825,
+        "kind": "body",
+        "sha": "01180cf2f0154c63ba7d12571d099fdeb435d9620c8e858e9f0cea8b0f25adf4"
+      },
+      "broad": {
+        "i": 29020,
+        "kind": "body",
+        "sha": "01180cf2f0154c63ba7d12571d099fdeb435d9620c8e858e9f0cea8b0f25adf4"
+      },
+      "original": "اعتراض أأ: يقال إن الجعل بسيط فلا تعلق قبل الجعل (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الجعل إما جعل هذا بعينه أو غير معين (حصر). الأول يثبت تعلقا بهذا الطرف بمعنى ت7. والثاني لا يفسر هذا المجعول. والبساطة لا تغير حصر الحاصل وغير الحاصل.",
+      "reviewed_text": "اعتراض أأ: يقال إن الجعل بسيط فلا تعلق قبل الجعل. الجواب: الجعل إما جعل هذا بعينه أو غير معين (حصر). الأول يثبت تعلقا بهذا الطرف بمعنى ت7. الاعتراض في الجعل بسيط فلا تعلق قبل الجعل يختبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها واذا لم يقم هذا الرابط يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore specificity branch and classification of wanted attainment; simple origination does not entail prior temporal target. No universal contradiction inferred."
+    },
+    {
+      "a": "0B61B10B",
+      "author": {
+        "i": 13718,
+        "kind": "body",
+        "sha": "85797e6cc7a506545c67b70e08d1cdf7d4830d245fe300611e948105aa1d1101"
+      },
+      "reviewed": {
+        "i": 27826,
+        "kind": "body",
+        "sha": "9a028177f654ec996184a2498eb8a5d960a05ca30a113a0d9d3a4a6ae24ce3fe"
+      },
+      "broad": {
+        "i": 29021,
+        "kind": "body",
+        "sha": "9a028177f654ec996184a2498eb8a5d960a05ca30a113a0d9d3a4a6ae24ce3fe"
+      },
+      "original": "اعتراض أب: يقال إن الماهية لا ثبوت لها قبل الوجود (هذا هو فرض الخلف لنقيض المطلوب). الجواب: قبل الوجود الخارجي إما لها ثبوت بوجه ما يكفي للتعين أو لا (حصر). الأول يثبت القضية دون إثبات وجود خارجي. والثاني لا يجعلها طرفا معينا لفعل مخصوص.",
+      "reviewed_text": "اعتراض أب: يقال إن الماهية لا ثبوت لها قبل الوجود. الجواب: قبل الوجود الخارجي إما لها ثبوت بوجه ما يكفي للتعين أو لا (حصر). الأول يثبت القضية دون إثبات وجود خارجي. قول الماهية لا ثبوت لها قبل الوجود يؤثر في البرهان من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فثبوته يحقق شرط الخلف وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore t10 exact local concept standing without external existence and missing negative branch."
+    },
+    {
+      "a": "3DD1B71B",
+      "author": {
+        "i": 13719,
+        "kind": "body",
+        "sha": "2fe957576e6f0bb3cf8b142eb321d7631a09a9b715c3ba43d4c6cb6a35998cee"
+      },
+      "reviewed": {
+        "i": 27827,
+        "kind": "body",
+        "sha": "c49c4385dae8a599724b1e5d8d379b3b441e433a71c1cf254c76664d69d26c69"
+      },
+      "broad": {
+        "i": 29022,
+        "kind": "body",
+        "sha": "c49c4385dae8a599724b1e5d8d379b3b441e433a71c1cf254c76664d69d26c69"
+      },
+      "original": "اعتراض أج: يقال إن الموجود الذهني غير الموجود الخارجي فلا تناقض (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الاختلاف بين الوجود الذهني والخارجي محفوظ. البرهان لا يجعل الثبوت بوجه ما وجودا خارجيا بحسب ت10. السؤال هو هل هذا الذي يوجد خارجا متعين بوجه ما في تعلق الفعل أو لا (حصر). الأول يثبت القضية والثاني يبطل التخصيص.",
+      "reviewed_text": "اعتراض أج: يقال إن الموجود الذهني غير الموجود الخارجي فلا تناقض. الجواب: الاختلاف بين الوجود الذهني والخارجي محفوظ. البرهان لا يجعل الثبوت بوجه ما وجودا خارجيا بحسب ت10. مدار الموجود الذهني غير الموجود الخارجي فلا تناقض هنا على مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فبقاء الجسر يبقي التناقض في محله ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore author express preservation of mental/external distinction and specificity dichotomy; no equality of those two aspects assumed."
+    },
+    {
+      "a": "316A64EB",
+      "author": {
+        "i": 13720,
+        "kind": "body",
+        "sha": "837adfa3969d3504f0b1b7e0bf41f7b30e7a46ee488c814bb60f60dcdf62acc6"
+      },
+      "reviewed": {
+        "i": 27828,
+        "kind": "body",
+        "sha": "e9ce5e760ee0ecc509cd5c8880fce1a08625d651c2cdc7587e8de0c479590b34"
+      },
+      "broad": {
+        "i": 29023,
+        "kind": "body",
+        "sha": "e9ce5e760ee0ecc509cd5c8880fce1a08625d651c2cdc7587e8de0c479590b34"
+      },
+      "original": "اعتراض أد: يقال إن التعيين في العلم لا في نفس المعلول (هذا هو فرض الخلف لنقيض المطلوب). الجواب: تعين المعلوم إما يكفي لكون الفعل لهذا أو لا (حصر). إن كفى ثبت الطرف بوجه ما من جهة العلم والتعلق. وإن لم يكف لم يثبت الفعل لهذا.",
+      "reviewed_text": "اعتراض أد: يقال إن التعيين في العلم لا في نفس المعلول. الجواب: تعين المعلوم إما يكفي لكون الفعل لهذا أو لا (حصر). إن كفى ثبت الطرف بوجه ما من جهة العلم والتعلق. مورد التعيين في العلم لا في نفس المعلول هو مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فتحقق الجسر يجيز تطبيق المبرهنة وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore local pair for whether epistemic determination suffices to particularize actual act; no automatic external standing."
+    },
+    {
+      "a": "59AE6A9B",
+      "author": {
+        "i": 13721,
+        "kind": "body",
+        "sha": "bfcd925ed478e9dd72e47985df7ca4ae380847450f9a441a108a92b94429b5bd"
+      },
+      "reviewed": {
+        "i": 27829,
+        "kind": "body",
+        "sha": "4dcbf636b27ecf9642ff65e1af889029a9f614fecfdd8d3a345cce9d25c7f650"
+      },
+      "broad": {
+        "i": 29024,
+        "kind": "body",
+        "sha": "4dcbf636b27ecf9642ff65e1af889029a9f614fecfdd8d3a345cce9d25c7f650"
+      },
+      "original": "اعتراض أهـ: يقال إن المعلول غير ثابت ثم يثبت بمجرد التخصيص (هذا هو فرض الخلف لنقيض المطلوب). الجواب: التخصيص إما يسبقه طرف متعين بوجه ما أو يقع بلا طرف (حصر). الأول يثبت القضية. والثاني يثبت تخصيصا بلا ما به التخصيص (وهذا يخالف م2، م6).",
+      "reviewed_text": "اعتراض أهـ: يقال إن المعلول غير ثابت ثم يثبت بمجرد التخصيص. الجواب: التخصيص إما يسبقه طرف متعين بوجه ما أو يقع بلا طرف (حصر). الأول يثبت القضية. دعوى المعلول غير ثابت ثم يثبت بمجرد التخصيص تتناول الرابط مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها ويعمل الخلف عند ثبوته اما سقوطه فيعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original division excludes relation becoming definite simultaneously with particularity; strict priority not established. Review generic narrowing. Need actual prior/no prior distinction, not assume no prior means no target."
+    },
+    {
+      "a": "133C90FB",
+      "author": {
+        "i": 13722,
+        "kind": "body",
+        "sha": "82f906cfd647f612de4350e40c7bdf3efe712102479c4430969b6f23900f0e50"
+      },
+      "reviewed": {
+        "i": 27830,
+        "kind": "body",
+        "sha": "e262462bf133d63ef145897259ceb080c215e2acee2c17763b255c3b4bbf7778"
+      },
+      "broad": {
+        "i": 29025,
+        "kind": "body",
+        "sha": "e262462bf133d63ef145897259ceb080c215e2acee2c17763b255c3b4bbf7778"
+      },
+      "original": "اعتراض أو: يقال إن الطرفية تحصل مع الفعل لا قبله (هذا هو فرض الخلف لنقيض المطلوب). الجواب: المعية إما زمانية أو رتبـية (حصر). المعية الزمنية لا ترفع السؤال عن رتبة التعلق. والرتبية إما تحفظ الطرفية في نفس رتبة الفعل أو لا (حصر). إن حفظتها ثبتت القضية. وإن لم تحفظها بطل التعلق الحقيقي.",
+      "reviewed_text": "اعتراض أو: يقال إن الطرفية تحصل مع الفعل لا قبله. الجواب: المعية إما زمانية أو رتبـية (حصر). المعية الزمنية لا ترفع السؤال عن رتبة التعلق. اثر الطرفية تحصل مع الفعل لا قبله محصور في مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت الرابط يدخل المورد في الحجة وانتفاؤه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore temporal/rank distinction with exact scope: same-time compatibility doesn't establish same rank; relational standing in act locates SectionI, absent denies real relation. No strict PRIOR claim."
+    },
+    {
+      "a": "1592AA67",
+      "author": {
+        "i": 13723,
+        "kind": "body",
+        "sha": "d1d5007f480397c1eb1386b8f77c0ec68a873317d852c7b86f7a8fcddf678398"
+      },
+      "reviewed": {
+        "i": 27831,
+        "kind": "body",
+        "sha": "8e0987abc4db3041fa2d9b7825c58c19eb477fbb3e6c8b11bd499dbb549340dd"
+      },
+      "broad": {
+        "i": 29026,
+        "kind": "body",
+        "sha": "8e0987abc4db3041fa2d9b7825c58c19eb477fbb3e6c8b11bd499dbb549340dd"
+      },
+      "original": "اعتراض أز: يقال إن المعلول في حال الفعل بين الوجود والعدم (هذا هو فرض الخلف لنقيض المطلوب). الجواب: كونه بينهما إما ثبوت ثالث خارج الإثبات والنفي أو تعبير عن ثبوت بوجه وعدم من جهة أخرى (حصر). الأول يخالف م1. والثاني هو صورة البارادوكس نفسها.",
+      "reviewed_text": "اعتراض أز: يقال إن المعلول في حال الفعل بين الوجود والعدم. الجواب: كونه بينهما إما ثبوت ثالث خارج الإثبات والنفي أو تعبير عن ثبوت بوجه وعدم من جهة أخرى (حصر). الأول يخالف م1. يفحص المعلول في حال الفعل بين الوجود والعدم من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فصحة الرابط تحفظ مورد البرهان وفساده يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "First bivalent branch can be handled from logic theorem9/9; second same subject distinct aspects need not be contradictory. Full original universal answer unresolved."
+    },
+    {
+      "a": "369FF441",
+      "author": {
+        "i": 13724,
+        "kind": "body",
+        "sha": "b5dd89bd29bd2294dfcb09a717122ddc79fd65f7d7751f88bb4166edb5f67928"
+      },
+      "reviewed": {
+        "i": 27832,
+        "kind": "body",
+        "sha": "332927ef1eddc3c9608b9ad5e997ddcbf29c75e92f54729c71c04e516c58720a"
+      },
+      "broad": {
+        "i": 29027,
+        "kind": "body",
+        "sha": "332927ef1eddc3c9608b9ad5e997ddcbf29c75e92f54729c71c04e516c58720a"
+      },
+      "original": "اعتراض أحـ: يقال إن الإيجاد لا يعني طلب حصول غير الحاصل (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الإيجاد إما يحصل به ما لم يكن حاصلا من جهته أو يحصل به الحاصل أو لا يحصل به شيء (حصر). الأول هو ت8. والثاني تحصيل حاصل. والثالث يبطل الإيجاد.",
+      "reviewed_text": "اعتراض أحـ: يقال إن الإيجاد لا يعني طلب حصول غير الحاصل. الجواب: الإيجاد إما يحصل به ما لم يكن حاصلا من جهته أو يحصل به الحاصل أو لا يحصل به شيء (حصر). الأول هو ت8. جهة العمل في الإيجاد لا يعني طلب حصول غير الحاصل هي مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وعند قيامها يجري الخلف وعند سقوطها يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore actual three branches of acquisition: prior achieved same respect, not achieved, or no acquired result. Last excludes productive creation as defined; preserving is separate."
+    },
+    {
+      "a": "316A3C5A",
+      "author": {
+        "i": 13725,
+        "kind": "body",
+        "sha": "87b709e6870b27c51f4dab0262b80e4a8ee764334fec0aade870dc4f705a4d8b"
+      },
+      "reviewed": {
+        "i": 27833,
+        "kind": "body",
+        "sha": "66889f7034c30a32788c4fd3f83cb90ccfa5ea33920f4eb13df4ed71225fb32a"
+      },
+      "broad": {
+        "i": 29028,
+        "kind": "body",
+        "sha": "66889f7034c30a32788c4fd3f83cb90ccfa5ea33920f4eb13df4ed71225fb32a"
+      },
+      "original": "اعتراض اط: يقال إن تحصيل الحاصل ممكن إذا اختلفت العلة (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الحاصل المطلوب إما حاصل من نفس الجهة التي يطلب تحصيله منها أو من جهة اخرى (حصر). الأول هو تحصيل الحاصل المحال بحسب ت13. والثاني لا يناقض البرهان لأن الكلام في نفس جهة الإيجاد.",
+      "reviewed_text": "اعتراض اط: يقال إن تحصيل الحاصل ممكن إذا اختلفت العلة. الجواب: الحاصل المطلوب إما حاصل من نفس الجهة التي يطلب تحصيله منها أو من جهة اخرى (حصر). الأول هو تحصيل الحاصل المحال بحسب ت13. صلة تحصيل الحاصل ممكن إذا اختلفت العلة بالنتيجة تمر عبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت هذا الرابط ينتج مورد التناقض وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original explicitly differing respects: same respect redundant acquisition, other respect no contradiction to theorem. This is genuine author response, not added narrowing."
+    },
+    {
+      "a": "539A2142",
+      "author": {
+        "i": 13726,
+        "kind": "body",
+        "sha": "2df240180e9b01f2a581596713f6139833b663eab3ea1815b5dd863db8ef3a1f"
+      },
+      "reviewed": {
+        "i": 27834,
+        "kind": "body",
+        "sha": "c292f78fb163391eaf142a892b6590469d3fa0081cdc18751d2d0cc6a82fb942"
+      },
+      "broad": {
+        "i": 29029,
+        "kind": "body",
+        "sha": "c292f78fb163391eaf142a892b6590469d3fa0081cdc18751d2d0cc6a82fb942"
+      },
+      "original": "اعتراض اي: يقال إن الموجود يمكن أن يستمر وجوده بالعلة فلا يلزم تحصيل الحاصل (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الفعل إما إبقاء لما هو حاصل أو إيجاد أول من نفس الجهة (حصر). الإبقاء متعلق بحاصل من جهة البقاء ولا يساوي الإيجاد المحدد في ت8. والإيجاد الأول يعيد حصر الحاصل وغير الحاصل.",
+      "reviewed_text": "اعتراض اي: يقال إن الموجود يمكن أن يستمر وجوده بالعلة فلا يلزم تحصيل الحاصل. الجواب: الفعل إما إبقاء لما هو حاصل أو إيجاد أول من نفس الجهة (حصر). الإبقاء متعلق بحاصل من جهة البقاء ولا يساوي الإيجاد المحدد في ت8. مادة الاعتراض الموجود يمكن أن يستمر وجوده بالعلة فلا يلزم تحصيل الحاصل تختص بمساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فحفظه يبقي الحجة عاملة ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore exact distinction preserving what already occurs vs initial acquisition; neither institutional rejection of ongoing causation nor claim preserving is contradictory."
+    },
+    {
+      "a": "5AFAD5A3",
+      "author": {
+        "i": 13727,
+        "kind": "body",
+        "sha": "024ea90bac74953871f5ea219cb21cb00b072d072354ba09aa40454d90135b1c"
+      },
+      "reviewed": {
+        "i": 27835,
+        "kind": "body",
+        "sha": "a84e4f655db309ab3a7a831985d267aec64c6b487ef1e51878e0ac3f19d59453"
+      },
+      "broad": {
+        "i": 29030,
+        "kind": "body",
+        "sha": "a84e4f655db309ab3a7a831985d267aec64c6b487ef1e51878e0ac3f19d59453"
+      },
+      "original": "اعتراض أك: يقال إن الإيجاد والإبقاء واحد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الواحد المفروض إما يطلب أصل حصول م أو استمرار حصوله أو كليهما من الجهة نفسها (حصر). أصل الحصول يعيد ت8. والاستمرار يفترض الحاصل. والجمع من الجهة نفسها يثبت كونه حاصلا وغير حاصل باعتبار المطلوب نفسه.",
+      "reviewed_text": "اعتراض أك: يقال إن الإيجاد والإبقاء واحد. الجواب: الواحد المفروض إما يطلب أصل حصول م أو استمرار حصوله أو كليهما من الجهة نفسها (حصر). أصل الحصول يعيد ت8. دعوى الإيجاد والإبقاء واحد تمس مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وبقيام هذا الرابط يبقى مورد الخلف وبسقوطه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore origin vs continuation vs both in exact SAME respect. Different time/aspect both can occur; original explicitly same respect. No generalized prohibition."
+    },
+    {
+      "a": "63E2C74C",
+      "author": {
+        "i": 13728,
+        "kind": "body",
+        "sha": "88dc837155545a00d590c5fa1a7bb25061d454956a9ebff8503563a5d88a138a"
+      },
+      "reviewed": {
+        "i": 27836,
+        "kind": "body",
+        "sha": "a538e3de074fd5bfbe335a79b7b0be75d281adf4bc270c8cf15b145b680df8e3"
+      },
+      "broad": {
+        "i": 29031,
+        "kind": "body",
+        "sha": "a538e3de074fd5bfbe335a79b7b0be75d281adf4bc270c8cf15b145b680df8e3"
+      },
+      "original": "اعتراض أل: يقال إن الثبوت المتعلقي مجرد إمكان لا ثبوت (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الإمكان إما متعين بهذا الممكن بعينه أو إمكان عام (حصر). المتعين يثبت قدرا من الطرفية بوجه ما بحسب ت10 وت14. والعام لا يفسر اختصاص الفعل بهذا.",
+      "reviewed_text": "اعتراض أل: يقال إن الثبوت المتعلقي مجرد إمكان لا ثبوت. الجواب: الإمكان إما متعين بهذا الممكن بعينه أو إمكان عام (حصر). المتعين يثبت قدرا من الطرفية بوجه ما بحسب ت10 وت14. مادة الثبوت المتعلقي مجرد إمكان لا ثبوت تتجه الى مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فيعمل التناقض بقدر ثبوت الرابط وعند انتفائه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore both particular possible target and general concept; modal token fixed bوجه ما not external existence."
+    },
+    {
+      "a": "0E049CD5",
+      "author": {
+        "i": 13729,
+        "kind": "body",
+        "sha": "27ce0a889247c3cc7d4ef2aa7e93e7b9e03d30bf827d536ac24532e4c061d38a"
+      },
+      "reviewed": {
+        "i": 27837,
+        "kind": "body",
+        "sha": "c246b31c42dd255dcec21d9a63365c6bfd3ed8cf4d7df74213d03d6c80013fba"
+      },
+      "broad": {
+        "i": 29032,
+        "kind": "body",
+        "sha": "c246b31c42dd255dcec21d9a63365c6bfd3ed8cf4d7df74213d03d6c80013fba"
+      },
+      "original": "اعتراض أم: يقال إن الله قادر على المعدوم المحض (هذا هو فرض الخلف لنقيض المطلوب). الجواب: المقدور إما هذا المعدوم بعينه أو معدوم بلا كل تعين (حصر). الأول يثبت تعينا بوجه ما فلا يبقى معدوما محضا بحسب ت12. والثاني لا يكون هذا المقدور بعينه.",
+      "reviewed_text": "اعتراض أم: يقال إن الله قادر على المعدوم المحض. الجواب: المقدور إما هذا المعدوم بعينه أو معدوم بلا كل تعين (حصر). الأول يثبت تعينا بوجه ما فلا يبقى معدوما محضا بحسب ت12. الاعتراض في الله قادر على المعدوم المحض يختبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها واذا لم يقم هذا الرابط يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore exact pure nothing vs a specified nonexistent. Specified description entails mode of determination; not external actuality."
+    },
+    {
+      "a": "62015245",
+      "author": {
+        "i": 13730,
+        "kind": "body",
+        "sha": "9078d753c1392f38e2e2fd502560751a310cdec05e2219c988e04b64ead2dfe7"
+      },
+      "reviewed": {
+        "i": 27838,
+        "kind": "body",
+        "sha": "70868f5cea5c60dca82fb3822b66bca9d2d4f51724f128ed0f81dcd575783419"
+      },
+      "broad": {
+        "i": 29033,
+        "kind": "body",
+        "sha": "70868f5cea5c60dca82fb3822b66bca9d2d4f51724f128ed0f81dcd575783419"
+      },
+      "original": "اعتراض أن: يقال إن المعدوم متميز في العلم مع كونه معدوما في الخارج (هذا هو فرض الخلف لنقيض المطلوب). الجواب: هذا يثبت الثبوت بوجه ما المطلوب في القسم الأول ولا يثبت وجودا خارجيا. ثم الإيجاد الخارجي يطلب عدم حصوله من جهة الإيجاد، فتعود صورة القسم الثالث.",
+      "reviewed_text": "اعتراض أن: يقال إن المعدوم متميز في العلم مع كونه معدوما في الخارج. الجواب: هذا يقرر ثبوتا علميا بوجه ما وهو مورد القسم الأول والوجود الخارجي رتبة اخرى تتوقف على جهة التحقق. ثم الإيجاد الخارجي يطلب عدم حصوله من جهة الإيجاد، فتعود صورة القسم الثالث. قول المعدوم متميز في العلم مع كونه معدوما في الخارج يؤثر في البرهان من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فثبوته يحقق شرط الخلف وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original expressly distinct mental standing and external lack then draws same paradox; actual bridge absent. Review adds repeated deferral; preserve full target."
+    },
+    {
+      "a": "67BE186D",
+      "author": {
+        "i": 13731,
+        "kind": "body",
+        "sha": "962ee92d3b14f6bad7878bd7c74899df4c0040ccfc045c50e56cdbf4120c9fc1"
+      },
+      "reviewed": {
+        "i": 27839,
+        "kind": "body",
+        "sha": "67ebccf83f3adccf435cb43e80772b16a6c77c4593cf6b117b5c34b4b5c6459d"
+      },
+      "broad": {
+        "i": 29034,
+        "kind": "body",
+        "sha": "67ebccf83f3adccf435cb43e80772b16a6c77c4593cf6b117b5c34b4b5c6459d"
+      },
+      "original": "اعتراض أس: يقال إن اختلاف الجهة يمنع أصل 1 (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الجهتان إما منفصلتان بحيث لا تجتمعان في فعل واحد لمتعلق واحد أو مجتمعتان فيه (حصر). الانفصال إما يبطل التعلق أو الإيجاد لهذا المخصوص. والاجتماع هو محل القسم الثالث. ووحدة الرتبة محفوظة بحسب فرض فعل العلة الواحد.",
+      "reviewed_text": "اعتراض أس: يقال إن اختلاف الجهة يمنع أصل 1. الجواب: الجهتان إما منفصلتان بحيث لا تجتمعان في فعل واحد لمتعلق واحد أو مجتمعتان فيه (حصر). الانفصال إما يبطل التعلق أو الإيجاد لهذا المخصوص. مدار اختلاف الجهة يمنع أصل 1 هنا على مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فبقاء الجسر يبقي التناقض في محله ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "One act can have distinct aspects without either ceasing; original split conflates nonidentical respects with mutually exclusive acts. Universal proof not closed."
+    },
+    {
+      "a": "02BBF501",
+      "author": {
+        "i": 13732,
+        "kind": "body",
+        "sha": "f2da67c13cfb21fa46b7f3bc69f03da40eff3808c03a556b21ba71c5247d82c7"
+      },
+      "reviewed": {
+        "i": 27840,
+        "kind": "body",
+        "sha": "40072ab8f09cc28cbcbedac1e285e2c04dde26bb9dec7904456f3d80170845f3"
+      },
+      "broad": {
+        "i": 29035,
+        "kind": "body",
+        "sha": "40072ab8f09cc28cbcbedac1e285e2c04dde26bb9dec7904456f3d80170845f3"
+      },
+      "original": "اعتراض اع: يقال إن الحكمين ليسا نقيضين لأن الثبوت أعم من الوجود (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الثبوت بوجه ما والعدم الإيجادي إما يمكن اجتماعهما بلا دعوى وحدة الجهة أو يدعى رجوعهما إلى عين رتبة الفعل (حصر). الأول يثبت أن البارادوكس مشروط بوحدة جهة الحكم. والثاني هو ما يثبته فرض فعل واحد متعلق وموجد بحسب القسم الثالث. فإن فصلت الجهتان بحيث زالت الوحدة المطلوبة، وجب بيان كيف يبقى نفس الفعل الواحد متعلقا وموجدا من غير رجوع الحكمين إلى رتبة واحدة.",
+      "reviewed_text": "اعتراض اع: يقال إن الحكمين ليسا نقيضين لأن الثبوت أعم من الوجود. الجواب: الثبوت بوجه ما والعدم الإيجادي إما يمكن اجتماعهما بلا دعوى وحدة الجهة أو يدعى رجوعهما إلى عين رتبة الفعل (حصر). الأول يثبت أن البارادوكس مشروط بوحدة جهة الحكم. مورد الحكمين ليسا نقيضين لأن الثبوت أعم من الوجود هو مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فتحقق الجسر يجيز تطبيق المبرهنة وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original first branch admits paradox requires same aspect, second tries infer from common rank/act; distinct respects survive. Forbidden deferral original plus generic review. Retain full author target outside proof until valid bridge."
+    },
+    {
+      "a": "7FB2CDF3",
+      "author": {
+        "i": 13733,
+        "kind": "body",
+        "sha": "03cda1ae4c2bbcacf873a5537d6091ab0993a72919f65d7bf7c6d3f06a066d7f"
+      },
+      "reviewed": {
+        "i": 27841,
+        "kind": "body",
+        "sha": "3579473cdb08eb786dbdfac1f9fbd8ffbdb561241fd29d88a68059d468fe325a"
+      },
+      "broad": {
+        "i": 29036,
+        "kind": "body",
+        "sha": "3579473cdb08eb786dbdfac1f9fbd8ffbdb561241fd29d88a68059d468fe325a"
+      },
+      "original": "اعتراض اف: يقال إن المعلول قبل الإيجاد ثابت ثبوتا تقديريا وبعده موجود (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الثبوت التقديري إما يكفي لتعيين متعلق الفعل أو لا (حصر). إن كفى ثبت القسم الأول. وإن لم يكف لم يثبت التخصيص. وبعد الإيجاد إما كان المعلول غير حاصل من جهة الإيجاد قبل حصوله أو حاصلا (حصر)، فيعود عكس القضية أو تحصيل الحاصل.",
+      "reviewed_text": "اعتراض اف: يقال إن المعلول قبل الإيجاد ثابت ثبوتا تقديريا وبعده موجود. الجواب: الثبوت التقديري إما يكفي لتعيين متعلق الفعل أو لا (حصر). إن كفى ثبت القسم الأول. دعوى المعلول قبل الإيجاد ثابت ثبوتا تقديريا وبعده موجود تتناول الرابط مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها ويعمل الخلف عند ثبوته اما سقوطه فيعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore prior hypothetical standing sufficiency and productive state binary classification. No universal contradiction from simultaneous rank or actual effect."
+    },
+    {
+      "a": "0993D207",
+      "author": {
+        "i": 13734,
+        "kind": "body",
+        "sha": "84e6f277d74fe7b596e668279264c3fabd9aed97f7c56ad35c393b8df6483b38"
+      },
+      "reviewed": {
+        "i": 27842,
+        "kind": "body",
+        "sha": "7f889afb71825d2decc89cca8e04a5716c486cdeb39d0f8958d8c8f41f49f20f"
+      },
+      "broad": {
+        "i": 29037,
+        "kind": "body",
+        "sha": "7f889afb71825d2decc89cca8e04a5716c486cdeb39d0f8958d8c8f41f49f20f"
+      },
+      "original": "اعتراض أص: يقال إن الفعل يتعلق بالمعلوم لا بالمعلول (هذا هو فرض الخلف لنقيض المطلوب). الجواب: المعلوم إما نفس هذا المعلول من جهة تعينه أو غيره (حصر). إن كان نفسه ثبت طرف متعين بوجه ما. وإن كان غيره لم يكن فعل الإيجاد متعلقا بالمعلول نفسه، فيبقى تخصيص الإيجاد بهذا بلا تعلق مفسر.",
+      "reviewed_text": "اعتراض أص: يقال إن الفعل يتعلق بالمعلوم لا بالمعلول. الجواب: المعلوم إما نفس هذا المعلول من جهة تعينه أو غيره (حصر). إن كان نفسه ثبت طرف متعين بوجه ما. اثر الفعل يتعلق بالمعلوم لا بالمعلول محصور في مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت الرابط يدخل المورد في الحجة وانتفاؤه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "A representation distinct from referent may mediate directed action through semantic reference, so 'other than effect' does not imply lack of any explanatory relation. Need full answer without rejecting related concepts arbitrarily."
+    },
+    {
+      "a": "06ED0C92",
+      "author": {
+        "i": 13735,
+        "kind": "body",
+        "sha": "fa6c18e1f670545d042b318976bb5dbeb6df2fd7fa05f1f10ea76808732113b1"
+      },
+      "reviewed": {
+        "i": 27843,
+        "kind": "body",
+        "sha": "00ca641920329b76fc77cb666891e21f36c285959f480e4613139800fdd1f97b"
+      },
+      "broad": {
+        "i": 29038,
+        "kind": "body",
+        "sha": "00ca641920329b76fc77cb666891e21f36c285959f480e4613139800fdd1f97b"
+      },
+      "original": "اعتراض أق: يقال إن تخصيص الإرادة يكفي من دون تعلق فعل الإيجاد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الإيجاد إما يتبع ذلك التخصيص لهذا بعينه أو لا (حصر). إن تبعه ثبت ارتباط فعل الإيجاد بهذا الطرف. وإن لم يتبعه لم تفسر الإرادة إيجاد هذا بعينه.",
+      "reviewed_text": "اعتراض أق: يقال إن تخصيص الإرادة يكفي من دون تعلق فعل الإيجاد. الجواب: الإيجاد إما يتبع ذلك التخصيص لهذا بعينه أو لا (حصر). إن تبعه ثبت ارتباط فعل الإيجاد بهذا الطرف. يفحص تخصيص الإرادة يكفي من دون تعلق فعل الإيجاد من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فصحة الرابط تحفظ مورد البرهان وفساده يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original local follows determination or not; if follows, intended effect is related to actual act by specific relation, not separate prior relation."
+    },
+    {
+      "a": "4F07EF17",
+      "author": {
+        "i": 13736,
+        "kind": "body",
+        "sha": "e82a084a584ec8638323fedc5b9f524ad82c33a1a170fa81dc494080d626c0a0"
+      },
+      "reviewed": {
+        "i": 27844,
+        "kind": "body",
+        "sha": "6a4a87129d25fe7e885936945df3fe87db591e4c3ce25277d6581a1dc3d13b8d"
+      },
+      "broad": {
+        "i": 29039,
+        "kind": "body",
+        "sha": "6a4a87129d25fe7e885936945df3fe87db591e4c3ce25277d6581a1dc3d13b8d"
+      },
+      "original": "اعتراض أر: يقال إن الطرفية لا تحتاج ثبوتا بل يكفي القصد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: القصد إما قصد هذا بعينه أو قصد غير معين (حصر). الأول يثبت تعينا للمتعلق بوجه ما. والثاني لا يفسر هذا المخصوص.",
+      "reviewed_text": "اعتراض أر: يقال إن الطرفية لا تحتاج ثبوتا بل يكفي القصد. الجواب: القصد إما قصد هذا بعينه أو قصد غير معين (حصر). الأول يثبت تعينا للمتعلق بوجه ما. جهة العمل في الطرفية لا تحتاج ثبوتا بل يكفي القصد هي مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وعند قيامها يجري الخلف وعند سقوطها يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore specific intent vs no specific intent; logical target determination is bوجه ما."
+    },
+    {
+      "a": "7E6C2C14",
+      "author": {
+        "i": 13737,
+        "kind": "body",
+        "sha": "9f1282f115eca66f0b4719f6847396927e53d69155b97fbb8d91caa32f587d4f"
+      },
+      "reviewed": {
+        "i": 27845,
+        "kind": "body",
+        "sha": "c5688bb77a1a2033889ba60b79f2ef0390deedffb2cbdfc03e7d5fe3d66c70ff"
+      },
+      "broad": {
+        "i": 29040,
+        "kind": "body",
+        "sha": "c5688bb77a1a2033889ba60b79f2ef0390deedffb2cbdfc03e7d5fe3d66c70ff"
+      },
+      "original": "اعتراض أش: يقال إن المعلول يوجد بلا سبق تعين (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الموجود الحاصل إما هذا بعينه أو غير معين (حصر). إن كان هذا بعينه فإما أن يكون فعل الإيجاد لهذا أو لا (حصر). إن كان لهذا ثبت التعلق المتعين. وإن لم يكن لهذا وقع هذا المخصوص بلا اختصاص الفعل به. وغير المعين لا يكون موجودا خارجيا مخصوصا.",
+      "reviewed_text": "اعتراض أش: يقال إن المعلول يوجد بلا سبق تعين. الجواب: الموجود الحاصل إما هذا بعينه أو غير معين (حصر). إن كان هذا بعينه فإما أن يكون فعل الإيجاد لهذا أو لا (حصر). صلة المعلول يوجد بلا سبق تعين بالنتيجة تمر عبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وثبوت هذا الرابط ينتج مورد التناقض وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "No prior determination allows simultaneous specification, not no determination; original case split misses this. Actual strict-order bridge held."
+    },
+    {
+      "a": "16E3FC98",
+      "author": {
+        "i": 13738,
+        "kind": "body",
+        "sha": "5c9f69b325bb22b4dd45652d81a4e6bcff2b3d2e63cc66e38ae9567983604f83"
+      },
+      "reviewed": {
+        "i": 27846,
+        "kind": "body",
+        "sha": "1f2ce3f0c27c80fde5a9f23dbbfd6bdf46c541d4dc6292bac3fcb1448dc28c8a"
+      },
+      "broad": {
+        "i": 29041,
+        "kind": "body",
+        "sha": "1f2ce3f0c27c80fde5a9f23dbbfd6bdf46c541d4dc6292bac3fcb1448dc28c8a"
+      },
+      "original": "اعتراض ات: يقال إن التعلق والإيجاد اعتباران عقليان لفعل واحد فلا تناقض (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الاعتباران إما لهما منشأ في نفس الفعل أو لا (حصر). إن كان لهما منشأ ثبت أن الفعل نفسه يؤدي وظيفة التعلق ووظيفة الإيجاد فتعود القضية والعكس. وإن لم يكن لهما منشأ لم يثبت الفعل متعلقا وموجدا حقيقة.",
+      "reviewed_text": "اعتراض ات: يقال إن التعلق والإيجاد اعتباران عقليان لفعل واحد فلا تناقض. الجواب: الاعتباران إما لهما منشأ في نفس الفعل أو لا (حصر). إن كان لهما منشأ ثبت أن الفعل نفسه يؤدي وظيفة التعلق ووظيفة الإيجاد فتعود القضية والعكس. مادة الاعتراض التعلق والإيجاد اعتباران عقليان لفعل واحد فلا تناقض تختص بمساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فحفظه يبقي الحجة عاملة ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore local interpretation of grounds for the two aspects; include mixed alternatives separately for exhaustive division, no assertion both grounds one contradiction."
+    },
+    {
+      "a": "435E1A7A",
+      "author": {
+        "i": 13739,
+        "kind": "body",
+        "sha": "9ac2f68834625a444703917bd31dd33c60a80acc52eef930b710dba45100272e"
+      },
+      "reviewed": {
+        "i": 27847,
+        "kind": "body",
+        "sha": "67d4be0a3271ec8dd27c9c6d470ff7781469847fa7eb6115710065732adf6dc4"
+      },
+      "broad": {
+        "i": 29042,
+        "kind": "body",
+        "sha": "67d4be0a3271ec8dd27c9c6d470ff7781469847fa7eb6115710065732adf6dc4"
+      },
+      "original": "اعتراض اث: يقال إن الفعل لا يطلب شيئا لأن الطلب نفسي (هذا هو فرض الخلف لنقيض المطلوب). الجواب: لفظ الطلب في ت8 إما يراد به الإرادة النفسية أو يراد به كون متعلق الإيجاد غير حاصل من جهة الإيجاد (حصر). المراد في البرهان الثاني بحسب ت8 وت11. فنفي الطلب النفسي لا يمس الحصر.",
+      "reviewed_text": "اعتراض اث: يقال إن الفعل لا يطلب شيئا لأن الطلب نفسي. الجواب: لفظ الطلب في ت8 إما يراد به الإرادة النفسية أو يراد به كون متعلق الإيجاد غير حاصل من جهة الإيجاد (حصر). المراد في البرهان الثاني بحسب ت8 وت11. دعوى الفعل لا يطلب شيئا لأن الطلب نفسي تمس مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها وبقيام هذا الرابط يبقى مورد الخلف وبسقوطه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original precise 'طلب' terminology as productive not psychological desire; negating psychological desire doesn't touch t8."
+    },
+    {
+      "a": "0C2A8A33",
+      "author": {
+        "i": 13740,
+        "kind": "body",
+        "sha": "07e63209fbab447515f4541aa3fd118a84bd1c6fb257f1e9dcf86af4a2ac7e63"
+      },
+      "reviewed": {
+        "i": 27848,
+        "kind": "body",
+        "sha": "36b8011aeef4beed1769486be7ebccf254257406f69a27e748a04873b3189617"
+      },
+      "broad": {
+        "i": 29043,
+        "kind": "body",
+        "sha": "36b8011aeef4beed1769486be7ebccf254257406f69a27e748a04873b3189617"
+      },
+      "original": "اعتراض اخ: يقال إن المعلول يحصل لا لأن الفعل يطلبه بل لأن الفعل عينه حصوله (هذا هو فرض الخلف لنقيض المطلوب). الجواب: عين الحصول إما حصول حاصل أو حصول غير حاصل (حصر). الأول تحصيل حاصل. والثاني يثبت أن المعلول غير حاصل من جهة حصوله قبل تمام الإيجاد، فيعود عكس القضية.",
+      "reviewed_text": "اعتراض اخ: يقال إن المعلول يحصل لا لأن الفعل يطلبه بل لأن الفعل عينه حصوله. الجواب: عين الحصول إما حصول حاصل أو حصول غير حاصل (حصر). الأول تحصيل حاصل. مادة المعلول يحصل لا لأن الفعل يطلبه بل لأن الفعل عينه حصوله تتجه الى مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فيعمل التناقض بقدر ثبوت الرابط وعند انتفائه يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore local conceptual acquisition distinction; 'before completion' means qua completion as defined, don't infer temporal separation or universal contradiction."
+    },
+    {
+      "a": "57046BC4",
+      "author": {
+        "i": 13741,
+        "kind": "body",
+        "sha": "da421faa89f6c2f7595d098d48cf90127cfa94699cff65c65fdaed6c66be2788"
+      },
+      "reviewed": {
+        "i": 27849,
+        "kind": "body",
+        "sha": "a996bf560b890ed88d62fa3f9e7a7e918edf6ce29fdec61054e8b3d69c10728e"
+      },
+      "broad": {
+        "i": 29044,
+        "kind": "body",
+        "sha": "a996bf560b890ed88d62fa3f9e7a7e918edf6ce29fdec61054e8b3d69c10728e"
+      },
+      "original": "اعتراض اذ: يقال إن الزمان يفصل بين التعلق والإيجاد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: التعلق السابق زمانا إما جزء من نفس فعل الإيجاد أو فعل آخر (حصر). إن كان جزءا عاد الجمع في فعل واحد مركب الرتبة. وإن كان فعلا آخر، ففعل الإيجاد نفسه إما متعلق بهذا أو لا (حصر)، فيعود القسم الثالث أو يبطل التخصيص.",
+      "reviewed_text": "اعتراض اذ: يقال إن الزمان يفصل بين التعلق والإيجاد. الجواب: التعلق السابق زمانا إما جزء من نفس فعل الإيجاد أو فعل آخر (حصر). إن كان جزءا عاد الجمع في فعل واحد مركب الرتبة. الاعتراض في الزمان يفصل بين التعلق والإيجاد يختبر مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها واذا لم يقم هذا الرابط يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Temporal sequence or distinct constituent acts can retain causal relation, not necessarily same respect contradiction; original global paradox branch open."
+    },
+    {
+      "a": "5FA7229B",
+      "author": {
+        "i": 13742,
+        "kind": "body",
+        "sha": "cf0bcebddef8c32728f50bfa9b771d46de188a1c6e69a119b790bde6fe76b219"
+      },
+      "reviewed": {
+        "i": 27850,
+        "kind": "body",
+        "sha": "370cf684246f2461d3aa3274f7d741b242a2cde2046d72e065515bad7490bf12"
+      },
+      "broad": {
+        "i": 29045,
+        "kind": "body",
+        "sha": "370cf684246f2461d3aa3274f7d741b242a2cde2046d72e065515bad7490bf12"
+      },
+      "original": "اعتراض اض: يقال إن الرتبة العقلية مختلفة ولو كان الفعل واحدا (هذا هو فرض الخلف لنقيض المطلوب). الجواب: الاختلاف الرتبي إما يجعل الحكمين على رتبتين لا يجتمعان أو يبقيهما شرطين لنفس فعل واحد في رتبة علية واحدة (حصر). الأول يرفع صورة القسم الثالث بشرط أن لا يحتاج الإيجاد في رتبته إلى طرف متعين. فإن احتاج عاد القسم الأول داخل رتبة الإيجاد نفسها. والثاني يعيد البارادوكس.",
+      "reviewed_text": "اعتراض اض: يقال إن الرتبة العقلية مختلفة ولو كان الفعل واحدا. الجواب: الاختلاف الرتبي إما يجعل الحكمين على رتبتين لا يجتمعان أو يبقيهما شرطين لنفس فعل واحد في رتبة علية واحدة (حصر). الأول يرفع صورة القسم الثالث بشرط أن لا يحتاج الإيجاد في رتبته إلى طرف متعين. قول الرتبة العقلية مختلفة ولو كان الفعل واحدا يؤثر في البرهان من جهة مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فثبوته يحقق شرط الخلف وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Distinct rational ranks may still support one act; original second branch infers global contradiction merely from cooccurrence. Material proof absent."
+    },
+    {
+      "a": "29E77D6F",
+      "author": {
+        "i": 13743,
+        "kind": "body",
+        "sha": "5d90d5e1da879a46dd725e11e3c8da4d76a28d591bea0094034c460940d7dd7f"
+      },
+      "reviewed": {
+        "i": 27851,
+        "kind": "body",
+        "sha": "9578ac084bcc8322903347fc7ad54ebf57d92530ff5d94831f9947dd8b0660ae"
+      },
+      "broad": {
+        "i": 29046,
+        "kind": "body",
+        "sha": "9578ac084bcc8322903347fc7ad54ebf57d92530ff5d94831f9947dd8b0660ae"
+      },
+      "original": "اعتراض اظ: يقال إن هناك قسما خامسا خارج الثبوت والعدم والجمع والرفع (هذا هو فرض الخلف لنقيض المطلوب). الجواب: القسم المدعى إما ثبوت بوجه ما أو نفي لذلك الثبوت (حصر) بحسب م1. إن كان ثبوتا دخل في القضية. وإن كان نفيا دخل في العدم من تلك الجهة. وإن قيل هو غيرهما فقد رفع الإثبات والنفي معا (وهذا يخالف م1، أصل 1).",
+      "reviewed_text": "اعتراض اظ: يقال إن هناك قسما خامسا خارج الثبوت والعدم والجمع والرفع. الجواب: القسم المدعى إما ثبوت بوجه ما أو نفي لذلك الثبوت (حصر) بحسب م1. إن كان ثبوتا دخل في القضية. مدار هناك قسما خامسا خارج الثبوت والعدم والجمع والرفع هنا على مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فبقاء الجسر يبقي التناقض في محله ورفعه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore exact exhaustive 2x2 classification by actual bivalent proof EN each predicate. Do not conflate distinct predicates with contradictories; no fifth branch when two well-formed Boolean conditions fixed."
+    },
+    {
+      "a": "65527867",
+      "author": {
+        "i": 13744,
+        "kind": "body",
+        "sha": "de9298b49225902991b5f60fb365b2dad243c834364e770c89e648a430897a01"
+      },
+      "reviewed": {
+        "i": 27852,
+        "kind": "body",
+        "sha": "df73f1d36b18fcc90fb8d31d7df434e7f0498ded3fa3e96aac59a64066adbd32"
+      },
+      "broad": {
+        "i": 29047,
+        "kind": "body",
+        "sha": "df73f1d36b18fcc90fb8d31d7df434e7f0498ded3fa3e96aac59a64066adbd32"
+      },
+      "original": "اعتراض اغ: يقال إن مذهبا إلهيا قد لا يستعمل مفاهيم العلة والمعلول والتعلق والإيجاد (هذا هو فرض الخلف لنقيض المطلوب). الجواب: المذهب إما يثبت فعلا حقيقيا يحصل به هذا الموجود بعينه أو لا (حصر). إن أثبته، فكون الفعل لهذا بعينه يحقق وظيفة التعلق، وكونه ما به حصوله يحقق وظيفة الإيجاد بحسب ت7 وت8 ولو تغير الاسم. وإن لم يثبته فلا يثبت الدعوى التي يتناولها البرهان.",
+      "reviewed_text": "اعتراض اغ: يقال إن مذهبا إلهيا قد لا يستعمل مفاهيم العلة والمعلول والتعلق والإيجاد. الجواب: المذهب إما يثبت فعلا حقيقيا يحصل به هذا الموجود بعينه أو لا (حصر). إن أثبته، فكون الفعل لهذا بعينه يحقق وظيفة التعلق، وكونه ما به حصوله يحقق وظيفة الإيجاد بحسب ت7 وت8 ولو تغير الاسم. مورد مذهبا إلهيا قد لا يستعمل مفاهيم العلة والمعلول والتعلق والإيجاد هو مساواة الثبوت العلاقي بالفعلية المولدة في الجهة نفسها فتحقق الجسر يجيز تطبيق المبرهنة وسلبه يعني ان يبقى الفرق بين صحة التعلق وفعلية الايجاد مانعا من التناقض.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Restore original naming-independence conditional: a doctrine affirming one real act yielding this determinate effect must meet actual local role meanings; denying that claim removes it from specific target. This is original local result, not author universal theorem restriction."
+    }
+  ]
+}
