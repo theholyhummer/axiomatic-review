@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "parent_source_sha256": "149e58cb48715247a990d642bdbb9161cd2a0937cb5f8942e83f3664d79284dc",
+  "descendant_source_sha256": "fe2768a4d59f70e9c49ee6e894bff7318d41c4047200c73a24128bcb5b728ee4",
+  "merge_evidence": [
+    {
+      "source_sha256": "149e58cb48715247a990d642bdbb9161cd2a0937cb5f8942e83f3664d79284dc",
+      "verified_stage": "Published generation2 semantic source (formatted canonical SHA3355fa37…)"
+    },
+    {
+      "source_sha256": "821c18474d5370177c8df352fd1a5470d1830f0fcfadc970b9df6e504e65c511",
+      "verified_stage": "Sidgwick and Epicurus guarded exact insertions, four notes, authorized model gate"
+    },
+    {
+      "source_sha256": "e6a30d8070d9ac0e106651196a16fbf00beeebf27394a278a4d8ce157955217e",
+      "verified_stage": "Stoic signal added after previous two; total 267 body and 7 notes, all exact against native manifests"
+    },
+    {
+      "source_sha256": "d49dc93e3d807e73c3cb9f70d6c1d7418bc66e440d707102945c713d996366ac",
+      "verified_stage": "W10–13 48 actual body text repairs, 9 geometry-only operations, 28 exact guard sources, inverse and every other ZIP member exact"
+    },
+    {
+      "source_sha256": "7a63bd7e61f95822ca5a0b2dd515ef77b336ce529ff26dd9addd7fff07337622",
+      "verified_stage": "C0 143 exact authorial text repairs, raw source guard and reverse verified"
+    },
+    {
+      "source_sha256": "fe2768a4d59f70e9c49ee6e894bff7318d41c4047200c73a24128bcb5b728ee4",
+      "verified_stage": "Final gen3 frozen source with Q1 V2 7 exact existing and 13 inserted rows, exact direct manifest and each model 62/62 verified"
+    }
+  ],
+  "independent_audit": {
+    "parent_body_anchors": 33304,
+    "descendant_body_anchors": 33584,
+    "all_original_body_anchors_retained": 33304,
+    "original_order_preserved": true,
+    "original_anchor_deletions": 0,
+    "duplicate_anchors": 0,
+    "existing_body_changed": 198,
+    "added_body_anchors": 280,
+    "exact_expected_body_texts": 478,
+    "old_note_ids": 558,
+    "new_note_ids": 565,
+    "existing_note_texts_changed": 0,
+    "new_note_exact_ids": [
+      9681,
+      9682,
+      9691,
+      9692,
+      9701,
+      9702,
+      9703
+    ],
+    "dangling_or_orphan": 0,
+    "OMML_exact": 168,
+    "media_exact": 7,
+    "relationships_missing_or_changed": 0,
+    "unanchored_original_deleted": 0,
+    "new_unanchored_number_cells": 10,
+    "linear_chars_parent": 6246782,
+    "linear_sha_parent": "4f606836bf18ce2b5b06ffacf6183b7684bdd8cfa208c7586244071ca6beebe3",
+    "linear_chars_descendant": 6298590,
+    "linear_sha_descendant": "7ffb957986013ca83ae562874ab5cdf1557cfffad5adf93d9df207c25a5ba14e",
+    "unclassified_changes": 0,
+    "Q1_dual_model_exact_each": 62
+  },
+  "evidence_reports": [
+    "gen2-to-gen3-fe2768.json",
+    "gen3-exact-overlay-verification.json",
+    "gen3-q1-expected.json",
+    "gen3-Q1-model-proof.json"
+  ],
+  "scope": "Independent semantic-lineage/no-loss gate only. Proof holds retained; no claim of whole-book scientific closure. Actual formatting-only text preservation and visual validation are separate publisher gates."
+}
