@@ -1,0 +1,549 @@
+{
+  "coverage": "30 exact prior-applied rows 91–120, semantics only",
+  "counts": {
+    "retain": 26,
+    "hold": 4
+  },
+  "rows": [
+    {
+      "anchor": "647EC588",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12376,
+        "text": "212 (ب) امتناع العدم مبطل بالقضية 23 (وهذا يخالف م13).",
+        "sha": "3321ebca2d85ff7e49d3e8945c5ad3ee7e53d97c719a08d7be63d097aeeba1f7"
+      },
+      "current": {
+        "i": 23904,
+        "text": "212 (ب) يمتنع سلب الفعليّة من عين جهة ثبوتها (م١). وقد حفظ هذا الامتناع لفردي التقويم مع سلب تحقّق كل منهما في مورد الآخر (ت٧)، فانتفت عنهما الضرورة بحسب ت٦.",
+        "sha": "b87d754a0dc06d61c7ca518ffa8d6640527f092de38ce5a7c7f8db89428a8cde"
+      },
+      "decision": "retain",
+      "reason": "/212 شاهد الفرد الذي يصدق عليه الوجود في مورد ويغيب في آخر يرد الضرورة من مجرد الفعليّة."
+    },
+    {
+      "anchor": "6E6CF0E2",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12377,
+        "text": "213 (ج) عين الذات إما على ذات معينة فيطلب إثبات الموضوع التام، وإما على جهة الوجود بما هي فعلية فيعود إلى امتناع السلب في جهة (حصر، بالاستناد إلى ت6، م13).",
+        "sha": "b310767d1a67fd73e7ec0dcf6b5201799b19ef4bd411505b10163baa76f8cd03"
+      },
+      "current": {
+        "i": 23905,
+        "text": "213 (ج) عينيّة الوجوب للذات تتناول ضرورة تحقّق تلك الذات في جميع موارد جهة الوجوب (ت٦). ولو كان حمل موجود على المتحقّق يوجب لها ذلك لامتنع سلب عين الفرد في التقويم الذي أثبت له هذا الحمل؛ وقد ثبت سلبه فيه (٢١١).",
+        "sha": "357fa668abd6faf057578e89f17ebd87f6e6cf84b8cf67cff95dde5d73f76201"
+      },
+      "decision": "retain",
+      "reason": "/213 عينية الوجوب للذات لا تستلزم من حمل موجود عليها؛ الشاهد /211 يرد النقل من الحمل إلى الضرورة."
+    },
+    {
+      "anchor": "6461FF51",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12378,
+        "text": "214 (د) عين التعلق يرجع إلى الوجود الرابط (بالاستناد إلى ت14).",
+        "sha": "daa39421261c4b4c7eae112e2af1b81fa3f43bc5534e6c1bb122eb68765a486d"
+      },
+      "current": {
+        "i": 23906,
+        "text": "214 (د) عين التعلّق بالواجب فيه المعنى المأخوذ في ت١٤*. فإن أُريد بالواجب معطي أصل الفعليّة دخل حكمه في (١٨٣). وإن أُخذ وجوبه من محض الفعليّة التي تحقّق بها في مورد فقد انتقض ذلك الاستلزام في (٢١١).",
+        "sha": "571d542b0ea528a5c20c8a195d8640deb48e1fdc0b6b9cc9745e9cc456df70b8"
+      },
+      "decision": "hold",
+      "reason": "/214 الجزء الوجوبي يعتمد /183 held؛ نفي استلزام الوجوب من محض الفعليّة صحيح منفصلا."
+    },
+    {
+      "anchor": "1E8CB1F3",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12379,
+        "text": "215 (هـ) اللفظ بلا حكم (وهذا يخالف م6).",
+        "sha": "7c5f49fa5dcc471394841d9574806108e6ffb8399988b1294e680631989b187e"
+      },
+      "current": {
+        "i": 23907,
+        "text": "215 (هـ) الوجوب الذي ارتفع موضوع الحكم به ومحموله وجهته باقٍ في اللفظ دون حكم (م٦).",
+        "sha": "6d8c1a6fb6766e6155ee9339e35ce00a5d2cdf9b08fdf64a77de23e38f5d7d44"
+      },
+      "decision": "retain",
+      "reason": "/215 لفظ الوجوب دون مادة لا ينعقد به حكم."
+    },
+    {
+      "anchor": "34363476",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12381,
+        "text": "217 لنفرض الوجود الرابط يفسر الوجود بلا دخول في الحصر (هذا هو فرض الخلف لنقيض المطلوب).",
+        "sha": "02b17509efd004def7e87159f7c1e662f3f8e9a4b343986519a6bfd73c24611b"
+      },
+      "current": {
+        "i": 23909,
+        "text": "217 لنفرض الوجود الرابط مفسّرًا لأصل الفعليّة والتحصّل بقسم خارج عن حصر العلل المتقدّم (فرض الخلف).",
+        "sha": "24aaec59f1eab7378c4d397b927060385c747a2c17c5ae84d2a2ca3f25655b86"
+      },
+      "decision": "retain",
+      "reason": "/217 فرض الخلف في خروج الوجود الرابط عن حصر العلل."
+    },
+    {
+      "anchor": "1E876CC9",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12382,
+        "text": "218 الوجود الرابط إما (أ) تحقق أو (ب) نسبة أو (ج) مفهوم أو (د) واجب أو (هـ) لفظ (حصر، بالاستناد إلى ت14).",
+        "sha": "c6748ab8f4e0e9f0d3a3071da74ce4a6abc6f5e8261ad97255bfff86e4c0b8a9"
+      },
+      "current": {
+        "i": 23910,
+        "text": "218 إعطاء نفس التحقّق في الوجود الرابط المفروض إمّا ثابت وإمّا مسلوب (م٢). ويُفصل فيما أخذ من جهة تحقّق طرفيه أو الربط في العقل أو المفهوم أو الوجوب بحسب حدّ الوجود الرابط (ت١٤*).",
+        "sha": "03790728af5596ceaa5aa9d739d55dfcf2a571dae61b92b0bdceb7822a751dda"
+      },
+      "decision": "retain",
+      "reason": "/218 الإعطاء في الرابط أو سلبه قسمة؛ لا يثبت بذلك أن جميع أنحاء العلاقة العينية عقلية."
+    },
+    {
+      "anchor": "4C650D4C",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12383,
+        "text": "219 (أ) التحقق يعيد السؤال إلى علة الوجود (بالاستناد إلى خطوة 178).",
+        "sha": "33df6b6c67fbff5c11b9c2886b050c0248f0c76aeb5157028faf7221bec44bd7"
+      },
+      "current": {
+        "i": 23911,
+        "text": "219 (أ) الربط الذي به يُعطى أصل التحقّق علة وجوديّة بحسب ت٥. وفي عموم الإعطاء لأصل الفعليّة تقدّم المعطي على نفسه من حيث فعليّته (١٨٠).",
+        "sha": "9677d1b447f0326660394eda58f5aff65e6ac6bef95f8d4f9072a25378183291"
+      },
+      "decision": "hold",
+      "reason": "/219 إدراجه في ت5 صحيح، لكن نفي الإعطاء من /180 خطأ quantifier."
+    },
+    {
+      "anchor": "5BBBF1E0",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12384,
+        "text": "220 (ب) النسبة تحتاج طرفين متحققين (وهذا يخالف م27).",
+        "sha": "7e2115203238804be8cec6d8e9413e8df78cde926a33a67390fb477d569932c8"
+      },
+      "current": {
+        "i": 23912,
+        "text": "220 (ب) طرفا النسبة العقليّة قوام الربط من جهة اعتباره، وثبوت النسبة لا يُوجد طرفيها عينًا من حيث هي نسبة (م٢٧).",
+        "sha": "1cde2760a99c1482f9f0849839e066052cc97cce4dd255e700ff1887455106e9"
+      },
+      "decision": "retain",
+      "reason": "/220 النسبة العقلية تستوفي طرفيها في الربط لا تحقق مصداقيهما."
+    },
+    {
+      "anchor": "543B1356",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12385,
+        "text": "221 (ج) المفهوم لا يحقق عيناً (وهذا يخالف م8).",
+        "sha": "7c48182b602b7130428c2c9f0c0edf20966f9d6fe14f618a9c0593f48f0cca81"
+      },
+      "current": {
+        "i": 23913,
+        "text": "221 (ج) لمفهوم الوجود الرابط ثبوت بحسب تعقّله، وصدق تصوّره لا يستتبع وجود مصداقه العينيّ (م٨).",
+        "sha": "81810199f8db04ba5711fb321a4772ab8c36c9a098dbb044e0539f6d6c39ba25"
+      },
+      "decision": "retain",
+      "reason": "/221 تصور الربط لا يستلزم تحقق مصداقه."
+    },
+    {
+      "anchor": "7961B8D5",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12386,
+        "text": "222 (د) الواجب يحتاج موضوعاً تاماً وجهة ضرورة تامة (بالاستناد إلى ت6).",
+        "sha": "2c936385e02417c352a3824bb449d1f5725698a2bccc1144ca7cbda1a85f90e1"
+      },
+      "current": {
+        "i": 23914,
+        "text": "222 (د) إذا أخذ المتعلّق به بتمام موضوع الوجوب وجهته على معنى ت٦، وأثبت له إعطاء أصل الفعليّة، دخل تحقّقه في الخلف الذي جرى في (١٨٣).",
+        "sha": "1baee0cf87b3378caf18a42e0311af3c5e8ed6374a838675971cdce0d2cb52fe"
+      },
+      "decision": "hold",
+      "reason": "/222 الواجب المعطي في /183 held؛ لا يثبت نفيه من التعريف."
+    },
+    {
+      "anchor": "34FCC77A",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12387,
+        "text": "223 (هـ) اللفظ بلا حكم (وهذا يخالف م6).",
+        "sha": "76509507be50d0af4b3925d7976908bd233f55448fae9b2bf67bc9129ee9456a"
+      },
+      "current": {
+        "i": 23915,
+        "text": "223 (هـ) وإذا خلا لفظ الوجود الرابط من موضوع الحكم ومحموله وجهته لم ينعقد به حكم بالربط (م٦).",
+        "sha": "369025c2b1a6f0c85a069858bdae6db0a58ddfae1817d2210a32145b19c22095"
+      },
+      "decision": "retain",
+      "reason": "/223 اللفظ لا يثبت ربطا."
+    },
+    {
+      "anchor": "607D7626",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12388,
+        "text": "224 فالوجود الرابط لا يفتح قسماً خارجاً عن الحصر (بالاستناد إلى الخطوات 219 إلى 223).",
+        "sha": "78fe578b6ba86f8962073659935bebbc4dde16e6c5d8f07053672941601c0036"
+      },
+      "current": {
+        "i": 23916,
+        "text": "224 مدّعى إعطاء أصل الفعليّة بالوجود الرابط داخل في العلّة الوجوديّة (٢١٩). وأوصاف الربط في العقل والوجوب والمفهوم متناولة بحسب جهاتها في م١٤، فلا يفتح الوجود الرابط قسمًا خارجًا عن الحصر.",
+        "sha": "11b8241751ead9095de26422fc21383c0e1a90e875cf814919d7b0434c3a84b7"
+      },
+      "decision": "retain",
+      "reason": "/224 تصنيف الرابط العيني داخل العلة الوجودية؛ لا ينفيه. استيعاب بقية الأقسام مشروط بصحة م14."
+    },
+    {
+      "anchor": "217F29F2",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12390,
+        "text": "225 لنفرض أنَّ ت0 يلزم منه حد ماهوي (هذا هو فرض الخلف لنقيض المطلوب).",
+        "sha": "917b17fe1adc3a017c3859c68ff948a03c62f32c817ad7e44734663ea1da76fc"
+      },
+      "current": {
+        "i": 23919,
+        "text": "225 لنفرض أن التعريف ت٠ يوجب إثبات الوجود المحمول شائعًا في حدّ الماهيّة (فرض الخلف).",
+        "sha": "c1a07784ae9bea20ca142dbda2ec39b53faf0ccd7d842e8c4dcc94b067631445"
+      },
+      "decision": "retain",
+      "reason": "/225 فرض دخول الحمل الشائع للوجود في حد ماهوي."
+    },
+    {
+      "anchor": "2678FDBC",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12391,
+        "text": "226 الحد الماهوي إما (أ) جنس وفصل أو (ب) ذاتيات ماهوية أو (ج) رسم لفظي أو (د) ضبط جهة حمل شائع أو (هـ) اصطلاح برهاني على لازم تحليلي أو (و) لفظ (حصر، بالاستناد إلى ت19).",
+        "sha": "b9b4db32f5416121f00c81d4d896f0c39ae334878237f74d04a57ea1c292dfc4"
+      },
+      "current": {
+        "i": 23921,
+        "text": "226 دخول الوجود المحمول شائعًا في مادّة الحدّ الماهويّ إمّا ثابت وإمّا مسلوب (م٢). ففي جهة الإثبات يختبر دخوله من حيث الجنس والفصل والذاتيّ، وفي جهة السلب يُنظر في تعيّن وظيفة التعريف من جهة الحكم بالحمل الشائع أو تسمية ما ثبت من خواصّه (ت١٩*).",
+        "sha": "786b8848df274b8d89e4afa9907821587c8afc90d6838f243dbea767ca9f64f5"
+      },
+      "decision": "retain",
+      "reason": "/226 إثبات الدخول أو سلبه، وبيان جهة تعريف الماهية/الحمل."
+    },
+    {
+      "anchor": "0AAAE074",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12392,
+        "text": "227 (أ) الجنس والفصل يدخلان الوجود في حد الماهية وخالف 8.8 (وهذا يخالف ت0).",
+        "sha": "e4f01337a6f57d78a024770087d65b7e4cf68c548da26441a1a503e147b95080"
+      },
+      "current": {
+        "i": 23923,
+        "text": "227 (أ) إن أخذ الوجود المحمول شائعًا جنسًا أو فصلًا فقد دخل في مادّة الحدّ الماهويّ، وقد ثبت خروجه عنها من هذه الجهة (القضيّة ١٩، الخطوة ١٦).",
+        "sha": "d34ed8403d5a81e7bbe467ff1ae3bd43e0ebac3ea62417984c77311cf704d03e"
+      },
+      "decision": "retain",
+      "reason": "/227 Q19/16 خروج نفس الانطباق من جنس وفصل الماهية."
+    },
+    {
+      "anchor": "58717CBC",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12393,
+        "text": "228 (ب) ذاتيات الماهوية تجعل الوجود جزء ماهية أو عارضاً على ماهية محفوظة قبله (وهذا يخالف م19).",
+        "sha": "a811164e687fdc7a8064e7997982fd02269fbf4d49bab6d64e8a854cc0938ede"
+      },
+      "current": {
+        "i": 23925,
+        "text": "228 (ب) وفي فرض دخول هذا المحمول في ذاتيّات الماهيّة ثبت له الدخول في الحدّ الذي انتفى عنه بحسب القضيّة ١٩، الخطوة ١٦.",
+        "sha": "f6cb880cbadade733ebdf3547f9b4cbe0ae1a66d69476e239778aa54dc0de7b7"
+      },
+      "decision": "retain",
+      "reason": "/228 ذاتيات الماهية أيضا لا تتضمن نفس الانطباق المتغير بحسب Q19/16."
+    },
+    {
+      "anchor": "14CB13CA",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12394,
+        "text": "229 (ج) الرسم اللفظي لا يثبت حكماً (وهذا يخالف م6).",
+        "sha": "a87f7defb6cde1fa5fbb822d2863a569af46ba2471a7c1c6870bb43abe32aff4"
+      },
+      "current": {
+        "i": 23927,
+        "text": "229 (ج) الرسم من حيث تلفّظه لا يتضمّن حكمًا ما لم يتعيّن معناه وموضوع الإسناد وجهته (م٦).",
+        "sha": "e153e8db7dba6902ba5cbe58ed2aae6b39e2e82a2f5ccba096f01c38d7da24c6"
+      },
+      "decision": "retain",
+      "reason": "/229 الرسم اللفظي لا يحكم بلا معنى محدد."
+    },
+    {
+      "anchor": "4DC2D78A",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12395,
+        "text": "230 (د) ضبط جهة الحمل الشائع ثابت في 8.6 و8.8 (بالاستناد إلى ت0).",
+        "sha": "9dab251c513f704fd1f10ef8b5012400f39cb11e3b1a46810462643c9158fc73"
+      },
+      "current": {
+        "i": 23929,
+        "text": "230 (د) جهة الحمل في ت٠ مأخوذة من ثبوت التحقّق للموجود، وهو معنى الوجود في قولنا س موجود (القضيّة ١٩، الخطوة ٥).",
+        "sha": "0da95b925e0bb5f4d00df398fc220a516176673f9039ed2808a5885a71b8f7bf"
+      },
+      "decision": "retain",
+      "reason": "/230 ت0 يحدد الحمل الوجودي على المتحقق Q19/5."
+    },
+    {
+      "anchor": "46D3BAF3",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12396,
+        "text": "231 (هـ) الاصطلاح البرهاني على لازم تحليلي لا يجعل اللازم جنساً ولا فصلاً (بالاستناد إلى ت19).",
+        "sha": "4bfa1531191b4e35df4e6e0798b6469c2b6c9f717c5cd19cad2f967f8c17145f"
+      },
+      "current": {
+        "i": 23931,
+        "text": "231 (هـ) تعيين اصطلاح لوجه ثابت من الحمل الشائع لا يبدّل خروج المحمول عن حدّ الماهيّة الذي ثبت في القضيّة ١٩، الخطوة ١٦. وبهذا الوجه تتعيّن وظيفة التعريف بحسب ت١٩*.",
+        "sha": "e10d74d6f1f719c4b6545c0f96bd03cae9b81cac699184909c33fbb8fac75ec6"
+      },
+      "decision": "retain",
+      "reason": "/231 الاصطلاح على جهة الحمل لا يجعلها جنسا أو فصلا، Q19/16."
+    },
+    {
+      "anchor": "43B7D2BF",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12397,
+        "text": "232 (و) اللفظ بلا حكم (وهذا يخالف م6).",
+        "sha": "78e39a25097e861a7117210f282491b86f5269c00a1700305ff0507c78cff2c5"
+      },
+      "current": {
+        "i": 23933,
+        "text": "232 (و) ومع انتفاء موضوع الحكم ومحموله وجهته ينتفي الحكم من مجرّد اللفظ (م٦).",
+        "sha": "73104b1611725a075dafd33303b1e1c6bd54eb2b889cdf7162be36d66e6208c3"
+      },
+      "decision": "retain",
+      "reason": "/232 مجرد لفظ مع رفع مادة الحكم."
+    },
+    {
+      "anchor": "7E1CB463",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12398,
+        "text": "233 إذن ت0 حد جهة (بالاستناد إلى الخطوات 227 إلى 232).",
+        "sha": "01a6437a4bc63be48713c837e2a77c4fe2895a7d0d51a74aa000c72ad1b32686"
+      },
+      "current": {
+        "i": 23934,
+        "text": "233 فالتعريف ت٠ حدّ لجهة الوجود في الحمل الشائع (٢٣٠)، والوجود المحمول من هذه الجهة خارج عن الحدّ الماهويّ (٢٢٧).",
+        "sha": "d83c02b52f3cb8b88c579269cd280a6b6d8c7436c98614b937a788cfe2e1d106"
+      },
+      "decision": "retain",
+      "reason": "/233 نتيجة حد الجهة لا حد الماهية، /230 و227."
+    },
+    {
+      "anchor": "2E41335A",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12399,
+        "text": "234 لنفرض أنَّ ت0 مصادرة (هذا هو فرض الخلف لنقيض المطلوب).",
+        "sha": "229709d5732fa4ba9698ff15fa6e4051d3ec1b709d86c3cf826702ab722f8de1"
+      },
+      "current": {
+        "i": 23935,
+        "text": "234 لنفرض مصادرة التعريف ت٠ على المطلوب بأن يكون نفي علّة أصل الفعليّة داخلًا في مادّته (فرض الخلف).",
+        "sha": "4b7fbd395552965e4c0d0b98c752fdb998f6d1b5f01a737b4cb015da8cee7123"
+      },
+      "decision": "retain",
+      "reason": "/234 فرض المصادرة بأن نفي العلة داخل تعريف ت0، لا يدعي وقوعها."
+    },
+    {
+      "anchor": "165BC111",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12400,
+        "text": "235 ت0 إما (أ) حد ماهوي أو (ب) ضبط جهة حمل شائع أو (ج) إدخال نفي العلة في التعريف أو (د) لفظ (حصر).",
+        "sha": "759ccbe9b11dc229042089c6e6cd7c6d9d5bf6d36aa176437c5d8af02597c60a"
+      },
+      "current": {
+        "i": 23936,
+        "text": "235 دخول الحكم بنفي العلّة في مادّة ت٠ إما ثابت وإمّا مسلوب (م٢). ويؤخذ وصف التعريف وحدود مادّته من جهة ما يحدّه: الماهيّة أو جهة الحمل أو الحكم بنفي العلّة أو مجرّد اللفظ.",
+        "sha": "a7832138ea7f048f3128432f1900b0d6cb8dadd7ca636e3f3464769023c67ca2"
+      },
+      "decision": "retain",
+      "reason": "/235 دخول نفي العلة في مادة التعريف أو سلبه."
+    },
+    {
+      "anchor": "590A5396",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12401,
+        "text": "236 (أ) الحد الماهوي خالف 8.8 (وهذا يخالف ت19).",
+        "sha": "4c878f54c99f4bf1dc15eb99a68060b9eff7240c255dfa9163fd107df13e4536"
+      },
+      "current": {
+        "i": 23937,
+        "text": "236 (أ) الحدّ الماهويّ مفروض منتفيًا في ت٠ بما ثبت فيه من حدّ الجهة (٢٣٣).",
+        "sha": "4b786ff510ceb4e96830a1c40950f38d286d1e5d2a8896d64534b3b47f06019d"
+      },
+      "decision": "retain",
+      "reason": "/236 مغايرة تعريف ت0 للحد الماهوي ثبتت /233."
+    },
+    {
+      "anchor": "7C3573FC",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12402,
+        "text": "237 (ب) ضبط الجهة ثابت (بالاستناد إلى ت0).",
+        "sha": "b004dc945c61c42d8b4099e16ed934fc863df1c2bbefdcfbb606e0dc3467d26e"
+      },
+      "current": {
+        "i": 23938,
+        "text": "237 (ب) الذي تناوله ت٠ جهة انطباق المحمول على متحقّقه بحسب نفس تحقّقه (٢٣٠).",
+        "sha": "62361752016091eb4f21ffd1bf229270257f1c4f30fa157b0db52f81d95a50a9"
+      },
+      "decision": "retain",
+      "reason": "/237 جهة الانطباق هي ت0، لا نفي العلة."
+    },
+    {
+      "anchor": "4E569A54",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12404,
+        "text": "239 (د) اللفظ بلا حكم (وهذا يخالف م6).",
+        "sha": "7689bdfee71d433e83ebe487db6b5f43f9f8348ad46f507908539f5057e9d04a"
+      },
+      "current": {
+        "i": 23940,
+        "text": "239 (د) وتعيّن موضوع ت٠ ومحموله وجهته بحسب مادّته التي فُصّلت في (٢٣٨) يخرجه عن اللّفظ الخالي من الحكم (م٦).",
+        "sha": "c0fbbab7ef3e31e504fdb9591a7d67a9db1144473287190ef2ad4f14b15df879"
+      },
+      "decision": "retain",
+      "reason": "/239 المتعين موضوعا ومحمولا لا يعود لفظا بلا حكم؛ source /238 exact pending."
+    },
+    {
+      "anchor": "6B6B5863",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12405,
+        "text": "240 ونفي العلة يثبت بعد فرض العلة وحصرها وإبطال أقسامها (بالاستناد إلى خطوة 178).",
+        "sha": "a854e4bbd7de4029797140b81973022d3e4504620ba64224929552cd95d9989e"
+      },
+      "current": {
+        "i": 23941,
+        "text": "240 ونفي علّة أصل الفعليّة ترتّب على فرض عموم الإعطاء للمعطي نفسه من حيث تحقّقه (١٨٠)، ثمّ ظهر الخلف من سبق المعطي على نفسه في عين جهة القوام (م٣).",
+        "sha": "8a1e6c433634a94198f7e735c5178cd54514a5c382373db2d48bb9a89a36aa74"
+      },
+      "decision": "hold",
+      "reason": "/240 يعتمد /180 في نفي العلة، الفرض يفيد نفي إعطاء المعطي نفسه، لا كل علة مختلفة. لا يقبل خاتمة مطلقة."
+    },
+    {
+      "anchor": "5311F1F0",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12407,
+        "text": "242 لنفرض الفعلية والتحصل واقع عيني يخرج الماهية من العدم (هذا هو فرض الخلف لنقيض المطلوب).",
+        "sha": "799e49185c57d771c9f03fd3bb8e06759a2220578a71e09bf3d779c617029cbb"
+      },
+      "current": {
+        "i": 23943,
+        "text": "242 لنفرض أن الفعليّة والتحصّل بالمعنى المأخوذ في ت٠ فعل إخراج الماهيّة المعدومة من العدم المحض، فيكون للماهيّة قبل الإخراج حكم موضوعه من جهة قيام الفعل بها (فرض الخلف).",
+        "sha": "f86ed819b7192ac8f5b41c810b96921cfe18f40233693229d6fffcafa3bf4689"
+      },
+      "decision": "retain",
+      "reason": "/242 فرض محدد الإخراج بأن المعدوم موضوع قائم به نفس الفعل؛ لا يحصر كل إيجاد."
+    },
+    {
+      "anchor": "727B7447",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12408,
+        "text": "243 الإخراج إما (أ) انتقال ماهية معدومة أو (ب) حمل شائع على متحقق أو (ج) ظهور معرفي أو (د) لفظ (حصر).",
+        "sha": "5497f2e5d8d7cb3fc81f2f881e72200a699a3803df2479fde20460ba50e1890d"
+      },
+      "current": {
+        "i": 23944,
+        "text": "243 موضوع الإخراج المفروض من جهة قيام الفعل به إمّا ثابت وإمّا مسلوب (م٢). فإن أُثبت له في تلك الجهة العدم المحض دخل في (أ)، وإن أُخذ من حيث التحقّق دخل في جهة الحمل العينيّ، وإن أُخذ بحسب القبول والظهور في المعرفة فله حكم فعل الظهور، ومع سلب جهة الحكم يبقى اللفظ.",
+        "sha": "8b9b1327eb9dc4b997c9c60c228660a41d7b685bcf9fe0fb2492da049aa77c65"
+      },
+      "decision": "retain",
+      "reason": "/243 موضوع الإخراج نفسه من حيث القيام إما ثابت أو مسلوب. لا تستوعب القسمة مجرد سبق عدم المعلول وصدور فعله عن مغاير، لذلك لا تستخدم لنفي العلة كلها."
+    },
+    {
+      "anchor": "0528BDCF",
+      "status": "applied_provisionally",
+      "explicit_locks": 0,
+      "full_local_dependency_recheck_pending": true,
+      "author": {
+        "i": 12409,
+        "text": "244 (أ) انتقال ماهية معدومة يجعل العدم طرف فِعْل والماهية المعدومة موضوع فِعْل (وهذا يخالف م5).",
+        "sha": "e895be61c54ad6202182579bf1b2762c4d4084f175ced8625f529bf60343dcc3"
+      },
+      "current": {
+        "i": 23945,
+        "text": "244 (أ) لو ثبت للماهيّة في رتبة انتفاء كلّ تحقّق عنها كونها موضوع فعل الإخراج لثبتت لها جهة ثبوت تناولها سلب العدم المحض (م٥)، وهو اجتماع الإثبات والسلب في عين الجهة (م١).",
+        "sha": "de840300314d70cce9028386df04beaf0260c01c5611fe8955bc6c1135c6e529"
+      },
+      "decision": "retain",
+      "reason": "/244 العدم المحض لا يكون موضوع فعل قائم به في عين جهة عدمه؛ صحيح."
+    }
+  ]
+}
