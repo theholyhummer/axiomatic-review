@@ -1,0 +1,413 @@
+{
+  "coverage": "additional340 211–240",
+  "counts": {
+    "retain": 18,
+    "edit": 2,
+    "hold": 10
+  },
+  "rows": [
+    {
+      "a": "6A20D009",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24405,
+        "text": "ينحصر ما تم في نقض أدلة الحدوث في مقدار الملازمات التي وقع اختبارها. فحدوث الآحاد على التوزيع يصحّ مع ترتيب ليس له أول، ويتحقق في ذلك الترتيب حصول إضافة في كل رتبة بالنسبة إلى تاريخها السابق دون فرض مرحلة ابتدائية للتاريخ. ومن جهة الموضوع القابل يتعين حدوث الحال مع حفظ ما يعرض له؛ فلا يقتضي ذلك وحده حدوث المحل. وإذا تم البرهان على أول لما لا يخلو عنه محل معيّن، وصدق عليه شرط عدم الخلو في كل موارد وجوده، امتنع تحققه قبل ذلك الأول. فطلب أول لجميع الحوادث يتوقف على إثبات ما به يتعين أول ترتيبها، وطلب أول للمحل يختص بما لا يخلو عنه من الحوادث، وطلب أصل تنتهي إليه جهة القوام يتعلق بمواد الافتقار إلى ذلك الأصل. ويتناول النقض لزوم الأول الزماني من حدوث الآحاد ومن السبق المحلي وحدهما، فلا يتعدى إلى إثبات دوام العالم في الخارج ولا إلى نفي كل معطٍ للوجود. وحيث اجتمع الحكم بالحدوث الفردي والحكم بدوام النوع فلكل منهما موضوعه، ومادة كل حكم يجب أن تستوفي ما كان مطلوبًا فيه.",
+        "sha": "0f221a8368b275c01ac8b909b8e6b5c9905b66acb27f00d446cc5e080ffca0e4"
+      },
+      "decision": "retain",
+      "reason": "6A20D009 temporal proof conclusion exact local, source proof preserved; no ontic actual firstless or no cause claim from mathematics."
+    },
+    {
+      "a": "67535F04",
+      "author": {
+        "i": 12774,
+        "text": "لذلك لا يجبُ أن يكتفيَ القارئُ بهذه الخلاصة.",
+        "sha": "754ea82e090ff78559959a4f8ba098e8a4679e849783049bd332a397d9cd6358"
+      },
+      "reviewed": {
+        "i": 24336,
+        "text": " لا يجبُ أن يكتفيَ القارئُ بهذه الخلاصة.",
+        "sha": "c8687052058fcd875154a0b2e5532347cd3c691f5945822d0e9a5ce5b5e54a8e"
+      },
+      "current": {
+        "i": 24411,
+        "text": "ولهذا تُطلب النتيجة من مقوّمات البرهان ومن مقدار ما تستوفيه فروعه، إذ لا يعيّن مجموع النتائج الجزئية وحده لزوم النتيجة العامّة.",
+        "sha": "dde0fcb116a11f19c8e269a4e9388e9bbc97c1ccf2f18754d3881dc483500112"
+      },
+      "decision": "edit",
+      "reason": "67535F04 transitional generic/warning style, replace direct actual requirement if needed.",
+      "proposed": "وتتبع دلالة الخلاصة ما ثبت من فروع البرهان: فقد انتقض استلزام أول الجميع من أول الآحاد في شاهد نقض ف١، وتميز عنه اشتراط وجود رتبة أولى في العبور المبتدأ (حجة التمام والعبور، ب)."
+    },
+    {
+      "a": "55854D47",
+      "author": {
+        "i": 12778,
+        "text": "قد يُقال: يلزم أن جميعَ الأشياء تحدث دفعةً واحدةً، وهذا خلف. برهنا أنّ الموجود إن وُجد أو حُمِل عليه الوجود فهو متحرّك، أي السيّالة ليست عرضًا يُضاف إلى ذات، لكن هي عينُ تحقّقِ الذات من حيثُ التجدّد.",
+        "sha": "ab77282565df178e8b993141ef386c36fe9694fe68765c00a493de3d5a2bff96"
+      },
+      "reviewed": {
+        "i": 24340,
+        "text": "قد يُقال: يلزم أن جميعَ الأشياء تحدث دفعةً واحدةً، وهذا خلف. برهنا أنّ الموجود إن وُجد أو حُمِل عليه الوجود فهو متحرّك، أي السيّالة ليست عرضًا يُضاف إلى ذات، لكن هي عينُ تحقّقِ الذات من حيثُ التجدّد.",
+        "sha": "ab77282565df178e8b993141ef386c36fe9694fe68765c00a493de3d5a2bff96"
+      },
+      "current": {
+        "i": 24415,
+        "text": "قد يعترض بأن عموم السيلان للموجودات يوجب حدوثها دفعة واحدة. وهذا اللزوم موقوف على ثبوت زمان أو رتبة واحدة اشتركت الموجودات في ابتداء تحقّقها فيها. وتجدّد التحقّق المسند إلى كل متحقّق على تقدير ثبوته من جهته لا يتناول بنفسه نسبة ابتداء تحقّقه إلى ابتداء غيره. والمأخوذ في ت١٠ جهة تجدّد نفس التحقّق، أما قيام حال حادثة بمحلّ محفوظ فله موضوعه. وفي تحقيق العموم ما يزال رفع فرض بقاء حال الموجود مع تجدّد نسبة مغايرة لها مطلوبًا في الطريق الأول.",
+        "sha": "e19a651c3eb15ba27305246126cc1d2b77dff22912be8a7f9b82cda36b5de300"
+      },
+      "decision": "hold",
+      "reason": "55854D47 original universal renewal and no bearer, current conditional on established universal and deferral. Can locally refute simultaneity from renewal alone by distinct phase origins, but original universality not proved."
+    },
+    {
+      "a": "730B6785",
+      "author": {
+        "i": 12780,
+        "text": "قد يُقال: إنّك أثبتَّ الامتناعُ عدمِ الوجودِ، أي أنّ الوجودَ ممتنع العدم بهذه الطريقة، سلّمتَ بالله سواءً سمّيتَه علّةً أم لا.",
+        "sha": "50cb593d440f71b1a3f4d05d3258706f4d93963360adcecb6e1e37323ec51b8f"
+      },
+      "reviewed": {
+        "i": 24342,
+        "text": "قد يُقال: إنّك أثبتَّ الامتناعُ عدمِ الوجودِ، أي أنّ الوجودَ ممتنع العدم بهذه الطريقة، سلّمتَ بالله سواءً سمّيتَه علّةً أم لا.",
+        "sha": "50cb593d440f71b1a3f4d05d3258706f4d93963360adcecb6e1e37323ec51b8f"
+      },
+      "current": {
+        "i": 24417,
+        "text": "وقد يعترض بأنّ امتناع العدم في عين الجهة التي تتعيّن فيها الفعليّة اقتضاء لوجوب الوجود بالذات، فيكون الحكم قد أثبت واجبًا وإن لم يسمَّه علّة.",
+        "sha": "bc92ee733e24c2f17f0c943236d3aac0efa9597fbd4eb75b1148d2f4c442587b"
+      },
+      "decision": "retain",
+      "reason": "730B6785 actual objection from same-direction impossibility of absence to necessary being."
+    },
+    {
+      "a": "3E76E1AA",
+      "author": {
+        "i": 12786,
+        "text": "الفعلُ لا ينفكُّ عن الفاعل، أي هما متضايفان، لأنّ الفعلَ نسبةٌ بين الفاعلِ والمفعول بالتالي يلزم ترجيح بلا مرجح",
+        "sha": "a23945999d5abd9d06e1115058b791143de0b3b03ab5018f7de64019bb2667d6"
+      },
+      "reviewed": {
+        "i": 24349,
+        "text": "الفعل والفاعل إذا ثبتت بينهما علاقة فاعلية فالتضايف يصف تلك العلاقة ولا ينشئ من لفظ الفعل فاعلا بعينه ولا ينفي فاعلا مغايرا",
+        "sha": "76fb71676b2f35cbcbed20e650d283ef5b001f89c436d819c254b58542ecca42"
+      },
+      "current": {
+        "i": 24424,
+        "text": "ومع ثبوت الفعل متعلّقًا بفاعل له أثر بعينه تكون جهة التضايف بينهما متعيّنة بتلك النسبة. وأمّا مجرّد حمل الفعل على موضوعه فمقدار ما يقتضيه تعيين ما صحّ به ذلك الحمل؛ ولا يستوفي ثبوت المبدأ الموجد لمتعلّق مغاير أو انتفاءه دون دليل يخصّ نسبة الإيجاد.",
+        "sha": "3c205c8b04b0f32ba351d0313473a251d90785629b226f7d6352f240eaa39792"
+      },
+      "decision": "hold",
+      "reason": "3E76E1AA original invokes act-agent relata and preponderator objection; current conditional and future proof to affirm/deny. Restore strongest objection and actual reply, not defer."
+    },
+    {
+      "a": "72AE7FC9",
+      "author": {
+        "i": 12843,
+        "text": "ملحوظة:النتيجة المحكمة هي أن كل مضمون متسق في الحدوث الدهري ينحل إلى الإمكان الذاتي والتقدم العلي والرتبي المشائي وكل مقدار زائد يطلب سبق عدم حقيقي فوق هذه الجهات يستلزم إمّا نقص تمام العلة أو الترجيح بلا مرجح أو تقدم الشيء على نفسه أو تحويل السلب إلى ثبوت أو جعل النسبة بلا منشأ وكل واحد منها مردود بالمقدمات المبرهنة.",
+        "sha": "ebdd8147d2488606d140ca3dd7514545d5b9b59c1256751aaccd9c5baa4f7baa"
+      },
+      "reviewed": {
+        "i": 24434,
+        "text": "ملحوظة:النتيجة المحكمة هي أن كل مضمون متسق في الحدوث الدهري ينحل إلى الإمكان الذاتي والتقدم العلي والرتبي المشائي وكل مقدار زائد يطلب سبق عدم حقيقي فوق هذه الجهات يستلزم إمّا نقص تمام العلة أو الترجيح بلا مرجح أو تقدم الشيء على نفسه أو تحويل السلب إلى ثبوت أو جعل النسبة بلا منشأ وكل واحد منها مردود بالمقدمات المبرهنة.",
+        "sha": "ebdd8147d2488606d140ca3dd7514545d5b9b59c1256751aaccd9c5baa4f7baa"
+      },
+      "current": {
+        "i": 24502,
+        "text": "ملحوظة: المقصود استيفاء النظر في دعوى سبق عدم حقيقيّ زائد على الإمكان الذاتيّ والتقدّم العليّ والرتبيّ. وقد تبيّن امتناع اجتماع السلب والإيجاب في عين الجهة (م١)، وامتناع تخصيص القبلية بأحد الطرفين من غير جهة تعيين (م٦)، وامتناع انتفاء المعلول مع تمام علّته في عين جهة ما يتمّ به وجوده (م٥). وأمّا نفي كلّ جهة متغايرة يمكن أن يعنى بها السبق الدهريّ، فيتوقّف على بيان ما يحصر منشأ ذلك السبق. ونبحث فيما يلي عن مادّة الفرق الذي أثبته صاحب القبسات بين الحدوث الدهريّ والذاتيّ والزمانيّ، وعن جهة السلب والقبليّة التي خصّ بها الدهر.",
+        "sha": "672f6072ea6685c6b9555a80acb5cec500c97b00d6f3dcf0ac5b94c4943c5224"
+      },
+      "decision": "hold",
+      "reason": "72AE7FC9 original all extra dahr collapses into Avicennian framework; current explicit missing proof in expanded comparison. Root independent Dâmâd critique takes precedence. Do not overwrite it."
+    },
+    {
+      "a": "66CAD059",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24503,
+        "text": "فصل الميرداماد في القبسات بين سبق العدم من حيث مرتبة نفس الماهية وسبقه في الزمان. ففي الأول يصدق السلب البسيط بحسب رتبة الماهية ويثبت الوجود في متن الواقع من جهة العلة؛ وفي الثاني يقع النفي والإثبات في زمانين، ووحدة الزمان شرط في التقابل بين الحكمين. ثم جعل الحدوث الدهري نوعًا ثالثًا، فأخذ فيه ورود الإيجاب في الحيز الذي يرتفع عنه السلب، ونفى عن العدم السابق التقدّر والامتداد. ومن هنا ينشأ البحث عندنا في جهة التقابل التي اختص بها الحدوث الدهري في مذهبه؛ فإنّ معنى افتقار الماهية إلى ما يحققها شيء، وسبق العدم على أصل تحققها في الدهر مطلب آخر.",
+        "sha": "2e002e7ae382a5a23a89299ef6ca11ebe09a53b6e2e44c7ac7a71553db992496"
+      },
+      "decision": "hold",
+      "reason": "66CAD059 new source attribution to Dâmâd Qabasat, root independent version; primary text required and exact citations. Conceptual distinction valid."
+    },
+    {
+      "a": "73650175",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24504,
+        "text": "فإذا قيل إنّ الممكنات معدومة قبل تحقّقها قبليّةً من غير زمان، تعيّن النظر في جهة مأخوذ السلب في نسبته إلى الإيجاب: أتتحد جهة الحكمين أم تتغاير (م١ وت٣)؟ ومذهب الميرداماد في هذا الموضع ورود الإيجاب بعد إبطال السلب، فلا ننسب إليه من ذلك الجمع بين صدق العقدين. ولكن إذا فرضنا نحن صدقهما في عين جهة واحدة أثبتنا الوجود لنفس ما سلبناه عنه في جهة السلب، وهو خلف بم١. وإذا تغايرت الجهتان فلكل واحدة من القضيتين نقيضها في الجهة التي اختصّت بها؛ نقيض السالبة إثبات الوجود لنفس موضوعها من عين جهة السلب، ونقيض الموجبة سلبه عن ذلك الموضوع من عين جهة الإثبات. واتحاد المحمول في القضيتين لا يرفع اختلاف جهتيهما.",
+        "sha": "aa72bbdb76d6ab07cd685ecd1d3b0bfb8be1bfa0d9d05cc1e100ca8d5afc07dc"
+      },
+      "decision": "retain",
+      "reason": "73650175 accurate formal distinction: same respect P and ¬P impossible; distinct respect no contradiction. Attribution to Dâmâd source separately held; no alternate signal merge."
+    },
+    {
+      "a": "14088390",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24506,
+        "text": "وفي الحدوث الدهري المأخوذ بعمومه لكل ما عدا المبدأ يترتب على دعوى تحقق مرتبة عينية قبل وجود جملة الممكنات ما يأتي: إن كانت تلك المرتبة موجودة في نفسها وراء المبدأ، فهي على هذا الفرض من جملة ما عداه. وإذا صدق سلب وجود جميع ما عداه في تلك الجهة اختص السلب بها من جملة أفراده. فنعطي المرتبة تحققًا في تلك الجهة ونسلبه عنها بعموم السلب، وهو عين ما يمنعه م١. ومأخذ الإلزام عموم السلب الذي شمل المرتبة المفروضة؛ أما كون الشيء جزءًا من مجموع فلا يثبت وحده أن تقدمه على المجموع سبق لنفسه.",
+        "sha": "f7f1b4fd8b4e58859699cf663027fdaf724f7e8e5114284a3845546e76dd12ee"
+      },
+      "decision": "retain",
+      "reason": "14088390 if temporally/extra-temporal actual rank is itself possible and total possible absence in same rank includes it, contradiction. No inference from whole/part alone."
+    },
+    {
+      "a": "39CF0B30",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24507,
+        "text": "وأما إذا كان المقصود من القبليّة السرمدية أن المبدأ مختص بالسرمد، وتحصل جملة الممكنات في الدهر، فقد صرّح الميرداماد بالأمرين في كلامه على امتناع المعية السرمدية. ومن هذه المادة يحصل سلب الممكنات من جهة السرمد وإثباتها من جهة الدهر. ويراد إثبات زائد عليهما في دعوى سبقيّة عدم الممكنات على تحققها في الدهر نفسه. فإن أخذت النسبة باعتبار منشأ قائم في نفس الأمر دون وجود وعاء مستقل، وجب تمييز الجهة التي يصدق بفضلها السلب من الجهة التي يثبت فيها الوجود. ولا تستفاد قبليّة عدم داخل وعاء الدهر من مجرد اختصاص كل طرف من طرفي النسبة بالوعاء الذي أخذ فيه.",
+        "sha": "c273b8598e1a3f80055cac02cbd65f22f4ec633fd6e7613a228284d471413b4c"
+      },
+      "decision": "hold",
+      "reason": "39CF0B30 source attribution to Dâmâd saramad/dehr, actual primary needed. Local nonentailment from distinct domains valid."
+    },
+    {
+      "a": "37E400AC",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24508,
+        "text": "ويقول الميرداماد في بيان استدامة المعلول إنّها تتبع دوام تأثير الفاعل؛ فحيث ثبت تمام علته من جهة ذلك الدوام لزم بقاء المعلول من الجهة التي تمت بها إفاضته، مع حفظ إمكانه بحسب ذاته (م٥ وم٣). ولنفرض أنّ العلة التامة حاصلة في الجهة نفسها التي انتفى فيها معلولها؛ حينئذ ينتفي ما تعلق به تمامها، وهذا خلف بالخطوة السادسة. ولكن قد يُدّعى تمام مبدأ الفيض لإيجاد نظام المعلولات جملةً بكل جهة تحققها، وتكون رتبة معينة للأثر داخلة في متعلق تلك الإفاضة. فما يتم به تحقق المعلول من هذه الجهة لا يثبت له وجودًا في جهة أخرى بمجرد التمام. فتعيين جهة تعلق تمام العلة بالأثر مقدم على استخراج الخلف من فرض عدمه.",
+        "sha": "e6359fe51e9dd5e955134ded6855dd9a03af9ac993ed730991a9901c2538e4b2"
+      },
+      "decision": "hold",
+      "reason": "37E400AC source attribution about دوام تأثير، source locked original root independent; conditional sufficiency local valid. Do not merge over independent proof."
+    },
+    {
+      "a": "1DC889AA",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24509,
+        "text": "وحاصل هذا النظر في المأخذ الذي فرّق به الميرداماد الحدوث الدهري من الذاتي والزماني: إذا جعلنا السلب والإيجاب المتقابلين صادقين في عين جهة الحكم وقع الخلف بم١. وإذا أخذنا جهتيهما متغايرتين، كان إثبات اختصاص القبليّة الدهرية بجهة أخرى موقوفًا على تعيين منشئها (ت٣). وإذا أثبت في ذلك الوجه عدم جملة ما عدا المبدأ، امتنع إثبات مرتبة متحققة قبلها من جملة ما عداه في عين جهة السلب (م١). وأما الخلف من فرض غياب المعلول مع تمام علته فمناطه اتحاد جهة التمام وجهة الغياب (الخطوة السادسة). فبقدر هذه المواد يقوم النظر في دعوى سبق عدميّ زائد على الإمكان الذاتي والافتقار العلي؛ ولا يحصل استيعاب جميع صور التقدم غير الزماني حتى يقوم البرهان على تعيّن منشأ ذلك السبق في نفس الأمر (م٦).",
+        "sha": "7865f208377d562387c0cfbb9acf65526ebf7db9f44f4bb131adcb3fdf5db95d"
+      },
+      "decision": "hold",
+      "reason": "1DC889AA summary conditional and explicitly deferred comprehensive theory; root independent Dâmâd proof is relevant, don't create duplicate."
+    },
+    {
+      "a": "63D40001",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24510,
+        "text": "إلزام في تعيين ما به امتياز السبق الدهري",
+        "sha": "674af29d50bfcfd601d63d0bdb32cc43077d552841e924f2ea4b81f0ebbda956"
+      },
+      "decision": "retain",
+      "reason": "63D40001 heading ordinary critical signal, separate root version precedence."
+    },
+    {
+      "a": "63D40003",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24512,
+        "text": "المسلمات ومادة المذهب:",
+        "sha": "c521c803ccdd1e15f01821f6c07191c12cccd11cf9d104ce5b3d92ae03c77eb8"
+      },
+      "decision": "retain",
+      "reason": "63D40003 heading doctrine materials; actual doctrine proofs must be verified, not bare attribution."
+    },
+    {
+      "a": "63D40004",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24513,
+        "text": "م1 يمتنع صدق قضيتين متقابلتين تقابل السلب والإيجاب مع وحدة الموضوع والمحمول وتمام جهة الحكم. إذ السالبة في الفرض رفع عين الثبوت الذي تقتضيه الموجبة، وحفظ صدقهما يقتضي ثبوت ما رفع بعينه. فإن اختلف متعلق الرفع عن متعلق الإثبات خرج العقدان عن ذلك التقابل.",
+        "sha": "d71ff6ad51a44834e35d87e784096cf43300829e7c100d3acd192f08f0a9f345"
+      },
+      "decision": "retain",
+      "reason": "63D40004 formal m1 same respect contradiction, explicit object/predicate/condition; no empirical assumption."
+    },
+    {
+      "a": "63D40005",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24514,
+        "text": "م2 أثبت الداماد إبطالا لعقد السلب الدهري وإيقاعا لعقد الإيجاب في حيزه وجعل المائز بين حدي العدم والوجود مباينا للمائز بالامتداد، وذلك في معرض فرق الحدوث الذاتي والزماني عن الدهري. فمادة قوله ارتفاع السلب بالإيجاد بحسب ذلك الوعاء. وأما اتحاد تمام جهة صدق العقدين أو اختلافها فهو مما نبحث فيه.",
+        "sha": "5363cd20b0a3755afa26e8bddcb4f53c59e93a3fc51a050e8587a7b4dc2785db"
+      },
+      "decision": "hold",
+      "reason": "63D40005 attribution to alQabasat requires exact source and constitutive proof; existing root version separate."
+    },
+    {
+      "a": "63D40006",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24515,
+        "text": "م3 الحدوث الدهري في مذهب الداماد عام للممكنات، والسرمد مختص بالأول، وهو الذي يحصل الدهر بعده بالمعنى الذي يثبته. ونأخذ مادة السلب هنا على تقدير عمومه لجميع الممكنات في رتبة العدم المفروضة، أي انتفاء تحققها العيني فيها من حيث هي موجودات مجعولة. وأخذ الممكن في علم الأول من حيث علمه به أو مفهومه في التقرير غير داخل في هذه الجهة.",
+        "sha": "8eb2fa5e021b154429045945ff0d567a56a35391fac82d2e07158d9426a2f95f"
+      },
+      "decision": "hold",
+      "reason": "63D40006 attribution universal dehr to possibles, saramad first, needs actual source; logical test clearly hypothetical and excludes mental knowledge."
+    },
+    {
+      "a": "63D40007",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24516,
+        "text": "م4 استدامة الجعل عند الداماد تابعة لدوام تأثير الجاعل، ولا تستفاد من ذات المجعول. ويتعلق النزاع هنا بتمام التأثير لأثر معين في جهة معلومة. وأما تمام التأثير في النظام على ما له من ترتيب فيستدعي بيان ما يقتضيه في جهة كل أثر.",
+        "sha": "d6dec79f0bbbc402cfbc65de3ec8ab4046e4a53d475df8df4722dcaa81d2efb2"
+      },
+      "decision": "hold",
+      "reason": "63D40007 attribution duration of making due to causality; last requests clarification. Verify actual source and material proof."
+    },
+    {
+      "a": "63D40008",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24518,
+        "text": "التعريفات المحلية:",
+        "sha": "71fbb2f0eca788dd61e261b9a9375ce27a239ef6307f6800068e71a91703ddf8"
+      },
+      "decision": "retain",
+      "reason": "63D40008 definitions title."
+    },
+    {
+      "a": "63D40009",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24519,
+        "text": "ت1 تمام جهة الحكم ما به يتعين متعلق الإثبات والسلب، مع ضم كل قيد يتوقف عليه صدق الحكم في تلك القضية. فإذا كان اختلاف الرتبة مؤثرا في الصدق دخل تعيينها في الجهة بهذا الحد، ولا يتعين به جنس الرتبة أو منشؤها.",
+        "sha": "c5bfd854c31b6082e49884d2e525c583b3af0f63d8253baa4e25dee09ad5fbba"
+      },
+      "decision": "retain",
+      "reason": "63D40009 define complete respect of judgment; varying rank affects truth condition, not assert kind/ground."
+    },
+    {
+      "a": "63D4000A",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24520,
+        "text": "ت2 السلب الكلي المأخوذ في هذا الإلزام انتفاء تحقق كل فرد من الممكنات العينية في رتبة العدم المأخوذة من م3. والإيجاب تحقق جملتها بحسب رتبة الإيجاد. فلا يشمل السلب الأول ولا يقتضي ثبوت الآحاد في كل رتبة يقع فيها لحاظها.",
+        "sha": "79acededa142a3a4033948776c84a25e28641ffdbcdd2ac0fdb51ed5a562cb1b"
+      },
+      "decision": "retain",
+      "reason": "63D4000A total absence of actual possible beings in stipulated rank; excludes first, does not cover mental knowledge."
+    },
+    {
+      "a": "63D4000B",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24521,
+        "text": "ت3 الوعاء المشترك هو جهة الانتساب إلى الدهر المأخوذة في عقدي السلب والإيجاب (م2). يصدق الاشتراك فيه إذا اتحد هذا القيد من الجهتين، ويبقى اتحاد تمام قيود صدقهما محلا للنظر (ت1).",
+        "sha": "04bf8b284b5aefde7742c1fecc65c7d2e83501de21a8fbca612df9918a162661"
+      },
+      "decision": "retain",
+      "reason": "63D4000B shared container means common generic description, not all complete truth conditions."
+    },
+    {
+      "a": "63D4000C",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24522,
+        "text": "ت4 التمام الإيجادي في جهة معينة حصول ما يستلزم تحقق الأثر المعين فيها. فلو أمكن بقاء سلب الأثر في عين الجهة مع حصول ذلك التمام لانتفى استلزامه لتحققه فيها، وهو خلاف فرض الاستلزام. ويختلف متعلقه بهذا التقييد عن متعلق كفاية العلة لنظام يشتمل على أثر معين بحسب ترتيب مخصوص.",
+        "sha": "79e9d66bb951453ba6dde2991c568eb04e87aaa76bfec9943812739a599ddf18"
+      },
+      "decision": "retain",
+      "reason": "63D4000C sufficiency in given respect means entails occurrence, absent after same condition contradictory; not every condition sufficient."
+    },
+    {
+      "a": "63D4000D",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24523,
+        "text": "القسم الأول: اتحاد جهة السلب والإيجاب واختلافها",
+        "sha": "e32dd08a33aa37aeb1cc5dc0d3da9cd9310f1af55ba2c07a491729114a3c898f"
+      },
+      "decision": "retain",
+      "reason": "63D4000D section title."
+    },
+    {
+      "a": "63D4000E",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24524,
+        "text": "1 نأخذ من جملة الممكنات فردا يصح إثبات تحققه بحسب رتبة الإيجاد المأخوذة في م3 وت2 ويسلب تحققه في رتبة العدم. ولتكن س تمام جهة صدق السالبة وج تمام جهة صدق الموجبة (ت1).",
+        "sha": "22baa3f2bc07251943a73b3856bdcd5331941c032b64b1bb2d66bc7a1979a3df"
+      },
+      "decision": "retain",
+      "reason": "63D4000E stipulated one possible P in creation rank and not P in absence rank; distinct full truth conditions."
+    },
+    {
+      "a": "63D4000F",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24526,
+        "text": "2 لنفرض اتحاد س وج في تمام ما به يتعين الحكم على ذلك الفرد، أي إن وحدة الوعاء في هذا الفرض تبلغ حد وحدة تمام الجهة (ت1 وت3).",
+        "sha": "648568da6f65988a4f26524bc0eb05fa184f3e054f108b34548faa8c9fe0033f"
+      },
+      "decision": "retain",
+      "reason": "63D4000F local hypothetical identity of total truth respects."
+    },
+    {
+      "a": "63D40010",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24528,
+        "text": "3 الفرد متحقق في الجهة س بنقل الموجب الثابت في ج لاتحاد الجهتين (1 و2). وهو مسلوب التحقق في عين س (1)، فيثبت المتقابلان بالوحدات المعينة في م1.",
+        "sha": "3e20f65b946ca247e3d58bcfdd4c870b4713d43f5a76136bac0c88667963c77a"
+      },
+      "decision": "retain",
+      "reason": "63D40010 applying substitution on identical respect yields positive and negative at same respect; direct contradiction."
+    },
+    {
+      "a": "63D40011",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24529,
+        "text": "4 امتنع فرض 2 لمانع 3 (م1). فلابد لصدق العقدين من مغايرة في جهتيهما التامتين. واشتراكهما في عنوان الوعاء لا يستوفي وحده تعيين ما به امتاز أحد متعلقي الصدق من الآخر (ت3).",
+        "sha": "03680b98903bca0e86c139923de2d2bf6f61d53fe1577f29a60b429035a71edb"
+      },
+      "decision": "retain",
+      "reason": "63D40011 closes identity, proves distinction of truth conditions, no assertion numerical rank or actual ontic difference from same generic 'container'."
+    },
+    {
+      "a": "63D40012",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24530,
+        "text": "5 وفي مادة م2 سلب كون الجهتين مفصولتين بامتداد. والمغايرة التي ثبت لزومها في 4 متعلقة بتمام جهة الصدق. فلا يحمل سلب الامتداد على سلب كل مغايرة بين الجهتين، إذ يعود حينئذ فرض اتحادهما المردود في 4. ويبقى تعيين منشأ هذه المغايرة الخارج عن المقدار مطلوبا.",
+        "sha": "209e930b77226c612d51103f0c23e75ae0522a7717c10f681ffacd74c578bb15"
+      },
+      "decision": "edit",
+      "reason": "63D40012 final «يبقى… مطلوبا» deferral; direct proof contrast same/cross respect, but root says independent Dâmâd signal, retain outside ordinary merge.",
+      "proposed": "5 وفي مادة م٢ سلب كون الجهتين مفصولتين بامتداد. وقد ثبت اختلاف تمام جهتي الحكم في ٤. فلو استلزم سلب الامتداد سلب كل اختلاف بين الجهتين لاتحدتا بحسب فرض ٢، ولزم صدق العقدين المتقابلين على عين الموضوع من الجهة نفسها (٣). فعدم المقدار محفوظ في الفرض، وسلب كل مغايرة بين الجهتين هو الممتنع (م١)."
+    },
+    {
+      "a": "63D40013",
+      "author": null,
+      "reviewed": null,
+      "current": {
+        "i": 24531,
+        "text": "القسم الثاني: تحقق الرتبة السابقة في جملة ما يسلب تحققه فيها",
+        "sha": "64ad5c4ed1e865578d8309c66ada742c5e2e4d0f9d4d806801760f3dcc3352bb"
+      },
+      "decision": "retain",
+      "reason": "63D40013 next section distinct rank as possible and universal absence."
+    }
+  ],
+  "gate": "Existing separate Dâmâd root signal has precedence; do not modify protected source. Exact first semantic pass only."
+}
