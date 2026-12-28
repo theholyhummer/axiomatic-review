@@ -1,0 +1,77 @@
+{
+  "status": "NATIVE PATCH PREPARED; not applied or certified",
+  "host": "restored root candidate-b947 and reviewed-main: verify exact before on cumulative merge host",
+  "rows": [
+    {
+      "anchor": "10797BB4",
+      "group": "C5 IV",
+      "step": 51,
+      "before": "51 وكل من قال بالوسائط نقل السؤال إلى الوسيط، والوسيط إما مخصوص أو غير مخصوص (حصر).",
+      "after": "51 ولنفترض رد تعين الصدور إلى توسط موجود؛ فجهة توسطه إما أن تختص بهذا الممكن وإما ألا تختص به (حصر م1).",
+      "role": "Exhaustive positive/negative split in same regard; m1 anchor 7F2B69C8."
+    },
+    {
+      "anchor": "1F8B7040",
+      "group": "C5 IV",
+      "step": 52,
+      "before": "52 فإن كان مخصوصا عاد الحصر، وإن لم يكن مخصوصا لم يفسر الصدور الخاص (بالاستناد إلى الخطوة 51).",
+      "after": "52 اختصاص التوسط بهذا الممكن تعين خاص (الخطوة 51)، فيجري عليه حكم م6. وإذا سلب الاختصاص من جهة التوسط المفروضة انتفى عنها ما به تعين الصدور (التعريف 7)؛ وتسمية تلك الجهة تمام تفسير هذا الصدور تنافي اختصاص العلية بهذا الممكن (م5).",
+      "role": "m6 74C7AE5B applied to first branch; t7 6AE5D2DB defines second; m5 22607F5F independently supplies requirement. No objection premise."
+    },
+    {
+      "anchor": "11073ED0",
+      "group": "C5 V",
+      "step": 69,
+      "before": "69 وان كان من الوسائط فالواسطة اما مخصوصة او غير مخصوصة (حصر)",
+      "after": "69 وفي الشق المفروض من الخطوة 30 ترد خصوصية الصدور إلى توسط موجود. وجه توسطه إما متعين بهذا الممكن وإما غير متعين به (حصر م1).",
+      "role": "Step30 proposed carrier 7C93DE93; m1 exhaustive."
+    },
+    {
+      "anchor": "5E017D04",
+      "group": "C5 V",
+      "step": 70,
+      "before": "70 فان كانت مخصوصة عاد سؤال ما به تعينها (بالاستناد الى م6 والقسم الرابع اعتراض ف)",
+      "after": "70 تعين جهة التوسط بهذا الممكن يدخلها في حكم م6 (الخطوة 69). وما به ذلك التعين يقع تحت القسمة التي أجريت على التعين الثاني (الخطوة 16).",
+      "role": "Replace invalid appeal to objection with direct local lemma m6 plus established recursive division 472C587D (V step16)."
+    },
+    {
+      "anchor": "7A25D8EB",
+      "group": "C5 V",
+      "step": 71,
+      "before": "71 وان كانت غير مخصوصة لم تفسر الصدور الخاص",
+      "after": "71 جهة التوسط التي انتفى عنها ما به الاختصاص لا تستوفي تعين الصدور لهذا الممكن (التعريف 7). وتمام تفسير العلية الخاصة قد استلزم تعين الصدور بعينه (الخطوة 10).",
+      "role": "t7 and V step10 4866B105 establish same specific effect; no assumption of causal monism."
+    }
+  ],
+  "source": {
+    "original_title": {
+      "anchor": "0B68DD20",
+      "text": "التناقض السادس نفي العلية التامة من فرض العلية التامة"
+    },
+    "reviewed_title": "التناقض ٥ تعذر عموم المفسر الخارجي السابق لكل خصوصية مع حسن التأسيس ومنع التخصيص البدائي والبنيوي",
+    "source_locks": [
+      "7F2B69C8 م1 الحصر بين الإثبات والنفي",
+      "74C7AE5B م6 كل تعين خاص محفوظ يستلزم ما به التعيين",
+      "22607F5F م5 العلية الخاصة تستلزم تعين الصدور لهذا الممكن بعينه",
+      "6AE5D2DB ت7 تعين الصدور هو ما به يكون الصدور صدورا لهذا الممكن عن هذه العلة",
+      "472C587D القسم الخامس 16 هذا التعين الثاني اما له ما به تعينه او لا ما به تعينه",
+      "4866B105 القسم الخامس 10 وان كانت خاصة ثبت تعين صدور م عن ع",
+      "7C93DE93 القسم الخامس 30 تصنيف الحوامل",
+      "48144EF5/21A240C9/689C29A5/49F69BD9 القسم الثالث 1/3/4/5 يذكر قيد المفسر الخارجي السابق وحسن التأسيس"
+    ],
+    "target_intro": "7676FC2C",
+    "missing_original_C3": [
+      "447DE145",
+      "2C37DF4C",
+      "767E282B",
+      "60D7F759",
+      "583909BE",
+      "1F3793E5",
+      "323171D0",
+      "2DE80631"
+    ],
+    "caution": "C3 original steps 109–116 do not remain in reviewed-main. C5 m6 alone supplies what individuates but does not establish separate prior cause. C5 section III proves contradiction only in package of exterior predecessor universality, well-foundedness, and no primitive/structural determination. Do not use narrower title as author-approved closure. Do not infer from existence of intermediaries contradiction simpliciter."
+  },
+  "native": "Actual paragraphs all have ancestor body/tbl/tr/tc/p and exactly one w:r/w:t; row rail edges 51 has seven rail cells + text, 52 has eight rail cells + text, 69/70 eighteen rails + text, 71 nineteen rails + text. Text-only replacement retains exact row/rail scope and inverse. Final actual cumulative proof render, model checks both and Lean pending. Full C5 and E/C not closed.",
+  "cause_analysis": "AGENTS already mandates whole-book reading for comparative signals; its restriction barring outside premises in E/C is directional and does not bar citing them in the introduction. 7676FC2C cites Q3 and Q5 for mental vs real differentiation but omitted C5 precisely; absence of original C3 anchors compounds missing linkage, no conjecture about reading intent."
+}
