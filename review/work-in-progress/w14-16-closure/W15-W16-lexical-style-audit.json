@@ -1,0 +1,21 @@
+{
+  "method": "Regex lexical scan only, applied to exact proposed final visible text, excluding locked proof-explanation as author-directed. Manual full contextual b05 reading completed previously. Not substitute for pinned models, actual Word, proof verification or final acceptance.",
+  "pattern": "فحسب|إنما|انما|دليل مستقل|دليل زائد|سيثبت|سيأتي|سنبين|يلزم دليل|يحتاج إلى دليل|سيتم تحديد|standalone بل|وإنما|digit-range dash",
+  "inputs": {
+    "W15": "0f5796fd6d24b1948a37c27ec8cc010474dca69f",
+    "W16": "f1f29659e9cc0655f161f939f9e9312012ad30a4"
+  },
+  "results": {
+    "W15": [],
+    "W16": []
+  },
+  "counts": {
+    "W15_final_excluding_locked": 319,
+    "W16_final_excluding_locked": 345
+  },
+  "limits": [
+    "This tests only prohibited tokens and numeric range dashes; no proof of non-artificial style or detector quality.",
+    "Original broad locked explanation may contain prohibited phrases and ranges; do not silently edit despite style detection.",
+    "Models not executed on these exact versions yet."
+  ]
+}
