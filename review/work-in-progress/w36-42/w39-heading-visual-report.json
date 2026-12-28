@@ -1,0 +1,70 @@
+{
+  "source_sha": "1f866aeb58c9382589cd7105f75979bc8485185b1e7112ba062a88661a4973d0",
+  "candidate_sha": "ddf107093d7d30e449cbaa5608887d484491e7e08a15f5e8f72d24e80b23f387",
+  "patch": [
+    {
+      "anchor": "7DE5C802",
+      "before": "a96fe33eea70bcbfe0449dddee656a44417abb8cd520b474379438b0f043d14f",
+      "after": "fd117f28b5baaeaa29f2b7e012449b5dfe2052310f85a20071aed97adba85b85",
+      "inverse": true
+    },
+    {
+      "anchor": "6D6CAD3E",
+      "before": "7ae00a825214f89eb69c53142e6ffc630faa20e72de8da76f7b7fe5c81324e96",
+      "after": "414749fa45acf5757e08c471f5f3acf835d9eaa4d40f2e89e8edf65ad88089a8",
+      "inverse": true
+    },
+    {
+      "anchor": "1B3947A9",
+      "before": "9339bf1d686bac426eaa661eb4693f04355e1f9536f54b363ec69e266ea4f698",
+      "after": "dec2519a9075bb554866b8f0c8ca45b274bb4032a082fb565f6d3974dc71858c",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "7F7EE233",
+      "before": "c828722c5b58ff52a9b1fc6ca12e50497d6bb5874a08bd661362e071da2f25b6",
+      "after": "bea10c5deb6d20971fa462226e3bd2f2473808571b883947de065ef308341aca",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "41B8CD7E",
+      "before": "954a03ebf97bf615e02cf9505dbbaa63faea161dc38a75931c58782609096b65",
+      "after": "e3f4a307a448e937e4b93a0ac476e35edd2f902f2dc0afbab323f7844b83fd8a",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "69B02420",
+      "before": "23e168ecc7b8c205d40d3aab409ab22308f8c55e7c035fea280d965d5fa0afc9",
+      "after": "bed55d1edd131e91bc55885a6a865bfa206001a8a09c27bc3b2a167071f8e70a",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "2566D929",
+      "before": "8d6867bf5ca1f159d554c976d8a741f6a07e75298658c70050a74c2b429e9c22",
+      "after": "483bdd5cbb1782f63b4f129c0a1b21363bbd61c2a79b101777ddc902b6b0e987",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "75A5C532",
+      "before": "31f8ab4aceb47ec1910d301993c5078b98d31337de6cf8068a379d2567571bd0",
+      "after": "ef99a4ec6e4221f00e8c8facc03d310f273f0f3dce8fe3a84282016d704a1f1b",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    },
+    {
+      "anchor": "738AFE0E",
+      "before": "eb6230fc38c499361df462c6bd277db6f8b0a9f44c380ed860b6a5c407f2db77",
+      "after": "8c545415dfe0eb0b37ce18f4efc587516cb4bd479d751631b8262bf28cb85930",
+      "inverse": true,
+      "role": "ordinary explanatory list, no proof assumption rails"
+    }
+  ],
+  "reason": "Observed orphaned signal title and heading due native one-row table; keep heading with following prose by page start within W39 only. Remove seven stray rails in the ordinary explanatory list; no text changed.",
+  "strict_xml": true,
+  "other_parts_exact": true
+}
