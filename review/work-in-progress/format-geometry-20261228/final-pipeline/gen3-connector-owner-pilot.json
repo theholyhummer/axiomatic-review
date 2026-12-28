@@ -1,0 +1,41 @@
+{
+  "source_sha": "33e3eecd08c8b12baeafcc0261ad260a4816513fb1f131fe443dc160b56bab0b",
+  "candidate_sha": "cdf9920456fbe295cdf3343c2b3f096743d9a107538a03f96cd414e66491df5e",
+  "connector_count": 2,
+  "records": [
+    {
+      "caption": "QabliDivisionConnector",
+      "kind": "split",
+      "grid": [
+        1760,
+        1760,
+        1760,
+        1763
+      ],
+      "arrow_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "caption": "QabliDivisionConnector",
+      "kind": "return",
+      "grid": [
+        1760,
+        1760,
+        1760,
+        1763
+      ],
+      "arrow_ids": [
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "skipped": [],
+  "content_invariant": true,
+  "exact_outside_connector_invariant": "7d62097694ebb4814ffab601104e8a4a9e975f7cf914cc8e684e21a21ba17eb4",
+  "other_zip_exact": true
+}

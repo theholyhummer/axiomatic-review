@@ -12,20 +12,36 @@ q=lambda n:W+n
 h=lambda b:hashlib.sha256(b).hexdigest()
 SPLIT=(((),('right',),(),()),(('right',),('top',),('top','right'),()))
 RETURN=((('right',),('bottom',),('bottom','right'),()),((),('right',),(),()))
-def make_arrow(px,py,flip,idn):
- # Inline native editable line. Arrow points from upper root/branch toward lower branch/root.
+def make_arrow(px,py,leftward,idn,arrow=True,terminal=False):
+ # Explicit native custom path + filled triangle, never flipH or headEnd/tailEnd.
+ # Point order is physical device XY, independent of RTL paragraph mirroring.
+ import math
  r=E.Element(q('r'));dr=E.SubElement(r,q('drawing'));i=E.SubElement(dr,WP+'inline',nsmap={'wp':WP[1:-1],'a':A[1:-1],'wps':S[1:-1]})
  for k in ('distT','distB','distL','distR'):i.set(k,'0')
  E.SubElement(i,WP+'extent',cx=str(px),cy=str(py));E.SubElement(i,WP+'effectExtent',l='0',t='0',r='0',b='0')
  E.SubElement(i,WP+'docPr',id=str(idn),name='Exhaustive division arrow '+str(idn));E.SubElement(i,WP+'cNvGraphicFramePr')
  g=E.SubElement(i,A+'graphic');gd=E.SubElement(g,A+'graphicData',uri=S[1:-1]);wsp=E.SubElement(gd,S+'wsp');E.SubElement(wsp,S+'cNvSpPr')
- pr=E.SubElement(wsp,S+'spPr');xf=E.SubElement(pr,A+'xfrm')
- if flip:xf.set('flipH','1')
- E.SubElement(xf,A+'off',x='0',y='0');E.SubElement(xf,A+'ext',cx=str(px),cy=str(py));geom=E.SubElement(pr,A+'prstGeom',prst='line');E.SubElement(geom,A+'avLst')
- ln=E.SubElement(pr,A+'ln',w='8500',cap='flat');sf=E.SubElement(ln,A+'solidFill');E.SubElement(sf,A+'srgbClr',val='000000')
- E.SubElement(ln,A+'headEnd',type='none',w='sm',len='sm');E.SubElement(ln,A+'tailEnd',type='triangle',w='sm',len='sm')
- E.SubElement(wsp,S+'bodyPr')
- return r
+ pr=E.SubElement(wsp,S+'spPr');xf=E.SubElement(pr,A+'xfrm');E.SubElement(xf,A+'off',x='0',y='0');E.SubElement(xf,A+'ext',cx=str(px),cy=str(py))
+ geom=E.SubElement(pr,A+'custGeom')
+ for k in ('avLst','gdLst','ahLst','cxnLst'):E.SubElement(geom,A+k)
+ E.SubElement(geom,A+'rect',l='0',t='0',r=str(px),b=str(py));pl=E.SubElement(geom,A+'pathLst')
+ def pt(pa,k,xy):
+  e=E.SubElement(pa,A+k);E.SubElement(e,A+'pt',x=str(round(xy[0])),y=str(round(xy[1])))
+ if terminal:
+  # Two native half-paths form a single downward arrow at the common center.
+  edge=px if leftward else 0;inside=edge-24000 if leftward else edge+24000
+  pa=E.SubElement(pl,A+'path',w=str(px),h=str(py),fill='none',stroke='1',extrusionOk='0');pt(pa,'moveTo',(edge,0));pt(pa,'lnTo',(edge,py-44000))
+  pa=E.SubElement(pl,A+'path',w=str(px),h=str(py),fill='norm',stroke='0',extrusionOk='0');pt(pa,'moveTo',(edge,py-1500));pt(pa,'lnTo',(inside,py-44000));pt(pa,'lnTo',(edge,py-44000));E.SubElement(pa,A+'close')
+ else:
+  start=(px,0)if leftward else(0,0);end=(8500,py-8500)if leftward else(px-8500,py-8500)
+  if not arrow:end=(0,py)if leftward else(px,py)
+  dx=end[0]-start[0];dy=end[1]-start[1];length=math.hypot(dx,dy);ux=dx/length;uy=dy/length;alen=44000;half=21000
+  base=(end[0]-alen*ux,end[1]-alen*uy);tri1=(base[0]-half*uy,base[1]+half*ux);tri2=(base[0]+half*uy,base[1]-half*ux)
+  pa=E.SubElement(pl,A+'path',w=str(px),h=str(py),fill='none',stroke='1',extrusionOk='0');pt(pa,'moveTo',start);pt(pa,'lnTo',base if arrow else end)
+  if arrow:
+   pa=E.SubElement(pl,A+'path',w=str(px),h=str(py),fill='norm',stroke='0',extrusionOk='0');pt(pa,'moveTo',end);pt(pa,'lnTo',tri1);pt(pa,'lnTo',tri2);E.SubElement(pa,A+'close')
+ sf=E.SubElement(pr,A+'solidFill');E.SubElement(sf,A+'srgbClr',val='000000');ln=E.SubElement(pr,A+'ln',w='6500',cap='flat');sf=E.SubElement(ln,A+'solidFill');E.SubElement(sf,A+'srgbClr',val='000000')
+ E.SubElement(wsp,S+'bodyPr');return r
 def sig(t):
  return tuple(tuple(tuple(E.QName(x).localname for x in tc.find(q('tcPr')+'/'+q('tcBorders')) if x.get(q('val'))not in ['nil','none']) if tc.find(q('tcPr')+'/'+q('tcBorders'))is not None else () for tc in tr.findall(q('tc')))for tr in t.findall(q('tr')))
 def content(t):
@@ -63,21 +79,46 @@ def main(a):
    if any((x.text or '').strip()for x in t.iter(q('t'))) or any(True for _ in t.iter(q('drawing'))) or any(x.get(A14)for x in t.iter(q('p'))):
     skipped.append({'name':name,'reason':'not entirely blank/unanchored connector'});continue
    tr=t.findall(q('tr'));grid=[int(x.get(q('w')))for x in t.find(q('tblGrid')).findall(q('gridCol'))];assert len(grid)==4 and len(tr)==2
-   # Root/return collector is one diagonal pair in the one appropriate row.
+   # All blank cells/paragraphs retained. Set geometry explicitly so the
+   # two native arms meet at the same cell boundary, without Normal-style
+   # inherited RTL/first-line spacing or cell padding causing a gap.
+   # Explicit RTL cell sequence required for identical physical connector orientation in Word/LibreOffice.
+   tp=t.find(q('tblPr'));bv=tp.find(q('bidiVisual'))
+   if bv is None:bv=E.Element(q('bidiVisual'));tp.insert(0,bv)
+   bv.set(q('val'),'1')
    row_index=1 if kind=='split' else 0
    for j,row in enumerate(tr):
-    rp=row.find(q('trPr'));ht=rp.find(q('trHeight'));height=440 if j==row_index else 40
+    rp=row.find(q('trPr'));ht=rp.find(q('trHeight'));height=440 if j==row_index else 150
     ht.set(q('val'),str(height));ht.set(q('hRule'),'exact')
-    for tc in row.findall(q('tc')):
-     for b in tc.find(q('tcPr')+'/'+q('tcBorders')):
+    for ci,tc in enumerate(row.findall(q('tc'))):
+     cp=tc.find(q('tcPr'));borders=cp.find(q('tcBorders'))
+     for b in borders:
       b.attrib.clear();b.set(q('val'),'nil')
+     mar=cp.find(q('tcMar'))
+     if mar is None:mar=E.SubElement(cp,q('tcMar'))
+     for k in ('top','left','bottom','right','start','end'):
+      mnode=mar.find(q(k));mnode=E.SubElement(mar,q(k))if mnode is None else mnode;mnode.set(q('w'),'0');mnode.set(q('type'),'dxa')
+     va=cp.find(q('vAlign'));va=E.SubElement(cp,q('vAlign'))if va is None else va;va.set(q('val'),'center')
      p=tc.find(q('p'));pp=p.find(q('pPr'));sp=pp.find(q('spacing'));sp.set(q('before'),'0');sp.set(q('after'),'0');sp.set(q('line'),str(height));sp.set(q('lineRule'),'exact')
+     for k in ('bidi','contextualSpacing'):
+      pnode=pp.find(q(k));pnode=E.SubElement(pp,q(k))if pnode is None else pnode;pnode.set(q('val'),'0')
+     ind=pp.find(q('ind'));ind=E.SubElement(pp,q('ind'))if ind is None else ind
+     for k in ('left','right','start','end','firstLine','hanging'):ind.set(q(k),'0')
+     jc=pp.find(q('jc'));jc=E.SubElement(pp,q('jc'))if jc is None else jc;jc.set(q('val'),'center')
+     if kind=='split' and j!=row_index and ci==1:
+      # Shared short vertical trunk at exact inter-cell boundary.
+      b=borders.find(q('right'));b.set(q('val'),'single');b.set(q('sz'),'4');b.set(q('color'),'000000');b.set(q('space'),'0')
    row=tr[row_index]
    for col in [1,2]:
     tc=row.findall(q('tc'))[col];p=tc.find(q('p'))
+    # RTL table rendering places source middle col1 on physical right.
+    # Explicit XY path avoids Word/LibreOffice flipH and arrow-end divergence.
     flip=(col==2)if kind=='split'else(col==1)
-    p.append(make_arrow(max(1,grid[col]-24)*635,340*635,flip,nextid));nextid+=1
-   records.append({'caption':name,'kind':kind,'grid':grid,'arrow_ids':[nextid-2,nextid-1]});n+=1
+    p.append(make_arrow(max(1,grid[col])*635,440*635,flip,nextid,arrow=kind=='split'));nextid+=1
+   if kind=='return':
+    for col in [1,2]:
+     p=tr[1].findall(q('tc'))[col].find(q('p'));p.append(make_arrow(max(1,grid[col])*635,150*635,col==2,nextid,terminal=True));nextid+=1
+   records.append({'caption':name,'kind':kind,'grid':grid,'arrow_ids':list(range(nextid-(4 if kind=='return'else 2),nextid))});n+=1
    if a.limit and n>=a.limit:break
   assert content(root)==before and invariant(root,selected)==inv
   xml=E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
