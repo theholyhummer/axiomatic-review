@@ -23,7 +23,7 @@ with ZipFile(src) as z:
  nid=max(int(q.get(W+'id')) for q in fn.findall(W+'footnote'))+1
  note_src=next(q for q in fn.findall(W+'footnote') if q.get(W+'id')=='62013')
  nr_src=next(q for q in root.iter(W+'r') if q.find(W+'footnoteReference') is not None)
- notes=[];docs=[];records=[]
+ notes=[];docs=[];records=[];note_records=[]
  def alloc(k):
   i=sha(('W12-SOURCES-41:'+k).encode())[:8].upper();assert i not in used,i;used.add(i);return i
  def typ_text(line):
@@ -59,7 +59,7 @@ with ZipFile(src) as z:
    r2=E.SubElement(np,W+'r')
    if rp2 is not None:r2.append(copy.deepcopy(rp2))
    E.SubElement(r2,W+'t').text=' '+pack['notes'][note]
-   notes.append(E.tostring(nn,encoding='utf-8'))
+   notes.append(E.tostring(nn,encoding='utf-8'));note_records.append({'anchor':np.get(P),'note_id':nid,'text':text(np),'source':note})
    nr2=copy.deepcopy(nr_src);fr=nr2.find(W+'footnoteReference');fr.set(W+'id',str(nid));q.append(nr2)
    nid+=1
   records.append({'anchor':q.get(P),'kind':typ,'second':t,'first':first,'note':note})
@@ -89,10 +89,11 @@ with ZipFile(src) as z:
   out.comment=z.comment
   for fi in z.infolist():out.writestr(copy.copy(fi),new if fi.filename=='word/document.xml' else newfoot if fi.filename=='word/footnotes.xml' else z.read(fi.filename))
  with ZipFile(dest) as out:assert out.testzip() is None and all(out.read(k)==z.read(k) for k in z.namelist() if k not in ('word/document.xml','word/footnotes.xml'))
- report={'base_sha256':sha(src.read_bytes()),'candidate_sha256':sha(dest.read_bytes()),'document_before':sha(doc),'document_after':sha(new),'footnotes_before':sha(foot),'footnotes_after':sha(newfoot),'rows':records,'note_count':len(notes),'inverse_exact':True,'all_other_parts_exact':True,'blocks':[{'byte_pos':at,'sha256':sha(ins),'xml':ins.decode()} for at,ins in docs],'note_xml':fins.decode(),'first_signal_draft':pack['first']}
+ report={'base_sha256':sha(src.read_bytes()),'candidate_sha256':sha(dest.read_bytes()),'document_before':sha(doc),'document_after':sha(new),'footnotes_before':sha(foot),'footnotes_after':sha(newfoot),'rows':records,'note_count':len(notes),'notes':note_records,'inverse_exact':True,'all_other_parts_exact':True,'blocks':[{'byte_pos':at,'sha256':sha(ins),'xml':ins.decode()} for at,ins in docs],'note_xml':fins.decode(),'first_signal_draft':pack['first']}
  (dest.parent/(dest.name+'.report.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2))
  m=[{'anchor':r['anchor'],'text':r['second'],'version':'after'} for r in records]
  m += [{'anchor':r['anchor'],'text':r['first'],'version':'first'} for r in records if r['first']]
  m += [{'anchor':f'first-signal-{i}','text':typ_text(x)[1],'version':'first'} for i,x in enumerate(pack['first'])]
+ m += [{'anchor':r['anchor'],'text':r['text'],'version':'after-footnote'} for r in note_records]
  (dest.parent/(dest.name+'.model-input.json')).write_text(json.dumps(m,ensure_ascii=False,indent=2))
  print(report['candidate_sha256'],report['document_after'],len(records),len(notes))
