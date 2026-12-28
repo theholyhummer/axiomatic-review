@@ -23,8 +23,8 @@ M="{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 DOC="word/document.xml"
 RELS="word/_rels/document.xml.rels"
 CONTENT_TYPES="[Content_Types].xml"
-EXPECTED_COVER_SHA256="8a975365d89ecd8473dbf93c1e188cce13dd4775d0c9d478c4993590b59570ca"
-EXPECTED_PIXELS=(1365,2048)
+EXPECTED_COVER_SHA256="c5f91ecb23176b216fa98eea8fb19990b018c7eb84a8d6343ce23ac76cb7e154"
+EXPECTED_PIXELS=(1024,1536)
 COVER_MEDIA="word/media/author-cover.jpg"
 EMU_PER_TWIP=635
 
