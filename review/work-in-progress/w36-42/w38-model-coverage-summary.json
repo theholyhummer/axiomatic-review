@@ -1,0 +1,41 @@
+{
+  "candidate_sha256": "4e0d9819f306cae5bb90b245770ef6f94bb439fc3dd4b9f7dea393c11346716d",
+  "scope_count": 260,
+  "new": 132,
+  "notes": 6,
+  "actual_total": 398,
+  "models": {
+    "farras": {
+      "exact_actual_matches": 398,
+      "missing": [],
+      "untruncated": 398,
+      "total_windows": 398,
+      "human": {
+        "median": 0.0029247088823467493,
+        "min": 8.89968650881201e-05,
+        "max": 0.9970681071281433
+      },
+      "ai": {
+        "median": 0.9970753192901611,
+        "min": 0.002931907307356596,
+        "max": 0.9999109506607056
+      }
+    },
+    "arabert": {
+      "exact_actual_matches": 398,
+      "missing": [],
+      "untruncated": 398,
+      "total_windows": 398,
+      "Human-written": {
+        "median": 0.11344242841005325,
+        "min": 0.005880232434719801,
+        "max": 0.9263988137245178
+      },
+      "AI-generated": {
+        "median": 0.886557549238205,
+        "min": 0.0736011415719986,
+        "max": 0.9941197633743286
+      }
+    }
+  }
+}
