@@ -1,0 +1,66 @@
+{
+  "input_sha256": "17ce568656aa308f057163ed2a401fba9c201c52c84853390d21ed931837cb4d",
+  "model_manifest": [
+    {
+      "name": "farras",
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+    },
+    {
+      "name": "arabert",
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+    }
+  ],
+  "count": 1,
+  "models": {
+    "farras": [
+      {
+        "anchor": "7EDC2803",
+        "version": "final",
+        "text_sha256": "88f05ff01e773976f9ec94e5d3c636baecd2450e25db3cb42af67974364ba303",
+        "characters": 211,
+        "body_tokens": 68,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 68,
+            "start_char": 0,
+            "end_char": 211,
+            "input_tokens": 70,
+            "scores": {
+              "human": 0.9754596948623657,
+              "ai": 0.024540334939956665
+            }
+          }
+        ],
+        "untruncated": true
+      }
+    ],
+    "arabert": [
+      {
+        "anchor": "7EDC2803",
+        "version": "final",
+        "text_sha256": "88f05ff01e773976f9ec94e5d3c636baecd2450e25db3cb42af67974364ba303",
+        "characters": 211,
+        "body_tokens": 48,
+        "windows": [
+          {
+            "start_token": 0,
+            "end_token": 48,
+            "start_char": 0,
+            "end_char": 211,
+            "input_tokens": 50,
+            "scores": {
+              "Human-written": 0.09833396226167679,
+              "AI-generated": 0.901665985584259
+            }
+          }
+        ],
+        "untruncated": true
+      }
+    ]
+  }
+}
