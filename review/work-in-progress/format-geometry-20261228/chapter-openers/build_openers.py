@@ -89,7 +89,7 @@ def main(a):
    target='media/chapter-portraits/'+row['portrait']+'.jpg';assert 'word/'+target not in z.namelist();newparts['word/'+target]=photo
    re=E.SubElement(rels,PR+'Relationship',Id=rid,Type=R[1:-1]+'/image',Target=target);rnew.append(re)
    roman=fac.p(row['roman'],'EB Garamond',108,align='right',bidi=False,before=0,after=40,line=240,break_before=row['start_break'],keep=True);roman.append(curve(fac,portrait_right))
-   title=fac.p(row['title'],'Khatt Thuluthy Samt',52 if len(row['title'])<25 else 42,True,'center',True,120,80,280,keep=True)
+   title=fac.p(row['title'],'خط الثلثي الصمت',52 if len(row['title'])<25 else 42,True,'center',True,120,80,280,keep=True)
    note=fac.p('الترقيم بحسب ترتيب المحتويات، لا بحسب تسمية الباب.','Amiri',20,False,'center',True,20,500,280,keep=True)
    sect=[]
    for k in row['sections']:
@@ -118,7 +118,7 @@ def main(a):
    for info in z.infolist():o.writestr(copy.copy(info),xml if info.filename==DOC else newrels if info.filename==RELS else z.read(info.filename))
    for k,v in newparts.items():o.writestr(k,v)
   with ZipFile(a.output)as o:assert o.testzip()is None and all(o.read(k)==z.read(k)for k in z.namelist()if k not in [DOC,RELS])
-  rep={'source_sha':h(a.source.read_bytes()),'candidate_sha':h(a.output.read_bytes()),'existing_document_canonical_inverse':oldcanon,'existing_relationships_canonical_inverse':oldrels,'all_existing_other_zip_parts_exact':True,'new_media_parts':list(newparts),'openers':records,'title_font':'Khatt Thuluthy Samt (exact requested family set; actual local font unavailable, fallback render only)'}
+  rep={'source_sha':h(a.source.read_bytes()),'candidate_sha':h(a.output.read_bytes()),'existing_document_canonical_inverse':oldcanon,'existing_relationships_canonical_inverse':oldrels,'all_existing_other_zip_parts_exact':True,'new_media_parts':list(newparts),'openers':records,'title_font':'خط الثلثي الصمت (Khatt Thuluthy Samt, exact internal Arabic family; synthetic bold from actual regular font)'}
   a.output.with_suffix('.openers.json').write_text(json.dumps(rep,ensure_ascii=False,indent=1));print(json.dumps({k:v for k,v in rep.items()if k!='openers'}));print('OPENERS',[(r['roman'],r['opener_anchor'])for r in records])
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);p.add_argument('--only');a=p.parse_args();assert a.source.resolve()!=a.output.resolve()and not a.output.exists();main(a)
