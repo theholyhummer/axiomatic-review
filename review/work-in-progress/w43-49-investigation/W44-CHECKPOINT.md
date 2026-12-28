@@ -1,0 +1,18 @@
+# W44 complete local investigation checkpoint; scientific holds remain
+Final isolated candidate w44-native-layout-candidate.docx, SHA256 2ce897741d003b8069a0bad8028197cf1c5bf313d4be166c5eecfb85b9b5cd0b. Baseline broad SHA 7a283dd2a3182342c1f9ded30f97a9d14ca5ce112cd966045d17e5f2d2df4018. 
+241 original/reviewed/broad actual text paragraphs; 225 replacement candidates, 16 unchanged structural/claim headings. 116 exact scientific holds (115 edited and 1 retained categorical count heading), 110 remaining local candidates, 15 unrelated structural. 12 prose/citation second pass after actual Kant file sample indices 722,724,1691; user contrast scaffolding lexical test. All original 134 numbered steps retained, 7 unnumbered tail proof rows preserved. 18 objections and 18 answers treated. 13 real native Fitch tables (12 main + 1 separate tail), 118 live rows, 17 openings, max depth3. Tail remains open scientific hold; not false discharge. 53 layout nodes with keepNext and explicit separate tail page; raw XML inverse exact. 
+Both exact model results 478 versions each, 241 final actual Word texts hash matched, zero truncation. Overall diagnostic Farras .997876 / Ara .883212; paired originals in v1 Farras .99955→.99811, Ara .97391→.88388. V2 prose targeted medians rose on both models; qualitative revisions preserve stronger source boundaries and exact source Q19 /12,/16, do not equate scores with style passing. Seven Lean local inference/countermodel diagnostics zero axioms. All 30 pages final layout blocks within page. 1–27 inspected previous layout contact sheets, 28–30 final inspected after moving categorical count proof title and all seven rows on one page. No overlap or text clipping. 
+Original title preserved; original support W25 /146 categorical held, W31 type/potential infinity not certified, W34 /76 and W35 t10 owner unclosed, W36 /105 actual validated. W31 owner latest confirms conditional potential/nonterminal local repair /58 7AD8F36D, /85 737E61D1 given original assumptions /41 5F9A143E and /79 6B5F3594; t12 320148D2 concerns no terminal kind blocking potential succession, not numeric cardinality; /82 actual type plurality remains held. This directly validates refusal to import numeric type infinity into W44.
+Scientific holdings detailed in W44-SCIENTIFIC-HOLDS.md and w44-exact-final-holds.json (all candidate hashes v2). No official publication or unconditional proof claim.
+## Restoration remote exact
+work/dot-w43-49-investigation path review/work-in-progress/w43-49-investigation/
+- W44-review-evidence.tar.gz.b64.part00 ... .part15 all 16 fetched exact; base64 concatenation decoded archive SHA256 c28afb0972f5d1078a46e740f0d2c8aaeac9110f5b84ee1d6d5c3d7c1234faa6. Contains batch01–06 scripts/ledgers, exact source/reviewed/broad W44 texts, models, Lean, native+main Fitch+tail Fitch and first hold ledger. 
+- W44-v2-evidence.tar.gz.b64.part00, exact remote read-back, archive SHA256 0f5b244fec8f1d62eeaa644cae1c2642b451da7b9e4e2d09fcc7a43a20c02d6f. Contains targeted v2, model raw, exact final layout and render reports.
+Extract into w43-49-recovery/ in workspace and use exact base above:
+    python w43-49-recovery/apply-w44-existing.py w43-49-recovery/w44-candidate-native-ids.json
+    python w43-49-recovery/repair-w44-fitch.py
+    python w43-49-recovery/w44-tail-fitch.py
+    python w43-49-recovery/apply-w44-v2.py w43-49-recovery/w44-v2-ids.json
+    python w43-49-recovery/w44-layout-keep.py
+    sha256sum w43-49-recovery/w44-native-layout-candidate.docx
+All other zip parts exact; canonical outside and reverse proof body exact. Use scoped patch, never wholesale Word replace. 
