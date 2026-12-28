@@ -12,9 +12,12 @@ with ZipFile(base) as z:
  manifest=[]; models=[]
  for id,edits in EDITS.items():
   # locate anchored native raw paragraph; w:p opening tag has paraId; closing w:p unique to this nonnested text paragraph.
-  pat=rb'<(?:w|ns0):p\b[^>]*\b(?:w14|ns\d+):paraId="'+id.encode()+rb'"[^>]*>.*?</(?:w|ns0):p>'
-  matches=list(re.finditer(pat,raw,re.S)); assert len(matches)==1,(id,len(matches))
-  old=matches[0].group(0); new=old
+  key=b':paraId="'+id.encode()+b'"'
+  assert raw.count(key)==1,(id,raw.count(key))
+  kpos=raw.index(key); start=raw.rfind(b'<',0,kpos); tag=raw[start+1:raw.index(b' ',start)]
+  assert tag.endswith(b':p'),(id,tag)
+  closing=b'</'+tag+b'>'; end=raw.index(closing,kpos)+len(closing)
+  old=raw[start:end]; new=old
   parse=lambda p:E.fromstring(b'<wrapper xmlns:w="'+W.encode()+b'" xmlns:w14="'+K.encode()+b'">'+p+b'</wrapper>')
   # raw replacement inside individual text, never XML markup; existing formatting preserved
   for a,b in edits:
@@ -32,7 +35,7 @@ with ZipFile(base) as z:
   assert expected==after and before!=after
   manifest.append({'anchor':id,'before_sha256':sha(old),'after_sha256':sha(new),'text_before':before,'text_after':after,'old_xml':old.decode(),'new_xml':new.decode()})
   models.extend([{'anchor':id,'version':'before','text':before},{'anchor':id,'version':'explicit-work-attribution','text':after}])
-  raw=raw[:matches[0].start()]+new+raw[matches[0].end():]
+  raw=raw[:start]+new+raw[end:]
  # inverse and all other parts
  inv=raw
  for p in reversed(manifest):
