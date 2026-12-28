@@ -1,0 +1,37 @@
+{
+  "candidate_sha": "ddf107093d7d30e449cbaa5608887d484491e7e08a15f5e8f72d24e80b23f387",
+  "actual_texts": 337,
+  "models": {
+    "farras": {
+      "exact_matches": 337,
+      "windows": 337,
+      "untruncated": 337,
+      "human": {
+        "median": 0.0010212346678599715,
+        "min": 8.933085337048396e-05,
+        "max": 0.9971243739128113
+      },
+      "ai": {
+        "median": 0.998978853225708,
+        "min": 0.002875642152503133,
+        "max": 0.9999107122421265
+      }
+    },
+    "arabert": {
+      "exact_matches": 337,
+      "windows": 337,
+      "untruncated": 337,
+      "Human-written": {
+        "median": 0.12489530444145203,
+        "min": 0.008083732798695564,
+        "max": 0.9213717579841614
+      },
+      "AI-generated": {
+        "median": 0.8751046657562256,
+        "min": 0.07862819731235504,
+        "max": 0.9919162392616272
+      }
+    }
+  },
+  "geometry_only_rerender": true
+}
