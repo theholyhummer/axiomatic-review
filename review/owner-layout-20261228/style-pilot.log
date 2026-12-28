@@ -1,0 +1,34 @@
+prototypes ('pPr', (), (('spacing', (('after', '192'), ('line', '382'), ('lineRule', 'exact')), ()), ('ind', (('firstLine', '400'),), ()), ('jc', (('val', 'both'),), ()), ('rPr', (), (('rFonts', (('ascii', 'Amiri'), ('cs', 'Amiri'), ('hAnsi', 'Amiri')), ()), ('b', (), ()), ('spacing', (('val', '-8'),), ()), ('rtl', (), ()))))) ('pPr', (), (('spacing', (('after', '0'), ('line', '300'), ('lineRule', 'atLeast')), ()), ('rPr', (), (('rFonts', (('ascii', 'Amiri'), ('cs', 'Amiri'), ('hAnsi', 'Amiri')), ()), ('b', (), ()), ('spacing', (('val', '-8'),), ()), ('rtl', (), ())))))
+{
+  "source": "cover-work/candidate-74907291-cover-only.docx",
+  "output": "format-work/candidate-style-pilot.docx",
+  "reference": "owner-design-reference-20261228/الوصل-والفصل-تحرير.docx",
+  "counts": {
+    "styles": 99,
+    "sections": 9,
+    "heading3_or_cover_preserved": 804,
+    "empty_paras_preserved": 26565,
+    "exact_text_role_match": 2582,
+    "reference_cell_role": 11603,
+    "drawing_paras_preserved": 3,
+    "short_preserved_layout": 2222,
+    "other_style_preserved": 265,
+    "reference_prose_role": 15672,
+    "note_paragraphs": 498,
+    "header_footer_exact_matches": 6,
+    "header_footer_unmatched": 29
+  },
+  "body_semantic_hash": "63e96fb5b2a98c4460cb6845f19a71269e4ac1373d6050cbcacce4e3801813b9",
+  "changed_parts": [
+    "word/document.xml",
+    "word/footnotes.xml",
+    "word/styles.xml",
+    "word/headerClassicOdd.xml",
+    "word/headerClassicEven.xml"
+  ],
+  "source_sha256": "67657881a10b22fbcf8a5b719327be4b562dd7f5194b90f5478182ff252c388f",
+  "output_sha256": "c24034f60299632d1a8c74085d5f417d0576f17c120323b86788d4e6587ecb4a",
+  "geometry_pending": true,
+  "visual_pending": true,
+  "unmatched_header_footer_pending": true
+}
