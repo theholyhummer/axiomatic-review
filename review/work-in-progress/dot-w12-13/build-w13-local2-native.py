@@ -23,16 +23,20 @@ with ZipFile(src) as z:
   k=m[1].decode();old=m.group();lock=pack['base']['old'][k];row=ids[k]
   assert not lock['protected'] and not any(E.QName(q).localname=='sdt' for q in by[k].iterancestors())
   assert sha(old)==lock['raw_sha256'] and ''.join(slots(old))==lock['text'],k
-  s=slots(old);nz=[i for i,v in enumerate(s) if v];assert len(nz)==1,(k,s)
+  s=slots(old);nz=[i for i,v in enumerate(s) if v];assert nz,(k,s)
   after=row['after'];counter=-1
+  cuts=[m.end() for m in re.finditer(r'\. ',after)][:len(nz)-1]
+  assert len(cuts)==len(nz)-1,(k,cuts)
+  bounds=[0]+cuts+[len(after)];news={j:after[bounds[i]:bounds[i+1]] for i,j in enumerate(nz)}
   def sub(t):
    nonlocal counter
    counter+=1
-   if counter!=nz[0]:return t.group()
+   if counter not in news:return t.group()
+   value=news[counter]
    assert t[1] and t[3]
    op=t[1]
-   if (after[0].isspace() or after[-1].isspace()) and b'xml:space=' not in op:op=op[:-1]+b' xml:space="preserve">'
-   return op+escape(after).encode()+t[3]
+   if (value[0].isspace() or value[-1].isspace()) and b'xml:space=' not in op:op=op[:-1]+b' xml:space="preserve">'
+   return op+escape(value).encode()+t[3]
   new=WT.sub(sub,old);assert ''.join(slots(new))==after
   edits[k]=(old,new);return new
  newdoc=WP.sub(change,doc);assert set(edits)==set(ids);assert WP.sub(lambda m:edits[m[1].decode()][0],newdoc)==doc
