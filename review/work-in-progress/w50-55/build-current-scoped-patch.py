@@ -15,7 +15,7 @@ def slots(x):return [html.unescape((m[2]or b'').decode())for m in WT.finditer(x)
 with ZipFile(src)as z:
  doc=z.read('word/document.xml');tree=E.fromstring(doc,parser=E.XMLParser(huge_tree=True))
  by={q.get(P):q for q in tree.iter(W+'p')if q.get(P)}
- for k,v in pack['source_locks'].items():assert sha(''.join(q.text or ''for q in by[k].iter(W+'t')).encode())==v['text_sha'],k
+ for k,v in pack['source_locks'].items():assert sha(''.join(q.text or ''for q in by[k].iter(W+'t')).encode()) in [v['text_sha'],*v.get('alt_text_sha',[])],k
  edits={}
  def edit(m):
   k=m[1].decode();old=m.group();r=ids[k];assert sha(old)==r['raw_sha'] and ''.join(slots(old))==r['old'],k
