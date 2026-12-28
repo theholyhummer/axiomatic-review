@@ -32,7 +32,7 @@ step_p=part(S,'pPr');step_r=re.search(rb'<w:r(?:\s[^>]*)?>.*?</w:r>',S,re.S).gro
 ft=re.search(rb'<w:footnote w:id="1">.*?</w:footnote>',foot,re.S).group();fp=part(ft,'pPr')
 reference=re.search(rb'<w:r><w:rPr>.*?</w:rPr><w:footnoteRef/></w:r>',ft,re.S).group().decode()
 fr=part(re.findall(rb'<w:r>.*?</w:r>',ft,re.S)[1],'rPr')
-rows=json.loads((d/'native-rows.json').read_text());nid=max(int(x) for x in re.findall(rb'<w:footnote w:id="(-?\d+)"',foot))+1
+rows=json.loads((d/'supplement-native-rows.json').read_text());nid=max(int(x) for x in re.findall(rb'<w:footnote w:id="(-?\d+)"',foot))+1
 def para(pid,txt,ppr,rpr,extra=''):
  return f'<w:p w14:paraId="{pid}" w14:textId="77777777">{ppr}<w:r>{rpr}<w:t xml:space="preserve">{html.escape(txt)}</w:t></w:r>{extra}</w:p>'
 notes=[];out=[];records=[]
