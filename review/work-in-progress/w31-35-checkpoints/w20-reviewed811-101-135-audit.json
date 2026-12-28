@@ -1,0 +1,844 @@
+{
+  "range": "101–135",
+  "counts": {
+    "hold": 21,
+    "repair-needed": 5,
+    "retain": 5,
+    "edit": 4
+  },
+  "status": "first audit; previous 74 exclusions and native checkpoints respected",
+  "rows": [
+    {
+      "a": "0D910563",
+      "author": {
+        "i": 12968,
+        "kind": "body",
+        "sha": "5319ae68aa28af9486f1a40d17e769bda2306205d07aaed3c195b909a9f190ef"
+      },
+      "reviewed": {
+        "i": 24587,
+        "kind": "tc",
+        "sha": "7dddda32ed6a20aceaf87288ff434b0ff0944baae13080d198e9b06dd8677075"
+      },
+      "broad": {
+        "i": 25782,
+        "kind": "tc",
+        "sha": "7dddda32ed6a20aceaf87288ff434b0ff0944baae13080d198e9b06dd8677075"
+      },
+      "original": "7: إن تقدمت جهة التحقق، ثبت مقتضى (نفي)، وبقي مقتضى (إثبات) طالبا تقدم جهة التعيين، فيلزم تقدم جهة التحقق على جهة التعيين وتقدم جهة التعيين على جهة التحقق في فعل واحد ورتبة علية واحدة.",
+      "reviewed_text": "7: واذا قيل ان الوظيفتين قائمتان بمقوم واحد مع اختلاف الاعتبار لم يثبت التناقض حتى يثبت ان اختلاف الاعتبار يوجب سبق كل واحدة على الاخرى في العلاقة نفسها (بالاستناد الى 1).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Second original branch strict reverse priority replaced by requirement that distinct functional roles yield mutual ordering. Genuine open bridge; cannot silently narrow."
+    },
+    {
+      "a": "0F885559",
+      "author": {
+        "i": 12969,
+        "kind": "body",
+        "sha": "b1df4e24ae89ee0a9e74de323eb1f54b566004645f5a087067078f0555e61a69"
+      },
+      "reviewed": {
+        "i": 24589,
+        "kind": "tc",
+        "sha": "fe0c7b9a67f9093e5c33e585c2746a39e93796071bfa395c8ab73a5f3530f325"
+      },
+      "broad": {
+        "i": 25784,
+        "kind": "tc",
+        "sha": "fe0c7b9a67f9093e5c33e585c2746a39e93796071bfa395c8ab73a5f3530f325"
+      },
+      "original": "8: إن كانت جهة التعيين وجهة التحقق عينا واحدة من كل جهة، فتمييز م عن بدله إما محفوظ وإما مرفوع. إن كان محفوظا، ثبت فرق تعييني مع فرض العينية بلا فرق، فيجتمع الفرق ونفي الفرق. وإن كان مرفوعا، بطل كون م هذا بعينه، فينتفي فرض العلة الخاصة (بالاستناد إلى التعريف 8 والتعريف 14 والتعريف 22 وأصل 1).",
+      "reviewed_text": "8: العينية العددية لمقوم الوظيفتين لا تساوي عينية الوظيفتين من كل جهة. ثبوت فرق وظيفي مع وحدة الحامل لا يجمع الفرق ونفيه ما لم يفرض نفي الفرق الوظيفي نفسه (بالاستناد الى اصل عدم التناقض).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original full-identity branch alleges difference of effect/alternative is difference between the two aspects, which does not follow. Reviewed local semantic distinction between carrier and functions is valid but not author demand proof. Need exact witness separating the two functions, not merely numerical difference elsewhere."
+    },
+    {
+      "a": "7C3EFB83",
+      "author": {
+        "i": 12970,
+        "kind": "body",
+        "sha": "87c1a2998905f2ef2a5102c67d75e3d807cfcd2c98644eac37c3eb542014ad16"
+      },
+      "reviewed": {
+        "i": 24591,
+        "kind": "tc",
+        "sha": "642411757ed71fea5a12c5b5944f94f12ebebeabfd6e41bedf5866aaa678e9f0"
+      },
+      "broad": {
+        "i": 25786,
+        "kind": "tc",
+        "sha": "642411757ed71fea5a12c5b5944f94f12ebebeabfd6e41bedf5866aaa678e9f0"
+      },
+      "original": "9: إن انتفت جهة التعيين، بطل كون ع علة خاصة لم (بالاستناد إلى التعريف 6 والتعريف 12).",
+      "reviewed_text": "9: حذف جهة التعيين يبطل خصوص العلة ويخرج العلة غير الخاصة عن مورد هذا التناقض (بالاستناد الى تعريف العلة الخاصة).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original local branch valid when removing the meaning of particularity itself. Restore exactly «إن انتفت جهة التعيين بطل كونها علة خاصة» with direct t6 and t14; no added claim that all nonparticular cause lies outside universal author demand."
+    },
+    {
+      "a": "1743DC09",
+      "author": {
+        "i": 12971,
+        "kind": "body",
+        "sha": "c6e26019211c8a3f4dfa5e1848bcd280864386c59cea5f49ed9b41828b7b87ee"
+      },
+      "reviewed": {
+        "i": 24593,
+        "kind": "tc",
+        "sha": "836fc2cab4df76dd9919602034e5a1b1b99bd6404e9e2afee3391dadeaec8b22"
+      },
+      "broad": {
+        "i": 25788,
+        "kind": "tc",
+        "sha": "836fc2cab4df76dd9919602034e5a1b1b99bd6404e9e2afee3391dadeaec8b22"
+      },
+      "original": "10: إن انتفت جهة التحقق، بطل كون ع علة محققة لم (بالاستناد إلى التعريف 7 والتعريف 13).",
+      "reviewed_text": "10: حذف جهة التحقق يبطل وصف التحقيق ويخرج العلاقة التي لا تدعي الايجاد عن مورد هذا التناقض (بالاستناد الى تعريف العلة المحققة).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original local branch follows t7 and t15 by removing actualization itself. Restore exact conclusion, not new restrictive title."
+    },
+    {
+      "a": "215CFA19",
+      "author": {
+        "i": 12972,
+        "kind": "body",
+        "sha": "34d75efc13c29cde9a1f3f5640dda020fc8f904d1bc72ab2ebe8dabbe6697f7a"
+      },
+      "reviewed": {
+        "i": 24595,
+        "kind": "tc",
+        "sha": "d48f015d181882bc9f2e304fb7b69e72a3ab85378165581f9b83a714a16fbdba"
+      },
+      "broad": {
+        "i": 25790,
+        "kind": "tc",
+        "sha": "d48f015d181882bc9f2e304fb7b69e72a3ab85378165581f9b83a714a16fbdba"
+      },
+      "original": "11: فالبناء الحدي لصورة البارادوكس هو: من فرض العلة الخاصة المحققة يلزم (إثبات) تقدم جهة التعيين على جهة التحقق، ويلزم (نفي) تقدم جهة التحقق على جهة التعيين، ويلزم من توحيدهما من كل جهة ثبوت التمييز ونفي الفرق، ويلزم من حذف إحداهما سقوط أحد وصفي العلة.",
+      "reviewed_text": "11: ينحصر موضع البارادوكس في حزمة محددة تجمع الخصوص والتحقيق وقيد السبق المتبادل الصارم (بالاستناد الى 1 و5).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original summary four exhaustive consequences replaced by conditional bridge-only result. Two function-specific premises repaired separately; global strict directions unproved."
+    },
+    {
+      "a": "06F346BC",
+      "author": {
+        "i": 12973,
+        "kind": "body",
+        "sha": "556f660069924992d4c829f60871ce8057bf335f1b200b4a2ab197d439527441"
+      },
+      "reviewed": {
+        "i": 24597,
+        "kind": "tc",
+        "sha": "3f81504ee04977ffea5e9ad601a9e548183efa8e0973d19677980268beecbfdc"
+      },
+      "broad": {
+        "i": 25792,
+        "kind": "tc",
+        "sha": "3f81504ee04977ffea5e9ad601a9e548183efa8e0973d19677980268beecbfdc"
+      },
+      "original": "12: هذا التعارض ناتج من فرض العلة نفسه، لأن العلة المأخوذة خاصة تطلب جهة التعيين، والعلة المأخوذة محققة تطلب جهة التحقق، وفعل العلة الواحد يجمع الطلبين في رتبة واحدة.",
+      "reviewed_text": "12: فرض العلة يقرر اصل العلاقة وقيد الجسر مادة مستقلة في كل مذهب يراد الزامه (بالاستناد الى 5 و11).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original cause hypothesis itself claimed source of paradox; current generic independent bridge phrase violates no-deferral instruction. Need actual bridge proof; author scope remains."
+    },
+    {
+      "a": "3DED4FDF",
+      "author": {
+        "i": 12974,
+        "kind": "body",
+        "sha": "caf1853988b7342637a67b546bec15d1f9037df70854e4aaad64410c3b49c5ea"
+      },
+      "reviewed": {
+        "i": 24599,
+        "kind": "tc",
+        "sha": "56c4caea7387ec3c3fc60966f93354575888473f48c82ef4b4a0d5a4313424f3"
+      },
+      "broad": {
+        "i": 25794,
+        "kind": "tc",
+        "sha": "56c4caea7387ec3c3fc60966f93354575888473f48c82ef4b4a0d5a4313424f3"
+      },
+      "original": "13: صورة التناقض هنا: يلزم من الفرض الواحد أن يكون ما به كون م هذا سابقا على ما به كونه خارجا عن عدمه، وأن يكون ما به كونه خارجا عن عدمه سابقا على ما به كونه هذا، في الرتبة العلية نفسها.",
+      "reviewed_text": "13: اسم الصورة بعد التحرير بارادوكس السبق المتبادل بين التعيين والتحقق وهو برهان شرطي على فساد قيد الجسر اذا جمعه المذهب مع العلة الخاصة المحققة (بالاستناد الى 1 الى 5).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Full universal causal contradiction converted to conditional mutual-order theorem; no final adoption."
+    },
+    {
+      "a": "1BFF6047",
+      "author": {
+        "i": 12976,
+        "kind": "body",
+        "sha": "3ab6130335b20f392638a3a2b60f8072c507e674112b20ceebcada2f27e117d7"
+      },
+      "reviewed": {
+        "i": 24601,
+        "kind": "body",
+        "sha": "9d00fd24cb672d0ff32fe81b3dd2d865027b96b5ed9a21a9fda8551c968b0d7b"
+      },
+      "broad": {
+        "i": 25796,
+        "kind": "body",
+        "sha": "9d00fd24cb672d0ff32fe81b3dd2d865027b96b5ed9a21a9fda8551c968b0d7b"
+      },
+      "original": "اعتراض أ: يقال إن التعيين والتحقق مطلب واحد، وإن التعيين هو نفس حد التحقق الخارجي، أي الوجود المتعين بذاته بلا سبقية رتبية تحليلية. الجواب: لنفرض وجودا متعينا بذاته. تعينه إما نفس تحققه من كل جهة بلا فرق تحليلي، وإما حيثية تمييز عينية أو رتبية في نفس تحققه، وإما اعتبار بلا منشأ، وإما مرفوع. فإن كان نفس تحققه من كل جهة بلا فرق تحليلي، فتميز هذا الوجود عن غيره إما ثابت وإما منفي. إن كان ثابتا، ثبت الفرق مع نفي كل فرق، وهو اجتماع النقيضين. وإن كان منفيا، بطل كونه هذا الوجود المتعين، فيثبت التعين وينتفى. وإن كانت في نفس تحققه حيثية تمييز عينية أو رتبية، فقد ثبتت جهة تعيين، وهي مقتضى (إثبات). وإن كان اعتبارا بلا منشأ، ثبت اختلاف خارجي بلا ما به الاختلاف، وهو ثبوت الفرق ونفي جهة الفرق. وإن كان مرفوعا، بطل وصف المتعين. فالوجود المتعين بذاته داخل في الحصر: إما جهة تعيين، وإما جهة تحقق، وإما عينية من كل جهة، وإما اعتبار بلا منشأ، وإما نفي.",
+      "reviewed_text": "اعتراض أ: يقال إن التعيين والتحقق مطلب واحد، وإن التعيين هو نفس حد التحقق الخارجي، أي الوجود المتعين بذاته بلا سبقية رتبية تحليلية. الجواب: لنفرض وجودا متعينا بذاته. تعينه إما نفس تحققه من كل جهة بلا فرق تحليلي، وإما حيثية تمييز عينية أو رتبية في نفس تحققه، وإما اعتبار بلا منشأ، وإما مرفوع. مورد التعيين والتحقق مطلب واحد، وإن التعيين هو نفس حد التحقق الخارجي، أي الوجود المتعين بذاته بلا سبقية رتبية تحليلية هو السبق الرتبي الصارم المتبادل بين جهة التعيين وجهة التحقق فتحقق الجسر يجيز تطبيق المبرهنة وسلبه يعني ان يخرج اختلاف الوظيفة او التلازم عن مورد الخلف.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Objection A original complete branch analysis replaced after opening by circular generic strict priority bridge. Restore exact answers from original; the all-respect identity branch and other ontic arguments require proof, no all-paradox closure."
+    },
+    {
+      "a": "7BD771CD",
+      "author": {
+        "i": 13007,
+        "kind": "body",
+        "sha": "a701285f0fd1e2f33fb197167c61c33794471bf422bf1ccf34bffe3da6092116"
+      },
+      "reviewed": {
+        "i": 24698,
+        "kind": "tc",
+        "sha": "f8ce23ed3469fcf9c8e8b22bec256f6ac16cdbb33b54059567fa33d6ca49f4dd"
+      },
+      "broad": {
+        "i": 25893,
+        "kind": "tc",
+        "sha": "f8ce23ed3469fcf9c8e8b22bec256f6ac16cdbb33b54059567fa33d6ca49f4dd"
+      },
+      "original": "20 فقولهم لا فرق في الخارج بين التعيين والتحقق ينحصر في أربعة: رفع التعيين فيبطل الخلق المخصوص ورفع التحقق فيبطل الخلق الخارجي وتوحيدهما من كل جهة فيلزم ثبوت الفرق ونفي الفرق وإثبات منشأ لهما فيعود البارادوكس (بالاستناد إلى الخطوة 14، الخطوة 18، الخطوة 13، الخطوة 15).",
+      "reviewed_text": "20 فقولهم لا فرق في الخارج بين التعيين والتحقق ينحصر في أربعة: رفع التعيين فيبطل الخلق المخصوص ورفع التحقق فيبطل الخلق الخارجي وتوحيدهما من كل جهة فيجتمع ثبوت الفرق ونفي الفرق وإثبات منشأ لهما فيعود البارادوكس (بالاستناد إلى الخطوة 14، الخطوة 18، الخطوة 13، الخطوة 15).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original four division alternatives potentially nonexhaustive: affirmation of both roles in one carrier without full all-respect identity; proof depends strict unspecified bridge. Current cosmetic only."
+    },
+    {
+      "a": "66112BFB",
+      "author": {
+        "i": 13055,
+        "kind": "body",
+        "sha": "33aa55b5479b8990d404759932dae873597c35a4263bdb5083b82f0819bd7254"
+      },
+      "reviewed": {
+        "i": 24868,
+        "kind": "tc",
+        "sha": "538dc57144029179d28ab3e5ac9ad050d06bc50f0889731c6c4c989504730283"
+      },
+      "broad": {
+        "i": 26063,
+        "kind": "tc",
+        "sha": "538dc57144029179d28ab3e5ac9ad050d06bc50f0889731c6c4c989504730283"
+      },
+      "original": "68 التيمي بين خمسة لا سادس لها إما يثبت جهة تعيين واقعية فيعود أصالة جهة التعيين وإما يثبت جهة تحقق واقعية فيعود أصالة جهة التحقق وإما يوحدهما من كل جهة فيلزم ثبوت الفرق ونفي الفرق وإما يجعلهما اعتبارين بلا منشأ فيسقط الخلق المخصوص والعلم بالمخصوص والإله المخصوص وإما يرفع أحدهما فيسقط إما الخصوص وإما التحقق (حصر) (بالاستناد إلى الخطوة 53، الخطوة 67).",
+      "reviewed_text": "68 التيمي بين خمسة لا سادس لها إما يثبت جهة تعيين واقعية فيعود أصالة جهة التعيين وإما يثبت جهة تحقق واقعية فيعود أصالة جهة التحقق وإما يوحدهما من كل جهة فيجتمع ثبوت الفرق ونفي الفرق وإما يجعلهما اعتبارين بلا منشأ فيسقط الخلق المخصوص والعلم بالمخصوص والإله المخصوص وإما يرفع أحدهما فيسقط إما الخصوص وإما التحقق (حصر) (بالاستناد إلى الخطوة 53، الخطوة 67).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Ibn Taymiyya branch-specific theological attribution requires primary source verification and exhaustiveness. Branches affirm distinct determination and actuality can coexist, missing mixed case; cannot show all doctrines contradiction from function distinctness. Root Ibn signal separate; no overlap."
+    },
+    {
+      "a": "1DD0F33A",
+      "author": {
+        "i": 13090,
+        "kind": "body",
+        "sha": "486055ed0a70aed7517b2ff76f3f329c73390839ff03d44fb9efcd24cd1976d5"
+      },
+      "reviewed": {
+        "i": 24967,
+        "kind": "tc",
+        "sha": "ca50510ab80d4fbc33e5472510065ca3b28e14aef60fce83bae1b6550e70afe7"
+      },
+      "broad": {
+        "i": 26162,
+        "kind": "tc",
+        "sha": "ca50510ab80d4fbc33e5472510065ca3b28e14aef60fce83bae1b6550e70afe7"
+      },
+      "original": "33 فيلزم تقدم جهة التعيين على جهة التحقق وتقدم جهة التحقق على جهة التعيين من حيث فعل العلة الخاصة المحققة نفسه (بالاستناد إلى القسم الثالث الخطوات 1 إلى 13).",
+      "reviewed_text": "33 فتتقدم جهة التعيين على جهة التحقق وتتقدم جهة التحقق على جهة التعيين من حيث فعل العلة الخاصة المحققة نفسه (بالاستناد إلى القسم الثالث الخطوات 1 إلى 13).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Both strict priority directions rely on SectionIII held result; cosmetic change and prohibited citation range."
+    },
+    {
+      "a": "740FB1C3",
+      "author": {
+        "i": 13091,
+        "kind": "body",
+        "sha": "95248be8a38681030b4bb0cc64babee2b5b4e621932deb2d00f2a5c57be1a1ae"
+      },
+      "reviewed": {
+        "i": 24969,
+        "kind": "tc",
+        "sha": "fb8e57ccf87ade4439cb52572495d955f27da68ea13d5d727c7c1a60a86b9806"
+      },
+      "broad": {
+        "i": 26164,
+        "kind": "tc",
+        "sha": "fb8e57ccf87ade4439cb52572495d955f27da68ea13d5d727c7c1a60a86b9806"
+      },
+      "original": "34 وهذا يثبت لكل واحدة منهما التقدم والتأخر على الأخرى من الجهة نفسها (وهذا يخالف أصل 1، م4).",
+      "reviewed_text": "34 يثبت لكل واحدة منهما التقدم والتأخر على الأخرى من الجهة نفسها (وهذا يخالف أصل 1، م4).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Conditional on actual two strict priorities in same relation, contradiction valid; not independent proof of conjunction. Source m4 needs strictness exact. Preserve existing local conditional dependence."
+    },
+    {
+      "a": "705AA795",
+      "author": {
+        "i": 13298,
+        "kind": "body",
+        "sha": "17b4bc4f9f96b52a092d87b313554ae7cf79c066b030927046a271f886e7beef"
+      },
+      "reviewed": {
+        "i": 26347,
+        "kind": "tc",
+        "sha": "45c847e8a7c39e04eae6418fe04644088db9db53c378db6848b857d5da27b39a"
+      },
+      "broad": {
+        "i": 27542,
+        "kind": "tc",
+        "sha": "45c847e8a7c39e04eae6418fe04644088db9db53c378db6848b857d5da27b39a"
+      },
+      "original": "241 ما توصلنا إليه كل مذهب إلهي يثبت إلها معينا يلزم عنه جهة تعيين في المبدأ (بالاستناد إلى الخطوات 2 إلى 9) وكل مذهب يثبت فعلا متعلقا بمخصوص يلزم عنه جهة تعيين في المتعلق (بالاستناد إلى الخطوات 10 إلى 22) وكل مذهب يثبت مخلوقا متحققا يلزم عنه جهة تحقق (بالاستناد إلى الخطوات 23 إلى 27) وكل جمع بين جهة التعيين وجهة التحقق يدخل في حصر الفرق والعينية والاعتبار والرفع (بالاستناد إلى الخطوات 29 إلى 44) والفرق الواقعي يعيد مقتضى القسمين الأول والثاني فيلزم التقدم المتبادل (بالاستناد إلى القسم الأول الخطوات 8 إلى 12، القسم الثاني الخطوات 8 إلى 12، القسم الثالث الخطوات 1 إلى 13) والعينية من كل جهة تعيد ثبوت الفرق ونفيه (بالاستناد إلى الخطوات 39 إلى 44) والاعتبار ذو المنشأ يعيد الفرق الواقعي (بالاستناد إلى الخطوة 35) والاعتبار بلا منشأ يثبت الاختلاف وينفي ما به الاختلاف (وهذا يخالف م2) ورفع التعيين يهدم المخصوص (بالاستناد إلى الخطوة 37) ورفع التحقق يهدم المتحقق (بالاستناد إلى الخطوة 38) وكل تسمية مذهبية ترجع إلى واحد من هذه الفروع بحسب وظيفة ما تثبته لا بحسب اسم المذهب.",
+      "reviewed_text": "241 ما توصلنا إليه كل مذهب إلهي يثبت إلها معينا يلزم عنه جهة تعيين في المبدأ (بالاستناد إلى الخطوات 2 إلى 9) وكل مذهب يثبت فعلا متعلقا بمخصوص يلزم عنه جهة تعيين في المتعلق (بالاستناد إلى الخطوات 10 إلى 22) وكل مذهب يثبت مخلوقا متحققا يلزم عنه جهة تحقق (بالاستناد إلى الخطوات 23 إلى 27) وكل جمع بين جهة التعيين وجهة التحقق يدخل في حصر الفرق والعينية والاعتبار والرفع (بالاستناد إلى الخطوات 29 إلى 44) والفرق الواقعي يعيد مقتضى القسمين الأول والثاني فيتحقق التقدم المتبادل (بالاستناد إلى القسم الأول الخطوات 8 إلى 12، القسم الثاني الخطوات 8 إلى 12، القسم الثالث الخطوات 1 إلى 13) والعينية من كل جهة تعيد ثبوت الفرق ونفيه (بالاستناد إلى الخطوات 39 إلى 44) والاعتبار ذو المنشأ يعيد الفرق الواقعي (بالاستناد إلى الخطوة 35) والاعتبار بلا منشأ يثبت الاختلاف وينفي ما به الاختلاف (وهذا يخالف م2) ورفع التعيين يهدم المخصوص (بالاستناد إلى الخطوة 37) ورفع التحقق يهدم المتحقق (بالاستناد إلى الخطوة 38) وكل تسمية مذهبية ترجع إلى واحد من هذه الفروع بحسب وظيفة ما تثبته لا بحسب اسم المذهب.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Universal theology conclusion uses SectionsI–III /8–12 mutual precedence still held and stacked ranges. Specific theological source and exact local proof needed; no adoption of broad universal as proven."
+    },
+    {
+      "a": "4EF661F7",
+      "author": {
+        "i": 13319,
+        "kind": "body",
+        "sha": "f47842136c8783ebe28b8cf5281efa1fa36e765aa4d343c40f0bab0896e9f51b"
+      },
+      "reviewed": {
+        "i": 26357,
+        "kind": "body",
+        "sha": "056876bb51459f6bf1866e02f6fe3a7205b6b58ef419324efe163f570dc56622"
+      },
+      "broad": {
+        "i": 27552,
+        "kind": "body",
+        "sha": "056876bb51459f6bf1866e02f6fe3a7205b6b58ef419324efe163f570dc56622"
+      },
+      "original": "اعتراض ر: يقال إن التسلسل يرفع لزوم تمام جهة التعيين أو التحقق (هذا هو فرض الخلف لنقيض المطلوب). الجواب: لنفرض ف متحققا متعينا وتعينه أو تحققه متوقفا على ج1 وج1 على ج2 وهكذا بلا تمام جهة اصلا (هذا هو فرض الخلف لنقيض المطلوب). فإن تحقق ف فقد ثبت في نفس الأمر ما به تحقق ف. وإن قيل لم يتم ما به تحققه فقد ثبت تمام جهة التحقق وعدم تمامها معا (وهذا يخالف أصل 1). وإن قيل حصل مع انتفاء تمام ما يتوقف عليه فقد ثبت توقفه وعدم توقفه معا (وهذا يخالف أصل 1). فالتسلسل غير المنتهي في جهة تحقق اثر حاصل محال.",
+      "reviewed_text": "اعتراض ر: يقال إن التسلسل يرفع لزوم تمام جهة التعيين أو التحقق. الجواب: لنفرض ف متحققا متعينا وتعينه أو تحققه متوقفا على ج1 وج1 على ج2 وهكذا بلا تمام جهة اصلا. فإن تحقق ف فقد ثبت في نفس الأمر ما به تحقق ف. دعوى التسلسل يرفع لزوم تمام جهة التعيين أو التحقق تمس السبق الرتبي الصارم المتبادل بين جهة التعيين وجهة التحقق وبقيام هذا الرابط يبقى مورد الخلف وبسقوطه يخرج اختلاف الوظيفة او التلازم عن مورد الخلف.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Previously identified actual terminal hold in 74 restoration excluded. Infinite series cannot be declared incomplete merely from no first. Q9 actual certificate positive but bridge not universal. NO re-edit; preserve earlier hold exact."
+    },
+    {
+      "a": "12F8B78A",
+      "author": {
+        "i": 13378,
+        "kind": "body",
+        "sha": "3c235653ef35835093fbbb3c0da16e5d73ab68e73dcbbe4c381a8eaf786d1ae8"
+      },
+      "reviewed": {
+        "i": 26416,
+        "kind": "body",
+        "sha": "6d91c8cc65fafeaf7a089387aa19d39f74838c5254304f09d0e9a4324934d064"
+      },
+      "broad": {
+        "i": 27611,
+        "kind": "body",
+        "sha": "6d91c8cc65fafeaf7a089387aa19d39f74838c5254304f09d0e9a4324934d064"
+      },
+      "original": "ملحوظة: التسلسل غير المنتهي في جهة ما يتوقف عليه تحقق اثر حاصل يثبت الاثر مع انتفاء تمام ما يتوقف عليه فيلزم ثبوت التوقف ونفيه معا.",
+      "reviewed_text": "ملحوظة: التسلسل غير المنتهي في جهة ما يتوقف عليه تحقق اثر حاصل يثبت الاثر مع انتفاء تمام ما يتوقف عليه فيجتمع ثبوت التوقف ونفيه معا.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Unconditional infinite grounding denial depends on same Q9 material hold. Original not repaired by punctuation; cannot assume endless means incomplete."
+    },
+    {
+      "a": "7C17FA28",
+      "author": {
+        "i": 13391,
+        "kind": "body",
+        "sha": "cd4603d6a35db899f067bd07bf1433e76becc707afd53f58e3d7b94f24fc48f8"
+      },
+      "reviewed": {
+        "i": 26429,
+        "kind": "body",
+        "sha": "a06cb5331e052f692f7f73c68f1dd1898469203873056f8d2c8096fbf73b2087"
+      },
+      "broad": {
+        "i": 27624,
+        "kind": "body",
+        "sha": "a06cb5331e052f692f7f73c68f1dd1898469203873056f8d2c8096fbf73b2087"
+      },
+      "original": "التناقض الثاني حال المعلول عند فعل العلة",
+      "reviewed_text": "التناقض ١ امتناع اتحاد الثبوت العلاقي مع سلب الفعلية المولدة في الجهة نفسها",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Old title broadly «حال المعلول عند فعل العلة» changed to conditional identity of relational status and created actuality. Original scope retained, bridge must be proved."
+    },
+    {
+      "a": "76EE0020",
+      "author": null,
+      "reviewed": {
+        "i": 26430,
+        "kind": "body",
+        "sha": "60f43088d2bae93e19d90d139c6d37427705975bbff187b98a029c05744874b1"
+      },
+      "broad": {
+        "i": 27625,
+        "kind": "body",
+        "sha": "60f43088d2bae93e19d90d139c6d37427705975bbff187b98a029c05744874b1"
+      },
+      "original": null,
+      "reviewed_text": "تمهيد",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Inserted ordinary introductory heading, no assertion."
+    },
+    {
+      "a": "76EE0021",
+      "author": null,
+      "reviewed": {
+        "i": 26431,
+        "kind": "body",
+        "sha": "d7cace2a4b0946e15f4aa2e79bad5f3a11d1e0f31f4a86a3432f31dc71d648c8"
+      },
+      "broad": {
+        "i": 27626,
+        "kind": "body",
+        "sha": "d7cace2a4b0946e15f4aa2e79bad5f3a11d1e0f31f4a86a3432f31dc71d648c8"
+      },
+      "original": null,
+      "reviewed_text": "يقع الخلف عند اجتماع الثبوت العلاقي وسلب الفعلية المولدة في عين الجهة. ويتوقف تطبيق الحكم على تعيين جهة التعلق وجهة الايجاد.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Specific contradiction if same respect valid, but added as governing restriction to all cause demand. Do not let conditional local theorem replace universal author claim."
+    },
+    {
+      "a": "15635A80",
+      "author": {
+        "i": 13396,
+        "kind": "body",
+        "sha": "28f61b75cdb5ff0f5d17fde2c53016da5e10946113946d5a89b53d3ea5c9324a"
+      },
+      "reviewed": {
+        "i": 26436,
+        "kind": "body",
+        "sha": "82ecf38f803efbe8bb268b3f9c4dc219f531f7b93b2be85d3861e71d9afdce4d"
+      },
+      "broad": {
+        "i": 27631,
+        "kind": "body",
+        "sha": "82ecf38f803efbe8bb268b3f9c4dc219f531f7b93b2be85d3861e71d9afdce4d"
+      },
+      "original": "م1: الحصر بين الإثبات والنفي لازم، وبرهانه بالخلف: لنفرض قسما ثالثا بين ثبوت الحكم ونفيه، فيلزم رفع الثبوت ورفع النفي معا، ورفع النفي إثبات، فيجتمع الإثبات ونفيه في الجهة نفسها، وهو نقض أصل 1.",
+      "reviewed_text": "م1: الحصر بين الإثبات والنفي لازم، وبرهانه بالخلف: لنفرض قسما ثالثا بين ثبوت الحكم ونفيه، فيجتمع رفع الثبوت ورفع النفي معا، ورفع النفي إثبات، فيجتمع الإثبات ونفيه في الجهة نفسها، وهو نقض أصل 1.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original LEM argument via denying third and ¬¬P→P imports classical extraction. Correct directly from actual logic theorem9 step9 as earlier; same author's bivalent native scope; no use of mere NContr as sufficient."
+    },
+    {
+      "a": "651747B2",
+      "author": {
+        "i": 13398,
+        "kind": "body",
+        "sha": "6ccc124975054a1aa67fb4b51f5835dad7d463c4d52f193e38c80d0b565f83c9"
+      },
+      "reviewed": {
+        "i": 26438,
+        "kind": "body",
+        "sha": "b422acd1ee595ef2ddfbaa8930109fa035c6ef072d898e4e9b6b73441d85d9da"
+      },
+      "broad": {
+        "i": 27633,
+        "kind": "body",
+        "sha": "b422acd1ee595ef2ddfbaa8930109fa035c6ef072d898e4e9b6b73441d85d9da"
+      },
+      "original": "م3: كل إيجاد حقيقي يستلزم عدم الموجد (ليس عدم محض بالضرورة وهنا ليس زماني وأنما رتبي) من جهة الإيجاد، وبرهانه بالخلف: لنفرض إيجادا حقيقيا لموجود حاصل من جهة الإيجاد، فيلزم إيجاد ما هو موجود من جهة كونه موجودا، فيثبت فعل الإيجاد وينتفي متعلق الإيجاد، لأن الحاصل من حيث هو حاصل لا يكون مطلوب الحصول.",
+      "reviewed_text": "م3: كل إيجاد حقيقي يستلزم عدم الموجد (ليس عدم محض بالضرورة وهنا ليس زماني وأنما رتبي) من جهة الإيجاد، وبرهانه بالخلف: لنفرض إيجادا حقيقيا لموجود حاصل من جهة الإيجاد، فيصير الإيجاد واقعا على ما هو موجود من جهة كونه موجودا، فيثبت فعل الإيجاد وينتفي متعلق الإيجاد، لأن الحاصل من حيث هو حاصل لا يكون مطلوب الحصول.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "True productive creation of target not already obtained in same respect is definitional t8, but 'الموجَد' may refer to result before production; phrase must not imply its absolute nonexistence or temporal predecessor. Premise proof needs precise target function, original scope includes rank; repair from t8 and no same respect contradiction."
+    },
+    {
+      "a": "1B21A16E",
+      "author": {
+        "i": 13400,
+        "kind": "body",
+        "sha": "66b8eff7459fec71a5602dcec45f0ab7c3c4e6fd80e7b850e7cf9cfb9197fb6e"
+      },
+      "reviewed": {
+        "i": 26440,
+        "kind": "body",
+        "sha": "e73eee768de34216154c5d3b10ad2bb130d21c4b8f59e477b2de8c470cea8e5e"
+      },
+      "broad": {
+        "i": 27635,
+        "kind": "body",
+        "sha": "e73eee768de34216154c5d3b10ad2bb130d21c4b8f59e477b2de8c470cea8e5e"
+      },
+      "original": "م5: الموجود الحاصل من جهة الإيجاد لا يكون متعلقا لإيجاد حقيقي، وبرهانه بالخلف: لنفرض الحاصل من جهة الإيجاد متعلقا لإيجاد حقيقي، فيلزم طلب حصول الحاصل من حيث هو حاصل، فيثبت كونه حاصلا وينتفي كونه حاصلا في جهة الطلب نفسها. م6: كل حفظ للتعلق مع نفي الثبوت المتعلقي يوجب اجتماع النقيضين، لأن التعلق يثبت من حيث الطرفية، وينتفي من حيث نفي الطرف. م7: كل حفظ للإيجاد مع نفي العدم الإيجادي يوجب اجتماع النقيضين، لأن الإيجاد يثبت من حيث طلب الحصول، وينتفي من حيث حصول المطلوب.",
+      "reviewed_text": "م5: الموجود الحاصل من جهة الإيجاد لا يكون متعلقا لإيجاد حقيقي، وبرهانه بالخلف: لنفرض الحاصل من جهة الإيجاد متعلقا لإيجاد حقيقي، فيقع طلب حصول الحاصل من حيث هو حاصل، فيثبت كونه حاصلا وينتفي كونه حاصلا في جهة الطلب نفسها. م6: كل حفظ للتعلق مع نفي الثبوت المتعلقي يوجب اجتماع النقيضين، لأن التعلق يثبت من حيث الطرفية، وينتفي من حيث نفي الطرف. م7: كل حفظ للإيجاد مع نفي العدم الإيجادي يوجب اجتماع النقيضين، لأن الإيجاد يثبت من حيث طلب الحصول، وينتفي من حيث حصول المطلوب.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Compound m5/m6/m7: m6 relational truth condition by t7, m7 production-specific absence by t8, but m5 asserts acquiring obtained impossible without justifying production vs preservation. Separate each and preserve precise original meaning; don't equate relational and productive respects."
+    },
+    {
+      "a": "6C427ADD",
+      "author": {
+        "i": 13401,
+        "kind": "body",
+        "sha": "c8b3b896e20358ebd3f0631cb6d3f722da4762d362b798e545fc7528b3e9fb03"
+      },
+      "reviewed": {
+        "i": 26441,
+        "kind": "body",
+        "sha": "9bd84bf205568b10c6e2378426f5f71296e103bdb04d9a8d96cb28d30bcfa61f"
+      },
+      "broad": {
+        "i": 27636,
+        "kind": "body",
+        "sha": "9bd84bf205568b10c6e2378426f5f71296e103bdb04d9a8d96cb28d30bcfa61f"
+      },
+      "original": "التعريفات: المشتركة: التعريف 1: الجهة هي حيثية ثبوت المحمول لموضوعه  يثبت استعماله بالخلف: لو ثبت محمول بلا حيثية ثبوت، لزم ثبوت المحمول ونفي جهة ثبوته. التعريف 2: الرتبة هي موضع التقدم والتأخر بحسب التوقف يثبت استعماله بالخلف: لو ثبت تقدم أو تأخر بلا رتبة، لزم ثبوت النسبة ونفي موضعها.",
+      "reviewed_text": "التعريفات: المشتركة: التعريف 1: الجهة هي حيثية ثبوت المحمول لموضوعه يثبت استعماله بالخلف: لو ثبت محمول بلا حيثية ثبوت، لزم ثبوت المحمول ونفي جهة ثبوته. التعريف 2: الرتبة هي موضع التقدم والتأخر بحسب التوقف يثبت استعماله بالخلف: لو ثبت تقدم أو تأخر بلا رتبة، لزم ثبوت النسبة ونفي موضعها.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Common t1/t2 definitions unchanged except punctuation; t2 describes precedence according to dependence, not universal strict dependence claim. Native compound split pending."
+    },
+    {
+      "a": "370155B7",
+      "author": {
+        "i": 13407,
+        "kind": "body",
+        "sha": "e575227399696099d2a855ab9dada4f3b2629b3d638ae1b2fae6684dc0c62344"
+      },
+      "reviewed": {
+        "i": 26447,
+        "kind": "body",
+        "sha": "0620597a7b6c6c45079e06c8351a7aa8524dd8d05e326f662dadd7e93910f648"
+      },
+      "broad": {
+        "i": 27642,
+        "kind": "body",
+        "sha": "0620597a7b6c6c45079e06c8351a7aa8524dd8d05e326f662dadd7e93910f648"
+      },
+      "original": "التعريف 11: العدم من جهة الإيجاد هو عدم حصول المعلول بما هو مطلوب حصوله بذلك الفعل هذا التعريف يثبت هنا بالخلف: لنفرض مطلوب الإيجاد حاصلا من جهة الإيجاد، فيلزم أن يكون مطلوب الحصول حاصلا بما هو مطلوب الحصول، فيثبت الطلب وينتفى موضوعه.",
+      "reviewed_text": "التعريف 11: العدم من جهة الإيجاد هو عدم حصول المعلول بما هو مطلوب حصوله بذلك الفعل هذا التعريف يثبت هنا بالخلف: لنفرض مطلوب الإيجاد حاصلا من جهة الإيجاد، فيكون مطلوب الحصول حاصلا بما هو مطلوب الحصول، فيثبت الطلب وينتفى موضوعه.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "T11 defined productive absence as not yet attained qua desired from that very act. Can prove as term equivalence, not ontic nonbeing, temporal priority, or impossibility of sustaining cause."
+    },
+    {
+      "a": "1E203B6E",
+      "author": {
+        "i": 13420,
+        "kind": "tc",
+        "sha": "5245ffe0b43f8e952fd3e8e32a81b13943ec4c3313d19e6dd4623e9c7fe9e8e2"
+      },
+      "reviewed": {
+        "i": 26460,
+        "kind": "tc",
+        "sha": "1d58b6c0d7325b045038b756b54c187107c41841bfba7425ed6195f43e8e1c77"
+      },
+      "broad": {
+        "i": 27655,
+        "kind": "tc",
+        "sha": "1d58b6c0d7325b045038b756b54c187107c41841bfba7425ed6195f43e8e1c77"
+      },
+      "original": "7 (إثبات): وبذلك يثبت بالخلف أن فعل ع من حيث التعلق يقتضي ثبوت م بوجه ما (من 2 إلى 6).",
+      "reviewed_text": "7 (إثبات): يثبت بالخلف أن فعل ع من حيث التعلق يقتضي ثبوت م بوجه ما (من 2 إلى 6).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "edit",
+      "reason": "Local relational target existence in some respect from t7/t10, exact current /5 and /6 closure should replace broad range; no absolute actuality."
+    },
+    {
+      "a": "30C9E741",
+      "author": {
+        "i": 13424,
+        "kind": "tc",
+        "sha": "cd78490d4282ce6d1c0a04446b8f5f89c0e1778de59e7f7ab6daac896b5937ea"
+      },
+      "reviewed": {
+        "i": 26464,
+        "kind": "tc",
+        "sha": "ad7537c3008a522d41d8f0ed6e3f3c10cd7c8df0ae5351bec78e8f16594184cc"
+      },
+      "broad": {
+        "i": 27659,
+        "kind": "tc",
+        "sha": "ad7537c3008a522d41d8f0ed6e3f3c10cd7c8df0ae5351bec78e8f16594184cc"
+      },
+      "original": "11 (إثبات): وبذلك يثبت بالخلف أن م في رتبة التعلق طرف متعين بوجه ما (من 8 إلى 10).",
+      "reviewed_text": "11 (إثبات): يثبت بالخلف أن م في رتبة التعلق طرف متعين بوجه ما (من 8 إلى 10).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "edit",
+      "reason": "Local determination of relation target from t9/t14, exact /10 direct contradiction; no actual extra existence."
+    },
+    {
+      "a": "632EA1C3",
+      "author": {
+        "i": 13425,
+        "kind": "tc",
+        "sha": "fd2297a4db4468aaad69852dffce8d04fb1e5b9c0037ca6cd3509890222caabc"
+      },
+      "reviewed": {
+        "i": 26465,
+        "kind": "tc",
+        "sha": "b8e407e1fc6280b6e20a8f7d431969d83b16d1a3595f539ad3c04bf1f101998b"
+      },
+      "broad": {
+        "i": 27660,
+        "kind": "tc",
+        "sha": "b8e407e1fc6280b6e20a8f7d431969d83b16d1a3595f539ad3c04bf1f101998b"
+      },
+      "original": "12 (إثبات): ما توصلنا إليه فرض العلة الحقيقية ذات الفعل المتعلق بمعلول مخصوص يستلزم ثبوت المعلول بوجه ما، لأن التعلق لا يتم إلا بطرف ثابت متعين، وما لا يتم التعلق إلا به لازم في رتبة التعلق (بالاستناد إلى التعريف 7 والتعريف 10 والتعريف 14).",
+      "reviewed_text": "12 (اثبات): التعلق الحقيقي بمعلول مخصوص يحتاج ثبوتا علاقيا او عرضيا يكفي لصحة الطرفية (بالاستناد الى التعريف 7 والتعريف 10 والتعريف 14). الفعلية الخارجية المراد ايجادها محمول اخر يحتاج جهة الايجاد الخاصة به.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Author categorical local conclusion true via literal t7, t10, t14; review inserts unproved ‘علاقيا أو عرضيا’ narrowed classification. Restore author full conclusion from exact definitions, not external existence claim."
+    },
+    {
+      "a": "4B92DD8D",
+      "author": {
+        "i": 13435,
+        "kind": "tc",
+        "sha": "c43c89e810abdb026d900c55b0bcc057c3828af740da9a7df02881aaf5bef11e"
+      },
+      "reviewed": {
+        "i": 26475,
+        "kind": "tc",
+        "sha": "0dbf147ae3e9a57b144eb560a462fa3945a9e25dc725b12a80ddae165b235ab1"
+      },
+      "broad": {
+        "i": 27670,
+        "kind": "tc",
+        "sha": "0dbf147ae3e9a57b144eb560a462fa3945a9e25dc725b12a80ddae165b235ab1"
+      },
+      "original": "7 (نفي): وبذلك يثبت بالخلف أن فعل ع من حيث الإيجاد يقتضي عدم م بوجه ما (من 2 إلى 6).",
+      "reviewed_text": "7 (نفي): يثبت بالخلف أن فعل ع من حيث الإيجاد يقتضي عدم م بوجه ما (من 2 إلى 6).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "edit",
+      "reason": "Local productive lack from t8/t11, source exact /5 /6 rather than range. No absolute absence."
+    },
+    {
+      "a": "7BD96EC0",
+      "author": {
+        "i": 13439,
+        "kind": "tc",
+        "sha": "1879087f67628cafab4d8f179398491e9a091c64790af26fb7c3b6d07bbd58f0"
+      },
+      "reviewed": {
+        "i": 26479,
+        "kind": "tc",
+        "sha": "14664db5a413da51402f5ef6f2b6b280bf73e7ffe6e762444996cefbd35b5ee6"
+      },
+      "broad": {
+        "i": 27674,
+        "kind": "tc",
+        "sha": "14664db5a413da51402f5ef6f2b6b280bf73e7ffe6e762444996cefbd35b5ee6"
+      },
+      "original": "11 (نفي): وبذلك يثبت بالخلف أن م في رتبة الإيجاد مطلوب غير حاصل بوجه ما (من 8 إلى 10).",
+      "reviewed_text": "11 (نفي): يثبت بالخلف أن م في رتبة الإيجاد مطلوب غير حاصل بوجه ما (من 8 إلى 10).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "edit",
+      "reason": "Local targeted absence in productive respect preserved; exact /10 direct causal definition; no temporal priority asserted."
+    },
+    {
+      "a": "18F08071",
+      "author": {
+        "i": 13440,
+        "kind": "tc",
+        "sha": "47c8cc323bb5be7025de1208ce556954e00383126e96dcb54fc3c26aa3495bf3"
+      },
+      "reviewed": {
+        "i": 26480,
+        "kind": "tc",
+        "sha": "8ee72e6213e1b435dd0c0c94ba2f62c75ec03a7c8d37497965f987e600608f0c"
+      },
+      "broad": {
+        "i": 27675,
+        "kind": "tc",
+        "sha": "8ee72e6213e1b435dd0c0c94ba2f62c75ec03a7c8d37497965f987e600608f0c"
+      },
+      "original": "12 (نفي): ما توصلنا إليه فرض العلة الحقيقية ذات الفعل الموجد لمعلول مخصوص يستلزم عدم المعلول بوجه ما، لأن الإيجاد لا يتم إلا بمطلوب غير حاصل، وما لا يتم الإيجاد إلا به لازم في رتبة الإيجاد (بالاستناد إلى التعريف 8 والتعريف 11 والتعريف 13).",
+      "reviewed_text": "12 (نفي): الايجاد الحقيقي يتعلق بفعلية مطلوبة غير حاصلة من جهة ذلك الايجاد (بالاستناد الى التعريف 8 والتعريف 11). هذا السلب مخصوص بجهة الفعلية المولدة ويبقى الثبوت العلاقي محكوما بجهته.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "repair-needed",
+      "reason": "Original local counterpart: actualizing cause requires its object absent in some productive respect; t8, t11, t13 exact. Review rephrases to separate relational status, preserving distinction but omits explicit general authored conclusion; restore categorical original without global bridge."
+    },
+    {
+      "a": "659EF853",
+      "author": {
+        "i": 13441,
+        "kind": "body",
+        "sha": "7da57dcf91719419bd209fd325b97b98eaea6d85edf7ec3f0ec1f46696e3e22b"
+      },
+      "reviewed": {
+        "i": 26481,
+        "kind": "body",
+        "sha": "56065a60d784759b847caf9dcf471822edf1a8584e29919028f74c3450766fcd"
+      },
+      "broad": {
+        "i": 27676,
+        "kind": "body",
+        "sha": "56065a60d784759b847caf9dcf471822edf1a8584e29919028f74c3450766fcd"
+      },
+      "original": "القسم الثالث: البارادوكس الناتج من فرض العلة",
+      "reviewed_text": "القسم الثالث: موضع التناقض عند مساواة الثبوت العلاقي بالفعلية المولدة",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original section heading causal-assumption paradox changed to conditional equality of two respects; exact global proof unresolved."
+    },
+    {
+      "a": "1EA9716E",
+      "author": {
+        "i": 13442,
+        "kind": "body",
+        "sha": "8c19f3644d309176aead70f7ff3deb4590a95c728a5c371ec81b7d96fb8d211c"
+      },
+      "reviewed": {
+        "i": 26483,
+        "kind": "tc",
+        "sha": "f66fbbd663011035fb046a25568d4c0e276031a7b2e04597006cb3d9017b3579"
+      },
+      "broad": {
+        "i": 27678,
+        "kind": "tc",
+        "sha": "f66fbbd663011035fb046a25568d4c0e276031a7b2e04597006cb3d9017b3579"
+      },
+      "original": "1: لنفرض علة ع ومعلولا م، ولنفرض أن ع علة حقيقية لم في فعل واحد، أي إن فعلها متعلق بم من حيث كونه معلولا مخصوصا، وموجد له من حيث كونه مطلوب الحصول بذلك الفعل (بالاستناد إلى التعريف 6 والتعريف 7 والتعريف 8 والتعريف 9).",
+      "reviewed_text": "1: لنفرض فعلا واحدا متعلقا بمعلول مخصوص وموجدا له. وليكن ر ثبوت المعلول بقدر ما يصح طرفا للتعلق وليكن ف فعليته التي يراد حصولها بالايجاد. قيد الجسر هو رد ر وف الى محمول واحد من الجهة نفسها.",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original one act related to and actualizes specified effect; review adds bridge identifying relational with productive status. Local conditions do not prove identification."
+    },
+    {
+      "a": "6571444D",
+      "author": {
+        "i": 13443,
+        "kind": "body",
+        "sha": "e9d8358c11a180a228f6c15d66ed1d23ae055a39cfc29f00677d25afd8dca75a"
+      },
+      "reviewed": {
+        "i": 26485,
+        "kind": "tc",
+        "sha": "51814cb10168f2da69e6e12130ffc0e33ba8789773c9df0ced1de35cc8771d22"
+      },
+      "broad": {
+        "i": 27680,
+        "kind": "tc",
+        "sha": "51814cb10168f2da69e6e12130ffc0e33ba8789773c9df0ced1de35cc8771d22"
+      },
+      "original": "2: من جهة كون فعل ع تعلقا حقيقيا يثبت الحكم (إثبات): م ثابت بوجه ما في رتبة فعل العلة، لأنه طرف متعلق متعين لذلك الفعل (بالاستناد إلى نتيجة القسم الأول).",
+      "reviewed_text": "2: من جهة التعلق يثبت ر لان التعلق الحقيقي يحتاج طرفا معروضا بوجه ما (بالاستناد الى نتيجة القسم الاول).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "retain",
+      "reason": "Local relation requires presented target by t7, preserves original 'بوجه ما'. Not closure of global paradox."
+    },
+    {
+      "a": "455638C8",
+      "author": {
+        "i": 13444,
+        "kind": "body",
+        "sha": "2d58bbb186c42a92bf6a62e949008f3ce090b5e884d5a64ca1b432201bb0760a"
+      },
+      "reviewed": {
+        "i": 26487,
+        "kind": "tc",
+        "sha": "c7c1666e95b9c539637aae9ed706aeb17759dc0849570672f115a0a2d7b38629"
+      },
+      "broad": {
+        "i": 27682,
+        "kind": "tc",
+        "sha": "c7c1666e95b9c539637aae9ed706aeb17759dc0849570672f115a0a2d7b38629"
+      },
+      "original": "3: من جهة كون فعل ع إيجادا حقيقيا يثبت الحكم (نفي): م غير حاصل بوجه ما في رتبة فعل العلة، لأنه مطلوب الحصول بذلك الفعل (بالاستناد إلى نتيجة القسم الثاني).",
+      "reviewed_text": "3: من جهة الايجاد يثبت نفي ف قبل حصولها بذلك الايجاد لان المطلوب من حيث هو مطلوب غير حاصل من جهة ايجاده (بالاستناد الى نتيجة القسم الثاني).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original absence 'بوجه ما في رتبة الفعل' replaced with prior absence before productive result; temporal reading unjustified. Local productive-specific absence can be restored directly but no same-respect universal."
+    },
+    {
+      "a": "17CD1F55",
+      "author": {
+        "i": 13445,
+        "kind": "body",
+        "sha": "60d62d66cae48fe585b3f782d1dc52be8badfb8cf1d099a0397a2a6e68d9398a"
+      },
+      "reviewed": {
+        "i": 26489,
+        "kind": "tc",
+        "sha": "9593049a60031808bdee3975810909f8143fbb46263f9b3b65996e03f83510e6"
+      },
+      "broad": {
+        "i": 27684,
+        "kind": "tc",
+        "sha": "9593049a60031808bdee3975810909f8143fbb46263f9b3b65996e03f83510e6"
+      },
+      "original": "4: إذن فرض العلة نفسه ينتج طلبين في فعل واحد: (إثبات) ثبوت م من جهة التعلق، و(نفي) عدم م من جهة الإيجاد.",
+      "reviewed_text": "4: ر ونفي ف لا يكونان نقيضين ما دام ر ثبوتا علاقيا وف فعلية مولدة مختلفة عنه في الجهة (بالاستناد الى 1 الى 3).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original combined requests preserved as two different respects but review turns into explicit no contradiction without bridge. Diagnostic valid, not proof of original universal demand."
+    },
+    {
+      "a": "3337CF14",
+      "author": {
+        "i": 13446,
+        "kind": "body",
+        "sha": "7283b82a7e683a6e8fcee7c5f53d019534a4bb594389752f9ccdfe9fe4ffa390"
+      },
+      "reviewed": {
+        "i": 26491,
+        "kind": "tc",
+        "sha": "ad70e2f639274a855bbd6649351f2abc844f2b08761daa6113838ce45bb3d7be"
+      },
+      "broad": {
+        "i": 27686,
+        "kind": "tc",
+        "sha": "ad70e2f639274a855bbd6649351f2abc844f2b08761daa6113838ce45bb3d7be"
+      },
+      "original": "5: حال م في رتبة فعل ع إما ثبوت، وإما عدم، وإما ثبوت وعدم معا، وإما رفعهما معا (بالاستناد إلى م1 وأصل 1).",
+      "reviewed_text": "5: اذا اضيف قيد الجسر ر يستلزم ف في الجهة نفسها اعطت الخطوة 2 ف واعطت الخطوة 3 نفي ف فيجتمع الاثبات والسلب (بالاستناد الى 1 الى 3).",
+      "broad_relation": "same",
+      "colleague_relation": "same",
+      "decision": "hold",
+      "reason": "Original fourfold state of effect deleted, replaced with added bridge. Real question whether relational and generated actuality identical or separate; need full actual proof, no constrained conclusion."
+    }
+  ]
+}
