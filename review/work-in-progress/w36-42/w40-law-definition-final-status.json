@@ -1,0 +1,46 @@
+{
+  "scope": "W40",
+  "actual_sha": "854e6c160ae135fb8822f7c75f59585e9b8bee3207ed58f4ab6cb8323e61e578",
+  "native": 220,
+  "retained": 17,
+  "holds": 0,
+  "model": {
+    "farras": {
+      "exact_native": 237,
+      "untruncated": 237,
+      "windows": 237,
+      "median_AI_diagnostic": 0.9988701939582825
+    },
+    "arabert": {
+      "exact_native": 237,
+      "untruncated": 237,
+      "windows": 237,
+      "median_AI_diagnostic": 0.8817225694656372
+    }
+  },
+  "delta": {
+    "scope": "w40",
+    "source_sha": "a06340d88db98f993e056af548dd08f258833d8176e438ab12ff181f3800ef82",
+    "candidate_sha": "854e6c160ae135fb8822f7c75f59585e9b8bee3207ed58f4ab6cb8323e61e578",
+    "anchor": "05142BBF",
+    "old": "ت6 قانون الظهور نسبة لازمة بين النمط بالقوة وظهوره بالفعل (بالاستناد إلى الوصل ٣٥، تعريف ت11 والذي ثبت فيه أن: قانون الظهور هو النسبة اللازمة بين نمط بالقوة وظهوره بالفعل).",
+    "old_text_sha": "f72913144577eb63f7c075377f5e04f6b2f3ba5ac01fdffa26739d4ba4ef33fd",
+    "new_text": "ت٦: قانون الظهور النسبة اللازمة بين النمط بالقوة في جهة القبول وظهوره بالفعل في جهة الظهور (الوصل ٣٥، ت١١*).",
+    "new_sha": "9bb69fa2fbf6e72d1034382f2862720eec0c4d45933fab3c04f66f48b5811aa0",
+    "witness": {
+      "id": "31CAD4B1",
+      "source_sha": "5753c9b032e6d4d526808fd1cf59268a1d4fbbb2a92f91eddb59cf2a6de7a791",
+      "text": "ت١١* قانون الظهور النسبة اللازمة بين نمط بالقوة في جهة القبول وظهوره بالفعل في جهة الظهور. برهان التعريف: تعين الاستعداد لفعل مخصوص هو إضافته إليه من جهة كونه فعل ما تعين له الاستعداد (الوصل ١٨، ت١٠*). وللحركة الأخص نسبة انتقال من ذلك الاستعداد إلى الفعل المتعين طرفا له (الوصل ١٩، ت١١*). فإذا أخذ الفعل الحاصل بما هو نفس ما انتهى إليه الخروج من الاستعداد المفروض، فإما أن يبقى متعلقه بعينه أو يستبدل بفعل مغاير له (حصر). في الأول حفظ تعين الفعل في الإضافة وطرف انتهاء الحركة، وفي الثاني خرج الفعل المغاير عن كونه عين الطرف الذي تعين له ذلك الاستعداد. فاختصاص النمط المتعين بظهوره من هذه الجهة لازم ما دامت النسبة بعينها محفوظة. وثبوت النسبة في جهة تعيين الطرف لا يساوي حصول الفعل في رتبة الاستعداد (الوصل ١٩، ت١٠).",
+      "text_sha": "fe18664c3d7add372eba3b7050b7c8db49a626023a7be2972c9357247120806f"
+    },
+    "reason": "Actual proved conditional constitutive definition in W35; not the existential law theorem or universal claim.",
+    "inverse_byte_exact": true,
+    "strict_xml": true,
+    "other_parts_exact": true
+  },
+  "source_commit": "a6be8f119dfac34df175d4620f96b670b8d59663",
+  "visual": "35-page isolated LibreOffice PDF fallback all page contacts inspected; no overlap; figure addition is independently scoped, not merged",
+  "geometry": "8 complete Fitch scopes, 7 ordinary summary rails removed",
+  "lean_axiom_free": 12,
+  "status": "STAGED, exact source rebase and global gates pending; model diagnostic not style certification"
+}
