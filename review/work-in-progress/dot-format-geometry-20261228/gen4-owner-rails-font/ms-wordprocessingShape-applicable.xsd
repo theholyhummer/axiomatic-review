@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Validation-only applicable subset of Microsoft's published CT_WordprocessingShape; actual source has no textbox/linkedTextbox branch. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" elementFormDefault="qualified">
+<xs:import namespace="http://schemas.openxmlformats.org/drawingml/2006/main" schemaLocation="dml-main.xsd"/>
+<xs:complexType name="CT_WordprocessingShape"><xs:sequence>
+<xs:element name="cNvPr" type="a:CT_NonVisualDrawingProps" minOccurs="0"/><xs:choice><xs:element name="cNvSpPr" type="a:CT_NonVisualDrawingShapeProps"/><xs:element name="cNvCnPr" type="a:CT_NonVisualConnectorProperties"/></xs:choice>
+<xs:element name="spPr" type="a:CT_ShapeProperties"/><xs:element name="style" type="a:CT_ShapeStyle" minOccurs="0"/><xs:element name="extLst" type="a:CT_OfficeArtExtensionList" minOccurs="0"/>
+<xs:element name="bodyPr" type="a:CT_TextBodyProperties"/></xs:sequence><xs:attribute name="normalEastAsianFlow" type="xs:boolean" use="optional" default="false"/></xs:complexType>
+<xs:element name="wsp" type="wps:CT_WordprocessingShape"/>
+</xs:schema>

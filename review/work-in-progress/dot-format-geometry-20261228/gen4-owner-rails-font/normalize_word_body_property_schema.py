@@ -68,6 +68,11 @@ with ZipFile(source)as z:
    act=stack[-1]['active'];assert act is not None;act['end']=finish_at(i,act['start']);stack[-1]['children'].append(act);stack[-1]['active']=None
  xp.StartElementHandler=start;xp.EndElementHandler=end;xp.Parse(raw,True)
  assert not stack and operations
+ # Existing cover anchor carries wp14:anchorId/editId under actual root alias ns5.
+ # Preserve both attributes; declare their namespace ignorable as the native Word reference does.
+ root_head=raw[:raw.index(b'<w:body')];old_mc=b'ns1:Ignorable="w14"';new_mc=b'ns1:Ignorable="w14 ns5"'
+ if b'xmlns:ns5="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing"' in root_head and old_mc in root_head:
+  assert root_head.count(old_mc)==1;loc=root_head.index(old_mc);operations.append((loc,loc+len(old_mc),old_mc,new_mc,'root-mc-Ignorable'));counts['root_wp14_alias_declared_ignorable']+=1
  operations.sort();assert all(operations[j][1]<=operations[j+1][0]for j in range(len(operations)-1)),'nested formatting repairs overlap; hold'
  arr=[];pos=0;newpos=0;inverse_ops=[];receipts=[]
  for s,e,o,n,tag in operations:

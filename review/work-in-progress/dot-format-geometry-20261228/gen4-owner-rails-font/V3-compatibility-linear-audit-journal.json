@@ -1,0 +1,152 @@
+{
+  "frozen_content": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/14-OWNER-LEXICAL-STAGED.docx",
+  "source_sha": "4126790e45031e04a79ad95dc81a460f4c4570f2a68f3b7e5d91ee7bc9fb25ef",
+  "reference_sha": "ab19b12287f582a4dfa45105fedbf58ed950c375e9acf50acc8e16427ed04c42",
+  "cover_sha": "95db3a62716f59b7217ff18fcb64f1f8c670d691bd1ad243bc12280d4e25100b",
+  "font_sha": "eec231c282e6eaca00b795b2edba91264344ab7fa243b4691ef3b713a09b3648",
+  "stages": [
+    {
+      "name": "01-cover",
+      "input_sha": "4126790e45031e04a79ad95dc81a460f4c4570f2a68f3b7e5d91ee7bc9fb25ef",
+      "script_sha": "587dcef9d57e891bba6b460fd742a4aad515f0080cd12ee6444962f766f0d683",
+      "output_sha": "723424b4a57964394978979e3f55ef2ffaea6169afe66ba5fb2b0456c67599c7",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/01-cover.docx",
+      "duration_s": 20.05,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/01-cover.log"
+    },
+    {
+      "name": "02-reference-style",
+      "input_sha": "723424b4a57964394978979e3f55ef2ffaea6169afe66ba5fb2b0456c67599c7",
+      "script_sha": "a3ed20e0a8d00d970993bc248dec3fa011d89eebbf06406bd2285b0f5dcc8229",
+      "output_sha": "dc2f8180b7c944a87045b5a24bb0e7ac79b82e49c0b7a07445166f468b0bfd3d",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/02-reference-style.docx",
+      "duration_s": 79.26,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/02-reference-style.log"
+    },
+    {
+      "name": "03-table-geometry",
+      "input_sha": "dc2f8180b7c944a87045b5a24bb0e7ac79b82e49c0b7a07445166f468b0bfd3d",
+      "script_sha": "bb352d645c925904f21770fbfcc28ce26a3fcf46cd775164b174f50036a11d96",
+      "output_sha": "88eab4accbe3104ebd072faa0fb0cf24d3351cbe5c7d6c1837bb55f23dd36cf2",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/03-table-geometry.docx",
+      "duration_s": 54.53,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/03-table-geometry.log"
+    },
+    {
+      "name": "04-running-header-geometry",
+      "input_sha": "88eab4accbe3104ebd072faa0fb0cf24d3351cbe5c7d6c1837bb55f23dd36cf2",
+      "script_sha": "080cba7a362cb4d6f0272f20fb177b063238ce936c9b69adcea938937ca0fc43",
+      "output_sha": "af34491e881f1dfb3622c1fc9551ad67842f228273cc38ad176eaadc2936f421",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/04-running-header-geometry.docx",
+      "duration_s": 11.32,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/04-running-header-geometry.log"
+    },
+    {
+      "name": "05-native-connector-arrows",
+      "input_sha": "af34491e881f1dfb3622c1fc9551ad67842f228273cc38ad176eaadc2936f421",
+      "script_sha": "3eb9771511e704455d33f0d092435c3da7a5557b18abd4b4107d51b822df1ab2",
+      "output_sha": "7c4bb1acdd4ede59f0eda2615eafc80a4185f5e82166ba8382ea5e9201e99e73",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/05-native-connector-arrows.docx",
+      "duration_s": 33.5,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/05-native-connector-arrows.log"
+    },
+    {
+      "name": "06-fitch-widths",
+      "input_sha": "7c4bb1acdd4ede59f0eda2615eafc80a4185f5e82166ba8382ea5e9201e99e73",
+      "script_sha": "f0d6a685a510ce4307964e78efebf8ffc95b74d711c1cc13df1f848b61aa35de",
+      "output_sha": "81fa96253b200fde025650e348340bc1e65d6ae59f650eb250ce6715adc8fb71",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/06-fitch-widths.docx",
+      "duration_s": 26.67,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/06-fitch-widths.log"
+    },
+    {
+      "name": "07-native-figures",
+      "input_sha": "81fa96253b200fde025650e348340bc1e65d6ae59f650eb250ce6715adc8fb71",
+      "script_sha": "36b522e9ac6b17ed58693a87a7d6573a11c1db29adc55e7760e4c52b0cf7ea30",
+      "output_sha": "262c7445e3b77a1c4ebc591f983a851701bffb46ab3954110be7053569e8e720",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/07-native-figures.docx",
+      "duration_s": 18.55,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/07-native-figures.log"
+    },
+    {
+      "name": "07b-contents-tabs",
+      "input_sha": "262c7445e3b77a1c4ebc591f983a851701bffb46ab3954110be7053569e8e720",
+      "script_sha": "849f2ca96ab8059ae987c0ab6e8f11d65554f5ff95c6a64d79ac49dc96f11353",
+      "output_sha": "98e77bd9d0718227451db754a349445f6ac95dfbad7c54bc12c3a4a4a1e0084b",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/07b-contents-tabs.docx",
+      "duration_s": 18.36,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/07b-contents-tabs.log"
+    },
+    {
+      "name": "08-chapter-openers",
+      "input_sha": "98e77bd9d0718227451db754a349445f6ac95dfbad7c54bc12c3a4a4a1e0084b",
+      "script_sha": "6eec64a22e5bf909c8ae6830ea9b913e73cbc4d05103f743df35cc465ad2e0ed",
+      "output_sha": "f5c988abd254b0761d6ed026acf3e31d7306b5c2078047b5c73ab7d908c5151f",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/08-chapter-openers.docx",
+      "duration_s": 15.89,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/08-chapter-openers.log"
+    },
+    {
+      "name": "09-reference-fonts",
+      "input_sha": "f5c988abd254b0761d6ed026acf3e31d7306b5c2078047b5c73ab7d908c5151f",
+      "script_sha": "05608066049dbd0bf12eb6c91456401c7bb7cfa78e995e73c769fbc0039ea86f",
+      "output_sha": "32e730f6098119c650e9faefd59f635a70058b72374439470d20c59255cabc7a",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/09-reference-fonts.docx",
+      "duration_s": 13.43,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/09-reference-fonts.log"
+    },
+    {
+      "name": "10-title-font",
+      "input_sha": "32e730f6098119c650e9faefd59f635a70058b72374439470d20c59255cabc7a",
+      "script_sha": "856ce07f7a126cfe0ac520a11faa59b16e0aab4ac695d039d81ffe23a160c8d8",
+      "output_sha": "7e056a578114d588b0b5133983915f50107ad6a262d1f13f0e99e4dcabf7e93d",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/10-title-font.docx",
+      "duration_s": 4.26,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/10-title-font.log"
+    },
+    {
+      "name": "11-small-figures",
+      "input_sha": "7e056a578114d588b0b5133983915f50107ad6a262d1f13f0e99e4dcabf7e93d",
+      "script_sha": "2481d930014f053dd197ae9d5cd3d1bb9f823c973a59065ff0dca1b5bb06b655",
+      "output_sha": "66b9b7f62fc8baf4f4d20969fb6fb195aec305ac9f49473bd4a996f011c4d0ca",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/11-small-figures.docx",
+      "duration_s": 18.72,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/11-small-figures.log"
+    },
+    {
+      "name": "12-reem-kufi",
+      "input_sha": "66b9b7f62fc8baf4f4d20969fb6fb195aec305ac9f49473bd4a996f011c4d0ca",
+      "script_sha": "cd88ef109d5f0cf52a1aa9c7c22bb8e9c2f3026662e1fdf0fa0c3d92e7046678",
+      "output_sha": "adcfa42d3f243dd51ec2d75d73ceeb951f5d3bb3376f41780f0bcac247cb421c",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/12-reem-kufi.docx",
+      "duration_s": 10.26,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/12-reem-kufi.log"
+    },
+    {
+      "name": "13-boxless-tree-figures",
+      "input_sha": "adcfa42d3f243dd51ec2d75d73ceeb951f5d3bb3376f41780f0bcac247cb421c",
+      "script_sha": "4ce625d2b503419bd397bd830ae8c5998715b63297dfee25225b02635c9d41a6",
+      "output_sha": "3bd6fdc8622ca295a4d43ef4f0c6a423d813b85e2b01a2c697183ca2e98d26e5",
+      "path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/13-boxless-tree-figures.docx",
+      "duration_s": 95.13,
+      "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/13-boxless-tree-figures.log"
+    }
+  ],
+  "structural_audit": {
+    "returncode": 0,
+    "report": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/structural-audit.json",
+    "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/structural-audit.log"
+  },
+  "final_sha": "24ee577d8a3d5349c694f7485b0e705a707fd9c03257d0bdd1a0bbd25fe0c153",
+  "final_path": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/16-word-property-schema-V3-PILOT.docx",
+  "linear_text_audit": {
+    "returncode": 0,
+    "report": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/linear-text-audit.json",
+    "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/linear-text-audit.log"
+  },
+  "proof_typography_audit": {
+    "returncode": 1,
+    "report": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/proof-typography-audit.json",
+    "log": "/workspace/scratch/c38096bb61d2/final-format-work/generation4-stage/proof-typography-audit.log"
+  }
+}
