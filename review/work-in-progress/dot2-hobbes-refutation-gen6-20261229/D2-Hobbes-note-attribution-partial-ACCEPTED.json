@@ -1,0 +1,30 @@
+{
+  "status": "PASS both exact model texts, 9 reversible native ops and original note IDs preserved, 2 scoped pages visual inspected; preliminary attribution only, not full signal science",
+  "actual_word_sha256": "f28b81fb09175a8c6e5fabbf5e0426595700c40a5baa2d4f60884ccec245c49e",
+  "selection_sha256": "053b011e2c59261926574f0951866d4440e16c58afe4a51cdb0203db6ecfeab0",
+  "model_verification_sha256": "2b33a76d74641f29a5f10ea162168864a67fe12281209d1267ef8efa1ca22888",
+  "visual_pages": [
+    {
+      "name": "page-1.png",
+      "sha256": "47ca629349ddea1be3325ce8ac646cab47329ffe688ca206b728b397538a03bb"
+    },
+    {
+      "name": "page-2.png",
+      "sha256": "96608352afde99952c93d3e98bf97599eeda6b807b659f21a921a4c306c7240d"
+    }
+  ],
+  "rows": [
+    {
+      "anchor": "D2B51001",
+      "actual_text_sha256": "0962dd14d40f0268e0711e6693dd748820529ab05c3510bfde1de65213064d55",
+      "actual_native_sha256": "2a11fe342c65490e712a51cc2827e4b51d79a7422e1422e71eb133d06869a590",
+      "both_actual_models_exact": true
+    },
+    {
+      "anchor": "D2B51002",
+      "actual_text_sha256": "b1beb91c42cb912e69b66605f63cf042fcd975729c2d5898922fad8e21cb4147",
+      "actual_native_sha256": "b6dde1494ef1bbcc5228ce64dfdf4f1ba3270b6fd0261f1b436ba08b64c81fa2",
+      "both_actual_models_exact": true
+    }
+  ]
+}
