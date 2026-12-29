@@ -1,0 +1,8162 @@
+{
+  "source_sha": "fe2768a4d59f70e9c49ee6e894bff7318d41c4047200c73a24128bcb5b728ee4",
+  "candidate_sha": "4052cb0ced0e1747c6c09a3ecaccec6272055b8f063f6cd278ca5a93fd60e722",
+  "source_document_sha": "fde250e293b7300ac2de60ade1a1bb06fa59c6379b40936be79d97d3d12e76ac",
+  "candidate_document_sha": "f0985b882273472cda7ad4d74afed6484af6374dfe96eeb5d5cf0883d310eb8c",
+  "exact_raw_inverse": "fde250e293b7300ac2de60ade1a1bb06fa59c6379b40936be79d97d3d12e76ac",
+  "all_other_zip_parts_exact": true,
+  "actual_scope_map_verified_by_critique": true,
+  "agents_inline_and_opening_bar_rule_applied": true,
+  "all_559_anchored_native_p_xml_exact": true,
+  "zero_original_visible_char_differences": true,
+  "semantic_event_order_exact": true,
+  "old_nested_connectors": 23,
+  "new_nested_connectors": 20,
+  "scopes": [
+    {
+      "anchor": "34CDEDFD",
+      "old_grid": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        6866
+      ],
+      "new_grid": [
+        240,
+        240,
+        9986
+      ],
+      "original_step_count": 60,
+      "old_outer_rows": 57,
+      "new_outer_rows": 67,
+      "thin_geometry_separator_rows": 7,
+      "max_outer_rails": 2,
+      "all_anchored_native_p_xml_exact": true,
+      "all_visible_unicode_and_semantic_events_equal": true,
+      "visible_unicode_chars": 8420,
+      "visible_unicode_sha256": "f3e37185e7e5552f6ab30af4f9ac3971765a2769c678a6af1bbfeaefaa111b7a",
+      "semantic_event_count": 72,
+      "old_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "new_nested_connector_inventory": [],
+      "nested_dispositions": [
+        {
+          "original_nested_first_step": 29,
+          "original_anchor_steps": [
+            29,
+            30,
+            31,
+            32
+          ],
+          "new_linear_before": [
+            29,
+            30,
+            31,
+            32
+          ],
+          "left": [],
+          "right": [],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 0,
+          "reason": "28 disjunction: both alternatives answered inline in 29; 30–32 independent objections; two graphical branches were false, remove two blank connectors."
+        }
+      ],
+      "scope_ranges": {
+        "root:2-32": [
+          2,
+          32,
+          "root"
+        ],
+        "ctx:5-7": [
+          5,
+          7,
+          "ctx"
+        ],
+        "ctx:12-13": [
+          12,
+          13,
+          "ctx"
+        ],
+        "ctx:14-15": [
+          14,
+          15,
+          "ctx"
+        ],
+        "ctx:17-18": [
+          17,
+          18,
+          "ctx"
+        ],
+        "ctx:19-20": [
+          19,
+          20,
+          "ctx"
+        ],
+        "ctx:21-22": [
+          21,
+          22,
+          "ctx"
+        ],
+        "ctx:28-29": [
+          28,
+          29,
+          "ctx"
+        ],
+        "ctx:30-31": [
+          30,
+          31,
+          "ctx"
+        ],
+        "ctx:36-37": [
+          36,
+          37,
+          "ctx"
+        ],
+        "ctx:38-39": [
+          38,
+          39,
+          "ctx"
+        ],
+        "ctx:40-41": [
+          40,
+          41,
+          "ctx"
+        ],
+        "ctx:45-46": [
+          45,
+          46,
+          "ctx"
+        ],
+        "ctx:49-50": [
+          49,
+          50,
+          "ctx"
+        ],
+        "ctx:51-52": [
+          51,
+          52,
+          "ctx"
+        ]
+      },
+      "inline_assumptions_no_separate_rail": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        32,
+        42,
+        43,
+        44,
+        47,
+        48
+      ],
+      "opening_bars_only_no_terminal_caps": true,
+      "rows": [
+        {
+          "steps": [
+            1
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            2
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            3
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            4
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            5
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            6
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            7
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            8
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            9
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            10
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            11
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            12
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:12-13"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            13
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:12-13"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            14
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:14-15"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            15
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:14-15"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            16
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            17
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:17-18"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            18
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:17-18"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            19
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:19-20"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            20
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:19-20"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            21
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:21-22"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            22
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:21-22"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            23
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            24
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            25
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            26
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            27
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            28
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:28-29"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            29
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:28-29"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            30
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:30-31"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            31
+          ],
+          "scope_ids": [
+            "root:2-32",
+            "ctx:30-31"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            32
+          ],
+          "scope_ids": [
+            "root:2-32"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            33
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            34
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            35
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            36
+          ],
+          "scope_ids": [
+            "ctx:36-37"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            37
+          ],
+          "scope_ids": [
+            "ctx:36-37"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            38
+          ],
+          "scope_ids": [
+            "ctx:38-39"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            39
+          ],
+          "scope_ids": [
+            "ctx:38-39"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            40
+          ],
+          "scope_ids": [
+            "ctx:40-41"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            41
+          ],
+          "scope_ids": [
+            "ctx:40-41"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            42
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            43
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            44
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            45
+          ],
+          "scope_ids": [
+            "ctx:45-46"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            46
+          ],
+          "scope_ids": [
+            "ctx:45-46"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            47
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            48
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            49
+          ],
+          "scope_ids": [
+            "ctx:49-50"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            50
+          ],
+          "scope_ids": [
+            "ctx:49-50"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            51
+          ],
+          "scope_ids": [
+            "ctx:51-52"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            52
+          ],
+          "scope_ids": [
+            "ctx:51-52"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            53
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            54
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            55
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            56
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            57
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            58
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            59
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            60
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        }
+      ],
+      "old_raw_sha": "f93ce6351f03b4b2ed10724dddb28d6cd8d9761704e707dd3c7b652569dbf4cd",
+      "new_raw_sha": "0ea1ebdd09bb72839f65f04d3c19bc7f597b52d3c277d373673cb951561565a1",
+      "raw_byte_range": [
+        43587427,
+        43929342
+      ],
+      "old_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/34CDEDFD.old-table.xml",
+      "new_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/34CDEDFD.new-table.xml"
+    },
+    {
+      "anchor": "33F7ECEB",
+      "old_grid": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        5426
+      ],
+      "new_grid": [
+        240,
+        240,
+        240,
+        9746
+      ],
+      "original_step_count": 189,
+      "old_outer_rows": 181,
+      "new_outer_rows": 209,
+      "thin_geometry_separator_rows": 22,
+      "max_outer_rails": 3,
+      "all_anchored_native_p_xml_exact": true,
+      "all_visible_unicode_and_semantic_events_equal": true,
+      "visible_unicode_chars": 18526,
+      "visible_unicode_sha256": "2032513c460c95ba4cdfb42ff3301e341fefceb2b7562c2b905576e0edae10a1",
+      "semantic_event_count": 192,
+      "old_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "new_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "nested_dispositions": [
+        {
+          "original_nested_first_step": 77,
+          "original_anchor_steps": [
+            77,
+            78
+          ],
+          "new_linear_before": [],
+          "left": [
+            77
+          ],
+          "right": [
+            78
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "76 actual binary whether other source explains this specific issuance; existing genuine sibling branches."
+        },
+        {
+          "original_nested_first_step": 140,
+          "original_anchor_steps": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147
+          ],
+          "new_linear_before": [
+            140
+          ],
+          "left": [
+            141
+          ],
+          "right": [
+            142
+          ],
+          "new_linear_after": [
+            143,
+            144,
+            145,
+            146,
+            147
+          ],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "140 actual disjunction, 141/142 its two alternatives; 143 synthesis and 144–147 distinct later objections outside split."
+        }
+      ],
+      "scope_ranges": {
+        "root:2-187": [
+          2,
+          187,
+          "root"
+        ],
+        "ctx:5-7": [
+          5,
+          7,
+          "ctx"
+        ],
+        "ctx:13-15": [
+          13,
+          15,
+          "ctx"
+        ],
+        "ctx:19-23": [
+          19,
+          23,
+          "ctx"
+        ],
+        "ctx:21-23": [
+          21,
+          23,
+          "ctx"
+        ],
+        "ctx:25-28": [
+          25,
+          28,
+          "ctx"
+        ],
+        "ctx:31-34": [
+          31,
+          34,
+          "ctx"
+        ],
+        "ctx:35-37": [
+          35,
+          37,
+          "ctx"
+        ],
+        "ctx:38-40": [
+          38,
+          40,
+          "ctx"
+        ],
+        "ctx:41-43": [
+          41,
+          43,
+          "ctx"
+        ],
+        "ctx:44-46": [
+          44,
+          46,
+          "ctx"
+        ],
+        "ctx:47-49": [
+          47,
+          49,
+          "ctx"
+        ],
+        "ctx:50-52": [
+          50,
+          52,
+          "ctx"
+        ],
+        "ctx:53-55": [
+          53,
+          55,
+          "ctx"
+        ],
+        "ctx:56-58": [
+          56,
+          58,
+          "ctx"
+        ],
+        "ctx:59-61": [
+          59,
+          61,
+          "ctx"
+        ],
+        "ctx:62-65": [
+          62,
+          65,
+          "ctx"
+        ],
+        "ctx:66-68": [
+          66,
+          68,
+          "ctx"
+        ],
+        "ctx:69-71": [
+          69,
+          71,
+          "ctx"
+        ],
+        "ctx:72-74": [
+          72,
+          74,
+          "ctx"
+        ],
+        "ctx:76-78": [
+          76,
+          78,
+          "ctx"
+        ],
+        "ctx:80-90": [
+          80,
+          90,
+          "ctx"
+        ],
+        "ctx:92-95": [
+          92,
+          95,
+          "ctx"
+        ],
+        "ctx:97-104": [
+          97,
+          104,
+          "ctx"
+        ],
+        "ctx:103-104": [
+          103,
+          104,
+          "ctx"
+        ],
+        "ctx:106-110": [
+          106,
+          110,
+          "ctx"
+        ],
+        "ctx:108-109": [
+          108,
+          109,
+          "ctx"
+        ],
+        "ctx:111-115": [
+          111,
+          115,
+          "ctx"
+        ],
+        "ctx:113-114": [
+          113,
+          114,
+          "ctx"
+        ],
+        "ctx:116-122": [
+          116,
+          122,
+          "ctx"
+        ],
+        "ctx:118-121": [
+          118,
+          121,
+          "ctx"
+        ],
+        "ctx:123-147": [
+          123,
+          147,
+          "ctx"
+        ],
+        "ctx:140-142": [
+          140,
+          142,
+          "ctx"
+        ],
+        "ctx:144-145": [
+          144,
+          145,
+          "ctx"
+        ],
+        "ctx:146-147": [
+          146,
+          147,
+          "ctx"
+        ],
+        "ctx:149-152": [
+          149,
+          152,
+          "ctx"
+        ],
+        "ctx:153-156": [
+          153,
+          156,
+          "ctx"
+        ],
+        "ctx:157-160": [
+          157,
+          160,
+          "ctx"
+        ],
+        "ctx:161-164": [
+          161,
+          164,
+          "ctx"
+        ],
+        "ctx:165-170": [
+          165,
+          170,
+          "ctx"
+        ],
+        "ctx:168-170": [
+          168,
+          170,
+          "ctx"
+        ],
+        "ctx:171-186": [
+          171,
+          186,
+          "ctx"
+        ]
+      },
+      "inline_assumptions_no_separate_rail": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        22,
+        23,
+        27,
+        28,
+        32,
+        33,
+        34,
+        36,
+        37,
+        39,
+        40,
+        42,
+        43,
+        45,
+        46,
+        48,
+        49,
+        51,
+        52,
+        54,
+        55,
+        57,
+        58,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78,
+        82,
+        83,
+        99,
+        100,
+        101,
+        102,
+        110,
+        115,
+        120,
+        121,
+        122,
+        125,
+        126,
+        128,
+        129,
+        141,
+        142,
+        151,
+        152,
+        155,
+        156,
+        159,
+        160,
+        163,
+        164,
+        167,
+        169,
+        170,
+        173,
+        175,
+        177,
+        178,
+        180,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "opening_bars_only_no_terminal_caps": true,
+      "rows": [
+        {
+          "steps": [
+            1
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            2
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            3
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            4
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            5
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            6
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            7
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:5-7"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            8
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            9
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            10
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            11
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            12
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            13
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:13-15"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            14
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:13-15"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            15
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:13-15"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            16
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            17
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            18
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            19
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:19-23"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            20
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:19-23"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            21
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:19-23",
+            "ctx:21-23"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            22
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:19-23",
+            "ctx:21-23"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            23
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:19-23",
+            "ctx:21-23"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            24
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            25
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:25-28"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            26
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:25-28"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            27
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:25-28"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            28
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:25-28"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            29
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            30
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            31
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:31-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            32
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:31-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            33
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:31-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            34
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:31-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            35
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:35-37"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            36
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:35-37"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            37
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:35-37"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            38
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:38-40"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            39
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:38-40"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            40
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:38-40"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            41
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:41-43"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            42
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:41-43"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            43
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:41-43"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            44
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:44-46"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            45
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:44-46"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            46
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:44-46"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            47
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            48
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            49
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            50
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:50-52"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            51
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:50-52"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            52
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:50-52"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            53
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:53-55"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            54
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:53-55"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            55
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:53-55"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            56
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:56-58"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            57
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:56-58"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            58
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:56-58"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            59
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:59-61"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            60
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:59-61"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            61
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:59-61"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            62
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:62-65"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            63
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:62-65"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            64
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:62-65"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            65
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:62-65"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            66
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:66-68"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            67
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:66-68"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            68
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:66-68"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            69
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:69-71"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            70
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:69-71"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            71
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:69-71"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            72
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            73
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            74
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            75
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            76
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:76-78"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            77,
+            78
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:76-78"
+          ],
+          "rail_count": 2,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            79
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            80
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            81
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            82
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            83
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            84
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            85
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            86
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            87
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            88
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            89
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            90
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:80-90"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            91
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            92
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:92-95"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            93
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:92-95"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            94
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:92-95"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            95
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:92-95"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            96
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            97
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            98
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            99
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            100
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            101
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            102
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            103
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104",
+            "ctx:103-104"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            104
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:97-104",
+            "ctx:103-104"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            105
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            106
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:106-110"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            107
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:106-110"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            108
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:106-110",
+            "ctx:108-109"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            109
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:106-110",
+            "ctx:108-109"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            110
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:106-110"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            111
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:111-115"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            112
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:111-115"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            113
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:111-115",
+            "ctx:113-114"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            114
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:111-115",
+            "ctx:113-114"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            115
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:111-115"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            116
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            117
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            118
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122",
+            "ctx:118-121"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            119
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122",
+            "ctx:118-121"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            120
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122",
+            "ctx:118-121"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            121
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122",
+            "ctx:118-121"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            122
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:116-122"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            123
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            124
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            125
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            126
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            127
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            128
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            129
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            130
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            131
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            132
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            133
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            134
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            135
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            136
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            137
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            138
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            139
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            140
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:140-142"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            141,
+            142
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:140-142"
+          ],
+          "rail_count": 3,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            143
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            144
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:144-145"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            145
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:144-145"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            146
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:146-147"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            147
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:123-147",
+            "ctx:146-147"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            148
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            149
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:149-152"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            150
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:149-152"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            151
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:149-152"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            152
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:149-152"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            153
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:153-156"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            154
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:153-156"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            155
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:153-156"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            156
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:153-156"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            157
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:157-160"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            158
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:157-160"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            159
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:157-160"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            160
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:157-160"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            161
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:161-164"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            162
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:161-164"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            163
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:161-164"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            164
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:161-164"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            165
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            166
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            167
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            168
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170",
+            "ctx:168-170"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            169
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170",
+            "ctx:168-170"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            170
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:165-170",
+            "ctx:168-170"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            171
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            172
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            173
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            174
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            175
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            176
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            177
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            178
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            179
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            180
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            181
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            182
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            183
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            184
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            185
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            186
+          ],
+          "scope_ids": [
+            "root:2-187",
+            "ctx:171-186"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            187
+          ],
+          "scope_ids": [
+            "root:2-187"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            188
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            189
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        }
+      ],
+      "old_raw_sha": "945378aae9d7a94fa3196e7e1395f08f697a1fe8d6c4ada183d3df5c0e69e3ff",
+      "new_raw_sha": "29c5074d4143f8f1378821a49d1eef5a8900e2f13f02548a458e01855ec9e77d",
+      "raw_byte_range": [
+        43930315,
+        45515756
+      ],
+      "old_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/33F7ECEB.old-table.xml",
+      "new_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/33F7ECEB.new-table.xml"
+    },
+    {
+      "anchor": "2078A395",
+      "old_grid": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        9266
+      ],
+      "new_grid": [
+        240,
+        240,
+        240,
+        9746
+      ],
+      "original_step_count": 69,
+      "old_outer_rows": 59,
+      "new_outer_rows": 66,
+      "thin_geometry_separator_rows": 1,
+      "max_outer_rails": 3,
+      "all_anchored_native_p_xml_exact": true,
+      "all_visible_unicode_and_semantic_events_equal": true,
+      "visible_unicode_chars": 11176,
+      "visible_unicode_sha256": "1ed35074546721cb04c5e541df724dda2c3b95206ab4b981f3941723896514ff",
+      "semantic_event_count": 76,
+      "old_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ]
+      ],
+      "new_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "nested_dispositions": [
+        {
+          "original_nested_first_step": 14,
+          "original_anchor_steps": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "new_linear_before": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "left": [
+            18
+          ],
+          "right": [
+            19
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "17 actual binary on external actualization, 18/19 sibling branches; prior 14–16 belong earlier issue."
+        },
+        {
+          "original_nested_first_step": 25,
+          "original_anchor_steps": [
+            25,
+            26
+          ],
+          "new_linear_before": [
+            25,
+            26
+          ],
+          "left": [],
+          "right": [],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 0,
+          "reason": "24 has three alternatives 25/26/27; former two-arm diagram omitted 27, remove misleading purely graphical pair and retain all three as separately scoped linear cases."
+        },
+        {
+          "original_nested_first_step": 59,
+          "original_anchor_steps": [
+            59,
+            60
+          ],
+          "new_linear_before": [],
+          "left": [
+            58
+          ],
+          "right": [
+            59,
+            60
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "57 matching or nonmatching actual binary: 58 positive branch, 59–60 negative branch; move original preceding 58 into true left branch."
+        },
+        {
+          "original_nested_first_step": 66,
+          "original_anchor_steps": [
+            66,
+            67,
+            68,
+            69
+          ],
+          "new_linear_before": [],
+          "left": [
+            66
+          ],
+          "right": [
+            67
+          ],
+          "new_linear_after": [
+            68,
+            69
+          ],
+          "old_connector_count": 1,
+          "new_connector_count": 2,
+          "reason": "65 two actual branches 66/67; 68/69 syntheses outside. Add justified common return before synthesis because source had only split."
+        }
+      ],
+      "scope_ranges": {
+        "root:3-19": [
+          3,
+          19,
+          "root"
+        ],
+        "ctx:5-10": [
+          5,
+          10,
+          "ctx"
+        ],
+        "ctx:11-16": [
+          11,
+          16,
+          "ctx"
+        ],
+        "ctx:12-14": [
+          12,
+          14,
+          "ctx"
+        ],
+        "ctx:28-29": [
+          28,
+          29,
+          "ctx"
+        ],
+        "ctx:47-49": [
+          47,
+          49,
+          "ctx"
+        ],
+        "ctx:59-60": [
+          59,
+          60,
+          "ctx"
+        ]
+      },
+      "inline_assumptions_no_separate_rail": [
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        22,
+        23,
+        25,
+        26,
+        27,
+        30,
+        35,
+        36,
+        37,
+        39,
+        40,
+        42,
+        43,
+        44,
+        48,
+        49,
+        50,
+        51,
+        52,
+        58,
+        62,
+        63,
+        64,
+        66,
+        67
+      ],
+      "opening_bars_only_no_terminal_caps": true,
+      "rows": [
+        {
+          "steps": [
+            1
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            2
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            3
+          ],
+          "scope_ids": [
+            "root:3-19"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            4
+          ],
+          "scope_ids": [
+            "root:3-19"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            5
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            6
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            7
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            8
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            9
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            10
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:5-10"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            11
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            12
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16",
+            "ctx:12-14"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            13
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16",
+            "ctx:12-14"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            14
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16",
+            "ctx:12-14"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            15
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            16
+          ],
+          "scope_ids": [
+            "root:3-19",
+            "ctx:11-16"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            17
+          ],
+          "scope_ids": [
+            "root:3-19"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            18,
+            19
+          ],
+          "scope_ids": [
+            "root:3-19"
+          ],
+          "rail_count": 1,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            20
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            21
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            22
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            23
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            24
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            25
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            26
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            27
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            28
+          ],
+          "scope_ids": [
+            "ctx:28-29"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            29
+          ],
+          "scope_ids": [
+            "ctx:28-29"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            30
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            31
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            32
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            33
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            34
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            35
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            36
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            37
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            38
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            39
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            40
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            41
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            42
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            43
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            44
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            45
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            46
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            47
+          ],
+          "scope_ids": [
+            "ctx:47-49"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            48
+          ],
+          "scope_ids": [
+            "ctx:47-49"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            49
+          ],
+          "scope_ids": [
+            "ctx:47-49"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            50
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            51
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            52
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            53
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            54
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            55
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            56
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            57
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            58,
+            59,
+            60
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            61
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            62
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            63
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            64
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            65
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            66,
+            67
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            68
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            69
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        }
+      ],
+      "old_raw_sha": "5bb9b4cd2a0c525af1858ef4d14058c43e8b7652d9803784178fcdf9181d0e53",
+      "new_raw_sha": "dbcea3215470391a9a5320538541aa5f2cabd8bc4db560ae7d7cf223f19df6ec",
+      "raw_byte_range": [
+        39209866,
+        39444476
+      ],
+      "old_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/2078A395.old-table.xml",
+      "new_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/2078A395.new-table.xml"
+    },
+    {
+      "anchor": "65F7B9EF",
+      "old_grid": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        5426
+      ],
+      "new_grid": [
+        240,
+        240,
+        240,
+        9746
+      ],
+      "original_step_count": 241,
+      "old_outer_rows": 224,
+      "new_outer_rows": 246,
+      "thin_geometry_separator_rows": 12,
+      "max_outer_rails": 3,
+      "all_anchored_native_p_xml_exact": true,
+      "all_visible_unicode_and_semantic_events_equal": true,
+      "visible_unicode_chars": 18894,
+      "visible_unicode_sha256": "851f43b336887af33b46b7711558b32346a9a2c4bd17e71af06224fbcd2160b6",
+      "semantic_event_count": 241,
+      "old_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "new_nested_connector_inventory": [
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "split"
+        ],
+        [
+          "ContinuationDivisionConnector",
+          "return"
+        ]
+      ],
+      "nested_dispositions": [
+        {
+          "original_nested_first_step": 25,
+          "original_anchor_steps": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "new_linear_before": [],
+          "left": [
+            25
+          ],
+          "right": [
+            26
+          ],
+          "new_linear_after": [
+            27,
+            28,
+            29,
+            30
+          ],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "24 binary external actualization; only 25/26 siblings; 27–28 synthesis, 29–30 new explicit supposition outside."
+        },
+        {
+          "original_nested_first_step": 40,
+          "original_anchor_steps": [
+            40,
+            41,
+            42
+          ],
+          "new_linear_before": [],
+          "left": [
+            40
+          ],
+          "right": [
+            41,
+            42,
+            43
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "39 actual binary identity of meanings; 40 first, 41–43 second with hypothetical instance 42 and result43; move adjacent 43 to branch before 44 synthesis."
+        },
+        {
+          "original_nested_first_step": 86,
+          "original_anchor_steps": [
+            86,
+            87
+          ],
+          "new_linear_before": [],
+          "left": [
+            86
+          ],
+          "right": [
+            87
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "85 actual binary realized or unrealized; preserve existing genuine siblings."
+        },
+        {
+          "original_nested_first_step": 113,
+          "original_anchor_steps": [
+            113,
+            114
+          ],
+          "new_linear_before": [],
+          "left": [
+            113
+          ],
+          "right": [
+            114
+          ],
+          "new_linear_after": [],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "112 actual binary whether related object realized; preserve existing genuine siblings."
+        },
+        {
+          "original_nested_first_step": 180,
+          "original_anchor_steps": [
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188
+          ],
+          "new_linear_before": [
+            180,
+            181
+          ],
+          "left": [
+            182
+          ],
+          "right": [
+            183
+          ],
+          "new_linear_after": [
+            184,
+            185,
+            186,
+            187,
+            188
+          ],
+          "old_connector_count": 2,
+          "new_connector_count": 2,
+          "reason": "181 actual binary on realized occurrence; 182/183 siblings; 180 preceding case and 184–188 separate chain analysis outside."
+        }
+      ],
+      "scope_ranges": {
+        "root:1-8": [
+          1,
+          8,
+          "root"
+        ],
+        "root:10-21": [
+          10,
+          21,
+          "root"
+        ],
+        "root:23-26": [
+          23,
+          26,
+          "root"
+        ],
+        "root:29-43": [
+          29,
+          43,
+          "root"
+        ],
+        "root:45-50": [
+          45,
+          50,
+          "root"
+        ],
+        "root:52-55": [
+          52,
+          55,
+          "root"
+        ],
+        "root:56-64": [
+          56,
+          64,
+          "root"
+        ],
+        "root:65-68": [
+          65,
+          68,
+          "root"
+        ],
+        "root:69-74": [
+          69,
+          74,
+          "root"
+        ],
+        "root:75-78": [
+          75,
+          78,
+          "root"
+        ],
+        "root:79-87": [
+          79,
+          87,
+          "root"
+        ],
+        "root:89-92": [
+          89,
+          92,
+          "root"
+        ],
+        "root:93-98": [
+          93,
+          98,
+          "root"
+        ],
+        "root:99-107": [
+          99,
+          107,
+          "root"
+        ],
+        "root:108-114": [
+          108,
+          114,
+          "root"
+        ],
+        "root:116-126": [
+          116,
+          126,
+          "root"
+        ],
+        "root:128-132": [
+          128,
+          132,
+          "root"
+        ],
+        "root:134-138": [
+          134,
+          138,
+          "root"
+        ],
+        "root:140-143": [
+          140,
+          143,
+          "root"
+        ],
+        "root:145-151": [
+          145,
+          151,
+          "root"
+        ],
+        "root:153-157": [
+          153,
+          157,
+          "root"
+        ],
+        "root:159-163": [
+          159,
+          163,
+          "root"
+        ],
+        "root:165-172": [
+          165,
+          172,
+          "root"
+        ],
+        "root:174-188": [
+          174,
+          188,
+          "root"
+        ],
+        "root:190-194": [
+          190,
+          194,
+          "root"
+        ],
+        "root:196-200": [
+          196,
+          200,
+          "root"
+        ],
+        "root:202-207": [
+          202,
+          207,
+          "root"
+        ],
+        "root:209-212": [
+          209,
+          212,
+          "root"
+        ],
+        "root:213-216": [
+          213,
+          216,
+          "root"
+        ],
+        "root:217-220": [
+          217,
+          220,
+          "root"
+        ],
+        "root:221-225": [
+          221,
+          225,
+          "root"
+        ],
+        "root:227-239": [
+          227,
+          239,
+          "root"
+        ],
+        "ctx:5-8": [
+          5,
+          8,
+          "ctx"
+        ],
+        "ctx:13-21": [
+          13,
+          21,
+          "ctx"
+        ],
+        "ctx:15-17": [
+          15,
+          17,
+          "ctx"
+        ],
+        "ctx:18-20": [
+          18,
+          20,
+          "ctx"
+        ],
+        "ctx:33-34": [
+          33,
+          34,
+          "ctx"
+        ],
+        "ctx:39-43": [
+          39,
+          43,
+          "ctx"
+        ],
+        "ctx:41-43": [
+          41,
+          43,
+          "ctx"
+        ],
+        "ctx:42-43": [
+          42,
+          43,
+          "ctx"
+        ],
+        "ctx:47-49": [
+          47,
+          49,
+          "ctx"
+        ],
+        "ctx:58-60": [
+          58,
+          60,
+          "ctx"
+        ],
+        "ctx:72-74": [
+          72,
+          74,
+          "ctx"
+        ],
+        "ctx:81-83": [
+          81,
+          83,
+          "ctx"
+        ],
+        "ctx:95-97": [
+          95,
+          97,
+          "ctx"
+        ],
+        "ctx:101-103": [
+          101,
+          103,
+          "ctx"
+        ],
+        "ctx:121-123": [
+          121,
+          123,
+          "ctx"
+        ],
+        "ctx:204-206": [
+          204,
+          206,
+          "ctx"
+        ]
+      },
+      "inline_assumptions_no_separate_rail": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        12,
+        14,
+        16,
+        17,
+        19,
+        20,
+        21,
+        25,
+        26,
+        31,
+        35,
+        36,
+        37,
+        38,
+        40,
+        48,
+        49,
+        50,
+        54,
+        55,
+        59,
+        60,
+        61,
+        63,
+        64,
+        67,
+        68,
+        71,
+        73,
+        74,
+        77,
+        78,
+        82,
+        83,
+        84,
+        86,
+        87,
+        91,
+        92,
+        96,
+        97,
+        98,
+        102,
+        103,
+        104,
+        106,
+        107,
+        110,
+        111,
+        113,
+        114,
+        118,
+        119,
+        120,
+        122,
+        123,
+        125,
+        126,
+        130,
+        131,
+        136,
+        137,
+        138,
+        142,
+        143,
+        147,
+        148,
+        150,
+        151,
+        155,
+        156,
+        161,
+        162,
+        167,
+        168,
+        171,
+        172,
+        176,
+        177,
+        179,
+        180,
+        182,
+        183,
+        185,
+        186,
+        187,
+        192,
+        193,
+        198,
+        199,
+        205,
+        206,
+        207,
+        211,
+        212,
+        215,
+        216,
+        219,
+        220,
+        223,
+        224,
+        229,
+        230,
+        232,
+        233,
+        235,
+        236,
+        238,
+        239
+      ],
+      "opening_bars_only_no_terminal_caps": true,
+      "rows": [
+        {
+          "steps": [
+            1
+          ],
+          "scope_ids": [
+            "root:1-8"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            2
+          ],
+          "scope_ids": [
+            "root:1-8"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            3
+          ],
+          "scope_ids": [
+            "root:1-8"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            4
+          ],
+          "scope_ids": [
+            "root:1-8"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            5
+          ],
+          "scope_ids": [
+            "root:1-8",
+            "ctx:5-8"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            6
+          ],
+          "scope_ids": [
+            "root:1-8",
+            "ctx:5-8"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            7
+          ],
+          "scope_ids": [
+            "root:1-8",
+            "ctx:5-8"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            8
+          ],
+          "scope_ids": [
+            "root:1-8",
+            "ctx:5-8"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            9
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            10
+          ],
+          "scope_ids": [
+            "root:10-21"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            11
+          ],
+          "scope_ids": [
+            "root:10-21"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            12
+          ],
+          "scope_ids": [
+            "root:10-21"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            13
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            14
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            15
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:15-17"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            16
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:15-17"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            17
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:15-17"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            18
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:18-20"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            19
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:18-20"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            20
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21",
+            "ctx:18-20"
+          ],
+          "rail_count": 3,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            21
+          ],
+          "scope_ids": [
+            "root:10-21",
+            "ctx:13-21"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            22
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            23
+          ],
+          "scope_ids": [
+            "root:23-26"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            24
+          ],
+          "scope_ids": [
+            "root:23-26"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            25,
+            26
+          ],
+          "scope_ids": [
+            "root:23-26"
+          ],
+          "rail_count": 1,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            27
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            28
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            29
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            30
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            31
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            32
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            33
+          ],
+          "scope_ids": [
+            "root:29-43",
+            "ctx:33-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            34
+          ],
+          "scope_ids": [
+            "root:29-43",
+            "ctx:33-34"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            35
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            36
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            37
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            38
+          ],
+          "scope_ids": [
+            "root:29-43"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            39
+          ],
+          "scope_ids": [
+            "root:29-43",
+            "ctx:39-43"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "scope_ids": [
+            "root:29-43",
+            "ctx:39-43"
+          ],
+          "rail_count": 2,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            44
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            45
+          ],
+          "scope_ids": [
+            "root:45-50"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            46
+          ],
+          "scope_ids": [
+            "root:45-50"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            47
+          ],
+          "scope_ids": [
+            "root:45-50",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            48
+          ],
+          "scope_ids": [
+            "root:45-50",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            49
+          ],
+          "scope_ids": [
+            "root:45-50",
+            "ctx:47-49"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            50
+          ],
+          "scope_ids": [
+            "root:45-50"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            51
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            52
+          ],
+          "scope_ids": [
+            "root:52-55"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            53
+          ],
+          "scope_ids": [
+            "root:52-55"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            54
+          ],
+          "scope_ids": [
+            "root:52-55"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            55
+          ],
+          "scope_ids": [
+            "root:52-55"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            56
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            57
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            58
+          ],
+          "scope_ids": [
+            "root:56-64",
+            "ctx:58-60"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            59
+          ],
+          "scope_ids": [
+            "root:56-64",
+            "ctx:58-60"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            60
+          ],
+          "scope_ids": [
+            "root:56-64",
+            "ctx:58-60"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            61
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            62
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            63
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            64
+          ],
+          "scope_ids": [
+            "root:56-64"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            65
+          ],
+          "scope_ids": [
+            "root:65-68"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            66
+          ],
+          "scope_ids": [
+            "root:65-68"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            67
+          ],
+          "scope_ids": [
+            "root:65-68"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            68
+          ],
+          "scope_ids": [
+            "root:65-68"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            69
+          ],
+          "scope_ids": [
+            "root:69-74"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            70
+          ],
+          "scope_ids": [
+            "root:69-74"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            71
+          ],
+          "scope_ids": [
+            "root:69-74"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            72
+          ],
+          "scope_ids": [
+            "root:69-74",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            73
+          ],
+          "scope_ids": [
+            "root:69-74",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            74
+          ],
+          "scope_ids": [
+            "root:69-74",
+            "ctx:72-74"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            75
+          ],
+          "scope_ids": [
+            "root:75-78"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            76
+          ],
+          "scope_ids": [
+            "root:75-78"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            77
+          ],
+          "scope_ids": [
+            "root:75-78"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            78
+          ],
+          "scope_ids": [
+            "root:75-78"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            79
+          ],
+          "scope_ids": [
+            "root:79-87"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            80
+          ],
+          "scope_ids": [
+            "root:79-87"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            81
+          ],
+          "scope_ids": [
+            "root:79-87",
+            "ctx:81-83"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            82
+          ],
+          "scope_ids": [
+            "root:79-87",
+            "ctx:81-83"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            83
+          ],
+          "scope_ids": [
+            "root:79-87",
+            "ctx:81-83"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            84
+          ],
+          "scope_ids": [
+            "root:79-87"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            85
+          ],
+          "scope_ids": [
+            "root:79-87"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            86,
+            87
+          ],
+          "scope_ids": [
+            "root:79-87"
+          ],
+          "rail_count": 1,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            88
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            89
+          ],
+          "scope_ids": [
+            "root:89-92"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            90
+          ],
+          "scope_ids": [
+            "root:89-92"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            91
+          ],
+          "scope_ids": [
+            "root:89-92"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            92
+          ],
+          "scope_ids": [
+            "root:89-92"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            93
+          ],
+          "scope_ids": [
+            "root:93-98"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            94
+          ],
+          "scope_ids": [
+            "root:93-98"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            95
+          ],
+          "scope_ids": [
+            "root:93-98",
+            "ctx:95-97"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            96
+          ],
+          "scope_ids": [
+            "root:93-98",
+            "ctx:95-97"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            97
+          ],
+          "scope_ids": [
+            "root:93-98",
+            "ctx:95-97"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            98
+          ],
+          "scope_ids": [
+            "root:93-98"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            99
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            100
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            101
+          ],
+          "scope_ids": [
+            "root:99-107",
+            "ctx:101-103"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            102
+          ],
+          "scope_ids": [
+            "root:99-107",
+            "ctx:101-103"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            103
+          ],
+          "scope_ids": [
+            "root:99-107",
+            "ctx:101-103"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            104
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            105
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            106
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            107
+          ],
+          "scope_ids": [
+            "root:99-107"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            108
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            109
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            110
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            111
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            112
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            113,
+            114
+          ],
+          "scope_ids": [
+            "root:108-114"
+          ],
+          "rail_count": 1,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            115
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            116
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            117
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            118
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            119
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            120
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            121
+          ],
+          "scope_ids": [
+            "root:116-126",
+            "ctx:121-123"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            122
+          ],
+          "scope_ids": [
+            "root:116-126",
+            "ctx:121-123"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            123
+          ],
+          "scope_ids": [
+            "root:116-126",
+            "ctx:121-123"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            124
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            125
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            126
+          ],
+          "scope_ids": [
+            "root:116-126"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            127
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            128
+          ],
+          "scope_ids": [
+            "root:128-132"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            129
+          ],
+          "scope_ids": [
+            "root:128-132"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            130
+          ],
+          "scope_ids": [
+            "root:128-132"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            131
+          ],
+          "scope_ids": [
+            "root:128-132"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            132
+          ],
+          "scope_ids": [
+            "root:128-132"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            133
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            134
+          ],
+          "scope_ids": [
+            "root:134-138"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            135
+          ],
+          "scope_ids": [
+            "root:134-138"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            136
+          ],
+          "scope_ids": [
+            "root:134-138"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            137
+          ],
+          "scope_ids": [
+            "root:134-138"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            138
+          ],
+          "scope_ids": [
+            "root:134-138"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            139
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            140
+          ],
+          "scope_ids": [
+            "root:140-143"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            141
+          ],
+          "scope_ids": [
+            "root:140-143"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            142
+          ],
+          "scope_ids": [
+            "root:140-143"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            143
+          ],
+          "scope_ids": [
+            "root:140-143"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            144
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            145
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            146
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            147
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            148
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            149
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            150
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            151
+          ],
+          "scope_ids": [
+            "root:145-151"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            152
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            153
+          ],
+          "scope_ids": [
+            "root:153-157"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            154
+          ],
+          "scope_ids": [
+            "root:153-157"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            155
+          ],
+          "scope_ids": [
+            "root:153-157"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            156
+          ],
+          "scope_ids": [
+            "root:153-157"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            157
+          ],
+          "scope_ids": [
+            "root:153-157"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            158
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            159
+          ],
+          "scope_ids": [
+            "root:159-163"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            160
+          ],
+          "scope_ids": [
+            "root:159-163"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            161
+          ],
+          "scope_ids": [
+            "root:159-163"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            162
+          ],
+          "scope_ids": [
+            "root:159-163"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            163
+          ],
+          "scope_ids": [
+            "root:159-163"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            164
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            165
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            166
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            167
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            168
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            169
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            170
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            171
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            172
+          ],
+          "scope_ids": [
+            "root:165-172"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            173
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            174
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            175
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            176
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            177
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            178
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            179
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            180
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            181
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            182,
+            183
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": true,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            184
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            185
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            186
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            187
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            188
+          ],
+          "scope_ids": [
+            "root:174-188"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            189
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            190
+          ],
+          "scope_ids": [
+            "root:190-194"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            191
+          ],
+          "scope_ids": [
+            "root:190-194"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            192
+          ],
+          "scope_ids": [
+            "root:190-194"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            193
+          ],
+          "scope_ids": [
+            "root:190-194"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            194
+          ],
+          "scope_ids": [
+            "root:190-194"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            195
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            196
+          ],
+          "scope_ids": [
+            "root:196-200"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            197
+          ],
+          "scope_ids": [
+            "root:196-200"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            198
+          ],
+          "scope_ids": [
+            "root:196-200"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            199
+          ],
+          "scope_ids": [
+            "root:196-200"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            200
+          ],
+          "scope_ids": [
+            "root:196-200"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            201
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            202
+          ],
+          "scope_ids": [
+            "root:202-207"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            203
+          ],
+          "scope_ids": [
+            "root:202-207"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            204
+          ],
+          "scope_ids": [
+            "root:202-207",
+            "ctx:204-206"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            205
+          ],
+          "scope_ids": [
+            "root:202-207",
+            "ctx:204-206"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            206
+          ],
+          "scope_ids": [
+            "root:202-207",
+            "ctx:204-206"
+          ],
+          "rail_count": 2,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            207
+          ],
+          "scope_ids": [
+            "root:202-207"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            208
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            209
+          ],
+          "scope_ids": [
+            "root:209-212"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            210
+          ],
+          "scope_ids": [
+            "root:209-212"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            211
+          ],
+          "scope_ids": [
+            "root:209-212"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            212
+          ],
+          "scope_ids": [
+            "root:209-212"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            213
+          ],
+          "scope_ids": [
+            "root:213-216"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            214
+          ],
+          "scope_ids": [
+            "root:213-216"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            215
+          ],
+          "scope_ids": [
+            "root:213-216"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            216
+          ],
+          "scope_ids": [
+            "root:213-216"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            217
+          ],
+          "scope_ids": [
+            "root:217-220"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            218
+          ],
+          "scope_ids": [
+            "root:217-220"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            219
+          ],
+          "scope_ids": [
+            "root:217-220"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            220
+          ],
+          "scope_ids": [
+            "root:217-220"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            221
+          ],
+          "scope_ids": [
+            "root:221-225"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            222
+          ],
+          "scope_ids": [
+            "root:221-225"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            223
+          ],
+          "scope_ids": [
+            "root:221-225"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            224
+          ],
+          "scope_ids": [
+            "root:221-225"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            225
+          ],
+          "scope_ids": [
+            "root:221-225"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            226
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            227
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": true,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            228
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            229
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            230
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            231
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            232
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            233
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            234
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            235
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            236
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            237
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            238
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            239
+          ],
+          "scope_ids": [
+            "root:227-239"
+          ],
+          "rail_count": 1,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            240
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        },
+        {
+          "steps": [
+            241
+          ],
+          "scope_ids": [],
+          "rail_count": 0,
+          "genuine_binary": false,
+          "opening_bar_under_assumption_only": false,
+          "terminal_cap": false
+        }
+      ],
+      "old_raw_sha": "9f43f25ea0902183fdd7615205d6322182843aef3222f4768a38c08c228b0155",
+      "new_raw_sha": "5fb8f5e0e1a2f9428b380d1d1a9724762e0ea4e868e960c97f391a22ac76b77e",
+      "raw_byte_range": [
+        39445811,
+        40609577
+      ],
+      "old_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/65F7B9EF.old-table.xml",
+      "new_raw_file": "final-format-work/gen4-rail-repair/agents-corrected/65F7B9EF.new-table.xml"
+    }
+  ]
+}
