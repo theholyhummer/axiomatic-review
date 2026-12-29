@@ -1,0 +1,2 @@
+# D1 Qabli0 v7 completed AraBERT checkpoint
+Exact completed 528 rows, zero truncation, max 2 windows per paragraph version. Join arabert.b64.part000 and arabert.b64.part001, decode base64, untar. Archive SHA256 d8289e9ffa190acf0a238960953189a9b787165100221f9fc6dd0c629c2768f8. JSON SHA256 71edad36262afff87c934706706ff5c0d2ce1cfca6d882dacb92064b72be25ce. Same exact input SHA3f9e97a3cb30f02e3b8a5c5e46aab0c19daf0741eb176a59e1b973c34a1f43a5. This is v7 only, not owner source-role delta v8. No canonical write.
