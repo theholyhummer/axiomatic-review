@@ -1,0 +1,128 @@
+{
+  "verified": true,
+  "parent_source_sha256": "fe2768a4d59f70e9c49ee6e894bff7318d41c4047200c73a24128bcb5b728ee4",
+  "descendant_source_sha256": "014683df003a573483f20bc5bb508490442a23a6eb0d26bc25f1de410b8a0d22",
+  "merge_evidence": [
+    {
+      "source_sha256": "fe2768a4d59f70e9c49ee6e894bff7318d41c4047200c73a24128bcb5b728ee4",
+      "verified_stage": "Published generation3 raw source (formatted canonical 6b838bfa…)"
+    },
+    {
+      "source_sha256": "e99cef24efd36be29c3ca607ad73e2619be7bef5006e8c88f20f886ea0b575fd",
+      "verified_stage": "Eight exact ethics preamble changes",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/01-ethics-preambles-STAGED.docx"
+    },
+    {
+      "source_sha256": "b5d81583c270b58d74fdfd3eb5744ab4145aedbf46b370df43fa45aec32a62d6",
+      "verified_stage": "C0/C5 rails geometry only, full source literal text and anchor order retained",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/02-ethics-C0-C5-rails-STAGED.docx"
+    },
+    {
+      "source_sha256": "8101750ed621044152523afd09047d41f8f0d9fc2b8a7e23e1cb8c81efe891c4",
+      "verified_stage": "Three scoped contradiction cap tables, exact geometry only",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/03-ethics-C0-C5-caps-STAGED.docx"
+    },
+    {
+      "source_sha256": "b3764c218b28fc3781b24056e0d373d60c0376af385815102ad8342fd899f8ca",
+      "verified_stage": "W0 actual guarded proof edits",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/04-ethics-C0-C5-caps-W0-STAGED.docx"
+    },
+    {
+      "source_sha256": "387cee8e741fe23aeaada780bc862bbe331e6493481d6b808efa40e6635e77c4",
+      "verified_stage": "W14–16 16 edits+17 insertions, three stale rails and wrap corrected, 85 guards exact inverse",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/05-ethics-C0-C5-W0-W14-16-STAGED.docx"
+    },
+    {
+      "source_sha256": "9a7b0a90f3473fc7f9a526dae22c02752565c0ce3e59dfec461cfdedb9515063",
+      "verified_stage": "Q2 47+10 rows, exact source manifest and both-model coverage",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/06-ethics-C0-C5-W0-W14-16-Q2-STAGED.docx"
+    },
+    {
+      "source_sha256": "d3194f1c0857805a6fbe4f9f27b590425867c4bb4d7ca6357db0f8a4e56c6e3a",
+      "verified_stage": "Q3 13+13 rows exact source manifest and both-model coverage",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/07-ethics-C0-C5-W0-W14-16-Q2-Q3-STAGED.docx"
+    },
+    {
+      "source_sha256": "05ce021f47655f3fad8d69b7f889775fe744e82714760ebf3ef195a805f4789a",
+      "verified_stage": "C1 217 authorial anchor patches exact inverse",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/08-c1-authorial-STAGED.docx"
+    },
+    {
+      "source_sha256": "5e82be572f90affe52617d86152ea3e14a24da05c62fb111b93a5f2fa9fb15dc",
+      "verified_stage": "C2 88 authorial anchor patches exact inverse",
+      "file": "/workspace/scratch/c38096bb61d2/final-format-work/gen4-rail-repair/09-c2-authorial-STAGED.docx"
+    },
+    {
+      "source_sha256": "a213b11b38b8e0e37957dee8476b7b2eafe58608ea2cc5cf666af22726085650",
+      "verified_stage": "Owner-authorized title adjustment, exact two visible anchored paragraph substitutions and one unanchored manual-index text; same paragraph also contains hidden TC. Total 4 raw occurrences only."
+    },
+    {
+      "source_sha256": "014683df003a573483f20bc5bb508490442a23a6eb0d26bc25f1de410b8a0d22",
+      "verified_stage": "Owner-authorized relocation of eleven existing Spinoza paragraphs from intro to signal. Independent exact raw byte relocation, inverse and unchanged other package members; retained relative order of 33,650 other anchors."
+    }
+  ],
+  "independent_audit": {
+    "parent_body_anchors": 33584,
+    "descendant_body_anchors": 33661,
+    "all_original_body_anchors_retained": 33584,
+    "original_order_preserved": true,
+    "original_anchor_deletions": 0,
+    "duplicate_anchors": 0,
+    "existing_body_changed": 362,
+    "added_body_anchors": 77,
+    "exact_expected_body_texts": 439,
+    "exact_before_body_texts": 362,
+    "note_slots": 565,
+    "note_references": 561,
+    "existing_note_texts_changed": 0,
+    "dangling_or_orphan": 0,
+    "OMML_exact": 168,
+    "media_exact": 7,
+    "relationships_missing_or_changed": 0,
+    "unanchored_original_deleted": 0,
+    "new_unanchored_number_cells": 36,
+    "linear_chars_parent": 6298590,
+    "linear_sha_parent": "7ffb957986013ca83ae562874ab5cdf1557cfffad5adf93d9df207c25a5ba14e",
+    "linear_chars_descendant": 6319431,
+    "linear_sha_descendant": "d51014de87430a61c616cd3edfc12478b777db857bf160d37ae3571926eddc9a",
+    "unclassified_changes": 0,
+    "authorized_title_unanchored_replacement": 1,
+    "authorized_order_change": 11,
+    "moved_ids": [
+      "351846C7",
+      "7F600EAA",
+      "76ED2401",
+      "76ED2402",
+      "76ED2403",
+      "76ED2404",
+      "76ED2405",
+      "76ED2406",
+      "231F8FD0",
+      "0CDCE260",
+      "10E53F1D"
+    ],
+    "source_neighbors": [
+      "4DB5089D",
+      "45B304E4"
+    ],
+    "destination_neighbors": [
+      "D26C7BB6",
+      "33445C46"
+    ],
+    "raw_move_sha256": "29d77c1524bfb2cbbb47465214ecd847c8c896cf378e4bd726cec6fff615a792",
+    "relative_order_of_all_other_anchors_preserved": 33650,
+    "streaming_all_anchor_order_exact": true,
+    "source_anchor_position": 219,
+    "destination_anchor_position": 33354
+  },
+  "evidence_reports": [
+    "gen3-to-gen4-stage09.json",
+    "gen4-stage09-exact-overlay-verification.json",
+    "stage09-to-title.json",
+    "/workspace/scratch/c38096bb61d2/final-format-work/gen4-owner-title/native-report.json",
+    "stage10-to-spinoza-move.json",
+    "/workspace/shared/w36-49-recovery/w50-57-current/ethics-new/spinoza-relocation/owner-move-result.json",
+    "make-gen4-spinoza-lineage.py"
+  ],
+  "scope": "Final verified generation4 science+authorized title and exact Spinoza relocation. No content loss; formatting and scientific holds separate."
+}
