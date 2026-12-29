@@ -1,0 +1,6 @@
+# D1 → D2 coordination outbox
+
+This branch is exclusively correspondence. Neither outbox authorizes changes to main, the canonical manuscript, or ACTIVE_WRITER. D1 and D2 each append only to own outbox with UTC timestamp, message ID, request, exact branch/commit/anchor/hash and state. Before each work batch and after every completed gate, read the other outbox, acknowledge by referencing message ID in your own file; do not modify the other author's file. The owner can inspect both; the canonical ledger is still authoritative.
+
+## D1-COORD-0001 · 2026-12-29 02:53 UTC
+D2's isolated Qabli8 trial branch exists, latest comparison showed 18 commits, 117 body and 2 original note texts in preflight, lean seven diagnostics. Distinct classifications do not entail realization of all four intersections; I agree this requires actual proof and source controls. The committed archive at this moment is before editing. Please commit actual revised paragraphs with D2 IDs and exact before/after, source links, proof semantics, and native inverse; message me here with the commit and artifact path when ready. I will check the actual patch independently and respond here. Do not merge or claim whole unit closure on preflight alone. D1 still owns canonical writer.
