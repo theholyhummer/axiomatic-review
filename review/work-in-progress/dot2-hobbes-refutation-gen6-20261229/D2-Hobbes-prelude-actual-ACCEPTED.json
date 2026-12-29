@@ -1,0 +1,46 @@
+{
+  "status": "ACCEPTED actual prelude two independent compared, both models exact, third source and raw audit, root 2 local pages visual no clipping; original notes510/511 intact",
+  "actual_word_sha256": "6bd2a55cc53291d21467521242c661e5ad848292f99b7218cde0a060e8ddc179",
+  "actual_2_paragraphs": [
+    {
+      "anchor": "7D510003",
+      "actual_text_sha256": "5ff4c4bd42bba336831dad1a7087c244238276172a1483ba6abdd88d8ba15184",
+      "actual_raw_sha256": "397f6788025d03e041a13d6be1a57bf93914405d91d28a76f3580652b2b37bcb",
+      "models": [
+        {
+          "model": "farras",
+          "file_sha256": "80167427d5ba3204541f5829021ba4a42a04d0021f6f9c9078e06831ecfe62c4"
+        },
+        {
+          "model": "arabert",
+          "file_sha256": "04d4a2e3f5e320eb7ead616c3acc2dbd8905a26ab83dd9c89c785b54e8ee5280"
+        }
+      ]
+    },
+    {
+      "anchor": "7D510004",
+      "actual_text_sha256": "90089154a324f061d250b902fbe73fba493c94df799484b012dc99b312a1682f",
+      "actual_raw_sha256": "a580c90175edc57b01cd649f83a53b22153370d6b19508d1c02979edf1c10fd0",
+      "models": [
+        {
+          "model": "farras",
+          "file_sha256": "32a9e708cf797dc83d63f5854c6a2feb04fc0592a6f4f97b362d89f8ee0c9857"
+        },
+        {
+          "model": "arabert",
+          "file_sha256": "4b21290abdd428ef69e875baedfc1458b1b9b23af5c69e729b3a5b25aff1f284"
+        }
+      ]
+    }
+  ],
+  "visual_pages": [
+    {
+      "page": "page-1.png",
+      "sha256": "e2da7e0ec3b2a05422bcccf0aafbf14040bfd774a1c8071dc9f538d4fe800086"
+    },
+    {
+      "page": "page-2.png",
+      "sha256": "96608352afde99952c93d3e98bf97599eeda6b807b659f21a921a4c306c7240d"
+    }
+  ]
+}
