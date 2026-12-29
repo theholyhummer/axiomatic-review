@@ -1,0 +1,28 @@
+{
+  "input_sha256": "9a63e0399dca8cac8a4e2c159734a30ab2a959ff60003b8aa78eef9aec63cc53",
+  "counts": {
+    "farras": {
+      "exact_versions": 3,
+      "windows": 3,
+      "max_input_tokens": 82,
+      "untruncated": true
+    },
+    "arabert": {
+      "exact_versions": 3,
+      "windows": 3,
+      "max_input_tokens": 65,
+      "untruncated": true
+    }
+  },
+  "files": {
+    "farras": {
+      "path": "/tmp/D2-Aristotle-minimum/D2A50001-farras.json",
+      "sha256": "8e68aa358582a93be384d24824beb7eed7c3161469a7314145b243563ad5f3c6"
+    },
+    "arabert": {
+      "path": "/tmp/D2-Aristotle-minimum/D2A50001-arabert.json",
+      "sha256": "48a78a26c16dcf2d757300034fcdf095732f8c87b3b1ea835651eef83e3bd563"
+    }
+  },
+  "gate": "diagnostic only; not a validity or authorship conclusion"
+}
