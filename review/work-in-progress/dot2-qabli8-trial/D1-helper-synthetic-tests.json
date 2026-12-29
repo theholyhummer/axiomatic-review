@@ -1,0 +1,238 @@
+{
+  "positive": {
+    "exit": 0,
+    "output_written": true,
+    "status": "EXACT HISTORICAL PATCH IN SEPARATE REVIEW COPY; NOT CANONICAL OR RELEASE",
+    "error": null,
+    "source_observed": {
+      "scope_sha256": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "scope_expected": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "left_sha256": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "left_expected": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "right_sha256": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "right_expected": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "actual_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "expected_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "known_later_D1_Q7_left_guard": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_matches_known_later_Q7_guard": false
+    },
+    "note_guard": {
+      "expected": {
+        "8960": "ed66483ec43da3c2e2eb71221ed1e49fcf9c1537ffdb420415502ac212665001",
+        "8961": "920710196dab202ad523f4b6a7f90b08a28ca1e2709c90ccb39e69ada0b4dab3"
+      },
+      "observed": {
+        "8960": "ed66483ec43da3c2e2eb71221ed1e49fcf9c1537ffdb420415502ac212665001",
+        "8961": "920710196dab202ad523f4b6a7f90b08a28ca1e2709c90ccb39e69ada0b4dab3"
+      }
+    },
+    "output_sha256": "89a5fe7201df80d2d5b36aa4d7d65d771150fc585b194d43a689d927c7fddb91",
+    "inverse": {
+      "document": true,
+      "footnotes": true
+    }
+  },
+  "later-Q7-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "HOLD: historical Q8 or exact adjacent delimiter bytes differ; no automatic rebase",
+    "source_observed": {
+      "scope_sha256": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "scope_expected": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "left_sha256": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_expected": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "right_sha256": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "right_expected": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "actual_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "expected_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "known_later_D1_Q7_left_guard": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_matches_known_later_Q7_guard": true
+    },
+    "note_guard": null,
+    "output_sha256": null,
+    "inverse": null
+  },
+  "remap-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "HOLD: historical Q8 or exact adjacent delimiter bytes differ; no automatic rebase",
+    "source_observed": {
+      "scope_sha256": "22c9ba3764f3c74a30d59edcb9a3058b50bbf5106494de5ebaa3fe631f160226",
+      "scope_expected": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "left_sha256": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "left_expected": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "right_sha256": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "right_expected": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "actual_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "1234"
+        ]
+      ],
+      "expected_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "known_later_D1_Q7_left_guard": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_matches_known_later_Q7_guard": false
+    },
+    "note_guard": null,
+    "output_sha256": null,
+    "inverse": null
+  },
+  "note-ID-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "HOLD: source native note IDs or raw XML remapped/changed",
+    "source_observed": {
+      "scope_sha256": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "scope_expected": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "left_sha256": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "left_expected": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "right_sha256": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "right_expected": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "actual_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "expected_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "known_later_D1_Q7_left_guard": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_matches_known_later_Q7_guard": false
+    },
+    "note_guard": {
+      "expected": {
+        "8960": "ed66483ec43da3c2e2eb71221ed1e49fcf9c1537ffdb420415502ac212665001",
+        "8961": "920710196dab202ad523f4b6a7f90b08a28ca1e2709c90ccb39e69ada0b4dab3"
+      },
+      "observed": {
+        "8960": "ed66483ec43da3c2e2eb71221ed1e49fcf9c1537ffdb420415502ac212665001",
+        "8961": null
+      }
+    },
+    "output_sha256": null,
+    "inverse": null
+  },
+  "format-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "HOLD: historical Q8 or exact adjacent delimiter bytes differ; no automatic rebase",
+    "source_observed": {
+      "scope_sha256": "5bd75074911ad9b36729bfdc7b608770a10c4a84c1a034537a6985d9ac5a9cbb",
+      "scope_expected": "911a1af63a72afdef7793cb9dfad7edb77c0a05b71a6604a8ecb235cdbea63ea",
+      "left_sha256": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "left_expected": "698557c5a6674ef4484ab3b2686aab0b2d4fffe5adf04208b0cd62d557765704",
+      "right_sha256": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "right_expected": "3072fd7d3c2a5d2c05ed296401ccab8c969dffd0c306af4c95718a69062d7b0a",
+      "actual_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "expected_q8_note_refs": [
+        [
+          "6FC8A006",
+          "8960"
+        ],
+        [
+          "6FC8A031",
+          "8961"
+        ]
+      ],
+      "known_later_D1_Q7_left_guard": "5a08b86a8abb194ac889d6fbbc269f332efd24ccf3b740e5ec7af8fb8aee112c",
+      "left_matches_known_later_Q7_guard": false
+    },
+    "note_guard": null,
+    "output_sha256": null,
+    "inverse": null
+  },
+  "caller-sha-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "caller base SHA mismatch",
+    "source_observed": null,
+    "note_guard": null,
+    "output_sha256": null,
+    "inverse": null
+  },
+  "render-preview-refused": {
+    "exit": 2,
+    "output_written": false,
+    "status": "HOLD — no approved application",
+    "error": "missing/duplicate/non-top-level boundary 7A77E016",
+    "source_observed": null,
+    "note_guard": null,
+    "output_sha256": null,
+    "inverse": null
+  }
+}
