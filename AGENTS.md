@@ -872,3 +872,7 @@ The author has now explicitly decided that إشارة توضيح برهان are 
 
 ## D1 author decision 2026-12-30 00:18 local — opening voice of إشارة توضيح برهان
 Keep all proof-explanation signs. Begin each sign with a context-specific ordinary-prose prelude that relates its actual proved thesis to its position and necessary antecedents in the book, explains why the proof is taken up, and then develops the actual inferential steps gradually. It is not a mechanical recitation or repetitive template. Preserve the exact proof content, references, and authorial claim; distinguish actual established dependencies from thematic transitions. Author requested a before/after example; use verified source reading, no invented connection or blanket claims. The ordinary Arabic body is now requested at 15pt; Fitch typography stays exactly as in GEN10.
+
+
+## D1 author decision 2026-12-30 00:22 local — supersedes latest proposed proof-explanation style batch
+The author rejected the example revisions and withdrew the special new proof-explanation prose rewrite request. Keep the existing إشارة توضيح برهان text intact for now; no deletion and no separate stylistic rewriting batch under the preceding new section. Ordinary future scientific repairs still follow all longstanding manuscript source-reading/style rules, including the prohibition of rhetorical questions and generic instructional transitions, and reading actual Kant rather than applying a template. No proposed chat example was inserted into the manuscript.
