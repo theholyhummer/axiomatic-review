@@ -1,0 +1,28 @@
+{
+  "input_sha256": "a023f4aecd9f4670bdad4590180d7ffb1ef0dbd34611aafd1adb56f348afaae8",
+  "counts": {
+    "farras": {
+      "exact_versions": 6,
+      "windows": 6,
+      "max_input_tokens": 203,
+      "untruncated": true
+    },
+    "arabert": {
+      "exact_versions": 6,
+      "windows": 6,
+      "max_input_tokens": 155,
+      "untruncated": true
+    }
+  },
+  "files": {
+    "farras": {
+      "path": "D2-preflight/shared-d1-handoff/first-native-batch/actual-prefix-farras.json",
+      "sha256": "c060f92be7cd32616961315fa8dca2347ed596f667482b1286d5b34ecdbbc4a5"
+    },
+    "arabert": {
+      "path": "D2-preflight/shared-d1-handoff/first-native-batch/actual-prefix-arabert.json",
+      "sha256": "97b28cee4bd9cd6040bcee1e54111fa364a2b6f6c62bd8577f0c4c2a5f1a416c"
+    }
+  },
+  "gate": "diagnostic only; not a validity or authorship conclusion"
+}
