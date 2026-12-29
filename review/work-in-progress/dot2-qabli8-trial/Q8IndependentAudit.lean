@@ -53,11 +53,16 @@ theorem sourceTracePartition (sources : List Bool) :
 -- Mere difference of two axes does NOT entail realization of all four
 -- intersections. Both classifications can be meaningful and nonempty even
 -- when they are perfectly correlated on the domain selected.
+def admissible (w : Bool × Bool) : Prop := w.1 = w.2
+
 theorem differentAxesDoNotGuaranteeCrossCells :
-    (∃ w : Bool, w = true) ∧ (∃ w : Bool, w = false) ∧
-    ¬ (∃ w : Bool, w = true ∧ w = false) := by
-  exact ⟨⟨true,rfl⟩, ⟨false,rfl⟩, by
-    intro h; obtain ⟨w, ht, hf⟩ := h; rw [ht] at hf; cases hf⟩
+    (∃ w : Bool × Bool, admissible w ∧ w.1 = true ∧ w.2 = true) ∧
+    (∃ w : Bool × Bool, admissible w ∧ w.1 = false ∧ w.2 = false) ∧
+    ¬ (∃ w : Bool × Bool, admissible w ∧ w.1 = true ∧ w.2 = false) := by
+  refine ⟨⟨(true,true),rfl,rfl,rfl⟩, ⟨(false,false),rfl,rfl,rfl⟩, ?_⟩
+  intro h; obtain ⟨w, eq, ht, hf⟩ := h
+  have impossible : true = false := ht.symm.trans (eq.trans hf)
+  cases impossible
 
 -- Actual bindingness versus intent to bind: the antecedent of the book's
 -- Qabli5 M8 source result concerns an actual right, not mere intent.
