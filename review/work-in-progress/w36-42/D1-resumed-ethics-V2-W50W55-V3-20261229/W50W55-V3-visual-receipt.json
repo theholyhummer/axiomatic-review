@@ -1,0 +1,76 @@
+{
+  "formatted_sha256": "833578b35e0cdeb44a57c7e53f468e09ee3a810d1214caa9fce56c4c0fdb6b42",
+  "pages_reviewed": 9,
+  "scopes": [
+    {
+      "scope": "W50",
+      "pages": 3,
+      "pdf_sha256": "3cf3881664195dfe8d02d10f189b6ff5111cd94d984b5a6d211f55f29ad74a3d",
+      "page_hashes": [
+        {
+          "page": "W50-normalized-page-1.png",
+          "sha256": "4dfc18918dd67dbbfa1b27299106747de66f91e5d1145c7ae110cfe7c0bec03a"
+        },
+        {
+          "page": "W50-normalized-page-2.png",
+          "sha256": "f8f851ab1fc37fe0bdb1c75c4577fd6c7a05bc4a0bb3f84636326a6001e3fee5"
+        },
+        {
+          "page": "W50-normalized-page-3.png",
+          "sha256": "95814c6ee9f7c10633684b2ec2312e528e74cb238387e4fa0b348b96b1270169"
+        }
+      ],
+      "note_preview": [
+        {
+          "actual_id": "438",
+          "preview_id": 1,
+          "text": " بحث قبول النظرية من حيث الكفاية التجريبية وارتباط قبولها ببرنامج عمل: Bas C. van Fraassen، The Scientific Image، Clarendon Press، 1980، الفصل الثاني، ص١٢–١٣.",
+          "sha256": "e35931e5173dded63490f3587b3a33915b4c4d9be43a513fbfdb34eadb49f2c5"
+        }
+      ]
+    },
+    {
+      "scope": "W51",
+      "pages": 3,
+      "pdf_sha256": "715c2bb3adea24334241541c6e4c3694022f6374c339fb78088f72233360fcaf",
+      "page_hashes": [
+        {
+          "page": "W51-normalized-page-1.png",
+          "sha256": "7d55aae621ba62d2e5288005b065193b0981204f670845b0344c192ec7f1f905"
+        },
+        {
+          "page": "W51-normalized-page-2.png",
+          "sha256": "f1d8e63bba3339dd0cefba1762f4616cdd5636ea7807ebb9d693973a7620ed29"
+        },
+        {
+          "page": "W51-normalized-page-3.png",
+          "sha256": "872535c2d27085e7bdf60fd1460ced75828382281372acecc81f88de36c1c0f3"
+        }
+      ],
+      "note_preview": []
+    },
+    {
+      "scope": "W52",
+      "pages": 3,
+      "pdf_sha256": "3712473d6de4bddaaeaeba1cc5f740151e8a681b27d850ede9bdc49c5d9ced11",
+      "page_hashes": [
+        {
+          "page": "W52-normalized-page-1.png",
+          "sha256": "8978dcd477d9930eab1dfe3b873950e27fcd0055e2bc80eb80f7dbbf7a40d9eb"
+        },
+        {
+          "page": "W52-normalized-page-2.png",
+          "sha256": "6b4b7266d7ec0d1a671b71bcef7de050886be70616e0160c9bbfe4e441723a4c"
+        },
+        {
+          "page": "W52-normalized-page-3.png",
+          "sha256": "3b2062126b2e9488e3680244c9a22e45f66ff868df5fc69179506fcc2d13befb"
+        }
+      ],
+      "note_preview": []
+    }
+  ],
+  "findings": [
+    "Three actual V3 direct scoped native excerpts, all 9 raster pages visually inspected. W50 step3 opening rule and scope3–5 rails continue on next page; discharged step6 outside. W51 step4–5 opening and right rail close before step6. W52 only steps1–3 are rail-bound; steps4–9 outside, exact displayed text. No clipping, no overlap, no missing text in examined body. W50 preview note438 retained as local note1; no notes in W51/W52 excerpts. Excerpt headers W50/W52 missed bookmark because omitted ancestor heading. W51 next-section heading naturally causes blank space on page3, W52 last partial page follows truncated excerpt. Full Windows Word cross-check still required; no false whole-book release."
+  ]
+}
