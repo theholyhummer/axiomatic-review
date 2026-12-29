@@ -3,7 +3,7 @@
 Owner instruction 2026-12-29: all edits from the beginning until this handoff are phase **D1**. The first Dot profile is فعليا «دوت 1». The receiving Dot is **D2**. This tag records phase responsibility; it does not change author names or manuscript text.
 
 ## Writer state
-- D1 handoff sealed, no new canonical writes; D2 takeover pending acceptance. Before takeover verify exact current canonical and frozen recovery generation; then update ACTIVE_WRITER = D2 with time/SHA/commit. On each later switch record corresponding writer and seal previous. No overlapping commits to current Word.
+- **ACTIVE_WRITER = D1** — owner clarified 2026-12-29 03:18 UTC+02 that D1 continues until actual usage exhaustion; D2 has not claimed the handoff. D1 resumed from frozen gen4; prior sealed package remains recoverable and is superseded by later checkpoints. D2 must verify fresh ledger and claim only after D1 usage exhausts and writer is sealed. Before takeover verify exact current canonical and frozen recovery generation; then update ACTIVE_WRITER = D2 with time/SHA/commit. On each later switch record corresponding writer and seal previous. No overlapping commits to current Word.
 - Canonical formatted working gen3 remains 6b838bfa99db05335e2349c9b56e2adc008213e91255dd522095e506b93475b4. Frozen scientific gen4 4126790e45031e04a79ad95dc81a460f4c4570f2a68f3b7e5d91ee7bc9fb25ef. Latest not-published D1 compatible formatted checkpoint 24ee577d8a3d5349c694f7485b0e705a707fd9c03257d0bdd1a0bbd25fe0c153. All prior edits referenced by full review/SHIFT_HANDOFF.md and review/work-in-progress archives are tagged phase D1-LEGACY; historical original authorship is retained. The complete reciprocal protocol is review/D2_SHIFT_PROTOCOL.md.
 
 ## Mandatory append-only operation rows
