@@ -53,13 +53,23 @@ def main(a):
   assert ta['source_docx_sha']==format_sha and ta['proof_typography_pass'] is True and not ta['errors'] and not ta['direct_non_note_rendered_11_5pt_runs'] and not ta['note_errors']
   extra['independent_proof_typography_gate']={'pass':True,'report':str(tf.resolve()),'sha256':H(tf),'counts':ta['counts'],'no_rendered_11_5pt_outside_notes':True,'styles':ta['styles']}
  elif a.expected_generation is not None and a.expected_generation>=3:raise RuntimeError('Missing mandatory newest owner proof typography gate')
+ if a.heading_audit:
+  ha=jsonload(a.heading_audit);assert ha['source_sha']==source_sha and ha['formatted_sha']==format_sha and ha['pass'] is True and ha['all_212_labels_exact_text_normal_outline9'] and ha['targeted_H3_count']==0 and ha['exact_proof_explanation_H3']==60
+  extra['independent_owner_internal_heading_gate']={'pass':True,'report':str(a.heading_audit.resolve()),'sha256':H(a.heading_audit),'demoted_labels':212,'proof_explanation_H3':60}
+ elif a.expected_generation is not None and a.expected_generation==3:raise RuntimeError('Missing independent exact owner Heading3 gate')
  if a.connector_audit:
   c=jsonload(a.connector_audit);assert c['changed_sha']==format_sha and c['all_native_connector_paths_verified'] is True and c['all_blank_cells_paragraphs_preserved'] is True and c['no_duplicate_connector_docPr_ids'] is True
   assert c['tables']==c['split']+c['return'] and c['native_shapes']==2*c['split']+4*c['return']
   extra['independent_native_connector_gate']={'pass':True,'report':str(a.connector_audit.resolve()),'sha256':H(a.connector_audit),'tables':c['tables'],'split':c['split'],'return':c['return'],'native_shapes':c['native_shapes']}
  if a.changed_visual:
-  v=jsonload(a.changed_visual);assert v['final_word_sha']==format_sha and all(x['pixel_differences']==0 and x['pilot_png_sha']==x['final_png_sha']for x in v['actual_rendered_owner_split_merge_pages'])
-  extra['changed_scope_visual_gate']={'pass':True,'report':str(a.changed_visual.resolve()),'sha256':H(a.changed_visual),'owner_source_anchor':v['source_anchor'],'exact_pilot_final_pixels':True}
+  v=jsonload(a.changed_visual);assert v['final_word_sha']==format_sha
+  if v.get('actual_changed_scope_visual_pass') is True:
+   assert v['scope_anchor_set']==['253B8ACC','34CDEDFD','33F7ECEB','2078A395','65F7B9EF'] and v['opener_roman_set']==['I','II','III','IV','V','VI'] and v['all_actual_pages_inspected'] is True and v['no_body_clipping_or_overlapping'] is True
+   assert all(H(Path(x['path']))==x['sha256'] for x in v['actual_visual_pages'])
+   extra['changed_scope_visual_gate']={'pass':True,'report':str(a.changed_visual.resolve()),'sha256':H(a.changed_visual),'actual_pages':len(v['actual_visual_pages']),'actual_scope_anchors':v['scope_anchor_set'],'opener_roman_set':v['opener_roman_set']}
+  else:
+   assert all(x['pixel_differences']==0 and x['pilot_png_sha']==x['final_png_sha']for x in v['actual_rendered_owner_split_merge_pages'])
+   extra['changed_scope_visual_gate']={'pass':True,'report':str(a.changed_visual.resolve()),'sha256':H(a.changed_visual),'owner_source_anchor':v['source_anchor'],'exact_pilot_final_pixels':True}
  ROOT.mkdir(parents=True,exist_ok=True);(ROOT/'backups').mkdir(exist_ok=True)
  canonical=ROOT/NAME;mf=ROOT/'manifest.json';pending=ROOT/'.pending-publication.json';lock=ROOT/'.publish.lock'
  with open(lock,'a+b')as lf:
@@ -98,4 +108,4 @@ def main(a):
   assert H(canonical)==manifest['formatted_sha256'] and jsonload(mf)==manifest
   print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('candidate',type=Path);p.add_argument('journal',type=Path);p.add_argument('audit',type=Path);p.add_argument('--init',action='store_true');p.add_argument('--expected-generation',type=int);p.add_argument('--expected-parent-source');p.add_argument('--lineage',type=Path);p.add_argument('--pending-source-prefix');p.add_argument('--connector-audit',type=Path);p.add_argument('--changed-visual',type=Path);main(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('candidate',type=Path);p.add_argument('journal',type=Path);p.add_argument('audit',type=Path);p.add_argument('--init',action='store_true');p.add_argument('--expected-generation',type=int);p.add_argument('--expected-parent-source');p.add_argument('--lineage',type=Path);p.add_argument('--pending-source-prefix');p.add_argument('--connector-audit',type=Path);p.add_argument('--changed-visual',type=Path);p.add_argument('--heading-audit',type=Path);main(p.parse_args())

@@ -10,7 +10,9 @@ H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def cover_hash(src):
  W='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}';A='{http://schemas.openxmlformats.org/drawingml/2006/main}';R='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
  with ZipFile(src)as z:
-  root=E.fromstring(z.read('word/document.xml'));first=root.find(W+'body')[0];blip=next(first.iter(A+'blip'));rid=blip.get(R+'embed');rr=E.fromstring(z.read('word/_rels/document.xml.rels'));target=next(e.get('Target')for e in rr if e.get('Id')==rid);return hashlib.sha256(z.read('word/'+target)).hexdigest()
+  with z.open('word/document.xml')as f:
+   context=E.iterparse(f,events=('end',),tag=W+'p');_,first=next(context);blip=next(first.iter(A+'blip'));rid=blip.get(R+'embed')
+  rr=E.fromstring(z.read('word/_rels/document.xml.rels'));target=next(e.get('Target')for e in rr if e.get('Id')==rid);return hashlib.sha256(z.read('word/'+target)).hexdigest()
 def main(a):
  base=a.workspace.resolve();src=a.source.resolve();out=a.output.resolve();ref=a.reference.resolve();cov=a.cover.resolve();font=a.font.resolve();out.mkdir(parents=True,exist_ok=True)
  assert H(src)==a.sha256 and H(cov)=='95db3a62716f59b7217ff18fcb64f1f8c670d691bd1ad243bc12280d4e25100b'
