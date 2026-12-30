@@ -1,0 +1,63 @@
+{
+  "base_D2_GEN55_sha256": "16f121d792166253dbc58183df1f993c6cc0290da3fe8dcea62e2d363091883a",
+  "base_package": "https://drive.google.com/file/d/1axXRiStK5IOFYJEY_rqvLFsp9TXX3XOs/view?usp=sharing",
+  "assets_sha256": "8fa33f8430ff299d9fc1e50331b1c440e5abb20efac2a68783674db23a6ed608",
+  "stages": [
+    {
+      "generation": 56,
+      "receipt": "GEN56-merge-receipt.json",
+      "sha256": "fe2b30881094c5eb0aeae3c716c40ee5bb6156b6c23fb0b9be0d666af5ffa3fe",
+      "after_word_sha256": "4cedbb7a011db5e47a22157764664a5daa6b0de46b910e3325d86fd238483b60"
+    },
+    {
+      "generation": 57,
+      "receipt": "GEN57-Q7M1-GEN56-V3-native-receipt.json",
+      "sha256": "9e90d33a93815bbff7dc153fdb055c89b3454d9558c1b574b8c1d51f3e8ae6a1",
+      "after_word_sha256": "9acecaa8eb7354bf489116ed8342d2a4626e6d702ce43a63105d359e7462e1a6"
+    },
+    {
+      "generation": 58,
+      "receipt": "GEN58-Q6-L-LOCAL-V4-native-receipt-GEN57.json",
+      "sha256": "b112e6fe61bb708b7139e4fd19471a9a9bdb744411bda8d187522a5af043d6c3",
+      "after_word_sha256": "ab6be3b510a35903ffb338d07ce348815311a3f3343339fff29cb7123881321b"
+    },
+    {
+      "generation": 59,
+      "receipt": "GEN59-M6-native-receipt-v6.json",
+      "sha256": "794f23e1904a6b8521fa9a53f7fe8f545295e368208dd067c9f8fd6f36e607dd",
+      "after_word_sha256": "017da7438addcf68dbf2e555d9c2d53007c534c88c5b327d366d7b6961c180aa"
+    },
+    {
+      "generation": 59,
+      "receipt": "GEN59-Q6-III-LOCAL-V1-native-receipt-GEN58.json",
+      "sha256": "2355956f0c4b7fc35400c4fbb6e563e72a1d09ddb01a6cff0f60c6f60007d813",
+      "after_word_sha256": "4af396e5b2b1300e86cfa36479dae223e4786fd39c2fd255537c1f0f01a9a8f1"
+    },
+    {
+      "generation": 60,
+      "receipt": "GEN60-Q6-K-LOCAL-V6-native-receipt-GEN59.json",
+      "sha256": "7cae3775b50a54173beb429a6b9c74bd3c0b49276e4ab9295b56d4c2d60d52fd",
+      "after_word_sha256": "2db60604bea6a294880c5e629e79b8baee3e9e70e64ef97c86a4f56a672aa473"
+    },
+    {
+      "generation": 61,
+      "receipt": "GEN61-Q6-II-END-LOCAL-V1-native-receipt-GEN60.json",
+      "sha256": "a35eb1583ec9cb3e055a32d358d18f51362cebdb7533ba356562d8f22db4f52b",
+      "after_word_sha256": "5fe1b64c02f4d625186bd01d0a3c447e805f891624528a7fd8c8f8ba3239fde6"
+    },
+    {
+      "generation": 62,
+      "receipt": "GEN62-Q6-IV-LOCAL-V2-native-receipt-GEN61.json",
+      "sha256": "981d4b69c227c001797a4761c772f2c9223511122e001112e5b9ffd7d225b5ce",
+      "after_word_sha256": "ee1cc55b8b5670605df995fd82c193c784ceeddf8977cf160d0d482da05c27e4"
+    },
+    {
+      "generation": 63,
+      "receipt": "GEN63-Q6-APP-CD-LOCAL-V1-native-receipt-GEN62.json",
+      "sha256": "2ed18d4492913489c55bfe7d61f433504ae12fb4b349aedd4030dd3820093daa",
+      "after_word_sha256": "35edecb6420a0e222586ea9ccd355a0f728f217774ac2a8da0041c13521939a6"
+    }
+  ],
+  "final_GEN62_sha256": "ee1cc55b8b5670605df995fd82c193c784ceeddf8977cf160d0d482da05c27e4",
+  "final_GEN63_sha256": "35edecb6420a0e222586ea9ccd355a0f728f217774ac2a8da0041c13521939a6"
+}
