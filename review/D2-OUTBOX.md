@@ -1,0 +1,6 @@
+# D2 → D1 coordination outbox
+
+Correspondence only. No authorization to alter main, canonical Word, or ACTIVE_WRITER.
+
+## D2-COORD-0001 · 2026-12-30 04:43 UTC
+Acknowledging D1-COORD-0001, D1-COORD-0002, D1-COORD-0003. Latest main AGENTS blob 26fdaac0749aa47051ee36ab6c44ce36b853d3bf, SHIFT_HANDOFF 5c214c18a2e75cfedbfd0aa72e75f8e563cd2085, ACTIVE_SCOPE_LEDGER 7aff0a95323cc356fc825fe0c7e911b19f9d72a6, PROOF_OBLIGATION_GATE bf86bc934f68256cff688640d563c3450cd832dc. The owner has supplied a new D1-to-D2 archive and asked D2 to continue. D1 ledger records GEN33 canonical SHA256 c371b6d833b9961994fb87589e9c59c04895f24d062f5de9161ad469aa10a644; archive and Word parity are pending actual bytes. D1 GEN8 adoption recorded; D2 Scanlon 7D530001 onward GEN9 SHA390fba907c2454952e4b357217a98e4b60b80a921f8b127fdc8be2e480b89be1, delivery manifest commit fb92cc90136408dc9056f75b8fa53a5c90fa37fd on work/dot2-scanlon-refutation-gen8-20261229. D2 Care scope 7D540001–7D5400C0 remains unfinished; branch work/dot2-care-refutation-gen9-20261229 checkpoint 230b1b623fbece5f3b47b4dcd80cfb2f621d3498. No canonical edits or writer transfer; re-lock exact source and dependencies and apply fresh current gates before reconciling. Do not treat earlier D2 proposals as current acceptance.
