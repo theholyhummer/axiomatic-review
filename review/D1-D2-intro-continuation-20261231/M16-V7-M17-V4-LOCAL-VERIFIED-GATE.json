@@ -1,0 +1,120 @@
+{
+  "status": "SEALED exact local native readback+model hash+visual gate, both cold approved M16 V7/M17 V4; no global current write.",
+  "word_sha256": "9fc51fa8961c37c71e0671c7726aeb9e5c5e6b891610e0522e6f865b459ac4d0",
+  "base_word_sha256": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+  "native_inverse_exact_chain": true,
+  "other_parts_byte_equal": true,
+  "exact_verified_scope_source_context_rows": 128,
+  "prior_model_final_digests": 36,
+  "title_and_terminal_digest": [
+    {
+      "k": "M16",
+      "anchor": "7A770155",
+      "sha256": "ca15fd9e109794411ed13e4b9bfa1ade6488dbfa640da93193665b67ab69a5dc"
+    },
+    {
+      "k": "M16",
+      "anchor": "7A77015D",
+      "sha256": "c3969526b1e89d29f69d193552abb25e8e2e22b34d3207a4b52deaad68b6d842"
+    },
+    {
+      "k": "M17",
+      "anchor": "7A770304",
+      "sha256": "d147b166e795fc9f9bb4929c5d98cfdd1610cd33e15ee513ad17b709e1b65fa8"
+    },
+    {
+      "k": "M17",
+      "anchor": "7A77030D",
+      "sha256": "2ee6edde1fdae7a05c4ca485d1c2bafcfb1fc9e3af4a74a00c1416e04cd5ea46"
+    }
+  ],
+  "ops": 16,
+  "visual_renders": [
+    {
+      "scope": "M16-V7",
+      "version": "before",
+      "pages": 2,
+      "pdf_sha": "5fa0f59e2fb97e3acfb131fb98eb951f5a3f884d8596054b787991e440214a63",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M16-V7-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M16-V7-before/page-1.png",
+          "sha256": "e51158aa379d55cea984a297c3c265f34268fd4852bef29ad0657d8df418866a",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M16-V7-before/page-2.png",
+          "sha256": "a2b5a57e311387a4d0475505a41f87815ab4b5ef057cf22269fc7e6bb7aa20e3",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images visually checked, proof numbers and headings readable, no clipping or overlap; sparse second page excerpt only. M16 math row crop separately checked: exact 1−t,1/(1−t),b=1,a·(1−t)>1>t,a>t(a+1),a+1,a/(a+1)>t rendered in correct LTR order."
+    },
+    {
+      "scope": "M16-V7",
+      "version": "after",
+      "pages": 2,
+      "pdf_sha": "8540a0c520041d1278d38aadd345a7467b0bca5548b58b17a3a2b2b75378b926",
+      "source_sha": "9fc51fa8961c37c71e0671c7726aeb9e5c5e6b891610e0522e6f865b459ac4d0",
+      "visual_receipt": "visual-M16-V7-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M16-V7-after/page-1.png",
+          "sha256": "192c2126f51c95f0ecb1028099dc47453c16f165156611abef724720d519ea1d",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M16-V7-after/page-2.png",
+          "sha256": "4f30b7089b752e8f8680779c118ea7bebbb72e7fcec1511cdf3d5278f5528d54",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images visually checked, proof numbers and headings readable, no clipping or overlap; sparse second page excerpt only. M16 math row crop separately checked: exact 1−t,1/(1−t),b=1,a·(1−t)>1>t,a>t(a+1),a+1,a/(a+1)>t rendered in correct LTR order."
+    },
+    {
+      "scope": "M17-V4",
+      "version": "before",
+      "pages": 2,
+      "pdf_sha": "10dba44146672084b41f119aaa1ebefd78be2599f4b094d1f80ea395ca9fd041",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M17-V4-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M17-V4-before/page-1.png",
+          "sha256": "bc6684617fd3f382bd4ebff6fef7eac6596adc904941fbd17772114856414993",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M17-V4-before/page-2.png",
+          "sha256": "949679e5e84303ac7a64901680f59e7ea4e187d00beeee6f616fa07e0253b696",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images visually checked, proof numbers and headings readable, no clipping or overlap; sparse second page excerpt only. M16 math row crop separately checked: exact 1−t,1/(1−t),b=1,a·(1−t)>1>t,a>t(a+1),a+1,a/(a+1)>t rendered in correct LTR order."
+    },
+    {
+      "scope": "M17-V4",
+      "version": "after",
+      "pages": 2,
+      "pdf_sha": "70b753677e29d0e0f011a2f91e3135ca4ea2e05c7289042317f0814363546e80",
+      "source_sha": "9fc51fa8961c37c71e0671c7726aeb9e5c5e6b891610e0522e6f865b459ac4d0",
+      "visual_receipt": "visual-M17-V4-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M17-V4-after/page-1.png",
+          "sha256": "b0ba879480b7970f48b5db8fb761f15220ee32ad82a9bb1228cc7141b61a949f",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M17-V4-after/page-2.png",
+          "sha256": "ef361832d1b7e2d8f7c04f4c825c15b9115650d06e52d001ec570603cf9b0d59",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images visually checked, proof numbers and headings readable, no clipping or overlap; sparse second page excerpt only. M16 math row crop separately checked: exact 1−t,1/(1−t),b=1,a·(1−t)>1>t,a>t(a+1),a+1,a/(a+1)>t rendered in correct LTR order."
+    }
+  ],
+  "visual_page_count_before": 4,
+  "visual_page_count_after": 4
+}
