@@ -1,0 +1,43 @@
+# Sadr actual repeated causal-trial equal-generator refinement (evidence only)
+Status: mathematically constructive internal test of sufficiency of the first form's declared local conditions; **full doctrine HOLD**. This is not a categorical refutation of Sadr's strongest actual methodology. The present canonical draft 77EEB111 remains held, and nothing below imports later theorem M15 as a source of varying external truth.
+
+## Primary source re-check
+Edition: محمد باقر الصدر، الأسس المنطقية للاستقراء، تراث الشهيد الصدر ج2.
+Reopened direct pages 419, 421, 429, 431–433 in this session, source and location exact:
+- [ص419 حاجة اليقين الموضوعي إلى مصادرة](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/419). The author's own consistency criterion for objective degrees and one-missing-book example supply the internal prohibition on all contradictory certainties and arbitrarily singling out an equivalent alternative.
+- [ص421 دور البحث العلمي في المرحلة الذاتية](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/421). Sadr posits the direct normative degree, then explicitly permits discovery of countercases and necessary extra conditions; his stated scientific work includes establishing those conditions in the domains previously investigated. Thus a local-condition countermodel alone cannot refute the entire methodological postulate.
+- [ص429 الشكلان المعقولان](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/429) and [ص431 شرط الشكل الأول](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/431), [ص432](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/432), [ص433](https://najafdesertlibrary.com/book/الأسس-المنطقية-للإستقراء-تراث-الشهيد-الصدر-ج-2/v/1/p/433). Sadr applies the first form to repeated co-occurrence in a causal inquiry; the target negation is one part of a first general knowledge, generator values belong to a second; target negation must not be equivalent to a generator part, nor the axis artificially composed from distinct propositions.
+- Earlier exact receipt Q7-Sadr-primary-scope-and-next-model.md includes pp440–447 actual replies, especially his own synthetic-axis differentiation and distinction of aggregate derived probability vs independent contradiction. Preserve those findings.
+- Rechecked p415 and p418: objective degree differs from psychological assent and is a deserved rank according to objective grounds. Logical possibility of error alone and numeric-vs-psychological nonentailment do not refute it.
+
+## Fully specified repeated-cause model
+For arbitrary natural m≥1, S=3^m and N=S+1 (even). Fixed N candidate mechanisms indexed i. Let W be uniformly one index; C_i iff W≠i. The independently known exact exhaustive disjunction is “exactly one C_i is false”; not derived by adding small posterior errors.
+
+At each i carry out m repeated trial slots t. In the *formal structural model* each latent Z_it independently ranges uniformly over {0,1,2}; experimental intervention A_it=1; define response B_it=(A_it∧C_i)∨(Z_it=0). This designs a real causal distinction inside the model: when C_i is true, varying A_it changes B_it in nonzero background modes; when C_i is false, B_it has no dependence on A_it and occurs only through mode0. Thus C_i is a single causal mechanism claim, not merely a re-labelled ticket outcome or artificial disjunction of different propositions. The model is formally interpreted, not an assertion of actual human mental or laboratory events.
+
+All N*m responses B_it=1 are the fixed evidence E. Under fixed W=w, all m modes of tester w are forced to zero; the other N−1 testers each retain S distinct mode vectors. Each W branch therefore has exactly H=S^(N−1) surviving equiprobable histories, and W remains uniform under E. Every C_i has posterior S/N, with failure probability 1/N tending to zero as m grows.
+
+Define second collective knowledge K2_i by predeclared natural classes of the m-mode vector. The sign reversal involution exchanges 1 and 2 in every coordinate, fixes only all-zero vector, and pairs every other vector with a distinct partner. Thus K2_i has 1+(S−1)/2=N/2 disjoint, exhaustive classes; classification does not refer to W or target outcome. There is no artificial axis: because all responses are positive, each nonzero class contains a trial with Z≠0 and directly gives C_i by the response equation. Both members of each class entail C_i by the same direct fact; the target is a single specified proposition.
+
+For fixed tester i under E:
+- Special all-zero class, W=i: H histories.
+- Special all-zero class, W≠i: S branches, each S^(N−2) histories, totaling H. Special class total 2H.
+- Any nonzero sign-pair class, W=i: zero histories.
+- Such class, W≠i: S branches, each with two chosen vectors and S^(N−2) remaining histories, totaling 2H.
+All K2_i class values are exactly equal, each 2/N. They are genuine conditional class values, not an assumption of equal weights.
+The special class continues to have H histories when C_i is true. Thus ¬C_i is not equivalent to that K2_i part; suppressing ¬C_i does not suppress any K2_i class. K1's exact-one-false alternatives and K2_i's class condition are distinct and jointly admissible. The common target is not extracted from separate heterogeneous propositions.
+
+All trial inputs and evidence, mechanisms and local class structures are invariant under a simultaneous permutation of tester/causal labels. With m arbitrary, the sample contains arbitrarily many trials, arbitrarily many equally weighted generator classes, and arbitrarily small failure probability, while all test structures remain symmetric. If the first-form rule licenses objective certainty C_i on these locally stated conditions, it must do so for all equivalent i or none (objective no-preference + consistency from p419/429). Licensing every C_i contradicts the exact-one-false disjunction separately known from the experiment's structure. A rule of sequential applications cannot select an objectively preferential first i without another distinguishing ground. An observer who instead imposes global consistency must block all these symmetric local applications, which shows a further restriction on the local rule's sufficiency.
+
+## Exact checks
+Pure Python enumeration of all W and Z vectors for m=1 gave each W branch 27, K2 class counts 54 and54; jointly W=i and special 27, W≠i and special27, W≠i and sign-pair54, W=i/nonzero0. Checked sign involution fixed-point formula, exact individual class counts and normalization using arbitrary integers for m=1,2,3,4:
+m=1: S3 N4 classes2, P(C)=3/4, P(class)=1/2.
+m=2: S9 N10 classes5, P(C)=9/10, P(class)=1/5, branch 387420489 and each class774840978.
+m=3: S27 N28 classes14, P(C)=27/28, P(class)=1/14.
+m=4: S81 N82 classes41, P(C)=81/82, P(class)=1/41.
+Prior axiom-free abstract count and consistency/symmetry lemmas Q7-Sadr-equal-generator.lean and Q7-Sadr-global-guard-symmetry.lean continue to apply to this family with S=3^m. No new Lean claim here; concrete counts and involution independently checked in memory.
+
+## Remaining constitutive-doctrine gate
+This is stronger than the earlier one-report equal-generator construction: each target concerns repeated actual **formal causal** trials, the generator classes are natural involution orbits and not invented by combining separate claim targets, and the prior exactly-one-false knowledge is independent. It also specifically avoids the contextual M15 overreach from fixed truth to varying truth by constructing actual full joint factive K1/K2 admissible models having both truth values of each contingent C_i.
+
+However, p421 expressly lets further counterexamples establish needed conditions, and p419 supplies global objective consistency. A version of Sadr's own methodology in which this global restriction overrides the local conditions blocks each application in the present family. That is coherent rather than self-contradictory. The exact strongest unresolved issue remains whether he binds himself to universal sufficiency of the first-form two stated restrictions despite p421, or commits to particular actual causal domains in which these additional blockers demonstrably cannot be present. We also have not derived actual psychological natural transition in any human, a separate condition. No categorical defeat or manuscript insertion is authorized from this evidence. Do not treat M15, the numeric countermodel, or absence of a separate proof as refutation of objective entitlement itself. 
