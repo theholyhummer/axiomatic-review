@@ -1,0 +1,85 @@
+{
+  "status": "in-memory exact replay and inverse, no canonical save/visual acceptance",
+  "canonical_sha256": "47c8a29f9a88c6610c0fb4d82e631df5c7f8016321b94ee8843fe360304ae4bc",
+  "document_xml_before_sha": "e1d999a2649bd0f5b6ac01974a766f4936ce90668593924f1b1edf84aa6b7953",
+  "M18": {
+    "packet_blob": "9301f9bfcb358c3407ebbea7ede150380bfc99dd",
+    "candidate_document_xml_sha256": "701c24ab12824e3ab7e04c7df7c7fe5899d0d07ee201519bd5f162748e505658",
+    "operation_ids": [
+      "D1-Q7M18-V1-INDEPENDENT-01",
+      "D1-Q7M18-V1-INDEPENDENT-02",
+      "D1-Q7M18-V1-INDEPENDENT-03",
+      "D1-Q7M18-V1-INDEPENDENT-04",
+      "D1-Q7M18-V1-INDEPENDENT-05",
+      "D1-Q7M18-V1-INDEPENDENT-06",
+      "D1-Q7M18-V1-INDEPENDENT-07",
+      "D1-Q7M18-V1-INDEPENDENT-08"
+    ],
+    "changed_existing": [
+      "7A770313",
+      "7A770314",
+      "7A770315",
+      "7A770316",
+      "7A770317",
+      "7A770318",
+      "7A770319",
+      "7A77031A"
+    ],
+    "new_anchors": [],
+    "paragraphs_before": 58022,
+    "paragraphs_after": 58022,
+    "all_actual_packet_text_exact": true,
+    "all_source_text_exact": true,
+    "inverse_exact": true
+  },
+  "M21": {
+    "packet_blob": "fefca61b52b37a6fb8e3cc9bf39bae89969072c4",
+    "candidate_document_xml_sha256": "ed96a3b2a05f19ccc66596911f4b3f52bf785122748d0249124507650bb78c6d",
+    "operation_ids": [
+      "D1-Q7M21-V1-INDEPENDENT-01",
+      "D1-Q7M21-V1-INDEPENDENT-02",
+      "D1-Q7M21-V1-INDEPENDENT-03",
+      "D1-Q7M21-V1-INDEPENDENT-04",
+      "D1-Q7M21-V1-INDEPENDENT-05",
+      "D1-Q7M21-V1-INDEPENDENT-06",
+      "D1-Q7M21-V1-INDEPENDENT-07",
+      "D1-Q7M21-V1-INDEPENDENT-08",
+      "D1-Q7M21-LAYOUT-SPLIT-STEP3"
+    ],
+    "changed_existing": [
+      "7A770339",
+      "7A77033A",
+      "7A77033B",
+      "7A77033C",
+      "7A77033D",
+      "7A77033E",
+      "7A77033F",
+      "7A770340"
+    ],
+    "new_anchors": [
+      "D1A72131",
+      "D1A72132",
+      "D1A72133"
+    ],
+    "paragraphs_before": 58022,
+    "paragraphs_after": 58031,
+    "all_actual_packet_text_exact": true,
+    "all_source_text_exact": true,
+    "inverse_exact": true,
+    "step3_exact_concat_sha256": "7f7901de7f721ef6ee5ae3b03e1cc337233efdb1d00d29388a78a5adbfce64f0",
+    "old_row_cells": 3,
+    "each_new_row_cells": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "row_cell_props_preserved": true,
+    "native_label_texts": [
+      "٣ أ",
+      "٣ ب",
+      "٣ ج",
+      "٣ د"
+    ]
+  }
+}
