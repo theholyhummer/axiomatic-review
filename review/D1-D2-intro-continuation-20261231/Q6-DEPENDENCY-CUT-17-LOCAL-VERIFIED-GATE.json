@@ -1,0 +1,49 @@
+{
+  "status": "LOCAL VERIFIED 17 actual native edits; no whole Q6 or M8 closure",
+  "before_sha256": "20fac4723372391cb6495a5e2bbce9d60d63697926b3a376fe07834a49b45862",
+  "after_sha256": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+  "paragraph_count": 58160,
+  "exact_changed_anchors": [
+    "16FDE9E3",
+    "26025C7E",
+    "43A31C00",
+    "6375F7C0",
+    "14017B1F",
+    "15CC4BD8",
+    "527AF3D5",
+    "4AFB61F6",
+    "4A464186",
+    "50639CA8",
+    "3676ABEC",
+    "509F6246",
+    "6E95B3F3",
+    "76EB00C5",
+    "386C6218",
+    "6CAE8F58",
+    "16B248CB"
+  ],
+  "other_zip_parts_byte_equal": 76,
+  "reverse_exact": true,
+  "whole_q6_title_unchanged": true,
+  "source_recheck": "stage_Q6_17.py verified 111 plus 146 plus 22 supports and 677 Q6 context rows; native and two exact complete model digests per accepted item",
+  "visual_scopes_page_counts": [
+    1,
+    4,
+    2,
+    5,
+    5,
+    5,
+    1,
+    4
+  ],
+  "paired_unique_pages_manually_inspected": 17,
+  "visual_contact_sheets": "01–09 all inspected before/after; arrows and branch columns retained, no unintended blank pages; same pagination count in each scope; flow changed as expected",
+  "duplicate_scopes": "4,5,6 pixel-identical for each version; pixel-comparison receipt retained",
+  "scientific_gate": "16 local alternatives science10 AI≤2 and 16B248CB science10 AI2; 3 other style rows held; no title-level closure",
+  "review_receipts": [
+    "Q6-DEPENDENCY-CUT-19-FRESH-COLD.json",
+    "16B248CB-EXPLOSION-V2-FRESH-COLD.json",
+    "Q6-DEPENDENCY-CUT-17-NATIVE-RECEIPT.json",
+    "cut17-pixel-comparison.json"
+  ]
+}
