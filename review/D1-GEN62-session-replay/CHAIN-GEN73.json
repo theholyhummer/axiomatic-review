@@ -1,0 +1,133 @@
+{
+  "base_D2_GEN55_sha256": "16f121d792166253dbc58183df1f993c6cc0290da3fe8dcea62e2d363091883a",
+  "base_package": "https://drive.google.com/file/d/1axXRiStK5IOFYJEY_rqvLFsp9TXX3XOs/view?usp=sharing",
+  "assets_sha256": "8fa33f8430ff299d9fc1e50331b1c440e5abb20efac2a68783674db23a6ed608",
+  "stages": [
+    {
+      "generation": 56,
+      "receipt": "GEN56-merge-receipt.json",
+      "sha256": "fe2b30881094c5eb0aeae3c716c40ee5bb6156b6c23fb0b9be0d666af5ffa3fe",
+      "after_word_sha256": "4cedbb7a011db5e47a22157764664a5daa6b0de46b910e3325d86fd238483b60"
+    },
+    {
+      "generation": 57,
+      "receipt": "GEN57-Q7M1-GEN56-V3-native-receipt.json",
+      "sha256": "9e90d33a93815bbff7dc153fdb055c89b3454d9558c1b574b8c1d51f3e8ae6a1",
+      "after_word_sha256": "9acecaa8eb7354bf489116ed8342d2a4626e6d702ce43a63105d359e7462e1a6"
+    },
+    {
+      "generation": 58,
+      "receipt": "GEN58-Q6-L-LOCAL-V4-native-receipt-GEN57.json",
+      "sha256": "b112e6fe61bb708b7139e4fd19471a9a9bdb744411bda8d187522a5af043d6c3",
+      "after_word_sha256": "ab6be3b510a35903ffb338d07ce348815311a3f3343339fff29cb7123881321b"
+    },
+    {
+      "generation": 59,
+      "receipt": "GEN59-M6-native-receipt-v6.json",
+      "sha256": "794f23e1904a6b8521fa9a53f7fe8f545295e368208dd067c9f8fd6f36e607dd",
+      "after_word_sha256": "017da7438addcf68dbf2e555d9c2d53007c534c88c5b327d366d7b6961c180aa"
+    },
+    {
+      "generation": 59,
+      "receipt": "GEN59-Q6-III-LOCAL-V1-native-receipt-GEN58.json",
+      "sha256": "2355956f0c4b7fc35400c4fbb6e563e72a1d09ddb01a6cff0f60c6f60007d813",
+      "after_word_sha256": "4af396e5b2b1300e86cfa36479dae223e4786fd39c2fd255537c1f0f01a9a8f1"
+    },
+    {
+      "generation": 60,
+      "receipt": "GEN60-Q6-K-LOCAL-V6-native-receipt-GEN59.json",
+      "sha256": "7cae3775b50a54173beb429a6b9c74bd3c0b49276e4ab9295b56d4c2d60d52fd",
+      "after_word_sha256": "2db60604bea6a294880c5e629e79b8baee3e9e70e64ef97c86a4f56a672aa473"
+    },
+    {
+      "generation": 61,
+      "receipt": "GEN61-Q6-II-END-LOCAL-V1-native-receipt-GEN60.json",
+      "sha256": "a35eb1583ec9cb3e055a32d358d18f51362cebdb7533ba356562d8f22db4f52b",
+      "after_word_sha256": "5fe1b64c02f4d625186bd01d0a3c447e805f891624528a7fd8c8f8ba3239fde6"
+    },
+    {
+      "generation": 62,
+      "receipt": "GEN62-Q6-IV-LOCAL-V2-native-receipt-GEN61.json",
+      "sha256": "981d4b69c227c001797a4761c772f2c9223511122e001112e5b9ffd7d225b5ce",
+      "after_word_sha256": "ee1cc55b8b5670605df995fd82c193c784ceeddf8977cf160d0d482da05c27e4"
+    },
+    {
+      "generation": 63,
+      "receipt": "GEN63-Q6-APP-CD-LOCAL-V1-native-receipt-GEN62.json",
+      "sha256": "2ed18d4492913489c55bfe7d61f433504ae12fb4b349aedd4030dd3820093daa",
+      "after_word_sha256": "35edecb6420a0e222586ea9ccd355a0f728f217774ac2a8da0041c13521939a6"
+    },
+    {
+      "generation": 64,
+      "receipt": "GEN64-Q6-DOWNSTREAM-LOCAL-V5-native-receipt-GEN63.json",
+      "sha256": "a8e90a4b125c27879e7ffddce763eb7abc50f560c627dcd3d4f7449d454245b1",
+      "after_word_sha256": "eb4c7af743797773b18663a38668cd519ff2ab50d47c3b7eeba6e0d2b078f3d6"
+    },
+    {
+      "generation": 65,
+      "receipt": "GEN65-Q6-APP-AF-PASS-native-receipt-GEN64.json",
+      "sha256": "ae98bae710d8c13a1a78a6ad898c1d2ab8a99c94cceca74cdd5c4ff25baf9a74",
+      "after_word_sha256": "8566dcf0138500ba42c3aa3bedb1faaaa5835b649ce2e7ab4b8fd6a1a9b08994"
+    },
+    {
+      "generation": 66,
+      "receipt": "GEN66-Q6-APP-8-PASS-native-receipt-GEN65.json",
+      "sha256": "2dff2a6526b6c88a62418b88878a0fe524c03fa1124d8ab5cb3684ec0386dbb4",
+      "after_word_sha256": "986b6a6ae773aca981f9660482239395c7dbd845d9cc893777f20c9296f1a5b7"
+    },
+    {
+      "generation": 67,
+      "receipt": "GEN67-Q6-STYLE-NOTICES6-PASS-native-receipt-GEN66.json",
+      "sha256": "6671a41f95772d060a56d0c54b79f3c5725569e2e0ee731cf462119b79ad81c9",
+      "after_word_sha256": "1bc90f686324a21c5ff21c9c052a88e866665daeff47605775d82ce411c818ae"
+    },
+    {
+      "generation": 68,
+      "receipt": "GEN68-Q6-STYLE-ADHOC11-PASS-native-receipt-GEN67.json",
+      "sha256": "15c2da475d829184b58b4ec09e9b7f82cb2bd93840c7c715fdf1f2abae01b26b",
+      "after_word_sha256": "26133461365bf15df7aa78c13fa064415f21073ba79b74f0360811164be0be07"
+    },
+    {
+      "generation": 69,
+      "receipt": "GEN69-Q6-ADHOC-ACTUALTEST11-native-receipt-GEN68.json",
+      "sha256": "b451621749d65482ce009983ea5e62a9ee3f49da55798d8bcd34146f7799e0c1",
+      "after_word_sha256": "192caf8ccbd76e39b814a046207bda2c1b127c2012e9e4d4e52320cafa7c0f7d"
+    },
+    {
+      "generation": 70,
+      "receipt": "GEN70-Q6-SECTION-I-NINE-native-receipt-GEN69.json",
+      "sha256": "12e1243f8c78a70352c4d656967b0e64ee41ed10cd4154b6fb6981891c04c8d9",
+      "after_word_sha256": "e82f7a2fb8894c856fa8a08bdabffdc6429162f70077d8be96494ccc528dfdca"
+    },
+    {
+      "generation": 71,
+      "receipt": "GEN71-Q7M9-V3-GEN70-native-receipt.json",
+      "sha256": "8c11308ea7d5610ea26add18e6bbcd4904141349bee9a51141b3b03327be0c5b",
+      "after_word_sha256": "a3dfff54d4931caa577f6f9a3dc271548292b02a9616907f9482a0c717bf122f"
+    },
+    {
+      "generation": 72,
+      "receipt": "GEN72-GEN71-M10M11-native-receipt.json",
+      "sha256": "167ee9c4789be84b8cae59fd30a4c0d0a3d5faa8c97c82331479387b584618a0",
+      "after_word_sha256": "62bb4833e76cd837ef1b9bf625301d89d47855f09b6f81763e1a922de286e1b0"
+    },
+    {
+      "generation": 73,
+      "receipt": "GEN73-native-receipt.json",
+      "sha256": "a0fd4c232fd32c8e8b5c8e8aef5686d1c907eb022eda025a8ecb39b1f4201f19",
+      "after_word_sha256": "6f2d9701dc2fcfdfeb61d0c3cf67570f47f393275b4e3fb2fc7e5202a41d81d4"
+    }
+  ],
+  "final_GEN62_sha256": "ee1cc55b8b5670605df995fd82c193c784ceeddf8977cf160d0d482da05c27e4",
+  "final_GEN63_sha256": "35edecb6420a0e222586ea9ccd355a0f728f217774ac2a8da0041c13521939a6",
+  "final_GEN64_sha256": "eb4c7af743797773b18663a38668cd519ff2ab50d47c3b7eeba6e0d2b078f3d6",
+  "final_GEN65_sha256": "8566dcf0138500ba42c3aa3bedb1faaaa5835b649ce2e7ab4b8fd6a1a9b08994",
+  "final_GEN66_sha256": "986b6a6ae773aca981f9660482239395c7dbd845d9cc893777f20c9296f1a5b7",
+  "final_GEN67_sha256": "1bc90f686324a21c5ff21c9c052a88e866665daeff47605775d82ce411c818ae",
+  "final_GEN68_sha256": "26133461365bf15df7aa78c13fa064415f21073ba79b74f0360811164be0be07",
+  "final_GEN69_sha256": "192caf8ccbd76e39b814a046207bda2c1b127c2012e9e4d4e52320cafa7c0f7d",
+  "final_GEN70_sha256": "e82f7a2fb8894c856fa8a08bdabffdc6429162f70077d8be96494ccc528dfdca",
+  "final_GEN71_sha256": "a3dfff54d4931caa577f6f9a3dc271548292b02a9616907f9482a0c717bf122f",
+  "final_GEN72_sha256": "62bb4833e76cd837ef1b9bf625301d89d47855f09b6f81763e1a922de286e1b0",
+  "final_GEN73_sha256": "6f2d9701dc2fcfdfeb61d0c3cf67570f47f393275b4e3fb2fc7e5202a41d81d4"
+}
