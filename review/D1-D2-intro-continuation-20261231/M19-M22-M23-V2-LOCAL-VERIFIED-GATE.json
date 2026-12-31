@@ -1,0 +1,224 @@
+{
+  "status": "SEALED exact local native readback+model hash+visual gate for three cold approved M19/M22/M23 V2 only, no global canonical write.",
+  "word_sha256": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+  "base_word_sha256": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+  "native_inverse_exact": true,
+  "other_parts_byte_equal": true,
+  "exact_verified_scope_source_context_rows": 152,
+  "prior_model_final_digests": 64,
+  "title_and_terminal_digest": [
+    {
+      "k": "M19",
+      "anchor": "7A77031E",
+      "sha256": "0b1877b3630c74977f938e27ce67cb47e96a9f02c94a68a42e1b42741662e214"
+    },
+    {
+      "k": "M19",
+      "anchor": "7A770327",
+      "sha256": "ae37bcf5c71cb6d7e268f7feaf4252707f661c3a8453feb6a5e4d18c36996e1a"
+    },
+    {
+      "k": "M19",
+      "anchor": "7A770328",
+      "sha256": "8b95c0d1576ea2cceaa1cd9838bd87483c4805bdf1507df473c145493946bf7a"
+    },
+    {
+      "k": "M22",
+      "anchor": "7A770344",
+      "sha256": "5f51616994349db075cb7373ee15e2faa446466d301877bc94cca87d03a7006b"
+    },
+    {
+      "k": "M22",
+      "anchor": "7A77034E",
+      "sha256": "a153986132dda888c90dd7bee09471bb3f01f784d72f29b1e39be865fcbda99b"
+    },
+    {
+      "k": "M22",
+      "anchor": "7A77038A",
+      "sha256": "73617c0a8a204818bff97ba0b1a78ed19411bec532121d68c2188f8bc03acebb"
+    },
+    {
+      "k": "M22",
+      "anchor": "7A77038C",
+      "sha256": "09856d612b6f33c4c6b9c032e6a6d557a0ced45c822279951411e47b194a6fa3"
+    },
+    {
+      "k": "M23",
+      "anchor": "7A770352",
+      "sha256": "65445f8294c852921d841d67e98f83a476c8ae7d857e62d74a224e9016d80bdb"
+    },
+    {
+      "k": "M23",
+      "anchor": "7A77035B",
+      "sha256": "74aa4ed70705b283cdd323c74ad774b6434d3b145eba59948a6a0082a58d8faa"
+    },
+    {
+      "k": "M23",
+      "anchor": "7A77035D",
+      "sha256": "15363eada8d06a5fc3c546d82fa6ea13c719c714c06ef27634c5f19b0582ab2b"
+    }
+  ],
+  "ops": 29,
+  "visual_renders": [
+    {
+      "scope": "M19-V2",
+      "version": "before",
+      "pages": 2,
+      "pdf_sha": "b45a0edf956d4765701a8897162ccf14c2413dbec006674aaac6c7d44fa92d3d",
+      "source_sha": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+      "visual_receipt": "visual-M19-V2-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M19-V2-before/page-1.png",
+          "sha256": "b93d8d0f36438314b4862967a02b895f5d2f86c826d8f86e2d1e4733fedd058d",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M19-V2-before/page-2.png",
+          "sha256": "e829a7d40fc45f9049034b6097bb30adb6c525cd89c0bb814884a2f65b60e269",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M19-V2",
+      "version": "after",
+      "pages": 2,
+      "pdf_sha": "2790145a4f06ad2326d026978f2c1f70b6a3ffd6cfe42a330aa23859d6adb653",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M19-V2-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M19-V2-after/page-1.png",
+          "sha256": "f03de696eeda7b63a5e2905f76b3a24a8ed6574b1d84c64dd48f2eedcf02f213",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M19-V2-after/page-2.png",
+          "sha256": "986ad30caf86d9051de6d75dd056031caf7306b4de8caed2d2d49fef751c1300",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M22-V2",
+      "version": "before",
+      "pages": 2,
+      "pdf_sha": "009138b640539084c9332fc14a0bc261b5a2e84eaac2671039afd67bac3982c6",
+      "source_sha": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+      "visual_receipt": "visual-M22-V2-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M22-V2-before/page-1.png",
+          "sha256": "5e171a3a4b88478f74419c707df393b8a6daa32b55e78d44fb89d2330c76159c",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M22-V2-before/page-2.png",
+          "sha256": "2aeed49771d8f3e0c9455f33ab1ea4fd33950d5157240cdd4b1c7d4baccd05fe",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M22-V2",
+      "version": "after",
+      "pages": 2,
+      "pdf_sha": "edf11ebe2efa8f78c0568200a0868d243a81127ddb48297f179ee88f37434237",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M22-V2-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M22-V2-after/page-1.png",
+          "sha256": "b540f4ae8e958a4e3ecdfeaa19b09dd33a2d6c2a730e80d96e240e8058c02126",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M22-V2-after/page-2.png",
+          "sha256": "ab2bd0277ea061c5926371d6c226e7e1487732a907832a554e40374c11343b3b",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M22-V2-appendix",
+      "version": "before",
+      "pages": 1,
+      "pdf_sha": "4a75ac94764dcb63e38584344498a9d0db9625e4ad0a7f544d074027e421a456",
+      "source_sha": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+      "visual_receipt": "visual-M22-V2-appendix-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M22-V2-appendix-before/page-1.png",
+          "sha256": "b8573ef7ba4204f1bc585bb01087583a2f012439d62134111de8009e526ec6f9",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M22-V2-appendix",
+      "version": "after",
+      "pages": 1,
+      "pdf_sha": "6a21174dbe41aa1c7d78bcf8873b5511f00c004ad0a12ade0e38bb24dae482c1",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M22-V2-appendix-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M22-V2-appendix-after/page-1.png",
+          "sha256": "88a5e730d83e4786c31f9806dd79d7f2b04ebf770021ab4e6ca0c9f4ab12e618",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M23-V2",
+      "version": "before",
+      "pages": 2,
+      "pdf_sha": "96a538d5331a2642999f5b186f4d10bfc45221736df04468edc800ade21405fd",
+      "source_sha": "76ace801c8a61a46920b26d16281dce9d0db0b9a9d42584b79a2b40dd4763e7c",
+      "visual_receipt": "visual-M23-V2-before/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M23-V2-before/page-1.png",
+          "sha256": "c9c4c704911af54ecfb16076c10fd557084d2a6b429061a796348e7efa26b899",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M23-V2-before/page-2.png",
+          "sha256": "484727b0008aca93da0d2bcaef36d26b67d11d7a7ad3b5717cee466d6dc889b7",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    },
+    {
+      "scope": "M23-V2",
+      "version": "after",
+      "pages": 2,
+      "pdf_sha": "3317d1f787a92c9343e8f1bb0234109f3fc4321870e0abd6a9d5da732960b2a0",
+      "source_sha": "3535ee33418e94b21a80eb73bd817edb6b2b79bfbbc96516312d6999a2223ca8",
+      "visual_receipt": "visual-M23-V2-after/visual-receipt.json",
+      "images": [
+        {
+          "file": "visual-M23-V2-after/page-1.png",
+          "sha256": "11699d891b3300b3f849117d94ff6811500cb9adbd818ccd8ac683edce07b3fa",
+          "visually_inspected": true
+        },
+        {
+          "file": "visual-M23-V2-after/page-2.png",
+          "sha256": "9f816b4e04a30eb2e0dba68d7ed914716c2f2d37d1c8cd9dd2561add32a604eb",
+          "visually_inspected": true
+        }
+      ],
+      "visual_result": "All page images inspected: proof rows and numbers intact, headings visible, headers consistent with projection, no clipping/overlap/empty pages; sparse second page is excerpt, not full-book pagination."
+    }
+  ],
+  "visual_page_count_before": 7,
+  "visual_page_count_after": 7
+}
