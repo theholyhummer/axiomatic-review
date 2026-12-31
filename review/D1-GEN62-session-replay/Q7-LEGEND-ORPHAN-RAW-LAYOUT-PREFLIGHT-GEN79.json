@@ -1,0 +1,42 @@
+{
+  "status": "NONCANONICAL raw layout candidate; not rendered, visual HOLD",
+  "native_base_sha256": "2c2a7018059e28a8d893bf2b0106cf597b9e211fb0d5927a2129194374464284",
+  "document_xml_before_sha256": "1aff0bcbaf03c50480f1cc19007f5eaf21123d8f881aafa288fccdc26b7b369a",
+  "document_xml_after_sha256": "2f621783c4b3387679993ca31ef351cca1748ba504b69640b74bcf0e1187189a",
+  "exact_inverse_sha256": "1aff0bcbaf03c50480f1cc19007f5eaf21123d8f881aafa288fccdc26b7b369a",
+  "all_paragraph_text_id_pairs": 58026,
+  "all_table_shapes": 2749,
+  "legend_rows": 5,
+  "legend_cols": 2,
+  "legend_row_bytes_survive": true,
+  "operations": [
+    {
+      "anchor": "legend-after-7AF70032",
+      "raw_before_sha256": "ba6920c9db38788b62e2023304eec686a7c56c5bb6cbb33b91ff61af147b226d",
+      "raw_after_sha256": "8f93ee7d7f968c4be2076f03086a864e0ec682cdd7a8668c471b8dd2f1a7ea64",
+      "before_xml": "<w:tblpPr w:leftFromText=\"111\" w:rightFromText=\"133\" w:topFromText=\"60\" w:bottomFromText=\"60\" w:vertAnchor=\"text\" w:horzAnchor=\"margin\" w:tblpXSpec=\"left\" w:tblpY=\"0\"/><w:tblOverlap w:val=\"never\"/>",
+      "after_xml": "",
+      "raw_before_size": 10401,
+      "raw_after_size": 10204
+    },
+    {
+      "anchor": "7A77032A",
+      "raw_before_sha256": "34234c5a4b79457e701160619db6a480fdd4d62a4c9270d64b0f954d710f99d5",
+      "raw_after_sha256": "9096aa66e3d0cc5ad3d24c09a2326f8b53825849a46bcb7b9adec39eb3b8af16",
+      "before_xml": "<w:pPr>",
+      "after_xml": "<w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/>",
+      "raw_before_size": 973,
+      "raw_after_size": 1020
+    },
+    {
+      "anchor": "7A770352",
+      "raw_before_sha256": "6823f75a3b9cf35b75def250857cac6b602fcdb357542fdcd6723b876a312214",
+      "raw_after_sha256": "b632e4e97aa39a422dd00dd6f588fb30fbc209cdd780ebf7f038a78818eff32e",
+      "before_xml": "<w:pPr>",
+      "after_xml": "<w:pPr><w:keepNext w:val=\"1\"/><w:keepLines w:val=\"1\"/>",
+      "raw_before_size": 1111,
+      "raw_after_size": 1158
+    }
+  ],
+  "application_note": "Rebase on actual final proof candidate; exact raw target guard must match. Apply legend alone first and inspect, plus 2 title guards if needed. No other stylesheet, proof text or dimensions changed. Full render and changed pages inspection required. Root alone materializes/installs."
+}
