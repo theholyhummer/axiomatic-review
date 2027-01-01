@@ -1,0 +1,26 @@
+{
+  "date": "2027-01-02T01:42:24+02:00",
+  "accepted_whole": [
+    3,
+    4
+  ],
+  "accepted_preludes": [
+    3,
+    4,
+    6
+  ],
+  "new": "W4 whole 10/2 and 110 steps/28 objections; W4 prelude 1294 and W3 prelude720; prior W6 prelude only",
+  "word_sha256": "b2b861fb09a0ace6f16f54a8ec4eeeb0982141d733080f718cb04ef515445f3b",
+  "zip_sha256": "1710b74a843c0328c79288af1df41a5aa3e3a7eef98668d3f86bd7a587dcdbd4",
+  "bytes": 80589698,
+  "manifest_entries": 1018,
+  "library_package_id": "libfile_fde3_f-3c8494e1dc848191a74abac09ea0f140_0786392f8f588191b141e57c856873e1",
+  "library_word_id": "libfile_fde3_f-a11380a7fc9c819191a7a16f8e8fa44e_0786392f8f588191b141e57c856873e1",
+  "file_id": "file_000000002edc92108493c4750baf265e",
+  "word_file_id": "file_0000000007b891f4a047f9b0ddea1c62",
+  "readback_exact": true,
+  "gate_sha256": "74c9507d3401923a31c239f75aeaf360efb3539b20571e165971ed6307ba0db7",
+  "W4_critic": "2dd9124aafa6bd9165f7ec42fd99f2634b7a48dcc54730635a19a2befd6beab6",
+  "delivery_message": "Sentinel_402371a344608191a73ff32ec7057902",
+  "D2_merge": "Apply earlier accepted W03/006 prelude only if not already, then ACCEPTED-W03-W04/OPS.json and NOTES.json. Never overwrite D2 Word, exact target and prior locks, no main changes."
+}
