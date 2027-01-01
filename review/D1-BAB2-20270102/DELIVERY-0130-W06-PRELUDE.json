@@ -1,0 +1,24 @@
+{
+  "date": "2027-01-02T01:30:15+02:00",
+  "scope": "W3 whole accepted earlier plus W6 prelude alone newly accepted",
+  "whole_accepted": [
+    3
+  ],
+  "preludes_accepted": [
+    6
+  ],
+  "w6_core": "HOLD; no claim whole closure",
+  "word_sha256": "357ca422980e43e66c68458cfcef586640cd16e479297ebd960a9649a732d764",
+  "zip_sha256": "33927f8daf0e96e85048faaeb84fb7cb63f3cd1ba78242bfa1daf1543136bc76",
+  "zip_bytes": 76226510,
+  "manifest_entries": 812,
+  "package_library_id": "libfile_fde3_f-cf971a2a53908191b3849302eadc4444_0786392f8f588191b141e57c856873e1",
+  "reference_library_id": "libfile_fde3_f-5faee00b58b881919186b7d58ba0434a_0786392f8f588191b141e57c856873e1",
+  "package_file_id": "file_0000000038849210b457badf0d923129",
+  "reference_file_id": "file_00000000b7e891f4b5408427696f94bd",
+  "readback_verified": true,
+  "critic": "783887ad983e305ada91d30a13fcc5174c4472e18358c4a942edc0647d92c76e",
+  "gate": "1718bc372feba96e6658acec26160e6526e719751e628f918ccc3e479c66870a",
+  "user_message": "Sentinel_9e52c349decc8191b1edca6b47a11e24",
+  "merge": "Apply ACCEPTED-W03 if not already applied, then ACCEPTED-W06-PRELUDE only via isolated_merge_v2.py and add_native_footnotes.py with exact original and previous dependencies; never replace D2's Word."
+}
