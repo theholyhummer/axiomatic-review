@@ -1,0 +1,44 @@
+{
+  "subject": "Bab2 W3 complete; D1 isolated reference only, NOT D2 replacement",
+  "blind_packet_sha256": "643058f1a560f010dee4c38893e82b4fa520bca1fff2fe827f12e0775d721ef5",
+  "independent_review": {
+    "difficulty_of_rebuttal": 10,
+    "AI_like_style_impression": 2,
+    "whole": "PASS",
+    "native_original_rows": 271,
+    "original_objections": 33,
+    "cross_system_objections": 2,
+    "closure_proof_steps": 8,
+    "earlier_source_locks": 55,
+    "Lean_4_19_trust0_axiomfree": 18,
+    "report_sha256": "82cb9a183d8a3111e398fbd03c67b5bbb5e5bbe34728fc991f282c04db08ef76"
+  },
+  "source_word_sha256": "20caf977d71e7a53df2bf20810e54aa52415d64e1acfe621f43da54b1cbfa044",
+  "accepted_reference_word_sha256": "39962a03f434199d519b06b5e849e3eb2e748ab7be7683ce2043988f079040da",
+  "native_text_ops": 107,
+  "native_insertions": 27,
+  "keepNext_only": 19,
+  "raw_inverse_exact": true,
+  "all_other_zip_parts_identical": true,
+  "layout_preserves_all_text": true,
+  "layout_checked": {
+    "before_scope_pages": 9,
+    "after_scope_pages": 12,
+    "visual_montage_checked": true,
+    "orphan_heading_repairs_verified": true
+  },
+  "actual_word_models": {
+    "actual_word_sha256": "a3cc09b4af9075a5ffa66b074950c3dbb5ffc75b8b4b564e5e2d62b03d6cdff6",
+    "actual_model_input_sha256": "d105c1a3a87a36cb1c4b2ed084f10a758d9fef6f5de99fa9280a572d6fa899da",
+    "actual_model_output_sha256": "f20db1f1bb71336d4fb476ef96511555d77a0e6d4ecd85629e79e98c5dacba04",
+    "previous_candidate_model_output_sha256": "b37214cc5730cad785c112e54247ef2b72a3b69c76222c3a5f3b621dd6acea81",
+    "exact_all_text_token_window_records": 536,
+    "windows": 539,
+    "score_bitwise_differences_records": 150,
+    "max_numeric_score_delta": 5.7220458984375e-06,
+    "qualification": "actual final Word full pinned run is authoritative; score bitwise replay differed on mixed-thread candidate delta runs by at most 5.73e-6. All text SHA, token counts, and character windows exact; no truncation. Not a claim of authorship."
+  },
+  "layout_final_exact_model_text_and_context_verified": true,
+  "prior_source_rebase_required_if_changed": true,
+  "D2_original_scope_untouched": true
+}
