@@ -1,0 +1,31 @@
+command: Lean 4.19.0 --trust=0 --stdin < Q27.lean
+exit_code: 0
+<stdin>:18:59: warning: unused variable `m`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:18:75: warning: unused variable `a`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:18:30: warning: Local variable 'a' resembles constructor 'Q27.Subject.a' - write '.a' (with a dot) or 'Q27.Subject.a' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+<stdin>:18:32: warning: Local variable 'm' resembles constructor 'Q27.Subject.m' - write '.m' (with a dot) or 'Q27.Subject.m' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+<stdin>:18:57: warning: Local variable 'a' resembles constructor 'Q27.Subject.a' - write '.a' (with a dot) or 'Q27.Subject.a' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+<stdin>:18:59: warning: Local variable 'm' resembles constructor 'Q27.Subject.m' - write '.m' (with a dot) or 'Q27.Subject.m' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+<stdin>:18:75: warning: Local variable 'a' resembles constructor 'Q27.Subject.a' - write '.a' (with a dot) or 'Q27.Subject.a' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+<stdin>:18:77: warning: Local variable 'm' resembles constructor 'Q27.Subject.m' - write '.m' (with a dot) or 'Q27.Subject.m' to use the constructor.
+note: this linter can be disabled with `set_option linter.constructorNameAsVariable false`
+'Q27.steps1_14' does not depend on any axioms
+'Q27.objA' does not depend on any axioms
+'Q27.objB' does not depend on any axioms
+'Q27.objC' does not depend on any axioms
+'Q27.objD' does not depend on any axioms
+'Q27.objE' does not depend on any axioms
+'Q27.objF' does not depend on any axioms
+'Q27.objG' does not depend on any axioms
+'Q27.objH' does not depend on any axioms
+'Q27.objT' does not depend on any axioms
+'Q27.objY' does not depend on any axioms
+'Q27.objK' does not depend on any axioms
+'Q27.objL' does not depend on any axioms
