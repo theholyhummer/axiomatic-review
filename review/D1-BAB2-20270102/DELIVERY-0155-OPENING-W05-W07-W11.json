@@ -1,0 +1,38 @@
+{
+  "scope": "D1 Bab2 isolated only, no replacement of D2 latest",
+  "base_word_sha256": "20caf977d71e7a53df2bf20810e54aa52415d64e1acfe621f43da54b1cbfa044",
+  "working_word": "bab2/delivery/الوصل والفصل - مرجع دوت 1 - افتتاح الباب الثاني وتمهيدات 5 و7 و11 - لا يستبدل دوت 2.docx",
+  "working_word_sha256": "cdb75c1d8d84946ab7696c43cddd6775bc79526ef383ff948151bb82fd823da1",
+  "accepted_whole": [
+    3,
+    4
+  ],
+  "accepted_preludes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    11
+  ],
+  "accepted_opening": true,
+  "accepted_opening_signals": 7,
+  "library_package_id": "libfile_fde3_f-4f0563eb618c81918281ffe8aa4115ca_0786392f8f588191b141e57c856873e1",
+  "delivery_word_id": "libfile_fde3_f-6434bd4894b8819185d1ba77d6bff4ca_0786392f8f588191b141e57c856873e1",
+  "readback_exact": true,
+  "delivered": "Sentinel_4927b7e4106c819195507eae4cba38ac",
+  "delivery_package_sha256": "abc063bb99e161f7c075df4a44a48e5d7cfb4d2533d6058eafef677e6deccff7",
+  "previous_delivered_package_sha256": "1710b74a843c0328c79288af1df41a5aa3e3a7eef98668d3f86bd7a587dcdbd4",
+  "opening_gate": "f451e8388b117a05887b59c3171c9d776a4d6f40e5b7b16ea8705007d6876edc",
+  "next": "W10 V3 prelude independent PASS pending native; Section1/W0/W1/W2 final critics pending; W05,06,07,11 proofs HOLD; W08/09 active. D2 apply exact patches on latest own file, not replace Word.",
+  "scope_patch_order": [
+    "ACCEPTED-OPENING-W05-W07-W11/OPS.json",
+    "ACCEPTED-OPENING-W05-W07-W11/NOTES.json",
+    "ACCEPTED-OPENING-W05-W07-W11/EVIDENCE/prelude-w05-v4/W05-PRELUDE-V4-EXACT.json",
+    "ACCEPTED-OPENING-W05-W07-W11/W05-NOTES.json",
+    "ACCEPTED-OPENING-W05-W07-W11/W07-KEEP-NEXT.json"
+  ],
+  "native_changed_paragraphs": 34,
+  "native_model_records": 68,
+  "manifest_entries": 1199
+}
