@@ -1,0 +1,40 @@
+{
+  "operation": "actual completed in one open fd; read before and after; fsync; same inode/device, prefix/suffix immutable; no manuscript edits",
+  "slot": "W03-APPENDIX-WITNESS-01",
+  "before": "في هذا الموضع عبارة أولى مثبتة عند ابتداء سجل مقابلة الواقعة",
+  "after": "هذه العبارة مثبتة في الموضع المعين من سجل مقابلة الواقعة",
+  "prefix": "سجل واقعة التدوين المستقلة في تحقيق الوصل ٣\nمعرف الموضع: W03-APPENDIX-WITNESS-01\nالنص المتعلق بالحكم على حصوله:\n",
+  "suffix": "\nنهاية الموضع المحدد\n",
+  "before_sha256": "e20669107c33ee28883faedf89249d18533be7837ebf3491361d96ac85dcf541",
+  "after_sha256": "6740ddfb7a7389240ee8fb0227f35efeb6e985c45c63084025a17a7dca8548b0",
+  "same_inode": true,
+  "same_device": true,
+  "strict_monotonic_order": true,
+  "before_read_ns": 2140266958365,
+  "after_read_ns": 2140272166550,
+  "before_exact_readback": true,
+  "after_exact_readback": true,
+  "before_different_after": true,
+  "record_path": "ACTUAL-WITNESS-RECORD.txt",
+  "semantic_assertion": "The after report claims that this very sentence is present in the specified slot. The after readback verifies its inscription; no proposition about author psychology or original Q5 truth is assumed.",
+  "original_witness_checks": {
+    "exact_pair": [
+      {
+        "file_sha256": "ae74ac0bd9c788af305b35af900082293832f4d153bab5e2d5c61566ffe92d07",
+        "anchor": "2615DAB4",
+        "text": "١٠ الفصل في تحقق إدراك فرق معين بين المأخوذين في المقارنة أو انتفائه (حصر، م٢). ويحفظ متعلق التمييز المعطى في ٩ من جهته في شقي الفصل.",
+        "xmlsha": "64cb944eb84a6f19e673e1560d19dbfc904d6d446057830be6f1cd3689758909"
+      },
+      {
+        "file_sha256": "20caf977d71e7a53df2bf20810e54aa52415d64e1acfe621f43da54b1cbfa044",
+        "anchor": "2615DAB4",
+        "text": "١٠ قد حصل من فرض ٩ شاهد إدراك الفرق بين المأخوذين بحسب ت١ و٤. فندخل من هذا الشاهد الفصل: الفرق مدرك في المقارنة أو منتف منها (م٢، الإدخال من طرف الثبوت).",
+        "xmlsha": "8aff1d85b8fb9adde07f1e72e5b625cc4324e12756ea44f8b14d2f4e9782d4c8"
+      }
+    ],
+    "same_anchor_unique": true,
+    "actual_receipt_sha256": "52ce46f46dedb5da8467e25b32813040e7f04761714c4c3d62a212c522efe760",
+    "gate_sha256": "cd570e7b56d3d6100606f23e590729deed5f4fc5887758fb87f4572919ba96b1",
+    "note": "exact archive identity and before/after contents independently verified; historical provenance comes from actual original operation and retained gate, not hash alone; fresh witness directly performed here."
+  }
+}
