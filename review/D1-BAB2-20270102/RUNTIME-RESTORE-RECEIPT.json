@@ -1,0 +1,109 @@
+{
+  "pinned_manifest": [
+    {
+      "name": "farras",
+      "repo": "Rashidbm/farras-xlmr-arabic-ai-detector",
+      "revision": "6d42980a1da9d879b195d35e55d44e671404176b",
+      "sha256": "288da0366ba34462ab1cf0cbbfc9b2ebf628edb0768de6f5e189771c831d8c2b"
+    },
+    {
+      "name": "arabert",
+      "repo": "nawaf11570/arabic-ai-arabert",
+      "revision": "c6378eec16e00ff496765a08edeed27e0f030aab",
+      "sha256": "09b9c696070c49b0ee6364228d26f3d81aa5481a0bb1754f1710d541200f94a8"
+    }
+  ],
+  "model_weight_hashes_verified": true,
+  "calibration_exact_records": [
+    {
+      "model": "farras",
+      "anchor": "3C7138D5",
+      "version": "final_second",
+      "sha256": "878791dc7115f2f81c8d79259dfdd13957891b2265c6879455cc43a1cfc4a66f",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "farras",
+      "anchor": "3C7138D5",
+      "version": "final_second_context",
+      "sha256": "1ca5e13cf1b3f1b95c6b2456dda25062392df63261590dba16702b90f2d323b6",
+      "windows": 2,
+      "exact": true
+    },
+    {
+      "model": "farras",
+      "anchor": "38866AD6",
+      "version": "final_second",
+      "sha256": "01ad0b071251fb083c3a48bcbd008b047db9cf81114479d93b121896cb164bc4",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "farras",
+      "anchor": "38866AD6",
+      "version": "final_second_context",
+      "sha256": "6e5e7f67af69a0371ed2792eacf82b0dc6a2a72682176d386978578071361dfa",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "farras",
+      "anchor": "17BD741A",
+      "version": "final_second",
+      "sha256": "e7fd70d69b0a25e39e6035a043ce30a0dcf7963567ed9cc6c2130da3a5cf9b6b",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "arabert",
+      "anchor": "3C7138D5",
+      "version": "final_second",
+      "sha256": "878791dc7115f2f81c8d79259dfdd13957891b2265c6879455cc43a1cfc4a66f",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "arabert",
+      "anchor": "3C7138D5",
+      "version": "final_second_context",
+      "sha256": "1ca5e13cf1b3f1b95c6b2456dda25062392df63261590dba16702b90f2d323b6",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "arabert",
+      "anchor": "38866AD6",
+      "version": "final_second",
+      "sha256": "01ad0b071251fb083c3a48bcbd008b047db9cf81114479d93b121896cb164bc4",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "arabert",
+      "anchor": "38866AD6",
+      "version": "final_second_context",
+      "sha256": "6e5e7f67af69a0371ed2792eacf82b0dc6a2a72682176d386978578071361dfa",
+      "windows": 1,
+      "exact": true
+    },
+    {
+      "model": "arabert",
+      "anchor": "17BD741A",
+      "version": "final_second",
+      "sha256": "e7fd70d69b0a25e39e6035a043ce30a0dcf7963567ed9cc6c2130da3a5cf9b6b",
+      "windows": 1,
+      "exact": true
+    }
+  ],
+  "calibration_actual_sha256": "9609142ee10f5f3cf3a07d7ae6daad40abd343cecbd702720c9700db2661fd87",
+  "calibration_expected_sha256": "1cb2728b3776c45df39eafad95c142c6e055263db26255e211bb9fa30fd02e2e",
+  "runtime": {
+    "torch": "2.6.0+cpu",
+    "transformers": "4.49.0",
+    "tokenizers": "0.21.4",
+    "threads": 3,
+    "Lean": "4.19.0"
+  },
+  "qualification": "Historical calibration (not a new manuscript assessment); weights exact, token windows and scores exactly replayed on 10 records."
+}
