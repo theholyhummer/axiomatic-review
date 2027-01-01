@@ -1,0 +1,60 @@
+{
+  "status": "PASS adopt W4 whole proof+signals+appendix+prelude and W3 prelude (W3 proof already accepted); W6 prelude prior accepted",
+  "accepted_whole": [
+    3,
+    4
+  ],
+  "accepted_preludes": [
+    3,
+    4,
+    6
+  ],
+  "W4": {
+    "science": 10,
+    "ai_like": 2,
+    "original_title_terminal_unchanged": true,
+    "proof_steps": 110,
+    "objections": 28,
+    "appendix_insertions": 11,
+    "expanded_prelude_words": 1294,
+    "core_critic_sha": "2dd9124aafa6bd9165f7ec42fd99f2634b7a48dcc54730635a19a2befd6beab6",
+    "prelude_critic_sha": "e0c14c9539c264ecabe02a5c412a379d265c47e0968153a7c86dbdb5d51d946f",
+    "exact_core_candidate_sha": "5c71f0aea11a244f51a6ac1d08a1120c061196c49aa033682699265256fc6b5c",
+    "exact_prelude_candidate_sha": "eee75c6ae9baae4edb6de3d826c2a087d443109ee3ff6583ac76ac0a923b1db2"
+  },
+  "W3": {
+    "prelude_science": 10,
+    "prelude_ai_like": 2,
+    "prelude_words": 720,
+    "critic_sha": "d41c95ae139c1cffa977df5bbf34e8bedd8bd7b10b7ef33895d57b7350f7f006",
+    "prior_W3_proof_preserved": true
+  },
+  "merged_native_word_sha256": "b2b861fb09a0ace6f16f54a8ec4eeeb0982141d733080f718cb04ef515445f3b",
+  "merge_receipt_sha256": "a52c3cbcc7ffb09b619b51e71023627fe061fd54efa044a6e70999567b471420",
+  "native_footnote_receipt_sha256": "bf4a491015e10cd5f719915e37ca9649273b24158c151f5ce81735ae88e071f4",
+  "exact_final_models": "9bfa4283049f22cafb29eb09ec29e5f41f0e3faea4bf8785ff322133028d72c2",
+  "model_rows": 155,
+  "native_model_windows": 310,
+  "max_numeric_score_delta": 0,
+  "model_extra_already_critic_read_taxonomy": [
+    [
+      "farras",
+      "D1BC0400"
+    ],
+    [
+      "arabert",
+      "D1BC0400"
+    ]
+  ],
+  "original_footnotes_299_300_301_preserved": true,
+  "new_footnotes": 4,
+  "render_pages_only": {
+    "W3": 13,
+    "W4": 18
+  },
+  "render_scope_pdf_sha": {
+    "W3": "ef07d0c398b30414bea7c139d46c4be884bc31b06f40077ec234a862fe640ee6",
+    "W4": "4adfcc3a90f1ea1866bf8800aad1b791a88bff2590fb5aa92ffd5a94ba49b91b"
+  },
+  "visual": "All 31 pages inspected by montage, relevant title/prelude/source footnote pages and W4 appendix in full image. Native original proof/title/terminal unchanged except reviewed W4 operations; old W3 table structure preserved. Scoped page counts not full book."
+}
