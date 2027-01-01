@@ -9,7 +9,7 @@ from lxml import etree as E
 from xml.parsers import expat
 from xml.sax.saxutils import escape
 from difflib import SequenceMatcher
-import hashlib,json,zipfile,sys,re,html
+import hashlib,json,zipfile,sys,re,html,copy
 W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";I="http://schemas.microsoft.com/office/word/2010/wordml"
 NS={'w':W,'w14':I}; aid='{'+I+'}paraId'
 H=lambda v:hashlib.sha256(v if isinstance(v,bytes) else v.encode()).hexdigest()
@@ -72,7 +72,7 @@ def apply(doc,packet,out=None):
  doc=Path(doc);ops=json.loads(Path(packet).read_text());checks=[];conflicts=[]
  with zipfile.ZipFile(doc) as z:
   raw=z.read('word/document.xml');bounds=scan(raw);p,i,spans,protected,gettext=native(raw)
-  edits=[];seen=set()
+  edits=[];seen=set(); inserts={}; newids=set(); newtextids=set(); originaltextids=set(E.fromstring(raw).xpath('//w:p/@w14:textId',namespaces=NS))
   for op in ops['ops']:
    a=op['anchor']
    if a in seen:raise ValueError('duplicate op '+a)
@@ -88,27 +88,55 @@ def apply(doc,packet,out=None):
    new_raw=replace_text_only(old_raw,before,op['new'])
    edits.append((start,end,old_raw,new_raw,a))
    checks.append({'anchor':a,'index':k,'old_raw_sha256':H(old_raw),'new_raw_sha256':H(new_raw),'old_text_sha256':H(before),'new_text_sha256':H(op['new'])})
+  # Native insertions: clone only a simple paragraph in Bab2, never clone a field,
+  # drawing, bookmark, object, footnote, revision or hyperlink.
+  for ins in ops.get('insertions',[]):
+   a=ins['anchor']; ta=ins['template_anchor']; na=ins['new_anchor']; side=ins['side']
+   if a not in i or ta not in i or a not in bounds or ta not in bounds:conflicts.append([a,'missing insertion or template anchor']);continue
+   if na in i or na in newids or not re.fullmatch('[0-9A-F]{8}',na):conflicts.append([na,'new anchor collision']);continue
+   k=i[a];ti=i[ta]
+   if not any(lo<=k<hi for lo,hi in spans) or not any(lo<=ti<hi for lo,hi in spans) or a in protected or ta in protected:conflicts.append([a,'insertion outside Bab2 or frozen prelude']);continue
+   if p[k].getparent().tag!='{'+W+'}body' or p[ti].getparent().tag!='{'+W+'}body':conflicts.append([a,'insertion or template inside structure']);continue
+   if side not in ('before','after') or H(gettext(p[k]))!=ins['original_anchor_text_sha256']:conflicts.append([a,'insertion anchor changed or direction invalid']);continue
+   lt,rt=bounds[ta];tmpl=raw[lt:rt]
+   if re.search(rb'<w:(?:bookmark|fld|drawing|object|footnoteReference|endnoteReference|comment|hyperlink|ins\b|del\b|sdt|pict)',tmpl):conflicts.append([ta,'complex template']);continue
+   try:
+    new=replace_text_only(tmpl,gettext(p[ti]),ins['text'])
+    new,n=re.subn(rb'(w14:paraId=")[0-9A-Fa-f]{8}(")',lambda m:m[1]+na.encode()+m[2],new,count=1);assert n==1
+    tid=H('text-id:'+na)[:8].upper()
+    assert tid not in originaltextids and tid not in newtextids
+    new=re.sub(rb'(w14:textId=")[0-9A-Fa-f]{8}(")',lambda m:m[1]+tid.encode()+m[2],new,count=1)
+   except Exception as exc:conflicts.append([na,'template: '+str(exc)]);continue
+   point=bounds[a][0 if side=='before' else 1]
+   inserts.setdefault(point,[]).append((na,new,ins['text']))
+   newids.add(na);newtextids.add(tid)
   # Prior locks expected independently, even if contents on D2 changed unrelated to anchor.
   for x in ops.get('prior_locks',[]):
    a=x['anchor']
    if a not in i or H(gettext(p[i[a]]))!=x['text_sha256']:conflicts.append([a,'prior warrant changed or missing'])
-  receipt={'input_sha256':H(doc.read_bytes()),'ops_checked':len(checks),'conflicts':conflicts,'checks':checks,'output_written':False}
+  receipt={'input_sha256':H(doc.read_bytes()),'ops_checked':len(checks),'insertions_checked':len(newids),'conflicts':conflicts,'checks':checks,'output_written':False}
   if conflicts or out is None:return receipt
   out=Path(out);assert out.resolve()!=doc.resolve() and not out.exists()
   new_raw=raw
-  for l,r,old,new,a in sorted(edits,reverse=True):new_raw=new_raw[:l]+new+new_raw[r:]
+  all_edits=[(l,r,old,new,a) for l,r,old,new,a in edits]+[(point,point,b'',b''.join(n for _,n,_ in group),'insertions') for point,group in inserts.items()]
+  for l,r,old,new,a in sorted(all_edits,key=lambda e:(e[0],e[1]),reverse=True):new_raw=new_raw[:l]+new+new_raw[r:]
   # Exact inverse verifies all nonedited native bytes. The unchanged ZIP members are byte-exact when decompressed.
   nb=scan(new_raw);inv=new_raw
-  for _,_,old,new,a in sorted(edits,key=lambda x:nb[x[4]][0],reverse=True):
+  inverse_items=edits+[(0,0,b'',new,a) for group in inserts.values() for a,new,t in group]
+  for _,_,old,new,a in sorted(inverse_items,key=lambda x:nb[x[4]][0],reverse=True):
    l,r=nb[a];assert inv[l:r]==new;inv=inv[:l]+old+inv[r:]
   assert inv==raw
-  np,ni,_,_,nt=native(new_raw);assert len(np)==len(p)
+  np,ni,_,_,nt=native(new_raw);assert len(np)==len(p)+len(newids)
+  assert all(a in ni for a in newids)
+  for group in inserts.values():
+   for a,_,t in group:assert nt(np[ni[a]])==t
+  np=[pp for pp in np if pp.get(aid) not in newids]
   expected={x['anchor']:x['new'] for x in ops['ops']}
   for pp,qq in zip(p,np):
    a=pp.get(aid);assert a==qq.get(aid)
    assert nt(qq)==expected.get(a,gettext(pp))
   with zipfile.ZipFile(out,'w') as w:
-   for x in z.infolist():w.writestr(x,new_raw if x.filename=='word/document.xml' else z.read(x.filename))
+   for x in z.infolist():w.writestr(copy.copy(x),new_raw if x.filename=='word/document.xml' else z.read(x.filename))
   with zipfile.ZipFile(out) as zz:
    assert set(zz.namelist())==set(z.namelist())
    for n in z.namelist():
