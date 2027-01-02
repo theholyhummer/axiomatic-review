@@ -1,0 +1,62 @@
+{
+  "scope": "D1 Bab2 only, no D2 overwrite",
+  "delivered": "2027-01-02 04:19 Gaza",
+  "message": "Sentinel_92a6c6c9a8008191a444bc9e1a1278c9",
+  "package": {
+    "name": "الوصل والفصل - دوت 1 - الباب الثاني - اغلاق 33 وتمهيد 28 والقسم الثاني - 2027-01-02 0415.zip",
+    "sha256": "e497af561f5550c6d93264aaf3742bb850bc3c8f6a8351ad7283269cfc7fe02f",
+    "bytes": 178135746,
+    "entries": 3825,
+    "library_file_id": "libfile_fde3_f-4fd6633f3c788191af4eb2a76501dc21_0786392f8f588191b141e57c856873e1",
+    "backing_file": "file_0000000058e491f497a4c27587b6fded"
+  },
+  "reference": {
+    "sha256": "2e0c82f1dbf60032b0e519414dcd20fede2d9274a5a5eac3d0bc6e9d99c8db07",
+    "bytes": 37996804,
+    "library_file_id": "libfile_fde3_f-2f5b991ede108191b084b814e9b7d004_0786392f8f588191b141e57c856873e1",
+    "backing_file": "file_00000000f178921088e80fc60a5e714e"
+  },
+  "prior": "402e0251c0d958b0fe07ed47cb07f7ae737b973f9eb57de047b54e13fec3571a",
+  "native_gate": "a6334a9aae82e670c847d3394206285a934a92c68741bb9ce21831e21e285114",
+  "native_changes": {
+    "replacements": 82,
+    "additions": 27,
+    "notes": 10,
+    "actual_model_records": 384,
+    "exact_2_row_split": [
+      "569410E8",
+      "55D2F7C5"
+    ]
+  },
+  "whole_W33": {
+    "science": 10,
+    "difficulty": 10,
+    "AI_like": 2,
+    "proof_sha256": "6572a5bda1eab2d218c5e27aa2ebaaa18132d50f2a876933bf7ac8c55b5018db",
+    "signed": "b67d1ee950182cde88d28797c7ec5086e8d216b0f973975d17442b2606acc61b",
+    "objections": 28,
+    "terminal": 9,
+    "lean_no_axioms": "21+12"
+  },
+  "preludes": {
+    "W33": 2073,
+    "W28": 1842,
+    "SectionII": 1733
+  },
+  "whole_accepted": [
+    3,
+    4,
+    8,
+    9,
+    14,
+    18,
+    33
+  ],
+  "prelude_accepted": "W0–28, W33",
+  "apply": [
+    "ACCEPTED-W33-WHOLE-W28-SECTION2-PRELUDES/FINAL-OPS.json using TOOL/isolated_merge_w33_cells.py",
+    "FINAL-NOTES.json using TOOL/add_native_footnotes_precise.py",
+    "TOOL/layout_w33_row_split.py"
+  ],
+  "notes": "Do not repeat alternative W33/W28/Section2 packets, no PENDING replay, no replacing D2. Verified pinned Library readback."
+}
