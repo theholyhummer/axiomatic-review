@@ -1,0 +1,49 @@
+{
+  "scope": "D1 Bab2 only",
+  "delivered": "2027-01-02 04:39 Gaza",
+  "message": "Sentinel_eccbb61440348191ab5af6f57f77c527",
+  "package": {
+    "name": "الوصل والفصل - دوت 1 - الباب الثاني - تمهيدات 29 إلى 32 والقسم الثالث - 2027-01-02 0435.zip",
+    "sha256": "296386801ca882ad2525b519c2a6d46364597c1db4fb52234461459bebaf072f",
+    "bytes": 190772872,
+    "entries": 4218,
+    "library_file_id": "libfile_fde3_f-d710a9cc0ff08191b87ad153e3799e50_0786392f8f588191b141e57c856873e1",
+    "backing_file": "file_00000000cad492108865749b7be209db"
+  },
+  "reference": {
+    "sha256": "fcd02928a38c26cbe4781117beac3becd4c0036bb6401d1330353e65d33da4f4",
+    "bytes": 38021556,
+    "library_file_id": "libfile_fde3_f-e8fd7f42c4308191988c6453a4fe714e_0786392f8f588191b141e57c856873e1",
+    "backing_file": "file_000000001c8c921095f15967b28fd19f"
+  },
+  "prior": "e497af561f5550c6d93264aaf3742bb850bc3c8f6a8351ad7283269cfc7fe02f",
+  "native_gate": "a08c4a5b2ac63329986bf25a4cd17bd784dd9f5bb0526000239bb0a62bb7fe8e",
+  "native_changes": {
+    "replacements": 8,
+    "additions": 24,
+    "notes": 16,
+    "actual_model_records": 64
+  },
+  "preludes": {
+    "W29": 1815,
+    "W30": 1740,
+    "W31": 1722,
+    "W32": 1986,
+    "SectionIII": 1531
+  },
+  "whole_accepted": [
+    3,
+    4,
+    8,
+    9,
+    14,
+    18,
+    33
+  ],
+  "prelude_accepted": "W0–33; section I–III",
+  "apply": [
+    "ACCEPTED-W29-W32-SECTION3-PRELUDES/FINAL-OPS.json",
+    "FINAL-NOTES.json via TOOL/add_native_footnotes_w31_pair.py"
+  ],
+  "notes": "Only exact accepted patch, no duplicate alternative parts, no PENDING, no D2 replacement. Precise same paragraph two separate named W31 footnote locations checked. Verified pinned Library readback."
+}
