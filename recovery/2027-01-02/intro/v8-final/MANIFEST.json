@@ -1,0 +1,105 @@
+{
+  "exact_native_sha256": "28a5c3f9180b976c456f8c564231ce9a23a4b335b61fa59b633614ad1d85abfa",
+  "candidate_status": "frozen for cold critics, not adopted",
+  "files": [
+    {
+      "original": "v8-targeted.py",
+      "sha256": "8130525adc4b3047085c504052f3607b3616f6255eeb30f8d89bfbb7721dbc1f",
+      "parts": [
+        "v8-targeted.py.gz.b64.000"
+      ]
+    },
+    {
+      "original": "build-v8.py",
+      "sha256": "5548d36f0b83dcc5efa6148509666077092255a1c5693f4f97538ec2d6c2dd5d",
+      "parts": [
+        "build-v8.py.gz.b64.000"
+      ]
+    },
+    {
+      "original": "CHECKPOINT-V8-PATCH.json",
+      "sha256": "38f7c906d98b4437c9ead2c430b6990bd21759836f2207dc5323c63cdb12d426",
+      "parts": [
+        "CHECKPOINT-V8-PATCH.json.gz.b64.000",
+        "CHECKPOINT-V8-PATCH.json.gz.b64.001",
+        "CHECKPOINT-V8-PATCH.json.gz.b64.002",
+        "CHECKPOINT-V8-PATCH.json.gz.b64.003",
+        "CHECKPOINT-V8-PATCH.json.gz.b64.004",
+        "CHECKPOINT-V8-PATCH.json.gz.b64.005"
+      ]
+    },
+    {
+      "original": "CHECKPOINT-V8-FINAL-NOTES.json",
+      "sha256": "91eea12b7c6a2a44a8fccf2aeb088c16abf55fcf9120905b729bd6755619d259",
+      "parts": [
+        "CHECKPOINT-V8-FINAL-NOTES.json.gz.b64.000"
+      ]
+    },
+    {
+      "original": "V8-CRITICAL-PENDING.json",
+      "sha256": "16a38d1cc5eabafa692a2ed45ac9a3cd4929d600677170d0bfd76d4c266e2f52",
+      "parts": [
+        "V8-CRITICAL-PENDING.json.gz.b64.000"
+      ]
+    },
+    {
+      "original": "V8-FRESH-KANT-REREAD.json",
+      "sha256": "67e5c0001417a900f764b0309385a703884c4125e13a559272b7fd6bd8ac1065",
+      "parts": [
+        "V8-FRESH-KANT-REREAD.json.gz.b64.000"
+      ]
+    },
+    {
+      "original": "V8-SOURCE-LEDGER.md",
+      "sha256": "921f988d9303fff2d80007050b65719b34f8d319d258faab11028b1900e082b4",
+      "parts": [
+        "V8-SOURCE-LEDGER.md.gz.b64.000"
+      ]
+    },
+    {
+      "original": "V8-ADJACENT-METHODOLOGY-AUDIT.json",
+      "sha256": "1f3f7ba2a886b43874876cc98a2ebf6f1c2632c3baacd40829dff04acdd98f45",
+      "parts": [
+        "V8-ADJACENT-METHODOLOGY-AUDIT.json.gz.b64.000"
+      ]
+    },
+    {
+      "original": "PER-PARA-AUDIT-V8.json",
+      "sha256": "0de1be1fbf770bb9079e453fe89550b8c087e8f1e81fc5208af71350cb27a690",
+      "parts": [
+        "PER-PARA-AUDIT-V8.json.gz.b64.000",
+        "PER-PARA-AUDIT-V8.json.gz.b64.001",
+        "PER-PARA-AUDIT-V8.json.gz.b64.002"
+      ]
+    },
+    {
+      "original": "audit-v8.py",
+      "sha256": "77ee5c1dae00c2ec017a2201cf910b8d13ebabbe7adbb20e8f6ccd69f68a4fce",
+      "parts": [
+        "audit-v8.py.gz.b64.000"
+      ]
+    },
+    {
+      "original": "projection-v8-final.py",
+      "sha256": "e4a838cab1f98fe72ab392789f2cd999bb800f31e3112ce7e4882ba4bfdcb856",
+      "parts": [
+        "projection-v8-final.py.gz.b64.000"
+      ]
+    },
+    {
+      "original": "projection-v8-adjacent.py",
+      "sha256": "17fba5d849e28002168e8b1743364709006f36ec303d81b451c2924c6df02124",
+      "parts": [
+        "projection-v8-adjacent.py.gz.b64.000"
+      ]
+    },
+    {
+      "original": "v8-model-delta.py",
+      "sha256": "0ac5b6088176ff6f08bc727d641ec0876db2854aa0d12b3cbabdde0c8438129a",
+      "parts": [
+        "v8-model-delta.py.gz.b64.000"
+      ]
+    }
+  ],
+  "requires": "exact base f68e3bca4bc386e00f6d99c573c2f9a7b3238db318b46ed2af9f88ae6222003a; V7 split receipt and Kant combined ledger preserved in v7-final"
+}
