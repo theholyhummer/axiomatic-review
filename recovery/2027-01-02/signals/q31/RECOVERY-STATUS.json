@@ -1,0 +1,45 @@
+{
+  "case": "q31",
+  "status": "HOLD fresh independent critics and full final merge visual verification pending",
+  "provenance": "historical V10 unrecovered; rebuilt from exact earliest draft and partial conversation evidence",
+  "native_word_sha256": "41874fad0d979069dfb61c900412a03711586e9fbb44521a7402d27fdbe92c2a",
+  "receipt_sha256": "b34d92084f586bc720924ef74e2f7eb4cdc7f56c0722164b5fd242b71a7a03c4",
+  "projection_pdf_sha256": "e5fadaf524e02647d8dcc99adbc5a865119fba31af6df8b034da031641d7b3db",
+  "projection_images": [
+    {
+      "file": "page-1.png",
+      "sha256": "7d2c90d8794de6aff338338ddce379e826189a6b2d3398ebfd3e6e47163c45d5"
+    },
+    {
+      "file": "page-2.png",
+      "sha256": "bbe22e8709a9c6e7bdfeed8e9bb4646002ad42514fc0a7452385f012add4f5e3"
+    },
+    {
+      "file": "page-3.png",
+      "sha256": "2c2f263343fcf948ac7646bcbfdd44d161dbf8c9eb773387166e22e56260685f"
+    },
+    {
+      "file": "page-4.png",
+      "sha256": "6160a62b4f30dbf2fb2dad10b14ee5ff48d55974ad7fb971e111e146f059ae3c"
+    },
+    {
+      "file": "page-5.png",
+      "sha256": "cf995ba28085e553d1259cc7a04898223536d3c8c1a75caa029ca7e217ad185b"
+    }
+  ],
+  "visual_observed": "all projected pages examined; no visible clipping; native Fitch rails and discharge checked; Hume projection remaps three reserved note IDs; full final combined native PDF still pending",
+  "models": {
+    "sha256": "6e3e650041626b0132bb245095ba375bffdc28eda328bb9f54671446cd992458",
+    "input_sha256": "9362ed313c213259cf269f7119f52d44e7cc82ba54bfa67f98240decb9e82b6c",
+    "exact_input": true,
+    "count": 55,
+    "coverage": {
+      "farras": 55,
+      "arabert": 55
+    },
+    "raw_flag_counts": {
+      "farras": 37,
+      "arabert": 49
+    }
+  }
+}
