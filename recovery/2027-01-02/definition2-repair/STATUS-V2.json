@@ -1,0 +1,35 @@
+{
+  "status": "HOLD fresh independent reviews, final merge visual pending",
+  "word_sha256": "16594feb05d77f2f6c363fb901464e76568495c5a6628a99c99c8105d24af06d",
+  "receipt_sha256": "90cc75c347ac74675d1163ea979a879771d77bb97fbca8463a4657efa3ffa42a",
+  "lean_no_axioms": 7,
+  "models_sha256": "6dc539d046525f9ff3be6e77508108d646915c6fc94a606fd61f1ee1f60bab63",
+  "models_input_sha256": "57da599d44c9b2ccaa98a056934f13342a7a7eee4541e8889153ba720a9234c7",
+  "models_complete_exact_coverage": {
+    "farras": 46,
+    "arabert": 46
+  },
+  "model_raw_flags": {
+    "farras": {
+      "before": 15,
+      "after": 12
+    },
+    "arabert": {
+      "before": 23,
+      "after": 21
+    }
+  },
+  "visual_pdf_sha256": "14550c1465df410934d6befee64f9b080afeb3bd4150806a1dd1632a8e860d5d",
+  "visual_pages": [
+    {
+      "file": "v2page-1.png",
+      "sha256": "48f313e17b1a211e1b7eb0ebb8ad5be9d2251e685ce8088f8b855300c5755bf3"
+    },
+    {
+      "file": "v2page-2.png",
+      "sha256": "b160a4327a6b96fb310e22bec4760c3ded45b5e0dbdb9aca2dadc3e8c349829f"
+    }
+  ],
+  "observed": "2 B4 scope pages inspected, no clipping and no orphan title parenthesis; original inherited proof styling preserved; step17 continues across pages",
+  "all_changed_paragraph_pPr_rPr_exact": true
+}
